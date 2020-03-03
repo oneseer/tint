@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "054c5b2e_0dec8de9",
+        "filename": "DEPS",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2020-03-03T11:56:51Z",
+      "side": 1,
+      "message": "Note: Chromium has copies of all these dependencies (except cpplint, but we should request it to be copied) so that they have higher availability than GitHub and we don\u0027t pound on the repos from our CQs etc. Can we use the copy of the repos in chromium.googlesource.com?",
+      "revId": "9bfebafd9ad197ac1e5d518cd404e0843ff34907",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
