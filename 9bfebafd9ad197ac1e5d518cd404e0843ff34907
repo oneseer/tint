@@ -16,6 +16,24 @@
       "revId": "9bfebafd9ad197ac1e5d518cd404e0843ff34907",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fda6ed99_f9d9511c",
+        "filename": "DEPS",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-03T14:08:32Z",
+      "side": 1,
+      "message": "We\u0027ll do that in a followup. Do you have the link to where we request the mirror?",
+      "parentUuid": "054c5b2e_0dec8de9",
+      "revId": "9bfebafd9ad197ac1e5d518cd404e0843ff34907",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
     }
   ]
 }
