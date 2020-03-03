@@ -1,0 +1,174 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e6c3f61f_ee65004d",
+        "filename": "src/validator.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-03T21:20:14Z",
+      "side": 1,
+      "message": "nit: blank line before this line.",
+      "revId": "b87a4740552e468996189bcd42f1cd7d474e9b6f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70832c33_f354ca55",
+        "filename": "src/validator_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-03T21:20:14Z",
+      "side": 1,
+      "message": "Instead of passing the `line` here, pass the `const Source\u0026 src` which contains both a line and column number.",
+      "revId": "b87a4740552e468996189bcd42f1cd7d474e9b6f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc4588e3_e8652f70",
+        "filename": "src/validator_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-03T21:20:14Z",
+      "side": 1,
+      "message": "Drop the word line. Should we add column here as well so this becomes:\n\nerror_ \u003d std::to_string(src.line) + \":\" + std::to_string(src.column) + \": \" + msg;",
+      "revId": "b87a4740552e468996189bcd42f1cd7d474e9b6f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8eae88ce_102c75ec",
+        "filename": "src/validator_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-03T21:20:14Z",
+      "side": 1,
+      "message": "nit: \"v-0001: unknown import: \" + import-\u003epath()",
+      "revId": "b87a4740552e468996189bcd42f1cd7d474e9b6f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d491b3c_efce8956",
+        "filename": "src/validator_impl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-03T21:20:14Z",
+      "side": 1,
+      "message": "This should be public so it can be called directly from the test file.",
+      "revId": "b87a4740552e468996189bcd42f1cd7d474e9b6f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55c7d8e4_6b050c89",
+        "filename": "src/validator_impl_import_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-03T21:20:14Z",
+      "side": 1,
+      "message": "nit: call this build_module or something closer to what it\u0027s doing.",
+      "revId": "b87a4740552e468996189bcd42f1cd7d474e9b6f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06062df4_e26206a5",
+        "filename": "src/validator_impl_import_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-03T21:20:14Z",
+      "side": 1,
+      "message": "nit: I\u0027d just call this test \"Import\" instead of \"Import_pass\"",
+      "revId": "b87a4740552e468996189bcd42f1cd7d474e9b6f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45e6fc5a_baf8a849",
+        "filename": "src/validator_impl_import_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-03T21:20:14Z",
+      "side": 1,
+      "message": "These should call `CheckImport` directly since that\u0027s what\u0027s being tested.",
+      "revId": "b87a4740552e468996189bcd42f1cd7d474e9b6f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8503acab_f95f623c",
+        "filename": "src/validator_impl_import_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-03T21:20:14Z",
+      "side": 1,
+      "message": "For this and the one below, I\u0027d use something like:\n\n\"Import_Fail_NotGLSL\"\n\"Import_Fail_Typo\"",
+      "revId": "b87a4740552e468996189bcd42f1cd7d474e9b6f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aaae4750_4b33be98",
+        "filename": "src/validator_impl_import_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-03T21:20:14Z",
+      "side": 1,
+      "message": "nit: blank line before closing namespace.",
+      "revId": "b87a4740552e468996189bcd42f1cd7d474e9b6f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
