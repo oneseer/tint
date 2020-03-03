@@ -34,6 +34,24 @@
       "revId": "9bfebafd9ad197ac1e5d518cd404e0843ff34907",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "347412f6_7e559724",
+        "filename": "DEPS",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-03T14:14:01Z",
+      "side": 1,
+      "message": "I\u0027ve filled the mirror request. I\u0027ll update all the DEPS once cpplint is mirrored.",
+      "parentUuid": "fda6ed99_f9d9511c",
+      "revId": "9bfebafd9ad197ac1e5d518cd404e0843ff34907",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
     }
   ]
 }
