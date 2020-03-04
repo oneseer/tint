@@ -17,6 +17,8 @@
 namespace tint {
 namespace ast {
 
+CastExpression::CastExpression() : Expression() {}
+
 CastExpression::CastExpression(type::Type* type,
                                std::unique_ptr<Expression> expr)
     : Expression(), type_(type), expr_(std::move(expr)) {}
@@ -33,9 +35,11 @@ bool CastExpression::IsValid() const {
 }
 
 void CastExpression::to_str(std::ostream& out, size_t indent) const {
-  out << "cast<" << type_->type_name() << ">(";
-  expr_->to_str(out, indent);
-  out << ")";
+  make_indent(out, indent);
+  out << "Cast<" << type_->type_name() << ">(" << std::endl;
+  expr_->to_str(out, indent + 2);
+  make_indent(out, indent);
+  out << ")" << std::endl;
 }
 
 }  // namespace ast
