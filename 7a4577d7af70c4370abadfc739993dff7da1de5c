@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "20cb8331_066a8cc4",
+        "filename": "src/validator_impl_import_test.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-04T18:44:48Z",
+      "side": 1,
+      "message": "Don\u0027t think this import is required?",
+      "revId": "7a4577d7af70c4370abadfc739993dff7da1de5c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a4ecf56_9454fa08",
+        "filename": "src/validator_impl_import_test.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-04T18:44:48Z",
+      "side": 1,
+      "message": "This should include the validator_impl, not validator.",
+      "revId": "7a4577d7af70c4370abadfc739993dff7da1de5c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d7f2650_96819603",
+        "filename": "src/validator_impl_import_test.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-04T18:44:48Z",
+      "side": 1,
+      "message": "nit: build_module",
+      "revId": "7a4577d7af70c4370abadfc739993dff7da1de5c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2eff2bb_791020ea",
+        "filename": "src/validator_impl_import_test.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-04T18:44:48Z",
+      "side": 1,
+      "message": "auto?",
+      "revId": "7a4577d7af70c4370abadfc739993dff7da1de5c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
