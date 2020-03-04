@@ -48,7 +48,8 @@ TEST_F(BreakStatementTest, Creation_WithSource) {
 TEST_F(BreakStatementTest, Creation_WithSourceAndCondition) {
   auto expr = std::make_unique<IdentifierExpression>("expr");
 
-  BreakStatement stmt(Source{20, 2}, StatementCondition::kUnless, std::move(expr));
+  BreakStatement stmt(Source{20, 2}, StatementCondition::kUnless,
+                      std::move(expr));
   auto src = stmt.source();
   EXPECT_EQ(src.line, 20);
   EXPECT_EQ(src.column, 2);
