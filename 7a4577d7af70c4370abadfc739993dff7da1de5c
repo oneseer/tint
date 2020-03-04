@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "2414a8a2_167f0d17",
+        "filename": "src/validator_impl_import_test.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2020-03-04T19:48:03Z",
+      "side": 1,
+      "message": "Removed. I wonder why lint didn\u0027t complain!",
+      "parentUuid": "20cb8331_066a8cc4",
+      "revId": "7a4577d7af70c4370abadfc739993dff7da1de5c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6a4ecf56_9454fa08",
         "filename": "src/validator_impl_import_test.cc",
         "patchSetId": 6
@@ -33,6 +51,24 @@
       "revId": "7a4577d7af70c4370abadfc739993dff7da1de5c",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e96ee32f_0a894be8",
+        "filename": "src/validator_impl_import_test.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2020-03-04T19:48:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a4ecf56_9454fa08",
+      "revId": "7a4577d7af70c4370abadfc739993dff7da1de5c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "3af27bd6_76fd3032",
+        "filename": "src/validator_impl_import_test.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2020-03-04T19:48:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d7f2650_96819603",
+      "revId": "7a4577d7af70c4370abadfc739993dff7da1de5c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e2eff2bb_791020ea",
         "filename": "src/validator_impl_import_test.cc",
         "patchSetId": 6
@@ -67,6 +121,24 @@
       "revId": "7a4577d7af70c4370abadfc739993dff7da1de5c",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0afca63_2f3ac66d",
+        "filename": "src/validator_impl_import_test.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2020-03-04T19:48:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2eff2bb_791020ea",
+      "revId": "7a4577d7af70c4370abadfc739993dff7da1de5c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     }
   ]
 }
