@@ -15,11 +15,15 @@
 #ifndef SRC_VALIDATOR_H_
 #define SRC_VALIDATOR_H_
 
+#include <memory>
 #include <string>
 
 #include "src/ast/module.h"
+#include "src/validator_impl.h"
 
 namespace tint {
+
+class ValidatorImpl;
 
 /// Determines if the module is complete and valid
 class Validator {
@@ -35,8 +39,14 @@ class Validator {
 
   /// @returns error messages from the validator
   const std::string& error() { return error_; }
+  /// @returns true if an error was encountered
+  bool has_error() const { return error_.size() > 0; }
+  /// Sets the error string
+  /// @param msg the error message
+  void set_error(const std::string& msg) { error_ = msg; }
 
  private:
+  std::unique_ptr<ValidatorImpl> impl_;
   std::string error_;
 };
 
