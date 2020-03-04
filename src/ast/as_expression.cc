@@ -17,6 +17,8 @@
 namespace tint {
 namespace ast {
 
+AsExpression::AsExpression() : Expression() {}
+
 AsExpression::AsExpression(type::Type* type, std::unique_ptr<Expression> expr)
     : Expression(), type_(type), expr_(std::move(expr)) {}
 
@@ -32,9 +34,11 @@ bool AsExpression::IsValid() const {
 }
 
 void AsExpression::to_str(std::ostream& out, size_t indent) const {
-  out << "as<" << type_->type_name() << ">(";
-  expr_->to_str(out, indent);
-  out << ")";
+  make_indent(out, indent);
+  out << "As<" << type_->type_name() << ">{" << std::endl;
+  expr_->to_str(out, indent + 2);
+  make_indent(out, indent);
+  out << "}" << std::endl;
 }
 
 }  // namespace ast
