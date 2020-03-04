@@ -17,6 +17,11 @@
 namespace tint {
 namespace ast {
 
+ContinueStatement::ContinueStatement() : Statement() {}
+
+ContinueStatement::ContinueStatement(const Source& source)
+    : Statement(source) {}
+
 ContinueStatement::ContinueStatement(StatementCondition condition,
                                      std::unique_ptr<Expression> conditional)
     : Statement(),
@@ -38,19 +43,18 @@ bool ContinueStatement::IsValid() const {
 
 void ContinueStatement::to_str(std::ostream& out, size_t indent) const {
   make_indent(out, indent);
-  out << "Continue";
+  out << "Continue{";
 
   if (condition_ != StatementCondition::kNone) {
-    out << "{" << std::endl;
+    out << std::endl;
 
     make_indent(out, indent + 2);
     out << condition_ << std::endl;
     conditional_->to_str(out, indent + 2);
 
     make_indent(out, indent);
-    out << "}";
   }
-  out << std::endl;
+  out << "}" << std::endl;
 }
 
 }  // namespace ast
