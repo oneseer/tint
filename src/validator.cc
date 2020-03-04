@@ -14,14 +14,21 @@
 
 #include "src/validator.h"
 
+#include "src/validator_impl.h"
+
 namespace tint {
 
-Validator::Validator() = default;
+Validator::Validator() : impl_(std::make_unique<tint::ValidatorImpl>()) {}
 
 Validator::~Validator() = default;
 
-bool Validator::Validate(const ast::Module&) {
-  return true;
+bool Validator::Validate(const ast::Module& module) {
+  bool ret = impl_->Validate(module);
+
+  if (impl_->has_error())
+    set_error(impl_->error());
+
+  return ret;
 }
 
 }  // namespace tint
