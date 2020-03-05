@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a0bf7fc8_cf41aa02",
+        "filename": "README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-05T14:02:35Z",
+      "side": 1,
+      "message": "nit: s/Dawn/Tint\nnit: s/the Chromium/Chromium\nnit: s/it to the/it to your",
+      "revId": "d8bb029a28d4f1c8e75f4bfaf5ff7b3daa31670a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
