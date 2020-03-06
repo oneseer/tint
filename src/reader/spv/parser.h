@@ -31,6 +31,11 @@ class Parser : public Reader {
   /// Creates a new parser
   /// @param input the input data to parse
   explicit Parser(const std::vector<uint32_t>& input);
+  /// Creates a new parser from possibly unaligned input.
+  /// The parse will definitely fail if the size of the vector
+  /// is not a multiple of 4.
+  /// @param input the input data to parse
+  explicit Parser(const std::vector<uint8_t>& input);
   ~Parser() override;
 
   /// Run the parser

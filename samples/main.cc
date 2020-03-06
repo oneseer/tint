@@ -19,6 +19,7 @@
 
 #include "spirv-tools/libspirv.hpp"
 #include "src/reader/reader.h"
+#include "src/reader/spv/parser.h"
 #include "src/reader/wgsl/parser.h"
 #include "src/type_determiner.h"
 #include "src/validator.h"
@@ -209,13 +210,19 @@ int main(int argc, const char** argv) {
     return 1;
 
   std::unique_ptr<tint::reader::Reader> reader;
-  std::string ext = "wgsl";
-  if (options.input_filename.size() > 4 &&
-      options.input_filename.substr(options.input_filename.size() - 4) ==
-          "wgsl") {
+  if (options.input_filename.size() > 5 &&
+      options.input_filename.substr(options.input_filename.size() - 5) ==
+          ".wgsl") {
     reader = std::make_unique<tint::reader::wgsl::Parser>(
         std::string(data.begin(), data.end()));
   }
+#if TINT_BUILD_SPV_PARSER
+  if (options.input_filename.size() > 4 &&
+      options.input_filename.substr(options.input_filename.size() - 4) ==
+          ".spv") {
+    reader = std::make_unique<tint::reader::spv::Parser>(data);
+  }
+#endif
   if (!reader) {
     std::cerr << "Failed to create reader for input file: "
               << options.input_filename << std::endl;
