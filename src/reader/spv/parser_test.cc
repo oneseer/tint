@@ -1,0 +1,62 @@
+// Copyright 2020 The Tint Authors.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+#include "src/reader/spv/parser.h"
+
+#include <stdint.h>
+
+#include <vector>
+
+#include "gtest/gtest.h"
+
+namespace tint {
+namespace reader {
+namespace spv {
+
+using ParserTest = testing::Test;
+
+TEST_F(ParserTest, Uint8VecEmpty) {
+  std::vector<uint8_t> data;
+  Parser p{data};
+  EXPECT_FALSE(p.Parse());
+  // TODO(dneto): What message?
+}
+
+TEST_F(ParserTest, Uint32VecEmpty) {
+  std::vector<uint32_t> data;
+  Parser p{data};
+  EXPECT_FALSE(p.Parse());
+  // TODO(dneto): What message?
+}
+
+TEST_F(ParserTest, Uint8VecNotMultipleOf4) {
+  // SPIR-V is a sequence of 32-bit words.  This must fail.
+  // Let's use the 4 bytes of the SPIR-V magic word, followed
+  // by one valid subsequent byte.
+  std::vector<uint8_t> data{0x03, 0x02, 0x23, 0x07, 0x0};
+  Parser p{data};
+  EXPECT_FALSE(p.Parse());
+  // TODO(dneto): What message?
+}
+
+// TODO(dneto): uint8 vec, valid SPIR-V except not multiple of 4 bytes
+// TODO(dneto): uint8 vec, valid SPIR-V
+// TODO(dneto): uint8 vec, invalid SPIR-V
+
+// TODO(dneto): uint32 vec, valid SPIR-V
+// TODO(dneto): uint32 vec, invalid SPIR-V
+
+}  // namespace spv
+}  // namespace reader
+}  // namespace tint
