@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9021831a_9b2a02f4",
+        "filename": "src/reader/spv/fail_stream.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000663
+      },
+      "writtenOn": "2020-03-07T05:08:54Z",
+      "side": 1,
+      "message": "Is this to be used in the future? Do we expect it to be used over multiple files?",
+      "revId": "8c6a3b21f590167cc627a223308ac7b8bf8ab660",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4f371df_a1363023",
+        "filename": "src/reader/spv/fail_stream.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000663
+      },
+      "writtenOn": "2020-03-07T05:08:54Z",
+      "side": 1,
+      "message": "nit: blank line before",
+      "revId": "8c6a3b21f590167cc627a223308ac7b8bf8ab660",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1a046ab_b2725325",
+        "filename": "src/reader/spv/fail_stream_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000663
+      },
+      "writtenOn": "2020-03-07T05:08:54Z",
+      "side": 1,
+      "message": "Is this to get the EXPECT_THAT and Eq syntax? The other test files all use `gtest/gtest.h`",
+      "revId": "8c6a3b21f590167cc627a223308ac7b8bf8ab660",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24c038f2_eef07863",
+        "filename": "src/reader/spv/fail_stream_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1000663
+      },
+      "writtenOn": "2020-03-07T05:08:54Z",
+      "side": 1,
+      "message": "EXPECT_EQ(ss.str(), \"prefix cat 42\");",
+      "revId": "8c6a3b21f590167cc627a223308ac7b8bf8ab660",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
