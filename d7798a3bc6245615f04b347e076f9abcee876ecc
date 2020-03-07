@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6fccba75_eee2ce14",
+        "filename": "src/reader/spv/parser_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-07T02:30:44Z",
+      "side": 1,
+      "message": "I\u0027ve been including the c versions instead of the c++ versions, so let\u0027s make this stdint.h and add a blank line between the two.",
+      "revId": "d7798a3bc6245615f04b347e076f9abcee876ecc",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6294e098_6f808cb6",
+        "filename": "src/reader/spv/parser_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-07T02:30:44Z",
+      "side": 1,
+      "message": "Maybe put the magic number on the front so you know it isn\u0027t reading the magic that failed?",
+      "revId": "d7798a3bc6245615f04b347e076f9abcee876ecc",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
