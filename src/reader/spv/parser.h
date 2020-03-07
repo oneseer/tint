@@ -15,6 +15,8 @@
 #ifndef SRC_READER_SPV_PARSER_H_
 #define SRC_READER_SPV_PARSER_H_
 
+#include <cstdint>
+#include <memory>
 #include <vector>
 
 #include "src/reader/reader.h"
@@ -42,7 +44,7 @@ class Parser : public Reader {
   ast::Module module() override;
 
  private:
-  ast::Module module_;
+  std::unique_ptr<ParserImpl> impl_;
 };
 
 }  // namespace spv
