@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d3ccdda6_a557c456",
+        "filename": "samples/main.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-07T02:28:40Z",
+      "side": 1,
+      "message": "Let\u0027s put this after all the other includes. I believe that\u0027s within the style guide and it\u0027s easier to read.",
+      "revId": "37606f51012653cdf888f81c8aa2783e0a1fe689",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83749370_454147af",
+        "filename": "src/reader/spv/parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-07T02:28:40Z",
+      "side": 1,
+      "message": "nit: blank line before.",
+      "revId": "37606f51012653cdf888f81c8aa2783e0a1fe689",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d525b65_de2d47a7",
+        "filename": "src/reader/spv/parser.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-07T02:28:40Z",
+      "side": 1,
+      "message": "Can we remove this one? Do we need both constructors?",
+      "revId": "37606f51012653cdf888f81c8aa2783e0a1fe689",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
