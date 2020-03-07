@@ -20,6 +20,7 @@
 #include <sstream>
 #include <vector>
 
+#include "spirv-tools/libspirv.hpp"
 #include "src/reader/reader.h"
 #include "src/reader/spv/fail_stream.h"
 
@@ -33,6 +34,7 @@ class ParserImpl : Reader {
   /// Creates a new parser
   /// @param input the input data to parse
   explicit ParserImpl(const std::vector<uint32_t>& input);
+  /// Destructor
   ~ParserImpl() override;
 
   /// Run the parser
