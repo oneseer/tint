@@ -33,7 +33,7 @@ bool Parser::Parse() {
 }
 
 ast::Module Parser::module() {
-  return std::move(impl_->module());
+  return impl_->module();
 }
 
 }  // namespace spv
