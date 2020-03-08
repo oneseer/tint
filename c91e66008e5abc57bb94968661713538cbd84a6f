@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "84e3d6db_a267f974",
+        "filename": "src/ast/entry_point.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-08T21:26:57Z",
+      "side": 1,
+      "message": "I\u0027m not seeing this in the styleguide: https://google.github.io/styleguide/cppguide.html",
+      "parentUuid": "fcd63bc9_21448487",
+      "revId": "c91e66008e5abc57bb94968661713538cbd84a6f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d2f75e1e_5bf76303",
         "filename": "src/ast/entry_point.cc",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2020-03-08T16:20:55Z",
       "side": 1,
       "message": "Should name_ be quoted?",
+      "revId": "c91e66008e5abc57bb94968661713538cbd84a6f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e290735_b6715e21",
+        "filename": "src/ast/entry_point.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-08T21:26:57Z",
+      "side": 1,
+      "message": "This is just our debug format so this seems fine to me.",
+      "parentUuid": "d2f75e1e_5bf76303",
       "revId": "c91e66008e5abc57bb94968661713538cbd84a6f",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
