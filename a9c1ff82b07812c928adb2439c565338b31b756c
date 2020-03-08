@@ -1,0 +1,214 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f3141855_aa259e56",
+        "filename": "src/writer/wgsl/generator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-08T16:02:22Z",
+      "side": 1,
+      "message": "FYI: internal guidance is to use the .empty() method instead of comparison of .size() against zero.\n\nSo in a perfect world we would write:\n    \n     unless(module.imports().empty())\n          out_ \u003c\u003c std::endl;\n\n:-)",
+      "revId": "a9c1ff82b07812c928adb2439c565338b31b756c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21d2b6e6_a17cf7fb",
+        "filename": "src/writer/wgsl/generator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-08T16:02:22Z",
+      "side": 1,
+      "message": "Prefer !ep-\u003ename().empty()  ?",
+      "range": {
+        "startLine": 77,
+        "startChar": 6,
+        "endLine": 77,
+        "endChar": 27
+      },
+      "revId": "a9c1ff82b07812c928adb2439c565338b31b756c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d9baae7_b336905b",
+        "filename": "src/writer/wgsl/generator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-08T16:02:22Z",
+      "side": 1,
+      "message": "Nit: The raw string literals are overkill here, reducing readability.",
+      "revId": "a9c1ff82b07812c928adb2439c565338b31b756c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "347d98a2_73abd536",
+        "filename": "src/writer/wgsl/generator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-08T16:02:22Z",
+      "side": 1,
+      "message": "Huh.  I can\u0027t recall if structs can have more than one decoration.  Would depend on the environment spec.",
+      "revId": "a9c1ff82b07812c928adb2439c565338b31b756c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22ebf023_31bb7d65",
+        "filename": "src/writer/wgsl/generator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-08T16:02:22Z",
+      "side": 1,
+      "message": "first \u003d false;",
+      "revId": "a9c1ff82b07812c928adb2439c565338b31b756c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71c4d150_0ef36917",
+        "filename": "src/writer/wgsl/generator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-08T16:02:22Z",
+      "side": 1,
+      "message": "Example would be a matrix member or array-of-matrix.  Would get either ColMajor or RowMajor decoration.\nAnother example is RelaxedPrecision (but that\u0027s not in WebGPU right now).",
+      "revId": "a9c1ff82b07812c928adb2439c565338b31b756c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5a09fe9_0260893b",
+        "filename": "src/writer/wgsl/generator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-08T16:02:22Z",
+      "side": 1,
+      "message": "This won\u0027t fire in a Release build.\nWe should have a kind of assert that fires even in release builds.  E.g. LLVM has llvm_unreachable.",
+      "revId": "a9c1ff82b07812c928adb2439c565338b31b756c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db406ca1_0a7050de",
+        "filename": "src/writer/wgsl/generator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-08T16:02:22Z",
+      "side": 1,
+      "message": "Comment out this \" \u003d \" if you\u0027re not actually going to emit the initializer.  \nWould prefer to have valid WGSL even if it\u0027s not what\u0027s in the AST.",
+      "revId": "a9c1ff82b07812c928adb2439c565338b31b756c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13800a19_a1bd4858",
+        "filename": "src/writer/wgsl/generator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-08T16:02:22Z",
+      "side": 1,
+      "message": "I expect later this bit will be factored out to a HandleDecoration method.",
+      "revId": "a9c1ff82b07812c928adb2439c565338b31b756c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f81d776_15cd5d8d",
+        "filename": "src/writer/wgsl/generator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-08T16:02:22Z",
+      "side": 1,
+      "message": "Should have an else case to error out.",
+      "revId": "a9c1ff82b07812c928adb2439c565338b31b756c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7c367da_26ab0acf",
+        "filename": "src/writer/wgsl/generator_impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-08T16:02:22Z",
+      "side": 1,
+      "message": "Hah.  I prefer \"Emit\" to \"Handle\" in this kind of usage, because you\u0027re generating output.\nIt\u0027s shorter and slightly clearer.  I use \"Handle\" when responding to inputs or events.\n\nNo request to change, just an FYI.",
+      "revId": "a9c1ff82b07812c928adb2439c565338b31b756c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0da469e2_01d647ba",
+        "filename": "src/writer/wgsl/generator_impl_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-08T16:02:22Z",
+      "side": 1,
+      "message": "Nit:  Prefer to put test code in the anonymous namespace.",
+      "revId": "a9c1ff82b07812c928adb2439c565338b31b756c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
