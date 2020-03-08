@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "2dba026b_d9c5a3b2",
+        "filename": "src/writer/wgsl/generator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-08T21:31:18Z",
+      "side": 1,
+      "message": "Not seeing this in the styleguide: https://google.github.io/styleguide/cppguide.html",
+      "parentUuid": "f3141855_aa259e56",
+      "revId": "a9c1ff82b07812c928adb2439c565338b31b756c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "21d2b6e6_a17cf7fb",
         "filename": "src/writer/wgsl/generator_impl.cc",
         "patchSetId": 2
@@ -59,6 +77,24 @@
     },
     {
       "key": {
+        "uuid": "916c73b5_e25ce7ff",
+        "filename": "src/writer/wgsl/generator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-08T21:31:18Z",
+      "side": 1,
+      "message": "I prefer the raw literal to the \"as \\\"\" and \"\\\" )\" which I find harder to read.",
+      "parentUuid": "8d9baae7_b336905b",
+      "revId": "a9c1ff82b07812c928adb2439c565338b31b756c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "347d98a2_73abd536",
         "filename": "src/writer/wgsl/generator_impl.cc",
         "patchSetId": 2
@@ -70,6 +106,24 @@
       "writtenOn": "2020-03-08T16:02:22Z",
       "side": 1,
       "message": "Huh.  I can\u0027t recall if structs can have more than one decoration.  Would depend on the environment spec.",
+      "revId": "a9c1ff82b07812c928adb2439c565338b31b756c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3719f13_ab6e291f",
+        "filename": "src/writer/wgsl/generator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-08T21:31:18Z",
+      "side": 1,
+      "message": "Currently, they can\u0027t in WGSL. If we extend them this will be updated.",
+      "parentUuid": "347d98a2_73abd536",
       "revId": "a9c1ff82b07812c928adb2439c565338b31b756c",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
@@ -104,6 +158,24 @@
       "writtenOn": "2020-03-08T16:02:22Z",
       "side": 1,
       "message": "Example would be a matrix member or array-of-matrix.  Would get either ColMajor or RowMajor decoration.\nAnother example is RelaxedPrecision (but that\u0027s not in WebGPU right now).",
+      "revId": "a9c1ff82b07812c928adb2439c565338b31b756c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf1e9b64_e60e2b72",
+        "filename": "src/writer/wgsl/generator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-08T21:31:18Z",
+      "side": 1,
+      "message": "Yea, we don\u0027t have Row or Column major yet either. You can currently only have an `offset` decoration",
+      "parentUuid": "71c4d150_0ef36917",
       "revId": "a9c1ff82b07812c928adb2439c565338b31b756c",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
@@ -161,6 +233,24 @@
     },
     {
       "key": {
+        "uuid": "4ff000bd_03058adf",
+        "filename": "src/writer/wgsl/generator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-08T21:31:18Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "13800a19_a1bd4858",
+      "revId": "a9c1ff82b07812c928adb2439c565338b31b756c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6f81d776_15cd5d8d",
         "filename": "src/writer/wgsl/generator_impl.cc",
         "patchSetId": 2
@@ -195,6 +285,24 @@
     },
     {
       "key": {
+        "uuid": "5a53aefc_ef439092",
+        "filename": "src/writer/wgsl/generator_impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-08T21:31:18Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d7c367da_26ab0acf",
+      "revId": "a9c1ff82b07812c928adb2439c565338b31b756c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0da469e2_01d647ba",
         "filename": "src/writer/wgsl/generator_impl_test.cc",
         "patchSetId": 2
@@ -206,6 +314,24 @@
       "writtenOn": "2020-03-08T16:02:22Z",
       "side": 1,
       "message": "Nit:  Prefer to put test code in the anonymous namespace.",
+      "revId": "a9c1ff82b07812c928adb2439c565338b31b756c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "173205d4_20270bd6",
+        "filename": "src/writer/wgsl/generator_impl_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-08T21:31:18Z",
+      "side": 1,
+      "message": "Why? None of the other test files in tint use an anonymous namespace at this point.",
+      "parentUuid": "0da469e2_01d647ba",
       "revId": "a9c1ff82b07812c928adb2439c565338b31b756c",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
