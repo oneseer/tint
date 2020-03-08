@@ -14,17 +14,31 @@
 
 #include <cstring>
 
+#include "source/opt/build_module.h"
 #include "src/reader/spv/parser_impl.h"
 
 namespace tint {
 namespace reader {
 namespace spv {
 
+namespace {
+const spv_target_env kTargetEnv = SPV_ENV_WEBGPU_0;
+}
+
 ParserImpl::ParserImpl(const std::vector<uint32_t>& spv_binary)
-    : Reader(), spv_binary_(spv_binary), fail_stream_(&success_, &errors_) {}
+    : Reader(),
+      spv_binary_(spv_binary),
+      fail_stream_(&success_, &errors_),
+      tools_context_(kTargetEnv),
+      tools_(kTargetEnv) {
+  CreateMessageConsumer();
+}
 
 ParserImpl::ParserImpl(const std::vector<uint8_t>& input_bytes)
-    : Reader(), fail_stream_(&success_, &errors_) {
+    : Reader(),
+      fail_stream_(&success_, &errors_),
+      tools_context_(kTargetEnv),
+      tools_(kTargetEnv) {
   if (0 != input_bytes.size() % 4) {
     Fail() << "SPIR-V module is malformed: " << input_bytes.size()
            << " bytes long, but should be a multiple of 4 bytes long";
@@ -35,6 +49,8 @@ ParserImpl::ParserImpl(const std::vector<uint8_t>& input_bytes)
   const auto num_words = input_bytes.size() / 4;
   spv_binary_.resize(num_words);
   std::memcpy(spv_binary_.data(), input_bytes.data(), input_bytes.size());
+
+  CreateMessageConsumer();
 }
 
 ParserImpl::~ParserImpl() = default;
@@ -44,22 +60,10 @@ bool ParserImpl::Parse() {
     return false;
 
   // Set up use of SPIRV-Tools utilities.
-  // TODO(dneto): Add option to handle other environments.
-  spvtools::SpirvTools spv_tools(SPV_ENV_WEBGPU_0);
+  spvtools::SpirvTools spv_tools(kTargetEnv);
 
   // Error messages from SPIRV-Tools are forwarded as failures.
-  auto message_consumer =
-      [this](spv_message_level_t level, const char* /*source*/,
-             const spv_position_t& position, const char* message) {
-        switch (level) {
-          // Drop info and warning message.
-          case SPV_MSG_WARNING:
-          case SPV_MSG_INFO:
-          default:
-            this->Fail() << "error: line " << position.index << ": " << message;
-        }
-      };
-  spv_tools.SetMessageConsumer(message_consumer);
+  spv_tools.SetMessageConsumer(message_consumer_);
 
   // Only consider valid modules.
   success_ = success_ && spv_tools.Validate(spv_binary_);
@@ -75,6 +79,47 @@ ast::Module ParserImpl::module() {
   // TODO(dneto): Should we clear out spv_binary_ here, to reduce
   // memory usage?
   return std::move(ast_module_);
+}
+
+void ParserImpl::CreateMessageConsumer() {
+  message_consumer_ = [this](spv_message_level_t level, const char* /*source*/,
+                             const spv_position_t& position,
+                             const char* message) {
+    switch (level) {
+      // Drop info and warning message.
+      case SPV_MSG_WARNING:
+      case SPV_MSG_INFO:
+      default:
+        this->Fail() << "error: line " << position.index << ": " << message;
+    }
+  };
+}
+
+bool ParserImpl::BuildInternalModule() {
+  tools_.SetMessageConsumer(message_consumer_);
+
+  const spv_context& context = tools_context_.CContext();
+  ir_context_ = spvtools::BuildModule(context->target_env, context->consumer,
+                                      spv_binary_.data(), spv_binary_.size());
+  if (!ir_context_)
+    return Fail() << "internal error: couldn't build the internal "
+                     "representation of the module";
+  module_ = ir_context_->module();
+  def_use_mgr_ = ir_context_->get_def_use_mgr();
+  constant_mgr_ = ir_context_->get_constant_mgr();
+  type_mgr_ = ir_context_->get_type_mgr();
+  deco_mgr_ = ir_context_->get_decoration_mgr();
+
+  return true;
+}
+
+void ParserImpl::ResetInternalModule() {
+  ir_context_.reset(nullptr);
+  module_ = nullptr;
+  def_use_mgr_ = nullptr;
+  constant_mgr_ = nullptr;
+  type_mgr_ = nullptr;
+  deco_mgr_ = nullptr;
 }
 
 }  // namespace spv
