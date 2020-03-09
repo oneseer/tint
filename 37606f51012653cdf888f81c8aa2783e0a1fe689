@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "3b579ecb_d3829bf7",
+        "filename": "samples/main.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-09T04:26:20Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d3ccdda6_a557c456",
+      "revId": "37606f51012653cdf888f81c8aa2783e0a1fe689",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "83749370_454147af",
         "filename": "src/reader/spv/parser.cc",
         "patchSetId": 2
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "431d5169_47866b0a",
+        "filename": "src/reader/spv/parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-09T04:26:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83749370_454147af",
+      "revId": "37606f51012653cdf888f81c8aa2783e0a1fe689",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3d525b65_de2d47a7",
         "filename": "src/reader/spv/parser.h",
         "patchSetId": 2
@@ -47,6 +83,24 @@
       "writtenOn": "2020-03-07T02:28:40Z",
       "side": 1,
       "message": "Can we remove this one? Do we need both constructors?",
+      "revId": "37606f51012653cdf888f81c8aa2783e0a1fe689",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15ba3022_fd3d1672",
+        "filename": "src/reader/spv/parser.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-09T04:26:20Z",
+      "side": 1,
+      "message": "The uint8_t one will force a reallocation to force alignment, because SPIRV-Tools APIs always expect pointer-to-uint32_t \n\nFor API use, the uint32_t one is preferred.\n\nI added the uint8_t for the benefit of the executable.\nThe ReadFile produces a std::string which in theory could have its data not be aligned to 32-bits.",
+      "parentUuid": "3d525b65_de2d47a7",
       "revId": "37606f51012653cdf888f81c8aa2783e0a1fe689",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
