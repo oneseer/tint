@@ -48,6 +48,7 @@ struct Options {
   Format format = Format::kSpirv;
 };
 
+// NOLINTNEXTLINE
 const char kUsage[] = R"(Usage: tint [options] SCRIPT [SCRIPTS...]
 
  options:
@@ -58,12 +59,15 @@ const char kUsage[] = R"(Usage: tint [options] SCRIPT [SCRIPTS...]
   -h                        -- This help text)";
 
 Format parse_format(const std::string& fmt) {
-  if (fmt == "spirv")
+  if (fmt == "spirv") {
     return Format::kSpirv;
-  if (fmt == "spvasm")
+  }
+  if (fmt == "spvasm") {
     return Format::kSpvAsm;
-  if (fmt == "wgsl")
+  }
+  if (fmt == "wgsl") {
     return Format::kWgsl;
+  }
 
   return Format::kNone;
 }
@@ -84,10 +88,11 @@ bool ParseArgs(const std::vector<std::string>& args, Options* opts) {
         return false;
       }
 
-      if (opts->format == Format::kSpvAsm)
+      if (opts->format == Format::kSpvAsm) {
         opts->output_ext = "spvasm";
-      else if (opts->format == Format::kWgsl)
+      } else if (opts->format == Format::kWgsl) {
         opts->output_ext = "wgsl";
+      }
     }
     if (arg == "--output-name") {
       ++i;
@@ -117,13 +122,13 @@ std::vector<uint8_t> ReadFile(const std::string& input_file) {
 #else
   file = fopen(input_file.c_str(), "rb");
 #endif
-  if (!file) {
+  if (file == nullptr) {
     std::cerr << "Failed to open " << input_file << std::endl;
     return {};
   }
 
   fseek(file, 0, SEEK_END);
-  uint64_t tell_file_size = static_cast<uint64_t>(ftell(file));
+  auto tell_file_size = static_cast<uint64_t>(ftell(file));
   if (tell_file_size <= 0) {
     std::cerr << "Input file of incorrect size: " << input_file << std::endl;
     fclose(file);
@@ -131,7 +136,7 @@ std::vector<uint8_t> ReadFile(const std::string& input_file) {
   }
   fseek(file, 0, SEEK_SET);
 
-  size_t file_size = static_cast<size_t>(tell_file_size);
+  auto file_size = static_cast<size_t>(tell_file_size);
 
   std::vector<uint8_t> data;
   data.resize(file_size);
@@ -198,15 +203,16 @@ int main(int argc, const char** argv) {
     std::cout << kUsage << std::endl;
     return 0;
   }
-  if (options.input_filename == "") {
+  if (options.input_filename.empty()) {
     std::cerr << "Input file missing" << std::endl;
     std::cout << kUsage << std::endl;
     return 1;
   }
 
   auto data = ReadFile(options.input_filename);
-  if (data.size() == 0)
+  if (data.empty()) {
     return 1;
+  }
 
   std::unique_ptr<tint::reader::Reader> reader;
   std::string ext = "wgsl";

@@ -40,7 +40,7 @@ class Validator {
   /// @returns error messages from the validator
   const std::string& error() { return error_; }
   /// @returns true if an error was encountered
-  bool has_error() const { return error_.size() > 0; }
+  bool has_error() const { return error_.empty(); }
   /// Sets the error string
   /// @param msg the error message
   void set_error(const std::string& msg) { error_ = msg; }

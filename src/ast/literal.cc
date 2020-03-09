@@ -14,7 +14,7 @@
 
 #include "src/ast/literal.h"
 
-#include <assert.h>
+#include <cassert>
 
 #include "src/ast/bool_literal.h"
 #include "src/ast/float_literal.h"

@@ -78,7 +78,7 @@ class EntryPoint : public Node {
   EntryPoint(const EntryPoint&) = delete;
 
   Source source_;
-  PipelineStage stage_;
+  PipelineStage stage_ = PipelineStage::kNone;
   std::string name_;
   std::string fn_name_;
 };

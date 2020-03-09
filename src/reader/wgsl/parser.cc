@@ -21,15 +21,16 @@ namespace reader {
 namespace wgsl {
 
 Parser::Parser(const std::string& input)
-    : Reader(), impl_(std::make_unique<ParserImpl>(input)) {}
+    : impl_(std::make_unique<ParserImpl>(input)) {}
 
 Parser::~Parser() = default;
 
 bool Parser::Parse() {
   bool ret = impl_->Parse();
 
-  if (impl_->has_error())
+  if (impl_->has_error()) {
     set_error(impl_->error());
+  }
 
   return ret;
 }

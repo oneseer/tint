@@ -14,7 +14,7 @@
 
 #include "src/ast/struct_member_decoration.h"
 
-#include <assert.h>
+#include <cassert>
 
 #include "src/ast/struct_member_offset_decoration.h"
 

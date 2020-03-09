@@ -15,8 +15,7 @@
 #ifndef SRC_READER_WGSL_TOKEN_H_
 #define SRC_READER_WGSL_TOKEN_H_
 
-#include <stddef.h>
-
+#include <cstddef>
 #include <ostream>
 #include <string>
 

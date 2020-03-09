@@ -32,7 +32,7 @@ class Reader {
   virtual bool Parse() = 0;
 
   /// @returns true if an error was encountered
-  bool has_error() const { return error_.size() > 0; }
+  bool has_error() const { return error_.empty(); }
   /// @returns the parser error string
   const std::string& error() const { return error_; }
 
@@ -47,7 +47,7 @@ class Reader {
   /// @param msg the error message
   void set_error(const std::string& msg) { error_ = msg; }
 
-  /// An error message, if an error was encountered
+ private:
   std::string error_;
 };
 

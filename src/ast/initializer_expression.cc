@@ -14,7 +14,7 @@
 
 #include "src/ast/initializer_expression.h"
 
-#include <assert.h>
+#include <cassert>
 
 #include "src/ast/const_initializer_expression.h"
 #include "src/ast/type_initializer_expression.h"

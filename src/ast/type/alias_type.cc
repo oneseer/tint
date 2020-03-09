@@ -14,7 +14,7 @@
 
 #include "src/ast/type/alias_type.h"
 
-#include <assert.h>
+#include <cassert>
 
 namespace tint {
 namespace ast {

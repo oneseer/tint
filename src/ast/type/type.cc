@@ -14,7 +14,7 @@
 
 #include "src/ast/type/type.h"
 
-#include <assert.h>
+#include <cassert>
 
 #include "src/ast/type/alias_type.h"
 #include "src/ast/type/array_type.h"

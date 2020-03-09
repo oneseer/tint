@@ -14,7 +14,7 @@
 
 #include "src/ast/variable_decoration.h"
 
-#include <assert.h>
+#include <cassert>
 
 #include "src/ast/binding_decoration.h"
 #include "src/ast/builtin_decoration.h"

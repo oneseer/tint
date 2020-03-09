@@ -14,7 +14,7 @@
 
 #include "src/ast/expression.h"
 
-#include <assert.h>
+#include <cassert>
 
 #include "src/ast/array_accessor_expression.h"
 #include "src/ast/as_expression.h"

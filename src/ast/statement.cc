@@ -14,7 +14,7 @@
 
 #include "src/ast/statement.h"
 
-#include <assert.h>
+#include <cassert>
 
 #include "src/ast/assignment_statement.h"
 #include "src/ast/break_statement.h"

@@ -14,10 +14,9 @@
 
 #include "src/reader/wgsl/lexer.h"
 
-#include <ctype.h>
-#include <errno.h>
-#include <stdlib.h>
-
+#include <cctype>
+#include <cerrno>
+#include <cstdlib>
 #include <limits>
 
 namespace tint {
@@ -86,11 +85,11 @@ bool Lexer::is_eof() const {
 }
 
 bool Lexer::is_alpha(char ch) const {
-  return std::isalpha(ch) || ch == '_';
+  return (std::isalpha(ch) != 0) || ch == '_';
 }
 
 bool Lexer::is_digit(char ch) const {
-  return std::isdigit(ch);
+  return std::isdigit(ch) != 0;
 }
 
 bool Lexer::is_alphanum(char ch) const {
@@ -98,12 +97,13 @@ bool Lexer::is_alphanum(char ch) const {
 }
 
 bool Lexer::is_hex(char ch) const {
-  return std::isxdigit(ch);
+  return std::isxdigit(ch) != 0;
 }
 
 bool Lexer::matches(size_t pos, const std::string& substr) {
-  if (pos >= input_.size())
+  if (pos >= input_.size()) {
     return false;
+  }
   return input_.substr(pos, substr.size()) == substr;
 }
 
@@ -126,8 +126,9 @@ void Lexer::skip_whitespace() {
 
     // If the cursor didn't advance we didn't remove any whitespace
     // so we're done.
-    if (pos == pos_)
+    if (pos == pos_) {
       break;
+    }
   }
 }
 
@@ -177,13 +178,15 @@ Token Lexer::try_float() {
     }
 
     // Must have an exponent
-    if (exp_start == end)
+    if (exp_start == end) {
       return {};
+    }
   }
 
   auto str = input_.substr(start, end - start);
-  if (str == "." || str == "-.")
+  if (str == "." || str == "-.") {
     return {};
+  }
 
   pos_ = end;
   column_ += (end - start);
@@ -273,8 +276,9 @@ Token Lexer::try_integer() {
 
   // If the first digit is a zero this must only be zero as leading zeros
   // are not allowed.
-  if (input_[first] == '0' && (end - first != 1))
+  if (input_[first] == '0' && (end - first != 1)) {
     return {};
+  }
 
   pos_ = end;
   column_ += (end - start);
@@ -311,8 +315,9 @@ Token Lexer::try_ident() {
 }
 
 Token Lexer::try_string() {
-  if (!matches(pos_, R"(")"))
+  if (!matches(pos_, R"(")")) {
     return {};
+  }
 
   auto source = make_source();
 
@@ -467,221 +472,326 @@ Token Lexer::try_punctuation() {
 }
 
 Token Lexer::check_keyword(const Source& source, const std::string& str) {
-  if (str == "all")
+  if (str == "all") {
     return {Token::Type::kAll, source, "all"};
-  if (str == "any")
+  }
+  if (str == "any") {
     return {Token::Type::kAny, source, "any"};
-  if (str == "array")
+  }
+  if (str == "array") {
     return {Token::Type::kArray, source, "array"};
-  if (str == "as")
+  }
+  if (str == "as") {
     return {Token::Type::kAs, source, "as"};
-  if (str == "binding")
+  }
+  if (str == "binding") {
     return {Token::Type::kBinding, source, "binding"};
-  if (str == "block")
+  }
+  if (str == "block") {
     return {Token::Type::kBlock, source, "block"};
-  if (str == "bool")
+  }
+  if (str == "bool") {
     return {Token::Type::kBool, source, "bool"};
-  if (str == "break")
+  }
+  if (str == "break") {
     return {Token::Type::kBreak, source, "break"};
-  if (str == "builtin")
+  }
+  if (str == "builtin") {
     return {Token::Type::kBuiltin, source, "builtin"};
-  if (str == "case")
+  }
+  if (str == "case") {
     return {Token::Type::kCase, source, "case"};
-  if (str == "cast")
+  }
+  if (str == "cast") {
     return {Token::Type::kCast, source, "cast"};
-  if (str == "compute")
+  }
+  if (str == "compute") {
     return {Token::Type::kCompute, source, "compute"};
-  if (str == "const")
+  }
+  if (str == "const") {
     return {Token::Type::kConst, source, "const"};
-  if (str == "continue")
+  }
+  if (str == "continue") {
     return {Token::Type::kContinue, source, "continue"};
-  if (str == "continuing")
+  }
+  if (str == "continuing") {
     return {Token::Type::kContinuing, source, "continuing"};
-  if (str == "coarse")
+  }
+  if (str == "coarse") {
     return {Token::Type::kCoarse, source, "coarse"};
-  if (str == "default")
+  }
+  if (str == "default") {
     return {Token::Type::kDefault, source, "default"};
-  if (str == "dot")
+  }
+  if (str == "dot") {
     return {Token::Type::kDot, source, "dot"};
-  if (str == "dpdx")
+  }
+  if (str == "dpdx") {
     return {Token::Type::kDpdx, source, "dpdx"};
-  if (str == "dpdy")
+  }
+  if (str == "dpdy") {
     return {Token::Type::kDpdy, source, "dpdy"};
-  if (str == "else")
+  }
+  if (str == "else") {
     return {Token::Type::kElse, source, "else"};
-  if (str == "elseif")
+  }
+  if (str == "elseif") {
     return {Token::Type::kElseIf, source, "elseif"};
-  if (str == "entry_point")
+  }
+  if (str == "entry_point") {
     return {Token::Type::kEntryPoint, source, "entry_point"};
-  if (str == "f32")
+  }
+  if (str == "f32") {
     return {Token::Type::kF32, source, "f32"};
-  if (str == "fallthrough")
+  }
+  if (str == "fallthrough") {
     return {Token::Type::kFallthrough, source, "fallthrough"};
-  if (str == "false")
+  }
+  if (str == "false") {
     return {Token::Type::kFalse, source, "false"};
-  if (str == "fine")
+  }
+  if (str == "fine") {
     return {Token::Type::kFine, source, "fine"};
-  if (str == "fn")
+  }
+  if (str == "fn") {
     return {Token::Type::kFn, source, "fn"};
-  if (str == "frag_coord")
+  }
+  if (str == "frag_coord") {
     return {Token::Type::kFragCoord, source, "frag_coord"};
-  if (str == "frag_depth")
+  }
+  if (str == "frag_depth") {
     return {Token::Type::kFragDepth, source, "frag_depth"};
-  if (str == "fragment")
+  }
+  if (str == "fragment") {
     return {Token::Type::kFragment, source, "fragment"};
-  if (str == "front_facing")
+  }
+  if (str == "front_facing") {
     return {Token::Type::kFrontFacing, source, "front_facing"};
-  if (str == "function")
+  }
+  if (str == "function") {
     return {Token::Type::kFunction, source, "function"};
-  if (str == "fwidth")
+  }
+  if (str == "fwidth") {
     return {Token::Type::kFwidth, source, "fwidth"};
-  if (str == "global_invocation_id")
+  }
+  if (str == "global_invocation_id") {
     return {Token::Type::kGlobalInvocationId, source, "global_invocation_id"};
-  if (str == "i32")
+  }
+  if (str == "i32") {
     return {Token::Type::kI32, source, "i32"};
-  if (str == "if")
+  }
+  if (str == "if") {
     return {Token::Type::kIf, source, "if"};
-  if (str == "image")
+  }
+  if (str == "image") {
     return {Token::Type::kImage, source, "image"};
-  if (str == "import")
+  }
+  if (str == "import") {
     return {Token::Type::kImport, source, "import"};
-  if (str == "in")
+  }
+  if (str == "in") {
     return {Token::Type::kIn, source, "in"};
-  if (str == "instance_idx")
+  }
+  if (str == "instance_idx") {
     return {Token::Type::kInstanceIdx, source, "instance_idx"};
-  if (str == "is_nan")
+  }
+  if (str == "is_nan") {
     return {Token::Type::kIsNan, source, "is_nan"};
-  if (str == "is_inf")
+  }
+  if (str == "is_inf") {
     return {Token::Type::kIsInf, source, "is_inf"};
-  if (str == "is_finite")
+  }
+  if (str == "is_finite") {
     return {Token::Type::kIsFinite, source, "is_finite"};
-  if (str == "is_normal")
+  }
+  if (str == "is_normal") {
     return {Token::Type::kIsNormal, source, "is_normal"};
-  if (str == "kill")
+  }
+  if (str == "kill") {
     return {Token::Type::kKill, source, "kill"};
-  if (str == "local_invocation_id")
+  }
+  if (str == "local_invocation_id") {
     return {Token::Type::kLocalInvocationId, source, "local_invocation_id"};
-  if (str == "local_invocation_idx")
+  }
+  if (str == "local_invocation_idx") {
     return {Token::Type::kLocalInvocationIdx, source, "local_invocation_idx"};
-  if (str == "location")
+  }
+  if (str == "location") {
     return {Token::Type::kLocation, source, "location"};
-  if (str == "loop")
+  }
+  if (str == "loop") {
     return {Token::Type::kLoop, source, "loop"};
-  if (str == "mat2x2")
+  }
+  if (str == "mat2x2") {
     return {Token::Type::kMat2x2, source, "mat2x2"};
-  if (str == "mat2x3")
+  }
+  if (str == "mat2x3") {
     return {Token::Type::kMat2x3, source, "mat2x3"};
-  if (str == "mat2x4")
+  }
+  if (str == "mat2x4") {
     return {Token::Type::kMat2x4, source, "mat2x4"};
-  if (str == "mat3x2")
+  }
+  if (str == "mat3x2") {
     return {Token::Type::kMat3x2, source, "mat3x2"};
-  if (str == "mat3x3")
+  }
+  if (str == "mat3x3") {
     return {Token::Type::kMat3x3, source, "mat3x3"};
-  if (str == "mat3x4")
+  }
+  if (str == "mat3x4") {
     return {Token::Type::kMat3x4, source, "mat3x4"};
-  if (str == "mat4x2")
+  }
+  if (str == "mat4x2") {
     return {Token::Type::kMat4x2, source, "mat4x2"};
-  if (str == "mat4x3")
+  }
+  if (str == "mat4x3") {
     return {Token::Type::kMat4x3, source, "mat4x3"};
-  if (str == "mat4x4")
+  }
+  if (str == "mat4x4") {
     return {Token::Type::kMat4x4, source, "mat4x4"};
-  if (str == "nop")
+  }
+  if (str == "nop") {
     return {Token::Type::kNop, source, "nop"};
-  if (str == "num_workgroups")
+  }
+  if (str == "num_workgroups") {
     return {Token::Type::kNumWorkgroups, source, "num_workgroups"};
-  if (str == "offset")
+  }
+  if (str == "offset") {
     return {Token::Type::kOffset, source, "offset"};
-  if (str == "out")
+  }
+  if (str == "out") {
     return {Token::Type::kOut, source, "out"};
-  if (str == "outer_product")
+  }
+  if (str == "outer_product") {
     return {Token::Type::kOuterProduct, source, "outer_product"};
-  if (str == "position")
+  }
+  if (str == "position") {
     return {Token::Type::kPosition, source, "position"};
-  if (str == "premerge")
+  }
+  if (str == "premerge") {
     return {Token::Type::kPremerge, source, "premerge"};
-  if (str == "private")
+  }
+  if (str == "private") {
     return {Token::Type::kPrivate, source, "private"};
-  if (str == "ptr")
+  }
+  if (str == "ptr") {
     return {Token::Type::kPtr, source, "ptr"};
-  if (str == "push_constant")
+  }
+  if (str == "push_constant") {
     return {Token::Type::kPushConstant, source, "push_constant"};
-  if (str == "regardless")
+  }
+  if (str == "regardless") {
     return {Token::Type::kRegardless, source, "regardless"};
-  if (str == "return")
+  }
+  if (str == "return") {
     return {Token::Type::kReturn, source, "return"};
-  if (str == "set")
+  }
+  if (str == "set") {
     return {Token::Type::kSet, source, "set"};
-  if (str == "storage_buffer")
+  }
+  if (str == "storage_buffer") {
     return {Token::Type::kStorageBuffer, source, "storage_buffer"};
-  if (str == "struct")
+  }
+  if (str == "struct") {
     return {Token::Type::kStruct, source, "struct"};
-  if (str == "switch")
+  }
+  if (str == "switch") {
     return {Token::Type::kSwitch, source, "switch"};
-  if (str == "true")
+  }
+  if (str == "true") {
     return {Token::Type::kTrue, source, "true"};
-  if (str == "type")
+  }
+  if (str == "type") {
     return {Token::Type::kType, source, "type"};
-  if (str == "u32")
+  }
+  if (str == "u32") {
     return {Token::Type::kU32, source, "u32"};
-  if (str == "uniform")
+  }
+  if (str == "uniform") {
     return {Token::Type::kUniform, source, "uniform"};
-  if (str == "uniform_constant")
+  }
+  if (str == "uniform_constant") {
     return {Token::Type::kUniformConstant, source, "uniform_constant"};
-  if (str == "unless")
+  }
+  if (str == "unless") {
     return {Token::Type::kUnless, source, "unless"};
-  if (str == "var")
+  }
+  if (str == "var") {
     return {Token::Type::kVar, source, "var"};
-  if (str == "vec2")
+  }
+  if (str == "vec2") {
     return {Token::Type::kVec2, source, "vec2"};
-  if (str == "vec3")
+  }
+  if (str == "vec3") {
     return {Token::Type::kVec3, source, "vec3"};
-  if (str == "vec4")
+  }
+  if (str == "vec4") {
     return {Token::Type::kVec4, source, "vec4"};
-  if (str == "vertex")
+  }
+  if (str == "vertex") {
     return {Token::Type::kVertex, source, "vertex"};
-  if (str == "vertex_idx")
+  }
+  if (str == "vertex_idx") {
     return {Token::Type::kVertexIdx, source, "vertex_idx"};
-  if (str == "void")
+  }
+  if (str == "void") {
     return {Token::Type::kVoid, source, "void"};
-  if (str == "workgroup")
+  }
+  if (str == "workgroup") {
     return {Token::Type::kWorkgroup, source, "workgroup"};
-  if (str == "workgroup_size")
+  }
+  if (str == "workgroup_size") {
     return {Token::Type::kWorkgroupSize, source, "workgroup_size"};
+  }
 
   return {};
-}
+}  // namespace wgsl
 
 Token Lexer::check_reserved(const Source& source, const std::string& str) {
-  if (str == "asm")
+  if (str == "asm") {
     return {Token::Type::kReservedKeyword, source, "asm"};
-  if (str == "bf16")
+  }
+  if (str == "bf16") {
     return {Token::Type::kReservedKeyword, source, "bf16"};
-  if (str == "do")
+  }
+  if (str == "do") {
     return {Token::Type::kReservedKeyword, source, "do"};
-  if (str == "enum")
+  }
+  if (str == "enum") {
     return {Token::Type::kReservedKeyword, source, "enum"};
-  if (str == "f16")
+  }
+  if (str == "f16") {
     return {Token::Type::kReservedKeyword, source, "f16"};
-  if (str == "f64")
+  }
+  if (str == "f64") {
     return {Token::Type::kReservedKeyword, source, "f64"};
-  if (str == "for")
+  }
+  if (str == "for") {
     return {Token::Type::kReservedKeyword, source, "for"};
-  if (str == "i8")
+  }
+  if (str == "i8") {
     return {Token::Type::kReservedKeyword, source, "i8"};
-  if (str == "i16")
+  }
+  if (str == "i16") {
     return {Token::Type::kReservedKeyword, source, "i16"};
-  if (str == "i64")
+  }
+  if (str == "i64") {
     return {Token::Type::kReservedKeyword, source, "i64"};
-  if (str == "let")
+  }
+  if (str == "let") {
     return {Token::Type::kReservedKeyword, source, "let"};
-  if (str == "typedef")
+  }
+  if (str == "typedef") {
     return {Token::Type::kReservedKeyword, source, "typedef"};
-  if (str == "u8")
+  }
+  if (str == "u8") {
     return {Token::Type::kReservedKeyword, source, "u8"};
-  if (str == "u16")
+  }
+  if (str == "u16") {
     return {Token::Type::kReservedKeyword, source, "u16"};
-  if (str == "u64")
+  }
+  if (str == "u64") {
     return {Token::Type::kReservedKeyword, source, "u64"};
+  }
 
   return {};
 }

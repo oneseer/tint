@@ -40,7 +40,7 @@ TEST_F(ParserImplTest, ConstLiteral_Uint) {
   ASSERT_FALSE(p.has_error());
   ASSERT_NE(c, nullptr);
   ASSERT_TRUE(c->IsUint());
-  EXPECT_EQ(c->AsUint()->value(), 234u);
+  EXPECT_EQ(c->AsUint()->value(), 234U);
 }
 
 TEST_F(ParserImplTest, ConstLiteral_Float) {

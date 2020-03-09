@@ -14,7 +14,7 @@
 
 #include "src/ast/type/matrix_type.h"
 
-#include <assert.h>
+#include <cassert>
 
 namespace tint {
 namespace ast {

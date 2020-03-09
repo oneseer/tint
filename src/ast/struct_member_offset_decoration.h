@@ -15,8 +15,7 @@
 #ifndef SRC_AST_STRUCT_MEMBER_OFFSET_DECORATION_H_
 #define SRC_AST_STRUCT_MEMBER_OFFSET_DECORATION_H_
 
-#include <stddef.h>
-
+#include <cstddef>
 #include <string>
 
 #include "src/ast/struct_member_decoration.h"

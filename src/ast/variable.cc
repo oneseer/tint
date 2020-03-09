@@ -14,7 +14,7 @@
 
 #include "src/ast/variable.h"
 
-#include <assert.h>
+#include <cassert>
 
 #include "src/ast/decorated_variable.h"
 

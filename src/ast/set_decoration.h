@@ -15,7 +15,7 @@
 #ifndef SRC_AST_SET_DECORATION_H_
 #define SRC_AST_SET_DECORATION_H_
 
-#include <stddef.h>
+#include <cstddef>
 
 #include "src/ast/variable_decoration.h"
 

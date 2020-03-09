@@ -30,11 +30,11 @@ TEST_F(TokenTest, ReturnsStr) {
 }
 
 TEST_F(TokenTest, ReturnsF32) {
-  Token t1(Source{1, 1}, -2.345f);
-  EXPECT_EQ(t1.to_f32(), -2.345f);
+  Token t1(Source{1, 1}, -2.345F);
+  EXPECT_EQ(t1.to_f32(), -2.345F);
 
-  Token t2(Source{1, 1}, 2.345f);
-  EXPECT_EQ(t2.to_f32(), 2.345f);
+  Token t2(Source{1, 1}, 2.345F);
+  EXPECT_EQ(t2.to_f32(), 2.345F);
 }
 
 TEST_F(TokenTest, ReturnsI32) {
@@ -56,7 +56,7 @@ TEST_F(TokenTest, HandlesMinI32) {
 }
 
 TEST_F(TokenTest, ReturnsU32) {
-  Token t2(Source{1, 1}, 2345u);
+  Token t2(Source{1, 1}, 2345U);
   EXPECT_EQ(t2.to_u32(), 2345);
 }
 

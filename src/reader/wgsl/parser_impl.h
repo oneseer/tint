@@ -65,7 +65,7 @@ class ParserImpl {
   bool Parse();
 
   /// @returns true if an error was encountered
-  bool has_error() const { return error_.size() > 0; }
+  bool has_error() const { return error_.empty(); }
   /// @returns the parser error string
   const std::string& error() const { return error_; }
 

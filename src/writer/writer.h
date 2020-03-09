@@ -43,6 +43,7 @@ class Writer {
   /// @param msg the error message
   void set_error(const std::string& msg) { error_ = msg; }
 
+ private:
   /// An error message, if an error was encountered
   std::string error_;
   /// The module being converted

@@ -1,0 +1,38 @@
+#!/bin/bash
+# Copyright 2020 The Tint Authors.
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+INCLUDES="-Ithird_party/googletest/googletest/include -I. -Ithird_party/spirv-tools/include"
+CHECKS="*,\
+-android-*,\
+-cert-*,\
+-fuchsia-*,\
+-hicpp-*,\
+-cppcoreguidelines-avoid-c-arrays,\
+-cppcoreguidelines-avoid-magic-numbers,\
+-cppcoreguidelines-owning-memory,\
+-cppcoreguidelines-pro-bounds-array-to-pointer-decay,\
+-cppcoreguidelines-pro-bounds-pointer-arithmetic,\
+-cppcoreguidelines-pro-type-static-cast-downcast,\
+-cppcoreguidelines-special-member-functions,\
+-llvm-header-guard,\
+-llvm-include-order,\
+-modernize-use-equals-delete,\
+-performance-noexcept-move-constructor,\
+-readability-named-parameter"
+
+clang-tidy --checks=$CHECKS -quiet `find src -name "*.h"` -- $INCLUDES -x c++
+clang-tidy --checks=$CHECKS -quiet `find src -name "*.cc"`  -- $INCLUDES
+clang-tidy --checks=$CHECKS -quiet `find samples -name "*.h"` -- $INCLUDES -x c++
+clang-tidy --checks=$CHECKS -quiet `find samples -name "*.cc"` -- $INCLUDES

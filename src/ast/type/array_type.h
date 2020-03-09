@@ -15,7 +15,7 @@
 #ifndef SRC_AST_TYPE_ARRAY_TYPE_H_
 #define SRC_AST_TYPE_ARRAY_TYPE_H_
 
-#include <assert.h>
+#include <cassert>
 
 #include <string>
 
@@ -55,8 +55,9 @@ class ArrayType : public Type {
     assert(subtype_);
 
     std::string type_name = "__array" + subtype_->type_name();
-    if (!IsRuntimeArray())
+    if (!IsRuntimeArray()) {
       type_name += "_" + std::to_string(size_);
+    }
 
     return type_name;
   }

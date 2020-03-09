@@ -37,7 +37,7 @@ class ValidatorImpl {
   const std::string& error() { return error_; }
 
   /// @returns true if an error was encountered
-  bool has_error() const { return error_.size() > 0; }
+  bool has_error() const { return error_.empty(); }
 
   /// Sets the error string
   /// @param src the source causing the error
