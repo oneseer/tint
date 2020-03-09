@@ -104,6 +104,24 @@
       "revId": "37606f51012653cdf888f81c8aa2783e0a1fe689",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4269abbf_1d1be066",
+        "filename": "src/reader/spv/parser.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-09T16:46:22Z",
+      "side": 1,
+      "message": "Discussed offline:\n- Will upgrade the ReadFile function to return a 4-byte aligned data buffer, which then will allow me to remove the vector-of-uint8 constructor.",
+      "parentUuid": "15ba3022_fd3d1672",
+      "revId": "37606f51012653cdf888f81c8aa2783e0a1fe689",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
     }
   ]
 }
