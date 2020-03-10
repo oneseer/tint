@@ -16,6 +16,24 @@
       "revId": "21d23b6ddfccb2884e5631033dec37e46435f767",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9a18a3c_3ad9741a",
+        "filename": "src/ast/else_statement.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-10T17:41:50Z",
+      "side": 1,
+      "message": "This one is more concise. Can probably update the previous ones later if we want later.",
+      "parentUuid": "bc2e222f_9ff2f65d",
+      "revId": "21d23b6ddfccb2884e5631033dec37e46435f767",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
     }
   ]
 }
