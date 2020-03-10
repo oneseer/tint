@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0b48f921_09f357bc",
+        "filename": "src/ast/variable.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2020-03-10T17:15:00Z",
+      "side": 1,
+      "message": "IsValid function (@returns true if the name and path are both present), I think you need to replace path with \"type\".",
+      "revId": "1b8d871150e3e86a97b72cd548967ba2de50d855",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
