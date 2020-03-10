@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bc2e222f_9ff2f65d",
+        "filename": "src/ast/else_statement.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2020-03-10T17:29:12Z",
+      "side": 1,
+      "message": "You\u0027ve been using the previous version (separate if s) often. How come you\u0027re changing this one?",
+      "revId": "21d23b6ddfccb2884e5631033dec37e46435f767",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
