@@ -1,0 +1,158 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1e67f35b_e615fdb0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000005
+      },
+      "writtenOn": "2020-03-10T00:32:48Z",
+      "side": 1,
+      "message": "This is fine and expected.\nWith go/lucicfg, I recommend starting with the example config first. Then, land infradata/config CL you created already (but ensure path is correct there).\nFinally,edit lucicfg-based config until it meets your needs.",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 80
+      },
+      "revId": "78888e5d9f983b34928f0c13a191a1236689afbb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a4a1bc9_2e26a611",
+        "filename": "PRESUBMIT.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000005
+      },
+      "writtenOn": "2020-03-10T00:32:48Z",
+      "side": 1,
+      "message": "nit: whitespace.",
+      "revId": "78888e5d9f983b34928f0c13a191a1236689afbb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c93ad69_96c17785",
+        "filename": "infra/config/global/commit-queue.cfg",
+        "patchSetId": 5
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000005
+      },
+      "writtenOn": "2020-03-10T00:32:48Z",
+      "side": 1,
+      "message": "this looks OK",
+      "revId": "78888e5d9f983b34928f0c13a191a1236689afbb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "220acc0b_73776e62",
+        "filename": "infra/config/global/cr-buildbucket.cfg",
+        "patchSetId": 5
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1000005
+      },
+      "writtenOn": "2020-03-10T00:32:48Z",
+      "side": 1,
+      "message": "the use of this pool is SGTMish, but please file separate internal bug in component:Infra with:\n * expected # of CLs per day, with per hour peaks\n * expected runtime of your builders\nie estimate many machines you\u0027ll need to support your CQ/CI.\n\nAssign the bug to agable@ (who owns .flex pools) and cc me.",
+      "range": {
+        "startLine": 96,
+        "startChar": 6,
+        "endLine": 96,
+        "endChar": 37
+      },
+      "revId": "78888e5d9f983b34928f0c13a191a1236689afbb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "551f54fe_44ce0141",
+        "filename": "infra/config/global/cr-buildbucket.cfg",
+        "patchSetId": 5
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1000005
+      },
+      "writtenOn": "2020-03-10T00:32:48Z",
+      "side": 1,
+      "message": "just \"try\". But really use lucicfg, and it\u0027ll avoid the need for such low level review.",
+      "range": {
+        "startLine": 197,
+        "startChar": 9,
+        "endLine": 197,
+        "endChar": 19
+      },
+      "revId": "78888e5d9f983b34928f0c13a191a1236689afbb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02f746e9_574b130f",
+        "filename": "infra/config/global/cr-buildbucket.cfg",
+        "patchSetId": 5
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1000005
+      },
+      "writtenOn": "2020-03-10T00:32:48Z",
+      "side": 1,
+      "message": "You\u0027ll need these account created. File go/luci-admin-bug .\nWe\u0027ll also create a new groups (project-tint-*) for you -- but please list them on the bug.",
+      "revId": "78888e5d9f983b34928f0c13a191a1236689afbb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4d0fce9_7b8ebcf2",
+        "filename": "infra/config/global/luci-milo.cfg",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000005
+      },
+      "writtenOn": "2020-03-10T00:32:48Z",
+      "side": 1,
+      "message": "copy-pasta 😊",
+      "revId": "78888e5d9f983b34928f0c13a191a1236689afbb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4e928a3_e392aec0",
+        "filename": "infra/config/global/luci-milo.cfg",
+        "patchSetId": 5
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000005
+      },
+      "writtenOn": "2020-03-10T00:32:48Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "78888e5d9f983b34928f0c13a191a1236689afbb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
