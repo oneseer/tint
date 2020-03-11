@@ -159,14 +159,6 @@ set(TINT_LIB_SRCS
   ast/variable_statement.h
   reader/reader.cc
   reader/reader.h
-  reader/wgsl/lexer.cc
-  reader/wgsl/lexer.h
-  reader/wgsl/parser.cc
-  reader/wgsl/parser.h
-  reader/wgsl/parser_impl.cc
-  reader/wgsl/parser_impl.h
-  reader/wgsl/token.cc
-  reader/wgsl/token.h
   source.h
   type_determiner.cc
   type_determiner.h
@@ -176,19 +168,41 @@ set(TINT_LIB_SRCS
   validator.h
   validator_impl.cc
   validator_impl.h
-  # TODO(dsinclair): The writers should all be optional
-  writer/spv/generator.cc
-  writer/spv/generator.h
-  writer/wgsl/generator.cc
-  writer/wgsl/generator.h
-  writer/writer.cc
-  writer/writer.h
 )
 
-if(TINT_BUILD_SPV_PARSER)
+if(TINT_BUILD_SPV_READER)
   list(APPEND TINT_LIB_SRCS
     reader/spv/parser.cc
     reader/spv/parser.h
+  )
+endif()
+
+if(TINT_BUILD_WGSL_READER)
+  list(APPEND TINT_LIB_SRCS
+    reader/wgsl/lexer.cc
+    reader/wgsl/lexer.h
+    reader/wgsl/parser.cc
+    reader/wgsl/parser.h
+    reader/wgsl/parser_impl.cc
+    reader/wgsl/parser_impl.h
+    reader/wgsl/token.cc
+    reader/wgsl/token.h
+  )
+endif()
+
+if (TINT_BUILD_SPV_WRITER)
+  list(APPEND TINT_LIB_SRCS
+    writer/spv/generator.cc
+    writer/spv/generator.h
+  )
+endif()
+
+if(TINT_BUILD_WGSL_WRITER)
+  list(APPEND TINT_LIB_SRCS
+    writer/wgsl/generator.cc
+    writer/wgsl/generator.h
+    writer/writer.cc
+    writer/writer.h
   )
 endif()
 
@@ -230,72 +244,6 @@ set(TINT_TEST_SRCS
   ast/type/vector_type_test.cc
   ast/uint_literal_test.cc
   ast/variable_test.cc
-  reader/wgsl/lexer_test.cc
-  reader/wgsl/parser_test.cc
-  reader/wgsl/parser_impl_additive_expression_test.cc
-  reader/wgsl/parser_impl_and_expression_test.cc
-  reader/wgsl/parser_impl_argument_expression_list_test.cc
-  reader/wgsl/parser_impl_assignment_stmt_test.cc
-  reader/wgsl/parser_impl_body_stmt_test.cc
-  reader/wgsl/parser_impl_break_stmt_test.cc
-  reader/wgsl/parser_impl_builtin_decoration_test.cc
-  reader/wgsl/parser_impl_case_body_test.cc
-  reader/wgsl/parser_impl_const_expr_test.cc
-  reader/wgsl/parser_impl_const_literal_test.cc
-  reader/wgsl/parser_impl_continue_stmt_test.cc
-  reader/wgsl/parser_impl_continuing_stmt_test.cc
-  reader/wgsl/parser_impl_derivative_modifier_test.cc
-  reader/wgsl/parser_impl_else_stmt_test.cc
-  reader/wgsl/parser_impl_elseif_stmt_test.cc
-  reader/wgsl/parser_impl_entry_point_decl_test.cc
-  reader/wgsl/parser_impl_equality_expression_test.cc
-  reader/wgsl/parser_impl_exclusive_or_expression_test.cc
-  reader/wgsl/parser_impl_function_decl_test.cc
-  reader/wgsl/parser_impl_function_header_test.cc
-  reader/wgsl/parser_impl_function_type_decl_test.cc
-  reader/wgsl/parser_impl_global_constant_decl_test.cc
-  reader/wgsl/parser_impl_global_decl_test.cc
-  reader/wgsl/parser_impl_global_variable_decl_test.cc
-  reader/wgsl/parser_impl_if_stmt_test.cc
-  reader/wgsl/parser_impl_import_decl_test.cc
-  reader/wgsl/parser_impl_inclusive_or_expression_test.cc
-  reader/wgsl/parser_impl_logical_and_expression_test.cc
-  reader/wgsl/parser_impl_logical_or_expression_test.cc
-  reader/wgsl/parser_impl_loop_stmt_test.cc
-  reader/wgsl/parser_impl_multiplicative_expression_test.cc
-  reader/wgsl/parser_impl_param_list_test.cc
-  reader/wgsl/parser_impl_paren_rhs_stmt_test.cc
-  reader/wgsl/parser_impl_pipeline_stage_test.cc
-  reader/wgsl/parser_impl_postfix_expression_test.cc
-  reader/wgsl/parser_impl_premerge_stmt_test.cc
-  reader/wgsl/parser_impl_primary_expression_test.cc
-  reader/wgsl/parser_impl_regardless_stmt_test.cc
-  reader/wgsl/parser_impl_relational_expression_test.cc
-  reader/wgsl/parser_impl_shift_expression_test.cc
-  reader/wgsl/parser_impl_statement_test.cc
-  reader/wgsl/parser_impl_statements_test.cc
-  reader/wgsl/parser_impl_storage_class_test.cc
-  reader/wgsl/parser_impl_struct_body_decl_test.cc
-  reader/wgsl/parser_impl_struct_decl_test.cc
-  reader/wgsl/parser_impl_struct_decoration_decl_test.cc
-  reader/wgsl/parser_impl_struct_decoration_test.cc
-  reader/wgsl/parser_impl_struct_member_decoration_decl_test.cc
-  reader/wgsl/parser_impl_struct_member_decoration_test.cc
-  reader/wgsl/parser_impl_struct_member_test.cc
-  reader/wgsl/parser_impl_switch_body_test.cc
-  reader/wgsl/parser_impl_switch_stmt_test.cc
-  reader/wgsl/parser_impl_test.cc
-  reader/wgsl/parser_impl_type_alias_test.cc
-  reader/wgsl/parser_impl_type_decl_test.cc
-  reader/wgsl/parser_impl_unary_expression_test.cc
-  reader/wgsl/parser_impl_unless_stmt_test.cc
-  reader/wgsl/parser_impl_variable_decl_test.cc
-  reader/wgsl/parser_impl_variable_decoration_list_test.cc
-  reader/wgsl/parser_impl_variable_decoration_test.cc
-  reader/wgsl/parser_impl_variable_ident_decl_test.cc
-  reader/wgsl/parser_impl_variable_stmt_test.cc
-  reader/wgsl/parser_impl_variable_storage_decoration_test.cc
-  reader/wgsl/token_test.cc
   type_manager_test.cc
   validator_impl_import_test.cc
 )
@@ -305,15 +253,86 @@ add_library(libtint ${TINT_LIB_SRCS})
 tint_default_compile_options(libtint)
 set_target_properties(libtint PROPERTIES OUTPUT_NAME "tint")
 
-if(${TINT_BUILD_SPV_PARSER})
+if(${TINT_BUILD_SPV_READER})
   # We'll use the optimizer for its nice SPIR-V in-memory representation
   target_link_libraries(libtint SPIRV-Tools-opt SPIRV-Tools)
 endif()
 
-if(${TINT_BUILD_SPV_PARSER})
-  list (APPEND TINT_TEST_SRCS
+if(${TINT_BUILD_SPV_READER})
+  list(APPEND TINT_TEST_SRCS
     reader/spv/fail_stream_test.cc
     reader/spv/parser_test.cc
+  )
+endif()
+
+if(${TINT_BUILD_WGSL_READER})
+  list(APPEND TINT_TEST_SRCS
+    reader/wgsl/lexer_test.cc
+    reader/wgsl/parser_test.cc
+    reader/wgsl/parser_impl_additive_expression_test.cc
+    reader/wgsl/parser_impl_and_expression_test.cc
+    reader/wgsl/parser_impl_argument_expression_list_test.cc
+    reader/wgsl/parser_impl_assignment_stmt_test.cc
+    reader/wgsl/parser_impl_body_stmt_test.cc
+    reader/wgsl/parser_impl_break_stmt_test.cc
+    reader/wgsl/parser_impl_builtin_decoration_test.cc
+    reader/wgsl/parser_impl_case_body_test.cc
+    reader/wgsl/parser_impl_const_expr_test.cc
+    reader/wgsl/parser_impl_const_literal_test.cc
+    reader/wgsl/parser_impl_continue_stmt_test.cc
+    reader/wgsl/parser_impl_continuing_stmt_test.cc
+    reader/wgsl/parser_impl_derivative_modifier_test.cc
+    reader/wgsl/parser_impl_else_stmt_test.cc
+    reader/wgsl/parser_impl_elseif_stmt_test.cc
+    reader/wgsl/parser_impl_entry_point_decl_test.cc
+    reader/wgsl/parser_impl_equality_expression_test.cc
+    reader/wgsl/parser_impl_exclusive_or_expression_test.cc
+    reader/wgsl/parser_impl_function_decl_test.cc
+    reader/wgsl/parser_impl_function_header_test.cc
+    reader/wgsl/parser_impl_function_type_decl_test.cc
+    reader/wgsl/parser_impl_global_constant_decl_test.cc
+    reader/wgsl/parser_impl_global_decl_test.cc
+    reader/wgsl/parser_impl_global_variable_decl_test.cc
+    reader/wgsl/parser_impl_if_stmt_test.cc
+    reader/wgsl/parser_impl_import_decl_test.cc
+    reader/wgsl/parser_impl_inclusive_or_expression_test.cc
+    reader/wgsl/parser_impl_logical_and_expression_test.cc
+    reader/wgsl/parser_impl_logical_or_expression_test.cc
+    reader/wgsl/parser_impl_loop_stmt_test.cc
+    reader/wgsl/parser_impl_multiplicative_expression_test.cc
+    reader/wgsl/parser_impl_param_list_test.cc
+    reader/wgsl/parser_impl_paren_rhs_stmt_test.cc
+    reader/wgsl/parser_impl_pipeline_stage_test.cc
+    reader/wgsl/parser_impl_postfix_expression_test.cc
+    reader/wgsl/parser_impl_premerge_stmt_test.cc
+    reader/wgsl/parser_impl_primary_expression_test.cc
+    reader/wgsl/parser_impl_regardless_stmt_test.cc
+    reader/wgsl/parser_impl_relational_expression_test.cc
+    reader/wgsl/parser_impl_shift_expression_test.cc
+    reader/wgsl/parser_impl_statement_test.cc
+    reader/wgsl/parser_impl_statements_test.cc
+    reader/wgsl/parser_impl_storage_class_test.cc
+    reader/wgsl/parser_impl_struct_body_decl_test.cc
+    reader/wgsl/parser_impl_struct_decl_test.cc
+    reader/wgsl/parser_impl_struct_decoration_decl_test.cc
+    reader/wgsl/parser_impl_struct_decoration_test.cc
+    reader/wgsl/parser_impl_struct_member_decoration_decl_test.cc
+    reader/wgsl/parser_impl_struct_member_decoration_test.cc
+    reader/wgsl/parser_impl_struct_member_test.cc
+    reader/wgsl/parser_impl_switch_body_test.cc
+    reader/wgsl/parser_impl_switch_stmt_test.cc
+    reader/wgsl/parser_impl_test.cc
+    reader/wgsl/parser_impl_type_alias_test.cc
+    reader/wgsl/parser_impl_type_decl_test.cc
+    reader/wgsl/parser_impl_unary_expression_test.cc
+    reader/wgsl/parser_impl_unless_stmt_test.cc
+    reader/wgsl/parser_impl_variable_decl_test.cc
+    reader/wgsl/parser_impl_variable_decoration_list_test.cc
+    reader/wgsl/parser_impl_variable_decoration_test.cc
+    reader/wgsl/parser_impl_variable_ident_decl_test.cc
+    reader/wgsl/parser_impl_variable_stmt_test.cc
+    reader/wgsl/parser_impl_variable_storage_decoration_test.cc
+    reader/wgsl/token_test.cc
   )
 endif()
 
