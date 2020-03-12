@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2f99d7e9_97dbad26",
+        "filename": "src/writer/wgsl/generator_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-12T12:39:54Z",
+      "side": 1,
+      "message": "I ran clang-lint and it complained about all the assert.h and other c headers. So, I\u0027ve started switching them, heh. Figured it would make your imports easier in the future.",
+      "parentUuid": "4aadd078_a45a9d36",
+      "range": {
+        "startLine": 17,
+        "startChar": 9,
+        "endLine": 17,
+        "endChar": 18
+      },
+      "revId": "94237cabc1b5d8c3aa415f7b3260078bf4b9934d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "af00bc0a_63bc8170",
         "filename": "src/writer/wgsl/generator_impl.cc",
         "patchSetId": 5
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "fe67cfcc_78349935",
+        "filename": "src/writer/wgsl/generator_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-12T12:39:54Z",
+      "side": 1,
+      "message": "Not a huge fan of macros for this. Been burned by macros that caused weird block issues in the past. This might be slighly longer, but it\u0027s also clearer to me.",
+      "parentUuid": "af00bc0a_63bc8170",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 2
+      },
+      "revId": "94237cabc1b5d8c3aa415f7b3260078bf4b9934d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d10601b6_e405e1a5",
         "filename": "src/writer/wgsl/generator_impl.cc",
         "patchSetId": 5
@@ -59,6 +107,30 @@
       "writtenOn": "2020-03-12T03:03:50Z",
       "side": 1,
       "message": "I think we\u0027re on the same page.  Eventually all asserts have to disappear, to meet Chrome requirements.",
+      "range": {
+        "startLine": 159,
+        "startChar": 9,
+        "endLine": 159,
+        "endChar": 34
+      },
+      "revId": "94237cabc1b5d8c3aa415f7b3260078bf4b9934d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9accd79_a5e3a0e6",
+        "filename": "src/writer/wgsl/generator_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-12T12:39:54Z",
+      "side": 1,
+      "message": "Yea, we\u0027ll have more of these, so this will go away soon.",
+      "parentUuid": "d10601b6_e405e1a5",
       "range": {
         "startLine": 159,
         "startChar": 9,
