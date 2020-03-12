@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a9de5d69_ed3b2f63",
+        "filename": "src/reader/spv/parser.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-12T13:11:34Z",
+      "side": 1,
+      "message": ": Reader(), impl_(std::make_unique\u003cParserImpl\u003e()) {}",
+      "revId": "157756362bc3c912d51cec3437ccb9125d0754c5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da711819_97382015",
+        "filename": "src/reader/spv/parser_impl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-12T13:11:34Z",
+      "side": 1,
+      "message": "Not sure what this comment is for?",
+      "revId": "157756362bc3c912d51cec3437ccb9125d0754c5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
