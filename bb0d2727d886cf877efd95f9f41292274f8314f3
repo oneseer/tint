@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a631322a_e0ffcd22",
+        "filename": "src/writer/wgsl/generator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-12T03:12:59Z",
+      "side": 1,
+      "message": "... resisting the temptatation to write this out in bigger chunks....",
+      "revId": "bb0d2727d886cf877efd95f9f41292274f8314f3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "257454b1_0df3f72e",
+        "filename": "src/writer/wgsl/generator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-12T03:12:59Z",
+      "side": 1,
+      "message": "Ah, in my prototype emitter, all the Emit* routines took the output stream as a param so I could easily test them.\n\nNo request to change.",
+      "revId": "bb0d2727d886cf877efd95f9f41292274f8314f3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f9c490b7_25cac190",
+        "filename": "src/writer/wgsl/generator_impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-12T03:12:59Z",
+      "side": 1,
+      "message": "This case likely indicates a bug.  But I credit you for being defensive.\n\nNo request to change. We should focus on other things now.",
+      "revId": "bb0d2727d886cf877efd95f9f41292274f8314f3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8cbf89ec_c262ff0d",
+        "filename": "src/writer/wgsl/generator_impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-12T03:12:59Z",
+      "side": 1,
+      "message": "Interesting choice.  Elsewhere I\u0027ve made this return a string so I could emit it to the stream directly.\n(I also did a funky thing and made increment_indent and decrement_indent both return empty string so I could put them into the stream as well, and rely on order-of evaluation to get incrementing order correct. That was slightly cowboyish, but I could write slightly more idiomatic code.  But think that\u0027s probably exceessively clever.)",
+      "revId": "bb0d2727d886cf877efd95f9f41292274f8314f3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    }
+  ]
+}
