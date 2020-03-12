@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a8a33dd_0029b061",
+        "filename": "src/reader/spv/parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-12T04:23:59Z",
+      "side": 1,
+      "message": "Avoids a warning about the std::move pessimizing the copy.",
+      "revId": "7884a660d73172d97b38fda47316db018ab8e1c3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
