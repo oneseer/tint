@@ -301,6 +301,14 @@ set(TINT_TEST_SRCS
   type_manager_test.cc
   validator_impl_import_test.cc
   writer/wgsl/generator_impl_test.cc
+  writer/wgsl/generator_impl_alias_type_test.cc
+  writer/wgsl/generator_impl_array_accessor_test.cc
+  writer/wgsl/generator_impl_entry_point_test.cc
+  writer/wgsl/generator_impl_identifier_test.cc
+  writer/wgsl/generator_impl_import_test.cc
+  writer/wgsl/generator_impl_initializer_test.cc
+  writer/wgsl/generator_impl_type_test.cc
+  writer/wgsl/generator_impl_variable_test.cc
 )
 
 ## Tint library
