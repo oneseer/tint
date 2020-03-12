@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "37413838_590d30f1",
+        "filename": "src/writer/wgsl/generator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-12T12:42:57Z",
+      "side": 1,
+      "message": "Is there a print \" \" * 4; equivalent in c++?",
+      "parentUuid": "a631322a_e0ffcd22",
+      "revId": "bb0d2727d886cf877efd95f9f41292274f8314f3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "257454b1_0df3f72e",
         "filename": "src/writer/wgsl/generator_impl.cc",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2020-03-12T03:12:59Z",
       "side": 1,
       "message": "Ah, in my prototype emitter, all the Emit* routines took the output stream as a param so I could easily test them.\n\nNo request to change.",
+      "revId": "bb0d2727d886cf877efd95f9f41292274f8314f3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ac0fb221_f29cdfd5",
+        "filename": "src/writer/wgsl/generator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-12T12:42:57Z",
+      "side": 1,
+      "message": "So, I\u0027m just calling these directly, and then I get g.result() in the rest which is the output stream.",
+      "parentUuid": "257454b1_0df3f72e",
       "revId": "bb0d2727d886cf877efd95f9f41292274f8314f3",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": false
@@ -64,6 +100,24 @@
       "writtenOn": "2020-03-12T03:12:59Z",
       "side": 1,
       "message": "Interesting choice.  Elsewhere I\u0027ve made this return a string so I could emit it to the stream directly.\n(I also did a funky thing and made increment_indent and decrement_indent both return empty string so I could put them into the stream as well, and rely on order-of evaluation to get incrementing order correct. That was slightly cowboyish, but I could write slightly more idiomatic code.  But think that\u0027s probably exceessively clever.)",
+      "revId": "bb0d2727d886cf877efd95f9f41292274f8314f3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "23f5a5eb_c000df54",
+        "filename": "src/writer/wgsl/generator_impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-12T12:42:57Z",
+      "side": 1,
+      "message": "This outputs to the stream directly. So you end up with:\n\n```\nmake_indent();\nout_ \u003c\u003c \u0027blah blah\u0027\n```\n\nwhich I guess could be `out_ \u003c\u003c make_indent() \u003c\u003c \u0027blah blah\u0027` but then i have to create and return a string, heh.",
+      "parentUuid": "8cbf89ec_c262ff0d",
       "revId": "bb0d2727d886cf877efd95f9f41292274f8314f3",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": false
