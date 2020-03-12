@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4aadd078_a45a9d36",
+        "filename": "src/writer/wgsl/generator_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-12T03:03:50Z",
+      "side": 1,
+      "message": ":-)",
+      "range": {
+        "startLine": 17,
+        "startChar": 9,
+        "endLine": 17,
+        "endChar": 18
+      },
+      "revId": "94237cabc1b5d8c3aa415f7b3260078bf4b9934d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af00bc0a_63bc8170",
+        "filename": "src/writer/wgsl/generator_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-12T03:03:50Z",
+      "side": 1,
+      "message": "This is where I\u0027d have a BAIL_UNLESS macro, to shorten this common code sequence to a 1-line idiom.\n\n#define BAIL_UNLESS(CONDITION) if (!(CONDITION)) { return false; }\n\nNo request to change.  Just an FYI.",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 2
+      },
+      "revId": "94237cabc1b5d8c3aa415f7b3260078bf4b9934d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d10601b6_e405e1a5",
+        "filename": "src/writer/wgsl/generator_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-12T03:03:50Z",
+      "side": 1,
+      "message": "I think we\u0027re on the same page.  Eventually all asserts have to disappear, to meet Chrome requirements.",
+      "range": {
+        "startLine": 159,
+        "startChar": 9,
+        "endLine": 159,
+        "endChar": 34
+      },
+      "revId": "94237cabc1b5d8c3aa415f7b3260078bf4b9934d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}

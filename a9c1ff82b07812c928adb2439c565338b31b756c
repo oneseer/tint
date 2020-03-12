@@ -261,6 +261,24 @@
     },
     {
       "key": {
+        "uuid": "79c9d2f2_747df699",
+        "filename": "src/writer/wgsl/generator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-12T03:03:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f521119c_4029e43b",
+      "revId": "a9c1ff82b07812c928adb2439c565338b31b756c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "71c4d150_0ef36917",
         "filename": "src/writer/wgsl/generator_impl.cc",
         "patchSetId": 2
@@ -308,6 +326,24 @@
       "side": 1,
       "message": "Ack",
       "parentUuid": "bf1e9b64_e60e2b72",
+      "revId": "a9c1ff82b07812c928adb2439c565338b31b756c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4818ab54_c20f91da",
+        "filename": "src/writer/wgsl/generator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-12T03:03:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "697be425_c736871a",
       "revId": "a9c1ff82b07812c928adb2439c565338b31b756c",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": false
@@ -367,6 +403,24 @@
     },
     {
       "key": {
+        "uuid": "acd00db6_b7f56040",
+        "filename": "src/writer/wgsl/generator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-12T03:03:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c821b8e1_f08820c7",
+      "revId": "a9c1ff82b07812c928adb2439c565338b31b756c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "db406ca1_0a7050de",
         "filename": "src/writer/wgsl/generator_impl.cc",
         "patchSetId": 2
@@ -402,6 +456,24 @@
     },
     {
       "key": {
+        "uuid": "e96d48f7_46179195",
+        "filename": "src/writer/wgsl/generator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-12T03:03:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a2abdbe2_b2c967ab",
+      "revId": "a9c1ff82b07812c928adb2439c565338b31b756c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "13800a19_a1bd4858",
         "filename": "src/writer/wgsl/generator_impl.cc",
         "patchSetId": 2
@@ -431,6 +503,24 @@
       "side": 1,
       "message": "Ack",
       "parentUuid": "13800a19_a1bd4858",
+      "revId": "a9c1ff82b07812c928adb2439c565338b31b756c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "44db323d_f1456782",
+        "filename": "src/writer/wgsl/generator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-12T03:03:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ff000bd_03058adf",
       "revId": "a9c1ff82b07812c928adb2439c565338b31b756c",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": false
@@ -525,6 +615,24 @@
     },
     {
       "key": {
+        "uuid": "f1a6cd85_eec7ee0a",
+        "filename": "src/writer/wgsl/generator_impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-12T03:03:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a53aefc_ef439092",
+      "revId": "a9c1ff82b07812c928adb2439c565338b31b756c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0da469e2_01d647ba",
         "filename": "src/writer/wgsl/generator_impl_test.cc",
         "patchSetId": 2
@@ -554,6 +662,24 @@
       "side": 1,
       "message": "Why? None of the other test files in tint use an anonymous namespace at this point.",
       "parentUuid": "0da469e2_01d647ba",
+      "revId": "a9c1ff82b07812c928adb2439c565338b31b756c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "303ba425_cba5a73c",
+        "filename": "src/writer/wgsl/generator_impl_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-12T03:03:50Z",
+      "side": 1,
+      "message": "Motivation is to prevent the (admittedly unlikely) scenario where test and non-test code interfere with each other. (Short of having weak references, I guess this could only happen if there were test code that occupied a symbol name that we later wanted to add to the non-test code.)",
+      "parentUuid": "173205d4_20270bd6",
       "revId": "a9c1ff82b07812c928adb2439c565338b31b756c",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
