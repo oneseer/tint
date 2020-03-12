@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "161d88a3_b1550b82",
+        "filename": "src/reader/spv/parser_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-12T13:36:37Z",
+      "side": 1,
+      "message": "Do we want to add a todo here somewhere to check if the id is in the map already? This works for now, since we only have one import,but isn\u0027t correct if we accept more then just GLSL.std.450 in the future.",
+      "revId": "b7fad119e83608012eebac79f2fb37745b98ae47",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "265c5d6c_49318b10",
+        "filename": "src/reader/spv/parser_impl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-12T13:36:37Z",
+      "side": 1,
+      "message": "nit: Maps",
+      "revId": "b7fad119e83608012eebac79f2fb37745b98ae47",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b532e7dc_a088fa46",
+        "filename": "src/reader/spv/parser_impl_import_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-12T13:36:37Z",
+      "side": 1,
+      "message": "EXPECT_EQ(module_ast.imports().size(), 1);",
+      "revId": "b7fad119e83608012eebac79f2fb37745b98ae47",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f67497a7_8ab28884",
+        "filename": "src/reader/spv/parser_impl_import_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-12T13:36:37Z",
+      "side": 1,
+      "message": "nit: instruction",
+      "revId": "b7fad119e83608012eebac79f2fb37745b98ae47",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c92a79e8_ecb4ba0f",
+        "filename": "src/reader/spv/spirv_tools_helpers_test.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-12T13:36:37Z",
+      "side": 1,
+      "message": "The Tint Authors, not Google LLC. (and in other places)",
+      "revId": "b7fad119e83608012eebac79f2fb37745b98ae47",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
