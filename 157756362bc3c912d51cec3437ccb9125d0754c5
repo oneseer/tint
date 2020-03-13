@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "50146f43_a774d464",
+        "filename": "src/reader/spv/parser.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-13T20:14:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9de5d69_ed3b2f63",
+      "revId": "157756362bc3c912d51cec3437ccb9125d0754c5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "da711819_97382015",
         "filename": "src/reader/spv/parser_impl.h",
         "patchSetId": 9
@@ -33,6 +51,24 @@
       "revId": "157756362bc3c912d51cec3437ccb9125d0754c5",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b36feaa_4fe4569f",
+        "filename": "src/reader/spv/parser_impl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-13T20:14:27Z",
+      "side": 1,
+      "message": "I\u0027m describing the overall purpose of the member variables that follow.\n\nWill remove.",
+      "parentUuid": "da711819_97382015",
+      "revId": "157756362bc3c912d51cec3437ccb9125d0754c5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     }
   ]
 }
