@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "e8993aea_3a4c5ef5",
+        "filename": "src/reader/spv/parser_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-16T12:59:01Z",
+      "side": 1,
+      "message": "Hm, should this map work for other types of import or just GLSL?",
+      "parentUuid": "a3432b17_a31f7a75",
+      "revId": "b7fad119e83608012eebac79f2fb37745b98ae47",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "265c5d6c_49318b10",
         "filename": "src/reader/spv/parser_impl.h",
         "patchSetId": 4
@@ -153,6 +171,24 @@
       "writtenOn": "2020-03-12T13:36:37Z",
       "side": 1,
       "message": "The Tint Authors, not Google LLC. (and in other places)",
+      "revId": "b7fad119e83608012eebac79f2fb37745b98ae47",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b9353bf_a1e2e7b3",
+        "filename": "src/reader/spv/spirv_tools_helpers_test.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-16T12:59:01Z",
+      "side": 1,
+      "message": "ping",
+      "parentUuid": "c92a79e8_ecb4ba0f",
       "revId": "b7fad119e83608012eebac79f2fb37745b98ae47",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
