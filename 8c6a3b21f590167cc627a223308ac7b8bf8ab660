@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "98666966_a6e293b4",
+        "filename": "src/reader/spv/fail_stream.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-17T21:01:27Z",
+      "side": 1,
+      "message": "Yes.  It\u0027s all over my prototype, which tries to be defensive where possible.\n\nI\u0027ll remove it for now.",
+      "parentUuid": "9021831a_9b2a02f4",
+      "revId": "8c6a3b21f590167cc627a223308ac7b8bf8ab660",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b4f371df_a1363023",
         "filename": "src/reader/spv/fail_stream.h",
         "patchSetId": 3
@@ -33,6 +51,24 @@
       "revId": "8c6a3b21f590167cc627a223308ac7b8bf8ab660",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e074da1c_87cf53ab",
+        "filename": "src/reader/spv/fail_stream.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-17T21:01:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4f371df_a1363023",
+      "revId": "8c6a3b21f590167cc627a223308ac7b8bf8ab660",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "36b541c1_19b8950d",
+        "filename": "src/reader/spv/fail_stream_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-17T21:01:27Z",
+      "side": 1,
+      "message": "Yes.",
+      "parentUuid": "a1a046ab_b2725325",
+      "revId": "8c6a3b21f590167cc627a223308ac7b8bf8ab660",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "24c038f2_eef07863",
         "filename": "src/reader/spv/fail_stream_test.cc",
         "patchSetId": 3
@@ -67,6 +121,24 @@
       "revId": "8c6a3b21f590167cc627a223308ac7b8bf8ab660",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea7ad6f9_4485c2cc",
+        "filename": "src/reader/spv/fail_stream_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-17T21:01:27Z",
+      "side": 1,
+      "message": "EXPECT_THAT gives better error messages in a lot of cases. \nAlso, if switching to EXPECT_EQ, then the expected value goes first.",
+      "parentUuid": "24c038f2_eef07863",
+      "revId": "8c6a3b21f590167cc627a223308ac7b8bf8ab660",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     }
   ]
 }
