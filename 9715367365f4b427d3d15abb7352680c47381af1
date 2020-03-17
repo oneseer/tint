@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "2f4f0b15_031c8461",
+        "filename": "src/writer/wgsl/generator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-17T17:54:13Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2da14db4_de42792b",
+      "revId": "9715367365f4b427d3d15abb7352680c47381af1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b355d6c5_63b10b74",
         "filename": "src/writer/wgsl/generator_impl.cc",
         "patchSetId": 1
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "b83f8ff4_c1e8d766",
+        "filename": "src/writer/wgsl/generator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-17T17:54:13Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b355d6c5_63b10b74",
+      "revId": "9715367365f4b427d3d15abb7352680c47381af1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8c16de39_0b69bc9c",
         "filename": "src/writer/wgsl/generator_impl.cc",
         "patchSetId": 1
@@ -47,6 +83,24 @@
       "writtenOn": "2020-03-17T17:49:14Z",
       "side": 1,
       "message": "Now I\u0027m confused.  Type initializers in the spec are either type_decl or struct_decl.\nIn the struct_decl this case would be a brace-surrounded list?",
+      "revId": "9715367365f4b427d3d15abb7352680c47381af1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc0880d8_f631713e",
+        "filename": "src/writer/wgsl/generator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-17T17:54:13Z",
+      "side": 1,
+      "message": "You\u0027re thinking type alias. This is for things like `vec4\u003cf32\u003e(1., 2., 3., 4.)`",
+      "parentUuid": "8c16de39_0b69bc9c",
       "revId": "9715367365f4b427d3d15abb7352680c47381af1",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "7da6216c_3b00952f",
+        "filename": "src/writer/wgsl/generator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-17T17:54:13Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7135275a_79684356",
+      "revId": "9715367365f4b427d3d15abb7352680c47381af1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6155866e_a0bc1bda",
         "filename": "src/writer/wgsl/generator_impl.h",
         "patchSetId": 1
@@ -81,6 +153,24 @@
       "writtenOn": "2020-03-17T17:49:14Z",
       "side": 1,
       "message": "Ok, well types don\u0027t change during a program, so this is a type alias-ee, kind of.\nBut fine.",
+      "revId": "9715367365f4b427d3d15abb7352680c47381af1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "736d86e8_18bfcf85",
+        "filename": "src/writer/wgsl/generator_impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-17T17:54:13Z",
+      "side": 1,
+      "message": "This is for emitting things like `vec4\u003cf32\u003e(1., 2., 3., 4.)`. Would be an `OpConstant` in SPIR-V but is an initializer provided with a type.",
+      "parentUuid": "6155866e_a0bc1bda",
       "revId": "9715367365f4b427d3d15abb7352680c47381af1",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
@@ -104,6 +194,24 @@
     },
     {
       "key": {
+        "uuid": "9f213166_98364abf",
+        "filename": "src/writer/wgsl/generator_impl_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-17T17:54:13Z",
+      "side": 1,
+      "message": "This is what SPIRV-Tools does, I think? I wouldn\u0027t be surprised if this wasn\u0027t portable but until I can see examples it\u0027s hard to debug, heh.",
+      "parentUuid": "8be358f2_2d723b38",
+      "revId": "9715367365f4b427d3d15abb7352680c47381af1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "217d1372_872069d5",
         "filename": "src/writer/wgsl/generator_impl_test.cc",
         "patchSetId": 1
@@ -118,6 +226,24 @@
       "revId": "9715367365f4b427d3d15abb7352680c47381af1",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "247acef5_e42b1679",
+        "filename": "src/writer/wgsl/generator_impl_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 520,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-17T17:54:13Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "217d1372_872069d5",
+      "revId": "9715367365f4b427d3d15abb7352680c47381af1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     }
   ]
 }
