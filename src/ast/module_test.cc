@@ -14,9 +14,10 @@
 
 #include "src/ast/module.h"
 
+#include <sstream>
 #include <utility>
 
-#include "gtest/gtest.h"
+#include "gmock/gmock.h"
 #include "src/ast/entry_point.h"
 #include "src/ast/function.h"
 #include "src/ast/import.h"
@@ -27,11 +28,26 @@ namespace tint {
 namespace ast {
 
 using ModuleTest = testing::Test;
+using ModuleTest = testing::Test;
+
+// Returns the end-of-line string for the current locale.
+std::string LocaleNewline() {
+  std::stringstream stream;
+  stream << std::endl;
+  return stream.str();
+}
 
 TEST_F(ModuleTest, Creation) {
   Module m;
 
   EXPECT_EQ(m.imports().size(), 0);
+}
+
+TEST_F(ModuleTest, ToStrEmitsPreambleAndPostamble) {
+  Module m;
+  const auto str = m.to_str();
+  const auto expected = "Module{" + LocaleNewline() + "}" + LocaleNewline();
+  EXPECT_EQ(str, expected);
 }
 
 TEST_F(ModuleTest, Imports) {
@@ -42,6 +58,14 @@ TEST_F(ModuleTest, Imports) {
 
   EXPECT_EQ(2, m.imports().size());
   EXPECT_EQ("std::glsl", m.imports()[0]->name());
+}
+
+TEST_F(ModuleTest, ToStrWithImport) {
+  Module m;
+  m.AddImport(std::make_unique<Import>("GLSL.std.430", "std::glsl"));
+  const auto str = m.to_str();
+  EXPECT_THAT(str, ::testing::StartsWith("Module{"));
+  EXPECT_THAT(str, ::testing::EndsWith("}" + LocaleNewline()));
 }
 
 TEST_F(ModuleTest, LookupImport) {
