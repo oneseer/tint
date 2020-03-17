@@ -12,8 +12,8 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-#ifndef SRC_AST_VARIABLE_H_
-#define SRC_AST_VARIABLE_H_
+#ifndef PROJECT_TINT_SRC_AST_VARIABLE_H_
+#define PROJECT_TINT_SRC_AST_VARIABLE_H_
 
 #include <memory>
 #include <ostream>
@@ -123,4 +123,4 @@ class Variable : public Node {
 }  // namespace ast
 }  // namespace tint
 
-#endif  // SRC_AST_VARIABLE_H_
+#endif  // PROJECT_TINT_SRC_AST_VARIABLE_H_
