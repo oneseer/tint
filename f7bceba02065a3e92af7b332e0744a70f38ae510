@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "8b36062e_96814e63",
+        "filename": "src/writer/spirv/assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-17T20:25:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e981be22_d4329083",
+      "revId": "f7bceba02065a3e92af7b332e0744a70f38ae510",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9f656245_b3bab497",
         "filename": "src/writer/spirv/assembler.cc",
         "patchSetId": 1
@@ -142,6 +160,24 @@
     },
     {
       "key": {
+        "uuid": "e76c34d4_97e5983b",
+        "filename": "src/writer/spirv/assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-17T20:25:16Z",
+      "side": 1,
+      "message": "Can you rename this one to BinaryWriter then?  Something other than Assembler.",
+      "parentUuid": "17912c28_f21da17e",
+      "revId": "f7bceba02065a3e92af7b332e0744a70f38ae510",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f505a205_b204ecf9",
         "filename": "src/writer/spirv/assembler.h",
         "patchSetId": 1
@@ -212,6 +248,24 @@
     },
     {
       "key": {
+        "uuid": "1a78eb29_dbb9dc6c",
+        "filename": "src/writer/spirv/instruction.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-17T20:25:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5ee22db_20aadde6",
+      "revId": "f7bceba02065a3e92af7b332e0744a70f38ae510",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cd5aaa56_3f0d8158",
         "filename": "src/writer/spirv/instruction.h",
         "patchSetId": 1
@@ -244,6 +298,24 @@
       "revId": "f7bceba02065a3e92af7b332e0744a70f38ae510",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "beb9aff8_cabe651e",
+        "filename": "src/writer/spirv/instruction.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-17T20:25:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ddfbfbd_b8b5f3ce",
+      "revId": "f7bceba02065a3e92af7b332e0744a70f38ae510",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     },
     {
       "key": {
@@ -311,6 +383,24 @@
       "side": 1,
       "message": "An Id operand is just an int, I don\u0027t give it special treatment.",
       "parentUuid": "6a6984bc_ae962887",
+      "revId": "f7bceba02065a3e92af7b332e0744a70f38ae510",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7099fa9f_80d07647",
+        "filename": "src/writer/spirv/operand.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-17T20:25:16Z",
+      "side": 1,
+      "message": "That would be a good thing to write in a comment.",
+      "parentUuid": "a8f7f66a_d9b82278",
       "revId": "f7bceba02065a3e92af7b332e0744a70f38ae510",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
