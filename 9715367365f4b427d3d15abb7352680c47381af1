@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2da14db4_de42792b",
+        "filename": "src/writer/wgsl/generator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-17T17:49:14Z",
+      "side": 1,
+      "message": "This is somewhat against my expectation.  But I\u0027d have to come up with an example which required different/more support.\n\nE.g.\n \n    var A : arr\u003ci32,3\u003e \u003d {1,2,3};\n    const p : ptr\u003cFunction,i32\u003e \u003d A[1];  // yields a pointer to i32.\n    const i : i32 \u003d p;  // loads from p\n\nBut we haven\u0027t written the type rules to say why this is ok.  I also can\u0027t remember if the grammar allows this, but it should. It\u0027s the \"let\u0027s hoist the pointer computation\" pattern.\n\nI filed https://bugs.chromium.org/p/tint/issues/detail?id\u003d20 for this.\n\n\nNo request to change this CL.",
+      "revId": "9715367365f4b427d3d15abb7352680c47381af1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b355d6c5_63b10b74",
+        "filename": "src/writer/wgsl/generator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-17T17:49:14Z",
+      "side": 1,
+      "message": "I presume these are the only two kinds so far?\nI think it won\u0027t stay this way long, e.g.\n \n\n   const c : i32  \u003d value;  // a runtime-determined value.\n   const d : i32 \u003d value + c;  \n\n\nBut we can leave that for later.",
+      "revId": "9715367365f4b427d3d15abb7352680c47381af1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c16de39_0b69bc9c",
+        "filename": "src/writer/wgsl/generator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-17T17:49:14Z",
+      "side": 1,
+      "message": "Now I\u0027m confused.  Type initializers in the spec are either type_decl or struct_decl.\nIn the struct_decl this case would be a brace-surrounded list?",
+      "revId": "9715367365f4b427d3d15abb7352680c47381af1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7135275a_79684356",
+        "filename": "src/writer/wgsl/generator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-17T17:49:14Z",
+      "side": 1,
+      "message": "could be const.  But this is ok.",
+      "revId": "9715367365f4b427d3d15abb7352680c47381af1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6155866e_a0bc1bda",
+        "filename": "src/writer/wgsl/generator_impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-17T17:49:14Z",
+      "side": 1,
+      "message": "Ok, well types don\u0027t change during a program, so this is a type alias-ee, kind of.\nBut fine.",
+      "revId": "9715367365f4b427d3d15abb7352680c47381af1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8be358f2_2d723b38",
+        "filename": "src/writer/wgsl/generator_impl_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-17T17:49:14Z",
+      "side": 1,
+      "message": "This might be a non-portable result.  You might want a rounder number for base-2?\n\nI really think we should have C99 hex-floats too in WGSL.  But that\u0027s a debate for later.\n\nI filed https://bugs.chromium.org/p/tint/issues/detail?id\u003d21 for the use cases for hex float.",
+      "revId": "9715367365f4b427d3d15abb7352680c47381af1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "217d1372_872069d5",
+        "filename": "src/writer/wgsl/generator_impl_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 520,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-17T17:49:14Z",
+      "side": 1,
+      "message": "Future enhancement: trim these trailing zeroes.",
+      "revId": "9715367365f4b427d3d15abb7352680c47381af1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
