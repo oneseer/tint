@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e981be22_d4329083",
+        "filename": "src/writer/spirv/assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-17T20:09:49Z",
+      "side": 1,
+      "message": "Added a TODO.",
+      "parentUuid": "478a1786_8e977b7a",
+      "revId": "f7bceba02065a3e92af7b332e0744a70f38ae510",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9f656245_b3bab497",
         "filename": "src/writer/spirv/assembler.cc",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "f7bceba02065a3e92af7b332e0744a70f38ae510",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44da4469_858f5dfa",
+        "filename": "src/writer/spirv/assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-17T20:09:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f656245_b3bab497",
+      "revId": "f7bceba02065a3e92af7b332e0744a70f38ae510",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "22d3bdf6_c4d59936",
+        "filename": "src/writer/spirv/assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-17T20:09:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55df49c0_80d9ba9b",
+      "revId": "f7bceba02065a3e92af7b332e0744a70f38ae510",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "076b1da5_11d2e4ef",
         "filename": "src/writer/spirv/assembler.h",
         "patchSetId": 1
@@ -64,6 +118,24 @@
       "writtenOn": "2020-03-17T19:33:05Z",
       "side": 1,
       "message": "I\u0027m not thrilled with this Assembler/Builder split.\n\nFirst, \"Assemble\" for me has a strong connotation of \"SPIR-V assembly text transformed into SPIR-V binary.\n\nSecond, I think this functionality is tightly bound to accessing the data held by the Builder.  so I\u0027d go ahead and put it into the builder.\n\nThe writer::spirv::Builder corresponds to spvtools::opt::Module, and the latter has a ToBinary method which is really quite short because so much is delegated to instructions being able to write themselves.\n\nSo. What do I recommend. \n-  Well, I personally would have created a writer::spirv::Module, but I\u0027d be ok with keeping it named writer::spirv::Builder, and that\u0027s nice because it avoids name clash with ast::Module.\n- Add a ToBinary (or some other obvious name) method to writer::spirv::Builder",
+      "revId": "f7bceba02065a3e92af7b332e0744a70f38ae510",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17912c28_f21da17e",
+        "filename": "src/writer/spirv/assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-17T20:09:49Z",
+      "side": 1,
+      "message": "To me, this split is more a separation of concerns. The Builder is concerned with assembling the instructions and opcodes into arrays. It builds all the instructions that go into a SPIR-V module.\n\nThe Assembler takes the instructions and opcodes and assembles them into the binary form.\n\nHaving them split this way means I can test the assembler separate from the builder, and visa versa. In the builder code I don\u0027t care what the bits look like, I can just check the contents of the opcodes.",
+      "parentUuid": "076b1da5_11d2e4ef",
       "revId": "f7bceba02065a3e92af7b332e0744a70f38ae510",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "728eef45_f82277a8",
+        "filename": "src/writer/spirv/assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-17T20:09:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f505a205_b204ecf9",
+      "revId": "f7bceba02065a3e92af7b332e0744a70f38ae510",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "158aaeef_f26983a6",
         "filename": "src/writer/spirv/instruction.h",
         "patchSetId": 1
@@ -98,6 +188,24 @@
       "writtenOn": "2020-03-17T19:33:05Z",
       "side": 1,
       "message": "I prefer opcode.  op is too easily confused between opcode and operand.",
+      "revId": "f7bceba02065a3e92af7b332e0744a70f38ae510",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5ee22db_20aadde6",
+        "filename": "src/writer/spirv/instruction.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-17T20:09:49Z",
+      "side": 1,
+      "message": "You should have a chat with the SPIRV-Tools authors, heh. Done.",
+      "parentUuid": "158aaeef_f26983a6",
       "revId": "f7bceba02065a3e92af7b332e0744a70f38ae510",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "1ddfbfbd_b8b5f3ce",
+        "filename": "src/writer/spirv/instruction.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-17T20:09:49Z",
+      "side": 1,
+      "message": "Went with word_length",
+      "parentUuid": "cd5aaa56_3f0d8158",
+      "revId": "f7bceba02065a3e92af7b332e0744a70f38ae510",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "da9572a6_619337b7",
         "filename": "src/writer/spirv/operand.cc",
         "patchSetId": 1
@@ -138,6 +264,24 @@
     },
     {
       "key": {
+        "uuid": "ba5a4447_50615374",
+        "filename": "src/writer/spirv/operand.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-17T20:09:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da9572a6_619337b7",
+      "revId": "f7bceba02065a3e92af7b332e0744a70f38ae510",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6a6984bc_ae962887",
         "filename": "src/writer/spirv/operand.h",
         "patchSetId": 1
@@ -149,6 +293,24 @@
       "writtenOn": "2020-03-17T19:33:05Z",
       "side": 1,
       "message": "This Kind is only for literals.  Prefer rename LiteralKind\n\nSee https://github.com/KhronosGroup/SPIRV-Tools/blob/master/include/spirv-tools/libspirv.h#L325 for comparable modeling in SPIRV-Tools. SPIRV-Tools distinguishes between signed and unsigned but that may not be useful when emitting to binary.\nSPIRV-Tools also has bit-width for the numeric scalars. But that can wait.\n\nOn the other hand, SPIR-V also has ID operands, and sometimes bitmask word operands (e.g. for Image operands, or memory access.)  So the modeling is not quite general enough.  If this is all you need for a start, ok.  But I\u0027d need to see an indication of how you\u0027ll handle ID operand at the least: even trivial shaders must have ID operands, even if only to declare the function type of the entry point.",
+      "revId": "f7bceba02065a3e92af7b332e0744a70f38ae510",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8f7f66a_d9b82278",
+        "filename": "src/writer/spirv/operand.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-17T20:09:49Z",
+      "side": 1,
+      "message": "An Id operand is just an int, I don\u0027t give it special treatment.",
+      "parentUuid": "6a6984bc_ae962887",
       "revId": "f7bceba02065a3e92af7b332e0744a70f38ae510",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
