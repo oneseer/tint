@@ -304,6 +304,7 @@ set(TINT_TEST_SRCS
   writer/wgsl/generator_impl_alias_type_test.cc
   writer/wgsl/generator_impl_array_accessor_test.cc
   writer/wgsl/generator_impl_as_test.cc
+  writer/wgsl/generator_impl_assign_test.cc
   writer/wgsl/generator_impl_call_test.cc
   writer/wgsl/generator_impl_cast_test.cc
   writer/wgsl/generator_impl_entry_point_test.cc
