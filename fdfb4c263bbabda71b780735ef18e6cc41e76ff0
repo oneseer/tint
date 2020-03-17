@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8c3d5295_7de9312f",
+        "filename": "src/ast/module.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-17T20:30:48Z",
+      "side": 1,
+      "message": "I think in this case you should increment all these 0 indents to 2.",
+      "revId": "fdfb4c263bbabda71b780735ef18e6cc41e76ff0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e8e6ef5_a9acb836",
+        "filename": "src/ast/module_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-17T20:30:48Z",
+      "side": 1,
+      "message": "```\nEXPECT_EQ(str, R\"(Module{\n}\n)\");\n```",
+      "revId": "fdfb4c263bbabda71b780735ef18e6cc41e76ff0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51d4538d_5366cb3f",
+        "filename": "src/ast/module_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-17T20:30:48Z",
+      "side": 1,
+      "message": "Why not test the whole thing here?\n```\nEXPECT_EQ(str, R\"(Module{\n  import{\"GLSL.std.430\", \"std::glsl\"}\n}\n)\");",
+      "revId": "fdfb4c263bbabda71b780735ef18e6cc41e76ff0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
