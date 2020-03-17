@@ -12,22 +12,25 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-#include "src/writer/spv/generator.h"
+#include "src/writer/spirv/generator.h"
 
 #include <utility>
 
 namespace tint {
 namespace writer {
-namespace spv {
+namespace spirv {
 
 Generator::Generator(ast::Module module) : writer::Writer(std::move(module)) {}
 
 Generator::~Generator() = default;
 
 bool Generator::Generate() {
-  return true;
+  if (!builder_.Build(module_))
+    return false;
+
+  return assembler_.Assemble(builder_);
 }
 
-}  // namespace spv
+}  // namespace spirv
 }  // namespace writer
 }  // namespace tint

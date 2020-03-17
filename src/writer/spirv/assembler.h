@@ -12,38 +12,42 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-#ifndef SRC_WRITER_SPV_GENERATOR_H_
-#define SRC_WRITER_SPV_GENERATOR_H_
+#ifndef SRC_WRITER_SPIRV_ASSEMBLER_H_
+#define SRC_WRITER_SPIRV_ASSEMBLER_H_
 
 #include <vector>
 
-#include "src/writer/writer.h"
+#include "src/writer/spirv/builder.h"
 
 namespace tint {
 namespace writer {
-namespace spv {
+namespace spirv {
 
-/// Class to generate SPIR-V from a Tint module
-class Generator : public writer::Writer {
+/// Assembler for SPIR-V binary
+class Assembler {
  public:
   /// Constructor
-  /// @param module the module to convert
-  explicit Generator(ast::Module module);
-  ~Generator() override;
+  Assembler();
+  ~Assembler();
 
-  /// Generates the result data
-  /// @returns true on successful generation; false otherwise
-  bool Generate() override;
+  /// Assembles the given builder data into a binary
+  /// @param builder the builder to assemble from
+  /// @returns true on success
+  bool Assemble(const Builder& builder);
 
-  /// @returns the result data
-  const std::vector<uint32_t>& result() const { return result_; }
+  /// @returns the assembled SPIR-V
+  const std::vector<uint32_t>& result() const { return out_; }
 
  private:
-  std::vector<uint32_t> result_;
+  void process_op(const Operand& op);
+
+  /// Word index of the next word to fill.
+  size_t idx_ = 0;
+  std::vector<uint32_t> out_;
 };
 
-}  // namespace spv
+}  // namespace spirv
 }  // namespace writer
 }  // namespace tint
 
-#endif  // SRC_WRITER_SPV_GENERATOR_H_
+#endif  // SRC_WRITER_SPIRV_ASSEMBLER_H_
