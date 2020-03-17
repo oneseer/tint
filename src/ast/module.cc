@@ -59,6 +59,7 @@ bool Module::IsValid() const {
 std::string Module::to_str() const {
   std::ostringstream out;
 
+  out << "Module{" << std::endl;
   for (const auto& import : imports_) {
     import->to_str(out, 0);
   }
@@ -74,6 +75,7 @@ std::string Module::to_str() const {
   for (const auto& func : functions_) {
     func->to_str(out, 0);
   }
+  out << "}" << std::endl;
 
   return out.str();
 }
