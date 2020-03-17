@@ -314,6 +314,7 @@ set(TINT_TEST_SRCS
   writer/wgsl/generator_impl_relational_test.cc
   writer/wgsl/generator_impl_type_test.cc
   writer/wgsl/generator_impl_unary_derivative_test.cc
+  writer/wgsl/generator_impl_unary_method_test.cc
   writer/wgsl/generator_impl_variable_test.cc
 )
 
