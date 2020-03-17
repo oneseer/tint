@@ -33,8 +33,10 @@ TEST_F(GeneratorImplTest, Emit_Assign) {
   ast::AssignmentStatement assign(std::move(lhs), std::move(rhs));
 
   GeneratorImpl g;
+  g.increment_indent();
+
   ASSERT_TRUE(g.EmitStatement(&assign)) << g.error();
-  EXPECT_EQ(g.result(), "lhs = rhs;");
+  EXPECT_EQ(g.result(), "  lhs = rhs;");
 }
 
 }  // namespace
