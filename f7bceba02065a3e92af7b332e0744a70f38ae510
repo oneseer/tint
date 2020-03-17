@@ -178,6 +178,24 @@
     },
     {
       "key": {
+        "uuid": "6f439b23_2159bb8d",
+        "filename": "src/writer/spirv/assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-17T20:57:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e76c34d4_97e5983b",
+      "revId": "f7bceba02065a3e92af7b332e0744a70f38ae510",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f505a205_b204ecf9",
         "filename": "src/writer/spirv/assembler.h",
         "patchSetId": 1
@@ -404,6 +422,24 @@
       "revId": "f7bceba02065a3e92af7b332e0744a70f38ae510",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4232821c_ad4df1fd",
+        "filename": "src/writer/spirv/operand.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-17T20:57:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7099fa9f_80d07647",
+      "revId": "f7bceba02065a3e92af7b332e0744a70f38ae510",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     }
   ]
 }
