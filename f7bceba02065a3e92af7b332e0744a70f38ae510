@@ -1,0 +1,157 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "478a1786_8e977b7a",
+        "filename": "src/writer/spirv/assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-17T19:33:05Z",
+      "side": 1,
+      "message": "You should reserve a generator ID for Tint. \nMake a PR on GitHub to add a line to https://github.com/KhronosGroup/SPIRV-Headers/blob/master/include/spirv/spir-v.xml#L75\n\nDoes not block this MR",
+      "revId": "f7bceba02065a3e92af7b332e0744a70f38ae510",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f656245_b3bab497",
+        "filename": "src/writer/spirv/assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-17T19:33:05Z",
+      "side": 1,
+      "message": "Forgot to increment idx_\n\nShould that be done at the end of the method, as \nidx_ +\u003d op.length() \n\n?",
+      "revId": "f7bceba02065a3e92af7b332e0744a70f38ae510",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55df49c0_80d9ba9b",
+        "filename": "src/writer/spirv/assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-17T19:33:05Z",
+      "side": 1,
+      "message": "Need a comment.  This strongly depends on the fact that the resize() method call in Assemble does zero-initialization of all the bytes in the vector.  So we\u0027re assured of having zero byte padding out to the last word.",
+      "revId": "f7bceba02065a3e92af7b332e0744a70f38ae510",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "076b1da5_11d2e4ef",
+        "filename": "src/writer/spirv/assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-17T19:33:05Z",
+      "side": 1,
+      "message": "I\u0027m not thrilled with this Assembler/Builder split.\n\nFirst, \"Assemble\" for me has a strong connotation of \"SPIR-V assembly text transformed into SPIR-V binary.\n\nSecond, I think this functionality is tightly bound to accessing the data held by the Builder.  so I\u0027d go ahead and put it into the builder.\n\nThe writer::spirv::Builder corresponds to spvtools::opt::Module, and the latter has a ToBinary method which is really quite short because so much is delegated to instructions being able to write themselves.\n\nSo. What do I recommend. \n-  Well, I personally would have created a writer::spirv::Module, but I\u0027d be ok with keeping it named writer::spirv::Builder, and that\u0027s nice because it avoids name clash with ast::Module.\n- Add a ToBinary (or some other obvious name) method to writer::spirv::Builder",
+      "revId": "f7bceba02065a3e92af7b332e0744a70f38ae510",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f505a205_b204ecf9",
+        "filename": "src/writer/spirv/assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-17T19:33:05Z",
+      "side": 1,
+      "message": "Needs a comment.  This is the word index of the next word to fill.",
+      "revId": "f7bceba02065a3e92af7b332e0744a70f38ae510",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "158aaeef_f26983a6",
+        "filename": "src/writer/spirv/instruction.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-17T19:33:05Z",
+      "side": 1,
+      "message": "I prefer opcode.  op is too easily confused between opcode and operand.",
+      "revId": "f7bceba02065a3e92af7b332e0744a70f38ae510",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd5aaa56_3f0d8158",
+        "filename": "src/writer/spirv/instruction.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-17T19:33:05Z",
+      "side": 1,
+      "message": "prefer num_words()\nlength is too easily confused with byte length.",
+      "revId": "f7bceba02065a3e92af7b332e0744a70f38ae510",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da9572a6_619337b7",
+        "filename": "src/writer/spirv/operand.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-17T19:33:05Z",
+      "side": 1,
+      "message": "Recommend adding a comment:  SPIR-V always has nul-terminated strings, and always rounds up length to a multiple of 4-bytes, with 0-byte padding as needed.",
+      "revId": "f7bceba02065a3e92af7b332e0744a70f38ae510",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a6984bc_ae962887",
+        "filename": "src/writer/spirv/operand.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-17T19:33:05Z",
+      "side": 1,
+      "message": "This Kind is only for literals.  Prefer rename LiteralKind\n\nSee https://github.com/KhronosGroup/SPIRV-Tools/blob/master/include/spirv-tools/libspirv.h#L325 for comparable modeling in SPIRV-Tools. SPIRV-Tools distinguishes between signed and unsigned but that may not be useful when emitting to binary.\nSPIRV-Tools also has bit-width for the numeric scalars. But that can wait.\n\nOn the other hand, SPIR-V also has ID operands, and sometimes bitmask word operands (e.g. for Image operands, or memory access.)  So the modeling is not quite general enough.  If this is all you need for a start, ok.  But I\u0027d need to see an indication of how you\u0027ll handle ID operand at the least: even trivial shaders must have ID operands, even if only to declare the function type of the entry point.",
+      "revId": "f7bceba02065a3e92af7b332e0744a70f38ae510",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
