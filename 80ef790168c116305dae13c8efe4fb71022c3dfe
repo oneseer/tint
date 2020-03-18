@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6adcdcae_8fde77af",
+        "filename": "src/writer/wgsl/generator_impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-18T20:35:27Z",
+      "side": 1,
+      "message": "an -\u003e a",
+      "revId": "80ef790168c116305dae13c8efe4fb71022c3dfe",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
