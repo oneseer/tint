@@ -53,4 +53,3 @@ TEST_F(GeneratorImplTest, Emit_Unless) {
 }  // namespace wgsl
 }  // namespace writer
 }  // namespace tint
-
