@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "634d3d63_26b63afe",
+        "filename": "src/writer/wgsl/generator_impl_call_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-18T20:34:29Z",
+      "side": 1,
+      "message": "Nice to have:   function with no arguments.",
+      "revId": "a4045009cb436e016b7981bc1ce7f2cd469d9a23",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
