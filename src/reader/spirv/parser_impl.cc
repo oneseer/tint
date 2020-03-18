@@ -36,7 +36,8 @@ ParserImpl::ParserImpl(const std::vector<uint32_t>& spv_binary)
       spv_binary_(spv_binary),
       fail_stream_(&success_, &errors_),
       tools_context_(kTargetEnv),
-      tools_(kTargetEnv) {
+      tools_(kTargetEnv),
+      namerr(fail_stream_) {
   // Create a message consumer to propagate error messages from SPIRV-Tools
   // out as our own failures.
   message_consumer_ = [this](spv_message_level_t level, const char* /*source*/,
@@ -141,6 +142,25 @@ bool ParserImpl::RegisterExtendedInstructionImports() {
       glsl_std_450_imports_.insert(import.result_id());
     } else {
       return Fail() << "Unrecognized extended instruction set: " << name;
+    }
+  }
+  return true;
+}
+
+bool ParserImpl::RegisterUserNames() {
+  for (const opt::Instructin& inst : module_->debugs2()) {
+    switch (inst.copcode()) {
+      case SpvOpName:
+        namer_->SuggestSanitizedName(inst.GetSingleWordInOperand(0),
+                                     inst.GetInOperand(1).AsString());
+        break;
+      case SpvOpMemberName:
+        namer_->SuggestSanitizedMemberName(inst.GetSingleWordInOperand(0),
+                                           inst.GetSingleWordInOperand(1),
+                                           inst.GetInOperand(2).AsString());
+        break;
+      default:
+        break;
     }
   }
   return true;

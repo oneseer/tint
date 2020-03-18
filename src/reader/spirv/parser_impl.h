@@ -80,6 +80,8 @@ class ParserImpl : Reader {
     return glsl_std_450_imports_;
   }
 
+  Namer& namer() { return namer_; }
+
  private:
   /// Builds the internal representation of the SPIR-V module.
   /// Assumes the module is somewhat well-formed.  Normally you
@@ -98,6 +100,9 @@ class ParserImpl : Reader {
 
   /// Registers extended instruction imports.  Only "GLSL.std.450" is supported.
   bool RegisterExtendedInstructionImports();
+
+  /// Registers user names for SPIR-V objects and struct members.
+  bool RegisterUserNames();
 
   // The SPIR-V binary we're parsing
   std::vector<uint32_t> spv_binary_;
@@ -129,6 +134,8 @@ class ParserImpl : Reader {
   // The set of IDs that are imports of the GLSL.std.450 extended instruction
   // sets.
   std::unordered_set<uint32_t> glsl_std_450_imports_;
+
+  Namer namer_;
 };
 
 }  // namespace spirv
