@@ -40,7 +40,7 @@ TEST_F(GeneratorImplTest, Emit_Case) {
   GeneratorImpl g;
   g.increment_indent();
 
-  ASSERT_TRUE(g.EmitStatement(&c)) << g.error();
+  ASSERT_TRUE(g.EmitCase(&c)) << g.error();
   EXPECT_EQ(g.result(), R"(  case 5: {
     break;
   }
@@ -58,7 +58,7 @@ TEST_F(GeneratorImplTest, Emit_Case_Default) {
   GeneratorImpl g;
   g.increment_indent();
 
-  ASSERT_TRUE(g.EmitStatement(&c)) << g.error();
+  ASSERT_TRUE(g.EmitCase(&c)) << g.error();
   EXPECT_EQ(g.result(), R"(  default: {
     break;
   }
