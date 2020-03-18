@@ -107,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "965b90db_3d12810d",
+        "filename": "src/writer/wgsl/generator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-18T20:03:28Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "fc0880d8_f631713e",
+      "revId": "9715367365f4b427d3d15abb7352680c47381af1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7135275a_79684356",
         "filename": "src/writer/wgsl/generator_impl.cc",
         "patchSetId": 1
@@ -177,6 +195,24 @@
     },
     {
       "key": {
+        "uuid": "e5ff74ad_6013c040",
+        "filename": "src/writer/wgsl/generator_impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-18T20:03:28Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "736d86e8_18bfcf85",
+      "revId": "9715367365f4b427d3d15abb7352680c47381af1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8be358f2_2d723b38",
         "filename": "src/writer/wgsl/generator_impl_test.cc",
         "patchSetId": 1
@@ -209,6 +245,24 @@
       "revId": "9715367365f4b427d3d15abb7352680c47381af1",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f5e8e9c_ee72f8e1",
+        "filename": "src/writer/wgsl/generator_impl_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-18T20:03:28Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9f213166_98364abf",
+      "revId": "9715367365f4b427d3d15abb7352680c47381af1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     },
     {
       "key": {
