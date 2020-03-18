@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ccf37acb_b97686aa",
+        "filename": "src/reader/spirv/namer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-18T19:37:19Z",
+      "side": 1,
+      "message": "The body of the constructor/destructor need to move to the .cc otherwise certian compilers may emit errors about them being in multiple translations utions",
+      "revId": "17c8ef2fd3239426b5bd2a45c278cb2d13bf3347",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d00b453_20dc0fc5",
+        "filename": "src/reader/spirv/namer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-18T19:37:19Z",
+      "side": 1,
+      "message": "nit: I\u0027ve been putting the @returns after the @params in other files.",
+      "revId": "17c8ef2fd3239426b5bd2a45c278cb2d13bf3347",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
