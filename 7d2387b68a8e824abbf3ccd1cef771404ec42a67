@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "445da89e_0f24a9fd",
+        "filename": "tools/lint",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-18T19:33:56Z",
+      "side": 1,
+      "message": "This still requires you to run the tool from the project source dir.\nIf you make a Cmake build target \"tint-lint\" then you can pass ${CMAKE_PROJECT_SOURCE_DIR} as an argument to this shell script.\n\nI suppose you could default that arg to \u0027.\u0027",
+      "revId": "7d2387b68a8e824abbf3ccd1cef771404ec42a67",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
