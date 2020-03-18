@@ -54,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "c40d101e_64c98cbc",
+        "filename": "src/ast/module_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-18T19:45:02Z",
+      "side": 1,
+      "message": "I\u0027d expect that to match what R\"()\" is doing, but haven\u0027t been able to find the specification.\n\n(We\u0027re also going to have a lot of other failing tests if that\u0027s the case as this is used all over the place)",
+      "parentUuid": "1a1cacd8_26fea454",
+      "revId": "fdfb4c263bbabda71b780735ef18e6cc41e76ff0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "51d4538d_5366cb3f",
         "filename": "src/ast/module_test.cc",
         "patchSetId": 2
@@ -83,6 +101,24 @@
       "side": 1,
       "message": "The current code doesn\u0027t depend on the behavior of ast::Import::to_str",
       "parentUuid": "51d4538d_5366cb3f",
+      "revId": "fdfb4c263bbabda71b780735ef18e6cc41e76ff0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b620d5f_487afd33",
+        "filename": "src/ast/module_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-18T19:45:02Z",
+      "side": 1,
+      "message": "Well, except the test is literally testing ToStrWithImport which sounds like it should be checking the import part?",
+      "parentUuid": "9d6aa960_8ac22f97",
       "revId": "fdfb4c263bbabda71b780735ef18e6cc41e76ff0",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
