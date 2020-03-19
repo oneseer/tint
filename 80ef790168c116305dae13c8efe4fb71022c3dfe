@@ -16,6 +16,24 @@
       "revId": "80ef790168c116305dae13c8efe4fb71022c3dfe",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8f92c20_79401bff",
+        "filename": "src/writer/wgsl/generator_impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-19T02:53:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6adcdcae_8fde77af",
+      "revId": "80ef790168c116305dae13c8efe4fb71022c3dfe",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     }
   ]
 }
