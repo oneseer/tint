@@ -16,6 +16,24 @@
       "revId": "7d2387b68a8e824abbf3ccd1cef771404ec42a67",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "621271c5_3dc35663",
+        "filename": "tools/lint",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-19T13:03:23Z",
+      "side": 1,
+      "message": "I left the script as is and added the `cmake` targets.",
+      "parentUuid": "445da89e_0f24a9fd",
+      "revId": "7d2387b68a8e824abbf3ccd1cef771404ec42a67",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
     }
   ]
 }
