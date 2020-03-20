@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ff5c6df5_488909f5",
+        "filename": "src/writer/wgsl/generator_impl_variable_statement_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-20T16:32:51Z",
+      "side": 1,
+      "message": "Also test variable declaration with initializer.",
+      "revId": "b9b11e7869a62ccb389509a8c81dca8bcc598ca3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
