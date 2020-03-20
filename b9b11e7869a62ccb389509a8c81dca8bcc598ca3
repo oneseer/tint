@@ -52,6 +52,24 @@
       "revId": "b9b11e7869a62ccb389509a8c81dca8bcc598ca3",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6a39fc8b_2712c4de",
+        "filename": "src/writer/wgsl/generator_impl_variable_statement_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-20T19:06:35Z",
+      "side": 1,
+      "message": "In that case, when we do the refactoring I\u0027d move the test from variable_test.cc, make sure it passes here and then do the refactoring of the members.",
+      "parentUuid": "5ec7ad43_1dcf966e",
+      "revId": "b9b11e7869a62ccb389509a8c81dca8bcc598ca3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     }
   ]
 }
