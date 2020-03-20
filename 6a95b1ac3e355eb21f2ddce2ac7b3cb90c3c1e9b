@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "58728ecc_024b1924",
+        "filename": "src/writer/wgsl/generator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 846,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-20T15:57:09Z",
+      "side": 1,
+      "message": "nit:  Insert space before parenthesis",
+      "range": {
+        "startLine": 846,
+        "startChar": 17,
+        "endLine": 846,
+        "endChar": 18
+      },
+      "revId": "6a95b1ac3e355eb21f2ddce2ac7b3cb90c3c1e9b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
