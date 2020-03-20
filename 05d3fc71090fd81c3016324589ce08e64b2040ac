@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a2e71ede_1aea88e7",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-20T18:23:25Z",
+      "side": 1,
+      "message": "This reminds me we should probably relax this. Since using the Vulkan memory model ought to be an implementation detail.  But would need coordinated action across the validator too.",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 63
+      },
+      "revId": "05d3fc71090fd81c3016324589ce08e64b2040ac",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b00c342_9228961f",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-20T18:23:25Z",
+      "side": 1,
+      "message": "The unorderedness of this is inadvisable, for repeatability / testability.",
+      "range": {
+        "startLine": 43,
+        "startChar": 2,
+        "endLine": 43,
+        "endChar": 39
+      },
+      "revId": "05d3fc71090fd81c3016324589ce08e64b2040ac",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c14859e_011f2cb1",
+        "filename": "src/writer/spirv/builder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-20T18:23:25Z",
+      "side": 1,
+      "message": "Could have been const.  :-)\nI also would have gone for  return next_id_++;  :-)",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 23
+      },
+      "revId": "05d3fc71090fd81c3016324589ce08e64b2040ac",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04435169_4cfc610d",
+        "filename": "src/writer/spirv/builder_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-20T18:23:25Z",
+      "side": 1,
+      "message": "Please do this, or equivalent:\n\nEXPECT_EQ(i+1, b.next_id());\n\nThis is important because now next_id is part of the public interface of the class.",
+      "range": {
+        "startLine": 67,
+        "startChar": 1,
+        "endLine": 67,
+        "endChar": 16
+      },
+      "revId": "05d3fc71090fd81c3016324589ce08e64b2040ac",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
