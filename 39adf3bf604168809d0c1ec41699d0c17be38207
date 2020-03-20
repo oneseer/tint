@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2f8a02e4_4ddc1531",
+        "filename": "src/writer/wgsl/generator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 824,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-20T18:07:04Z",
+      "side": 1,
+      "message": "this is that refactoring opportunity again.",
+      "range": {
+        "startLine": 810,
+        "startChar": 2,
+        "endLine": 824,
+        "endChar": 0
+      },
+      "revId": "39adf3bf604168809d0c1ec41699d0c17be38207",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    }
+  ]
+}
