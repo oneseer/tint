@@ -22,6 +22,30 @@
       "revId": "39adf3bf604168809d0c1ec41699d0c17be38207",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a39dbc9_18becfe1",
+        "filename": "src/writer/wgsl/generator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 824,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-20T19:08:00Z",
+      "side": 1,
+      "message": "Ack. A general search for `-\u003ebody` after all these land should find them I think.",
+      "parentUuid": "2f8a02e4_4ddc1531",
+      "range": {
+        "startLine": 810,
+        "startChar": 2,
+        "endLine": 824,
+        "endChar": 0
+      },
+      "revId": "39adf3bf604168809d0c1ec41699d0c17be38207",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     }
   ]
 }
