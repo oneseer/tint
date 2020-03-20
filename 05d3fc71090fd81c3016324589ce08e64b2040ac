@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a759b152_a5d05c8c",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-20T19:13:49Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a2e71ede_1aea88e7",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 63
+      },
+      "revId": "05d3fc71090fd81c3016324589ce08e64b2040ac",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0b00c342_9228961f",
         "filename": "src/writer/spirv/builder.cc",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "7ab16404_7e91e45a",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-20T19:13:49Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0b00c342_9228961f",
+      "range": {
+        "startLine": 43,
+        "startChar": 2,
+        "endLine": 43,
+        "endChar": 39
+      },
+      "revId": "05d3fc71090fd81c3016324589ce08e64b2040ac",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6c14859e_011f2cb1",
         "filename": "src/writer/spirv/builder.h",
         "patchSetId": 1
@@ -59,6 +107,30 @@
       "writtenOn": "2020-03-20T18:23:25Z",
       "side": 1,
       "message": "Could have been const.  :-)\nI also would have gone for  return next_id_++;  :-)",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 23
+      },
+      "revId": "05d3fc71090fd81c3016324589ce08e64b2040ac",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95c07b7f_398599eb",
+        "filename": "src/writer/spirv/builder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-20T19:13:49Z",
+      "side": 1,
+      "message": "I don\u0027t like ++ much, heh. I find this is clearer.",
+      "parentUuid": "6c14859e_011f2cb1",
       "range": {
         "startLine": 50,
         "startChar": 0,
@@ -91,6 +163,30 @@
       "revId": "05d3fc71090fd81c3016324589ce08e64b2040ac",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1412763d_f0ed1d29",
+        "filename": "src/writer/spirv/builder_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-20T19:13:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "04435169_4cfc610d",
+      "range": {
+        "startLine": 67,
+        "startChar": 1,
+        "endLine": 67,
+        "endChar": 16
+      },
+      "revId": "05d3fc71090fd81c3016324589ce08e64b2040ac",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     }
   ]
 }
