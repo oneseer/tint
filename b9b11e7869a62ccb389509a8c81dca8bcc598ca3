@@ -34,6 +34,24 @@
       "revId": "b9b11e7869a62ccb389509a8c81dca8bcc598ca3",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ec7ad43_1dcf966e",
+        "filename": "src/writer/wgsl/generator_impl_variable_statement_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-20T17:46:43Z",
+      "side": 1,
+      "message": "I see your point.\nThe reason I mention it is because I\u0027d be tempted to refactor the initializer-aspect into this variable-decl statement, and the test I suggest should protect that functionality is presereved.\n\nBut we can categorize that as a future we don\u0027t have to deal with right now.",
+      "parentUuid": "6cf94724_1fac2118",
+      "revId": "b9b11e7869a62ccb389509a8c81dca8bcc598ca3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     }
   ]
 }
