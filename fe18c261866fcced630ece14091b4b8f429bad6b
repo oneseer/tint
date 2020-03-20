@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b32a46d9_c09d4954",
+        "filename": "src/writer/wgsl/generator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 807,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-20T15:56:27Z",
+      "side": 1,
+      "message": "nit: Please add a space between the keyword and the parenthesis.  Make it look like an \"if\"",
+      "range": {
+        "startLine": 807,
+        "startChar": 21,
+        "endLine": 807,
+        "endChar": 22
+      },
+      "revId": "fe18c261866fcced630ece14091b4b8f429bad6b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
