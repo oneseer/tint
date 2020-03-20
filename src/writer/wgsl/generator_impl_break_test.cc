@@ -34,7 +34,7 @@ TEST_F(GeneratorImplTest, Emit_Break) {
   g.increment_indent();
 
   ASSERT_TRUE(g.EmitStatement(&b)) << g.error();
-  EXPECT_EQ(g.result(), "  break;");
+  EXPECT_EQ(g.result(), "  break;\n");
 }
 
 TEST_F(GeneratorImplTest, Emit_BreakWithIf) {
@@ -45,7 +45,7 @@ TEST_F(GeneratorImplTest, Emit_BreakWithIf) {
   g.increment_indent();
 
   ASSERT_TRUE(g.EmitStatement(&b)) << g.error();
-  EXPECT_EQ(g.result(), "  break if (expr);");
+  EXPECT_EQ(g.result(), "  break if (expr);\n");
 }
 
 TEST_F(GeneratorImplTest, Emit_BreakWithUnless) {
@@ -56,7 +56,7 @@ TEST_F(GeneratorImplTest, Emit_BreakWithUnless) {
   g.increment_indent();
 
   ASSERT_TRUE(g.EmitStatement(&b)) << g.error();
-  EXPECT_EQ(g.result(), "  break unless (expr);");
+  EXPECT_EQ(g.result(), "  break unless (expr);\n");
 }
 
 }  // namespace
