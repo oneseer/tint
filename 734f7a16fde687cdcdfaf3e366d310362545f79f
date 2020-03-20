@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7bc4f617_8b265dee",
+        "filename": "src/writer/wgsl/generator_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-20T17:40:59Z",
+      "side": 1,
+      "message": "nit:  This is still a change compared to the base.\nI expect this will mess up simple license-matching tests.",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 79
+      },
+      "revId": "734f7a16fde687cdcdfaf3e366d310362545f79f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
