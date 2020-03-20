@@ -22,6 +22,30 @@
       "revId": "b4f271aebab08aa003e8b364ef5f1153013af334",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bd6a64c7_4623f17c",
+        "filename": "src/writer/wgsl/generator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 859,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-20T19:08:48Z",
+      "side": 1,
+      "message": "The AST validates this already in the IsValid method of the if statement.",
+      "parentUuid": "dea9e0e7_f23fc088",
+      "range": {
+        "startLine": 859,
+        "startChar": 1,
+        "endLine": 859,
+        "endChar": 49
+      },
+      "revId": "b4f271aebab08aa003e8b364ef5f1153013af334",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     }
   ]
 }
