@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "32d1e8d1_399e6b83",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-20T19:25:19Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5fe8fc66_50675330",
+      "revId": "7ceb08d7f32c44eb6a887199b675bca8311aa084",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4e8bb3b6_1ea2211b",
         "filename": "src/writer/spirv/builder.cc",
         "patchSetId": 1
@@ -81,6 +99,30 @@
       "revId": "7ceb08d7f32c44eb6a887199b675bca8311aa084",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7acc57df_cddb8320",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-20T19:25:19Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "01ab0fd3_ead235e4",
+      "range": {
+        "startLine": 124,
+        "startChar": 0,
+        "endLine": 124,
+        "endChar": 15
+      },
+      "revId": "7ceb08d7f32c44eb6a887199b675bca8311aa084",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     },
     {
       "key": {
@@ -131,6 +173,30 @@
     },
     {
       "key": {
+        "uuid": "fd4b5bf3_26b6760d",
+        "filename": "src/writer/spirv/builder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-20T19:25:19Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "cfe4618e_0da22840",
+      "range": {
+        "startLine": 58,
+        "startChar": 7,
+        "endLine": 58,
+        "endChar": 26
+      },
+      "revId": "7ceb08d7f32c44eb6a887199b675bca8311aa084",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "60f99a5d_61c74ebc",
         "filename": "src/writer/spirv/builder_test_entry_point_test.cc",
         "patchSetId": 1
@@ -166,6 +232,30 @@
       "side": 1,
       "message": "Ack. I\u0027ll probably do a simple text dump of the instructions. Waiting for it to get annoying first.",
       "parentUuid": "60f99a5d_61c74ebc",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 53
+      },
+      "revId": "7ceb08d7f32c44eb6a887199b675bca8311aa084",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "85ca7acb_e2d3900c",
+        "filename": "src/writer/spirv/builder_test_entry_point_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-20T19:25:19Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8590875a_0d758694",
       "range": {
         "startLine": 37,
         "startChar": 0,
@@ -248,6 +338,30 @@
       "side": 1,
       "message": "Ack",
       "parentUuid": "e859fc81_041abe64",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 60
+      },
+      "revId": "7ceb08d7f32c44eb6a887199b675bca8311aa084",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1d8fabe5_bc39474a",
+        "filename": "src/writer/spirv/builder_test_entry_point_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-20T19:25:19Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "bb278e7e_65ea8c6c",
       "range": {
         "startLine": 71,
         "startChar": 0,
