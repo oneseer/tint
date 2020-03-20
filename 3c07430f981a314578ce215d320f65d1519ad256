@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "edf5e709_da6a7995",
+        "filename": "src/writer/wgsl/generator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 681,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-20T15:29:35Z",
+      "side": 1,
+      "message": "I guess it was a choice to have each statement kind to emit its own newline.\nBut I see how it simplifies EmitStatement since you can do the early return there.",
+      "revId": "3c07430f981a314578ce215d320f65d1519ad256",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "50f4f1a1_36625a0d",
+        "filename": "src/writer/wgsl/generator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 719,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-20T15:29:35Z",
+      "side": 1,
+      "message": "I\u0027m not a great fan of this name for the case value.\nBut that\u0027s an AST issue.\nNo problem in this CL.",
+      "range": {
+        "startLine": 719,
+        "startChar": 27,
+        "endLine": 719,
+        "endChar": 36
+      },
+      "revId": "3c07430f981a314578ce215d320f65d1519ad256",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "33dc9766_47c7e21b",
+        "filename": "src/writer/wgsl/generator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 735,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-20T15:29:35Z",
+      "side": 1,
+      "message": "I think this is a refactoring opportunity.  This pattern is going to happen a lot: brace-surrounded list of statements.",
+      "range": {
+        "startLine": 724,
+        "startChar": 1,
+        "endLine": 735,
+        "endChar": 27
+      },
+      "revId": "3c07430f981a314578ce215d320f65d1519ad256",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    }
+  ]
+}
