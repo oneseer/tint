@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "62b9beb4_fa47b5bc",
+        "filename": "src/writer/wgsl/generator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-20T15:16:09Z",
+      "side": 1,
+      "message": "copy-paste error",
+      "range": {
+        "startLine": 11,
+        "startChar": 42,
+        "endLine": 11,
+        "endChar": 58
+      },
+      "revId": "591718ea3e3e8b9111fd0830e53c9017d50ec7e1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "480636ce_6069d7c7",
+        "filename": "src/writer/wgsl/generator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-20T15:16:09Z",
+      "side": 1,
+      "message": "I guess this parenthesization strategy requires all binary operators to emit their own parentheses.\nFine, as long as it\u0027s consistent.   I suggest adding a comment to that effect in the class declaration.",
+      "revId": "591718ea3e3e8b9111fd0830e53c9017d50ec7e1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
