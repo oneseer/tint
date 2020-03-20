@@ -81,6 +81,24 @@
       "revId": "591718ea3e3e8b9111fd0830e53c9017d50ec7e1",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "abaae699_7df61b2f",
+        "filename": "src/writer/wgsl/generator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-20T17:43:21Z",
+      "side": 1,
+      "message": "I disagree, because it\u0027s a cross-cutting concern that you preserve precedence.\nI think multiple methods have to consistently apply the rule in order for semantics to be preserved.",
+      "parentUuid": "91ca7094_d6ae7f66",
+      "revId": "591718ea3e3e8b9111fd0830e53c9017d50ec7e1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
     }
   ]
 }
