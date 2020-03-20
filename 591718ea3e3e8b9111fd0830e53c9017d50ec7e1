@@ -99,6 +99,24 @@
       "revId": "591718ea3e3e8b9111fd0830e53c9017d50ec7e1",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f01d4c54_670dc468",
+        "filename": "src/writer/wgsl/generator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-20T19:01:03Z",
+      "side": 1,
+      "message": "It\u0027s still an implementation detail. How the class works isn\u0027t effected by how the output is generated. This doesn\u0027t _have_ to bracket every expression, it could figure out precedence. I just choose to do it this way because it\u0027s easier.",
+      "parentUuid": "abaae699_7df61b2f",
+      "revId": "591718ea3e3e8b9111fd0830e53c9017d50ec7e1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
     }
   ]
 }
