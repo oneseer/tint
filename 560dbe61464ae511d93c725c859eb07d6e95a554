@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "868eaae6_e96fcc37",
+        "filename": "src/writer/spirv/binary_writer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-23T20:55:09Z",
+      "side": 1,
+      "message": "nit:  This is slightly confusing given that a builder usually embodies the entire target module.  I\u0027d call out specifically that this won\u0027t write any SPIR-V header.",
+      "revId": "560dbe61464ae511d93c725c859eb07d6e95a554",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50b58a2f_85bbd393",
+        "filename": "src/writer/spirv/binary_writer_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-23T20:55:09Z",
+      "side": 1,
+      "message": "This is slightly weird in that OpNop doesn\u0027t really take parameters.  But fine for test purposes.",
+      "revId": "560dbe61464ae511d93c725c859eb07d6e95a554",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
