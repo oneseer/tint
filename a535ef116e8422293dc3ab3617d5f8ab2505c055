@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "48101a35_4e3d880e",
+        "filename": "src/writer/spirv/binary_writer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-23T20:13:58Z",
+      "side": 1,
+      "message": "This is the wrong thing when you try to write the second instruction.",
+      "range": {
+        "startLine": 42,
+        "startChar": 1,
+        "endLine": 42,
+        "endChar": 41
+      },
+      "revId": "a535ef116e8422293dc3ab3617d5f8ab2505c055",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0286d363_ba706b75",
+        "filename": "src/writer/spirv/binary_writer_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-23T20:13:58Z",
+      "side": 1,
+      "message": "Try writing two instructions.",
+      "revId": "a535ef116e8422293dc3ab3617d5f8ab2505c055",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
