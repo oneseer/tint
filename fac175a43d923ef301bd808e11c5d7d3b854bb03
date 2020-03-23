@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "5eedcb7c_141230c2",
+        "filename": "src/reader/spirv/namer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-23T16:34:45Z",
+      "side": 1,
+      "message": "Because I don\u0027t want to end up with names like a_1_2_3_4_5",
+      "parentUuid": "1fc7fc27_95c8d3d4",
+      "revId": "fac175a43d923ef301bd808e11c5d7d3b854bb03",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d67e730b_bfbc8aaa",
         "filename": "src/reader/spirv/namer.cc",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2020-03-23T14:49:22Z",
       "side": 1,
       "message": "It\u0027s suble and confusing that this stores _back_ into the vector at the same time. Can we make this more obvious.",
+      "revId": "fac175a43d923ef301bd808e11c5d7d3b854bb03",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85aa6629_64dd53de",
+        "filename": "src/reader/spirv/namer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-23T16:34:45Z",
+      "side": 1,
+      "message": "The algorithm is correct and concise. I\u0027ll add a comment.",
+      "parentUuid": "d67e730b_bfbc8aaa",
       "revId": "fac175a43d923ef301bd808e11c5d7d3b854bb03",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "d0941003_8536d5e4",
+        "filename": "src/reader/spirv/namer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-23T16:34:45Z",
+      "side": 1,
+      "message": "I\u0027ll add a comment.",
+      "parentUuid": "aa34a9c4_4e9797d5",
+      "revId": "fac175a43d923ef301bd808e11c5d7d3b854bb03",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "657ec2e2_45887d1f",
         "filename": "src/reader/spirv/namer_test.cc",
         "patchSetId": 1
@@ -64,6 +118,24 @@
       "writtenOn": "2020-03-23T14:49:22Z",
       "side": 1,
       "message": "EXPECT_EQ?",
+      "revId": "fac175a43d923ef301bd808e11c5d7d3b854bb03",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9dc50b5_5f9626f3",
+        "filename": "src/reader/spirv/namer_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-23T16:34:45Z",
+      "side": 1,
+      "message": "One is a string, the other is a const char*",
+      "parentUuid": "657ec2e2_45887d1f",
       "revId": "fac175a43d923ef301bd808e11c5d7d3b854bb03",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
