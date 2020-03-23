@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "35241643_df78437b",
+        "filename": "src/reader/spirv/namer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-23T16:15:44Z",
+      "side": 1,
+      "message": "When there are 4 collisions, your algorithm will make things like\nfoo_1_2_3_4\nrather than \"foo_4\".\n\nAlso, I use stringstreams because traditionally, Android\u0027s C++ library lacks std::to_string for a lot of types.",
+      "parentUuid": "a341a24f_727b91b9",
+      "revId": "2ce210a8e8f7437f736c992d0485c9029a427f39",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d3a57299_b05934ac",
         "filename": "src/reader/spirv/namer.cc",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2020-03-23T14:34:18Z",
       "side": 1,
       "message": "Please do `(name_to_id_.count(derived_name) \u003d\u003d 0)` to match the rest of the code.",
+      "revId": "2ce210a8e8f7437f736c992d0485c9029a427f39",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2864c4d_6f5b8926",
+        "filename": "src/reader/spirv/namer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-23T16:15:44Z",
+      "side": 1,
+      "message": "I think I instinctively do this kind of thing to avoid mistakes like\n    if ( myvar \u003d 0 ) // when I really want to test the value, not set it.",
+      "parentUuid": "d3a57299_b05934ac",
       "revId": "2ce210a8e8f7437f736c992d0485c9029a427f39",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "36f833af_cc3d1583",
+        "filename": "src/reader/spirv/namer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-23T16:15:44Z",
+      "side": 1,
+      "message": "No.\nA derived name is different from the original name. Only an original name has a SPIR-V ID associated with it.\nWhen you do a lookup in this map for a name that\u0027s not already there, then the map will create an entry for you, and zero-initialize the value, hence the zero.\n\nThis is just how I\u0027m using it, and I get to make up the rules.  :-)",
+      "parentUuid": "2d2115cc_e8d109ff",
+      "revId": "2ce210a8e8f7437f736c992d0485c9029a427f39",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ff99b8c9_931d1303",
         "filename": "src/reader/spirv/namer_test.cc",
         "patchSetId": 2
@@ -64,6 +118,24 @@
       "writtenOn": "2020-03-23T14:34:18Z",
       "side": 1,
       "message": "This would also work with just an `EXPECT_EQ`",
+      "revId": "2ce210a8e8f7437f736c992d0485c9029a427f39",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "678bf80f_2f8c2904",
+        "filename": "src/reader/spirv/namer_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-23T16:15:44Z",
+      "side": 1,
+      "message": "One returns a string, and the other is a const char*  ??",
+      "parentUuid": "ff99b8c9_931d1303",
       "revId": "2ce210a8e8f7437f736c992d0485c9029a427f39",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
