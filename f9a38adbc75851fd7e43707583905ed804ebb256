@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "43982e07_59bc7827",
+        "filename": "src/reader/spirv/parser_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-23T21:02:20Z",
+      "side": 1,
+      "message": "nit: this is fine for now, but I\u0027m assuming there are going to be a lot of these in the future and we\u0027ll probably want them to be individual if statements.\n\n```\nif (!RegisterExtendedInstructionImports()) {\n  return false;\n}\nif (!RegisteruserNames()) {\n  return false;\n}\nreturn true;\n```",
+      "revId": "f9a38adbc75851fd7e43707583905ed804ebb256",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
