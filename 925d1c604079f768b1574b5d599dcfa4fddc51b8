@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "80f06e5e_5c475a4c",
+        "filename": "src/reader/spirv/namer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-23T14:25:12Z",
+      "side": 1,
+      "message": "Have to make sure the name doesn\u0027t start with a `_` or a number. `IDENT [a-zA-Z][0-9a-zA-Z_]*`",
+      "revId": "925d1c604079f768b1574b5d599dcfa4fddc51b8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "645433fd_5c2e2b7f",
+        "filename": "src/reader/spirv/namer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-23T14:25:12Z",
+      "side": 1,
+      "message": "The `_` is an invalid name in WGSL. The name can\u0027t start with an `_`",
+      "revId": "925d1c604079f768b1574b5d599dcfa4fddc51b8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e95ce7b9_de378c7c",
+        "filename": "src/reader/spirv/namer_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-23T14:25:12Z",
+      "side": 1,
+      "message": "Why not just `EXPECT_EQ(Namer::Sanitize(\"\"), \"\");`?",
+      "revId": "925d1c604079f768b1574b5d599dcfa4fddc51b8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4f260f8_9f8b88a1",
+        "filename": "src/reader/spirv/namer_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-23T14:25:12Z",
+      "side": 1,
+      "message": "This name is invalid",
+      "revId": "925d1c604079f768b1574b5d599dcfa4fddc51b8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f13e0575_3afb8018",
+        "filename": "src/reader/spirv/namer_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-23T14:25:12Z",
+      "side": 1,
+      "message": "This name is invalid",
+      "revId": "925d1c604079f768b1574b5d599dcfa4fddc51b8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9bf4696_6674c502",
+        "filename": "src/reader/spirv/namer_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-23T14:25:12Z",
+      "side": 1,
+      "message": "Add a test which has the original name starting with a number as that\u0027s not valid in WGSL.",
+      "revId": "925d1c604079f768b1574b5d599dcfa4fddc51b8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
