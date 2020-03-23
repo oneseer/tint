@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1fc7fc27_95c8d3d4",
+        "filename": "src/reader/spirv/namer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-23T14:49:22Z",
+      "side": 1,
+      "message": "This is doing like the previous and creating and throwing away string streams. Why not just use one throughout?",
+      "revId": "fac175a43d923ef301bd808e11c5d7d3b854bb03",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d67e730b_bfbc8aaa",
+        "filename": "src/reader/spirv/namer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-23T14:49:22Z",
+      "side": 1,
+      "message": "It\u0027s suble and confusing that this stores _back_ into the vector at the same time. Can we make this more obvious.",
+      "revId": "fac175a43d923ef301bd808e11c5d7d3b854bb03",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa34a9c4_4e9797d5",
+        "filename": "src/reader/spirv/namer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-23T14:49:22Z",
+      "side": 1,
+      "message": "Why not do this in the loop above instead of iterating twice?",
+      "revId": "fac175a43d923ef301bd808e11c5d7d3b854bb03",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "657ec2e2_45887d1f",
+        "filename": "src/reader/spirv/namer_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-23T14:49:22Z",
+      "side": 1,
+      "message": "EXPECT_EQ?",
+      "revId": "fac175a43d923ef301bd808e11c5d7d3b854bb03",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
