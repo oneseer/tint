@@ -52,6 +52,24 @@
       "revId": "0f304ba71ba6c2ae17b629c9ce1654db087fa58c",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "843f8c5c_97320e01",
+        "filename": "src/reader/spirv/namer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-23T16:46:27Z",
+      "side": 1,
+      "message": "Nah, I was talking about a different code review.  :-)",
+      "parentUuid": "c821785d_13f854c8",
+      "revId": "0f304ba71ba6c2ae17b629c9ce1654db087fa58c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     }
   ]
 }
