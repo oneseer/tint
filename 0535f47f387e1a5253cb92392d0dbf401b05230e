@@ -69,6 +69,24 @@
       "revId": "0535f47f387e1a5253cb92392d0dbf401b05230e",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57af5f56_e0c48b0d",
+        "filename": "src/reader/spirv/namer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-23T16:49:43Z",
+      "side": 1,
+      "message": "I see in a later CL that I do use collision detection on SuggestName to make sure I faithfully transmit an entry point name.  But now that I think about it I think I can avoid the problem by  reordering a bit.",
+      "parentUuid": "736629eb_f3680e7f",
+      "revId": "0535f47f387e1a5253cb92392d0dbf401b05230e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
     }
   ]
 }
