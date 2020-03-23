@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1ded862c_0d29e4a5",
+        "filename": "src/reader/spirv/namer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-23T14:42:48Z",
+      "side": 1,
+      "message": "What does it mean if member_index \u003e member_names.size?",
+      "revId": "0535f47f387e1a5253cb92392d0dbf401b05230e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b4e53ef_4f4be4d0",
+        "filename": "src/reader/spirv/namer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-23T14:42:48Z",
+      "side": 1,
+      "message": "Does it matter that the name was newly registered?",
+      "revId": "0535f47f387e1a5253cb92392d0dbf401b05230e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
