@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "730ed051_76bbac8e",
+        "filename": "src/reader/spirv/namer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-23T16:43:29Z",
+      "side": 1,
+      "message": "Ack. Mis-interpreted the string you were generating.",
+      "parentUuid": "35241643_df78437b",
+      "revId": "2ce210a8e8f7437f736c992d0485c9029a427f39",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d3a57299_b05934ac",
         "filename": "src/reader/spirv/namer.cc",
         "patchSetId": 2
@@ -66,6 +84,24 @@
       "side": 1,
       "message": "I think I instinctively do this kind of thing to avoid mistakes like\n    if ( myvar \u003d 0 ) // when I really want to test the value, not set it.",
       "parentUuid": "d3a57299_b05934ac",
+      "revId": "2ce210a8e8f7437f736c992d0485c9029a427f39",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cbf03ac6_73558f73",
+        "filename": "src/reader/spirv/namer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-23T16:43:29Z",
+      "side": 1,
+      "message": "I know why it\u0027s done, I just find it more confusing to read.",
+      "parentUuid": "b2864c4d_6f5b8926",
       "revId": "2ce210a8e8f7437f736c992d0485c9029a427f39",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
