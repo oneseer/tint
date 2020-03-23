@@ -16,6 +16,24 @@
       "revId": "f9a38adbc75851fd7e43707583905ed804ebb256",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a65262e1_2514fee8",
+        "filename": "src/reader/spirv/parser_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-23T21:40:16Z",
+      "side": 1,
+      "message": "Yeah, I know.  :-)\n\nOne good reason to have separate statements like that is to make it easier to single-step in a debugger.  But I prefer to not put bugs in in the first place. :-)",
+      "parentUuid": "43982e07_59bc7827",
+      "revId": "f9a38adbc75851fd7e43707583905ed804ebb256",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     }
   ]
 }
