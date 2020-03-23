@@ -56,17 +56,19 @@ Builder::Builder() = default;
 Builder::~Builder() = default;
 
 bool Builder::Build(const ast::Module& m) {
-  push_preamble(spv::Op::OpCapability, {Operand::Int(SpvCapabilityShader)});
-  push_preamble(spv::Op::OpCapability,
-                {Operand::Int(SpvCapabilityVulkanMemoryModel)});
+  push_preamble("Capability", spv::Op::OpCapability,
+                {Operand::Int("Shader", SpvCapabilityShader)});
+  push_preamble(
+      "Capability", spv::Op::OpCapability,
+      {Operand::Int("VulkanMemoryModel", SpvCapabilityVulkanMemoryModel)});
 
   for (const auto& imp : m.imports()) {
     GenerateImport(imp.get());
   }
 
-  push_preamble(spv::Op::OpMemoryModel,
-                {Operand::Int(SpvAddressingModelLogical),
-                 Operand::Int(SpvMemoryModelVulkanKHR)});
+  push_preamble("MemoryModel", spv::Op::OpMemoryModel,
+                {Operand::Int("Logical", SpvAddressingModelLogical),
+                 Operand::Int("VulkanKHR", SpvMemoryModelVulkanKHR)});
 
   for (const auto& ep : m.entry_points()) {
     if (!GenerateEntryPoint(ep.get())) {
@@ -78,7 +80,7 @@ bool Builder::Build(const ast::Module& m) {
 }
 
 Operand Builder::result_op() {
-  return Operand::Int(next_id());
+  return Operand::Int("result_id", next_id());
 }
 
 uint32_t Builder::total_size() const {
@@ -128,8 +130,9 @@ bool Builder::GenerateEntryPoint(ast::EntryPoint* ep) {
     return false;
   }
 
-  push_preamble(spv::Op::OpEntryPoint,
-                {Operand::Int(stage), Operand::Int(id), Operand::String(name)});
+  push_preamble("EntryPoint", spv::Op::OpEntryPoint,
+                {Operand::Int("stage", stage), Operand::Int("func_id", id),
+                 Operand::String("name", name)});
 
   return true;
 }
@@ -138,7 +141,8 @@ void Builder::GenerateImport(ast::Import* imp) {
   auto op = result_op();
   auto id = op.to_i();
 
-  push_preamble(spv::Op::OpExtInstImport, {op, Operand::String(imp->path())});
+  push_preamble("ExtInstImport", spv::Op::OpExtInstImport,
+                {op, Operand::String("path", imp->path())});
 
   import_name_to_id_[imp->name()] = id;
 }

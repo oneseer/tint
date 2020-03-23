@@ -23,41 +23,52 @@ namespace spirv {
 using OperandTest = testing::Test;
 
 TEST_F(OperandTest, CreateFloat) {
-  auto o = Operand::Float(1.2f);
+  auto o = Operand::Float("val", 1.2f);
   EXPECT_TRUE(o.IsFloat());
   EXPECT_FLOAT_EQ(o.to_f(), 1.2);
 }
 
 TEST_F(OperandTest, CreateInt) {
-  auto o = Operand::Int(1);
+  auto o = Operand::Int("val", 1);
   EXPECT_TRUE(o.IsInt());
   EXPECT_EQ(o.to_i(), 1);
 }
 
 TEST_F(OperandTest, CreateString) {
-  auto o = Operand::String("my string");
+  auto o = Operand::String("val", "my string");
   EXPECT_TRUE(o.IsString());
   EXPECT_EQ(o.to_s(), "my string");
 }
 
 TEST_F(OperandTest, Length_Float) {
-  auto o = Operand::Float(1.2f);
+  auto o = Operand::Float("val", 1.2f);
   EXPECT_EQ(o.length(), 1);
 }
 
 TEST_F(OperandTest, Length_Int) {
-  auto o = Operand::Int(1);
+  auto o = Operand::Int("val", 1);
   EXPECT_EQ(o.length(), 1);
 }
 
 TEST_F(OperandTest, Length_String) {
-  auto o = Operand::String("my string");
+  auto o = Operand::String("val", "my string");
   EXPECT_EQ(o.length(), 3);
 }
 
 TEST_F(OperandTest, Length_String_Empty) {
-  auto o = Operand::String("");
+  auto o = Operand::String("val", "");
   EXPECT_EQ(o.length(), 1);
+}
+
+TEST_F(OperandTest, ToDebug) {
+  auto s = Operand::String("val", "my_string");
+  EXPECT_EQ(s.to_debug(), "my_string(val)");
+
+  auto i = Operand::Int("val", 2);
+  EXPECT_EQ(i.to_debug(), "2(val)");
+
+  auto f = Operand::Float("val", 3.4f);
+  EXPECT_EQ(f.to_debug(), "3.400000(val)");
 }
 
 }  // namespace spirv

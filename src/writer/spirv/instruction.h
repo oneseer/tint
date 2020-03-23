@@ -28,9 +28,12 @@ namespace spirv {
 class Instruction {
  public:
   /// Constructor
+  /// @param name the instruction debug name
   /// @param op the op to generate
   /// @param operands the operand values for the instruction
-  Instruction(spv::Op op, std::vector<Operand> operands);
+  Instruction(const std::string& name,
+              spv::Op op,
+              std::vector<Operand> operands);
   /// Copy Constructor
   Instruction(const Instruction&) = default;
   ~Instruction();
@@ -44,7 +47,11 @@ class Instruction {
   /// @returns the number of uint32_t's needed to hold the instruction
   uint32_t word_length() const;
 
+  /// @returns the debug version of the instruction
+  std::string to_debug() const;
+
  private:
+  std::string name_;
   spv::Op op_ = spv::Op::OpNop;
   std::vector<Operand> operands_;
 };

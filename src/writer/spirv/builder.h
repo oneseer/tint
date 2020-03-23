@@ -74,42 +74,57 @@ class Builder {
   void iterate(std::function<void(const Instruction&)> cb) const;
 
   /// Adds an instruction to the preamble
+  /// @param name the debug name
   /// @param op the op to set
   /// @param operands the operands for the instruction
-  void push_preamble(spv::Op op, const std::vector<Operand>& operands) {
-    preamble_.push_back(Instruction{op, operands});
+  void push_preamble(const std::string& name,
+                     spv::Op op,
+                     const std::vector<Operand>& operands) {
+    preamble_.push_back(Instruction{name, op, operands});
   }
   /// @returns the preamble
   const std::vector<Instruction>& preamble() const { return preamble_; }
   /// Adds an instruction to the debug
+  /// @param name the debug name
   /// @param op the op to set
   /// @param operands the operands for the instruction
-  void push_debug(spv::Op op, const std::vector<Operand>& operands) {
-    debug_.push_back(Instruction{op, operands});
+  void push_debug(const std::string& name,
+                  spv::Op op,
+                  const std::vector<Operand>& operands) {
+    debug_.push_back(Instruction{name, op, operands});
   }
   /// @returns the debug instructions
   const std::vector<Instruction>& debug() const { return debug_; }
   /// Adds an instruction to the types
+  /// @param name the debug name
   /// @param op the op to set
   /// @param operands the operands for the instruction
-  void push_type(spv::Op op, const std::vector<Operand>& operands) {
-    types_.push_back(Instruction{op, operands});
+  void push_type(const std::string& name,
+                 spv::Op op,
+                 const std::vector<Operand>& operands) {
+    types_.push_back(Instruction{name, op, operands});
   }
   /// @returns the type instructions
   const std::vector<Instruction>& type() const { return types_; }
   /// Adds an instruction to the instruction list
+  /// @param name the debug name
   /// @param op the op to set
   /// @param operands the operands for the instruction
-  void push_inst(spv::Op op, const std::vector<Operand>& operands) {
-    instructions_.push_back(Instruction{op, operands});
+  void push_inst(const std::string& name,
+                 spv::Op op,
+                 const std::vector<Operand>& operands) {
+    instructions_.push_back(Instruction{name, op, operands});
   }
   /// @returns the instruction list
   const std::vector<Instruction>& inst() const { return instructions_; }
   /// Adds an instruction to the annotations
+  /// @param name the debug name
   /// @param op the op to set
   /// @param operands the operands for the instruction
-  void push_annot(spv::Op op, const std::vector<Operand>& operands) {
-    annotations_.push_back(Instruction{op, operands});
+  void push_annot(const std::string& name,
+                  spv::Op op,
+                  const std::vector<Operand>& operands) {
+    annotations_.push_back(Instruction{name, op, operands});
   }
   /// @returns the annotations
   const std::vector<Instruction>& annot() const { return annotations_; }

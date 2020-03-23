@@ -24,8 +24,9 @@ namespace spirv {
 using InstructionTest = testing::Test;
 
 TEST_F(InstructionTest, Create) {
-  Instruction i(spv::Op::OpEntryPoint, {Operand::Float(1.2f), Operand::Int(1),
-                                        Operand::String("my_str")});
+  Instruction i("EntryPoint", spv::Op::OpEntryPoint,
+                {Operand::Float("val", 1.2f), Operand::Int("val", 1),
+                 Operand::String("val", "my_str")});
   EXPECT_EQ(i.opcode(), spv::Op::OpEntryPoint);
   ASSERT_EQ(i.operands().size(), 3);
 
@@ -41,9 +42,18 @@ TEST_F(InstructionTest, Create) {
 }
 
 TEST_F(InstructionTest, Length) {
-  Instruction i(spv::Op::OpEntryPoint, {Operand::Float(1.2f), Operand::Int(1),
-                                        Operand::String("my_str")});
+  Instruction i("EntryPoint", spv::Op::OpEntryPoint,
+                {Operand::Float("val", 1.2f), Operand::Int("val", 1),
+                 Operand::String("val", "my_str")});
   EXPECT_EQ(i.word_length(), 5);
+}
+
+TEST_F(InstructionTest, ToDebug) {
+  Instruction i("EntryPoint", spv::Op::OpEntryPoint,
+                {Operand::Float("name", 1.2f), Operand::Int("result", 1),
+                 Operand::String("val", "my_str")});
+  EXPECT_EQ(i.to_debug(),
+            "15(EntryPoint) 1.200000(name) 1(result) my_str(val)");
 }
 
 }  // namespace spirv

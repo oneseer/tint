@@ -14,14 +14,17 @@
 
 #include "src/writer/spirv/instruction.h"
 
+#include <sstream>
 #include <utility>
 
 namespace tint {
 namespace writer {
 namespace spirv {
 
-Instruction::Instruction(spv::Op op, std::vector<Operand> operands)
-    : op_(op), operands_(std::move(operands)) {}
+Instruction::Instruction(const std::string& name,
+                         spv::Op op,
+                         std::vector<Operand> operands)
+    : name_(name), op_(op), operands_(std::move(operands)) {}
 
 Instruction::~Instruction() = default;
 
@@ -31,6 +34,17 @@ uint32_t Instruction::word_length() const {
     size += op.length();
   }
   return size;
+}
+
+std::string Instruction::to_debug() const {
+  std::ostringstream out;
+
+  out << static_cast<uint32_t>(op_) << "(" << name_ << ")";
+  for (const auto& operand : operands_) {
+    out << " " << operand.to_debug();
+  }
+
+  return out.str();
 }
 
 }  // namespace spirv

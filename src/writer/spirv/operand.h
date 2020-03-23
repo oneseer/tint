@@ -30,21 +30,25 @@ class Operand {
   enum Kind { kInt = 0, kFloat, kString };
 
   /// Creates a float operand
+  /// @param name the operand name
   /// @param val the float value
   /// @returns the operand
-  static Operand Float(float val);
+  static Operand Float(const std::string& name, float val);
   /// Creates an int operand
+  /// @param name the operand name
   /// @param val the int value
   /// @returns the operand
-  static Operand Int(uint32_t val);
+  static Operand Int(const std::string& name, uint32_t val);
   /// Creates a string operand
+  /// @param name the operand name
   /// @param val the string value
   /// @returns the operand
-  static Operand String(const std::string& val);
+  static Operand String(const std::string& name, const std::string& val);
 
   /// Constructor
+  /// @param name the operand name
   /// @param kind the type of operand
-  explicit Operand(Kind kind);
+  explicit Operand(const std::string& name, Kind kind);
   /// Copy Constructor
   Operand(const Operand&) = default;
   ~Operand();
@@ -76,8 +80,12 @@ class Operand {
   /// @returns the string value
   const std::string& to_s() const { return str_val_; }
 
+  /// @returns the debug version of the operand
+  std::string to_debug() const;
+
  private:
   Kind kind_ = Kind::kInt;
+  std::string name_;
   float float_val_ = 0.0;
   uint32_t int_val_ = 0;
   std::string str_val_;

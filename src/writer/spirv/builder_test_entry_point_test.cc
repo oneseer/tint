@@ -36,12 +36,8 @@ TEST_F(BuilderTest, EntryPoint) {
 
   auto preamble = b.preamble();
   ASSERT_EQ(preamble.size(), 1);
-  EXPECT_EQ(preamble[0].opcode(), spv::Op::OpEntryPoint);
-
-  ASSERT_TRUE(preamble[0].operands().size() >= 3);
-  EXPECT_EQ(preamble[0].operands()[0].to_i(), SpvExecutionModelFragment);
-  EXPECT_EQ(preamble[0].operands()[1].to_i(), 2);
-  EXPECT_EQ(preamble[0].operands()[2].to_s(), "main");
+  EXPECT_EQ(preamble[0].to_debug(),
+            "15(EntryPoint) 4(stage) 2(func_id) main(name)");
 }
 
 TEST_F(BuilderTest, EntryPoint_WithoutName) {
@@ -53,12 +49,8 @@ TEST_F(BuilderTest, EntryPoint_WithoutName) {
 
   auto preamble = b.preamble();
   ASSERT_EQ(preamble.size(), 1);
-  EXPECT_EQ(preamble[0].opcode(), spv::Op::OpEntryPoint);
-
-  ASSERT_TRUE(preamble[0].operands().size() >= 3);
-  EXPECT_EQ(preamble[0].operands()[0].to_i(), SpvExecutionModelGLCompute);
-  EXPECT_EQ(preamble[0].operands()[1].to_i(), 3);
-  EXPECT_EQ(preamble[0].operands()[2].to_s(), "compute_main");
+  EXPECT_EQ(preamble[0].to_debug(),
+            "15(EntryPoint) 5(stage) 3(func_id) compute_main(name)");
 }
 
 TEST_F(BuilderTest, EntryPoint_BadFunction) {

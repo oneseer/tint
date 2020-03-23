@@ -42,7 +42,7 @@ TEST_F(BinaryWriterTest, Preamble) {
 
 TEST_F(BinaryWriterTest, Float) {
   Builder b;
-  b.push_preamble(spv::Op::OpNop, {Operand::Float(2.4f)});
+  b.push_preamble("Nop", spv::Op::OpNop, {Operand::Float("val", 2.4f)});
   BinaryWriter bw;
   ASSERT_TRUE(bw.Write(b));
 
@@ -55,7 +55,7 @@ TEST_F(BinaryWriterTest, Float) {
 
 TEST_F(BinaryWriterTest, Int) {
   Builder b;
-  b.push_preamble(spv::Op::OpNop, {Operand::Int(2)});
+  b.push_preamble("Nop", spv::Op::OpNop, {Operand::Int("val", 2)});
   BinaryWriter bw;
   ASSERT_TRUE(bw.Write(b));
 
@@ -66,7 +66,7 @@ TEST_F(BinaryWriterTest, Int) {
 
 TEST_F(BinaryWriterTest, String) {
   Builder b;
-  b.push_preamble(spv::Op::OpNop, {Operand::String("my_string")});
+  b.push_preamble("Nop", spv::Op::OpNop, {Operand::String("val", "my_string")});
   BinaryWriter bw;
   ASSERT_TRUE(bw.Write(b));
 
@@ -90,7 +90,7 @@ TEST_F(BinaryWriterTest, String) {
 
 TEST_F(BinaryWriterTest, String_Multiple4Length) {
   Builder b;
-  b.push_preamble(spv::Op::OpNop, {Operand::String("mystring")});
+  b.push_preamble("Nop", spv::Op::OpNop, {Operand::String("val", "mystring")});
   BinaryWriter bw;
   ASSERT_TRUE(bw.Write(b));
 

@@ -21,27 +21,28 @@ namespace writer {
 namespace spirv {
 
 // static
-Operand Operand::Float(float val) {
-  Operand o(Kind::kFloat);
+Operand Operand::Float(const std::string& name, float val) {
+  Operand o(name, Kind::kFloat);
   o.set_float(val);
   return o;
 }
 
 // static
-Operand Operand::Int(uint32_t val) {
-  Operand o(Kind::kInt);
+Operand Operand::Int(const std::string& name, uint32_t val) {
+  Operand o(name, Kind::kInt);
   o.set_int(val);
   return o;
 }
 
 // static
-Operand Operand::String(const std::string& val) {
-  Operand o(Kind::kString);
+Operand Operand::String(const std::string& name, const std::string& val) {
+  Operand o(name, Kind::kString);
   o.set_string(val);
   return o;
 }
 
-Operand::Operand(Kind kind) : kind_(kind) {}
+Operand::Operand(const std::string& name, Kind kind)
+    : kind_(kind), name_(name) {}
 
 Operand::~Operand() = default;
 
@@ -59,6 +60,18 @@ uint32_t Operand::length() const {
       break;
   }
   return val;
+}
+
+std::string Operand::to_debug() const {
+  switch (kind_) {
+    case Kind::kInt:
+      return std::to_string(int_val_) + "(" + name_ + ")";
+    case Kind::kFloat:
+      return std::to_string(float_val_) + "(" + name_ + ")";
+    case Kind::kString:
+      return str_val_ + "(" + name_ + ")";
+  }
+  return "Invalid kind";
 }
 
 }  // namespace spirv

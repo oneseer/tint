@@ -37,13 +37,12 @@ TEST_F(BuilderTest, InsertsPreambleWithImport) {
   ASSERT_EQ(b.preamble().size(), 4);
 
   auto pre = b.preamble();
-  EXPECT_EQ(pre[0].opcode(), spv::Op::OpCapability);
-  EXPECT_EQ(pre[0].operands()[0].to_i(), SpvCapabilityShader);
-  EXPECT_EQ(pre[1].opcode(), spv::Op::OpCapability);
-  EXPECT_EQ(pre[1].operands()[0].to_i(), SpvCapabilityVulkanMemoryModel);
-  EXPECT_EQ(pre[2].opcode(), spv::Op::OpExtInstImport);
-  EXPECT_EQ(pre[2].operands()[1].to_s(), "GLSL.std.450");
-  EXPECT_EQ(pre[3].opcode(), spv::Op::OpMemoryModel);
+  ASSERT_TRUE(pre.size() >= 4);
+  EXPECT_EQ(pre[0].to_debug(), "17(Capability) 1(Shader)");
+  EXPECT_EQ(pre[1].to_debug(), "17(Capability) 5345(VulkanMemoryModel)");
+  EXPECT_EQ(pre[2].to_debug(),
+            "11(ExtInstImport) 1(result_id) GLSL.std.450(path)");
+  EXPECT_EQ(pre[3].to_debug(), "14(MemoryModel) 0(Logical) 3(VulkanKHR)");
 }
 
 TEST_F(BuilderTest, InsertsPreambleWithoutImport) {
