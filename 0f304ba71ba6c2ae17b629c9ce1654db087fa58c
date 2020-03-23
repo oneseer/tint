@@ -34,6 +34,24 @@
       "revId": "0f304ba71ba6c2ae17b629c9ce1654db087fa58c",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c821785d_13f854c8",
+        "filename": "src/reader/spirv/namer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-23T16:44:30Z",
+      "side": 1,
+      "message": "Why do you need \u0026\u0026? It\u0027s all the same statement",
+      "parentUuid": "c6d71d4e_41b842c9",
+      "revId": "0f304ba71ba6c2ae17b629c9ce1654db087fa58c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     }
   ]
 }
