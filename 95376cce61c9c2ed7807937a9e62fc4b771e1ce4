@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f8556e3f_1722bc44",
+        "filename": "src/reader/spirv/parser_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-23T21:07:49Z",
+      "side": 1,
+      "message": "...",
+      "revId": "95376cce61c9c2ed7807937a9e62fc4b771e1ce4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c7266b1_ae329c22",
+        "filename": "src/reader/spirv/parser_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-23T21:07:49Z",
+      "side": 1,
+      "message": "You could do this as `, \"\", name` so the WGSL generates as `entry_point fragment \u003d \"main\"` instead of `entry_point fragment as \"main\" \u003d \"main\"`",
+      "revId": "95376cce61c9c2ed7807937a9e62fc4b771e1ce4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
