@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "57154c25_b28e7902",
+        "filename": "src/reader/spirv/namer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-23T14:37:23Z",
+      "side": 1,
+      "message": "nit: Don\u0027t need to store `sanitized_suggested_name` just `SaveName(id, FindUnusedDerivedname(Sanitize(suggested_name)))` would work.",
+      "revId": "0f304ba71ba6c2ae17b629c9ce1654db087fa58c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
