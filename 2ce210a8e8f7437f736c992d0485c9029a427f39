@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a341a24f_727b91b9",
+        "filename": "src/reader/spirv/namer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-23T14:34:18Z",
+      "side": 1,
+      "message": "This doesn\u0027t seem like it\u0027s going to save much over just straight string concat.\n\n```\nstd::stringstream new_name_stream\nfor (size_t i \u003d 0;; ++i) {\n  if (i \u003e 0) {\n    new_name_stream \u003c\u003c \"_ \u003c\u003c i;\n  }\n  if (name_to_id_.count(new_name_stream.str()) \u003d\u003d 0) {\n    break;\n  }\n}\nreturn new_name_stream.str();\n```",
+      "revId": "2ce210a8e8f7437f736c992d0485c9029a427f39",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3a57299_b05934ac",
+        "filename": "src/reader/spirv/namer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-23T14:34:18Z",
+      "side": 1,
+      "message": "Please do `(name_to_id_.count(derived_name) \u003d\u003d 0)` to match the rest of the code.",
+      "revId": "2ce210a8e8f7437f736c992d0485c9029a427f39",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d2115cc_e8d109ff",
+        "filename": "src/reader/spirv/namer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-23T14:34:18Z",
+      "side": 1,
+      "message": "Why is a derived name 0? Won\u0027t it map to the SPIR-V of the original ID before it was made unique?",
+      "revId": "2ce210a8e8f7437f736c992d0485c9029a427f39",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff99b8c9_931d1303",
+        "filename": "src/reader/spirv/namer_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-23T14:34:18Z",
+      "side": 1,
+      "message": "This would also work with just an `EXPECT_EQ`",
+      "revId": "2ce210a8e8f7437f736c992d0485c9029a427f39",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
