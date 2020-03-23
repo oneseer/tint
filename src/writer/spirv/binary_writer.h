@@ -32,13 +32,18 @@ class BinaryWriter {
 
   /// Writes the given builder data into a binary
   /// @param builder the builder to assemble from
-  /// @returns true on success
-  bool Write(const Builder& builder);
+  void Write(const Builder& builder);
+
+  /// Writes the given instruction into the binary
+  /// @param inst the instruction to assemble
+  void WriteInstruction(const Instruction& inst);
 
   /// @returns the assembled SPIR-V
   const std::vector<uint32_t>& result() const { return out_; }
 
  private:
+  void process_header(uint32_t bound);
+  void process_instruction(const Instruction& inst);
   void process_op(const Operand& op);
 
   /// Word index of the next word to fill.

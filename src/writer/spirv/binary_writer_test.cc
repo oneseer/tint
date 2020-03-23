@@ -29,7 +29,7 @@ using BinaryWriterTest = testing::Test;
 TEST_F(BinaryWriterTest, Preamble) {
   Builder b;
   BinaryWriter bw;
-  ASSERT_TRUE(bw.Write(b));
+  bw.Write(b);
 
   auto res = bw.result();
   ASSERT_EQ(res.size(), 5);
@@ -44,7 +44,7 @@ TEST_F(BinaryWriterTest, Float) {
   Builder b;
   b.push_preamble(spv::Op::OpNop, {Operand::Float(2.4f)});
   BinaryWriter bw;
-  ASSERT_TRUE(bw.Write(b));
+  bw.Write(b);
 
   auto res = bw.result();
   ASSERT_EQ(res.size(), 7);
@@ -57,7 +57,7 @@ TEST_F(BinaryWriterTest, Int) {
   Builder b;
   b.push_preamble(spv::Op::OpNop, {Operand::Int(2)});
   BinaryWriter bw;
-  ASSERT_TRUE(bw.Write(b));
+  bw.Write(b);
 
   auto res = bw.result();
   ASSERT_EQ(res.size(), 7);
@@ -68,7 +68,7 @@ TEST_F(BinaryWriterTest, String) {
   Builder b;
   b.push_preamble(spv::Op::OpNop, {Operand::String("my_string")});
   BinaryWriter bw;
-  ASSERT_TRUE(bw.Write(b));
+  bw.Write(b);
 
   auto res = bw.result();
   ASSERT_EQ(res.size(), 9);
@@ -92,7 +92,7 @@ TEST_F(BinaryWriterTest, String_Multiple4Length) {
   Builder b;
   b.push_preamble(spv::Op::OpNop, {Operand::String("mystring")});
   BinaryWriter bw;
-  ASSERT_TRUE(bw.Write(b));
+  bw.Write(b);
 
   auto res = bw.result();
   ASSERT_EQ(res.size(), 9);
@@ -110,6 +110,18 @@ TEST_F(BinaryWriterTest, String_Multiple4Length) {
   EXPECT_EQ(v[9], '\0');
   EXPECT_EQ(v[10], '\0');
   EXPECT_EQ(v[11], '\0');
+}
+
+TEST_F(BinaryWriterTest, TestInstructionWriter) {
+  Instruction i{spv::Op::OpNop, {Operand::Int(2)}};
+  BinaryWriter bw;
+  bw.WriteInstruction(i);
+
+  auto res = bw.result();
+  // This is 7 because we still have to write out the preamble in order to
+  // get a successfuly disassembly
+  ASSERT_EQ(res.size(), 7);
+  EXPECT_EQ(res[6], 2);
 }
 
 }  // namespace spirv

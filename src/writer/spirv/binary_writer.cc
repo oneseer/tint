@@ -31,24 +31,34 @@ BinaryWriter::BinaryWriter() = default;
 
 BinaryWriter::~BinaryWriter() = default;
 
-bool BinaryWriter::Write(const Builder& builder) {
+void BinaryWriter::Write(const Builder& builder) {
   out_.resize(builder.total_size(), 0);
+  process_header(builder.id_bound());
+  builder.iterate(
+      [this](const Instruction& inst) { this->process_instruction(inst); });
+}
 
+void BinaryWriter::WriteInstruction(const Instruction& inst) {
+  out_.resize(5 + inst.word_length(), 0);
+  process_header(9999);
+  process_instruction(inst);
+}
+
+void BinaryWriter::process_header(uint32_t bound) {
   out_[idx_++] = spv::MagicNumber;
   out_[idx_++] = 0x00010300;  // Version 1.3
   out_[idx_++] = kGeneratorId;
-  out_[idx_++] = builder.id_bound();
+  out_[idx_++] = bound;
   out_[idx_++] = 0;
+}
 
-  builder.iterate([this](const Instruction& inst) {
-    out_[idx_++] =
-        inst.word_length() << 16 | static_cast<uint32_t>(inst.opcode());
+void BinaryWriter::process_instruction(const Instruction& inst) {
+  out_[idx_++] =
+      inst.word_length() << 16 | static_cast<uint32_t>(inst.opcode());
 
-    for (const auto& op : inst.operands()) {
-      process_op(op);
-    }
-  });
-  return true;
+  for (const auto& op : inst.operands()) {
+    process_op(op);
+  }
 }
 
 void BinaryWriter::process_op(const Operand& op) {
