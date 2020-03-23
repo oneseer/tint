@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5681647f_f4ace501",
+        "filename": "src/reader/spirv/enum_converter.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-23T21:04:57Z",
+      "side": 1,
+      "message": "explicit",
+      "revId": "81b290ff018e7ca7934486d4b4d4f5acca038b7c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aca2bb99_37eefc18",
+        "filename": "src/reader/spirv/enum_converter_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-23T21:04:57Z",
+      "side": 1,
+      "message": "Can you create an operator\u003c\u003c for this, look at some of the other test suites which use INSTANTIATE_TEST_SUITE_P. That way we get readable names if the test fails instead of some random memory address.",
+      "revId": "81b290ff018e7ca7934486d4b4d4f5acca038b7c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
