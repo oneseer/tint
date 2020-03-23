@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "04b97c97_3c9f6e14",
+        "filename": "src/reader/spirv/namer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-23T16:35:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "80f06e5e_5c475a4c",
+      "revId": "925d1c604079f768b1574b5d599dcfa4fddc51b8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "645433fd_5c2e2b7f",
         "filename": "src/reader/spirv/namer.h",
         "patchSetId": 1
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "74d27c83_e84ea00e",
+        "filename": "src/reader/spirv/namer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-23T16:35:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "645433fd_5c2e2b7f",
+      "revId": "925d1c604079f768b1574b5d599dcfa4fddc51b8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e95ce7b9_de378c7c",
         "filename": "src/reader/spirv/namer_test.cc",
         "patchSetId": 1
@@ -47,6 +83,24 @@
       "writtenOn": "2020-03-23T14:25:12Z",
       "side": 1,
       "message": "Why not just `EXPECT_EQ(Namer::Sanitize(\"\"), \"\");`?",
+      "revId": "925d1c604079f768b1574b5d599dcfa4fddc51b8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52c7a2f7_76208c90",
+        "filename": "src/reader/spirv/namer_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-23T16:35:05Z",
+      "side": 1,
+      "message": "because one returns a string and the other is a const char*",
+      "parentUuid": "e95ce7b9_de378c7c",
       "revId": "925d1c604079f768b1574b5d599dcfa4fddc51b8",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "100d227e_66e8f1b5",
+        "filename": "src/reader/spirv/namer_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-23T16:35:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4f260f8_9f8b88a1",
+      "revId": "925d1c604079f768b1574b5d599dcfa4fddc51b8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f13e0575_3afb8018",
         "filename": "src/reader/spirv/namer_test.cc",
         "patchSetId": 1
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "38cfbfa0_37c7d3bb",
+        "filename": "src/reader/spirv/namer_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-23T16:35:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f13e0575_3afb8018",
+      "revId": "925d1c604079f768b1574b5d599dcfa4fddc51b8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b9bf4696_6674c502",
         "filename": "src/reader/spirv/namer_test.cc",
         "patchSetId": 1
@@ -101,6 +191,24 @@
       "revId": "925d1c604079f768b1574b5d599dcfa4fddc51b8",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2dd57e32_a1328268",
+        "filename": "src/reader/spirv/namer_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-23T16:35:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9bf4696_6674c502",
+      "revId": "925d1c604079f768b1574b5d599dcfa4fddc51b8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     }
   ]
 }
