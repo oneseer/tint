@@ -16,6 +16,24 @@
       "revId": "0f304ba71ba6c2ae17b629c9ce1654db087fa58c",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6d71d4e_41b842c9",
+        "filename": "src/reader/spirv/namer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-23T16:18:28Z",
+      "side": 1,
+      "message": "I thought this was easier to read.\n\nSo can I go back and use \u0026\u0026 as a connector?   :-)",
+      "parentUuid": "57154c25_b28e7902",
+      "revId": "0f304ba71ba6c2ae17b629c9ce1654db087fa58c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     }
   ]
 }
