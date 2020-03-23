@@ -30,7 +30,9 @@ bool Generator::Generate() {
     return false;
   }
 
-  return writer_.Write(builder_);
+  writer_.WriteHeader(builder_.id_bound());
+  writer_.WriteBuilder(builder_);
+  return true;
 }
 
 }  // namespace spirv
