@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "759706ed_c1cf88e8",
+        "filename": "src/reader/spirv/parser_impl_entry_point_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-24T03:04:57Z",
+      "side": 1,
+      "message": "These all SEGV on me ....",
+      "revId": "961638cfbcb6e1a444901ac57c31c6efd0113990",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7f74ea4_72a57b08",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-24T03:04:57Z",
+      "side": 1,
+      "message": "Is this the right thing for the rows/columns values?",
+      "revId": "961638cfbcb6e1a444901ac57c31c6efd0113990",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
