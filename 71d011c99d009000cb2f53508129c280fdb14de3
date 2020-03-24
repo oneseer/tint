@@ -33,6 +33,24 @@
       "revId": "71d011c99d009000cb2f53508129c280fdb14de3",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "881c0dfc_7fb65942",
+        "filename": "src/reader/spirv/type_converter.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-24T17:10:25Z",
+      "side": 1,
+      "message": "Yes, that\u0027s the next CL. I actually prefer to make it part of the TypeConverter constructor.",
+      "parentUuid": "4ebeaab7_76468b39",
+      "revId": "71d011c99d009000cb2f53508129c280fdb14de3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
     }
   ]
 }

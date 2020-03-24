@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6cdf918d_5fc935f3",
+        "filename": "src/reader/spirv/type_converter.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-24T17:10:25Z",
+      "side": 1,
+      "message": "this is unused at the moment, but will be used soon",
+      "range": {
+        "startLine": 48,
+        "startChar": 2,
+        "endLine": 50,
+        "endChar": 0
+      },
+      "revId": "e01f81f9dc914d306bd9712dc9df0767ce8cb237",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
