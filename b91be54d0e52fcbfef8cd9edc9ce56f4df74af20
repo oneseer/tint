@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eeb886e0_b898959f",
+        "filename": "src/reader/spirv/parser_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-24T20:37:11Z",
+      "side": 1,
+      "message": "nit: move the break inside the {}\u0027s. this always looks like a syntax error to me.",
+      "revId": "b91be54d0e52fcbfef8cd9edc9ce56f4df74af20",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "214f4595_7e05c955",
+        "filename": "src/reader/spirv/parser_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-24T20:37:11Z",
+      "side": 1,
+      "message": "Should this be an error?",
+      "revId": "b91be54d0e52fcbfef8cd9edc9ce56f4df74af20",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d84905cc_803e964e",
+        "filename": "src/reader/spirv/parser_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-24T20:37:11Z",
+      "side": 1,
+      "message": "nit: comment seems redundant to the code",
+      "revId": "b91be54d0e52fcbfef8cd9edc9ce56f4df74af20",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
