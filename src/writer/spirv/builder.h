@@ -99,7 +99,7 @@ class Builder {
     types_.push_back(Instruction{op, operands});
   }
   /// @returns the type instructions
-  const std::vector<Instruction>& type() const { return types_; }
+  const std::vector<Instruction>& types() const { return types_; }
   /// Adds an instruction to the instruction list
   /// @param op the op to set
   /// @param operands the operands for the instruction
@@ -124,6 +124,10 @@ class Builder {
   /// Generates an import instruction
   /// @param imp the import
   void GenerateImport(ast::Import* imp);
+  /// Generates a type if not already created
+  /// @param type the type to create
+  /// @returns the ID to use for the given type
+  uint32_t GenerateTypeIfNeeded(ast::type::Type* type);
 
  private:
   Operand result_op();
@@ -138,6 +142,7 @@ class Builder {
 
   std::unordered_map<std::string, uint32_t> import_name_to_id_;
   std::unordered_map<std::string, uint32_t> func_name_to_id_;
+  std::unordered_map<std::string, uint32_t> type_name_to_id_;
 };
 
 }  // namespace spirv
