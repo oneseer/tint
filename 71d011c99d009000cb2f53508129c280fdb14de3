@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2c9b27ae_59b69309",
+        "filename": "src/reader/spirv/type_converter.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-24T16:55:05Z",
+      "side": 1,
+      "message": "types not enums",
+      "revId": "71d011c99d009000cb2f53508129c280fdb14de3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ebeaab7_76468b39",
+        "filename": "src/reader/spirv/type_converter.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-24T16:55:05Z",
+      "side": 1,
+      "message": "I think there is a missing piece here, how does this lookup the provided `type_id` to determine the type information? Some part of the SPIR-V module needs to get provided.",
+      "revId": "71d011c99d009000cb2f53508129c280fdb14de3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
