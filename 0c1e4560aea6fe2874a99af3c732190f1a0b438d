@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2a99e2e8_98ca794c",
+        "filename": "src/reader/spirv/parser_impl_entry_point_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-24T03:22:18Z",
+      "side": 1,
+      "message": "the compute shader test is 2 tests down",
+      "range": {
+        "startLine": 47,
+        "startChar": 46,
+        "endLine": 47,
+        "endChar": 52
+      },
+      "revId": "0c1e4560aea6fe2874a99af3c732190f1a0b438d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
