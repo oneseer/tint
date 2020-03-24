@@ -454,6 +454,24 @@
     },
     {
       "key": {
+        "uuid": "856265b4_d551bb5a",
+        "filename": "src/writer/spirv/builder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-24T14:00:40Z",
+      "side": 1,
+      "message": "From that same section: `It is invalid to declare multiple type \u003cid\u003es for the same scalar, vector, or matrix type.`\n\nWe don\u0027t allow different decorations to appear on a single struct in WGSL, so the structs by end up all being unique anyway (structs aren\u0027t type_name\u0027d by their members, it\u0027s the struct name).\n\nNothing that converts has decorations at this point. When I get to structs I\u0027ll add stuff around decorations.",
+      "parentUuid": "931f0ed8_e2133564",
+      "revId": "961638cfbcb6e1a444901ac57c31c6efd0113990",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7306810e_4f622795",
         "filename": "src/writer/spirv/builder_type_test.cc",
         "patchSetId": 2
