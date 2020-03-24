@@ -31,7 +31,8 @@ std::string MakeEntryPoint(const std::string& stage,
                            const std::string& name,
                            const std::string& id = "42") {
   return std::string("OpEntryPoint ") + stage + " %" + id + "2 \"" + name +
-         "\"\n";
+         "\"\n" +  // Give the target ID a definition.
+         "%" + id + " = OpTypeVoid\n";
 }
 
 TEST_F(SpvParseImport, NoEntryPoint) {
