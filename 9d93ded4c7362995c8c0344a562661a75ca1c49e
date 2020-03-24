@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3b2428d0_c689b684",
+        "filename": "src/reader/spirv/parser_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-24T21:44:46Z",
+      "side": 1,
+      "message": "Let\u0027s do this as two statements.\n```\nauto* ast_elem_ty \u003d ConvertType ...;\nif (ast_elem_ty !\u003d nullptr) {\n}\n```",
+      "revId": "9d93ded4c7362995c8c0344a562661a75ca1c49e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd3131a0_173604fd",
+        "filename": "src/reader/spirv/parser_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-24T21:44:46Z",
+      "side": 1,
+      "message": "Does this need to look at the row/column major decoration of the Matrix to determine which is row and which is column?",
+      "revId": "9d93ded4c7362995c8c0344a562661a75ca1c49e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "332c071f_ea934019",
+        "filename": "src/reader/spirv/parser_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-24T21:44:46Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "9d93ded4c7362995c8c0344a562661a75ca1c49e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
