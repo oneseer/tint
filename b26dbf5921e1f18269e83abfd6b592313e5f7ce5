@@ -16,6 +16,24 @@
       "revId": "b26dbf5921e1f18269e83abfd6b592313e5f7ce5",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dfc5278b_50600d38",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-24T21:40:02Z",
+      "side": 1,
+      "message": "I\u0027m going to do that when I handle the type_alias\u0027s as I think that\u0027s where it makes the most sense.",
+      "parentUuid": "df7b1d9a_54ebeaa9",
+      "revId": "b26dbf5921e1f18269e83abfd6b592313e5f7ce5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
     }
   ]
 }
