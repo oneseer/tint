@@ -16,6 +16,24 @@
       "revId": "a813533134f47e0f9b92fc3ec9105444be0e801a",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa40eef7_39bd2e95",
+        "filename": "src/reader/spirv/parser_impl_entry_point_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-24T13:40:44Z",
+      "side": 1,
+      "message": "Good idea.  Can make it match the filename better too.",
+      "parentUuid": "06fe01f1_9e83828f",
+      "revId": "a813533134f47e0f9b92fc3ec9105444be0e801a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
     }
   ]
 }
