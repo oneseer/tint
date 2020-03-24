@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "06fe01f1_9e83828f",
+        "filename": "src/reader/spirv/parser_impl_entry_point_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-24T12:48:30Z",
+      "side": 1,
+      "message": "I\u0027ve been doing this the other way. The first part of the test suite is a unique prefix for all the tests, and then either an underscore or a prefix on the test name.\n\n```\nSpvParserTest_EntryPoint, NoEntryPoint\n```\n\nor\n```\nSpvParserTest, EntryPoint_NoEntryPoint\n``` \n\nThis makes it really easy to use the `gtest_filter` as you can filter for `SpvParserTest*` or `SpvParserTest_EntryPoint.*` depending on what you\u0027re testing.",
+      "revId": "a813533134f47e0f9b92fc3ec9105444be0e801a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
