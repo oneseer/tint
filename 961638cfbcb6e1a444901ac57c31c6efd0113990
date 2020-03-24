@@ -377,6 +377,30 @@
     },
     {
       "key": {
+        "uuid": "74a33dcc_a28b0d5c",
+        "filename": "src/writer/spirv/builder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-24T13:35:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "673ad8ee_3343a208",
+      "range": {
+        "startLine": 132,
+        "startChar": 47,
+        "endLine": 132,
+        "endChar": 48
+      },
+      "revId": "961638cfbcb6e1a444901ac57c31c6efd0113990",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "115e60bc_84006d69",
         "filename": "src/writer/spirv/builder.h",
         "patchSetId": 2
@@ -406,6 +430,24 @@
       "side": 1,
       "message": "Struct names are the name used in the type alias as they have to be unique. Array names are `__ary__i32_4` or `__ary__i32` for a runtime array. So unique per array declaration.",
       "parentUuid": "115e60bc_84006d69",
+      "revId": "961638cfbcb6e1a444901ac57c31c6efd0113990",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "931f0ed8_e2133564",
+        "filename": "src/writer/spirv/builder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-24T13:35:51Z",
+      "side": 1,
+      "message": "This is structural equivalence for arrays, like C uses.  Different from C++.\nSPIR-V is more like C++ in this regard.  I can generate two different array types with exactly same parameters. Similar for struct.\nSee the paragraph starting at \"Two different type \u003cid\u003es form, by definition, two different types. \" in section 2.8 of SPIR-V.  (I think there\u0027s a shorter way to say all that, but it gets there.)\n\nI still think you need to spell out the rules in comments at this data member, as it tells us whether the corresponding algorithms are ok.\n\nAlso, this doesn\u0027t handle decorations, which should be marked as a TODO.",
+      "parentUuid": "aeac58ee_5f21407d",
       "revId": "961638cfbcb6e1a444901ac57c31c6efd0113990",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
@@ -494,6 +536,30 @@
       "side": 1,
       "message": "Why if it\u0027s defined in SPIRV-Tools?",
       "parentUuid": "756483ad_9c2caa1a",
+      "range": {
+        "startLine": 80,
+        "startChar": 21,
+        "endLine": 80,
+        "endChar": 39
+      },
+      "revId": "961638cfbcb6e1a444901ac57c31c6efd0113990",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06de1056_c64818ff",
+        "filename": "src/writer/spirv/spv_dump.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-24T13:35:51Z",
+      "side": 1,
+      "message": "Because as you pointed out elsewhere, that name escaped without proper namespacing.\nI\u0027d like to change the SPIRV-Tools export.  It\u0027s totally unclear that the symbol came from there.\nBut meh, we can address this if/when I do get the SPIRV-Tools export changed.",
+      "parentUuid": "9caf2214_fca038ef",
       "range": {
         "startLine": 80,
         "startChar": 21,

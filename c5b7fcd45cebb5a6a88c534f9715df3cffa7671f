@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "98529182_c56ff18e",
+        "filename": "src/ast/type/type.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-24T13:35:51Z",
+      "side": 1,
+      "message": "Good.\nnit:  \"They\" -\u003e \"The\"",
+      "range": {
+        "startLine": 66,
+        "startChar": 39,
+        "endLine": 67,
+        "endChar": 12
+      },
+      "revId": "c5b7fcd45cebb5a6a88c534f9715df3cffa7671f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
