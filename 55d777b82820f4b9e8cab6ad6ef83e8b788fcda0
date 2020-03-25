@@ -84,6 +84,30 @@
     },
     {
       "key": {
+        "uuid": "de34cc2a_01aa6102",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-25T18:22:44Z",
+      "side": 1,
+      "message": "I don\u0027t think the optimizer looks for that.",
+      "parentUuid": "8b54f84f_a7a5d289",
+      "range": {
+        "startLine": 154,
+        "startChar": 1,
+        "endLine": 155,
+        "endChar": 42
+      },
+      "revId": "55d777b82820f4b9e8cab6ad6ef83e8b788fcda0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "eb777870_fa2a3dad",
         "filename": "src/writer/spirv/builder.cc",
         "patchSetId": 1
@@ -119,6 +143,24 @@
     },
     {
       "key": {
+        "uuid": "cdc88880_c20b8e4d",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-25T18:22:44Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0209a2e6_1c415927",
+      "revId": "55d777b82820f4b9e8cab6ad6ef83e8b788fcda0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f5cb7657_eb3a7356",
         "filename": "src/writer/spirv/builder.cc",
         "patchSetId": 1
@@ -151,6 +193,24 @@
       "revId": "55d777b82820f4b9e8cab6ad6ef83e8b788fcda0",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b8fec3b_bd33d244",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-25T18:22:44Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b31e546b_217fe15b",
+      "revId": "55d777b82820f4b9e8cab6ad6ef83e8b788fcda0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     }
   ]
 }
