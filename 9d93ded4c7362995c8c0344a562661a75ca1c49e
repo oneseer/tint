@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "69cb0b36_4a6b2d00",
+        "filename": "src/reader/spirv/parser_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-25T03:57:01Z",
+      "side": 1,
+      "message": "Welcome to my circles, heh. Those are all .... ewww. .... I like being able to look at the if() and if I see an \u003d, know it\u0027s an issue and not have to figure out if a variable is getting created.",
+      "parentUuid": "1dd35771_7b8f82cf",
+      "revId": "9d93ded4c7362995c8c0344a562661a75ca1c49e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cd3131a0_173604fd",
         "filename": "src/reader/spirv/parser_impl.cc",
         "patchSetId": 2
@@ -69,6 +87,24 @@
       "revId": "9d93ded4c7362995c8c0344a562661a75ca1c49e",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9b4ee86_700dec06",
+        "filename": "src/reader/spirv/parser_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-25T03:57:01Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "85b85153_0a653f43",
+      "revId": "9d93ded4c7362995c8c0344a562661a75ca1c49e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     },
     {
       "key": {
