@@ -22,6 +22,14 @@ TypeManager::TypeManager() = default;
 
 TypeManager::~TypeManager() = default;
 
+TypeManager::TypeManager(TypeManager&& other)
+    : types_(std::move(other.types_)) {}
+
+TypeManager& TypeManager::operator=(TypeManager&& other) {
+  types_ = std::move(other.types_);
+  return *this;
+}
+
 ast::type::Type* TypeManager::Get(std::unique_ptr<ast::type::Type> type) {
   auto name = type->type_name();
 

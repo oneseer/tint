@@ -28,6 +28,8 @@ class TypeManager {
  public:
   TypeManager();
   ~TypeManager();
+  TypeManager(TypeManager&&);
+  TypeManager& operator=(TypeManager&&);
 
   /// Get the given type from the type manager
   /// @param type The type to register

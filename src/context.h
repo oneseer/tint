@@ -20,7 +20,28 @@
 namespace tint {
 
 struct Context {
-  TypeManager* type_mgr = nullptr;
+ public:
+  /// Constructor
+  Context();
+  /// Move constructor
+  Context(Context&& other);
+  /// Move assignment
+  Context& operator=(Context&& other);
+  /// No copy constructor
+  Context(const Context& other) = delete;
+  /// No copy assignment
+  Context& operator=(const Context& other) = delete;
+  /// Destructor
+  ~Context();
+  /// Resets the state of this context.
+  void Reset();
+
+  // TODO(dneto): Hide direct access behind an accessor?
+  // Normally points to |owned_type_manager|.
+  TypeManager* type_mgr;
+
+ private:
+  TypeManager owned_type_manager;
 };
 
 }  // namespace tint
