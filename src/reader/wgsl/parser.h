@@ -32,7 +32,7 @@ class Parser : public Reader {
   /// Creates a new parser
   /// @param ctx the context object
   /// @param input the input string to parse
-  Parser(const Context& ctx, const std::string& input);
+  Parser(Context& ctx, const std::string& input);
   ~Parser() override;
 
   /// Run the parser

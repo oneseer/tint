@@ -36,11 +36,10 @@ class StorageClassTest : public testing::TestWithParam<StorageClassData> {
   StorageClassTest() = default;
   ~StorageClassTest() = default;
 
-  void SetUp() { ctx_.type_mgr = &tm_; }
+  void SetUp() { ctx_.Reset(); }
 
   void TearDown() {
     impl_ = nullptr;
-    ctx_.type_mgr = nullptr;
   }
 
   ParserImpl* parser(const std::string& str) {
@@ -51,7 +50,6 @@ class StorageClassTest : public testing::TestWithParam<StorageClassData> {
  private:
   std::unique_ptr<ParserImpl> impl_;
   Context ctx_;
-  TypeManager tm_;
 };
 
 }  // namespace
