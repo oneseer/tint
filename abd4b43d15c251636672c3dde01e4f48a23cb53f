@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a6b3277c_19ba75ac",
+        "filename": "src/context.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-25T19:04:12Z",
+      "side": 1,
+      "message": "I didn\u0027t expect this.\n\nIf I get a context I expect it to have a valid type manager already.  ??\n\nIt\u0027s possible to misuse this object right now.",
+      "range": {
+        "startLine": 23,
+        "startChar": 1,
+        "endLine": 23,
+        "endChar": 34
+      },
+      "revId": "abd4b43d15c251636672c3dde01e4f48a23cb53f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
