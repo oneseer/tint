@@ -252,10 +252,7 @@ int main(int argc, const char** argv) {
     return 1;
   }
 
-  tint::TypeManager type_manager;
-
   tint::Context ctx;
-  ctx.type_mgr = &type_manager;
 
   std::unique_ptr<tint::reader::Reader> reader;
 #if TINT_BUILD_WGSL_READER

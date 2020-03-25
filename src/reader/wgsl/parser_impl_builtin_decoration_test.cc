@@ -36,11 +36,10 @@ class BuiltinTest : public testing::TestWithParam<BuiltinData> {
   BuiltinTest() = default;
   ~BuiltinTest() = default;
 
-  void SetUp() { ctx_.type_mgr = &tm_; }
+  void SetUp() { ctx_.Reset(); }
 
   void TearDown() {
     impl_ = nullptr;
-    ctx_.type_mgr = nullptr;
   }
 
   ParserImpl* parser(const std::string& str) {
@@ -51,7 +50,6 @@ class BuiltinTest : public testing::TestWithParam<BuiltinData> {
  private:
   std::unique_ptr<ParserImpl> impl_;
   Context ctx_;
-  TypeManager tm_;
 };
 
 }  // namespace
