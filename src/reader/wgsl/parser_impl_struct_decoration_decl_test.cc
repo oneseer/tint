@@ -14,32 +14,31 @@
 
 #include "gtest/gtest.h"
 #include "src/reader/wgsl/parser_impl.h"
+#include "src/reader/wgsl/parser_impl_test_helper.h"
 
 namespace tint {
 namespace reader {
 namespace wgsl {
 
-using ParserImplTest = testing::Test;
-
 TEST_F(ParserImplTest, StructDecorationDecl_Parses) {
-  ParserImpl p{"[[block]]"};
-  auto d = p.struct_decoration_decl();
-  ASSERT_FALSE(p.has_error());
+  auto p = parser("[[block]]");
+  auto d = p->struct_decoration_decl();
+  ASSERT_FALSE(p->has_error());
   EXPECT_EQ(d, ast::StructDecoration::kBlock);
 }
 
 TEST_F(ParserImplTest, StructDecorationDecl_MissingAttrRight) {
-  ParserImpl p{"[[block"};
-  p.struct_decoration_decl();
-  ASSERT_TRUE(p.has_error());
-  EXPECT_EQ(p.error(), "1:8: missing ]] for struct decoration");
+  auto p = parser("[[block");
+  p->struct_decoration_decl();
+  ASSERT_TRUE(p->has_error());
+  EXPECT_EQ(p->error(), "1:8: missing ]] for struct decoration");
 }
 
 TEST_F(ParserImplTest, StructDecorationDecl_InvalidDecoration) {
-  ParserImpl p{"[[invalid]]"};
-  p.struct_decoration_decl();
-  ASSERT_TRUE(p.has_error());
-  EXPECT_EQ(p.error(), "1:3: unknown struct decoration");
+  auto p = parser("[[invalid]]");
+  p->struct_decoration_decl();
+  ASSERT_TRUE(p->has_error());
+  EXPECT_EQ(p->error(), "1:3: unknown struct decoration");
 }
 
 }  // namespace wgsl

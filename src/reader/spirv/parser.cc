@@ -20,8 +20,8 @@ namespace tint {
 namespace reader {
 namespace spirv {
 
-Parser::Parser(const std::vector<uint32_t>& spv_binary)
-    : Reader(), impl_(std::make_unique<ParserImpl>(spv_binary)) {}
+Parser::Parser(const Context& ctx, const std::vector<uint32_t>& spv_binary)
+    : Reader(ctx), impl_(std::make_unique<ParserImpl>(ctx, spv_binary)) {}
 
 Parser::~Parser() = default;
 
