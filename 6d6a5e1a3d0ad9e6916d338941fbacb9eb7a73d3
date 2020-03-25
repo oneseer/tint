@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a7e31948_9ac8207b",
+        "filename": "src/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-25T21:12:58Z",
+      "side": 1,
+      "message": "This is duplicated.",
+      "revId": "6d6a5e1a3d0ad9e6916d338941fbacb9eb7a73d3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25ccc6f7_f97e415c",
+        "filename": "src/context.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-25T21:12:58Z",
+      "side": 1,
+      "message": "This seems like it would be easier to have a Reset method on type_manager that this calls then we don\u0027t need a move constructor or move assignment for Context.\n\nOr, just make type_manager a unique pointer. Then you don\u0027t need type_mgr and owned_type_manager. You can create an accessor in the future which returns the raw pointer and hides the unique pointer.  Then reset just creates a new type_mgr",
+      "revId": "6d6a5e1a3d0ad9e6916d338941fbacb9eb7a73d3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "490c12e0_38b4ad98",
+        "filename": "src/context.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-25T21:12:58Z",
+      "side": 1,
+      "message": "Make these private then they don\u0027t need the redundant comments",
+      "revId": "6d6a5e1a3d0ad9e6916d338941fbacb9eb7a73d3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84715584_44a2fe31",
+        "filename": "src/type_manager.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-25T21:12:58Z",
+      "side": 1,
+      "message": "We then don\u0027t need this either",
+      "revId": "6d6a5e1a3d0ad9e6916d338941fbacb9eb7a73d3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
