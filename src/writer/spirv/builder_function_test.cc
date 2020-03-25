@@ -74,7 +74,6 @@ TEST_F(BuilderTest, FunctionType_DeDuplicate) {
 )");
 }
 
-
 }  // namespace spirv
 }  // namespace writer
 }  // namespace tint
