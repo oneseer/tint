@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "94456952_8648b00e",
+        "filename": "src/reader/spirv/parser_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-25T14:23:44Z",
+      "side": 1,
+      "message": "Fine.  But I know the variable is being created because I put the type right there.  ¯\\_(ツ)_/¯\nAnd it goes out of scope right away if the value was nullptr (or zero).\n\nI\u0027ll change it.",
+      "parentUuid": "69cb0b36_4a6b2d00",
+      "revId": "9d93ded4c7362995c8c0344a562661a75ca1c49e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cd3131a0_173604fd",
         "filename": "src/reader/spirv/parser_impl.cc",
         "patchSetId": 2
