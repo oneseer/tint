@@ -131,6 +131,24 @@
     },
     {
       "key": {
+        "uuid": "eba43ec1_78271bbd",
+        "filename": "src/writer/wgsl/generator_impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-25T18:36:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e0eadba2_8412234c",
+      "revId": "6bc3472069dc1ff4faffb1de7ed99092ef9eb88f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3df39a7c_ed2450dd",
         "filename": "src/writer/wgsl/generator_impl_if_test.cc",
         "patchSetId": 1
