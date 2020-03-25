@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "49285c24_200a1436",
+        "filename": "src/reader/spirv/parser_impl_convert_type_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-25T17:47:29Z",
+      "side": 1,
+      "message": "I thought the appropriate thing was to have the header for the test file come first.\nBut that\u0027s for the implementation of the header, not the test file.",
+      "revId": "55d777b82820f4b9e8cab6ad6ef83e8b788fcda0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "50cefe40_ed059624",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-25T17:47:29Z",
+      "side": 1,
+      "message": "This will generate a new ID for the function type.\nThey should be reused if possible.\nSo suggest this should actually be a call to GenerateTypeIfNeeded, and that method should be extended to handle functions types.",
+      "range": {
+        "startLine": 154,
+        "startChar": 1,
+        "endLine": 155,
+        "endChar": 42
+      },
+      "revId": "55d777b82820f4b9e8cab6ad6ef83e8b788fcda0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb777870_fa2a3dad",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-25T17:47:29Z",
+      "side": 1,
+      "message": "nit: Should have a TODO for the function parameters. They come before the first OpLabel.",
+      "revId": "55d777b82820f4b9e8cab6ad6ef83e8b788fcda0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5cb7657_eb3a7356",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-25T17:47:29Z",
+      "side": 1,
+      "message": "nit: If you skip this for now, then you get a valid function declaration (no body).",
+      "revId": "55d777b82820f4b9e8cab6ad6ef83e8b788fcda0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
