@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "1dd35771_7b8f82cf",
+        "filename": "src/reader/spirv/parser_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-25T03:26:25Z",
+      "side": 1,
+      "message": "But this way is idiomatic in my circles.  :-/\n\nE.g. https://github.com/google/clspv/blob/master/lib/FrontendPlugin.cpp#L67\n\nalso \n\nhttps://github.com/google/clspv/blob/04f3a95d01078d644f6ea9710061e3e0aac854d1/lib/ReplacePointerBitcastPass.cpp#L96 etc\n\nor\n\nhttps://github.com/KhronosGroup/SPIRV-Tools/blob/1346dd5de119d603686e260daf08f36958909a23/source/opt/type_manager.cpp#L924",
+      "parentUuid": "3b2428d0_c689b684",
+      "revId": "9d93ded4c7362995c8c0344a562661a75ca1c49e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cd3131a0_173604fd",
         "filename": "src/reader/spirv/parser_impl.cc",
         "patchSetId": 2
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "85b85153_0a653f43",
+        "filename": "src/reader/spirv/parser_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-25T03:26:25Z",
+      "side": 1,
+      "message": "No. RowMajor and ColMajor is about how the data is laid out in storage, not about how it\u0027s composed logically.",
+      "parentUuid": "cd3131a0_173604fd",
+      "revId": "9d93ded4c7362995c8c0344a562661a75ca1c49e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "332c071f_ea934019",
         "filename": "src/reader/spirv/parser_impl.cc",
         "patchSetId": 2
@@ -47,6 +83,24 @@
       "writtenOn": "2020-03-24T21:44:46Z",
       "side": 1,
       "message": "ditto",
+      "revId": "9d93ded4c7362995c8c0344a562661a75ca1c49e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7e2022c_2d34848a",
+        "filename": "src/reader/spirv/parser_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-25T03:26:25Z",
+      "side": 1,
+      "message": "ditto",
+      "parentUuid": "332c071f_ea934019",
       "revId": "9d93ded4c7362995c8c0344a562661a75ca1c49e",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
