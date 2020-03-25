@@ -14,6 +14,8 @@
 
 #include "src/writer/spirv/builder.h"
 
+#include <utility>
+
 #include "spirv/unified1/spirv.h"
 #include "src/ast/struct.h"
 #include "src/ast/struct_member.h"
@@ -73,6 +75,12 @@ bool Builder::Build(const ast::Module& m) {
   push_preamble(spv::Op::OpMemoryModel,
                 {Operand::Int(SpvAddressingModelLogical),
                  Operand::Int(SpvMemoryModelVulkanKHR)});
+
+  for (const auto& func : m.functions()) {
+    if (!GenerateFunction(func.get())) {
+      return false;
+    }
+  }
 
   for (const auto& ep : m.entry_points()) {
     if (!GenerateEntryPoint(ep.get())) {
@@ -139,6 +147,37 @@ bool Builder::GenerateEntryPoint(ast::EntryPoint* ep) {
   push_preamble(spv::Op::OpEntryPoint,
                 {Operand::Int(stage), Operand::Int(id), Operand::String(name)});
 
+  return true;
+}
+
+bool Builder::GenerateFunction(ast::Function* func) {
+  auto func_type_op = result_op();
+  auto func_type_id = func_type_op.to_i();
+
+  auto ret_id = GenerateTypeIfNeeded(func->return_type());
+  if (ret_id == 0) {
+    return false;
+  }
+
+  // TODO(dsinclair): Handle parameters
+  push_type(spv::Op::OpTypeFunction, {func_type_op, Operand::Int(ret_id)});
+
+  auto func_op = result_op();
+  auto func_id = func_op.to_i();
+
+  push_debug(spv::Op::OpName,
+             {Operand::Int(func_id), Operand::String(func->name())});
+
+  push_inst(spv::Op::OpFunction, {Operand::Int(ret_id), func_op,
+                                  Operand::Int(SpvFunctionControlMaskNone),
+                                  Operand::Int(func_type_id)});
+  push_inst(spv::Op::OpLabel, {result_op()});
+
+  // TODO(dsinclair): Function body ...
+
+  push_inst(spv::Op::OpFunctionEnd, {});
+
+  func_name_to_id_[func->name()] = func_id;
   return true;
 }
 
