@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "66c1a5ec_accb1dec",
+        "filename": "src/writer/wgsl/generator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 707,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-25T18:50:37Z",
+      "side": 1,
+      "message": "Negotiated offline:  I\u0027ll restore the huggie-braces style in a subsequent CL.",
+      "parentUuid": "05a631d2_16c5f9d3",
+      "range": {
+        "startLine": 707,
+        "startChar": 14,
+        "endLine": 707,
+        "endChar": 26
+      },
+      "revId": "6bc3472069dc1ff4faffb1de7ed99092ef9eb88f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d708aff6_734af9a3",
         "filename": "src/writer/wgsl/generator_impl.h",
         "patchSetId": 1
