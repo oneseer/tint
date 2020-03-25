@@ -26,21 +26,15 @@ namespace tint {
 /// The type manager holds all the pointers to the known types.
 class TypeManager {
  public:
-  /// @returns a pointer to the type manager
-  static TypeManager* Instance();
-  /// Frees the type manager and any associated types. The types should not be
-  /// used after the manager is freed.
-  static void Destroy();
+  TypeManager();
+  ~TypeManager();
 
   /// Get the given type from the type manager
   /// @param type The type to register
   /// @return the pointer to the registered type
   ast::type::Type* Get(std::unique_ptr<ast::type::Type> type);
 
- private:
-  TypeManager();
-  ~TypeManager();
-
+ private:  
   std::unordered_map<std::string, std::unique_ptr<ast::type::Type>> types_;
 };
 
