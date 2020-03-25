@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1c58e11b_f7908153",
+        "filename": "src/writer/wgsl/generator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 695,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-25T18:15:02Z",
+      "side": 1,
+      "message": "It gives the space after the previous declaration, so you get `if () {` instead of `if (){`",
+      "parentUuid": "03f53eae_798da51e",
+      "range": {
+        "startLine": 695,
+        "startChar": 11,
+        "endLine": 695,
+        "endChar": 12
+      },
+      "revId": "6bc3472069dc1ff4faffb1de7ed99092ef9eb88f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "10be2e07_02b1cd34",
         "filename": "src/writer/wgsl/generator_impl.cc",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2020-03-25T17:52:18Z",
       "side": 1,
       "message": "No.  Huggies are better.\n\n  if (...) {\n  } elseif (...) {\n  }",
+      "range": {
+        "startLine": 707,
+        "startChar": 14,
+        "endLine": 707,
+        "endChar": 26
+      },
+      "revId": "6bc3472069dc1ff4faffb1de7ed99092ef9eb88f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05a631d2_16c5f9d3",
+        "filename": "src/writer/wgsl/generator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 707,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-25T18:15:02Z",
+      "side": 1,
+      "message": "That only helps in the elseif/else case, for everything else (continuing, unless, regardless) it forces the caller to insert a newline.\n\nI think having this do it automatically is nicer, even though it generates the else/elseif on a new line.",
+      "parentUuid": "10be2e07_02b1cd34",
       "range": {
         "startLine": 707,
         "startChar": 14,
@@ -65,6 +113,24 @@
     },
     {
       "key": {
+        "uuid": "e0eadba2_8412234c",
+        "filename": "src/writer/wgsl/generator_impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-25T18:15:02Z",
+      "side": 1,
+      "message": "Will do",
+      "parentUuid": "d708aff6_734af9a3",
+      "revId": "6bc3472069dc1ff4faffb1de7ed99092ef9eb88f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3df39a7c_ed2450dd",
         "filename": "src/writer/wgsl/generator_impl_if_test.cc",
         "patchSetId": 1
@@ -85,6 +151,30 @@
       "revId": "6bc3472069dc1ff4faffb1de7ed99092ef9eb88f",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49728000_8e659a6f",
+        "filename": "src/writer/wgsl/generator_impl_if_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-25T18:15:02Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3df39a7c_ed2450dd",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 5
+      },
+      "revId": "6bc3472069dc1ff4faffb1de7ed99092ef9eb88f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     }
   ]
 }
