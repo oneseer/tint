@@ -16,6 +16,24 @@
       "revId": "6855c5e6ce31bf6051b5769335b4271eab061891",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ec100ca_36d63949",
+        "filename": "src/ast/function.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-25T19:35:55Z",
+      "side": 1,
+      "message": "The `__func` prefix is unique to the function type. If that\u0027s what you mean.",
+      "parentUuid": "3c643fa7_832f22cd",
+      "revId": "6855c5e6ce31bf6051b5769335b4271eab061891",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
     }
   ]
 }
