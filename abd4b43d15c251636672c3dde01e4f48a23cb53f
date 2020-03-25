@@ -22,6 +22,30 @@
       "revId": "abd4b43d15c251636672c3dde01e4f48a23cb53f",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7cfbf11e_8684b651",
+        "filename": "src/context.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-25T19:10:55Z",
+      "side": 1,
+      "message": "I see it as a holder of context that\u0027s being provided by the parent. So, the parent is responsible for setting up the context object before usage.\n\nWe can change in a followup if desired.",
+      "parentUuid": "a6b3277c_19ba75ac",
+      "range": {
+        "startLine": 23,
+        "startChar": 1,
+        "endLine": 23,
+        "endChar": 34
+      },
+      "revId": "abd4b43d15c251636672c3dde01e4f48a23cb53f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
     }
   ]
 }
