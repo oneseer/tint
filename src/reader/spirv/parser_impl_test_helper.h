@@ -26,18 +26,23 @@ namespace tint {
 namespace reader {
 namespace spirv {
 
+/// Test fixture for tint::reader::spirv::ParserImpl tests
 class SpvParserTest : public testing::Test {
  public:
   SpvParserTest() = default;
   ~SpvParserTest() = default;
 
+  /// Initialize state for before a test
   void SetUp() { ctx_.type_mgr = &tm_; }
 
+  /// Clear state for after a test
   void TearDown() {
     impl_ = nullptr;
     ctx_.type_mgr = nullptr;
   }
 
+  /// @param input the SPIR-V binary to parse
+  /// @returns a parser for the given binary
   ParserImpl* parser(const std::vector<uint32_t>& input) {
     impl_ = std::make_unique<ParserImpl>(ctx_, input);
     return impl_.get();
