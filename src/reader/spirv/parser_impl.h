@@ -45,8 +45,9 @@ namespace spirv {
 class ParserImpl : Reader {
  public:
   /// Creates a new parser
+  /// @param ctx the context object
   /// @param input the input data to parse
-  explicit ParserImpl(const std::vector<uint32_t>& input);
+  ParserImpl(const Context& ctx, const std::vector<uint32_t>& input);
   /// Destructor
   ~ParserImpl() override;
 
@@ -120,6 +121,9 @@ class ParserImpl : Reader {
 
   /// Emit entry point AST nodes.
   bool EmitEntryPoints();
+
+  // The tint context
+  const Context& ctx_;
 
   // The SPIR-V binary we're parsing
   std::vector<uint32_t> spv_binary_;

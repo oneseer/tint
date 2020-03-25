@@ -56,8 +56,9 @@ class Lexer;
 class ParserImpl {
  public:
   /// Creates a new parser
+  /// @param ctx the context object
   /// @param input the input string to parse
-  explicit ParserImpl(const std::string& input);
+  ParserImpl(const Context& ctx, const std::string& input);
   ~ParserImpl();
 
   /// Run the parser
