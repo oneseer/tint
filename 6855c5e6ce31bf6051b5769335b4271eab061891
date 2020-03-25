@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3c643fa7_832f22cd",
+        "filename": "src/ast/function.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-25T19:29:36Z",
+      "side": 1,
+      "message": "Uniqueness being a result requires on the holistic property that the other types type_names not accidentally collide.  For most assuredly correct results, would suggest an intervening string that doesn\u0027t collide with any other types\u0027 type_name.\n(This is reminding me of physical layer networking....)",
+      "revId": "6855c5e6ce31bf6051b5769335b4271eab061891",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
