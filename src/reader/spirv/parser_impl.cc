@@ -76,6 +76,8 @@ ParserImpl::ParserImpl(const Context& ctx,
 ParserImpl::~ParserImpl() = default;
 
 bool ParserImpl::Parse() {
+  // TODO(dneto): Remove this once we guarantee the context object
+  // always has a type manager.
   if (ctx_.type_mgr == nullptr) {
     Fail() << "Missing type manager";
     return false;

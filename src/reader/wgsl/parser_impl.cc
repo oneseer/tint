@@ -134,6 +134,8 @@ ast::type::Type* ParserImpl::get_alias(const std::string& name) {
 }
 
 bool ParserImpl::Parse() {
+  // TODO(dneto): This should never be the case. Remove this once after
+  // the Context object always has a valid type manager.
   if (ctx_.type_mgr == nullptr) {
     set_error(peek(), "missing type manager");
     return false;
