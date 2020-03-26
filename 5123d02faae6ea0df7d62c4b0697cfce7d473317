@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "8faebe25_cf2f977c",
+        "filename": "src/reader/wgsl/parser.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-26T21:07:34Z",
+      "side": 1,
+      "message": "Indeed!  Should have caught that myself.\nI think I got all of them.",
+      "parentUuid": "a5aa11ea_ea16cec9",
+      "revId": "5123d02faae6ea0df7d62c4b0697cfce7d473317",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5665d786_ccfb49f6",
         "filename": "src/type_manager_test.cc",
         "patchSetId": 4
@@ -33,6 +51,24 @@
       "revId": "5123d02faae6ea0df7d62c4b0697cfce7d473317",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f14ba301_6a8510e8",
+        "filename": "src/type_manager_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-26T21:07:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5665d786_ccfb49f6",
+      "revId": "5123d02faae6ea0df7d62c4b0697cfce7d473317",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     }
   ]
 }
