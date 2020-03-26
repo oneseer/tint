@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6ad31206_ceb8a95c",
+        "filename": "src/reader/spirv/parser_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-26T02:54:45Z",
+      "side": 1,
+      "message": "Can early exit the if()\n\n```\nif (ast_elem_ty \u003d\u003d nullptr) {\n  break;\n}\n```",
+      "revId": "1d88617632c1d649c6f548e0c14d340e057817de",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4570557_dc43f78a",
+        "filename": "src/reader/spirv/parser_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-26T02:54:45Z",
+      "side": 1,
+      "message": "Is \u0027Array length info lacks a size` clearer? Why discriminant?",
+      "revId": "1d88617632c1d649c6f548e0c14d340e057817de",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66ee68c2_1b575a2d",
+        "filename": "src/reader/spirv/parser_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-26T02:54:45Z",
+      "side": 1,
+      "message": "I think the linter will complain about the `uint32_t(num_elem)` and want `static_cast\u003cuint32_t\u003e(num_elem)`",
+      "revId": "1d88617632c1d649c6f548e0c14d340e057817de",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
