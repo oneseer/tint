@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "100adbaf_9b42fe6b",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2101,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-26T20:26:45Z",
+      "side": 1,
+      "message": "This is begging for helper function.   ParserImpl::GetBoolTy()",
+      "revId": "a35a9e1cf3dbab665ddbc64348db8e098bd7fbbf",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}

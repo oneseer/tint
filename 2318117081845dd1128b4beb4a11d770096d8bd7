@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5783bb05_8531e72c",
+        "filename": "src/ast/float_literal.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-26T20:26:45Z",
+      "side": 1,
+      "message": "First, historically std::to_string hasn\u0027t been fully available on Android C++ standard libraries. But since you\u0027re forcing C++14 you\u0027re probably getting the latest libc++ and you\u0027d probably be ok.\n\nThe more important issue is this should be one-to-one.    It\u0027s not clear if all the bits will be captured.  There are std::ostream flags to ensure as many digits are emitted to be able to fully reproduce the input.\n\nI\u0027d be happier with forcing a hex float, but maybe as a TODO. Or file an enhancement issue.",
+      "range": {
+        "startLine": 30,
+        "startChar": 21,
+        "endLine": 30,
+        "endChar": 44
+      },
+      "revId": "2318117081845dd1128b4beb4a11d770096d8bd7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "350d68c2_afcdb3c6",
+        "filename": "src/ast/literal.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-26T20:26:45Z",
+      "side": 1,
+      "message": "Good. This uniqueness is the key property",
+      "range": {
+        "startLine": 59,
+        "startChar": 42,
+        "endLine": 59,
+        "endChar": 76
+      },
+      "revId": "2318117081845dd1128b4beb4a11d770096d8bd7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3709aec_62db02dd",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2101,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-26T20:26:45Z",
+      "side": 1,
+      "message": "You know your very close to wanting a templated helper function to make this for you....  :-)\n\nMore seriously, you may want to invest in methods somewhere such as\n   ast::Type::BoolType* GetBoolType();\nand similar.\nPossibly parameterized by the tint::Context (or even a method on the context itself...)\n\nThis is a great convenience in Clang\u0027s AST.",
+      "revId": "2318117081845dd1128b4beb4a11d770096d8bd7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0229d5c8_0fc66fbc",
+        "filename": "src/writer/spirv/builder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-26T20:26:45Z",
+      "side": 1,
+      "message": "I guess this begs the question of \"if needed\".\nI presume your table is used to ensure uniqueness.",
+      "range": {
+        "startLine": 140,
+        "startChar": 35,
+        "endLine": 140,
+        "endChar": 44
+      },
+      "revId": "2318117081845dd1128b4beb4a11d770096d8bd7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
