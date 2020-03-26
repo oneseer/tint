@@ -17,12 +17,17 @@
 namespace tint {
 namespace ast {
 
-FloatLiteral::FloatLiteral(float value) : value_(value) {}
+FloatLiteral::FloatLiteral(ast::type::Type* type, float value)
+    : Literal(type), value_(value) {}
 
 FloatLiteral::~FloatLiteral() = default;
 
 std::string FloatLiteral::to_str() const {
   return std::to_string(value_);
+}
+
+std::string FloatLiteral::name() const {
+  return "__float" + std::to_string(value_);
 }
 
 }  // namespace ast
