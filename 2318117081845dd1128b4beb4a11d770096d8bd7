@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8ce33b62_ede5ea57",
+        "filename": "src/ast/float_literal.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-26T20:47:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5783bb05_8531e72c",
+      "range": {
+        "startLine": 30,
+        "startChar": 21,
+        "endLine": 30,
+        "endChar": 44
+      },
+      "revId": "2318117081845dd1128b4beb4a11d770096d8bd7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "350d68c2_afcdb3c6",
         "filename": "src/ast/literal.h",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "c64ff14e_b5418d57",
+        "filename": "src/ast/literal.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-26T20:47:10Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "350d68c2_afcdb3c6",
+      "range": {
+        "startLine": 59,
+        "startChar": 42,
+        "endLine": 59,
+        "endChar": 76
+      },
+      "revId": "2318117081845dd1128b4beb4a11d770096d8bd7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f3709aec_62db02dd",
         "filename": "src/reader/wgsl/parser_impl.cc",
         "patchSetId": 2
@@ -62,6 +110,24 @@
       "revId": "2318117081845dd1128b4beb4a11d770096d8bd7",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7fe05a38_bc121b51",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2101,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-26T20:47:10Z",
+      "side": 1,
+      "message": "Ack.",
+      "parentUuid": "f3709aec_62db02dd",
+      "revId": "2318117081845dd1128b4beb4a11d770096d8bd7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     },
     {
       "key": {
@@ -85,6 +151,30 @@
       "revId": "2318117081845dd1128b4beb4a11d770096d8bd7",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "031fe58b_e3015326",
+        "filename": "src/writer/spirv/builder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-26T20:47:10Z",
+      "side": 1,
+      "message": "Ack. Yes, the lookup table determines if the literal has been generated already.",
+      "parentUuid": "0229d5c8_0fc66fbc",
+      "range": {
+        "startLine": 140,
+        "startChar": 35,
+        "endLine": 140,
+        "endChar": 44
+      },
+      "revId": "2318117081845dd1128b4beb4a11d770096d8bd7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     }
   ]
 }
