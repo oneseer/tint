@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a5aa11ea_ea16cec9",
+        "filename": "src/reader/wgsl/parser.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-26T02:48:50Z",
+      "side": 1,
+      "message": "Dropping the const but leaving this as a reference isn\u0027t allowed by the style guide: `Input parameters may be const pointers, but we never allow non-const reference parameters except when required by convention, e.g., swap().`\n\nSo, these should probably become pointers.",
+      "revId": "5123d02faae6ea0df7d62c4b0697cfce7d473317",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5665d786_ccfb49f6",
+        "filename": "src/type_manager_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-26T02:48:50Z",
+      "side": 1,
+      "message": "Add a TypesForTesting() call to the Type Manager which returns the map.\n\n```\nconst std::unordered_map\u003cstd::string, std::unique_ptr\u003cast::type::Type\u003e\u003e\u0026 TypesForTesting() const { return types_; }\n```\nAnd then `EXPECT_TRUE(TypesForTesting().empty());`",
+      "revId": "5123d02faae6ea0df7d62c4b0697cfce7d473317",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
