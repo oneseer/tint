@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "25e5e8d7_e623f6ae",
+        "filename": "src/reader/spirv/parser_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-26T21:40:15Z",
+      "side": 1,
+      "message": "I wasn\u0027t thinking that far ahead.\n\nWouldn\u0027t it be nicer as:\n\n    break if ast_elem_ty \u003d\u003d nullptr;     \n\n??   :-)",
+      "parentUuid": "6ad31206_ceb8a95c",
+      "revId": "1d88617632c1d649c6f548e0c14d340e057817de",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f4570557_dc43f78a",
         "filename": "src/reader/spirv/parser_impl.cc",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2020-03-26T02:54:45Z",
       "side": 1,
       "message": "Is \u0027Array length info lacks a size` clearer? Why discriminant?",
+      "revId": "1d88617632c1d649c6f548e0c14d340e057817de",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "baa3d433_a488aa5c",
+        "filename": "src/reader/spirv/parser_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-26T21:40:15Z",
+      "side": 1,
+      "message": "Discriminant is the concept the spvtools::opt::analysis::ArrayType \u0027words\u0027 field.\nI\u0027m being defensive here.  If this ever triggers it means the optimizer\u0027s IR is broken.\n\nI\u0027ll rewrite the diagnostic and improve the comment.",
+      "parentUuid": "f4570557_dc43f78a",
       "revId": "1d88617632c1d649c6f548e0c14d340e057817de",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
@@ -50,6 +86,24 @@
       "revId": "1d88617632c1d649c6f548e0c14d340e057817de",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a31ddc3d_7b0bfa45",
+        "filename": "src/reader/spirv/parser_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-26T21:40:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66ee68c2_1b575a2d",
+      "revId": "1d88617632c1d649c6f548e0c14d340e057817de",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     }
   ]
 }
