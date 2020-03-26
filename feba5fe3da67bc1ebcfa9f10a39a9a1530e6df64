@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c8b200bc_3b879cd7",
+        "filename": "src/ast/type/array_type.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-26T20:40:54Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 53,
+        "startChar": 28,
+        "endLine": 53,
+        "endChar": 30
+      },
+      "revId": "feba5fe3da67bc1ebcfa9f10a39a9a1530e6df64",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "625d2941_0645ac11",
+        "filename": "src/ast/type/array_type.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-26T20:40:54Z",
+      "side": 1,
+      "message": "FYI.  This will need to be sensitive to stride decoration.  Array stride is known to be not yet implemented, so I won\u0027t require a TODO here.",
+      "revId": "feba5fe3da67bc1ebcfa9f10a39a9a1530e6df64",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
