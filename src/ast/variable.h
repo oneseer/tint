@@ -31,6 +31,19 @@ namespace ast {
 class DecoratedVariable;
 
 /// A Variable statement.
+///
+/// From the WGSL draft:
+///
+///   A variable is a named reference to storage that can contain a value of a
+///   particular type.
+///
+///   Two types are associated with a variable: its store type (the type of value
+///   that may be placed in the referenced storage) and its reference type (the type
+///   of the variable itself).  If a variable has store type T and storage class S,
+///   then its reference type is pointer-to-T-in-S.
+///
+// TODO(dneto): Currently this class uses "type" to mean "store type". Change
+// members, methods and parameters to more clearly indicate "store type".
 class Variable : public Node {
  public:
   /// Create a new empty variable statement
@@ -38,13 +51,13 @@ class Variable : public Node {
   /// Create a variable
   /// @param name the variables name
   /// @param sc the variable storage class
-  /// @param type the variables type
+  /// @param type the store type of the variable
   Variable(const std::string& name, StorageClass sc, type::Type* type);
   /// Create a variable
   /// @param source the variable source
   /// @param name the variables name
   /// @param sc the variable storage class
-  /// @param type the variables type
+  /// @param type the store type of the variable
   Variable(const Source& source,
            const std::string& name,
            StorageClass sc,
@@ -60,10 +73,10 @@ class Variable : public Node {
   /// @returns the variable name
   const std::string& name() { return name_; }
 
-  /// Sets the type of the variable
-  /// @param type the type
+  /// Sets the store type of the variable
+  /// @param type the store type
   void set_type(type::Type* type) { type_ = type; }
-  /// @returns the variables type.
+  /// @returns the variable's store type.
   type::Type* type() const { return type_; }
 
   /// Sets the storage class
@@ -116,6 +129,7 @@ class Variable : public Node {
   bool is_const_ = false;
   std::string name_;
   StorageClass storage_class_ = StorageClass::kNone;
+  // The store type of the variable.
   type::Type* type_ = nullptr;
   std::unique_ptr<Expression> initializer_;
 };
