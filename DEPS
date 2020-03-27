@@ -5,9 +5,9 @@ vars = {
   'github': '/external/github.com',
 
   'cpplint_revision': '305ac8725a166ed42e3f5dd3f80d6de2cf840ef1',
-  'googletest_revision': '482ac6ee63429af2aa9c44f4e6427873fb68fb1f',
+  'googletest_revision': '67cc66080d64e3fa5124fe57ed0cf15e2cecfdeb',
   'spirv_headers_revision': 'f8bf11a0253a32375c32cad92c841237b96696c0',
-  'spirv_tools_revision': '60104cd97446877dad8ed1010a635218937a2f18',
+  'spirv_tools_revision': 'fd773eb50d628c1981338addc093df879757c2cf',
 }
 
 deps = {
