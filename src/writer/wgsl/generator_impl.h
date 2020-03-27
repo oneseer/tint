@@ -176,11 +176,13 @@ class GeneratorImpl {
   /// @param stmt the statement to emit
   /// @returns true if the statement was successfully emitted
   bool EmitReturn(ast::ReturnStatement* stmt);
-  /// Handles a list of statements
+  /// Handles a brace-enclosed list of statements
   /// @param statements the statements to output
+  /// @param with_trailing_newline true if trailing newline is desired
   /// @returns true if the statements were emitted
   bool EmitStatementBlock(
-      const std::vector<std::unique_ptr<ast::Statement>>& statements);
+      const std::vector<std::unique_ptr<ast::Statement>>& statements,
+      bool with_trailing_newline = true);
   /// Handles statement
   /// @param stmt the statement to emit
   /// @returns true if the statement was emitted

@@ -691,7 +691,8 @@ bool GeneratorImpl::EmitUnaryOp(ast::UnaryOpExpression* expr) {
 }
 
 bool GeneratorImpl::EmitStatementBlock(
-    const std::vector<std::unique_ptr<ast::Statement>>& statements) {
+    const std::vector<std::unique_ptr<ast::Statement>>& statements,
+    bool with_trailing_newline) {
   out_ << " {" << std::endl;
 
   increment_indent();
@@ -704,7 +705,11 @@ bool GeneratorImpl::EmitStatementBlock(
 
   decrement_indent();
   make_indent();
-  out_ << "}" << std::endl;
+  out_ << "}";
+
+  if (with_trailing_newline) {
+    out_ << std::endl;
+  }
 
   return true;
 }
@@ -840,18 +845,17 @@ bool GeneratorImpl::EmitContinue(ast::ContinueStatement* stmt) {
 }
 
 bool GeneratorImpl::EmitElse(ast::ElseStatement* stmt) {
-  make_indent();
   if (stmt->HasCondition()) {
-    out_ << "elseif (";
+    out_ << " elseif (";
     if (!EmitExpression(stmt->condition())) {
       return false;
     }
     out_ << ")";
   } else {
-    out_ << "else";
+    out_ << " else";
   }
 
-  return EmitStatementBlock(stmt->body());
+  return EmitStatementBlock(stmt->body(), false);
 }
 
 bool GeneratorImpl::EmitFallthrough(ast::FallthroughStatement*) {
@@ -869,7 +873,7 @@ bool GeneratorImpl::EmitIf(ast::IfStatement* stmt) {
   }
   out_ << ")";
 
-  if (!EmitStatementBlock(stmt->body())) {
+  if (!EmitStatementBlock(stmt->body(), false)) {
     return false;
   }
 
@@ -878,6 +882,7 @@ bool GeneratorImpl::EmitIf(ast::IfStatement* stmt) {
       return false;
     }
   }
+  out_ << std::endl;
 
   return true;
 }
