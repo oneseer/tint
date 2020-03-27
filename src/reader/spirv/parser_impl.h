@@ -31,6 +31,7 @@
 #include "spirv-tools/libspirv.hpp"
 #include "src/ast/import.h"
 #include "src/ast/module.h"
+#include "src/ast/struct_member_decoration.h"
 #include "src/ast/type/type.h"
 #include "src/reader/reader.h"
 #include "src/reader/spirv/enum_converter.h"
@@ -91,14 +92,19 @@ class ParserImpl : Reader {
     return glsl_std_450_imports_;
   }
 
-  /// Converts a SPIR-V type to a Tint type.
-  /// On failure, logs an error and returns null.
-  /// This should only be called after the internal
-  /// representation of the module has been built.
+  /// Converts a SPIR-V type to a Tint type, and saves it for fast lookup.
+  /// On failure, logs an error and returns null.  This should only be called
+  /// after the internal representation of the module has been built.
   /// @param type_id the SPIR-V ID of a type.
   /// @returns a Tint type, or nullptr
   ast::type::Type* ConvertType(uint32_t type_id);
 
+ private:
+  /// Helpers for particular classes derived from spvtools::opt::analysis::Type
+  template <typename T>
+  ast::type::Type* ConvertType(const T* spirv_type);
+
+ public:
   /// @returns the namer object
   Namer& namer() { return namer_; }
 
@@ -117,6 +123,13 @@ class ParserImpl : Reader {
   /// @returns the list of decorations on the member
   DecorationList GetDecorationsForMember(uint32_t id,
                                          uint32_t member_index) const;
+
+  /// Converts a SPIR-V decoration.  On failure, emits a diagnostic and returns
+  /// nullptr.
+  /// @param decoration an encoded SPIR-V Decoration
+  /// @returns the corresponding ast::StructuMemberDecoration
+  std::unique_ptr<ast::StructMemberDecoration> ConvertMemberDecoration(
+      const Decoration& decoration);
 
  private:
   /// Builds the internal representation of the SPIR-V module.
