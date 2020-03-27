@@ -31,6 +31,7 @@
 #include "spirv-tools/libspirv.hpp"
 #include "src/ast/import.h"
 #include "src/ast/module.h"
+#include "src/ast/struct_member_decoration.h"
 #include "src/ast/type/type.h"
 #include "src/reader/reader.h"
 #include "src/reader/spirv/enum_converter.h"
@@ -117,6 +118,13 @@ class ParserImpl : Reader {
   /// @returns the list of decorations on the member
   DecorationList GetDecorationsForMember(uint32_t id,
                                          uint32_t member_index) const;
+
+  /// Converts a SPIR-V decoration.  On failure, emits a diagnostic and returns
+  /// a unique_ptr containing a nullptr.
+  /// @param decoration an encoded SPIR-V Decoration
+  /// @returns the corresponding ast::StructuMemberDecoration
+  std::unique_ptr<ast::StructMemberDecoration> ConvertMemberDecoration(
+      const Decoration& decoration);
 
  private:
   /// Builds the internal representation of the SPIR-V module.
