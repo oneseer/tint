@@ -26,11 +26,17 @@
 #include "source/opt/module.h"
 #include "source/opt/type_manager.h"
 #include "spirv-tools/libspirv.hpp"
+#include "src/ast/struct.h"
+#include "src/ast/struct_decoration.h"
+#include "src/ast/struct_member.h"
+#include "src/ast/struct_member_decoration.h"
+#include "src/ast/struct_member_offset_decoration.h"
 #include "src/ast/type/array_type.h"
 #include "src/ast/type/bool_type.h"
 #include "src/ast/type/f32_type.h"
 #include "src/ast/type/i32_type.h"
 #include "src/ast/type/matrix_type.h"
+#include "src/ast/type/struct_type.h"
 #include "src/ast/type/type.h"
 #include "src/ast/type/u32_type.h"
 #include "src/ast/type/vector_type.h"
@@ -235,6 +241,59 @@ ast::type::Type* ParserImpl::ConvertType(uint32_t type_id) {
           ast_elem_ty, static_cast<uint32_t>(num_elem)));
       break;
     }
+    case spvtools::opt::analysis::Type::kStruct: {
+      const auto* struct_ty = spirv_type->AsStruct();
+
+      // Compute the struct decoration.
+      auto struct_decorations = this->GetDecorationsFor(type_id);
+      auto ast_struct_decoration = ast::StructDecoration::kNone;
+      if (struct_decorations.size() == 1 &&
+          struct_decorations[0][0] == SpvDecorationBlock) {
+        ast_struct_decoration = ast::StructDecoration::kBlock;
+      } else if (struct_decorations.size() > 1) {
+        Fail() << "can't handle a struct with more than one decoration: struct "
+               << type_id << " has " << struct_decorations.size();
+        return nullptr;
+      }
+
+      // Compute members
+      std::vector<std::unique_ptr<ast::StructMember>> ast_members;
+      const auto members = struct_ty->element_types();
+      for (size_t member_index = 0; member_index < members.size();
+           ++member_index) {
+        auto* ast_member_ty =
+            ConvertType(type_mgr_->GetId(members[member_index]));
+        if (ast_member_ty == nullptr) {
+          // Already emitted diagnostics.
+          return nullptr;
+        }
+        std::vector<std::unique_ptr<ast::StructMemberDecoration>>
+            ast_member_decorations;
+        for (auto& deco : GetDecorationsForMember(type_id, member_index)) {
+          ast_member_decorations.emplace_back(ConvertMemberDecoration(deco));
+          if (ast_member_decorations.back().get() == nullptr) {
+            // Already emitted diagnostics.
+            return nullptr;
+          }
+        }
+        const auto member_name = namer_.GetMemberName(type_id, member_index);
+        auto ast_struct_member = std::make_unique<ast::StructMember>(
+            member_name, ast_member_ty, std::move(ast_member_decorations));
+        ast_members.push_back(std::move(ast_struct_member));
+      }
+
+      // Now make the struct.
+      auto ast_struct = std::make_unique<ast::Struct>(ast_struct_decoration,
+                                                      std::move(ast_members));
+      auto ast_struct_type =
+          std::make_unique<ast::type::StructType>(std::move(ast_struct));
+      // The struct might not have a name yet. Suggest one.
+      namer_.SuggestSanitizedName(type_id, "S");
+      ast_struct_type->set_name(namer_.GetName(type_id));
+      result = ctx_.type_mgr().Get(std::move(ast_struct_type));
+
+      break;
+    }
     default:
       // The error diagnostic will be generated below because result is still
       // nullptr.
@@ -283,6 +342,29 @@ DecorationList ParserImpl::GetDecorationsForMember(
     }
   }
   return result;
+}
+
+std::unique_ptr<ast::StructMemberDecoration>
+ParserImpl::ConvertMemberDecoration(const Decoration& decoration) {
+  if (decoration.empty()) {
+    Fail() << "malformed SPIR-V decoration: it's empty";
+    return {nullptr};
+  }
+  switch (decoration[0]) {
+    case SpvDecorationOffset:
+      if (decoration.size() != 2) {
+        Fail()
+            << "malformed Offset decoration: expected 1 literal operand, has "
+            << decoration.size() - 1;
+        return {nullptr};
+      }
+      return std::make_unique<ast::StructMemberOffsetDecoration>(decoration[1]);
+    default:
+      // TODO(dneto): Support the remaining member decorations.
+      break;
+  }
+  Fail() << "unhandled member decoration: " << decoration[0];
+  return {nullptr};
 }
 
 bool ParserImpl::BuildInternalModule() {
