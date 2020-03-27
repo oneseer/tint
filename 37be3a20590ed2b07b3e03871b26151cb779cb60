@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0701de2a_7ae5029b",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-27T17:10:38Z",
+      "side": 1,
+      "message": "Hey david, see why this case exists.",
+      "range": {
+        "startLine": 239,
+        "startChar": 2,
+        "endLine": 241,
+        "endChar": 40
+      },
+      "revId": "37be3a20590ed2b07b3e03871b26151cb779cb60",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6f92447_e671d4cd",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 533,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-27T17:10:38Z",
+      "side": 1,
+      "message": "I assume this list is complete w.r.t. the proposed WebGPU env spec for WebGPU.",
+      "revId": "37be3a20590ed2b07b3e03871b26151cb779cb60",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4845ec64_8a13cfc9",
+        "filename": "src/writer/spirv/builder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-27T17:10:38Z",
+      "side": 1,
+      "message": "FYI.  I usually say \"module-scope\" for this.\nYou see OpenCL has \"global\" address space, which means something different.",
+      "range": {
+        "startLine": 148,
+        "startChar": 18,
+        "endLine": 148,
+        "endChar": 24
+      },
+      "revId": "37be3a20590ed2b07b3e03871b26151cb779cb60",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}

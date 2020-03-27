@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a36fa482_194e6a53",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-27T17:10:38Z",
+      "side": 1,
+      "message": "It should be kFunction if this variable declaration is in a function body.\nIt should be invalid if the variable declaration is at modules scope.\nhttps://github.com/gpuweb/gpuweb/issues/654",
+      "revId": "72edc0435d9b8726bff5c13ffa24b5b3779b5f02",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a710f3fd_5c8d295b",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-27T17:10:38Z",
+      "side": 1,
+      "message": "This is the id of the store type.\n\nI filed https://dawn-review.googlesource.com/c/tint/+/17980 to clarify that ast::Variable::type is the \"store type\" not the reference type.",
+      "revId": "72edc0435d9b8726bff5c13ffa24b5b3779b5f02",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "971aba6c_4ee638a4",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-27T17:10:38Z",
+      "side": 1,
+      "message": "This irregular and more complex than it ought to be.\n\nYou always need to generate two types:  What I called the \"store type\", i.e. the type that can be placed into the storage referenced by the variable, and the \"reference type\".\nThe OpVariable results in an ID of the reference type.  So type_id here should be the reference type.\nYou should generate the store type first, and the reference type second, to satisfy order constraints in SPIR-V (unless you do a topological sort between now and when you emit the SPIR-V type)",
+      "range": {
+        "startLine": 236,
+        "startChar": 2,
+        "endLine": 242,
+        "endChar": 3
+      },
+      "revId": "72edc0435d9b8726bff5c13ffa24b5b3779b5f02",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd679187_889ab793",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-27T17:10:38Z",
+      "side": 1,
+      "message": "This is ripe for refactoring.  Later",
+      "revId": "72edc0435d9b8726bff5c13ffa24b5b3779b5f02",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19236d11_2d939c12",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 536,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-27T17:10:38Z",
+      "side": 1,
+      "message": "I assume this is complete with respect to the proposed WebGPU execution environment for SPIR-V.",
+      "revId": "72edc0435d9b8726bff5c13ffa24b5b3779b5f02",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
