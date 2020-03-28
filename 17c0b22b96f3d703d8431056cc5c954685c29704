@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9220ac9f_8dc17660",
+        "filename": "src/ast/variable.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-28T00:43:10Z",
+      "side": 1,
+      "message": "This class isn\u0027t quite that. This stores both constant and variable entries, so this comment isn\u0027t quite correct.",
+      "revId": "17c0b22b96f3d703d8431056cc5c954685c29704",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
