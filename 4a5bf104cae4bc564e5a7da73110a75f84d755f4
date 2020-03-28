@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "28818cf5_6bccb536",
+        "filename": "src/reader/spirv/parser_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-28T17:51:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a8ebb5af_4bd38486",
+      "revId": "4a5bf104cae4bc564e5a7da73110a75f84d755f4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "17cca7e3_a7d5dcbe",
         "filename": "src/reader/spirv/parser_impl.cc",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "4a5bf104cae4bc564e5a7da73110a75f84d755f4",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5190ad4a_33790c47",
+        "filename": "src/reader/spirv/parser_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-28T17:51:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "17cca7e3_a7d5dcbe",
+      "revId": "4a5bf104cae4bc564e5a7da73110a75f84d755f4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "2f21d483_08f5d093",
+        "filename": "src/reader/spirv/parser_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-28T17:51:30Z",
+      "side": 1,
+      "message": "I didn\u0027t know it would auto-convert, but yes, that works.",
+      "parentUuid": "44bd03d0_1d69bfd3",
+      "revId": "4a5bf104cae4bc564e5a7da73110a75f84d755f4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "65c1a510_b5d9acf9",
         "filename": "src/reader/spirv/parser_impl.cc",
         "patchSetId": 2
@@ -67,6 +121,24 @@
       "revId": "4a5bf104cae4bc564e5a7da73110a75f84d755f4",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff066745_f062eff2",
+        "filename": "src/reader/spirv/parser_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-28T17:51:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65c1a510_b5d9acf9",
+      "revId": "4a5bf104cae4bc564e5a7da73110a75f84d755f4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "f64fcdc2_af3c82e9",
+        "filename": "src/reader/spirv/parser_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-28T17:51:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "679f74fc_90b3a255",
+      "revId": "4a5bf104cae4bc564e5a7da73110a75f84d755f4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a1a67961_e6249aae",
         "filename": "src/reader/spirv/parser_impl.h",
         "patchSetId": 2
@@ -101,6 +191,24 @@
       "revId": "4a5bf104cae4bc564e5a7da73110a75f84d755f4",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f3e9293_9b956ab6",
+        "filename": "src/reader/spirv/parser_impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-28T17:51:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a1a67961_e6249aae",
+      "revId": "4a5bf104cae4bc564e5a7da73110a75f84d755f4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     }
   ]
 }
