@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "25606842_ddeec6a8",
+        "filename": "src/reader/spirv/parser_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-28T00:49:05Z",
+      "side": 1,
+      "message": "`for (const auto* inst : decorations)`",
+      "revId": "8cfbdde9f108085f8848b510391db736e1d099e5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09cf99a1_548c8b1a",
+        "filename": "src/reader/spirv/parser_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-28T00:49:05Z",
+      "side": 1,
+      "message": "```\nif (inst-\u003eopcode() !\u003d SpvOpDecorate) {\n  continue;\n}\n```",
+      "revId": "8cfbdde9f108085f8848b510391db736e1d099e5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4370a642_773bde2b",
+        "filename": "src/reader/spirv/parser_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-28T00:49:05Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "8cfbdde9f108085f8848b510391db736e1d099e5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aaf90d24_7a7525c8",
+        "filename": "src/reader/spirv/parser_impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-28T00:49:05Z",
+      "side": 1,
+      "message": "Given these only get used once it doesn\u0027t seem like the using adds much?",
+      "revId": "8cfbdde9f108085f8848b510391db736e1d099e5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8cc819c9_8e72e152",
+        "filename": "src/reader/spirv/parser_impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-28T00:49:05Z",
+      "side": 1,
+      "message": "nit: list if the",
+      "revId": "8cfbdde9f108085f8848b510391db736e1d099e5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
