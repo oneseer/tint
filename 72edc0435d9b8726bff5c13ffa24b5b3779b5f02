@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "9cb64ab9_323b2a14",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-28T00:41:56Z",
+      "side": 1,
+      "message": "This is for global variables, so no function.",
+      "parentUuid": "a36fa482_194e6a53",
+      "revId": "72edc0435d9b8726bff5c13ffa24b5b3779b5f02",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a710f3fd_5c8d295b",
         "filename": "src/writer/spirv/builder.cc",
         "patchSetId": 3
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "b34dea43_fad03402",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-28T00:41:56Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a710f3fd_5c8d295b",
+      "revId": "72edc0435d9b8726bff5c13ffa24b5b3779b5f02",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "971aba6c_4ee638a4",
         "filename": "src/writer/spirv/builder.cc",
         "patchSetId": 3
@@ -47,6 +83,30 @@
       "writtenOn": "2020-03-27T17:10:38Z",
       "side": 1,
       "message": "This irregular and more complex than it ought to be.\n\nYou always need to generate two types:  What I called the \"store type\", i.e. the type that can be placed into the storage referenced by the variable, and the \"reference type\".\nThe OpVariable results in an ID of the reference type.  So type_id here should be the reference type.\nYou should generate the store type first, and the reference type second, to satisfy order constraints in SPIR-V (unless you do a topological sort between now and when you emit the SPIR-V type)",
+      "range": {
+        "startLine": 236,
+        "startChar": 2,
+        "endLine": 242,
+        "endChar": 3
+      },
+      "revId": "72edc0435d9b8726bff5c13ffa24b5b3779b5f02",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15bc1c0a_209e6a2a",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-28T00:41:56Z",
+      "side": 1,
+      "message": "I was trying to handle the case where we had something like `var\u003coutput\u003e a : ptr\u003cOutput, f32\u003e`. Are you saying this turns into `ptr\u003coutput, ptr\u003coutput, f32\u003e\u003e`?",
+      "parentUuid": "971aba6c_4ee638a4",
       "range": {
         "startLine": 236,
         "startChar": 2,
@@ -76,6 +136,24 @@
     },
     {
       "key": {
+        "uuid": "3b7ff72e_a3543d5a",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-28T00:41:56Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "cd679187_889ab793",
+      "revId": "72edc0435d9b8726bff5c13ffa24b5b3779b5f02",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "19236d11_2d939c12",
         "filename": "src/writer/spirv/builder.cc",
         "patchSetId": 3
@@ -87,6 +165,24 @@
       "writtenOn": "2020-03-27T17:10:38Z",
       "side": 1,
       "message": "I assume this is complete with respect to the proposed WebGPU execution environment for SPIR-V.",
+      "revId": "72edc0435d9b8726bff5c13ffa24b5b3779b5f02",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64e7bd4d_e0299208",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 536,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-28T00:41:56Z",
+      "side": 1,
+      "message": "yes",
+      "parentUuid": "19236d11_2d939c12",
       "revId": "72edc0435d9b8726bff5c13ffa24b5b3779b5f02",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
