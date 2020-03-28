@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bb3f0b3a_68ec8432",
+        "filename": "src/writer/wgsl/generator_impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-28T00:44:30Z",
+      "side": 1,
+      "message": "nit: remove the default. I\u0027ve found they often hid possible cleanups.",
+      "revId": "a029e0434d42adc16bb9ac26d9ba2bd9ac21fc88",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
