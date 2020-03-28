@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a8ebb5af_4bd38486",
+        "filename": "src/reader/spirv/parser_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-28T00:56:20Z",
+      "side": 1,
+      "message": "This switch is getting large, how hard is it to pull the case bodies out to their own methods?",
+      "revId": "4a5bf104cae4bc564e5a7da73110a75f84d755f4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17cca7e3_a7d5dcbe",
+        "filename": "src/reader/spirv/parser_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-28T00:56:20Z",
+      "side": 1,
+      "message": "Having the null pushed on the vector seems weird, what about:\n\n```\nauto member \u003d ConvertMemberDecoration(deco);\nif (member \u003d\u003d nullptr) {\n  return nullptr;\n}\nast_member_decorations.push_back(std::move(member));\n```",
+      "revId": "4a5bf104cae4bc564e5a7da73110a75f84d755f4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44bd03d0_1d69bfd3",
+        "filename": "src/reader/spirv/parser_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-28T00:56:20Z",
+      "side": 1,
+      "message": "just `return nullptr;`",
+      "revId": "4a5bf104cae4bc564e5a7da73110a75f84d755f4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65c1a510_b5d9acf9",
+        "filename": "src/reader/spirv/parser_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-28T00:56:20Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "4a5bf104cae4bc564e5a7da73110a75f84d755f4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "679f74fc_90b3a255",
+        "filename": "src/reader/spirv/parser_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-28T00:56:20Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "4a5bf104cae4bc564e5a7da73110a75f84d755f4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1a67961_e6249aae",
+        "filename": "src/reader/spirv/parser_impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-28T00:56:20Z",
+      "side": 1,
+      "message": "just `returns nullptr`",
+      "revId": "4a5bf104cae4bc564e5a7da73110a75f84d755f4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
