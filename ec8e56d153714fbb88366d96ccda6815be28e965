@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8d5e18cb_17481ba0",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-30T19:53:54Z",
+      "side": 1,
+      "message": "nit: This is a confusing name at the AST level.\nThis is the scalar literal case.",
+      "range": {
+        "startLine": 334,
+        "startChar": 14,
+        "endLine": 334,
+        "endChar": 19
+      },
+      "revId": "ec8e56d153714fbb88366d96ccda6815be28e965",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73acaee5_81aaa2f8",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-30T19:53:54Z",
+      "side": 1,
+      "message": "I already filed https://bugs.chromium.org/p/tint/issues/detail?id\u003d26 for the confusingness of this name.",
+      "range": {
+        "startLine": 337,
+        "startChar": 14,
+        "endLine": 337,
+        "endChar": 18
+      },
+      "revId": "ec8e56d153714fbb88366d96ccda6815be28e965",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
