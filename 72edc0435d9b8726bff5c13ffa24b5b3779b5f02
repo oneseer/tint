@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "70a613c2_fd9458a6",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-30T19:20:39Z",
+      "side": 1,
+      "message": "Ok.  It wasn\u0027t clear to me from the current WGSL draft if the defaulting-to-private is fully clear.\nAccepting this version of the code since we have the external issue to track clarification.",
+      "parentUuid": "9cb64ab9_323b2a14",
+      "revId": "72edc0435d9b8726bff5c13ffa24b5b3779b5f02",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a710f3fd_5c8d295b",
         "filename": "src/writer/spirv/builder.cc",
         "patchSetId": 3
@@ -119,6 +137,30 @@
     },
     {
       "key": {
+        "uuid": "c42dcca3_acfc7033",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-30T19:20:39Z",
+      "side": 1,
+      "message": "For    \n\n     var\u003cstorage-class\u003e name : type;\n\nthe \"type\" should be the \"store type\" not the reference type.\nThe reference type (the type of the OpVariable in SPIR-V) would be pointer-to-\u003ctype\u003e-in-\u003cstorage-class\u003e.\n\nYou\u0027ll never see    \n\n     var\u003coutput\u003e a: ptr\u003cOutput,f32\u003e  \n\nin a Vulkan shader.\nI don\u0027t know that this is clear in the WGSL draft.",
+      "parentUuid": "15bc1c0a_209e6a2a",
+      "range": {
+        "startLine": 236,
+        "startChar": 2,
+        "endLine": 242,
+        "endChar": 3
+      },
+      "revId": "72edc0435d9b8726bff5c13ffa24b5b3779b5f02",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cd679187_889ab793",
         "filename": "src/writer/spirv/builder.cc",
         "patchSetId": 3
@@ -186,6 +228,24 @@
       "revId": "72edc0435d9b8726bff5c13ffa24b5b3779b5f02",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6bfe789_d0ba213b",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 536,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-30T19:20:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "64e7bd4d_e0299208",
+      "revId": "72edc0435d9b8726bff5c13ffa24b5b3779b5f02",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     }
   ]
 }
