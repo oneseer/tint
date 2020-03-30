@@ -131,12 +131,14 @@ class ParserImpl : Reader {
   /// Assumes the module is somewhat well-formed.  Normally you
   /// would want to validate the SPIR-V module before attempting
   /// to build this internal representation.
-  /// @returns true if successful.
+  /// This is a no-op if the parser has already failed.
+  /// @returns true if the parser is still successful.
   bool BuildInternalModule();
 
   /// Walks the internal representation of the module to populate
   /// the AST form of the module.
-  /// @returns true on success
+  /// This is a no-op if the parser has already failed.
+  /// @returns true if the parser is still successful.
   bool ParseInternalModule();
 
   /// Destroys the internal representation of the SPIR-V module.
@@ -158,6 +160,19 @@ class ParserImpl : Reader {
   /// This is a no-op if the parser has already failed.
   /// @returns true if parser is still successful.
   bool EmitEntryPoints();
+
+  /// Register Tint AST types for SPIR-V types.
+  /// This is a no-op if the parser has already failed.
+  /// @returns true if parser is still successful.
+  bool RegisterTypes();
+
+  /// Emit type declarations for types requiring user-specified names:
+  /// - struct types
+  /// - decorated arrays and runtime arrays
+  /// TODO(dneto): I expect images and samplers to require names as well.
+  /// This is a no-op if the parser has already failed.
+  /// @returns true if parser is still successful.
+  bool EmitNamedTypes();
 
   /// Converts a specific SPIR-V type to a Tint type. Integer case
   ast::type::Type* ConvertType(const spvtools::opt::analysis::Integer* int_ty);
