@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "0a6d579b_29296a84",
+        "filename": "src/reader/spirv/parser_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-30T20:24:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d3f2f6d_e37fcdd4",
+      "revId": "c6ccfd643b82b2ddd5d35c6c8c499728ed58e2b8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ff8a926c_5fc66ce2",
         "filename": "src/reader/spirv/parser_impl.cc",
         "patchSetId": 3
@@ -30,6 +48,41 @@
       "writtenOn": "2020-03-30T13:11:25Z",
       "side": 1,
       "message": "The failure case can be short circuited here\n\n```\nif (int_ty-\u003ewidth() !\u003d 32) {\n  Fail() \u003c\u003c \"unhandled integer width: \" \u003c\u003c int_ty-\u003ewidth();\n  return nullptr;\n}\n```\nwhich reduces the nesting",
+      "revId": "c6ccfd643b82b2ddd5d35c6c8c499728ed58e2b8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5844a96e_6831cad2",
+        "filename": "src/reader/spirv/parser_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-30T20:24:44Z",
+      "side": 1,
+      "message": "That would have to be refactored back to this original form when we add other integer widths.\n\nAlso, it\u0027s convenient to have the returns for the two arms.\nSome compilers won\u0027t see that all control paths have exited via signed/unsigned paths by the time we get to the end of the function.",
+      "parentUuid": "ff8a926c_5fc66ce2",
+      "revId": "c6ccfd643b82b2ddd5d35c6c8c499728ed58e2b8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc5fc26a_7e5c6a2a",
+        "filename": "src/reader/spirv/parser_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-30T20:24:44Z",
+      "side": 1,
+      "message": "similarly, we expect other float widths, and this code generalize nicely.",
       "revId": "c6ccfd643b82b2ddd5d35c6c8c499728ed58e2b8",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
@@ -50,6 +103,24 @@
       "revId": "c6ccfd643b82b2ddd5d35c6c8c499728ed58e2b8",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ce31ea9_718b8e53",
+        "filename": "src/reader/spirv/parser_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-30T20:24:44Z",
+      "side": 1,
+      "message": "doing it this way makes me not have to remember the extra details of how std::unique_ptr works. I find this more explicit.\nWhy not go all the way and do\n\nif (!ast_member_decoration) {\n  return nullptr;\n}\n\n??\n\nBut ok.",
+      "parentUuid": "e52ba244_15c0b69a",
+      "revId": "c6ccfd643b82b2ddd5d35c6c8c499728ed58e2b8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     },
     {
       "key": {
