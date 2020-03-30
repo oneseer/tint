@@ -161,6 +161,30 @@
     },
     {
       "key": {
+        "uuid": "ec0e2cc8_8417de76",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-30T19:28:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c42dcca3_acfc7033",
+      "range": {
+        "startLine": 236,
+        "startChar": 2,
+        "endLine": 242,
+        "endChar": 3
+      },
+      "revId": "72edc0435d9b8726bff5c13ffa24b5b3779b5f02",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cd679187_889ab793",
         "filename": "src/writer/spirv/builder.cc",
         "patchSetId": 3
