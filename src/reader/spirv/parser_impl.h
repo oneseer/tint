@@ -143,14 +143,20 @@ class ParserImpl : Reader {
   void ResetInternalModule();
 
   /// Registers extended instruction imports.  Only "GLSL.std.450" is supported.
+  /// This is a no-op if the parser has already failed.
+  /// @returns true if parser is still successful.
   bool RegisterExtendedInstructionImports();
 
   /// Registers user names for SPIR-V objects, from OpName, and OpMemberName.
   /// Also synthesizes struct field names.  Ensures uniqueness for names for
   /// SPIR-V IDs, and uniqueness of names of fields within any single struct.
+  /// This is a no-op if the parser has already failed.
+  /// @returns true if parser is still successful.
   bool RegisterUserNames();
 
   /// Emit entry point AST nodes.
+  /// This is a no-op if the parser has already failed.
+  /// @returns true if parser is still successful.
   bool EmitEntryPoints();
 
   /// Converts a specific SPIR-V type to a Tint type. Integer case

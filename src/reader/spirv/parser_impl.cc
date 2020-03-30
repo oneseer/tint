@@ -259,23 +259,17 @@ void ParserImpl::ResetInternalModule() {
 }
 
 bool ParserImpl::ParseInternalModule() {
-  if (!success_) {
-    return false;
-  }
-  if (!RegisterExtendedInstructionImports()) {
-    return false;
-  }
-  if (!RegisterUserNames()) {
-    return false;
-  }
-  if (!EmitEntryPoints()) {
-    return false;
-  }
+  RegisterExtendedInstructionImports();
+  RegisterUserNames();
+  EmitEntryPoints();
   // TODO(dneto): fill in the rest
-  return true;
+  return success_;
 }
 
 bool ParserImpl::RegisterExtendedInstructionImports() {
+  if (!success_) {
+    return false;
+  }
   for (const spvtools::opt::Instruction& import : module_->ext_inst_imports()) {
     std::string name(
         reinterpret_cast<const char*>(import.GetInOperand(0).words.data()));
@@ -298,6 +292,9 @@ bool ParserImpl::RegisterExtendedInstructionImports() {
 }
 
 bool ParserImpl::RegisterUserNames() {
+  if (!success_) {
+    return false;
+  }
   // Register entry point names. An entry point name is the point of contact
   // between the API and the shader. It has the highest priority for
   // preservation, so register it first.
@@ -337,6 +334,9 @@ bool ParserImpl::RegisterUserNames() {
 }
 
 bool ParserImpl::EmitEntryPoints() {
+  if (!success_) {
+    return false;
+  }
   for (const spvtools::opt::Instruction& entry_point :
        module_->entry_points()) {
     const auto stage = SpvExecutionModel(entry_point.GetSingleWordInOperand(0));
