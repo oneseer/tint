@@ -73,7 +73,7 @@ TEST_F(SpvParserTest, ConvertType_IdExistsButIsNotAType) {
 TEST_F(SpvParserTest, ConvertType_UnhandledType) {
   // Pipes are an OpenCL type. Tint doesn't support them.
   auto p = parser(test::Assemble("%70 = OpTypePipe WriteOnly"));
-  EXPECT_TRUE(p->BuildAndParseInternalModule());
+  EXPECT_FALSE(p->BuildAndParseInternalModule()) << p->error();
 
   auto* type = p->ConvertType(70);
   EXPECT_EQ(nullptr, type);
@@ -100,11 +100,11 @@ TEST_F(SpvParserTest, ConvertType_Bool) {
 
 TEST_F(SpvParserTest, ConvertType_I32) {
   auto p = parser(test::Assemble("%2 = OpTypeInt 32 1"));
-  EXPECT_TRUE(p->BuildAndParseInternalModule());
+  EXPECT_TRUE(p->BuildAndParseInternalModule()) << p->error();
 
   auto* type = p->ConvertType(2);
   EXPECT_TRUE(type->IsI32());
-  EXPECT_TRUE(p->error().empty());
+  EXPECT_TRUE(p->error().empty()) << p->error();
 }
 
 TEST_F(SpvParserTest, ConvertType_U32) {
@@ -127,7 +127,7 @@ TEST_F(SpvParserTest, ConvertType_F32) {
 
 TEST_F(SpvParserTest, ConvertType_BadIntWidth) {
   auto p = parser(test::Assemble("%5 = OpTypeInt 17 1"));
-  EXPECT_TRUE(p->BuildAndParseInternalModule());
+  EXPECT_FALSE(p->BuildAndParseInternalModule()) << p->error();
 
   auto* type = p->ConvertType(5);
   EXPECT_EQ(type, nullptr);
@@ -136,7 +136,7 @@ TEST_F(SpvParserTest, ConvertType_BadIntWidth) {
 
 TEST_F(SpvParserTest, ConvertType_BadFloatWidth) {
   auto p = parser(test::Assemble("%6 = OpTypeFloat 19"));
-  EXPECT_TRUE(p->BuildAndParseInternalModule());
+  EXPECT_FALSE(p->BuildAndParseInternalModule()) << p->error();
 
   auto* type = p->ConvertType(6);
   EXPECT_EQ(type, nullptr);
@@ -375,7 +375,7 @@ TEST_F(SpvParserTest, ConvertType_ArrayBadLengthIsSpecConstantValue) {
     %uint_42 = OpSpecConstant %uint 42
     %10 = OpTypeArray %uint %uint_42
   )"));
-  EXPECT_TRUE(p->BuildAndParseInternalModule());
+  EXPECT_FALSE(p->BuildAndParseInternalModule()) << p->error();
 
   auto* type = p->ConvertType(10);
   ASSERT_EQ(type, nullptr);
@@ -390,7 +390,7 @@ TEST_F(SpvParserTest, ConvertType_ArrayBadLengthIsSpecConstantExpr) {
     %sum = OpSpecConstantOp %uint IAdd %uint_42 %uint_42
     %10 = OpTypeArray %uint %sum
   )"));
-  EXPECT_TRUE(p->BuildAndParseInternalModule());
+  EXPECT_FALSE(p->BuildAndParseInternalModule()) << p->error();
 
   auto* type = p->ConvertType(10);
   ASSERT_EQ(type, nullptr);
@@ -408,7 +408,7 @@ TEST_F(SpvParserTest, ConvertType_ArrayBadTooBig) {
     %uint64_big = OpConstant %uint64 5000000000
     %10 = OpTypeArray %uint64 %uint64_big
   )"));
-  EXPECT_TRUE(p->BuildAndParseInternalModule());
+  EXPECT_FALSE(p->BuildAndParseInternalModule()) << p->error();
 
   auto* type = p->ConvertType(10);
   ASSERT_EQ(type, nullptr);
