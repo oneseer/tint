@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a1d3aa00_45300329",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-30T19:56:40Z",
+      "side": 1,
+      "message": "Things are going to get fun with control flow because of the forward references.\nI\u0027d recommend pre-allocating IDs for the labels.",
+      "revId": "9b6ffc8a8ce0af9e0fd84ab2948b5a50fa622477",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
