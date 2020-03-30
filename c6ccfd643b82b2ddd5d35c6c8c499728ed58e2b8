@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "50eb3479_2d3bed45",
+        "filename": "src/reader/spirv/parser_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-30T20:42:08Z",
+      "side": 1,
+      "message": "Didn\u0027t think about the non-32 bit case.\n\nThe return\u0027s I would have done as:\n```\nif (int_typ-\u003eIsSigned()) {\n  return ctx_.type_mgr().Get(std::make_unique\u003cast::type::I32Type\u003e());\n}\nreturn ctx_.type_mgr().Get(std::make_unique\u003cast::type::U32Type\u003e());\n```\n\nas the else isn\u0027t necessary which solves the compiler issue.",
+      "parentUuid": "5844a96e_6831cad2",
+      "revId": "c6ccfd643b82b2ddd5d35c6c8c499728ed58e2b8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cc5fc26a_7e5c6a2a",
         "filename": "src/reader/spirv/parser_impl.cc",
         "patchSetId": 3
@@ -124,6 +142,24 @@
     },
     {
       "key": {
+        "uuid": "0f151741_3d643d36",
+        "filename": "src/reader/spirv/parser_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-30T20:42:08Z",
+      "side": 1,
+      "message": "I like the more explicit version of `\u003d\u003d nullptr` but the `.get()` is just extra stuff, heh.",
+      "parentUuid": "5ce31ea9_718b8e53",
+      "revId": "c6ccfd643b82b2ddd5d35c6c8c499728ed58e2b8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d49f5ece_a5e357ce",
         "filename": "src/reader/spirv/parser_impl.cc",
         "patchSetId": 3
@@ -155,6 +191,24 @@
       "revId": "c6ccfd643b82b2ddd5d35c6c8c499728ed58e2b8",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af04d34a_825e6d4c",
+        "filename": "src/reader/spirv/parser_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-30T20:42:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "84d34a3c_4732f38b",
+      "revId": "c6ccfd643b82b2ddd5d35c6c8c499728ed58e2b8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     }
   ]
 }

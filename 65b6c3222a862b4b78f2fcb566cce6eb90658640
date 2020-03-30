@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e6cd6ffc_bf9d9167",
+        "filename": "src/reader/spirv/parser_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-30T20:42:08Z",
+      "side": 1,
+      "message": "Actually, can we simplify this further?\n\n```\nif (int_ty-\u003ewidth() !\u003d 32) {\n  Fail() \u003c\u003c \"unhandled integer width: \" \u003c\u003c int_ty_\u003ewidth();\n  return nullptr;\n}\n\nif (int_ty-\u003eIsSigned()) {\n  return ctx_.type_mgr().Get(ast::type::CreateIntType(int_ty-\u003ewidth()));\n}\nreturn ctx_.type_mgr().Get(ast::type::CreateUIntType(int_ty-\u003ewidth());\n```\n\nAnd similar for Float. Then adding more sizes just updates the if check at the top to add more widths and updates the respective Create*Type methods.",
+      "revId": "65b6c3222a862b4b78f2fcb566cce6eb90658640",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a71e5a8_3ba11274",
+        "filename": "src/reader/spirv/parser_impl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-30T20:42:08Z",
+      "side": 1,
+      "message": "Group these with the other private members at the end.",
+      "revId": "65b6c3222a862b4b78f2fcb566cce6eb90658640",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
