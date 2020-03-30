@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d0957528_08743003",
+        "filename": "src/reader/spirv/parser_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-30T20:58:20Z",
+      "side": 1,
+      "message": "I find that really really ugly.  It obscures the parallel structure of the cases. There are signed an signless; on equal footing.",
+      "parentUuid": "e6cd6ffc_bf9d9167",
+      "revId": "65b6c3222a862b4b78f2fcb566cce6eb90658640",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6a71e5a8_3ba11274",
         "filename": "src/reader/spirv/parser_impl.h",
         "patchSetId": 5

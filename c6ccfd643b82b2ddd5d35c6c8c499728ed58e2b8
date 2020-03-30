@@ -160,6 +160,24 @@
     },
     {
       "key": {
+        "uuid": "c25f3313_aa46d83b",
+        "filename": "src/reader/spirv/parser_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-30T20:58:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f151741_3d643d36",
+      "revId": "c6ccfd643b82b2ddd5d35c6c8c499728ed58e2b8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d49f5ece_a5e357ce",
         "filename": "src/reader/spirv/parser_impl.cc",
         "patchSetId": 3
@@ -171,6 +189,24 @@
       "writtenOn": "2020-03-30T13:11:25Z",
       "side": 1,
       "message": "This seems like it would be be simpler if you assigned the Get call back to a `Type*` and then did the nullptr check at the end.",
+      "revId": "c6ccfd643b82b2ddd5d35c6c8c499728ed58e2b8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c69531df_9ffa7e45",
+        "filename": "src/reader/spirv/parser_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-30T20:58:20Z",
+      "side": 1,
+      "message": "But then I\u0027d have another variable, and a bunch of breaks.\nThis is short and really shows off the parallel structure.",
+      "parentUuid": "d49f5ece_a5e357ce",
       "revId": "c6ccfd643b82b2ddd5d35c6c8c499728ed58e2b8",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
