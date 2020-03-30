@@ -16,6 +16,24 @@
       "revId": "9b6ffc8a8ce0af9e0fd84ab2948b5a50fa622477",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "891e3436_f3f61f52",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-30T20:03:16Z",
+      "side": 1,
+      "message": "Yea, I\u0027ll sort that part out when I get to things that have blocks.",
+      "parentUuid": "a1d3aa00_45300329",
+      "revId": "9b6ffc8a8ce0af9e0fd84ab2948b5a50fa622477",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
     }
   ]
 }
