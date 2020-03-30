@@ -16,6 +16,24 @@
       "revId": "17c0b22b96f3d703d8431056cc5c954685c29704",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13b3b5b4_c5a91cd0",
+        "filename": "src/ast/variable.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-30T19:27:35Z",
+      "side": 1,
+      "message": "In my mind variables and constants are quite different beasts, because they are quite different in SPIR-V.\nBut I recognize there is commonality in Tint: they are names for typed values.\n\nI might take another crack at this comment.",
+      "parentUuid": "9220ac9f_8dc17660",
+      "revId": "17c0b22b96f3d703d8431056cc5c954685c29704",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
     }
   ]
 }
