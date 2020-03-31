@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "a165ed1e_33149631",
+        "filename": "src/reader/spirv/parser_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-31T15:57:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb45d539_6e77eb57",
+      "revId": "63e9c5846787050ef0aa6cd8c70ad9ab3c9ef841",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4ef0bdde_af914921",
         "filename": "src/reader/spirv/parser_impl.cc",
         "patchSetId": 4
@@ -50,6 +68,24 @@
       "revId": "63e9c5846787050ef0aa6cd8c70ad9ab3c9ef841",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d988ac5_4fc3e368",
+        "filename": "src/reader/spirv/parser_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 542,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-31T15:57:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ef0bdde_af914921",
+      "revId": "63e9c5846787050ef0aa6cd8c70ad9ab3c9ef841",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     },
     {
       "key": {
@@ -70,6 +106,24 @@
     },
     {
       "key": {
+        "uuid": "d8c33678_2b05838b",
+        "filename": "src/reader/spirv/parser_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 558,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-31T15:57:43Z",
+      "side": 1,
+      "message": "Thanks!",
+      "parentUuid": "c9ef836a_a440f67d",
+      "revId": "63e9c5846787050ef0aa6cd8c70ad9ab3c9ef841",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9c5cde84_0e377366",
         "filename": "src/reader/spirv/parser_impl_convert_type_test.cc",
         "patchSetId": 4
@@ -81,6 +135,24 @@
       "writtenOn": "2020-03-31T13:32:08Z",
       "side": 1,
       "message": "Why does it the build fail?\n\nI don\u0027t think you want the `\u003c\u003c p-\u003eerror()` here anymore, as in the case where this \u0027fails\u0027 that means the module built which means there should be no error, correct?",
+      "revId": "63e9c5846787050ef0aa6cd8c70ad9ab3c9ef841",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bcff90e5_2653ca1a",
+        "filename": "src/reader/spirv/parser_impl_convert_type_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-31T15:57:43Z",
+      "side": 1,
+      "message": "The p-\u003eerror() is an aid in debugging.\nWhen this test does fail, it lets me see why, right away.\n\nYou\u0027re right. The bigger issue is that BuildAndParseInternalModule failing now, because that flow now encompasses mapping all the types.\n\nThanks for the advice that these tests should invoke the lower level steps directly.\nI\u0027ll go in that direction.",
+      "parentUuid": "9c5cde84_0e377366",
       "revId": "63e9c5846787050ef0aa6cd8c70ad9ab3c9ef841",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
