@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1373f31c_40eeb2d8",
+        "filename": "src/reader/spirv/parser_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-31T17:55:12Z",
+      "side": 1,
+      "message": "Can we update this to match how the parse internal is working with the success being checked here instead of the start of the methods?",
+      "revId": "9ae29a1bd53f2e14ab919eaea697e4e297714e75",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
