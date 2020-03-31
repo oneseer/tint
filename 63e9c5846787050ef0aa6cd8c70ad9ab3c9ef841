@@ -1,0 +1,174 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "459045fe_391f36ee",
+        "filename": "src/reader/spirv/parser_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-31T13:32:08Z",
+      "side": 1,
+      "message": "This could be:\n```\nif (!success_) {\n  return false;\n}\n```",
+      "revId": "63e9c5846787050ef0aa6cd8c70ad9ab3c9ef841",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb45d539_6e77eb57",
+        "filename": "src/reader/spirv/parser_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-31T13:32:08Z",
+      "side": 1,
+      "message": "Rename to `EmitAliasTypes`. I didn\u0027t realize this was creating type alias\u0027s. I thought it was just emitting OpNames for types.",
+      "revId": "63e9c5846787050ef0aa6cd8c70ad9ab3c9ef841",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ef0bdde_af914921",
+        "filename": "src/reader/spirv/parser_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 542,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-31T13:32:08Z",
+      "side": 1,
+      "message": "nit: Runtime arrays are always decorated with ArrayStride so always get a type alias.\n\nCouldn\u0027t figure out what this comment was for on initial reading",
+      "revId": "63e9c5846787050ef0aa6cd8c70ad9ab3c9ef841",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9ef836a_a440f67d",
+        "filename": "src/reader/spirv/parser_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 558,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-31T13:32:08Z",
+      "side": 1,
+      "message": "return false;",
+      "revId": "63e9c5846787050ef0aa6cd8c70ad9ab3c9ef841",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c5cde84_0e377366",
+        "filename": "src/reader/spirv/parser_impl_convert_type_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-31T13:32:08Z",
+      "side": 1,
+      "message": "Why does it the build fail?\n\nI don\u0027t think you want the `\u003c\u003c p-\u003eerror()` here anymore, as in the case where this \u0027fails\u0027 that means the module built which means there should be no error, correct?",
+      "revId": "63e9c5846787050ef0aa6cd8c70ad9ab3c9ef841",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7efde7c_2f94c978",
+        "filename": "src/reader/spirv/parser_impl_convert_type_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-31T13:32:08Z",
+      "side": 1,
+      "message": "Is it valid to use the parser after the build failed?",
+      "revId": "63e9c5846787050ef0aa6cd8c70ad9ab3c9ef841",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e883c0c2_9f98baab",
+        "filename": "src/reader/spirv/parser_impl_convert_type_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-31T13:32:08Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "63e9c5846787050ef0aa6cd8c70ad9ab3c9ef841",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d91a305d_5908c309",
+        "filename": "src/reader/spirv/parser_impl_convert_type_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-31T13:32:08Z",
+      "side": 1,
+      "message": "ditto (and others below)",
+      "revId": "63e9c5846787050ef0aa6cd8c70ad9ab3c9ef841",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e9ff235_b113e2cd",
+        "filename": "src/reader/spirv/parser_impl_named_types_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-31T13:32:08Z",
+      "side": 1,
+      "message": "Should there be a test that this handles multiple unamed structs?",
+      "revId": "63e9c5846787050ef0aa6cd8c70ad9ab3c9ef841",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69c8a85a_40636637",
+        "filename": "src/reader/spirv/parser_impl_named_types_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-31T13:32:08Z",
+      "side": 1,
+      "message": "nit: undecorated",
+      "revId": "63e9c5846787050ef0aa6cd8c70ad9ab3c9ef841",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
