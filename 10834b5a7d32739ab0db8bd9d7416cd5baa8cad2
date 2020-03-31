@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "42fe23cc_38e09e6b",
+        "filename": "src/reader/spirv/parser_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-31T20:46:40Z",
+      "side": 1,
+      "message": "Check if the `ConvertType` returns nullptr and error?",
+      "revId": "10834b5a7d32739ab0db8bd9d7416cd5baa8cad2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0524d02_892f3804",
+        "filename": "src/reader/spirv/parser_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 528,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-31T20:46:40Z",
+      "side": 1,
+      "message": "does this need to check if `ast_storage_class \u003d\u003d kNone` and error out?",
+      "revId": "10834b5a7d32739ab0db8bd9d7416cd5baa8cad2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15668099_dda2c24f",
+        "filename": "src/reader/spirv/parser_impl_convert_type_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 652,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-03-31T20:46:40Z",
+      "side": 1,
+      "message": "nit: these could be an instantiated test case which passes in the name `Function` and the expected `ast::StorageClass::kFunction`",
+      "revId": "10834b5a7d32739ab0db8bd9d7416cd5baa8cad2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
