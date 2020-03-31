@@ -52,6 +52,24 @@
       "revId": "5bed0a14a72ab18cd9f66cb52337b0952c872422",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8045f82_90811c8a",
+        "filename": "src/reader/spirv/parser_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-31T16:18:02Z",
+      "side": 0,
+      "message": "I don\u0027t know when that hash is used.  In the type manager, I guess?\nSo if I change this name after registering it with the type manager, that would be bad.\n\nAs I have the code now, only the AliasType gets the namer_-generated name.",
+      "parentUuid": "f395b8d8_4beced2d",
+      "revId": "5bed0a14a72ab18cd9f66cb52337b0952c872422",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
     }
   ]
 }
