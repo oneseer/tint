@@ -86,6 +86,24 @@
       "revId": "10834b5a7d32739ab0db8bd9d7416cd5baa8cad2",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "636be8e9_e7c04ee8",
+        "filename": "src/reader/spirv/parser_impl_convert_type_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 652,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-03-31T22:24:55Z",
+      "side": 1,
+      "message": "Ack.\nI got lazy",
+      "parentUuid": "15668099_dda2c24f",
+      "revId": "10834b5a7d32739ab0db8bd9d7416cd5baa8cad2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
     }
   ]
 }
