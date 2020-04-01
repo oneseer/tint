@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "751edb04_2f9beb9c",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-04-01T21:38:55Z",
+      "side": 1,
+      "message": "yeah, you\u0027ll need a sanitizing namer. :-)",
+      "revId": "26529947fb898178b99e0d7220b6721cef65e8f9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a127b9d_b7003f45",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-04-01T21:38:55Z",
+      "side": 1,
+      "message": "I assume no diagnostic is required here because AST validation should have caught the problem.  ok.",
+      "revId": "26529947fb898178b99e0d7220b6721cef65e8f9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
