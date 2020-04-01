@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "06748f77_dd42a512",
+        "filename": "src/reader/spirv/parser_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-04-01T21:13:51Z",
+      "side": 1,
+      "message": "nit:\n```\nif (inst.opcode() !\u003d SpvOpFunctionCall) {\n  continue;\n}\n```",
+      "revId": "7149c7c94157b5c03ce72068967ca8839e48dd4e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1b52854_6d7c0def",
+        "filename": "src/reader/spirv/parser_impl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-04-01T21:13:51Z",
+      "side": 1,
+      "message": "nit: preceding",
+      "revId": "7149c7c94157b5c03ce72068967ca8839e48dd4e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5e0fe25_1671bcb9",
+        "filename": "src/reader/spirv/parser_impl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-04-01T21:13:51Z",
+      "side": 1,
+      "message": "nit: storage",
+      "revId": "7149c7c94157b5c03ce72068967ca8839e48dd4e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
