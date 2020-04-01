@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "3a7dd62e_79efc9ae",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-04-01T23:44:02Z",
+      "side": 1,
+      "message": "Names with namespaces means it\u0027s an imported ExtInst. So we have to lookup the extended instruction set and do the right thing here",
+      "parentUuid": "751edb04_2f9beb9c",
+      "revId": "26529947fb898178b99e0d7220b6721cef65e8f9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5a127b9d_b7003f45",
         "filename": "src/writer/spirv/builder.cc",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2020-04-01T21:38:55Z",
       "side": 1,
       "message": "I assume no diagnostic is required here because AST validation should have caught the problem.  ok.",
+      "revId": "26529947fb898178b99e0d7220b6721cef65e8f9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6aa78cdf_e6d1f8ff",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-04-01T23:44:02Z",
+      "side": 1,
+      "message": "AST validation should catch it, added an error anyway as it\u0027s clearer.",
+      "parentUuid": "5a127b9d_b7003f45",
       "revId": "26529947fb898178b99e0d7220b6721cef65e8f9",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
