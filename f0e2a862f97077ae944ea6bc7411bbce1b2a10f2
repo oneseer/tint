@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "aefe1622_021b06c1",
+        "filename": "src/reader/spirv/parser_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 622,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-04-01T17:49:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "121b0c0a_3382fee3",
+      "revId": "f0e2a862f97077ae944ea6bc7411bbce1b2a10f2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "60c30c01_be0ccb70",
         "filename": "src/reader/spirv/parser_impl.cc",
         "patchSetId": 2
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "2672d801_5e02e081",
+        "filename": "src/reader/spirv/parser_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 623,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-04-01T17:49:49Z",
+      "side": 1,
+      "message": "After some thought, I can craft a test for this, when skipping the RegsiterTypes step.",
+      "parentUuid": "60c30c01_be0ccb70",
+      "revId": "f0e2a862f97077ae944ea6bc7411bbce1b2a10f2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d2221450_b88b4cd0",
         "filename": "src/reader/spirv/parser_impl.cc",
         "patchSetId": 2
@@ -50,6 +86,24 @@
       "revId": "f0e2a862f97077ae944ea6bc7411bbce1b2a10f2",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32e1e297_d2da0f78",
+        "filename": "src/reader/spirv/parser_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 627,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-04-01T17:49:49Z",
+      "side": 1,
+      "message": "Will do. I\u0027m still in the habit of accommodating old NDK libs.\nIf that becomes a problem again I\u0027ll address it then.",
+      "parentUuid": "d2221450_b88b4cd0",
+      "revId": "f0e2a862f97077ae944ea6bc7411bbce1b2a10f2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     }
   ]
 }
