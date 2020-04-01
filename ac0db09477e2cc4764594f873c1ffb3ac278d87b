@@ -1,0 +1,158 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bdc61e40_3eeb0fe7",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-04-01T21:34:37Z",
+      "side": 1,
+      "message": "This is a weird irregularity.\nI think the function itself should generate its internal contents, starting with its function parameters and its basic blocks.\nSure, this is valid, but looks weird.\n\nNo need to change this.",
+      "range": {
+        "startLine": 211,
+        "startChar": 42,
+        "endLine": 211,
+        "endChar": 53
+      },
+      "revId": "ac0db09477e2cc4764594f873c1ffb3ac278d87b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df98c570_f3ba6fde",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-04-01T21:34:37Z",
+      "side": 1,
+      "message": "I wonder if we\u0027ll want to make this optional, for round-tripping ?",
+      "revId": "ac0db09477e2cc4764594f873c1ffb3ac278d87b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db133dfb_6d1168f0",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-04-01T21:34:37Z",
+      "side": 1,
+      "message": "Funny you should say that.\nNot necessary. This can stay this way for a long time.",
+      "revId": "ac0db09477e2cc4764594f873c1ffb3ac278d87b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76e3a524_6d761d76",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-04-01T21:34:37Z",
+      "side": 1,
+      "message": "What if the WGSL is\n\n  const a : i32 \u003d 12;\n  const b : u32 \u003d u32(a);  // what happens here? Is it a TypeConstructor case?\n\nOr is that kind of thing a TODO?",
+      "revId": "ac0db09477e2cc4764594f873c1ffb3ac278d87b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3088e06a_00a945be",
+        "filename": "src/writer/spirv/function.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-04-01T21:34:37Z",
+      "side": 1,
+      "message": "nit: I might note that this is an invalid result ID, so this constructor leaves the function in a state where it\u0027s not valid to emit.",
+      "range": {
+        "startLine": 23,
+        "startChar": 16,
+        "endLine": 23,
+        "endChar": 30
+      },
+      "revId": "ac0db09477e2cc4764594f873c1ffb3ac278d87b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6c02eb6_c8d2c727",
+        "filename": "src/writer/spirv/function.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-04-01T21:34:37Z",
+      "side": 1,
+      "message": "OpLabel doesn\u0027t have an operand.  So this is confusing.\nIs this the result ID?",
+      "range": {
+        "startLine": 40,
+        "startChar": 26,
+        "endLine": 40,
+        "endChar": 34
+      },
+      "revId": "ac0db09477e2cc4764594f873c1ffb3ac278d87b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de3c9ac3_693aeb62",
+        "filename": "src/writer/spirv/function.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-04-01T21:34:37Z",
+      "side": 1,
+      "message": "The SPIRV-Tools optimizer uses a ForEachInst or ForEachBlock name for this pattern.\nIt also has WhileEach... which will terminate early when the callback returns false; that\u0027s used to error out early.\n\nWhat you have is fine.",
+      "revId": "ac0db09477e2cc4764594f873c1ffb3ac278d87b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d50557dc_378ea41e",
+        "filename": "src/writer/spirv/function.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-04-01T21:34:37Z",
+      "side": 1,
+      "message": "Interesting you don\u0027t have a concept of basic block yet. But we\u0027ll see if you ever do.",
+      "revId": "ac0db09477e2cc4764594f873c1ffb3ac278d87b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
