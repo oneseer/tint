@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "121b0c0a_3382fee3",
+        "filename": "src/reader/spirv/parser_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 622,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-04-01T13:26:32Z",
+      "side": 1,
+      "message": "Catch `ast_storage_class \u003d\u003d ast::StorageClass::kNone`",
+      "revId": "f0e2a862f97077ae944ea6bc7411bbce1b2a10f2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60c30c01_be0ccb70",
+        "filename": "src/reader/spirv/parser_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 623,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-04-01T13:26:32Z",
+      "side": 1,
+      "message": "Is it possible for id_to_type_ to return nullptr or for the returned type to not be a pointer?",
+      "revId": "f0e2a862f97077ae944ea6bc7411bbce1b2a10f2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2221450_b88b4cd0",
+        "filename": "src/reader/spirv/parser_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 627,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-04-01T13:26:32Z",
+      "side": 1,
+      "message": "Were using `to_string` in other places so these 3 lines could just be `namer_SuggestSanitizedName(var.result_id(), \"x_\" + std::to_string(var.result_id()))`",
+      "revId": "f0e2a862f97077ae944ea6bc7411bbce1b2a10f2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
