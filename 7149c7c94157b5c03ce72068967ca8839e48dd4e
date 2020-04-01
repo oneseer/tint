@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d4c958d8_03bc229e",
+        "filename": "src/reader/spirv/parser_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-04-01T21:18:27Z",
+      "side": 1,
+      "message": "We really are different, aren\u0027t we.  :-)\n\nI\u0027ll fix.",
+      "parentUuid": "06748f77_dd42a512",
+      "revId": "7149c7c94157b5c03ce72068967ca8839e48dd4e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f1b52854_6d7c0def",
         "filename": "src/reader/spirv/parser_impl.h",
         "patchSetId": 5
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "b0529b0d_b8adb35e",
+        "filename": "src/reader/spirv/parser_impl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-04-01T21:18:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f1b52854_6d7c0def",
+      "revId": "7149c7c94157b5c03ce72068967ca8839e48dd4e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e5e0fe25_1671bcb9",
         "filename": "src/reader/spirv/parser_impl.h",
         "patchSetId": 5
@@ -50,6 +86,24 @@
       "revId": "7149c7c94157b5c03ce72068967ca8839e48dd4e",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7166d34f_701a4878",
+        "filename": "src/reader/spirv/parser_impl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-04-01T21:18:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5e0fe25_1671bcb9",
+      "revId": "7149c7c94157b5c03ce72068967ca8839e48dd4e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     }
   ]
 }
