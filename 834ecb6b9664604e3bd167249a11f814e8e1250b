@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ccb45cd4_bb084272",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-04-01T21:42:55Z",
+      "side": 1,
+      "message": "Isn\u0027t it lovely.  :-)\n\nSomehow I probably would have generated the RHS first.  But this is ok.",
+      "revId": "834ecb6b9664604e3bd167249a11f814e8e1250b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be45e75b_91153a58",
+        "filename": "src/writer/spirv/builder_assign_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-04-01T21:42:55Z",
+      "side": 1,
+      "message": "This is a bad example because it\u0027s a type mismatch.\nYou\u0027re storing a 3-elem float vec into a float var.",
+      "range": {
+        "startLine": 73,
+        "startChar": 67,
+        "endLine": 73,
+        "endChar": 79
+      },
+      "revId": "834ecb6b9664604e3bd167249a11f814e8e1250b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
