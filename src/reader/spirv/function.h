@@ -51,6 +51,18 @@ class FunctionEmitter {
   /// @returns a FailStream on which to emit diagnostics.
   FailStream& Fail() { return fail_stream_.Fail(); }
 
+  /// @returns the AST node for the function, valid after
+  /// EmitFunctionDeclaration.
+  ast::Function& ast_function() {
+    return *(ast_module_.functions().back().get());
+  }
+
+  /// Emits the declaration, which comprises the name, parameters, and
+  /// return type. The function AST node is appended to the module
+  /// AST node.
+  /// @returns true if emission has not yet failed.
+  bool EmitFunctionDeclaration();
+
  private:
   ParserImpl& parser_impl_;
   ast::Module& ast_module_;
@@ -58,6 +70,8 @@ class FunctionEmitter {
   FailStream& fail_stream_;
   Namer& namer_;
   const spvtools::opt::Function& function_;
+  std::unique_ptr<ast::Function> ast_function_;
+  std::vector<std::unique_ptr<ast::Statement>> ast_body_;
 };
 
 }  // namespace spirv
