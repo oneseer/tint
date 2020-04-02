@@ -34,6 +34,24 @@
       "revId": "17c0b22b96f3d703d8431056cc5c954685c29704",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2db83673_2ca8e806",
+        "filename": "src/ast/variable.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-04-02T12:26:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13b3b5b4_c5a91cd0",
+      "revId": "17c0b22b96f3d703d8431056cc5c954685c29704",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     }
   ]
 }
