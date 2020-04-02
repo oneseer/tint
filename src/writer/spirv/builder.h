@@ -188,6 +188,10 @@ class Builder {
   /// @param lit the literal to generate
   /// @returns the ID on success or 0 on failure
   uint32_t GenerateLiteralIfNeeded(ast::Literal* lit);
+  /// Generates a relational expression
+  /// @param expr the expression to generate
+  /// @returns the expression ID on success or 0 otherwise
+  uint32_t GenerateRelationalExpression(ast::RelationalExpression* expr);
   /// Generates a return statement
   /// @param stmt the statement to generate
   /// @returns true on success, false otherwise

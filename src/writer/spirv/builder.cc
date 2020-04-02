@@ -202,6 +202,9 @@ uint32_t Builder::GenerateExpression(ast::Expression* expr) {
   if (expr->IsConstructor()) {
     return GenerateConstructorExpression(expr->AsConstructor(), false);
   }
+  if (expr->IsRelational()) {
+    return GenerateRelationalExpression(expr->AsRelational());
+  }
 
   error_ = "unknown expression type";
   return 0;
@@ -514,6 +517,32 @@ uint32_t Builder::GenerateLiteralIfNeeded(ast::Literal* lit) {
 
   const_to_id_[name] = result_id;
   return result_id;
+}
+
+uint32_t Builder::GenerateRelationalExpression(ast::RelationalExpression* expr) {
+  if (expr->IsAnd()) {
+    auto lhs_id = GenerateExpression(expr->lhs());
+    if (lhs_id == 0) {
+      return 0;
+    }
+    auto rhs_id = GenerateExpression(expr->rhs());
+    if (rhs_id == 0) {
+      return 0;
+    }
+
+    auto result = result_op();
+    auto result_id = result.to_i();
+
+    auto type_id = GenerateTypeIfNeeded(expr->result_type());
+    if (type_id == 0) {
+      return 0;
+    }
+
+    push_function_inst(spv::Op::OpIAdd, {
+        Operand::Int(type_id), result, Operand::Int(lhs_id), Operand::Int(rhs_id)});
+    return result_id;
+  }
+  return 0;
 }
 
 bool Builder::GenerateReturnStatement(ast::ReturnStatement* stmt) {
