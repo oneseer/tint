@@ -37,6 +37,9 @@ class Expression : public Node {
  public:
   ~Expression() override;
 
+  void set_result_type(ast::type::Type* type) { result_type_ = type; }
+  ast::type::Type* result_type() const { return result_type_; }
+
   /// @returns true if this is an array accessor expression
   virtual bool IsArrayAccessor() const { return false; }
   /// @returns true if this is an as expression
@@ -94,6 +97,8 @@ class Expression : public Node {
 
  private:
   Expression(const Expression&) = delete;
+
+  ast::type::Type* result_type_ = nullptr;
 };
 
 }  // namespace ast

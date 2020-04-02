@@ -306,6 +306,7 @@ set(TINT_TEST_SRCS
   ast/unless_statement_test.cc
   ast/variable_decl_statement_test.cc
   ast/variable_test.cc
+  type_determiner_test.cc
   type_manager_test.cc
   validator_impl_import_test.cc
 )
