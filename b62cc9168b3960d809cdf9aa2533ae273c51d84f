@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "26282817_12652eca",
+        "filename": "src/variable_stack.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-04-02T21:09:13Z",
+      "side": 1,
+      "message": "This is really a ScopeStack.\nIt\u0027s a stack of scopes, where a scope is a mapping from names to T\u0027s.",
+      "revId": "b62cc9168b3960d809cdf9aa2533ae273c51d84f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4293baf3_2262b933",
+        "filename": "src/variable_stack.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-04-02T21:09:13Z",
+      "side": 1,
+      "message": "Seems like it would be a client error if the stack was already empty.\nWould be better to return an error code here instead of trying to be graceful about the problem.",
+      "revId": "b62cc9168b3960d809cdf9aa2533ae273c51d84f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "314fac71_63fd0e9f",
+        "filename": "src/variable_stack.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-04-02T21:09:13Z",
+      "side": 1,
+      "message": "Hm.  This is a non-trivial amount of work. I think the style guide would guide toward an upper-case method name.",
+      "revId": "b62cc9168b3960d809cdf9aa2533ae273c51d84f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
