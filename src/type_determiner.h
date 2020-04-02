@@ -15,9 +15,12 @@
 #ifndef SRC_TYPE_DETERMINER_H_
 #define SRC_TYPE_DETERMINER_H_
 
+#include <memory>
 #include <string>
+#include <vector>
 
 #include "src/ast/module.h"
+#include "src/variable_stack.h"
 
 namespace tint {
 
@@ -36,8 +39,18 @@ class TypeDeterminer {
   /// @returns error messages from the type determiner
   const std::string& error() { return error_; }
 
+  bool DetermineFunctions(
+      const std::vector<std::unique_ptr<ast::Function>>& funcs);
+  bool DetermineFunction(ast::Function* func);
+  bool DetermineResultType(
+      const std::vector<std::unique_ptr<ast::Statement>>& stmts);
+  bool DetermineResultType(ast::Statement* stmt);
+  bool DetermineResultType(ast::Expression*);
+
  private:
   std::string error_;
+  VariableStack<Variable*> variable_stack_;
+  VariableStack<Function*> function_stack_;
 };
 
 }  // namespace tint
