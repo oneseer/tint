@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cbf14e3f_d4798ea8",
+        "filename": "src/ast/variable.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-04-02T03:24:45Z",
+      "side": 1,
+      "message": "nit: constructs",
+      "revId": "5a53f23d5920b7f33b86463790f41a97f2190a9c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
