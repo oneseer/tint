@@ -194,6 +194,7 @@ set(TINT_LIB_SRCS
   validator.h
   validator_impl.cc
   validator_impl.h
+  variable_stack.h
   writer/writer.cc
   writer/writer.h
 )
@@ -308,6 +309,7 @@ set(TINT_TEST_SRCS
   ast/variable_test.cc
   type_manager_test.cc
   validator_impl_import_test.cc
+  variable_stack_test.cc
 )
 
 ## Tint library
