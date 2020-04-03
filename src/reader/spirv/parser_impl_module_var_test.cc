@@ -27,6 +27,30 @@ namespace {
 using ::testing::HasSubstr;
 using ::testing::Not;
 
+std::string CommonTypes() {
+  return R"(
+    %void = OpTypeVoid
+    %voidfn = OpTypeFunction %void
+
+    %bool = OpTypeBool
+    %float = OpTypeFloat 32
+    %uint = OpTypeInt 32 0
+    %int = OpTypeInt 32 1
+
+    %ptr_bool = OpTypePointer Private %bool
+    %ptr_float = OpTypePointer Private %float
+    %ptr_uint = OpTypePointer Private %uint
+    %ptr_int = OpTypePointer Private %int
+
+    %true = OpConstantTrue %bool
+    %false = OpConstantFalse %bool
+    %float_0 = OpConstant %float 0.0
+    %float_1p5 = OpConstant %float 1.5
+    %uint_1 = OpConstant %uint 1
+    %int_m1 = OpConstant %int -1
+  )";
+}
+
 TEST_F(SpvParserTest, ModuleScopeVar_NoVar) {
   auto p = parser(test::Assemble(""));
   EXPECT_TRUE(p->BuildAndParseInternalModule());
@@ -140,6 +164,108 @@ TEST_F(SpvParserTest, ModuleScopeVar_BuiltinVerteIndex) {
     x_52
     in
     __u32
+  })"));
+}
+
+TEST_F(SpvParserTest, ModuleScopeVar_ScalarInitializers) {
+  auto p = parser(test::Assemble(CommonTypes() + R"(
+     %1 = OpVariable %ptr_bool Private %true
+     %2 = OpVariable %ptr_bool Private %false
+     %3 = OpVariable %ptr_int Private %int_m1
+     %4 = OpVariable %ptr_uint Private %uint_1
+     %5 = OpVariable %ptr_float Private %float_1p5
+  )"));
+  ASSERT_TRUE(p->BuildAndParseInternalModuleExceptFunctions());
+  EXPECT_TRUE(p->error().empty());
+  const auto module_str = p->module().to_str();
+  EXPECT_THAT(module_str, HasSubstr(R"(Variable{
+    x_1
+    private
+    __bool
+    {
+      ScalarConstructor{true}
+    }
+  }
+  Variable{
+    x_2
+    private
+    __bool
+    {
+      ScalarConstructor{false}
+    }
+  }
+  Variable{
+    x_3
+    private
+    __i32
+    {
+      ScalarConstructor{-1}
+    }
+  }
+  Variable{
+    x_4
+    private
+    __u32
+    {
+      ScalarConstructor{1}
+    }
+  }
+  Variable{
+    x_5
+    private
+    __f32
+    {
+      ScalarConstructor{1.500000}
+    }
+  })"));
+}
+
+TEST_F(SpvParserTest, ModuleScopeVar_ScalarNullInitializers) {
+  auto p = parser(test::Assemble(CommonTypes() + R"(
+     %null_bool = OpConstantNull %bool
+     %null_int = OpConstantNull %int
+     %null_uint = OpConstantNull %uint
+     %null_float = OpConstantNull %float
+
+     %1 = OpVariable %ptr_bool Private %null_bool
+     %2 = OpVariable %ptr_int Private %null_int
+     %3 = OpVariable %ptr_uint Private %null_uint
+     %4 = OpVariable %ptr_float Private %null_float
+  )"));
+  ASSERT_TRUE(p->BuildAndParseInternalModuleExceptFunctions());
+  EXPECT_TRUE(p->error().empty());
+  const auto module_str = p->module().to_str();
+  EXPECT_THAT(module_str, HasSubstr(R"(Variable{
+    x_1
+    private
+    __bool
+    {
+      ScalarConstructor{false}
+    }
+  }
+  Variable{
+    x_2
+    private
+    __i32
+    {
+      ScalarConstructor{0}
+    }
+  }
+  Variable{
+    x_3
+    private
+    __u32
+    {
+      ScalarConstructor{0}
+    }
+  }
+  Variable{
+    x_4
+    private
+    __f32
+    {
+      ScalarConstructor{0.000000}
+    }
   })"));
 }
 
