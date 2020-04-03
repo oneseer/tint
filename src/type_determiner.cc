@@ -1,5 +1,4 @@
-// Copyright 2020 The Tint Authors.
-//
+// Copyright 2020 The Tint Authors.  //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
 // You may obtain a copy of the License at
@@ -14,14 +13,383 @@
 
 #include "src/type_determiner.h"
 
+#include "src/ast/array_accessor_expression.h"
+#include "src/ast/as_expression.h"
+#include "src/ast/assignment_statement.h"
+#include "src/ast/break_statement.h"
+#include "src/ast/call_expression.h"
+#include "src/ast/case_statement.h"
+#include "src/ast/cast_expression.h"
+#include "src/ast/constructor_expression.h"
+#include "src/ast/continue_statement.h"
+#include "src/ast/else_statement.h"
+#include "src/ast/function.h"
+#include "src/ast/identifier_expression.h"
+#include "src/ast/if_statement.h"
+#include "src/ast/loop_statement.h"
+#include "src/ast/member_accessor_expression.h"
+#include "src/ast/regardless_statement.h"
+#include "src/ast/relational_expression.h"
+#include "src/ast/return_statement.h"
+#include "src/ast/scalar_constructor_expression.h"
+#include "src/ast/statement.h"
+#include "src/ast/switch_statement.h"
+#include "src/ast/type/array_type.h"
+#include "src/ast/type/bool_type.h"
+#include "src/ast/type/f32_type.h"
+#include "src/ast/type/matrix_type.h"
+#include "src/ast/type/struct_type.h"
+#include "src/ast/type/vector_type.h"
+#include "src/ast/type_constructor_expression.h"
+#include "src/ast/unary_derivative_expression.h"
+#include "src/ast/unary_method_expression.h"
+#include "src/ast/unary_op_expression.h"
+#include "src/ast/unless_statement.h"
+#include "src/ast/variable.h"
+#include "src/ast/variable_decl_statement.h"
+
 namespace tint {
 
-TypeDeterminer::TypeDeterminer() = default;
+TypeDeterminer::TypeDeterminer(Context* ctx) : ctx_(*ctx) {}
 
 TypeDeterminer::~TypeDeterminer() = default;
 
-bool TypeDeterminer::Determine(ast::Module*) {
+bool TypeDeterminer::Determine(ast::Module* mod) {
+  for (const auto& var : mod->global_variables()) {
+    variable_stack_.set_global(var->name(), var.get());
+  }
+
+  for (const auto& func : mod->functions()) {
+    name_to_function_[func->name()] = func.get();
+  }
+
+  if (!DetermineFunctions(mod->functions())) {
+    return false;
+  }
   return true;
+}
+
+bool TypeDeterminer::DetermineFunctions(
+    const std::vector<std::unique_ptr<ast::Function>>& funcs) {
+  for (const auto& func : funcs) {
+    if (!DetermineFunction(func.get())) {
+      return false;
+    }
+    variable_stack_.pop_scope();
+  }
+  return true;
+}
+
+bool TypeDeterminer::DetermineFunction(ast::Function* func) {
+  variable_stack_.push_scope();
+  if (!DetermineResultType(func->body())) {
+    return false;
+  }
+  variable_stack_.pop_scope();
+
+  return true;
+}
+
+bool TypeDeterminer::DetermineResultType(
+    const std::vector<std::unique_ptr<ast::Statement>>& stmts) {
+  for (const auto& stmt : stmts) {
+    if (!DetermineResultType(stmt.get())) {
+      return false;
+    }
+  }
+  return true;
+}
+
+bool TypeDeterminer::DetermineResultType(ast::Statement* stmt) {
+  if (stmt->IsAssign()) {
+    auto a = stmt->AsAssign();
+    return DetermineResultType(a->lhs()) && DetermineResultType(a->rhs());
+  }
+  if (stmt->IsBreak()) {
+    auto b = stmt->AsBreak();
+    return DetermineResultType(b->conditional());
+  }
+  if (stmt->IsCase()) {
+    auto c = stmt->AsCase();
+    return DetermineResultType(c->body());
+  }
+  if (stmt->IsContinue()) {
+    auto c = stmt->AsContinue();
+    return DetermineResultType(c->conditional());
+  }
+  if (stmt->IsElse()) {
+    auto e = stmt->AsElse();
+    return DetermineResultType(e->condition()) &&
+           DetermineResultType(e->body());
+  }
+  if (stmt->IsFallthrough()) {
+    return true;
+  }
+  if (stmt->IsIf()) {
+    auto i = stmt->AsIf();
+    if (!DetermineResultType(i->condition()) ||
+        !DetermineResultType(i->body())) {
+      return false;
+    }
+
+    for (const auto& else_stmt : i->else_statements()) {
+      if (!DetermineResultType(else_stmt.get())) {
+        return false;
+      }
+    }
+    return true;
+  }
+  if (stmt->IsKill()) {
+    return true;
+  }
+  if (stmt->IsLoop()) {
+    auto l = stmt->AsLoop();
+    return DetermineResultType(l->body()) &&
+           DetermineResultType(l->continuing());
+  }
+  if (stmt->IsNop()) {
+    return true;
+  }
+  if (stmt->IsRegardless()) {
+    auto r = stmt->AsRegardless();
+    return DetermineResultType(r->condition()) &&
+           DetermineResultType(r->body());
+  }
+  if (stmt->IsReturn()) {
+    auto r = stmt->AsReturn();
+    return DetermineResultType(r->value());
+  }
+  if (stmt->IsSwitch()) {
+    auto s = stmt->AsSwitch();
+    if (!DetermineResultType(s->condition())) {
+      return false;
+    }
+    for (const auto& case_stmt : s->body()) {
+      if (!DetermineResultType(case_stmt.get())) {
+        return false;
+      }
+    }
+    return true;
+  }
+  if (stmt->IsUnless()) {
+    auto u = stmt->AsUnless();
+    return DetermineResultType(u->condition()) &&
+           DetermineResultType(u->body());
+  }
+  if (stmt->IsVariableDecl()) {
+    auto v = stmt->AsVariableDecl();
+    variable_stack_.set(v->variable()->name(), v->variable());
+    return DetermineResultType(v->variable()->constructor());
+  }
+
+  error_ = "unknown statement type for type determination";
+  return false;
+}
+
+bool TypeDeterminer::DetermineResultType(ast::Expression* expr) {
+  // This is blindly called above, so in some cases the expression won't exist.
+  if (!expr) {
+    return true;
+  }
+
+  if (expr->IsArrayAccessor()) {
+    auto ary = expr->AsArrayAccessor();
+    if (!DetermineResultType(ary->array())) {
+      return false;
+    }
+    auto parent_type = ary->array()->result_type();
+    if (parent_type->IsArray()) {
+      ary->set_result_type(parent_type->AsArray()->type());
+    } else if (parent_type->IsVector()) {
+      ary->set_result_type(parent_type->AsVector()->type());
+    } else if (parent_type->IsMatrix()) {
+      auto m = parent_type->AsMatrix();
+      ary->set_result_type(ctx_.type_mgr().Get(
+          std::make_unique<ast::type::VectorType>(m->type(), m->rows())));
+    } else {
+      error_ = "invalid parent type in array accessor";
+      return false;
+    }
+    return true;
+  }
+  if (expr->IsAs()) {
+    auto as = expr->AsAs();
+    as->set_result_type(as->type());
+    return true;
+  }
+  if (expr->IsCall()) {
+    auto c = expr->AsCall();
+    if (!DetermineResultType(c->func())) {
+      return false;
+    }
+    c->set_result_type(c->func()->result_type());
+    return true;
+  }
+  if (expr->IsCast()) {
+    auto cast = expr->AsCast();
+    cast->set_result_type(cast->type());
+    return true;
+  }
+  if (expr->IsIdentifier()) {
+    auto ident = expr->AsIdentifier();
+    if (ident->name().size() > 1) {
+      // TODO(dsinclair): Handle imports
+      error_ = "imports not handled in type determination";
+      return false;
+    }
+
+    auto name = ident->name()[0];
+    ast::Variable* var;
+    if (variable_stack_.get(name, &var)) {
+      ident->set_result_type(var->type());
+      return true;
+    }
+
+    auto iter = name_to_function_.find(name);
+    if (iter != name_to_function_.end()) {
+      ident->set_result_type(iter->second->return_type());
+      return true;
+    }
+
+    return true;
+  }
+  if (expr->IsConstructor()) {
+    auto c = expr->AsConstructor();
+    if (c->IsTypeConstructor()) {
+      c->set_result_type(c->AsTypeConstructor()->type());
+    } else {
+      c->set_result_type(c->AsScalarConstructor()->literal()->type());
+    }
+    return true;
+  }
+  if (expr->IsMemberAccessor()) {
+    auto m = expr->AsMemberAccessor();
+    if (!DetermineResultType(m->structure())) {
+      return false;
+    }
+
+    auto data_type = m->structure()->result_type();
+    if (data_type->IsStruct()) {
+      auto strct = data_type->AsStruct()->impl();
+      auto name = m->member()->name()[0];
+
+      for (const auto& member : strct->members()) {
+        if (member->name() != name) {
+          continue;
+        }
+
+        m->set_result_type(member->type());
+        return true;
+      }
+
+      error_ = "struct member not found";
+      return false;
+    } else if (data_type->IsVector()) {
+      auto vec = data_type->AsVector();
+
+      // The vector will have a number of components equal to the length of the
+      // swizzle. This assumes the validator will check that the swizzle
+      // is correct.
+      m->set_result_type(
+          ctx_.type_mgr().Get(std::make_unique<ast::type::VectorType>(
+              vec->type(), m->member()->name()[0].size())));
+      return true;
+    } else {
+      error_ = "invalid type in member accessor";
+      return false;
+    }
+  }
+  if (expr->IsRelational()) {
+    auto r = expr->AsRelational();
+    if (!DetermineResultType(r->lhs()) || !DetermineResultType(r->rhs())) {
+      return false;
+    }
+    // differs by kind? .....
+
+    return true;
+  }
+  if (expr->IsUnaryDerivative()) {
+    auto d = expr->AsUnaryDerivative();
+    // The result type must be the same as the type of the parameter.
+    if (!DetermineResultType(d->param())) {
+      return false;
+    }
+    d->set_result_type(d->param()->result_type());
+    return true;
+  }
+  if (expr->IsUnaryMethod()) {
+    auto m = expr->AsUnaryMethod();
+
+    for (const auto& param : m->params()) {
+      if (!DetermineResultType(param.get())) {
+        return false;
+      }
+    }
+
+    switch (m->op()) {
+      case ast::UnaryMethod::kAny:
+      case ast::UnaryMethod::kAll: {
+        m->set_result_type(
+            ctx_.type_mgr().Get(std::make_unique<ast::type::BoolType>()));
+        break;
+      }
+      case ast::UnaryMethod::kIsNan:
+      case ast::UnaryMethod::kIsInf:
+      case ast::UnaryMethod::kIsFinite:
+      case ast::UnaryMethod::kIsNormal: {
+        if (m->params().empty()) {
+          error_ = "incorrect number of parameters";
+          return false;
+        }
+
+        auto bool_type =
+            ctx_.type_mgr().Get(std::make_unique<ast::type::BoolType>());
+        auto param_type = m->params()[0]->result_type();
+        if (param_type->IsVector()) {
+          ctx_.type_mgr().Get(std::make_unique<ast::type::VectorType>(
+              bool_type, param_type->AsVector()->size()));
+        } else {
+          m->set_result_type(bool_type);
+        }
+        break;
+      }
+      case ast::UnaryMethod::kDot: {
+        m->set_result_type(
+            ctx_.type_mgr().Get(std::make_unique<ast::type::F32Type>()));
+        break;
+      }
+      case ast::UnaryMethod::kOuterProduct: {
+        if (m->params().size() != 2) {
+          error_ = "incorrect number of parameters for outer product";
+          return false;
+        }
+        auto param0_type = m->params()[0]->result_type();
+        auto param1_type = m->params()[1]->result_type();
+        if (!param0_type->IsVector() || !param1_type->IsVector()) {
+          error_ = "invalid parameter type for outer product";
+          return false;
+        }
+        m->set_result_type(
+            ctx_.type_mgr().Get(std::make_unique<ast::type::MatrixType>(
+                ctx_.type_mgr().Get(std::make_unique<ast::type::F32Type>()),
+                param0_type->AsVector()->size(),
+                param1_type->AsVector()->size())));
+        break;
+      }
+    }
+    return true;
+  }
+  if (expr->IsUnaryOp()) {
+    auto m = expr->AsUnaryOp();
+    // Result type matches the parameter type.
+    if (!DetermineResultType(m->expr())) {
+      return false;
+    }
+    m->set_result_type(m->expr()->result_type());
+    return true;
+  }
+  error_ = "unknown expression for type determination";
+  return false;
 }
 
 }  // namespace tint

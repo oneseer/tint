@@ -15,17 +15,29 @@
 #ifndef SRC_TYPE_DETERMINER_H_
 #define SRC_TYPE_DETERMINER_H_
 
+#include <memory>
 #include <string>
+#include <unordered_map>
+#include <vector>
 
 #include "src/ast/module.h"
+#include "src/context.h"
+#include "src/scope_stack.h"
 
 namespace tint {
+namespace ast {
+
+class Function;
+class Variable;
+
+}  // namespace ast
 
 /// Determines types for all items in the given tint module
 class TypeDeterminer {
  public:
   /// Constructor
-  TypeDeterminer();
+  /// @param ctx the tint context
+  explicit TypeDeterminer(Context* ctx);
   ~TypeDeterminer();
 
   /// Runs the type determiner
@@ -36,8 +48,34 @@ class TypeDeterminer {
   /// @returns error messages from the type determiner
   const std::string& error() { return error_; }
 
+  /// Determines type information for functions
+  /// @param funcs the functions to check
+  /// @returns true if the determination was successful
+  bool DetermineFunctions(
+      const std::vector<std::unique_ptr<ast::Function>>& funcs);
+  /// Determines type information for a function
+  /// @param func the function to check
+  /// @returns true if the determination was successful
+  bool DetermineFunction(ast::Function* func);
+  /// Determines type information for a set of statements
+  /// @param stmts the statements to check
+  /// @returns true if the determination was successful
+  bool DetermineResultType(
+      const std::vector<std::unique_ptr<ast::Statement>>& stmts);
+  /// Determines type information for a statement
+  /// @param stmt the statement to check
+  /// @returns true if the determination was successful
+  bool DetermineResultType(ast::Statement* stmt);
+  /// Determines type information for an expression
+  /// @param expr the expression to check
+  /// @returns true if the determination was successful
+  bool DetermineResultType(ast::Expression* expr);
+
  private:
+  Context& ctx_;
   std::string error_;
+  ScopeStack<ast::Variable*> variable_stack_;
+  std::unordered_map<std::string, ast::Function*> name_to_function_;
 };
 
 }  // namespace tint

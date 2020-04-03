@@ -299,8 +299,12 @@ int main(int argc, const char** argv) {
   if (options.parse_only) {
     return 1;
   }
+  if (!module.IsValid()) {
+    std::cerr << "Invalid module generated ..." << std::endl;
+    return 1;
+  }
 
-  tint::TypeDeterminer td;
+  tint::TypeDeterminer td(&ctx);
   if (!td.Determine(&module)) {
     std::cerr << td.error() << std::endl;
     return 1;
