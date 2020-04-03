@@ -51,12 +51,6 @@ class FunctionEmitter {
   /// @returns a FailStream on which to emit diagnostics.
   FailStream& Fail() { return fail_stream_.Fail(); }
 
-  /// @returns the AST node for the function, valid after
-  /// EmitFunctionDeclaration.
-  ast::Function& ast_function() {
-    return *(ast_module_.functions().back().get());
-  }
-
   /// Emits the declaration, which comprises the name, parameters, and
   /// return type. The function AST node is appended to the module
   /// AST node.
