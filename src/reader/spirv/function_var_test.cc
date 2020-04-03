@@ -43,13 +43,23 @@ std::string CommonTypes() {
   return R"(
     %void = OpTypeVoid
     %voidfn = OpTypeFunction %void
+
+    %bool = OpTypeBool
     %float = OpTypeFloat 32
     %uint = OpTypeInt 32 0
     %int = OpTypeInt 32 1
-    %float_0 = OpConstant %float 0.0
+
+    %ptr_bool = OpTypePointer Function %bool
     %ptr_float = OpTypePointer Function %float
     %ptr_uint = OpTypePointer Function %uint
     %ptr_int = OpTypePointer Function %int
+
+    %true = OpConstantTrue %bool
+    %false = OpConstantFalse %bool
+    %float_0 = OpConstant %float 0.0
+    %float_1p5 = OpConstant %float 1.5
+    %uint_1 = OpConstant %uint 1
+    %int_m1 = OpConstant %int -1
   )";
 }
 
@@ -162,6 +172,156 @@ VariableDeclStatement{
     c
     none
     __f32
+  }
+}
+)"));
+}
+
+TEST_F(SpvParserTest, EmitFunctionVariables_ScalarInitializers) {
+  auto p = parser(
+      test::Assemble(Names({"a", "b", "c", "d", "e"}) + CommonTypes() + R"(
+     %100 = OpFunction %void None %voidfn
+     %entry = OpLabel
+     %a = OpVariable %ptr_bool Function %true
+     %b = OpVariable %ptr_bool Function %false
+     %c = OpVariable %ptr_int Function %int_m1
+     %d = OpVariable %ptr_uint Function %uint_1
+     %e = OpVariable %ptr_float Function %float_1p5
+     OpReturn
+     OpFunctionEnd
+  )"));
+  ASSERT_TRUE(p->BuildAndParseInternalModuleExceptFunctions());
+  FunctionEmitter fe(p, *spirv_function(100));
+  EXPECT_TRUE(fe.EmitFunctionVariables());
+
+  EXPECT_THAT(ToString(fe.ast_body()), HasSubstr(R"(VariableDeclStatement{
+  Variable{
+    a
+    none
+    __bool
+    {
+      ScalarConstructor{true}
+    }
+  }
+}
+VariableDeclStatement{
+  Variable{
+    b
+    none
+    __bool
+    {
+      ScalarConstructor{false}
+    }
+  }
+}
+VariableDeclStatement{
+  Variable{
+    c
+    none
+    __i32
+    {
+      ScalarConstructor{-1}
+    }
+  }
+}
+VariableDeclStatement{
+  Variable{
+    d
+    none
+    __u32
+    {
+      ScalarConstructor{1}
+    }
+  }
+}
+VariableDeclStatement{
+  Variable{
+    e
+    none
+    __f32
+    {
+      ScalarConstructor{1.500000}
+    }
+  }
+}
+)"));
+}
+
+TEST_F(SpvParserTest, EmitFunctionVariables_ScalarNullInitializers) {
+  EXPECT_FALSE(false) <<
+      Names({"a", "b", "c", "d"}) + CommonTypes() + R"(
+     %null_bool = OpConstantNull %bool
+     %null_int = OpConstantNull %int
+     %null_uint = OpConstantNull %uint
+     %null_float = OpConstantNull %float
+
+     %100 = OpFunction %void None %voidfn
+     %entry = OpLabel
+     %a = OpVariable %ptr_bool Function %null_bool
+     %b = OpVariable %ptr_int Function %null_int
+     %c = OpVariable %ptr_uint Function %null_uint
+     %d = OpVariable %ptr_float Function %null_float
+     OpReturn
+     OpFunctionEnd
+  )";
+  auto p =
+      parser(test::Assemble(Names({"a", "b", "c", "d"}) + CommonTypes() + R"(
+     %null_bool = OpConstantNull %bool
+     %null_int = OpConstantNull %int
+     %null_uint = OpConstantNull %uint
+     %null_float = OpConstantNull %float
+
+     %100 = OpFunction %void None %voidfn
+     %entry = OpLabel
+     %a = OpVariable %ptr_bool Function %null_bool
+     %b = OpVariable %ptr_int Function %null_int
+     %c = OpVariable %ptr_uint Function %null_uint
+     %d = OpVariable %ptr_float Function %null_float
+     OpReturn
+     OpFunctionEnd
+  )"));
+  ASSERT_TRUE(p->BuildAndParseInternalModuleExceptFunctions()) << p->error();
+  FunctionEmitter fe(p, *spirv_function(100));
+  EXPECT_TRUE(fe.EmitFunctionVariables());
+
+  EXPECT_THAT(ToString(fe.ast_body()), HasSubstr(R"(VariableDeclStatement{
+  Variable{
+    a
+    none
+    __bool
+    {
+      ScalarConstructor{false}
+    }
+  }
+}
+VariableDeclStatement{
+  Variable{
+    b
+    none
+    __i32
+    {
+      ScalarConstructor{0}
+    }
+  }
+}
+VariableDeclStatement{
+  Variable{
+    c
+    none
+    __u32
+    {
+      ScalarConstructor{0}
+    }
+  }
+}
+VariableDeclStatement{
+  Variable{
+    d
+    none
+    __f32
+    {
+      ScalarConstructor{0.000000}
+    }
   }
 }
 )"));
