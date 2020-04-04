@@ -18,6 +18,7 @@
 #include "src/ast/as_expression.h"
 #include "src/ast/assignment_statement.h"
 #include "src/ast/break_statement.h"
+#include "src/ast/call_expression.h"
 #include "src/ast/case_statement.h"
 #include "src/ast/continue_statement.h"
 #include "src/ast/else_statement.h"
@@ -187,6 +188,9 @@ bool TypeDeterminer::DetermineResultType(ast::Expression* expr) {
   if (expr->IsAs()) {
     return DetermineAs(expr->AsAs());
   }
+  if (expr->IsCall()) {
+    return DetermineCall(expr->AsCall());
+  }
   if (expr->IsConstructor()) {
     return DetermineConstructor(expr->AsConstructor());
   }
@@ -221,6 +225,14 @@ bool TypeDeterminer::DetermineArrayAccessor(
 
 bool TypeDeterminer::DetermineAs(ast::AsExpression* expr) {
   expr->set_result_type(expr->type());
+  return true;
+}
+
+bool TypeDeterminer::DetermineCall(ast::CallExpression* expr) {
+  if (!DetermineResultType(expr->func())) {
+    return false;
+  }
+  expr->set_result_type(expr->func()->result_type());
   return true;
 }
 
