@@ -33,6 +33,7 @@ class CallExpression;
 class CastExpression;
 class ConstructorExpression;
 class IdentifierExpression;
+class MemberAccessorExpression;
 class Function;
 class Variable;
 
@@ -83,6 +84,8 @@ class TypeDeterminer {
   bool DetermineCast(ast::CastExpression* expr);
   bool DetermineConstructor(ast::ConstructorExpression* expr);
   bool DetermineIdentifier(ast::IdentifierExpression* expr);
+  bool DetermineMemberAccessor(ast::MemberAccessorExpression* expr);
+
   Context& ctx_;
   std::string error_;
   ScopeStack<ast::Variable*> variable_stack_;
