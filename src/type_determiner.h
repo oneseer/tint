@@ -15,8 +15,10 @@
 #ifndef SRC_TYPE_DETERMINER_H_
 #define SRC_TYPE_DETERMINER_H_
 
+#include <memory>
 #include <string>
 #include <unordered_map>
+#include <vector>
 
 #include "src/ast/module.h"
 #include "src/context.h"
@@ -38,13 +40,35 @@ class TypeDeterminer {
   explicit TypeDeterminer(Context* ctx);
   ~TypeDeterminer();
 
+  /// @returns error messages from the type determiner
+  const std::string& error() { return error_; }
+
   /// Runs the type determiner
   /// @param module the module to update with typing information
   /// @returns true if the type determiner was successful
   bool Determine(ast::Module* module);
-
-  /// @returns error messages from the type determiner
-  const std::string& error() { return error_; }
+  /// Determines type information for functions
+  /// @param funcs the functions to check
+  /// @returns true if the determination was successful
+  bool DetermineFunctions(
+      const std::vector<std::unique_ptr<ast::Function>>& funcs);
+  /// Determines type information for a function
+  /// @param func the function to check
+  /// @returns true if the determination was successful
+  bool DetermineFunction(ast::Function* func);
+  /// Determines type information for a set of statements
+  /// @param stmts the statements to check
+  /// @returns true if the determination was successful
+  bool DetermineResultType(
+      const std::vector<std::unique_ptr<ast::Statement>>& stmts);
+  /// Determines type information for a statement
+  /// @param stmt the statement to check
+  /// @returns true if the determination was successful
+  bool DetermineResultType(ast::Statement* stmt);
+  /// Determines type information for an expression
+  /// @param expr the expression to check
+  /// @returns true if the determination was successful
+  bool DetermineResultType(ast::Expression* expr);
 
  private:
   Context& ctx_;
