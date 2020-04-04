@@ -14,6 +14,7 @@
 
 #include "src/type_determiner.h"
 
+#include "src/ast/assignment_statement.h"
 #include "src/ast/scalar_constructor_expression.h"
 #include "src/ast/type_constructor_expression.h"
 
@@ -71,7 +72,12 @@ bool TypeDeterminer::DetermineResultType(
   return true;
 }
 
-bool TypeDeterminer::DetermineResultType(ast::Statement*) {
+bool TypeDeterminer::DetermineResultType(ast::Statement* stmt) {
+  if (stmt->IsAssign()) {
+    auto a = stmt->AsAssign();
+    return DetermineResultType(a->lhs()) && DetermineResultType(a->rhs());
+  }
+
   error_ = "unknown statement type for type determination";
   return false;
 }
