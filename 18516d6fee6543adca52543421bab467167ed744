@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "bd112ea9_b489ae9a",
+        "filename": "src/type_determiner.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-04-06T19:50:10Z",
+      "side": 1,
+      "message": "no.",
+      "parentUuid": "b054587f_7e9fdee6",
+      "revId": "18516d6fee6543adca52543421bab467167ed744",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d0a6e00d_394f437d",
         "filename": "src/type_determiner.h",
         "patchSetId": 2
@@ -30,6 +48,30 @@
       "writtenOn": "2020-04-06T19:45:32Z",
       "side": 1,
       "message": "I guess I\u0027m curious now.  Is there an ordering dependency?\n\nAlso, why is this tied with Result type (that reads like function return type).  Should this instead be DetermineStatements  ?\nOr are you actually cross-checking the type implied by \"return\" statements?",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 58
+      },
+      "revId": "18516d6fee6543adca52543421bab467167ed744",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c96f265_7da8af77",
+        "filename": "src/type_determiner.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-04-06T19:50:10Z",
+      "side": 1,
+      "message": "There is no ordering requirements. It will determine the types of the things it depends on.\n\nMostly it\u0027s called DetermineResultType as I didn\u0027t want to think about the type of thing I was getting the results for. Keeps the code using it more consistent.\n\nEach statement has to generate the result type for each of it\u0027s expressions. Every expression has a result type regardless of if it\u0027s a `return` statement or not.",
+      "parentUuid": "d0a6e00d_394f437d",
       "range": {
         "startLine": 56,
         "startChar": 0,
