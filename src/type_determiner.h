@@ -27,6 +27,7 @@ namespace ast {
 
 class ArrayAccessorExpression;
 class AsExpression;
+class CallExpression;
 class ConstructorExpression;
 class IdentifierExpression;
 class Function;
@@ -73,6 +74,7 @@ class TypeDeterminer {
  private:
   bool DetermineArrayAccessor(ast::ArrayAccessorExpression* expr);
   bool DetermineAs(ast::AsExpression* expr);
+  bool DetermineCall(ast::CallExpression* expr);
   bool DetermineConstructor(ast::ConstructorExpression* expr);
   bool DetermineIdentifier(ast::IdentifierExpression* expr);
   Context& ctx_;
