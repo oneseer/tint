@@ -15,6 +15,9 @@
 #ifndef SRC_AST_EXPRESSION_H_
 #define SRC_AST_EXPRESSION_H_
 
+#include <memory>
+#include <vector>
+
 #include "src/ast/node.h"
 
 namespace tint {
@@ -95,6 +98,9 @@ class Expression : public Node {
  private:
   Expression(const Expression&) = delete;
 };
+
+/// A list of unique expressions
+using ExpressionList = std::vector<std::unique_ptr<Expression>>;
 
 }  // namespace ast
 }  // namespace tint
