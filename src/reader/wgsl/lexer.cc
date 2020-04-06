@@ -13,6 +13,7 @@
 // limitations under the License.
 
 #include "src/reader/wgsl/lexer.h"
+#include <cctype>
 
 #include <ctype.h>
 #include <errno.h>
