@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c10e1b6b_db8e5496",
+        "filename": "src/type_determiner.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-04-06T21:31:50Z",
+      "side": 1,
+      "message": "Right.  This is column-major, I believe.",
+      "revId": "a50915e609dee1771e5a47e3805ede42a874ae6a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
