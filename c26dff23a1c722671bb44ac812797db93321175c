@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3cdc33ea_5bad9f8a",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-04-06T14:35:40Z",
+      "side": 1,
+      "message": "This seems like it would be better to have EmitFunctionDeclaration return an ast::Function* which, if nullptr means it failed. Then you can pass the function into `EmitFunctionVariables` and attach the variables directly.",
+      "revId": "c26dff23a1c722671bb44ac812797db93321175c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "842c49d9_18c432e2",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-04-06T14:35:40Z",
+      "side": 1,
+      "message": "There is also an ast::StorageClass::kFunction.",
+      "revId": "c26dff23a1c722671bb44ac812797db93321175c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2981ecfd_2f26a435",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-04-06T14:35:40Z",
+      "side": 1,
+      "message": "could be one statement if desired.",
+      "revId": "c26dff23a1c722671bb44ac812797db93321175c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf3b7fb5_f24de7fc",
+        "filename": "src/reader/spirv/function.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-04-06T14:35:40Z",
+      "side": 1,
+      "message": "the phrasing \u0027not yet failed\u0027 is weird, why not just `if emission fails.`",
+      "revId": "c26dff23a1c722671bb44ac812797db93321175c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
