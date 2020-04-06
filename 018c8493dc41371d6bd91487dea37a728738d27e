@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "74e1af51_f1d14d8d",
+        "filename": "src/ast/unary_method_expression_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-04-06T19:36:50Z",
+      "side": 1,
+      "message": "The calling class no longer includes it, so this is just fixing the include-what-you-use error.",
+      "parentUuid": "4987574a_b3af7818",
+      "range": {
+        "startLine": 17,
+        "startChar": 1,
+        "endLine": 17,
+        "endChar": 17
+      },
+      "revId": "018c8493dc41371d6bd91487dea37a728738d27e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3075945c_fd46637b",
         "filename": "src/reader/wgsl/parser_impl.cc",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2020-04-06T19:35:09Z",
       "side": 1,
       "message": "Strange this should be an additional requirement.",
+      "range": {
+        "startLine": 18,
+        "startChar": 1,
+        "endLine": 18,
+        "endChar": 17
+      },
+      "revId": "018c8493dc41371d6bd91487dea37a728738d27e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c7ee67b_5e17adff",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-04-06T19:36:50Z",
+      "side": 1,
+      "message": "ditto",
+      "parentUuid": "3075945c_fd46637b",
       "range": {
         "startLine": 18,
         "startChar": 1,
