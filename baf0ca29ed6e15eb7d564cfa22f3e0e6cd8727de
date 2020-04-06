@@ -142,6 +142,24 @@
     },
     {
       "key": {
+        "uuid": "67663cad_ef0adda6",
+        "filename": "src/reader/spirv/namer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-04-06T23:39:21Z",
+      "side": 1,
+      "message": "Ah, the name suggestion, missed that bit.",
+      "parentUuid": "d87059d4_52df141f",
+      "revId": "baf0ca29ed6e15eb7d564cfa22f3e0e6cd8727de",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "075d79cf_48b90e0c",
         "filename": "src/reader/spirv/parser_impl.h",
         "patchSetId": 4
