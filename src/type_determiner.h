@@ -25,6 +25,7 @@
 namespace tint {
 namespace ast {
 
+class ArrayAccessorExpression;
 class ConstructorExpression;
 class Function;
 class Variable;
@@ -68,6 +69,7 @@ class TypeDeterminer {
   bool DetermineResultType(ast::Expression* expr);
 
  private:
+  bool DetermineArrayAccessor(ast::ArrayAccessorExpression* expr);
   bool DetermineConstructor(ast::ConstructorExpression* expr);
 
   Context& ctx_;
