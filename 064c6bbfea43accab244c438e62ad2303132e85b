@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "77fa9ee9_351ba8cf",
+        "filename": "src/ast/relational_expression.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-04-06T19:44:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "96374c6f_c35565d4",
+      "range": {
+        "startLine": 51,
+        "startChar": 4,
+        "endLine": 51,
+        "endChar": 15
+      },
+      "revId": "064c6bbfea43accab244c438e62ad2303132e85b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ec4abd4e_57222f83",
         "filename": "src/ast/relational_expression.h",
         "patchSetId": 2
@@ -36,6 +60,24 @@
       "writtenOn": "2020-04-06T19:39:50Z",
       "side": 1,
       "message": "These shifts and arithmetic are binary operations.\nI normally think of a relation as a set of pairs, and they yield binary answers (characteristic function of the set of pairs in the relation).",
+      "revId": "064c6bbfea43accab244c438e62ad2303132e85b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be26af85_22111daf",
+        "filename": "src/ast/relational_expression.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-04-06T19:44:23Z",
+      "side": 1,
+      "message": "This is existing in the Relation class, this just adds accessors for what currently exists.\n\nThe RelationalExpression is currently things with a left and right side which it combines together. We _may_ want to split some of these out later if they\u0027re an issue, but that\u0027s a different CL from this one.",
+      "parentUuid": "ec4abd4e_57222f83",
       "revId": "064c6bbfea43accab244c438e62ad2303132e85b",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
