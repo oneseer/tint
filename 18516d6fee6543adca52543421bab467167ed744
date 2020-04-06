@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b054587f_7e9fdee6",
+        "filename": "src/type_determiner.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-04-06T19:45:32Z",
+      "side": 1,
+      "message": "Is there an ordering dependency?\nAs it is, functions earlier in the module have their types determined before later modules.\nThat also means callees are handled before callers. Is this necessary for correctness?",
+      "revId": "18516d6fee6543adca52543421bab467167ed744",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0a6e00d_394f437d",
+        "filename": "src/type_determiner.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-04-06T19:45:32Z",
+      "side": 1,
+      "message": "I guess I\u0027m curious now.  Is there an ordering dependency?\n\nAlso, why is this tied with Result type (that reads like function return type).  Should this instead be DetermineStatements  ?\nOr are you actually cross-checking the type implied by \"return\" statements?",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 58
+      },
+      "revId": "18516d6fee6543adca52543421bab467167ed744",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
