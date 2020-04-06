@@ -22,6 +22,30 @@
       "revId": "667f904a2395b10cfdf687155b13b411a6da9c17",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82bc5c18_f35c4240",
+        "filename": "src/type_determiner_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-04-06T23:28:02Z",
+      "side": 1,
+      "message": "Will do as a followup.",
+      "parentUuid": "42337e13_adc67cb0",
+      "range": {
+        "startLine": 283,
+        "startChar": 1,
+        "endLine": 284,
+        "endChar": 25
+      },
+      "revId": "667f904a2395b10cfdf687155b13b411a6da9c17",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
     }
   ]
 }
