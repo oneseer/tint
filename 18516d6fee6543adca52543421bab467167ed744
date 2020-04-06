@@ -123,6 +123,30 @@
       "revId": "18516d6fee6543adca52543421bab467167ed744",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6dd00054_a219c1ec",
+        "filename": "src/type_determiner.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-04-06T23:42:37Z",
+      "side": 1,
+      "message": "We can discuss renaming the method once this chain is committed. Doing it here would be ... painful.",
+      "parentUuid": "f908a4ee_79bb5395",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 58
+      },
+      "revId": "18516d6fee6543adca52543421bab467167ed744",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     }
   ]
 }
