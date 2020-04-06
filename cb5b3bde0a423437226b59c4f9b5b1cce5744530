@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "93082414_886d23aa",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 534,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-04-06T22:15:59Z",
+      "side": 1,
+      "message": "What about floating point point?\nOk. I see you have a test prepped for float add.",
+      "range": {
+        "startLine": 534,
+        "startChar": 32,
+        "endLine": 534,
+        "endChar": 39
+      },
+      "revId": "cb5b3bde0a423437226b59c4f9b5b1cce5744530",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
