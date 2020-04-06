@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "83830ed1_26243c4f",
+        "filename": "src/type_determiner.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-04-06T20:36:29Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "bd112ea9_b489ae9a",
+      "revId": "18516d6fee6543adca52543421bab467167ed744",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d0a6e00d_394f437d",
         "filename": "src/type_determiner.h",
         "patchSetId": 2
@@ -81,6 +99,30 @@
       "revId": "18516d6fee6543adca52543421bab467167ed744",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f908a4ee_79bb5395",
+        "filename": "src/type_determiner.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-04-06T20:36:29Z",
+      "side": 1,
+      "message": "Ok.  The name is less than ideal.  \n\nThere\u0027s a view that statements, and sequences of statements actually have their own type, because they transform the state of the world: a statement is really mapping from one state of the world to another. See \"monads\" in functional programming; a monadic mechanism lets the pure functional programming language handle sequences of statements. https://en.wikipedia.org/wiki/Monad_(functional_programming)\n\nSo better would be DetermineExpressionTypes  then it\u0027s clear you\u0027re just going to recurse down and the real work happens at expression level.",
+      "parentUuid": "9c96f265_7da8af77",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 58
+      },
+      "revId": "18516d6fee6543adca52543421bab467167ed744",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     }
   ]
 }
