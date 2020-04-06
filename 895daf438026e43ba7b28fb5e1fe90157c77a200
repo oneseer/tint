@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c40a5c27_4217157a",
+        "filename": "src/type_determiner.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-04-06T21:58:12Z",
+      "side": 1,
+      "message": "I thought I\u0027d tried this but tried it again and GLSL generates an error you can\u0027t can\u0027t do vec * matrix. So, should we remove this case to match GLSL or support it somehow?",
+      "parentUuid": "0383eff8_215bb84a",
+      "range": {
+        "startLine": 367,
+        "startChar": 6,
+        "endLine": 370,
+        "endChar": 38
+      },
+      "revId": "895daf438026e43ba7b28fb5e1fe90157c77a200",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9d1f232e_c70c11d0",
         "filename": "src/type_determiner.cc",
         "patchSetId": 2
@@ -59,6 +83,30 @@
       "writtenOn": "2020-04-06T21:52:28Z",
       "side": 1,
       "message": "What\u0027s this supposed to be?  This looks wrong.\n\nThere\u0027s both dot product (OpDot) and cross product (GLSL.std.450 instruction \"Cross\")",
+      "range": {
+        "startLine": 377,
+        "startChar": 15,
+        "endLine": 378,
+        "endChar": 38
+      },
+      "revId": "895daf438026e43ba7b28fb5e1fe90157c77a200",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ecff7e00_90989d60",
+        "filename": "src/type_determiner.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-04-06T21:58:12Z",
+      "side": 1,
+      "message": "OpIMul of vector and vector.",
+      "parentUuid": "af2e9902_db09ff2b",
       "range": {
         "startLine": 377,
         "startChar": 15,
