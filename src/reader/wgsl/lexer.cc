@@ -13,12 +13,12 @@
 // limitations under the License.
 
 #include "src/reader/wgsl/lexer.h"
-#include <cctype>
 
 #include <ctype.h>
 #include <errno.h>
 #include <stdlib.h>
 
+#include <cctype>
 #include <limits>
 
 namespace tint {
