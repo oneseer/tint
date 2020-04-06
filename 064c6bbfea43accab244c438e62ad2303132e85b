@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "96374c6f_c35565d4",
+        "filename": "src/ast/relational_expression.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-04-06T19:39:50Z",
+      "side": 1,
+      "message": "This is wrong.",
+      "range": {
+        "startLine": 51,
+        "startChar": 4,
+        "endLine": 51,
+        "endChar": 15
+      },
+      "revId": "064c6bbfea43accab244c438e62ad2303132e85b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec4abd4e_57222f83",
+        "filename": "src/ast/relational_expression.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-04-06T19:39:50Z",
+      "side": 1,
+      "message": "These shifts and arithmetic are binary operations.\nI normally think of a relation as a set of pairs, and they yield binary answers (characteristic function of the set of pairs in the relation).",
+      "revId": "064c6bbfea43accab244c438e62ad2303132e85b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
