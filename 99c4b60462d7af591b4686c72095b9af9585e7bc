@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f149e514_fb955f35",
+        "filename": "src/type_determiner.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-04-06T21:33:36Z",
+      "side": 1,
+      "message": "Also need the parameters.",
+      "revId": "99c4b60462d7af591b4686c72095b9af9585e7bc",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
