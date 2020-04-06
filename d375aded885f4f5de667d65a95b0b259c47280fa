@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9e7cb090_c9a992d0",
+        "filename": "src/reader/spirv/parser_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 784,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-04-06T14:55:06Z",
+      "side": 1,
+      "message": "What about vectors and arrays? Matrices?",
+      "revId": "d375aded885f4f5de667d65a95b0b259c47280fa",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
