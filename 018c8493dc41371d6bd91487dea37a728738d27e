@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4987574a_b3af7818",
+        "filename": "src/ast/unary_method_expression_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-04-06T19:35:09Z",
+      "side": 1,
+      "message": "Strange this should be additionally required.",
+      "range": {
+        "startLine": 17,
+        "startChar": 1,
+        "endLine": 17,
+        "endChar": 17
+      },
+      "revId": "018c8493dc41371d6bd91487dea37a728738d27e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3075945c_fd46637b",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-04-06T19:35:09Z",
+      "side": 1,
+      "message": "Strange this should be an additional requirement.",
+      "range": {
+        "startLine": 18,
+        "startChar": 1,
+        "endLine": 18,
+        "endChar": 17
+      },
+      "revId": "018c8493dc41371d6bd91487dea37a728738d27e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
