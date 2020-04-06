@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0383eff8_215bb84a",
+        "filename": "src/type_determiner.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-04-06T21:52:28Z",
+      "side": 1,
+      "message": "No, this isn\u0027t right.\n\nIt\u0027s like multiplying matrices of dimension  MxK  and KxN.  The result is MxN",
+      "range": {
+        "startLine": 367,
+        "startChar": 6,
+        "endLine": 370,
+        "endChar": 38
+      },
+      "revId": "895daf438026e43ba7b28fb5e1fe90157c77a200",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d1f232e_c70c11d0",
+        "filename": "src/type_determiner.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-04-06T21:52:28Z",
+      "side": 1,
+      "message": "This assumption about the other being a scalar is only justified if you\u0027ve\nchecked that the LHS is one of matrix, vector, scalar, and the RHS is one of matrix, vector scalar.  Worth a comment to that effect at the top of this set of clauses.",
+      "range": {
+        "startLine": 372,
+        "startChar": 6,
+        "endLine": 372,
+        "endChar": 24
+      },
+      "revId": "895daf438026e43ba7b28fb5e1fe90157c77a200",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af2e9902_db09ff2b",
+        "filename": "src/type_determiner.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-04-06T21:52:28Z",
+      "side": 1,
+      "message": "What\u0027s this supposed to be?  This looks wrong.\n\nThere\u0027s both dot product (OpDot) and cross product (GLSL.std.450 instruction \"Cross\")",
+      "range": {
+        "startLine": 377,
+        "startChar": 15,
+        "endLine": 378,
+        "endChar": 38
+      },
+      "revId": "895daf438026e43ba7b28fb5e1fe90157c77a200",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
