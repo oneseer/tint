@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "243075d3_9278b1e4",
+        "filename": "src/reader/spirv/function_decl_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-04-06T14:29:53Z",
+      "side": 1,
+      "message": "This doesn\u0027t appear to be used",
+      "revId": "229c87c5223b6607da7ba260f2c62c441884b2f9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
