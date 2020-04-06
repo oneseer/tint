@@ -16,6 +16,24 @@
       "revId": "fbf21c2fa7f7466339ca8f5dd28c0bcb0b18c10a",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a81c4606_6e3341d4",
+        "filename": "src/type_determiner.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-04-06T23:32:00Z",
+      "side": 1,
+      "message": "According to the SPIR-V spec: \u0027Result Type must be a floating-point type scalar.\u0027",
+      "parentUuid": "f4210c37_c2ac6b13",
+      "revId": "fbf21c2fa7f7466339ca8f5dd28c0bcb0b18c10a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
     }
   ]
 }
