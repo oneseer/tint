@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c9c78d0f_031e4feb",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-04-06T23:41:05Z",
+      "side": 1,
+      "message": "I think this should be fine, but if the build complains, this can become `VariableList`. If it build fine I can do an update pass once all the outstanding CLs have landed.",
+      "revId": "6afd0267ca0a8671acb88e526784a5ed46b96c9a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
