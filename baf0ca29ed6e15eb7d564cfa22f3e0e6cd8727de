@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7d0d51d9_f698af77",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-04-06T14:27:03Z",
+      "side": 1,
+      "message": "What does it mean if ast_type \u003d\u003d nullptr?",
+      "revId": "baf0ca29ed6e15eb7d564cfa22f3e0e6cd8727de",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c65d4d8c_a8c5f797",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-04-06T14:27:03Z",
+      "side": 1,
+      "message": "Could do this without the variable if you want:\n\n```\nast_module_.AddFunction(std::make_unique\u003cast::Function\u003e(name, std::move(ast_params), ret_ty));\n```",
+      "revId": "baf0ca29ed6e15eb7d564cfa22f3e0e6cd8727de",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8cf57374_a90e9d9f",
+        "filename": "src/reader/spirv/function.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-04-06T14:27:03Z",
+      "side": 1,
+      "message": "nit: this one seems redundant with the above. Or, if you consider it necessary, `return !success();` so they can\u0027t get out of sync.",
+      "revId": "baf0ca29ed6e15eb7d564cfa22f3e0e6cd8727de",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da72de21_2d0fc9e5",
+        "filename": "src/reader/spirv/namer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-04-06T14:27:03Z",
+      "side": 1,
+      "message": "This looks like SuggestSanitizedName does the caching, so what benefit does this method have over renaming SuggestSanitizedName to Name?",
+      "revId": "baf0ca29ed6e15eb7d564cfa22f3e0e6cd8727de",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "075d79cf_48b90e0c",
+        "filename": "src/reader/spirv/parser_impl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-04-06T14:27:03Z",
+      "side": 1,
+      "message": "maybe just `get_module` ?",
+      "revId": "baf0ca29ed6e15eb7d564cfa22f3e0e6cd8727de",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
