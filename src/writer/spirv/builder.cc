@@ -25,6 +25,7 @@
 #include "src/ast/decorated_variable.h"
 #include "src/ast/float_literal.h"
 #include "src/ast/identifier_expression.h"
+#include "src/ast/relational_expression.h"
 #include "src/ast/int_literal.h"
 #include "src/ast/location_decoration.h"
 #include "src/ast/return_statement.h"
@@ -198,6 +199,9 @@ uint32_t Builder::GenerateExpression(ast::Expression* expr) {
   }
   if (expr->IsConstructor()) {
     return GenerateConstructorExpression(expr->AsConstructor(), false);
+  }
+  if (expr->IsRelational()) {
+    return GenerateRelationalExpression(expr->AsRelational());
   }
 
   error_ = "unknown expression type";
@@ -508,6 +512,32 @@ uint32_t Builder::GenerateLiteralIfNeeded(ast::Literal* lit) {
   return result_id;
 }
 
+uint32_t Builder::GenerateRelationalExpression(ast::RelationalExpression* expr) {
+  if (expr->IsAdd()) {
+    auto lhs_id = GenerateExpression(expr->lhs());
+    if (lhs_id == 0) {
+      return 0;
+    }
+    auto rhs_id = GenerateExpression(expr->rhs());
+    if (rhs_id == 0) {
+      return 0;
+    }
+
+    auto result = result_op();
+    auto result_id = result.to_i();
+
+    auto type_id = GenerateTypeIfNeeded(expr->result_type());
+    if (type_id == 0) {
+      return 0;
+    }
+
+    push_function_inst(spv::Op::OpIAdd, {
+        Operand::Int(type_id), result, Operand::Int(lhs_id), Operand::Int(rhs_id)});
+    return result_id;
+  }
+  return 0;
+}
+
 bool Builder::GenerateReturnStatement(ast::ReturnStatement* stmt) {
   if (stmt->has_value()) {
     auto val_id = GenerateExpression(stmt->value());
@@ -542,6 +572,11 @@ bool Builder::GenerateVariableDeclStatement(ast::VariableDeclStatement* stmt) {
 }
 
 uint32_t Builder::GenerateTypeIfNeeded(ast::type::Type* type) {
+  if (type == nullptr) {
+    error_ = "attempting to generate type from null type";
+    return 0;
+  }
+
   if (type->IsAlias()) {
     return GenerateTypeIfNeeded(type->AsAlias()->type());
   }
