@@ -81,6 +81,24 @@
       "revId": "064c6bbfea43accab244c438e62ad2303132e85b",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f8ef399_d6c708b5",
+        "filename": "src/ast/relational_expression.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-04-06T19:51:43Z",
+      "side": 1,
+      "message": "ok.  This should really be BinaryExpression\nI filed https://bugs.chromium.org/p/tint/issues/detail?id\u003d37",
+      "parentUuid": "be26af85_22111daf",
+      "revId": "064c6bbfea43accab244c438e62ad2303132e85b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     }
   ]
 }
