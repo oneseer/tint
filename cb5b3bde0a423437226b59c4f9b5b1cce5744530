@@ -22,6 +22,30 @@
       "revId": "cb5b3bde0a423437226b59c4f9b5b1cce5744530",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be410121_efed58b2",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 534,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-04-07T14:13:05Z",
+      "side": 1,
+      "message": "Heh, you got here before I was done. This one is Work in Progress.",
+      "parentUuid": "93082414_886d23aa",
+      "range": {
+        "startLine": 534,
+        "startChar": 32,
+        "endLine": 534,
+        "endChar": 39
+      },
+      "revId": "cb5b3bde0a423437226b59c4f9b5b1cce5744530",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
     }
   ]
 }
