@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6099d8eb_a459afae",
+        "filename": "src/writer/spirv/builder_function_variable_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2020-04-07T15:19:58Z",
+      "side": 1,
+      "message": "nit: typo",
+      "range": {
+        "startLine": 100,
+        "startChar": 26,
+        "endLine": 100,
+        "endChar": 32
+      },
+      "revId": "870dff084c293678869957b575ca1266156902ea",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
