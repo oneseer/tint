@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "49db681b_5adc6bdf",
+        "filename": "src/type_determiner.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-04-07T13:41:33Z",
+      "side": 1,
+      "message": "Sigh, there is an OpVectorTimesMatrix and OpMatrixTimesVector, so I just had my sizing wrong.\n\n```\n    mat4x4 a;\n    vec4 b;\n    vec4 c \u003d a * b;\n    vec4 d \u003d b * a;\n```\n\ncompiles as expected in GLSL.\n\n```\n    mat3x4 a;  # mat 3 column x 4 row\n    vec3 b;\n    vec4 c \u003d a * b;\n\n    vec4 e;\n    vec3 d \u003d e * a;\n```\n\nSo:\n  * Matrix * Vector \u003d\u003d Vector of Matrix Rows size\n  * Vector * Matrix \u003d\u003d Vector of Matrix Columns size",
+      "parentUuid": "8086b782_358e8774",
+      "range": {
+        "startLine": 367,
+        "startChar": 6,
+        "endLine": 370,
+        "endChar": 38
+      },
+      "revId": "895daf438026e43ba7b28fb5e1fe90157c77a200",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9d1f232e_c70c11d0",
         "filename": "src/type_determiner.cc",
         "patchSetId": 2
