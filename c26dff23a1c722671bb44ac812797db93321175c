@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "a248e6c8_36317a56",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-04-07T20:11:40Z",
+      "side": 1,
+      "message": "The benefit is you don\u0027t have to grab the function back out of the module. So you end up with something like:\n\n```\nauto func* \u003d EmitFunctionDeclaration();\nif (func \u003d\u003d nullptr) {\n  return false; \n}\nif (!EmitFunctionVariables()) {\n  return false;\n}\nfunc-\u003eset_body(std::move(ast_body_));\nparser_impl_-\u003eAddFunction(std::move(func));\n```\n\nwhich seems a bit nicer then doing the parser_impl_.get_module().functions().back() dance.\n\n(I was originally suggesting passing into FunctionVariables but that part can be dropped as well.)\n\nEither way, lgtm.",
+      "parentUuid": "be1f8129_68a3e01f",
+      "revId": "c26dff23a1c722671bb44ac812797db93321175c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "842c49d9_18c432e2",
         "filename": "src/reader/spirv/function.cc",
         "patchSetId": 3
