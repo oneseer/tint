@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "f18c7503_14f8e5e4",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-04-07T23:56:21Z",
+      "side": 1,
+      "message": "This is going to mess up on Const identifiers though, so I need to sort that out. I\u0027m going to pull the identifier stuff out to its own Cl and see if I can do it separate.",
+      "parentUuid": "fce65413_17239c94",
+      "revId": "ed2bad044997433c71b4cdd116a861a2ceff8024",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "423f22dc_faa83f1e",
         "filename": "src/writer/spirv/builder.cc",
         "patchSetId": 6
