@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "24e82efd_09fec645",
+        "filename": "src/type_determiner_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-04-07T12:43:35Z",
+      "side": 1,
+      "message": "Also need a test for break without the condition.",
+      "revId": "31acc227c5689be2d72b74f32acdb470cde089ad",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
