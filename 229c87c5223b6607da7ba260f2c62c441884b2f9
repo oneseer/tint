@@ -16,6 +16,24 @@
       "revId": "229c87c5223b6607da7ba260f2c62c441884b2f9",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ecab1afc_c90f77f1",
+        "filename": "src/reader/spirv/function_decl_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-04-07T19:55:47Z",
+      "side": 1,
+      "message": "Added a test case to cover this: returns void, no args.",
+      "parentUuid": "243075d3_9278b1e4",
+      "revId": "229c87c5223b6607da7ba260f2c62c441884b2f9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     }
   ]
 }
