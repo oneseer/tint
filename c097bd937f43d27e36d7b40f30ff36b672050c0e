@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bb8d9161_3b8a2122",
+        "filename": "src/type_determiner.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-04-07T12:39:54Z",
+      "side": 1,
+      "message": "Ok for now. But this is also affected by the assignment ambiguity.\nhttps://bugs.chromium.org/p/tint/issues/detail?id\u003d38",
+      "revId": "c097bd937f43d27e36d7b40f30ff36b672050c0e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
