@@ -16,6 +16,24 @@
       "revId": "99c4b60462d7af591b4686c72095b9af9585e7bc",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98f3492c_d5176c17",
+        "filename": "src/type_determiner.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-04-07T13:25:39Z",
+      "side": 1,
+      "message": "Good catch. Done.",
+      "parentUuid": "f149e514_fb955f35",
+      "revId": "99c4b60462d7af591b4686c72095b9af9585e7bc",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
     }
   ]
 }
