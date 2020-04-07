@@ -16,6 +16,24 @@
       "revId": "d375aded885f4f5de667d65a95b0b259c47280fa",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66744b7f_d8cc149d",
+        "filename": "src/reader/spirv/parser_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 784,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-04-07T21:20:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e7cb090_c9a992d0",
+      "revId": "d375aded885f4f5de667d65a95b0b259c47280fa",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     }
   ]
 }
