@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "8086b782_358e8774",
+        "filename": "src/type_determiner.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-04-07T13:01:36Z",
+      "side": 1,
+      "message": "GLSL 4.4 section 5.10 \"Vector and Matrix operations\" says that operations often operate component wise. But:\n\n\"The exceptions\nare matrix multiplied by vector, vector multiplied by matrix, and matrix multiplied by matrix. These do\nnot operate component-wise, but rather perform the correct linear algebraic multiply\"\n\n\nAnd the Vulkan variant of GLSL doesn\u0027t mention matrix.\nhttps://github.com/KhronosGroup/GLSL/blob/master/extensions/khr/GL_KHR_vulkan_glsl.txt",
+      "parentUuid": "c40a5c27_4217157a",
+      "range": {
+        "startLine": 367,
+        "startChar": 6,
+        "endLine": 370,
+        "endChar": 38
+      },
+      "revId": "895daf438026e43ba7b28fb5e1fe90157c77a200",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9d1f232e_c70c11d0",
         "filename": "src/type_determiner.cc",
         "patchSetId": 2
@@ -116,6 +140,30 @@
       "revId": "895daf438026e43ba7b28fb5e1fe90157c77a200",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b8dd9d0_fa87f196",
+        "filename": "src/type_determiner.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-04-07T13:01:36Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ecff7e00_90989d60",
+      "range": {
+        "startLine": 377,
+        "startChar": 15,
+        "endLine": 378,
+        "endChar": 38
+      },
+      "revId": "895daf438026e43ba7b28fb5e1fe90157c77a200",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     }
   ]
 }
