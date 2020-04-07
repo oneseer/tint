@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6d9b5ef0_7780d6de",
+        "filename": "src/type_determiner_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-04-07T12:38:36Z",
+      "side": 1,
+      "message": "nit: remove this blank line",
+      "revId": "7d1f6fc597c8e12f2c9167d00090062b157f7daf",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
