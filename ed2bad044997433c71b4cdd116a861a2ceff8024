@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5e802a56_9472c1bf",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-04-07T21:47:06Z",
+      "side": 1,
+      "message": "This will break down quickly.\nE.g. if A is an variable of array of floats type, then you\u0027ll have\n  \n  A[12]\n\nand that\u0027s not an identifier.\n\nThis goes back to why SPIR-V models the type of a variable as pointer-to-blah\nThen\n    A[12]   is an access-chain instruction, yielding a pointer-to-float.\nAnd *then* when you demand a float value from it you\u0027ll do the load.",
+      "revId": "ed2bad044997433c71b4cdd116a861a2ceff8024",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "423f22dc_faa83f1e",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-04-07T21:47:06Z",
+      "side": 1,
+      "message": "Please don\u0027t try to do that optimization.  It breaks bijectivity.",
+      "revId": "ed2bad044997433c71b4cdd116a861a2ceff8024",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "838744a9_6d6a54d7",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 565,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-04-07T21:47:06Z",
+      "side": 1,
+      "message": "Also U32.\nYou\u0027re going to want a helper function \"IsIntOrIntVector\".\nLLVM/Clang has that all over the place.",
+      "range": {
+        "startLine": 565,
+        "startChar": 67,
+        "endLine": 565,
+        "endChar": 68
+      },
+      "revId": "ed2bad044997433c71b4cdd116a861a2ceff8024",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
