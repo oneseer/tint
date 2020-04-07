@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "fce65413_17239c94",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-04-07T23:54:21Z",
+      "side": 1,
+      "message": "Right, you\u0027ll have an ArrayAccessor which will get handled in the array accessor code. I\u0027ll probably want to move the OpLoad generation to a method like OpStore is. The ArrayAccessor would call the general GenerateExpression to get the ID for the identifier instead of GenerateExpressionAndLoad.",
+      "parentUuid": "5e802a56_9472c1bf",
+      "revId": "ed2bad044997433c71b4cdd116a861a2ceff8024",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "423f22dc_faa83f1e",
         "filename": "src/writer/spirv/builder.cc",
         "patchSetId": 6
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "19de201b_f9c6947b",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-04-07T23:54:21Z",
+      "side": 1,
+      "message": "Because there will only be one load? Wouldn\u0027t an optimization pass before cannonicalization do that anyway?",
+      "parentUuid": "423f22dc_faa83f1e",
+      "revId": "ed2bad044997433c71b4cdd116a861a2ceff8024",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "838744a9_6d6a54d7",
         "filename": "src/writer/spirv/builder.cc",
         "patchSetId": 6
@@ -47,6 +83,30 @@
       "writtenOn": "2020-04-07T21:47:06Z",
       "side": 1,
       "message": "Also U32.\nYou\u0027re going to want a helper function \"IsIntOrIntVector\".\nLLVM/Clang has that all over the place.",
+      "range": {
+        "startLine": 565,
+        "startChar": 67,
+        "endLine": 565,
+        "endChar": 68
+      },
+      "revId": "ed2bad044997433c71b4cdd116a861a2ceff8024",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef52eba7_22b1a75b",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 565,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-04-07T23:54:21Z",
+      "side": 1,
+      "message": "Right, I\u0027ll flip this around and check for F32 instead of I32 and default to OpIAdd.",
+      "parentUuid": "838744a9_6d6a54d7",
       "range": {
         "startLine": 565,
         "startChar": 67,
