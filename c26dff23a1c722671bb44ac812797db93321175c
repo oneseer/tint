@@ -108,6 +108,24 @@
     },
     {
       "key": {
+        "uuid": "2f552957_d75bbcb8",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-04-07T20:23:43Z",
+      "side": 1,
+      "message": "Hm. I think I still want to have it so I can write the type for a pointer, like in https://bugs.chromium.org/p/tint/issues/detail?id\u003d38\n\nAlthough maybe the CG will want defaulting for that  case?  But I think that\u0027s not a good idea to default for that.",
+      "parentUuid": "aed68c34_27e0fca1",
+      "revId": "c26dff23a1c722671bb44ac812797db93321175c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2981ecfd_2f26a435",
         "filename": "src/reader/spirv/function.cc",
         "patchSetId": 3
