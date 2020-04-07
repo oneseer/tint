@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "aed68c34_27e0fca1",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-04-07T20:08:25Z",
+      "side": 1,
+      "message": "Would removing kFunction from the AST be a better solution? I was using kNone as the nothing has been set default value and overriding, but with the current spec direction, removing kFunction and using kNone to mean that is probably better.",
+      "parentUuid": "99292443_5f318fe9",
+      "revId": "c26dff23a1c722671bb44ac812797db93321175c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2981ecfd_2f26a435",
         "filename": "src/reader/spirv/function.cc",
         "patchSetId": 3
@@ -139,6 +157,24 @@
       "revId": "c26dff23a1c722671bb44ac812797db93321175c",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bfc12c86_7b0e8478",
+        "filename": "src/reader/spirv/function.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-04-07T20:08:25Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "631b4cdf_76436737",
+      "revId": "c26dff23a1c722671bb44ac812797db93321175c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     }
   ]
 }
