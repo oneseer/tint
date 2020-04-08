@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "370797f0_f0fa07af",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-04-08T20:02:44Z",
+      "side": 1,
+      "message": "Do you have to handle the merge block?",
+      "revId": "b36bfd009fa3a1f1d51576c972ee3effaefebc1a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
