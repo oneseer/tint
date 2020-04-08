@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "46b785c9_76b976ff",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-04-08T15:17:51Z",
+      "side": 1,
+      "message": "I\u0027ve removed the identifier code from this CL, will do it in a later CL.",
+      "parentUuid": "f18c7503_14f8e5e4",
+      "revId": "ed2bad044997433c71b4cdd116a861a2ceff8024",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "423f22dc_faa83f1e",
         "filename": "src/writer/spirv/builder.cc",
         "patchSetId": 6
@@ -87,6 +105,24 @@
       "revId": "ed2bad044997433c71b4cdd116a861a2ceff8024",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d37e0b6_61b11981",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-04-08T15:17:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19de201b_f9c6947b",
+      "revId": "ed2bad044997433c71b4cdd116a861a2ceff8024",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     },
     {
       "key": {
@@ -134,6 +170,30 @@
       "revId": "ed2bad044997433c71b4cdd116a861a2ceff8024",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "743d71d4_1f813161",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 565,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-04-08T15:17:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef52eba7_22b1a75b",
+      "range": {
+        "startLine": 565,
+        "startChar": 67,
+        "endLine": 565,
+        "endChar": 68
+      },
+      "revId": "ed2bad044997433c71b4cdd116a861a2ceff8024",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     }
   ]
 }
