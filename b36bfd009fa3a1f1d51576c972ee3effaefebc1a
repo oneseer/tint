@@ -16,6 +16,24 @@
       "revId": "b36bfd009fa3a1f1d51576c972ee3effaefebc1a",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41276520_dcfbbd76",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-04-08T20:05:53Z",
+      "side": 1,
+      "message": "No. The merge block is handled with special magic later. Way more logic to go on here.",
+      "parentUuid": "370797f0_f0fa07af",
+      "revId": "b36bfd009fa3a1f1d51576c972ee3effaefebc1a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
     }
   ]
 }
