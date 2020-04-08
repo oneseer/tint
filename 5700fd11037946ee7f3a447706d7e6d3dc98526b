@@ -16,6 +16,24 @@
       "revId": "5700fd11037946ee7f3a447706d7e6d3dc98526b",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7d62bca_50a9b160",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2020-04-08T20:40:17Z",
+      "side": 1,
+      "message": "Yes, but the build will fail due to a bunch of warnings about \" error: [chromium-style] virtual methods with non-empty bodies shouldn\u0027t be declared inline.\"\n\nI have filed https://bugs.chromium.org/p/tint/issues/detail?id\u003d44 for tracking fixing them, I will deal with them in a follow up CL.",
+      "parentUuid": "684fd6ca_f0f9514f",
+      "revId": "5700fd11037946ee7f3a447706d7e6d3dc98526b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     }
   ]
 }
