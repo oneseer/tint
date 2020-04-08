@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "684fd6ca_f0f9514f",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-04-08T19:15:30Z",
+      "side": 1,
+      "message": "Can we turn these on? Assuming we setup a bot to check the BUILD.gn?",
+      "revId": "5700fd11037946ee7f3a447706d7e6d3dc98526b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
