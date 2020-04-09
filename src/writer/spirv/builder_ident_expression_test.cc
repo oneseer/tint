@@ -16,6 +16,7 @@
 
 #include "gtest/gtest.h"
 #include "src/ast/float_literal.h"
+#include "src/ast/type/pointer_type.h"
 #include "src/ast/identifier_expression.h"
 #include "src/ast/scalar_constructor_expression.h"
 #include "src/ast/type/i32_type.h"
@@ -210,6 +211,50 @@ TEST_F(BuilderTest, IdentifierExpression_NoLoadConst) {
             R"(%3 = OpIAdd %1 %2 %2
 )");
 }
+
+// var<input> val : i32;
+// const var : ptr<input, i32> = val;
+// Using |var| requires a load even though |var| is const
+TEST_F(BuilderTest, IdentifierExpression_Load_ConstPtrType) {
+  ast::type::I32Type i32;
+  ast::type::PointerType ptr(&i32, ast::StorageClass::kInput);
+
+  Context ctx;
+  TypeDeterminer td(&ctx);
+
+  ast::Variable val("val", ast::StorageClass::kInput, &i32);
+
+  ast::Variable var("var", ast::StorageClass::kNone, &ptr);
+  var.set_constructor(std::make_unique<ast::IdentifierExpression>("val"));
+  var.set_is_const(true);
+
+  td.RegisterVariableForTesting(&val);
+  td.RegisterVariableForTesting(&var);
+
+  auto lhs = std::make_unique<ast::IdentifierExpression>("var");
+  auto rhs = std::make_unique<ast::IdentifierExpression>("var");
+
+  ast::BinaryExpression expr(ast::BinaryOp::kAdd, std::move(lhs),
+                             std::move(rhs));
+
+  ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
+
+  Builder b;
+  b.push_function(Function{});
+  ASSERT_TRUE(b.GenerateGlobalVariable(&var)) << b.error();
+
+  EXPECT_EQ(b.GenerateBinaryExpression(&expr), 3) << b.error();
+  EXPECT_EQ(DumpInstructions(b.types()), R"(%3 = OpTypeInt 32 1
+%2 = OpTypePointer %3 Input
+%1 = OpVariable %2 Input
+)");
+  EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()),
+            R"(%4 = OpLoad %3 %1
+%5 = OpLoad %3 %1
+%6 = OpIAdd %1 %4 %5
+)");
+}
+
 
 }  // namespace
 }  // namespace spirv
