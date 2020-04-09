@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "ce1ce68d_be818112",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-04-09T20:37:18Z",
+      "side": 1,
+      "message": "nit: don\u0027t need the else as the if() returns.",
+      "revId": "a4d85f54d27dd4390a801b415f09d818bdcb8090",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d77e892b_37efd436",
         "filename": "src/reader/spirv/function_arithmetic_test.cc",
         "patchSetId": 7
@@ -13,6 +30,24 @@
       "writtenOn": "2020-04-09T20:18:51Z",
       "side": 1,
       "message": "This is getting really ugly.\nAn Effcee-based pattern matching test would be much easier to read.",
+      "revId": "a4d85f54d27dd4390a801b415f09d818bdcb8090",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0388e8b8_6a3b9f2f",
+        "filename": "src/reader/spirv/function_arithmetic_test.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-04-09T20:37:18Z",
+      "side": 1,
+      "message": "Does making this a parameterized test buy that much? It makes the result a lot harder to piece together.",
+      "parentUuid": "d77e892b_37efd436",
       "revId": "a4d85f54d27dd4390a801b415f09d818bdcb8090",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
