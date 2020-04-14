@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3f621fa7_ee06f1f9",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 624,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-04-14T16:50:01Z",
+      "side": 1,
+      "message": "nit: \"needed\"",
+      "range": {
+        "startLine": 624,
+        "startChar": 30,
+        "endLine": 624,
+        "endChar": 35
+      },
+      "revId": "1a2280c4c9c47d68c1813e52ba99b540782d65f1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
