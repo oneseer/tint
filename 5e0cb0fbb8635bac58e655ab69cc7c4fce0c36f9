@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "095b682a_0be53bf5",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 626,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-04-14T16:44:42Z",
+      "side": 1,
+      "message": "It feels a bit weird to have multiple else statements.  But it\u0027s an unboxed list of statements. ok",
+      "revId": "5e0cb0fbb8635bac58e655ab69cc7c4fce0c36f9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af3f7f91_2e7cf61a",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 632,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-04-14T16:44:42Z",
+      "side": 1,
+      "message": "You need a clear convention about code generation:  Within a function are you always within an already-established basic block?  If so then you don\u0027t need a special case.\nBut that also means that if the else statements do something funky like return or branch to a continue target, that you artificially open a new (dead) basic block.\nThat goes against proposed environment spec (no statically dead blocks).  So you\u0027ll need some way to see what the state is.  could be dynamically check to see if the most recently generated instruction is a terminator.",
+      "revId": "5e0cb0fbb8635bac58e655ab69cc7c4fce0c36f9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
