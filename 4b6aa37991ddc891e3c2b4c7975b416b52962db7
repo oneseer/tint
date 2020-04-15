@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "429b4d0f_a7710f43",
+        "filename": "BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-04-15T20:33:52Z",
+      "side": 1,
+      "message": "Why does the WGSL reader add SPIRV-Tools? This should be `spv_reader || spv_writer`",
+      "revId": "4b6aa37991ddc891e3c2b4c7975b416b52962db7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ed47fb8_c53325ee",
+        "filename": "BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-04-15T20:33:52Z",
+      "side": 1,
+      "message": "This should only be needed with `spv_reader || spv_writer`",
+      "revId": "4b6aa37991ddc891e3c2b4c7975b416b52962db7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
