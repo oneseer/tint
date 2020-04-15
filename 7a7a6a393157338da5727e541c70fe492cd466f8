@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "064d4984_83c6390d",
+        "filename": "build_overrides/spirv_tools.gni",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2020-04-15T20:03:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b49b3c7_f8d297a1",
+      "revId": "7a7a6a393157338da5727e541c70fe492cd466f8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "88a3fd2f_14cd9720",
         "filename": "build_overrides/spirv_tools.gni",
         "patchSetId": 1
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "df0a47df_3e384c64",
+        "filename": "build_overrides/spirv_tools.gni",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2020-04-15T20:03:58Z",
+      "side": 1,
+      "message": "I don\u0027t think so, we are building SPIRV-Tools as part of Tint, not as a SPIRV-Tools stand alone build. It looks like all this flag does in SPIRV-Tools is control whether or not to build their fuzzers.\n\nIf a parent wants to override this the can, but I am pretty sure the only place that this should ever be true is in within the overrides in a SPIRV-Tools checkout.",
+      "parentUuid": "88a3fd2f_14cd9720",
+      "revId": "7a7a6a393157338da5727e541c70fe492cd466f8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "74ebce1b_7e0d0fda",
         "filename": "build_overrides/spirv_tools.gni",
         "patchSetId": 1
@@ -50,6 +86,24 @@
       "revId": "7a7a6a393157338da5727e541c70fe492cd466f8",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1d00229_072f7515",
+        "filename": "build_overrides/spirv_tools.gni",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2020-04-15T20:03:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "74ebce1b_7e0d0fda",
+      "revId": "7a7a6a393157338da5727e541c70fe492cd466f8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     }
   ]
 }
