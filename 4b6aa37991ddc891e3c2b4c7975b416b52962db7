@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "2787c3e0_600d45be",
+        "filename": "BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2020-04-15T20:43:09Z",
+      "side": 1,
+      "message": "I had screwed up the defines at one point, and was accidentally turning on the spv defines not the wgsl ones. I apparently hadn\u0027t cleaned this up.",
+      "parentUuid": "429b4d0f_a7710f43",
+      "revId": "4b6aa37991ddc891e3c2b4c7975b416b52962db7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4ed47fb8_c53325ee",
         "filename": "BUILD.gn",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "4b6aa37991ddc891e3c2b4c7975b416b52962db7",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19444c49_e24b4ed2",
+        "filename": "BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2020-04-15T20:43:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ed47fb8_c53325ee",
+      "revId": "4b6aa37991ddc891e3c2b4c7975b416b52962db7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     }
   ]
 }
