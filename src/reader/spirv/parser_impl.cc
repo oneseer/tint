@@ -33,6 +33,8 @@
 #include "source/opt/type_manager.h"
 #include "source/opt/types.h"
 #include "spirv-tools/libspirv.hpp"
+#include "src/ast/as_expression.h"
+#include "src/ast/binary_expression.h"
 #include "src/ast/bool_literal.h"
 #include "src/ast/builtin_decoration.h"
 #include "src/ast/decorated_variable.h"
@@ -118,6 +120,52 @@ class FunctionTraverser {
   std::unordered_map<uint32_t, const spvtools::opt::Function*> id_to_func_;
   std::vector<const spvtools::opt::Function*> ordered_;
 };
+
+// Returns true if the opcode operates as if its operands are signed integral.
+bool AssumesSignedOperands(SpvOp opcode) {
+  switch (opcode) {
+    case SpvOpSDiv:
+    case SpvOpSRem:
+    case SpvOpSMod:
+    case SpvOpSLessThan:
+    case SpvOpSLessThanEqual:
+    case SpvOpSGreaterThan:
+    case SpvOpSGreaterThanEqual:
+      return true;
+    default:
+      break;
+  }
+  return false;
+}
+
+// Returns true if the opcode operates as if its operands are unsigned integral.
+bool AssumesUnsignedOperands(SpvOp opcode) {
+  switch (opcode) {
+    case SpvOpUDiv:
+    case SpvOpUMod:
+    case SpvOpULessThan:
+    case SpvOpULessThanEqual:
+    case SpvOpUGreaterThan:
+    case SpvOpUGreaterThanEqual:
+      return true;
+    default:
+      break;
+  }
+  return false;
+}
+
+// Returns true if the operation is binary, and the WGSL operation requires
+// the signedness of the result to match the signedness of the first operand.
+bool AssumesResultSignednessMatchesBinaryFirstOperand(SpvOp opcode) {
+  switch (opcode) {
+    // TODO(dneto): More arithmetic operations.
+    case SpvOpSDiv:
+      return true;
+    default:
+      break;
+  }
+  return false;
+}
 
 }  // namespace
 
@@ -458,11 +506,13 @@ bool ParserImpl::EmitEntryPoints() {
 ast::type::Type* ParserImpl::ConvertType(
     const spvtools::opt::analysis::Integer* int_ty) {
   if (int_ty->width() == 32) {
-    if (int_ty->IsSigned()) {
-      return ctx_.type_mgr().Get(std::make_unique<ast::type::I32Type>());
-    } else {
-      return ctx_.type_mgr().Get(std::make_unique<ast::type::U32Type>());
-    }
+    auto signed_ty =
+        ctx_.type_mgr().Get(std::make_unique<ast::type::I32Type>());
+    auto unsigned_ty =
+        ctx_.type_mgr().Get(std::make_unique<ast::type::U32Type>());
+    signed_type_for_[unsigned_ty] = signed_ty;
+    unsigned_type_for_[signed_ty] = unsigned_ty;
+    return int_ty->IsSigned() ? signed_ty : unsigned_ty;
   }
   Fail() << "unhandled integer width: " << int_ty->width();
   return nullptr;
@@ -484,8 +534,23 @@ ast::type::Type* ParserImpl::ConvertType(
   if (ast_elem_ty == nullptr) {
     return nullptr;
   }
-  return ctx_.type_mgr().Get(
+  auto* this_ty = ctx_.type_mgr().Get(
       std::make_unique<ast::type::VectorType>(ast_elem_ty, num_elem));
+  // Generate the opposite-signedness vector type, if this type is integral.
+  if (unsigned_type_for_.count(ast_elem_ty)) {
+    auto* other_ty =
+        ctx_.type_mgr().Get(std::make_unique<ast::type::VectorType>(
+            unsigned_type_for_[ast_elem_ty], num_elem));
+    signed_type_for_[other_ty] = this_ty;
+    unsigned_type_for_[this_ty] = other_ty;
+  } else if (signed_type_for_.count(ast_elem_ty)) {
+    auto* other_ty =
+        ctx_.type_mgr().Get(std::make_unique<ast::type::VectorType>(
+            signed_type_for_[ast_elem_ty], num_elem));
+    unsigned_type_for_[other_ty] = this_ty;
+    signed_type_for_[this_ty] = other_ty;
+  }
+  return this_ty;
 }
 
 ast::type::Type* ParserImpl::ConvertType(
@@ -783,28 +848,35 @@ std::unique_ptr<ast::Expression> ParserImpl::MakeConstantExpression(
     Fail() << "ID " << id << " is not a constant";
     return nullptr;
   }
+  auto with_ast_type = [ast_type](std::unique_ptr<ast::Expression> expr) {
+    // Cover for the fact that some experession construtors don't set the
+    // result type.
+    expr->set_result_type(ast_type);
+    return expr;
+  };
   // TODO(dneto): Note: NullConstant for int, uint, float map to a regular 0.
   // So canonicalization should map that way too.
   // Currently "null<type>" is missing from the WGSL parser.
   // See https://bugs.chromium.org/p/tint/issues/detail?id=34
   if (ast_type->IsU32()) {
-    return std::make_unique<ast::ScalarConstructorExpression>(
-        std::make_unique<ast::UintLiteral>(ast_type, spirv_const->GetU32()));
+    return with_ast_type(std::make_unique<ast::ScalarConstructorExpression>(
+        std::make_unique<ast::UintLiteral>(ast_type, spirv_const->GetU32())));
   }
   if (ast_type->IsI32()) {
-    return std::make_unique<ast::ScalarConstructorExpression>(
-        std::make_unique<ast::IntLiteral>(ast_type, spirv_const->GetS32()));
+    return with_ast_type(std::make_unique<ast::ScalarConstructorExpression>(
+        std::make_unique<ast::IntLiteral>(ast_type, spirv_const->GetS32())));
   }
   if (ast_type->IsF32()) {
-    return std::make_unique<ast::ScalarConstructorExpression>(
-        std::make_unique<ast::FloatLiteral>(ast_type, spirv_const->GetFloat()));
+    return with_ast_type(std::make_unique<ast::ScalarConstructorExpression>(
+        std::make_unique<ast::FloatLiteral>(ast_type,
+                                            spirv_const->GetFloat())));
   }
   if (ast_type->IsBool()) {
     const bool value = spirv_const->AsNullConstant()
                            ? false
                            : spirv_const->AsBoolConstant()->value();
-    return std::make_unique<ast::ScalarConstructorExpression>(
-        std::make_unique<ast::BoolLiteral>(ast_type, value));
+    return with_ast_type(std::make_unique<ast::ScalarConstructorExpression>(
+        std::make_unique<ast::BoolLiteral>(ast_type, value)));
   }
   auto* spirv_composite_const = spirv_const->AsCompositeConstant();
   if (spirv_composite_const != nullptr) {
@@ -829,12 +901,105 @@ std::unique_ptr<ast::Expression> ParserImpl::MakeConstantExpression(
       }
       ast_components.emplace_back(std::move(ast_component));
     }
-    return std::make_unique<ast::TypeConstructorExpression>(
-        ast_type, std::move(ast_components));
+    return with_ast_type(std::make_unique<ast::TypeConstructorExpression>(
+        ast_type, std::move(ast_components)));
   }
   Fail() << "Unhandled constant type " << inst->type_id() << " for value ID "
          << id;
   return nullptr;
+}
+
+std::unique_ptr<ast::Expression> ParserImpl::RectifyOperandSignedness(
+    SpvOp op,
+    std::unique_ptr<ast::Expression> expr) {
+  const bool requires_signed = AssumesSignedOperands(op);
+  const bool requires_unsigned = AssumesUnsignedOperands(op);
+  if (!requires_signed && !requires_unsigned) {
+    // No conversion is required, assuming our tables are complete.
+    return expr;
+  }
+  if (!expr) {
+    Fail() << "internal error: RectifyOperandSignedness given a null expr\n";
+    return nullptr;
+  }
+  auto* type = expr->result_type();
+  if (!type) {
+    Fail() << "internal error: unmapped type for: " << expr->str() << "\n";
+    return nullptr;
+  }
+  if (requires_unsigned) {
+    auto* unsigned_ty = unsigned_type_for_[type];
+    if (unsigned_ty != nullptr) {
+      // Conversion is required.
+      auto as_expr =
+          std::make_unique<ast::AsExpression>(unsigned_ty, std::move(expr));
+      as_expr->set_result_type(unsigned_ty);
+      return std::move(as_expr);
+    }
+  } else if (requires_signed) {
+    auto* signed_ty = signed_type_for_[type];
+    if (signed_ty != nullptr) {
+      // Conversion is required.
+      auto as_expr =
+          std::make_unique<ast::AsExpression>(signed_ty, std::move(expr));
+      as_expr->set_result_type(signed_ty);
+      return std::move(as_expr);
+    }
+  }
+  // We should not reach here.
+  return expr;
+}
+
+std::unique_ptr<ast::Expression> ParserImpl::RectifyResultSignedness(
+    SpvOp op,
+    std::unique_ptr<ast::Expression> expr) {
+  const bool binary_match_first_operand =
+      AssumesResultSignednessMatchesBinaryFirstOperand(op);
+  if (!binary_match_first_operand) {
+    // No potential conversion is required.
+    return expr;
+  }
+  if (!expr) {
+    Fail() << "internal error: RectifyResultSignedness given a null expr\n";
+    return nullptr;
+  }
+  auto* type = expr->result_type();
+  if (!type) {
+    Fail() << "internal error: unmapped type for: " << expr->str() << "\n";
+    return nullptr;
+  }
+  if (binary_match_first_operand) {
+    auto* binary_expr = expr->AsBinary();
+    if (!binary_expr) {
+      Fail() << "internal error: RectifyResultSignedness expected a binary "
+                "expr for: "
+             << expr->str() << "\n";
+      return nullptr;
+    }
+    auto* lhs = binary_expr->lhs();
+    if (!lhs) {
+      Fail() << "internal error: RectifyResultSignedness binary LHS is missing "
+                "an expression, in: "
+             << expr->str() << "\n";
+      return nullptr;
+    }
+    auto* lhs_ty = lhs->result_type();
+    if (!lhs_ty) {
+      Fail() << "internal error: unmapped type for LHS of: " << expr->str()
+             << "\n";
+      return nullptr;
+    }
+    if (lhs_ty == type) {
+      // No need to convert.
+      return expr;
+    }
+    // Wrap expr in an as-cast.
+    expr->set_result_type(lhs_ty);
+    auto as_expr = std::make_unique<ast::AsExpression>(type, std::move(expr));
+    return std::move(as_expr);
+  }
+  // No conversion is required, assuming our tables are complete.
+  return expr;
 }
 
 bool ParserImpl::EmitFunctions() {
