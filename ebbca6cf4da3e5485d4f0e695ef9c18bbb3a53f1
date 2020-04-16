@@ -16,6 +16,24 @@
       "revId": "ebbca6cf4da3e5485d4f0e695ef9c18bbb3a53f1",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b7fb028_32f2599a",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 675,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-04-16T14:13:37Z",
+      "side": 1,
+      "message": "I forgot it was there. Fixed.",
+      "parentUuid": "da8b388b_125ed94e",
+      "revId": "ebbca6cf4da3e5485d4f0e695ef9c18bbb3a53f1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
     }
   ]
 }
