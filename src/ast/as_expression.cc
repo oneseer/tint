@@ -20,12 +20,16 @@ namespace ast {
 AsExpression::AsExpression() : Expression() {}
 
 AsExpression::AsExpression(type::Type* type, std::unique_ptr<Expression> expr)
-    : Expression(), type_(type), expr_(std::move(expr)) {}
+    : Expression(), type_(type), expr_(std::move(expr)) {
+  set_result_type(type);
+}
 
 AsExpression::AsExpression(const Source& source,
                            type::Type* type,
                            std::unique_ptr<Expression> expr)
-    : Expression(source), type_(type), expr_(std::move(expr)) {}
+    : Expression(source), type_(type), expr_(std::move(expr)) {
+  set_result_type(type);
+}
 
 AsExpression::AsExpression(AsExpression&&) = default;
 AsExpression::~AsExpression() = default;

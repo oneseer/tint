@@ -33,6 +33,7 @@ TEST_F(AsExpressionTest, Create) {
   AsExpression exp(&f32, std::move(expr));
   ASSERT_EQ(exp.type(), &f32);
   ASSERT_EQ(exp.expr(), expr_ptr);
+  ASSERT_EQ(exp.result_type(), &f32);
 }
 
 TEST_F(AsExpressionTest, CreateWithSource) {
@@ -43,6 +44,7 @@ TEST_F(AsExpressionTest, CreateWithSource) {
   auto src = exp.source();
   EXPECT_EQ(src.line, 20);
   EXPECT_EQ(src.column, 2);
+  ASSERT_EQ(exp.result_type(), &f32);
 }
 
 TEST_F(AsExpressionTest, IsAs) {

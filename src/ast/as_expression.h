@@ -47,7 +47,10 @@ class AsExpression : public Expression {
 
   /// Sets the type
   /// @param type the type
-  void set_type(type::Type* type) { type_ = std::move(type); }
+  void set_type(type::Type* type) {
+    type_ = type;
+    set_result_type(type);
+  }
   /// @returns the left side expression
   type::Type* type() const { return type_; }
 
