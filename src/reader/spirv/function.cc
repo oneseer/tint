@@ -83,6 +83,7 @@ ast::BinaryOp ConvertBinaryOp(SpvOp opcode) {
   }
   return ast::BinaryOp::kNone;
 }
+
 }  // namespace
 
 FunctionEmitter::FunctionEmitter(ParserImpl* pi,
@@ -353,15 +354,21 @@ std::unique_ptr<ast::Expression> FunctionEmitter::MaybeEmitCombinatorialValue(
   // TODO(dneto): Fill in the following cases.
 
   auto operand = [this, &inst](uint32_t operand_index) {
-    return this->MakeExpression(inst.GetSingleWordInOperand(operand_index));
+    auto expr =
+        this->MakeExpression(inst.GetSingleWordInOperand(operand_index));
+    return parser_impl_.RectifyOperandSignedness(inst.opcode(),
+                                                 std::move(expr));
   };
-
   auto binary_op = ConvertBinaryOp(inst.opcode());
   if (binary_op != ast::BinaryOp::kNone) {
-    return std::make_unique<ast::BinaryExpression>(binary_op, operand(0),
-                                                   operand(1));
+    auto binary_result = std::make_unique<ast::BinaryExpression>(
+        binary_op, operand(0), operand(1));
+    // For now, set the result type to what SPIR-V wants it to be.
+    binary_result->set_result_type(parser_impl_.ConvertType(inst.type_id()));
+    // But insert an as-cast if WGSL needs it.
+    return parser_impl_.RectifyResultSignedness(inst.opcode(),
+                                                std::move(binary_result));
   }
-  // binary operator
   // unary operator
   // builtin readonly function
   // glsl.std.450 readonly function

@@ -30,6 +30,7 @@
 #include "source/opt/type_manager.h"
 #include "source/opt/types.h"
 #include "spirv-tools/libspirv.hpp"
+#include "src/ast/expression.h"
 #include "src/ast/import.h"
 #include "src/ast/module.h"
 #include "src/ast/struct_member_decoration.h"
@@ -226,6 +227,35 @@ class ParserImpl : Reader {
   /// @returns a new Literal node
   std::unique_ptr<ast::Expression> MakeConstantExpression(uint32_t id);
 
+  /// Converts a given expression to the signedness demanded for an operand
+  /// of the given SPIR-V opcode, if required.  If the operation assumes
+  /// signed integer operands, and |expr| is unsigned, then return an
+  /// as-cast expression converting it to signed. Otherwise, return
+  /// |expr| itself.  Similarly, convert as required from unsigned
+  /// to signed. Assumes all SPIR-V types have been mapped to AST types.
+  /// @param op the SPIR-V opcode
+  /// @param expr an expression
+  /// @returns expr, or a cast of expr
+  std::unique_ptr<ast::Expression> RectifyOperandSignedness(
+      SpvOp op,
+      std::unique_ptr<ast::Expression> expr);
+
+  /// Wraps |expr| in an as-cast expression as required to make |expr|
+  /// satisfy WGSL signedness checking rules. The result-type for |expr| is
+  /// currently set to the type that SPIR-V expects it to be, but not
+  /// necessarily consistent with WGSL operation.  For example, the operation
+  /// might be integer add with signed operands, and WGSL would require that
+  /// to have a signed result but the SPIR-V instruction specified an
+  /// unsigned result.
+  /// If signedness is not violated, then returns |expr| directly.
+  /// Assumes all SPIR-V types have been mapped to AST types.
+  /// @param op the SPIR-V opcode
+  /// @param expr an expression
+  /// @returns expr, or a cast of expr
+  std::unique_ptr<ast::Expression> RectifyResultSignedness(
+      SpvOp op,
+      std::unique_ptr<ast::Expression> expr);
+
  private:
   /// Converts a specific SPIR-V type to a Tint type. Integer case
   ast::type::Type* ConvertType(const spvtools::opt::analysis::Integer* int_ty);
@@ -284,6 +314,11 @@ class ParserImpl : Reader {
 
   // Maps a SPIR-V type ID to a Tint type.
   std::unordered_map<uint32_t, ast::type::Type*> id_to_type_;
+
+  // Maps an unsigned type corresponding to the given signed type.
+  std::unordered_map<ast::type::Type*, ast::type::Type*> signed_type_for_;
+  // Maps an signed type corresponding to the given unsigned type.
+  std::unordered_map<ast::type::Type*, ast::type::Type*> unsigned_type_for_;
 };
 
 }  // namespace spirv
