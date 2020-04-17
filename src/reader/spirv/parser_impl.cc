@@ -60,6 +60,7 @@
 #include "src/ast/type/void_type.h"
 #include "src/ast/type_constructor_expression.h"
 #include "src/ast/uint_literal.h"
+#include "src/ast/unary_op_expression.h"
 #include "src/ast/variable.h"
 #include "src/ast/variable_decl_statement.h"
 #include "src/ast/variable_decoration.h"
@@ -124,6 +125,7 @@ class FunctionTraverser {
 // Returns true if the opcode operates as if its operands are signed integral.
 bool AssumesSignedOperands(SpvOp opcode) {
   switch (opcode) {
+    case SpvOpSNegate:
     case SpvOpSDiv:
     case SpvOpSRem:
     case SpvOpSMod:
@@ -158,9 +160,9 @@ bool AssumesUnsignedOperands(SpvOp opcode) {
 // the signedness of the result to match the signedness of the first operand.
 bool AssumesResultSignednessMatchesBinaryFirstOperand(SpvOp opcode) {
   switch (opcode) {
-    // TODO(dneto): More arithmetic operations.
     case SpvOpSDiv:
     case SpvOpSMod:
+    case SpvOpSRem:
       return true;
     default:
       break;
@@ -956,7 +958,8 @@ std::unique_ptr<ast::Expression> ParserImpl::RectifyResultSignedness(
     std::unique_ptr<ast::Expression> expr) {
   const bool binary_match_first_operand =
       AssumesResultSignednessMatchesBinaryFirstOperand(op);
-  if (!binary_match_first_operand) {
+  const bool unary_match_operand = (op == SpvOpSNegate);
+  if (!binary_match_first_operand && !unary_match_operand) {
     // No potential conversion is required.
     return expr;
   }
@@ -969,6 +972,9 @@ std::unique_ptr<ast::Expression> ParserImpl::RectifyResultSignedness(
     Fail() << "internal error: unmapped type for: " << expr->str() << "\n";
     return nullptr;
   }
+
+  // The operand to match signedness with, if any.
+  ast::Expression* operand = nullptr;
   if (binary_match_first_operand) {
     auto* binary_expr = expr->AsBinary();
     if (!binary_expr) {
@@ -977,30 +983,43 @@ std::unique_ptr<ast::Expression> ParserImpl::RectifyResultSignedness(
              << expr->str() << "\n";
       return nullptr;
     }
-    auto* lhs = binary_expr->lhs();
-    if (!lhs) {
-      Fail() << "internal error: RectifyResultSignedness binary LHS is missing "
-                "an expression, in: "
+    operand = binary_expr->lhs();
+  } else if (unary_match_operand) {
+    auto* unary_expr = expr->AsUnaryOp();
+    if (!unary_expr) {
+      Fail() << "internal error: RectifyResultSignedness expected a unary op "
+                "expr for: "
              << expr->str() << "\n";
       return nullptr;
     }
-    auto* lhs_ty = lhs->result_type();
-    if (!lhs_ty) {
-      Fail() << "internal error: unmapped type for LHS of: " << expr->str()
-             << "\n";
-      return nullptr;
-    }
-    if (lhs_ty == type) {
-      // No need to convert.
-      return expr;
-    }
-    // Wrap expr in an as-cast.
-    expr->set_result_type(lhs_ty);
-    auto as_expr = std::make_unique<ast::AsExpression>(type, std::move(expr));
-    return std::move(as_expr);
+    operand = unary_expr->expr();
+  } else {
+    // No conversion.
+    return expr;
   }
-  // No conversion is required, assuming our tables are complete.
-  return expr;
+  if (!operand) {
+    Fail()
+        << "internal error: RectifyResultSignedness target operand is missing "
+           "an expression, in: "
+        << expr->str() << "\n";
+    return nullptr;
+  }
+  auto* operand_ty = operand->result_type();
+  if (!operand_ty) {
+    Fail() << "internal error: unmapped type for operand of: " << expr->str()
+           << "\n";
+    return nullptr;
+  }
+  if (operand_ty == type) {
+    // No need to convert.
+    return expr;
+  }
+
+  // Wrap expr in an as-cast.
+  expr->set_result_type(operand_ty);
+  auto as_expr = std::make_unique<ast::AsExpression>(type, std::move(expr));
+  as_expr->set_result_type(type);
+  return std::move(as_expr);
 }
 
 bool ParserImpl::EmitFunctions() {
