@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4bac86c7_7b836e54",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-04-17T13:18:13Z",
+      "side": 1,
+      "message": "Great explanation.",
+      "revId": "eb61382b15933c1a48401746bb86b3d264705de5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7b763287_af6d032a",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-04-17T13:18:13Z",
+      "side": 1,
+      "message": "A+ comment",
+      "revId": "eb61382b15933c1a48401746bb86b3d264705de5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "21c990d8_a16c066a",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-04-17T13:18:13Z",
+      "side": 1,
+      "message": "Not for this change, but this project should decide if it wants to use \"spv\" or \"spirv\"   :-)",
+      "range": {
+        "startLine": 242,
+        "startChar": 20,
+        "endLine": 242,
+        "endChar": 24
+      },
+      "revId": "eb61382b15933c1a48401746bb86b3d264705de5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "95d35423_481dcbbe",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-04-17T13:18:13Z",
+      "side": 1,
+      "message": "nit: \"our\"",
+      "range": {
+        "startLine": 375,
+        "startChar": 41,
+        "endLine": 375,
+        "endChar": 44
+      },
+      "revId": "eb61382b15933c1a48401746bb86b3d264705de5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
