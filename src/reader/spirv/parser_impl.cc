@@ -958,7 +958,7 @@ std::unique_ptr<ast::Expression> ParserImpl::RectifyResultSignedness(
     std::unique_ptr<ast::Expression> expr) {
   const bool binary_match_first_operand =
       AssumesResultSignednessMatchesBinaryFirstOperand(op);
-  const bool unary_match_operand = (op == SpvOpSNegate);
+  const bool unary_match_operand = (op == SpvOpSNegate) || (op == SpvOpNot);
   if (!binary_match_first_operand && !unary_match_operand) {
     // No potential conversion is required.
     return expr;
