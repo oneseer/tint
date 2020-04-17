@@ -20,6 +20,7 @@
 #include "source/opt/function.h"
 #include "source/opt/instruction.h"
 #include "source/opt/module.h"
+#include "src/ast/as_expression.h"
 #include "src/ast/assignment_statement.h"
 #include "src/ast/binary_expression.h"
 #include "src/ast/identifier_expression.h"
@@ -409,6 +410,13 @@ std::unique_ptr<ast::Expression> FunctionEmitter::MaybeEmitCombinatorialValue(
                                                 std::move(unary_result));
   }
 
+  if (inst.opcode() == SpvOpBitcast) {
+    auto target_ty = parser_impl_.ConvertType(inst.type_id());
+    auto cast = std::make_unique<ast::AsExpression>(target_ty, operand(0));
+    cast->set_result_type(target_ty);
+    return cast;
+  }
+
   // builtin readonly function
   // glsl.std.450 readonly function
 
@@ -418,13 +426,13 @@ std::unique_ptr<ast::Expression> FunctionEmitter::MaybeEmitCombinatorialValue(
   //    OpBitcast
   //    OpSatConvertSToU
   //    OpSatConvertUToS
-  //    OpSatConvertFToS
-  //    OpSatConvertFToU
-  //    OpSatConvertSToF
-  //    OpSatConvertUToF
-  //    OpUConvert
-  //    OpSConvert
-  //    OpFConvert
+  //    OpConvertFToS
+  //    OpConvertFToU
+  //    OpConvertSToF
+  //    OpConvertUToF
+  //    OpUConvert // Only needed when multiple widths supported
+  //    OpSConvert // Only needed when multiple widths supported
+  //    OpFConvert // Only needed when multiple widths supported
   //    OpConvertPtrToU // Not in WebGPU
   //    OpConvertUToPtr // Not in WebGPU
   //    OpPtrCastToGeneric // Not in Vulkan
