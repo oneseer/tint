@@ -24,7 +24,7 @@ using StructMemberOffsetDecorationTest = testing::Test;
 
 TEST_F(StructMemberOffsetDecorationTest, Creation) {
   StructMemberOffsetDecoration d{2};
-  EXPECT_EQ(2, d.offset());
+  EXPECT_EQ(2u, d.offset());
 }
 
 TEST_F(StructMemberOffsetDecorationTest, Is) {
