@@ -26,6 +26,8 @@
 #include "src/ast/scalar_constructor_expression.h"
 #include "src/ast/storage_class.h"
 #include "src/ast/uint_literal.h"
+#include "src/ast/unary_op.h"
+#include "src/ast/unary_op_expression.h"
 #include "src/ast/variable.h"
 #include "src/ast/variable_decl_statement.h"
 #include "src/reader/spirv/fail_stream.h"
@@ -36,6 +38,26 @@ namespace reader {
 namespace spirv {
 
 namespace {
+
+// Gets the AST unary opcode for the given SPIR-V opcode, if any
+// @param opcode SPIR-V opcode
+// @param ast_unary_op return parameter
+// @returns true if it was a unary operation
+bool GetUnaryOp(SpvOp opcode, ast::UnaryOp* ast_unary_op) {
+  switch (opcode) {
+    case SpvOpSNegate:
+    case SpvOpFNegate:
+      *ast_unary_op = ast::UnaryOp::kNegation;
+      return true;
+    // TODO(dneto): SpvOpNot SpvLogicalNot
+    default:
+      break;
+  }
+  return false;
+}
+
+// Converts a SPIR-V opcode to its corresponding AST binary opcode, if any
+// @param opcode SPIR-V opcode
 // @returns the AST binary op for the given opcode, or kNone
 ast::BinaryOp ConvertBinaryOp(SpvOp opcode) {
   switch (opcode) {
@@ -361,6 +383,7 @@ std::unique_ptr<ast::Expression> FunctionEmitter::MaybeEmitCombinatorialValue(
     return parser_impl_.RectifyOperandSignedness(inst.opcode(),
                                                  std::move(expr));
   };
+
   auto binary_op = ConvertBinaryOp(inst.opcode());
   if (binary_op != ast::BinaryOp::kNone) {
     auto binary_result = std::make_unique<ast::BinaryExpression>(
@@ -371,7 +394,18 @@ std::unique_ptr<ast::Expression> FunctionEmitter::MaybeEmitCombinatorialValue(
     return parser_impl_.RectifyResultSignedness(inst.opcode(),
                                                 std::move(binary_result));
   }
-  // unary operator
+
+  auto unary_op = ast::UnaryOp::kNegation;
+  if (GetUnaryOp(inst.opcode(), &unary_op)) {
+    auto unary_result =
+        std::make_unique<ast::UnaryOpExpression>(unary_op, operand(0));
+    // For now, set the result type to what SPIR-V wants it to be.
+    unary_result->set_result_type(parser_impl_.ConvertType(inst.type_id()));
+    // But insert an as-cast if WGSL needs it.
+    return parser_impl_.RectifyResultSignedness(inst.opcode(),
+                                                std::move(unary_result));
+  }
+
   // builtin readonly function
   // glsl.std.450 readonly function
 
