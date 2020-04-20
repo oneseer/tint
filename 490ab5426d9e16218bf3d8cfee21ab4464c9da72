@@ -69,6 +69,30 @@
       "revId": "490ab5426d9e16218bf3d8cfee21ab4464c9da72",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76ff9097_b567b8a2",
+        "filename": "src/type_determiner_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1519,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-04-20T15:36:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f742206_827f8673",
+      "range": {
+        "startLine": 1519,
+        "startChar": 10,
+        "endLine": 1519,
+        "endChar": 39
+      },
+      "revId": "490ab5426d9e16218bf3d8cfee21ab4464c9da72",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     }
   ]
 }
