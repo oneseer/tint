@@ -22,6 +22,30 @@
       "revId": "4c0ae0372c0d65a0a2727c9b7d009f75aea9f751",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3756e9b3_e1d10746",
+        "filename": "src/ast/identifier_expression.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-04-20T14:20:52Z",
+      "side": 1,
+      "message": "No, a single segment is just the name, so there is no path.",
+      "parentUuid": "076eaee8_d02e42a9",
+      "range": {
+        "startLine": 39,
+        "startChar": 6,
+        "endLine": 39,
+        "endChar": 47
+      },
+      "revId": "4c0ae0372c0d65a0a2727c9b7d009f75aea9f751",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
     }
   ]
 }
