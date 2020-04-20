@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "606834e2_93004bcf",
+        "filename": "src/type_determiner.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 590,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-04-20T15:05:51Z",
+      "side": 1,
+      "message": "It will be a lot of redundant work to do this in the validator, we have to do all the work here already, so we can just check it here and determine the types are indeterminable.",
+      "parentUuid": "a1a6ba00_bbc51ece",
+      "range": {
+        "startLine": 579,
+        "startChar": 0,
+        "endLine": 590,
+        "endChar": 0
+      },
+      "revId": "490ab5426d9e16218bf3d8cfee21ab4464c9da72",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3f742206_827f8673",
         "filename": "src/type_determiner_test.cc",
         "patchSetId": 2
