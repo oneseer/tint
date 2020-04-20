@@ -52,6 +52,9 @@ bool Variable::IsValid() const {
   if (type_ == nullptr) {
     return false;
   }
+  if (type_->IsAlias()) {
+    return false;
+  }
   if (constructor_ && !constructor_->IsValid()) {
     return false;
   }
