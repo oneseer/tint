@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "fb96f737_4ca1a83c",
+        "filename": "src/reader/spirv/parser_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 854,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-04-20T15:29:27Z",
+      "side": 1,
+      "message": "My concern is that this could generate a different value then the type determiner would which means depending on when you access it you get something different.",
+      "parentUuid": "48651fec_95b8e90d",
+      "revId": "9d31f2999e1148cb1525fc2232f9e500f01a14cc",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "caf53227_d3865726",
         "filename": "src/reader/spirv/parser_impl.cc",
         "patchSetId": 4
