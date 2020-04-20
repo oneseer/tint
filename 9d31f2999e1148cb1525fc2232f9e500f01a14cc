@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "1a902596_66b28700",
+        "filename": "src/reader/spirv/parser_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 854,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-04-20T15:52:21Z",
+      "side": 1,
+      "message": "Agreed offline that the readers should not set the result type. That\u0027s solely the job of the type determinator/checker.",
+      "parentUuid": "fb96f737_4ca1a83c",
+      "revId": "9d31f2999e1148cb1525fc2232f9e500f01a14cc",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "caf53227_d3865726",
         "filename": "src/reader/spirv/parser_impl.cc",
         "patchSetId": 4
