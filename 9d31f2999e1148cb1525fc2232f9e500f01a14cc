@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "08b04be2_4138928a",
+        "filename": "src/reader/spirv/parser_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 854,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-04-20T14:00:46Z",
+      "side": 1,
+      "message": "Why do you need this here? These are currently set by the type determinater and shouldn\u0027t need to be set by the parser.",
+      "revId": "9d31f2999e1148cb1525fc2232f9e500f01a14cc",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "caf53227_d3865726",
+        "filename": "src/reader/spirv/parser_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 945,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-04-20T14:00:46Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "9d31f2999e1148cb1525fc2232f9e500f01a14cc",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d55cbb02_73ea0734",
+        "filename": "src/reader/spirv/parser_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 997,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-04-20T14:00:46Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "9d31f2999e1148cb1525fc2232f9e500f01a14cc",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
