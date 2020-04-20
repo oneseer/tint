@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "52e75bb5_87b3afa5",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-04-20T14:05:43Z",
+      "side": 1,
+      "message": "This shouldn\u0027t be needed.",
+      "revId": "c42b1641649ef41b89273d751d12e8581de4a41e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed9b6610_a4b64885",
+        "filename": "src/reader/spirv/parser_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1021,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-04-20T14:05:43Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "c42b1641649ef41b89273d751d12e8581de4a41e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
