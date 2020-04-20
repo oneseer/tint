@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "076eaee8_d02e42a9",
+        "filename": "src/ast/identifier_expression.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2020-04-20T14:19:13Z",
+      "side": 1,
+      "message": "nit: Shouldn\u0027t segments_.size() \u003c 2 always be true if segments_.empty() true?",
+      "range": {
+        "startLine": 39,
+        "startChar": 6,
+        "endLine": 39,
+        "endChar": 47
+      },
+      "revId": "4c0ae0372c0d65a0a2727c9b7d009f75aea9f751",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
