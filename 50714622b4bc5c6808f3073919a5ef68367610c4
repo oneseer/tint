@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7995dd44_02d0e4ae",
+        "filename": "src/ast/identifier_expression.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-04-20T14:35:12Z",
+      "side": 1,
+      "message": "Normally I\u0027d complain that this might be prone to quadratic blowup in the memory allocator.\nYou\u0027re relying on a clever string implementation to do geometric reallocation.\n\nBut the cure is still more complex code.\nOk to leave this as it is.",
+      "range": {
+        "startLine": 47,
+        "startChar": 6,
+        "endLine": 47,
+        "endChar": 19
+      },
+      "revId": "50714622b4bc5c6808f3073919a5ef68367610c4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28d97911_6ac12ee6",
+        "filename": "src/ast/identifier_expression.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-04-20T14:35:12Z",
+      "side": 1,
+      "message": "This is out \u003c\u003c qualified_name();",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 16
+      },
+      "revId": "50714622b4bc5c6808f3073919a5ef68367610c4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82250512_401ebf64",
+        "filename": "src/ast/identifier_expression.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-04-20T14:35:12Z",
+      "side": 1,
+      "message": "Suggest adding fully_qualified_name() or qualified_name(),  which returns path() + name()",
+      "range": {
+        "startLine": 61,
+        "startChar": 2,
+        "endLine": 61,
+        "endChar": 23
+      },
+      "revId": "50714622b4bc5c6808f3073919a5ef68367610c4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "985542ce_e29e0c72",
+        "filename": "src/reader/wgsl/parser_impl_additive_expression_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-04-20T14:35:12Z",
+      "side": 1,
+      "message": "This is not testing the same thing.\nWould need to add EXPECT_EQ(ident-\u003epath(), \"\")\n\n\nIs this a deliberate policy choice to test slightly less?",
+      "range": {
+        "startLine": 40,
+        "startChar": 2,
+        "endLine": 40,
+        "endChar": 31
+      },
+      "revId": "50714622b4bc5c6808f3073919a5ef68367610c4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3d25337_40e0d219",
+        "filename": "src/writer/wgsl/generator_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-04-20T14:35:12Z",
+      "side": 1,
+      "message": "This seems like ident-\u003efully_qualified_name()",
+      "range": {
+        "startLine": 323,
+        "startChar": 0,
+        "endLine": 326,
+        "endChar": 24
+      },
+      "revId": "50714622b4bc5c6808f3073919a5ef68367610c4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
