@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2af30636_af1fc79a",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 697,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-04-20T21:15:42Z",
+      "side": 1,
+      "message": "What if it\u0027s an alias of an alias?",
+      "range": {
+        "startLine": 697,
+        "startChar": 23,
+        "endLine": 697,
+        "endChar": 28
+      },
+      "revId": "c6c54fb58551c19da027c708e493b7744595f6f3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
