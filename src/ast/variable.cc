@@ -24,13 +24,17 @@ namespace ast {
 Variable::Variable() = default;
 
 Variable::Variable(const std::string& name, StorageClass sc, type::Type* type)
-    : Node(), name_(name), storage_class_(sc), type_(type) {}
+    : Node(), name_(name), storage_class_(sc), type_(type) {
+  assert(!type->IsAlias());
+}
 
 Variable::Variable(const Source& source,
                    const std::string& name,
                    StorageClass sc,
                    type::Type* type)
-    : Node(source), name_(name), storage_class_(sc), type_(type) {}
+    : Node(source), name_(name), storage_class_(sc), type_(type) {
+  assert(!type->IsAlias());
+}
 
 Variable::Variable(Variable&&) = default;
 

@@ -694,7 +694,7 @@ ast::type::AliasType* ParserImpl::type_alias() {
 
   auto* alias =
       ctx_.type_mgr().Get(std::make_unique<ast::type::AliasType>(name, type));
-  register_alias(name, alias);
+  register_alias(name, type);
 
   return alias->AsAlias();
 }
