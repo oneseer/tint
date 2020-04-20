@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a1a6ba00_bbc51ece",
+        "filename": "src/type_determiner.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 590,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-04-20T14:59:03Z",
+      "side": 1,
+      "message": "This is doing type *checking*.  Isn\u0027t that beyond the scope of what the type determiner is supposed to do?\nOr are you going off the theory that you need the argument type anyway, so you might as well check it.",
+      "range": {
+        "startLine": 579,
+        "startChar": 0,
+        "endLine": 590,
+        "endChar": 0
+      },
+      "revId": "490ab5426d9e16218bf3d8cfee21ab4464c9da72",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f742206_827f8673",
+        "filename": "src/type_determiner_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1519,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-04-20T14:59:03Z",
+      "side": 1,
+      "message": "nit: Should also check that the number of elements is 3, to match the argument.",
+      "range": {
+        "startLine": 1519,
+        "startChar": 10,
+        "endLine": 1519,
+        "endChar": 39
+      },
+      "revId": "490ab5426d9e16218bf3d8cfee21ab4464c9da72",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
