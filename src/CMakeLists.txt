@@ -423,6 +423,7 @@ if(${TINT_BUILD_SPV_WRITER})
     writer/spirv/binary_writer_test.cc
     writer/spirv/builder_assign_test.cc
     writer/spirv/builder_binary_expression_test.cc
+    writer/spirv/builder_call_test.cc
     writer/spirv/builder_constructor_expression_test.cc
     writer/spirv/builder_entry_point_test.cc
     writer/spirv/builder_function_test.cc
@@ -431,6 +432,7 @@ if(${TINT_BUILD_SPV_WRITER})
     writer/spirv/builder_ident_expression_test.cc
     writer/spirv/builder_if_test.cc
     writer/spirv/builder_literal_test.cc
+    writer/spirv/builder_loop_test.cc
     writer/spirv/builder_return_test.cc
     writer/spirv/builder_test.cc
     writer/spirv/builder_type_test.cc
