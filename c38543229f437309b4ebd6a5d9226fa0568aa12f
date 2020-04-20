@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fde57b70_8d84fd9d",
+        "filename": "src/type_determiner.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 581,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-04-20T15:15:42Z",
+      "side": 1,
+      "message": "you know this will need a refactor",
+      "range": {
+        "startLine": 579,
+        "startChar": 1,
+        "endLine": 581,
+        "endChar": 26
+      },
+      "revId": "c38543229f437309b4ebd6a5d9226fa0568aa12f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
