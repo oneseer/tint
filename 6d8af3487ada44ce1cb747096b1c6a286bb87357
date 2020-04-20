@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "82003c77_32db36c9",
+        "filename": "src/type_determiner.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 668,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-04-20T15:20:46Z",
+      "side": 1,
+      "message": "Length returns a scalar.",
+      "range": {
+        "startLine": 667,
+        "startChar": 0,
+        "endLine": 668,
+        "endChar": 29
+      },
+      "revId": "6d8af3487ada44ce1cb747096b1c6a286bb87357",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
