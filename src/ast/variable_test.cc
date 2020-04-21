@@ -16,6 +16,7 @@
 
 #include "gtest/gtest.h"
 #include "src/ast/identifier_expression.h"
+#include "src/ast/type/alias_type.h"
 #include "src/ast/type/f32_type.h"
 #include "src/ast/type/i32_type.h"
 
@@ -86,6 +87,14 @@ TEST_F(VariableTest, IsValid_MissinName) {
 
 TEST_F(VariableTest, IsValid_MissingType) {
   Variable v{"x", StorageClass::kNone, nullptr};
+  EXPECT_FALSE(v.IsValid());
+}
+
+TEST_F(VariableTest, IsValid_AliasType) {
+  type::I32Type t;
+  type::AliasType a("alias", &t);
+
+  Variable v{"x", StorageClass::kNone, &a};
   EXPECT_FALSE(v.IsValid());
 }
 

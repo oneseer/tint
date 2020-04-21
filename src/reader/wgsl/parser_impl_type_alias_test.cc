@@ -34,6 +34,10 @@ TEST_F(ParserImplTest, TypeDecl_ParsesType) {
   ASSERT_NE(t, nullptr);
   ASSERT_TRUE(t->type()->IsI32());
   ASSERT_EQ(t->type(), i32);
+
+  auto *val = p->get_alias("a");
+  ASSERT_NE(val, nullptr);
+  EXPECT_TRUE(val->IsI32());
 }
 
 TEST_F(ParserImplTest, TypeDecl_ParsesStruct) {
@@ -46,6 +50,10 @@ TEST_F(ParserImplTest, TypeDecl_ParsesStruct) {
 
   auto* s = t->type()->AsStruct();
   EXPECT_EQ(s->impl()->members().size(), 2u);
+
+  auto *val = p->get_alias("a");
+  ASSERT_NE(val, nullptr);
+  EXPECT_TRUE(val->IsStruct());
 }
 
 TEST_F(ParserImplTest, TypeDecl_MissingIdent) {
