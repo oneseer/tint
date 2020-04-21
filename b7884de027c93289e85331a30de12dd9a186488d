@@ -16,6 +16,24 @@
       "revId": "b7884de027c93289e85331a30de12dd9a186488d",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "157c786d_93cb5403",
+        "filename": "src/reader/spirv/function.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-04-21T17:44:28Z",
+      "side": 1,
+      "message": "We could.  I could also rename it to \"block_order\" and not worry about the algorithm that generated it. Will do in a future CL.",
+      "parentUuid": "570e1729_b44b83d0",
+      "revId": "b7884de027c93289e85331a30de12dd9a186488d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     }
   ]
 }
