@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6d213a30_3369a0a7",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-04-21T16:07:44Z",
+      "side": 1,
+      "message": "Won\u0027t this be caught by validation? Would it be simpler to just say the incoming SPIR-V must pass validation?",
+      "revId": "ea34bd1894e9b6cd5545d127fec6610d373fd2b4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
