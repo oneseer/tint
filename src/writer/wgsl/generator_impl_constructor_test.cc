@@ -164,9 +164,9 @@ TEST_F(GeneratorImplTest, EmitConstructor_Type_Mat) {
 
   ast::ExpressionList mat_values;
 
-  for (size_t i = 0; i < 3; i++) {
-    auto lit1 = std::make_unique<ast::FloatLiteral>(&f32, 1.f + (i * 2));
-    auto lit2 = std::make_unique<ast::FloatLiteral>(&f32, 2.f + (i * 2));
+  for (float i = 0.f; i < 3.f; i++) {
+    auto lit1 = std::make_unique<ast::FloatLiteral>(&f32, 1.f + (i * 2.f));
+    auto lit2 = std::make_unique<ast::FloatLiteral>(&f32, 2.f + (i * 2.f));
 
     ast::ExpressionList values;
     values.push_back(
@@ -195,10 +195,10 @@ TEST_F(GeneratorImplTest, EmitConstructor_Type_Array) {
 
   ast::ExpressionList ary_values;
 
-  for (size_t i = 0; i < 3; i++) {
-    auto lit1 = std::make_unique<ast::FloatLiteral>(&f32, 1.f + (i * 3));
-    auto lit2 = std::make_unique<ast::FloatLiteral>(&f32, 2.f + (i * 3));
-    auto lit3 = std::make_unique<ast::FloatLiteral>(&f32, 3.f + (i * 3));
+  for (float i = 0.f; i < 3.f; i++) {
+    auto lit1 = std::make_unique<ast::FloatLiteral>(&f32, 1.f + (i * 3.f));
+    auto lit2 = std::make_unique<ast::FloatLiteral>(&f32, 2.f + (i * 3.f));
+    auto lit3 = std::make_unique<ast::FloatLiteral>(&f32, 3.f + (i * 3.f));
 
     ast::ExpressionList values;
     values.push_back(

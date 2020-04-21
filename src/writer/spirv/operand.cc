@@ -55,7 +55,8 @@ uint32_t Operand::length() const {
     case Kind::kString:
       // SPIR-V always nul-terminates strings. The length is rounded up to a
       // multiple of 4 bytes with 0 bytes padding the end.
-      val = static_cast<uint32_t>(ceil((str_val_.length() + 1) / 4.0));
+      val = static_cast<uint32_t>(
+          ceil((static_cast<double>(str_val_.length()) + 1.0) / 4.0));
       break;
   }
   return val;
