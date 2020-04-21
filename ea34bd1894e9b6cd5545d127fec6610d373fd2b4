@@ -16,6 +16,24 @@
       "revId": "ea34bd1894e9b6cd5545d127fec6610d373fd2b4",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ad9b751_7dc78f90",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-04-21T17:49:04Z",
+      "side": 1,
+      "message": "Yes, for now.\nA few things going on here:\n- these checks allow me to simplify code later on, e.g. by not having to check for nulls on block-lookup for example.\n- reduces dependence on the details of an external module.  Think of it as defensive coding.  I also think this algorithm could be a good replacement for the CFG validation in the SPIRV-Tools itself.\n- upcoming CLs clarify some things that are very hard to pick up from the SPIR-V pec, e.g. distinctness of continue targets and merge blocks, that SPIRV-Tools missed for a long time. These extra checks here are a useful redundancy, and for cementing the mental model of what valid SPIR-V looks like.",
+      "parentUuid": "6d213a30_3369a0a7",
+      "revId": "ea34bd1894e9b6cd5545d127fec6610d373fd2b4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
     }
   ]
 }
