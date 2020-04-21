@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "172d81d2_9a5f1c2c",
+        "filename": "src/writer/spirv/operand.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-04-21T21:43:15Z",
+      "side": 1,
+      "message": "This can always be done in integer domain.\nPrefer something like:\n\n     (str_val_.length() + 3u) \u003e\u003e 2\n\nI\u0027m assuming that the addition won\u0027t overflow.  That\u0027s a safe assumption, given that SPIR-V instruction length, and hence string operand length, is bounded above by 64kbytes",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 70
+      },
+      "revId": "e58c747a370bd6d80d9f51a66b8822e4e0f84445",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "142c0f79_8e99a3eb",
+        "filename": "src/writer/wgsl/generator_impl_constructor_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-04-21T21:43:15Z",
+      "side": 1,
+      "message": "Ok in this case, but normally I\u0027d do     float(i) to do the explicit conversion.",
+      "range": {
+        "startLine": 168,
+        "startChar": 65,
+        "endLine": 168,
+        "endChar": 66
+      },
+      "revId": "e58c747a370bd6d80d9f51a66b8822e4e0f84445",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
