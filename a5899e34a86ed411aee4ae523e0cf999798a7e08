@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1e25ebb9_ac4cbe65",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-04-22T15:43:32Z",
+      "side": 1,
+      "message": "That sounds like a followup CL to handle non-pointer things.",
+      "parentUuid": "e89dc17b_99628dce",
+      "range": {
+        "startLine": 513,
+        "startChar": 2,
+        "endLine": 513,
+        "endChar": 55
+      },
+      "revId": "a5899e34a86ed411aee4ae523e0cf999798a7e08",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e56b42c8_95f8b44e",
         "filename": "src/writer/spirv/builder_accessor_expression_test.cc",
         "patchSetId": 1
