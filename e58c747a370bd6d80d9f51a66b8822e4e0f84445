@@ -45,6 +45,30 @@
       "revId": "e58c747a370bd6d80d9f51a66b8822e4e0f84445",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6c850de_fa483e88",
+        "filename": "src/writer/wgsl/generator_impl_constructor_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-04-22T00:25:55Z",
+      "side": 1,
+      "message": "I believe float(i) will make the linter happy, you\u0027d have to do static_cast\u003cfloat\u003e(i).",
+      "parentUuid": "142c0f79_8e99a3eb",
+      "range": {
+        "startLine": 168,
+        "startChar": 65,
+        "endLine": 168,
+        "endChar": 66
+      },
+      "revId": "e58c747a370bd6d80d9f51a66b8822e4e0f84445",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
     }
   ]
 }
