@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "03f9e2a8_52c6bc69",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-04-22T14:00:26Z",
+      "side": 1,
+      "message": "At first I wondered why this loop was here, because recursion would take care of generating sub-sub-access chains.  But then I realized this lets you naturally create a single OpAccessChain instruction, which is good.",
+      "range": {
+        "startLine": 446,
+        "startChar": 2,
+        "endLine": 446,
+        "endChar": 16
+      },
+      "revId": "66949876d5de82d998fabaac3dbda9f7debc7003",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    }
+  ]
+}
