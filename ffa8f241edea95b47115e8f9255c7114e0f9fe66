@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "85f87846_957666d5",
+        "filename": "src/type_determiner.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-04-23T20:43:48Z",
+      "side": 1,
+      "message": "nit: \"data_type\" seems really non-specific\nI\u0027d probably call this \"container_type\" or \"composite_type\"",
+      "range": {
+        "startLine": 408,
+        "startChar": 8,
+        "endLine": 408,
+        "endChar": 17
+      },
+      "revId": "ffa8f241edea95b47115e8f9255c7114e0f9fe66",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2633a16_e9730a86",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-04-23T20:43:48Z",
+      "side": 1,
+      "message": "I might prefer a more strict UnwrapPtr here, which asserts that \"type\" really is a pointer type.  That would allow a growth path where we could support a shader language variant where you *can* store pointers.  But that\u0027s a long way off, so this is fine.",
+      "range": {
+        "startLine": 518,
+        "startChar": 38,
+        "endLine": 518,
+        "endChar": 63
+      },
+      "revId": "ffa8f241edea95b47115e8f9255c7114e0f9fe66",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e8859ac_b114095b",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 697,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-04-23T20:43:48Z",
+      "side": 1,
+      "message": "Yup. Relies on type rules forbidding binary expressions over pointers.\nWhich is true for WGSL, and we have to keep that way.\nIt\u0027s a pervasive design principle of WGSL, which maybe we should articulate in the spec or at least spec discussions.",
+      "range": {
+        "startLine": 695,
+        "startChar": 0,
+        "endLine": 697,
+        "endChar": 0
+      },
+      "revId": "ffa8f241edea95b47115e8f9255c7114e0f9fe66",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
