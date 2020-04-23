@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "965ae760_ea2b0aea",
+        "filename": "BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-04-23T20:08:33Z",
+      "side": 1,
+      "message": "s/teh/the",
+      "revId": "cc129f3c46f8242353062986dbb3e882fa66ad9e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "702b8d09_8f6049fd",
+        "filename": "BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-04-23T20:08:33Z",
+      "side": 1,
+      "message": "What are we including that triggers the need for this? We definitely don\u0027t need the opencl or debuginfo stuff at this point.",
+      "revId": "cc129f3c46f8242353062986dbb3e882fa66ad9e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
