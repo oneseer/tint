@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "52d82ecf_7fbfdb44",
+        "filename": "src/writer/spirv/builder_accessor_expression_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-04-23T21:53:53Z",
+      "side": 1,
+      "message": "Comment doesn\u0027t line up with the test.\nMissing b member in inner_struct.\nAnd missing the alias declaration?",
+      "range": {
+        "startLine": 260,
+        "startChar": 3,
+        "endLine": 260,
+        "endChar": 6
+      },
+      "revId": "6dffc041c36ed77bc5152e5617154cc64e467629",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
