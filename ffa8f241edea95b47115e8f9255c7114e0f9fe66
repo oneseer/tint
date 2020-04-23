@@ -140,6 +140,30 @@
       "revId": "ffa8f241edea95b47115e8f9255c7114e0f9fe66",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d8d8b67_5bf2915e",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 697,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-04-23T22:24:32Z",
+      "side": 1,
+      "message": "Yes.  I\u0027m trying to say something like \"+\" only acts on integers (or floats) and so that forces you to coax an integer out of a pointer by generating a load.\nIt\u0027s not like C where  p + 1 means \"when p is a pointer, assume it points to the middle of an array and evaluate p+1 as the next element to the right of p\u0027s element.\"\n\nSo it\u0027s a matter of perspective.\n\nThe type rule we\u0027ll put into the spec is like this:\n\n   Precondition:   T is integral or floating point; and    \n                      e1 : T\n                      e2 : T\n   Conseqeuence:       e1 + e2 : T\n\n\nThen from a type checking perspective, we have could have an rule that _magically_ does the unwrap:\n\n   Precondition:   e1 : ptr\u003cSC, T\u003e\n   Consequence:    e1 : T\n   Comment:   evaluate by generating an OpLoad.\n\n\nBut yeah, this isn\u0027t for this CL.  Just noting it as something to follow up on in the spec.  there\u0027s already a placeholder for \"how pointers work\"",
+      "parentUuid": "63c7194e_7355a984",
+      "range": {
+        "startLine": 695,
+        "startChar": 0,
+        "endLine": 697,
+        "endChar": 0
+      },
+      "revId": "ffa8f241edea95b47115e8f9255c7114e0f9fe66",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
     }
   ]
 }
