@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "02117cf5_76d3661d",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-04-23T14:11:04Z",
+      "side": 1,
+      "message": "The message on this error is a bit confusing. Maybe something like: \u0027internal error: block missing, blocks should have been registered already\u0027 ?",
+      "revId": "18ddda7cb639802e77b0da5cf43afdc92a123919",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cacca44f_310c3994",
+        "filename": "src/reader/spirv/function.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-04-23T14:11:04Z",
+      "side": 1,
+      "message": "Maybe is_single_block_loop ? Makes it clearer what this means from the name.",
+      "revId": "18ddda7cb639802e77b0da5cf43afdc92a123919",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
