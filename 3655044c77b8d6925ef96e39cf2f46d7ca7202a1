@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "bbb64189_10119132",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-04-23T22:06:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b63aab7_0472eb3e",
+      "revId": "3655044c77b8d6925ef96e39cf2f46d7ca7202a1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5c4c5881_cd5fff69",
         "filename": "src/reader/spirv/function.cc",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2020-04-23T15:03:56Z",
       "side": 1,
       "message": "Instead of the abbreviations like `CT` can we spell out `ContinueTarget` here and for things like `H` and any others? Would make reading a lot easier.",
+      "revId": "3655044c77b8d6925ef96e39cf2f46d7ca7202a1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "189c696a_2f055bad",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-04-23T22:06:53Z",
+      "side": 1,
+      "message": "I\u0027d prefer not.  It would make the statements much longer, and harder to see the patterns.\nThe key terms are H, M(H), CT(H), defined at the top, and Pos for the position of a block.",
+      "parentUuid": "5c4c5881_cd5fff69",
       "revId": "3655044c77b8d6925ef96e39cf2f46d7ca7202a1",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "85d816a2_b2fc95a9",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-04-23T22:06:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ae386f1_d8a55ebf",
+      "revId": "3655044c77b8d6925ef96e39cf2f46d7ca7202a1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6c33d60f_b204b09a",
         "filename": "src/reader/spirv/function.cc",
         "patchSetId": 3
@@ -67,6 +121,24 @@
       "revId": "3655044c77b8d6925ef96e39cf2f46d7ca7202a1",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1ede01c_a7da8177",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 625,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-04-23T22:06:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c33d60f_b204b09a",
+      "revId": "3655044c77b8d6925ef96e39cf2f46d7ca7202a1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     }
   ]
 }
