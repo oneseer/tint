@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4b63aab7_0472eb3e",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-04-23T15:03:56Z",
+      "side": 1,
+      "message": "s/bet/be",
+      "revId": "3655044c77b8d6925ef96e39cf2f46d7ca7202a1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c4c5881_cd5fff69",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-04-23T15:03:56Z",
+      "side": 1,
+      "message": "Instead of the abbreviations like `CT` can we spell out `ContinueTarget` here and for things like `H` and any others? Would make reading a lot easier.",
+      "revId": "3655044c77b8d6925ef96e39cf2f46d7ca7202a1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ae386f1_d8a55ebf",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-04-23T15:03:56Z",
+      "side": 1,
+      "message": "```\nconst auto merge \u003d block_info-\u003emerge_for_header;\nif (merge \u003d\u003d 0) {\n  continue;\n}\n```",
+      "revId": "3655044c77b8d6925ef96e39cf2f46d7ca7202a1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c33d60f_b204b09a",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 625,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-04-23T15:03:56Z",
+      "side": 1,
+      "message": "ditto: split the assignment out of the `if` and early continue",
+      "revId": "3655044c77b8d6925ef96e39cf2f46d7ca7202a1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
