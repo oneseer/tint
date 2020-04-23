@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6bf60581_60b4f8c1",
+        "filename": "src/type_determiner.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-04-23T21:06:15Z",
+      "side": 1,
+      "message": "Ack. There are a few names in this file I should come back too. Will note for a followup.",
+      "parentUuid": "85f87846_957666d5",
+      "range": {
+        "startLine": 408,
+        "startChar": 8,
+        "endLine": 408,
+        "endChar": 17
+      },
+      "revId": "ffa8f241edea95b47115e8f9255c7114e0f9fe66",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f2633a16_e9730a86",
         "filename": "src/writer/spirv/builder.cc",
         "patchSetId": 3
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "d1c64acd_94fdc83a",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-04-23T21:06:15Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f2633a16_e9730a86",
+      "range": {
+        "startLine": 518,
+        "startChar": 38,
+        "endLine": 518,
+        "endChar": 63
+      },
+      "revId": "ffa8f241edea95b47115e8f9255c7114e0f9fe66",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3e8859ac_b114095b",
         "filename": "src/writer/spirv/builder.cc",
         "patchSetId": 3
@@ -59,6 +107,30 @@
       "writtenOn": "2020-04-23T20:43:48Z",
       "side": 1,
       "message": "Yup. Relies on type rules forbidding binary expressions over pointers.\nWhich is true for WGSL, and we have to keep that way.\nIt\u0027s a pervasive design principle of WGSL, which maybe we should articulate in the spec or at least spec discussions.",
+      "range": {
+        "startLine": 695,
+        "startChar": 0,
+        "endLine": 697,
+        "endChar": 0
+      },
+      "revId": "ffa8f241edea95b47115e8f9255c7114e0f9fe66",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63c7194e_7355a984",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 697,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-04-23T21:06:15Z",
+      "side": 1,
+      "message": "Not sure what you mean you can do:\n\n```\nvar a: i32 \u003d 1;\nvar b: i32 \u003d 2;\nvar c: i32 \u003d a + b;\n```\n\nwhich, is doing binary expressions with pointers. But, you can\u0027t do the binary operation _to_ the pointer.",
+      "parentUuid": "3e8859ac_b114095b",
       "range": {
         "startLine": 695,
         "startChar": 0,
