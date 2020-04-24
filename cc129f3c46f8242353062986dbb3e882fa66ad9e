@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "7ba408d2_334d5d75",
+        "filename": "BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2020-04-24T04:34:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "965ae760_ea2b0aea",
+      "revId": "cc129f3c46f8242353062986dbb3e882fa66ad9e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "702b8d09_8f6049fd",
         "filename": "BUILD.gn",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2020-04-23T20:08:33Z",
       "side": 1,
       "message": "What are we including that triggers the need for this? We definitely don\u0027t need the opencl or debuginfo stuff at this point.",
+      "revId": "cc129f3c46f8242353062986dbb3e882fa66ad9e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5b70cbe_4fbba40e",
+        "filename": "BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2020-04-24T04:34:09Z",
+      "side": 1,
+      "message": "Some of the internal headers for spirv-tools that the spirv reader accesses, import these generated files.\n\nSpecifically it looks like \u0027SPIRV-Tools/src/source/opt/basic_block.h\u0027 in \u0027tint/src/reader/spirv/function.h\u0027 is at least one source of this dependence. There are probably others.\n\nI would prefer to not to have to do this, but I think we would either need to refactor how the spirv reader works to not need to access files that depend on these generated files, or refactor spirv-tools, so that the things we need are in the external API. Both of these feel like larger tasks that I am not sure of the scope for.\n\nAs long as tint needs to be able directly include these generated files, then we will have to generate them here, because it appears in Chromium tint cannot access the generated files of another target. I manually included the correct path to the generated files in SPIRV-Tools in the tint build rules and the Chromium build was failing to find them for tint.",
+      "parentUuid": "702b8d09_8f6049fd",
       "revId": "cc129f3c46f8242353062986dbb3e882fa66ad9e",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
