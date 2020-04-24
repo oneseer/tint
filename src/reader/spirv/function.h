@@ -70,6 +70,17 @@ struct BlockInfo {
 
   /// The immediately enclosing structured construct.
   const Construct* construct = nullptr;
+
+  /// If not null, the switch-selection construct with a case headed by this
+  /// block.
+  const Construct* case_head_for = nullptr;
+  /// If not null, the switch-selection construct whose default clause is headed
+  /// by this block.
+  const Construct* default_head_for = nullptr;
+  /// Is this default block the merge for its switch?
+  bool default_is_merge = false;
+  /// The list of switch values that cause a branch to this block.
+  std::unique_ptr<std::vector<uint64_t>> case_values;
 };
 
 inline std::ostream& operator<<(std::ostream& o, const BlockInfo& bi) {
@@ -161,6 +172,11 @@ class FunctionEmitter {
 
   /// @returns the structured constructs
   const ConstructList& constructs() const { return constructs_; }
+
+  /// Marks blocks targets of a switch, either as the head of a case or
+  /// as the default target.
+  /// @returns false on failure
+  bool FindSwitchCaseHeaders();
 
   /// Emits declarations of function variables.
   /// @returns false if emission failed.
