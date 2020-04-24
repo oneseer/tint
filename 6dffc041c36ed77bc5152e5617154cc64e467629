@@ -70,6 +70,30 @@
       "revId": "6dffc041c36ed77bc5152e5617154cc64e467629",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d91f0147_64ffc08f",
+        "filename": "src/writer/spirv/builder_accessor_expression_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-04-24T14:49:48Z",
+      "side": 1,
+      "message": "type Inner is the alias. That matches the alias name in the code which matches the alias use for `inner : Inner`.\n\nIn your example you create two aliases. `type inner_struct` is an alias and then `type Inner \u003d inner_struct` is an alias of an alias.",
+      "parentUuid": "d4e97bdd_8355a455",
+      "range": {
+        "startLine": 260,
+        "startChar": 3,
+        "endLine": 260,
+        "endChar": 6
+      },
+      "revId": "6dffc041c36ed77bc5152e5617154cc64e467629",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
     }
   ]
 }
