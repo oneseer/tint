@@ -46,6 +46,30 @@
       "revId": "6dffc041c36ed77bc5152e5617154cc64e467629",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d4e97bdd_8355a455",
+        "filename": "src/writer/spirv/builder_accessor_expression_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-04-24T13:54:04Z",
+      "side": 1,
+      "message": "There\u0027s no alias created.  This comment is still same test scenario as the test just above.\nI expected something like this:\n\ntype inner_struct \u003d struct {\n  a : f32;\n  b : f32;\n};\n\ntype Inner \u003d inner_struct;  // This is the alias you\u0027re introducing.\n\ntype my_struct \u003d struct {\n  inner : Inner;\n};\n\nfn main() -\u003e void {\n  var ident : my_struct;\n  ident.inner.a \u003d 1.0;\n}",
+      "parentUuid": "50e9e4d3_ae6cbdd5",
+      "range": {
+        "startLine": 260,
+        "startChar": 3,
+        "endLine": 260,
+        "endChar": 6
+      },
+      "revId": "6dffc041c36ed77bc5152e5617154cc64e467629",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
     }
   ]
 }
