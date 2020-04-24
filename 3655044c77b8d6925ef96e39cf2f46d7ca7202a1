@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "a18684a1_af4f65ae",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-04-24T21:22:07Z",
+      "side": 1,
+      "message": "I expanded the abbreviations in the comments of the implentation of the new function below.",
+      "parentUuid": "189c696a_2f055bad",
+      "revId": "3655044c77b8d6925ef96e39cf2f46d7ca7202a1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2ae386f1_d8a55ebf",
         "filename": "src/reader/spirv/function.cc",
         "patchSetId": 3
