@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e23573e5_05f8febf",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 618,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-04-27T20:14:37Z",
+      "side": 1,
+      "message": "yikes.\nSorry about this.",
+      "range": {
+        "startLine": 618,
+        "startChar": 4,
+        "endLine": 618,
+        "endChar": 15
+      },
+      "revId": "909f94ad45eedd1a9b98c3222f328cca6ab11a25",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "649ab225_9d408aaf",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-04-27T20:14:37Z",
+      "side": 1,
+      "message": "nit: It\u0027s not clear what you mean by a terminator.\nLike, is a fallthrough a terminator?  Do you care?\n\nTerminator has a specific meaning in SPIR-V, but nothing defined for WGSL.",
+      "revId": "909f94ad45eedd1a9b98c3222f328cca6ab11a25",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "353b7dd6_1634682f",
+        "filename": "src/writer/spirv/builder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-04-27T20:14:37Z",
+      "side": 1,
+      "message": "When you get to switch statements, they will need to push onto the merge stack as well.",
+      "revId": "909f94ad45eedd1a9b98c3222f328cca6ab11a25",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
