@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b0dd7fa6_e84b688d",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 618,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-04-27T20:24:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e23573e5_05f8febf",
+      "range": {
+        "startLine": 618,
+        "startChar": 4,
+        "endLine": 618,
+        "endChar": 15
+      },
+      "revId": "909f94ad45eedd1a9b98c3222f328cca6ab11a25",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "649ab225_9d408aaf",
         "filename": "src/writer/spirv/builder.cc",
         "patchSetId": 1
@@ -42,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "1393f0bf_688e6b81",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-04-27T20:24:08Z",
+      "side": 1,
+      "message": "Anything that causes a branch or return to be output should be considered a terminator, so, yea, missed Fallthrough added.",
+      "parentUuid": "649ab225_9d408aaf",
+      "revId": "909f94ad45eedd1a9b98c3222f328cca6ab11a25",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "353b7dd6_1634682f",
         "filename": "src/writer/spirv/builder.h",
         "patchSetId": 1
@@ -53,6 +95,24 @@
       "writtenOn": "2020-04-27T20:14:37Z",
       "side": 1,
       "message": "When you get to switch statements, they will need to push onto the merge stack as well.",
+      "revId": "909f94ad45eedd1a9b98c3222f328cca6ab11a25",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "229af4d7_54ffa4ab",
+        "filename": "src/writer/spirv/builder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-04-27T20:24:08Z",
+      "side": 1,
+      "message": "Yup",
+      "parentUuid": "353b7dd6_1634682f",
       "revId": "909f94ad45eedd1a9b98c3222f328cca6ab11a25",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
