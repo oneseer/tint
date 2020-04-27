@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "32054917_5a9f6598",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 883,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-04-27T20:48:35Z",
+      "side": 1,
+      "message": "std::make_unique",
+      "revId": "d10a4f863cfce93eafcfc6e2db10e829827673a9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53e75f90_8674ce79",
+        "filename": "src/reader/spirv/function.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-04-27T20:48:35Z",
+      "side": 1,
+      "message": "I don\u0027t understand what \"default clause is headed by this block\" means? For these comments what does \u0027headed\u0027 mean?",
+      "revId": "d10a4f863cfce93eafcfc6e2db10e829827673a9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
