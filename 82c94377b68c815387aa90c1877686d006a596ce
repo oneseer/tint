@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "19885e96_4178ec80",
+        "filename": "src/reader/spirv/construct.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-04-27T19:06:04Z",
+      "side": 1,
+      "message": "nit: a set of basic blocks",
+      "revId": "82c94377b68c815387aa90c1877686d006a596ce",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "863cfebf_074d42d1",
+        "filename": "src/reader/spirv/construct.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-04-27T19:06:04Z",
+      "side": 1,
+      "message": "I think this will make the gn build unhappy. Move to the .cc to make happy again.",
+      "revId": "82c94377b68c815387aa90c1877686d006a596ce",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9831a78d_5aa1d83c",
+        "filename": "src/reader/spirv/construct.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-04-27T19:06:04Z",
+      "side": 1,
+      "message": "sometimes c++ makes me sad. `const const Construct const conster* constiest parent \u003d super const nullptr`",
+      "revId": "82c94377b68c815387aa90c1877686d006a596ce",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "957ee503_afae8619",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 724,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-04-27T19:06:04Z",
+      "side": 1,
+      "message": "Please use `std::make_unique` instead of `new`",
+      "revId": "82c94377b68c815387aa90c1877686d006a596ce",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "505c1652_c6312132",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 752,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-04-27T19:06:04Z",
+      "side": 1,
+      "message": "nit: {}\u0027s around multi-line body",
+      "revId": "82c94377b68c815387aa90c1877686d006a596ce",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0fe7cde0_54f229d8",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 783,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-04-27T19:06:04Z",
+      "side": 1,
+      "message": "nit: s/he/the",
+      "revId": "82c94377b68c815387aa90c1877686d006a596ce",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
