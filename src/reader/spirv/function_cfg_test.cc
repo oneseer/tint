@@ -61,6 +61,18 @@ std::string CommonTypes() {
   )";
 }
 
+/// Runs the necessary flow until and including classify CFG edges,
+/// @returns the result of classify CFG edges.
+bool FlowClassifyCFGEdges(FunctionEmitter* fe) {
+  fe->RegisterBasicBlocks();
+  fe->ComputeBlockOrderAndPositions();
+  EXPECT_TRUE(fe->VerifyHeaderContinueMergeOrder());
+  EXPECT_TRUE(fe->RegisterMerges());
+  EXPECT_TRUE(fe->LabelControlFlowConstructs());
+  EXPECT_TRUE(fe->FindSwitchCaseHeaders());
+  return fe->ClassifyCFGEdges();
+}
+
 TEST_F(SpvParserTest, TerminatorsAreSane_SingleBlock) {
   auto* p = parser(test::Assemble(CommonTypes() + R"(
      %100 = OpFunction %void None %voidfn
@@ -4151,6 +4163,435 @@ TEST_F(SpvParserTest, DISABLED_BranchEscapesIfConstruct) {
   fe.FindSwitchCaseHeaders();
   // Some further processing
   EXPECT_THAT(p->error(), Eq("something"));
+}
+
+TEST_F(SpvParserTest, ClassifyCFGEdges_ReturnInContinueConstruct) {
+  auto assembly = CommonTypes() + R"(
+     %100 = OpFunction %void None %voidfn
+
+     %10 = OpLabel
+     OpBranch %20
+
+     %20 = OpLabel
+     OpLoopMerge %99 %50 None
+     OpBranchConditional %cond %30 %99
+
+     %30 = OpLabel ; body
+     OpBranch %50
+
+     %50 = OpLabel
+     OpReturn
+
+     %99 = OpLabel
+     OpReturn
+)";
+  auto* p = parser(test::Assemble(assembly));
+  ASSERT_TRUE(p->BuildAndParseInternalModuleExceptFunctions()) << p->error();
+  FunctionEmitter fe(p, *spirv_function(100));
+  EXPECT_FALSE(FlowClassifyCFGEdges(&fe));
+  EXPECT_THAT(p->error(), Eq("Invalid function exit at block 50 from continue "
+                             "construct starting at 50"));
+}
+
+TEST_F(SpvParserTest, ClassifyCFGEdges_KillInContinueConstruct) {
+  auto assembly = CommonTypes() + R"(
+     %100 = OpFunction %void None %voidfn
+
+     %10 = OpLabel
+     OpBranch %20
+
+     %20 = OpLabel
+     OpLoopMerge %99 %50 None
+     OpBranchConditional %cond %30 %99
+
+     %30 = OpLabel ; body
+     OpBranch %50
+
+     %50 = OpLabel
+     OpKill
+
+     %99 = OpLabel
+     OpReturn
+)";
+  auto* p = parser(test::Assemble(assembly));
+  ASSERT_TRUE(p->BuildAndParseInternalModuleExceptFunctions()) << p->error();
+  FunctionEmitter fe(p, *spirv_function(100));
+  EXPECT_FALSE(FlowClassifyCFGEdges(&fe));
+  EXPECT_THAT(p->error(), Eq("Invalid function exit at block 50 from continue "
+                             "construct starting at 50"));
+}
+
+TEST_F(SpvParserTest, ClassifyCFGEdges_UnreachableInContinueConstruct) {
+  auto assembly = CommonTypes() + R"(
+     %100 = OpFunction %void None %voidfn
+
+     %10 = OpLabel
+     OpBranch %20
+
+     %20 = OpLabel
+     OpLoopMerge %99 %50 None
+     OpBranchConditional %cond %30 %99
+
+     %30 = OpLabel ; body
+     OpBranch %50
+
+     %50 = OpLabel
+     OpUnreachable
+
+     %99 = OpLabel
+     OpReturn
+)";
+  auto* p = parser(test::Assemble(assembly));
+  ASSERT_TRUE(p->BuildAndParseInternalModuleExceptFunctions()) << p->error();
+  FunctionEmitter fe(p, *spirv_function(100));
+  EXPECT_FALSE(FlowClassifyCFGEdges(&fe));
+  EXPECT_THAT(p->error(), Eq("Invalid function exit at block 50 from continue "
+                             "construct starting at 50"));
+}
+
+TEST_F(SpvParserTest, ClassifyCFGEdges_BackEdge_NotInContinueConstruct) {
+  auto assembly = CommonTypes() + R"(
+     %100 = OpFunction %void None %voidfn
+
+     %10 = OpLabel
+     OpBranch %20
+
+     %20 = OpLabel
+     OpLoopMerge %99 %50 None
+     OpBranchConditional %cond %30 %99
+
+     %30 = OpLabel ; body
+     OpBranch %20  ; bad backedge
+
+     %50 = OpLabel ; continue target
+     OpBranch %99
+
+     %99 = OpLabel
+     OpReturn
+)";
+  auto* p = parser(test::Assemble(assembly));
+  ASSERT_TRUE(p->BuildAndParseInternalModuleExceptFunctions()) << p->error();
+  FunctionEmitter fe(p, *spirv_function(100));
+  EXPECT_FALSE(FlowClassifyCFGEdges(&fe));
+  EXPECT_THAT(
+      p->error(),
+      Eq("Invalid backedge (30->20): 30 is not in a continue construct"));
+}
+
+TEST_F(SpvParserTest,
+       ClassifyCFGEdges_BackEdge_NotInLastBlockOfContinueConstruct) {
+  auto assembly = CommonTypes() + R"(
+     %100 = OpFunction %void None %voidfn
+
+     %10 = OpLabel
+     OpBranch %20
+
+     %20 = OpLabel
+     OpLoopMerge %99 %50 None
+     OpBranchConditional %cond %30 %99
+
+     %30 = OpLabel ; body
+     OpBranch %50
+
+     %50 = OpLabel ; continue target
+     OpBranchConditional %cond %20 %60 ; bad branch to %20
+
+     %60 = OpLabel ; end of continue construct
+     OpBranch %20
+
+     %99 = OpLabel
+     OpReturn
+)";
+  auto* p = parser(test::Assemble(assembly));
+  ASSERT_TRUE(p->BuildAndParseInternalModuleExceptFunctions()) << p->error();
+  FunctionEmitter fe(p, *spirv_function(100));
+  EXPECT_FALSE(FlowClassifyCFGEdges(&fe));
+  EXPECT_THAT(p->error(),
+              Eq("Invalid exit (50->20) from continue construct: 50 is not the "
+                 "last block in the continue construct starting at 50 "
+                 "(violates post-dominance rule)"));
+}
+
+TEST_F(SpvParserTest, ClassifyCFGEdges_BackEdge_ToWrongHeader) {
+  auto assembly = CommonTypes() + R"(
+     %100 = OpFunction %void None %voidfn
+
+     %10 = OpLabel
+     OpSelectionMerge %99 None
+     OpBranchConditional %cond %20 %99
+
+     %20 = OpLabel
+     OpLoopMerge %89 %50 None
+     OpBranchConditional %cond %30 %89
+
+     %30 = OpLabel ; loop body
+     OpBranch %50
+
+     %50 = OpLabel ; continue target
+     OpBranch %10 
+
+     %89 = OpLabel ; inner merge
+     OpBranch %99
+
+     %99 = OpLabel ; outer merge
+     OpReturn
+)";
+  auto* p = parser(test::Assemble(assembly));
+  ASSERT_TRUE(p->BuildAndParseInternalModuleExceptFunctions()) << p->error();
+  FunctionEmitter fe(p, *spirv_function(100));
+  EXPECT_FALSE(FlowClassifyCFGEdges(&fe));
+  EXPECT_THAT(p->error(), Eq("Invalid backedge (50->10): does not branch to "
+                             "the corresponding loop header, expected 20"));
+}
+
+TEST_F(SpvParserTest, ClassifyCFGEdges_BackEdge_SingleBlockLoop) {
+  auto assembly = CommonTypes() + R"(
+     %100 = OpFunction %void None %voidfn
+
+     %10 = OpLabel
+     OpBranch %20
+
+     %20 = OpLabel
+     OpLoopMerge %99 %20 None
+     OpBranchConditional %cond %20 %99
+
+     %99 = OpLabel ; outer merge
+     OpReturn
+)";
+  auto* p = parser(test::Assemble(assembly));
+  ASSERT_TRUE(p->BuildAndParseInternalModuleExceptFunctions()) << p->error();
+  FunctionEmitter fe(p, *spirv_function(100));
+  EXPECT_TRUE(FlowClassifyCFGEdges(&fe));
+
+  auto* bi20 = fe.GetBlockInfo(20);
+  ASSERT_NE(bi20, nullptr);
+  EXPECT_EQ(bi20->succ_edge.count(20), 1);
+  EXPECT_EQ(bi20->succ_edge[20], EdgeKind::kBack);
+}
+
+TEST_F(SpvParserTest,
+       ClassifyCFGEdges_BackEdge_MultiBlockLoop_SingleBlockContinueConstruct) {
+  auto assembly = CommonTypes() + R"(
+     %100 = OpFunction %void None %voidfn
+
+     %10 = OpLabel
+     OpBranch %20
+
+     %20 = OpLabel
+     OpLoopMerge %99 %40 None
+     OpBranchConditional %cond %30 %99
+
+     %30 = OpLabel
+     OpBranch %40
+
+     %40 = OpLabel ; continue target
+     OpBranch %20  ; good back edge
+
+     %99 = OpLabel ; outer merge
+     OpReturn
+)";
+  auto* p = parser(test::Assemble(assembly));
+  ASSERT_TRUE(p->BuildAndParseInternalModuleExceptFunctions()) << p->error();
+  FunctionEmitter fe(p, *spirv_function(100));
+  EXPECT_TRUE(FlowClassifyCFGEdges(&fe));
+
+  auto* bi40 = fe.GetBlockInfo(40);
+  ASSERT_NE(bi40, nullptr);
+  EXPECT_EQ(bi40->succ_edge.count(20), 1);
+  EXPECT_EQ(bi40->succ_edge[20], EdgeKind::kBack);
+}
+
+TEST_F(SpvParserTest,
+       ClassifyCFGEdges_BackEdge_MultiBlockLoop_MultiBlockContinueConstruct) {
+  auto assembly = CommonTypes() + R"(
+     %100 = OpFunction %void None %voidfn
+
+     %10 = OpLabel
+     OpBranch %20
+
+     %20 = OpLabel
+     OpLoopMerge %99 %40 None
+     OpBranchConditional %cond %30 %99
+
+     %30 = OpLabel
+     OpBranch %40
+
+     %40 = OpLabel ; continue target
+     OpBranch %50
+
+     %50 = OpLabel
+     OpBranch %20  ; good back edge
+
+     %99 = OpLabel ; outer merge
+     OpReturn
+)";
+  auto* p = parser(test::Assemble(assembly));
+  ASSERT_TRUE(p->BuildAndParseInternalModuleExceptFunctions()) << p->error();
+  FunctionEmitter fe(p, *spirv_function(100));
+  EXPECT_TRUE(FlowClassifyCFGEdges(&fe));
+
+  auto* bi50 = fe.GetBlockInfo(50);
+  ASSERT_NE(bi50, nullptr);
+  EXPECT_EQ(bi50->succ_edge.count(20), 1);
+  EXPECT_EQ(bi50->succ_edge[20], EdgeKind::kBack);
+}
+
+TEST_F(SpvParserTest, ClassifyCFGEdges_PrematureExitFromContinueConstruct) {
+  auto assembly = CommonTypes() + R"(
+     %100 = OpFunction %void None %voidfn
+
+     %10 = OpLabel
+     OpBranch %20
+
+     %20 = OpLabel
+     OpLoopMerge %99 %40 None
+     OpBranchConditional %cond %30 %99
+
+     %30 = OpLabel
+     OpBranch %40
+
+     %40 = OpLabel ; continue construct
+     OpBranchConditional %cond2 %99 %50 ; invalid early exit
+
+     %50 = OpLabel
+     OpBranch %20  ; back edge
+
+     %99 = OpLabel ; outer merge
+     OpReturn
+)";
+  auto* p = parser(test::Assemble(assembly));
+  ASSERT_TRUE(p->BuildAndParseInternalModuleExceptFunctions()) << p->error();
+  FunctionEmitter fe(p, *spirv_function(100));
+  EXPECT_FALSE(FlowClassifyCFGEdges(&fe));
+  EXPECT_THAT(p->error(),
+              Eq("Invalid exit (40->99) from continue construct: 40 is not the "
+                 "last block in the continue construct starting at 40 "
+                 "(violates post-dominance rule)"));
+}
+
+TEST_F(SpvParserTest, DISABLED_ClassifyCFGEdges_LoopBreak_FromLoopHeader) {
+  FAIL();
+}
+TEST_F(SpvParserTest,
+       DISABLED_ClassifyCFGEdges_LoopBreak_FromContinueConstructHeader) {
+  FAIL();
+}
+TEST_F(SpvParserTest, DISABLED_ClassifyCFGEdges_ToMerge_FromIfThen) {
+  FAIL();
+}
+TEST_F(SpvParserTest, DISABLED_ClassifyCFGEdges_ToMerge_FromIfElse) {
+  FAIL();
+}
+TEST_F(SpvParserTest, DISABLED_ClassifyCFGEdges_ToMerge_FromSwitchCase) {
+  FAIL();
+}
+TEST_F(SpvParserTest, DISABLED_ClassifyCFGEdges_ToMerge_FromSwitchDefaultCase) {
+  FAIL();
+}
+TEST_F(SpvParserTest,
+       DISABLED_ClassifyCFGEdges_ToMerge_FromSwitchDefaultIsMerge) {
+  FAIL();
+}
+
+TEST_F(SpvParserTest, DISABLED_ClassifyCFGEdges_LoopBreak_FromLoopBody) {
+  FAIL();
+}
+TEST_F(SpvParserTest,
+       DISABLED_ClassifyCFGEdges_LoopBreak_FromContinueConstructTail) {
+  FAIL();
+}
+
+TEST_F(SpvParserTest,
+       DISABLED_ClassifyCFGEdges_LoopContinue_FromLoopBodyDirect) {
+  FAIL();
+}
+TEST_F(SpvParserTest, DISABLED_ClassifyCFGEdges_LoopContinue_FromNestedIf) {
+  FAIL();
+}
+TEST_F(SpvParserTest,
+       DISABLED_ClassifyCFGEdges_LoopContinue_FromNestedSelection) {
+  FAIL();
+}
+
+TEST_F(SpvParserTest, DISABLED_ClassifyCFGEdges_Fallthrough_CaseTailToCase) {
+  FAIL();
+}
+TEST_F(SpvParserTest,
+       DISABLED_ClassifyCFGEdges_Fallthrough_CaseTailToDefaultNotMerge) {
+  FAIL();
+}
+TEST_F(SpvParserTest, DISABLED_ClassifyCFGEdges_Fallthrough_DefaultToCase) {
+  FAIL();
+}
+
+TEST_F(SpvParserTest, DISABLED_ClassifyCFGEdges_Fallthrough_CaseNonTailToCase) {
+  // This is an unusual one, and is an error. Structurally it looks like this:
+  //   switch (val) {
+  //   case 0: {
+  //        if (cond) {
+  //          fallthrough;
+  //        }
+  //        something = 1;
+  //      }
+  //   case 1: { }
+  //   }
+  FAIL();
+}
+
+TEST_F(SpvParserTest, DISABLED_ClassifyCFGEdges_Forward_IfToThen) {
+  FAIL();
+}
+TEST_F(SpvParserTest, DISABLED_ClassifyCFGEdges_Forward_IfToElse) {
+  FAIL();
+}
+TEST_F(SpvParserTest, DISABLED_ClassifyCFGEdges_Forward_SwitchToCase) {
+  FAIL();
+}
+TEST_F(SpvParserTest,
+       DISABLED_ClassifyCFGEdges_Forward_SwitchToDefaultNotMerge) {
+  FAIL();
+}
+TEST_F(SpvParserTest, DISABLED_ClassifyCFGEdges_Forward_LoopToBody) {
+  FAIL();
+}
+TEST_F(SpvParserTest, DISABLED_ClassifyCFGEdges_Forward_LoopToContinue) {
+  FAIL();
+}
+
+TEST_F(SpvParserTest,
+       DISABLED_ClassifyCFGEdges_DomViolation_BeforeIfToSelectionInterior) {
+  FAIL();
+}
+TEST_F(SpvParserTest,
+       DISABLED_ClassifyCFGEdges_DomViolation_BeforeSwitchToSelectionInterior) {
+  FAIL();
+}
+TEST_F(SpvParserTest,
+       DISABLED_ClassifyCFGEdges_DomViolation_BeforeLoopToLoopBodyInterior) {
+  FAIL();
+}
+TEST_F(
+    SpvParserTest,
+    DISABLED_ClassifyCFGEdges_DomViolation_BeforeContinueToContinueInterior) {
+  FAIL();
+}
+TEST_F(SpvParserTest,
+       DISABLED_ClassifyCFGEdges_DomViolation_AfterContinueToContinueInterior) {
+  FAIL();
+}
+
+TEST_F(SpvParserTest, DISABLED_ClassifyCFGEdges_TooManyBackedges) {
+  FAIL();
+}
+TEST_F(SpvParserTest, DISABLED_ClassifyCFGEdges_NeededMerge_BranchConditional) {
+  FAIL();
+}
+TEST_F(SpvParserTest, DISABLED_ClassifyCFGEdges_NeededMerge_Switch) {
+  FAIL();
+}
+
+TEST_F(SpvParserTest, DISABLED_ClassifyCFGEdges_LoopWithTwoBodies) {
+  FAIL();
 }
 
 // TODO(dneto): Ok for a case target to branch directly to the merge
