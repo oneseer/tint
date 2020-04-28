@@ -26,7 +26,8 @@ fn vtx_main() -> void {
   var pos : vec2<f32> = vec2<f32>(
       (a_pos.x * std::cos(angle)) - (a_pos.y * std::sin(angle)),
       (a_pos.x * std::sin(angle)) + (a_pos.y * std::cos(angle)));
-  gl_Position = vec4<f32>(pos + a_particlePos, 0, 1);
+  var res : vec2<f32> = pos + a_particlePos;
+  gl_Position = vec4<f32>(res.x, res.y, 0, 1);
   return;
 }
 entry_point vertex as "main" = vtx_main;
