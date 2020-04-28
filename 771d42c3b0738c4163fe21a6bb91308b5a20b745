@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ef471eb7_a82af172",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 700,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-04-28T20:22:03Z",
+      "side": 1,
+      "message": "This is one correct way to do it.\nAnother is to use a shuffle. But that\u0027s most effective when all the other things being put into the result are already vectors.",
+      "revId": "771d42c3b0738c4163fe21a6bb91308b5a20b745",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
