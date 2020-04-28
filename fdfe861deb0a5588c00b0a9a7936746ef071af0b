@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ac556833_6aead5c6",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 907,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-04-28T17:29:58Z",
+      "side": 1,
+      "message": "ultimately this should be driven by the parameter type.\nIf the parameter type is pointer-to-blah and \"ID\" is already that type, then pass it through, otherwise param type is \"blah\" and we should generate the load to make a \"blah\" if needed.\n\nCan be handled in future CLs.\n\nNote that Glslang will generate param types that are pointer when params are \"out\" or \"inout\".",
+      "range": {
+        "startLine": 907,
+        "startChar": 20,
+        "endLine": 907,
+        "endChar": 78
+      },
+      "revId": "fdfe861deb0a5588c00b0a9a7936746ef071af0b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
