@@ -52,12 +52,12 @@ class Function {
   /// @returns the declaration
   const Instruction& declaration() const { return declaration_; }
 
-  /// Adds an instruction to the instruction list
+  /// Adds a instruction to the instruction list, if it's a label,
+  /// or if the insertion point is in a basic block.
   /// @param op the op to set
   /// @param operands the operands for the instruction
-  void push_inst(spv::Op op, const std::vector<Operand>& operands) {
-    instructions_.push_back(Instruction{op, operands});
-  }
+  void push_inst(spv::Op op, const std::vector<Operand>& operands);
+
   /// @returns the instruction list
   const std::vector<Instruction>& instructions() const { return instructions_; }
 
