@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cc212381_6a7bf0c7",
+        "filename": "samples/main.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-04-29T19:27:26Z",
+      "side": 1,
+      "message": "nit: 2 spaces before comment",
+      "revId": "e028b73124d0899d3581b49c2ca2d9ee4c2dbb37",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0cf24774_962bd7fa",
+        "filename": "samples/main.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-04-29T19:27:26Z",
+      "side": 1,
+      "message": "Maybe: \"If not provided, will be inferred ...\"",
+      "revId": "e028b73124d0899d3581b49c2ca2d9ee4c2dbb37",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d63cb54d_cf52aa15",
+        "filename": "samples/main.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-04-29T19:27:26Z",
+      "side": 1,
+      "message": "new lines please....I\u0027m willing to pay for the 8 bytes per line added, heh.",
+      "revId": "e028b73124d0899d3581b49c2ca2d9ee4c2dbb37",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec532d4e_727dac73",
+        "filename": "samples/main.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-04-29T19:27:26Z",
+      "side": 1,
+      "message": "Is there a way to say that ContainerT must be a vector?",
+      "revId": "e028b73124d0899d3581b49c2ca2d9ee4c2dbb37",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7dadf6b9_b572e2ee",
+        "filename": "samples/main.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-04-29T19:27:26Z",
+      "side": 1,
+      "message": "We\u0027ve been using std::cerr in this file.",
+      "revId": "e028b73124d0899d3581b49c2ca2d9ee4c2dbb37",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ccd1f35_633f9a19",
+        "filename": "samples/main.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-04-29T19:27:26Z",
+      "side": 1,
+      "message": "This should have a WriteFile as well ...",
+      "revId": "e028b73124d0899d3581b49c2ca2d9ee4c2dbb37",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
