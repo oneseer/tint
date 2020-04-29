@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1f52af51_72a00fcc",
+        "filename": "src/type_determiner_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 864,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-04-29T21:39:59Z",
+      "side": 1,
+      "message": "The result of a swizzle is a Vector, not a pointer to a vector.",
+      "revId": "7941908b4e1cfbdf91898b7de472c5ee5163a9b6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d9be159_69f6c945",
+        "filename": "src/type_determiner_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 968,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-04-29T21:39:59Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "7941908b4e1cfbdf91898b7de472c5ee5163a9b6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
