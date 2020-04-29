@@ -18,6 +18,26 @@ namespace tint {
 namespace writer {
 namespace spirv {
 
+namespace {
+bool InBasicBlock(const std::vector<Instruction>& instructions) {
+  if (instructions.empty()) {
+    return true;
+  }
+  switch (instructions.back().opcode()) {
+    case spv::Op::OpReturn:
+    case spv::Op::OpReturnValue:
+    case spv::Op::OpUnreachable:
+    case spv::Op::OpKill:
+    case spv::Op::OpBranch:
+    case spv::Op::OpBranchConditional:
+      return false;
+    default:
+      break;
+  }
+  return true;
+}
+}  // namespace
+
 Function::Function()
     : declaration_(Instruction{spv::Op::OpNop, {}}),
       label_op_(Operand::Int(0)) {}
@@ -48,6 +68,12 @@ void Function::iterate(std::function<void(const Instruction&)> cb) const {
   }
 
   cb(Instruction{spv::Op::OpFunctionEnd, {}});
+}
+
+void Function::push_inst(spv::Op op, const std::vector<Operand>& operands) {
+  if ((op == spv::Op::OpLabel) || InBasicBlock(instructions_)) {
+    instructions_.push_back(Instruction{op, operands});
+  }
 }
 
 }  // namespace spirv
