@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e651a7ce_eab8d207",
+        "filename": "src/type_determiner_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 863,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-04-30T19:34:34Z",
+      "side": 1,
+      "message": "Not sure what you mean, in this case, the result will be a vector, the .xy swizzle always produces a vector output.",
+      "parentUuid": "a8a54631_4e85376d",
+      "revId": "a8160e9c2e5efc76f60537e05cb254e72979c082",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dc8fff31_acfe0494",
         "filename": "src/writer/spirv/builder.cc",
         "patchSetId": 2
@@ -30,6 +48,30 @@
       "writtenOn": "2020-04-30T18:31:11Z",
       "side": 1,
       "message": "nit: weird name for this.\n\nAlso, I recommend unique\u0027ing these constants.  Can be a future CL",
+      "range": {
+        "startLine": 208,
+        "startChar": 18,
+        "endLine": 208,
+        "endChar": 26
+      },
+      "revId": "a8160e9c2e5efc76f60537e05cb254e72979c082",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9cfc121_c928c273",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-04-30T19:34:34Z",
+      "side": 1,
+      "message": "Hold over from where I moved this code from, fixed.\n\nThe literals are already done uniquely by the `GenerateLiteralIfNeeded` code. It will return the existing ID if this literal has already been emitted.",
+      "parentUuid": "dc8fff31_acfe0494",
       "range": {
         "startLine": 208,
         "startChar": 18,
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "ee968be7_ed7a0e41",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-04-30T19:34:34Z",
+      "side": 1,
+      "message": "Filed https://bugs.chromium.org/p/tint/issues/detail?id\u003d68 for the validation.\n\nAdded a DISABLED test for the non-const array pointer. Please check the comment in DISABLED_Accessor_Array_NonPointer to make sure it makes sense.",
+      "parentUuid": "c9b4c239_af127ef5",
+      "range": {
+        "startLine": 506,
+        "startChar": 66,
+        "endLine": 506,
+        "endChar": 73
+      },
+      "revId": "a8160e9c2e5efc76f60537e05cb254e72979c082",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "347db913_6c6b5709",
         "filename": "src/writer/spirv/builder.cc",
         "patchSetId": 2
@@ -88,6 +154,30 @@
     },
     {
       "key": {
+        "uuid": "cc9c7718_6f646280",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-04-30T19:34:34Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "347db913_6c6b5709",
+      "range": {
+        "startLine": 510,
+        "startChar": 30,
+        "endLine": 510,
+        "endChar": 53
+      },
+      "revId": "a8160e9c2e5efc76f60537e05cb254e72979c082",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1e2a43b5_716dcbd1",
         "filename": "src/writer/spirv/builder.cc",
         "patchSetId": 2
@@ -99,6 +189,30 @@
       "writtenOn": "2020-04-30T18:31:11Z",
       "side": 1,
       "message": "That\u0027s not right.  It\u0027s perfectly fine to do OpCompositeExtract on it.",
+      "range": {
+        "startLine": 529,
+        "startChar": 0,
+        "endLine": 535,
+        "endChar": 0
+      },
+      "revId": "a8160e9c2e5efc76f60537e05cb254e72979c082",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e24de41_9f5dece6",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 535,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-04-30T19:34:34Z",
+      "side": 1,
+      "message": "Added DISABLED_Accessor_Struct_NonPointer and DISABLED_Accessor_NonPointer_Multi",
+      "parentUuid": "1e2a43b5_716dcbd1",
       "range": {
         "startLine": 529,
         "startChar": 0,
@@ -134,6 +248,30 @@
     },
     {
       "key": {
+        "uuid": "ca4b8392_ee337473",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 614,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-04-30T19:34:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00f37d9c_4502427e",
+      "range": {
+        "startLine": 614,
+        "startChar": 30,
+        "endLine": 614,
+        "endChar": 35
+      },
+      "revId": "a8160e9c2e5efc76f60537e05cb254e72979c082",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "88eb71a9_8f2095a7",
         "filename": "src/writer/spirv/builder.cc",
         "patchSetId": 2
@@ -145,6 +283,30 @@
       "writtenOn": "2020-04-30T18:44:24Z",
       "side": 1,
       "message": "Well that saves a little effort.  :-)",
+      "range": {
+        "startLine": 628,
+        "startChar": 52,
+        "endLine": 628,
+        "endChar": 71
+      },
+      "revId": "a8160e9c2e5efc76f60537e05cb254e72979c082",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f446334d_4ebca817",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 628,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-04-30T19:34:34Z",
+      "side": 1,
+      "message": "? Not sure what you mean?",
+      "parentUuid": "88eb71a9_8f2095a7",
       "range": {
         "startLine": 628,
         "startChar": 52,
@@ -204,6 +366,30 @@
     },
     {
       "key": {
+        "uuid": "7428af2f_201afaae",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 706,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-04-30T19:34:34Z",
+      "side": 1,
+      "message": "Added the comment, although I have a feeling that\u0027s going to change when I try to support the const struct and const array cases I\u0027ve added as disabled tests.",
+      "parentUuid": "18af6c24_00c1bd3f",
+      "range": {
+        "startLine": 706,
+        "startChar": 5,
+        "endLine": 706,
+        "endChar": 52
+      },
+      "revId": "a8160e9c2e5efc76f60537e05cb254e72979c082",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b2b21967_74c82324",
         "filename": "src/writer/spirv/builder.h",
         "patchSetId": 2
@@ -215,6 +401,30 @@
       "writtenOn": "2020-04-30T18:31:11Z",
       "side": 1,
       "message": "This and the next field need a good definition of what the \"chain source\" is.\nGive a WGSL example.\nLike, if mystruct is a struct of type S with member a, then:\n\nmystruct is the chain source.\nIts source_type here is the deduced result_type we\u0027ve deduced for it, so it\u0027s either S or a pointer-to-S.",
+      "range": {
+        "startLine": 43,
+        "startChar": 8,
+        "endLine": 43,
+        "endChar": 42
+      },
+      "revId": "a8160e9c2e5efc76f60537e05cb254e72979c082",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71b4e530_d353bf88",
+        "filename": "src/writer/spirv/builder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-04-30T19:34:34Z",
+      "side": 1,
+      "message": "Added more words. Do they help?",
+      "parentUuid": "b2b21967_74c82324",
       "range": {
         "startLine": 43,
         "startChar": 8,
@@ -261,6 +471,24 @@
     },
     {
       "key": {
+        "uuid": "9ec5dd76_7ce26448",
+        "filename": "src/writer/spirv/builder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-04-30T19:34:34Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c1c8a73c_4333fc34",
+      "revId": "a8160e9c2e5efc76f60537e05cb254e72979c082",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bc4628f0_f4d8d631",
         "filename": "src/writer/spirv/builder.h",
         "patchSetId": 2
@@ -281,6 +509,30 @@
       "revId": "a8160e9c2e5efc76f60537e05cb254e72979c082",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc9f19e5_95cd35b9",
+        "filename": "src/writer/spirv/builder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-04-30T19:34:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc4628f0_f4d8d631",
+      "range": {
+        "startLine": 207,
+        "startChar": 7,
+        "endLine": 207,
+        "endChar": 28
+      },
+      "revId": "a8160e9c2e5efc76f60537e05cb254e72979c082",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     }
   ]
 }
