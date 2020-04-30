@@ -1,0 +1,199 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a8a54631_4e85376d",
+        "filename": "src/type_determiner_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 863,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-04-30T18:31:11Z",
+      "side": 1,
+      "message": "You\u0027ll need to add tests for vector-swizzle where the storage class is not kNone, so that you check the pointer case.\n\nSimilarly for Struct accessor (2 tests above)",
+      "revId": "a8160e9c2e5efc76f60537e05cb254e72979c082",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc8fff31_acfe0494",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-04-30T18:31:11Z",
+      "side": 1,
+      "message": "nit: weird name for this.\n\nAlso, I recommend unique\u0027ing these constants.  Can be a future CL",
+      "range": {
+        "startLine": 208,
+        "startChar": 18,
+        "endLine": 208,
+        "endChar": 26
+      },
+      "revId": "a8160e9c2e5efc76f60537e05cb254e72979c082",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9b4c239_af127ef5",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-04-30T18:31:11Z",
+      "side": 1,
+      "message": "array?\n\nIn SPIR-V there is no way to get a randomly indexed value out of an array value. (!)\nWe\u0027ll need a validation rule in WGSL for it.\nFor the non-pointer case, you\u0027ll need an OpCompositeExtract, and the index will have to be a SPIR-V literal (from a WGSL compile-time constant).",
+      "range": {
+        "startLine": 506,
+        "startChar": 66,
+        "endLine": 506,
+        "endChar": 73
+      },
+      "revId": "a8160e9c2e5efc76f60537e05cb254e72979c082",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "347db913_6c6b5709",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-04-30T18:31:11Z",
+      "side": 1,
+      "message": "This doesn\u0027t work on arrays.",
+      "range": {
+        "startLine": 510,
+        "startChar": 30,
+        "endLine": 510,
+        "endChar": 53
+      },
+      "revId": "a8160e9c2e5efc76f60537e05cb254e72979c082",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e2a43b5_716dcbd1",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 535,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-04-30T18:31:11Z",
+      "side": 1,
+      "message": "That\u0027s not right.  It\u0027s perfectly fine to do OpCompositeExtract on it.",
+      "range": {
+        "startLine": 529,
+        "startChar": 0,
+        "endLine": 535,
+        "endChar": 0
+      },
+      "revId": "a8160e9c2e5efc76f60537e05cb254e72979c082",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20329824_68925863",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 706,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-04-30T18:31:11Z",
+      "side": 1,
+      "message": "I\u0027m confused. This only works when the determined result_type is a pointer.\nWhat if it\u0027s not. Do we end up with an empty access_chain_indices vector?  It\u0027s not so clear, and could use a comment either on AccessChainInfo, or at line 691.",
+      "range": {
+        "startLine": 706,
+        "startChar": 5,
+        "endLine": 706,
+        "endChar": 52
+      },
+      "revId": "a8160e9c2e5efc76f60537e05cb254e72979c082",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2b21967_74c82324",
+        "filename": "src/writer/spirv/builder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-04-30T18:31:11Z",
+      "side": 1,
+      "message": "This and the next field need a good definition of what the \"chain source\" is.\nGive a WGSL example.\nLike, if mystruct is a struct of type S with member a, then:\n\nmystruct is the chain source.\nIts source_type here is the deduced result_type we\u0027ve deduced for it, so it\u0027s either S or a pointer-to-S.",
+      "range": {
+        "startLine": 43,
+        "startChar": 8,
+        "endLine": 43,
+        "endChar": 42
+      },
+      "revId": "a8160e9c2e5efc76f60537e05cb254e72979c082",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1c8a73c_4333fc34",
+        "filename": "src/writer/spirv/builder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-04-30T18:31:11Z",
+      "side": 1,
+      "message": "Fun fact.  By rule, SPIR-V access chain indices are always treated as signed integers, regardless of the signedness of their actual type.\n\nBut this is fine.",
+      "revId": "a8160e9c2e5efc76f60537e05cb254e72979c082",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc4628f0_f4d8d631",
+        "filename": "src/writer/spirv/builder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-04-30T18:31:11Z",
+      "side": 1,
+      "message": "FYI. In the WGSL draft I called this a \"subaccessing\" evaluation.\nMight want to point back to that section, currently 2.10 \"Pointer evaluation\"",
+      "range": {
+        "startLine": 207,
+        "startChar": 7,
+        "endLine": 207,
+        "endChar": 28
+      },
+      "revId": "a8160e9c2e5efc76f60537e05cb254e72979c082",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
