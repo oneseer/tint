@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dbc2f70e_3300612e",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-04-30T01:22:06Z",
+      "side": 1,
+      "message": "Can this be done in the loop above? Or do all entry points have to come before any execution modes?",
+      "revId": "3771ff50fa789f1ed8b33eaddd3ab22cd114c7c6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce0edd44_3cbb468e",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-04-30T01:22:06Z",
+      "side": 1,
+      "message": "Why the conversion? Why not just `if (ep-\u003estage() \u003d\u003d ast::PipelineStage::kFragment)` seems clearer to keep it in Tint land?",
+      "revId": "3771ff50fa789f1ed8b33eaddd3ab22cd114c7c6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af1a62b6_898d4fc1",
+        "filename": "src/writer/spirv/builder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-04-30T01:22:06Z",
+      "side": 1,
+      "message": "name is unused?",
+      "revId": "3771ff50fa789f1ed8b33eaddd3ab22cd114c7c6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
