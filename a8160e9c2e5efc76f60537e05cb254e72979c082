@@ -111,6 +111,52 @@
     },
     {
       "key": {
+        "uuid": "00f37d9c_4502427e",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 614,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-04-30T18:44:24Z",
+      "side": 1,
+      "message": ".clear() would have been slightly clearer?",
+      "range": {
+        "startLine": 614,
+        "startChar": 30,
+        "endLine": 614,
+        "endChar": 35
+      },
+      "revId": "a8160e9c2e5efc76f60537e05cb254e72979c082",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88eb71a9_8f2095a7",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 628,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-04-30T18:44:24Z",
+      "side": 1,
+      "message": "Well that saves a little effort.  :-)",
+      "range": {
+        "startLine": 628,
+        "startChar": 52,
+        "endLine": 628,
+        "endChar": 71
+      },
+      "revId": "a8160e9c2e5efc76f60537e05cb254e72979c082",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "20329824_68925863",
         "filename": "src/writer/spirv/builder.cc",
         "patchSetId": 2
@@ -122,6 +168,30 @@
       "writtenOn": "2020-04-30T18:31:11Z",
       "side": 1,
       "message": "I\u0027m confused. This only works when the determined result_type is a pointer.\nWhat if it\u0027s not. Do we end up with an empty access_chain_indices vector?  It\u0027s not so clear, and could use a comment either on AccessChainInfo, or at line 691.",
+      "range": {
+        "startLine": 706,
+        "startChar": 5,
+        "endLine": 706,
+        "endChar": 52
+      },
+      "revId": "a8160e9c2e5efc76f60537e05cb254e72979c082",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18af6c24_00c1bd3f",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 706,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-04-30T18:44:24Z",
+      "side": 1,
+      "message": "Ok, I\u0027ve re-read the code, and yes, access_chain_indices is non-empty if and only if we should generate an access chain.  So all I\u0027d like here is a better comment in the header at the struct def.",
+      "parentUuid": "20329824_68925863",
       "range": {
         "startLine": 706,
         "startChar": 5,
@@ -151,6 +221,23 @@
         "endLine": 43,
         "endChar": 42
       },
+      "revId": "a8160e9c2e5efc76f60537e05cb254e72979c082",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45e0124d_17c25aea",
+        "filename": "src/writer/spirv/builder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-04-30T18:44:24Z",
+      "side": 1,
+      "message": "Needs extra comment: This only gets elements when source_type is a pointer type.",
       "revId": "a8160e9c2e5efc76f60537e05cb254e72979c082",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
