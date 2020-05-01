@@ -451,6 +451,30 @@
     },
     {
       "key": {
+        "uuid": "cb0126da_9dd70a21",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 628,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-05-01T17:14:17Z",
+      "side": 1,
+      "message": "This is the same as what GLSLang does:\n\n```\n         %13 \u003d OpLoad %v4float %a\n         %14 \u003d OpVectorShuffle %v2float %13 %13 0 1\n```",
+      "parentUuid": "7d7349b4_ab07f8b2",
+      "range": {
+        "startLine": 628,
+        "startChar": 52,
+        "endLine": 628,
+        "endChar": 71
+      },
+      "revId": "a8160e9c2e5efc76f60537e05cb254e72979c082",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "20329824_68925863",
         "filename": "src/writer/spirv/builder.cc",
         "patchSetId": 2
