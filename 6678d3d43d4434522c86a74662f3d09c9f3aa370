@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8209a66f_fcde5118",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-05-01T19:14:06Z",
+      "side": 1,
+      "message": "The key question is whether we want to default to UpperLeft, or force explicitness.\nPractically speaking, I think the community group will strongly favour defaulting since no other option is valid for WebGPU, or even Vulkan.",
+      "revId": "6678d3d43d4434522c86a74662f3d09c9f3aa370",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
