@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "119a393f_bf6a4fd3",
+        "filename": "src/type_determiner_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 863,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-05-01T16:25:40Z",
+      "side": 1,
+      "message": "Never mind. The pointer case for single accessor on vector is the very next test here.",
+      "parentUuid": "b9a71e5b_8cd2b0a9",
+      "revId": "a8160e9c2e5efc76f60537e05cb254e72979c082",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dc8fff31_acfe0494",
         "filename": "src/writer/spirv/builder.cc",
         "patchSetId": 2
