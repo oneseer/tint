@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "13bef8cc_9714e3cb",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-05-01T18:59:39Z",
+      "side": 1,
+      "message": "All entry points have to come before any execution modes.\nSection 5 of layout vs section 6.   https://www.khronos.org/registry/spir-v/specs/unified1/SPIRV.html#_a_id_logicallayout_a_logical_layout_of_a_module",
+      "parentUuid": "dbc2f70e_3300612e",
+      "revId": "3771ff50fa789f1ed8b33eaddd3ab22cd114c7c6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ce0edd44_3cbb468e",
         "filename": "src/writer/spirv/builder.cc",
         "patchSetId": 2
@@ -36,6 +54,47 @@
     },
     {
       "key": {
+        "uuid": "fa793cba_00dbaf05",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-05-01T18:59:39Z",
+      "side": 1,
+      "message": "Good idea! This is a leftover from a previous idea.",
+      "parentUuid": "ce0edd44_3cbb468e",
+      "revId": "3771ff50fa789f1ed8b33eaddd3ab22cd114c7c6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4bdfb098_07569d8f",
+        "filename": "src/writer/spirv/builder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-05-01T18:59:39Z",
+      "side": 1,
+      "message": "There is only one use of this now, so I\u0027ll remove this function definition.",
+      "range": {
+        "startLine": 88,
+        "startChar": 4,
+        "endLine": 88,
+        "endChar": 44
+      },
+      "revId": "3771ff50fa789f1ed8b33eaddd3ab22cd114c7c6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "af1a62b6_898d4fc1",
         "filename": "src/writer/spirv/builder.h",
         "patchSetId": 2
@@ -47,6 +106,24 @@
       "writtenOn": "2020-04-30T01:22:06Z",
       "side": 1,
       "message": "name is unused?",
+      "revId": "3771ff50fa789f1ed8b33eaddd3ab22cd114c7c6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb41dfdb_826e799d",
+        "filename": "src/writer/spirv/builder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-05-01T18:59:39Z",
+      "side": 1,
+      "message": "Removed.",
+      "parentUuid": "af1a62b6_898d4fc1",
       "revId": "3771ff50fa789f1ed8b33eaddd3ab22cd114c7c6",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
