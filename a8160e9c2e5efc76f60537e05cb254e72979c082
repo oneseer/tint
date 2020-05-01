@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "b9a71e5b_8cd2b0a9",
+        "filename": "src/type_determiner_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 863,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-05-01T16:10:08Z",
+      "side": 1,
+      "message": "Right, that\u0027s true about multi-letter swizzle.  But you\u0027ll need a pointer case for single-letter vector swizzle, as it\u0027s an accessor.",
+      "parentUuid": "e651a7ce_eab8d207",
+      "revId": "a8160e9c2e5efc76f60537e05cb254e72979c082",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dc8fff31_acfe0494",
         "filename": "src/writer/spirv/builder.cc",
         "patchSetId": 2
@@ -81,6 +99,30 @@
       "revId": "a8160e9c2e5efc76f60537e05cb254e72979c082",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d62c4fa7_26f1f408",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-05-01T16:10:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c9cfc121_c928c273",
+      "range": {
+        "startLine": 208,
+        "startChar": 18,
+        "endLine": 208,
+        "endChar": 26
+      },
+      "revId": "a8160e9c2e5efc76f60537e05cb254e72979c082",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     },
     {
       "key": {
@@ -225,6 +267,30 @@
     },
     {
       "key": {
+        "uuid": "d7061b5e_82446ffa",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 535,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-05-01T16:10:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2e24de41_9f5dece6",
+      "range": {
+        "startLine": 529,
+        "startChar": 0,
+        "endLine": 535,
+        "endChar": 0
+      },
+      "revId": "a8160e9c2e5efc76f60537e05cb254e72979c082",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "00f37d9c_4502427e",
         "filename": "src/writer/spirv/builder.cc",
         "patchSetId": 2
@@ -319,6 +385,30 @@
     },
     {
       "key": {
+        "uuid": "7d7349b4_ab07f8b2",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 628,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-05-01T16:10:08Z",
+      "side": 1,
+      "message": "This second vector operand is a dummy vector that\u0027s ignored.\n\nThe more idiomatic thing from a compiler view is to make a constant vector to be ignored, rather than adding another usage of a real operand.  Minimizing uses of values makes them easier to optimize.  It\u0027s easier to \"see\" that a value can be tossed away.\n\nLLVM would use an undef vector\nI\u0027d use a OpConstantNull vector for the WebGPU case because OpUndef is banned for WebGPU.\nBut either of those would require extra code here to generate the right value ID.\n\nThere\u0027s nothing *wrong* about this. It was slightly out of the ordinary.",
+      "parentUuid": "f446334d_4ebca817",
+      "range": {
+        "startLine": 628,
+        "startChar": 52,
+        "endLine": 628,
+        "endChar": 71
+      },
+      "revId": "a8160e9c2e5efc76f60537e05cb254e72979c082",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "20329824_68925863",
         "filename": "src/writer/spirv/builder.cc",
         "patchSetId": 2
@@ -390,6 +480,30 @@
     },
     {
       "key": {
+        "uuid": "b838529e_93054fab",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 706,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-05-01T16:10:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7428af2f_201afaae",
+      "range": {
+        "startLine": 706,
+        "startChar": 5,
+        "endLine": 706,
+        "endChar": 52
+      },
+      "revId": "a8160e9c2e5efc76f60537e05cb254e72979c082",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b2b21967_74c82324",
         "filename": "src/writer/spirv/builder.h",
         "patchSetId": 2
@@ -437,6 +551,30 @@
     },
     {
       "key": {
+        "uuid": "949991b1_e0d9a140",
+        "filename": "src/writer/spirv/builder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-05-01T16:10:08Z",
+      "side": 1,
+      "message": "yes, much better!",
+      "parentUuid": "71b4e530_d353bf88",
+      "range": {
+        "startLine": 43,
+        "startChar": 8,
+        "endLine": 43,
+        "endChar": 42
+      },
+      "revId": "a8160e9c2e5efc76f60537e05cb254e72979c082",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "45e0124d_17c25aea",
         "filename": "src/writer/spirv/builder.h",
         "patchSetId": 2
@@ -451,6 +589,24 @@
       "revId": "a8160e9c2e5efc76f60537e05cb254e72979c082",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1007d264_3d94d074",
+        "filename": "src/writer/spirv/builder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-05-01T16:10:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "45e0124d_17c25aea",
+      "revId": "a8160e9c2e5efc76f60537e05cb254e72979c082",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     },
     {
       "key": {
