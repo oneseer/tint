@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d42725dd_252cfc62",
+        "filename": "src/writer/spirv/builder_assign_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-05-01T16:37:38Z",
+      "side": 1,
+      "message": "var[1] \u003d 1.0;",
+      "range": {
+        "startLine": 245,
+        "startChar": 5,
+        "endLine": 245,
+        "endChar": 14
+      },
+      "revId": "b09bfbb84b75174a59087472962af697df5580ec",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
