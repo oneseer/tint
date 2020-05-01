@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bdf7e0af_208c5e19",
+        "filename": "src/writer/spirv/builder_accessor_expression_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-05-01T16:41:59Z",
+      "side": 1,
+      "message": "Not quite\n\n// ary : vec3\u003cf32\u003e;\n// idx : i32;\n// ary[idx]",
+      "range": {
+        "startLine": 93,
+        "startChar": 0,
+        "endLine": 94,
+        "endChar": 24
+      },
+      "revId": "aafa087bf595fcebdb262db52dedc2f86b289098",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
