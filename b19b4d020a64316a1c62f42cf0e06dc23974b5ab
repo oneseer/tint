@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4568fce1_afcc8172",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1166,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-05-04T17:03:37Z",
+      "side": 1,
+      "message": "Implies we never cast to a pointer.  Which is correct.\nI filed https://bugs.chromium.org/p/tint/issues/detail?id\u003d73 for the validation rule",
+      "revId": "b19b4d020a64316a1c62f42cf0e06dc23974b5ab",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
