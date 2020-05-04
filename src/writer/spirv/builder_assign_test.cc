@@ -69,11 +69,12 @@ TEST_F(BuilderTest, Assign_Var) {
 
   EXPECT_EQ(DumpInstructions(b.types()), R"(%3 = OpTypeFloat 32
 %2 = OpTypePointer Output %3
-%1 = OpVariable %2 Output
-%4 = OpConstant %3 1
+%4 = OpConstantNull %3
+%1 = OpVariable %2 Output %4
+%5 = OpConstant %3 1
 )");
 
-  EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()), R"(OpStore %1 %4
+  EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()), R"(OpStore %1 %5
 )");
 }
 
