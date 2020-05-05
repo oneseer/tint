@@ -22,6 +22,10 @@ F32Type::F32Type() = default;
 
 F32Type::~F32Type() = default;
 
+uint32_t F32Type::GetStd140Size() const {
+  return 4;
+}
+
 bool F32Type::IsF32() const {
   return true;
 }

@@ -35,6 +35,9 @@ class BoolType : public Type {
   /// @returns true if the type is a bool type
   bool IsBool() const override;
 
+  /// @returns the size of the type based on STD140 rules
+  uint32_t GetStd140Size() const override;
+
   /// @returns the name for this type
   std::string type_name() const override;
 };

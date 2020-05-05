@@ -32,6 +32,9 @@ class F32Type : public Type {
   F32Type(F32Type&&) = default;
   ~F32Type() override;
 
+  /// @returns the size of the type based on STD140 rules
+  uint32_t GetStd140Size() const override;
+
   /// @returns true if the type is an f32 type
   bool IsF32() const override;
 

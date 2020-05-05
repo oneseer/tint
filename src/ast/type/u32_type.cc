@@ -24,6 +24,10 @@ U32Type::~U32Type() = default;
 
 U32Type::U32Type(U32Type&&) = default;
 
+uint32_t U32Type::GetStd140Size() const {
+  return 4;
+}
+
 bool U32Type::IsU32() const {
   return true;
 }

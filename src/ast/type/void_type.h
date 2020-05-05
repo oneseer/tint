@@ -32,6 +32,9 @@ class VoidType : public Type {
   VoidType(VoidType&&);
   ~VoidType() override;
 
+  /// @returns the size of the type based on STD140 rules
+  uint32_t GetStd140Size() const override;
+
   /// @returns true if the type is a void type
   bool IsVoid() const override;
 

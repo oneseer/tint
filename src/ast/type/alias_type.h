@@ -34,6 +34,9 @@ class AliasType : public Type {
   AliasType(AliasType&&) = default;
   ~AliasType() override;
 
+  /// @returns the size of the type based on STD140 rules
+  uint32_t GetStd140Size() const override;
+
   /// @returns true if the type is an alias type
   bool IsAlias() const override;
 

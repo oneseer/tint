@@ -30,6 +30,10 @@ VectorType::VectorType(VectorType&&) = default;
 
 VectorType::~VectorType() = default;
 
+uint32_t VectorType::GetStd140Size() const {
+  return subtype_->GetStd140Size() * size_;
+}
+
 bool VectorType::IsVector() const {
   return true;
 }

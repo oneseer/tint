@@ -40,6 +40,9 @@ class Type {
   Type(Type&&) = default;
   virtual ~Type();
 
+  /// @returns the size of the type based on STD140 rules
+  virtual uint32_t GetStd140Size() const = 0;
+
   /// @returns true if the type is an alias type
   virtual bool IsAlias() const;
   /// @returns true if the type is an array type

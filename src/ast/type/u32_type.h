@@ -32,6 +32,9 @@ class U32Type : public Type {
   U32Type(U32Type&&);
   ~U32Type() override;
 
+  /// @returns the size of the type based on STD140 rules
+  uint32_t GetStd140Size() const override;
+
   /// @returns true if the type is a u32 type
   bool IsU32() const override;
 

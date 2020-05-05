@@ -39,6 +39,9 @@ class ArrayType : public Type {
   ArrayType(ArrayType&&);
   ~ArrayType() override;
 
+  /// @returns the size of the type based on STD140 rules
+  uint32_t GetStd140Size() const override;
+
   /// @returns true if the type is an array type
   bool IsArray() const override;
   /// @returns true if this is a runtime array.

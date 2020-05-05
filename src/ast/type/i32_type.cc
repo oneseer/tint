@@ -22,6 +22,10 @@ I32Type::I32Type() = default;
 
 I32Type::~I32Type() = default;
 
+uint32_t I32Type::GetStd140Size() const {
+  return 4;
+}
+
 bool I32Type::IsI32() const {
   return true;
 }
