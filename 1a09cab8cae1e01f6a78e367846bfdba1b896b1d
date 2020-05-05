@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "58ca389b_01d75238",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 507,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-05-05T14:14:13Z",
+      "side": 1,
+      "message": "nit: it\u0027s a bit mysterious why the kNone is here.\nIf I remember correctly it\u0027s for a const declaration, but that will have an initializer. So this is a redundant case.",
+      "range": {
+        "startLine": 507,
+        "startChar": 1,
+        "endLine": 507,
+        "endChar": 59
+      },
+      "revId": "1a09cab8cae1e01f6a78e367846bfdba1b896b1d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
