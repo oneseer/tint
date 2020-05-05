@@ -22,6 +22,30 @@
       "revId": "1a09cab8cae1e01f6a78e367846bfdba1b896b1d",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6eea7167_3412e33c",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 507,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-05-05T14:21:12Z",
+      "side": 1,
+      "message": "It\u0027s historic and hasn\u0027t caught up with current WGSL spec. Previously you could have a `var a : i32` at module scope by the CG decided that has to be `var\u003cprivate\u003e a : i32`.",
+      "parentUuid": "58ca389b_01d75238",
+      "range": {
+        "startLine": 507,
+        "startChar": 1,
+        "endLine": 507,
+        "endChar": 59
+      },
+      "revId": "1a09cab8cae1e01f6a78e367846bfdba1b896b1d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
     }
   ]
 }
