@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3cbc281d_75ba0a1f",
+        "filename": "src/ast/type/alias_type.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-05-05T17:52:51Z",
+      "side": 1,
+      "message": "For alias, I don\u0027t think so, the type inside the alias is the size of the alias as it\u0027s just another name for that type.",
+      "parentUuid": "53064ca5_6d3fff49",
+      "range": {
+        "startLine": 31,
+        "startChar": 1,
+        "endLine": 31,
+        "endChar": 35
+      },
+      "revId": "f4b3483b45c1f3be23773b19734852d96a84c0e2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9ae29263_bf5c1e28",
         "filename": "src/ast/type/bool_type.cc",
         "patchSetId": 1
@@ -36,6 +60,24 @@
       "writtenOn": "2020-05-05T17:37:34Z",
       "side": 1,
       "message": "Worth a comment that bool isn\u0027t allowed in UBO or SSBO.  So this is an assumption about a conversion to a uint.",
+      "revId": "f4b3483b45c1f3be23773b19734852d96a84c0e2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "045c26aa_4ad378d3",
+        "filename": "src/ast/type/bool_type.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-05-05T17:52:51Z",
+      "side": 1,
+      "message": "Should that be an error? I\u0027m planning on doing a second CL which adds a bunch of tests around these size calculations, will update this in that CL and add error returns if necessary.",
+      "parentUuid": "9ae29263_bf5c1e28",
       "revId": "f4b3483b45c1f3be23773b19734852d96a84c0e2",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "4a1b3bef_c6fb8007",
+        "filename": "src/ast/type/type.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-05-05T17:52:51Z",
+      "side": 1,
+      "message": "Will add if needed when I do full STD140 layout work. I\u0027ve got a bunch of code in Amber that does this I can crib from.",
+      "parentUuid": "4ec5a9d8_c360616a",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 45
+      },
+      "revId": "f4b3483b45c1f3be23773b19734852d96a84c0e2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2a29d795_9a8f7e51",
         "filename": "src/writer/spirv/builder.cc",
         "patchSetId": 1
@@ -76,6 +142,24 @@
       "writtenOn": "2020-05-05T17:37:34Z",
       "side": 1,
       "message": "That\u0027s too broad.  For plain Vulkan (not variable-pointers), it\u0027s limited to arrays used for certain storage classes.",
+      "revId": "f4b3483b45c1f3be23773b19734852d96a84c0e2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b57c0813_16aec7fe",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1495,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-05-05T17:52:51Z",
+      "side": 1,
+      "message": "Removed the comment, there is no harm in emitting the stride, correct? Until we need to make this smarter it\u0027s simplest to just emit unless we explicitly shouldn\u0027t.",
+      "parentUuid": "2a29d795_9a8f7e51",
       "revId": "f4b3483b45c1f3be23773b19734852d96a84c0e2",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
