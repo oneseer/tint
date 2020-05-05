@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "53064ca5_6d3fff49",
+        "filename": "src/ast/type/alias_type.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-05-05T17:37:34Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this round up to a multiple of 16??",
+      "range": {
+        "startLine": 31,
+        "startChar": 1,
+        "endLine": 31,
+        "endChar": 35
+      },
+      "revId": "f4b3483b45c1f3be23773b19734852d96a84c0e2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ae29263_bf5c1e28",
+        "filename": "src/ast/type/bool_type.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-05-05T17:37:34Z",
+      "side": 1,
+      "message": "Worth a comment that bool isn\u0027t allowed in UBO or SSBO.  So this is an assumption about a conversion to a uint.",
+      "revId": "f4b3483b45c1f3be23773b19734852d96a84c0e2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ec5a9d8_c360616a",
+        "filename": "src/ast/type/type.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-05-05T17:37:34Z",
+      "side": 1,
+      "message": "Will also need a base alignment query.\n\nhttps://github.com/KhronosGroup/SPIRV-Tools/blob/d2b486219495594f2e5d0e8d457fc234a3460b3b/source/val/validate_decorations.cpp#L159",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 45
+      },
+      "revId": "f4b3483b45c1f3be23773b19734852d96a84c0e2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a29d795_9a8f7e51",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1495,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-05-05T17:37:34Z",
+      "side": 1,
+      "message": "That\u0027s too broad.  For plain Vulkan (not variable-pointers), it\u0027s limited to arrays used for certain storage classes.",
+      "revId": "f4b3483b45c1f3be23773b19734852d96a84c0e2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
