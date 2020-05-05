@@ -37,6 +37,7 @@ TEST_F(UintLiteralTest, Is) {
   EXPECT_FALSE(u.IsInt());
   EXPECT_FALSE(u.IsFloat());
   EXPECT_TRUE(u.IsUint());
+  EXPECT_FALSE(u.IsNull());
 }
 
 TEST_F(UintLiteralTest, ToStr) {
