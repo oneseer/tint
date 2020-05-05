@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "7ec2a452_d09bf78b",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 969,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-05-05T21:15:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5732ebda_12ef31bb",
+      "revId": "535d6ff0c57a7fe26cd69df1d4a00e89abf66a54",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ad625d43_2256e2c6",
         "filename": "src/reader/spirv/function.cc",
         "patchSetId": 9
@@ -33,6 +51,24 @@
       "revId": "535d6ff0c57a7fe26cd69df1d4a00e89abf66a54",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5fd90c9_aaf16e93",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 977,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-05-05T21:15:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad625d43_2256e2c6",
+      "revId": "535d6ff0c57a7fe26cd69df1d4a00e89abf66a54",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "36069685_db8efcf0",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1016,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-05-05T21:15:50Z",
+      "side": 1,
+      "message": "It\u0027s guaranteed to exist.  I can add the assert here.",
+      "parentUuid": "ab906516_bc9005de",
+      "revId": "535d6ff0c57a7fe26cd69df1d4a00e89abf66a54",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3aaa5976_7881ac70",
         "filename": "src/reader/spirv/function.cc",
         "patchSetId": 9
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "62b9987d_bb073487",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1133,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-05-05T21:15:50Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3aaa5976_7881ac70",
+      "revId": "535d6ff0c57a7fe26cd69df1d4a00e89abf66a54",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "72190069_9e85a799",
         "filename": "src/reader/spirv/function.h",
         "patchSetId": 9
@@ -81,6 +153,24 @@
       "writtenOn": "2020-05-05T19:24:39Z",
       "side": 1,
       "message": "Why does this one have `To` in the name but not others?",
+      "revId": "535d6ff0c57a7fe26cd69df1d4a00e89abf66a54",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "978f5622_55868cb2",
+        "filename": "src/reader/spirv/function.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-05-05T21:15:50Z",
+      "side": 1,
+      "message": "To make it clear that it\u0027s *to* the merge but not a merge block itself.",
+      "parentUuid": "72190069_9e85a799",
       "revId": "535d6ff0c57a7fe26cd69df1d4a00e89abf66a54",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
@@ -104,6 +194,24 @@
     },
     {
       "key": {
+        "uuid": "023d43e1_7304e624",
+        "filename": "src/reader/spirv/function.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-05-05T21:15:50Z",
+      "side": 1,
+      "message": "SPIR-V spec has a term \"break block\" and \"continue block\" meaning blocks having branch to the merge of a loop, or to the continue target of a loop.\nSo I\u0027m matching the terminology there.\n\nI\u0027ll update the comment to describe that.",
+      "parentUuid": "9480cf05_fdd31b09",
+      "revId": "535d6ff0c57a7fe26cd69df1d4a00e89abf66a54",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3cf81c46_4cbc7e49",
         "filename": "src/reader/spirv/function.h",
         "patchSetId": 9
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "5d0f7609_89eeb206",
+        "filename": "src/reader/spirv/function.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-05-05T21:15:50Z",
+      "side": 1,
+      "message": "It is, but it\u0027s a mapping only for successors of this block.",
+      "parentUuid": "3cf81c46_4cbc7e49",
+      "revId": "535d6ff0c57a7fe26cd69df1d4a00e89abf66a54",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1fee8eea_bce8ede5",
         "filename": "src/reader/spirv/function.h",
         "patchSetId": 9
@@ -135,6 +261,24 @@
       "revId": "535d6ff0c57a7fe26cd69df1d4a00e89abf66a54",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6dda01c0_64e859f1",
+        "filename": "src/reader/spirv/function.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-05-05T21:15:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1fee8eea_bce8ede5",
+      "revId": "535d6ff0c57a7fe26cd69df1d4a00e89abf66a54",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     }
   ]
 }
