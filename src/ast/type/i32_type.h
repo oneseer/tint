@@ -32,6 +32,9 @@ class I32Type : public Type {
   I32Type(I32Type&&) = default;
   ~I32Type() override;
 
+  /// @returns the size of the type based on STD140 rules
+  uint32_t GetStd140Size() const override;
+
   /// @returns true if the type is an i32 type
   bool IsI32() const override;
 

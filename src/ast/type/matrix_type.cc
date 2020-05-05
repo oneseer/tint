@@ -28,6 +28,11 @@ MatrixType::MatrixType(Type* subtype, uint32_t rows, uint32_t columns)
   assert(columns < 5);
 }
 
+uint32_t MatrixType::GetStd140Size() const {
+  // TODO(dsinclair): Implement
+  return 0;
+}
+
 bool MatrixType::IsMatrix() const {
   return true;
 }

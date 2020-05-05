@@ -22,6 +22,10 @@ BoolType::BoolType() = default;
 
 BoolType::~BoolType() = default;
 
+uint32_t BoolType::GetStd140Size() const {
+  return 4;
+}
+
 bool BoolType::IsBool() const {
   return true;
 }

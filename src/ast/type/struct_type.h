@@ -35,11 +35,19 @@ class StructType : public Type {
   StructType(StructType&&);
   ~StructType() override;
 
+  /// @returns the size of the type based on STD140 rules
+  uint32_t GetStd140Size() const override;
+
   /// Sets the name of the struct
   /// @param name the name to set
   void set_name(const std::string& name) { name_ = name; }
   /// @returns the struct name
   const std::string& name() const { return name_; }
+
+  /// @returns true if the struct has a block decoration
+  bool IsBlockDecorated() const {
+    return struct_->decoration() == StructDecoration::kBlock;
+  }
 
   /// @returns true if the type is a struct type
   bool IsStruct() const override;

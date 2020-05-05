@@ -24,6 +24,10 @@ VoidType::VoidType(VoidType&&) = default;
 
 VoidType::~VoidType() = default;
 
+uint32_t VoidType::GetStd140Size() const {
+  return 0;
+}
+
 bool VoidType::IsVoid() const {
   return true;
 }

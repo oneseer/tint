@@ -21,6 +21,11 @@ namespace type {
 PointerType::PointerType(Type* subtype, StorageClass storage_class)
     : subtype_(subtype), storage_class_(storage_class) {}
 
+uint32_t PointerType::GetStd140Size() const {
+  // TODO(dsinclair): implement
+  return 0;
+}
+
 bool PointerType::IsPointer() const {
   return true;
 }

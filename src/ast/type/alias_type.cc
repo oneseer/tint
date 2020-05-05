@@ -27,6 +27,10 @@ AliasType::AliasType(const std::string& name, Type* subtype)
 
 AliasType::~AliasType() = default;
 
+uint32_t AliasType::GetStd140Size() const {
+  return subtype_->GetStd140Size();
+}
+
 bool AliasType::IsAlias() const {
   return true;
 }

@@ -27,6 +27,10 @@ ArrayType::ArrayType(ArrayType&&) = default;
 
 ArrayType::~ArrayType() = default;
 
+uint32_t ArrayType::GetStd140Size() const {
+  return subtype_->GetStd140Size() * size_;
+}
+
 bool ArrayType::IsArray() const {
   return true;
 }

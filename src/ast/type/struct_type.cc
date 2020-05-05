@@ -25,6 +25,16 @@ StructType::StructType(std::unique_ptr<Struct> impl)
 
 StructType::StructType(StructType&&) = default;
 
+uint32_t StructType::GetStd140Size() const {
+  // TODO(dsinclair): This is wrong and needs to follow the 140 rules
+
+  uint32_t size = 0;
+  for (const auto& member : struct_->members()) {
+    size += member->type()->GetStd140Size();
+  }
+  return size;
+}
+
 bool StructType::IsStruct() const {
   return true;
 }

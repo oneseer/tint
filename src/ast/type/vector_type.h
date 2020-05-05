@@ -34,6 +34,9 @@ class VectorType : public Type {
   VectorType(VectorType&&);
   ~VectorType() override;
 
+  /// @returns the size of the type based on STD140 rules
+  uint32_t GetStd140Size() const override;
+
   /// @returns true if the type is a vector type
   bool IsVector() const override;
 
