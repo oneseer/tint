@@ -105,6 +105,8 @@ set(TINT_LIB_SRCS
   ast/node.h
   ast/nop_statement.cc
   ast/nop_statement.h
+  ast/null_literal.cc
+  ast/null_literal.h
   ast/pipeline_stage.cc
   ast/pipeline_stage.h
   ast/return_statement.cc
