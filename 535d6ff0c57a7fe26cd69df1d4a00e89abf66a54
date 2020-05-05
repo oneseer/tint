@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5732ebda_12ef31bb",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 969,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-05-05T19:24:39Z",
+      "side": 1,
+      "message": "nit: The rest of this code does `\u003d\u003d 0` instead of `0 \u003d\u003d`",
+      "revId": "535d6ff0c57a7fe26cd69df1d4a00e89abf66a54",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad625d43_2256e2c6",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 977,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-05-05T19:24:39Z",
+      "side": 1,
+      "message": "nit: uint32_t?",
+      "revId": "535d6ff0c57a7fe26cd69df1d4a00e89abf66a54",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab906516_bc9005de",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1016,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-05-05T19:24:39Z",
+      "side": 1,
+      "message": "You sometimes assert this exist, and others we don\u0027t, does it matter in these cases or is it guaranteed to exist?",
+      "revId": "535d6ff0c57a7fe26cd69df1d4a00e89abf66a54",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3aaa5976_7881ac70",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1133,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-05-05T19:24:39Z",
+      "side": 1,
+      "message": "nit: I\u0027d take the need for these comments to signify this should be broken into smaller methods, but also happy if that happens at some future time.",
+      "revId": "535d6ff0c57a7fe26cd69df1d4a00e89abf66a54",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72190069_9e85a799",
+        "filename": "src/reader/spirv/function.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-05-05T19:24:39Z",
+      "side": 1,
+      "message": "Why does this one have `To` in the name but not others?",
+      "revId": "535d6ff0c57a7fe26cd69df1d4a00e89abf66a54",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9480cf05_fdd31b09",
+        "filename": "src/reader/spirv/function.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-05-05T19:24:39Z",
+      "side": 1,
+      "message": "Why not `LoopMerge` ?",
+      "revId": "535d6ff0c57a7fe26cd69df1d4a00e89abf66a54",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3cf81c46_4cbc7e49",
+        "filename": "src/reader/spirv/function.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-05-05T19:24:39Z",
+      "side": 1,
+      "message": "Is the word `successor` needed? Isn\u0027t this just mapping a block id to a kind?",
+      "revId": "535d6ff0c57a7fe26cd69df1d4a00e89abf66a54",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1fee8eea_bce8ede5",
+        "filename": "src/reader/spirv/function.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-05-05T19:24:39Z",
+      "side": 1,
+      "message": "nit: for a loop or continue ?",
+      "revId": "535d6ff0c57a7fe26cd69df1d4a00e89abf66a54",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
