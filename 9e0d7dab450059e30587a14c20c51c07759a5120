@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "98222001_433eaa0d",
+        "filename": "src/reader/spirv/function.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-05-06T18:31:23Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "eddb4ea2_35761403",
+      "range": {
+        "startLine": 48,
+        "startChar": 2,
+        "endLine": 48,
+        "endChar": 15
+      },
+      "revId": "9e0d7dab450059e30587a14c20c51c07759a5120",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5eac94c2_9070614a",
         "filename": "src/reader/spirv/function.h",
         "patchSetId": 1
@@ -42,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "26b2f9a3_69afc7be",
+        "filename": "src/reader/spirv/function.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-05-06T18:31:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5eac94c2_9070614a",
+      "revId": "9e0d7dab450059e30587a14c20c51c07759a5120",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "80169e4a_6e7f0b6f",
         "filename": "src/reader/spirv/function.h",
         "patchSetId": 1
@@ -56,6 +98,24 @@
       "revId": "9e0d7dab450059e30587a14c20c51c07759a5120",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d3db6d4_f412952e",
+        "filename": "src/reader/spirv/function.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-05-06T18:31:23Z",
+      "side": 1,
+      "message": "That\u0027s probably better.  I\u0027ll rename this in a future CL when all the associated edge-classification code is fully detecting kSwitchBreak.\nWill insert a TODO here.",
+      "parentUuid": "80169e4a_6e7f0b6f",
+      "revId": "9e0d7dab450059e30587a14c20c51c07759a5120",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     }
   ]
 }
