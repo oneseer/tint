@@ -22,6 +22,40 @@
       "revId": "9e0d7dab450059e30587a14c20c51c07759a5120",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5eac94c2_9070614a",
+        "filename": "src/reader/spirv/function.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-05-06T13:23:49Z",
+      "side": 1,
+      "message": "nit: kLoopBreaka",
+      "revId": "9e0d7dab450059e30587a14c20c51c07759a5120",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80169e4a_6e7f0b6f",
+        "filename": "src/reader/spirv/function.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-05-06T13:23:49Z",
+      "side": 1,
+      "message": "Any reason not to call it kIfBreak?",
+      "revId": "9e0d7dab450059e30587a14c20c51c07759a5120",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
     }
   ]
 }
