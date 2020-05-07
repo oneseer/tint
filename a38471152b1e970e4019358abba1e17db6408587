@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ef088c7f_c64e158c",
+        "filename": "src/reader/spirv/construct.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-05-07T13:44:23Z",
+      "side": 1,
+      "message": "This feels like there is a missing word in the \u0027A construct encloses itself` statement. A loop construct? Or does this mean that if there is no nearest enclosing loop construct it will point to itself?",
+      "revId": "a38471152b1e970e4019358abba1e17db6408587",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11e17d7a_d5f2c907",
+        "filename": "src/reader/spirv/construct.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-05-07T13:44:23Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "a38471152b1e970e4019358abba1e17db6408587",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
