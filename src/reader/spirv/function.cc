@@ -28,9 +28,12 @@
 #include "src/ast/assignment_statement.h"
 #include "src/ast/binary_expression.h"
 #include "src/ast/identifier_expression.h"
+#include "src/ast/if_statement.h"
+#include "src/ast/loop_statement.h"
 #include "src/ast/member_accessor_expression.h"
 #include "src/ast/scalar_constructor_expression.h"
 #include "src/ast/storage_class.h"
+#include "src/ast/switch_statement.h"
 #include "src/ast/uint_literal.h"
 #include "src/ast/unary_op.h"
 #include "src/ast/unary_op_expression.h"
@@ -368,7 +371,7 @@ FunctionEmitter::FunctionEmitter(ParserImpl* pi,
       fail_stream_(pi->fail_stream()),
       namer_(pi->namer()),
       function_(function) {
-  statements_stack_.emplace_back(StatementBlock{ast::StatementList{},nullptr});
+  PushNewStatementBlock(nullptr);
 }
 
 FunctionEmitter::~FunctionEmitter() = default;
@@ -378,9 +381,19 @@ const ast::StatementList& FunctionEmitter::ast_body() {
   return statements_stack_[0].statements;
 }
 
-void FunctionEmitter::AddStatement(std::unique_ptr<ast::Statement> statement) {
+ast::Statement* FunctionEmitter::AddStatement(
+    std::unique_ptr<ast::Statement> statement) {
   assert(!statements_stack_.empty());
+  auto* result = statement.get();
   statements_stack_.back().statements.emplace_back(std::move(statement));
+  return result;
+}
+
+ast::Statement* FunctionEmitter::LastStatement() {
+  assert(!statements_stack_.empty());
+  const auto& statement_list = statements_stack_.back().statements;
+  assert(!statement_list.empty());
+  return statement_list.back().get();
 }
 
 bool FunctionEmitter::Emit() {
@@ -498,6 +511,9 @@ bool FunctionEmitter::EmitBody() {
   if (!FindIfSelectionInternalHeaders()) {
     return false;
   }
+
+  // TODO(dneto): register phis
+  // TODO(dneto): register SSA values which need to be hoisted
 
   if (!EmitFunctionVariables()) {
     return false;
@@ -1424,14 +1440,144 @@ TypedExpression FunctionEmitter::MakeExpression(uint32_t id) {
 }
 
 bool FunctionEmitter::EmitFunctionBodyStatements() {
-  // TODO(dneto): For now, emit only regular statements in the entry block.
-  // We'll use assignments as markers in the tests, to be able to tell where
-  // code is placed in control flow. First prove that we can emit assignments.
-  return EmitStatementsInBasicBlock(*function_.entry());
+  // Dump the basic blocks in order, grouped by construct.
+
+  // We detect a transition from one construct to the next by comparing to
+  // the construct for the previous block.  For the initial block, the previous
+  // construct is the synthetic construct representing the entire function.
+
+  assert(!constructs_.empty());
+  const Construct* prev_construct = constructs_[0].get();
+  assert(prev_construct != nullptr);
+  assert(prev_construct->kind = Construct::kFunction);
+
+  for (auto block_id : block_order()) {
+    const auto* block_info = GetBlockInfo(block_id);
+    EmitBasicBlock(*block_info, prev_construct);
+    prev_construct = block_info->construct;
+    assert(prev_construct != nullptr);
+  }
+  return success();
 }
 
-bool FunctionEmitter::EmitStatementsInBasicBlock(
-    const spvtools::opt::BasicBlock& bb) {
+bool FunctionEmitter::EmitBasicBlock(const BlockInfo& block_info,
+                                     const Construct* const prev_construct) {
+  assert(prev_construct != nullptr);
+  const Construct* construct = block_info.construct;
+
+  bool emitted_statements = false;
+
+  // TODO(dneto): close off previous constructs.
+
+  // TODO(dneto): emit switch_internal_clauses
+  // TODO(dneto): emit if_internal_clauses
+
+  if (construct != prev_construct) {
+    // Transition from one construct to another.
+    switch(construct->kind) {
+      case Construct::kFunction:
+        // We've already created the body, and are currently filling it.
+        break;
+
+      case Construct::kIfSelection:
+        if (construct->depth > prev_construct->depth) {
+          auto* if_stmt =
+              AddStatement(std::make_unique<ast::IfStatement>())->AsIf();
+          // Schedule completion of the "then" block.
+          PushNewStatementBlock([this, if_stmt](StatementBlock* s) {
+            if_stmt->set_body(std::move(s->statements));
+            statements_stack_.pop_back();
+          });
+          // Emit the diverging branch.
+          if (!EmitSelectionHeadTerminator(block_info)) {
+            return false;
+          }
+          emitted_statements = true;
+        }
+        break;
+
+      case Construct::kSwitchSelection:
+        if (construct->depth > prev_construct->depth) {
+          auto* switch_stmt =
+              AddStatement(std::make_unique<ast::SwitchStatement>())
+                  ->AsSwitch();
+          // Schedule completion of the "then" block.
+          PushNewStatementBlock([this, switch_stmt](StatementBlock* s) {
+            switch_stmt->set_body(std::move(s->cases));
+            statements_stack_.pop_back();
+          });
+          // Emit the statements leading up to the diverging branch.
+          // For example, this could be the if condition evaluation, or
+          // the switch selector value.
+          if (!EmitStatementsInBasicBlock(block_info)) {
+            return false;
+          }
+          // Emit the diverging branch.
+          if (!EmitSelectionHeadTerminator(block_info)) {
+            return false;
+          }
+          emitted_statements = true;
+        }
+        break;
+
+      case Construct::kContinue:
+        if (block_info.is_single_block_loop) {
+          // Start a loop construct.  It won't have a continue construct.
+          auto* loop =
+              AddStatement(std::make_unique<ast::LoopStatement>())->AsLoop();
+          PushNewStatementBlock([this, loop](StatementBlock* s) {
+            loop->set_body(std::move(s->statements));
+            statements_stack_.pop_back();
+          });
+        } else if ((construct->depth == prev_construct->depth) &&
+                   (prev_construct->kind == Construct::kLoop)) {
+          // A continue construct has the same depth as its associated loop
+          // construct. Start a continue construct.
+          auto* loop_candidate = LastStatement();
+          if (!loop_candidate->IsLoop()) {
+            return Fail() << "internal error: starting continue construct, "
+                             "expected loop on top of stack";
+          }
+          auto* loop = loop_candidate->AsLoop();
+          PushNewStatementBlock([this, loop](StatementBlock* s) {
+            loop->set_continuing(std::move(s->statements));
+            statements_stack_.pop_back();
+          });
+        }
+        break;
+      case Construct::kLoop:
+        if (construct->depth > prev_construct->depth) {
+          auto* loop =
+              AddStatement(std::make_unique<ast::LoopStatement>())->AsLoop();
+          PushNewStatementBlock([this, loop](StatementBlock* s) {
+            loop->set_body(std::move(s->statements));
+            statements_stack_.pop_back();
+          });
+        }
+        break;
+    }
+  }
+
+  if (!emitted_statements) {
+      if (!EmitStatementsInBasicBlock(block_info)) {
+        return false;
+      }
+  }
+  if (!EmitNormalTerminator(block_info)) {
+  }
+  return success();
+}
+
+bool FunctionEmitter::EmitSelectionHeadTerminator(const BlockInfo&) {
+  return true;
+}
+
+bool FunctionEmitter::EmitNormalTerminator(const BlockInfo&) {
+  return true;
+}
+
+bool FunctionEmitter::EmitStatementsInBasicBlock(const BlockInfo& block_info) {
+  const spvtools::opt::BasicBlock& bb = *(block_info.basic_block);
   const auto* terminator = bb.terminator();
   const auto* merge = bb.GetMergeInst();  // Might be nullptr
   // Emit regular statements.

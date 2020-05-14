@@ -28,8 +28,10 @@
 #include "source/opt/instruction.h"
 #include "source/opt/ir_context.h"
 #include "source/opt/type_manager.h"
+#include "src/ast/case_statement.h"
 #include "src/ast/expression.h"
 #include "src/ast/module.h"
+#include "src/ast/statement.h"
 #include "src/reader/spirv/construct.h"
 #include "src/reader/spirv/fail_stream.h"
 #include "src/reader/spirv/namer.h"
@@ -269,10 +271,21 @@ class FunctionEmitter {
   /// @returns false if emission failed.
   bool EmitFunctionBodyStatements();
 
-  /// Emits a basic block
-  /// @param bb internal representation of the basic block
+  /// Emits a basic block.
+  /// @param block_info the block to emit
+  /// @param prev_construct the construct for the previous basic block or
+  /// nullptr
   /// @returns false if emission failed.
-  bool EmitStatementsInBasicBlock(const spvtools::opt::BasicBlock& bb);
+  bool EmitBasicBlock(const BlockInfo& block_info,
+                      const Construct* const prev_construct);
+
+  /// Emits the non-control parts of a basic block.
+  /// @param block_info the block to emit
+  /// @returns false if emission failed
+  bool EmitStatementsInBasicBlock(const BlockInfo& block_info);
+
+  bool EmitSelectionHeadTerminator(const BlockInfo& block_info);
+  bool EmitNormalTerminator(const BlockInfo& block_info);
 
   /// Emits a normal instruction: not a terminator, label, or variable
   /// declaration.
@@ -348,7 +361,36 @@ class FunctionEmitter {
   BlockInfo* HeaderIfBreakable(const Construct* c);
 
   /// Appends a new statement to the top of the statement stack.
-  void AddStatement(std::unique_ptr<ast::Statement> statement);
+  /// @param statement the new statement
+  /// @returns a pointer to the statement.
+  ast::Statement* AddStatement(std::unique_ptr<ast::Statement> statement);
+
+  /// @returns the last statetment in the top of the statement stack.
+  ast::Statement* LastStatement();
+
+  struct StatementBlock;
+  using CompletionAction = std::function<void(StatementBlock*)>;
+
+  // A StatementBlock represents a braced-list of statements while it is being
+  // constructed.
+  struct StatementBlock {
+    // Only one of |statements| or |cases| is active.
+    // The list of statements being built.
+    ast::StatementList statements;
+    // The list of cases being built, for a switch.
+    ast::CaseStatementList cases;
+    // The completion action finishes processing this statement block.  It is
+    // responsible for popping this statement block off the top of the
+    // statements stack.
+    CompletionAction completion_action;
+  };
+
+  /// Pushes an empty statement block onto the statements stack.
+  /// @param action the completion action for this block
+  void PushNewStatementBlock(CompletionAction action) {
+    statements_stack_.emplace_back(
+        StatementBlock{ast::StatementList{}, ast::CaseStatementList{}, action});
+  }
 
   ParserImpl& parser_impl_;
   ast::Module& ast_module_;
@@ -359,13 +401,6 @@ class FunctionEmitter {
   FailStream& fail_stream_;
   Namer& namer_;
   const spvtools::opt::Function& function_;
-
-  // A StatementBlock represents a braced-list of statements while it is being
-  // constructed.
-  struct StatementBlock {
-    ast::StatementList statements;
-    std::function<void(StatementBlock*)> completion_action;
-  };
 
   // A stack of statement lists. Each list is contained in a construct in
   // the next deeper element of stack. The 0th entry represents the statements
