@@ -368,19 +368,19 @@ FunctionEmitter::FunctionEmitter(ParserImpl* pi,
       fail_stream_(pi->fail_stream()),
       namer_(pi->namer()),
       function_(function) {
-  statements_stack_.emplace_back(ast::StatementList{});
+  statements_stack_.emplace_back(StatementBlock{ast::StatementList{},nullptr});
 }
 
 FunctionEmitter::~FunctionEmitter() = default;
 
 const ast::StatementList& FunctionEmitter::ast_body() {
   assert(!statements_stack_.empty());
-  return statements_stack_[0];
+  return statements_stack_[0].statements;
 }
 
 void FunctionEmitter::AddStatement(std::unique_ptr<ast::Statement> statement) {
   assert(!statements_stack_.empty());
-  statements_stack_.back().emplace_back(std::move(statement));
+  statements_stack_.back().statements.emplace_back(std::move(statement));
 }
 
 bool FunctionEmitter::Emit() {
@@ -404,7 +404,7 @@ bool FunctionEmitter::Emit() {
   if (statements_stack_.empty()) {
     return Fail() << "internal error: statement-list stack is empty";
   }
-  ast::StatementList body(std::move(statements_stack_[0]));
+  ast::StatementList body(std::move(statements_stack_[0].statements));
   parser_impl_.get_module().functions().back()->set_body(std::move(body));
   statements_stack_.clear();
 
