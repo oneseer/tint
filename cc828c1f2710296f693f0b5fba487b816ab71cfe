@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "195e76f5_a5935aa4",
+        "filename": "src/writer/wgsl/generator_impl_variable_decl_statement_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-05-19T14:34:01Z",
+      "side": 1,
+      "message": "nit: declarations",
+      "revId": "cc828c1f2710296f693f0b5fba487b816ab71cfe",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
