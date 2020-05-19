@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bb8701a3_097d3fc7",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-05-19T15:22:56Z",
+      "side": 1,
+      "message": "Doesn\u0027t this violate the statement that the stack is never empty?\n\nWhat does it mean if there was more then 1 statement list? We\u0027ve now lost them?",
+      "revId": "a6a7ee391af09337e8e6bb1e5430c27d962546ca",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
