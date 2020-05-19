@@ -5,14 +5,14 @@ vars = {
   'github': '/external/github.com',
 
   'binutils_revision': '2566778206fdacdff455b2d96df3d52a18d439d4',
-  'build_revision': '6f820da2549470aecc97f7febc66cc2dcb6aabcb',
-  'buildtools_revision': '204a35a2a64f7179f8b76d7a0385653690839e21',
-  'clang_revision': '54f2e0def1265895a776a92697a20b26b2c30140',
+  'build_revision': 'c4456adf585f46a3b15e9e5a3d89dc9892d4b1d8',
+  'buildtools_revision': '64ebbe62e1288f58f6c95c9335ae30e8b811dab5',
+  'clang_revision': 'a0ee3ce7cc139e67e7ec156e91e8ba2fb61ebbfb',
   'cpplint_revision': '305ac8725a166ed42e3f5dd3f80d6de2cf840ef1',
-  'googletest_revision': 'a09ea700d32bab83325aff9ff34d0582e50e3997',
+  'googletest_revision': '011959aafddcd30611003de96cfd8d7a7685c700',
   'spirv_headers_revision': 'c0df742ec0b8178ad58c68cff3437ad4b6a06e26',
-  'spirv_tools_revision': 'c8590c18bd0c70dcd1caa7d43c5f2d020439b012',
-  'testing_revision': '46f9803f0ca37b59c006a757182b054acbd64015',
+  'spirv_tools_revision': '18ba3d9a353b7c59903d8ef712d66ea7f3ee76f1',
+  'testing_revision': '236f6602e4efed513b19b50614a61b2c9bea973e',
 }
 
 deps = {
