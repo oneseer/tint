@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1765f412_3dba7fc7",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1510,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-05-19T14:59:25Z",
+      "side": 1,
+      "message": "Can we just remove this lambda now and call the method directly? Would clarify the code below a bit.",
+      "revId": "ddaaf73d5cd16035f265feade8f9a043a1f14f86",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "566f3960_d7d384e0",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1643,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-05-19T14:59:25Z",
+      "side": 1,
+      "message": "Isn\u0027t the first part of this redundant the check on 1633?",
+      "revId": "ddaaf73d5cd16035f265feade8f9a043a1f14f86",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
