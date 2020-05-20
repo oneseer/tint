@@ -33,6 +33,24 @@
       "revId": "ddaaf73d5cd16035f265feade8f9a043a1f14f86",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3983f40c_2305cf5f",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1643,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-05-20T18:51:42Z",
+      "side": 1,
+      "message": "Indeed it is!\nReworked this.  New version of the code still defends against indexing beyond the end of the swizzles array.",
+      "parentUuid": "566f3960_d7d384e0",
+      "revId": "ddaaf73d5cd16035f265feade8f9a043a1f14f86",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
     }
   ]
 }
