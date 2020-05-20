@@ -16,6 +16,24 @@
       "revId": "a6a7ee391af09337e8e6bb1e5430c27d962546ca",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45981c0e_0b859844",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-05-20T20:39:15Z",
+      "side": 1,
+      "message": "Good point.  The std::move on the previous line invalidated the bottom entry, and the clear was meant to eliminate any reference to it.\n\nThe intent is that at the end of processing the body there\u0027s only one entry left.  It should be an internal error.  I\u0027ll rework this.  But also hold off on trying to commit this until I have more of the later CLs worked out.",
+      "parentUuid": "bb8701a3_097d3fc7",
+      "revId": "a6a7ee391af09337e8e6bb1e5430c27d962546ca",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
     }
   ]
 }
