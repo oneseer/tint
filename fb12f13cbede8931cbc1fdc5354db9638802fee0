@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "123f7fa3_f1ae7cdb",
+        "filename": "src/validator_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-05-20T18:59:44Z",
+      "side": 1,
+      "message": "I\u0027d suggest adding a ValidateStatement method where we pass the stmt in and it has a bunch of if statements like the following:\n\n```\nif (stmt-\u003eIsAssign() \u0026\u0026 !ValidateAssign(stmt-\u003eAsAssign())\n  return false;\n```",
+      "revId": "fb12f13cbede8931cbc1fdc5354db9638802fee0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a16bec1_de3957ef",
+        "filename": "src/validator_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-05-20T18:59:44Z",
+      "side": 1,
+      "message": "I\u0027d suggest changing this to accept a `const ast::AssignStatement\u0026`",
+      "revId": "fb12f13cbede8931cbc1fdc5354db9638802fee0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dfe0892c_d0df0b3d",
+        "filename": "src/validator_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-05-20T18:59:44Z",
+      "side": 1,
+      "message": "This should, I believe, be handled by the result_type comparison. Different sized vectors would be different pointers, so the compare would fail.",
+      "revId": "fb12f13cbede8931cbc1fdc5354db9638802fee0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd99040f_01d53d9c",
+        "filename": "src/validator_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-05-20T18:59:44Z",
+      "side": 1,
+      "message": "Similar to `ValidateStatement`, add a `ValidateExpression` and then becomes:\n\n```\nif (!ValidateExpression(a-\u003erhs()) || !ValidateExpression(a-\u003elhs())\n  return false;\n```\n\nThe `IsBinary` and `ValidateBinary` are then done in the if chain of `ValidateExpression`",
+      "revId": "fb12f13cbede8931cbc1fdc5354db9638802fee0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f8726f7_8b61c1df",
+        "filename": "src/validator_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-05-20T18:59:44Z",
+      "side": 1,
+      "message": "Can leave this out, it should fail to compile otherwise.",
+      "revId": "fb12f13cbede8931cbc1fdc5354db9638802fee0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e06411bd_5ce662ce",
+        "filename": "src/validator_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-05-20T18:59:44Z",
+      "side": 1,
+      "message": "I don\u0027t think this is necessary, do we need to care what the lhs or rhs are? Can we just use the result_types?",
+      "revId": "fb12f13cbede8931cbc1fdc5354db9638802fee0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2cf8832b_9c9019d6",
+        "filename": "src/validator_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-05-20T18:59:44Z",
+      "side": 1,
+      "message": "I  think this can all be remove as well, it should all be covered in the `result_type` comparison.\n\nEach `result_type` should come from the type manager which creates a single unique type for each thing (based off the type_name) so if the pointers match then everything in the result type should be the same (so for a vector, the type matches and the size matches)",
+      "revId": "fb12f13cbede8931cbc1fdc5354db9638802fee0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
