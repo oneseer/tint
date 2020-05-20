@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c53e4a7c_ed146268",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1510,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-05-20T18:59:44Z",
+      "side": 1,
+      "message": "Yes. Done in second patchset.",
+      "parentUuid": "1765f412_3dba7fc7",
+      "revId": "ddaaf73d5cd16035f265feade8f9a043a1f14f86",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "566f3960_d7d384e0",
         "filename": "src/reader/spirv/function.cc",
         "patchSetId": 2
