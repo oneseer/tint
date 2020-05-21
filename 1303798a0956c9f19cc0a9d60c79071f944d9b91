@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9e70aa42_2c0defde",
+        "filename": "src/writer/spirv/builder_cast_expression_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-05-21T13:49:51Z",
+      "side": 1,
+      "message": "This might be unstable across implementations?\nBut we can wait and see.",
+      "range": {
+        "startLine": 57,
+        "startChar": 25,
+        "endLine": 57,
+        "endChar": 28
+      },
+      "revId": "1303798a0956c9f19cc0a9d60c79071f944d9b91",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
