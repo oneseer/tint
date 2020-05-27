@@ -19,6 +19,9 @@ namespace ast {
 
 CaseStatement::CaseStatement() : Statement() {}
 
+CaseStatement::CaseStatement(StatementList body)
+    : Statement(), body_(std::move(body)) {}
+
 CaseStatement::CaseStatement(std::unique_ptr<Literal> condition,
                              StatementList body)
     : Statement(), condition_(std::move(condition)), body_(std::move(body)) {}

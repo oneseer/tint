@@ -33,6 +33,10 @@ class CaseStatement : public Statement {
   /// Constructor
   CaseStatement();
   /// Constructor
+  /// @param body the case body
+  explicit CaseStatement(StatementList body);
+  /// Constructor
+  /// Creates a default case statement
   /// @param condition the case condition
   /// @param body the case body
   CaseStatement(std::unique_ptr<Literal> condition, StatementList body);
