@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "84503c1f_b9d55e8e",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-05-28T22:06:03Z",
+      "side": 1,
+      "message": "Nit: needs a * here to match the spec.\n\nvariable_decoration_list\n  : ATTR_LEFT (variable_decoration COMMA)* variable_decoration ATTR_RIGHT",
+      "range": {
+        "startLine": 438,
+        "startChar": 42,
+        "endLine": 438,
+        "endChar": 44
+      },
+      "revId": "f90338476fc88baa82fb509fbaf639c8feab20b5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
