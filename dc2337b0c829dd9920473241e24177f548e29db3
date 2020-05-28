@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "23d27388_96bf209a",
+        "filename": "src/ast/case_statement.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-05-28T22:01:43Z",
+      "side": 1,
+      "message": "nit:  This comment should be above line 37?\nAnd perhaps say \"a CaseStatement without a literal is a default-case\"",
+      "range": {
+        "startLine": 39,
+        "startChar": 1,
+        "endLine": 39,
+        "endChar": 38
+      },
+      "revId": "dc2337b0c829dd9920473241e24177f548e29db3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9d5846f_cac9e680",
+        "filename": "src/ast/case_statement.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-05-28T22:01:43Z",
+      "side": 1,
+      "message": "If I passed in nullptr for this condition, is it the same as CaseStatement(body) ?\nSeems So.  Maybe you don\u0027t need the new constructor then?",
+      "range": {
+        "startLine": 42,
+        "startChar": 2,
+        "endLine": 42,
+        "endChar": 50
+      },
+      "revId": "dc2337b0c829dd9920473241e24177f548e29db3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b3c2c18_1b28714c",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1337,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-05-28T22:01:43Z",
+      "side": 1,
+      "message": "Yikes.  Naming issue with the AST node. It\u0027s not really a \"condition\" its a \"selector\".\nThat\u0027s for another CL.",
+      "revId": "dc2337b0c829dd9920473241e24177f548e29db3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "596b8721_22bd365e",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1372,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-05-28T22:01:43Z",
+      "side": 1,
+      "message": "nit: this should have a comment saying why this emission order is sufficient to satisfy the dominance rules.  I think it is because case-to-case branches are done by \u0027fallthrough\u0027, and when \u0027fallthrough\u0027 appears in the list of case statements in the AST, it means go to the next one in the list. That\u0027s why forward iteration is required here.",
+      "revId": "dc2337b0c829dd9920473241e24177f548e29db3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
