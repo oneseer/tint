@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d5abe46a_835b46f9",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1465,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-06-01T21:44:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7da9e9df_de520e4b",
+      "revId": "da7c7f23f9aa11b042bcfe2a775ba83cb05b9290",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b955656b_8bfc61e9",
         "filename": "src/reader/spirv/function.cc",
         "patchSetId": 4
@@ -30,6 +48,24 @@
       "writtenOn": "2020-06-01T20:48:32Z",
       "side": 1,
       "message": "Is the emitted flag just a complicated way to say `default`? If this was in the default case above we don\u0027t need emitted do we?",
+      "revId": "da7c7f23f9aa11b042bcfe2a775ba83cb05b9290",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0090082_d8771f67",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1611,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-06-01T21:44:55Z",
+      "side": 1,
+      "message": "It\u0027s not as simple as that.\nNext CL has the loop and continue support. It will show cases where we enter two constructs at the same block, one is a \"continuing\" and the other is an \"if\", and even between those two we have to only emit the statements once.",
+      "parentUuid": "b955656b_8bfc61e9",
       "revId": "da7c7f23f9aa11b042bcfe2a775ba83cb05b9290",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "af151b52_c46a24ac",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1698,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-06-01T21:44:55Z",
+      "side": 1,
+      "message": "It\u0027s stack-processing.  So the comment is saying the right thing.  I\u0027ll rewrite the comment and simplify the code. (We can avoid pushing the then-clause because we know it\u0027s going to be empty.)",
+      "parentUuid": "12b909a4_ca919399",
+      "revId": "da7c7f23f9aa11b042bcfe2a775ba83cb05b9290",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5761c868_8a976f75",
         "filename": "src/reader/spirv/function.cc",
         "patchSetId": 4
@@ -64,6 +118,24 @@
       "writtenOn": "2020-06-01T20:48:32Z",
       "side": 1,
       "message": "ditto",
+      "revId": "da7c7f23f9aa11b042bcfe2a775ba83cb05b9290",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62ea9848_5827059f",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1702,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-06-01T21:44:55Z",
+      "side": 1,
+      "message": "will clarify comment.  Stack behaviour.",
+      "parentUuid": "5761c868_8a976f75",
       "revId": "da7c7f23f9aa11b042bcfe2a775ba83cb05b9290",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "ae44a89b_69b8bc19",
+        "filename": "src/reader/spirv/function.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-06-01T21:44:55Z",
+      "side": 1,
+      "message": "whoops. The false breanch.",
+      "parentUuid": "31e5ba4d_6db7c41d",
+      "revId": "da7c7f23f9aa11b042bcfe2a775ba83cb05b9290",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8a1c730c_38a91f4d",
         "filename": "src/reader/spirv/function.h",
         "patchSetId": 4
@@ -98,6 +188,24 @@
       "writtenOn": "2020-06-01T20:48:32Z",
       "side": 1,
       "message": "Not sure I understand the `if any` if the flows don\u0027t converge, what does this point too?",
+      "revId": "da7c7f23f9aa11b042bcfe2a775ba83cb05b9290",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb333216_c48beba5",
+        "filename": "src/reader/spirv/function.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-06-01T21:44:55Z",
+      "side": 1,
+      "message": "Will rewrite.",
+      "parentUuid": "8a1c730c_38a91f4d",
       "revId": "da7c7f23f9aa11b042bcfe2a775ba83cb05b9290",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
