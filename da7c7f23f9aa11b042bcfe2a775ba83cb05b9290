@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7da9e9df_de520e4b",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1465,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-06-01T20:48:32Z",
+      "side": 1,
+      "message": "nit: recorded",
+      "revId": "da7c7f23f9aa11b042bcfe2a775ba83cb05b9290",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b955656b_8bfc61e9",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1611,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-06-01T20:48:32Z",
+      "side": 1,
+      "message": "Is the emitted flag just a complicated way to say `default`? If this was in the default case above we don\u0027t need emitted do we?",
+      "revId": "da7c7f23f9aa11b042bcfe2a775ba83cb05b9290",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12b909a4_ca919399",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1698,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-06-01T20:48:32Z",
+      "side": 1,
+      "message": "This comment reads opposite to what it seems like the code is doing?",
+      "revId": "da7c7f23f9aa11b042bcfe2a775ba83cb05b9290",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5761c868_8a976f75",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1702,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-06-01T20:48:32Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "da7c7f23f9aa11b042bcfe2a775ba83cb05b9290",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31e5ba4d_6db7c41d",
+        "filename": "src/reader/spirv/function.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-06-01T20:48:32Z",
+      "side": 1,
+      "message": "Target of the `true` or `false` branch?",
+      "revId": "da7c7f23f9aa11b042bcfe2a775ba83cb05b9290",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a1c730c_38a91f4d",
+        "filename": "src/reader/spirv/function.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-06-01T20:48:32Z",
+      "side": 1,
+      "message": "Not sure I understand the `if any` if the flows don\u0027t converge, what does this point too?",
+      "revId": "da7c7f23f9aa11b042bcfe2a775ba83cb05b9290",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
