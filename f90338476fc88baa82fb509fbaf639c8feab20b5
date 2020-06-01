@@ -22,6 +22,30 @@
       "revId": "f90338476fc88baa82fb509fbaf639c8feab20b5",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73762988_2ef22164",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-06-01T13:43:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "84503c1f_b9d55e8e",
+      "range": {
+        "startLine": 438,
+        "startChar": 42,
+        "endLine": 438,
+        "endChar": 44
+      },
+      "revId": "f90338476fc88baa82fb509fbaf639c8feab20b5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     }
   ]
 }
