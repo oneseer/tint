@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "412123d6_8b70a185",
+        "filename": "src/ast/case_statement_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-06-01T16:28:51Z",
+      "side": 1,
+      "message": "Pre-existing problem, kind of:  The selectors should be scalar integer literals.",
+      "range": {
+        "startLine": 34,
+        "startChar": 2,
+        "endLine": 35,
+        "endChar": 63
+      },
+      "revId": "671581c5038676e12aecdc9d893ed5740ef126ec",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
