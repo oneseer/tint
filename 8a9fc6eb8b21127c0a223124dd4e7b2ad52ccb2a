@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3923cbfd_c421a6a7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-06-02T19:11:26Z",
+      "side": 1,
+      "message": "Does that mean the presubmit only runs over changed lines?",
+      "revId": "8a9fc6eb8b21127c0a223124dd4e7b2ad52ccb2a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18617468_5f5069e4",
+        "filename": "PRESUBMIT.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-06-02T19:11:26Z",
+      "side": 1,
+      "message": "I\u0027m inclined to drop this one as we do make changes without requiring a bug to be filed.",
+      "revId": "8a9fc6eb8b21127c0a223124dd4e7b2ad52ccb2a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
