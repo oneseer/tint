@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2542693a_cdf9574d",
+        "filename": "PRESUBMIT.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-06-02T20:13:47Z",
+      "side": 1,
+      "message": "The range below is from 2019, should this comment be 2019, not 2003?",
+      "revId": "2864b4e77e1ace5fccd842e91cf74215cea61120",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
