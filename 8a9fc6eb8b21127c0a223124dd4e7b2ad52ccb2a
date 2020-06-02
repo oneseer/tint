@@ -116,6 +116,30 @@
       "revId": "8a9fc6eb8b21127c0a223124dd4e7b2ad52ccb2a",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dbed3e86_695d29f7",
+        "filename": "PRESUBMIT.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2020-06-02T19:54:29Z",
+      "side": 1,
+      "message": "I stand corrected, I was thinking of cpplint specific stuff.\n\nThis will catch tabs in Python.",
+      "parentUuid": "f6e475b7_849b02b7",
+      "range": {
+        "startLine": 29,
+        "startChar": 38,
+        "endLine": 29,
+        "endChar": 59
+      },
+      "revId": "8a9fc6eb8b21127c0a223124dd4e7b2ad52ccb2a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     }
   ]
 }
