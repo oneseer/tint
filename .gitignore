@@ -6,6 +6,7 @@
 .vscode
 build
 buildtools
+compile_commands.json
 out
 testing
 third_party/cpplint
