@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dde36c67_2ec6d8dd",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1771,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-06-02T16:49:36Z",
+      "side": 1,
+      "message": "Add a TODO and point it to the github issue on defining kill semantics?  https://github.com/gpuweb/gpuweb/issues/676",
+      "revId": "aac4016850de739264ddf5357ca948461087e09f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
