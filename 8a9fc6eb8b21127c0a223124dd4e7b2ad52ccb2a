@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "6925a04e_ada325d4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2020-06-02T19:38:43Z",
+      "side": 1,
+      "message": "My understanding is that the presubmit only runs for files that have changes. If you change one 1 line a file, the entire thing gets checked. This will probably cause a bunch of early on cleanup changes, but they will taper off as more files get touched and fixed.",
+      "parentUuid": "3923cbfd_c421a6a7",
+      "revId": "8a9fc6eb8b21127c0a223124dd4e7b2ad52ccb2a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "18617468_5f5069e4",
         "filename": "PRESUBMIT.py",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "8a9fc6eb8b21127c0a223124dd4e7b2ad52ccb2a",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9dc8b5a_4eba6c24",
+        "filename": "PRESUBMIT.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2020-06-02T19:38:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18617468_5f5069e4",
+      "revId": "8a9fc6eb8b21127c0a223124dd4e7b2ad52ccb2a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     },
     {
       "key": {
@@ -56,6 +92,30 @@
       "revId": "8a9fc6eb8b21127c0a223124dd4e7b2ad52ccb2a",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6e475b7_849b02b7",
+        "filename": "PRESUBMIT.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2020-06-02T19:38:43Z",
+      "side": 1,
+      "message": "Unfortunately not, this is only for c/C++ files.",
+      "parentUuid": "d6b5494a_3b129476",
+      "range": {
+        "startLine": 29,
+        "startChar": 38,
+        "endLine": 29,
+        "endChar": 59
+      },
+      "revId": "8a9fc6eb8b21127c0a223124dd4e7b2ad52ccb2a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     }
   ]
 }
