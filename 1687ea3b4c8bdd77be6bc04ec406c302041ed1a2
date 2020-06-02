@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f0f945ec_63333dca",
+        "filename": "src/writer/spirv/builder_binary_expression_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-06-02T19:33:28Z",
+      "side": 1,
+      "message": "Looks like this should be UintLiteral?",
+      "range": {
+        "startLine": 147,
+        "startChar": 28,
+        "endLine": 147,
+        "endChar": 29
+      },
+      "revId": "1687ea3b4c8bdd77be6bc04ec406c302041ed1a2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "104a3dd3_9ac394a2",
+        "filename": "src/writer/spirv/builder_binary_expression_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-06-02T19:33:28Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "1687ea3b4c8bdd77be6bc04ec406c302041ed1a2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62c0053c_45f72a00",
+        "filename": "src/writer/spirv/builder_binary_expression_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-06-02T19:33:28Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "1687ea3b4c8bdd77be6bc04ec406c302041ed1a2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4a65624_31ba1951",
+        "filename": "src/writer/spirv/builder_binary_expression_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-06-02T19:33:28Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "1687ea3b4c8bdd77be6bc04ec406c302041ed1a2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
