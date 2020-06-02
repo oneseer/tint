@@ -33,6 +33,29 @@
       "revId": "8a9fc6eb8b21127c0a223124dd4e7b2ad52ccb2a",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6b5494a_3b129476",
+        "filename": "PRESUBMIT.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-06-02T19:29:48Z",
+      "side": 1,
+      "message": "Oh glorious day.\nDoes this check python too?",
+      "range": {
+        "startLine": 29,
+        "startChar": 38,
+        "endLine": 29,
+        "endChar": 59
+      },
+      "revId": "8a9fc6eb8b21127c0a223124dd4e7b2ad52ccb2a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
     }
   ]
 }
