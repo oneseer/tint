@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bacce57c_cafc24b5",
+        "filename": "src/reader/spirv/function_cfg_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6718,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-06-03T21:33:22Z",
+      "side": 1,
+      "message": "And this is a relief to me!",
+      "revId": "9559602e45c0e7fa976cd74e0f5aa711eee5c9bf",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
