@@ -1587,6 +1587,13 @@ bool FunctionEmitter::EmitBasicBlock(const BlockInfo& block_info) {
 
   // Have we emitted the statements for this block?
   bool emitted = false;
+
+  // The act of entering an if-selection or switch-selection, will emit
+  // the WGSL constructos to cause the divergent branching.  But in all
+  // other cases, we have to emit a "normal" block terminator, which occurs
+  // at the end of this method.
+  bool has_normal_terminator = true;
+
   for (auto iter = entering_constructs.rbegin();
        iter != entering_constructs.rend(); ++iter) {
     const Construct* construct = *iter;
@@ -1626,9 +1633,11 @@ bool FunctionEmitter::EmitBasicBlock(const BlockInfo& block_info) {
         if (!EmitIfStart(block_info)) {
           return false;
         }
+        has_normal_terminator = false;
         break;
 
       case Construct::kSwitchSelection:
+        has_normal_terminator = false;
         return Fail() << "unhandled: switch construct";
     }
   }
@@ -1639,7 +1648,7 @@ bool FunctionEmitter::EmitBasicBlock(const BlockInfo& block_info) {
     return false;
   }
 
-  if (!EmitNormalTerminator(block_info)) {
+  if (has_normal_terminator && !EmitNormalTerminator(block_info)) {
     return false;
   }
   return success();
@@ -1793,6 +1802,42 @@ bool FunctionEmitter::EmitNormalTerminator(const BlockInfo& block_info) {
     case SpvOpBranch: {
       const auto dest_id = terminator.GetSingleWordInOperand(0);
       AddStatement(MakeBranch(block_info, *GetBlockInfo(dest_id)));
+      return true;
+    }
+    case SpvOpBranchConditional: {
+      // We only get here if this is a normal terminator; the source
+      // block is not the start of an if-selection.  So at most one
+      // branch is a forward branch.  Emit an if to express the *other*
+      // branch as a conditional break or continue.  It might be in the
+      // then-clause or the else-clause.
+      auto true_info = GetBlockInfo(terminator.GetSingleWordInOperand(1));
+      auto false_info = GetBlockInfo(terminator.GetSingleWordInOperand(2));
+      auto true_branch = MakeBranch(block_info, *true_info);
+      auto false_branch = MakeBranch(block_info, *false_info);
+
+      if ((true_branch == nullptr) && (false_branch == nullptr)) {
+        // Nothing to emit.
+        return true;
+      }
+
+      auto if_stmt = std::make_unique<ast::IfStatement>();
+      auto cond = MakeExpression(terminator.GetSingleWordInOperand(0));
+
+      if_stmt->set_condition(std::move(cond.expr));
+      if (true_branch != nullptr) {
+        ast::StatementList stmts;
+        stmts.emplace_back(std::move(true_branch));
+        if_stmt->set_body(std::move(stmts));
+      }
+      if (false_branch != nullptr) {
+        ast::StatementList stmts;
+        stmts.emplace_back(std::move(false_branch));
+        ast::ElseStatementList else_stmts;
+        else_stmts.emplace_back(
+            std::make_unique<ast::ElseStatement>(nullptr, std::move(stmts)));
+        if_stmt->set_else_statements(std::move(else_stmts));
+      }
+      AddStatement(std::move(if_stmt));
       return true;
     }
     default:
