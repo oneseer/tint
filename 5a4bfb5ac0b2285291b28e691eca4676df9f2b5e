@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f40b68c8_4e58d97a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-06-04T16:59:32Z",
+      "side": 1,
+      "message": "outer_product",
+      "range": {
+        "startLine": 7,
+        "startChar": 31,
+        "endLine": 7,
+        "endChar": 34
+      },
+      "revId": "5a4bfb5ac0b2285291b28e691eca4676df9f2b5e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c813f781_3f4cde4f",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1258,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-06-04T16:59:32Z",
+      "side": 1,
+      "message": "For Vulkan this is redundant because Shader requires Matrix.  So any Shader module already enables this.\n\nnit: remove this.",
+      "revId": "5a4bfb5ac0b2285291b28e691eca4676df9f2b5e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
