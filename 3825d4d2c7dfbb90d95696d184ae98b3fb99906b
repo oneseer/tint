@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "24e66c69_8c08318c",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1252,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-06-04T13:30:51Z",
+      "side": 1,
+      "message": "This needs to filter out dpdx, dpdy and fwidth.",
+      "revId": "3825d4d2c7dfbb90d95696d184ae98b3fb99906b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
