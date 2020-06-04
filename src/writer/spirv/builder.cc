@@ -1254,6 +1254,9 @@ uint32_t Builder::GenerateIntrinsic(const std::string& name,
     push_capability(spv::Op::OpCapability,
                     {Operand::Int(SpvCapabilityDerivativeControl)});
   }
+  if (name == "outer_product") {
+    push_capability(spv::Op::OpCapability, {Operand::Int(SpvCapabilityMatrix)});
+  }
 
   spv::Op op = spv::Op::OpNop;
   if (name == "any") {
@@ -1284,6 +1287,8 @@ uint32_t Builder::GenerateIntrinsic(const std::string& name,
     op = spv::Op::OpIsInf;
   } else if (name == "is_nan") {
     op = spv::Op::OpIsNan;
+  } else if (name == "outer_product") {
+    op = spv::Op::OpOuterProduct;
   }
   if (op == spv::Op::OpNop) {
     error_ = "unable to determine operator for: " + name;
