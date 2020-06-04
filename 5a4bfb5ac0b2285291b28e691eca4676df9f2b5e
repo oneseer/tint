@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "87587c04_aa463564",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-06-04T17:17:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f40b68c8_4e58d97a",
+      "range": {
+        "startLine": 7,
+        "startChar": 31,
+        "endLine": 7,
+        "endChar": 34
+      },
+      "revId": "5a4bfb5ac0b2285291b28e691eca4676df9f2b5e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c813f781_3f4cde4f",
         "filename": "src/writer/spirv/builder.cc",
         "patchSetId": 1
@@ -39,6 +63,24 @@
       "revId": "5a4bfb5ac0b2285291b28e691eca4676df9f2b5e",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24102d9d_63db0a4d",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1258,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-06-04T17:17:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c813f781_3f4cde4f",
+      "revId": "5a4bfb5ac0b2285291b28e691eca4676df9f2b5e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     }
   ]
 }
