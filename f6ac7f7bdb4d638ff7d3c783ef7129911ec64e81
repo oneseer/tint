@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7ed41195_47cf6e46",
+        "filename": "src/reader/spirv/function_cfg_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 8815,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-06-05T22:02:48Z",
+      "side": 1,
+      "message": "This is really in a followup CL but harmless here.",
+      "range": {
+        "startLine": 8797,
+        "startChar": 1,
+        "endLine": 8815,
+        "endChar": 1
+      },
+      "revId": "f6ac7f7bdb4d638ff7d3c783ef7129911ec64e81",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
