@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e512d0df_806a590c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-06-08T20:08:02Z",
+      "side": 1,
+      "message": "nit: empty",
+      "revId": "cbdf525e0d8cfa18172c4bbbe28a1069522fb7d9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8563cbaa_3efb2403",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-06-08T20:08:02Z",
+      "side": 1,
+      "message": "nit: s/now now/now",
+      "revId": "cbdf525e0d8cfa18172c4bbbe28a1069522fb7d9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01713efd_dcd56fab",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-06-08T20:08:02Z",
+      "side": 1,
+      "message": "nit: s/in//",
+      "revId": "cbdf525e0d8cfa18172c4bbbe28a1069522fb7d9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
