@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "27a4685d_cc1bf859",
+        "filename": "src/type_determiner_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2736,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-06-08T19:00:05Z",
+      "side": 1,
+      "message": "Need to be more specific\nThe type must be i32.\n\nAlso need a case where the params are u32 and the result type must be u32.\nThat\u0027s what we\u0027re doing for WGSL.",
+      "range": {
+        "startLine": 2736,
+        "startChar": 0,
+        "endLine": 2736,
+        "endChar": 41
+      },
+      "revId": "7e340ba55414f6977152abe1c3c2fdd21371fd5c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9284b2e9_cf7f4976",
+        "filename": "src/type_determiner_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2774,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-06-08T19:00:05Z",
+      "side": 1,
+      "message": "Need to be more specific here.\nThe component type is i32.\n\nAlso need a vector-of-u32 test too.",
+      "range": {
+        "startLine": 2774,
+        "startChar": 1,
+        "endLine": 2774,
+        "endChar": 41
+      },
+      "revId": "7e340ba55414f6977152abe1c3c2fdd21371fd5c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
