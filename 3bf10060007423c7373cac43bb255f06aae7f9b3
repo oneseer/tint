@@ -22,6 +22,30 @@
       "revId": "3bf10060007423c7373cac43bb255f06aae7f9b3",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "295fe976_93695dc8",
+        "filename": "src/type_determiner.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 736,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-06-08T18:49:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "874f41b3_8150675b",
+      "range": {
+        "startLine": 736,
+        "startChar": 20,
+        "endLine": 736,
+        "endChar": 29
+      },
+      "revId": "3bf10060007423c7373cac43bb255f06aae7f9b3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     }
   ]
 }
