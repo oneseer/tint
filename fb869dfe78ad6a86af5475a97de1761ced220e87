@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9eeb7413_f7fdc811",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1661,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-06-08T14:53:06Z",
+      "side": 1,
+      "message": "nit: constructors",
+      "revId": "fb869dfe78ad6a86af5475a97de1761ced220e87",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7226e8f5_271a8de1",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1892,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-06-08T14:53:06Z",
+      "side": 1,
+      "message": "Is this std::move necessary? I thought it would do the right thing on the return and assign to the unique ptr?",
+      "revId": "fb869dfe78ad6a86af5475a97de1761ced220e87",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "daf0827d_229964df",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1982,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-06-08T14:53:06Z",
+      "side": 1,
+      "message": "I thought this one would also give an error about copy ellison?",
+      "revId": "fb869dfe78ad6a86af5475a97de1761ced220e87",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
