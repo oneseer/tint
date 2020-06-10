@@ -16,6 +16,24 @@
       "revId": "d10c2e7704704306480658b79f2a20bd1e1e0ee3",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6fea3599_18417a34",
+        "filename": "src/reader/spirv/function.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2020-06-10T19:32:35Z",
+      "side": 1,
+      "message": "I think we strictly require it, but I find writing foo(foo) kinda weird. I can revert that part of the change if you prefer.",
+      "parentUuid": "6b6118d9_9cf89115",
+      "revId": "d10c2e7704704306480658b79f2a20bd1e1e0ee3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
     }
   ]
 }
