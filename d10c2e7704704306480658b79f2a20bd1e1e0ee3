@@ -34,6 +34,24 @@
       "revId": "d10c2e7704704306480658b79f2a20bd1e1e0ee3",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93d42c0f_0a21d0b6",
+        "filename": "src/reader/spirv/function.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-06-10T19:35:54Z",
+      "side": 1,
+      "message": "I thought the rule was you don\u0027t need it on structs but you do on classes? But I\u0027ve also gotten that rule wrong before, heh.\n\nWe can always change it back later if we disagree with the change.",
+      "parentUuid": "6fea3599_18417a34",
+      "revId": "d10c2e7704704306480658b79f2a20bd1e1e0ee3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
     }
   ]
 }
