@@ -52,6 +52,24 @@
       "revId": "d10c2e7704704306480658b79f2a20bd1e1e0ee3",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a5c3204_26787787",
+        "filename": "src/reader/spirv/function.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2020-06-10T20:05:24Z",
+      "side": 1,
+      "message": "I meant to write \u0027don\u0027t strictly require\u0027 not \u0027strictly require\u0027 sorry for the confusion. I think it is optional for structs.",
+      "parentUuid": "93d42c0f_0a21d0b6",
+      "revId": "d10c2e7704704306480658b79f2a20bd1e1e0ee3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     }
   ]
 }
