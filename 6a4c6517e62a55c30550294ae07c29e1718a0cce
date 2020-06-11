@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "990151db_b785e866",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1873,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-06-11T20:24:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "790c8a03_2f8b0c9a",
+      "revId": "6a4c6517e62a55c30550294ae07c29e1718a0cce",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cf628c65_39ffb1ec",
         "filename": "src/reader/spirv/function.cc",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "6a4c6517e62a55c30550294ae07c29e1718a0cce",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6326f0e_e4018d3b",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2085,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-06-11T20:24:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf628c65_39ffb1ec",
+      "revId": "6a4c6517e62a55c30550294ae07c29e1718a0cce",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "49902296_b5c93a6d",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2087,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-06-11T20:24:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "042a876f_b5ef8b89",
+      "revId": "6a4c6517e62a55c30550294ae07c29e1718a0cce",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "75fd0f26_680abf71",
         "filename": "src/reader/spirv/function.h",
         "patchSetId": 2
@@ -64,6 +118,24 @@
       "writtenOn": "2020-06-11T14:16:27Z",
       "side": 1,
       "message": "CaseStatementList is a vector, why a unique_ptr to a vector?",
+      "revId": "6a4c6517e62a55c30550294ae07c29e1718a0cce",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90016087_68b481aa",
+        "filename": "src/reader/spirv/function.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 462,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-06-11T20:24:09Z",
+      "side": 1,
+      "message": "Because lambdas will cache the pointer to the vector, and so that pointer must remain stable even as the stack of theses StatementBlocks can be reallocated in memory\nI added a commment to this effect.",
+      "parentUuid": "75fd0f26_680abf71",
       "revId": "6a4c6517e62a55c30550294ae07c29e1718a0cce",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
