@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2dd517a4_678eacd4",
+        "filename": "include/tint/tint.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-06-11T18:21:02Z",
+      "side": 1,
+      "message": "This will work if you\u0027re building out of the source tree but won\u0027t work if tint is installed. We\u0027d need to copy all of these .h files into `include/tint` for that to work (won\u0027t be able to reference anything that isn\u0027t in `include/`.\n\nShould we care about that at this point? Or, wait until someone cares to use an installed tint?",
+      "revId": "c2d749bfe7c67d42d5aca0db2e52f9aab29107a6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
