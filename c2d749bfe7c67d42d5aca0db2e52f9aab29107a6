@@ -52,6 +52,24 @@
       "revId": "c2d749bfe7c67d42d5aca0db2e52f9aab29107a6",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f403f010_2e0a223f",
+        "filename": "include/tint/tint.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2020-06-11T19:34:53Z",
+      "side": 1,
+      "message": "Done. \nhttps://bugs.chromium.org/p/tint/issues/detail?id\u003d88",
+      "parentUuid": "aa90385c_c2c99125",
+      "revId": "c2d749bfe7c67d42d5aca0db2e52f9aab29107a6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     }
   ]
 }
