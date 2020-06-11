@@ -139,6 +139,24 @@
       "revId": "6a4c6517e62a55c30550294ae07c29e1718a0cce",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79a42ce2_87f817ec",
+        "filename": "src/reader/spirv/function.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 462,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-06-11T20:38:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "90016087_68b481aa",
+      "revId": "6a4c6517e62a55c30550294ae07c29e1718a0cce",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     }
   ]
 }
