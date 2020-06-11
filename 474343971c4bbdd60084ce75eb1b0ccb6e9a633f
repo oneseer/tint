@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "21087517_2b4107b6",
+        "filename": "src/reader/spirv/function.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-06-11T20:25:36Z",
+      "side": 1,
+      "message": "nit: to",
+      "revId": "474343971c4bbdd60084ce75eb1b0ccb6e9a633f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
