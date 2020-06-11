@@ -34,6 +34,24 @@
       "revId": "c2d749bfe7c67d42d5aca0db2e52f9aab29107a6",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa90385c_c2c99125",
+        "filename": "include/tint/tint.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-06-11T18:57:35Z",
+      "side": 1,
+      "message": "In that case, can you file an issue on setting up the install target and mention that these headers need to move, then add a TODO here and link back to that issue?",
+      "parentUuid": "d8679d26_ac19434e",
+      "revId": "c2d749bfe7c67d42d5aca0db2e52f9aab29107a6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
     }
   ]
 }
