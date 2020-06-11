@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "790c8a03_2f8b0c9a",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1873,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-06-11T14:16:27Z",
+      "side": 1,
+      "message": "nit: s/the merge//",
+      "revId": "6a4c6517e62a55c30550294ae07c29e1718a0cce",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf628c65_39ffb1ec",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2085,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-06-11T14:16:27Z",
+      "side": 1,
+      "message": "nit: s/an break/a break",
+      "revId": "6a4c6517e62a55c30550294ae07c29e1718a0cce",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "042a876f_b5ef8b89",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2087,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-06-11T14:16:27Z",
+      "side": 1,
+      "message": "I think either make them asserts, or drop the comments.",
+      "revId": "6a4c6517e62a55c30550294ae07c29e1718a0cce",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75fd0f26_680abf71",
+        "filename": "src/reader/spirv/function.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 462,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-06-11T14:16:27Z",
+      "side": 1,
+      "message": "CaseStatementList is a vector, why a unique_ptr to a vector?",
+      "revId": "6a4c6517e62a55c30550294ae07c29e1718a0cce",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
