@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "16a51c0f_ed1b49c7",
+        "filename": "src/reader/spirv/function.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-06-11T14:18:40Z",
+      "side": 1,
+      "message": "Let\u0027s drop the default value and put it into the callers where needed. I\u0027ve found default values make refactoring a lot harder.",
+      "revId": "340a20c06af736ce2d7d52f5777957214358eaa1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
