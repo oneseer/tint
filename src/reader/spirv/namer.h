@@ -89,6 +89,11 @@ class Namer {
   /// @returns a new name
   std::string FindUnusedDerivedName(const std::string& base_name) const;
 
+  /// Returns a newly registered name based on a given base name.
+  /// @param base_name the base name
+  /// @returns a new name
+  std::string MakeDerivedName(const std::string& base_name);
+
   /// Records a mapping from the given ID to a name. Emits a failure
   /// if the ID already has a registered name.
   /// @param id the SPIR-V ID
