@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c9fa7d0b_147bbfc4",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2617,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-06-15T13:08:01Z",
+      "side": 1,
+      "message": "You could simplify this by doing an array accessor instead of a member accessor. vec[0] is the same as vec.x and simplifies the code.",
+      "revId": "983f881860bea6ba790af1a90bb5dfd7746dc68b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8f9d01a_2e5458aa",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2632,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-06-15T13:08:01Z",
+      "side": 1,
+      "message": "Should you check the bounds similar to what is done for vectors above?",
+      "revId": "983f881860bea6ba790af1a90bb5dfd7746dc68b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dca68eb7_e051205b",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2636,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-06-15T13:08:01Z",
+      "side": 1,
+      "message": "Bounds check?",
+      "revId": "983f881860bea6ba790af1a90bb5dfd7746dc68b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
