@@ -939,8 +939,9 @@ uint32_t Builder::GenerateTypeConstructorExpression(
     auto* result_type = e->result_type()->UnwrapPtrIfNeeded();
 
     // If we're putting a vector into the constructed composite we need to
-    // extract each of the values and insert them individually
-    if (result_type->IsVector()) {
+    // extract each of the values and insert them individually. We only do
+    // this for a non-constant constructor
+    if (!constructor_is_const && result_type->IsVector()) {
       auto* vec = result_type->AsVector();
       auto result_type_id = GenerateTypeIfNeeded(vec->type());
       if (result_type_id == 0) {
