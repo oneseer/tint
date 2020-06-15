@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9ffa75d8_d6b6e7a5",
+        "filename": "src/ast/type/array_type.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-06-15T19:12:31Z",
+      "side": 1,
+      "message": "This seems like the right way to do it in the coming from SPIR-V case. We\u0027ll have to figure out how this works in the WGSL case when we determine how these will work in WGSL. Is it just an annotation on the array, or are we calculating it automatically.",
+      "revId": "3ce011e86ccc6c6832cebf5efc1350ded6f8826d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
