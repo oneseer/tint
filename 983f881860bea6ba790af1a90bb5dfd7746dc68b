@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "4ed3d37c_e9f8d26e",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2617,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-06-15T21:17:33Z",
+      "side": 1,
+      "message": "But that\u0027s not idiomatic.  I\u0027d prefer to keep the output idiomatic.\n\nAdded a comment for this.",
+      "parentUuid": "c9fa7d0b_147bbfc4",
+      "revId": "983f881860bea6ba790af1a90bb5dfd7746dc68b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c8f9d01a_2e5458aa",
         "filename": "src/reader/spirv/function.cc",
         "patchSetId": 4
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "5bcd39a2_acda5650",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2632,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-06-15T21:17:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c8f9d01a_2e5458aa",
+      "revId": "983f881860bea6ba790af1a90bb5dfd7746dc68b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dca68eb7_e051205b",
         "filename": "src/reader/spirv/function.cc",
         "patchSetId": 4
@@ -47,6 +83,24 @@
       "writtenOn": "2020-06-15T13:08:01Z",
       "side": 1,
       "message": "Bounds check?",
+      "revId": "983f881860bea6ba790af1a90bb5dfd7746dc68b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f8bbee4_58ccab8d",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2636,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-06-15T21:17:33Z",
+      "side": 1,
+      "message": "Arrays can be sized by a spec constant.  So the access is not always statically checkable.\nBy convention, our static tooling doesn\u0027t check at all in these cases. \nThis should always go along with index clamping later in the flow.\n\nAdded a comment for this.",
+      "parentUuid": "dca68eb7_e051205b",
       "revId": "983f881860bea6ba790af1a90bb5dfd7746dc68b",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
