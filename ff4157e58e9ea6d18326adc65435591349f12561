@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "90ebb911_1f97e026",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 944,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-06-15T21:03:04Z",
+      "side": 1,
+      "message": "This exception started looking weird to me.\nThe const-ness isn\u0027t the salient aspect of this exception.\n\nThe reason the vector case needs to be elaborted to its elements is because we allow things like\n\n   const a : vec2\u003cf32\u003e \u003d ...\n   const b : f32 \u003d ...;\n   const c : vec3 \u003d  vec3\u003cf32\u003e(a, b);  // need to break out a into a.x, a.y first.\n\nThis can happen even in the constants-only case as well, which is not handled by your code change.\n\nI think the cases need to split out  like this:\n   - if the whole expression is a vector type, and this element is a vector but with fewer elements, then expand this element to its scalar components.\nThen orthogonally when getting the scalar value out:\n  - if this is a constant vector, then use OpSpecConstantOp with sub-opcode CompositeExtract. (But note it uses IDs for its indices instead of literals)\n  - otherwise use OpCompositeExtract like your code already has.",
+      "range": {
+        "startLine": 944,
+        "startChar": 4,
+        "endLine": 944,
+        "endChar": 59
+      },
+      "revId": "ff4157e58e9ea6d18326adc65435591349f12561",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
