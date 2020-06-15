@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1d800773_8d3e4468",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1180,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-06-15T13:20:44Z",
+      "side": 1,
+      "message": "nit: with normal forward",
+      "revId": "8113f9509007d64ab1275823f583b8d9d91abb53",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60b76a25_a97bd3fd",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1392,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-06-15T13:20:44Z",
+      "side": 1,
+      "message": "Is this any cheaper then just doing `auto name \u003d \"guard\" + std::to_string(head_info-\u003eid);` ?",
+      "revId": "8113f9509007d64ab1275823f583b8d9d91abb53",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "593da0af_cabab849",
+        "filename": "src/reader/spirv/function.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-06-15T13:20:44Z",
+      "side": 1,
+      "message": "nit: when a block",
+      "revId": "8113f9509007d64ab1275823f583b8d9d91abb53",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d79f4f2_492718c3",
+        "filename": "src/reader/spirv/function_cfg_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 7063,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-06-15T13:20:44Z",
+      "side": 1,
+      "message": "Should this check that the extra guard was injected?",
+      "revId": "8113f9509007d64ab1275823f583b8d9d91abb53",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2259790c_2f17a89c",
+        "filename": "src/reader/spirv/function_cfg_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 7100,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-06-15T13:20:44Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "8113f9509007d64ab1275823f583b8d9d91abb53",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce89523c_9b103214",
+        "filename": "src/reader/spirv/parser_impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-06-15T13:20:44Z",
+      "side": 1,
+      "message": "You don\u0027t really have to save this if you don\u0027t want too. Calling the type manager again with the same type will return the same pointer. (Albeit, with a hash lookup so this is arguably faster)",
+      "revId": "8113f9509007d64ab1275823f583b8d9d91abb53",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
