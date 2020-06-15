@@ -60,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "c7d23239_1cb2bc6a",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1697,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-06-15T20:58:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7c0c6f3e_55335158",
+      "range": {
+        "startLine": 1697,
+        "startChar": 12,
+        "endLine": 1697,
+        "endChar": 23
+      },
+      "revId": "3ce011e86ccc6c6832cebf5efc1350ded6f8826d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b8cd8a37_f87c283d",
         "filename": "src/writer/spirv/builder.cc",
         "patchSetId": 1
@@ -80,6 +104,30 @@
       "revId": "3ce011e86ccc6c6832cebf5efc1350ded6f8826d",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23a21607_f431548c",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1701,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-06-15T20:58:22Z",
+      "side": 1,
+      "message": "It\u0027s possible this could never happen, it should probably be rejected by the validator. Filed https://bugs.chromium.org/p/tint/issues/detail?id\u003d90 to add validation. Going to leave this hear to be defensive.",
+      "parentUuid": "b8cd8a37_f87c283d",
+      "range": {
+        "startLine": 1699,
+        "startChar": 2,
+        "endLine": 1701,
+        "endChar": 3
+      },
+      "revId": "3ce011e86ccc6c6832cebf5efc1350ded6f8826d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     }
   ]
 }
