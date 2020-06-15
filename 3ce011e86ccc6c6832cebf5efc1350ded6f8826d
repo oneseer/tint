@@ -16,6 +16,70 @@
       "revId": "3ce011e86ccc6c6832cebf5efc1350ded6f8826d",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e207901_67091a5d",
+        "filename": "src/ast/type/array_type.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-06-15T19:52:15Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9ffa75d8_d6b6e7a5",
+      "revId": "3ce011e86ccc6c6832cebf5efc1350ded6f8826d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7c0c6f3e_55335158",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1697,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-06-15T19:52:15Z",
+      "side": 1,
+      "message": "nit \"explicitly\"",
+      "range": {
+        "startLine": 1697,
+        "startChar": 12,
+        "endLine": 1697,
+        "endChar": 23
+      },
+      "revId": "3ce011e86ccc6c6832cebf5efc1350ded6f8826d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8cd8a37_f87c283d",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1701,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-06-15T19:52:15Z",
+      "side": 1,
+      "message": "This is defensive.  It would have been ok to not make this exceptional code path. If the source is wrong by having the type, we should catch it later in the flow? Or earlier?\n\nOk to keep.",
+      "range": {
+        "startLine": 1699,
+        "startChar": 2,
+        "endLine": 1701,
+        "endChar": 3
+      },
+      "revId": "3ce011e86ccc6c6832cebf5efc1350ded6f8826d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
     }
   ]
 }
