@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "8d77ff79_6220334d",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1180,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-06-15T21:31:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d800773_8d3e4468",
+      "revId": "8113f9509007d64ab1275823f583b8d9d91abb53",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "60b76a25_a97bd3fd",
         "filename": "src/reader/spirv/function.cc",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "8113f9509007d64ab1275823f583b8d9d91abb53",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e594ac1_6e4608af",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1392,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-06-15T21:31:22Z",
+      "side": 1,
+      "message": "I kind of do this reflexively because older Android C++ runtime libs don\u0027t have good std::to_string coverage.  I think I should unlearn this habit. Will fix.",
+      "parentUuid": "60b76a25_a97bd3fd",
+      "revId": "8113f9509007d64ab1275823f583b8d9d91abb53",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "6a279cc5_ccbd07e8",
+        "filename": "src/reader/spirv/function.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-06-15T21:31:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "593da0af_cabab849",
+      "revId": "8113f9509007d64ab1275823f583b8d9d91abb53",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6d79f4f2_492718c3",
         "filename": "src/reader/spirv/function_cfg_test.cc",
         "patchSetId": 2
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "1ad97348_5984db72",
+        "filename": "src/reader/spirv/function_cfg_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 7063,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-06-15T21:31:22Z",
+      "side": 1,
+      "message": "This is just classify-cfg edges, not the full output emission.  That\u0027s a different test later on, with prefix EmitBody_.\n\nThis and the next two tests used to prove that we rejected these complex cases, at this stage of the flow.  Now they pass.",
+      "parentUuid": "6d79f4f2_492718c3",
+      "revId": "8113f9509007d64ab1275823f583b8d9d91abb53",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2259790c_2f17a89c",
         "filename": "src/reader/spirv/function_cfg_test.cc",
         "patchSetId": 2
@@ -81,6 +153,24 @@
       "writtenOn": "2020-06-15T13:20:44Z",
       "side": 1,
       "message": "ditto",
+      "revId": "8113f9509007d64ab1275823f583b8d9d91abb53",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7d48384_d48f7b01",
+        "filename": "src/reader/spirv/function_cfg_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 7100,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-06-15T21:31:22Z",
+      "side": 1,
+      "message": "ditto",
+      "parentUuid": "2259790c_2f17a89c",
       "revId": "8113f9509007d64ab1275823f583b8d9d91abb53",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
