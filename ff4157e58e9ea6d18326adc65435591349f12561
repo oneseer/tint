@@ -22,6 +22,30 @@
       "revId": "ff4157e58e9ea6d18326adc65435591349f12561",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "078704a2_4ade1e07",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 944,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-06-16T01:01:33Z",
+      "side": 1,
+      "message": "I\u0027m not sure I understand what the `OpSpecContantOp` does? I think this comes down to three cases:\n\n1. Not a constant constructor, then use the OpComposite Extract as below (non-const also means it isn\u0027t module scoped.\n```\nvar a : vec2 \u003d vec2(1, 2);\nvar a : vec3 \u003d vec3(a, 3);\n```\nThis is just a CompositeExtract.\n\n2. A constant constructor but the sizes don\u0027t match. This will be trickier, as if it\u0027s a module scoped we can\u0027t OpCompositeExtract. We\u0027ll need to, I guess, rebuild the constructor?\n```\nconst a : vec2 \u003d vec2(1, 2);\nconst b : vec3 \u003d vec3(a, 3);\n```\n\nFor a non-module scoped, we can OpCompositeExtract (1, 2). But for module scoped, is that what `OpSpecConstantOp` is for? Instead of CompositeExtract we SpecConstantOp and use those two IDs?\n\nOr, does this case just end up with the vec3 pulling in the OpConstants as we expand out `a`?\n\n\n3. A constant constructor and the sizes match. Do what the new code does here.\n```\nconst a : array\u003cvec3, 2\u003e \u003d array\u003cvec3, 2\u003e(vec3(1, 2, 3), vec3(3, 4, 5));\n```",
+      "parentUuid": "90ebb911_1f97e026",
+      "range": {
+        "startLine": 944,
+        "startChar": 4,
+        "endLine": 944,
+        "endChar": 59
+      },
+      "revId": "ff4157e58e9ea6d18326adc65435591349f12561",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
     }
   ]
 }
