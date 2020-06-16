@@ -46,6 +46,30 @@
       "revId": "ff4157e58e9ea6d18326adc65435591349f12561",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ef6c2f1_d97e7b10",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 944,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-06-16T19:20:53Z",
+      "side": 1,
+      "message": "Yes, those are the cases.\n\nFor 2. we actually have two options.\n\n 2a is what you\u0027re talking about: emulate the OpCompositeExtract but via OpSpecConstantOp with CompositeExtract as sub-index.\n\n      ;  const a : vec2\u003cf32\u003e \u003d vec2\u003cf32\u003e(1., 2.)\n      %float_1 \u003d OpConstant %float 1\n      %float_2 \u003d OpConstant %float 2\n      %a \u003d OpComposite %v2float %float_1 %float_2 ; pre-existing value\n\n      ; now, faced with const b : vec3\u003cf32\u003e \u003d vec3\u003cf32\u003e(a, 3.0);\n      ; detect that the first arg is a lenght2 vec, smaller than the target length of 3.\n       %int_0 \u003d OpConstant %int 0  ; generate indices for the extract\n       %int_1 \u003d OpConstant %int 1\n  \n       %a_x \u003d OpCompositeOp %float CompositeExtract %a %int_0\n       %a_y \u003d OpCompositeOp %float CompositeExtract %a %int_1\n       %float_3 \u003d OpConstant %float 3\n       ; Now build up the whole vector from its components:\n       %b \u003d OpCompositeConstruct %v3float %a_x %a_y %float_3\n\n 2b is to track vector values and what went into them so that your converter does the extraction.  I don\u0027t recommend this as it means you need to add value tracking.  Better to delegate that to downstream SPIR-V processors.\n\nI recommend 2a.",
+      "parentUuid": "078704a2_4ade1e07",
+      "range": {
+        "startLine": 944,
+        "startChar": 4,
+        "endLine": 944,
+        "endChar": 59
+      },
+      "revId": "ff4157e58e9ea6d18326adc65435591349f12561",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
     }
   ]
 }
