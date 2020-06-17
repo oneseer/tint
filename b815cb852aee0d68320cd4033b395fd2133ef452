@@ -16,6 +16,24 @@
       "revId": "b815cb852aee0d68320cd4033b395fd2133ef452",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9816dc0_3a19ef37",
+        "filename": "src/reader/spirv/function_composite_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 659,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-06-17T19:17:03Z",
+      "side": 1,
+      "message": "Yes.  It expects that the downstream will uniquify the constants.\nI chose this because this vector shuffle might be in the middle of control flow. If I made a const definition for it, then I only have support right now for making a definition right there, but then that takes over as \"the name\" for that constant value.  But then it can go out of scope.\n\nE.g. this would be bad:\n     if (cond) {\n          const v0 : vec2\u003cf32\u003e \u003d vec2\u003cf32\u003e(3.0, 4.0);\n          const v1 : vec2\u003cf32\u003e \u003d vec2\u003cf32\u003e(4.0, 3.0);\n          (implement the shuffle)\n     } else {\n          const sum : vec2\u003cf32\u003e \u003d v0 + v1; // oops, out of scope.\n     }",
+      "parentUuid": "11ca6d3f_ed1280cf",
+      "revId": "b815cb852aee0d68320cd4033b395fd2133ef452",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
     }
   ]
 }
