@@ -22,6 +22,30 @@
       "revId": "3f7c213ea78aacc5e0ab46158d49062b5be40d40",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e12b0287_e4f22fe1",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1029,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-06-17T12:08:20Z",
+      "side": 1,
+      "message": "Oh, I see, so you can\u0027t use OpSpec operands with the OpConstantComposite call? Ugh.",
+      "parentUuid": "b7dc9637_9d42dfe5",
+      "range": {
+        "startLine": 1029,
+        "startChar": 2,
+        "endLine": 1029,
+        "endChar": 37
+      },
+      "revId": "3f7c213ea78aacc5e0ab46158d49062b5be40d40",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
     }
   ]
 }
