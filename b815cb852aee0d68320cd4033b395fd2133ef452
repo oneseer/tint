@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "11ca6d3f_ed1280cf",
+        "filename": "src/reader/spirv/function_composite_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 659,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-06-17T18:49:37Z",
+      "side": 1,
+      "message": "This seems weird, so it\u0027s emitting:\n\n```\nvar x_10 : vec4\u003cu32\u003e \u003d vec4\u003cu32\u003e(vec2\u003cu32\u003e(4, 3).y, vec2\u003cu32\u003e(4, 3).x, vec2\u003cu32\u003e(3, 4).y, vec2\u003cu32\u003e(3, 4).x)\n```\n\n?",
+      "revId": "b815cb852aee0d68320cd4033b395fd2133ef452",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
