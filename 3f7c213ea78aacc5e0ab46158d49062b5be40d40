@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b7dc9637_9d42dfe5",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1029,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-06-17T01:37:44Z",
+      "side": 1,
+      "message": "Sorry, I should have noticed this before.\nIn case 2, you have to use OpSpecConstantComposite\nI see that the SPIR-V spec is perhaps not 100% clear on this, except by omission (dog not barking).\nCompare the descriptions of the constituents for OpConstantComposite and OpSpecConstantComposite",
+      "range": {
+        "startLine": 1029,
+        "startChar": 2,
+        "endLine": 1029,
+        "endChar": 37
+      },
+      "revId": "3f7c213ea78aacc5e0ab46158d49062b5be40d40",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
