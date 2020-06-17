@@ -2533,6 +2533,9 @@ TypedExpression FunctionEmitter::MaybeEmitCombinatorialValue(
   if (opcode == SpvOpVectorShuffle) {
     return MakeVectorShuffle(inst);
   }
+  if (opcode == SpvOpConvertSToF) {
+    return MakeNumericConversion(inst);
+  }
 
   // builtin readonly function
   // glsl.std.450 readonly function
