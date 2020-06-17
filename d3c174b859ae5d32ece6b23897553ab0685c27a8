@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dae5bd6c_eab65324",
+        "filename": "src/reader/spirv/parser_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1095,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-06-17T23:37:45Z",
+      "side": 1,
+      "message": "What if other is a matrix or something else?",
+      "revId": "d3c174b859ae5d32ece6b23897553ab0685c27a8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7869c5a7_467e2e82",
+        "filename": "src/reader/spirv/parser_impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-06-17T23:37:45Z",
+      "side": 1,
+      "message": "nit: doc comments missing @param and @return, same with next method.",
+      "revId": "d3c174b859ae5d32ece6b23897553ab0685c27a8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9dc89f79_91aabdc0",
+        "filename": "src/reader/spirv/parser_impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-06-17T23:37:45Z",
+      "side": 1,
+      "message": "nit: unchanged",
+      "revId": "d3c174b859ae5d32ece6b23897553ab0685c27a8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
