@@ -94,6 +94,30 @@
       "revId": "ff4157e58e9ea6d18326adc65435591349f12561",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52bb8df9_c878a0cb",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 944,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-06-17T13:27:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53c9127c_9df452d4",
+      "range": {
+        "startLine": 944,
+        "startChar": 4,
+        "endLine": 944,
+        "endChar": 59
+      },
+      "revId": "ff4157e58e9ea6d18326adc65435591349f12561",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     }
   ]
 }
