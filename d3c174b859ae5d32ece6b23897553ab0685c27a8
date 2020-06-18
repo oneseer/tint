@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "174ec962_fbb46d96",
+        "filename": "src/reader/spirv/parser_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1095,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-06-18T14:52:44Z",
+      "side": 1,
+      "message": "I\u0027m assuming a valid SPIR-V module for WGSL, so it\u0027s got to be a numeric scalar or vector with 32-bit component type.   I\u0027ll write this more defensively, however.",
+      "parentUuid": "dae5bd6c_eab65324",
+      "revId": "d3c174b859ae5d32ece6b23897553ab0685c27a8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7869c5a7_467e2e82",
         "filename": "src/reader/spirv/parser_impl.h",
         "patchSetId": 1
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "f6d299b2_8a437ef0",
+        "filename": "src/reader/spirv/parser_impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-06-18T14:52:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7869c5a7_467e2e82",
+      "revId": "d3c174b859ae5d32ece6b23897553ab0685c27a8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9dc89f79_91aabdc0",
         "filename": "src/reader/spirv/parser_impl.h",
         "patchSetId": 1
@@ -50,6 +86,24 @@
       "revId": "d3c174b859ae5d32ece6b23897553ab0685c27a8",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14418e83_44d636f3",
+        "filename": "src/reader/spirv/parser_impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-06-18T14:52:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9dc89f79_91aabdc0",
+      "revId": "d3c174b859ae5d32ece6b23897553ab0685c27a8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     }
   ]
 }
