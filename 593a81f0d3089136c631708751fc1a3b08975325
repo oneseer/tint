@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "02bba6c2_2ba245b3",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1091,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-06-19T18:11:23Z",
+      "side": 1,
+      "message": "This algorithm is pretty compact, or dense.\nIt all makes sense once you run through the case analysis.\nIt took a while to absorb, but LGTM.",
+      "revId": "593a81f0d3089136c631708751fc1a3b08975325",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5407d53c_6fe0f49d",
+        "filename": "src/writer/spirv/function.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-06-19T18:11:23Z",
+      "side": 1,
+      "message": "Not really a problem with this CL, but the \"label\" here is the label of the entry block to the function.  I\u0027d probably rename this field and associated members to to entry_label or entry_block_label.",
+      "range": {
+        "startLine": 55,
+        "startChar": 2,
+        "endLine": 55,
+        "endChar": 36
+      },
+      "revId": "593a81f0d3089136c631708751fc1a3b08975325",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
