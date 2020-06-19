@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8cd97ff7_6fadb3c1",
+        "filename": "samples/main.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-06-19T19:45:56Z",
+      "side": 1,
+      "message": "nit: #endif  // TINT_BUILD_SPV_READER\n\nand blank line after #endif",
+      "revId": "287fc9908781fca554e51d8a125c9f8e28ff2882",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
