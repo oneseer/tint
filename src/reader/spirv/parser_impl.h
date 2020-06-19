@@ -35,6 +35,7 @@
 #include "src/ast/import.h"
 #include "src/ast/module.h"
 #include "src/ast/struct_member_decoration.h"
+#include "src/ast/type/alias_type.h"
 #include "src/ast/type/type.h"
 #include "src/reader/reader.h"
 #include "src/reader/spirv/enum_converter.h"
@@ -131,12 +132,27 @@ class ParserImpl : Reader {
   /// @returns the import prefix to use for the GLSL.std.450 import.
   std::string GlslStd450Prefix() const { return "std::glsl"; }
 
+  /// Gets the underlying type, if the given type is an alias, otherwise
+  /// returns the type itself.
+  /// @param type the type to unwrap
+  /// @returns the corresponding non-alias type
+  ast::type::Type* UnwrapAliasType(ast::type::Type* type);
+
   /// Converts a SPIR-V type to a Tint type, and saves it for fast lookup.
   /// On failure, logs an error and returns null.  This should only be called
   /// after the internal representation of the module has been built.
   /// @param type_id the SPIR-V ID of a type.
   /// @returns a Tint type, or nullptr
   ast::type::Type* ConvertType(uint32_t type_id);
+
+  /// Emit an alias type declarations for the given type, if necessary.
+  /// These would be at least the types requiring user-specified names:
+  /// - struct types
+  /// - decorated arrays and runtime arrays
+  /// TODO(dneto): I expect images and samplers to require names as well.
+  /// This is a no-op if the parser has already failed.
+  /// @param type the type that might get an alias
+  void MaybeGenerateAlias(const spvtools::opt::analysis::Type* type);
 
   /// @returns the fail stream object
   FailStream& fail_stream() { return fail_stream_; }
@@ -377,8 +393,10 @@ class ParserImpl : Reader {
   // sets.
   std::unordered_set<uint32_t> glsl_std_450_imports_;
 
-  // Maps a SPIR-V type ID to a Tint type.
+  // Maps a SPIR-V type ID to a non-alias Tint type.
   std::unordered_map<uint32_t, ast::type::Type*> id_to_type_;
+  // Maps an Alias type to the type it aliases, if any.
+  std::unordered_map<ast::type::AliasType*, ast::type::Type*> underlying_type_;
 
   // Maps an unsigned type corresponding to the given signed type.
   std::unordered_map<ast::type::Type*, ast::type::Type*> signed_type_for_;
