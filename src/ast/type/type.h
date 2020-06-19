@@ -69,6 +69,18 @@ class Type {
   /// @returns the pointee type if this is a pointer, |this| otherwise
   Type* UnwrapPtrIfNeeded();
 
+  /// Removes all levels of aliasing, if this is an alias type.  Otherwise
+  /// returns |this|.
+  /// @returns the completely unaliased type.
+  Type* UnwrapAliasesIfNeeded();
+
+  /// Returns the type found after:
+  /// - removing all layers of aliasing if they exist, then
+  /// - removing the pointer, if it exists, then
+  /// - removing all further layers of aliasing, if they exist
+  /// @returns the unwrapped type
+  Type* UnwrapAliasPtrAlias();
+
   /// @returns true if this type is a float scalar
   bool is_float_scalar();
   /// @returns true if this type is a float matrix
