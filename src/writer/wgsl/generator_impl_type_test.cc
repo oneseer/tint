@@ -55,6 +55,16 @@ TEST_F(GeneratorImplTest, EmitType_Array) {
   EXPECT_EQ(g.result(), "array<bool, 4>");
 }
 
+TEST_F(GeneratorImplTest, EmitType_Array_WithStride) {
+  ast::type::BoolType b;
+  ast::type::ArrayType a(&b, 4);
+  a.set_array_stride(16);
+
+  GeneratorImpl g;
+  ASSERT_TRUE(g.EmitType(&a)) << g.error();
+  EXPECT_EQ(g.result(), "[[stride 16]] array<bool, 4>");
+}
+
 TEST_F(GeneratorImplTest, EmitType_RuntimeArray) {
   ast::type::BoolType b;
   ast::type::ArrayType a(&b);
@@ -62,6 +72,16 @@ TEST_F(GeneratorImplTest, EmitType_RuntimeArray) {
   GeneratorImpl g;
   ASSERT_TRUE(g.EmitType(&a)) << g.error();
   EXPECT_EQ(g.result(), "array<bool>");
+}
+
+TEST_F(GeneratorImplTest, EmitType_RuntimeArray_WithStride) {
+  ast::type::U32Type b;
+  ast::type::ArrayType a(&b);
+  a.set_array_stride(4);
+
+  GeneratorImpl g;
+  ASSERT_TRUE(g.EmitType(&a)) << g.error();
+  EXPECT_EQ(g.result(), "[[stride 4]] array<u32>");
 }
 
 TEST_F(GeneratorImplTest, EmitType_Bool) {
