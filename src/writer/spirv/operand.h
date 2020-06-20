@@ -88,6 +88,9 @@ class Operand {
   std::string str_val_;
 };
 
+/// A list of operands
+using OperandList = std::vector<Operand>;
+
 }  // namespace spirv
 }  // namespace writer
 }  // namespace tint
