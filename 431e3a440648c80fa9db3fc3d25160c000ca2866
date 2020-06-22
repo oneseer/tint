@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "cb55749b_bc9b412a",
+        "filename": "src/ast/type/type.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-06-22T20:30:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "95aea0e4_c944948b",
+      "revId": "431e3a440648c80fa9db3fc3d25160c000ca2866",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "75a31d27_8d854c54",
         "filename": "src/ast/type/type.cc",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "431e3a440648c80fa9db3fc3d25160c000ca2866",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66b17745_13522751",
+        "filename": "src/ast/type/type.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-06-22T20:30:27Z",
+      "side": 1,
+      "message": "Yeah, I thought about this.\nFor WGSL it makes no difference because you can\u0027t load or store a pointer.\nHowever, there is a VK_EXT_physical_storage_buffer which allows you to do just that.\n\nThe UnwrapAliasPtrAlias does just enough to assist with WGSL translation in that you want see through one level of pointer to get from identifier-like expression as an l-value to its corresponding r-value, plus see through the aliases on either side.  \n(Hm. I should update the comment to motivate it this way.)",
+      "parentUuid": "75a31d27_8d854c54",
+      "revId": "431e3a440648c80fa9db3fc3d25160c000ca2866",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     }
   ]
 }
