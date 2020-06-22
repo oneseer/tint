@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "92590137_fadb192f",
+        "filename": "src/writer/spirv/builder_call_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-06-22T20:10:25Z",
+      "side": 1,
+      "message": "nit: This won\u0027t validate because of type mismatch.\nWorth putting in a comment that you\u0027re cheating here. \nBut this is away from the feature-under-test, so it\u0027s fine.",
+      "range": {
+        "startLine": 147,
+        "startChar": 1,
+        "endLine": 149,
+        "endChar": 58
+      },
+      "revId": "37187feb44e015694c5d6b6a4ae4fe440ee70682",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
