@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "a5a35b10_8385b56d",
+        "filename": "src/ast/function.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-06-22T20:43:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7aeb3bbc_d4198a03",
+      "revId": "407a33a4d521b881d839180038a56a99869f765f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cb4d13e1_bd39e0c8",
         "filename": "src/writer/spirv/builder.cc",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "407a33a4d521b881d839180038a56a99869f765f",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee58e39f_0fb23aa4",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-06-22T20:43:49Z",
+      "side": 1,
+      "message": "Done. The set deduplicates.",
+      "parentUuid": "cb4d13e1_bd39e0c8",
+      "revId": "407a33a4d521b881d839180038a56a99869f765f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     }
   ]
 }
