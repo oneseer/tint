@@ -32,8 +32,8 @@ inline std::ostream& operator<<(std::ostream& out, BinaryData data) {
   out << data.op;
   return out;
 }
-using BinaryTest = testing::TestWithParam<BinaryData>;
-TEST_P(BinaryTest, Emit) {
+using WgslBinaryTest = testing::TestWithParam<BinaryData>;
+TEST_P(WgslBinaryTest, Emit) {
   auto params = GetParam();
 
   auto left = std::make_unique<ast::IdentifierExpression>("left");
@@ -47,7 +47,7 @@ TEST_P(BinaryTest, Emit) {
 }
 INSTANTIATE_TEST_SUITE_P(
     WgslGeneratorImplTest,
-    BinaryTest,
+    WgslBinaryTest,
     testing::Values(
         BinaryData{"(left & right)", ast::BinaryOp::kAnd},
         BinaryData{"(left | right)", ast::BinaryOp::kOr},
