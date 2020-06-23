@@ -42,4 +42,8 @@
 #include "src/writer/wgsl/generator.h"
 #endif  // TINT_BUILD_WGSL_WRITER
 
+#if TINT_BUILD_METAL_WRITER
+#include "src/writer/metal/generator.h"
+#endif  // TINT_BUILD_METAL_WRITER
+
 #endif  // INCLUDE_TINT_TINT_H_
