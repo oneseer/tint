@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "1532557e_0ea3e578",
+        "filename": "src/writer/msl/generator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-06-23T18:19:36Z",
+      "side": 1,
+      "message": "Suggest\n\nTODO: MSL is based on C++14, and \u003e\u003e in C++14 has implementation-defined behaviour for negative LHS.  We may have to generate extra code to implement WGSL-specified behaviour for negative LHS.",
+      "parentUuid": "141c0c2a_9c5f3996",
+      "range": {
+        "startLine": 115,
+        "startChar": 0,
+        "endLine": 116,
+        "endChar": 19
+      },
+      "revId": "f71e5a80bedd0d33b165742a9cf953e209fa6765",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1514a7f6_8337b323",
         "filename": "src/writer/msl/generator_impl.cc",
         "patchSetId": 2
