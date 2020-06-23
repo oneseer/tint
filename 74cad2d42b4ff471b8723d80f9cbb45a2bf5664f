@@ -22,6 +22,30 @@
       "revId": "74cad2d42b4ff471b8723d80f9cbb45a2bf5664f",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28ef0830_619f3ae6",
+        "filename": "src/writer/metal/generator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-06-23T17:39:54Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "04a07af8_4c26e79b",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 18
+      },
+      "revId": "74cad2d42b4ff471b8723d80f9cbb45a2bf5664f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     }
   ]
 }
