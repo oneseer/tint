@@ -494,6 +494,7 @@ endif()
 if(${TINT_BUILD_METAL_WRITER})
   list(APPEND TINT_TEST_SRCS
     writer/metal/generator_impl_test.cc
+    writer/metal/generator_impl_type_test.cc
   )
 endif()
 
