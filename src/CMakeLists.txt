@@ -495,6 +495,7 @@ if(${TINT_BUILD_METAL_WRITER})
   list(APPEND TINT_TEST_SRCS
     writer/metal/generator_impl_assign_test.cc
     writer/metal/generator_impl_binary_test.cc
+    writer/metal/generator_impl_constructor_test.cc
     writer/metal/generator_impl_function_test.cc
     writer/metal/generator_impl_identifier_test.cc
     writer/metal/generator_impl_return_test.cc
