@@ -40,7 +40,10 @@ class Generator : public Text {
   std::string result() const override { return impl_.result(); }
 
   /// @returns the error
-  std::string error() const { return impl_.error(); }
+  std::string error() const {
+    printf("GET ERROR\n");
+    return impl_.error();
+  }
 
  private:
   GeneratorImpl impl_;
