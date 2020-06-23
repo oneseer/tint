@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "54e98d36_1b3f13ea",
+        "filename": "samples/main.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-06-23T16:28:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "912b78f1_539d75dd",
+      "range": {
+        "startLine": 35,
+        "startChar": 2,
+        "endLine": 35,
+        "endChar": 8
+      },
+      "revId": "5dc9cdf164acdb8e0c6bf627187c79a3ab266ab7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9fde5f38_e093cd83",
         "filename": "samples/main.cc",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "72655e7b_8db90e55",
+        "filename": "samples/main.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-06-23T16:28:03Z",
+      "side": 1,
+      "message": ".metal seems to be the extension used by Naga and Apple.",
+      "parentUuid": "9fde5f38_e093cd83",
+      "range": {
+        "startLine": 59,
+        "startChar": 36,
+        "endLine": 59,
+        "endChar": 50
+      },
+      "revId": "5dc9cdf164acdb8e0c6bf627187c79a3ab266ab7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8c49bc9b_25e6f552",
         "filename": "samples/main.cc",
         "patchSetId": 1
@@ -59,6 +107,30 @@
       "writtenOn": "2020-06-23T15:53:41Z",
       "side": 1,
       "message": "It\u0027s a bit ugly to have a compiler-specific thing for this.\nI\u0027d rather have a dummy use in the code:\n\n     (void)filename;",
+      "range": {
+        "startLine": 105,
+        "startChar": 0,
+        "endLine": 106,
+        "endChar": 53
+      },
+      "revId": "5dc9cdf164acdb8e0c6bf627187c79a3ab266ab7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99f1ad54_fb07c589",
+        "filename": "samples/main.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-06-23T16:28:03Z",
+      "side": 1,
+      "message": "Ack. This seems to be working for now, so prefer to leave this way.",
+      "parentUuid": "8c49bc9b_25e6f552",
       "range": {
         "startLine": 105,
         "startChar": 0,
