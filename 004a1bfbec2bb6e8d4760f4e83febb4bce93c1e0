@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "df5bd5ad_0ef7c3ba",
+        "filename": "src/writer/msl/generator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-06-23T17:30:20Z",
+      "side": 1,
+      "message": "Later, will also need to annotate entry points with \"kernel\" \"vertex\", or \"fragment\".\nBut this is fine for now.",
+      "revId": "004a1bfbec2bb6e8d4760f4e83febb4bce93c1e0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4104c67e_6056b1d7",
+        "filename": "src/writer/msl/generator_impl_function_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-06-23T17:30:20Z",
+      "side": 1,
+      "message": "Should have a test with array function parameter, as that\u0027s a special case.",
+      "revId": "004a1bfbec2bb6e8d4760f4e83febb4bce93c1e0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
