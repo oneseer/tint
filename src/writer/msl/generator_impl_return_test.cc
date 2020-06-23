@@ -37,7 +37,7 @@ TEST_F(MslGeneratorImplTest, Emit_Return) {
   EXPECT_EQ(g.result(), "  return;\n");
 }
 
-TEST_F(MslGeneratorImplTest, DISABLED_Emit_ReturnWithValue) {
+TEST_F(MslGeneratorImplTest, Emit_ReturnWithValue) {
   auto expr = std::make_unique<ast::IdentifierExpression>("expr");
   ast::ReturnStatement r(std::move(expr));
 
