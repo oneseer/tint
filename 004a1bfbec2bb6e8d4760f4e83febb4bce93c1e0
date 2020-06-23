@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f096149e_095ab1de",
+        "filename": "src/writer/msl/generator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-06-23T17:45:28Z",
+      "side": 1,
+      "message": "That\u0027s the entry point CL in the chain.",
+      "parentUuid": "df5bd5ad_0ef7c3ba",
+      "revId": "004a1bfbec2bb6e8d4760f4e83febb4bce93c1e0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4104c67e_6056b1d7",
         "filename": "src/writer/msl/generator_impl_function_test.cc",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "004a1bfbec2bb6e8d4760f4e83febb4bce93c1e0",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2e7f0d2_172846eb",
+        "filename": "src/writer/msl/generator_impl_function_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-06-23T17:45:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4104c67e_6056b1d7",
+      "revId": "004a1bfbec2bb6e8d4760f4e83febb4bce93c1e0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     }
   ]
 }
