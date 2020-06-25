@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e6193628_36402601",
+        "filename": "src/writer/msl/generator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-06-25T02:58:05Z",
+      "side": 1,
+      "message": "I don\u0027t know why, but this breaks syntax highlighting in sublime doing it as \"\u003e\u003e\" which is .. annoying. So, I wrapped it into an R\"()\", heh.",
+      "revId": "4637a13c490850ada66bd4a3f01764cb0204bde3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
