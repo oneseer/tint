@@ -33,8 +33,8 @@ inline std::ostream& operator<<(std::ostream& out, UnaryOpData data) {
   out << data.op;
   return out;
 }
-using UnaryOpTest = testing::TestWithParam<UnaryOpData>;
-TEST_P(UnaryOpTest, Emit) {
+using WgslUnaryOpTest = testing::TestWithParam<UnaryOpData>;
+TEST_P(WgslUnaryOpTest, Emit) {
   auto params = GetParam();
 
   auto expr = std::make_unique<ast::IdentifierExpression>("expr");
@@ -45,7 +45,7 @@ TEST_P(UnaryOpTest, Emit) {
   EXPECT_EQ(g.result(), std::string(params.name) + "(expr)");
 }
 INSTANTIATE_TEST_SUITE_P(WgslGeneratorImplTest,
-                         UnaryOpTest,
+                         WgslUnaryOpTest,
                          testing::Values(UnaryOpData{"!", ast::UnaryOp::kNot},
                                          UnaryOpData{"-",
                                                      ast::UnaryOp::kNegation}));
