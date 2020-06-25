@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7ebcf216_2714a4be",
+        "filename": "src/reader/spirv/parser_impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-06-25T21:46:57Z",
+      "side": 0,
+      "message": "Bonus, I wasn\u0027t using this.",
+      "range": {
+        "startLine": 367,
+        "startChar": 0,
+        "endLine": 367,
+        "endChar": 30
+      },
+      "revId": "ec3e2d4abdaf7c4940d60c692349a64333603364",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    }
+  ]
+}
