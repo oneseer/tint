@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6dd59b23_3e230501",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1549,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-06-26T22:28:22Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "16befa21_b70f6fae",
+      "range": {
+        "startLine": 1548,
+        "startChar": 0,
+        "endLine": 1549,
+        "endChar": 54
+      },
+      "revId": "261858266758b25f703cad70b2e28bb72f25f056",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "46fe1cf9_060b1505",
         "filename": "src/writer/spirv/builder_cast_expression_test.cc",
         "patchSetId": 1
@@ -36,6 +60,24 @@
       "writtenOn": "2020-06-26T21:13:27Z",
       "side": 1,
       "message": "This test coverage is too thin.\nShould exercise the new code paths.",
+      "revId": "261858266758b25f703cad70b2e28bb72f25f056",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94bddcac_a4d18a27",
+        "filename": "src/writer/spirv/builder_cast_expression_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-06-26T22:28:22Z",
+      "side": 1,
+      "message": "Your desire for coverage is greater then mine, heh. Will add some more on monday.",
+      "parentUuid": "46fe1cf9_060b1505",
       "revId": "261858266758b25f703cad70b2e28bb72f25f056",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
