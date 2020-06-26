@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "16befa21_b70f6fae",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1549,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-06-26T21:13:27Z",
+      "side": 1,
+      "message": "We\u0027re assuming the source and dest vector types are the same.\nBut validation should have caught that already as error.\n\nThis is ok.",
+      "range": {
+        "startLine": 1548,
+        "startChar": 0,
+        "endLine": 1549,
+        "endChar": 54
+      },
+      "revId": "261858266758b25f703cad70b2e28bb72f25f056",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46fe1cf9_060b1505",
+        "filename": "src/writer/spirv/builder_cast_expression_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-06-26T21:13:27Z",
+      "side": 1,
+      "message": "This test coverage is too thin.\nShould exercise the new code paths.",
+      "revId": "261858266758b25f703cad70b2e28bb72f25f056",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
