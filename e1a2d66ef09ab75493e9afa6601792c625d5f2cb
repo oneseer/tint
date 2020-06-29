@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4fc03903_c8604cfd",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2886,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-06-29T22:01:35Z",
+      "side": 1,
+      "message": "Needs a * here",
+      "range": {
+        "startLine": 2886,
+        "startChar": 13,
+        "endLine": 2886,
+        "endChar": 15
+      },
+      "revId": "e1a2d66ef09ab75493e9afa6601792c625d5f2cb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
