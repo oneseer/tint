@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "225aa5c0_7e19e4ec",
+        "filename": "src/writer/msl/generator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-06-29T22:11:21Z",
+      "side": 1,
+      "message": "You need more than this.\nIf there are names defined in the loop body but then used in the continuing block, then those variables need to be hoisted outside the loop (into a new tightly enclosing scope).  Then the initializer of the loop definition in the loop body maps to an assignment.\n\nExample:\n    \n    var i : i32 \u003d 0;\n    loop {\n       if (i \u003e\u003d limit) { break; }\n       const step : i32 \u003d i+1; // this definition must become a var outside the loop,\n                               // and this initialization becomes and assignment\n       if (...)  {  continue; } \n       continuing {\n          i \u003d i + step;  \n       }\n    }",
+      "revId": "0421b7c87cc872a591fffea6dac70e9669c9a05e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
