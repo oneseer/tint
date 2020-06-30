@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "5c6f6b8a_2d7b1680",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-06-30T19:02:19Z",
+      "side": 1,
+      "message": "Done\nAlso did the BlockInfo destructor a few lines above.",
+      "parentUuid": "4bdcb869_1a5c87ab",
+      "revId": "3aaf7ec04c1f265c4f01e20cd2be924d8b0a518a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "edcd5f28_603bc2ff",
         "filename": "src/reader/spirv/function.h",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "3aaf7ec04c1f265c4f01e20cd2be924d8b0a518a",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5adcc3e5_67f9313e",
+        "filename": "src/reader/spirv/function.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-06-30T19:02:19Z",
+      "side": 1,
+      "message": "I\u0027ll change to that name.\nI wasn\u0027t trying to rock the boat too much.",
+      "parentUuid": "edcd5f28_603bc2ff",
+      "revId": "3aaf7ec04c1f265c4f01e20cd2be924d8b0a518a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     }
   ]
 }
