@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4bdcb869_1a5c87ab",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-06-30T18:47:38Z",
+      "side": 1,
+      "message": "nit: \u003d default?",
+      "revId": "3aaf7ec04c1f265c4f01e20cd2be924d8b0a518a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "edcd5f28_603bc2ff",
+        "filename": "src/reader/spirv/function.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-06-30T18:47:38Z",
+      "side": 1,
+      "message": "Would `requires_named_const_def` better describe what you\u0027re saying? It could get one even if not required, but these specifically require the const?",
+      "revId": "3aaf7ec04c1f265c4f01e20cd2be924d8b0a518a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
