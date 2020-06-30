@@ -52,6 +52,24 @@
       "revId": "0421b7c87cc872a591fffea6dac70e9669c9a05e",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "674319dc_62c041ad",
+        "filename": "src/writer/msl/generator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-06-30T15:21:31Z",
+      "side": 1,
+      "message": "I was originally thinking we could do the following snippet, but now realize that size is going to always be uninitialized in the continuing block instead of the desired 12. So, yes, you\u0027re correct it has to come out to a scope outside the for loop.\n\n```\nint i \u003d 0;\nbool tint_msl_is_first \u003d true;\nfor (;;) {\n  int step;\n  if (!tint_msl_is_first) {\n    i \u003d i + step;\n  }\n  tint_msl_is_first \u003d false;\n\n  step \u003d 12;\n  if (...) {\n     continue;\n  }\n}\nint step \u003d 9;\n```",
+      "parentUuid": "a5ab2068_0107f1c7",
+      "revId": "0421b7c87cc872a591fffea6dac70e9669c9a05e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
     }
   ]
 }
