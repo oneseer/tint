@@ -16,6 +16,24 @@
       "revId": "0421b7c87cc872a591fffea6dac70e9669c9a05e",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0366bb74_33802c50",
+        "filename": "src/writer/msl/generator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-06-30T14:28:15Z",
+      "side": 1,
+      "message": "I don\u0027t think the extra scope is needed, I just have to hoist the `step` variable up above where I output the continuing block but still inside the `for(;;)`.\n\nI\u0027m probably going to add a disabled test for this for now, I haven\u0027t done variable emission yet so makes it hard to test, heh.",
+      "parentUuid": "225aa5c0_7e19e4ec",
+      "revId": "0421b7c87cc872a591fffea6dac70e9669c9a05e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
     }
   ]
 }
