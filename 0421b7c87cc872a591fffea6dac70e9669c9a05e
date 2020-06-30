@@ -70,6 +70,24 @@
       "revId": "0421b7c87cc872a591fffea6dac70e9669c9a05e",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20d38f92_96ceae21",
+        "filename": "src/writer/msl/generator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-06-30T15:32:50Z",
+      "side": 1,
+      "message": "Ok, I\u0027ve added a disabled test which requires the hoist. I\u0027ve also updated the current code to always wrap the extra level of scoping if there is a continuing block in order to limit the visibility of the `tint_msl_is_first` variables along with any hoisted variables.",
+      "parentUuid": "674319dc_62c041ad",
+      "revId": "0421b7c87cc872a591fffea6dac70e9669c9a05e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
     }
   ]
 }
