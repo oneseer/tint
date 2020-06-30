@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bc7d6c16_f804ee58",
+        "filename": "src/reader/spirv/function.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-06-30T14:03:46Z",
+      "side": 1,
+      "message": "nit: declaration",
+      "revId": "d0e9d36bdb04bcda501ec8fb7788540273de76c1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f2ac6d2_d3bc9b77",
+        "filename": "src/reader/spirv/function.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 628,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-06-30T14:03:46Z",
+      "side": 1,
+      "message": "nit: compensates",
+      "revId": "d0e9d36bdb04bcda501ec8fb7788540273de76c1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
