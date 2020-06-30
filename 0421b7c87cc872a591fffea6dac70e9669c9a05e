@@ -34,6 +34,24 @@
       "revId": "0421b7c87cc872a591fffea6dac70e9669c9a05e",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5ab2068_0107f1c7",
+        "filename": "src/writer/msl/generator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-06-30T15:07:19Z",
+      "side": 1,
+      "message": "What if the hoisted variable collides with a name later in the same scope.\nThis example:\n\n  {\n     var i : i32 \u003d 0;\n     loop {\n        var step : i32 \u003d 12;\n        if (...) { continue; }\n        continuing {\n          i \u003d i + step;\n        }\n     }\n     var step : i32 \u003d 9;\n  }",
+      "parentUuid": "0366bb74_33802c50",
+      "revId": "0421b7c87cc872a591fffea6dac70e9669c9a05e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
     }
   ]
 }
