@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eb55bd77_6412861c",
+        "filename": "src/writer/msl/namer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-07-01T14:38:15Z",
+      "side": 1,
+      "message": "This list is probably missing things. It\u0027s what I found by reading through the c++14 grammar and then skimming the MSL spec.",
+      "revId": "c5b626ff366b3be263db19de5d4fe86ef231a93e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
