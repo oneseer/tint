@@ -16,6 +16,58 @@
       "revId": "c5b626ff366b3be263db19de5d4fe86ef231a93e",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e22b337a_e75abee3",
+        "filename": "src/writer/msl/namer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-07-02T17:07:54Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "eb55bd77_6412861c",
+      "revId": "c5b626ff366b3be263db19de5d4fe86ef231a93e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6a35566e_1e337c5d",
+        "filename": "src/writer/msl/namer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-07-02T17:07:54Z",
+      "side": 1,
+      "message": "It\u0027s weird that you\u0027re trying to avoid collisions among names that would otherwise have collided with an MSL keyword, but not trying to avoid collisions among other names.\n\nIf I asked for NameFor(\"foo\") and NameFor(\"foo\") should I get the same string back, or different ones.  Why is the answer different than if I had asked for \"if\" twice in a row?",
+      "revId": "c5b626ff366b3be263db19de5d4fe86ef231a93e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db842ba8_fda98e8c",
+        "filename": "src/writer/msl/namer_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-07-02T17:07:54Z",
+      "side": 1,
+      "message": "Right.  I guess I\u0027m arguing that this is weird.",
+      "revId": "c5b626ff366b3be263db19de5d4fe86ef231a93e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
     }
   ]
 }
