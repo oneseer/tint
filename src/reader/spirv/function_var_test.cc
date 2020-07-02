@@ -1122,13 +1122,6 @@ TEST_F(SpvParserTest, EmitStatement_Phi_MultiBlockLoopIndex) {
   }
   VariableDeclStatement{
     Variable{
-      x_4
-      function
-      __u32
-    }
-  }
-  VariableDeclStatement{
-    Variable{
       x_2_phi
       function
       __u32
@@ -1178,6 +1171,13 @@ TEST_F(SpvParserTest, EmitStatement_Phi_MultiBlockLoopIndex) {
     }
   }
   Loop{
+    VariableDeclStatement{
+      Variable{
+        x_4
+        function
+        __u32
+      }
+    }
     Assignment{
       Identifier{x_2}
       Identifier{x_2_phi}
