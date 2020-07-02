@@ -54,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "70c17f9c_38e96bbc",
+        "filename": "src/writer/msl/namer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-07-02T19:29:56Z",
+      "side": 1,
+      "message": "We shouldn\u0027t have collisions against other names. There are no shadow names allowed in WGSL, so by definition they can\u0027t complain. If you ask for \"foo\" twice, then returning \"foo\" both times is fine.\n\nWe also write the MSL re-map\u0027d names into the hash, so if you ask for \"if\" twice you get \"if_tint_0\" both times. This bit of logic kicks in if you had a variable in your code called \"if_tint_0\" and _then_ you requested \"if\" you\u0027d get \"if_tint_1\".\n\nNow I realize there is a corner case of asking for \"if\", getting \"if_tint_0\" and then having \"if_tint_0\" not realize \"if_tint_0\" is a re-written name, so a secondary map is needed. I\u0027ll add that as a followup as it\u0027s a very cornery case.",
+      "parentUuid": "6a35566e_1e337c5d",
+      "revId": "c5b626ff366b3be263db19de5d4fe86ef231a93e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "db842ba8_fda98e8c",
         "filename": "src/writer/msl/namer_test.cc",
         "patchSetId": 1
@@ -65,6 +83,24 @@
       "writtenOn": "2020-07-02T17:07:54Z",
       "side": 1,
       "message": "Right.  I guess I\u0027m arguing that this is weird.",
+      "revId": "c5b626ff366b3be263db19de5d4fe86ef231a93e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97126e90_deb43cb6",
+        "filename": "src/writer/msl/namer_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-07-02T19:29:56Z",
+      "side": 1,
+      "message": "Why? No shadows means this is valid.",
+      "parentUuid": "db842ba8_fda98e8c",
       "revId": "c5b626ff366b3be263db19de5d4fe86ef231a93e",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
