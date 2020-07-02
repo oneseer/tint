@@ -1042,13 +1042,23 @@ TEST_F(SpvParserTest, EmitStatement_Phi_SingleBlockLoopIndex) {
         }
       }
     }
+    VariableDeclStatement{
+      Variable{
+        x_4
+        none
+        __u32
+        {
+          Binary{
+            Identifier{x_2}
+            add
+            ScalarConstructor{1}
+          }
+        }
+      }
+    }
     Assignment{
       Identifier{x_2_phi}
-      Binary{
-        Identifier{x_2}
-        add
-        ScalarConstructor{1}
-      }
+      Identifier{x_4}
     }
     Assignment{
       Identifier{x_3_phi}
@@ -1116,13 +1126,6 @@ TEST_F(SpvParserTest, EmitStatement_Phi_MultiBlockLoopIndex) {
   VariableDeclStatement{
     Variable{
       x_2
-      function
-      __u32
-    }
-  }
-  VariableDeclStatement{
-    Variable{
-      x_4
       function
       __u32
     }
@@ -1201,12 +1204,18 @@ TEST_F(SpvParserTest, EmitStatement_Phi_MultiBlockLoopIndex) {
       }
     }
     continuing {
-      Assignment{
-        Identifier{x_4}
-        Binary{
-          Identifier{x_2}
-          add
-          ScalarConstructor{1}
+      VariableDeclStatement{
+        Variable{
+          x_4
+          none
+          __u32
+          {
+            Binary{
+              Identifier{x_2}
+              add
+              ScalarConstructor{1}
+            }
+          }
         }
       }
       Assignment{
