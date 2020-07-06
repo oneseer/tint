@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8ac31118_223550d2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-07-06T14:26:22Z",
+      "side": 1,
+      "message": "lgtm w/ nits.",
+      "revId": "e5785911032deba4a12650eb7a438ad7a109dcc9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "69b6bd57_a5db6992",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2370,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-07-06T14:26:22Z",
+      "side": 1,
+      "message": "nit: IDs",
+      "revId": "e5785911032deba4a12650eb7a438ad7a109dcc9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1fa84551_f30ba78e",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2417,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-07-06T14:26:22Z",
+      "side": 1,
+      "message": "nit: assignments",
+      "revId": "e5785911032deba4a12650eb7a438ad7a109dcc9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a09328d_a6a52316",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3019,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-07-06T14:26:22Z",
+      "side": 1,
+      "message": "nit: places",
+      "revId": "e5785911032deba4a12650eb7a438ad7a109dcc9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
