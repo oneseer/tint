@@ -16,6 +16,29 @@
       "revId": "81394d43088e697c6de30670ac6da5bff2ca1713",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4c55660f_bfc2b953",
+        "filename": "src/writer/spirv/binary_writer_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-07-06T16:29:59Z",
+      "side": 1,
+      "message": "By the letter of the SPIR-V spec this is ok.\nBut you\u0027re going to confuse the SPIR-V disassembler, per the conventions described in the spir-v.xml file.\nThe output will look like: \n\n; SPIR-V\n; Version: 1.3\n; Generator: Khronos; 23\n; Bound: 6\n; Schema: 0\n\n\nThat helps... nobody.  :-(\n\nPrefer this to be the upper 16 bits of the word.",
+      "range": {
+        "startLine": 40,
+        "startChar": 20,
+        "endLine": 40,
+        "endChar": 23
+      },
+      "revId": "81394d43088e697c6de30670ac6da5bff2ca1713",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
     }
   ]
 }
