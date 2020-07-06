@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e7b9e006_1b0c487a",
+        "filename": "src/reader/spirv/construct.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-07-06T14:46:09Z",
+      "side": 1,
+      "message": "`return c ? ToString(*c) : ToStringBrief(c);`  ?",
+      "revId": "f49510bbb0c601a6926584c4c5c714211d300684",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09745aaa_25d549c0",
+        "filename": "src/reader/spirv/function.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 606,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-07-06T14:46:09Z",
+      "side": 1,
+      "message": "nit: be a",
+      "revId": "f49510bbb0c601a6926584c4c5c714211d300684",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2cb64e14_99b02acf",
+        "filename": "src/reader/spirv/function_var_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1174,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-07-06T14:46:09Z",
+      "side": 1,
+      "message": "This is only used in the continuing, so it could move into the continuing? Do you have a test which re-uses the value of x_4 in the continuing instead of overwriting each time? As this position would be valid if the continuing was `x_4 \u003d x_4 + 1;`",
+      "revId": "f49510bbb0c601a6926584c4c5c714211d300684",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
