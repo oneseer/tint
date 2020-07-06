@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aaad3083_5587461e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-07-06T14:34:23Z",
+      "side": 1,
+      "message": "lgtm w/ nits.",
+      "revId": "4fdfeb6de2db193aea46a6d2be3a8430db1c1d33",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "66a68220_2b55bf7e",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 773,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-07-06T14:34:23Z",
+      "side": 1,
+      "message": "Would this be clearer as:\n`if (is_single_block_loop \u0026\u0026 !block_info-\u003eis_continue_entire_loop)` ?",
+      "revId": "4fdfeb6de2db193aea46a6d2be3a8430db1c1d33",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c04f5d1c_5ab8b768",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1711,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-07-06T14:34:23Z",
+      "side": 1,
+      "message": "nit: OpSelectionMerge",
+      "revId": "4fdfeb6de2db193aea46a6d2be3a8430db1c1d33",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8e73bd0_f3a9b029",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1736,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-07-06T14:34:23Z",
+      "side": 1,
+      "message": "nit: contradicts",
+      "revId": "4fdfeb6de2db193aea46a6d2be3a8430db1c1d33",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
