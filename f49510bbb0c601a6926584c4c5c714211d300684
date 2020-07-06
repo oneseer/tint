@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "94e877d4_f68627da",
+        "filename": "src/reader/spirv/construct.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-07-06T18:06:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e7b9e006_1b0c487a",
+      "revId": "f49510bbb0c601a6926584c4c5c714211d300684",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "09745aaa_25d549c0",
         "filename": "src/reader/spirv/function.h",
         "patchSetId": 1
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "8724fe18_deb4edae",
+        "filename": "src/reader/spirv/function.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 606,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-07-06T18:06:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09745aaa_25d549c0",
+      "revId": "f49510bbb0c601a6926584c4c5c714211d300684",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2cb64e14_99b02acf",
         "filename": "src/reader/spirv/function_var_test.cc",
         "patchSetId": 1
@@ -50,6 +86,24 @@
       "revId": "f49510bbb0c601a6926584c4c5c714211d300684",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0400355_e0aaeae4",
+        "filename": "src/reader/spirv/function_var_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1174,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-07-06T18:06:41Z",
+      "side": 1,
+      "message": "The x_4 is used in an OpPh in the SPIR-V, but you don\u0027t end up seeing that in the generated WGSL.\n\nI could special-case uses in phis as not counting toward where to place the hoisted variable.\n....\nYep, that works well.\n\n\nAs for re-setting x_4, x_4 is an SSA ID so it\u0027s only assigned to once.\nI added a test where there is a %4 defined in the loop body, used in the same block, and also used in the continue construct.",
+      "parentUuid": "2cb64e14_99b02acf",
+      "revId": "f49510bbb0c601a6926584c4c5c714211d300684",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     }
   ]
 }
