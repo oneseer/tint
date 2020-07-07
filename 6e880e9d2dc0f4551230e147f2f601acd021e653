@@ -33,6 +33,24 @@
       "revId": "6e880e9d2dc0f4551230e147f2f601acd021e653",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73125a27_69801bd7",
+        "filename": "src/reader/spirv/construct.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-07-07T17:25:41Z",
+      "side": 1,
+      "message": "Yes, that\u0027s correct.\nIt has as much meaning as having end_pod \u003d 0.\nThere is no default constructor for a Construct. These fields are always written during construction.  So meh?",
+      "parentUuid": "762a28ec_ddb2dc5a",
+      "revId": "6e880e9d2dc0f4551230e147f2f601acd021e653",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     }
   ]
 }
