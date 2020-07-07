@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ccf6c73d_843fc77d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-07-07T13:22:43Z",
+      "side": 1,
+      "message": "lgtm w/ question",
+      "revId": "6e880e9d2dc0f4551230e147f2f601acd021e653",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "762a28ec_ddb2dc5a",
+        "filename": "src/reader/spirv/construct.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-07-07T13:22:43Z",
+      "side": 1,
+      "message": "Does 0 have meaning here? By default it means |pos| would never be considered inside the scope, which I guess is what we want?",
+      "revId": "6e880e9d2dc0f4551230e147f2f601acd021e653",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
