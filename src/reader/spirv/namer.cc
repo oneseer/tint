@@ -22,7 +22,96 @@ namespace tint {
 namespace reader {
 namespace spirv {
 
-Namer::Namer(const FailStream& fail_stream) : fail_stream_(fail_stream) {}
+namespace {
+
+const char* kWGSLReservedWords[] = {
+    "array",
+    "bool",
+    "f32",
+    "i32",
+    "mat2x2",
+    "mat2x3",
+    "mat2x4",
+    "mat3x2",
+    "mat3x3",
+    "mat3x4",
+    "mat4x2",
+    "mat4x3",
+    "mat4x4",
+    "ptr",
+    "struct",
+    "u32",
+    "vec2",
+    "vec3",
+    "vec4",
+    "void",
+    "as",
+    "binding",
+    "block",
+    "break",
+    "builtin",
+    "case",
+    "cast",
+    "compute",
+    "const",
+    "constant_id",
+    "continue",
+    "default",
+    "else",
+    "elseif",
+    "entry_point",
+    "fallthrough",
+    "false",
+    "fn",
+    "fragment",
+    "if",
+    "image",
+    "import",
+    "in",
+    "kill",
+    "location",
+    "loop",
+    "offset",
+    "out",
+    "private",
+    "return",
+    "set",
+    "storage_buffer",
+    "switch",
+    "true",
+    "type",
+    "uniform",
+    "uniform_constant",
+    "var",
+    "vertex",
+    "workgroup",
+    "asm",
+    "bf16",
+    "do",
+    "enum",
+    "f16",
+    "for",
+    "i8",
+    "i16",
+    "i64",
+    "let",
+    "typedef",
+    "u8",
+    "u16",
+    "u64",
+    "unless",
+    "using",
+    "while",
+    "regardless",
+    "premerge",
+};
+}
+
+Namer::Namer(const FailStream& fail_stream) : fail_stream_(fail_stream) {
+  for (const auto* reserved : kWGSLReservedWords) {
+    name_to_id_[std::string(reserved)] = 0;
+  }
+}
 
 Namer::~Namer() = default;
 
