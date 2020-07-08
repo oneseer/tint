@@ -308,6 +308,102 @@ TEST_F(SpvNamerTest,
   EXPECT_THAT(namer.GetMemberName(2, 3), Eq(""));
 }
 
+using SpvNamerReservedWordTest = ::testing::TestWithParam<std::string>;
+
+TEST_P(SpvNamerReservedWordTest, ReservedWordsAreUsed) {
+  bool succes;
+  std::stringstream errors;
+  FailStream fail_stream(&succes, &errors);
+  Namer namer(fail_stream);
+  const std::string reserved = GetParam();
+  // Since it's reserved, it's marked as used, and we can't register an ID
+  EXPECT_THAT(namer.FindUnusedDerivedName(reserved), Eq(reserved + "_1"));
+}
+
+INSTANTIATE_TEST_SUITE_P(SpvParserTest_ReservedWords,
+                         SpvNamerReservedWordTest,
+                         ::testing::ValuesIn(std::vector<std::string>{
+                             "array",
+                             "bool",
+                             "f32",
+                             "i32",
+                             "mat2x2",
+                             "mat2x3",
+                             "mat2x4",
+                             "mat3x2",
+                             "mat3x3",
+                             "mat3x4",
+                             "mat4x2",
+                             "mat4x3",
+                             "mat4x4",
+                             "ptr",
+                             "struct",
+                             "u32",
+                             "vec2",
+                             "vec3",
+                             "vec4",
+                             "void",
+                             "as",
+                             "binding",
+                             "block",
+                             "break",
+                             "builtin",
+                             "case",
+                             "cast",
+                             "compute",
+                             "const",
+                             "constant_id",
+                             "continue",
+                             "default",
+                             "else",
+                             "elseif",
+                             "entry_point",
+                             "fallthrough",
+                             "false",
+                             "fn",
+                             "fragment",
+                             "if",
+                             "image",
+                             "import",
+                             "in",
+                             "kill",
+                             "location",
+                             "loop",
+                             "offset",
+                             "out",
+                             "private",
+                             "return",
+                             "set",
+                             "storage_buffer",
+                             "switch",
+                             "true",
+                             "type",
+                             "uniform",
+                             "uniform_constant",
+                             "var",
+                             "vertex",
+                             "workgroup",
+                             "asm",
+                             "bf16",
+                             "do",
+                             "enum",
+                             "f16",
+                             "for",
+                             "i8",
+                             "i16",
+                             "i64",
+                             "let",
+                             "typedef",
+                             "u8",
+                             "u16",
+                             "u64",
+                             "unless",
+                             "using",
+                             "while",
+                             "regardless",
+                             "premerge",
+                         }));
+
 }  // namespace
 }  // namespace spirv
 }  // namespace reader
