@@ -13,14 +13,23 @@
 // limitations under the License.
 
 #include "gtest/gtest.h"
+#include "src/ast/assignment_statement.h"
+#include "src/ast/decorated_variable.h"
+#include "src/ast/float_literal.h"
 #include "src/ast/function.h"
+#include "src/ast/identifier_expression.h"
+#include "src/ast/location_decoration.h"
 #include "src/ast/module.h"
 #include "src/ast/return_statement.h"
 #include "src/ast/type/array_type.h"
 #include "src/ast/type/f32_type.h"
 #include "src/ast/type/i32_type.h"
+#include "src/ast/type/vector_type.h"
 #include "src/ast/type/void_type.h"
+#include "src/ast/type_constructor_expression.h"
 #include "src/ast/variable.h"
+#include "src/context.h"
+#include "src/type_determiner.h"
 #include "src/writer/msl/generator_impl.h"
 
 namespace tint {
@@ -210,6 +219,68 @@ TEST_F(MslGeneratorImplTest, Emit_Function_WithArrayParams) {
   void my_func(float a[5]) {
     return;
   }
+
+)");
+}
+
+TEST_F(MslGeneratorImplTest, Emit_Function_EntryPoint_Fragment_WithOutVar) {
+  ast::type::VoidType void_type;
+  ast::type::F32Type f32;
+  ast::type::VectorType vec4(&f32, 4);
+
+  ast::ExpressionList values;
+  values.push_back(std::make_unique<ast::ScalarConstructorExpression>(
+      std::make_unique<ast::FloatLiteral>(&f32, 1.f)));
+  values.push_back(std::make_unique<ast::ScalarConstructorExpression>(
+      std::make_unique<ast::FloatLiteral>(&f32, 2.f)));
+  values.push_back(std::make_unique<ast::ScalarConstructorExpression>(
+      std::make_unique<ast::FloatLiteral>(&f32, 3.f)));
+  values.push_back(std::make_unique<ast::ScalarConstructorExpression>(
+      std::make_unique<ast::FloatLiteral>(&f32, 4.f)));
+
+  ast::StatementList body;
+  body.push_back(std::make_unique<ast::AssignmentStatement>(
+      std::make_unique<ast::IdentifierExpression>("output"),
+      std::make_unique<ast::TypeConstructorExpression>(&vec4,
+                                                       std::move(values))));
+
+  auto func = std::make_unique<ast::Function>("frag_main", ast::VariableList{},
+                                              &void_type);
+  func->set_body(std::move(body));
+
+  auto ep = std::make_unique<ast::EntryPoint>(ast::PipelineStage::kFragment,
+                                              "main", "frag_main");
+
+  ast::VariableDecorationList decos;
+  decos.push_back(std::make_unique<ast::LocationDecoration>(2));
+
+  auto var =
+      std::make_unique<ast::DecoratedVariable>(std::make_unique<ast::Variable>(
+          "output", ast::StorageClass::kOutput, &vec4));
+  var->set_decorations(std::move(decos));
+
+  Context ctx;
+  ast::Module m;
+  TypeDeterminer td(&ctx, &m);
+
+  m.AddFunction(std::move(func));
+  m.AddEntryPoint(std::move(ep));
+  m.AddGlobalVariable(std::move(var));
+
+  GeneratorImpl g;
+  ASSERT_TRUE(td.Determine()) << td.error();
+  ASSERT_TRUE(g.Generate(m)) << g.error();
+  EXPECT_EQ(g.result(), R"(#include <metal_stdlib>
+
+struct main_tint_0_out {
+  float4 output [[color(2)]];
+};
+
+fragment frag_main_out main_tint_0() {
+  main_tint_0_out tint_out = {};
+  tint_out.output = float4(1.00000000f, 2.00000000f, 3.00000000f, 4.00000000f);
+  return tint_out;
+}
 
 )");
 }
