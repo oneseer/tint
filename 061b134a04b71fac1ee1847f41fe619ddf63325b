@@ -16,6 +16,46 @@
       "revId": "061b134a04b71fac1ee1847f41fe619ddf63325b",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e7809b22_037c8291",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-07-08T20:36:49Z",
+      "side": 1,
+      "message": "LGTM with nit",
+      "revId": "061b134a04b71fac1ee1847f41fe619ddf63325b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dc937691_44656674",
+        "filename": "src/writer/msl/generator_impl_variable_decl_statement_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-07-08T20:36:49Z",
+      "side": 1,
+      "message": "nit: this comment is only germane to emitting WGSL",
+      "range": {
+        "startLine": 65,
+        "startChar": 2,
+        "endLine": 68,
+        "endChar": 2
+      },
+      "revId": "061b134a04b71fac1ee1847f41fe619ddf63325b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
     }
   ]
 }
