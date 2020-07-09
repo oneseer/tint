@@ -604,7 +604,8 @@ ast::type::Type* ParserImpl::ConvertType(
 
 ast::type::Type* ParserImpl::ConvertType(
     const spvtools::opt::analysis::Array* arr_ty) {
-  auto* ast_elem_ty = ConvertType(type_mgr_->GetId(arr_ty->element_type()));
+  const auto elem_type_id = type_mgr_->GetId(arr_ty->element_type());
+  auto* ast_elem_ty = ConvertType(elem_type_id);
   if (ast_elem_ty == nullptr) {
     return nullptr;
   }
@@ -639,6 +640,9 @@ ast::type::Type* ParserImpl::ConvertType(
       ast_elem_ty, static_cast<uint32_t>(num_elem));
   if (!ApplyArrayDecorations(arr_ty, ast_type.get())) {
     return nullptr;
+  }
+  if (remap_buffer_block_type_.count(elem_type_id)) {
+    remap_buffer_block_type_.insert(type_mgr_->GetId(arr_ty));
   }
   return ctx_.type_mgr().Get(std::move(ast_type));
 }
@@ -676,9 +680,17 @@ ast::type::Type* ParserImpl::ConvertType(
   // Compute the struct decoration.
   auto struct_decorations = this->GetDecorationsFor(type_id);
   auto ast_struct_decoration = ast::StructDecoration::kNone;
-  if (struct_decorations.size() == 1 &&
-      struct_decorations[0][0] == SpvDecorationBlock) {
-    ast_struct_decoration = ast::StructDecoration::kBlock;
+  if (struct_decorations.size() == 1) {
+    const auto decoration = struct_decorations[0][0];
+    if (decoration == SpvDecorationBlock) {
+      ast_struct_decoration = ast::StructDecoration::kBlock;
+    } else if (decoration == SpvDecorationBufferBlock) {
+      ast_struct_decoration = ast::StructDecoration::kBlock;
+      remap_buffer_block_type_.insert(type_id);
+    } else {
+      Fail() << "struct with ID " << type_id
+             << " has unrecognized decoration: " << int(decoration);
+    }
   } else if (struct_decorations.size() > 1) {
     Fail() << "can't handle a struct with more than one decoration: struct "
            << type_id << " has " << struct_decorations.size();
@@ -724,13 +736,15 @@ ast::type::Type* ParserImpl::ConvertType(
 
 ast::type::Type* ParserImpl::ConvertType(
     const spvtools::opt::analysis::Pointer* ptr_ty) {
-  auto* ast_elem_ty = ConvertType(type_mgr_->GetId(ptr_ty->pointee_type()));
+  const auto pointee_type_id = type_mgr_->GetId(ptr_ty->pointee_type());
+  auto* ast_elem_ty = ConvertType(pointee_type_id);
   if (ast_elem_ty == nullptr) {
     Fail() << "SPIR-V pointer type with ID " << type_mgr_->GetId(ptr_ty)
            << " has invalid pointee type "
            << type_mgr_->GetId(ptr_ty->pointee_type());
     return nullptr;
   }
+
   auto ast_storage_class =
       enum_converter_.ToStorageClass(ptr_ty->storage_class());
   if (ast_storage_class == ast::StorageClass::kNone) {
@@ -738,6 +752,11 @@ ast::type::Type* ParserImpl::ConvertType(
            << " has invalid storage class "
            << static_cast<uint32_t>(ptr_ty->storage_class());
     return nullptr;
+  }
+  if (ast_storage_class == ast::StorageClass::kUniform &&
+      remap_buffer_block_type_.count(pointee_type_id)) {
+    ast_storage_class = ast::StorageClass::kStorageBuffer;
+    remap_buffer_block_type_.insert(type_mgr_->GetId(ptr_ty));
   }
   return ctx_.type_mgr().Get(
       std::make_unique<ast::type::PointerType>(ast_elem_ty, ast_storage_class));

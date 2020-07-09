@@ -386,6 +386,16 @@ class ParserImpl : Reader {
   std::unordered_map<ast::type::Type*, ast::type::Type*> signed_type_for_;
   // Maps an signed type corresponding to the given unsigned type.
   std::unordered_map<ast::type::Type*, ast::type::Type*> unsigned_type_for_;
+
+  // SPIR-V type IDs that are either:
+  // - a struct type decorated by BufferBlock
+  // - an array, runtime array containing one of these
+  // - a pointer type to one of these
+  // These are the types "enclosing" a buffer block with the old style
+  // representation: using Uniform storage class and BufferBlock decoration
+  // on the struct.  The new style is to use the StorageBuffer storage class
+  // and Block decoration.
+  std::unordered_set<uint32_t> remap_buffer_block_type_;
 };
 
 }  // namespace spirv
