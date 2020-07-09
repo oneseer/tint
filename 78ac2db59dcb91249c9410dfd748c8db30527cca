@@ -89,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "80f3e4a7_f1483104",
+        "filename": "src/writer/msl/generator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-07-09T21:25:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "821117ba_0b59ff92",
+      "revId": "78ac2db59dcb91249c9410dfd748c8db30527cca",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "750af34b_0bdb57b3",
         "filename": "src/writer/msl/generator_impl.cc",
         "patchSetId": 1
@@ -118,6 +136,24 @@
       "side": 1,
       "message": "Not sure what else we can put here .....",
       "parentUuid": "750af34b_0bdb57b3",
+      "revId": "78ac2db59dcb91249c9410dfd748c8db30527cca",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83c56418_445e1fde",
+        "filename": "src/writer/msl/generator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-07-09T21:25:15Z",
+      "side": 1,
+      "message": "Fail it as unhandled case.  Assert out.\nBut then also qualify the method\u0027s contract.\nMaybe you only do it for WGSL\u0027s concept of storable types, which still includes bool but excludes pointers.",
+      "parentUuid": "53ec2b22_35ac7351",
       "revId": "78ac2db59dcb91249c9410dfd748c8db30527cca",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
@@ -194,6 +230,24 @@
     },
     {
       "key": {
+        "uuid": "334e98bc_69debee7",
+        "filename": "src/writer/msl/generator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-07-09T21:25:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47ea213b_27757543",
+      "revId": "78ac2db59dcb91249c9410dfd748c8db30527cca",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d8805c79_4031914d",
         "filename": "src/writer/msl/generator_impl.cc",
         "patchSetId": 1
@@ -226,6 +280,24 @@
       "revId": "78ac2db59dcb91249c9410dfd748c8db30527cca",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75bf76e7_f99d5c3e",
+        "filename": "src/writer/msl/generator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-07-09T21:25:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dba3d131_97167dd9",
+      "revId": "78ac2db59dcb91249c9410dfd748c8db30527cca",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     },
     {
       "key": {
@@ -264,6 +336,24 @@
     },
     {
       "key": {
+        "uuid": "510a1ab6_0b38847e",
+        "filename": "src/writer/msl/generator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 825,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-07-09T21:25:15Z",
+      "side": 1,
+      "message": "I don\u0027t know exactly.  It\u0027s probably \"C natural alignment\" for either x86 or x86-64 or arm or arm64 (something something something).   Could implement one, and comment with caveat that it\u0027s a best guess. It *ought* to be in the MSL manual, but I haven\u0027t looked very hard.",
+      "parentUuid": "f8f4bb58_511d4059",
+      "revId": "78ac2db59dcb91249c9410dfd748c8db30527cca",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e7603bf7_bccf4827",
         "filename": "src/writer/msl/generator_impl.h",
         "patchSetId": 1
@@ -296,6 +386,24 @@
       "revId": "78ac2db59dcb91249c9410dfd748c8db30527cca",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eed76a25_ed7d99fa",
+        "filename": "src/writer/msl/generator_impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-07-09T21:25:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ddb5f12_00dadb07",
+      "revId": "78ac2db59dcb91249c9410dfd748c8db30527cca",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     }
   ]
 }
