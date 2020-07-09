@@ -41,6 +41,11 @@ class GeneratorImpl : public TextGenerator {
   /// @returns true on successful generation; false otherwise
   bool Generate(const ast::Module& module);
 
+  /// Calculates the byte size of the given |type|
+  /// @param type the type to calculate the byte size for
+  /// @returns the number of bytes used by |type|
+  uint32_t calculate_byte_size(ast::type::Type* type);
+
   /// Handles generating an alias
   /// @param alias the alias to generate
   /// @returns true if the alias was emitted
