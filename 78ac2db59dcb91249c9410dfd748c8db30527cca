@@ -16,6 +16,142 @@
       "revId": "78ac2db59dcb91249c9410dfd748c8db30527cca",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2451e407_b47d3a97",
+        "filename": "src/writer/msl/generator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-07-09T16:45:41Z",
+      "side": 1,
+      "message": "Needs TODO that alignment will also come into play.\nFor example, if the element type is small, but the array stride is big",
+      "revId": "78ac2db59dcb91249c9410dfd748c8db30527cca",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63f07f60_7b92dadd",
+        "filename": "src/writer/msl/generator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-07-09T16:45:41Z",
+      "side": 1,
+      "message": "bools are not host-shareable in WGSL.  So I hope this would never come up.??",
+      "revId": "78ac2db59dcb91249c9410dfd748c8db30527cca",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "750af34b_0bdb57b3",
+        "filename": "src/writer/msl/generator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-07-09T16:45:41Z",
+      "side": 1,
+      "message": "Pointers are not necessarily 4 bytes.\nAlso, they are not host-shareable.",
+      "revId": "78ac2db59dcb91249c9410dfd748c8db30527cca",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd4685ae_70ed1846",
+        "filename": "src/writer/msl/generator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-07-09T16:45:41Z",
+      "side": 1,
+      "message": "TODO: account for matrix-stride when we get to it.\nWould reference https://github.com/gpuweb/gpuweb/issues/773 although MatrixStride will probably be forked into its own bug.",
+      "revId": "78ac2db59dcb91249c9410dfd748c8db30527cca",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa5ceb5b_d1f4ec20",
+        "filename": "src/writer/msl/generator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-07-09T16:45:41Z",
+      "side": 1,
+      "message": "This deserves a comment: That WGSL has decided that struct offsets must be monotonically increasing with member index.\n\nAlso needs a TODO to handle alignment requirements.",
+      "revId": "78ac2db59dcb91249c9410dfd748c8db30527cca",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8805c79_4031914d",
+        "filename": "src/writer/msl/generator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-07-09T16:45:41Z",
+      "side": 1,
+      "message": "This works, but makes the 2 case look like the exceptional case, when I usually think of the 2 case as the exceptional case.  Meh.  :-)",
+      "revId": "78ac2db59dcb91249c9410dfd748c8db30527cca",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2aa6036a_d5956376",
+        "filename": "src/writer/msl/generator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 825,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-07-09T16:45:41Z",
+      "side": 1,
+      "message": "This should also take into account padding at the end of a type not accounted for by the locations written by this type.\n\nExample:\n  struct S { \n     int32_t i; // offset 0, size 4\n     int8_t c;  // offset 4, size 1\n          // 3 bytes padding to get alignment correct in case S is in an array.\n  };\n\nSee the difference between getTypeStoreSize and getTypeAllocSize in https://llvm.org/doxygen/classllvm_1_1DataLayout.html\n(There\u0027s also a finer distinction between type-size  and type-store-size which is rounded up to byte granularity.)\n\nFor these offset calculations you need the alloc-size concept.",
+      "revId": "78ac2db59dcb91249c9410dfd748c8db30527cca",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7603bf7_bccf4827",
+        "filename": "src/writer/msl/generator_impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-07-09T16:45:41Z",
+      "side": 1,
+      "message": "Should this be restricted to WGSL host-shareable?\nThat\u0027s kind of the point of host-shareable.\n\n\nSee comment later at the use for padding.  You want the allocation-size for a type, not the store-size.",
+      "revId": "78ac2db59dcb91249c9410dfd748c8db30527cca",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
     }
   ]
 }
