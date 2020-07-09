@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "5a74d820_9551ae75",
+        "filename": "src/writer/msl/generator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-07-09T17:28:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2451e407_b47d3a97",
+      "revId": "78ac2db59dcb91249c9410dfd748c8db30527cca",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "63f07f60_7b92dadd",
         "filename": "src/writer/msl/generator_impl.cc",
         "patchSetId": 1
@@ -47,6 +65,24 @@
       "writtenOn": "2020-07-09T16:45:41Z",
       "side": 1,
       "message": "bools are not host-shareable in WGSL.  So I hope this would never come up.??",
+      "revId": "78ac2db59dcb91249c9410dfd748c8db30527cca",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "821117ba_0b59ff92",
+        "filename": "src/writer/msl/generator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-07-09T17:28:03Z",
+      "side": 1,
+      "message": "You can still have a bool in a non-host shareable struct, so easier to include it here.",
+      "parentUuid": "63f07f60_7b92dadd",
       "revId": "78ac2db59dcb91249c9410dfd748c8db30527cca",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
@@ -70,6 +106,24 @@
     },
     {
       "key": {
+        "uuid": "53ec2b22_35ac7351",
+        "filename": "src/writer/msl/generator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-07-09T17:28:03Z",
+      "side": 1,
+      "message": "Not sure what else we can put here .....",
+      "parentUuid": "750af34b_0bdb57b3",
+      "revId": "78ac2db59dcb91249c9410dfd748c8db30527cca",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bd4685ae_70ed1846",
         "filename": "src/writer/msl/generator_impl.cc",
         "patchSetId": 1
@@ -87,6 +141,24 @@
     },
     {
       "key": {
+        "uuid": "648d2d4c_c5fe305e",
+        "filename": "src/writer/msl/generator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-07-09T17:28:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd4685ae_70ed1846",
+      "revId": "78ac2db59dcb91249c9410dfd748c8db30527cca",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aa5ceb5b_d1f4ec20",
         "filename": "src/writer/msl/generator_impl.cc",
         "patchSetId": 1
@@ -98,6 +170,24 @@
       "writtenOn": "2020-07-09T16:45:41Z",
       "side": 1,
       "message": "This deserves a comment: That WGSL has decided that struct offsets must be monotonically increasing with member index.\n\nAlso needs a TODO to handle alignment requirements.",
+      "revId": "78ac2db59dcb91249c9410dfd748c8db30527cca",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47ea213b_27757543",
+        "filename": "src/writer/msl/generator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-07-09T17:28:03Z",
+      "side": 1,
+      "message": "Added comment. I\u0027m not sure if there are alignment requirements to handle. If offsets are provided, then validation should have verified that alignments are correct with those offsets.",
+      "parentUuid": "aa5ceb5b_d1f4ec20",
       "revId": "78ac2db59dcb91249c9410dfd748c8db30527cca",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
@@ -121,6 +211,24 @@
     },
     {
       "key": {
+        "uuid": "dba3d131_97167dd9",
+        "filename": "src/writer/msl/generator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-07-09T17:28:03Z",
+      "side": 1,
+      "message": "You said the same thing twice, heh. Of the 3 options, (3-4) are the same so 2 is the exceptional case ....",
+      "parentUuid": "d8805c79_4031914d",
+      "revId": "78ac2db59dcb91249c9410dfd748c8db30527cca",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2aa6036a_d5956376",
         "filename": "src/writer/msl/generator_impl.cc",
         "patchSetId": 1
@@ -138,6 +246,24 @@
     },
     {
       "key": {
+        "uuid": "f8f4bb58_511d4059",
+        "filename": "src/writer/msl/generator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 825,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-07-09T17:28:03Z",
+      "side": 1,
+      "message": "Do we know the struct alignment rules for Metal?",
+      "parentUuid": "2aa6036a_d5956376",
+      "revId": "78ac2db59dcb91249c9410dfd748c8db30527cca",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e7603bf7_bccf4827",
         "filename": "src/writer/msl/generator_impl.h",
         "patchSetId": 1
@@ -149,6 +275,24 @@
       "writtenOn": "2020-07-09T16:45:41Z",
       "side": 1,
       "message": "Should this be restricted to WGSL host-shareable?\nThat\u0027s kind of the point of host-shareable.\n\n\nSee comment later at the use for padding.  You want the allocation-size for a type, not the store-size.",
+      "revId": "78ac2db59dcb91249c9410dfd748c8db30527cca",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ddb5f12_00dadb07",
+        "filename": "src/writer/msl/generator_impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-07-09T17:28:03Z",
+      "side": 1,
+      "message": "It should be fine to use for non-host shareable. There just won\u0027t be any padding inserted and everything should line up correctly.",
+      "parentUuid": "e7603bf7_bccf4827",
       "revId": "78ac2db59dcb91249c9410dfd748c8db30527cca",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
