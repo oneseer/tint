@@ -32,6 +32,7 @@
 #include "src/ast/member_accessor_expression.h"
 #include "src/ast/return_statement.h"
 #include "src/ast/sint_literal.h"
+#include "src/ast/struct_member_offset_decoration.h"
 #include "src/ast/switch_statement.h"
 #include "src/ast/type/alias_type.h"
 #include "src/ast/type/array_type.h"
@@ -90,6 +91,54 @@ bool GeneratorImpl::Generate(const ast::Module& module) {
 
   module_ = nullptr;
   return true;
+}
+
+uint32_t GeneratorImpl::calculate_byte_size(ast::type::Type* type) {
+  if (type->IsAlias()) {
+    return calculate_byte_size(type->AsAlias()->type());
+  }
+  if (type->IsArray()) {
+    auto* ary = type->AsArray();
+    // TODO(dsinclair): Handle array stride and adjust for alignment.
+    uint32_t type_size = calculate_byte_size(ary->type());
+    return ary->size() * type_size;
+  }
+  if (type->IsBool()) {
+    return 1;
+  }
+  if (type->IsF32() || type->IsI32() || type->IsU32() || type->IsPointer()) {
+    return 4;
+  }
+  if (type->IsMatrix()) {
+    auto* mat = type->AsMatrix();
+    // TODO(dsinclair): Handle MatrixStride
+    // https://github.com/gpuweb/gpuweb/issues/773
+    uint32_t type_size = calculate_byte_size(mat->type());
+    return mat->rows() * mat->columns() * type_size;
+  }
+  if (type->IsStruct()) {
+    auto* stct = type->AsStruct()->impl();
+    uint32_t count = 0;
+    // Offset decorations in WGSL must be in increasing order.
+    for (const auto& mem : stct->members()) {
+      for (const auto& deco : mem->decorations()) {
+        if (deco->IsOffset()) {
+          count = deco->AsOffset()->offset();
+        }
+      }
+      count += calculate_byte_size(mem->type());
+    }
+    return count;
+  }
+  if (type->IsVector()) {
+    auto* vec = type->AsVector();
+    uint32_t type_size = calculate_byte_size(vec->type());
+    if (vec->size() == 2) {
+      return 2 * type_size;
+    }
+    return 4 * type_size;
+  }
+  return 0;
 }
 
 bool GeneratorImpl::EmitAliasType(const ast::type::AliasType* alias) {
@@ -754,15 +803,31 @@ bool GeneratorImpl::EmitType(ast::type::Type* type, const std::string& name) {
     out_ << "struct {" << std::endl;
 
     increment_indent();
+    uint32_t current_offset = 0;
+    uint32_t pad_count = 0;
     for (const auto& mem : str->members()) {
       make_indent();
-      // TODO(dsinclair): Member decorations?
-      // if (!mem->decorations().empty()) {
-      // }
+      for (const auto& deco : mem->decorations()) {
+        if (deco->IsOffset()) {
+          uint32_t offset = deco->AsOffset()->offset();
+          if (offset != current_offset) {
+            out_ << "int8_t pad_" << pad_count << "["
+                 << (offset - current_offset) << "];" << std::endl;
+            pad_count++;
+            make_indent();
+          }
+          current_offset = offset;
+        } else {
+          error_ = "unsupported member decoration: " + deco->to_str();
+          return false;
+        }
+      }
 
       if (!EmitType(mem->type(), mem->name())) {
         return false;
       }
+      current_offset += calculate_byte_size(mem->type());
+
       // Array member name will be output with the type
       if (!mem->type()->IsArray()) {
         out_ << " " << namer_.NameFor(mem->name());
