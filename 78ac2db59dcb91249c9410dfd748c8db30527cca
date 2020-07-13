@@ -160,6 +160,24 @@
     },
     {
       "key": {
+        "uuid": "9733e725_c3fdbf51",
+        "filename": "src/writer/msl/generator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-07-13T14:25:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83c56418_445e1fde",
+      "revId": "78ac2db59dcb91249c9410dfd748c8db30527cca",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bd4685ae_70ed1846",
         "filename": "src/writer/msl/generator_impl.cc",
         "patchSetId": 1
@@ -351,6 +369,24 @@
       "revId": "78ac2db59dcb91249c9410dfd748c8db30527cca",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8fd34f66_439d0e4b",
+        "filename": "src/writer/msl/generator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 825,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-07-13T14:25:07Z",
+      "side": 1,
+      "message": "Done. Struct alignment isn\u0027t in the msl manual that I can see. Everything I can find points to C alignment, so went with that.",
+      "parentUuid": "510a1ab6_0b38847e",
+      "revId": "78ac2db59dcb91249c9410dfd748c8db30527cca",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     },
     {
       "key": {
