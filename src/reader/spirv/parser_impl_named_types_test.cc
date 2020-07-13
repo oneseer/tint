@@ -53,6 +53,17 @@ TEST_F(SpvParserTest, NamedTypes_NamedStruct) {
   EXPECT_THAT(p->module().to_str(), HasSubstr("mystruct -> __struct_"));
 }
 
+TEST_F(SpvParserTest, NamedTypes_Dup_EmitBoth) {
+  auto* p = parser(test::Assemble(R"(
+    %uint = OpTypeInt 32 0
+    %s = OpTypeStruct %uint %uint
+    %s2 = OpTypeStruct %uint %uint
+  )"));
+  EXPECT_TRUE(p->BuildAndParseInternalModule()) << p->error();
+  EXPECT_THAT(p->module().to_str(),
+              HasSubstr("S -> __struct_S\nS_1 -> __struct_S_1"));
+}
+
 // TODO(dneto): Enable this when array types can have ArrayStride
 TEST_F(SpvParserTest, DISABLED_NamedTypes_AnonArrayWithDecoration) {
   auto* p = parser(test::Assemble(R"(
@@ -77,6 +88,17 @@ TEST_F(SpvParserTest, NamedTypes_AnonRTArray) {
   EXPECT_THAT(p->module().to_str(), HasSubstr("RTArr -> __array__u32"));
 }
 
+TEST_F(SpvParserTest, NamedTypes_AnonRTArray_Dup_EmitBoth) {
+  auto* p = parser(test::Assemble(R"(
+    %uint = OpTypeInt 32 0
+    %arr = OpTypeRuntimeArray %uint
+    %arr2 = OpTypeRuntimeArray %uint
+  )"));
+  EXPECT_TRUE(p->BuildAndParseInternalModule());
+  EXPECT_THAT(p->module().to_str(),
+              HasSubstr("RTArr -> __array__u32\nRTArr_1 -> __array__u32"));
+}
+
 TEST_F(SpvParserTest, NamedTypes_NamedRTArray) {
   auto* p = parser(test::Assemble(R"(
     OpName %arr "myrtarr"
@@ -85,6 +107,37 @@ TEST_F(SpvParserTest, NamedTypes_NamedRTArray) {
   )"));
   EXPECT_TRUE(p->BuildAndParseInternalModule());
   EXPECT_THAT(p->module().to_str(), HasSubstr("myrtarr -> __array__u32"));
+}
+
+// TODO(dneto): Enable this when array types can have ArrayStride
+TEST_F(SpvParserTest, DISABLED_NamedTypes_AnonArray) {
+  auto* p = parser(test::Assemble(R"(
+    OpName %arr "myarr"
+    OpDecorate %arr ArrayStride 8
+    %uint = OpTypeInt 32 0
+    %uint_5 = OpConstant %uint 5
+    %arr = OpTypeArray %uint %uint_5
+    %arr2 = OpTypeArray %uint %uint_5
+  )"));
+  EXPECT_TRUE(p->BuildAndParseInternalModule());
+  EXPECT_THAT(p->module().to_str(), HasSubstr("myarr -> __array__5_u32"));
+}
+
+// TODO(dneto): Enable this when array types can have ArrayStride
+TEST_F(SpvParserTest, DISABLED_NamedTypes_AnonArray_Dup_EmitBoth) {
+  auto* p = parser(test::Assemble(R"(
+    OpName %arr "myarr"
+    OpName %arr "myarr2"
+    OpDecorate %arr ArrayStride 8
+    OpDecorate %arr2 ArrayStride 8
+    %uint = OpTypeInt 32 0
+    %uint_5 = OpConstant %uint 5
+    %arr = OpTypeArray %uint %uint_5
+    %arr2 = OpTypeArray %uint %uint_5
+  )"));
+  EXPECT_TRUE(p->BuildAndParseInternalModule());
+  EXPECT_THAT(p->module().to_str(),
+              HasSubstr("Arr -> __array__5_u32\nRTArr_1 -> __array__u32"));
 }
 
 // TODO(dneto): Handle arrays sized by a spec constant.
