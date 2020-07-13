@@ -41,6 +41,12 @@ class GeneratorImpl : public TextGenerator {
   /// @returns true on successful generation; false otherwise
   bool Generate(const ast::Module& module);
 
+  /// Calculates the alignment size of the given |type|. This returns 0
+  /// for pointers as the size is unknown.
+  /// @param type the type to calculate the alignment size for
+  /// @returns the number of bytes used to align |type| or 0 on error
+  uint32_t calculate_alignment_size(ast::type::Type* type);
+
   /// Handles generating an alias
   /// @param alias the alias to generate
   /// @returns true if the alias was emitted
