@@ -1,0 +1,124 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e738d845_08247417",
+        "filename": "src/writer/msl/generator_impl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 667,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-07-14T20:48:21Z",
+      "side": 1,
+      "message": "I wouldn\u0027t bother.  But good to document as an idea.",
+      "revId": "70ae8eb86f5ed63f8fdec6aa7319e03a32e94900",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "742a6bbd_23028258",
+        "filename": "src/writer/msl/generator_impl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 782,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-07-14T20:48:21Z",
+      "side": 1,
+      "message": "Nit: Grammar?",
+      "range": {
+        "startLine": 781,
+        "startChar": 1,
+        "endLine": 782,
+        "endChar": 31
+      },
+      "revId": "70ae8eb86f5ed63f8fdec6aa7319e03a32e94900",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e197cad1_77dceaf9",
+        "filename": "src/writer/msl/generator_impl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 785,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-07-14T20:48:21Z",
+      "side": 1,
+      "message": "Nit: Resolved today that entry point functions don\u0027t take params, and return void.\nhttps://github.com/gpuweb/gpuweb/pull/906",
+      "range": {
+        "startLine": 784,
+        "startChar": 3,
+        "endLine": 785,
+        "endChar": 55
+      },
+      "revId": "70ae8eb86f5ed63f8fdec6aa7319e03a32e94900",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70884b27_4fbd169f",
+        "filename": "src/writer/msl/generator_impl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 795,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-07-14T20:48:21Z",
+      "side": 1,
+      "message": "Nit: resolved it returns void\nhttps://github.com/gpuweb/gpuweb/pull/906",
+      "revId": "70ae8eb86f5ed63f8fdec6aa7319e03a32e94900",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8f035ac_004c29a0",
+        "filename": "src/writer/msl/generator_impl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 822,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-07-14T20:48:21Z",
+      "side": 1,
+      "message": "What if there\u0027s a return deep within control flow?\nDon\u0027t you have to tweak that deep return too?",
+      "range": {
+        "startLine": 822,
+        "startChar": 9,
+        "endLine": 822,
+        "endChar": 30
+      },
+      "revId": "70ae8eb86f5ed63f8fdec6aa7319e03a32e94900",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7cdb9b97_e4f1fb67",
+        "filename": "src/writer/msl/generator_impl_function_test.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-07-14T20:48:21Z",
+      "side": 1,
+      "message": "Please add a test where the helper function also has its own parameter(s).\nShow that you inject the extra params alongside the existing user parameters.",
+      "revId": "70ae8eb86f5ed63f8fdec6aa7319e03a32e94900",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
