@@ -16,6 +16,23 @@
       "revId": "29f66b6290b7ba27cf392ca543727be7bb02ee2f",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b1f87645_476a56e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-07-14T19:44:10Z",
+      "side": 1,
+      "message": "No problem with this CL.\nAt some point I found it handy to have a generic \"walk the DAG of callees from a given entry point\" function that then let me do all sorts of analysis/data-collection.  We may get to that yet.  File that idea for future.",
+      "revId": "29f66b6290b7ba27cf392ca543727be7bb02ee2f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     }
   ]
 }
