@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d421c5e6_1ec525fb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-07-14T19:39:02Z",
+      "side": 1,
+      "message": "The rounding up calculation seems wrong.",
+      "revId": "35745902707a8ebcdde38b895ca893d9eb993855",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f6c2f7da_db396f8b",
+        "filename": "src/writer/msl/generator_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-07-14T19:39:02Z",
+      "side": 1,
+      "message": "This seems wrong.\n\nIf count is 7, align is 4.  Then count % align is 3.  \nThen count +\u003d (count % align) gets you to count \u003d 10.  Which is wrong.\n\nInstead, should this be:\n\nconst auto spillover \u003d count % align;\ncount +\u003d (spillover ? align-spillover : 0);\n\n\n?",
+      "revId": "35745902707a8ebcdde38b895ca893d9eb993855",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56493833_46655e32",
+        "filename": "src/writer/msl/generator_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-07-14T19:39:02Z",
+      "side": 1,
+      "message": "Here too.\n\nSuggest making a function to do this tricky stuff.  Put it one place and forget about it.",
+      "revId": "35745902707a8ebcdde38b895ca893d9eb993855",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
