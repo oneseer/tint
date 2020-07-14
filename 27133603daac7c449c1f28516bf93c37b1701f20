@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d9071684_6b05e21f",
+        "filename": "src/writer/msl/generator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 791,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-07-14T20:56:18Z",
+      "side": 1,
+      "message": "These are opposite.\nAlso \"grid_size\" is unclear about whether the unit is a single invocation, or a threadgroup.  \n\nWorkgroupSize is the the size of a single threadgroup.\nNumWorkgroups is the number of those groups in a single launch of the compute shader (dispatch)\n\nI find the Vulkan terminology clearer.   MSL uses \"grid\" to mean the entire space of invocations in the dispatch.",
+      "range": {
+        "startLine": 788,
+        "startChar": 0,
+        "endLine": 791,
+        "endChar": 37
+      },
+      "revId": "27133603daac7c449c1f28516bf93c37b1701f20",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f8f49bb_c7e45c4b",
+        "filename": "src/writer/msl/generator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 797,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-07-14T20:56:18Z",
+      "side": 1,
+      "message": "suggest being consistent  \"position\" in one an \"index\" in the other.\nRecommend \"index\" for both.",
+      "revId": "27133603daac7c449c1f28516bf93c37b1701f20",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e34aa9bd_56c9c4b8",
+        "filename": "src/writer/msl/generator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 846,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-07-14T20:56:18Z",
+      "side": 1,
+      "message": "This functionality is not tested in this CL.",
+      "revId": "27133603daac7c449c1f28516bf93c37b1701f20",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
