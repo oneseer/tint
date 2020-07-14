@@ -16,6 +16,29 @@
       "revId": "ccf57654d77b8fb2274def038d410aacaff06bcb",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "63275c47_bea8aff4",
+        "filename": "src/writer/msl/generator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-07-14T20:32:55Z",
+      "side": 1,
+      "message": "This is fine.  But could be a \"SuggestName\" method on the namer, and the namer does the unique\u0027ing for you.",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 3
+      },
+      "revId": "ccf57654d77b8fb2274def038d410aacaff06bcb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
     }
   ]
 }

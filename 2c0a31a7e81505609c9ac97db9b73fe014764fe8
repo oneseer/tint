@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d69d8f03_d844156d",
+        "filename": "src/writer/msl/generator_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-07-14T20:32:55Z",
+      "side": 1,
+      "message": "Had to look this up in the MSL manual.  It was more confusing than I expected.",
+      "range": {
+        "startLine": 470,
+        "startChar": 8,
+        "endLine": 470,
+        "endChar": 43
+      },
+      "revId": "2c0a31a7e81505609c9ac97db9b73fe014764fe8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "810766d4_c4254b67",
+        "filename": "src/writer/msl/generator_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-07-14T20:32:55Z",
+      "side": 1,
+      "message": "Looks good, and supports multiple colour attachments.\n\n\nMetal 1.2 and above also has \"index(i)\".  \"The index i can be used to specify one or more colors output by a fragment function for a given color attachment and is an input to the blend equation.\"  I couldn\u0027t find much in the Metal API about this attribute\u0027s connection to blending, or anything else in the MSL manual about it.\n\nIn Vulkan, blending is all about combining the value emitted by the shader with the value already in the colour attachment.  https://www.khronos.org/registry/vulkan/specs/1.1-extensions/html/vkspec.html#framebuffer-blending \nNormally blending is controlled on a per-attachment basis.  That corresponds to color(...) here in MSL.\n\nHowever, Vulkan also has \"dual-source\" blending, which may be the analog to the index(...) in MSL.  https://www.khronos.org/registry/vulkan/specs/1.1-extensions/html/vkspec.html#framebuffer-dsb\n\n\"When using a fragment shader with dual-source blending functions, the color outputs are bound to the first and second inputs of the blender using the Index decoration, as described in Fragment Output Interface\"",
+      "range": {
+        "startLine": 506,
+        "startChar": 2,
+        "endLine": 506,
+        "endChar": 39
+      },
+      "revId": "2c0a31a7e81505609c9ac97db9b73fe014764fe8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
