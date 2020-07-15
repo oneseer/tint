@@ -16,6 +16,29 @@
       "revId": "82155cd2272ba42995e49a27c5d5c84870b92fd8",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ee0963fc_16ab3031",
+        "filename": "src/writer/msl/generator_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 966,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-07-15T20:43:42Z",
+      "side": 1,
+      "message": "nit: the name is misleading.  You\u0027re only checking for outputs.\n\nWhy the asymmetry?",
+      "range": {
+        "startLine": 966,
+        "startChar": 9,
+        "endLine": 966,
+        "endChar": 33
+      },
+      "revId": "82155cd2272ba42995e49a27c5d5c84870b92fd8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
     }
   ]
 }
