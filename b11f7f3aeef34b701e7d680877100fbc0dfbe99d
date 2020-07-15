@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7fa98a50_99f8499e",
+        "filename": "src/writer/msl/generator_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 973,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-07-15T17:54:45Z",
+      "side": 1,
+      "message": "But what if the function already was returning a value, like a float?",
+      "revId": "b11f7f3aeef34b701e7d680877100fbc0dfbe99d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
