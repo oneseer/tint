@@ -16,6 +16,24 @@
       "revId": "b11f7f3aeef34b701e7d680877100fbc0dfbe99d",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "574a7f7e_62f9f941",
+        "filename": "src/writer/msl/generator_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 973,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-07-15T17:58:27Z",
+      "side": 1,
+      "message": "This is only true if we\u0027re generating the body of an entry point function which, as decided on the 14th, will return void. So, it can\u0027t return a value.",
+      "parentUuid": "7fa98a50_99f8499e",
+      "revId": "b11f7f3aeef34b701e7d680877100fbc0dfbe99d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
     }
   ]
 }
