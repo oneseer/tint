@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "4b9d039e_ea816860",
+        "filename": "src/reader/spirv/parser_impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-07-15T21:22:37Z",
+      "side": 1,
+      "message": "It\u0027s the latter.  \nSPIR-V types are uniqued by the spirv-opt representation.",
+      "parentUuid": "830f9adf_29c2cdec",
+      "revId": "3ca0e74f5c86087da62ee75f34a0a707c1c3f894",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2f2090ea_c83e42f0",
         "filename": "src/reader/spirv/parser_impl_named_types_test.cc",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "3ca0e74f5c86087da62ee75f34a0a707c1c3f894",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "502defb3_f1dd3900",
+        "filename": "src/reader/spirv/parser_impl_named_types_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-07-15T21:22:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f2090ea_c83e42f0",
+      "revId": "3ca0e74f5c86087da62ee75f34a0a707c1c3f894",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "60ff4eac_d5f18b96",
+        "filename": "src/reader/spirv/parser_impl_named_types_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-07-15T21:22:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ed7d28f_d7f1d8b2",
+      "revId": "3ca0e74f5c86087da62ee75f34a0a707c1c3f894",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c8971d14_68d2e7a6",
         "filename": "src/reader/spirv/parser_impl_named_types_test.cc",
         "patchSetId": 1
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "97122d95_b55d25ea",
+        "filename": "src/reader/spirv/parser_impl_named_types_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-07-15T21:22:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c8971d14_68d2e7a6",
+      "revId": "3ca0e74f5c86087da62ee75f34a0a707c1c3f894",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2bff4f7a_0f543787",
         "filename": "src/reader/spirv/parser_impl_named_types_test.cc",
         "patchSetId": 1
@@ -84,6 +156,24 @@
       "revId": "3ca0e74f5c86087da62ee75f34a0a707c1c3f894",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43493ffb_09df5589",
+        "filename": "src/reader/spirv/parser_impl_named_types_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-07-15T21:22:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2bff4f7a_0f543787",
+      "revId": "3ca0e74f5c86087da62ee75f34a0a707c1c3f894",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     }
   ]
 }
