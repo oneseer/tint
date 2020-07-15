@@ -39,6 +39,30 @@
       "revId": "82155cd2272ba42995e49a27c5d5c84870b92fd8",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fccfb772_e5b0b996",
+        "filename": "src/writer/msl/generator_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 966,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-07-15T20:48:35Z",
+      "side": 1,
+      "message": "The name was \u0027builtin is in the output structure\u0027.Technically it\u0027s the location name that\u0027s wrong. \n\nThe asymmetry is because Metal. The output builtins to in the output structure. The input builtins go in params. The output locations go in the output structure and the input locations go in the input structure.",
+      "parentUuid": "ee0963fc_16ab3031",
+      "range": {
+        "startLine": 966,
+        "startChar": 9,
+        "endLine": 966,
+        "endChar": 33
+      },
+      "revId": "82155cd2272ba42995e49a27c5d5c84870b92fd8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
     }
   ]
 }
