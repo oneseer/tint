@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "2863b277_247fd05b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-07-15T17:56:38Z",
+      "side": 1,
+      "message": "PTAL. Fixed struct size.",
+      "revId": "f80378a4dcd0c4f16f83ca1667401baa1dc7c291",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5646c981_3aa16d22",
         "filename": "src/writer/msl/generator_impl_test.cc",
         "patchSetId": 6
