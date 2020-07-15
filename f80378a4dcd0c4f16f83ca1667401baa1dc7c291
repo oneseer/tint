@@ -33,6 +33,24 @@
       "revId": "f80378a4dcd0c4f16f83ca1667401baa1dc7c291",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6006516c_02342ba9",
+        "filename": "src/writer/msl/generator_impl_test.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-07-15T20:33:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5646c981_3aa16d22",
+      "revId": "f80378a4dcd0c4f16f83ca1667401baa1dc7c291",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     }
   ]
 }
