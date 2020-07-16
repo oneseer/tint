@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b26b8246_463102c2",
+        "filename": "src/reader/spirv/parser_impl_module_var_test.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 450,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-07-16T20:15:10Z",
+      "side": 1,
+      "message": "Needed this to avoid assert failure in the debug build!",
+      "revId": "c45a4bbb3accb7c5badb817f8fa84bd45a07a09c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    }
+  ]
+}
