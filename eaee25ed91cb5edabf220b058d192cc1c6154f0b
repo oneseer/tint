@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9c0fd63c_1161572e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-07-16T20:36:19Z",
+      "side": 1,
+      "message": "Glslang uses \"\" as the debug name for the per-vertex variable.\nWith this patch, we ignore that suggestion, and then Tint\u0027s suggested name of gl_Position takes over.\nThis makes for a much more friendly output:\n\n\n[[builtin position]] var\u003cout\u003e gl_Position : vec4\u003cf32\u003e;\n\n",
+      "revId": "eaee25ed91cb5edabf220b058d192cc1c6154f0b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    }
+  ]
+}
