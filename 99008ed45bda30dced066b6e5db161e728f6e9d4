@@ -56,6 +56,30 @@
       "revId": "99008ed45bda30dced066b6e5db161e728f6e9d4",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a1cf853_0bd71a0e",
+        "filename": "src/writer/msl/generator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1491,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-07-16T14:39:34Z",
+      "side": 1,
+      "message": "Nope, we want `constant` here. From the MSL spec:\n\n`constant float samples[] \u003d { 1.0f, 2.0f, 3.0f, 4.0f };`",
+      "parentUuid": "4584a263_814a221c",
+      "range": {
+        "startLine": 1491,
+        "startChar": 11,
+        "endLine": 1491,
+        "endChar": 20
+      },
+      "revId": "99008ed45bda30dced066b6e5db161e728f6e9d4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
     }
   ]
 }
