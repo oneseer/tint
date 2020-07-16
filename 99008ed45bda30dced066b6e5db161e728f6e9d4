@@ -36,6 +36,23 @@
     },
     {
       "key": {
+        "uuid": "eed8023d_450df4dc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-07-16T15:05:12Z",
+      "side": 1,
+      "message": "Test added.",
+      "revId": "99008ed45bda30dced066b6e5db161e728f6e9d4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4584a263_814a221c",
         "filename": "src/writer/msl/generator_impl.cc",
         "patchSetId": 2
