@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "73ceba12_101fd40f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-07-16T13:16:16Z",
+      "side": 1,
+      "message": "lgtm w/ nit.",
+      "revId": "f50607506ce9cba6ac169101875da4f40982e206",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "20c72ee3_dfadb35d",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2767,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-07-16T13:16:16Z",
+      "side": 1,
+      "message": "nit: remove last instead.",
+      "revId": "f50607506ce9cba6ac169101875da4f40982e206",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
