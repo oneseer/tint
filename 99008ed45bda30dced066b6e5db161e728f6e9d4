@@ -16,6 +16,46 @@
       "revId": "99008ed45bda30dced066b6e5db161e728f6e9d4",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a2f7fcdf_b68c106a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-07-16T14:36:03Z",
+      "side": 1,
+      "message": "Also, needs tests.",
+      "revId": "99008ed45bda30dced066b6e5db161e728f6e9d4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4584a263_814a221c",
+        "filename": "src/writer/msl/generator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1491,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-07-16T14:36:03Z",
+      "side": 1,
+      "message": "You want \"const\" here.\n\"constant\" is an address space. Variables in constant are like variables in uniform buffer objects.",
+      "range": {
+        "startLine": 1491,
+        "startChar": 11,
+        "endLine": 1491,
+        "endChar": 20
+      },
+      "revId": "99008ed45bda30dced066b6e5db161e728f6e9d4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
     }
   ]
 }
