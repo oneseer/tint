@@ -16,6 +16,57 @@
       "revId": "5268b06e4bbd11b99e8c0377257386b444076cea",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "07bf5a00_44b7f7c0",
+        "filename": "src/ast/function.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-07-17T16:15:09Z",
+      "side": 1,
+      "message": "nit: recommend \u003d nullptr on both these fields.",
+      "revId": "5268b06e4bbd11b99e8c0377257386b444076cea",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6dc26196_71102960",
+        "filename": "src/writer/msl/generator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 946,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-07-17T16:15:09Z",
+      "side": 1,
+      "message": "They can in Vulkan.  Not yet discussed at WebGPU.\nYou can have arrays of images, arrays of storage buffers, arrays of uniform buffers.\n\nGood to have the TODO here.",
+      "revId": "5268b06e4bbd11b99e8c0377257386b444076cea",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0dd42857_54937aae",
+        "filename": "src/writer/msl/generator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1093,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-07-17T16:15:09Z",
+      "side": 1,
+      "message": "Can in Vulkan. TBD in WebGPU.",
+      "revId": "5268b06e4bbd11b99e8c0377257386b444076cea",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
     }
   ]
 }
