@@ -14,6 +14,8 @@
 
 #include "src/writer/hlsl/generator_impl.h"
 
+#include "src/ast/identifier_expression.h"
+
 namespace tint {
 namespace writer {
 namespace hlsl {
@@ -23,6 +25,28 @@ GeneratorImpl::GeneratorImpl() = default;
 GeneratorImpl::~GeneratorImpl() = default;
 
 bool GeneratorImpl::Generate(const ast::Module&) {
+  return true;
+}
+
+bool GeneratorImpl::EmitExpression(ast::Expression* expr) {
+  if (expr->IsIdentifier()) {
+    return EmitIdentifier(expr->AsIdentifier());
+  }
+
+  error_ = "unknown expression type: " + expr->str();
+  return false;
+}
+
+bool GeneratorImpl::EmitIdentifier(ast::IdentifierExpression* expr) {
+  auto* ident = expr->AsIdentifier();
+  if (ident->has_path()) {
+    // TODO(dsinclair): Handle identifier with path
+    error_ = "Identifier paths not handled yet.";
+    return false;
+  }
+
+  out_ << namer_.NameFor(ident->name());
+
   return true;
 }
 

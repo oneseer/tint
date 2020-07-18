@@ -16,6 +16,7 @@
 #define SRC_WRITER_HLSL_GENERATOR_IMPL_H_
 
 #include "src/ast/module.h"
+#include "src/writer/hlsl/namer.h"
 #include "src/writer/text_generator.h"
 
 namespace tint {
@@ -33,6 +34,18 @@ class GeneratorImpl : public TextGenerator {
   /// @param module the module to generate
   /// @returns true on successful generation; false otherwise
   bool Generate(const ast::Module& module);
+
+  /// Handles generate an Expression
+  /// @param expr the expression
+  /// @returns true if the expression was emitted
+  bool EmitExpression(ast::Expression* expr);
+  /// Handles generating an identifier expression
+  /// @param expr the identifier expression
+  /// @returns true if the identifeir was emitted
+  bool EmitIdentifier(ast::IdentifierExpression* expr);
+
+ private:
+  Namer namer_;
 };
 
 }  // namespace hlsl
