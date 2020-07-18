@@ -373,13 +373,11 @@ source_set("libtint_core_src") {
     "src/writer/writer.h",
   ]
 
-  public_deps = [
+  deps = [
     ":tint_core_enums_unified1",
     ":tint_core_tables_unified1",
     ":tint_language_header_cldebuginfo100",
     ":tint_language_header_debuginfo",
-    "${tint_spirv_headers_dir}:spv_headers",
-    "${tint_spirv_tools_dir}:spvtools_headers",
   ]
 
   configs += [ ":tint_common_config" ]
@@ -425,8 +423,6 @@ source_set("libtint_spv_reader_src") {
     configs -= [ "//build/config/compiler:chromium_code" ]
     configs += [ "//build/config/compiler:no_chromium_code" ]
   }
-
-  public_deps = [ ":libtint_core_src" ]
 }
 
 source_set("libtint_spv_writer_src") {
@@ -452,8 +448,6 @@ source_set("libtint_spv_writer_src") {
     configs -= [ "//build/config/compiler:chromium_code" ]
     configs += [ "//build/config/compiler:no_chromium_code" ]
   }
-
-  public_deps = [ ":libtint_core_src" ]
 }
 
 source_set("libtint_wgsl_reader_src") {
@@ -475,8 +469,6 @@ source_set("libtint_wgsl_reader_src") {
     configs -= [ "//build/config/compiler:chromium_code" ]
     configs += [ "//build/config/compiler:no_chromium_code" ]
   }
-
-  public_deps = [ ":libtint_core_src" ]
 }
 
 source_set("libtint_wgsl_writer_src") {
@@ -494,8 +486,6 @@ source_set("libtint_wgsl_writer_src") {
     configs -= [ "//build/config/compiler:chromium_code" ]
     configs += [ "//build/config/compiler:no_chromium_code" ]
   }
-
-  public_deps = [ ":libtint_core_src" ]
 }
 
 source_set("libtint_msl_writer_src") {
@@ -515,8 +505,6 @@ source_set("libtint_msl_writer_src") {
     configs -= [ "//build/config/compiler:chromium_code" ]
     configs += [ "//build/config/compiler:no_chromium_code" ]
   }
-
-  public_deps = [ ":libtint_core_src" ]
 }
 
 source_set("libtint_hlsl_writer_src") {
@@ -525,6 +513,8 @@ source_set("libtint_hlsl_writer_src") {
     "src/writer/hlsl/generator.h",
     "src/writer/hlsl/generator_impl.cc",
     "src/writer/hlsl/generator_impl.h",
+    "src/writer/hlsl/namer.cc",
+    "src/writer/hlsl/namer.h",
   ]
 
   configs += [ ":tint_common_config" ]
@@ -629,7 +619,6 @@ if (!build_with_chromium) {
       "//base/test:test_support",
       "//testing/gmock",
       "//testing/gtest",
-      "//third_party/googletest:gmock",
     ]
   }
 }
@@ -714,13 +703,6 @@ source_set("tint_unittests_core_src") {
     configs -= [ "//build/config/compiler:chromium_code" ]
     configs += [ "//build/config/compiler:no_chromium_code" ]
   }
-
-  testonly = true
-
-  deps = [
-    ":gmock_and_gtest",
-    ":libtint_core_src",
-  ]
 }
 
 source_set("tint_unittests_spv_reader_src") {
@@ -764,13 +746,6 @@ source_set("tint_unittests_spv_reader_src") {
     configs -= [ "//build/config/compiler:chromium_code" ]
     configs += [ "//build/config/compiler:no_chromium_code" ]
   }
-
-  testonly = true
-
-  deps = [
-    ":gmock_and_gtest",
-    ":libtint_spv_reader_src",
-  ]
 }
 
 source_set("tint_unittests_spv_writer_src") {
@@ -814,13 +789,6 @@ source_set("tint_unittests_spv_writer_src") {
     configs -= [ "//build/config/compiler:chromium_code" ]
     configs += [ "//build/config/compiler:no_chromium_code" ]
   }
-
-  testonly = true
-
-  deps = [
-    ":gmock_and_gtest",
-    ":libtint_spv_writer_src",
-  ]
 }
 
 source_set("tint_unittests_wgsl_reader_src") {
@@ -900,13 +868,6 @@ source_set("tint_unittests_wgsl_reader_src") {
     configs -= [ "//build/config/compiler:chromium_code" ]
     configs += [ "//build/config/compiler:no_chromium_code" ]
   }
-
-  testonly = true
-
-  deps = [
-    ":gmock_and_gtest",
-    ":libtint_wgsl_reader_src",
-  ]
 }
 
 source_set("tint_unittests_wgsl_writer_src") {
@@ -931,7 +892,6 @@ source_set("tint_unittests_wgsl_writer_src") {
     "src/writer/wgsl/generator_impl_kill_test.cc",
     "src/writer/wgsl/generator_impl_loop_test.cc",
     "src/writer/wgsl/generator_impl_member_accessor_test.cc",
-    "src/writer/wgsl/generator_impl_module_constant_test.cc",
     "src/writer/wgsl/generator_impl_return_test.cc",
     "src/writer/wgsl/generator_impl_switch_test.cc",
     "src/writer/wgsl/generator_impl_test.cc",
@@ -951,13 +911,6 @@ source_set("tint_unittests_wgsl_writer_src") {
     configs -= [ "//build/config/compiler:chromium_code" ]
     configs += [ "//build/config/compiler:no_chromium_code" ]
   }
-
-  testonly = true
-
-  deps = [
-    ":gmock_and_gtest",
-    ":libtint_wgsl_writer_src",
-  ]
 }
 
 source_set("tint_unittests_msl_writer_src") {
@@ -999,17 +952,14 @@ source_set("tint_unittests_msl_writer_src") {
     configs -= [ "//build/config/compiler:chromium_code" ]
     configs += [ "//build/config/compiler:no_chromium_code" ]
   }
-
-  testonly = true
-
-  deps = [
-    ":gmock_and_gtest",
-    ":libtint_msl_writer_src",
-  ]
 }
 
 source_set("tint_unittests_hlsl_writer_src") {
-  sources = [ "src/writer/hlsl/generator_impl_test.cc" ]
+  sources = [
+    "src/writer/hlsl/generator_impl_identifier_test.cc",
+    "src/writer/hlsl/generator_impl_test.cc",
+    "src/writer/hlsl/namer_test.cc",
+  ]
 
   configs += [
     ":tint_common_config",
@@ -1024,8 +974,6 @@ source_set("tint_unittests_hlsl_writer_src") {
 }
 
 source_set("tint_unittests_src") {
-  testonly = true
-
   deps = [ ":tint_unittests_core_src" ]
 
   if (tint_build_spv_reader) {
@@ -1063,6 +1011,7 @@ source_set("tint_unittests_src") {
 test("tint_unittests") {
   deps = [
     ":gmock_and_gtest",
+    ":libtint",
     ":tint_unittests_src",
     "${tint_spirv_tools_dir}/:spvtools",
     "${tint_spirv_tools_dir}/:spvtools_opt",
@@ -1098,12 +1047,17 @@ if (build_with_chromium) {
     sources = [ "fuzzers/tint_wgsl_reader_fuzzer.cc" ]
     configs += [ ":tint_common_config" ]
     public_configs = [ ":tint_public_config" ]
-    deps = [ ":libtint_wgsl_reader_src" ]
   }
 
   fuzzer_test("tint_wgsl_reader_fuzzer") {
     sources = []
-    deps = [ ":tint_wgsl_reader_fuzzer_src" ]
+    deps = [
+      ":libtint",
+      ":tint_wgsl_reader_fuzzer_src",
+      "${tint_spirv_tools_dir}/:spvtools",
+      "${tint_spirv_tools_dir}/:spvtools_opt",
+      "${tint_spirv_tools_dir}/:spvtools_val",
+    ]
   }
 }
 
@@ -1126,6 +1080,10 @@ executable("tint_exe") {
     "${tint_spirv_tools_dir}/:spvtools_opt",
     "${tint_spirv_tools_dir}/:spvtools_val",
   ]
+
+  if (tint_build_spv_reader || tint_build_spv_writer) {
+    deps += [ "${tint_spirv_headers_dir}/:spv_headers" ]
+  }
 
   configs += [
     ":tint_common_config",

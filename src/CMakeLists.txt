@@ -266,6 +266,8 @@ if(${TINT_BUILD_HLSL_WRITER})
     writer/hlsl/generator.h
     writer/hlsl/generator_impl.cc
     writer/hlsl/generator_impl.h
+    writer/hlsl/namer.cc
+    writer/hlsl/namer.h
   )
 endif()
 
@@ -521,7 +523,6 @@ if(${TINT_BUILD_MSL_WRITER})
     writer/msl/generator_impl_kill_test.cc
     writer/msl/generator_impl_loop_test.cc
     writer/msl/generator_impl_member_accessor_test.cc
-    writer/msl/generator_impl_module_constant_test.cc
     writer/msl/generator_impl_return_test.cc
     writer/msl/generator_impl_switch_test.cc
     writer/msl/generator_impl_test.cc
@@ -534,7 +535,9 @@ endif()
 
 if (${TINT_BUILD_HLSL_WRITER})
   list(APPEND TINT_TEST_SRCS
+    writer/hlsl/generator_impl_identifier_test.cc
     writer/hlsl/generator_impl_test.cc
+    writer/hlsl/namer_test.cc
   )
 endif()
 
