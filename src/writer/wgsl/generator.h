@@ -24,7 +24,7 @@ namespace tint {
 namespace writer {
 namespace wgsl {
 
-/// Class to generate WGSL source from a WGSL module
+/// Class to generate WGSL source
 class Generator : public Text {
  public:
   /// Constructor
