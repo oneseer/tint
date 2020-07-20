@@ -16,6 +16,29 @@
       "revId": "e0e66015ef9d2a9548c1313aea003cfaf9a5a45d",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "addabff8_09426247",
+        "filename": "src/writer/msl/generator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 547,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-07-20T21:39:00Z",
+      "side": 1,
+      "message": "Yup, MSL implements the \"NMin\" behaviour, which is the tighter spec.",
+      "range": {
+        "startLine": 547,
+        "startChar": 0,
+        "endLine": 547,
+        "endChar": 21
+      },
+      "revId": "e0e66015ef9d2a9548c1313aea003cfaf9a5a45d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     }
   ]
 }
