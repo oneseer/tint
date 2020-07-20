@@ -16,6 +16,23 @@
       "revId": "089a93d2aec67a7327baf3674aa65a690d475ff1",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6498de93_c875c4bf",
+        "filename": "src/writer/msl/generator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1081,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-07-20T21:42:11Z",
+      "side": 1,
+      "message": "Vulkan rules require the descriptor to be bound to a block-decorated struct.  So not an array directly.\nWe\u0027ll see if we have arrays of descriptors in WGSL.",
+      "revId": "089a93d2aec67a7327baf3674aa65a690d475ff1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     }
   ]
 }
