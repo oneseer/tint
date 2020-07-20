@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "f91af309_64eabdaf",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3385,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-07-20T23:34:39Z",
+      "side": 1,
+      "message": "nit ... I think any select which satisfies the \"re\" is the best select.",
+      "revId": "dec5037a598164eb40e2ae726b5609f72c9e1e40",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "630a4dd7_7e781c28",
         "filename": "src/reader/spirv/function.cc",
         "patchSetId": 1
@@ -13,6 +30,23 @@
       "writtenOn": "2020-07-20T23:03:47Z",
       "side": 1,
       "message": "I\u0027m modeling it as a function call to \"select\" but then this fails in Tint type determination as an unrecognized function.",
+      "revId": "dec5037a598164eb40e2ae726b5609f72c9e1e40",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c752e8b_b985f587",
+        "filename": "src/reader/spirv/function.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 679,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-07-20T23:34:39Z",
+      "side": 1,
+      "message": "nit: s/it its/its",
       "revId": "dec5037a598164eb40e2ae726b5609f72c9e1e40",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
