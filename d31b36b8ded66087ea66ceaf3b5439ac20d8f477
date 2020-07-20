@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "734942a5_547ce8af",
+        "filename": "src/reader/spirv/parser_impl_function_decl_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-07-20T21:22:21Z",
+      "side": 1,
+      "message": "Had to adjust this test to avoid calling a non-void function.",
+      "revId": "d31b36b8ded66087ea66ceaf3b5439ac20d8f477",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    }
+  ]
+}
