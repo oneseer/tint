@@ -16,6 +16,57 @@
       "revId": "7b50ca30a30bc8a0744563edf39d181676d71ec6",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0e08ba13_d7be5fcc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-07-21T13:50:52Z",
+      "side": 1,
+      "message": "Needs at least one more test case.",
+      "revId": "7b50ca30a30bc8a0744563edf39d181676d71ec6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "63aaf3eb_a22426ab",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1425,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-07-21T13:50:52Z",
+      "side": 1,
+      "message": "I think there is no parsing ambiguity, but it takes some tracing through the grammar to verify that.   If you see an identifier, you still don\u0027t know if it\u0027s a function call or a primary expression; its the next token that disambiguates.\n(Please check if my reasoning holds)",
+      "revId": "7b50ca30a30bc8a0744563edf39d181676d71ec6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e29d1a7_1dcab2cb",
+        "filename": "src/reader/wgsl/parser_impl_call_stmt_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-07-21T13:50:52Z",
+      "side": 1,
+      "message": "Please add a case where there is at least one parameter.",
+      "revId": "7b50ca30a30bc8a0744563edf39d181676d71ec6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
     }
   ]
 }
