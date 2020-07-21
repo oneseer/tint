@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "1dc19b17_f0aa38f6",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3385,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-07-21T13:35:45Z",
+      "side": 1,
+      "message": "Yowza, that was sloppy.  Also, the copypasta on the next line.\nAck",
+      "parentUuid": "f91af309_64eabdaf",
+      "revId": "dec5037a598164eb40e2ae726b5609f72c9e1e40",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "630a4dd7_7e781c28",
         "filename": "src/reader/spirv/function.cc",
         "patchSetId": 1
@@ -50,6 +68,24 @@
       "revId": "dec5037a598164eb40e2ae726b5609f72c9e1e40",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a181e424_0eaf7ca4",
+        "filename": "src/reader/spirv/function.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 679,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-07-21T13:35:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c752e8b_b985f587",
+      "revId": "dec5037a598164eb40e2ae726b5609f72c9e1e40",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     }
   ]
 }
