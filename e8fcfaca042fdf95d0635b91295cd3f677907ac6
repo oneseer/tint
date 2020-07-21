@@ -16,6 +16,23 @@
       "revId": "e8fcfaca042fdf95d0635b91295cd3f677907ac6",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4345bdda_d80da89b",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-07-21T14:23:17Z",
+      "side": 1,
+      "message": "HLSL \u0026\u0026 is not short-circuiting.\nNeither is ||\n\nhttps://dawn-review.googlesource.com/c/tint/+/23262\n\nYou need go generate control flow for these two.",
+      "revId": "e8fcfaca042fdf95d0635b91295cd3f677907ac6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
     }
   ]
 }
