@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "681be20b_c30f9c86",
+        "filename": "src/validator_impl_import_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2020-07-21T20:37:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db319891_49adfa97",
+      "revId": "d3e06f277c078949a9cf914f3fb7eb234c824bc9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9e6c8b3e_dc429c8b",
         "filename": "src/validator_impl_import_test.cc",
         "patchSetId": 5
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "395199c6_f9d67a04",
+        "filename": "src/validator_impl_import_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2020-07-21T20:37:09Z",
+      "side": 1,
+      "message": "I renamed it to validator_test.cc following type_determinor_test.cc. Doest it need \"_impl\"?",
+      "parentUuid": "9e6c8b3e_dc429c8b",
+      "revId": "d3e06f277c078949a9cf914f3fb7eb234c824bc9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c3b1c0d7_994b713f",
         "filename": "src/validator_impl_import_test.cc",
         "patchSetId": 5
@@ -47,6 +83,24 @@
       "writtenOn": "2020-07-21T19:35:01Z",
       "side": 1,
       "message": "Is this testing you can\u0027t assign to a scalar or that the types are different? If it\u0027s the first, can make it 2\u003d2 and it should still fail. If the later, the 2 should be a i32 variable.\n\n(Would probably be good to have both those tests, just clarify which one this is and update the title as needed)",
+      "revId": "d3e06f277c078949a9cf914f3fb7eb234c824bc9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c219a6dd_90d17cbe",
+        "filename": "src/validator_impl_import_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2020-07-21T20:37:09Z",
+      "side": 1,
+      "message": "Good idea. my intention was the later. I added a second test to fail when the lhs is a scalar and rhs is a variable of any type.",
+      "parentUuid": "c3b1c0d7_994b713f",
       "revId": "d3e06f277c078949a9cf914f3fb7eb234c824bc9",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
