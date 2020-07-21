@@ -33,6 +33,23 @@
       "revId": "9dd2f468db95191c51a8b8c3e5bc7c25a0b7eb59",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f07e9c38_472f40c9",
+        "filename": "src/validator_impl_import_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-07-21T19:08:00Z",
+      "side": 1,
+      "message": "This should be SintLiteral. The IntLiteral type is a base class for the SintLiteral and UintLiteral. You have to use either the signed or unsigned variant.",
+      "revId": "9dd2f468db95191c51a8b8c3e5bc7c25a0b7eb59",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
     }
   ]
 }
