@@ -51,6 +51,24 @@
       "revId": "e8fcfaca042fdf95d0635b91295cd3f677907ac6",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49486dee_d1cca92d",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-07-21T14:55:19Z",
+      "side": 1,
+      "message": "I\u0027ve turned \u0026\u0026 and || into an error for now and will fixup later.",
+      "parentUuid": "d8f2ede7_1fce2978",
+      "revId": "e8fcfaca042fdf95d0635b91295cd3f677907ac6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
     }
   ]
 }
