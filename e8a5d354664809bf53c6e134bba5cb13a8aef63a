@@ -16,6 +16,80 @@
       "revId": "e8a5d354664809bf53c6e134bba5cb13a8aef63a",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "31083662_7ab01571",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-07-21T13:30:17Z",
+      "side": 1,
+      "message": "LGTM with nits",
+      "revId": "e8a5d354664809bf53c6e134bba5cb13a8aef63a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d6a688a8_372476e1",
+        "filename": "src/writer/hlsl/generator_impl_identifier_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-07-21T13:30:17Z",
+      "side": 1,
+      "message": "HLSL doesn\u0027t have namespaces (yet)",
+      "range": {
+        "startLine": 33,
+        "startChar": 2,
+        "endLine": 34,
+        "endChar": 1
+      },
+      "revId": "e8a5d354664809bf53c6e134bba5cb13a8aef63a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6777ab1_ce0b2baf",
+        "filename": "src/writer/hlsl/namer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-07-21T13:30:17Z",
+      "side": 1,
+      "message": "nit: Needs a comment: this needs to be sorted so that binary search works.\n\nHow do we know the collation scheme?  I know upper case appears before lower case in ASCII. But does that change with locale?\n\nIt boils down to what operator\u003c does on std::string, which in turn uses std::lexicoraphical_compare on the elements. Seems ok.",
+      "revId": "e8a5d354664809bf53c6e134bba5cb13a8aef63a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70b455d9_a60e4e9e",
+        "filename": "src/writer/hlsl/namer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 631,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-07-21T13:30:17Z",
+      "side": 1,
+      "message": "WHEEE",
+      "revId": "e8a5d354664809bf53c6e134bba5cb13a8aef63a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     }
   ]
 }
