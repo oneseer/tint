@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "db319891_49adfa97",
+        "filename": "src/validator_impl_import_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-07-21T19:35:01Z",
+      "side": 1,
+      "message": "nit: not needed",
+      "revId": "d3e06f277c078949a9cf914f3fb7eb234c824bc9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e6c8b3e_dc429c8b",
+        "filename": "src/validator_impl_import_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-07-21T19:35:01Z",
+      "side": 1,
+      "message": "This is currently in the validator_impl_import_test file. Should we either move this to a validator_impl_assign_test file or rename this file to just validator_impl_test?\n\nThe type determinator has a single test file, the backends have multiple.",
+      "revId": "d3e06f277c078949a9cf914f3fb7eb234c824bc9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3b1c0d7_994b713f",
+        "filename": "src/validator_impl_import_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-07-21T19:35:01Z",
+      "side": 1,
+      "message": "Is this testing you can\u0027t assign to a scalar or that the types are different? If it\u0027s the first, can make it 2\u003d2 and it should still fail. If the later, the 2 should be a i32 variable.\n\n(Would probably be good to have both those tests, just clarify which one this is and update the title as needed)",
+      "revId": "d3e06f277c078949a9cf914f3fb7eb234c824bc9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
