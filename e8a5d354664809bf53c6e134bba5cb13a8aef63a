@@ -59,6 +59,30 @@
     },
     {
       "key": {
+        "uuid": "39451513_eb963682",
+        "filename": "src/writer/hlsl/generator_impl_identifier_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-07-21T14:51:21Z",
+      "side": 1,
+      "message": "Test is disabled, will revisit when enabling the test.",
+      "parentUuid": "d6a688a8_372476e1",
+      "range": {
+        "startLine": 33,
+        "startChar": 2,
+        "endLine": 34,
+        "endChar": 1
+      },
+      "revId": "e8a5d354664809bf53c6e134bba5cb13a8aef63a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c6777ab1_ce0b2baf",
         "filename": "src/writer/hlsl/namer.cc",
         "patchSetId": 4
@@ -73,6 +97,24 @@
       "revId": "e8a5d354664809bf53c6e134bba5cb13a8aef63a",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e563a84_5501566e",
+        "filename": "src/writer/hlsl/namer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-07-21T14:51:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6777ab1_ce0b2baf",
+      "revId": "e8a5d354664809bf53c6e134bba5cb13a8aef63a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     },
     {
       "key": {
