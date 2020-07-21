@@ -33,6 +33,24 @@
       "revId": "e8fcfaca042fdf95d0635b91295cd3f677907ac6",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8f2ede7_1fce2978",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-07-21T14:31:42Z",
+      "side": 1,
+      "message": "Generating control flow for these breaks the paradigm of emitting things inline(!)\nI\u0027ll file an issue for this.",
+      "parentUuid": "4345bdda_d80da89b",
+      "revId": "e8fcfaca042fdf95d0635b91295cd3f677907ac6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
     }
   ]
 }
