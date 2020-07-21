@@ -53,6 +53,24 @@
     },
     {
       "key": {
+        "uuid": "eabbfe40_c04b2390",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1425,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-07-21T13:59:32Z",
+      "side": 1,
+      "message": "Yes, you have to check that you get \u003cIDENT, LEFT_PAREN\u003e. There should be no other way to get that from a statement.",
+      "parentUuid": "63aaf3eb_a22426ab",
+      "revId": "7b50ca30a30bc8a0744563edf39d181676d71ec6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1e29d1a7_1dcab2cb",
         "filename": "src/reader/wgsl/parser_impl_call_stmt_test.cc",
         "patchSetId": 1
@@ -67,6 +85,24 @@
       "revId": "7b50ca30a30bc8a0744563edf39d181676d71ec6",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "805cc1bb_cf266235",
+        "filename": "src/reader/wgsl/parser_impl_call_stmt_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-07-21T13:59:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e29d1a7_1dcab2cb",
+      "revId": "7b50ca30a30bc8a0744563edf39d181676d71ec6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     }
   ]
 }
