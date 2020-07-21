@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1e48164e_bec3c8a0",
+        "filename": "src/reader/spirv/README.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-07-21T13:41:48Z",
+      "side": 1,
+      "message": "nit: s/implemented/implements",
+      "revId": "3e81698e928baa7ce59128f07c08849c3845901b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18d27d44_e936724d",
+        "filename": "src/reader/spirv/README.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-07-21T13:41:48Z",
+      "side": 1,
+      "message": "nit: s/sample//",
+      "revId": "3e81698e928baa7ce59128f07c08849c3845901b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3c94508_dfbcf788",
+        "filename": "src/reader/spirv/README.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-07-21T13:41:48Z",
+      "side": 1,
+      "message": "In theory, you could do `tint --dump-ast --parse-only a.spv` and it won\u0027t write out the resulting file.\n\nYour example is missing the `--format` though.",
+      "revId": "3e81698e928baa7ce59128f07c08849c3845901b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f111a2b3_d1b1914d",
+        "filename": "src/reader/spirv/README.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-07-21T13:41:48Z",
+      "side": 1,
+      "message": "Would it be easier to file these as issues, create a `spirv-reader` label and label them then link the label from this README?",
+      "revId": "3e81698e928baa7ce59128f07c08849c3845901b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b6b8ef3_8ea87244",
+        "filename": "src/reader/spirv/README.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-07-21T13:41:48Z",
+      "side": 1,
+      "message": "Maybe add *\u0027s in front of these to format as a list?  (You can see the rendered document by clicking the gitiles link https://dawn.googlesource.com/tint/+/refs/changes/60/25260/4/src/reader/spirv/README.md)",
+      "revId": "3e81698e928baa7ce59128f07c08849c3845901b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
