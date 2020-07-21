@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "da86e6a9_de188533",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2020-07-21T19:01:37Z",
+      "side": 1,
+      "message": "running ninja spits out a build this error. ",
+      "revId": "9dd2f468db95191c51a8b8c3e5bc7c25a0b7eb59",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "aad02e98_db5be354",
+        "filename": "src/validator_impl_import_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2020-07-21T19:01:37Z",
+      "side": 1,
+      "message": "[3/5] Building CXX object src/CMakeFiles/tint_unittests.dir/validator_impl_import_test.cc.o\nFAILED: src/CMakeFiles/tint_unittests.dir/validator_impl_import_test.cc.o \n/usr/bin/c++  -DTINT_BUILD_HLSL_WRITER\u003d1 -DTINT_BUILD_MSL_WRITER\u003d1 -DTINT_BUILD_SPV_READER\u003d1 -DTINT_BUILD_SPV_WRITER\u003d1 -DTINT_BUILD_WGSL_READER\u003d1 -DTINT_BUILD_WGSL_WRITER\u003d1 -I../../third_party/spirv-tools/include -I../../third_party/spirv-headers/include -I../../include -I../../ -I../../third_party/spirv-tools -Ithird_party/spirv-tools -isystem ../../third_party/googletest/googlemock/include -isystem ../../third_party/googletest/googlemock -isystem ../../third_party/googletest/googletest/include -isystem ../../third_party/googletest/googletest -g -fPIE   -Wno-global-constructors -Wno-weak-vtables -std\u003dc++14 -fno-exceptions -fno-rtti -fvisibility\u003dhidden -Wall -Werror -Wextra -Wno-documentation-unknown-command -Wno-padded -Wno-switch-enum -Wno-unknown-pragmas -pedantic-errors -std\u003dgnu++14 -MD -MT src/CMakeFiles/tint_unittests.dir/validator_impl_import_test.cc.o -MF src/CMakeFiles/tint_unittests.dir/validator_impl_import_test.cc.o.d -o src/CMakeFiles/tint_unittests.dir/validator_impl_import_test.cc.o -c ../../src/validator_impl_import_test.cc\nIn file included from /usr/include/c++/9/memory:80,\n                 from ../../src/ast/module.h:18,\n                 from ../../src/validator_impl.h:20,\n                 from ../../src/validator_impl_import_test.cc:15:\n/usr/include/c++/9/bits/unique_ptr.h: In instantiation of ‘typename std::_MakeUniq\u003c_Tp\u003e::__single_object std::make_unique(_Args\u0026\u0026 ...) [with _Tp \u003d tint::ast::IntLiteral; _Args \u003d {tint::ast::type::I32Type*, int}; typename std::_MakeUniq\u003c_Tp\u003e::__single_object \u003d std::unique_ptr\u003ctint::ast::IntLiteral\u003e]’:\n../../src/validator_impl_import_test.cc:91:48:   required from here\n/usr/include/c++/9/bits/unique_ptr.h:857:30: error: invalid new-expression of abstract class type ‘tint::ast::IntLiteral’\n  857 |     { return unique_ptr\u003c_Tp\u003e(new _Tp(std::forward\u003c_Args\u003e(__args)...)); }\n      |                              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\nIn file included from ../../src/ast/case_statement.h:23,\n                 from ../../src/validator_impl_import_test.cc:25:\n../../src/ast/int_literal.h:26:7: note:   because the following virtual functions are pure within ‘tint::ast::IntLiteral’:\n   26 | class IntLiteral : public Literal {\n      |       ^~~~~~~~~~\nIn file included from ../../src/ast/array_accessor_expression.h:22,\n                 from ../../src/validator_impl_import_test.cc:19:\n../../src/ast/literal.h:67:23: note: \t‘virtual std::string tint::ast::Literal::to_str() const’\n   67 |   virtual std::string to_str() const \u003d 0;\n      |                       ^~~~~~\n../../src/ast/literal.h:70:23: note: \t‘virtual std::string tint::ast::Literal::name() const’\n   70 |   virtual std::string name() const \u003d 0;\n      |                       ^~~~\ncc1plus: error: unrecognized command line option ‘-Wno-documentation-unknown-command’ [-Werror]\ncc1plus: error: unrecognized command line option ‘-Wno-weak-vtables’ [-Werror]\ncc1plus: error: unrecognized command line option ‘-Wno-global-constructors’ [-Werror]\ncc1plus: all warnings being treated as errors\n[4/5] Generating API documentation\n/usr/local/google/home/sarahmashay/Desktop/project/tint/src/reader/spirv/function.h:212: warning: explicit link request to \u0027ComputeBlockOrderAndPositions\u0027 could not be resolved\nninja: build stopped: subcommand failed.",
+      "revId": "9dd2f468db95191c51a8b8c3e5bc7c25a0b7eb59",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
