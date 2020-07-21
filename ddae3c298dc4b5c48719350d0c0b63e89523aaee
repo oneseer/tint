@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dfd6d82c_20fac576",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-07-21T22:26:26Z",
+      "side": 1,
+      "message": "Almost there, recommend changing the second test slightly to give more differentiation from the first and to add a couple TODO\u0027s for the validation test.",
+      "revId": "ddae3c298dc4b5c48719350d0c0b63e89523aaee",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0a98846e_6c46d60b",
+        "filename": "src/CMakeLists.txt",
+        "patchSetId": 6
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-07-21T22:26:26Z",
+      "side": 1,
+      "message": "This also needs to change in the top level BUILD.gn file or Ryan will be sad when rolling into Chrome.",
+      "revId": "ddae3c298dc4b5c48719350d0c0b63e89523aaee",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66a06e29_7d51491a",
+        "filename": "src/validator_test.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-07-21T22:26:26Z",
+      "side": 1,
+      "message": "Add a TODO here and in the test below to add the appropriate call into the validator.",
+      "revId": "ddae3c298dc4b5c48719350d0c0b63e89523aaee",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22940027_ae8349ca",
+        "filename": "src/validator_test.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-07-21T22:26:26Z",
+      "side": 1,
+      "message": "I think this should change to be something like:\n\n```\nvar a : i32;\na \u003d 2.3;\n```\n\nYou can do that by declaring the variable with:\n\n```\nast::Variable var(\"a\", ast::StorageClass::kPrivate, \u0026i32);\n```\n\nAnd then make the lhs:\n\n```\nauto lhs \u003d std::make_unique\u003cast::IdentifierExpression\u003e(\"a\");\n```\n\nYou\u0027ll probably need to have these tests run the type determiner as well, but we can get to that when we enable the tests.",
+      "revId": "ddae3c298dc4b5c48719350d0c0b63e89523aaee",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
