@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f2343004_0954222e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2020-07-22T17:36:00Z",
+      "side": 1,
+      "message": "cwallez\u0027s approval was dropped because I fixed a typo in a comment.",
+      "revId": "1b8858ed149c73b559239ef2b9cc5e36515d9a33",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    }
+  ]
+}
