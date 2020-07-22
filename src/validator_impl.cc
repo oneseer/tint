@@ -21,13 +21,59 @@ ValidatorImpl::ValidatorImpl() = default;
 ValidatorImpl::~ValidatorImpl() = default;
 
 void ValidatorImpl::set_error(const Source& src, const std::string& msg) {
-  error_ =
-      std::to_string(src.line) + ":" + std::to_string(src.column) + ": " + msg;
+  error_ += "Validation: " + std::to_string(src.line) + ":" +
+            std::to_string(src.column) + ": " + msg + "\n";
 }
 
 bool ValidatorImpl::Validate(const ast::Module& module) {
+  bool result = true;
   if (!CheckImports(module))
+    result = false;
+
+  if (!ValidateFunctions(module.functions()))
+    result = false;
+
+  return result;
+}
+
+bool ValidatorImpl::ValidateFunctions(const ast::FunctionList& funcs) {
+  for (const auto& func : funcs) {
+    if (!ValidateFunction(*(func.get()))) {
+      return false;
+    }
+  }
+  return true;
+}
+
+bool ValidatorImpl::ValidateFunction(const ast::Function& func) {
+  if (!ValidateStatements(func.body()))
     return false;
+  return true;
+}
+
+bool ValidatorImpl::ValidateStatements(const ast::StatementList& stmts) {
+  for (const auto& stmt : stmts) {
+    if (!ValidateStatement(*(stmt.get()))) {
+      return false;
+    }
+  }
+  return true;
+}
+
+bool ValidatorImpl::ValidateStatement(const ast::Statement& stmt) {
+  if (stmt.IsAssign() && ValidateAssign(*(stmt.AsAssign())))
+    return false;
+
+  return true;
+}
+
+bool ValidatorImpl::ValidateAssign(const ast::AssignmentStatement& a) {
+  if (a.lhs()) {
+    if (a.lhs()->result_type()->type_name() !=
+        a.rhs()->result_type()->type_name()) {
+      return false;
+    }
+  }
   return true;
 }
 
