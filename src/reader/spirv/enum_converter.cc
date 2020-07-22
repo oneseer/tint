@@ -81,7 +81,9 @@ ast::Builtin EnumConverter::ToBuiltin(SpvBuiltIn b) {
     case SpvBuiltInFragDepth:
       return ast::Builtin::kFragDepth;
     case SpvBuiltInNumWorkgroups:
-      return ast::Builtin::kNumWorkgroups;
+      // This was removed from WGSL MVP.
+      // https://github.com/gpuweb/gpuweb/issues/920
+      break;
     case SpvBuiltInWorkgroupSize:
       return ast::Builtin::kWorkgroupSize;
     case SpvBuiltInLocalInvocationId:
