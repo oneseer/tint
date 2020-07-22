@@ -12,7 +12,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-[[location 0]] var<out> gl_FragColor : vec4<f32>;
+import "xyz" as std;
 
 fn bar() -> void {
   return;
@@ -24,4 +24,3 @@ fn main() -> void {
     bar();
     return;
 }
-entry_point fragment = main;
