@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "449045a6_f5ad703e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-07-22T12:58:17Z",
+      "side": 1,
+      "message": "lgtm. \n\nWhen you start implementing you\u0027re probably going to have to pull in the type determiner and add variables to the module. We can ignore that for now, the MSL backend should give an idea of what you\u0027ll need to do.",
+      "revId": "b18a0965c99f7e57fef0b94b2aea4a020fd0dbf9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    }
+  ]
+}
