@@ -47,6 +47,13 @@ class ValidatorImpl {
   /// Validates v-0001: Only allowed import is "GLSL.std.450"
   /// @param module the modele to check imports
   /// @returns ture if input complies with v-0001 rule
+  bool ValidateFunctions(const ast::FunctionList& funcs);
+  bool ValidateFunction(const ast::Function& func);
+  bool ValidateStatements(const ast::StatementList& stmts);
+  bool ValidateStatement(const ast::Statement& stmt);
+  bool ValidateAssign(const ast::Statement& stmt);
+  bool ValidateBinary(const ast::BinaryExpression& exp);
+  bool ValidateAdd(const ast::BinaryExpression& exp);
   bool CheckImports(const ast::Module& module);
 
  private:
