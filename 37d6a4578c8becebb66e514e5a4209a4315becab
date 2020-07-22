@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a31e5a32_9465dcb7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-07-22T20:03:35Z",
+      "side": 1,
+      "message": "lgtm w/ nit.",
+      "revId": "37d6a4578c8becebb66e514e5a4209a4315becab",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "758efce4_3aa541bc",
+        "filename": "src/validator_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-07-22T20:03:35Z",
+      "side": 1,
+      "message": "To make this like the example above you probably want a:\n```\nvar.set_constructor(std::make_unique\u003cast::ScalarConstructorExpression\u003e(std::make_unique\u003cast::SintLiteral\u003e(\u0026i32, 1)));\n```",
+      "revId": "37d6a4578c8becebb66e514e5a4209a4315becab",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
