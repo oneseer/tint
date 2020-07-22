@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c6172d0b_8df8f2b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2020-07-22T16:23:01Z",
+      "side": 1,
+      "message": "PTAL, adding the required target in https://chromium-review.googlesource.com/c/chromium/src/+/2313099",
+      "revId": "1ee832e29ddc48177a7a09e12ca7f5fdb54022e2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    }
+  ]
+}
