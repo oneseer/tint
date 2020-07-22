@@ -16,6 +16,29 @@
       "revId": "c89bb11ea301ed42f03b8dc557e56a25798c6eaf",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6d322618_26854dcf",
+        "filename": "src/writer/msl/generator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-07-22T19:18:55Z",
+      "side": 1,
+      "message": "This is not right.\nE.g. if the expression is a function call with a side effect, then you get the side effect too many times.\nYou need to make a (const) variables (const) to capture each input vector, then use those variables in the expanded math.",
+      "range": {
+        "startLine": 468,
+        "startChar": 0,
+        "endLine": 468,
+        "endChar": 47
+      },
+      "revId": "c89bb11ea301ed42f03b8dc557e56a25798c6eaf",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
     }
   ]
 }
