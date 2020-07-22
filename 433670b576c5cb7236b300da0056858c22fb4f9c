@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "92d149f7_2f84da13",
+        "filename": "src/reader/spirv/enum_converter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-07-22T20:05:12Z",
+      "side": 0,
+      "message": "This exists in a bunch of other places, why not remove all of them and the enum entry?",
+      "revId": "433670b576c5cb7236b300da0056858c22fb4f9c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
