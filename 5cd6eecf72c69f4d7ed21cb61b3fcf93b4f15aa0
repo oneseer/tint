@@ -2,6 +2,176 @@
   "comments": [
     {
       "key": {
+        "uuid": "2120c738_ddd42829",
+        "filename": "samples/main.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-07-23T19:09:57Z",
+      "side": 1,
+      "message": "I\u0027d be inclined to leave the `Validation: ` bit here so you don\u0027t have to check it in all the unit tests. Let the caller decide how they want to call the errors that come out of the validator.",
+      "revId": "5cd6eecf72c69f4d7ed21cb61b3fcf93b4f15aa0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0e82dcd_eae23ef0",
+        "filename": "src/validator.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-07-23T19:09:57Z",
+      "side": 1,
+      "message": "nit: space not necessary",
+      "revId": "5cd6eecf72c69f4d7ed21cb61b3fcf93b4f15aa0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11ff1a70_11294e25",
+        "filename": "src/validator_impl.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-07-23T19:09:57Z",
+      "side": 1,
+      "message": "I\u0027d just return here instead of storing the variable. Failing at the first validation error is fine for now I think.",
+      "revId": "5cd6eecf72c69f4d7ed21cb61b3fcf93b4f15aa0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00ed4ff7_cc24e636",
+        "filename": "src/validator_impl.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-07-23T19:09:57Z",
+      "side": 1,
+      "message": "I\u0027d suggest just using pointers instead of const refs, makes the call sites look a little nicer.",
+      "revId": "5cd6eecf72c69f4d7ed21cb61b3fcf93b4f15aa0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa55273d_0307a8a7",
+        "filename": "src/validator_impl.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-07-23T19:09:57Z",
+      "side": 1,
+      "message": "Should this be `!ValidateAssign`?",
+      "revId": "5cd6eecf72c69f4d7ed21cb61b3fcf93b4f15aa0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "739f239e_135bc44f",
+        "filename": "src/validator_impl.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-07-23T19:09:57Z",
+      "side": 1,
+      "message": "Why use a `substr(2)`?",
+      "revId": "5cd6eecf72c69f4d7ed21cb61b3fcf93b4f15aa0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92d078c9_f14c216e",
+        "filename": "src/validator_impl.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-07-23T19:09:57Z",
+      "side": 1,
+      "message": "This can actually be easier, if the types are the same, the pointers should be the same. The TypeManager will only give out a single pointer for any given type. So, just do pointer comparisons.",
+      "revId": "5cd6eecf72c69f4d7ed21cb61b3fcf93b4f15aa0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e43b11af_fa71f5d5",
+        "filename": "src/validator_impl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-07-23T19:09:57Z",
+      "side": 1,
+      "message": "nit: Validates a statement",
+      "revId": "5cd6eecf72c69f4d7ed21cb61b3fcf93b4f15aa0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4ac999b_6e545bdc",
+        "filename": "src/validator_test.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-07-23T19:09:57Z",
+      "side": 1,
+      "message": "Can the DISABLED_ be removed now?",
+      "revId": "5cd6eecf72c69f4d7ed21cb61b3fcf93b4f15aa0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1f5b023_50f2bab5",
+        "filename": "src/validator_test.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-07-23T19:09:57Z",
+      "side": 1,
+      "message": "You can also pass Source{12, 32} as the first param of the AssignmentStatement on the line above if you want.",
+      "revId": "5cd6eecf72c69f4d7ed21cb61b3fcf93b4f15aa0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "aaf96c40_db71de4c",
         "filename": "src/validator_test.cc",
         "patchSetId": 9
@@ -13,6 +183,41 @@
       "writtenOn": "2020-07-23T18:58:08Z",
       "side": 1,
       "message": "What should be the error number?",
+      "revId": "5cd6eecf72c69f4d7ed21cb61b3fcf93b4f15aa0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a90bc5b_a6db9d93",
+        "filename": "src/validator_test.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-07-23T19:09:57Z",
+      "side": 1,
+      "message": "That\u0027s a very good question, we don\u0027t have a number yet. Just add a TODO to fill it in later?",
+      "parentUuid": "aaf96c40_db71de4c",
+      "revId": "5cd6eecf72c69f4d7ed21cb61b3fcf93b4f15aa0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ee7d182_5dcc6379",
+        "filename": "src/validator_test.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-07-23T19:09:57Z",
+      "side": 1,
+      "message": "I\u0027d just leave the `\u003c\u003c td()-\u003eerror();` to give context in case the type determination breaks in the future or some reason.",
       "revId": "5cd6eecf72c69f4d7ed21cb61b3fcf93b4f15aa0",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
