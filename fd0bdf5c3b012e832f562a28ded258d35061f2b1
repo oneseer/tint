@@ -16,6 +16,23 @@
       "revId": "fd0bdf5c3b012e832f562a28ded258d35061f2b1",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "63160921_988a6549",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2020-07-23T15:43:47Z",
+      "side": 1,
+      "message": "The text lgtm, nits about the python specific formatting.\n\nThe convention for non-inline comments (i.e. file/class/function documentation) is to use docstring format, surrounded in triple quotes (\"\"\") instead of line leading #s, see https://www.python.org/dev/peps/pep-0257/\n\nAlso for class/function documentation normally appears on the lines after the class/def statement.\n\n",
+      "revId": "fd0bdf5c3b012e832f562a28ded258d35061f2b1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     }
   ]
 }
