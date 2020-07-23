@@ -21,13 +21,63 @@ ValidatorImpl::ValidatorImpl() = default;
 ValidatorImpl::~ValidatorImpl() = default;
 
 void ValidatorImpl::set_error(const Source& src, const std::string& msg) {
-  error_ =
-      std::to_string(src.line) + ":" + std::to_string(src.column) + ": " + msg;
+  error_ += "Validation: " + std::to_string(src.line) + ":" +
+            std::to_string(src.column) + ": " + msg;
 }
 
 bool ValidatorImpl::Validate(const ast::Module& module) {
+  bool result = true;
   if (!CheckImports(module))
+    result = false;
+
+  if (!ValidateFunctions(module.functions()))
+    result = false;
+
+  return result;
+}
+
+bool ValidatorImpl::ValidateFunctions(const ast::FunctionList& funcs) {
+  for (const auto& func : funcs) {
+    if (!ValidateFunction(*(func.get()))) {
+      return false;
+    }
+  }
+  return true;
+}
+
+bool ValidatorImpl::ValidateFunction(const ast::Function& func) {
+  if (!ValidateStatements(func.body()))
     return false;
+  return true;
+}
+
+bool ValidatorImpl::ValidateStatements(const ast::StatementList& stmts) {
+  for (const auto& stmt : stmts) {
+    if (!ValidateStatement(*(stmt.get()))) {
+      return false;
+    }
+  }
+  return true;
+}
+
+bool ValidatorImpl::ValidateStatement(const ast::Statement& stmt) {
+  if (stmt.IsAssign() && ValidateAssign(*(stmt.AsAssign())))
+    return false;
+
+  return true;
+}
+
+bool ValidatorImpl::ValidateAssign(const ast::AssignmentStatement& a) {
+  auto lhs_result_type_name =
+      a.lhs()->result_type()->UnwrapAliasPtrAlias()->type_name().substr(2);
+  auto rhs_result_type_name =
+      a.rhs()->result_type()->UnwrapAliasPtrAlias()->type_name().substr(2);
+  if (lhs_result_type_name != rhs_result_type_name) {
+    set_error(a.source(), "v-000x: invalid assignment of \'" +
+                              lhs_result_type_name + "\' to \'" +
+                              rhs_result_type_name + "\'");
+    return false;
+  }
   return true;
 }
 
