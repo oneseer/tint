@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7d8e63b1_2a5b124c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-07-23T03:27:31Z",
+      "side": 1,
+      "message": "PTAL. There are a few failing validation tests which we need to support, but this can land first and once we\u0027ve fixed up the tests we can add this to the CI (hopefully)",
+      "revId": "351cdcd0dc6d7fc340489acc1e74b3746aa3e5af",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    }
+  ]
+}
