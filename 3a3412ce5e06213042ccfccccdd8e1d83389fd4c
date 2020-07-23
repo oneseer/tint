@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1e4f6d61_ce57e2c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-07-23T21:51:11Z",
+      "side": 1,
+      "message": "lgtm. Just a couple simple nits.",
+      "revId": "3a3412ce5e06213042ccfccccdd8e1d83389fd4c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e30cdcf5_4ae0747e",
+        "filename": "src/validator_impl.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-07-23T21:51:11Z",
+      "side": 1,
+      "message": "nit: figure",
+      "revId": "3a3412ce5e06213042ccfccccdd8e1d83389fd4c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "297c3e22_94934842",
+        "filename": "src/validator_test.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-07-23T21:51:11Z",
+      "side": 1,
+      "message": "nit: figure",
+      "revId": "3a3412ce5e06213042ccfccccdd8e1d83389fd4c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80dc0bdb_fbf07d22",
+        "filename": "src/validator_test.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-07-23T21:51:11Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "3a3412ce5e06213042ccfccccdd8e1d83389fd4c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
