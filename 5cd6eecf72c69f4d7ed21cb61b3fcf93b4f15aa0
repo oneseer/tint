@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aaf96c40_db71de4c",
+        "filename": "src/validator_test.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2020-07-23T18:58:08Z",
+      "side": 1,
+      "message": "What should be the error number?",
+      "revId": "5cd6eecf72c69f4d7ed21cb61b3fcf93b4f15aa0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
