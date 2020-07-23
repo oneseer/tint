@@ -16,6 +16,23 @@
       "revId": "429aa812a02d7db9259dd12a642fb8d08f09e24d",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7ac575e3_acc85dcf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-07-23T15:36:40Z",
+      "side": 1,
+      "message": "Feedback handled in https://dawn-review.googlesource.com/c/tint/+/25600",
+      "revId": "429aa812a02d7db9259dd12a642fb8d08f09e24d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     }
   ]
 }
