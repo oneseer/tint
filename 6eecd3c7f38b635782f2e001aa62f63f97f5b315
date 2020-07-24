@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a2ae632b_2252ee9d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-07-24T01:02:37Z",
+      "side": 1,
+      "message": "PTAL.",
+      "revId": "6eecd3c7f38b635782f2e001aa62f63f97f5b315",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "779dea79_9160c012",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2195,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-07-24T01:02:37Z",
+      "side": 1,
+      "message": "I fixed the comment in the next cl ....",
+      "revId": "6eecd3c7f38b635782f2e001aa62f63f97f5b315",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
