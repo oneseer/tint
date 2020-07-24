@@ -39,6 +39,30 @@
       "revId": "c89bb11ea301ed42f03b8dc557e56a25798c6eaf",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d7382c0_557595b7",
+        "filename": "src/writer/msl/generator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-07-24T01:21:18Z",
+      "side": 1,
+      "message": "This ends up being hard, I punted for now. If the `outer_product` is itself part of a function call we need to emit the parameters _before_ the call. But, what if we had `(false \u0026\u0026 outer_product(a, b))`. In that case the `a` and `b` should never be evaluated, so we can\u0027t kick them before the operation ....",
+      "parentUuid": "6d322618_26854dcf",
+      "range": {
+        "startLine": 468,
+        "startChar": 0,
+        "endLine": 468,
+        "endChar": 47
+      },
+      "revId": "c89bb11ea301ed42f03b8dc557e56a25798c6eaf",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
     }
   ]
 }
