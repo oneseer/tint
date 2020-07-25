@@ -63,6 +63,30 @@
       "revId": "c89bb11ea301ed42f03b8dc557e56a25798c6eaf",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7696901_4f77aa3f",
+        "filename": "src/writer/msl/generator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-07-25T03:41:47Z",
+      "side": 1,
+      "message": "Ack\n\nGood catches!",
+      "parentUuid": "5d7382c0_557595b7",
+      "range": {
+        "startLine": 468,
+        "startChar": 0,
+        "endLine": 468,
+        "endChar": 47
+      },
+      "revId": "c89bb11ea301ed42f03b8dc557e56a25798c6eaf",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     }
   ]
 }
