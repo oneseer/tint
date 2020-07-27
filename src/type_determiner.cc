@@ -22,6 +22,7 @@
 #include "src/ast/as_expression.h"
 #include "src/ast/assignment_statement.h"
 #include "src/ast/binary_expression.h"
+#include "src/ast/block_statement.h"
 #include "src/ast/break_statement.h"
 #include "src/ast/call_expression.h"
 #include "src/ast/call_statement.h"
@@ -282,6 +283,14 @@ bool TypeDeterminer::DetermineResultType(ast::Statement* stmt) {
     auto* a = stmt->AsAssign();
     return DetermineResultType(a->lhs()) && DetermineResultType(a->rhs());
   }
+  if (stmt->IsBlock()) {
+    for (const auto& block_stmt : *(stmt->AsBlock())) {
+      if (!DetermineResultType(block_stmt.get())) {
+        return false;
+      }
+    }
+    return true;
+  }
   if (stmt->IsBreak()) {
     return true;
   }
@@ -347,7 +356,8 @@ bool TypeDeterminer::DetermineResultType(ast::Statement* stmt) {
     return DetermineResultType(v->variable()->constructor());
   }
 
-  set_error(stmt->source(), "unknown statement type for type determination");
+  set_error(stmt->source(),
+            "unknown statement type for type determination: " + stmt->str());
   return false;
 }
 
