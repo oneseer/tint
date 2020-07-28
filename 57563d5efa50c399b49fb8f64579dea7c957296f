@@ -16,6 +16,23 @@
       "revId": "57563d5efa50c399b49fb8f64579dea7c957296f",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f78649d6_83e81e17",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-07-28T15:47:55Z",
+      "side": 1,
+      "message": "Some of this was just fixed by Idan if you sync.",
+      "revId": "57563d5efa50c399b49fb8f64579dea7c957296f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     }
   ]
 }
