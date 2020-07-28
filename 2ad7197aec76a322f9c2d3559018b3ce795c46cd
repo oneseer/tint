@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "51c21b2f_7907e39a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000418
+      },
+      "writtenOn": "2020-07-28T14:23:39Z",
+      "side": 1,
+      "message": "PTAL! I\u0027m building a standalone Tint with ninja on mac.",
+      "revId": "2ad7197aec76a322f9c2d3559018b3ce795c46cd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    }
+  ]
+}
