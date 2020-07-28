@@ -16,6 +16,40 @@
       "revId": "2ad7197aec76a322f9c2d3559018b3ce795c46cd",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b8b57821_a2893750",
+        "filename": "src/validator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-07-28T14:56:13Z",
+      "side": 1,
+      "message": "Make these `auto*`",
+      "revId": "2ad7197aec76a322f9c2d3559018b3ce795c46cd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13012819_bac90a37",
+        "filename": "src/validator_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-07-28T14:56:13Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "2ad7197aec76a322f9c2d3559018b3ce795c46cd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
     }
   ]
 }
