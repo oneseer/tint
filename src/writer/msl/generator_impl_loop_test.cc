@@ -132,7 +132,8 @@ TEST_F(MslGeneratorImplTest, Emit_LoopNestedWithContinuing) {
 )");
 }
 
-// TODO(dsinclair): Make this work when we have variable declarations.
+// TODO(dsinclair): Handle pulling declared variables up and out of the for() if
+// there is a continuing block.
 TEST_F(MslGeneratorImplTest, DISABLED_Emit_LoopWithVarUsedInContinuing) {
   ast::type::F32Type f32;
 
@@ -170,7 +171,7 @@ TEST_F(MslGeneratorImplTest, DISABLED_Emit_LoopWithVarUsedInContinuing) {
       }
       tint_msl_is_first_1 = false;
 
-      lhs = 2.4;
+      lhs = 2.40000010f;
       float other;
     }
   }
