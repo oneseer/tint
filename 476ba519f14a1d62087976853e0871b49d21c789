@@ -16,6 +16,69 @@
       "revId": "476ba519f14a1d62087976853e0871b49d21c789",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7c9950a0_b79e1268",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-07-29T18:58:57Z",
+      "side": 1,
+      "message": "Should that MSL test still be disabled?",
+      "revId": "476ba519f14a1d62087976853e0871b49d21c789",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e563653b_203beb0f",
+        "filename": "src/writer/msl/generator_impl_loop_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-07-29T18:58:57Z",
+      "side": 1,
+      "message": "Do you still think this should be DISABLED?",
+      "range": {
+        "startLine": 137,
+        "startChar": 29,
+        "endLine": 137,
+        "endChar": 37
+      },
+      "revId": "476ba519f14a1d62087976853e0871b49d21c789",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c75644cf_e79d92ac",
+        "filename": "src/writer/msl/generator_impl_loop_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-07-29T18:58:57Z",
+      "side": 1,
+      "message": "2.5 would be more stable.  :-)",
+      "range": {
+        "startLine": 174,
+        "startChar": 12,
+        "endLine": 174,
+        "endChar": 23
+      },
+      "revId": "476ba519f14a1d62087976853e0871b49d21c789",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     }
   ]
 }
