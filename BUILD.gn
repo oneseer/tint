@@ -1161,31 +1161,32 @@ if (build_with_chromium) {
 ###############################################################################
 # Samples - Executables exposing command line functionality
 ###############################################################################
-
-config("tint_exe_config") {
-  include_dirs = []
-  if (tint_build_spv_reader || tint_build_spv_writer) {
-    include_dirs += [ "${tint_spirv_tools_dir}/include/" ]
+if (tint_standalone) {
+  config("tint_exe_config") {
+    include_dirs = []
+    if (tint_build_spv_reader || tint_build_spv_writer) {
+      include_dirs += [ "${tint_spirv_tools_dir}/include/" ]
+    }
   }
-}
 
-executable("tint_exe") {
-  sources = [ "samples/main.cc" ]
-  deps = [
-    ":libtint",
-    "${tint_spirv_tools_dir}/:spvtools",
-    "${tint_spirv_tools_dir}/:spvtools_opt",
-    "${tint_spirv_tools_dir}/:spvtools_val",
-  ]
+  executable("tint_exe") {
+    sources = [ "samples/main.cc" ]
+    deps = [
+      ":libtint",
+      "${tint_spirv_tools_dir}/:spvtools",
+      "${tint_spirv_tools_dir}/:spvtools_opt",
+      "${tint_spirv_tools_dir}/:spvtools_val",
+    ]
 
-  configs += [
-    ":tint_common_config",
-    ":tint_exe_config",
-  ]
-  public_configs = [ ":tint_public_config" ]
+    configs += [
+      ":tint_common_config",
+      ":tint_exe_config",
+    ]
+    public_configs = [ ":tint_public_config" ]
 
-  if (build_with_chromium) {
-    configs -= [ "//build/config/compiler:chromium_code" ]
-    configs += [ "//build/config/compiler:no_chromium_code" ]
+    if (build_with_chromium) {
+      configs -= [ "//build/config/compiler:chromium_code" ]
+      configs += [ "//build/config/compiler:no_chromium_code" ]
+    }
   }
 }
