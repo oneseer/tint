@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "035eb2bb_5d78fc15",
+        "filename": "src/writer/hlsl/generator_impl_type_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-07-29T17:58:49Z",
+      "side": 1,
+      "message": "What does a RuntimeArray look like in HLSL? We do multi-array already, but I don\u0027t see the concept of a runtime array anywhere.",
+      "parentUuid": "b6174b78_f30536a1",
+      "revId": "0f0813935fff3b287114df48a9130ebbc34c958e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "980c7399_d866c630",
         "filename": "src/writer/hlsl/generator_impl_type_test.cc",
         "patchSetId": 1
@@ -70,6 +88,24 @@
     },
     {
       "key": {
+        "uuid": "aad92d58_b663ac68",
+        "filename": "src/writer/hlsl/generator_impl_type_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-07-29T17:58:49Z",
+      "side": 1,
+      "message": "Yea, smallest thing seems to be 4bytes which makes the padding hard. This is disabled for this reason.",
+      "parentUuid": "dfd1b7ff_e51bd008",
+      "revId": "0f0813935fff3b287114df48a9130ebbc34c958e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "347f8d87_43d7c60f",
         "filename": "src/writer/hlsl/generator_impl_type_test.cc",
         "patchSetId": 1
@@ -84,6 +120,24 @@
       "revId": "0f0813935fff3b287114df48a9130ebbc34c958e",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3eca7d51_907af12f",
+        "filename": "src/writer/hlsl/generator_impl_type_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-07-29T17:58:49Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "347f8d87_43d7c60f",
+      "revId": "0f0813935fff3b287114df48a9130ebbc34c958e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     }
   ]
 }
