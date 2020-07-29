@@ -16,6 +16,74 @@
       "revId": "0f0813935fff3b287114df48a9130ebbc34c958e",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b6174b78_f30536a1",
+        "filename": "src/writer/hlsl/generator_impl_type_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-07-29T17:54:58Z",
+      "side": 1,
+      "message": "Yes, this is possible.  So the elements of the runtime array are bool[5][4].  I see no problem.\n(Except that bool isn\u0027t allowed; side issue)",
+      "revId": "0f0813935fff3b287114df48a9130ebbc34c958e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "980c7399_d866c630",
+        "filename": "src/writer/hlsl/generator_impl_type_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-07-29T17:54:58Z",
+      "side": 1,
+      "message": "HLSL doesn\u0027t have pointers.  We\u0027d have to sink the access chain. (!)\n\nThis is ok because it\u0027s disabled.",
+      "revId": "0f0813935fff3b287114df48a9130ebbc34c958e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dfd1b7ff_e51bd008",
+        "filename": "src/writer/hlsl/generator_impl_type_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-07-29T17:54:58Z",
+      "side": 1,
+      "message": "HLSL doesn\u0027t have int8_t\nIt bottoms out in 32-bit, unless you somehow get a bigger shader model.  And even then it doesn\u0027t go down to 8bit.\n\nhttps://docs.microsoft.com/en-us/windows/win32/direct3dhlsl/dx-graphics-hlsl-scalar",
+      "revId": "0f0813935fff3b287114df48a9130ebbc34c958e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "347f8d87_43d7c60f",
+        "filename": "src/writer/hlsl/generator_impl_type_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-07-29T17:54:58Z",
+      "side": 1,
+      "message": "There\u0027s no direct translation.",
+      "revId": "0f0813935fff3b287114df48a9130ebbc34c958e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
     }
   ]
 }
