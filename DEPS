@@ -14,6 +14,8 @@ vars = {
   'chromium_git':  'https://chromium.googlesource.com',
   'github': '/external/github.com',
 
+  'tint_standalone': True,
+
   'build_revision': '9b01e295f87e0cbdef297148e2b14efdd5f9d699',
   'buildtools_revision': 'eb3987ec709b39469423100c1e77f0446890e059',
   'clang_revision': '6412135b3979b680c20cf007ab242d968025fc3e',
@@ -26,27 +28,42 @@ vars = {
 }
 
 deps = {
-  'third_party/cpplint': Var('chromium_git') + Var('github') +
-      '/google/styleguide.git@' + Var('cpplint_revision'),
 
-  'third_party/gpuweb-cts': Var('chromium_git') + Var('github') +
-      '/gpuweb/cts.git@' + Var('gpuweb_cts_revision'),
+  'third_party/cpplint': {
+    'url': Var('chromium_git') + Var('github') + '/google/styleguide.git@' + Var('cpplint_revision'),
+    'condition': 'tint_standalone',
+  },
 
-  'third_party/spirv-headers': Var('chromium_git') + Var('github') +
-      '/KhronosGroup/SPIRV-Headers.git@' + Var('spirv_headers_revision'),
+  'third_party/gpuweb-cts': {
+    'url': Var('chromium_git') + Var('github') + '/gpuweb/cts.git@' + Var('gpuweb_cts_revision'),
+    'condition': 'tint_standalone',
+  },
 
-  'third_party/spirv-tools': Var('chromium_git') + Var('github') +
-      '/KhronosGroup//SPIRV-Tools.git@' + Var('spirv_tools_revision'),
+  'third_party/spirv-headers': {
+    'url': Var('chromium_git') + Var('github') + '/KhronosGroup/SPIRV-Headers.git@' + Var('spirv_headers_revision'),
+    'condition': 'tint_standalone',
+  },
+
+  'third_party/spirv-tools': {
+    'url': Var('chromium_git') + Var('github') + '/KhronosGroup//SPIRV-Tools.git@' + Var('spirv_tools_revision'),
+    'condition': 'tint_standalone',
+  },
 
   # Dependencies required to use GN/Clang in standalone
-  'build': Var('chromium_git') + '/chromium/src/build@' +
-      Var('build_revision'),
+  'build': {
+    'url': Var('chromium_git') + '/chromium/src/build@' + Var('build_revision'),
+    'condition': 'tint_standalone',
+  },
 
-  'buildtools': Var('chromium_git') + '/chromium/src/buildtools@' +
-      Var('buildtools_revision'),
+  'buildtools': {
+    'url': Var('chromium_git') + '/chromium/src/buildtools@' + Var('buildtools_revision'),
+    'condition': 'tint_standalone',
+  },
 
-  'tools/clang': Var('chromium_git') + '/chromium/src/tools/clang@' +
-      Var('clang_revision'),
+  'tools/clang': {
+    'url': Var('chromium_git') + '/chromium/src/tools/clang@' +  Var('clang_revision'),
+    'condition': 'dawn_standalone',
+  },
 
   # Dependencies required for testing
   'testing': Var('chromium_git') + '/chromium/src/testing@' +
@@ -61,7 +78,7 @@ hooks = [
   {
     'name': 'clang_format_win',
     'pattern': '.',
-    'condition': 'host_os == "win"',
+    'condition': 'host_os == "win" and tint_standalone',
     'action': [ 'download_from_google_storage',
                 '--no_resume',
                 '--platform=win32',
@@ -73,7 +90,7 @@ hooks = [
   {
     'name': 'clang_format_mac',
     'pattern': '.',
-    'condition': 'host_os == "mac"',
+    'condition': 'host_os == "mac" and tint_standalone',
     'action': [ 'download_from_google_storage',
                 '--no_resume',
                 '--platform=darwin',
@@ -85,7 +102,7 @@ hooks = [
   {
     'name': 'clang_format_linux',
     'pattern': '.',
-    'condition': 'host_os == "linux"',
+    'condition': 'host_os == "linux" and tint_standalone',
     'action': [ 'download_from_google_storage',
                 '--no_resume',
                 '--platform=linux*',
@@ -99,14 +116,14 @@ hooks = [
   {
     'name': 'sysroot_x86',
     'pattern': '.',
-    'condition': 'checkout_linux and ((checkout_x86 or checkout_x64))',
+    'condition': 'checkout_linux and ((checkout_x86 or checkout_x64) and tint_standalone)',
     'action': ['python', 'build/linux/sysroot_scripts/install-sysroot.py',
                '--arch=x86'],
   },
   {
     'name': 'sysroot_x64',
     'pattern': '.',
-    'condition': 'checkout_linux and (checkout_x64)',
+    'condition': 'checkout_linux and (checkout_x64 and tint_standalone)',
     'action': ['python', 'build/linux/sysroot_scripts/install-sysroot.py',
                '--arch=x64'],
   },
@@ -114,7 +131,7 @@ hooks = [
     # Update the Windows toolchain if necessary. Must run before 'clang' below.
     'name': 'win_toolchain',
     'pattern': '.',
-    'condition': 'checkout_win',
+    'condition': 'checkout_win and tint_standalone',
     'action': ['python', 'build/vs_toolchain.py', 'update', '--force'],
   },
   {
@@ -127,7 +144,7 @@ hooks = [
     # Pull rc binaries using checked-in hashes.
     'name': 'rc_win',
     'pattern': '.',
-    'condition': 'checkout_win and (host_os == "win")',
+    'condition': 'checkout_win and (host_os == "win" and tint_standalone)',
     'action': [ 'download_from_google_storage',
                 '--no_resume',
                 '--no_auth',
@@ -139,6 +156,7 @@ hooks = [
   {
     'name': 'lastchange',
     'pattern': '.',
+    'condition': 'tint_standalone',
     'action': ['python', 'build/util/lastchange.py',
                '-o', 'build/util/LASTCHANGE'],
   },

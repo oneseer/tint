@@ -22,6 +22,10 @@ declare_args() {
     tint_root_dir = "//"
   }
 
+  if (!defined(tint_standalone)) {
+    tint_standalone = false
+  }
+
   # Path to spirv-tools checkout
   if (!defined(tint_spirv_tools_dir)) {
     tint_spirv_tools_dir = "//third_party/spirv-tools"
