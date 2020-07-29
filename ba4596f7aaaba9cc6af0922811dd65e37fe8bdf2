@@ -16,6 +16,23 @@
       "revId": "ba4596f7aaaba9cc6af0922811dd65e37fe8bdf2",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "af1cdca6_a1c063d1",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 702,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-07-29T18:55:10Z",
+      "side": 1,
+      "message": "This isn\u0027t exercised by the tests.",
+      "revId": "ba4596f7aaaba9cc6af0922811dd65e37fe8bdf2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
     }
   ]
 }
