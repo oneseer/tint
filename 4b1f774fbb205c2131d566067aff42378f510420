@@ -209,6 +209,24 @@
       "revId": "4b1f774fbb205c2131d566067aff42378f510420",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec9e9562_1578a1aa",
+        "filename": "src/validator_impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-07-30T20:35:23Z",
+      "side": 1,
+      "message": "In that case, I think \"variable_decl_statement.h\" should be included in validator_impl.cc and \"variable.h\" included in the validator_impl.h file",
+      "parentUuid": "9ee31a34_6f90e12a",
+      "revId": "4b1f774fbb205c2131d566067aff42378f510420",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
     }
   ]
 }
