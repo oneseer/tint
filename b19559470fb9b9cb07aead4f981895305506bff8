@@ -34,6 +34,24 @@
       "revId": "b19559470fb9b9cb07aead4f981895305506bff8",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e51fb94b_d8204493",
+        "filename": "src/writer/hlsl/generator_impl_variable_decl_statement_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-07-30T22:26:40Z",
+      "side": 1,
+      "message": "Well, and this case would have been rejected by validation, heh. But in the case of `float a;` we\u0027ll inject a `float a \u003d 0.0;` in the backend.",
+      "parentUuid": "4b7a5c35_52919c03",
+      "revId": "b19559470fb9b9cb07aead4f981895305506bff8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     }
   ]
 }
