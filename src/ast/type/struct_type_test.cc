@@ -45,6 +45,7 @@ TEST_F(StructTypeTest, Is) {
   EXPECT_FALSE(s.IsPointer());
   EXPECT_FALSE(s.IsSampler());
   EXPECT_TRUE(s.IsStruct());
+  EXPECT_FALSE(s.IsTexture());
   EXPECT_FALSE(s.IsU32());
   EXPECT_FALSE(s.IsVector());
 }

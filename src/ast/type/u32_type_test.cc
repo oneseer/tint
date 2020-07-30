@@ -34,6 +34,7 @@ TEST_F(U32TypeTest, Is) {
   EXPECT_FALSE(u.IsPointer());
   EXPECT_FALSE(u.IsSampler());
   EXPECT_FALSE(u.IsStruct());
+  EXPECT_FALSE(u.IsTexture());
   EXPECT_TRUE(u.IsU32());
   EXPECT_FALSE(u.IsVector());
 }
