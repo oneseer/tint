@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "443eb95f_841b61d4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-07-30T19:27:48Z",
+      "side": 1,
+      "message": "Fixes this warning/error:\n\n../src/ast/block_statement.h:49:46: error: implicit conversion changes signedness: \u0027size_t\u0027 (aka \u0027unsigned long\u0027) to \u0027std::__1::__wrap_iter\u003cstd::__1::unique_ptr\u003ctint::ast::Statement, std::__1::default_delete\u003ctint::ast::Statement\u003e \u003e *\u003e::difference_type\u0027 (aka \u0027long\u0027) [-Werror,-Wsign-conversion]\n    statements_.insert(statements_.begin() + index, std::move(stmt));\n                                           ~ ^~~~~\n",
+      "revId": "b09e5be2ffe313535b35763097d6fa3b5c9660e6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    }
+  ]
+}
