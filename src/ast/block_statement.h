@@ -45,9 +45,8 @@ class BlockStatement : public Statement {
   /// Insert a statement to the block
   /// @param index the index to insert at
   /// @param stmt the statement to insert
-  void insert(size_t index, std::unique_ptr<ast::Statement> stmt) {
-    statements_.insert(statements_.begin() + static_cast<long>(index),
-                       std::move(stmt));
+  void insert(int index, std::unique_ptr<ast::Statement> stmt) {
+    statements_.insert(statements_.begin() + index, std::move(stmt));
   }
 
   /// @returns true if the block is empty
