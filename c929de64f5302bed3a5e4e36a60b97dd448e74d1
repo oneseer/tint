@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b41dd206_7e10d679",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000418
+      },
+      "writtenOn": "2020-07-30T13:53:26Z",
+      "side": 1,
+      "message": "PTAL! This is for vertex pulling transform.",
+      "revId": "c929de64f5302bed3a5e4e36a60b97dd448e74d1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    }
+  ]
+}
