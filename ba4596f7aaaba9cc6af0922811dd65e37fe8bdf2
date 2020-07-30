@@ -33,6 +33,24 @@
       "revId": "ba4596f7aaaba9cc6af0922811dd65e37fe8bdf2",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8dc5581f_2c2e6b1a",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 702,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-07-30T02:25:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af1cdca6_a1c063d1",
+      "revId": "ba4596f7aaaba9cc6af0922811dd65e37fe8bdf2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     }
   ]
 }
