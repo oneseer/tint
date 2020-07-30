@@ -16,6 +16,69 @@
       "revId": "09cc5363722fdfc478f78501912639b787d58154",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e04ba482_7ff4b562",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-07-30T22:03:39Z",
+      "side": 1,
+      "message": "LGTM with nit",
+      "revId": "09cc5363722fdfc478f78501912639b787d58154",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0c4778e5_f93eb6d8",
+        "filename": "src/ast/type/storage_texture_type.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-07-30T22:03:39Z",
+      "side": 1,
+      "message": "nit: Name should be IsValidStorageDimension",
+      "range": {
+        "startLine": 25,
+        "startChar": 5,
+        "endLine": 25,
+        "endChar": 26
+      },
+      "revId": "09cc5363722fdfc478f78501912639b787d58154",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5940c77c_80772da4",
+        "filename": "src/ast/type/storage_texture_type.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-07-30T22:03:39Z",
+      "side": 1,
+      "message": "Should be IsValidStorageDimension",
+      "range": {
+        "startLine": 160,
+        "startChar": 10,
+        "endLine": 160,
+        "endChar": 34
+      },
+      "revId": "09cc5363722fdfc478f78501912639b787d58154",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
     }
   ]
 }
