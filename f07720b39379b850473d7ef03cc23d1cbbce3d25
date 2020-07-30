@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5934e000_61d18556",
+        "filename": "src/validator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-07-30T00:12:40Z",
+      "side": 1,
+      "message": "I suggest failing here if the module is nullptr.",
+      "revId": "f07720b39379b850473d7ef03cc23d1cbbce3d25",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
