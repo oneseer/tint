@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6e1b5cd1_b06d6428",
+        "filename": "src/writer/hlsl/generator_impl_variable_decl_statement_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-07-30T21:21:52Z",
+      "side": 1,
+      "message": "Validation will make sure that the AST has initializers where needed.  Because I don\u0027t think that\u0027s valid HLSL.  :-)",
+      "revId": "b19559470fb9b9cb07aead4f981895305506bff8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    }
+  ]
+}
