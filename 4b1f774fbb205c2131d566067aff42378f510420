@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "4beb078a_3d8571f9",
+        "filename": "src/validator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2020-07-30T19:48:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e2af7bd_ea3b90df",
+      "revId": "4b1f774fbb205c2131d566067aff42378f510420",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5d7f7f75_c1f550f1",
         "filename": "src/validator_impl.cc",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2020-07-30T12:40:41Z",
       "side": 1,
       "message": "Why is the variable stack only pushed conditionally but popped unconditionally? This feels like it got dropped in the middle of the if accidentally?",
+      "revId": "4b1f774fbb205c2131d566067aff42378f510420",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de60103a_294ce129",
+        "filename": "src/validator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2020-07-30T19:48:54Z",
+      "side": 1,
+      "message": "sorry, worng merge.",
+      "parentUuid": "5d7f7f75_c1f550f1",
       "revId": "4b1f774fbb205c2131d566067aff42378f510420",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "34e9cb27_74862590",
+        "filename": "src/validator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2020-07-30T19:48:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b20403ee_de4b48c0",
+      "revId": "4b1f774fbb205c2131d566067aff42378f510420",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a090645e_c35cb637",
         "filename": "src/validator_impl.cc",
         "patchSetId": 1
@@ -64,6 +118,24 @@
       "writtenOn": "2020-07-30T12:40:41Z",
       "side": 1,
       "message": "This will probably need to move into a method in the future. We\u0027ll need to do other validation on variable decls, like the constructor type is correct for the LHS.",
+      "revId": "4b1f774fbb205c2131d566067aff42378f510420",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "871379bd_ce3ff9f7",
+        "filename": "src/validator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2020-07-30T19:48:54Z",
+      "side": 1,
+      "message": "a TODO added",
+      "parentUuid": "a090645e_c35cb637",
       "revId": "4b1f774fbb205c2131d566067aff42378f510420",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "66d16111_910186e4",
+        "filename": "src/validator_impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2020-07-30T19:48:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8856955d_7ddf6222",
+      "revId": "4b1f774fbb205c2131d566067aff42378f510420",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4a16c20e_9cf53333",
         "filename": "src/validator_impl.h",
         "patchSetId": 1
@@ -98,6 +188,24 @@
       "writtenOn": "2020-07-30T12:40:41Z",
       "side": 1,
       "message": "I think this should be \"src/ast/variable.h\" instead of variable decl as it\u0027s Variable that we\u0027re using.",
+      "revId": "4b1f774fbb205c2131d566067aff42378f510420",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ee31a34_6f90e12a",
+        "filename": "src/validator_impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2020-07-30T19:48:54Z",
+      "side": 1,
+      "message": "it\u0027s need for adding new declared variables to the scope stack:\nline 64 of validator_impl.cc",
+      "parentUuid": "4a16c20e_9cf53333",
       "revId": "4b1f774fbb205c2131d566067aff42378f510420",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
