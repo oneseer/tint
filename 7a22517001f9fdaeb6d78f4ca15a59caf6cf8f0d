@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ed0b1fbf_61aa0935",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 897,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-07-30T16:50:19Z",
+      "side": 1,
+      "message": "https://bugs.chromium.org/p/tint/issues/detail?id\u003d193",
+      "parentUuid": "ffb67a1a_413b1c38",
+      "range": {
+        "startLine": 897,
+        "startChar": 2,
+        "endLine": 897,
+        "endChar": 27
+      },
+      "revId": "7a22517001f9fdaeb6d78f4ca15a59caf6cf8f0d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c675860b_319b60b3",
         "filename": "src/reader/wgsl/parser_impl.cc",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "7a22517001f9fdaeb6d78f4ca15a59caf6cf8f0d",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "afbe02c0_2973709b",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 901,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-07-30T16:50:19Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c675860b_319b60b3",
+      "range": {
+        "startLine": 901,
+        "startChar": 11,
+        "endLine": 901,
+        "endChar": 19
+      },
+      "revId": "7a22517001f9fdaeb6d78f4ca15a59caf6cf8f0d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     }
   ]
 }
