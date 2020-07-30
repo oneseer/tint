@@ -16,6 +16,24 @@
       "revId": "f07720b39379b850473d7ef03cc23d1cbbce3d25",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9214ddf_0ae3ac8a",
+        "filename": "src/validator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2020-07-30T02:02:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5934e000_61d18556",
+      "revId": "f07720b39379b850473d7ef03cc23d1cbbce3d25",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     }
   ]
 }
