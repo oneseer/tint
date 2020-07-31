@@ -16,6 +16,24 @@
       "revId": "433670b576c5cb7236b300da0056858c22fb4f9c",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9fe9f66c_7f2ba4af",
+        "filename": "src/reader/spirv/enum_converter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-07-31T14:46:28Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "92d149f7_2f84da13",
+      "revId": "433670b576c5cb7236b300da0056858c22fb4f9c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     }
   ]
 }
