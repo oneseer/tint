@@ -21,6 +21,7 @@ namespace hlsl {
 namespace {
 
 using HlslNamerTest = testing::Test;
+using HlslNamerTest_2 = testing::Test;
 
 TEST_F(HlslNamerTest, ReturnsName) {
   Namer n;
@@ -368,8 +369,10 @@ INSTANTIATE_TEST_SUITE_P(HlslNamerTest,
                                          "half4x2",
                                          "half4x3",
                                          "half4x4",
-                                         "if",
-                                         "in",
+                                         "if"));
+INSTANTIATE_TEST_SUITE_P(HlslNamerTest_2,
+                         HlslReservedNameTest,
+                         testing::Values("in",
                                          "inline",
                                          "inout",
                                          "int",
