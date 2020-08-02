@@ -368,8 +368,18 @@ INSTANTIATE_TEST_SUITE_P(HlslNamerTest,
                                          "half4x2",
                                          "half4x3",
                                          "half4x4",
-                                         "if",
-                                         "in",
+                                         "if"));
+
+using HlslReservedNameTest_2 = testing::TestWithParam<std::string>;
+TEST_P(HlslReservedNameTest_2, Emit) {
+  auto name = GetParam();
+
+  Namer n;
+  EXPECT_EQ(name + "_tint_0", n.NameFor(name));
+}
+INSTANTIATE_TEST_SUITE_P(HlslNamerTest,
+                         HlslReservedNameTest_2,
+                         testing::Values("in",
                                          "inline",
                                          "inout",
                                          "int",
