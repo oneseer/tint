@@ -1,0 +1,511 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a7cf30f0_11fe6129",
+        "filename": "src/ast/transform/vertex_pulling_transform.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2020-08-04T13:56:30Z",
+      "side": 1,
+      "message": "What if there are multiple vertex entrypoints? The WebGPU developer sets the entrypoint to use on the GPURenderPipelineDescriptor, so Dawn should tell Tint which entrypoint it wants to instrument with the VertexPullingTransform.",
+      "revId": "e4b583bb7833e5663dddabcb00b744392dcdb405",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4aab7e68_c2c95758",
+        "filename": "src/ast/transform/vertex_pulling_transform.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2020-08-04T13:56:30Z",
+      "side": 1,
+      "message": "nit: if the Tint AST passes validation, that should probably be the case already.",
+      "revId": "e4b583bb7833e5663dddabcb00b744392dcdb405",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61a1d48d_899ca576",
+        "filename": "src/ast/transform/vertex_pulling_transform.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2020-08-04T13:56:30Z",
+      "side": 1,
+      "message": "I think this will have been already validated by Dawn. Can\u0027t hurt to double check though (especially since they are two different software projects).",
+      "revId": "e4b583bb7833e5663dddabcb00b744392dcdb405",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22a4869a_ecf3ca3b",
+        "filename": "src/ast/transform/vertex_pulling_transform.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2020-08-04T13:56:30Z",
+      "side": 1,
+      "message": "What if gl_VertexIndex is already used? Is it valid to have it twice?",
+      "revId": "e4b583bb7833e5663dddabcb00b744392dcdb405",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d9fe5db_fb063071",
+        "filename": "src/ast/transform/vertex_pulling_transform.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2020-08-04T13:56:30Z",
+      "side": 1,
+      "message": "nit: decorations",
+      "range": {
+        "startLine": 120,
+        "startChar": 25,
+        "endLine": 120,
+        "endChar": 26
+      },
+      "revId": "e4b583bb7833e5663dddabcb00b744392dcdb405",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32d9fe45_b09f6b24",
+        "filename": "src/ast/transform/vertex_pulling_transform.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2020-08-04T13:56:30Z",
+      "side": 1,
+      "message": "nit: maybe use early breaks to dedent the control flow a bit?",
+      "revId": "e4b583bb7833e5663dddabcb00b744392dcdb405",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1dfd5e5_14805a43",
+        "filename": "src/ast/transform/vertex_pulling_transform.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2020-08-04T13:56:30Z",
+      "side": 1,
+      "message": "nit: add a comment that this does the actual replacement. However are there other parts of the Tint AST that reference the old V by pointer that would need replacement too?",
+      "revId": "e4b583bb7833e5663dddabcb00b744392dcdb405",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71a30e50_bb58e53b",
+        "filename": "src/ast/transform/vertex_pulling_transform.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2020-08-04T13:56:30Z",
+      "side": 1,
+      "message": "Shouldn\u0027t that go through the type manager to reuse that type if it already exists? Also that array type could be created outside the loop instead of once per buffer.",
+      "revId": "e4b583bb7833e5663dddabcb00b744392dcdb405",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1573c299_841c50d3",
+        "filename": "src/ast/transform/vertex_pulling_transform.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2020-08-04T13:56:30Z",
+      "side": 1,
+      "message": "This function always returns the same thing, so why not pass that thing inside AccessByFormat instead of the function?",
+      "revId": "e4b583bb7833e5663dddabcb00b744392dcdb405",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "338e9cdd_36235acb",
+        "filename": "src/ast/transform/vertex_pulling_transform.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2020-08-04T13:56:30Z",
+      "side": 1,
+      "message": "Instead of injecting directly in vertex_func_, we could introduce a ScopeStatement and ask child functions to put their statements in it? This would help when child functions need to introduce temporary statements.",
+      "revId": "e4b583bb7833e5663dddabcb00b744392dcdb405",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "521ed8f6_deccd920",
+        "filename": "src/ast/transform/vertex_pulling_transform.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2020-08-04T13:56:30Z",
+      "side": 1,
+      "message": "I think this function could be split in two parts: the first one does the memory accesses (and unpacking) defined by the vertexStateDescriptor into a int/uint/float1-4 variable, the second one converts that variable into the var\u003cin\u003e with the conversion defined in the WebGPU spec.",
+      "revId": "e4b583bb7833e5663dddabcb00b744392dcdb405",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06692600_38621fc8",
+        "filename": "src/ast/transform/vertex_pulling_transform.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2020-08-04T13:56:30Z",
+      "side": 1,
+      "message": "Maybe we should have structured cloning, instead of calling that method many times.",
+      "range": {
+        "startLine": 275,
+        "startChar": 64,
+        "endLine": 275,
+        "endChar": 73
+      },
+      "revId": "e4b583bb7833e5663dddabcb00b744392dcdb405",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca9bfc5b_b1bbcb8c",
+        "filename": "src/ast/transform/vertex_pulling_transform.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2020-08-04T13:56:30Z",
+      "side": 1,
+      "message": "nit: it could take an rvalue reference to a VertexStateDescriptor once comments in webgpu_part.h are handled.",
+      "revId": "e4b583bb7833e5663dddabcb00b744392dcdb405",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60522403_1ef15f53",
+        "filename": "src/ast/transform/vertex_pulling_transform.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2020-08-04T13:56:30Z",
+      "side": 1,
+      "message": "nit: Add a TODO to figure out what the tint prefix for things is (so that it is a reserved keyword in WebGPU).\n\nAlso this should be extern static const char kFoo[]; Right now there\u0027s a string allocation when the class is instanciated, instead of just pointing to some readonly data embedded in the executable.",
+      "revId": "e4b583bb7833e5663dddabcb00b744392dcdb405",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e24a8dec_5198b6b7",
+        "filename": "src/ast/transform/vertex_pulling_transform.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2020-08-04T13:56:30Z",
+      "side": 1,
+      "message": "nit: ConvertInVariableToPrivate",
+      "range": {
+        "startLine": 67,
+        "startChar": 7,
+        "endLine": 67,
+        "endChar": 18
+      },
+      "revId": "e4b583bb7833e5663dddabcb00b744392dcdb405",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eca2a399_ae8752bf",
+        "filename": "src/ast/transform/vertex_pulling_transform.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2020-08-04T13:56:30Z",
+      "side": 1,
+      "message": "nit: AddVertexStorageBuffers",
+      "range": {
+        "startLine": 70,
+        "startChar": 7,
+        "endLine": 70,
+        "endChar": 17
+      },
+      "revId": "e4b583bb7833e5663dddabcb00b744392dcdb405",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53efbe09_b59c9269",
+        "filename": "src/ast/transform/vertex_pulling_transform.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2020-08-04T13:56:30Z",
+      "side": 1,
+      "message": "nit: AddVertexPullingPreamble?",
+      "range": {
+        "startLine": 73,
+        "startChar": 7,
+        "endLine": 73,
+        "endChar": 20
+      },
+      "revId": "e4b583bb7833e5663dddabcb00b744392dcdb405",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2979e6b8_c20f6aa7",
+        "filename": "src/ast/transform/vertex_pulling_transform.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2020-08-04T13:56:30Z",
+      "side": 1,
+      "message": "nit: \u003d nullptr since it isn\u0027t set in the constructor.",
+      "revId": "e4b583bb7833e5663dddabcb00b744392dcdb405",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb101022_3340b575",
+        "filename": "src/ast/transform/vertex_pulling_transform_test.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2020-08-04T13:56:30Z",
+      "side": 1,
+      "message": "Maybe this could be done by parsing WGSL source string?",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 40
+      },
+      "revId": "e4b583bb7833e5663dddabcb00b744392dcdb405",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44155c04_c5e3fc0d",
+        "filename": "src/ast/transform/vertex_pulling_transform_test.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2020-08-04T13:56:30Z",
+      "side": 1,
+      "message": "This isn\u0027t used.",
+      "revId": "e4b583bb7833e5663dddabcb00b744392dcdb405",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "452a3c6f_c346c1f1",
+        "filename": "src/ast/transform/vertex_pulling_transform_test.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2020-08-04T13:56:30Z",
+      "side": 1,
+      "message": "I\u0027m not sure about the way tests are structured, why not have a helper method \"init transform\" that takes a WGSL source string, and a VertexStateDescriptor?",
+      "revId": "e4b583bb7833e5663dddabcb00b744392dcdb405",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ad9efd1_15305fc6",
+        "filename": "src/ast/transform/vertex_pulling_transform_test.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2020-08-04T13:56:30Z",
+      "side": 1,
+      "message": "with suggestions in webgpu_parts.h, this could become a fancy initializer list.",
+      "revId": "e4b583bb7833e5663dddabcb00b744392dcdb405",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e72ec31_b6488ee9",
+        "filename": "src/ast/transform/vertex_pulling_transform_test.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2020-08-04T13:56:30Z",
+      "side": 1,
+      "message": "Maybe we could assert on the exact resulting WGSL, right now there is coverage only of InsertVertexID and AddVertexStorageBuffers, not the other parts of the transform.",
+      "revId": "e4b583bb7833e5663dddabcb00b744392dcdb405",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed101e46_5f399787",
+        "filename": "src/ast/transform/webgpu_parts.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2020-08-04T13:56:30Z",
+      "side": 1,
+      "message": "This should likely be part of the public interface. Dan / Ryan, is there going to be a //third_party/tint/src/include directory with the public interface?",
+      "revId": "e4b583bb7833e5663dddabcb00b744392dcdb405",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ffa8f2a2_5ab7afae",
+        "filename": "src/ast/transform/webgpu_parts.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2020-08-04T13:56:30Z",
+      "side": 1,
+      "message": "nit: this can likely live in a tint::wgpu namespace because it isn\u0027t specific to ast::transform.",
+      "revId": "e4b583bb7833e5663dddabcb00b744392dcdb405",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5d0aacf_4b9aeeb1",
+        "filename": "src/ast/transform/webgpu_parts.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2020-08-04T13:56:30Z",
+      "side": 1,
+      "message": "nit: use std::vector?",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 0
+      },
+      "revId": "e4b583bb7833e5663dddabcb00b744392dcdb405",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c5897a1_ee8b6125",
+        "filename": "src/ast/transform/webgpu_parts.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2020-08-04T13:56:30Z",
+      "side": 1,
+      "message": "nit: use std::vector?",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 0
+      },
+      "revId": "e4b583bb7833e5663dddabcb00b744392dcdb405",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}

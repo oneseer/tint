@@ -16,6 +16,23 @@
       "revId": "a83d362ce7a24d0a83899ad960d87960d55da491",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dce5b47c_1bb59ff9",
+        "filename": "BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2020-08-04T13:56:30Z",
+      "side": 1,
+      "message": "nit: please also edit the CMakeLists.txt (without trailing commas)",
+      "revId": "a83d362ce7a24d0a83899ad960d87960d55da491",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
     }
   ]
 }
