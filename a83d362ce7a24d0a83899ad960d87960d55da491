@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e9f26f71_57d5c124",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000418
+      },
+      "writtenOn": "2020-08-04T11:14:59Z",
+      "side": 1,
+      "message": "PTAL! This is intended to be the first CL, with follow-ups to add stuff like tests and the missing features.\n\nWIP design notes: https://docs.google.com/document/d/1M6F6qf-Y5Z0ZLs6aa9auPVBL-pYBO1YQl2cqdt57Fj0/",
+      "revId": "a83d362ce7a24d0a83899ad960d87960d55da491",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    }
+  ]
+}
