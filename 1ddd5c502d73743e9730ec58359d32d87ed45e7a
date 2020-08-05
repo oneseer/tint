@@ -56,6 +56,23 @@
       "revId": "1ddd5c502d73743e9730ec58359d32d87ed45e7a",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6d34c48_640c0b1c",
+        "filename": "src/validator_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-08-05T20:22:28Z",
+      "side": 1,
+      "message": "Chromium style, enforced by the bots, requires \"auto*\" here:\n\n    auto* rhs_ptr  \u003d ...",
+      "revId": "1ddd5c502d73743e9730ec58359d32d87ed45e7a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
     }
   ]
 }
