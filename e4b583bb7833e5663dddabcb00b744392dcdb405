@@ -446,6 +446,24 @@
     },
     {
       "key": {
+        "uuid": "aa69312c_74dcb8e3",
+        "filename": "src/ast/transform/webgpu_parts.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2020-08-05T15:10:10Z",
+      "side": 1,
+      "message": "//third_party/tint/include/tint has the public interface.",
+      "parentUuid": "ed101e46_5f399787",
+      "revId": "e4b583bb7833e5663dddabcb00b744392dcdb405",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ffa8f2a2_5ab7afae",
         "filename": "src/ast/transform/webgpu_parts.h",
         "patchSetId": 6
