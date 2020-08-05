@@ -48,6 +48,8 @@
 #include "src/ast/type/struct_type.h"
 #include "src/ast/type/vector_type.h"
 #include "src/ast/type_constructor_expression.h"
+#include "src/ast/variable.h"
+#include "src/ast/variable_decl_statement.h"
 #include "src/type_determiner.h"
 
 namespace tint {
@@ -105,7 +107,7 @@ TEST_F(ValidatorTest, DISABLED_AssignToScalar_Fail) {
   auto lhs = std::make_unique<ast::ScalarConstructorExpression>(
       std::make_unique<ast::SintLiteral>(&i32, 1));
   auto rhs = std::make_unique<ast::IdentifierExpression>("my_var");
-  ast::AssignmentStatement assign(Source{12, 32}, std::move(lhs),
+  ast::AssignmentStatement assign(Source{12, 34}, std::move(lhs),
                                   std::move(rhs));
 
   tint::ValidatorImpl v;
@@ -115,13 +117,79 @@ TEST_F(ValidatorTest, DISABLED_AssignToScalar_Fail) {
   EXPECT_EQ(v.error(), "12:34: v-000x: invalid assignment");
 }
 
+TEST_F(ValidatorTest, UsingUndefinedVariable_Fail) {
+  // b = 2;
+  ast::type::I32Type i32;
+
+  auto lhs = std::make_unique<ast::IdentifierExpression>(Source{12, 34}, "b");
+  auto rhs = std::make_unique<ast::ScalarConstructorExpression>(
+      std::make_unique<ast::SintLiteral>(&i32, 2));
+  auto assign = std::make_unique<ast::AssignmentStatement>(
+      Source{12, 34}, std::move(lhs), std::move(rhs));
+
+  EXPECT_TRUE(td()->DetermineResultType(assign.get())) << td()->error();
+  tint::ValidatorImpl v;
+  EXPECT_FALSE(v.ValidateStatement(assign.get()));
+  EXPECT_EQ(v.error(), "12:34: v-0006: 'b' was not declared in this scope");
+}
+
+TEST_F(ValidatorTest, UsingUndefinedVariableInBlockStatement_Fail) {
+  // {
+  //  b = 2;
+  // }
+  ast::type::I32Type i32;
+
+  auto lhs = std::make_unique<ast::IdentifierExpression>(Source{12, 34}, "b");
+  auto rhs = std::make_unique<ast::ScalarConstructorExpression>(
+      std::make_unique<ast::SintLiteral>(&i32, 2));
+
+  auto body = std::make_unique<ast::BlockStatement>();
+  body->append(std::make_unique<ast::AssignmentStatement>(
+      Source{12, 34}, std::move(lhs), std::move(rhs)));
+
+  EXPECT_TRUE(td()->DetermineStatements(body.get())) << td()->error();
+  tint::ValidatorImpl v;
+  EXPECT_FALSE(v.ValidateStatements(body.get()));
+  EXPECT_EQ(v.error(), "12:34: v-0006: 'b' was not declared in this scope");
+}
+
+TEST_F(ValidatorTest, AssignCompatibleTypes_Pass) {
+  // var a :i32 = 2;
+  // a = 2
+  ast::type::I32Type i32;
+  auto var =
+      std::make_unique<ast::Variable>("a", ast::StorageClass::kNone, &i32);
+  var->set_constructor(std::make_unique<ast::ScalarConstructorExpression>(
+      std::make_unique<ast::SintLiteral>(&i32, 2)));
+
+  auto lhs = std::make_unique<ast::IdentifierExpression>("a");
+  auto* lhs_ptr = lhs.get();
+  auto rhs = std::make_unique<ast::ScalarConstructorExpression>(
+      std::make_unique<ast::SintLiteral>(&i32, 2));
+  auto rhs_ptr = rhs.get();
+
+  ast::AssignmentStatement assign(Source{12, 34}, std::move(lhs),
+                                  std::move(rhs));
+  td()->RegisterVariableForTesting(var.get());
+  EXPECT_TRUE(td()->DetermineResultType(&assign)) << td()->error();
+  ASSERT_NE(lhs_ptr->result_type(), nullptr);
+  ASSERT_NE(rhs_ptr->result_type(), nullptr);
+  tint::ValidatorImpl v;
+  EXPECT_TRUE(v.ValidateResultTypes(&assign));
+}
+
 TEST_F(ValidatorTest, AssignIncompatibleTypes_Fail) {
-  // var a :i32;
-  // a = 2.3;
+  // {
+  //  var a :i32 = 2;
+  //  a = 2.3;
+  // }
   ast::type::F32Type f32;
   ast::type::I32Type i32;
 
-  ast::Variable var("a", ast::StorageClass::kPrivate, &i32);
+  auto var =
+      std::make_unique<ast::Variable>("a", ast::StorageClass::kNone, &i32);
+  var->set_constructor(std::make_unique<ast::ScalarConstructorExpression>(
+      std::make_unique<ast::SintLiteral>(&i32, 2)));
   auto lhs = std::make_unique<ast::IdentifierExpression>("a");
   auto* lhs_ptr = lhs.get();
   auto rhs = std::make_unique<ast::ScalarConstructorExpression>(
@@ -130,36 +198,82 @@ TEST_F(ValidatorTest, AssignIncompatibleTypes_Fail) {
 
   ast::AssignmentStatement assign(Source{12, 34}, std::move(lhs),
                                   std::move(rhs));
-  td()->RegisterVariableForTesting(&var);
+  td()->RegisterVariableForTesting(var.get());
   EXPECT_TRUE(td()->DetermineResultType(&assign)) << td()->error();
   ASSERT_NE(lhs_ptr->result_type(), nullptr);
   ASSERT_NE(rhs_ptr->result_type(), nullptr);
 
   tint::ValidatorImpl v;
-  EXPECT_FALSE(v.ValidateAssign(&assign));
+  EXPECT_FALSE(v.ValidateResultTypes(&assign));
   ASSERT_TRUE(v.has_error());
   // TODO(sarahM0): figure out what should be the error number.
   EXPECT_EQ(v.error(),
             "12:34: v-000x: invalid assignment of '__i32' to '__f32'");
 }
 
-TEST_F(ValidatorTest, AssignCompatibleTypes_Pass) {
-  // var a :i32;
-  // a = 2;
+TEST_F(ValidatorTest, AssignCompatibleTypesInBlockStatement_Pass) {
+  // {
+  //  var a :i32 = 2;
+  //  a = 2
+  // }
   ast::type::I32Type i32;
+  auto var =
+      std::make_unique<ast::Variable>("a", ast::StorageClass::kNone, &i32);
+  var->set_constructor(std::make_unique<ast::ScalarConstructorExpression>(
+      std::make_unique<ast::SintLiteral>(&i32, 2)));
 
-  ast::Variable var("a", ast::StorageClass::kPrivate, &i32);
   auto lhs = std::make_unique<ast::IdentifierExpression>("a");
+  auto* lhs_ptr = lhs.get();
   auto rhs = std::make_unique<ast::ScalarConstructorExpression>(
       std::make_unique<ast::SintLiteral>(&i32, 2));
+  auto rhs_ptr = rhs.get();
 
-  ast::AssignmentStatement assign(Source{12, 34}, std::move(lhs),
-                                  std::move(rhs));
+  auto body = std::make_unique<ast::BlockStatement>();
+  body->append(std::make_unique<ast::VariableDeclStatement>(std::move(var)));
+  body->append(std::make_unique<ast::AssignmentStatement>(
+      Source{12, 34}, std::move(lhs), std::move(rhs)));
 
-  td()->RegisterVariableForTesting(&var);
-  EXPECT_TRUE(td()->DetermineResultType(&assign)) << td()->error();
+  EXPECT_TRUE(td()->DetermineStatements(body.get())) << td()->error();
+  ASSERT_NE(lhs_ptr->result_type(), nullptr);
+  ASSERT_NE(rhs_ptr->result_type(), nullptr);
+
   tint::ValidatorImpl v;
-  EXPECT_TRUE(v.ValidateAssign(&assign));
+  EXPECT_TRUE(v.ValidateStatements(body.get()));
+}
+
+TEST_F(ValidatorTest, AssignIncompatibleTypesInBlockStatement_Fail) {
+  // {
+  //  var a :i32 = 2;
+  //  a = 2.3;
+  // }
+  ast::type::F32Type f32;
+  ast::type::I32Type i32;
+
+  auto var =
+      std::make_unique<ast::Variable>("a", ast::StorageClass::kNone, &i32);
+  var->set_constructor(std::make_unique<ast::ScalarConstructorExpression>(
+      std::make_unique<ast::SintLiteral>(&i32, 2)));
+  auto lhs = std::make_unique<ast::IdentifierExpression>("a");
+  auto* lhs_ptr = lhs.get();
+  auto rhs = std::make_unique<ast::ScalarConstructorExpression>(
+      std::make_unique<ast::FloatLiteral>(&f32, 2.3f));
+  auto* rhs_ptr = rhs.get();
+
+  ast::BlockStatement block;
+  block.append(std::make_unique<ast::VariableDeclStatement>(std::move(var)));
+  block.append(std::make_unique<ast::AssignmentStatement>(
+      Source{12, 34}, std::move(lhs), std::move(rhs)));
+
+  EXPECT_TRUE(td()->DetermineStatements(&block)) << td()->error();
+  ASSERT_NE(lhs_ptr->result_type(), nullptr);
+  ASSERT_NE(rhs_ptr->result_type(), nullptr);
+
+  tint::ValidatorImpl v;
+  EXPECT_FALSE(v.ValidateStatements(&block));
+  ASSERT_TRUE(v.has_error());
+  // TODO(sarahM0): figure out what should be the error number.
+  EXPECT_EQ(v.error(),
+            "12:34: v-000x: invalid assignment of '__i32' to '__f32'");
 }
 
 TEST_F(ValidatorTest, DISABLED_AssignToConstant_Fail) {
