@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "64220330_25835f87",
+        "filename": "src/validator_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-08-05T14:29:22Z",
+      "side": 1,
+      "message": "A block-statement introduces a new scope, so I would expect a push-scope at the start of this method and a pop-scope at the end.\n\nBut since tests are coming in a future CL, we can wait until then to add the push/pop.",
+      "revId": "4388ab1228ef2154c7e24067ce40cb306f5ef7ef",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
