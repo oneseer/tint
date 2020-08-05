@@ -16,6 +16,24 @@
       "revId": "4388ab1228ef2154c7e24067ce40cb306f5ef7ef",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69123ea0_893d5caa",
+        "filename": "src/validator_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-08-05T14:40:38Z",
+      "side": 1,
+      "message": "Here\u0027s the bit from the WGSL spec: \nhttps://gpuweb.github.io/gpuweb/wgsl.html#function-scope\n\n\"A variable or constant declared in a declaration statement in a function body is in function scope. The name is available for use immedately after its declaration statement, and until the end of the brace-delimited list of statements immediately enclosing the declaration.\"",
+      "parentUuid": "64220330_25835f87",
+      "revId": "4388ab1228ef2154c7e24067ce40cb306f5ef7ef",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
     }
   ]
 }
