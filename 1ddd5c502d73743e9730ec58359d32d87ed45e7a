@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7381a9bd_9a891a08",
+        "filename": "src/validator_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-08-05T20:20:51Z",
+      "side": 1,
+      "message": "I\u0027m not sure what the attitude is about missing functionality.  This allows unknown expressions to pass through as valid.  As long as that\u0027s the conscious choice, that\u0027s fine with me. Later we might want to flip the default.",
+      "revId": "1ddd5c502d73743e9730ec58359d32d87ed45e7a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f7c57a3_bc5e1b36",
+        "filename": "src/validator_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-08-05T20:20:51Z",
+      "side": 1,
+      "message": "This is not quite right. It could be declared in an outer scope, and still be ok.\nBetter to say:  \"use of undeclared identifier: \u003cname\u003e\"\n\n(That\u0027s what Clang says)",
+      "range": {
+        "startLine": 137,
+        "startChar": 55,
+        "endLine": 137,
+        "endChar": 77
+      },
+      "revId": "1ddd5c502d73743e9730ec58359d32d87ed45e7a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ecf3d364_851c5961",
+        "filename": "src/validator_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-08-05T20:20:51Z",
+      "side": 1,
+      "message": "Please add these tests:\n\n- Using a name declared at module scope, but inside a function.\n  This proves that you search variable stack all the way out to the global scope.\n\n    var\u003cprivate\u003e a : i32 \u003d 12;\n    fn foo() -\u003e void {\n       a \u003d 2;  // ok\n    }\n\n- Using a variable declared in an outer scope. But only at statement level.\n    var a: i32 \u003d 12;\n    { a \u003d 2;}  // ok\n\n- Use a variable declared in a block statement, but after the block is finished\n    { var a : i32 \u003d 12; }\n    a \u003d 2;       // should be error",
+      "revId": "1ddd5c502d73743e9730ec58359d32d87ed45e7a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
