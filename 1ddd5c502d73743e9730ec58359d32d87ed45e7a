@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "19914c0e_6f18d1f3",
+        "filename": "src/validator_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2020-08-06T00:36:54Z",
+      "side": 1,
+      "message": "yes this is fairly incomplete, eventually it will have all kinds of if(expr-\u003eIs.*)",
+      "parentUuid": "7381a9bd_9a891a08",
+      "revId": "1ddd5c502d73743e9730ec58359d32d87ed45e7a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1f7c57a3_bc5e1b36",
         "filename": "src/validator_impl.cc",
         "patchSetId": 5
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "9f25dc18_b41e82ee",
+        "filename": "src/validator_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2020-08-06T00:36:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f7c57a3_bc5e1b36",
+      "range": {
+        "startLine": 137,
+        "startChar": 55,
+        "endLine": 137,
+        "endChar": 77
+      },
+      "revId": "1ddd5c502d73743e9730ec58359d32d87ed45e7a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ecf3d364_851c5961",
         "filename": "src/validator_test.cc",
         "patchSetId": 5
@@ -53,6 +95,24 @@
       "writtenOn": "2020-08-05T20:20:51Z",
       "side": 1,
       "message": "Please add these tests:\n\n- Using a name declared at module scope, but inside a function.\n  This proves that you search variable stack all the way out to the global scope.\n\n    var\u003cprivate\u003e a : i32 \u003d 12;\n    fn foo() -\u003e void {\n       a \u003d 2;  // ok\n    }\n\n- Using a variable declared in an outer scope. But only at statement level.\n    var a: i32 \u003d 12;\n    { a \u003d 2;}  // ok\n\n- Use a variable declared in a block statement, but after the block is finished\n    { var a : i32 \u003d 12; }\n    a \u003d 2;       // should be error",
+      "revId": "1ddd5c502d73743e9730ec58359d32d87ed45e7a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33be043b_6c6aea61",
+        "filename": "src/validator_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2020-08-06T00:36:54Z",
+      "side": 1,
+      "message": "I added two tests in the tint/test folder: undefined-variable-.*-block.wgsl \nAre they representing what you\u0027d like to test in your second and third examples?\nif yes: I\u0027m going to file a bug as the parser errors out: \"Parse: 16:5: missing }\"\nif no: could you write a complete example please?",
+      "parentUuid": "ecf3d364_851c5961",
       "revId": "1ddd5c502d73743e9730ec58359d32d87ed45e7a",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
@@ -73,6 +133,24 @@
       "revId": "1ddd5c502d73743e9730ec58359d32d87ed45e7a",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bbb311cc_279ca224",
+        "filename": "src/validator_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2020-08-06T00:36:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d6d34c48_640c0b1c",
+      "revId": "1ddd5c502d73743e9730ec58359d32d87ed45e7a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     }
   ]
 }
