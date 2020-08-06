@@ -34,6 +34,24 @@
       "revId": "6554b4860166341c1753de4f044cd13015176102",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "739259cc_f322ee24",
+        "filename": "src/wgpu/webgpu_parts.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000418
+      },
+      "writtenOn": "2020-08-06T23:28:54Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8b5efbc9_745e1f98",
+      "revId": "6554b4860166341c1753de4f044cd13015176102",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     }
   ]
 }
