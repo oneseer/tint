@@ -1,0 +1,171 @@
+// Copyright 2020 The Tint Authors.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+#include "src/ast/transform/vertex_pulling_transform.h"
+
+#include "gtest/gtest.h"
+#include "src/ast/decorated_variable.h"
+#include "src/ast/type/f32_type.h"
+#include "src/ast/type/void_type.h"
+#include "src/reader/wgsl/parser.h"
+#include "src/type_determiner.h"
+#include "src/validator.h"
+#include "src/writer/wgsl/generator.h"
+
+namespace tint {
+namespace ast {
+namespace transform {
+namespace {
+
+class VertexPullingTransformHelper {
+ public:
+  VertexPullingTransformHelper() {}
+
+  void InitEmpty() {
+    mod_ = std::make_unique<ast::Module>();
+    transform_ = std::make_unique<VertexPullingTransform>(&ctx_, mod_.get());
+  }
+
+  void InitTransform(const std::string& source,
+                     wgpu::VertexStateDescriptor&& vertex_state) {
+    auto reader = std::make_unique<tint::reader::wgsl::Parser>(&ctx_, source);
+    EXPECT_TRUE(reader->Parse());
+
+    mod_ = std::make_unique<ast::Module>(reader->module());
+    EXPECT_TRUE(mod_->IsValid());
+
+    transform_ = std::make_unique<VertexPullingTransform>(&ctx_, mod_.get());
+    transform_->SetVertexState(std::move(vertex_state));
+    transform_->SetEntryPoint("main");
+  }
+
+  std::string GenerateWGSL() {
+    tint::TypeDeterminer td(&ctx_, mod_.get());
+    EXPECT_TRUE(td.Determine());
+
+    tint::Validator v;
+    EXPECT_TRUE(v.Validate(mod_.get()));
+
+    auto writer =
+        std::make_unique<tint::writer::wgsl::Generator>(std::move(*mod_));
+    EXPECT_TRUE(writer->Generate());
+    return writer->result();
+  }
+
+  VertexPullingTransform* transform() { return transform_.get(); }
+
+  ast::Module* mod() { return mod_.get(); }
+
+ private:
+  Context ctx_;
+  std::unique_ptr<ast::Module> mod_;
+  std::unique_ptr<VertexPullingTransform> transform_;
+};
+
+class VertexPullingTransformTest : public VertexPullingTransformHelper,
+                                   public testing::Test {};
+
+TEST_F(VertexPullingTransformTest, Error_NoVertexState) {
+  InitEmpty();
+  EXPECT_FALSE(transform()->Run());
+  EXPECT_EQ(transform()->Error(), "SetVertexState not called");
+}
+
+TEST_F(VertexPullingTransformTest, Error_NoEntryPoint) {
+  InitEmpty();
+  transform()->SetVertexState({});
+  EXPECT_FALSE(transform()->Run());
+  EXPECT_EQ(transform()->Error(), "Vertex stage entry point not found");
+}
+
+TEST_F(VertexPullingTransformTest, Error_NoMatchingFunction) {
+  InitTransform(
+      R"(
+      entry_point vertex as "main" = vtx_main;
+      )",
+      {});
+  EXPECT_FALSE(transform()->Run());
+  EXPECT_EQ(transform()->Error(),
+            "Vertex function matching entry point not found");
+}
+
+TEST_F(VertexPullingTransformTest, Error_InvalidEntryPoint) {
+  InitTransform(
+      R"(
+      entry_point vertex as "main" = vtx_main;
+      fn vtx_main() -> void {}
+      )",
+      {});
+  transform()->SetEntryPoint("_");
+  EXPECT_FALSE(transform()->Run());
+  EXPECT_EQ(transform()->Error(), "Vertex stage entry point not found");
+}
+
+TEST_F(VertexPullingTransformTest, Error_EntryPointWrongStage) {
+  InitTransform(
+      R"(
+      entry_point fragment as "main" = vtx_main;
+      fn vtx_main() -> void {}
+      )",
+      {});
+  EXPECT_FALSE(transform()->Run());
+  EXPECT_EQ(transform()->Error(), "Entry point is not for vertex stage");
+}
+
+TEST_F(VertexPullingTransformTest, EmptyModule) {
+  InitTransform(
+      R"(
+      entry_point vertex as "main" = vtx_main;
+      fn vtx_main() -> void {}
+      )",
+      {});
+  EXPECT_TRUE(transform()->Run());
+}
+
+TEST_F(VertexPullingTransformTest, OneAttribute) {
+  InitTransform(
+      R"(
+      entry_point vertex as "main" = vtx_main;
+      [[location 0]] var<in> var_name : f32;
+      fn vtx_main() -> void {}
+      )",
+      {{{4,
+         tint::wgpu::InputStepMode::Vertex,
+         {{tint::wgpu::VertexFormat::Float, 0, 0}}}}});
+
+  EXPECT_TRUE(transform()->Run());
+
+  EXPECT_EQ(GenerateWGSL(), R"(entry_point vertex as "main" = vtx_main;
+
+var<private> var_name : f32;
+[[builtin vertex_idx]] var<in> __pulling_vertexIndex : i32;
+[[binding 0, set 0]] var<storage_buffer> __pulling_vertexBuffer_0 : [[block]] struct {
+  [[offset 0]] _ : [[stride 4]] array<u32>;
+};
+
+fn vtx_main() -> void {
+  {
+    var __pulling_pos : u32;
+    __pulling_pos = ((__pulling_vertexIndex * 4u) + 0u);
+    var_name = as<f32>(__pulling_vertexBuffer_0._[(__pulling_pos / 4u)]);
+  }
+}
+
+)");
+}
+
+}  // namespace
+}  // namespace transform
+}  // namespace ast
+}  // namespace tint
