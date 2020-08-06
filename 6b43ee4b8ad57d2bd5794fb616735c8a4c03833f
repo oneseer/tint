@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "15b2d744_7554c784",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-08-06T16:48:08Z",
+      "side": 1,
+      "message": "Nearly there. :-)",
+      "revId": "6b43ee4b8ad57d2bd5794fb616735c8a4c03833f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd70820a_cbd48c45",
+        "filename": "test/undefined-variable-inner-blcok.wgsl",
+        "patchSetId": 9
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-08-06T16:48:08Z",
+      "side": 1,
+      "message": "Nit: Please fix the typo in the name.   \"blcok\" -\u003e \"block\"",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 5
+      },
+      "revId": "6b43ee4b8ad57d2bd5794fb616735c8a4c03833f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7322fe0_683d7627",
+        "filename": "test/undefined-variable-inner-blcok.wgsl",
+        "patchSetId": 9
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-08-06T16:48:08Z",
+      "side": 1,
+      "message": "Ah, I see why this doesn\u0027t parse.  I think WGSL might not have the grammar update to allow this.\n\nTo work around it, insert an \"if\" to make the statement-block valid:\n\n\nfn main() -\u003e void {\n    var a : f32 \u003d 2.0;\n    if (true) { a \u003d 3.14;}\n    return;\n}\nentry_point fragment \u003d main;",
+      "revId": "6b43ee4b8ad57d2bd5794fb616735c8a4c03833f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}

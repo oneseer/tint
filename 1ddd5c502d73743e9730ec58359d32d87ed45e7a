@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "242651ae_2f7bbe58",
+        "filename": "src/validator_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-08-06T16:48:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "19914c0e_6f18d1f3",
+      "revId": "1ddd5c502d73743e9730ec58359d32d87ed45e7a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1f7c57a3_bc5e1b36",
         "filename": "src/validator_impl.cc",
         "patchSetId": 5
@@ -113,6 +131,24 @@
       "side": 1,
       "message": "I added two tests in the tint/test folder: undefined-variable-.*-block.wgsl \nAre they representing what you\u0027d like to test in your second and third examples?\nif yes: I\u0027m going to file a bug as the parser errors out: \"Parse: 16:5: missing }\"\nif no: could you write a complete example please?",
       "parentUuid": "ecf3d364_851c5961",
+      "revId": "1ddd5c502d73743e9730ec58359d32d87ed45e7a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db4d8fa6_72a54c48",
+        "filename": "src/validator_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-08-06T16:48:08Z",
+      "side": 1,
+      "message": "The two added tests are good for covering the first two cases. \nI posted a comment on the second example to work around the parsing problem.\n\nA full-program example for the third case is as follows.\n\nfn main() -\u003e void {\n   if (true) { var a : f32 \u003d 2.0; }\n   a \u003d 3.14;   # This should be an error.\n   return;\n}\nentry_point fragment \u003d main;",
+      "parentUuid": "33be043b_6c6aea61",
       "revId": "1ddd5c502d73743e9730ec58359d32d87ed45e7a",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
