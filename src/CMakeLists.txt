@@ -136,6 +136,8 @@ set(TINT_LIB_SRCS
   ast/struct_member_offset_decoration.h
   ast/switch_statement.cc
   ast/switch_statement.h
+  ast/transform/vertex_pulling_transform.cc
+  ast/transform/vertex_pulling_transform.h
   ast/type_constructor_expression.h
   ast/type_constructor_expression.cc
   ast/type/alias_type.cc
@@ -198,6 +200,8 @@ set(TINT_LIB_SRCS
   validator.h
   validator_impl.cc
   validator_impl.h
+  wgpu/webgpu_parts.cc
+  wgpu/webgpu_parts.h
   writer/text.cc
   writer/text.h
   writer/text_generator.cc
@@ -349,6 +353,12 @@ set(TINT_TEST_SRCS
   type_manager_test.cc
   validator_test.cc
 )
+
+if(${TINT_BUILD_WGSL_READER} AND ${TINT_BUILD_WGSL_WRITER})
+  list(APPEND TINT_TEST_SRCS
+    ast/transform/vertex_pulling_transform_test.cc
+  )
+endif()
 
 ## Tint library
 add_library(libtint ${TINT_LIB_SRCS})
