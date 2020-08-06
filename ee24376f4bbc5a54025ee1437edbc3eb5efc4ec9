@@ -1,0 +1,222 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ece1b6ac_8d8759cd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000032
+      },
+      "writtenOn": "2020-08-06T18:31:15Z",
+      "side": 1,
+      "message": "LGTM with a few minor comments",
+      "revId": "ee24376f4bbc5a54025ee1437edbc3eb5efc4ec9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3847360d_5cf9d6a1",
+        "filename": "src/ast/transform/vertex_pulling_transform.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1000032
+      },
+      "writtenOn": "2020-08-06T18:31:15Z",
+      "side": 1,
+      "message": "nit: maybe Init can also check that the transform was not already Run()",
+      "range": {
+        "startLine": 101,
+        "startChar": 29,
+        "endLine": 101,
+        "endChar": 33
+      },
+      "revId": "ee24376f4bbc5a54025ee1437edbc3eb5efc4ec9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44708204_7effd6a2",
+        "filename": "src/ast/transform/vertex_pulling_transform.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1000032
+      },
+      "writtenOn": "2020-08-06T18:31:15Z",
+      "side": 1,
+      "message": "since expressions use identifier names, comment about this so it\u0027s clear we don\u0027t need to change any Variables used in other expressions",
+      "range": {
+        "startLine": 173,
+        "startChar": 6,
+        "endLine": 173,
+        "endChar": 46
+      },
+      "revId": "ee24376f4bbc5a54025ee1437edbc3eb5efc4ec9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "412378b0_ce90388e",
+        "filename": "src/ast/transform/vertex_pulling_transform.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1000032
+      },
+      "writtenOn": "2020-08-06T18:31:15Z",
+      "side": 1,
+      "message": "may be more clear that we\u0027re changing the contents of |v| by doing:\nv.reset(new Variable(...args))",
+      "range": {
+        "startLine": 174,
+        "startChar": 6,
+        "endLine": 175,
+        "endChar": 48
+      },
+      "revId": "ee24376f4bbc5a54025ee1437edbc3eb5efc4ec9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0658e2e_c2ae8167",
+        "filename": "src/ast/transform/vertex_pulling_transform.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000032
+      },
+      "writtenOn": "2020-08-06T18:31:15Z",
+      "side": 1,
+      "message": "nit: newlint above this",
+      "revId": "ee24376f4bbc5a54025ee1437edbc3eb5efc4ec9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f67ed040_0d907b37",
+        "filename": "src/ast/transform/vertex_pulling_transform.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000032
+      },
+      "writtenOn": "2020-08-06T18:31:15Z",
+      "side": 1,
+      "message": "nit: I think the classes from these headers can be forward declared, and the #includes moved to the .cc file",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 24
+      },
+      "revId": "ee24376f4bbc5a54025ee1437edbc3eb5efc4ec9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81384629_0d3a6639",
+        "filename": "src/ast/transform/vertex_pulling_transform.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000032
+      },
+      "writtenOn": "2020-08-06T18:31:15Z",
+      "side": 1,
+      "message": "\"GetError\" ?",
+      "range": {
+        "startLine": 49,
+        "startChar": 21,
+        "endLine": 49,
+        "endChar": 26
+      },
+      "revId": "ee24376f4bbc5a54025ee1437edbc3eb5efc4ec9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3bac5047_23565c85",
+        "filename": "src/ast/transform/vertex_pulling_transform_test.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1000032
+      },
+      "writtenOn": "2020-08-06T18:31:15Z",
+      "side": 1,
+      "message": "lets also test cases with Float2 and Float3",
+      "range": {
+        "startLine": 76,
+        "startChar": 6,
+        "endLine": 76,
+        "endChar": 32
+      },
+      "revId": "ee24376f4bbc5a54025ee1437edbc3eb5efc4ec9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb1f75d8_87c6c21c",
+        "filename": "src/ast/transform/vertex_pulling_transform_test.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1000032
+      },
+      "writtenOn": "2020-08-06T18:31:15Z",
+      "side": 1,
+      "message": "Test the case when the original WGSL already has a vertex_idx declaration",
+      "range": {
+        "startLine": 152,
+        "startChar": 0,
+        "endLine": 152,
+        "endChar": 59
+      },
+      "revId": "ee24376f4bbc5a54025ee1437edbc3eb5efc4ec9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60f0e105_8a4b91b4",
+        "filename": "src/ast/transform/vertex_pulling_transform_test.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1000032
+      },
+      "writtenOn": "2020-08-06T18:31:15Z",
+      "side": 1,
+      "message": "Don\u0027t think the current transform supports instanced vertex attributes? ok with me to do in a follow up",
+      "range": {
+        "startLine": 177,
+        "startChar": 9,
+        "endLine": 177,
+        "endChar": 42
+      },
+      "revId": "ee24376f4bbc5a54025ee1437edbc3eb5efc4ec9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
