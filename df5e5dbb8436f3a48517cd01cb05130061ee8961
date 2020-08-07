@@ -16,6 +16,24 @@
       "revId": "df5e5dbb8436f3a48517cd01cb05130061ee8961",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3268f4bd_82127d3e",
+        "filename": "src/validator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2020-08-07T14:34:44Z",
+      "side": 1,
+      "message": "https://bugs.chromium.org/p/tint/issues/detail?id\u003d203",
+      "parentUuid": "20353752_cc725952",
+      "revId": "df5e5dbb8436f3a48517cd01cb05130061ee8961",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
     }
   ]
 }
