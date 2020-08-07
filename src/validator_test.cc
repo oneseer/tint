@@ -413,6 +413,49 @@ TEST_F(ValidatorTest, UnsingUndefinedVariableOuterScope_Pass) {
   EXPECT_TRUE(v.ValidateStatements(outer_body.get())) << v.error();
 }
 
+TEST_F(ValidatorTest, DISABLED_GlobalVariableUnique_Pass) {
+  // var global_var0 : f32 = 0.1;
+  // var global_var1 : i32 = 0;
+  ast::type::F32Type f32;
+  ast::type::I32Type i32;
+  auto var0 = std::make_unique<ast::Variable>(
+      "global_var0", ast::StorageClass::kPrivate, &f32);
+  var0->set_constructor(std::make_unique<ast::ScalarConstructorExpression>(
+      std::make_unique<ast::FloatLiteral>(&f32, 0.1)));
+  mod()->AddGlobalVariable(std::move(var0));
+
+  auto var1 = std::make_unique<ast::Variable>(
+      Source{12, 34}, "global_var1", ast::StorageClass::kPrivate, &f32);
+  var1->set_constructor(std::make_unique<ast::ScalarConstructorExpression>(
+      std::make_unique<ast::SintLiteral>(&i32, 0)));
+  mod()->AddGlobalVariable(std::move(var1));
+
+  tint::ValidatorImpl v;
+  EXPECT_TRUE(v.Validate(mod())) << v.error();
+}
+
+TEST_F(ValidatorTest, DISABLED_GlobalVariableNotUnique_Fail) {
+  // var global_var : f32 = 0.1;
+  // var global_var : i32 = 0;
+  ast::type::F32Type f32;
+  ast::type::I32Type i32;
+  auto var0 = std::make_unique<ast::Variable>(
+      "global_var", ast::StorageClass::kPrivate, &f32);
+  var0->set_constructor(std::make_unique<ast::ScalarConstructorExpression>(
+      std::make_unique<ast::FloatLiteral>(&f32, 0.1)));
+  mod()->AddGlobalVariable(std::move(var0));
+
+  auto var1 = std::make_unique<ast::Variable>(
+      Source{12, 34}, "global_var", ast::StorageClass::kPrivate, &f32);
+  var1->set_constructor(std::make_unique<ast::ScalarConstructorExpression>(
+      std::make_unique<ast::SintLiteral>(&i32, 0)));
+  mod()->AddGlobalVariable(std::move(var1));
+
+  tint::ValidatorImpl v;
+  EXPECT_FALSE(v.Validate(mod()));
+  EXPECT_EQ(v.error(), "12:34: v-00211 'global_var' is redeclared");
+}
+
 TEST_F(ValidatorTest, DISABLED_AssignToConstant_Fail) {
   // v-0021: Cannot re-assign a constant.
   // const a :i32 = 1;
