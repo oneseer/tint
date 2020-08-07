@@ -76,6 +76,9 @@ class VertexPullingTransform {
   /// Inserts vertex_idx binding, or finds the existing one
   void FindOrInsertVertexIndex();
 
+  /// Inserts instance_idx binding, or finds the existing one
+  void FindOrInsertInstanceIndex();
+
   /// Converts var<in> to var<private>
   void ConvertInVariableToPrivate();
 
@@ -92,6 +95,7 @@ class VertexPullingTransform {
   std::string error_;
 
   std::string vertex_index_name_ = "__pulling_vertexIndex";
+  std::string instance_index_name_ = "__pulling_instanceIndex";
 
   // Convenience types
   type::Type* f32_type_;

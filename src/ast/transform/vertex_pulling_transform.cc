@@ -86,6 +86,7 @@ bool VertexPullingTransform::Run() {
   // following stages will pass
 
   FindOrInsertVertexIndex();
+  FindOrInsertInstanceIndex();
   ConvertInVariableToPrivate();
   AddVertexStorageBuffers();
   AddVertexPullingPreamble();
@@ -162,6 +163,33 @@ void VertexPullingTransform::FindOrInsertVertexIndex() {
   VariableDecorationList decorations;
   decorations.push_back(
       std::make_unique<BuiltinDecoration>(Builtin::kVertexIdx));
+
+  var->set_decorations(std::move(decorations));
+  mod_->AddGlobalVariable(std::move(var));
+}
+
+void VertexPullingTransform::FindOrInsertInstanceIndex() {
+  // Look for an existing instance index builtin
+  for (auto& v : mod_->global_variables()) {
+    if (!v->IsDecorated() || v->storage_class() != StorageClass::kInput) {
+      continue;
+    }
+
+    for (auto& d : v->AsDecorated()->decorations()) {
+      if (d->IsBuiltin() && d->AsBuiltin()->value() == Builtin::kInstanceIdx) {
+        instance_index_name_ = v->name();
+        return;
+      }
+    }
+  }
+
+  // Insert an instance index builtin if we couldn't find one
+  auto var = std::make_unique<DecoratedVariable>(std::make_unique<Variable>(
+      instance_index_name_, StorageClass::kInput, i32_type_));
+
+  VariableDecorationList decorations;
+  decorations.push_back(
+      std::make_unique<BuiltinDecoration>(Builtin::kInstanceIdx));
 
   var->set_decorations(std::move(decorations));
   mod_->AddGlobalVariable(std::move(var));
@@ -244,12 +272,17 @@ void VertexPullingTransform::AddVertexPullingPreamble() {
       }
       Variable* v = it->second;
 
+      // Identifier to index by
+      auto index_identifier = std::make_unique<IdentifierExpression>(
+          buffer_layout.stepMode == wgpu::InputStepMode::Vertex
+              ? vertex_index_name_
+              : instance_index_name_);
+
       // An expression for the start of the read in the buffer in bytes
       auto pos_value = std::make_unique<BinaryExpression>(
           BinaryOp::kAdd,
           std::make_unique<BinaryExpression>(
-              BinaryOp::kMultiply,
-              std::make_unique<IdentifierExpression>(vertex_index_name_),
+              BinaryOp::kMultiply, std::move(index_identifier),
               GenUint(static_cast<uint32_t>(buffer_layout.arrayStride))),
           GenUint(static_cast<uint32_t>(attribute_desc.offset)));
 
