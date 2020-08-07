@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "20353752_cc725952",
+        "filename": "src/validator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-08-07T14:25:01Z",
+      "side": 1,
+      "message": "This also brings to mind that other things that are identifiers cannot be assigned to:  type aliases, structs, functions, builtins.\n\nE.g. this example crashes.  I think it parses, but then fails somewhere later.\n\ntype f \u003d i32;\nfn main() -\u003e void {\n f \u003d 9;\n}\n\nPlease file bugs to cover the other identifier cases.  Also, review the grammar to find the complete list of things that may have identifiers, as I might not have remembered them all.",
+      "revId": "df5e5dbb8436f3a48517cd01cb05130061ee8961",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
