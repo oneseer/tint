@@ -47,7 +47,7 @@ VertexBufferLayoutDescriptor& VertexBufferLayoutDescriptor::operator=(
 void swap(VertexBufferLayoutDescriptor& first,
           VertexBufferLayoutDescriptor& second) {
   using std::swap;
-
+  // test
   std::swap(first.arrayStride, second.arrayStride);
   std::swap(first.stepMode, second.stepMode);
   std::swap(first.attributes, second.attributes);
