@@ -31,6 +31,10 @@ bool ValidatorImpl::Validate(const ast::Module* module) {
     return false;
   }
   for (const auto& var : module->global_variables()) {
+    if (variable_stack_.has(var->name())) {
+      set_error(var->source(), "redeclared identifier '" + var->name() + "'");
+      return false;
+    }
     variable_stack_.set_global(var->name(), var.get());
   }
   if (!CheckImports(module)) {
@@ -70,11 +74,6 @@ bool ValidatorImpl::ValidateStatements(const ast::BlockStatement* block) {
     return false;
   }
   for (const auto& stmt : *block) {
-    // TODO(sarahM0): move the folowing to a function
-    if (stmt->IsVariableDecl()) {
-      auto* v = stmt->AsVariableDecl();
-      variable_stack_.set(v->variable()->name(), v->variable());
-    }
     if (!ValidateStatement(stmt.get())) {
       return false;
     }
@@ -82,9 +81,22 @@ bool ValidatorImpl::ValidateStatements(const ast::BlockStatement* block) {
   return true;
 }
 
+bool ValidatorImpl::ValidateDeclStatement(const ast::VariableDeclStatement* v) {
+  auto name = v->variable()->name();
+  if (variable_stack_.has(name)) {
+    set_error(v->source(), "redeclared identifier '" + name + "'");
+    return false;
+  }
+  variable_stack_.set(name, v->variable());
+  return true;
+}
+
 bool ValidatorImpl::ValidateStatement(const ast::Statement* stmt) {
   if (!stmt) {
     return false;
+  }
+  if (stmt->IsVariableDecl()) {
+    return ValidateDeclStatement(stmt->AsVariableDecl());
   }
   if (stmt->IsAssign()) {
     return ValidateAssign(stmt->AsAssign());
