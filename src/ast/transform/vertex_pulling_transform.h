@@ -85,8 +85,14 @@ class VertexPullingTransform {
   /// Adds storage buffer decorated variables for the vertex buffers
   void AddVertexStorageBuffers();
 
+  /// Imports std 450
+  void AddGLSLImport();
+
   /// Adds assignment to the variables from the buffers
   void AddVertexPullingPreamble();
+
+  /// Gets type of a buffer struct with a runtime array inside of it
+  type::Type* GetBufferStructType();
 
   Context* ctx_;
   Module* mod_;
@@ -101,6 +107,9 @@ class VertexPullingTransform {
   type::Type* f32_type_;
   type::Type* u32_type_;
   type::Type* i32_type_;
+  type::Type* buffer_struct_type_;
+
+  uint32_t metadata_buffer_index_ = 0;
 
   std::unordered_map<uint32_t, Variable*> location_to_var_;
   wgpu::VertexStateDescriptor vertex_state_;
