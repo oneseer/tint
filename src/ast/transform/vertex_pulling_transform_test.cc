@@ -143,11 +143,68 @@ TEST_F(VertexPullingTransformTest, Error_AlreadyRanTransform) {
   EXPECT_EQ(transform()->GetError(), "Already ran transform");
 }
 
+TEST_F(VertexPullingTransformTest, ImportGLSL) {
+  InitTransform(
+      R"(
+      entry_point vertex as "main" = vtx_main;
+      fn vtx_main() -> void {}
+      )",
+      {});
+  EXPECT_TRUE(transform()->Run());
+  EXPECT_EQ(R"(import "GLSL.std.450" as std;
+
+entry_point vertex as "main" = vtx_main;
+
+[[builtin vertex_idx]] var<in> __pulling_vertexIndex : i32;
+[[builtin instance_idx]] var<in> __pulling_instanceIndex : i32;
+[[binding 0, set 0]] var<storage_buffer> __pulling_buffer_0 : [[block]] struct {
+  [[offset 0]] _ : [[stride 4]] array<u32>;
+};
+
+fn vtx_main() -> void {
+  {
+    var __pulling_pos : u32;
+  }
+}
+
+)",
+            GenerateWGSL());
+}
+
+TEST_F(VertexPullingTransformTest, ImportGLSLAlreadyImported) {
+  InitTransform(
+      R"(
+      import "GLSL.std.450" as std;
+      entry_point vertex as "main" = vtx_main;
+      fn vtx_main() -> void {}
+      )",
+      {});
+  EXPECT_TRUE(transform()->Run());
+  EXPECT_EQ(R"(import "GLSL.std.450" as std;
+
+entry_point vertex as "main" = vtx_main;
+
+[[builtin vertex_idx]] var<in> __pulling_vertexIndex : i32;
+[[builtin instance_idx]] var<in> __pulling_instanceIndex : i32;
+[[binding 0, set 0]] var<storage_buffer> __pulling_buffer_0 : [[block]] struct {
+  [[offset 0]] _ : [[stride 4]] array<u32>;
+};
+
+fn vtx_main() -> void {
+  {
+    var __pulling_pos : u32;
+  }
+}
+
+)",
+            GenerateWGSL());
+}
+
 TEST_F(VertexPullingTransformTest, OneAttribute) {
   InitTransform(
       R"(
       entry_point vertex as "main" = vtx_main;
-      [[location 0]] var<in> var_name : f32;
+      [[location 0]] var<in> var_a : f32;
       fn vtx_main() -> void {}
       )",
       {{{4,
@@ -156,12 +213,17 @@ TEST_F(VertexPullingTransformTest, OneAttribute) {
 
   EXPECT_TRUE(transform()->Run());
 
-  EXPECT_EQ(R"(entry_point vertex as "main" = vtx_main;
+  EXPECT_EQ(R"(import "GLSL.std.450" as std;
 
-var<private> var_name : f32;
+entry_point vertex as "main" = vtx_main;
+
+var<private> var_a : f32;
 [[builtin vertex_idx]] var<in> __pulling_vertexIndex : i32;
 [[builtin instance_idx]] var<in> __pulling_instanceIndex : i32;
-[[binding 0, set 0]] var<storage_buffer> __pulling_vertexBuffer_0 : [[block]] struct {
+[[binding 0, set 0]] var<storage_buffer> __pulling_buffer_0 : [[block]] struct {
+  [[offset 0]] _ : [[stride 4]] array<u32>;
+};
+[[binding 1, set 0]] var<storage_buffer> __pulling_buffer_1 : [[block]] struct {
   [[offset 0]] _ : [[stride 4]] array<u32>;
 };
 
@@ -169,7 +231,7 @@ fn vtx_main() -> void {
   {
     var __pulling_pos : u32;
     __pulling_pos = ((__pulling_vertexIndex * 4u) + 0u);
-    var_name = as<f32>(__pulling_vertexBuffer_0._[(__pulling_pos / 4u)]);
+    var_a = as<f32>(__pulling_buffer_0._[std::uclamp((__pulling_pos / 4u), 0u, __pulling_buffer_1._[(0u / 4u)])]);
   }
 }
 
@@ -181,7 +243,7 @@ TEST_F(VertexPullingTransformTest, OneInstancedAttribute) {
   InitTransform(
       R"(
       entry_point vertex as "main" = vtx_main;
-      [[location 0]] var<in> var_name : f32;
+      [[location 0]] var<in> var_a : f32;
       fn vtx_main() -> void {}
       )",
       {{{4,
@@ -190,12 +252,17 @@ TEST_F(VertexPullingTransformTest, OneInstancedAttribute) {
 
   EXPECT_TRUE(transform()->Run());
 
-  EXPECT_EQ(R"(entry_point vertex as "main" = vtx_main;
+  EXPECT_EQ(R"(import "GLSL.std.450" as std;
 
-var<private> var_name : f32;
+entry_point vertex as "main" = vtx_main;
+
+var<private> var_a : f32;
 [[builtin vertex_idx]] var<in> __pulling_vertexIndex : i32;
 [[builtin instance_idx]] var<in> __pulling_instanceIndex : i32;
-[[binding 0, set 0]] var<storage_buffer> __pulling_vertexBuffer_0 : [[block]] struct {
+[[binding 0, set 0]] var<storage_buffer> __pulling_buffer_0 : [[block]] struct {
+  [[offset 0]] _ : [[stride 4]] array<u32>;
+};
+[[binding 1, set 0]] var<storage_buffer> __pulling_buffer_1 : [[block]] struct {
   [[offset 0]] _ : [[stride 4]] array<u32>;
 };
 
@@ -203,7 +270,7 @@ fn vtx_main() -> void {
   {
     var __pulling_pos : u32;
     __pulling_pos = ((__pulling_instanceIndex * 4u) + 0u);
-    var_name = as<f32>(__pulling_vertexBuffer_0._[(__pulling_pos / 4u)]);
+    var_a = as<f32>(__pulling_buffer_0._[std::uclamp((__pulling_pos / 4u), 0u, __pulling_buffer_1._[(0u / 4u)])]);
   }
 }
 
@@ -230,16 +297,21 @@ TEST_F(VertexPullingTransformTest, ExistingVertexAndInstanceIndex) {
 
   EXPECT_TRUE(transform()->Run());
 
-  EXPECT_EQ(R"(entry_point vertex as "main" = vtx_main;
+  EXPECT_EQ(R"(import "GLSL.std.450" as std;
+
+entry_point vertex as "main" = vtx_main;
 
 var<private> var_a : f32;
 var<private> var_b : f32;
 [[builtin vertex_idx]] var<in> custom_vertexIndex : i32;
 [[builtin instance_idx]] var<in> custom_instanceIndex : i32;
-[[binding 0, set 0]] var<storage_buffer> __pulling_vertexBuffer_0 : [[block]] struct {
+[[binding 0, set 0]] var<storage_buffer> __pulling_buffer_0 : [[block]] struct {
   [[offset 0]] _ : [[stride 4]] array<u32>;
 };
-[[binding 1, set 0]] var<storage_buffer> __pulling_vertexBuffer_1 : [[block]] struct {
+[[binding 1, set 0]] var<storage_buffer> __pulling_buffer_1 : [[block]] struct {
+  [[offset 0]] _ : [[stride 4]] array<u32>;
+};
+[[binding 2, set 0]] var<storage_buffer> __pulling_buffer_2 : [[block]] struct {
   [[offset 0]] _ : [[stride 4]] array<u32>;
 };
 
@@ -247,9 +319,9 @@ fn vtx_main() -> void {
   {
     var __pulling_pos : u32;
     __pulling_pos = ((custom_vertexIndex * 4u) + 0u);
-    var_a = as<f32>(__pulling_vertexBuffer_0._[(__pulling_pos / 4u)]);
+    var_a = as<f32>(__pulling_buffer_0._[std::uclamp((__pulling_pos / 4u), 0u, __pulling_buffer_2._[(0u / 4u)])]);
     __pulling_pos = ((custom_instanceIndex * 4u) + 0u);
-    var_b = as<f32>(__pulling_vertexBuffer_1._[(__pulling_pos / 4u)]);
+    var_b = as<f32>(__pulling_buffer_1._[std::uclamp((__pulling_pos / 4u), 0u, __pulling_buffer_2._[(4u / 4u)])]);
   }
 }
 
@@ -272,13 +344,18 @@ TEST_F(VertexPullingTransformTest, TwoAttributesSameBuffer) {
 
   EXPECT_TRUE(transform()->Run());
 
-  EXPECT_EQ(R"(entry_point vertex as "main" = vtx_main;
+  EXPECT_EQ(R"(import "GLSL.std.450" as std;
+
+entry_point vertex as "main" = vtx_main;
 
 var<private> var_a : f32;
 var<private> var_b : vec4<f32>;
 [[builtin vertex_idx]] var<in> __pulling_vertexIndex : i32;
 [[builtin instance_idx]] var<in> __pulling_instanceIndex : i32;
-[[binding 0, set 0]] var<storage_buffer> __pulling_vertexBuffer_0 : [[block]] struct {
+[[binding 0, set 0]] var<storage_buffer> __pulling_buffer_0 : [[block]] struct {
+  [[offset 0]] _ : [[stride 4]] array<u32>;
+};
+[[binding 1, set 0]] var<storage_buffer> __pulling_buffer_1 : [[block]] struct {
   [[offset 0]] _ : [[stride 4]] array<u32>;
 };
 
@@ -286,9 +363,9 @@ fn vtx_main() -> void {
   {
     var __pulling_pos : u32;
     __pulling_pos = ((__pulling_vertexIndex * 4u) + 0u);
-    var_a = as<f32>(__pulling_vertexBuffer_0._[(__pulling_pos / 4u)]);
+    var_a = as<f32>(__pulling_buffer_0._[std::uclamp((__pulling_pos / 4u), 0u, __pulling_buffer_1._[(0u / 4u)])]);
     __pulling_pos = ((__pulling_vertexIndex * 4u) + 0u);
-    var_b = vec4<f32>(as<f32>(__pulling_vertexBuffer_0._[((__pulling_pos + 0u) / 4u)]), as<f32>(__pulling_vertexBuffer_0._[((__pulling_pos + 4u) / 4u)]), as<f32>(__pulling_vertexBuffer_0._[((__pulling_pos + 8u) / 4u)]), as<f32>(__pulling_vertexBuffer_0._[((__pulling_pos + 12u) / 4u)]));
+    var_b = vec4<f32>(as<f32>(__pulling_buffer_0._[std::uclamp(((__pulling_pos + 0u) / 4u), 0u, __pulling_buffer_1._[(0u / 4u)])]), as<f32>(__pulling_buffer_0._[std::uclamp(((__pulling_pos + 4u) / 4u), 0u, __pulling_buffer_1._[(0u / 4u)])]), as<f32>(__pulling_buffer_0._[std::uclamp(((__pulling_pos + 8u) / 4u), 0u, __pulling_buffer_1._[(0u / 4u)])]), as<f32>(__pulling_buffer_0._[std::uclamp(((__pulling_pos + 12u) / 4u), 0u, __pulling_buffer_1._[(0u / 4u)])]));
   }
 }
 
@@ -300,7 +377,7 @@ TEST_F(VertexPullingTransformTest, Float2Attribute) {
   InitTransform(
       R"(
       entry_point vertex as "main" = vtx_main;
-      [[location 0]] var<in> var_name : vec2<f32>;
+      [[location 0]] var<in> var_a : vec2<f32>;
       fn vtx_main() -> void {}
       )",
       {{{4,
@@ -309,12 +386,17 @@ TEST_F(VertexPullingTransformTest, Float2Attribute) {
 
   EXPECT_TRUE(transform()->Run());
 
-  EXPECT_EQ(R"(entry_point vertex as "main" = vtx_main;
+  EXPECT_EQ(R"(import "GLSL.std.450" as std;
 
-var<private> var_name : vec2<f32>;
+entry_point vertex as "main" = vtx_main;
+
+var<private> var_a : vec2<f32>;
 [[builtin vertex_idx]] var<in> __pulling_vertexIndex : i32;
 [[builtin instance_idx]] var<in> __pulling_instanceIndex : i32;
-[[binding 0, set 0]] var<storage_buffer> __pulling_vertexBuffer_0 : [[block]] struct {
+[[binding 0, set 0]] var<storage_buffer> __pulling_buffer_0 : [[block]] struct {
+  [[offset 0]] _ : [[stride 4]] array<u32>;
+};
+[[binding 1, set 0]] var<storage_buffer> __pulling_buffer_1 : [[block]] struct {
   [[offset 0]] _ : [[stride 4]] array<u32>;
 };
 
@@ -322,7 +404,7 @@ fn vtx_main() -> void {
   {
     var __pulling_pos : u32;
     __pulling_pos = ((__pulling_vertexIndex * 4u) + 0u);
-    var_name = vec2<f32>(as<f32>(__pulling_vertexBuffer_0._[((__pulling_pos + 0u) / 4u)]), as<f32>(__pulling_vertexBuffer_0._[((__pulling_pos + 4u) / 4u)]));
+    var_a = vec2<f32>(as<f32>(__pulling_buffer_0._[std::uclamp(((__pulling_pos + 0u) / 4u), 0u, __pulling_buffer_1._[(0u / 4u)])]), as<f32>(__pulling_buffer_0._[std::uclamp(((__pulling_pos + 4u) / 4u), 0u, __pulling_buffer_1._[(0u / 4u)])]));
   }
 }
 
@@ -334,7 +416,7 @@ TEST_F(VertexPullingTransformTest, Float3Attribute) {
   InitTransform(
       R"(
       entry_point vertex as "main" = vtx_main;
-      [[location 0]] var<in> var_name : vec3<f32>;
+      [[location 0]] var<in> var_a : vec3<f32>;
       fn vtx_main() -> void {}
       )",
       {{{4,
@@ -343,12 +425,17 @@ TEST_F(VertexPullingTransformTest, Float3Attribute) {
 
   EXPECT_TRUE(transform()->Run());
 
-  EXPECT_EQ(R"(entry_point vertex as "main" = vtx_main;
+  EXPECT_EQ(R"(import "GLSL.std.450" as std;
 
-var<private> var_name : vec3<f32>;
+entry_point vertex as "main" = vtx_main;
+
+var<private> var_a : vec3<f32>;
 [[builtin vertex_idx]] var<in> __pulling_vertexIndex : i32;
 [[builtin instance_idx]] var<in> __pulling_instanceIndex : i32;
-[[binding 0, set 0]] var<storage_buffer> __pulling_vertexBuffer_0 : [[block]] struct {
+[[binding 0, set 0]] var<storage_buffer> __pulling_buffer_0 : [[block]] struct {
+  [[offset 0]] _ : [[stride 4]] array<u32>;
+};
+[[binding 1, set 0]] var<storage_buffer> __pulling_buffer_1 : [[block]] struct {
   [[offset 0]] _ : [[stride 4]] array<u32>;
 };
 
@@ -356,7 +443,7 @@ fn vtx_main() -> void {
   {
     var __pulling_pos : u32;
     __pulling_pos = ((__pulling_vertexIndex * 4u) + 0u);
-    var_name = vec3<f32>(as<f32>(__pulling_vertexBuffer_0._[((__pulling_pos + 0u) / 4u)]), as<f32>(__pulling_vertexBuffer_0._[((__pulling_pos + 4u) / 4u)]), as<f32>(__pulling_vertexBuffer_0._[((__pulling_pos + 8u) / 4u)]));
+    var_a = vec3<f32>(as<f32>(__pulling_buffer_0._[std::uclamp(((__pulling_pos + 0u) / 4u), 0u, __pulling_buffer_1._[(0u / 4u)])]), as<f32>(__pulling_buffer_0._[std::uclamp(((__pulling_pos + 4u) / 4u), 0u, __pulling_buffer_1._[(0u / 4u)])]), as<f32>(__pulling_buffer_0._[std::uclamp(((__pulling_pos + 8u) / 4u), 0u, __pulling_buffer_1._[(0u / 4u)])]));
   }
 }
 
