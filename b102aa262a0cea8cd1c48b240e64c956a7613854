@@ -1,0 +1,752 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e927cdd8_af6676a9",
+        "filename": "BUILD.gn",
+        "patchSetId": 13
+      },
+      "lineNbr": 749,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-10T17:20:20Z",
+      "side": 1,
+      "message": "Why does this need `wgsl_reader` or `wgsl_writer`? If I read in a SPIR-V which generated the AST is there any reason I couldn\u0027t run this transform on that code to fix it up?",
+      "revId": "b102aa262a0cea8cd1c48b240e64c956a7613854",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6575575_bff5e8d6",
+        "filename": "src/CMakeLists.txt",
+        "patchSetId": 13
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-10T17:20:20Z",
+      "side": 1,
+      "message": "Ditto, let\u0027s not hide behind WGSL existing.",
+      "revId": "b102aa262a0cea8cd1c48b240e64c956a7613854",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9ec6423_10bd51b6",
+        "filename": "src/ast/transform/vertex_pulling_transform.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-10T17:20:20Z",
+      "side": 1,
+      "message": "I\u0027d make these `tint_pulling_vertex_buffer` and similar below. Although, we do need to make sure those names aren\u0027t already used in the module.",
+      "revId": "b102aa262a0cea8cd1c48b240e64c956a7613854",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "177d8f76_e4870615",
+        "filename": "src/ast/transform/vertex_pulling_transform.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-10T17:20:20Z",
+      "side": 1,
+      "message": "Can we put an actual name here instead of just _?",
+      "revId": "b102aa262a0cea8cd1c48b240e64c956a7613854",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95a0a3fc_70c76a92",
+        "filename": "src/ast/transform/vertex_pulling_transform.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-10T17:20:20Z",
+      "side": 1,
+      "message": "nit: `\u003d default;` instead of `{}`",
+      "revId": "b102aa262a0cea8cd1c48b240e64c956a7613854",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64eceeb0_10552bd8",
+        "filename": "src/ast/transform/vertex_pulling_transform.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-10T17:20:20Z",
+      "side": 1,
+      "message": "What does it mean if we failed to set the `entry_point_`? Should that be an error? If so, do we need the reset at the top?",
+      "revId": "b102aa262a0cea8cd1c48b240e64c956a7613854",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46679acd_b159db9c",
+        "filename": "src/ast/transform/vertex_pulling_transform.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-10T17:20:20Z",
+      "side": 1,
+      "message": "I\u0027d just do this in `Run` itself, is there a benefit to having a separate function for it?",
+      "revId": "b102aa262a0cea8cd1c48b240e64c956a7613854",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "900f7a3c_3dc457b8",
+        "filename": "src/ast/transform/vertex_pulling_transform.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-10T17:20:20Z",
+      "side": 1,
+      "message": "Can we check this in the set entry point method?",
+      "revId": "b102aa262a0cea8cd1c48b240e64c956a7613854",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e28787c6_0cab360e",
+        "filename": "src/ast/transform/vertex_pulling_transform.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-10T17:20:20Z",
+      "side": 1,
+      "message": "This is only used once, do we need to store it or can we just grab it when needed?",
+      "revId": "b102aa262a0cea8cd1c48b240e64c956a7613854",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "408825a6_a50d63d1",
+        "filename": "src/ast/transform/vertex_pulling_transform.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-10T17:20:20Z",
+      "side": 1,
+      "message": "I\u0027d change this to something like:\n\n```\nWe didn\u0027t find a builtin, so create one\n```\n\nas written I was assuming it would be added conditionally and had to go back and re-read the above to notice the return.",
+      "revId": "b102aa262a0cea8cd1c48b240e64c956a7613854",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "362d6d8f_50776082",
+        "filename": "src/ast/transform/vertex_pulling_transform.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-10T17:20:20Z",
+      "side": 1,
+      "message": "Since we want this to be kPrivate, why not create it that way?",
+      "revId": "b102aa262a0cea8cd1c48b240e64c956a7613854",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6454c254_9aeb49f0",
+        "filename": "src/ast/transform/vertex_pulling_transform.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-10T17:20:20Z",
+      "side": 1,
+      "message": "This seems like it converts multiple variables, so `ConvertAllInVariablesToPrivate` maybe?",
+      "revId": "b102aa262a0cea8cd1c48b240e64c956a7613854",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3f2a344_d241cf7a",
+        "filename": "src/ast/transform/vertex_pulling_transform.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-10T17:20:20Z",
+      "side": 1,
+      "message": "Why create a new variable, instead of just changing the storage class of the current one?",
+      "revId": "b102aa262a0cea8cd1c48b240e64c956a7613854",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb60c683_36a25575",
+        "filename": "src/ast/transform/vertex_pulling_transform.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-10T17:20:20Z",
+      "side": 1,
+      "message": "This should be `std::make_unique` instead of `new`",
+      "revId": "b102aa262a0cea8cd1c48b240e64c956a7613854",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c04786bd_c4d7072c",
+        "filename": "src/ast/transform/vertex_pulling_transform.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-10T17:20:20Z",
+      "side": 1,
+      "message": "This should be `4u` as array stride is unsigned",
+      "revId": "b102aa262a0cea8cd1c48b240e64c956a7613854",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80b083d0_61b98439",
+        "filename": "src/ast/transform/vertex_pulling_transform.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-10T17:20:20Z",
+      "side": 1,
+      "message": "nit: `auto*`",
+      "revId": "b102aa262a0cea8cd1c48b240e64c956a7613854",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49284abc_385792b2",
+        "filename": "src/ast/transform/vertex_pulling_transform.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-10T17:20:20Z",
+      "side": 1,
+      "message": "`0u`",
+      "revId": "b102aa262a0cea8cd1c48b240e64c956a7613854",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41e33e39_f6a5f9fa",
+        "filename": "src/ast/transform/vertex_pulling_transform.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-10T17:20:20Z",
+      "side": 1,
+      "message": "nit: `auto*`",
+      "revId": "b102aa262a0cea8cd1c48b240e64c956a7613854",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51952350_fa60f0a5",
+        "filename": "src/ast/transform/vertex_pulling_transform.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-10T17:20:20Z",
+      "side": 1,
+      "message": "Are these 2 separate comments? Add a period on the one above, and maybe stick a blank comment line between them.",
+      "revId": "b102aa262a0cea8cd1c48b240e64c956a7613854",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "085e370c_fd319bd4",
+        "filename": "src/ast/transform/vertex_pulling_transform.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-10T17:20:20Z",
+      "side": 1,
+      "message": "`auto*`",
+      "revId": "b102aa262a0cea8cd1c48b240e64c956a7613854",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1cbe0c44_9d2a50a0",
+        "filename": "src/ast/transform/vertex_pulling_transform.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-10T17:20:20Z",
+      "side": 1,
+      "message": "Inline this above to make it clearer what\u0027s happening.",
+      "revId": "b102aa262a0cea8cd1c48b240e64c956a7613854",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f030029_936c2953",
+        "filename": "src/ast/transform/vertex_pulling_transform.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-10T17:20:20Z",
+      "side": 1,
+      "message": "Should this be `kFunction` as this is declared in a function?",
+      "revId": "b102aa262a0cea8cd1c48b240e64c956a7613854",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3799977f_0720bdc5",
+        "filename": "src/ast/transform/vertex_pulling_transform.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-10T17:20:20Z",
+      "side": 1,
+      "message": "Rename this to something like `CreatePullingPositionIdent()` to make it clearer what it\u0027s getting.",
+      "revId": "b102aa262a0cea8cd1c48b240e64c956a7613854",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d13fa360_78b567b3",
+        "filename": "src/ast/transform/vertex_pulling_transform.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-10T17:20:20Z",
+      "side": 1,
+      "message": "Let\u0027s inline this above to make it clearer what\u0027s happening.",
+      "revId": "b102aa262a0cea8cd1c48b240e64c956a7613854",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43bb513b_428ff84d",
+        "filename": "src/ast/transform/vertex_pulling_transform.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-10T17:20:20Z",
+      "side": 1,
+      "message": "What does `uint8` have to do with things? Can you add a comment somewhere which explains the formats coming in to this transformer and how we access it?",
+      "revId": "b102aa262a0cea8cd1c48b240e64c956a7613854",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "add27653_e4a56f95",
+        "filename": "src/ast/transform/vertex_pulling_transform.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-10T17:20:20Z",
+      "side": 1,
+      "message": "I\u0027m not sure I understand what this is creating:\n\n```\nvert_buf_name._[pos / 4]\n```\n\nIs that right? Does the struct buffer not have named things we can access? Or is struct buffer an array?",
+      "revId": "b102aa262a0cea8cd1c48b240e64c956a7613854",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a53c518_14eeef50",
+        "filename": "src/ast/transform/vertex_pulling_transform.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-10T17:20:20Z",
+      "side": 1,
+      "message": "What does Base mean? Is there a better name we can use here?",
+      "revId": "b102aa262a0cea8cd1c48b240e64c956a7613854",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca09759b_ab6dcd75",
+        "filename": "src/ast/transform/vertex_pulling_transform.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-10T17:20:20Z",
+      "side": 1,
+      "message": "Why is this different from AccessByFormat as it also uses the format to do the access",
+      "revId": "b102aa262a0cea8cd1c48b240e64c956a7613854",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c5b22c5_f320ac0e",
+        "filename": "src/ast/transform/vertex_pulling_transform.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-10T17:20:20Z",
+      "side": 1,
+      "message": "Let\u0027s rename this `element_stride` to make it clear it isn\u0027t the vector stride which was my initial assumption",
+      "revId": "b102aa262a0cea8cd1c48b240e64c956a7613854",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9af29662_5dbcb56f",
+        "filename": "src/ast/transform/vertex_pulling_transform.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-10T17:20:20Z",
+      "side": 1,
+      "message": "nit: }  // namespace",
+      "revId": "b102aa262a0cea8cd1c48b240e64c956a7613854",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81cf14b3_cb92477d",
+        "filename": "src/ast/transform/vertex_pulling_transform.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-10T17:20:20Z",
+      "side": 1,
+      "message": "nit: members should come after all methods.",
+      "revId": "b102aa262a0cea8cd1c48b240e64c956a7613854",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56c15165_cd99f95c",
+        "filename": "src/ast/transform/vertex_pulling_transform.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-10T17:20:20Z",
+      "side": 1,
+      "message": "Pointers should be initialized to `nullptr`",
+      "revId": "b102aa262a0cea8cd1c48b240e64c956a7613854",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff013942_97623c24",
+        "filename": "src/ast/transform/vertex_pulling_transform.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-10T17:20:20Z",
+      "side": 1,
+      "message": "I\u0027d prefer not to store these here, just access the type manager where needed.",
+      "revId": "b102aa262a0cea8cd1c48b240e64c956a7613854",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b60dd751_6f801456",
+        "filename": "src/ast/transform/vertex_pulling_transform.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-10T17:20:20Z",
+      "side": 1,
+      "message": "Make this a `std::unique_ptr` then you don\u0027t need the `vertex_state_set_` flag as you can check if the unique ptr is a nullptr.",
+      "revId": "b102aa262a0cea8cd1c48b240e64c956a7613854",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70e7fd04_5ac733db",
+        "filename": "src/ast/transform/vertex_pulling_transform.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-10T17:20:20Z",
+      "side": 1,
+      "message": "Is this needed? Is there any harm in running twice?",
+      "revId": "b102aa262a0cea8cd1c48b240e64c956a7613854",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4a9cffb_571c2b49",
+        "filename": "src/ast/transform/vertex_pulling_transform.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-10T17:20:20Z",
+      "side": 1,
+      "message": "nit: add blank line before this line.",
+      "revId": "b102aa262a0cea8cd1c48b240e64c956a7613854",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48c5596f_416ef90a",
+        "filename": "src/ast/transform/vertex_pulling_transform_test.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-10T17:20:20Z",
+      "side": 1,
+      "message": "I\u0027d prefer if we didn\u0027t do this in the test. I don\u0027t want to tie things to WGSL directly. We should just validate the AST looks as expected. (Each AST node has a string method, if you still want to do string compares, you can compare the AST dumps)",
+      "revId": "b102aa262a0cea8cd1c48b240e64c956a7613854",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8180a49d_1e09d3db",
+        "filename": "src/wgpu/webgpu_parts.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-10T17:20:20Z",
+      "side": 1,
+      "message": "This is weird, why is assignment swap? That\u0027s ... unexpected.",
+      "revId": "b102aa262a0cea8cd1c48b240e64c956a7613854",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8aaf42e8_2cce3e5d",
+        "filename": "src/wgpu/webgpu_parts.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-10T17:20:20Z",
+      "side": 1,
+      "message": "I\u0027d prefer to not call this WebGPU. I\u0027d prefer if these existed as specific Tint structs and things and we convert on the dawn side from WebGPU to Tint representation. \n\nThis means either side can change without accidentally breaking the other side (especially if the plan is to memcpy or pass structs directly through from Dawn, that\u0027s potentially going to cause maintenance issues).\n\nThese can all live in the vertex transform header file for now until we need them anywhere else.",
+      "revId": "b102aa262a0cea8cd1c48b240e64c956a7613854",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da1431a2_df6b78ac",
+        "filename": "src/wgpu/webgpu_parts.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-10T17:20:20Z",
+      "side": 1,
+      "message": "Short, char, half don\u0027t exist in WGSL, so are they useful here as what do we do if we get them?",
+      "revId": "b102aa262a0cea8cd1c48b240e64c956a7613854",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "400b8a05_b174ba2d",
+        "filename": "src/wgpu/webgpu_parts.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-10T17:20:20Z",
+      "side": 1,
+      "message": "I\u0027d prefer if this was something  like `vec2_f32` and `f32` for float. Same with UInt -\u003e `u32` and \u0027Int` -\u003e `i32` to match WGSL naming.",
+      "revId": "b102aa262a0cea8cd1c48b240e64c956a7613854",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd0c1725_bd52452d",
+        "filename": "src/wgpu/webgpu_parts.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-10T17:20:20Z",
+      "side": 1,
+      "message": "Why do we need friend here? (Is this called?)",
+      "revId": "b102aa262a0cea8cd1c48b240e64c956a7613854",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d91433ae_db55cd83",
+        "filename": "src/wgpu/webgpu_parts.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-10T17:20:20Z",
+      "side": 1,
+      "message": "these should be snake case instead of camel case.",
+      "revId": "b102aa262a0cea8cd1c48b240e64c956a7613854",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42d07349_7e8af148",
+        "filename": "src/wgpu/webgpu_parts.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-10T17:20:20Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "b102aa262a0cea8cd1c48b240e64c956a7613854",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
