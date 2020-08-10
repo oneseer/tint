@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "95d5e8f5_1a935aff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000418
+      },
+      "writtenOn": "2020-08-10T12:51:48Z",
+      "side": 1,
+      "message": "PTAL! This is based on an earlier CL that needs review first. The reason for the extra buffer is that OpArrayLength isn\u0027t spec\u0027d yet, so I\u0027m passing binding sizes through the buffer. Also, using set 5/6 is arbitrarily chosen since they are above the WebGPU max (but okay for Metal where we need this).",
+      "revId": "ccc2f6e24957f1838320a8aebb3b017488471a9a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    }
+  ]
+}
