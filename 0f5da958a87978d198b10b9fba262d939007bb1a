@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b6fa8e8c_6ba04199",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-10T15:02:02Z",
+      "side": 1,
+      "message": "The code comment mentions -0013 and -0014 as well are these all handled? Maybe changing this to something like:\n\n```\n[validation] Validate variable name uniqueness\n\nThis CL adds support the the v-0011, v-0013 and v-0014 validation checks. The code will validate that  ... (whatever text makes sense)... .\n```",
+      "revId": "0f5da958a87978d198b10b9fba262d939007bb1a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e9bdc229_212fa4dd",
+        "filename": "src/validator_impl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-10T15:02:02Z",
+      "side": 1,
+      "message": "Does this have a validation id we can put here?",
+      "revId": "0f5da958a87978d198b10b9fba262d939007bb1a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ead702ec_f461ab9c",
+        "filename": "src/validator_impl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-10T15:02:02Z",
+      "side": 1,
+      "message": "I\u0027d be inclined to leave these off as this list will grow and become stale.",
+      "revId": "0f5da958a87978d198b10b9fba262d939007bb1a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
