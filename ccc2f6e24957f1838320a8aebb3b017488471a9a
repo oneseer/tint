@@ -16,6 +16,91 @@
       "revId": "ccc2f6e24957f1838320a8aebb3b017488471a9a",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "711bc5eb_ff5c6ea1",
+        "filename": "src/ast/transform/vertex_pulling_transform.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-10T17:30:29Z",
+      "side": 1,
+      "message": "nit: `AddGLSLImportIfNeeded`",
+      "revId": "ccc2f6e24957f1838320a8aebb3b017488471a9a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7861635_afc1eb45",
+        "filename": "src/ast/transform/vertex_pulling_transform.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-10T17:30:29Z",
+      "side": 1,
+      "message": "What happens if I imported \"GLSL.std.450\" as \"glsl\"? We\u0027ll get duplicate imports this way. What about if I had a different import into \u0027std\u0027 already?",
+      "revId": "ccc2f6e24957f1838320a8aebb3b017488471a9a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "384f24fb_88e4dffd",
+        "filename": "src/ast/transform/vertex_pulling_transform.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-10T17:30:29Z",
+      "side": 1,
+      "message": "nit: `auto*`",
+      "revId": "ccc2f6e24957f1838320a8aebb3b017488471a9a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "346b00a2_e6b1f278",
+        "filename": "src/ast/transform/vertex_pulling_transform.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-10T17:30:29Z",
+      "side": 1,
+      "message": "nit: Add blank line above.",
+      "revId": "ccc2f6e24957f1838320a8aebb3b017488471a9a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bfd70b1a_b6c05d8d",
+        "filename": "src/ast/transform/vertex_pulling_transform.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-10T17:30:29Z",
+      "side": 1,
+      "message": "This can be simplified, if you store `clamp_call_expr` back into `pos` you can then invert to `if (buffer !\u003d metadata_buffer_index_)` and just make `pos_expr` once outside the if statement.",
+      "revId": "ccc2f6e24957f1838320a8aebb3b017488471a9a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
     }
   ]
 }
