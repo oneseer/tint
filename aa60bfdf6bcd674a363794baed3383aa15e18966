@@ -16,6 +16,46 @@
       "revId": "aa60bfdf6bcd674a363794baed3383aa15e18966",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c97e142a_2c9f55bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000032
+      },
+      "writtenOn": "2020-08-10T16:37:15Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "aa60bfdf6bcd674a363794baed3383aa15e18966",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cef453e8_1b5b88cf",
+        "filename": "src/ast/transform/vertex_pulling_transform.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1000032
+      },
+      "writtenOn": "2020-08-10T16:37:15Z",
+      "side": 1,
+      "message": "Maybe for each of these, we should only do the insertion if the vertex state has at least one attribute that has step mode Vertex/Instance, respectively",
+      "range": {
+        "startLine": 171,
+        "startChar": 29,
+        "endLine": 171,
+        "endChar": 54
+      },
+      "revId": "aa60bfdf6bcd674a363794baed3383aa15e18966",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
     }
   ]
 }
