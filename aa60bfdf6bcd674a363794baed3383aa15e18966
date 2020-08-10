@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9bec5750_51b5636a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000418
+      },
+      "writtenOn": "2020-08-10T12:45:57Z",
+      "side": 1,
+      "message": "PTAL! This is based on an earlier CL that needs review first.",
+      "revId": "aa60bfdf6bcd674a363794baed3383aa15e18966",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    }
+  ]
+}
