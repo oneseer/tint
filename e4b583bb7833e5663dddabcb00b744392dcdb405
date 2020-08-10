@@ -89,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "01425956_80c07de9",
+        "filename": "src/ast/transform/vertex_pulling_transform.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-10T17:24:26Z",
+      "side": 1,
+      "message": "The transform should run after type determination and validation. It should be the last step right before we do the backend conversions.",
+      "parentUuid": "de845ca8_bcee4402",
+      "revId": "e4b583bb7833e5663dddabcb00b744392dcdb405",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "61a1d48d_899ca576",
         "filename": "src/ast/transform/vertex_pulling_transform.cc",
         "patchSetId": 6
@@ -375,6 +393,24 @@
       "side": 1,
       "message": "We could, but AFAIK I don\u0027t see scoped statements in the WGSL spec yet. It also won\u0027t parse when I try writing a scope in WGSL (wrapping code in {}) so I assume that we don\u0027t have support for reading or writing that yet. However, I added a BlockStatement to contain this code so switching to a ScopeStatement later would be easy.",
       "parentUuid": "338e9cdd_36235acb",
+      "revId": "e4b583bb7833e5663dddabcb00b744392dcdb405",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2e51659_cf1ed927",
+        "filename": "src/ast/transform/vertex_pulling_transform.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-10T17:24:26Z",
+      "side": 1,
+      "message": "BlockStatement is scoped statements. There is support in the AST and most of the backends, although we don\u0027t support parsing them in WGSL yet. That will be fine for your purposes as you don\u0027t need to go to WGSL.",
+      "parentUuid": "aec1e968_632bcc2e",
       "revId": "e4b583bb7833e5663dddabcb00b744392dcdb405",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
