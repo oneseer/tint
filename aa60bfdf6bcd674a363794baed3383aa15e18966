@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "f64227e3_8535d52f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000032
+      },
+      "writtenOn": "2020-08-10T16:39:11Z",
+      "side": 1,
+      "message": "nit: this CL and the next, add a bug number",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 6
+      },
+      "revId": "aa60bfdf6bcd674a363794baed3383aa15e18966",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9bec5750_51b5636a",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 4
