@@ -18,6 +18,7 @@
 #include "src/ast/as_expression.h"
 #include "src/ast/assignment_statement.h"
 #include "src/ast/binary_expression.h"
+#include "src/ast/call_expression.h"
 #include "src/ast/decorated_variable.h"
 #include "src/ast/expression.h"
 #include "src/ast/member_accessor_expression.h"
@@ -44,7 +45,7 @@ namespace transform {
 
 namespace {
 // TODO(idanr): figure out prefix for Tint
-static const char kVertexBufferNamePrefix[] = "__pulling_vertexBuffer_";
+static const char kVertexBufferNamePrefix[] = "__pulling_buffer_";
 static const char kStructBufferName[] = "_";
 static const char kPullingPosVarName[] = "__pulling_pos";
 }  // namespace
@@ -55,6 +56,7 @@ VertexPullingTransform::VertexPullingTransform(Context* ctx, Module* mod)
   f32_type_ = ctx_->type_mgr().Get(std::make_unique<type::F32Type>());
   u32_type_ = ctx_->type_mgr().Get(std::make_unique<type::U32Type>());
   i32_type_ = ctx_->type_mgr().Get(std::make_unique<type::I32Type>());
+  buffer_struct_type_ = GetBufferStructType();
 }
 
 VertexPullingTransform::~VertexPullingTransform() {}
@@ -63,6 +65,10 @@ void VertexPullingTransform::SetVertexState(
     wgpu::VertexStateDescriptor&& vertex_state) {
   vertex_state_ = std::move(vertex_state);
   vertex_state_set_ = true;
+
+  // Set the metadata buffer index to be directly after all the vertex buffers
+  metadata_buffer_index_ =
+      static_cast<uint32_t>(vertex_state_.vertexBuffers.size());
 }
 
 void VertexPullingTransform::SetEntryPoint(const std::string& entry_point) {
@@ -70,7 +76,8 @@ void VertexPullingTransform::SetEntryPoint(const std::string& entry_point) {
   entry_point_ = nullptr;
 
   for (const auto& entry : mod_->entry_points()) {
-    if (entry->name() == entry_point) {
+    if (entry->name() == entry_point ||
+        (entry->name().empty() && entry->function_name() == entry_point)) {
       entry_point_ = entry.get();
       break;
     }
@@ -89,6 +96,7 @@ bool VertexPullingTransform::Run() {
   FindOrInsertInstanceIndex();
   ConvertInVariableToPrivate();
   AddVertexStorageBuffers();
+  AddGLSLImport();
   AddVertexPullingPreamble();
 
   ran_transform_ = true;
@@ -219,35 +227,38 @@ void VertexPullingTransform::ConvertInVariableToPrivate() {
 
 void VertexPullingTransform::AddVertexStorageBuffers() {
   // TODO(idanr): Make this readonly https://github.com/gpuweb/gpuweb/issues/935
-  // The array inside the struct definition
-  auto internal_array = std::make_unique<type::ArrayType>(u32_type_);
-  internal_array->set_array_stride(4);
-  type::Type* internal_array_type =
-      ctx_->type_mgr().Get(std::move(internal_array));
-
-  // Creating the struct type
-  StructMemberList members;
-  StructMemberDecorationList member_dec;
-  member_dec.push_back(std::make_unique<StructMemberOffsetDecoration>(0));
-  members.push_back(std::make_unique<StructMember>(
-      kStructBufferName, internal_array_type, std::move(member_dec)));
-  type::Type* struct_type = ctx_->type_mgr().Get(
-      std::make_unique<type::StructType>(std::make_unique<Struct>(
-          StructDecoration::kBlock, std::move(members))));
-
   for (uint32_t i = 0; i < vertex_state_.vertexBuffers.size(); ++i) {
-    // The decorated variable with struct type
-    auto var = std::make_unique<DecoratedVariable>(std::make_unique<Variable>(
-        GetVertexBufferName(i), StorageClass::kStorageBuffer, struct_type));
-
-    // Add decorations
-    VariableDecorationList decorations;
-    decorations.push_back(std::make_unique<BindingDecoration>(i));
-    decorations.push_back(std::make_unique<SetDecoration>(0));
-    var->set_decorations(std::move(decorations));
-
-    mod_->AddGlobalVariable(std::move(var));
+    AddVertexStorageBufferBinding(GetVertexBufferName(i), 5, i);
   }
+  AddVertexStorageBufferBinding(GetVertexBufferName(metadata_buffer_index_), 6,
+                                0);
+}
+
+void VertexPullingTransform::AddVertexStorageBufferBinding(
+    const std::string& buffer_name,
+    uint32_t set,
+    uint32_t binding) {
+  // The decorated variable with struct type
+  auto var = std::make_unique<DecoratedVariable>(std::make_unique<Variable>(
+      buffer_name, StorageClass::kStorageBuffer, buffer_struct_type_));
+
+  // Add decorations
+  VariableDecorationList decorations;
+  decorations.push_back(std::make_unique<BindingDecoration>(binding));
+  decorations.push_back(std::make_unique<SetDecoration>(set));
+  var->set_decorations(std::move(decorations));
+
+  mod_->AddGlobalVariable(std::move(var));
+}
+
+void VertexPullingTransform::AddGLSLImport() {
+  for (auto& import : mod_->imports()) {
+    if (import->path() == "GLSL.std.450" && import->name() == "std") {
+      return;
+    }
+  }
+
+  mod_->AddImport(std::make_unique<Import>("GLSL.std.450", "std"));
 }
 
 void VertexPullingTransform::AddVertexPullingPreamble() {
@@ -295,6 +306,24 @@ void VertexPullingTransform::AddVertexPullingPreamble() {
   }
 
   vertex_func_->body()->insert(0, std::move(block));
+}
+
+type::Type* VertexPullingTransform::GetBufferStructType() {
+  // The array inside the struct definition
+  auto internal_array = std::make_unique<type::ArrayType>(u32_type_);
+  internal_array->set_array_stride(4);
+  type::Type* internal_array_type =
+      ctx_->type_mgr().Get(std::move(internal_array));
+
+  // Creating the struct type
+  StructMemberList members;
+  StructMemberDecorationList member_dec;
+  member_dec.push_back(std::make_unique<StructMemberOffsetDecoration>(0));
+  members.push_back(std::make_unique<StructMember>(
+      kStructBufferName, internal_array_type, std::move(member_dec)));
+
+  return ctx_->type_mgr().Get(std::make_unique<type::StructType>(
+      std::make_unique<Struct>(StructDecoration::kBlock, std::move(members))));
 }
 
 std::unique_ptr<Expression> VertexPullingTransform::GenUint(uint32_t value) {
@@ -351,12 +380,35 @@ std::unique_ptr<Expression> VertexPullingTransform::AccessU32(
     std::unique_ptr<Expression> pos) {
   // Here we divide by 4, since the buffer is uint32 not uint8
   // All reads should end up here as a base case
+  // Also clamp based on buffer length, unless accessing the metadata buffer
+  std::unique_ptr<Expression> pos_expr;
+
+  if (buffer == metadata_buffer_index_) {
+    pos_expr = std::make_unique<BinaryExpression>(BinaryOp::kDivide,
+                                                  std::move(pos), GenUint(4));
+  } else {
+    // Subtract one element (4b) from length of buffer, since clamp uses
+    // inclusive start/end
+    auto clamp_upper_bound = std::make_unique<BinaryExpression>(
+        BinaryOp::kSubtract,
+        AccessU32(metadata_buffer_index_, GenUint(4 * buffer)), GenUint(4));
+    ExpressionList args;
+    args.push_back(std::move(pos));
+    args.push_back(GenUint(0));
+    args.push_back(std::move(clamp_upper_bound));
+    std::vector<std::string> segments = {"std", "uclamp"};
+    auto clamp_call_expr = std::make_unique<CallExpression>(
+        std::make_unique<IdentifierExpression>(std::move(segments)),
+        std::move(args));
+    pos_expr = std::make_unique<BinaryExpression>(
+        BinaryOp::kDivide, std::move(clamp_call_expr), GenUint(4));
+  }
+
   return std::make_unique<ArrayAccessorExpression>(
       std::make_unique<MemberAccessorExpression>(
           std::make_unique<IdentifierExpression>(GetVertexBufferName(buffer)),
           std::make_unique<IdentifierExpression>(kStructBufferName)),
-      std::make_unique<BinaryExpression>(BinaryOp::kDivide, std::move(pos),
-                                         GenUint(4)));
+      std::move(pos_expr));
 }
 
 std::unique_ptr<Expression> VertexPullingTransform::AccessI32(
