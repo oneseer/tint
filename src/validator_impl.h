@@ -98,6 +98,7 @@ class ValidatorImpl {
  private:
   std::string error_;
   ScopeStack<ast::Variable*> variable_stack_;
+  std::unordered_map<std::string, ast::VariableList*> function_map_;
 };
 
 }  // namespace tint
