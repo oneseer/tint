@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "ace8f074_3a1d23da",
+        "filename": "src/ast/transform/vertex_pulling_transform.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-11T12:27:05Z",
+      "side": 1,
+      "message": "It doesn\u0027t because an entry point can have both a name and a function_name. We could add a third call, with name TBD which does what you want. Otherwise we\u0027d have to do tricks in the WGSL backend to determine if the names are different.",
+      "parentUuid": "238fef53_5ddddeea",
+      "revId": "ccc2f6e24957f1838320a8aebb3b017488471a9a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "711bc5eb_ff5c6ea1",
         "filename": "src/ast/transform/vertex_pulling_transform.cc",
         "patchSetId": 9
