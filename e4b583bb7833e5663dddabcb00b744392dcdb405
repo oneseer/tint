@@ -985,6 +985,24 @@
     },
     {
       "key": {
+        "uuid": "ce76f9d1_899747e5",
+        "filename": "src/ast/transform/webgpu_parts.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-11T12:26:09Z",
+      "side": 1,
+      "message": "We haven\u0027t come up with a set of includes yet. But, in general, we have to decide if we want to make the API self serve, or make a compile wrapper. Doing it self serve makes it nice as you can inject things in the middle easily, but is a harder API to use.\n\nWe\u0027re ignoring this at the moment until we can get more experience on the Dawn side of how using it feels and can get a bunch of other work done first.",
+      "parentUuid": "185f7735_05257325",
+      "revId": "e4b583bb7833e5663dddabcb00b744392dcdb405",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ffa8f2a2_5ab7afae",
         "filename": "src/ast/transform/webgpu_parts.h",
         "patchSetId": 6
