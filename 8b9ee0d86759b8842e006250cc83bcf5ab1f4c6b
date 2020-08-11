@@ -107,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "34fd9545_2de6b21f",
+        "filename": "src/scope_stack.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2020-08-11T20:35:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24d830ba_2b7f20dc",
+      "revId": "8b9ee0d86759b8842e006250cc83bcf5ab1f4c6b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f5c8049c_ad95949d",
         "filename": "src/validator_impl.cc",
         "patchSetId": 11
