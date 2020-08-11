@@ -89,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "24d830ba_2b7f20dc",
+        "filename": "src/scope_stack.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-11T20:11:33Z",
+      "side": 1,
+      "message": "In which case, can you add that to the API documentation? \u0027will only be set if variable is a global, otherwise unchanged\u0027 or something?",
+      "parentUuid": "571d3788_9fe82bd2",
+      "revId": "8b9ee0d86759b8842e006250cc83bcf5ab1f4c6b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f5c8049c_ad95949d",
         "filename": "src/validator_impl.cc",
         "patchSetId": 11
