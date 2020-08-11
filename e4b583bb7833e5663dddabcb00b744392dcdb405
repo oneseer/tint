@@ -967,6 +967,24 @@
     },
     {
       "key": {
+        "uuid": "185f7735_05257325",
+        "filename": "src/ast/transform/webgpu_parts.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2020-08-11T11:32:12Z",
+      "side": 1,
+      "message": "But it #includes stuff in //third_party/tint/src/tint so in Dawn we are able to see things like the TypeDeterminer and other implementation details. Shouldn\u0027t we have a more limited interface, and hide implementation details from embedders?",
+      "parentUuid": "aa69312c_74dcb8e3",
+      "revId": "e4b583bb7833e5663dddabcb00b744392dcdb405",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ffa8f2a2_5ab7afae",
         "filename": "src/ast/transform/webgpu_parts.h",
         "patchSetId": 6
