@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a6bbe101_aa3d8ea9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-11T19:41:05Z",
+      "side": 1,
+      "message": "lgtm w/ nits.",
+      "revId": "8b9ee0d86759b8842e006250cc83bcf5ab1f4c6b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "485f8828_a9bb07dd",
+        "filename": "src/scope_stack.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-11T19:41:05Z",
+      "side": 1,
+      "message": "`is_global set true if the name references a global variable`",
+      "revId": "8b9ee0d86759b8842e006250cc83bcf5ab1f4c6b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e8f6bf1_99d12e45",
+        "filename": "src/scope_stack.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-11T19:41:05Z",
+      "side": 1,
+      "message": "Should set `*is_global \u003d false` here otherwise we don\u0027t know what the current value is.",
+      "revId": "8b9ee0d86759b8842e006250cc83bcf5ab1f4c6b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06ab664c_674ec6ef",
+        "filename": "src/validator_impl.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-11T19:41:05Z",
+      "side": 1,
+      "message": "Since these paths are the same maybe something like:\n\n```\nstd::string prefix \u003d \"v-0014\";\nif (is_global) {\n  prefix \u003d \"v-0013\";\n}\nset_error(decl-\u003esource, prefix + \"redeclared identifier \u0027\" + name + \u0027\"\u0027);\nreturn false;\n```",
+      "revId": "8b9ee0d86759b8842e006250cc83bcf5ab1f4c6b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04619091_dc808867",
+        "filename": "src/validator_test.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-11T19:41:05Z",
+      "side": 1,
+      "message": "nit: s/Unsing/Using/  (and below)",
+      "revId": "8b9ee0d86759b8842e006250cc83bcf5ab1f4c6b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
