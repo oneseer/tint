@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "a00526f6_5115cd7a",
+        "filename": "src/scope_stack.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2020-08-11T20:10:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "485f8828_a9bb07dd",
+      "revId": "8b9ee0d86759b8842e006250cc83bcf5ab1f4c6b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7e8f6bf1_99d12e45",
         "filename": "src/scope_stack.h",
         "patchSetId": 11
@@ -47,6 +65,41 @@
       "writtenOn": "2020-08-11T19:41:05Z",
       "side": 1,
       "message": "Should set `*is_global \u003d false` here otherwise we don\u0027t know what the current value is.",
+      "revId": "8b9ee0d86759b8842e006250cc83bcf5ab1f4c6b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "571d3788_9fe82bd2",
+        "filename": "src/scope_stack.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2020-08-11T20:10:17Z",
+      "side": 1,
+      "message": "\u003e Should set `*is_global \u003d false` here otherwise we don\u0027t know what the current value is.\n\nCaller initializes it (variable_impl.cc line 88). \nWe might call this with \"is_global \u003d nullptr\", *is_global will be non-existing therefore assigning a value to it causes a segmentation fault.",
+      "parentUuid": "7e8f6bf1_99d12e45",
+      "revId": "8b9ee0d86759b8842e006250cc83bcf5ab1f4c6b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5c8049c_ad95949d",
+        "filename": "src/validator_impl.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2020-08-11T20:10:17Z",
+      "side": 1,
+      "message": "is_global is initialized here.",
       "revId": "8b9ee0d86759b8842e006250cc83bcf5ab1f4c6b",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
@@ -67,6 +120,24 @@
       "revId": "8b9ee0d86759b8842e006250cc83bcf5ab1f4c6b",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb7239ce_0c529537",
+        "filename": "src/validator_impl.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2020-08-11T20:10:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06ab664c_674ec6ef",
+      "revId": "8b9ee0d86759b8842e006250cc83bcf5ab1f4c6b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     },
     {
       "key": {
