@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "238fef53_5ddddeea",
+        "filename": "src/ast/transform/vertex_pulling_transform.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2020-08-11T11:28:11Z",
+      "side": 1,
+      "message": "Why is this needed? Shouldn\u0027t entry-\u003ename() default for the function_name if it isn\u0027t set?",
+      "revId": "ccc2f6e24957f1838320a8aebb3b017488471a9a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "711bc5eb_ff5c6ea1",
         "filename": "src/ast/transform/vertex_pulling_transform.cc",
         "patchSetId": 9
