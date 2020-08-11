@@ -13,6 +13,7 @@
 // limitations under the License.
 
 #include "src/validator_impl.h"
+#include "src/ast/function.h"
 #include "src/ast/variable_decl_statement.h"
 
 namespace tint {
@@ -49,6 +50,12 @@ bool ValidatorImpl::Validate(const ast::Module* module) {
 
 bool ValidatorImpl::ValidateFunctions(const ast::FunctionList& funcs) {
   for (const auto& func : funcs) {
+    if (function_map_.find(func->name()) != function_map_.end()) {
+      set_error(func->source(),
+                "v-0016: function names must be unique '" + func->name() + "'");
+      return false;
+    }
+    // function_map_[func->name()] = func->params();
     if (!ValidateFunction(func.get())) {
       return false;
     }
