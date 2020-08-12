@@ -107,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "e1e086ab_1324ebdd",
+        "filename": "src/ast/transform/vertex_pulling_transform.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-12T14:10:55Z",
+      "side": 1,
+      "message": "sounds good",
+      "parentUuid": "e03e6ab6_bab2ad50",
+      "revId": "b102aa262a0cea8cd1c48b240e64c956a7613854",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "177d8f76_e4870615",
         "filename": "src/ast/transform/vertex_pulling_transform.cc",
         "patchSetId": 13
@@ -451,6 +469,24 @@
       "side": 1,
       "message": "Mainly because its a decorated variable with a location\u003d.. decoration, and I\u0027m not sure if it can have other decorations. Seems easier to make a new variable than change storage class and remove decorations? Should we do it on the original variable?",
       "parentUuid": "a3f2a344_d241cf7a",
+      "revId": "b102aa262a0cea8cd1c48b240e64c956a7613854",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1efa631f_000ef416",
+        "filename": "src/ast/transform/vertex_pulling_transform.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-12T14:10:55Z",
+      "side": 1,
+      "message": "I think doing it on the original would be less confusing. Right now, there is essentially a dangling variable which may have decorations but isn\u0027t used anymore?",
+      "parentUuid": "7ae28548_89bda004",
       "revId": "b102aa262a0cea8cd1c48b240e64c956a7613854",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
@@ -877,6 +913,24 @@
     },
     {
       "key": {
+        "uuid": "24e4ad84_76cfc57f",
+        "filename": "src/ast/transform/vertex_pulling_transform.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-12T14:10:55Z",
+      "side": 1,
+      "message": "I\u0027m still confused by this. If we have a `u32` buffer in the shader, we\u0027ll be accessing it by element, not by byte position. So, dividing by 4 doesn\u0027t make sense does it? I\u0027m not sure I understand how we can access at a smaller size then the element size itself, how can we read a `f16` out of the buffer when we are accessing `u32` elements?",
+      "parentUuid": "ab222dd6_e1ef441a",
+      "revId": "b102aa262a0cea8cd1c48b240e64c956a7613854",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "add27653_e4a56f95",
         "filename": "src/ast/transform/vertex_pulling_transform.cc",
         "patchSetId": 13
@@ -906,6 +960,24 @@
       "side": 1,
       "message": "Yep that\u0027s right. The storage buffer contains a u32 array. So to access some data in terms of byte position, we go to buffer[pos / 4] since each u32 is 4b. It is a flat array that we read u32 from to get data and then cast / reinterpret it into the vertex attributes.",
       "parentUuid": "add27653_e4a56f95",
+      "revId": "b102aa262a0cea8cd1c48b240e64c956a7613854",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6509311c_48c15790",
+        "filename": "src/ast/transform/vertex_pulling_transform.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-12T14:10:55Z",
+      "side": 1,
+      "message": "The part that confuses me is, how do we have a buffer of `u8` in WGSL? We have no concept of a `u8` buffer, which means this will be written out as `u32` which means the access\u0027s will be by element, not byte position, no?",
+      "parentUuid": "9e61df7e_1763d18d",
       "revId": "b102aa262a0cea8cd1c48b240e64c956a7613854",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
@@ -947,6 +1019,24 @@
     },
     {
       "key": {
+        "uuid": "a7bb74ae_02d079ef",
+        "filename": "src/ast/transform/vertex_pulling_transform.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-12T14:10:55Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b00e0b57_4c8e62b2",
+      "revId": "b102aa262a0cea8cd1c48b240e64c956a7613854",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ca09759b_ab6dcd75",
         "filename": "src/ast/transform/vertex_pulling_transform.cc",
         "patchSetId": 13
@@ -976,6 +1066,24 @@
       "side": 1,
       "message": "I added more explanation in the h file. AccessByFormat is using the GetPos() to generate a position expression for the access. But, these functions consume an existing expression for position. By itself, AccessByFormat can\u0027t be called recursively because it uses GetPos() for it\u0027s position.\n\nI used to have AccessByFormat take in a lambda that generates a position expression, but other reviewers suggested making it simpler (maybe check the earlier patchset to see if it\u0027s worthwhile). Earlier with that freedom, I was able to call AccessByFormat for this operation.",
       "parentUuid": "ca09759b_ab6dcd75",
+      "revId": "b102aa262a0cea8cd1c48b240e64c956a7613854",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7297d518_26e85444",
+        "filename": "src/ast/transform/vertex_pulling_transform.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-12T14:10:55Z",
+      "side": 1,
+      "message": "Can you add a quick comment here along the lines of your statement above: `AccessByFormat is using the GetPos() to generate a position expression for the access. But, these functions consume an existing expression for position. By itself, AccessByFormat can\u0027t be called recursively because it uses GetPos() for it\u0027s position.`",
+      "parentUuid": "5cf9efd8_a1d4006c",
       "revId": "b102aa262a0cea8cd1c48b240e64c956a7613854",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
@@ -1151,6 +1259,24 @@
       "side": 1,
       "message": "How about swapping them with functions? Now it\u0027s grabbed whenever needed but shorter than asking the context manager from scratch each time.",
       "parentUuid": "ff013942_97623c24",
+      "revId": "b102aa262a0cea8cd1c48b240e64c956a7613854",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4e8cd8d_12e237c3",
+        "filename": "src/ast/transform/vertex_pulling_transform.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-12T14:10:55Z",
+      "side": 1,
+      "message": "Functions are fine for ones used more than once.",
+      "parentUuid": "3ffc1f13_36a90b71",
       "revId": "b102aa262a0cea8cd1c48b240e64c956a7613854",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
