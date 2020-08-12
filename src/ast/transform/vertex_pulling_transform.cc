@@ -75,7 +75,9 @@ bool VertexPullingTransform::Run() {
   // Find entry point
   EntryPoint* entry_point = nullptr;
   for (const auto& entry : mod_->entry_points()) {
-    if (entry->name() == entry_point_name_) {
+    if (entry->name() == entry_point_name_ ||
+        (entry->name().empty() &&
+         entry->function_name() == entry_point_name_)) {
       entry_point = entry.get();
       break;
     }
@@ -247,7 +249,7 @@ void VertexPullingTransform::AddVertexStorageBuffers() {
     // Add decorations
     VariableDecorationList decorations;
     decorations.push_back(std::make_unique<BindingDecoration>(i));
-    decorations.push_back(std::make_unique<SetDecoration>(0));
+    decorations.push_back(std::make_unique<SetDecoration>(4u));
     var->set_decorations(std::move(decorations));
 
     mod_->AddGlobalVariable(std::move(var));
