@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d5834813_0489d097",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000418
+      },
+      "writtenOn": "2020-08-12T11:14:33Z",
+      "side": 1,
+      "message": "PTAL again, this does much less than before, since we decided to implement clamping in another pass (and for now use SPVC clamping before that pass exists).",
+      "revId": "32d10753a12fccfa6fd1d9fe01b42877b847f37f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    }
+  ]
+}
