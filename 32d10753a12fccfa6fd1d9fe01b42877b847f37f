@@ -104,6 +104,24 @@
       "revId": "32d10753a12fccfa6fd1d9fe01b42877b847f37f",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f4f2600_a604055e",
+        "filename": "src/ast/transform/vertex_pulling_transform.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1000032
+      },
+      "writtenOn": "2020-08-12T17:18:54Z",
+      "side": 1,
+      "message": "Yup that would be great. And Dawn would configure spvc to map the (set, binding) to the correct things. One day tint will have a way to do that too.",
+      "parentUuid": "464ea8a4_2f2855c5",
+      "revId": "32d10753a12fccfa6fd1d9fe01b42877b847f37f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
     }
   ]
 }
