@@ -148,7 +148,7 @@ TEST_F(VertexPullingTransformTest, OneAttribute) {
   DecoratedVariable{
     Decorations{
       BindingDecoration{0}
-      SetDecoration{0}
+      SetDecoration{4}
     }
     tint_pulling_vertex_buffer_0
     storage_buffer
@@ -228,7 +228,7 @@ TEST_F(VertexPullingTransformTest, OneInstancedAttribute) {
   DecoratedVariable{
     Decorations{
       BindingDecoration{0}
-      SetDecoration{0}
+      SetDecoration{4}
     }
     tint_pulling_vertex_buffer_0
     storage_buffer
@@ -351,7 +351,7 @@ TEST_F(VertexPullingTransformTest, ExistingVertexIndexAndInstanceIndex) {
   DecoratedVariable{
     Decorations{
       BindingDecoration{0}
-      SetDecoration{0}
+      SetDecoration{4}
     }
     tint_pulling_vertex_buffer_0
     storage_buffer
@@ -360,7 +360,7 @@ TEST_F(VertexPullingTransformTest, ExistingVertexIndexAndInstanceIndex) {
   DecoratedVariable{
     Decorations{
       BindingDecoration{1}
-      SetDecoration{0}
+      SetDecoration{4}
     }
     tint_pulling_vertex_buffer_1
     storage_buffer
@@ -479,7 +479,7 @@ TEST_F(VertexPullingTransformTest, TwoAttributesSameBuffer) {
   DecoratedVariable{
     Decorations{
       BindingDecoration{0}
-      SetDecoration{0}
+      SetDecoration{4}
     }
     tint_pulling_vertex_buffer_0
     storage_buffer
@@ -665,7 +665,7 @@ TEST_F(VertexPullingTransformTest, FloatVectorAttributes) {
   DecoratedVariable{
     Decorations{
       BindingDecoration{0}
-      SetDecoration{0}
+      SetDecoration{4}
     }
     tint_pulling_vertex_buffer_0
     storage_buffer
@@ -674,7 +674,7 @@ TEST_F(VertexPullingTransformTest, FloatVectorAttributes) {
   DecoratedVariable{
     Decorations{
       BindingDecoration{1}
-      SetDecoration{0}
+      SetDecoration{4}
     }
     tint_pulling_vertex_buffer_1
     storage_buffer
@@ -683,7 +683,7 @@ TEST_F(VertexPullingTransformTest, FloatVectorAttributes) {
   DecoratedVariable{
     Decorations{
       BindingDecoration{2}
-      SetDecoration{0}
+      SetDecoration{4}
     }
     tint_pulling_vertex_buffer_2
     storage_buffer
