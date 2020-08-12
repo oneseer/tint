@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f7c7b09d_6ea7fb28",
+        "filename": "src/validator_function_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-12T17:44:16Z",
+      "side": 1,
+      "message": "nit: Most of these includes can probably be removed.",
+      "revId": "fc76f0bfbba5c55fef19815dbd7ec35f8897aa5e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75eaf7ca_ec404df6",
+        "filename": "src/validator_function_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-12T17:44:16Z",
+      "side": 1,
+      "message": "Does this come from the type determiner tests? If so, let\u0027s move it into its own file and rename to something like `TypeDeterminerTestHelper` and then use that in both places.",
+      "revId": "fc76f0bfbba5c55fef19815dbd7ec35f8897aa5e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8040f85c_34abac18",
+        "filename": "src/validator_function_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-12T17:44:16Z",
+      "side": 1,
+      "message": "Add a: `EXPECT_EQ(v.error(), \" ... \");` here so we remember to check the error string as well.",
+      "revId": "fc76f0bfbba5c55fef19815dbd7ec35f8897aa5e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
