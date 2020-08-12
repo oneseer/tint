@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a30a9923_00979278",
+        "filename": "src/ast/function.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-12T17:46:32Z",
+      "side": 1,
+      "message": "nit: `body_-\u003eempty()`",
+      "revId": "d30a8adf00bb293151a39bfd62ad0c9a510960d5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43466f51_07850dc6",
+        "filename": "src/ast/function.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-12T17:46:32Z",
+      "side": 1,
+      "message": "Why not just `body_-\u003eget(body_-\u003esize() - 1)` ?",
+      "revId": "d30a8adf00bb293151a39bfd62ad0c9a510960d5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44ef7d32_2c8aac33",
+        "filename": "src/ast/function.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-12T17:46:32Z",
+      "side": 1,
+      "message": "nit: Add \u0027or nullptr if function is empty`",
+      "revId": "d30a8adf00bb293151a39bfd62ad0c9a510960d5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
