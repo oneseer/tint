@@ -156,6 +156,14 @@ void Function::add_ancestor_entry_point(const std::string& ep) {
   ancestor_entry_points_.push_back(ep);
 }
 
+const Statement* Function::get_last_statement() const {
+  if (body_->size() == 0) {
+    return nullptr;
+  }
+  auto last_idx = body_->size() - 1;
+  return body_.get()->get(last_idx);
+}
+
 bool Function::IsValid() const {
   for (const auto& param : params_) {
     if (param == nullptr || !param->IsValid())
