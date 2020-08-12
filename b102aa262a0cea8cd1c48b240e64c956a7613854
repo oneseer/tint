@@ -1332,6 +1332,24 @@
     },
     {
       "key": {
+        "uuid": "d8ad997e_dd74c15e",
+        "filename": "src/wgpu/webgpu_parts.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-12T13:46:16Z",
+      "side": 1,
+      "message": "Do we use the move or copy constructors? Otherwise, why not just define them as `\u003d delete;` and then we don\u0027t need `swap` either?",
+      "parentUuid": "c860cd0a_55d5e1f7",
+      "revId": "b102aa262a0cea8cd1c48b240e64c956a7613854",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8aaf42e8_2cce3e5d",
         "filename": "src/wgpu/webgpu_parts.h",
         "patchSetId": 13
