@@ -16,6 +16,40 @@
       "revId": "32d10753a12fccfa6fd1d9fe01b42877b847f37f",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fbdefa88_17ce2bcf",
+        "filename": "src/ast/transform/vertex_pulling_transform.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-12T14:13:21Z",
+      "side": 1,
+      "message": "Can you add a test case which needs this?",
+      "revId": "32d10753a12fccfa6fd1d9fe01b42877b847f37f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23435332_b3914ccc",
+        "filename": "src/ast/transform/vertex_pulling_transform.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-12T14:13:21Z",
+      "side": 1,
+      "message": "This should be `4u` as it\u0027s unsigned.",
+      "revId": "32d10753a12fccfa6fd1d9fe01b42877b847f37f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
     }
   ]
 }
