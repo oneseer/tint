@@ -94,6 +94,10 @@ class ValidatorImpl {
   /// @returns true if no previous decleration with the |decl|'s name
   /// exist in the variable stack
   bool ValidateDeclStatement(const ast::VariableDeclStatement* decl);
+  /// Validated return statement
+  /// @param func the return statement of func is being checked
+  /// @returns true if func ends with a return statement
+  bool ValidateReturnStatement(const ast::Function* func);
 
  private:
   std::string error_;
