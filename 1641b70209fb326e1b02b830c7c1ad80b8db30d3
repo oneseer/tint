@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ba1452a0_587e1d0b",
+        "filename": "src/ast/function.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-12T19:34:18Z",
+      "side": 1,
+      "message": "This `.get()` shouldn\u0027t be needed. Just `body_-\u003elast()` should work I think.",
+      "revId": "1641b70209fb326e1b02b830c7c1ad80b8db30d3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
