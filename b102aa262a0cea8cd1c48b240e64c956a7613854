@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "07e41b49_ccc13186",
+        "filename": "BUILD.gn",
+        "patchSetId": 13
+      },
+      "lineNbr": 749,
+      "author": {
+        "id": 1000418
+      },
+      "writtenOn": "2020-08-12T10:04:57Z",
+      "side": 1,
+      "message": "Mainly for readability, we were thinking WGSL input. I\u0027m going to swap this to something using only AST though, so we don\u0027t depend on WGSL changes.",
+      "parentUuid": "e927cdd8_af6676a9",
+      "revId": "b102aa262a0cea8cd1c48b240e64c956a7613854",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d6575575_bff5e8d6",
         "filename": "src/CMakeLists.txt",
         "patchSetId": 13
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "0d5d4576_8407efae",
+        "filename": "src/CMakeLists.txt",
+        "patchSetId": 13
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1000418
+      },
+      "writtenOn": "2020-08-12T10:04:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d6575575_bff5e8d6",
+      "revId": "b102aa262a0cea8cd1c48b240e64c956a7613854",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c9ec6423_10bd51b6",
         "filename": "src/ast/transform/vertex_pulling_transform.cc",
         "patchSetId": 13
@@ -47,6 +83,24 @@
       "writtenOn": "2020-08-10T17:20:20Z",
       "side": 1,
       "message": "I\u0027d make these `tint_pulling_vertex_buffer` and similar below. Although, we do need to make sure those names aren\u0027t already used in the module.",
+      "revId": "b102aa262a0cea8cd1c48b240e64c956a7613854",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e03e6ab6_bab2ad50",
+        "filename": "src/ast/transform/vertex_pulling_transform.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000418
+      },
+      "writtenOn": "2020-08-12T10:04:57Z",
+      "side": 1,
+      "message": "I\u0027ve left a TODO, what\u0027s the best way to handle things if they are being used? We can add it in a followup CL?",
+      "parentUuid": "c9ec6423_10bd51b6",
       "revId": "b102aa262a0cea8cd1c48b240e64c956a7613854",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "47c54431_ed966982",
+        "filename": "src/ast/transform/vertex_pulling_transform.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000418
+      },
+      "writtenOn": "2020-08-12T10:04:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "177d8f76_e4870615",
+      "revId": "b102aa262a0cea8cd1c48b240e64c956a7613854",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "95a0a3fc_70c76a92",
         "filename": "src/ast/transform/vertex_pulling_transform.cc",
         "patchSetId": 13
@@ -84,6 +156,24 @@
       "revId": "b102aa262a0cea8cd1c48b240e64c956a7613854",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8abfe9ca_8c343bea",
+        "filename": "src/ast/transform/vertex_pulling_transform.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000418
+      },
+      "writtenOn": "2020-08-12T10:04:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "95a0a3fc_70c76a92",
+      "revId": "b102aa262a0cea8cd1c48b240e64c956a7613854",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     },
     {
       "key": {
@@ -104,6 +194,24 @@
     },
     {
       "key": {
+        "uuid": "92e8635d_fb9c54c0",
+        "filename": "src/ast/transform/vertex_pulling_transform.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000418
+      },
+      "writtenOn": "2020-08-12T10:04:57Z",
+      "side": 1,
+      "message": "I\u0027ve changed this to not do any error checks. Set entry point will now just accept a string to be searched for later during initialization. I think it should only be an error if when finally running the transform the entry point does not exist.",
+      "parentUuid": "64eceeb0_10552bd8",
+      "revId": "b102aa262a0cea8cd1c48b240e64c956a7613854",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "46679acd_b159db9c",
         "filename": "src/ast/transform/vertex_pulling_transform.cc",
         "patchSetId": 13
@@ -118,6 +226,24 @@
       "revId": "b102aa262a0cea8cd1c48b240e64c956a7613854",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "345b29b7_d6edbf0d",
+        "filename": "src/ast/transform/vertex_pulling_transform.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1000418
+      },
+      "writtenOn": "2020-08-12T10:04:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46679acd_b159db9c",
+      "revId": "b102aa262a0cea8cd1c48b240e64c956a7613854",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     },
     {
       "key": {
@@ -138,6 +264,24 @@
     },
     {
       "key": {
+        "uuid": "0fb708c0_01800d04",
+        "filename": "src/ast/transform/vertex_pulling_transform.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1000418
+      },
+      "writtenOn": "2020-08-12T10:04:57Z",
+      "side": 1,
+      "message": "Moved into run instead.",
+      "parentUuid": "900f7a3c_3dc457b8",
+      "revId": "b102aa262a0cea8cd1c48b240e64c956a7613854",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e28787c6_0cab360e",
         "filename": "src/ast/transform/vertex_pulling_transform.cc",
         "patchSetId": 13
@@ -152,6 +296,24 @@
       "revId": "b102aa262a0cea8cd1c48b240e64c956a7613854",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34afaec5_bf30ce73",
+        "filename": "src/ast/transform/vertex_pulling_transform.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1000418
+      },
+      "writtenOn": "2020-08-12T10:04:57Z",
+      "side": 1,
+      "message": "Got rid of the store, now it\u0027s just grabbed once.",
+      "parentUuid": "e28787c6_0cab360e",
+      "revId": "b102aa262a0cea8cd1c48b240e64c956a7613854",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     },
     {
       "key": {
@@ -172,6 +334,24 @@
     },
     {
       "key": {
+        "uuid": "fba7d208_b3705cf9",
+        "filename": "src/ast/transform/vertex_pulling_transform.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1000418
+      },
+      "writtenOn": "2020-08-12T10:04:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "408825a6_a50d63d1",
+      "revId": "b102aa262a0cea8cd1c48b240e64c956a7613854",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "362d6d8f_50776082",
         "filename": "src/ast/transform/vertex_pulling_transform.cc",
         "patchSetId": 13
@@ -183,6 +363,24 @@
       "writtenOn": "2020-08-10T17:20:20Z",
       "side": 1,
       "message": "Since we want this to be kPrivate, why not create it that way?",
+      "revId": "b102aa262a0cea8cd1c48b240e64c956a7613854",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3db7add5_8ac84555",
+        "filename": "src/ast/transform/vertex_pulling_transform.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1000418
+      },
+      "writtenOn": "2020-08-12T10:04:57Z",
+      "side": 1,
+      "message": "This one is inserting \n[[builtin vertex_idx]] var\u003cin\u003e vertexIndex: i32\n\nand we leave it as var\u003cin\u003e in the result. The confusion I suppose is because I said I\u0027m converting In -\u003e Private but I\u0027m actually only converting In with location tag to private. Added a comment in the .h and renamed ConvertInVariableToPrivate.",
+      "parentUuid": "362d6d8f_50776082",
       "revId": "b102aa262a0cea8cd1c48b240e64c956a7613854",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
@@ -206,6 +404,24 @@
     },
     {
       "key": {
+        "uuid": "264119b8_bc8c52aa",
+        "filename": "src/ast/transform/vertex_pulling_transform.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1000418
+      },
+      "writtenOn": "2020-08-12T10:04:57Z",
+      "side": 1,
+      "message": "ConvertVertexInputVariablesToPrivate?",
+      "parentUuid": "6454c254_9aeb49f0",
+      "revId": "b102aa262a0cea8cd1c48b240e64c956a7613854",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a3f2a344_d241cf7a",
         "filename": "src/ast/transform/vertex_pulling_transform.cc",
         "patchSetId": 13
@@ -217,6 +433,24 @@
       "writtenOn": "2020-08-10T17:20:20Z",
       "side": 1,
       "message": "Why create a new variable, instead of just changing the storage class of the current one?",
+      "revId": "b102aa262a0cea8cd1c48b240e64c956a7613854",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ae28548_89bda004",
+        "filename": "src/ast/transform/vertex_pulling_transform.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1000418
+      },
+      "writtenOn": "2020-08-12T10:04:57Z",
+      "side": 1,
+      "message": "Mainly because its a decorated variable with a location\u003d.. decoration, and I\u0027m not sure if it can have other decorations. Seems easier to make a new variable than change storage class and remove decorations? Should we do it on the original variable?",
+      "parentUuid": "a3f2a344_d241cf7a",
       "revId": "b102aa262a0cea8cd1c48b240e64c956a7613854",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
@@ -240,6 +474,24 @@
     },
     {
       "key": {
+        "uuid": "3ba0e3ce_ce2a08ff",
+        "filename": "src/ast/transform/vertex_pulling_transform.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1000418
+      },
+      "writtenOn": "2020-08-12T10:04:57Z",
+      "side": 1,
+      "message": "It was earlier, we changed it to this to indicate the replacement better. I like make_unique more though, so let\u0027s swap it back.",
+      "parentUuid": "fb60c683_36a25575",
+      "revId": "b102aa262a0cea8cd1c48b240e64c956a7613854",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c04786bd_c4d7072c",
         "filename": "src/ast/transform/vertex_pulling_transform.cc",
         "patchSetId": 13
@@ -254,6 +506,24 @@
       "revId": "b102aa262a0cea8cd1c48b240e64c956a7613854",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6fb7d75_1cd29186",
+        "filename": "src/ast/transform/vertex_pulling_transform.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1000418
+      },
+      "writtenOn": "2020-08-12T10:04:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c04786bd_c4d7072c",
+      "revId": "b102aa262a0cea8cd1c48b240e64c956a7613854",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     },
     {
       "key": {
@@ -274,6 +544,24 @@
     },
     {
       "key": {
+        "uuid": "a5993879_5e1110ac",
+        "filename": "src/ast/transform/vertex_pulling_transform.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1000418
+      },
+      "writtenOn": "2020-08-12T10:04:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "80b083d0_61b98439",
+      "revId": "b102aa262a0cea8cd1c48b240e64c956a7613854",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "49284abc_385792b2",
         "filename": "src/ast/transform/vertex_pulling_transform.cc",
         "patchSetId": 13
@@ -288,6 +576,24 @@
       "revId": "b102aa262a0cea8cd1c48b240e64c956a7613854",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01fe1e7b_ecfc195b",
+        "filename": "src/ast/transform/vertex_pulling_transform.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1000418
+      },
+      "writtenOn": "2020-08-12T10:04:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "49284abc_385792b2",
+      "revId": "b102aa262a0cea8cd1c48b240e64c956a7613854",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     },
     {
       "key": {
@@ -308,6 +614,24 @@
     },
     {
       "key": {
+        "uuid": "d63726ea_3d2c59ae",
+        "filename": "src/ast/transform/vertex_pulling_transform.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1000418
+      },
+      "writtenOn": "2020-08-12T10:04:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "41e33e39_f6a5f9fa",
+      "revId": "b102aa262a0cea8cd1c48b240e64c956a7613854",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "51952350_fa60f0a5",
         "filename": "src/ast/transform/vertex_pulling_transform.cc",
         "patchSetId": 13
@@ -322,6 +646,24 @@
       "revId": "b102aa262a0cea8cd1c48b240e64c956a7613854",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce807388_274ecea3",
+        "filename": "src/ast/transform/vertex_pulling_transform.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1000418
+      },
+      "writtenOn": "2020-08-12T10:04:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51952350_fa60f0a5",
+      "revId": "b102aa262a0cea8cd1c48b240e64c956a7613854",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     },
     {
       "key": {
@@ -342,6 +684,24 @@
     },
     {
       "key": {
+        "uuid": "9ece0d96_21ae74fe",
+        "filename": "src/ast/transform/vertex_pulling_transform.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1000418
+      },
+      "writtenOn": "2020-08-12T10:04:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "085e370c_fd319bd4",
+      "revId": "b102aa262a0cea8cd1c48b240e64c956a7613854",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1cbe0c44_9d2a50a0",
         "filename": "src/ast/transform/vertex_pulling_transform.cc",
         "patchSetId": 13
@@ -356,6 +716,24 @@
       "revId": "b102aa262a0cea8cd1c48b240e64c956a7613854",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9824f2c7_6ec01719",
+        "filename": "src/ast/transform/vertex_pulling_transform.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1000418
+      },
+      "writtenOn": "2020-08-12T10:04:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1cbe0c44_9d2a50a0",
+      "revId": "b102aa262a0cea8cd1c48b240e64c956a7613854",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     },
     {
       "key": {
@@ -376,6 +754,24 @@
     },
     {
       "key": {
+        "uuid": "f3b83262_d927bc8c",
+        "filename": "src/ast/transform/vertex_pulling_transform.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1000418
+      },
+      "writtenOn": "2020-08-12T10:04:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f030029_936c2953",
+      "revId": "b102aa262a0cea8cd1c48b240e64c956a7613854",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3799977f_0720bdc5",
         "filename": "src/ast/transform/vertex_pulling_transform.cc",
         "patchSetId": 13
@@ -390,6 +786,24 @@
       "revId": "b102aa262a0cea8cd1c48b240e64c956a7613854",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cbc3a7c5_095318b6",
+        "filename": "src/ast/transform/vertex_pulling_transform.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1000418
+      },
+      "writtenOn": "2020-08-12T10:04:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3799977f_0720bdc5",
+      "revId": "b102aa262a0cea8cd1c48b240e64c956a7613854",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     },
     {
       "key": {
@@ -410,6 +824,24 @@
     },
     {
       "key": {
+        "uuid": "7e0be6f7_77589dc6",
+        "filename": "src/ast/transform/vertex_pulling_transform.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1000418
+      },
+      "writtenOn": "2020-08-12T10:04:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d13fa360_78b567b3",
+      "revId": "b102aa262a0cea8cd1c48b240e64c956a7613854",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "43bb513b_428ff84d",
         "filename": "src/ast/transform/vertex_pulling_transform.cc",
         "patchSetId": 13
@@ -421,6 +853,24 @@
       "writtenOn": "2020-08-10T17:20:20Z",
       "side": 1,
       "message": "What does `uint8` have to do with things? Can you add a comment somewhere which explains the formats coming in to this transformer and how we access it?",
+      "revId": "b102aa262a0cea8cd1c48b240e64c956a7613854",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab222dd6_e1ef441a",
+        "filename": "src/ast/transform/vertex_pulling_transform.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1000418
+      },
+      "writtenOn": "2020-08-12T10:04:57Z",
+      "side": 1,
+      "message": "Added in the .h above the class declaration. This comment is referring to us reading from a buffer of u32, and my code uses byte positions for simplicity. So, everywhere else we are pretending as if |pos| is in bytes, but when finally accessing the buffer we need to divide by 4 since |pos| is actually an index into a u32 buffer.",
+      "parentUuid": "43bb513b_428ff84d",
       "revId": "b102aa262a0cea8cd1c48b240e64c956a7613854",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
@@ -444,6 +894,24 @@
     },
     {
       "key": {
+        "uuid": "9e61df7e_1763d18d",
+        "filename": "src/ast/transform/vertex_pulling_transform.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1000418
+      },
+      "writtenOn": "2020-08-12T10:04:57Z",
+      "side": 1,
+      "message": "Yep that\u0027s right. The storage buffer contains a u32 array. So to access some data in terms of byte position, we go to buffer[pos / 4] since each u32 is 4b. It is a flat array that we read u32 from to get data and then cast / reinterpret it into the vertex attributes.",
+      "parentUuid": "add27653_e4a56f95",
+      "revId": "b102aa262a0cea8cd1c48b240e64c956a7613854",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8a53c518_14eeef50",
         "filename": "src/ast/transform/vertex_pulling_transform.cc",
         "patchSetId": 13
@@ -455,6 +923,24 @@
       "writtenOn": "2020-08-10T17:20:20Z",
       "side": 1,
       "message": "What does Base mean? Is there a better name we can use here?",
+      "revId": "b102aa262a0cea8cd1c48b240e64c956a7613854",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b00e0b57_4c8e62b2",
+        "filename": "src/ast/transform/vertex_pulling_transform.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1000418
+      },
+      "writtenOn": "2020-08-12T10:04:57Z",
+      "side": 1,
+      "message": "Base case 😊  How about AccessPrimitive? It\u0027s intended for accessing types that are not inside other ones. For example, vec4\u003cf32\u003e calls AccessBase with format\u003df32, 4 times. Kind of a multiplexer for the AccessU32/I32/F32 for the AccessVec to use since we pass it a format.\n\nI could inline this inside of AccessVec but I\u0027m speculating it may be useful later, up to you.",
+      "parentUuid": "8a53c518_14eeef50",
       "revId": "b102aa262a0cea8cd1c48b240e64c956a7613854",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
@@ -478,6 +964,24 @@
     },
     {
       "key": {
+        "uuid": "5cf9efd8_a1d4006c",
+        "filename": "src/ast/transform/vertex_pulling_transform.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1000418
+      },
+      "writtenOn": "2020-08-12T10:04:57Z",
+      "side": 1,
+      "message": "I added more explanation in the h file. AccessByFormat is using the GetPos() to generate a position expression for the access. But, these functions consume an existing expression for position. By itself, AccessByFormat can\u0027t be called recursively because it uses GetPos() for it\u0027s position.\n\nI used to have AccessByFormat take in a lambda that generates a position expression, but other reviewers suggested making it simpler (maybe check the earlier patchset to see if it\u0027s worthwhile). Earlier with that freedom, I was able to call AccessByFormat for this operation.",
+      "parentUuid": "ca09759b_ab6dcd75",
+      "revId": "b102aa262a0cea8cd1c48b240e64c956a7613854",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8c5b22c5_f320ac0e",
         "filename": "src/ast/transform/vertex_pulling_transform.cc",
         "patchSetId": 13
@@ -492,6 +996,24 @@
       "revId": "b102aa262a0cea8cd1c48b240e64c956a7613854",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c18f0c3a_f5c34d56",
+        "filename": "src/ast/transform/vertex_pulling_transform.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1000418
+      },
+      "writtenOn": "2020-08-12T10:04:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c5b22c5_f320ac0e",
+      "revId": "b102aa262a0cea8cd1c48b240e64c956a7613854",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     },
     {
       "key": {
@@ -512,6 +1034,24 @@
     },
     {
       "key": {
+        "uuid": "36b75966_98192beb",
+        "filename": "src/ast/transform/vertex_pulling_transform.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000418
+      },
+      "writtenOn": "2020-08-12T10:04:57Z",
+      "side": 1,
+      "message": "Done, not sure why cl format missed it",
+      "parentUuid": "9af29662_5dbcb56f",
+      "revId": "b102aa262a0cea8cd1c48b240e64c956a7613854",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "81cf14b3_cb92477d",
         "filename": "src/ast/transform/vertex_pulling_transform.h",
         "patchSetId": 13
@@ -526,6 +1066,24 @@
       "revId": "b102aa262a0cea8cd1c48b240e64c956a7613854",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04c88a50_c44bced2",
+        "filename": "src/ast/transform/vertex_pulling_transform.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1000418
+      },
+      "writtenOn": "2020-08-12T10:04:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81cf14b3_cb92477d",
+      "revId": "b102aa262a0cea8cd1c48b240e64c956a7613854",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     },
     {
       "key": {
@@ -546,6 +1104,24 @@
     },
     {
       "key": {
+        "uuid": "c9076436_f15efcc4",
+        "filename": "src/ast/transform/vertex_pulling_transform.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1000418
+      },
+      "writtenOn": "2020-08-12T10:04:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56c15165_cd99f95c",
+      "revId": "b102aa262a0cea8cd1c48b240e64c956a7613854",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ff013942_97623c24",
         "filename": "src/ast/transform/vertex_pulling_transform.h",
         "patchSetId": 13
@@ -557,6 +1133,24 @@
       "writtenOn": "2020-08-10T17:20:20Z",
       "side": 1,
       "message": "I\u0027d prefer not to store these here, just access the type manager where needed.",
+      "revId": "b102aa262a0cea8cd1c48b240e64c956a7613854",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ffc1f13_36a90b71",
+        "filename": "src/ast/transform/vertex_pulling_transform.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1000418
+      },
+      "writtenOn": "2020-08-12T10:04:57Z",
+      "side": 1,
+      "message": "How about swapping them with functions? Now it\u0027s grabbed whenever needed but shorter than asking the context manager from scratch each time.",
+      "parentUuid": "ff013942_97623c24",
       "revId": "b102aa262a0cea8cd1c48b240e64c956a7613854",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
@@ -580,6 +1174,24 @@
     },
     {
       "key": {
+        "uuid": "a19657d6_c1fcb67e",
+        "filename": "src/ast/transform/vertex_pulling_transform.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1000418
+      },
+      "writtenOn": "2020-08-12T10:04:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b60dd751_6f801456",
+      "revId": "b102aa262a0cea8cd1c48b240e64c956a7613854",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "70e7fd04_5ac733db",
         "filename": "src/ast/transform/vertex_pulling_transform.h",
         "patchSetId": 13
@@ -594,6 +1206,24 @@
       "revId": "b102aa262a0cea8cd1c48b240e64c956a7613854",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da86380d_f6653a0d",
+        "filename": "src/ast/transform/vertex_pulling_transform.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1000418
+      },
+      "writtenOn": "2020-08-12T10:04:57Z",
+      "side": 1,
+      "message": "Hmm, I suppose not!",
+      "parentUuid": "70e7fd04_5ac733db",
+      "revId": "b102aa262a0cea8cd1c48b240e64c956a7613854",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     },
     {
       "key": {
@@ -614,6 +1244,24 @@
     },
     {
       "key": {
+        "uuid": "1f96ee4f_dd3adfce",
+        "filename": "src/ast/transform/vertex_pulling_transform.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1000418
+      },
+      "writtenOn": "2020-08-12T10:04:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4a9cffb_571c2b49",
+      "revId": "b102aa262a0cea8cd1c48b240e64c956a7613854",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "48c5596f_416ef90a",
         "filename": "src/ast/transform/vertex_pulling_transform_test.cc",
         "patchSetId": 13
@@ -631,6 +1279,24 @@
     },
     {
       "key": {
+        "uuid": "8b374df5_b5395ba2",
+        "filename": "src/ast/transform/vertex_pulling_transform_test.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000418
+      },
+      "writtenOn": "2020-08-12T10:04:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "48c5596f_416ef90a",
+      "revId": "b102aa262a0cea8cd1c48b240e64c956a7613854",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8180a49d_1e09d3db",
         "filename": "src/wgpu/webgpu_parts.cc",
         "patchSetId": 13
@@ -642,6 +1308,24 @@
       "writtenOn": "2020-08-10T17:20:20Z",
       "side": 1,
       "message": "This is weird, why is assignment swap? That\u0027s ... unexpected.",
+      "revId": "b102aa262a0cea8cd1c48b240e64c956a7613854",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c860cd0a_55d5e1f7",
+        "filename": "src/wgpu/webgpu_parts.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000418
+      },
+      "writtenOn": "2020-08-12T10:04:57Z",
+      "side": 1,
+      "message": "It\u0027s unfortunate all this stuff is required from chromium rules forcing me to add constructors and then clang complaining about not being able to use the default operators as a consequence.\n\nBut, assuming this is the only way, I\u0027m following the copy-and-swap trick to make this shorter code. I read through this to decide how to implement:\nhttps://stackoverflow.com/questions/3279543/what-is-the-copy-and-swap-idiom\n\nFrom my understanding, a copy is made using the copy constructor. Then, the current object is swapped with the copy. This would lead the current object to have the right data, then the copy is destructed which saves us the effort of destroying the old object. It also lets me do the move assignment operator and copy assignment operator using only one function.",
+      "parentUuid": "8180a49d_1e09d3db",
       "revId": "b102aa262a0cea8cd1c48b240e64c956a7613854",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
@@ -665,6 +1349,24 @@
     },
     {
       "key": {
+        "uuid": "1b99abdf_143fa750",
+        "filename": "src/wgpu/webgpu_parts.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000418
+      },
+      "writtenOn": "2020-08-12T10:04:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8aaf42e8_2cce3e5d",
+      "revId": "b102aa262a0cea8cd1c48b240e64c956a7613854",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "da1431a2_df6b78ac",
         "filename": "src/wgpu/webgpu_parts.h",
         "patchSetId": 13
@@ -676,6 +1378,24 @@
       "writtenOn": "2020-08-10T17:20:20Z",
       "side": 1,
       "message": "Short, char, half don\u0027t exist in WGSL, so are they useful here as what do we do if we get them?",
+      "revId": "b102aa262a0cea8cd1c48b240e64c956a7613854",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66ca0728_91a54da4",
+        "filename": "src/wgpu/webgpu_parts.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000418
+      },
+      "writtenOn": "2020-08-12T10:04:57Z",
+      "side": 1,
+      "message": "Useful, as these will need to be implemented later on when unpack is available. I added more explanation above the class in the .h file.",
+      "parentUuid": "da1431a2_df6b78ac",
       "revId": "b102aa262a0cea8cd1c48b240e64c956a7613854",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
@@ -699,6 +1419,24 @@
     },
     {
       "key": {
+        "uuid": "889fa902_584a2989",
+        "filename": "src/wgpu/webgpu_parts.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000418
+      },
+      "writtenOn": "2020-08-12T10:04:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "400b8a05_b174ba2d",
+      "revId": "b102aa262a0cea8cd1c48b240e64c956a7613854",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cd0c1725_bd52452d",
         "filename": "src/wgpu/webgpu_parts.h",
         "patchSetId": 13
@@ -710,6 +1448,24 @@
       "writtenOn": "2020-08-10T17:20:20Z",
       "side": 1,
       "message": "Why do we need friend here? (Is this called?)",
+      "revId": "b102aa262a0cea8cd1c48b240e64c956a7613854",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a03c9068_664dcf98",
+        "filename": "src/wgpu/webgpu_parts.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000418
+      },
+      "writtenOn": "2020-08-12T10:04:57Z",
+      "side": 1,
+      "message": "More consequences of the swap pattern from https://stackoverflow.com/questions/3279543/what-is-the-copy-and-swap-idiom\n\nUsing friend changes the function\u0027s namespace from inside the class to the enclosing namespace. Then, this would allow other objects using this one to call it\u0027s swap function if implementing their own swap function.",
+      "parentUuid": "cd0c1725_bd52452d",
       "revId": "b102aa262a0cea8cd1c48b240e64c956a7613854",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
@@ -730,6 +1486,24 @@
       "revId": "b102aa262a0cea8cd1c48b240e64c956a7613854",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c67a7e0d_7827474e",
+        "filename": "src/wgpu/webgpu_parts.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1000418
+      },
+      "writtenOn": "2020-08-12T10:04:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d91433ae_db55cd83",
+      "revId": "b102aa262a0cea8cd1c48b240e64c956a7613854",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     },
     {
       "key": {

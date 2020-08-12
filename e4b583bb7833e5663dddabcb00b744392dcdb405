@@ -107,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "33ffc46c_84c055f0",
+        "filename": "src/ast/transform/vertex_pulling_transform.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1000418
+      },
+      "writtenOn": "2020-08-12T10:04:57Z",
+      "side": 1,
+      "message": "Ah okay, this makes sense. I\u0027ve removed this.",
+      "parentUuid": "01425956_80c07de9",
+      "revId": "e4b583bb7833e5663dddabcb00b744392dcdb405",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "61a1d48d_899ca576",
         "filename": "src/ast/transform/vertex_pulling_transform.cc",
         "patchSetId": 6
@@ -414,6 +432,24 @@
       "revId": "e4b583bb7833e5663dddabcb00b744392dcdb405",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37275be1_ff1689c5",
+        "filename": "src/ast/transform/vertex_pulling_transform.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1000418
+      },
+      "writtenOn": "2020-08-12T10:04:57Z",
+      "side": 1,
+      "message": "Fantastic!",
+      "parentUuid": "a2e51659_cf1ed927",
+      "revId": "e4b583bb7833e5663dddabcb00b744392dcdb405",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     },
     {
       "key": {
