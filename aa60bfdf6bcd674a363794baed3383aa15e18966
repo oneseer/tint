@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "08f548ea_9e5eb8f8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000418
+      },
+      "writtenOn": "2020-08-12T10:41:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f64227e3_8535d52f",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 6
+      },
+      "revId": "aa60bfdf6bcd674a363794baed3383aa15e18966",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9bec5750_51b5636a",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 4
@@ -96,6 +120,30 @@
       "revId": "aa60bfdf6bcd674a363794baed3383aa15e18966",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d35da0de_48a4c91a",
+        "filename": "src/ast/transform/vertex_pulling_transform.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1000418
+      },
+      "writtenOn": "2020-08-12T10:41:34Z",
+      "side": 1,
+      "message": "Great idea, done!",
+      "parentUuid": "cef453e8_1b5b88cf",
+      "range": {
+        "startLine": 171,
+        "startChar": 29,
+        "endLine": 171,
+        "endChar": 54
+      },
+      "revId": "aa60bfdf6bcd674a363794baed3383aa15e18966",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     }
   ]
 }
