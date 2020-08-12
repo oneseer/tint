@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "31c36ecd_f75237c4",
+        "filename": "src/ast/transform/vertex_pulling_transform.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000418
+      },
+      "writtenOn": "2020-08-12T17:04:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8f6b916_89c4b964",
+      "revId": "d88065eb6c193f9012bda444718711d6bc1c42c2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e5aa9610_c457ca99",
         "filename": "src/ast/transform/vertex_pulling_transform.h",
         "patchSetId": 20
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "dbfbb852_649bd0b8",
+        "filename": "src/ast/transform/vertex_pulling_transform.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000418
+      },
+      "writtenOn": "2020-08-12T17:04:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5aa9610_c457ca99",
+      "revId": "d88065eb6c193f9012bda444718711d6bc1c42c2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1754053a_025ddc0d",
         "filename": "src/ast/transform/vertex_pulling_transform.h",
         "patchSetId": 20
@@ -47,6 +83,24 @@
       "writtenOn": "2020-08-12T14:10:55Z",
       "side": 1,
       "message": "does this need an `explicit`? I guess the linter didn\u0027t complain so it\u0027s fine?",
+      "revId": "d88065eb6c193f9012bda444718711d6bc1c42c2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29b4e928_0fa8f7dd",
+        "filename": "src/ast/transform/vertex_pulling_transform.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1000418
+      },
+      "writtenOn": "2020-08-12T17:04:43Z",
+      "side": 1,
+      "message": "Yea it didn\u0027t complain, I think it\u0027s alright? Leaving it not explicit allows me to pass in curly braces in the tests for wherever we need one of these. Mainly I wanted a struct before all this and like it is now it behaves as if it was a normal struct.",
+      "parentUuid": "1754053a_025ddc0d",
       "revId": "d88065eb6c193f9012bda444718711d6bc1c42c2",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true

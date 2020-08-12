@@ -493,6 +493,24 @@
     },
     {
       "key": {
+        "uuid": "25fe772f_b0096da2",
+        "filename": "src/ast/transform/vertex_pulling_transform.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1000418
+      },
+      "writtenOn": "2020-08-12T17:04:43Z",
+      "side": 1,
+      "message": "So right now we are destroying the current variable, and putting in a new Variable which isn\u0027t decorated. Trying to do it on the original, I wrote something like:\n\n      // Clear out decorations\n      v-\u003eAsDecorated()-\u003eset_decorations({});\n      // Set storage class to private\n      v-\u003eset_storage_class(StorageClass::kPrivate);\n\nBut now I realized the output AST has a decorated variable with no decorations instead of just a Variable. Do we want this behavior? We get an AST like this:\n\n DecoratedVariable{\n    Decorations{\n    }\n    var_a\n    private\n    __array__f32_2\n  }\n\nInstead of:\n\n Variable{\n    var_a\n    private\n    __array__f32_2\n  }\n\nThe way it is right now doesn\u0027t leave any dangling things it is a replacement",
+      "parentUuid": "1efa631f_000ef416",
+      "revId": "b102aa262a0cea8cd1c48b240e64c956a7613854",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fb60c683_36a25575",
         "filename": "src/ast/transform/vertex_pulling_transform.cc",
         "patchSetId": 13
@@ -931,6 +949,24 @@
     },
     {
       "key": {
+        "uuid": "a11aca96_96461439",
+        "filename": "src/ast/transform/vertex_pulling_transform.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1000418
+      },
+      "writtenOn": "2020-08-12T17:04:43Z",
+      "side": 1,
+      "message": "Right so, my intention is in the future we can do something like this:\n\nThe user requests a shader with vertex attribute type f16. This means in the shader they have somewhere\n\nvar\u003cin\u003e name : f32;\n\nAnd in the pipeline they have a vertex buffer here with f16 contiguously next to each other in memory. Now we can write a more complicated function AccessF16(pos) where pos is in bytes doing something like this:\n\n// Since AccessU32 reads at pos/4, we will get the uint corresponding to the one containing pos even if pos isn\u0027t 4-aligned\nread_expr \u003d AccessU32(pos)\nif pos % 4 \u003d\u003d 0:\n  return UnpackHalf2x16(read_expr)[0]\nelse: // pos % 4 \u003d\u003d 2, they\u0027re trying to get the second one\n  return UnpackHalf2x16(read_expr)[1]",
+      "parentUuid": "24e4ad84_76cfc57f",
+      "revId": "b102aa262a0cea8cd1c48b240e64c956a7613854",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "add27653_e4a56f95",
         "filename": "src/ast/transform/vertex_pulling_transform.cc",
         "patchSetId": 13
@@ -978,6 +1014,24 @@
       "side": 1,
       "message": "The part that confuses me is, how do we have a buffer of `u8` in WGSL? We have no concept of a `u8` buffer, which means this will be written out as `u32` which means the access\u0027s will be by element, not byte position, no?",
       "parentUuid": "9e61df7e_1763d18d",
+      "revId": "b102aa262a0cea8cd1c48b240e64c956a7613854",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d884e0b_85971313",
+        "filename": "src/ast/transform/vertex_pulling_transform.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1000418
+      },
+      "writtenOn": "2020-08-12T17:04:43Z",
+      "side": 1,
+      "message": "Seems like the confusion here was that pos was in u32, pos is in bytes and so are the rest of the fields in the vertex descriptor including array stride and attribute offset. So pos / 4 will be the u32 index (byte -\u003e u32). I added some comments.",
+      "parentUuid": "6509311c_48c15790",
       "revId": "b102aa262a0cea8cd1c48b240e64c956a7613854",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
@@ -1087,6 +1141,24 @@
       "revId": "b102aa262a0cea8cd1c48b240e64c956a7613854",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a414b9b4_089c69db",
+        "filename": "src/ast/transform/vertex_pulling_transform.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1000418
+      },
+      "writtenOn": "2020-08-12T17:04:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7297d518_26e85444",
+      "revId": "b102aa262a0cea8cd1c48b240e64c956a7613854",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     },
     {
       "key": {
@@ -1280,6 +1352,24 @@
       "revId": "b102aa262a0cea8cd1c48b240e64c956a7613854",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6b059d9_1b6a9bfb",
+        "filename": "src/ast/transform/vertex_pulling_transform.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1000418
+      },
+      "writtenOn": "2020-08-12T17:04:43Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e4e8cd8d_12e237c3",
+      "revId": "b102aa262a0cea8cd1c48b240e64c956a7613854",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     },
     {
       "key": {
@@ -1488,6 +1578,24 @@
       "side": 1,
       "message": "Or, can we `\u003d default` then if they\u0027re actually needed?",
       "parentUuid": "d8ad997e_dd74c15e",
+      "revId": "b102aa262a0cea8cd1c48b240e64c956a7613854",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a90612e3_8d3f40ff",
+        "filename": "src/wgpu/webgpu_parts.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000418
+      },
+      "writtenOn": "2020-08-12T17:04:43Z",
+      "side": 1,
+      "message": "Since we switched to using the unique ptr, we get move stuff for free now, and this problem seems to have went away. Now I just needed the ones I have in this latest patch which is much easier.",
+      "parentUuid": "4632a641_d3c8a997",
       "revId": "b102aa262a0cea8cd1c48b240e64c956a7613854",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
