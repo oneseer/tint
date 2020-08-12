@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "9839257a_1c8b7e86",
+        "filename": "src/ast/transform/vertex_pulling_transform.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000418
+      },
+      "writtenOn": "2020-08-12T17:16:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fbdefa88_17ce2bcf",
+      "revId": "32d10753a12fccfa6fd1d9fe01b42877b847f37f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "23435332_b3914ccc",
         "filename": "src/ast/transform/vertex_pulling_transform.cc",
         "patchSetId": 11
@@ -65,6 +83,24 @@
       "side": 1,
       "message": "Also, maybe we should have a setter for this. Seems fragile to rely on it. One day we\u0027ll have dynamic limits and give newer hardware 8 bind groups, or maybe more.",
       "parentUuid": "23435332_b3914ccc",
+      "revId": "32d10753a12fccfa6fd1d9fe01b42877b847f37f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "464ea8a4_2f2855c5",
+        "filename": "src/ast/transform/vertex_pulling_transform.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1000418
+      },
+      "writtenOn": "2020-08-12T17:16:27Z",
+      "side": 1,
+      "message": "Would we want something like SetPullingBufferBindingSet(index) you can call on the pass?",
+      "parentUuid": "38fd81ce_9c1f42bd",
       "revId": "32d10753a12fccfa6fd1d9fe01b42877b847f37f",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
