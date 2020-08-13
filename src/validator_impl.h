@@ -16,6 +16,7 @@
 #define SRC_VALIDATOR_IMPL_H_
 
 #include <string>
+#include <unordered_map>
 
 #include "src/ast/assignment_statement.h"
 #include "src/ast/expression.h"
@@ -98,6 +99,7 @@ class ValidatorImpl {
  private:
   std::string error_;
   ScopeStack<ast::Variable*> variable_stack_;
+  std::unordered_map<std::string, const ast::VariableList&> function_map_;
 };
 
 }  // namespace tint

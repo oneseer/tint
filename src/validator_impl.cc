@@ -50,7 +50,14 @@ bool ValidatorImpl::Validate(const ast::Module* module) {
 
 bool ValidatorImpl::ValidateFunctions(const ast::FunctionList& funcs) {
   for (const auto& func : funcs) {
-    if (!ValidateFunction(func.get())) {
+    auto* func_ptr = func.get();
+    if (function_map_.find(func_ptr->name()) != function_map_.end()) {
+      set_error(func_ptr->source(), "v-0016: function names must be unique '" +
+                                        func_ptr->name() + "'");
+      return false;
+    }
+    function_map_.emplace(func_ptr->name(), func_ptr->params());
+    if (!ValidateFunction(func_ptr)) {
       return false;
     }
   }
