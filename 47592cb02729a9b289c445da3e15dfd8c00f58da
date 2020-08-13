@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "681ced33_f7c51703",
+        "filename": "src/validator_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-13T13:24:02Z",
+      "side": 1,
+      "message": "I\u0027d suggest moving this into validate function. I\u0027d expect this receive a return statement and validate things against that.",
+      "revId": "47592cb02729a9b289c445da3e15dfd8c00f58da",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
