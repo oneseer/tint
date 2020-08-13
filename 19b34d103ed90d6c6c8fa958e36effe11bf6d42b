@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "53b8ed12_0ebd25cb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-13T17:36:46Z",
+      "side": 1,
+      "message": "The vertex pulling tests end up failing: e.g VertexPullingTransformTest.Error_InvalidEntryPoint. I think we should just remove the validation call from the vertex pulling tests.",
+      "revId": "19b34d103ed90d6c6c8fa958e36effe11bf6d42b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    }
+  ]
+}
