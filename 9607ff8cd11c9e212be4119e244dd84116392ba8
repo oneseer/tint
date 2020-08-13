@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8764d4f1_09afeaf5",
+        "filename": "src/validator_function_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-13T17:38:55Z",
+      "side": 1,
+      "message": "Maybe add a 3rd test where we return a value like f32 and the decl is `fn func -\u003e i32` so we have the void case and an actual return case.",
+      "revId": "9607ff8cd11c9e212be4119e244dd84116392ba8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
