@@ -32,7 +32,8 @@ class ValidatorImpl;
 class Validator {
  public:
   /// Constructor
-  Validator();
+  /// @param ctx is the tinit context
+  explicit Validator(Context* ctx);
   ~Validator();
 
   /// Runs the validator
@@ -49,6 +50,7 @@ class Validator {
   void set_error(const std::string& msg) { error_ = msg; }
 
  private:
+  Context& ctx_;
   std::unique_ptr<ValidatorImpl> impl_;
   std::string error_;
 };

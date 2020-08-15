@@ -22,9 +22,11 @@
 #include "src/ast/expression.h"
 #include "src/ast/identifier_expression.h"
 #include "src/ast/module.h"
+#include "src/ast/return_statement.h"
 #include "src/ast/statement.h"
 #include "src/ast/type/type.h"
 #include "src/ast/variable.h"
+#include "src/context.h"
 #include "src/scope_stack.h"
 
 namespace tint {
@@ -33,7 +35,8 @@ namespace tint {
 class ValidatorImpl {
  public:
   /// Constructor
-  ValidatorImpl();
+  /// @param ctx is the tinit context
+  explicit ValidatorImpl(Context* ctx);
   ~ValidatorImpl();
 
   /// Runs the validator
@@ -96,8 +99,13 @@ class ValidatorImpl {
   /// @returns true if no previous decleration with the |decl|'s name
   /// exist in the variable stack
   bool ValidateDeclStatement(const ast::VariableDeclStatement* decl);
+  /// Validated return statement
+  /// @param ret the return statement to check
+  /// @returns true if func ends with a return statement
+  bool ValidateReturnStatement(const ast::ReturnStatement* ret);
 
  private:
+  Context& ctx_;
   std::string error_;
   ScopeStack<ast::Variable*> variable_stack_;
   std::unordered_map<
