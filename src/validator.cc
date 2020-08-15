@@ -13,12 +13,12 @@
 // limitations under the License.
 
 #include "src/validator.h"
-
 #include "src/validator_impl.h"
 
 namespace tint {
 
-Validator::Validator() : impl_(std::make_unique<tint::ValidatorImpl>()) {}
+Validator::Validator(Context* ctx)
+    : ctx_(*ctx), impl_(std::make_unique<tint::ValidatorImpl>(ctx)) {}
 
 Validator::~Validator() = default;
 

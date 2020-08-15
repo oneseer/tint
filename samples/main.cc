@@ -434,7 +434,7 @@ int main(int argc, const char** argv) {
     return 1;
   }
 
-  tint::Validator v;
+  tint::Validator v(&ctx);
   if (!v.Validate(&mod)) {
     std::cerr << "Validation: " << v.error() << std::endl;
     return 1;
