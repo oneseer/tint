@@ -16,6 +16,24 @@
       "revId": "b172ce6e4e7fb85dad774005f36ac9d16b0c5d32",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8755d6f_004a71bb",
+        "filename": "src/validator_impl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2020-08-17T14:37:10Z",
+      "side": 1,
+      "message": "That works too. do we have a preference? I think in case that I need other info from ast::Function. Is it ok if I change it then?",
+      "parentUuid": "99e07cbd_17489137",
+      "revId": "b172ce6e4e7fb85dad774005f36ac9d16b0c5d32",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     }
   ]
 }
