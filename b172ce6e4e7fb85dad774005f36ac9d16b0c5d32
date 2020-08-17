@@ -70,6 +70,24 @@
       "revId": "b172ce6e4e7fb85dad774005f36ac9d16b0c5d32",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6d62983e_1b4fb247",
+        "filename": "src/validator_impl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-17T14:49:28Z",
+      "side": 1,
+      "message": "That would be fine, but note, that\u0027s what `ScopeStack\u003cast::Function*\u003e` gives you as well.",
+      "parentUuid": "2e85b7a5_ee66804b",
+      "revId": "b172ce6e4e7fb85dad774005f36ac9d16b0c5d32",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     }
   ]
 }
