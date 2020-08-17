@@ -16,6 +16,24 @@
       "revId": "50f85df40da4e065fc27f5ab4ab7863a03e1158a",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2899ff7e_f061d25f",
+        "filename": "src/validator_impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2020-08-17T14:35:14Z",
+      "side": 1,
+      "message": "It was my brut force approach to get the function type (it\u0027s suppose to be the last element added to the map).",
+      "parentUuid": "88365dc5_172cb0ac",
+      "revId": "50f85df40da4e065fc27f5ab4ab7863a03e1158a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
     }
   ]
 }
