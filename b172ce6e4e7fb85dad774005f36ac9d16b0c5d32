@@ -34,6 +34,24 @@
       "revId": "b172ce6e4e7fb85dad774005f36ac9d16b0c5d32",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "80f5813b_5b1e03a9",
+        "filename": "src/validator_impl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-17T14:40:05Z",
+      "side": 1,
+      "message": "My preference would be to use the ScopeStack for consistency.",
+      "parentUuid": "e8755d6f_004a71bb",
+      "revId": "b172ce6e4e7fb85dad774005f36ac9d16b0c5d32",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     }
   ]
 }
