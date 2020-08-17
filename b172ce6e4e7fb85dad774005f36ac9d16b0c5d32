@@ -88,6 +88,24 @@
       "revId": "b172ce6e4e7fb85dad774005f36ac9d16b0c5d32",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "790e872c_b7a2743f",
+        "filename": "src/validator_impl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2020-08-17T15:15:28Z",
+      "side": 1,
+      "message": "Good point, done.",
+      "parentUuid": "6d62983e_1b4fb247",
+      "revId": "b172ce6e4e7fb85dad774005f36ac9d16b0c5d32",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     }
   ]
 }
