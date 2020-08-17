@@ -34,6 +34,24 @@
       "revId": "50f85df40da4e065fc27f5ab4ab7863a03e1158a",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44ee917a_a7f57852",
+        "filename": "src/validator_impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-17T14:37:25Z",
+      "side": 1,
+      "message": "The map is unordered, so there is no guarantee it will be the last one. I you you want to store a `current_func_` pointer in the validator.",
+      "parentUuid": "2899ff7e_f061d25f",
+      "revId": "50f85df40da4e065fc27f5ab4ab7863a03e1158a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
     }
   ]
 }
