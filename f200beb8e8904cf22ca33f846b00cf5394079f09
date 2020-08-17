@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7198f2c3_d2196a36",
+        "filename": "src/type_determiner.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-17T20:35:33Z",
+      "side": 1,
+      "message": "Can you add a unit test to the type determination code for this?",
+      "revId": "f200beb8e8904cf22ca33f846b00cf5394079f09",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d3a7376_9d62df1f",
+        "filename": "src/type_determiner.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-17T20:35:33Z",
+      "side": 1,
+      "message": "Is there a `v-00yy` we can prepend here?",
+      "revId": "f200beb8e8904cf22ca33f846b00cf5394079f09",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67412285_20a6ef9b",
+        "filename": "test/function-must-be-declared-before-use-fail.wgsl",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-17T20:35:33Z",
+      "side": 1,
+      "message": "Should this test be in the CTS as opposed to the tint/test folder?",
+      "revId": "f200beb8e8904cf22ca33f846b00cf5394079f09",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
