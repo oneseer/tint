@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "82b859ae_6434a8d9",
+        "filename": "src/type_determiner.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2020-08-17T22:26:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7198f2c3_d2196a36",
+      "revId": "f200beb8e8904cf22ca33f846b00cf5394079f09",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5d3a7376_9d62df1f",
         "filename": "src/type_determiner.cc",
         "patchSetId": 2
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "20289473_b730af2d",
+        "filename": "src/type_determiner.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2020-08-17T22:26:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d3a7376_9d62df1f",
+      "revId": "f200beb8e8904cf22ca33f846b00cf5394079f09",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "67412285_20a6ef9b",
         "filename": "test/function-must-be-declared-before-use-fail.wgsl",
         "patchSetId": 2
@@ -47,6 +83,24 @@
       "writtenOn": "2020-08-17T20:35:33Z",
       "side": 1,
       "message": "Should this test be in the CTS as opposed to the tint/test folder?",
+      "revId": "f200beb8e8904cf22ca33f846b00cf5394079f09",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dff06f90_3a5fca83",
+        "filename": "test/function-must-be-declared-before-use-fail.wgsl",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2020-08-17T22:26:39Z",
+      "side": 1,
+      "message": "If it\u0027s ok, I\u0027ll move them there when I wrote a bunch.",
+      "parentUuid": "67412285_20a6ef9b",
       "revId": "f200beb8e8904cf22ca33f846b00cf5394079f09",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
