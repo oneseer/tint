@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "88365dc5_172cb0ac",
+        "filename": "src/validator_impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-17T14:23:55Z",
+      "side": 1,
+      "message": "I\u0027m not sure I understand what\u0027s happening here, why does this iterate over all functions and, essentially, set func_type to whatever was last in the map?",
+      "revId": "50f85df40da4e065fc27f5ab4ab7863a03e1158a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
