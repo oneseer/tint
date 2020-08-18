@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c4b42ab5_109d151c",
+        "filename": "src/validator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2020-08-18T16:49:43Z",
+      "side": 1,
+      "message": "@Dan, could you write an example for this case?",
+      "revId": "444df4ac9537e8c5e865c52d5e77e82a34cf69b4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
