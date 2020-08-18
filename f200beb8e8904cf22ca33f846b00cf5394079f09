@@ -104,6 +104,24 @@
       "revId": "f200beb8e8904cf22ca33f846b00cf5394079f09",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38479076_b98a4992",
+        "filename": "test/function-must-be-declared-before-use-fail.wgsl",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-18T02:08:23Z",
+      "side": 1,
+      "message": "I\u0027d suggest moving them in small chunks. Or, a few related tests at a time? A large code drop of various tests is harder to review going into the CTS.",
+      "parentUuid": "dff06f90_3a5fca83",
+      "revId": "f200beb8e8904cf22ca33f846b00cf5394079f09",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
     }
   ]
 }
