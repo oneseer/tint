@@ -16,6 +16,23 @@
       "revId": "90497df664077463add27eb41f8fd65ad0c76eff",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9900c48f_c2ff2aa5",
+        "filename": "src/writer/hlsl/generator_impl_entry_point_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-08-19T18:26:04Z",
+      "side": 1,
+      "message": "To be honest, I\u0027m baffled as to why TEXCOORD* is the right thing here.\nBut I don\u0027t have a better alternative.",
+      "revId": "90497df664077463add27eb41f8fd65ad0c76eff",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     }
   ]
 }
