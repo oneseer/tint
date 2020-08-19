@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8c0a6f04_ff61a63b",
+        "filename": "src/validator_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-19T13:39:09Z",
+      "side": 1,
+      "message": "Constructors are optional, so won\u0027t this end up failing in the case there is no constructor as validate expression will return false?",
+      "revId": "6483b6f0b11747d398aa9ffb252537128472710d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d855daa7_50b72a03",
+        "filename": "src/validator_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-19T13:39:09Z",
+      "side": 1,
+      "message": "Validate import statements",
+      "revId": "6483b6f0b11747d398aa9ffb252537128472710d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b57ba6ab_8c5c96e5",
+        "filename": "src/validator_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-19T13:39:09Z",
+      "side": 1,
+      "message": "Validate intrinsic statements\n\n(This will tie in with work the type determinator does. It checks argument counts, not not necessarily all of the types)",
+      "revId": "6483b6f0b11747d398aa9ffb252537128472710d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9fd5f81d_e3f9b0ad",
+        "filename": "src/validator_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-19T13:39:09Z",
+      "side": 1,
+      "message": "I don\u0027t actually think this is possible. I think we should just switch this around to be something like:\n\n```\nif (!expr-\u003efunc()-\u003eIsIdentifier()) {\n  set_error(expr-\u003esource(), \"Invalid function call expression\");\n  return false;\n}\n```\n\nand leave it at that for now.",
+      "revId": "6483b6f0b11747d398aa9ffb252537128472710d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f86d27f5_5a90165f",
+        "filename": "src/validator_impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-19T13:39:09Z",
+      "side": 1,
+      "message": "nit: Validates",
+      "revId": "6483b6f0b11747d398aa9ffb252537128472710d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "611177f2_59a76f34",
+        "filename": "src/validator_impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-19T13:39:09Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "6483b6f0b11747d398aa9ffb252537128472710d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
