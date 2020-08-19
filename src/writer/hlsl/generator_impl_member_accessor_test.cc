@@ -39,6 +39,59 @@ TEST_F(HlslGeneratorImplTest, EmitExpression_MemberAccessor) {
   EXPECT_EQ(g.result(), "str.mem");
 }
 
+TEST_F(HlslGeneratorImplTest, EmitExpression_MemberAccessor_StorageBuffer_Load) {
+  // struct Data {
+  //   var a : f32;
+  // };
+  // var<storage_buffer> data : Data;
+  // var b : f32 = data.a;
+  //
+  // -> float b = asfloat(data.Load(0));
+  FAIL();
+}
+
+TEST_F(HlslGeneratorImplTest, EmitExpression_MemberAccessor_StorageBuffer_Store) {
+  // struct Data {
+  //   var a : f32;
+  // };
+  // var<storage_buffer> data : Data;
+  // data.a = 2.3f;
+  //
+  // -> data.Store(0, asuint(2.3f));
+
+  FAIL();
+}
+
+TEST_F(HlslGeneratorImplTest, EmitExpression_MemberAccessor_StorageBuffer_Load_Vec3) {
+  // struct Data {
+  //   var a : vec3<f32>;
+  // };
+  // var<storage_buffer> data : Data;
+  // var b : vec3<f32> = data.a;
+  //
+  // -> float3 b = asfloat(data.Load(0));
+  FAIL();
+}
+
+TEST_F(HlslGeneratorImplTest, EmitExpression_MemberAccessor_StorageBuffer_Store_Vec3) {
+  // struct Data {
+  //   var a : vec3<f32>;
+  // };
+  // var<storage_buffer> data : Data;
+  // data.a = vec3<f32>(2.3f, 1.2f, 0.2f);
+  //
+  // -> data.Store(0, asuint(vector<float, 3>(2.3f, 1.2f, 0.2f)));
+  FAIL();
+}
+
+TEST_F(HlslGeneratorImplTest, EmitExpression_MemberAccessor_StorageBuffer_Load_MultiLevel) {
+  FAIL();
+}
+
+TEST_F(HlslGeneratorImplTest, EmitExpression_MemberAccessor_StorageBuffer_Store_MultiLevel) {
+  FAIL();
+}
+
 }  // namespace
 }  // namespace hlsl
 }  // namespace writer
