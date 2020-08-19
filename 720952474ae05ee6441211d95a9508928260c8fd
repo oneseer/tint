@@ -16,6 +16,23 @@
       "revId": "720952474ae05ee6441211d95a9508928260c8fd",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "772348e2_7d5f740d",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 810,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-08-19T17:45:10Z",
+      "side": 1,
+      "message": "Should this be dead?  Since all uniform variables should be block?\nhttps://github.com/gpuweb/gpuweb/issues/1004\n\nThen again, https://github.com/gpuweb/gpuweb/issues/1008 may push to not requiring a block decoration (and hence no struct).\n\nCould either put a TODO here, or delete this code.",
+      "revId": "720952474ae05ee6441211d95a9508928260c8fd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
     }
   ]
 }
