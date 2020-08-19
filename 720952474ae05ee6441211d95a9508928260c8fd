@@ -33,6 +33,24 @@
       "revId": "720952474ae05ee6441211d95a9508928260c8fd",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7dc4c516_9b748eee",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 810,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-19T17:51:19Z",
+      "side": 1,
+      "message": "Added a comment as the requirement to be a [[block]] isn\u0027t in the spec, so this code handles what the spec currently allows.",
+      "parentUuid": "772348e2_7d5f740d",
+      "revId": "720952474ae05ee6441211d95a9508928260c8fd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
     }
   ]
 }
