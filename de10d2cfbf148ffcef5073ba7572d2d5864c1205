@@ -16,6 +16,23 @@
       "revId": "de10d2cfbf148ffcef5073ba7572d2d5864c1205",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b7568017_150f364d",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 557,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-08-19T17:27:30Z",
+      "side": 1,
+      "message": "MSL is like HLSL:  The \"in\" variables map to entry point arguments, and the \"out\" variables become the return value of the entry point.\n\nI see you have DISABLED tests for that case, so I expect this will be addressed in a future CL.",
+      "revId": "de10d2cfbf148ffcef5073ba7572d2d5864c1205",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     }
   ]
 }
