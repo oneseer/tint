@@ -33,6 +33,24 @@
       "revId": "2927212b3d520f14036cef76622613aa1d19f1a1",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0ee8e2df_af32de4c",
+        "filename": "src/writer/hlsl/generator_impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-19T17:35:22Z",
+      "side": 1,
+      "message": "I see them as mostly internal details. I guess technically all of them are, but this is specifically just helper code.",
+      "parentUuid": "e447472f_59f01521",
+      "revId": "2927212b3d520f14036cef76622613aa1d19f1a1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     }
   ]
 }
