@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b406dcfe_a0625225",
+        "filename": "src/validator_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-08-20T21:51:36Z",
+      "side": 1,
+      "message": "I would like to avoid string comparisons. \nPlease use -\u003eIsVoid() instead.",
+      "range": {
+        "startLine": 73,
+        "startChar": 29,
+        "endLine": 73,
+        "endChar": 52
+      },
+      "revId": "212c2eb6fa6a51d625316aed8c7ab18060c570e9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
