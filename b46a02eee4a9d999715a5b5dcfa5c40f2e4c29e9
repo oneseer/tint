@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a341ff31_4718658f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-20T20:51:20Z",
+      "side": 1,
+      "message": "lgtm w/ nit.",
+      "revId": "b46a02eee4a9d999715a5b5dcfa5c40f2e4c29e9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "db4c3045_6d9312e1",
+        "filename": "src/validator_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-20T20:51:20Z",
+      "side": 1,
+      "message": "nit: I\u0027d add a comment before this if() that it _must_ come after the ValidateFunctions call to make sure the function stack is populated.",
+      "revId": "b46a02eee4a9d999715a5b5dcfa5c40f2e4c29e9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
