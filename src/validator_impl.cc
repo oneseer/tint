@@ -13,7 +13,9 @@
 // limitations under the License.
 
 #include "src/validator_impl.h"
+#include "src/ast/call_statement.h"
 #include "src/ast/function.h"
+#include "src/ast/intrinsic.h"
 #include "src/ast/type/void_type.h"
 #include "src/ast/variable_decl_statement.h"
 
@@ -145,7 +147,9 @@ bool ValidatorImpl::ValidateStatement(const ast::Statement* stmt) {
     return false;
   }
   if (stmt->IsVariableDecl()) {
-    return ValidateDeclStatement(stmt->AsVariableDecl());
+    auto* v = stmt->AsVariableDecl();
+    return ValidateDeclStatement(v) &&
+           ValidateExpression(v->variable()->constructor());
   }
   if (stmt->IsAssign()) {
     return ValidateAssign(stmt->AsAssign());
@@ -153,6 +157,37 @@ bool ValidatorImpl::ValidateStatement(const ast::Statement* stmt) {
   if (stmt->IsReturn()) {
     return ValidateReturnStatement(stmt->AsReturn());
   }
+  if (stmt->IsCall()) {
+    return ValidateCallExpr(stmt->AsCall()->expr());
+  }
+  return true;
+}
+
+bool ValidatorImpl::ValidateCallExpr(const ast::CallExpression* expr) {
+  if (expr->func()->IsIdentifier()) {
+    auto* ident = expr->func()->AsIdentifier();
+    auto func_name = ident->name();
+    if (ident->has_path()) {
+      // TODO(sarahM0): validate
+    } else if (ast::intrinsic::IsIntrinsic(ident->name())) {
+      // TODO(sarahM0): validate
+    } else {
+      if (!function_stack_.has(func_name)) {
+        set_error(expr->source(),
+                  "v-0005: function must be declared before use: '" +
+                      func_name + "'");
+        return false;
+      }
+      if (func_name == current_function_->name()) {
+        set_error(expr->source(),
+                  "v-0004: recursion is not allowed: '" + func_name + "'");
+        return false;
+      }
+    }
+  } else {
+    // TODO(sarahM0): validate
+  }
+
   return true;
 }
 
@@ -218,6 +253,9 @@ bool ValidatorImpl::ValidateExpression(const ast::Expression* expr) {
     return ValidateIdentifier(expr->AsIdentifier());
   }
 
+  if (expr->IsCall()) {
+    return ValidateCallExpr(expr->AsCall());
+  }
   return true;
 }
 
