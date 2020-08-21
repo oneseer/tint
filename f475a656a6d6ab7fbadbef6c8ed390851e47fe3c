@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "04218e01_faedf8c5",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1444,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-21T01:01:37Z",
+      "side": 1,
+      "message": "The only way I see to support that is to load each individual component separately.",
+      "parentUuid": "68d66903_46382e77",
+      "range": {
+        "startLine": 1443,
+        "startChar": 0,
+        "endLine": 1444,
+        "endChar": 69
+      },
+      "revId": "f475a656a6d6ab7fbadbef6c8ed390851e47fe3c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2c422d86_69e69d43",
         "filename": "src/writer/hlsl/generator_impl.cc",
         "patchSetId": 5
@@ -53,6 +77,24 @@
       "writtenOn": "2020-08-20T21:49:31Z",
       "side": 1,
       "message": "Should this use UnwrapAliasPtrAlias() instead?  Could expr-\u003eresult_type() be an alias type?",
+      "revId": "f475a656a6d6ab7fbadbef6c8ed390851e47fe3c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "098099e7_5ecc4bac",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1446,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-21T01:01:37Z",
+      "side": 1,
+      "message": "Probably, forgot that existed.",
+      "parentUuid": "2c422d86_69e69d43",
       "revId": "f475a656a6d6ab7fbadbef6c8ed390851e47fe3c",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
@@ -73,6 +115,24 @@
       "revId": "f475a656a6d6ab7fbadbef6c8ed390851e47fe3c",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16d88f88_e071d55a",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1464,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-21T01:01:37Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9301fd9b_b5b5a1bc",
+      "revId": "f475a656a6d6ab7fbadbef6c8ed390851e47fe3c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     },
     {
       "key": {
@@ -116,6 +176,24 @@
     },
     {
       "key": {
+        "uuid": "6a81f2b8_1cc07521",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1498,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-21T01:01:37Z",
+      "side": 1,
+      "message": "I don\u0027t think you can\u0027t swizzle a matrix, so there is no member access. For vector swizzle we don\u0027t come in here, it\u0027s handled externally.",
+      "parentUuid": "824987bf_67cd05b7",
+      "revId": "f475a656a6d6ab7fbadbef6c8ed390851e47fe3c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b0a184b5_ab97c2d1",
         "filename": "src/writer/hlsl/generator_impl.cc",
         "patchSetId": 5
@@ -150,6 +228,30 @@
       "writtenOn": "2020-08-20T21:49:31Z",
       "side": 1,
       "message": "Does this need parentheses?",
+      "range": {
+        "startLine": 1529,
+        "startChar": 11,
+        "endLine": 1529,
+        "endChar": 41
+      },
+      "revId": "f475a656a6d6ab7fbadbef6c8ed390851e47fe3c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae5202f8_cb89ef99",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1529,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-21T01:01:37Z",
+      "side": 1,
+      "message": "I don\u0027t think so, either it will be a simple scalar, or it will emit with parentheses. I\u0027ll try to add a test where the expression is a calculation.",
+      "parentUuid": "f25b82d5_6dcdcefa",
       "range": {
         "startLine": 1529,
         "startChar": 11,
@@ -225,6 +327,30 @@
     },
     {
       "key": {
+        "uuid": "aa6c4edc_4bedef7e",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1579,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-21T01:01:37Z",
+      "side": 1,
+      "message": "Exactly, there is a test for this. That `v.a.xy` will translate into a `asfloat(v.Load4(0)).xy`. So, we treat the swizzle normally, and load the prefix.",
+      "parentUuid": "28028f2b_e011fd9f",
+      "range": {
+        "startLine": 1578,
+        "startChar": 62,
+        "endLine": 1579,
+        "endChar": 42
+      },
+      "revId": "f475a656a6d6ab7fbadbef6c8ed390851e47fe3c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4712667a_9e377d6a",
         "filename": "src/writer/hlsl/generator_impl.cc",
         "patchSetId": 5
@@ -242,6 +368,24 @@
     },
     {
       "key": {
+        "uuid": "74b34e39_a20d9fe8",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1583,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-21T01:01:37Z",
+      "side": 1,
+      "message": "I\u0027m not sure if you can. I\u0027ll check what SPIRV-Cross does in this case. There is only `asfloat`, `asint`, `asuint` and `asdouble` that I see ... Maybe the matrix is loaded in pieces?  (Load only has Load{,2,3,4})",
+      "parentUuid": "4712667a_9e377d6a",
+      "revId": "f475a656a6d6ab7fbadbef6c8ed390851e47fe3c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "25fd6f61_d7307beb",
         "filename": "src/writer/hlsl/generator_impl.h",
         "patchSetId": 5
@@ -253,6 +397,24 @@
       "writtenOn": "2020-08-20T21:49:31Z",
       "side": 1,
       "message": "The implementation assumes the expr nesting bottoms out at a variable identifier, so that you can map back to a RWAddressBuffer variable.  But we\u0027ll have to handle the case where we have split the access chain, so that expr bottoms out at a pointer, and then trace back through the pointer expression.\n\nBy the way SPIR-V rules go, we can always trace back within the same function until a buffer variable reference (because you can\u0027t pass a pointer into a buffer into a user-written helper function, unless you also have VariablePointers* capabilities).\n\nSo, all that is a big change.   For now, need a TODO saying that we have the limitation that the original buffer variable reference must be nested inside the expr here.",
+      "revId": "f475a656a6d6ab7fbadbef6c8ed390851e47fe3c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cacea78d_2a1b905a",
+        "filename": "src/writer/hlsl/generator_impl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-21T01:01:37Z",
+      "side": 1,
+      "message": "I\u0027m wondering if we need to remove pointers. As far as I can see, there is no pointer in HLSL. So, I\u0027m not sure how we can represent, let alone access through it.",
+      "parentUuid": "25fd6f61_d7307beb",
       "revId": "f475a656a6d6ab7fbadbef6c8ed390851e47fe3c",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
@@ -287,6 +449,24 @@
       "writtenOn": "2020-08-20T21:49:31Z",
       "side": 1,
       "message": "Should be RegisterGlobal  by style guide... ??\nThese aren\u0027t simple enough to be considered accessors or direct mutators.\n\nhttps://google.github.io/styleguide/cppguide.html#Function_Names",
+      "revId": "f475a656a6d6ab7fbadbef6c8ed390851e47fe3c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f76107a_c1ba3266",
+        "filename": "src/writer/hlsl/generator_impl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-21T01:01:37Z",
+      "side": 1,
+      "message": "Going to leave it for now as it\u0027s internally consistent with the rest of the names",
+      "parentUuid": "92741661_e50cf1d3",
       "revId": "f475a656a6d6ab7fbadbef6c8ed390851e47fe3c",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
