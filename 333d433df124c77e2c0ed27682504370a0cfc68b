@@ -16,6 +16,29 @@
       "revId": "333d433df124c77e2c0ed27682504370a0cfc68b",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cfab5c05_5af07ae8",
+        "filename": "src/ast/type/type.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-08-21T21:16:11Z",
+      "side": 1,
+      "message": "This seems.... wrong?",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 13
+      },
+      "revId": "333d433df124c77e2c0ed27682504370a0cfc68b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
     }
   ]
 }
