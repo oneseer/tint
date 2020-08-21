@@ -16,6 +16,46 @@
       "revId": "21a2ca58b501e72a3be22e103774450eecb63fca",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e92bde29_979c007a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-08-21T21:15:01Z",
+      "side": 1,
+      "message": "Needs a re-enablement too.\nEssentially the same change is here: https://dawn-review.googlesource.com/c/tint/+/27160",
+      "revId": "21a2ca58b501e72a3be22e103774450eecb63fca",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f873ab36_68599a05",
+        "filename": "src/writer/hlsl/generator_impl_constructor_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-08-21T21:15:01Z",
+      "side": 1,
+      "message": "Re-enable too.",
+      "range": {
+        "startLine": 72,
+        "startChar": 30,
+        "endLine": 72,
+        "endChar": 39
+      },
+      "revId": "21a2ca58b501e72a3be22e103774450eecb63fca",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
     }
   ]
 }
