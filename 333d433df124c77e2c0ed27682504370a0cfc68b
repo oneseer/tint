@@ -39,6 +39,30 @@
       "revId": "333d433df124c77e2c0ed27682504370a0cfc68b",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f8cb496_07b1d363",
+        "filename": "src/ast/type/type.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2020-08-21T21:24:02Z",
+      "side": 1,
+      "message": "I agree it looks weird. I will take a look after the weekend and see why the formatter thinks this is correct.",
+      "parentUuid": "cfab5c05_5af07ae8",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 13
+      },
+      "revId": "333d433df124c77e2c0ed27682504370a0cfc68b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
     }
   ]
 }
