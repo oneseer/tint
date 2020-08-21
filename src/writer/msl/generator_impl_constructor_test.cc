@@ -69,15 +69,15 @@ TEST_F(MslGeneratorImplTest, EmitConstructor_UInt) {
   EXPECT_EQ(g.result(), "56779u");
 }
 
-TEST_F(MslGeneratorImplTest, DISABLED_EmitConstructor_Float) {
+TEST_F(MslGeneratorImplTest, EmitConstructor_Float) {
   ast::type::F32Type f32;
-  auto lit = std::make_unique<ast::FloatLiteral>(&f32, 1.5e27);
+  auto lit = std::make_unique<ast::FloatLiteral>(&f32, -1.2e-5);
   ast::ScalarConstructorExpression expr(std::move(lit));
 
   ast::Module m;
   GeneratorImpl g(&m);
   ASSERT_TRUE(g.EmitConstructor(&expr)) << g.error();
-  EXPECT_EQ(g.result(), "1.49999995e+27f");
+  EXPECT_EQ(g.result(), "-1.20000004e-05f");
 }
 
 TEST_F(MslGeneratorImplTest, EmitConstructor_Type_Float) {
