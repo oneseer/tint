@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "ab95b8a3_fb381591",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-08-21T19:05:35Z",
+      "side": 1,
+      "message": "I think I understand better.\nI have a suggestion for an improvement.  I think it\u0027s also a correctness fix to avoid potential data races.",
+      "revId": "f475a656a6d6ab7fbadbef6c8ed390851e47fe3c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "68d66903_46382e77",
         "filename": "src/writer/hlsl/generator_impl.cc",
         "patchSetId": 5
@@ -54,6 +71,30 @@
       "side": 1,
       "message": "The only way I see to support that is to load each individual component separately.",
       "parentUuid": "68d66903_46382e77",
+      "range": {
+        "startLine": 1443,
+        "startChar": 0,
+        "endLine": 1444,
+        "endChar": 69
+      },
+      "revId": "f475a656a6d6ab7fbadbef6c8ed390851e47fe3c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f83db60_33c623bb",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1444,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-08-21T19:05:35Z",
+      "side": 1,
+      "message": "I agree.  It will take some refactoring.  I suggest a TODO.",
+      "parentUuid": "04218e01_faedf8c5",
       "range": {
         "startLine": 1443,
         "startChar": 0,
@@ -188,6 +229,24 @@
       "side": 1,
       "message": "I don\u0027t think you can\u0027t swizzle a matrix, so there is no member access. For vector swizzle we don\u0027t come in here, it\u0027s handled externally.",
       "parentUuid": "824987bf_67cd05b7",
+      "revId": "f475a656a6d6ab7fbadbef6c8ed390851e47fe3c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0eea4fb_f133ff81",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1498,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-08-21T19:05:35Z",
+      "side": 1,
+      "message": "Right, no member access expression for matrix.\n\nIt still not clear why a vector access is handled elsewhere.\nI suggest a comment saying so, and an assertion or runtime check before doing the dereference.",
+      "parentUuid": "6a81f2b8_1cc07521",
       "revId": "f475a656a6d6ab7fbadbef6c8ed390851e47fe3c",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
@@ -351,6 +410,30 @@
     },
     {
       "key": {
+        "uuid": "54aa3b70_c2f88513",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1579,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-08-21T19:05:35Z",
+      "side": 1,
+      "message": "Ah, I think I missed the significance of this.\nBecause we return *false* when the composite is a vector, then we *don\u0027t* treat this member access as a storage buffer access, but \"bottom out\" at the next level up.\n\nOn the other hand, if we\u0027re only getting one element out, then we should keep on narrowing the access.  So I suggest:\n\n if (data_type-\u003eIsVector() \u0026\u0026 expr-\u003emember()-\u003ename().size() \u003e 1) {\n    // If it\u0027s a vector swizzle, then force load of the whole vector from the buffer\n    // and then decompose using the normal swizzle algorithm.\n    return false;\n }",
+      "parentUuid": "aa6c4edc_4bedef7e",
+      "range": {
+        "startLine": 1578,
+        "startChar": 62,
+        "endLine": 1579,
+        "endChar": 42
+      },
+      "revId": "f475a656a6d6ab7fbadbef6c8ed390851e47fe3c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4712667a_9e377d6a",
         "filename": "src/writer/hlsl/generator_impl.cc",
         "patchSetId": 5
@@ -386,6 +469,24 @@
     },
     {
       "key": {
+        "uuid": "e025dde8_18afd8a4",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1583,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-08-21T19:05:35Z",
+      "side": 1,
+      "message": "Ah, I was confused. You can\u0027t have a MemberAccessor on a matrix type.",
+      "parentUuid": "74b34e39_a20d9fe8",
+      "revId": "f475a656a6d6ab7fbadbef6c8ed390851e47fe3c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "25fd6f61_d7307beb",
         "filename": "src/writer/hlsl/generator_impl.h",
         "patchSetId": 5
@@ -415,6 +516,23 @@
       "side": 1,
       "message": "I\u0027m wondering if we need to remove pointers. As far as I can see, there is no pointer in HLSL. So, I\u0027m not sure how we can represent, let alone access through it.",
       "parentUuid": "25fd6f61_d7307beb",
+      "revId": "f475a656a6d6ab7fbadbef6c8ed390851e47fe3c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd5d8f89_777410d7",
+        "filename": "src/writer/hlsl/generator_impl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-08-21T19:05:35Z",
+      "side": 1,
+      "message": "Now that I understand how this bottoms out, I think this needs a bit more explanation.\nE.g.\n\n // Returns false when the composite being deconstructed is of vector type.\n\nWith my suggestion from the implemenation, it would be:\n\n // Returns false when the composite being deconstructed is of vector type and the\n // access is a swizzle expression with more than one component.",
       "revId": "f475a656a6d6ab7fbadbef6c8ed390851e47fe3c",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
@@ -467,6 +585,70 @@
       "side": 1,
       "message": "Going to leave it for now as it\u0027s internally consistent with the rest of the names",
       "parentUuid": "92741661_e50cf1d3",
+      "revId": "f475a656a6d6ab7fbadbef6c8ed390851e47fe3c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f4379eb_8f8f5f41",
+        "filename": "src/writer/hlsl/generator_impl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-08-21T19:05:35Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7f76107a_c1ba3266",
+      "revId": "f475a656a6d6ab7fbadbef6c8ed390851e47fe3c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1b36d2d1_77a4914e",
+        "filename": "src/writer/hlsl/generator_impl_member_accessor_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 701,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-08-21T19:05:35Z",
+      "side": 1,
+      "message": "Suggest adding Load_MultiLevel_SingleLetter\n\nfor the equivalent of:   data.c[2].b.y\n\nThat will differentiate between loading the whole vector and doing a composite extract, or\ngetting the pointer to the vector component and doing a scalar load.\n\nThat will make a difference for memory model, e.g. to ensure you aren\u0027t going to race with another invocation that might be writing an adjacent component.",
+      "range": {
+        "startLine": 701,
+        "startChar": 0,
+        "endLine": 701,
+        "endChar": 2
+      },
+      "revId": "f475a656a6d6ab7fbadbef6c8ed390851e47fe3c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38698eef_3d6f431f",
+        "filename": "src/writer/hlsl/generator_impl_member_accessor_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 781,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-08-21T19:05:35Z",
+      "side": 1,
+      "message": "Suggest also Store_MultiLevel_SingleLetter\n\nCorresponding to the load case suggested above.",
+      "range": {
+        "startLine": 781,
+        "startChar": 0,
+        "endLine": 781,
+        "endChar": 2
+      },
       "revId": "f475a656a6d6ab7fbadbef6c8ed390851e47fe3c",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
