@@ -107,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "43a8dbd2_8b14679c",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1444,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-24T18:37:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f83db60_33c623bb",
+      "range": {
+        "startLine": 1443,
+        "startChar": 0,
+        "endLine": 1444,
+        "endChar": 69
+      },
+      "revId": "f475a656a6d6ab7fbadbef6c8ed390851e47fe3c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2c422d86_69e69d43",
         "filename": "src/writer/hlsl/generator_impl.cc",
         "patchSetId": 5
@@ -139,6 +163,24 @@
       "revId": "f475a656a6d6ab7fbadbef6c8ed390851e47fe3c",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18a26132_47ab2658",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1446,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-24T18:37:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "098099e7_5ecc4bac",
+      "revId": "f475a656a6d6ab7fbadbef6c8ed390851e47fe3c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     },
     {
       "key": {
@@ -200,6 +242,30 @@
     },
     {
       "key": {
+        "uuid": "cbd4f123_802f2de0",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1497,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-24T18:37:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "447be6c9_54814e88",
+      "range": {
+        "startLine": 1496,
+        "startChar": 1,
+        "endLine": 1497,
+        "endChar": 52
+      },
+      "revId": "f475a656a6d6ab7fbadbef6c8ed390851e47fe3c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "824987bf_67cd05b7",
         "filename": "src/writer/hlsl/generator_impl.cc",
         "patchSetId": 5
@@ -253,6 +319,24 @@
     },
     {
       "key": {
+        "uuid": "28b63534_91421e67",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1498,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-24T18:37:17Z",
+      "side": 1,
+      "message": "Do you mean why the swizzle is handled elsewhere? It\u0027s because we can\u0027t load a .xz, we have to swizzle the loaded value.",
+      "parentUuid": "d0eea4fb_f133ff81",
+      "revId": "f475a656a6d6ab7fbadbef6c8ed390851e47fe3c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b0a184b5_ab97c2d1",
         "filename": "src/writer/hlsl/generator_impl.cc",
         "patchSetId": 5
@@ -264,6 +348,30 @@
       "writtenOn": "2020-08-20T21:49:31Z",
       "side": 1,
       "message": "I\u0027d like to see this refactored as \"GetElementStride\", and have it work on arrays and vectors, like here.\nAlso missing the matrix case.",
+      "range": {
+        "startLine": 1517,
+        "startChar": 0,
+        "endLine": 1527,
+        "endChar": 7
+      },
+      "revId": "f475a656a6d6ab7fbadbef6c8ed390851e47fe3c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12f1bf1c_12672c57",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1527,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-24T18:37:17Z",
+      "side": 1,
+      "message": "Will refactor if we find we have more usages for it.",
+      "parentUuid": "b0a184b5_ab97c2d1",
       "range": {
         "startLine": 1517,
         "startChar": 0,
@@ -323,6 +431,30 @@
     },
     {
       "key": {
+        "uuid": "cfbc5041_bae6e0cb",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1529,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-24T18:37:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae5202f8_cb89ef99",
+      "range": {
+        "startLine": 1529,
+        "startChar": 11,
+        "endLine": 1529,
+        "endChar": 41
+      },
+      "revId": "f475a656a6d6ab7fbadbef6c8ed390851e47fe3c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "07f8630c_a390856e",
         "filename": "src/writer/hlsl/generator_impl.cc",
         "patchSetId": 5
@@ -334,6 +466,24 @@
       "writtenOn": "2020-08-20T21:49:31Z",
       "side": 1,
       "message": "Suggest also saying why:  Because the content of a storage buffer is always described by a block-decorated *struct*",
+      "revId": "f475a656a6d6ab7fbadbef6c8ed390851e47fe3c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb4065fe_bb125db3",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1563,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-24T18:37:17Z",
+      "side": 1,
+      "message": "The block decorated struct doesn\u0027t matter at this point, as we may have traversed through that struct into an array or another struct at this point. But, the accessor has to be either array or member as there is no other accessor we\u0027d care about (or, really, that makes sense)",
+      "parentUuid": "07f8630c_a390856e",
       "revId": "f475a656a6d6ab7fbadbef6c8ed390851e47fe3c",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
@@ -360,6 +510,30 @@
       "revId": "f475a656a6d6ab7fbadbef6c8ed390851e47fe3c",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36bac5e3_3faf7fb4",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1577,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-24T18:37:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ae06c1e_3a97523f",
+      "range": {
+        "startLine": 1577,
+        "startChar": 32,
+        "endLine": 1577,
+        "endChar": 77
+      },
+      "revId": "f475a656a6d6ab7fbadbef6c8ed390851e47fe3c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     },
     {
       "key": {
@@ -422,6 +596,30 @@
       "side": 1,
       "message": "Ah, I think I missed the significance of this.\nBecause we return *false* when the composite is a vector, then we *don\u0027t* treat this member access as a storage buffer access, but \"bottom out\" at the next level up.\n\nOn the other hand, if we\u0027re only getting one element out, then we should keep on narrowing the access.  So I suggest:\n\n if (data_type-\u003eIsVector() \u0026\u0026 expr-\u003emember()-\u003ename().size() \u003e 1) {\n    // If it\u0027s a vector swizzle, then force load of the whole vector from the buffer\n    // and then decompose using the normal swizzle algorithm.\n    return false;\n }",
       "parentUuid": "aa6c4edc_4bedef7e",
+      "range": {
+        "startLine": 1578,
+        "startChar": 62,
+        "endLine": 1579,
+        "endChar": 42
+      },
+      "revId": "f475a656a6d6ab7fbadbef6c8ed390851e47fe3c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9130d77_90c552cf",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1579,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-24T18:37:17Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "54aa3b70_c2f88513",
       "range": {
         "startLine": 1578,
         "startChar": 62,
@@ -522,6 +720,24 @@
     },
     {
       "key": {
+        "uuid": "baacdb5c_c9243a1c",
+        "filename": "src/writer/hlsl/generator_impl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-24T18:37:17Z",
+      "side": 1,
+      "message": "Added a comment in the implementation to support pointers.",
+      "parentUuid": "cacea78d_2a1b905a",
+      "revId": "f475a656a6d6ab7fbadbef6c8ed390851e47fe3c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cd5d8f89_777410d7",
         "filename": "src/writer/hlsl/generator_impl.h",
         "patchSetId": 5
@@ -533,6 +749,24 @@
       "writtenOn": "2020-08-21T19:05:35Z",
       "side": 1,
       "message": "Now that I understand how this bottoms out, I think this needs a bit more explanation.\nE.g.\n\n // Returns false when the composite being deconstructed is of vector type.\n\nWith my suggestion from the implemenation, it would be:\n\n // Returns false when the composite being deconstructed is of vector type and the\n // access is a swizzle expression with more than one component.",
+      "revId": "f475a656a6d6ab7fbadbef6c8ed390851e47fe3c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4fcf6cc_0d55f0f8",
+        "filename": "src/writer/hlsl/generator_impl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-24T18:37:17Z",
+      "side": 1,
+      "message": "Change to add \"for which we need to execute a load instruction.\" I could see this getting expanded in the future and don\u0027t want the comment falling out of date.",
+      "parentUuid": "cd5d8f89_777410d7",
       "revId": "f475a656a6d6ab7fbadbef6c8ed390851e47fe3c",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
@@ -632,6 +866,30 @@
     },
     {
       "key": {
+        "uuid": "7828bc75_8801557f",
+        "filename": "src/writer/hlsl/generator_impl_member_accessor_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 701,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-24T18:37:17Z",
+      "side": 1,
+      "message": "The race shouldn\u0027t matter as we don\u0027t care what gets loaded into the adjacent component. (And, really, the same issue exists if we swizzle `xz` on one thread and write `y` as that would be the same race.)",
+      "parentUuid": "1b36d2d1_77a4914e",
+      "range": {
+        "startLine": 701,
+        "startChar": 0,
+        "endLine": 701,
+        "endChar": 2
+      },
+      "revId": "f475a656a6d6ab7fbadbef6c8ed390851e47fe3c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "38698eef_3d6f431f",
         "filename": "src/writer/hlsl/generator_impl_member_accessor_test.cc",
         "patchSetId": 5
@@ -652,6 +910,30 @@
       "revId": "f475a656a6d6ab7fbadbef6c8ed390851e47fe3c",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09e18b17_00aae66b",
+        "filename": "src/writer/hlsl/generator_impl_member_accessor_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 781,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-24T18:37:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "38698eef_3d6f431f",
+      "range": {
+        "startLine": 781,
+        "startChar": 0,
+        "endLine": 781,
+        "endChar": 2
+      },
+      "revId": "f475a656a6d6ab7fbadbef6c8ed390851e47fe3c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     }
   ]
 }
