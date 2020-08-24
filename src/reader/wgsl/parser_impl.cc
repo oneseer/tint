@@ -1473,12 +1473,14 @@ std::unique_ptr<ast::BlockStatement> ParserImpl::statements() {
 //   | if_stmt
 //   | switch_stmt
 //   | loop_stmt
+//   | for_stmt
 //   | func_call_stmt SEMICOLON
 //   | variable_stmt SEMICOLON
 //   | break_stmt SEMICOLON
 //   | continue_stmt SEMICOLON
 //   | DISCARD SEMICOLON
 //   | assignment_stmt SEMICOLON
+//   | body_stmt
 std::unique_ptr<ast::Statement> ParserImpl::statement() {
   auto t = peek();
   if (t.IsSemicolon()) {
@@ -1515,6 +1517,12 @@ std::unique_ptr<ast::Statement> ParserImpl::statement() {
     return nullptr;
   if (loop != nullptr)
     return loop;
+
+  auto stmt_for = for_stmt();
+  if (has_error())
+    return nullptr;
+  if (stmt_for != nullptr)
+    return stmt_for;
 
   auto func = func_call_stmt();
   if (has_error())
@@ -1587,6 +1595,12 @@ std::unique_ptr<ast::Statement> ParserImpl::statement() {
     }
     return assign;
   }
+
+  auto body = body_stmt();
+  if (has_error())
+    return nullptr;
+  if (body != nullptr)
+    return body;
 
   return nullptr;
 }
@@ -1970,6 +1984,138 @@ std::unique_ptr<ast::LoopStatement> ParserImpl::loop_stmt() {
 
   return std::make_unique<ast::LoopStatement>(source, std::move(body),
                                               std::move(continuing));
+}
+
+// for_statement
+//   : FOR PAREN_LEFT for_header PAREN_RIGHT BRACE_LEFT statements BRACE_RIGHT
+//
+// for_header
+//   : (variable_statement | assignment_statement | func_call_statement)?
+//   SEMICOLON
+//      short_circuit_or_expression? SEMICOLON
+//      (assignment_statement | func_call_statement)?
+std::unique_ptr<ast::Statement> ParserImpl::for_stmt() {
+  auto t = peek();
+  if (!t.IsFor())
+    return nullptr;
+
+  auto source = t.source();
+  next();  // Consume the peek
+
+  t = next();
+  if (!t.IsParenLeft()) {
+    set_error(t, "missing ( for for loop");
+    return nullptr;
+  }
+
+  std::unique_ptr<ast::Statement> begin = nullptr;
+  if (begin == nullptr) {
+    begin = variable_stmt();
+    if (has_error()) {
+      return nullptr;
+    }
+  }
+  if (begin == nullptr) {
+    begin = assignment_stmt();
+    if (has_error()) {
+      return nullptr;
+    }
+  }
+  if (begin == nullptr) {
+    begin = func_call_stmt();
+    if (has_error()) {
+      return nullptr;
+    }
+  }
+
+  t = next();
+  if (!t.IsSemicolon()) {
+    set_error(t, "missing first ';' for for loop");
+    return nullptr;
+  }
+
+  auto condition = logical_or_expression();
+  if (has_error()) {
+    return nullptr;
+  }
+
+  t = next();
+  if (!t.IsSemicolon()) {
+    set_error(t, "missing second ';' for for loop");
+    return nullptr;
+  }
+
+  std::unique_ptr<ast::Statement> continuing = nullptr;
+  if (continuing == nullptr) {
+    continuing = assignment_stmt();
+    if (has_error()) {
+      return nullptr;
+    }
+  }
+  if (continuing == nullptr) {
+    continuing = func_call_stmt();
+    if (has_error()) {
+      return nullptr;
+    }
+  }
+
+  t = next();
+  if (!t.IsParenRight()) {
+    set_error(t, "missing ) for for loop");
+    return nullptr;
+  }
+
+  t = next();
+  if (!t.IsBraceLeft()) {
+    set_error(t, "missing { for for loop");
+    return nullptr;
+  }
+
+  auto body = statements();
+  if (has_error())
+    return nullptr;
+
+  t = next();
+  if (!t.IsBraceRight()) {
+    set_error(t, "missing } for for loop");
+    return nullptr;
+  }
+
+  // The for statement is a syntactic sugar on top of the loop statement.
+  // We create corresponding nodes in ast with the exact same behaviour
+  // as we would expect from the for loop.
+
+  if (condition != nullptr) {
+    auto not_condition = std::make_unique<ast::UnaryOpExpression>(
+        condition->source(), ast::UnaryOp::kNot, std::move(condition));
+    auto break_stmt =
+        std::make_unique<ast::BreakStatement>(not_condition->source());
+    auto break_body =
+        std::make_unique<ast::BlockStatement>(not_condition->source());
+    break_body->append(std::move(break_stmt));
+    auto break_if_not_condition = std::make_unique<ast::IfStatement>(
+        not_condition->source(), std::move(not_condition),
+        std::move(break_body));
+    body->insert(0, std::move(break_if_not_condition));
+  }
+
+  std::unique_ptr<ast::BlockStatement> continuing_body = nullptr;
+  if (continuing != nullptr) {
+    continuing_body =
+        std::make_unique<ast::BlockStatement>(continuing->source());
+    continuing_body->append(std::move(continuing));
+  }
+  auto loop = std::make_unique<ast::LoopStatement>(source, std::move(body),
+                                                   std::move(continuing_body));
+
+  if (begin != nullptr) {
+    auto result = std::make_unique<ast::BlockStatement>(source);
+    result->append(std::move(begin));
+    result->append(std::move(loop));
+    return result;
+  } else {
+    return loop;
+  }
 }
 
 // func_call_stmt
