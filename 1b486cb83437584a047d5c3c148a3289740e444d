@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b4682396_a067b523",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000961
+      },
+      "writtenOn": "2020-08-24T12:33:42Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "1b486cb83437584a047d5c3c148a3289740e444d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0cfa95da_585c0b59",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1599,
+      "author": {
+        "id": 1000961
+      },
+      "writtenOn": "2020-08-24T12:33:42Z",
+      "side": 1,
+      "message": "This is included in the statement spec.",
+      "range": {
+        "startLine": 1599,
+        "startChar": 14,
+        "endLine": 1599,
+        "endChar": 23
+      },
+      "revId": "1b486cb83437584a047d5c3c148a3289740e444d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2203a4c4_d1c2bad5",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2013,
+      "author": {
+        "id": 1000961
+      },
+      "writtenOn": "2020-08-24T12:33:42Z",
+      "side": 1,
+      "message": "Seems that we always have to call func_call_stmt() before assignment_stmt(). In the case of a function call the assignment_stmt() will return an error saying there\u0027s no \u0027\u003d\u0027 for an assignment before we\u0027ll even try to parse a function call properly. The same applies to statement() in which the order is correct (same as here) so it works.",
+      "range": {
+        "startLine": 2013,
+        "startChar": 16,
+        "endLine": 2013,
+        "endChar": 30
+      },
+      "revId": "1b486cb83437584a047d5c3c148a3289740e444d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
