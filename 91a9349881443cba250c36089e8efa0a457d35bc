@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8a1bb07e_b46da127",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000961
+      },
+      "writtenOn": "2020-08-24T13:35:25Z",
+      "side": 1,
+      "message": "PTAL, that\u0027s the block statement moved from https://dawn-review.googlesource.com/c/tint/+/27261",
+      "revId": "91a9349881443cba250c36089e8efa0a457d35bc",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    }
+  ]
+}
