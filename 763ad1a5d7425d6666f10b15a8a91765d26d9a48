@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "794de6f8_092b6aba",
+        "filename": "src/validator_function_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-24T15:02:40Z",
+      "side": 1,
+      "message": "Let\u0027s drop the \"main\" from here, so we just have `entry_point vertex \u003d vtx_main` and make \"main\" just \"\" below.",
+      "revId": "763ad1a5d7425d6666f10b15a8a91765d26d9a48",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4905f8f_634d3928",
+        "filename": "src/validator_function_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-24T15:02:40Z",
+      "side": 1,
+      "message": "I think, technically this is allowed currently because one is `fragment` and the other is `vertex`.\n\nYou call them \u0027vtx_main\u0027 below and \u0027vtx_func\u0027 or \u0027vtx_func0\u0027 here, can we make them match?",
+      "revId": "763ad1a5d7425d6666f10b15a8a91765d26d9a48",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
