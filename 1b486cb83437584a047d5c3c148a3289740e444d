@@ -66,6 +66,30 @@
     },
     {
       "key": {
+        "uuid": "bf9fafa5_50664177",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1599,
+      "author": {
+        "id": 1000961
+      },
+      "writtenOn": "2020-08-24T15:16:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50c789ee_ea6ca8ed",
+      "range": {
+        "startLine": 1599,
+        "startChar": 14,
+        "endLine": 1599,
+        "endChar": 23
+      },
+      "revId": "1b486cb83437584a047d5c3c148a3289740e444d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "435a03fb_7369a199",
         "filename": "src/reader/wgsl/parser_impl.cc",
         "patchSetId": 6
@@ -80,6 +104,24 @@
       "revId": "1b486cb83437584a047d5c3c148a3289740e444d",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ff0257d_889eb090",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2011,
+      "author": {
+        "id": 1000961
+      },
+      "writtenOn": "2020-08-24T15:16:38Z",
+      "side": 1,
+      "message": "I though `beginning` would match `continuing` more than `begin`.",
+      "parentUuid": "435a03fb_7369a199",
+      "revId": "1b486cb83437584a047d5c3c148a3289740e444d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     },
     {
       "key": {

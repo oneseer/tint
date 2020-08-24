@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "b9eb80ef_73930078",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2007,
+      "author": {
+        "id": 1000961
+      },
+      "writtenOn": "2020-08-24T15:16:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f9a81ae_4658f39e",
+      "revId": "3827be864f54f269b070c3cee559f098304ed571",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2118583d_db700841",
         "filename": "src/reader/wgsl/parser_impl.cc",
         "patchSetId": 7
@@ -30,6 +48,24 @@
       "writtenOn": "2020-08-24T13:23:52Z",
       "side": 1,
       "message": "Can we move the code which handles the `for_header` portion out to its own function? I think you could probably make it return bool and accept a pointer to a struct which you pass in that has slots for the the initializer, condition and continuing.\n\nIt can then be tested separate from for_stmt as well.",
+      "revId": "3827be864f54f269b070c3cee559f098304ed571",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13041bd1_b5200702",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2011,
+      "author": {
+        "id": 1000961
+      },
+      "writtenOn": "2020-08-24T15:16:38Z",
+      "side": 1,
+      "message": "I made a new function which returns a unique_ptr to a ForHeader struct similarly to all the other functions in ParserImpl, not sure if this is better.\n\nI think it\u0027s better to test for_stmt and for_header together since we need a complete loop to check whether parsing returns the same.",
+      "parentUuid": "2118583d_db700841",
       "revId": "3827be864f54f269b070c3cee559f098304ed571",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "8e8c7348_bd0d2d0c",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2012,
+      "author": {
+        "id": 1000961
+      },
+      "writtenOn": "2020-08-24T15:16:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d461454d_ddda5948",
+      "revId": "3827be864f54f269b070c3cee559f098304ed571",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "42b6fa4e_c1d3e942",
         "filename": "src/reader/wgsl/parser_impl.cc",
         "patchSetId": 7
@@ -67,6 +121,24 @@
       "revId": "3827be864f54f269b070c3cee559f098304ed571",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7fded6b_988088bd",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2033,
+      "author": {
+        "id": 1000961
+      },
+      "writtenOn": "2020-08-24T15:16:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42b6fa4e_c1d3e942",
+      "revId": "3827be864f54f269b070c3cee559f098304ed571",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "ce245027_add7e40b",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2044,
+      "author": {
+        "id": 1000961
+      },
+      "writtenOn": "2020-08-24T15:16:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca80a143_59cb076b",
+      "revId": "3827be864f54f269b070c3cee559f098304ed571",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bde5e05b_8ba062f6",
         "filename": "src/reader/wgsl/parser_impl.cc",
         "patchSetId": 7
@@ -101,6 +191,24 @@
       "revId": "3827be864f54f269b070c3cee559f098304ed571",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d4f7365_50dded0b",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2064,
+      "author": {
+        "id": 1000961
+      },
+      "writtenOn": "2020-08-24T15:16:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bde5e05b_8ba062f6",
+      "revId": "3827be864f54f269b070c3cee559f098304ed571",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     },
     {
       "key": {
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "e17d236b_beb365a0",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2070,
+      "author": {
+        "id": 1000961
+      },
+      "writtenOn": "2020-08-24T15:16:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53910146_495272c0",
+      "revId": "3827be864f54f269b070c3cee559f098304ed571",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "31dcb9e2_79398e42",
         "filename": "src/reader/wgsl/parser_impl.cc",
         "patchSetId": 7
@@ -135,6 +261,24 @@
       "revId": "3827be864f54f269b070c3cee559f098304ed571",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d872399_f96c681a",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2080,
+      "author": {
+        "id": 1000961
+      },
+      "writtenOn": "2020-08-24T15:16:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "31dcb9e2_79398e42",
+      "revId": "3827be864f54f269b070c3cee559f098304ed571",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     },
     {
       "key": {
@@ -155,6 +299,24 @@
     },
     {
       "key": {
+        "uuid": "0510c819_68e3dd8f",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2086,
+      "author": {
+        "id": 1000961
+      },
+      "writtenOn": "2020-08-24T15:16:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35aa6853_abb25019",
+      "revId": "3827be864f54f269b070c3cee559f098304ed571",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2467223b_5ac68bcc",
         "filename": "src/reader/wgsl/parser_impl.cc",
         "patchSetId": 7
@@ -169,6 +331,24 @@
       "revId": "3827be864f54f269b070c3cee559f098304ed571",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5540689_f557d3bd",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2089,
+      "author": {
+        "id": 1000961
+      },
+      "writtenOn": "2020-08-24T15:16:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2467223b_5ac68bcc",
+      "revId": "3827be864f54f269b070c3cee559f098304ed571",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     },
     {
       "key": {
@@ -189,6 +369,24 @@
     },
     {
       "key": {
+        "uuid": "c77bfa90_a579960c",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2117,
+      "author": {
+        "id": 1000961
+      },
+      "writtenOn": "2020-08-24T15:16:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e7353a3_2253a58a",
+      "revId": "3827be864f54f269b070c3cee559f098304ed571",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "27e50ff4_b2f95dbc",
         "filename": "src/reader/wgsl/parser_impl_for_stmt_test.cc",
         "patchSetId": 7
@@ -203,6 +401,24 @@
       "revId": "3827be864f54f269b070c3cee559f098304ed571",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ff92286_08eb02f7",
+        "filename": "src/reader/wgsl/parser_impl_for_stmt_test.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1000961
+      },
+      "writtenOn": "2020-08-24T15:16:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27e50ff4_b2f95dbc",
+      "revId": "3827be864f54f269b070c3cee559f098304ed571",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     }
   ]
 }
