@@ -42,6 +42,47 @@
     },
     {
       "key": {
+        "uuid": "50c789ee_ea6ca8ed",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1599,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-24T13:23:52Z",
+      "side": 1,
+      "message": "Let\u0027s pull this out and land it first as a separate change. This is adding block statements into the grammar which is separate from for loops.",
+      "parentUuid": "0cfa95da_585c0b59",
+      "range": {
+        "startLine": 1599,
+        "startChar": 14,
+        "endLine": 1599,
+        "endChar": 23
+      },
+      "revId": "1b486cb83437584a047d5c3c148a3289740e444d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "435a03fb_7369a199",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2011,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-24T13:23:52Z",
+      "side": 1,
+      "message": "Why rename the variable?",
+      "revId": "1b486cb83437584a047d5c3c148a3289740e444d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2203a4c4_d1c2bad5",
         "filename": "src/reader/wgsl/parser_impl.cc",
         "patchSetId": 6

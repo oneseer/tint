@@ -1,0 +1,191 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3f9a81ae_4658f39e",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2007,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-24T13:23:52Z",
+      "side": 1,
+      "message": "maybe \u0027missing for loop (\u0027",
+      "revId": "3827be864f54f269b070c3cee559f098304ed571",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2118583d_db700841",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2011,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-24T13:23:52Z",
+      "side": 1,
+      "message": "Can we move the code which handles the `for_header` portion out to its own function? I think you could probably make it return bool and accept a pointer to a struct which you pass in that has slots for the the initializer, condition and continuing.\n\nIt can then be tested separate from for_stmt as well.",
+      "revId": "3827be864f54f269b070c3cee559f098304ed571",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d461454d_ddda5948",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2012,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-24T13:23:52Z",
+      "side": 1,
+      "message": "Rename `beginning` to `initializer`",
+      "revId": "3827be864f54f269b070c3cee559f098304ed571",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42b6fa4e_c1d3e942",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2033,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-24T13:23:52Z",
+      "side": 1,
+      "message": "nit: \u0027missing \u0027;\u0027 after initializer in for loop\u0027",
+      "revId": "3827be864f54f269b070c3cee559f098304ed571",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca80a143_59cb076b",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2044,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-24T13:23:52Z",
+      "side": 1,
+      "message": "nit: \u0027missing \u0027;\u0027 after condition in for loop\u0027",
+      "revId": "3827be864f54f269b070c3cee559f098304ed571",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bde5e05b_8ba062f6",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2064,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-24T13:23:52Z",
+      "side": 1,
+      "message": "\u0027missing for loop )\u0027",
+      "revId": "3827be864f54f269b070c3cee559f098304ed571",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53910146_495272c0",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2070,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-24T13:23:52Z",
+      "side": 1,
+      "message": "\u0027missing for loop {\u0027",
+      "revId": "3827be864f54f269b070c3cee559f098304ed571",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31dcb9e2_79398e42",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2080,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-24T13:23:52Z",
+      "side": 1,
+      "message": "\u0027missing for loop }\u0027",
+      "revId": "3827be864f54f269b070c3cee559f098304ed571",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35aa6853_abb25019",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2086,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-24T13:23:52Z",
+      "side": 1,
+      "message": "nit: \u0027from the loop statement\u0027",
+      "revId": "3827be864f54f269b070c3cee559f098304ed571",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e7353a3_2253a58a",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2117,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-24T13:23:52Z",
+      "side": 1,
+      "message": "The \u0027if\u0027 returns, so you can remove the else and just `return loop;` at the end of the method.",
+      "revId": "3827be864f54f269b070c3cee559f098304ed571",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27e50ff4_b2f95dbc",
+        "filename": "src/reader/wgsl/parser_impl_for_stmt_test.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-24T13:23:52Z",
+      "side": 1,
+      "message": "Can you add some tests for invalid statements in each of the initializer, condition and continuing sections of the for, and a for with an invalid body statement.",
+      "revId": "3827be864f54f269b070c3cee559f098304ed571",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
