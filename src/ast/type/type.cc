@@ -48,7 +48,11 @@ Type* Type::UnwrapPtrIfNeeded() {
 Type* Type::UnwrapAliasesIfNeeded() {
   auto* where = this;
   while (where->IsAlias()) {
+    // clang-format off
+    // git cl format for some reason wants to give this line strange
+    // indenting.
     where = where->AsAlias()->type();
+    // clang-format on
   }
   return where;
 }
