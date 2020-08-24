@@ -16,6 +16,23 @@
       "revId": "0263bec00c3335609c9a637f5a912663d9cddfa7",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8ac648b8_581ec90b",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1996,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-24T17:56:27Z",
+      "side": 1,
+      "message": "nit: \u003d default;",
+      "revId": "0263bec00c3335609c9a637f5a912663d9cddfa7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
     }
   ]
 }
