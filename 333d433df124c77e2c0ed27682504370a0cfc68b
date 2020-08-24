@@ -63,6 +63,30 @@
       "revId": "333d433df124c77e2c0ed27682504370a0cfc68b",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca752b71_bb9255e3",
+        "filename": "src/ast/type/type.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2020-08-24T19:55:07Z",
+      "side": 1,
+      "message": "So this I think might some sort of bug in clang-format-diff.py or in clang-format when handling diffs. I am unable to reproduce this change when running clang-format directly on the file.",
+      "parentUuid": "1f8cb496_07b1d363",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 13
+      },
+      "revId": "333d433df124c77e2c0ed27682504370a0cfc68b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
     }
   ]
 }
