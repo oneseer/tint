@@ -155,6 +155,23 @@
     },
     {
       "key": {
+        "uuid": "2467223b_5ac68bcc",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2089,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2020-08-24T13:35:09Z",
+      "side": 1,
+      "message": "nit: in the past I\u0027ve found it useful to comment before each such lines detailing what we\u0027re building (though some things can be grouped together):\n\n // !cond\n\n // { break; }\n\n // if (!cond) {break;}",
+      "revId": "3827be864f54f269b070c3cee559f098304ed571",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7e7353a3_2253a58a",
         "filename": "src/reader/wgsl/parser_impl.cc",
         "patchSetId": 7
