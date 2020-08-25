@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1e8fdea8_3d6cc407",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-25T13:07:25Z",
+      "side": 1,
+      "message": "I\u0027m guessing the test failures are because v() is a nullptr which should get fixed in the prior CL.",
+      "revId": "2744c11a40d88fb3febb53852f2912f765ea6248",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    }
+  ]
+}
