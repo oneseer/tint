@@ -207,6 +207,10 @@ class GeneratorImpl : public TextGenerator {
   /// @param expr the expression to check
   /// @returns true if the accessor is accessing a storage buffer
   bool is_storage_buffer_access(ast::ArrayAccessorExpression* expr);
+  /// Generates the string representation of the byte offset calculation
+  /// @param expr the expression to use to build the calculation
+  /// @returns the generated expression string, or blank on error
+  std::string generate_byte_offset(ast::Expression* expr);
   /// Registers the given global with the generator
   /// @param global the global to register
   void register_global(ast::Variable* global);
