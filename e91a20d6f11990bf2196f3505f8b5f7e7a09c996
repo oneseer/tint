@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "16a3654a_56e71876",
+        "filename": "src/validator_function_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-25T15:15:18Z",
+      "side": 1,
+      "message": "need to remove here and on 332 as well. Just set to \"\".",
+      "revId": "e91a20d6f11990bf2196f3505f8b5f7e7a09c996",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
