@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3d10f8e9_2758426f",
+        "filename": "src/validator_test_helper.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-25T14:02:32Z",
+      "side": 1,
+      "message": "Can these move to the initializer list?",
+      "revId": "ee96a8370fe7fd9933bbc2422fc3365fad710401",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
