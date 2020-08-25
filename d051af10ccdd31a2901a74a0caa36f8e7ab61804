@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2671dbc3_94bff83c",
+        "filename": "src/validator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-25T19:06:51Z",
+      "side": 1,
+      "message": "If we only use it here, we could make entry_point_map_ local to this function, don\u0027t need to store it in the validator impl..",
+      "revId": "d051af10ccdd31a2901a74a0caa36f8e7ab61804",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a8c1431_92072bf4",
+        "filename": "src/validator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-25T19:06:51Z",
+      "side": 1,
+      "message": "nit: {}\u0027s",
+      "revId": "d051af10ccdd31a2901a74a0caa36f8e7ab61804",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
