@@ -120,6 +120,7 @@ class ValidatorImpl {
   std::string error_;
   ScopeStack<ast::Variable*> variable_stack_;
   ScopeStack<ast::Function*> function_stack_;
+  ScopeStack<ast::PipelineStage> entry_point_map_;
   ast::Function* current_function_ = nullptr;
 };
 
