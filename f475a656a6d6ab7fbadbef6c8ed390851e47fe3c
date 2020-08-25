@@ -875,6 +875,24 @@
     },
     {
       "key": {
+        "uuid": "c1ceeff0_16695faf",
+        "filename": "src/writer/hlsl/generator_impl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-25T20:15:05Z",
+      "side": 1,
+      "message": "I think if we extend in that way we\u0027ll renaming the method to be something more generic then `is_storage_buffer_access` and we can update the comment at that point.",
+      "parentUuid": "c3b3eb09_f1b671de",
+      "revId": "f475a656a6d6ab7fbadbef6c8ed390851e47fe3c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "997171d4_c0929d2c",
         "filename": "src/writer/hlsl/generator_impl.h",
         "patchSetId": 5
@@ -1004,6 +1022,30 @@
       "side": 1,
       "message": "For the .x vs .y case, the race does matter: it\u0027s undefined behaviour if it occurs.\n\nFor the .xz swizzle, this is using a high level language is not precise enough to make a judgement.  (The language isn\u0027t clear about what locations are accessed).  Also, it\u0027s a different program and so doesn\u0027t bear on the judgement about the .x vs .y case.\n\nBut we can close this discussion, as you\u0027ve addressed my concern in the actual functionality.",
       "parentUuid": "7828bc75_8801557f",
+      "range": {
+        "startLine": 701,
+        "startChar": 0,
+        "endLine": 701,
+        "endChar": 2
+      },
+      "revId": "f475a656a6d6ab7fbadbef6c8ed390851e47fe3c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "023e6342_f20d5fd5",
+        "filename": "src/writer/hlsl/generator_impl_member_accessor_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 701,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-25T20:15:05Z",
+      "side": 1,
+      "message": "But if .x vs .y races, it\u0027s a programmer error and nothing I can do about it.",
+      "parentUuid": "afe0a213_56f15987",
       "range": {
         "startLine": 701,
         "startChar": 0,

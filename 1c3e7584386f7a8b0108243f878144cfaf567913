@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "df58d63e_63cb4fa3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-25T20:15:05Z",
+      "side": 1,
+      "message": "It does, just the naming was poor. Changed the \u0027a\u0027 to a \u0027g\u0027 as I wanted to make sure a test was using the RGBA letting.",
+      "parentUuid": "0a31d9e0_143c38fa",
+      "revId": "1c3e7584386f7a8b0108243f878144cfaf567913",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7d1a5f4a_f344e204",
         "filename": "src/writer/hlsl/generator_impl_member_accessor_test.cc",
         "patchSetId": 8
@@ -30,6 +48,30 @@
       "writtenOn": "2020-08-25T20:04:36Z",
       "side": 1,
       "message": "I wanted a single-letter vector member access here, one of .x through .w",
+      "range": {
+        "startLine": 835,
+        "startChar": 0,
+        "endLine": 835,
+        "endChar": 56
+      },
+      "revId": "1c3e7584386f7a8b0108243f878144cfaf567913",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90166e1d_8d85b996",
+        "filename": "src/writer/hlsl/generator_impl_member_accessor_test.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 835,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-25T20:15:05Z",
+      "side": 1,
+      "message": "This is that, but I see the naming is confusing. We\u0027re accessing the `a` component of the vector `b` in `data.c`.",
+      "parentUuid": "7d1a5f4a_f344e204",
       "range": {
         "startLine": 835,
         "startChar": 0,
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "570f7c60_9df344ac",
+        "filename": "src/writer/hlsl/generator_impl_member_accessor_test.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 839,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-25T20:15:05Z",
+      "side": 1,
+      "message": "`data.c.a` is a `vec3` but `data.c.b.a` is the `a` component of the `b` vector.",
+      "parentUuid": "8ddec48d_0ed84369",
+      "range": {
+        "startLine": 839,
+        "startChar": 38,
+        "endLine": 839,
+        "endChar": 42
+      },
+      "revId": "1c3e7584386f7a8b0108243f878144cfaf567913",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cd0c4254_24d96fb3",
         "filename": "src/writer/hlsl/generator_impl_member_accessor_test.cc",
         "patchSetId": 8
@@ -85,6 +151,30 @@
       "revId": "1c3e7584386f7a8b0108243f878144cfaf567913",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44cdd05b_c5790478",
+        "filename": "src/writer/hlsl/generator_impl_member_accessor_test.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1031,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-25T20:15:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd0c4254_24d96fb3",
+      "range": {
+        "startLine": 1031,
+        "startChar": 7,
+        "endLine": 1031,
+        "endChar": 20
+      },
+      "revId": "1c3e7584386f7a8b0108243f878144cfaf567913",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     }
   ]
 }
