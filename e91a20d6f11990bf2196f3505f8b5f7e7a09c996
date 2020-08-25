@@ -16,6 +16,24 @@
       "revId": "e91a20d6f11990bf2196f3505f8b5f7e7a09c996",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d298272_c744df19",
+        "filename": "src/validator_function_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2020-08-25T15:31:46Z",
+      "side": 1,
+      "message": "oh I see! I thought thats a typo :))",
+      "parentUuid": "16a3654a_56e71876",
+      "revId": "e91a20d6f11990bf2196f3505f8b5f7e7a09c996",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
     }
   ]
 }
