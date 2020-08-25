@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0a31d9e0_143c38fa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-08-25T20:04:36Z",
+      "side": 1,
+      "message": "Almost there.\nThe EmitExpression_MemberAccessor_StorageBuffer_Load_MultiLevel_Swizzle_SingleLetter test doesn\u0027t actually exercise a single-letter vector-member-access as I had wanted.\n\nOtherwise, there are couple of nits. ",
+      "revId": "1c3e7584386f7a8b0108243f878144cfaf567913",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7d1a5f4a_f344e204",
+        "filename": "src/writer/hlsl/generator_impl_member_accessor_test.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 835,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-08-25T20:04:36Z",
+      "side": 1,
+      "message": "I wanted a single-letter vector member access here, one of .x through .w",
+      "range": {
+        "startLine": 835,
+        "startChar": 0,
+        "endLine": 835,
+        "endChar": 56
+      },
+      "revId": "1c3e7584386f7a8b0108243f878144cfaf567913",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ddec48d_0ed84369",
+        "filename": "src/writer/hlsl/generator_impl_member_accessor_test.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 839,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-08-25T20:04:36Z",
+      "side": 1,
+      "message": "Isn\u0027t .a a vec3\u003cf32\u003e  ?",
+      "range": {
+        "startLine": 839,
+        "startChar": 38,
+        "endLine": 839,
+        "endChar": 42
+      },
+      "revId": "1c3e7584386f7a8b0108243f878144cfaf567913",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd0c4254_24d96fb3",
+        "filename": "src/writer/hlsl/generator_impl_member_accessor_test.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1031,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-08-25T20:04:36Z",
+      "side": 1,
+      "message": "nit:  This no longer lines up with the expected outcome.",
+      "range": {
+        "startLine": 1031,
+        "startChar": 7,
+        "endLine": 1031,
+        "endChar": 20
+      },
+      "revId": "1c3e7584386f7a8b0108243f878144cfaf567913",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}

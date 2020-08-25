@@ -337,6 +337,24 @@
     },
     {
       "key": {
+        "uuid": "869e6649_975a09bf",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1498,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-08-25T20:04:36Z",
+      "side": 1,
+      "message": "Right, that was clarified by the better method comment and me reading the code more carefully.",
+      "parentUuid": "28b63534_91421e67",
+      "revId": "f475a656a6d6ab7fbadbef6c8ed390851e47fe3c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b0a184b5_ab97c2d1",
         "filename": "src/writer/hlsl/generator_impl.cc",
         "patchSetId": 5
@@ -381,6 +399,30 @@
       "revId": "f475a656a6d6ab7fbadbef6c8ed390851e47fe3c",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a97d252d_55b53477",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1527,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-08-25T20:04:36Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "12f1bf1c_12672c57",
+      "range": {
+        "startLine": 1517,
+        "startChar": 0,
+        "endLine": 1527,
+        "endChar": 7
+      },
+      "revId": "f475a656a6d6ab7fbadbef6c8ed390851e47fe3c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     },
     {
       "key": {
@@ -487,6 +529,24 @@
       "revId": "f475a656a6d6ab7fbadbef6c8ed390851e47fe3c",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c973ae9f_2f74fe37",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1563,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-08-25T20:04:36Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "cb4065fe_bb125db3",
+      "revId": "f475a656a6d6ab7fbadbef6c8ed390851e47fe3c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     },
     {
       "key": {
@@ -632,6 +692,30 @@
     },
     {
       "key": {
+        "uuid": "45f8efee_f1fa485d",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1579,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-08-25T20:04:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9130d77_90c552cf",
+      "range": {
+        "startLine": 1578,
+        "startChar": 62,
+        "endLine": 1579,
+        "endChar": 42
+      },
+      "revId": "f475a656a6d6ab7fbadbef6c8ed390851e47fe3c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4712667a_9e377d6a",
         "filename": "src/writer/hlsl/generator_impl.cc",
         "patchSetId": 5
@@ -773,6 +857,24 @@
     },
     {
       "key": {
+        "uuid": "c3b3eb09_f1b671de",
+        "filename": "src/writer/hlsl/generator_impl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-08-25T20:04:36Z",
+      "side": 1,
+      "message": "Fair point on not getting out of date.\nnit:  But I think it should be generalized to any memory access, e.g. Load, Store, or later an atomic ?",
+      "parentUuid": "b4fcf6cc_0d55f0f8",
+      "revId": "f475a656a6d6ab7fbadbef6c8ed390851e47fe3c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "997171d4_c0929d2c",
         "filename": "src/writer/hlsl/generator_impl.h",
         "patchSetId": 5
@@ -887,6 +989,30 @@
       "revId": "f475a656a6d6ab7fbadbef6c8ed390851e47fe3c",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "afe0a213_56f15987",
+        "filename": "src/writer/hlsl/generator_impl_member_accessor_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 701,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-08-25T20:04:36Z",
+      "side": 1,
+      "message": "For the .x vs .y case, the race does matter: it\u0027s undefined behaviour if it occurs.\n\nFor the .xz swizzle, this is using a high level language is not precise enough to make a judgement.  (The language isn\u0027t clear about what locations are accessed).  Also, it\u0027s a different program and so doesn\u0027t bear on the judgement about the .x vs .y case.\n\nBut we can close this discussion, as you\u0027ve addressed my concern in the actual functionality.",
+      "parentUuid": "7828bc75_8801557f",
+      "range": {
+        "startLine": 701,
+        "startChar": 0,
+        "endLine": 701,
+        "endChar": 2
+      },
+      "revId": "f475a656a6d6ab7fbadbef6c8ed390851e47fe3c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     },
     {
       "key": {
