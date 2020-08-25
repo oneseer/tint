@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "20bc0931_a0d34843",
+        "filename": "src/validator_test_helper.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-25T13:05:45Z",
+      "side": 1,
+      "message": "Does v_ need to be created here as well?\n\n(this can be done in the initializer list:\n\n```\nValidatorTestHelper() : v_(std::make_unique\u003cValidatorImpl\u003e(...), td_(std::make_unique\u003cTypeDeterminer\u003e(\u0026ctx_, \u0026mod_) {}\n```",
+      "revId": "a09800211de22c4e068629feb9ac421b68694fee",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c65dd23_dd6b6b7c",
+        "filename": "src/validator_test_helper.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-25T13:05:45Z",
+      "side": 1,
+      "message": "nit: blank line before.",
+      "revId": "a09800211de22c4e068629feb9ac421b68694fee",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
