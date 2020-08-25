@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3a6747d6_97f229e8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-25T14:14:19Z",
+      "side": 1,
+      "message": "Feel free to commit this and do followups for other types of restricted module scoped storage classes.",
+      "revId": "e48f85b8a733b4f3c6cf3d66f10531548cb2a387",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    }
+  ]
+}
