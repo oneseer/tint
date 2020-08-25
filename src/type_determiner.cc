@@ -43,7 +43,9 @@
 #include "src/ast/type/f32_type.h"
 #include "src/ast/type/matrix_type.h"
 #include "src/ast/type/pointer_type.h"
+#include "src/ast/type/storage_texture_type.h"
 #include "src/ast/type/struct_type.h"
+#include "src/ast/type/texture_type.h"
 #include "src/ast/type/vector_type.h"
 #include "src/ast/type_constructor_expression.h"
 #include "src/ast/unary_op_expression.h"
@@ -566,6 +568,30 @@ bool TypeDeterminer::DetermineIntrinsic(const std::string& name,
     } else {
       expr->func()->set_result_type(bool_type);
     }
+    return true;
+  }
+  if (ast::intrinsic::IsTextureOperationIntrinsic(name)) {
+    uint32_t num_of_params =
+        (name == "texture_load" || name == "texture_sample") ? 3 : 4;
+    if (expr->params().size() != num_of_params) {
+      set_error(expr->source(), "incorrect number of parameters for " + name);
+      return false;
+    }
+
+    if (name == "texture_sample_compare") {
+      expr->func()->set_result_type(
+          ctx_.type_mgr().Get(std::make_unique<ast::type::F32Type>()));
+    } else {
+      auto& texture_param = expr->params()[0];
+      if (!DetermineResultType(texture_param.get())) {
+        return false;
+      }
+      auto* texture_type =
+          texture_param->result_type()->AsTexture()->AsStorage()->type();
+      expr->func()->set_result_type(ctx_.type_mgr().Get(
+          std::make_unique<ast::type::VectorType>(texture_type, 4)));
+    }
+
     return true;
   }
   if (name == "dot") {
