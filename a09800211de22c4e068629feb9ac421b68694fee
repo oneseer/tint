@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "2c4da1ab_8507911f",
+        "filename": "src/validator_test_helper.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2020-08-25T14:03:56Z",
+      "side": 1,
+      "message": "bots were failing when I used the inline version, chromium style guide was complaining: doing complex constructor as inline. (or something like this)",
+      "parentUuid": "3416815d_8fdbd242",
+      "revId": "a09800211de22c4e068629feb9ac421b68694fee",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1c65dd23_dd6b6b7c",
         "filename": "src/validator_test_helper.cc",
         "patchSetId": 8
