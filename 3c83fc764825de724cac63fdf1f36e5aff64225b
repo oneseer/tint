@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e78cc457_cfbbe9ea",
+        "filename": "src/validator_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-25T13:02:53Z",
+      "side": 1,
+      "message": "This also can\u0027t be Function. dneto@, can module scope variables be Private?",
+      "revId": "3c83fc764825de724cac63fdf1f36e5aff64225b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8fc34335_5ebffe6b",
+        "filename": "src/validator_impl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-25T13:02:53Z",
+      "side": 1,
+      "message": "nit: s/globals/global",
+      "revId": "3c83fc764825de724cac63fdf1f36e5aff64225b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
