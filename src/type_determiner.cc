@@ -41,9 +41,14 @@
 #include "src/ast/type/array_type.h"
 #include "src/ast/type/bool_type.h"
 #include "src/ast/type/f32_type.h"
+#include "src/ast/type/i32_type.h"
 #include "src/ast/type/matrix_type.h"
 #include "src/ast/type/pointer_type.h"
+#include "src/ast/type/sampled_texture_type.h"
+#include "src/ast/type/storage_texture_type.h"
 #include "src/ast/type/struct_type.h"
+#include "src/ast/type/texture_type.h"
+#include "src/ast/type/u32_type.h"
 #include "src/ast/type/vector_type.h"
 #include "src/ast/type_constructor_expression.h"
 #include "src/ast/unary_op_expression.h"
@@ -567,6 +572,101 @@ bool TypeDeterminer::DetermineIntrinsic(const std::string& name,
       expr->func()->set_result_type(bool_type);
     }
     return true;
+  }
+  if (ast::intrinsic::IsTextureOperationIntrinsic(name)) {
+    uint32_t num_of_params =
+        (name == "texture_load" || name == "texture_sample") ? 3 : 4;
+    if (expr->params().size() != num_of_params) {
+      set_error(expr->source(),
+                "incorrect number of parameters for " + name + ", got " +
+                    std::to_string(expr->params().size()) + " and expected " +
+                    std::to_string(num_of_params));
+      return false;
+    }
+
+    if (name == "texture_sample_compare") {
+      expr->func()->set_result_type(
+          ctx_.type_mgr().Get(std::make_unique<ast::type::F32Type>()));
+      return true;
+    }
+
+    auto& texture_param = expr->params()[0];
+    if (!DetermineResultType(texture_param.get())) {
+      return false;
+    }
+    if (!texture_param->result_type()->UnwrapPtrIfNeeded()->IsTexture()) {
+      set_error(expr->source(), "invalid first argument for " + name);
+      return false;
+    }
+    auto texture =
+        texture_param->result_type()->UnwrapPtrIfNeeded()->AsTexture();
+
+    if (texture->IsStorage()) {
+      switch (texture->AsStorage()->image_format()) {
+        case ast::type::ImageFormat::kR8Unorm:
+        case ast::type::ImageFormat::kRg8Unorm:
+        case ast::type::ImageFormat::kRgba8Unorm:
+        case ast::type::ImageFormat::kRgba8UnormSrgb:
+        case ast::type::ImageFormat::kBgra8Unorm:
+        case ast::type::ImageFormat::kBgra8UnormSrgb:
+        case ast::type::ImageFormat::kRgb10A2Unorm:
+        case ast::type::ImageFormat::kR8Uint:
+        case ast::type::ImageFormat::kR16Uint:
+        case ast::type::ImageFormat::kRg8Uint:
+        case ast::type::ImageFormat::kR32Uint:
+        case ast::type::ImageFormat::kRg16Uint:
+        case ast::type::ImageFormat::kRgba8Uint:
+        case ast::type::ImageFormat::kRg32Uint:
+        case ast::type::ImageFormat::kRgba16Uint:
+        case ast::type::ImageFormat::kRgba32Uint: {
+          ast::type::U32Type u32;
+          expr->func()->set_result_type(ctx_.type_mgr().Get(
+              std::make_unique<ast::type::VectorType>(&u32, 4)));
+          return true;
+        }
+
+        case ast::type::ImageFormat::kR8Snorm:
+        case ast::type::ImageFormat::kRg8Snorm:
+        case ast::type::ImageFormat::kRgba8Snorm:
+        case ast::type::ImageFormat::kR8Sint:
+        case ast::type::ImageFormat::kR16Sint:
+        case ast::type::ImageFormat::kRg8Sint:
+        case ast::type::ImageFormat::kR32Sint:
+        case ast::type::ImageFormat::kRg16Sint:
+        case ast::type::ImageFormat::kRgba8Sint:
+        case ast::type::ImageFormat::kRg32Sint:
+        case ast::type::ImageFormat::kRgba16Sint:
+        case ast::type::ImageFormat::kRgba32Sint: {
+          ast::type::I32Type i32;
+          expr->func()->set_result_type(ctx_.type_mgr().Get(
+              std::make_unique<ast::type::VectorType>(&i32, 4)));
+          return true;
+        }
+
+        case ast::type::ImageFormat::kR16Float:
+        case ast::type::ImageFormat::kR32Float:
+        case ast::type::ImageFormat::kRg16Float:
+        case ast::type::ImageFormat::kRg11B10Float:
+        case ast::type::ImageFormat::kRg32Float:
+        case ast::type::ImageFormat::kRgba16Float:
+        case ast::type::ImageFormat::kRgba32Float: {
+          ast::type::F32Type f32;
+          expr->func()->set_result_type(ctx_.type_mgr().Get(
+              std::make_unique<ast::type::VectorType>(&f32, 4)));
+          return true;
+        }
+      }
+    }
+
+    if (texture->IsSampled()) {
+      expr->func()->set_result_type(
+          ctx_.type_mgr().Get(std::make_unique<ast::type::VectorType>(
+              texture->AsSampled()->type(), 4)));
+      return true;
+    }
+
+    set_error(expr->source(), "invalid texture for " + name);
+    return false;
   }
   if (name == "dot") {
     expr->func()->set_result_type(
