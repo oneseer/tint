@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fa058c9c_2b985327",
+        "filename": "src/type_determiner.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 578,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-25T17:20:24Z",
+      "side": 1,
+      "message": "Add a \"got (%d) expected (%d)\" into the error as well.",
+      "revId": "a34ff17665944565c91ffe0830d271fd28a1c7b5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "deee6c6c_2d54181d",
+        "filename": "src/type_determiner.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 587,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-25T17:20:24Z",
+      "side": 1,
+      "message": "nit: we\u0027ve been adding {}\u0027s even if the body is a single statement.",
+      "revId": "a34ff17665944565c91ffe0830d271fd28a1c7b5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc966ff6_16a619ac",
+        "filename": "src/type_determiner.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 596,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-25T17:20:24Z",
+      "side": 1,
+      "message": "nit: {}\u0027s",
+      "revId": "a34ff17665944565c91ffe0830d271fd28a1c7b5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21f708ff_ccb82799",
+        "filename": "src/type_determiner.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-25T17:20:24Z",
+      "side": 1,
+      "message": "Let\u0027s make this check explicit and have the else return an error. There is currently an outstanding PR to add another multisample texture type to WGSL so we don\u0027t want to treat them as depth accidentally.",
+      "revId": "a34ff17665944565c91ffe0830d271fd28a1c7b5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
