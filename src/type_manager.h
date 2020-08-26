@@ -19,6 +19,7 @@
 #include <string>
 #include <unordered_map>
 
+#include "src/ast/type/storage_texture_type.h"
 #include "src/ast/type/type.h"
 
 namespace tint {
@@ -37,12 +38,14 @@ class TypeManager {
   /// @return the pointer to the registered type
   ast::type::Type* Get(std::unique_ptr<ast::type::Type> type);
 
-  /// Returns the type map, for testing purposes.
+  /// Returns the type map
   /// @returns the mapping from name string to type.
   const std::unordered_map<std::string, std::unique_ptr<ast::type::Type>>&
-  TypesForTesting() {
+  types() {
     return types_;
   }
+
+  void DetermineStorageTextureSubtype(ast::type::StorageTextureType* tex);
 
  private:
   std::unordered_map<std::string, std::unique_ptr<ast::type::Type>> types_;

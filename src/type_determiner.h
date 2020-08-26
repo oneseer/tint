@@ -19,6 +19,7 @@
 #include <unordered_map>
 
 #include "src/ast/module.h"
+#include "src/ast/type/storage_texture_type.h"
 #include "src/context.h"
 #include "src/scope_stack.h"
 
