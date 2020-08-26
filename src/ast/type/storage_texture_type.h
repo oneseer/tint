@@ -18,6 +18,7 @@
 #include <string>
 
 #include "src/ast/type/texture_type.h"
+#include "src/source.h"
 
 namespace tint {
 namespace ast {
@@ -77,6 +78,16 @@ class StorageTextureType : public TextureType {
   explicit StorageTextureType(TextureDimension dim,
                               StorageAccess access,
                               ImageFormat format);
+  /// Constructor
+  /// @param source the storage texture source
+  /// @param dim the dimensionality of the texture
+  /// @param access the access type for the texture
+  /// @param format the image format of the texture
+  explicit StorageTextureType(const Source& source,
+                              TextureDimension dim,
+                              StorageAccess access,
+                              ImageFormat format);
+
   /// Move constructor
   StorageTextureType(StorageTextureType&&);
   ~StorageTextureType() override;
@@ -84,8 +95,11 @@ class StorageTextureType : public TextureType {
   /// @returns true if the type is a storage texture type
   bool IsStorage() const override;
 
-  /// @returns the subtype of the sampled texture
-  Type* type() const { return type_; }
+  /// @param type the subtype of the storage texture
+  void set_type(Type* const type);
+
+  /// @returns the subtype of the storage texture set with set_type
+  Type* type() const;
 
   /// @returns the storage access
   StorageAccess access() const { return storage_access_; }
@@ -96,10 +110,17 @@ class StorageTextureType : public TextureType {
   /// @returns the name for this type
   std::string type_name() const override;
 
+  /// @returns the source data
+  const Source& source() const { return source_; }
+  /// Sets the source data
+  /// @param source the source data
+  void set_source(const Source& source) { source_ = source; }
+
  private:
   Type* type_ = nullptr;
   StorageAccess storage_access_ = StorageAccess::kRead;
   ImageFormat image_format_ = ImageFormat::kRgba32Float;
+  Source source_;
 };
 
 }  // namespace type
