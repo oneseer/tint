@@ -33,6 +33,24 @@
       "revId": "15d0c7de40419253ec958da900782b0c7b3cf8df",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f444dfa_519a6e90",
+        "filename": "src/ast/type/storage_texture_type.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1000961
+      },
+      "writtenOn": "2020-08-26T18:50:49Z",
+      "side": 1,
+      "message": "1) I think the TypeManager part would be happening somewhere outside this class since we don\u0027t have access to an instance of it directly.\n\n2) Type is an abstract class so we have to store type_ as a pointer and then delete it in ~StorageTextureType() directly. This wouldn\u0027t require doing the switch each time, but still there might be pointers to type_ when this object gets deleted.",
+      "parentUuid": "7be09903_864eee03",
+      "revId": "15d0c7de40419253ec958da900782b0c7b3cf8df",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
     }
   ]
 }
