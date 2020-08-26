@@ -53,6 +53,24 @@
     },
     {
       "key": {
+        "uuid": "70bebd98_53d17362",
+        "filename": "src/writer/hlsl/generator_impl_alias_type_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-26T19:00:36Z",
+      "side": 1,
+      "message": "Will do as a followup.",
+      "parentUuid": "9bb0e469_3c4051b5",
+      "revId": "bbac1212f7862f402f323786999a63cdef216696",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9bfbbae7_36261221",
         "filename": "src/writer/hlsl/generator_impl_test.cc",
         "patchSetId": 1
@@ -88,6 +106,30 @@
       "side": 1,
       "message": "consider this a nit.",
       "parentUuid": "9bfbbae7_36261221",
+      "range": {
+        "startLine": 51,
+        "startChar": 40,
+        "endLine": 51,
+        "endChar": 46
+      },
+      "revId": "bbac1212f7862f402f323786999a63cdef216696",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2579becf_a338328e",
+        "filename": "src/writer/hlsl/generator_impl_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-26T19:00:36Z",
+      "side": 1,
+      "message": "Actually, it\u0027s :%s/g\\./gen()./ pasta.",
+      "parentUuid": "b65ac701_b6c6abba",
       "range": {
         "startLine": 51,
         "startChar": 40,
