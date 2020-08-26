@@ -16,6 +16,23 @@
       "revId": "15d0c7de40419253ec958da900782b0c7b3cf8df",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7be09903_864eee03",
+        "filename": "src/ast/type/storage_texture_type.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1000032
+      },
+      "writtenOn": "2020-08-26T18:21:38Z",
+      "side": 1,
+      "message": "should we instead do the switch statement and cache the Type enum on creation?\n\nAlso, returning `new ast::type::Type` here will leak.\n\nI\u0027m not sure if we should do:\n  1) unique_ptr and probably the TypeManager too. return TypeManager::Get(std::make_unique\u003cast::type::U32Type\u003e())\n\n  2) cache the type_ and just return \u0026type_;",
+      "revId": "15d0c7de40419253ec958da900782b0c7b3cf8df",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
     }
   ]
 }
