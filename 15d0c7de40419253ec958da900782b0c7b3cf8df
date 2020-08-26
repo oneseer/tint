@@ -51,6 +51,24 @@
       "revId": "15d0c7de40419253ec958da900782b0c7b3cf8df",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c32dde43_2119b8b7",
+        "filename": "src/ast/type/storage_texture_type.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1000032
+      },
+      "writtenOn": "2020-08-26T19:00:58Z",
+      "side": 1,
+      "message": "Mm.. I don\u0027t think I have enough context on how StorageTextureType and/or SampledTextureType will be used. Right now, I only see them in tests like https://source.chromium.org/chromium/chromium/src/+/master:third_party/tint/src/src/ast/type/sampled_texture_type_test.cc;l\u003d29;drc\u003d8a5653334e76d80e84376c1b51ec5dd9a26f099c;bpv\u003d1;bpt\u003d1\n\nSampledTextureType takes in a raw Type*. Presumably this would come from the type manager, not a stack variable like in that test.\n\nSo similarly, I think we could maybe have StorageTextureType\u0027s constructor take in the type manager, and get the Type* from it, based on image_format_. Type lifetimes are all owned by the type manager, so we shouldn\u0027t have hanging pointer issues when ~StorageTextureType happens\n\nAlternatively, we could make this also take in Type* liked SampledTextureType, and ASSERT it with the switch statement instead of assign it.",
+      "parentUuid": "6f444dfa_519a6e90",
+      "revId": "15d0c7de40419253ec958da900782b0c7b3cf8df",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
     }
   ]
 }
