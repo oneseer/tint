@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "a7a87b91_d491f383",
+        "filename": "src/type_determiner.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 578,
+      "author": {
+        "id": 1000961
+      },
+      "writtenOn": "2020-08-26T10:37:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa058c9c_2b985327",
+      "revId": "a34ff17665944565c91ffe0830d271fd28a1c7b5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "deee6c6c_2d54181d",
         "filename": "src/type_determiner.cc",
         "patchSetId": 5
@@ -33,6 +51,24 @@
       "revId": "a34ff17665944565c91ffe0830d271fd28a1c7b5",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb7cbce1_1cdc3b83",
+        "filename": "src/type_determiner.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 587,
+      "author": {
+        "id": 1000961
+      },
+      "writtenOn": "2020-08-26T10:37:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "deee6c6c_2d54181d",
+      "revId": "a34ff17665944565c91ffe0830d271fd28a1c7b5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "58ca4534_01d0de23",
+        "filename": "src/type_determiner.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 596,
+      "author": {
+        "id": 1000961
+      },
+      "writtenOn": "2020-08-26T10:37:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc966ff6_16a619ac",
+      "revId": "a34ff17665944565c91ffe0830d271fd28a1c7b5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "21f708ff_ccb82799",
         "filename": "src/type_determiner.cc",
         "patchSetId": 5
@@ -67,6 +121,24 @@
       "revId": "a34ff17665944565c91ffe0830d271fd28a1c7b5",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e04d6452_e26448e3",
+        "filename": "src/type_determiner.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 1000961
+      },
+      "writtenOn": "2020-08-26T10:37:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "21f708ff_ccb82799",
+      "revId": "a34ff17665944565c91ffe0830d271fd28a1c7b5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     }
   ]
 }
