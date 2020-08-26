@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c6988e6f_a6c76f27",
+        "filename": "src/ast/type/storage_texture_type.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-26T19:25:33Z",
+      "side": 1,
+      "message": "I\u0027d suggest moving this to the type_determiner. Then, the type determiner can create the correct type and register it with the type manager and this becomes a simple setter/getter of the ast::type::Type* type.",
+      "revId": "86b010b2c16c3dc129e6ef9ac97d023d477e7dfa",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
