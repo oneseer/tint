@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d696342a_29ae3d74",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000961
+      },
+      "writtenOn": "2020-08-26T10:58:58Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "8368f3516a1b98f2745e39890610e6e3f2d91768",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "73e014a3_8b73b00c",
+        "filename": "src/type_determiner_test.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1838,
+      "author": {
+        "id": 1000961
+      },
+      "writtenOn": "2020-08-26T10:58:58Z",
+      "side": 1,
+      "message": "I\u0027m not sure how we determine types inside storage textures. The spec says:\n\nThe parameterized type for the images is the type after conversion from reading. E.g. you can have an image with texels with 8bit unorm components, but when you read them you get a 32-bit float result (or vec-of-f32).\n\nI think we never set type_ inside StorageTextureType in Tint, so I had to disable this.",
+      "range": {
+        "startLine": 1838,
+        "startChar": 42,
+        "endLine": 1838,
+        "endChar": 50
+      },
+      "revId": "8368f3516a1b98f2745e39890610e6e3f2d91768",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
