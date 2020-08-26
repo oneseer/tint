@@ -13,6 +13,9 @@
 // limitations under the License.
 
 #include "src/ast/type/storage_texture_type.h"
+#include "src/ast/type/f32_type.h"
+#include "src/ast/type/i32_type.h"
+#include "src/ast/type/u32_type.h"
 
 #include <cassert>
 #include <sstream>
@@ -162,6 +165,55 @@ StorageTextureType::StorageTextureType(TextureDimension dim,
                                        ImageFormat format)
     : TextureType(dim), storage_access_(access), image_format_(format) {
   assert(IsValidStorageDimension(dim));
+
+  switch (format) {
+    case ImageFormat::kR8Unorm:
+    case ImageFormat::kRg8Unorm:
+    case ImageFormat::kRgba8Unorm:
+    case ImageFormat::kRgba8UnormSrgb:
+    case ImageFormat::kBgra8Unorm:
+    case ImageFormat::kBgra8UnormSrgb:
+    case ImageFormat::kRgb10A2Unorm:
+    case ImageFormat::kR8Uint:
+    case ImageFormat::kR16Uint:
+    case ImageFormat::kRg8Uint:
+    case ImageFormat::kR32Uint:
+    case ImageFormat::kRg16Uint:
+    case ImageFormat::kRgba8Uint:
+    case ImageFormat::kRg32Uint:
+    case ImageFormat::kRgba16Uint:
+    case ImageFormat::kRgba32Uint: {
+      type_ = new ast::type::U32Type;
+      break;
+    }
+
+    case ImageFormat::kR8Snorm:
+    case ImageFormat::kRg8Snorm:
+    case ImageFormat::kRgba8Snorm:
+    case ImageFormat::kR8Sint:
+    case ImageFormat::kR16Sint:
+    case ImageFormat::kRg8Sint:
+    case ImageFormat::kR32Sint:
+    case ImageFormat::kRg16Sint:
+    case ImageFormat::kRgba8Sint:
+    case ImageFormat::kRg32Sint:
+    case ImageFormat::kRgba16Sint:
+    case ImageFormat::kRgba32Sint: {
+      type_ = new ast::type::I32Type;
+      break;
+    }
+
+    case ImageFormat::kR16Float:
+    case ImageFormat::kR32Float:
+    case ImageFormat::kRg16Float:
+    case ImageFormat::kRg11B10Float:
+    case ImageFormat::kRg32Float:
+    case ImageFormat::kRgba16Float:
+    case ImageFormat::kRgba32Float: {
+      type_ = new ast::type::F32Type;
+      break;
+    }
+  }
 }
 
 StorageTextureType::StorageTextureType(StorageTextureType&&) = default;
