@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "01a56778_027e7e3e",
+        "filename": "src/type_determiner_test.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1819,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-26T17:10:15Z",
+      "side": 1,
+      "message": "These should be returning unique pointers. Currently the test code will leak these objects.",
+      "revId": "17bcb8d15ac7e3d366be76ccbcc9a40e5db7a36a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
