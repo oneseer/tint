@@ -72,6 +72,24 @@ TEST_F(StorageTextureTypeTest, TypeName) {
   EXPECT_EQ(s.type_name(), "__storage_texture_read_2d_array_rgba32float");
 }
 
+TEST_F(StorageTextureTypeTest, F32Type) {
+  StorageTextureType s(TextureDimension::k2dArray, StorageAccess::kRead,
+                       ImageFormat::kRgba32Float);
+  EXPECT_EQ(s.type()->type_name(), "__f32");
+}
+
+TEST_F(StorageTextureTypeTest, U32Type) {
+  StorageTextureType s(TextureDimension::k2dArray, StorageAccess::kRead,
+                       ImageFormat::kRgba8Unorm);
+  EXPECT_EQ(s.type()->type_name(), "__u32");
+}
+
+TEST_F(StorageTextureTypeTest, I32Type) {
+  StorageTextureType s(TextureDimension::k2dArray, StorageAccess::kRead,
+                       ImageFormat::kRgba32Sint);
+  EXPECT_EQ(s.type()->type_name(), "__i32");
+}
+
 }  // namespace
 }  // namespace type
 }  // namespace ast
