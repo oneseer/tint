@@ -164,6 +164,25 @@ StorageTextureType::StorageTextureType(TextureDimension dim,
   assert(IsValidStorageDimension(dim));
 }
 
+StorageTextureType::StorageTextureType(const Source& source,
+                                       TextureDimension dim,
+                                       StorageAccess access,
+                                       ImageFormat format)
+    : TextureType(dim),
+      storage_access_(access),
+      image_format_(format),
+      source_(source) {
+  assert(IsValidStorageDimension(dim));
+}
+
+void StorageTextureType::set_type(Type* const type) {
+  type_ = type;
+}
+
+Type* StorageTextureType::type() const {
+  return type_;
+}
+
 StorageTextureType::StorageTextureType(StorageTextureType&&) = default;
 
 StorageTextureType::~StorageTextureType() = default;
