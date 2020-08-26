@@ -84,8 +84,12 @@ class StorageTextureType : public TextureType {
   /// @returns true if the type is a storage texture type
   bool IsStorage() const override;
 
-  /// @returns the subtype of the sampled texture
-  Type* type() const { return type_; }
+  /// This should be used by type_determiner
+  /// @param type the subtype of the storage texture
+  void set_type(Type* const type);
+
+  /// @returns the subtype of the storage texture set with set_type
+  Type* type() const;
 
   /// @returns the storage access
   StorageAccess access() const { return storage_access_; }

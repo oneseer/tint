@@ -14,6 +14,9 @@
 
 #include "src/ast/type/storage_texture_type.h"
 
+#include "src/ast/identifier_expression.h"
+#include "src/type_determiner.h"
+
 #include "gtest/gtest.h"
 
 namespace tint {
@@ -70,6 +73,73 @@ TEST_F(StorageTextureTypeTest, TypeName) {
   StorageTextureType s(TextureDimension::k2dArray, StorageAccess::kRead,
                        ImageFormat::kRgba32Float);
   EXPECT_EQ(s.type_name(), "__storage_texture_read_2d_array_rgba32float");
+}
+
+TEST_F(StorageTextureTypeTest, F32Type) {
+  StorageTextureType s(TextureDimension::k2dArray, StorageAccess::kRead,
+                       ImageFormat::kRgba32Float);
+
+  auto var = std::make_unique<ast::Variable>("v", ast::StorageClass::kNone, &s);
+
+  Context ctx;
+  ast::Module mod;
+  TypeDeterminer td(&ctx, &mod);
+  td.RegisterVariableForTesting(var.get());
+
+  ast::IdentifierExpression expr("v");
+
+  ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
+  EXPECT_EQ(s.type()->type_name(), "__f32");
+}
+
+TEST_F(StorageTextureTypeTest, U32Type) {
+  StorageTextureType s(TextureDimension::k2dArray, StorageAccess::kRead,
+                       ImageFormat::kRgba8Unorm);
+
+  auto var = std::make_unique<ast::Variable>("e", ast::StorageClass::kNone, &s);
+
+  Context ctx;
+  ast::Module mod;
+  TypeDeterminer td(&ctx, &mod);
+  td.RegisterVariableForTesting(var.get());
+
+  ast::IdentifierExpression expr("e");
+
+  ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
+  EXPECT_EQ(s.type()->type_name(), "__u32");
+}
+
+TEST_F(StorageTextureTypeTest, I32Type) {
+  StorageTextureType s(TextureDimension::k2dArray, StorageAccess::kRead,
+                       ImageFormat::kRgba32Sint);
+
+  auto var = std::make_unique<ast::Variable>("v", ast::StorageClass::kNone, &s);
+
+  Context ctx;
+  ast::Module mod;
+  TypeDeterminer td(&ctx, &mod);
+  td.RegisterVariableForTesting(var.get());
+
+  ast::IdentifierExpression expr("v");
+
+  ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
+  EXPECT_EQ(s.type()->type_name(), "__i32");
+}
+
+TEST_F(StorageTextureTypeTest, FunctionReturningStorageTextureType) {
+  StorageTextureType s(TextureDimension::k2dArray, StorageAccess::kRead,
+                       ImageFormat::kRgba32Float);
+
+  ast::VariableList params;
+  auto func = std::make_unique<ast::Function>("f", std::move(params), &s);
+
+  Context ctx;
+  ast::Module mod;
+  TypeDeterminer td(&ctx, &mod);
+  mod.AddFunction(std::move(func));
+
+  ASSERT_TRUE(td.Determine()) << td.error();
+  EXPECT_EQ(s.type()->type_name(), "__f32");
 }
 
 }  // namespace
