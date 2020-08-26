@@ -41,9 +41,11 @@
 #include "src/ast/type/array_type.h"
 #include "src/ast/type/bool_type.h"
 #include "src/ast/type/f32_type.h"
+#include "src/ast/type/i32_type.h"
 #include "src/ast/type/matrix_type.h"
 #include "src/ast/type/pointer_type.h"
 #include "src/ast/type/struct_type.h"
+#include "src/ast/type/u32_type.h"
 #include "src/ast/type/vector_type.h"
 #include "src/ast/type_constructor_expression.h"
 #include "src/ast/unary_op_expression.h"
@@ -225,6 +227,20 @@ bool TypeDeterminer::DetermineFunction(ast::Function* func) {
 
   current_function_ = func;
 
+  if (func->return_type()) {
+    auto ret_type = func->return_type()->UnwrapPtrIfNeeded();
+    if (ret_type->IsTexture()) {
+      if (ret_type->AsTexture()->IsStorage()) {
+        if (!DetermineStorageTextureSubtype(
+                ret_type->AsTexture()->AsStorage())) {
+          set_error(func->source(),
+                    "unable to determine storage texture subtype");
+          return false;
+        }
+      }
+    }
+  }
+
   variable_stack_.push_scope();
   for (const auto& param : func->params()) {
     variable_stack_.set(param->name(), param.get());
@@ -372,35 +388,61 @@ bool TypeDeterminer::DetermineResultType(ast::Expression* expr) {
   }
 
   if (expr->IsArrayAccessor()) {
-    return DetermineArrayAccessor(expr->AsArrayAccessor());
-  }
-  if (expr->IsAs()) {
-    return DetermineAs(expr->AsAs());
-  }
-  if (expr->IsBinary()) {
-    return DetermineBinary(expr->AsBinary());
-  }
-  if (expr->IsCall()) {
-    return DetermineCall(expr->AsCall());
-  }
-  if (expr->IsCast()) {
-    return DetermineCast(expr->AsCast());
-  }
-  if (expr->IsConstructor()) {
-    return DetermineConstructor(expr->AsConstructor());
-  }
-  if (expr->IsIdentifier()) {
-    return DetermineIdentifier(expr->AsIdentifier());
-  }
-  if (expr->IsMemberAccessor()) {
-    return DetermineMemberAccessor(expr->AsMemberAccessor());
-  }
-  if (expr->IsUnaryOp()) {
-    return DetermineUnaryOp(expr->AsUnaryOp());
+    if (!DetermineArrayAccessor(expr->AsArrayAccessor())) {
+      return false;
+    }
+  } else if (expr->IsAs()) {
+    if (!DetermineAs(expr->AsAs())) {
+      return false;
+    }
+  } else if (expr->IsBinary()) {
+    if (!DetermineBinary(expr->AsBinary())) {
+      return false;
+    }
+  } else if (expr->IsCall()) {
+    if (!DetermineCall(expr->AsCall())) {
+      return false;
+    }
+  } else if (expr->IsCast()) {
+    if (!DetermineCast(expr->AsCast())) {
+      return false;
+    }
+  } else if (expr->IsConstructor()) {
+    if (!DetermineConstructor(expr->AsConstructor())) {
+      return false;
+    }
+  } else if (expr->IsIdentifier()) {
+    if (!DetermineIdentifier(expr->AsIdentifier())) {
+      return false;
+    }
+  } else if (expr->IsMemberAccessor()) {
+    if (!DetermineMemberAccessor(expr->AsMemberAccessor())) {
+      return false;
+    }
+  } else if (expr->IsUnaryOp()) {
+    if (!DetermineUnaryOp(expr->AsUnaryOp())) {
+      return false;
+    }
+  } else {
+    set_error(expr->source(), "unknown expression for type determination");
+    return false;
   }
 
-  set_error(expr->source(), "unknown expression for type determination");
-  return false;
+  if (expr->result_type()) {
+    auto res_type = expr->result_type()->UnwrapPtrIfNeeded();
+    if (res_type->IsTexture()) {
+      if (res_type->AsTexture()->IsStorage()) {
+        if (!DetermineStorageTextureSubtype(
+                res_type->AsTexture()->AsStorage())) {
+          set_error(expr->source(),
+                    "unable to determine storage texture subtype");
+          return false;
+        }
+      }
+    }
+  }
+
+  return true;
 }
 
 bool TypeDeterminer::DetermineArrayAccessor(
@@ -820,6 +862,67 @@ bool TypeDeterminer::DetermineUnaryOp(ast::UnaryOpExpression* expr) {
   }
   expr->set_result_type(expr->expr()->result_type()->UnwrapPtrIfNeeded());
   return true;
+}
+
+bool TypeDeterminer::DetermineStorageTextureSubtype(
+    ast::type::StorageTextureType* tex) {
+  if (tex->type() != nullptr) {
+    return true;
+  }
+
+  switch (tex->image_format()) {
+    case ast::type::ImageFormat::kR8Unorm:
+    case ast::type::ImageFormat::kRg8Unorm:
+    case ast::type::ImageFormat::kRgba8Unorm:
+    case ast::type::ImageFormat::kRgba8UnormSrgb:
+    case ast::type::ImageFormat::kBgra8Unorm:
+    case ast::type::ImageFormat::kBgra8UnormSrgb:
+    case ast::type::ImageFormat::kRgb10A2Unorm:
+    case ast::type::ImageFormat::kR8Uint:
+    case ast::type::ImageFormat::kR16Uint:
+    case ast::type::ImageFormat::kRg8Uint:
+    case ast::type::ImageFormat::kR32Uint:
+    case ast::type::ImageFormat::kRg16Uint:
+    case ast::type::ImageFormat::kRgba8Uint:
+    case ast::type::ImageFormat::kRg32Uint:
+    case ast::type::ImageFormat::kRgba16Uint:
+    case ast::type::ImageFormat::kRgba32Uint: {
+      tex->set_type(
+          ctx_.type_mgr().Get(std::make_unique<ast::type::U32Type>()));
+      return true;
+    }
+
+    case ast::type::ImageFormat::kR8Snorm:
+    case ast::type::ImageFormat::kRg8Snorm:
+    case ast::type::ImageFormat::kRgba8Snorm:
+    case ast::type::ImageFormat::kR8Sint:
+    case ast::type::ImageFormat::kR16Sint:
+    case ast::type::ImageFormat::kRg8Sint:
+    case ast::type::ImageFormat::kR32Sint:
+    case ast::type::ImageFormat::kRg16Sint:
+    case ast::type::ImageFormat::kRgba8Sint:
+    case ast::type::ImageFormat::kRg32Sint:
+    case ast::type::ImageFormat::kRgba16Sint:
+    case ast::type::ImageFormat::kRgba32Sint: {
+      tex->set_type(
+          ctx_.type_mgr().Get(std::make_unique<ast::type::I32Type>()));
+      return true;
+    }
+
+    case ast::type::ImageFormat::kR16Float:
+    case ast::type::ImageFormat::kR32Float:
+    case ast::type::ImageFormat::kRg16Float:
+    case ast::type::ImageFormat::kRg11B10Float:
+    case ast::type::ImageFormat::kRg32Float:
+    case ast::type::ImageFormat::kRgba16Float:
+    case ast::type::ImageFormat::kRgba32Float: {
+      tex->set_type(
+          ctx_.type_mgr().Get(std::make_unique<ast::type::F32Type>()));
+      return true;
+    }
+  }
+
+  return false;
 }
 
 ast::type::Type* TypeDeterminer::GetImportData(
