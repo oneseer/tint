@@ -13,6 +13,9 @@
 // limitations under the License.
 
 #include "src/ast/type/storage_texture_type.h"
+#include "src/ast/type/f32_type.h"
+#include "src/ast/type/i32_type.h"
+#include "src/ast/type/u32_type.h"
 
 #include <cassert>
 #include <sstream>
@@ -162,6 +165,14 @@ StorageTextureType::StorageTextureType(TextureDimension dim,
                                        ImageFormat format)
     : TextureType(dim), storage_access_(access), image_format_(format) {
   assert(IsValidStorageDimension(dim));
+}
+
+void StorageTextureType::set_type(Type* const type) {
+  type_ = type;
+}
+
+Type* StorageTextureType::type() const {
+  return type_;
 }
 
 StorageTextureType::StorageTextureType(StorageTextureType&&) = default;
