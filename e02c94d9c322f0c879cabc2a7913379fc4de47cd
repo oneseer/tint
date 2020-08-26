@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3c28ab99_52f33244",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1609,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-08-26T19:30:15Z",
+      "side": 1,
+      "message": "I think this should be rows()\nThat\u0027s because matrices (in WGSL) are column-major.  Each access should load/store exactly one column, which has rows() elements in it.",
+      "range": {
+        "startLine": 1609,
+        "startChar": 61,
+        "endLine": 1609,
+        "endChar": 70
+      },
+      "revId": "e02c94d9c322f0c879cabc2a7913379fc4de47cd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "355d40ce_d1fb5df7",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1639,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-08-26T19:30:15Z",
+      "side": 1,
+      "message": "Should be rows()",
+      "range": {
+        "startLine": 1639,
+        "startChar": 27,
+        "endLine": 1639,
+        "endChar": 36
+      },
+      "revId": "e02c94d9c322f0c879cabc2a7913379fc4de47cd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14e1df80_b5f90ae9",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1653,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-08-26T19:30:15Z",
+      "side": 1,
+      "message": "columns()",
+      "range": {
+        "startLine": 1653,
+        "startChar": 36,
+        "endLine": 1653,
+        "endChar": 42
+      },
+      "revId": "e02c94d9c322f0c879cabc2a7913379fc4de47cd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5d82c0c_9c19c72b",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1668,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-08-26T19:30:15Z",
+      "side": 1,
+      "message": "This should be columns() since WGSL matrices are assumed to be laid out in column-major order.",
+      "range": {
+        "startLine": 1668,
+        "startChar": 34,
+        "endLine": 1668,
+        "endChar": 40
+      },
+      "revId": "e02c94d9c322f0c879cabc2a7913379fc4de47cd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b71d940b_21cf0207",
+        "filename": "src/writer/hlsl/generator_impl_member_accessor_test.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-08-26T19:30:15Z",
+      "side": 1,
+      "message": "WGSL matrices are column-major, so this should be 2 stores of 3-element vectors.",
+      "revId": "e02c94d9c322f0c879cabc2a7913379fc4de47cd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2db6fa11_0276f9c9",
+        "filename": "src/writer/hlsl/generator_impl_member_accessor_test.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-08-26T19:30:15Z",
+      "side": 1,
+      "message": "Missing \u003e",
+      "range": {
+        "startLine": 469,
+        "startChar": 35,
+        "endLine": 469,
+        "endChar": 36
+      },
+      "revId": "e02c94d9c322f0c879cabc2a7913379fc4de47cd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3af9cf82_c482b7b1",
+        "filename": "src/writer/hlsl/generator_impl_member_accessor_test.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-08-26T19:30:15Z",
+      "side": 1,
+      "message": "Should be Load",
+      "range": {
+        "startLine": 474,
+        "startChar": 25,
+        "endLine": 474,
+        "endChar": 26
+      },
+      "revId": "e02c94d9c322f0c879cabc2a7913379fc4de47cd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
