@@ -16,6 +16,29 @@
       "revId": "6f9026f6c5e9de5e09ae1ef5e6fabc13ed86b084",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "560a5c1d_fbbedbcb",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1360,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-08-26T19:01:56Z",
+      "side": 1,
+      "message": "I was surprised this was single-square-brackets rather than double.  But that\u0027s what I see onlnie.",
+      "range": {
+        "startLine": 1360,
+        "startChar": 12,
+        "endLine": 1360,
+        "endChar": 33
+      },
+      "revId": "6f9026f6c5e9de5e09ae1ef5e6fabc13ed86b084",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     }
   ]
 }
