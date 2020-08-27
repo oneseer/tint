@@ -21,11 +21,15 @@
 #include "src/ast/type/alias_type.h"
 #include "src/ast/type/array_type.h"
 #include "src/ast/type/bool_type.h"
+#include "src/ast/type/depth_texture_type.h"
 #include "src/ast/type/f32_type.h"
 #include "src/ast/type/i32_type.h"
 #include "src/ast/type/matrix_type.h"
 #include "src/ast/type/pointer_type.h"
+#include "src/ast/type/sampled_texture_type.h"
+#include "src/ast/type/storage_texture_type.h"
 #include "src/ast/type/struct_type.h"
+#include "src/ast/type/texture_type.h"
 #include "src/ast/type/u32_type.h"
 #include "src/ast/type/vector_type.h"
 #include "src/ast/type/void_type.h"
@@ -688,6 +692,41 @@ INSTANTIATE_TEST_SUITE_P(
         PtrData{ast::StorageClass::kImage, SpvStorageClassImage},
         PtrData{ast::StorageClass::kPrivate, SpvStorageClassPrivate},
         PtrData{ast::StorageClass::kFunction, SpvStorageClassFunction}));
+
+TEST_F(BuilderTest_Type, GenerateDepthTexture) {
+  ast::type::DepthTextureType two_d(ast::type::TextureDimension::k2d);
+  ast::type::DepthTextureType two_d_array(
+      ast::type::TextureDimension::k2dArray);
+  ast::type::DepthTextureType cube(ast::type::TextureDimension::kCube);
+  ast::type::DepthTextureType cube_array(
+      ast::type::TextureDimension::kCubeArray);
+
+  ast::Module mod;
+  Builder b(&mod);
+
+  auto id_two_d = b.GenerateTypeIfNeeded(&two_d);
+  ASSERT_FALSE(b.has_error()) << b.error();
+  EXPECT_EQ(1u, id_two_d);
+
+  auto id_two_d_array = b.GenerateTypeIfNeeded(&two_d_array);
+  ASSERT_FALSE(b.has_error()) << b.error();
+  EXPECT_EQ(3u, id_two_d_array);
+
+  auto id_cube = b.GenerateTypeIfNeeded(&cube);
+  ASSERT_FALSE(b.has_error()) << b.error();
+  EXPECT_EQ(4u, id_cube);
+
+  auto id_cube_array = b.GenerateTypeIfNeeded(&cube_array);
+  ASSERT_FALSE(b.has_error()) << b.error();
+  EXPECT_EQ(5u, id_cube_array);
+
+  EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeFloat 32
+%1 = OpTypeImage %2 2D 1 0 0 1 Unknown
+%3 = OpTypeImage %2 2D 1 1 0 1 Unknown
+%4 = OpTypeImage %2 Cube 1 0 0 1 Unknown
+%5 = OpTypeImage %2 Cube 1 1 0 1 Unknown
+)");
+}
 
 }  // namespace
 }  // namespace spirv
