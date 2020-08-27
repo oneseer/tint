@@ -88,6 +88,24 @@
       "revId": "86b010b2c16c3dc129e6ef9ac97d023d477e7dfa",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32ac2561_dd8cb43e",
+        "filename": "src/ast/type/storage_texture_type.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1000961
+      },
+      "writtenOn": "2020-08-27T14:23:45Z",
+      "side": 1,
+      "message": "This sounds good for the intrinsic functions, but I am still concerned about cases like generating texture type in spirv-writer that I was working on today because it would nice to access the same function there too but I don\u0027t think we\u0027re doing any type determination there.",
+      "parentUuid": "a5a965b9_bf0444dd",
+      "revId": "86b010b2c16c3dc129e6ef9ac97d023d477e7dfa",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
     }
   ]
 }
