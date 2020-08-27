@@ -21,11 +21,15 @@
 #include "src/ast/type/alias_type.h"
 #include "src/ast/type/array_type.h"
 #include "src/ast/type/bool_type.h"
+#include "src/ast/type/depth_texture_type.h"
 #include "src/ast/type/f32_type.h"
 #include "src/ast/type/i32_type.h"
 #include "src/ast/type/matrix_type.h"
 #include "src/ast/type/pointer_type.h"
+#include "src/ast/type/sampled_texture_type.h"
+#include "src/ast/type/storage_texture_type.h"
 #include "src/ast/type/struct_type.h"
+#include "src/ast/type/texture_type.h"
 #include "src/ast/type/u32_type.h"
 #include "src/ast/type/vector_type.h"
 #include "src/ast/type/void_type.h"
@@ -688,6 +692,447 @@ INSTANTIATE_TEST_SUITE_P(
         PtrData{ast::StorageClass::kImage, SpvStorageClassImage},
         PtrData{ast::StorageClass::kPrivate, SpvStorageClassPrivate},
         PtrData{ast::StorageClass::kFunction, SpvStorageClassFunction}));
+
+TEST_F(BuilderTest_Type, GenerateDepthTexture) {
+  ast::type::DepthTextureType two_d(ast::type::TextureDimension::k2d);
+  ast::type::DepthTextureType two_d_array(
+      ast::type::TextureDimension::k2dArray);
+  ast::type::DepthTextureType cube(ast::type::TextureDimension::kCube);
+  ast::type::DepthTextureType cube_array(
+      ast::type::TextureDimension::kCubeArray);
+
+  ast::Module mod;
+  Builder b(&mod);
+
+  auto id_two_d = b.GenerateTypeIfNeeded(&two_d);
+  ASSERT_FALSE(b.has_error()) << b.error();
+  EXPECT_EQ(1u, id_two_d);
+
+  auto id_two_d_array = b.GenerateTypeIfNeeded(&two_d_array);
+  ASSERT_FALSE(b.has_error()) << b.error();
+  EXPECT_EQ(3u, id_two_d_array);
+
+  auto id_cube = b.GenerateTypeIfNeeded(&cube);
+  ASSERT_FALSE(b.has_error()) << b.error();
+  EXPECT_EQ(4u, id_cube);
+
+  auto id_cube_array = b.GenerateTypeIfNeeded(&cube_array);
+  ASSERT_FALSE(b.has_error()) << b.error();
+  EXPECT_EQ(5u, id_cube_array);
+
+  EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeFloat 32
+%1 = OpTypeImage %2 2D 1 0 0 1 Unknown
+%3 = OpTypeImage %2 2D 1 1 0 1 Unknown
+%4 = OpTypeImage %2 Cube 1 0 0 1 Unknown
+%5 = OpTypeImage %2 Cube 1 1 0 1 Unknown
+)");
+}
+
+TEST_F(BuilderTest_Type, GenerateSampledTexture_F32) {
+  ast::type::F32Type f32;
+
+  ast::type::SampledTextureType one_d(ast::type::TextureDimension::k1d, &f32);
+  ast::type::SampledTextureType one_d_array(
+      ast::type::TextureDimension::k1dArray, &f32);
+  ast::type::SampledTextureType two_d(ast::type::TextureDimension::k2d, &f32);
+  ast::type::SampledTextureType two_d_array(
+      ast::type::TextureDimension::k2dArray, &f32);
+  ast::type::SampledTextureType three_d(ast::type::TextureDimension::k3d, &f32);
+  ast::type::SampledTextureType cube(ast::type::TextureDimension::kCube, &f32);
+  ast::type::SampledTextureType cube_array(
+      ast::type::TextureDimension::kCubeArray, &f32);
+
+  ast::Module mod;
+  Builder b(&mod);
+
+  auto id_one_d = b.GenerateTypeIfNeeded(&one_d);
+  ASSERT_FALSE(b.has_error()) << b.error();
+  EXPECT_EQ(1u, id_one_d);
+
+  auto id_one_d_array = b.GenerateTypeIfNeeded(&one_d_array);
+  ASSERT_FALSE(b.has_error()) << b.error();
+  EXPECT_EQ(3u, id_one_d_array);
+
+  auto id_two_d = b.GenerateTypeIfNeeded(&two_d);
+  ASSERT_FALSE(b.has_error()) << b.error();
+  EXPECT_EQ(4u, id_two_d);
+
+  auto id_two_d_array = b.GenerateTypeIfNeeded(&two_d_array);
+  ASSERT_FALSE(b.has_error()) << b.error();
+  EXPECT_EQ(5u, id_two_d_array);
+
+  auto id_three_d = b.GenerateTypeIfNeeded(&three_d);
+  ASSERT_FALSE(b.has_error()) << b.error();
+  EXPECT_EQ(6u, id_three_d);
+
+  auto id_cube = b.GenerateTypeIfNeeded(&cube);
+  ASSERT_FALSE(b.has_error()) << b.error();
+  EXPECT_EQ(7u, id_cube);
+
+  auto id_cube_array = b.GenerateTypeIfNeeded(&cube_array);
+  ASSERT_FALSE(b.has_error()) << b.error();
+  EXPECT_EQ(8u, id_cube_array);
+
+  EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeFloat 32
+%1 = OpTypeImage %2 1D 0 0 0 1 Unknown
+%3 = OpTypeImage %2 1D 0 1 0 1 Unknown
+%4 = OpTypeImage %2 2D 0 0 0 1 Unknown
+%5 = OpTypeImage %2 2D 0 1 0 1 Unknown
+%6 = OpTypeImage %2 3D 0 0 0 1 Unknown
+%7 = OpTypeImage %2 Cube 0 0 0 1 Unknown
+%8 = OpTypeImage %2 Cube 0 1 0 1 Unknown
+)");
+}
+
+TEST_F(BuilderTest_Type, GenerateSampledTexture_I32) {
+  ast::type::I32Type i32;
+
+  ast::type::SampledTextureType one_d(ast::type::TextureDimension::k1d, &i32);
+  ast::type::SampledTextureType one_d_array(
+      ast::type::TextureDimension::k1dArray, &i32);
+  ast::type::SampledTextureType two_d(ast::type::TextureDimension::k2d, &i32);
+  ast::type::SampledTextureType two_d_array(
+      ast::type::TextureDimension::k2dArray, &i32);
+  ast::type::SampledTextureType three_d(ast::type::TextureDimension::k3d, &i32);
+  ast::type::SampledTextureType cube(ast::type::TextureDimension::kCube, &i32);
+  ast::type::SampledTextureType cube_array(
+      ast::type::TextureDimension::kCubeArray, &i32);
+
+  ast::Module mod;
+  Builder b(&mod);
+
+  auto id_one_d = b.GenerateTypeIfNeeded(&one_d);
+  ASSERT_FALSE(b.has_error()) << b.error();
+  EXPECT_EQ(1u, id_one_d);
+
+  auto id_one_d_array = b.GenerateTypeIfNeeded(&one_d_array);
+  ASSERT_FALSE(b.has_error()) << b.error();
+  EXPECT_EQ(3u, id_one_d_array);
+
+  auto id_two_d = b.GenerateTypeIfNeeded(&two_d);
+  ASSERT_FALSE(b.has_error()) << b.error();
+  EXPECT_EQ(4u, id_two_d);
+
+  auto id_two_d_array = b.GenerateTypeIfNeeded(&two_d_array);
+  ASSERT_FALSE(b.has_error()) << b.error();
+  EXPECT_EQ(5u, id_two_d_array);
+
+  auto id_three_d = b.GenerateTypeIfNeeded(&three_d);
+  ASSERT_FALSE(b.has_error()) << b.error();
+  EXPECT_EQ(6u, id_three_d);
+
+  auto id_cube = b.GenerateTypeIfNeeded(&cube);
+  ASSERT_FALSE(b.has_error()) << b.error();
+  EXPECT_EQ(7u, id_cube);
+
+  auto id_cube_array = b.GenerateTypeIfNeeded(&cube_array);
+  ASSERT_FALSE(b.has_error()) << b.error();
+  EXPECT_EQ(8u, id_cube_array);
+
+  EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeInt 32 1
+%1 = OpTypeImage %2 1D 0 0 0 1 Unknown
+%3 = OpTypeImage %2 1D 0 1 0 1 Unknown
+%4 = OpTypeImage %2 2D 0 0 0 1 Unknown
+%5 = OpTypeImage %2 2D 0 1 0 1 Unknown
+%6 = OpTypeImage %2 3D 0 0 0 1 Unknown
+%7 = OpTypeImage %2 Cube 0 0 0 1 Unknown
+%8 = OpTypeImage %2 Cube 0 1 0 1 Unknown
+)");
+}
+
+TEST_F(BuilderTest_Type, GenerateSampledTexture_U32) {
+  ast::type::U32Type u32;
+
+  ast::type::SampledTextureType one_d(ast::type::TextureDimension::k1d, &u32);
+  ast::type::SampledTextureType one_d_array(
+      ast::type::TextureDimension::k1dArray, &u32);
+  ast::type::SampledTextureType two_d(ast::type::TextureDimension::k2d, &u32);
+  ast::type::SampledTextureType two_d_array(
+      ast::type::TextureDimension::k2dArray, &u32);
+  ast::type::SampledTextureType three_d(ast::type::TextureDimension::k3d, &u32);
+  ast::type::SampledTextureType cube(ast::type::TextureDimension::kCube, &u32);
+  ast::type::SampledTextureType cube_array(
+      ast::type::TextureDimension::kCubeArray, &u32);
+
+  ast::Module mod;
+  Builder b(&mod);
+
+  auto id_one_d = b.GenerateTypeIfNeeded(&one_d);
+  ASSERT_FALSE(b.has_error()) << b.error();
+  EXPECT_EQ(1u, id_one_d);
+
+  auto id_one_d_array = b.GenerateTypeIfNeeded(&one_d_array);
+  ASSERT_FALSE(b.has_error()) << b.error();
+  EXPECT_EQ(3u, id_one_d_array);
+
+  auto id_two_d = b.GenerateTypeIfNeeded(&two_d);
+  ASSERT_FALSE(b.has_error()) << b.error();
+  EXPECT_EQ(4u, id_two_d);
+
+  auto id_two_d_array = b.GenerateTypeIfNeeded(&two_d_array);
+  ASSERT_FALSE(b.has_error()) << b.error();
+  EXPECT_EQ(5u, id_two_d_array);
+
+  auto id_three_d = b.GenerateTypeIfNeeded(&three_d);
+  ASSERT_FALSE(b.has_error()) << b.error();
+  EXPECT_EQ(6u, id_three_d);
+
+  auto id_cube = b.GenerateTypeIfNeeded(&cube);
+  ASSERT_FALSE(b.has_error()) << b.error();
+  EXPECT_EQ(7u, id_cube);
+
+  auto id_cube_array = b.GenerateTypeIfNeeded(&cube_array);
+  ASSERT_FALSE(b.has_error()) << b.error();
+  EXPECT_EQ(8u, id_cube_array);
+
+  EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeInt 32 0
+%1 = OpTypeImage %2 1D 0 0 0 1 Unknown
+%3 = OpTypeImage %2 1D 0 1 0 1 Unknown
+%4 = OpTypeImage %2 2D 0 0 0 1 Unknown
+%5 = OpTypeImage %2 2D 0 1 0 1 Unknown
+%6 = OpTypeImage %2 3D 0 0 0 1 Unknown
+%7 = OpTypeImage %2 Cube 0 0 0 1 Unknown
+%8 = OpTypeImage %2 Cube 0 1 0 1 Unknown
+)");
+}
+
+struct StorageTextureTypeTestData {
+  ast::type::ImageFormat format;
+  std::string format_literal;
+};
+inline std::ostream& operator<<(std::ostream& out,
+                                StorageTextureTypeTestData data) {
+  out << data.format_literal;
+  return out;
+}
+
+using StorageTextureTypeTest_F32 =
+    testing::TestWithParam<StorageTextureTypeTestData>;
+TEST_P(StorageTextureTypeTest_F32, GenerateReadonlyStorageTexture) {
+  auto param = GetParam();
+  auto format = param.format;
+  std::string format_literal = param.format_literal;
+  auto access = ast::type::StorageAccess::kRead;
+
+  ast::type::StorageTextureType one_d(ast::type::TextureDimension::k1d, access,
+                                      format);
+  ast::type::StorageTextureType one_d_array(
+      ast::type::TextureDimension::k1dArray, access, format);
+  ast::type::StorageTextureType two_d(ast::type::TextureDimension::k2d, access,
+                                      format);
+  ast::type::StorageTextureType two_d_array(
+      ast::type::TextureDimension::k2dArray, access, format);
+  ast::type::StorageTextureType three_d(ast::type::TextureDimension::k3d,
+                                        access, format);
+
+  ast::Module mod;
+  Builder b(&mod);
+
+  auto id_one_d = b.GenerateTypeIfNeeded(&one_d);
+  ASSERT_FALSE(b.has_error()) << b.error();
+  EXPECT_EQ(1u, id_one_d);
+
+  auto id_one_d_array = b.GenerateTypeIfNeeded(&one_d_array);
+  ASSERT_FALSE(b.has_error()) << b.error();
+  EXPECT_EQ(3u, id_one_d_array);
+
+  auto id_two_d = b.GenerateTypeIfNeeded(&two_d);
+  ASSERT_FALSE(b.has_error()) << b.error();
+  EXPECT_EQ(4u, id_two_d);
+
+  auto id_two_d_array = b.GenerateTypeIfNeeded(&two_d_array);
+  ASSERT_FALSE(b.has_error()) << b.error();
+  EXPECT_EQ(5u, id_two_d_array);
+
+  auto id_three_d = b.GenerateTypeIfNeeded(&three_d);
+  ASSERT_FALSE(b.has_error()) << b.error();
+  EXPECT_EQ(6u, id_three_d);
+
+  std::string e = "";
+  std::string s = e + "%2 = OpTypeFloat 32\n" +
+                  "%1 = OpTypeImage %2 1D 0 0 0 2 " + format_literal + "\n" +
+                  "%3 = OpTypeImage %2 1D 0 1 0 2 " + format_literal + "\n" +
+                  "%4 = OpTypeImage %2 2D 0 0 0 2 " + format_literal + "\n" +
+                  "%5 = OpTypeImage %2 2D 0 1 0 2 " + format_literal + "\n" +
+                  "%6 = OpTypeImage %2 3D 0 0 0 2 " + format_literal + "\n";
+
+  EXPECT_EQ(DumpInstructions(b.types()), s);
+}
+INSTANTIATE_TEST_SUITE_P(BuilderTest_Type,
+                         StorageTextureTypeTest_F32,
+                         testing::Values(StorageTextureTypeTestData{
+                             ast::type::ImageFormat::kR16Float, "R16f"}));
+
+using StorageTextureTypeTest_I32 =
+    testing::TestWithParam<StorageTextureTypeTestData>;
+TEST_P(StorageTextureTypeTest_I32, GenerateReadonlyStorageTexture) {
+  auto param = GetParam();
+  auto format = param.format;
+  std::string format_literal = param.format_literal;
+  auto access = ast::type::StorageAccess::kRead;
+
+  ast::type::StorageTextureType one_d(ast::type::TextureDimension::k1d, access,
+                                      format);
+  ast::type::StorageTextureType one_d_array(
+      ast::type::TextureDimension::k1dArray, access, format);
+  ast::type::StorageTextureType two_d(ast::type::TextureDimension::k2d, access,
+                                      format);
+  ast::type::StorageTextureType two_d_array(
+      ast::type::TextureDimension::k2dArray, access, format);
+  ast::type::StorageTextureType three_d(ast::type::TextureDimension::k3d,
+                                        access, format);
+
+  ast::Module mod;
+  Builder b(&mod);
+
+  auto id_one_d = b.GenerateTypeIfNeeded(&one_d);
+  ASSERT_FALSE(b.has_error()) << b.error();
+  EXPECT_EQ(1u, id_one_d);
+
+  auto id_one_d_array = b.GenerateTypeIfNeeded(&one_d_array);
+  ASSERT_FALSE(b.has_error()) << b.error();
+  EXPECT_EQ(3u, id_one_d_array);
+
+  auto id_two_d = b.GenerateTypeIfNeeded(&two_d);
+  ASSERT_FALSE(b.has_error()) << b.error();
+  EXPECT_EQ(4u, id_two_d);
+
+  auto id_two_d_array = b.GenerateTypeIfNeeded(&two_d_array);
+  ASSERT_FALSE(b.has_error()) << b.error();
+  EXPECT_EQ(5u, id_two_d_array);
+
+  auto id_three_d = b.GenerateTypeIfNeeded(&three_d);
+  ASSERT_FALSE(b.has_error()) << b.error();
+  EXPECT_EQ(6u, id_three_d);
+
+  std::string e = "";
+  std::string s = e + "%2 = OpTypeInt 32 1\n" +
+                  "%1 = OpTypeImage %2 1D 0 0 0 2 " + format_literal + "\n" +
+                  "%3 = OpTypeImage %2 1D 0 1 0 2 " + format_literal + "\n" +
+                  "%4 = OpTypeImage %2 2D 0 0 0 2 " + format_literal + "\n" +
+                  "%5 = OpTypeImage %2 2D 0 1 0 2 " + format_literal + "\n" +
+                  "%6 = OpTypeImage %2 3D 0 0 0 2 " + format_literal + "\n";
+
+  EXPECT_EQ(DumpInstructions(b.types()), s);
+}
+INSTANTIATE_TEST_SUITE_P(BuilderTest_Type,
+                         StorageTextureTypeTest_I32,
+                         testing::Values(StorageTextureTypeTestData{
+                             ast::type::ImageFormat::kR8Snorm, "R8i"}));
+
+using StorageTextureTypeTest_U32 =
+    testing::TestWithParam<StorageTextureTypeTestData>;
+TEST_P(StorageTextureTypeTest_U32, GenerateReadonlyStorageTexture) {
+  auto param = GetParam();
+  auto format = param.format;
+  std::string format_literal = param.format_literal;
+  auto access = ast::type::StorageAccess::kRead;
+
+  ast::type::StorageTextureType one_d(ast::type::TextureDimension::k1d, access,
+                                      format);
+  ast::type::StorageTextureType one_d_array(
+      ast::type::TextureDimension::k1dArray, access, format);
+  ast::type::StorageTextureType two_d(ast::type::TextureDimension::k2d, access,
+                                      format);
+  ast::type::StorageTextureType two_d_array(
+      ast::type::TextureDimension::k2dArray, access, format);
+  ast::type::StorageTextureType three_d(ast::type::TextureDimension::k3d,
+                                        access, format);
+
+  ast::Module mod;
+  Builder b(&mod);
+
+  auto id_one_d = b.GenerateTypeIfNeeded(&one_d);
+  ASSERT_FALSE(b.has_error()) << b.error();
+  EXPECT_EQ(1u, id_one_d);
+
+  auto id_one_d_array = b.GenerateTypeIfNeeded(&one_d_array);
+  ASSERT_FALSE(b.has_error()) << b.error();
+  EXPECT_EQ(3u, id_one_d_array);
+
+  auto id_two_d = b.GenerateTypeIfNeeded(&two_d);
+  ASSERT_FALSE(b.has_error()) << b.error();
+  EXPECT_EQ(4u, id_two_d);
+
+  auto id_two_d_array = b.GenerateTypeIfNeeded(&two_d_array);
+  ASSERT_FALSE(b.has_error()) << b.error();
+  EXPECT_EQ(5u, id_two_d_array);
+
+  auto id_three_d = b.GenerateTypeIfNeeded(&three_d);
+  ASSERT_FALSE(b.has_error()) << b.error();
+  EXPECT_EQ(6u, id_three_d);
+
+  std::string e = "";
+  std::string s = e + "%2 = OpTypeInt 32 0\n" +
+                  "%1 = OpTypeImage %2 1D 0 0 0 2 " + format_literal + "\n" +
+                  "%3 = OpTypeImage %2 1D 0 1 0 2 " + format_literal + "\n" +
+                  "%4 = OpTypeImage %2 2D 0 0 0 2 " + format_literal + "\n" +
+                  "%5 = OpTypeImage %2 2D 0 1 0 2 " + format_literal + "\n" +
+                  "%6 = OpTypeImage %2 3D 0 0 0 2 " + format_literal + "\n";
+
+  EXPECT_EQ(DumpInstructions(b.types()), s);
+}
+INSTANTIATE_TEST_SUITE_P(BuilderTest_Type,
+                         StorageTextureTypeTest_U32,
+                         testing::Values(StorageTextureTypeTestData{
+                             ast::type::ImageFormat::kR8Unorm, "R8ui"}));
+
+using StorageTextureTypeTest =
+    testing::TestWithParam<StorageTextureTypeTestData>;
+TEST_P(StorageTextureTypeTest, GenerateWriteonlyStorageTexture) {
+  auto param = GetParam();
+  auto format = param.format;
+  std::string format_literal = param.format_literal;
+  auto access = ast::type::StorageAccess::kWrite;
+
+  ast::type::StorageTextureType one_d(ast::type::TextureDimension::k1d, access,
+                                      format);
+  ast::type::StorageTextureType one_d_array(
+      ast::type::TextureDimension::k1dArray, access, format);
+  ast::type::StorageTextureType two_d(ast::type::TextureDimension::k2d, access,
+                                      format);
+  ast::type::StorageTextureType two_d_array(
+      ast::type::TextureDimension::k2dArray, access, format);
+  ast::type::StorageTextureType three_d(ast::type::TextureDimension::k3d,
+                                        access, format);
+
+  ast::Module mod;
+  Builder b(&mod);
+
+  auto id_one_d = b.GenerateTypeIfNeeded(&one_d);
+  ASSERT_FALSE(b.has_error()) << b.error();
+  EXPECT_EQ(1u, id_one_d);
+
+  auto id_one_d_array = b.GenerateTypeIfNeeded(&one_d_array);
+  ASSERT_FALSE(b.has_error()) << b.error();
+  EXPECT_EQ(3u, id_one_d_array);
+
+  auto id_two_d = b.GenerateTypeIfNeeded(&two_d);
+  ASSERT_FALSE(b.has_error()) << b.error();
+  EXPECT_EQ(4u, id_two_d);
+
+  auto id_two_d_array = b.GenerateTypeIfNeeded(&two_d_array);
+  ASSERT_FALSE(b.has_error()) << b.error();
+  EXPECT_EQ(5u, id_two_d_array);
+
+  auto id_three_d = b.GenerateTypeIfNeeded(&three_d);
+  ASSERT_FALSE(b.has_error()) << b.error();
+  EXPECT_EQ(6u, id_three_d);
+
+  std::string e = "";
+  std::string s = e + "%2 = OpTypeVoid\n" + "%1 = OpTypeImage %2 1D 0 0 0 2 " +
+                  format_literal + "\n" + "%3 = OpTypeImage %2 1D 0 1 0 2 " +
+                  format_literal + "\n" + "%4 = OpTypeImage %2 2D 0 0 0 2 " +
+                  format_literal + "\n" + "%5 = OpTypeImage %2 2D 0 1 0 2 " +
+                  format_literal + "\n" + "%6 = OpTypeImage %2 3D 0 0 0 2 " +
+                  format_literal + "\n";
+
+  EXPECT_EQ(DumpInstructions(b.types()), s);
+}
+INSTANTIATE_TEST_SUITE_P(BuilderTest_Type,
+                         StorageTextureTypeTest,
+                         testing::Values(StorageTextureTypeTestData{
+                             ast::type::ImageFormat::kR8Unorm, "R8ui"}));
 
 }  // namespace
 }  // namespace spirv
