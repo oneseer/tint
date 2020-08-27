@@ -16,6 +16,108 @@
       "revId": "9dcde4c1524a7476152f922dfdd010aae816cbd0",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "72cdc1b4_5caec56c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-27T13:22:51Z",
+      "side": 1,
+      "message": "The texture types were updated slightly in https://github.com/gpuweb/gpuweb/pull/1029 we should probably integrate the AST changes for that to make sure we generate the multisample code here correctly.",
+      "revId": "9dcde4c1524a7476152f922dfdd010aae816cbd0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "38480429_5bfdd727",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1953,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-27T13:22:51Z",
+      "side": 1,
+      "message": "`dim_literal \u003d spv::Dim::DimCube;`\n\nSimilar for others.",
+      "revId": "9dcde4c1524a7476152f922dfdd010aae816cbd0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dde7b1c7_63f990ae",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2049,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-27T13:22:51Z",
+      "side": 1,
+      "message": "`uint32_t format_literal \u003d spv::ImageFormat::ImageFormatUnknown;`\n\nSimilar below",
+      "revId": "9dcde4c1524a7476152f922dfdd010aae816cbd0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53b247cd_8d56602a",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2052,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-27T13:22:51Z",
+      "side": 1,
+      "message": "I\u0027d pull this out to a separate method which can be tested alone.\n\n`auto format_literal \u003d convert_image_format_to_spv(texture-\u003eAsStorage()-\u003eimage_format());`",
+      "revId": "9dcde4c1524a7476152f922dfdd010aae816cbd0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d4aa595_a79915f3",
+        "filename": "src/writer/spirv/builder_type_test.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 723,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-27T13:22:51Z",
+      "side": 1,
+      "message": "Let\u0027s convert this to a test suite and have each tested individually. You can find other tests which use INSTANTIATE_TEST_SUITE and the bits of setup needed.\n\nHaving tests test just one thing makes debugging easier in the future.",
+      "revId": "9dcde4c1524a7476152f922dfdd010aae816cbd0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4efb6896_130cd1ef",
+        "filename": "src/writer/spirv/builder_type_test.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1140,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-27T13:22:51Z",
+      "side": 1,
+      "message": "If the conversion is moved to it\u0027s own CL most of these will move over to that test case and we can test all of the options. Then the type tests can just test one of them.",
+      "revId": "9dcde4c1524a7476152f922dfdd010aae816cbd0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
     }
   ]
 }
