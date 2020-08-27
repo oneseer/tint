@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b2695fcb_5a1e42fc",
+        "filename": "src/validator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-27T13:29:35Z",
+      "side": 1,
+      "message": "Is there a test we can enable or add for this?",
+      "revId": "496f055e8248345998605f19a80912bf05496d32",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
