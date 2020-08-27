@@ -106,6 +106,24 @@
       "revId": "86b010b2c16c3dc129e6ef9ac97d023d477e7dfa",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62042bf6_780e202f",
+        "filename": "src/ast/type/storage_texture_type.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-27T14:29:31Z",
+      "side": 1,
+      "message": "I\u0027m not sure what you mean, why does the spirv-writer need to create the type? It should already exist because the type determiner created it. Do you mean in the tests? If so, you can create and run the type determiner in the tests, some of them do it now if needed, just search for TypeDeterminer in the spirv tests.",
+      "parentUuid": "32ac2561_dd8cb43e",
+      "revId": "86b010b2c16c3dc129e6ef9ac97d023d477e7dfa",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
     }
   ]
 }
