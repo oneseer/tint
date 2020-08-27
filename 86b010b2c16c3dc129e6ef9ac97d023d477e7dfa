@@ -34,6 +34,24 @@
       "revId": "86b010b2c16c3dc129e6ef9ac97d023d477e7dfa",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc86354f_cf5fb582",
+        "filename": "src/ast/type/storage_texture_type.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-27T13:26:04Z",
+      "side": 1,
+      "message": "So, in StorageTextureType add an `ast::type::Type* type_ \u003d nullptr;` Have a `void set_type(ast::type::Type* type) { type_ \u003d type;}` and `ast::type::Type* type() const { return type_; }`.\n\nThen, in the type determiner, move the switch you have here into the type determiner. The type determiner has access to the type manager and can register the type and get back the raw pointer. It will then do `storage_texture_type.set_type(blah);` and then the backends will just get the type.\n\nThe type manager will handle cleaning up the pointer when it\u0027s destroyed as it deals in unique pointers and returns raw pointers. There is a requirement on the system that the type manager outlives the AST.",
+      "parentUuid": "9e00d681_d27b82b2",
+      "revId": "86b010b2c16c3dc129e6ef9ac97d023d477e7dfa",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
     }
   ]
 }
