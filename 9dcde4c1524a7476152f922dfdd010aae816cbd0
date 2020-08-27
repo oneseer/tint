@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6030fcf3_0d08bb52",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000961
+      },
+      "writtenOn": "2020-08-27T12:56:05Z",
+      "side": 1,
+      "message": "PTAL. I haven\u0027t copied all the image format values from SPIRV spec yet.",
+      "revId": "9dcde4c1524a7476152f922dfdd010aae816cbd0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    }
+  ]
+}
