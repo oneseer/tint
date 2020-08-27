@@ -50,11 +50,18 @@
 #include "src/ast/struct_member_offset_decoration.h"
 #include "src/ast/switch_statement.h"
 #include "src/ast/type/array_type.h"
+#include "src/ast/type/depth_texture_type.h"
+#include "src/ast/type/f32_type.h"
+#include "src/ast/type/i32_type.h"
 #include "src/ast/type/matrix_type.h"
 #include "src/ast/type/pointer_type.h"
+#include "src/ast/type/sampled_texture_type.h"
+#include "src/ast/type/storage_texture_type.h"
 #include "src/ast/type/struct_type.h"
+#include "src/ast/type/texture_type.h"
 #include "src/ast/type/u32_type.h"
 #include "src/ast/type/vector_type.h"
+#include "src/ast/type/void_type.h"
 #include "src/ast/type_constructor_expression.h"
 #include "src/ast/uint_literal.h"
 #include "src/ast/unary_op_expression.h"
@@ -1916,6 +1923,10 @@ uint32_t Builder::GenerateTypeIfNeeded(ast::type::Type* type) {
     }
   } else if (type->IsVoid()) {
     push_type(spv::Op::OpTypeVoid, {result});
+  } else if (type->IsTexture()) {
+    if (!GenerateTextureType(type->AsTexture(), result)) {
+      return 0;
+    }
   } else {
     error_ = "unable to convert type: " + type->type_name();
     return 0;
@@ -1923,6 +1934,130 @@ uint32_t Builder::GenerateTypeIfNeeded(ast::type::Type* type) {
 
   type_name_to_id_[type->type_name()] = id;
   return id;
+}
+
+bool Builder::GenerateTextureType(ast::type::TextureType* texture,
+                                  const Operand& result) {
+  uint32_t array_literal = 0;
+  auto dim = texture->dim();
+  if (dim == ast::type::TextureDimension::k1dArray ||
+      dim == ast::type::TextureDimension::k2dArray ||
+      dim == ast::type::TextureDimension::k2dMsArray ||
+      dim == ast::type::TextureDimension::kCubeArray) {
+    array_literal = 1;
+  }
+
+  std::string dim_literal = "2D";
+  if (dim == ast::type::TextureDimension::k1dArray ||
+      dim == ast::type::TextureDimension::k1d) {
+    dim_literal = "1D";
+  }
+  if (dim == ast::type::TextureDimension::k3d) {
+    dim_literal = "3D";
+  }
+  if (dim == ast::type::TextureDimension::kCube ||
+      dim == ast::type::TextureDimension::kCubeArray) {
+    dim_literal = "Cube";
+  }
+
+  uint32_t ms_literal = 0;
+  if (dim == ast::type::TextureDimension::k2dMs ||
+      dim == ast::type::TextureDimension::k2dMsArray) {
+    ms_literal = 1;
+  }
+
+  uint32_t depth_literal = 0;
+  if (texture->IsDepth()) {
+    depth_literal = 1;
+  }
+
+  uint32_t sampled_literal = 0;
+  if (texture->IsSampled() || texture->IsDepth()) {
+    sampled_literal = 1;
+  }
+
+  uint32_t type_id = 0;
+  if (texture->IsDepth()) {
+    ast::type::F32Type f32;
+    type_id = GenerateTypeIfNeeded(&f32);
+  } else if (texture->IsSampled()) {
+    type_id = GenerateTypeIfNeeded(texture->AsSampled()->type());
+  } else if (texture->IsStorage()) {
+    if (texture->AsStorage()->access() == ast::type::StorageAccess::kRead) {
+      switch (texture->AsStorage()->image_format()) {
+        case ast::type::ImageFormat::kR8Unorm:
+        case ast::type::ImageFormat::kRg8Unorm:
+        case ast::type::ImageFormat::kRgba8Unorm:
+        case ast::type::ImageFormat::kRgba8UnormSrgb:
+        case ast::type::ImageFormat::kBgra8Unorm:
+        case ast::type::ImageFormat::kBgra8UnormSrgb:
+        case ast::type::ImageFormat::kRgb10A2Unorm:
+        case ast::type::ImageFormat::kR8Uint:
+        case ast::type::ImageFormat::kR16Uint:
+        case ast::type::ImageFormat::kRg8Uint:
+        case ast::type::ImageFormat::kR32Uint:
+        case ast::type::ImageFormat::kRg16Uint:
+        case ast::type::ImageFormat::kRgba8Uint:
+        case ast::type::ImageFormat::kRg32Uint:
+        case ast::type::ImageFormat::kRgba16Uint:
+        case ast::type::ImageFormat::kRgba32Uint: {
+          ast::type::U32Type u32;
+          type_id = GenerateTypeIfNeeded(&u32);
+          break;
+        }
+
+        case ast::type::ImageFormat::kR8Snorm:
+        case ast::type::ImageFormat::kRg8Snorm:
+        case ast::type::ImageFormat::kRgba8Snorm:
+        case ast::type::ImageFormat::kR8Sint:
+        case ast::type::ImageFormat::kR16Sint:
+        case ast::type::ImageFormat::kRg8Sint:
+        case ast::type::ImageFormat::kR32Sint:
+        case ast::type::ImageFormat::kRg16Sint:
+        case ast::type::ImageFormat::kRgba8Sint:
+        case ast::type::ImageFormat::kRg32Sint:
+        case ast::type::ImageFormat::kRgba16Sint:
+        case ast::type::ImageFormat::kRgba32Sint: {
+          ast::type::I32Type i32;
+          type_id = GenerateTypeIfNeeded(&i32);
+          break;
+        }
+
+        case ast::type::ImageFormat::kR16Float:
+        case ast::type::ImageFormat::kR32Float:
+        case ast::type::ImageFormat::kRg16Float:
+        case ast::type::ImageFormat::kRg11B10Float:
+        case ast::type::ImageFormat::kRg32Float:
+        case ast::type::ImageFormat::kRgba16Float:
+        case ast::type::ImageFormat::kRgba32Float: {
+          ast::type::F32Type f32;
+          type_id = GenerateTypeIfNeeded(&f32);
+          break;
+        }
+      }
+    } else if (texture->AsStorage()->access() ==
+               ast::type::StorageAccess::kWrite) {
+      ast::type::VoidType void_type;
+      type_id = GenerateTypeIfNeeded(&void_type);
+    }
+  }
+  if (type_id == 0) {
+    return false;
+  }
+
+  std::string format_literal = "Unknown";
+  if (texture->IsStorage()) {
+    std::ostringstream stream;
+    stream << texture->AsStorage()->image_format();
+    format_literal = stream.str();
+  }
+
+  push_type(spv::Op::OpTypeImage,
+            {result, Operand::Int(type_id), Operand::String(dim_literal),
+             Operand::Int(depth_literal), Operand::Int(array_literal),
+             Operand::Int(ms_literal), Operand::Int(sampled_literal),
+             Operand::String(format_literal)});
+  return true;
 }
 
 bool Builder::GenerateArrayType(ast::type::ArrayType* ary,
