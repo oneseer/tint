@@ -70,6 +70,24 @@
       "revId": "86b010b2c16c3dc129e6ef9ac97d023d477e7dfa",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5a965b9_bf0444dd",
+        "filename": "src/ast/type/storage_texture_type.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-27T14:01:57Z",
+      "side": 1,
+      "message": "We shouldn\u0027t have types materialize after type determination is executed. We should know all the types we need at that point and can create them in the type determiner.\n\nThe type determiner can see all the function calls made and do special work for the texture intrinsics, it does similar for the GLSL imports to calculate the SPIR-V ids and various things.",
+      "parentUuid": "2aaf9892_b26ab368",
+      "revId": "86b010b2c16c3dc129e6ef9ac97d023d477e7dfa",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
     }
   ]
 }
