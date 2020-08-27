@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2a1240a5_3da31562",
+        "filename": "src/validator_test_helper.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-27T13:29:01Z",
+      "side": 1,
+      "message": "This can be removed and you can you the `ctx_.type_manager()` to get the type manager and register the void type there.",
+      "revId": "3d99c04aaec5a8b91aad8f3621fab38129c4bcf0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
