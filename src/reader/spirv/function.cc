@@ -520,6 +520,7 @@ ast::Statement* FunctionEmitter::AddStatement(
   assert(!statements_stack_.empty());
   auto* result = statement.get();
   if (result != nullptr) {
+    ApplySource(result);
     statements_stack_.back().statements_->append(std::move(statement));
   }
   return result;
@@ -1638,6 +1639,7 @@ bool FunctionEmitter::EmitFunctionVariables() {
     if (inst.opcode() != SpvOpVariable) {
       continue;
     }
+    auto source(SaveSource(&inst));
     auto* var_store_type = GetVariableStoreType(inst);
     if (failed()) {
       return false;
@@ -2430,7 +2432,6 @@ bool FunctionEmitter::EmitStatementsInBasicBlock(const BlockInfo& block_info,
     // Only emit this part of the basic block once.
     return true;
   }
-
   // Returns the given list of local definition IDs, sorted by their index.
   auto sorted_by_index = [this](const std::vector<uint32_t>& ids) {
     auto sorted = ids;
@@ -2507,6 +2508,8 @@ bool FunctionEmitter::EmitConstDefinition(
   if (!ast_expr.expr) {
     return false;
   }
+  auto source(SaveSource(&inst));
+
   auto ast_const = parser_impl_.MakeVariable(
       inst.result_id(), ast::StorageClass::kNone, ast_expr.type);
   if (!ast_const) {
@@ -2539,6 +2542,7 @@ bool FunctionEmitter::EmitConstDefOrWriteToHoistedVar(
 bool FunctionEmitter::EmitStatement(const spvtools::opt::Instruction& inst) {
   const auto result_id = inst.result_id();
   const auto type_id = inst.type_id();
+  auto source(SaveSource(&inst));
 
   if (type_id != 0) {
     const auto& builtin_position_info = parser_impl_.GetBuiltInPositionInfo();
@@ -3491,6 +3495,24 @@ TypedExpression FunctionEmitter::MakeSimpleSelect(
                 std::move(params))};
   }
   return {};
+}
+
+/// @param s a source record
+/// @returns true if |s| is a non-default Source
+static bool HasSource(const Source& s) {
+  return s.line != 0 || s.column != 0;
+}
+
+void FunctionEmitter::ApplySource(ast::Node* node) {
+  if (!node) {
+    return;
+  }
+  Source existing = node->source();
+  if (HasSource(existing)) {
+    return;
+  }
+  const auto source = current_source();
+  node->set_source(source);
 }
 
 }  // namespace spirv
