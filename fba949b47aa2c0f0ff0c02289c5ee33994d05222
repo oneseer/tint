@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bc3656b1_813e4bd8",
+        "filename": "src/type_determiner.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 646,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-28T16:08:23Z",
+      "side": 1,
+      "message": "What about:\n\n\n```\nif (!texture-\u003eIsStorage() \u0026\u0026 !texture-\u003eIsSampled()) {\n  set_error( ... );\n  return false;\n}\n\nexpr-func()-\u003eset_result_type(\n  ctx_.type_mgr().Get(std::make_unique\u003cast::type::VectorType\u003e(\n    texture-\u003eIsSampled() ? texture-\u003eAsSampled()-\u003etype() : texture-\u003eAsStorage()-\u003etype(), 4)));\nreturn true;\n```",
+      "revId": "fba949b47aa2c0f0ff0c02289c5ee33994d05222",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
