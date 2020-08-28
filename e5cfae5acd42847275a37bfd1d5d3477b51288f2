@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cc548ddb_25b732e8",
+        "filename": "src/ast/type/storage_texture_type.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-28T16:03:30Z",
+      "side": 1,
+      "message": "nit: remove this, it\u0027s a general setter, we just happen to use it from the type determiner",
+      "revId": "e5cfae5acd42847275a37bfd1d5d3477b51288f2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f9b2b75_5fa6dff8",
+        "filename": "src/type_determiner.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-28T16:03:30Z",
+      "side": 1,
+      "message": "Instead of the change here and in DetermineResultType, what about if we change these back, then in `Determine` after the entry_point loop, we change the `TypeManager::TypesForTesting` to `TypeManager::types()` which returns the same thing. We then loop over those types in `Determine` and do this texture check there.\n\nMeans the code is contained, and we won\u0027t missing adding the check somewhere accidentally.",
+      "revId": "e5cfae5acd42847275a37bfd1d5d3477b51288f2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e5da542_630ea4c0",
+        "filename": "src/type_determiner.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-28T16:03:30Z",
+      "side": 1,
+      "message": "This can be collapsed to `if (ret_type-\u003eIsTexture() \u0026\u0026 ret_type-\u003eAsTexture()-\u003eIsStorage())`",
+      "revId": "e5cfae5acd42847275a37bfd1d5d3477b51288f2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
