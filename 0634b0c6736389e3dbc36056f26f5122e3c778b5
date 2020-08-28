@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c184d26b_ea32c154",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-28T19:40:58Z",
+      "side": 1,
+      "message": "lgtm assuming there will be a followup to use these in the AST?",
+      "revId": "0634b0c6736389e3dbc36056f26f5122e3c778b5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    }
+  ]
+}
