@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "2b21070f_ebd92304",
+        "filename": "src/ast/intrinsic.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000961
+      },
+      "writtenOn": "2020-08-28T10:31:23Z",
+      "side": 1,
+      "message": "I added a TODO to change it all at once.",
+      "parentUuid": "731cb5ca_7c6bdafa",
+      "revId": "8368f3516a1b98f2745e39890610e6e3f2d91768",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "73e014a3_8b73b00c",
         "filename": "src/type_determiner_test.cc",
         "patchSetId": 8
@@ -80,6 +98,30 @@
       "revId": "8368f3516a1b98f2745e39890610e6e3f2d91768",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69dc0209_215b103f",
+        "filename": "src/type_determiner_test.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1838,
+      "author": {
+        "id": 1000961
+      },
+      "writtenOn": "2020-08-28T10:31:23Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a9711342_b2209cd0",
+      "range": {
+        "startLine": 1838,
+        "startChar": 42,
+        "endLine": 1838,
+        "endChar": 50
+      },
+      "revId": "8368f3516a1b98f2745e39890610e6e3f2d91768",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     }
   ]
 }
