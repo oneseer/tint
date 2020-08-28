@@ -503,7 +503,10 @@ void ParserImpl::RegisterLineNumbers() {
 }
 
 Source ParserImpl::GetSourceForResultIdForTest(uint32_t id) {
-  const auto* inst = def_use_mgr_->GetDef(id);
+  return GetSourceForInst(def_use_mgr_->GetDef(id));
+}
+
+Source ParserImpl::GetSourceForInst(const spvtools::opt::Instruction* inst) {
   auto where = inst_source_.find(inst);
   if (where == inst_source_.end()) {
     return {};
