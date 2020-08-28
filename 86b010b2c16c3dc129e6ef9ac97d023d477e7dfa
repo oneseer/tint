@@ -124,6 +124,24 @@
       "revId": "86b010b2c16c3dc129e6ef9ac97d023d477e7dfa",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0a92202_52ff5780",
+        "filename": "src/ast/type/storage_texture_type.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1000961
+      },
+      "writtenOn": "2020-08-28T09:34:00Z",
+      "side": 1,
+      "message": "I get it now, thanks for explaining.",
+      "parentUuid": "62042bf6_780e202f",
+      "revId": "86b010b2c16c3dc129e6ef9ac97d023d477e7dfa",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
     }
   ]
 }
