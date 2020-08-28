@@ -1467,6 +1467,10 @@ uint32_t Builder::GenerateIntrinsic(const std::string& name,
     params.push_back(Operand::Int(val_id));
   }
 
+  if (ast::intrinsic::IsTextureOperationIntrinsic(name)) {
+    return GenerateTextureIntrinsic(name, call, result_id, params);
+  }
+
   if (ast::intrinsic::IsFineDerivative(name) ||
       ast::intrinsic::IsCoarseDerivative(name)) {
     push_capability(SpvCapabilityDerivativeControl);
@@ -1511,6 +1515,78 @@ uint32_t Builder::GenerateIntrinsic(const std::string& name,
     return 0;
   }
   push_function_inst(op, params);
+
+  return result_id;
+}
+
+uint32_t Builder::GenerateTextureIntrinsic(const std::string& name,
+                                           ast::CallExpression* call,
+                                           uint32_t result_id,
+                                           OperandList wgsl_params) {
+  auto* texture_type = call->params()[0]
+                           .get()
+                           ->result_type()
+                           ->UnwrapAliasPtrAlias()
+                           ->AsTexture();
+
+  if (name == "texture_load" && texture_type->IsStorage()) {
+    push_function_inst(
+        spv::Op::OpImageRead,
+        {wgsl_params[0], wgsl_params[1], wgsl_params[2], wgsl_params[3],
+         Operand::Int(SpvImageOperandsLodMask), wgsl_params[4]});
+    return result_id;
+  }
+  if (name == "texture_load" && texture_type->IsSampled()) {
+    push_function_inst(
+        spv::Op::OpImageFetch,
+        {wgsl_params[0], wgsl_params[1], wgsl_params[2], wgsl_params[3],
+         Operand::Int(SpvImageOperandsLodMask), wgsl_params[4]});
+    return result_id;
+  }
+
+  auto texture_operand = wgsl_params[2];
+  auto sampler_operand = wgsl_params[3];
+
+  auto sampled_image_type = result_op();
+  auto sampled_image_type_id = sampled_image_type.to_i();
+  auto texture_type_id = GenerateTypeIfNeeded(texture_type);
+  push_type(spv::Op::OpTypeSampledImage,
+            {sampled_image_type, Operand::Int(texture_type_id)});
+
+  auto sampled_image = result_op();
+  auto sampled_image_id = sampled_image.to_i();
+  push_function_inst(spv::Op::OpSampledImage,
+                     {Operand::Int(sampled_image_type_id), sampled_image,
+                      texture_operand, sampler_operand});
+
+  spv::Op op = spv::Op::OpNop;
+  OperandList spirv_params = {wgsl_params[0], wgsl_params[1],
+                              Operand::Int(sampled_image_id), wgsl_params[4]};
+  if (name == "texture_sample") {
+    op = spv::Op::OpImageSampleImplicitLod;
+  } else if (name == "texture_sample_level") {
+    op = spv::Op::OpImageSampleExplicitLod;
+    spirv_params.push_back(Operand::Int(SpvImageOperandsLodMask));
+    spirv_params.push_back(wgsl_params[5]);
+  } else if (name == "texture_sample_bias") {
+    op = spv::Op::OpImageSampleImplicitLod;
+    spirv_params.push_back(Operand::Int(SpvImageOperandsBiasMask));
+    spirv_params.push_back(wgsl_params[5]);
+  } else if (name == "texture_sample_compare") {
+    op = spv::Op::OpImageSampleDrefImplicitLod;
+    spirv_params.push_back(wgsl_params[5]);
+
+    auto float_0 = result_op();
+    push_type(spv::Op::OpConstant, {wgsl_params[0], float_0, Operand::Int(0)});
+
+    spirv_params.push_back(Operand::Int(SpvImageOperandsLodMask));
+    spirv_params.push_back(float_0);
+  }
+  if (op == spv::Op::OpNop) {
+    error_ = "unable to determine operator for: " + name;
+    return 0;
+  }
+  push_function_inst(op, spirv_params);
 
   return result_id;
 }
