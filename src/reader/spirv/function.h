@@ -38,6 +38,7 @@
 #include "src/reader/spirv/fail_stream.h"
 #include "src/reader/spirv/namer.h"
 #include "src/reader/spirv/parser_impl.h"
+#include "src/source.h"
 
 namespace tint {
 namespace reader {
@@ -763,6 +764,55 @@ class FunctionEmitter {
   /// @returns a boolean false expression.
   std::unique_ptr<ast::Expression> MakeFalse() const;
 
+  using SourceStack = std::vector<Source>;
+  /// A ScopedSource helps maintain a stack of Source records.
+  class ScopedSource {
+   public:
+    /// Constructor. Pushes the given Source record on to the given source
+    /// stack.
+    ScopedSource(SourceStack* stack, Source source)
+        : stack_(stack), prev_size_(stack->size()) {
+      stack_->push_back(source);
+    }
+    /// Destructor. Removes the source record that was saved when this
+    /// object was created.
+    ~ScopedSource() {
+      if (stack_ && (prev_size_ > stack_->size())) {
+        stack_->resize(prev_size_);
+      }
+    }
+    /// Move constructor. The old object loses the reference to the stack.
+    ScopedSource(ScopedSource&& other)
+        : stack_(other.stack_), prev_size_(other.prev_size_) {
+      other.stack_ = nullptr;
+    }
+
+   private:
+    SourceStack* stack_;
+    const size_t prev_size_;
+  };
+
+  /// Returns a new scoped source corresponding to the given instruction. Pushes
+  /// source onto the source stack.
+  /// @param inst the instruction
+  /// @returns a scoped source
+  ScopedSource SaveSource(const spvtools::opt::Instruction* inst) {
+    return ScopedSource(&source_stack_, parser_impl_.GetSourceForInst(inst));
+  }
+
+  /// Returns the source on top of the source stack, or a default one.
+  /// @returns a source record
+  Source current_source() {
+    if (source_stack_.empty()) {
+      return {};
+    }
+    return source_stack_.back();
+  }
+
+  /// Applies the Source at the top of the stack to the given node, if the node
+  /// doesn't already have a source record.
+  void ApplySource(ast::Node* node);
+
   ParserImpl& parser_impl_;
   ast::Module& ast_module_;
   spvtools::opt::IRContext& ir_context_;
@@ -797,6 +847,9 @@ class FunctionEmitter {
 
   // Structured constructs, where enclosing constructs precede their children.
   ConstructList constructs_;
+
+  // Active source contexts.
+  SourceStack source_stack_;
 };
 
 }  // namespace spirv
