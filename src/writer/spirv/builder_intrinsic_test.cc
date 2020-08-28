@@ -19,7 +19,9 @@
 #include "src/ast/identifier_expression.h"
 #include "src/ast/type/bool_type.h"
 #include "src/ast/type/f32_type.h"
+#include "src/ast/type/i32_type.h"
 #include "src/ast/type/matrix_type.h"
+#include "src/ast/type/u32_type.h"
 #include "src/ast/type/vector_type.h"
 #include "src/ast/variable.h"
 #include "src/context.h"
@@ -407,6 +409,146 @@ TEST_F(BuilderTest, Call_Select) {
 %11 = OpSelect %3 %12 %13 %14
 )");
 }
+
+struct TextureTestParams {
+  ast::type::TextureDimension dim;
+  std::string type = "f32";
+  ast::type::ImageFormat format = ast::type::ImageFormat::kR16Float;
+};
+inline std::ostream& operator<<(std::ostream& out, TextureTestParams data) {
+  out << data.dim << "_" << data.type;
+  return out;
+}
+
+class Builder_TextureOperation
+    : public testing::TestWithParam<TextureTestParams> {
+ public:
+  Builder_TextureOperation()
+      : td_(std::make_unique<TypeDeterminer>(&ctx_, &mod_)),
+        b_(std::make_unique<Builder>(&mod_)) {}
+
+  TypeDeterminer* td() const { return td_.get(); }
+  Context* ctx() { return &ctx_; }
+  Builder* b() const { return b_.get(); }
+
+  std::unique_ptr<ast::type::Type> get_coords_type(
+      ast::type::TextureDimension dim,
+      ast::type::Type* type) {
+    if (dim == ast::type::TextureDimension::k1d) {
+      if (type->IsI32()) {
+        return std::make_unique<ast::type::I32Type>();
+      } else if (type->IsU32()) {
+        return std::make_unique<ast::type::U32Type>();
+      } else {
+        return std::make_unique<ast::type::F32Type>();
+      }
+    } else if (dim == ast::type::TextureDimension::k1dArray ||
+               dim == ast::type::TextureDimension::k2d ||
+               dim == ast::type::TextureDimension::k2dMs) {
+      return std::make_unique<ast::type::VectorType>(type, 2);
+    } else if (dim == ast::type::TextureDimension::kCubeArray) {
+      return std::make_unique<ast::type::VectorType>(type, 4);
+    } else {
+      return std::make_unique<ast::type::VectorType>(type, 3);
+    }
+  }
+
+  void add_call_param(std::string name,
+                      ast::type::Type* type,
+                      ast::ExpressionList* call_params) {
+    auto var =
+        std::make_unique<ast::Variable>(name, ast::StorageClass::kNone, type);
+    td()->RegisterVariableForTesting(var.get());
+
+    call_params->push_back(std::make_unique<ast::IdentifierExpression>(name));
+    ASSERT_TRUE(b()->GenerateGlobalVariable(var.release())) << b()->error();
+  }
+
+  /*std::unique_ptr<ast::type::Type> subtype(std::string type) {
+    if (type == "f32") {
+      return std::make_unique<ast::type::F32Type>();
+    }
+    if (type == "i32") {
+      return std::make_unique<ast::type::I32Type>();
+    }
+    return std::make_unique<ast::type::U32Type>();
+  }*/
+
+ private:
+  Context ctx_;
+  ast::Module mod_;
+  std::unique_ptr<TypeDeterminer> td_;
+  std::unique_ptr<Builder> b_;
+};
+
+using Builder_StorageTextureOperation = Builder_TextureOperation;
+TEST_P(Builder_StorageTextureOperation, TextureLoadRo) {
+  auto dim = GetParam().dim;
+  auto type = GetParam().type;
+  auto format = GetParam().format;
+
+  ast::type::I32Type i32;
+  auto coords_type = get_coords_type(dim, &i32);
+
+  auto texture_type =
+      ctx()->type_mgr().Get(std::make_unique<ast::type::StorageTextureType>(
+          dim, ast::type::StorageAccess::kRead, format));
+
+  ast::ExpressionList call_params;
+  b()->push_function(Function{});
+
+  add_call_param("texture", texture_type, &call_params);
+  add_call_param("coords", coords_type.get(), &call_params);
+  add_call_param("lod", &i32, &call_params);
+
+  ast::CallExpression expr(
+      std::make_unique<ast::IdentifierExpression>("texture_load"),
+      std::move(call_params));
+
+  EXPECT_TRUE(td()->Determine());
+  EXPECT_TRUE(td()->DetermineResultType(&expr));
+
+  EXPECT_EQ(b()->GenerateExpression(&expr), 11u) << b()->error();
+
+  printf("types:\n%s\n", DumpInstructions(b()->types()).c_str());
+
+  printf("ops:\n%s\n", DumpInstructions(b()->functions()[0].instructions()).c_str());
+
+}
+
+INSTANTIATE_TEST_SUITE_P(
+    BuilderTest,
+    Builder_StorageTextureOperation,
+    testing::Values(TextureTestParams{ast::type::TextureDimension::k1d, "f32",
+                                      ast::type::ImageFormat::kR16Float},
+                    TextureTestParams{ast::type::TextureDimension::k1d, "i32",
+                                      ast::type::ImageFormat::kR16Sint},
+                    TextureTestParams{ast::type::TextureDimension::k1d, "u32",
+                                      ast::type::ImageFormat::kR8Unorm},
+                    TextureTestParams{ast::type::TextureDimension::k1dArray,
+                                      "f32", ast::type::ImageFormat::kR16Float},
+                    TextureTestParams{ast::type::TextureDimension::k1dArray,
+                                      "i32", ast::type::ImageFormat::kR16Sint},
+                    TextureTestParams{ast::type::TextureDimension::k1dArray,
+                                      "u32", ast::type::ImageFormat::kR8Unorm},
+                    TextureTestParams{ast::type::TextureDimension::k2d, "f32",
+                                      ast::type::ImageFormat::kR16Float},
+                    TextureTestParams{ast::type::TextureDimension::k2d, "i32",
+                                      ast::type::ImageFormat::kR16Sint},
+                    TextureTestParams{ast::type::TextureDimension::k2d, "u32",
+                                      ast::type::ImageFormat::kR8Unorm},
+                    TextureTestParams{ast::type::TextureDimension::k2dArray,
+                                      "f32", ast::type::ImageFormat::kR16Float},
+                    TextureTestParams{ast::type::TextureDimension::k2dArray,
+                                      "i32", ast::type::ImageFormat::kR16Sint},
+                    TextureTestParams{ast::type::TextureDimension::k2dArray,
+                                      "u32", ast::type::ImageFormat::kR8Unorm},
+                    TextureTestParams{ast::type::TextureDimension::k3d, "f32",
+                                      ast::type::ImageFormat::kR16Float},
+                    TextureTestParams{ast::type::TextureDimension::k3d, "i32",
+                                      ast::type::ImageFormat::kR16Sint},
+                    TextureTestParams{ast::type::TextureDimension::k3d, "u32",
+                                      ast::type::ImageFormat::kR8Unorm}));
 
 }  // namespace
 }  // namespace spirv
