@@ -286,6 +286,14 @@ class Builder {
   /// @returns the expression ID on success or 0 otherwise
   uint32_t GenerateIntrinsic(const std::string& name,
                              ast::CallExpression* call);
+  /// Generates a texture intrinsic call
+  /// @param name the texture intrinsic name
+  /// @param call the call expression
+  /// @returns the expression ID on success or 0 otherwise
+  uint32_t GenerateTextureIntrinsic(const std::string& name,
+                                    ast::CallExpression* call,
+                                    uint32_t result_id,
+                                    OperandList params);
   /// Generates a cast expression
   /// @param expr the expression to generate
   /// @returns the expression ID on success or 0 otherwise
