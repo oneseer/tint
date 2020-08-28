@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "87b936c9_40b359b8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000961
+      },
+      "writtenOn": "2020-08-28T13:57:06Z",
+      "side": 1,
+      "message": "PTAL.",
+      "revId": "d8229551bf94643958a47dada0a20c2d8a18e9fb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e2159147_b63e337e",
+        "filename": "src/writer/spirv/builder_format_conversion_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1000961
+      },
+      "writtenOn": "2020-08-28T13:57:06Z",
+      "side": 1,
+      "message": "OpImageQueryOrder is supposed to return the channel order (that includes sRGB for the format here and BGRA, sBGRA at [1]) of an object with Unknown image format. That\u0027s why I\u0027m assuming that\u0027s the correct format we should return here.\n\nhttps://www.khronos.org/registry/spir-v/specs/unified1/SPIRV.html#OpImageQueryOrder",
+      "range": {
+        "startLine": 86,
+        "startChar": 20,
+        "endLine": 87,
+        "endChar": 69
+      },
+      "revId": "d8229551bf94643958a47dada0a20c2d8a18e9fb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ec819d9_7d0f09ab",
+        "filename": "src/writer/spirv/builder_format_conversion_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1000961
+      },
+      "writtenOn": "2020-08-28T13:57:06Z",
+      "side": 1,
+      "message": "[1]",
+      "range": {
+        "startLine": 94,
+        "startChar": 20,
+        "endLine": 97,
+        "endChar": 69
+      },
+      "revId": "d8229551bf94643958a47dada0a20c2d8a18e9fb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
