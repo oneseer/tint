@@ -2136,6 +2136,101 @@ SpvBuiltIn Builder::ConvertBuiltin(ast::Builtin builtin) const {
   return SpvBuiltInMax;
 }
 
+SpvImageFormat_ Builder::convert_image_format_to_spv(
+    const ast::type::ImageFormat format) {
+  switch (format) {
+    case ast::type::ImageFormat::kR8Unorm:
+      push_capability(SpvCapabilityStorageImageExtendedFormats);
+      return SpvImageFormat_::SpvImageFormatR8;
+    case ast::type::ImageFormat::kR8Snorm:
+      push_capability(SpvCapabilityStorageImageExtendedFormats);
+      return SpvImageFormat_::SpvImageFormatR8Snorm;
+    case ast::type::ImageFormat::kR8Uint:
+      push_capability(SpvCapabilityStorageImageExtendedFormats);
+      return SpvImageFormat_::SpvImageFormatR8ui;
+    case ast::type::ImageFormat::kR8Sint:
+      push_capability(SpvCapabilityStorageImageExtendedFormats);
+      return SpvImageFormat_::SpvImageFormatR8i;
+    case ast::type::ImageFormat::kR16Uint:
+      push_capability(SpvCapabilityStorageImageExtendedFormats);
+      return SpvImageFormat_::SpvImageFormatR16ui;
+    case ast::type::ImageFormat::kR16Sint:
+      push_capability(SpvCapabilityStorageImageExtendedFormats);
+      return SpvImageFormat_::SpvImageFormatR16i;
+    case ast::type::ImageFormat::kR16Float:
+      push_capability(SpvCapabilityStorageImageExtendedFormats);
+      return SpvImageFormat_::SpvImageFormatR16f;
+    case ast::type::ImageFormat::kRg8Unorm:
+      push_capability(SpvCapabilityStorageImageExtendedFormats);
+      return SpvImageFormat_::SpvImageFormatRg8;
+    case ast::type::ImageFormat::kRg8Snorm:
+      push_capability(SpvCapabilityStorageImageExtendedFormats);
+      return SpvImageFormat_::SpvImageFormatRg8Snorm;
+    case ast::type::ImageFormat::kRg8Uint:
+      push_capability(SpvCapabilityStorageImageExtendedFormats);
+      return SpvImageFormat_::SpvImageFormatRg8ui;
+    case ast::type::ImageFormat::kRg8Sint:
+      push_capability(SpvCapabilityStorageImageExtendedFormats);
+      return SpvImageFormat_::SpvImageFormatRg8i;
+    case ast::type::ImageFormat::kR32Uint:
+      return SpvImageFormat_::SpvImageFormatR32ui;
+    case ast::type::ImageFormat::kR32Sint:
+      return SpvImageFormat_::SpvImageFormatR32i;
+    case ast::type::ImageFormat::kR32Float:
+      return SpvImageFormat_::SpvImageFormatR32f;
+    case ast::type::ImageFormat::kRg16Uint:
+      push_capability(SpvCapabilityStorageImageExtendedFormats);
+      return SpvImageFormat_::SpvImageFormatRg16ui;
+    case ast::type::ImageFormat::kRg16Sint:
+      push_capability(SpvCapabilityStorageImageExtendedFormats);
+      return SpvImageFormat_::SpvImageFormatRg16i;
+    case ast::type::ImageFormat::kRg16Float:
+      push_capability(SpvCapabilityStorageImageExtendedFormats);
+      return SpvImageFormat_::SpvImageFormatRg16f;
+    case ast::type::ImageFormat::kRgba8Unorm:
+      return SpvImageFormat_::SpvImageFormatRgba8;
+    case ast::type::ImageFormat::kRgba8UnormSrgb:
+      return SpvImageFormat_::SpvImageFormatUnknown;
+    case ast::type::ImageFormat::kRgba8Snorm:
+      return SpvImageFormat_::SpvImageFormatRgba8Snorm;
+    case ast::type::ImageFormat::kRgba8Uint:
+      return SpvImageFormat_::SpvImageFormatRgba8ui;
+    case ast::type::ImageFormat::kRgba8Sint:
+      return SpvImageFormat_::SpvImageFormatRgba8i;
+    case ast::type::ImageFormat::kBgra8Unorm:
+      return SpvImageFormat_::SpvImageFormatUnknown;
+    case ast::type::ImageFormat::kBgra8UnormSrgb:
+      return SpvImageFormat_::SpvImageFormatUnknown;
+    case ast::type::ImageFormat::kRgb10A2Unorm:
+      push_capability(SpvCapabilityStorageImageExtendedFormats);
+      return SpvImageFormat_::SpvImageFormatRgb10A2;
+    case ast::type::ImageFormat::kRg11B10Float:
+      push_capability(SpvCapabilityStorageImageExtendedFormats);
+      return SpvImageFormat_::SpvImageFormatR11fG11fB10f;
+    case ast::type::ImageFormat::kRg32Uint:
+      push_capability(SpvCapabilityStorageImageExtendedFormats);
+      return SpvImageFormat_::SpvImageFormatRg32ui;
+    case ast::type::ImageFormat::kRg32Sint:
+      push_capability(SpvCapabilityStorageImageExtendedFormats);
+      return SpvImageFormat_::SpvImageFormatRg32i;
+    case ast::type::ImageFormat::kRg32Float:
+      push_capability(SpvCapabilityStorageImageExtendedFormats);
+      return SpvImageFormat_::SpvImageFormatRg32f;
+    case ast::type::ImageFormat::kRgba16Uint:
+      return SpvImageFormat_::SpvImageFormatRgba16ui;
+    case ast::type::ImageFormat::kRgba16Sint:
+      return SpvImageFormat_::SpvImageFormatRgba16i;
+    case ast::type::ImageFormat::kRgba16Float:
+      return SpvImageFormat_::SpvImageFormatRgba16f;
+    case ast::type::ImageFormat::kRgba32Uint:
+      return SpvImageFormat_::SpvImageFormatRgba32ui;
+    case ast::type::ImageFormat::kRgba32Sint:
+      return SpvImageFormat_::SpvImageFormatRgba32i;
+    case ast::type::ImageFormat::kRgba32Float:
+      return SpvImageFormat_::SpvImageFormatRgba32f;
+  }
+}
+
 }  // namespace spirv
 }  // namespace writer
 }  // namespace tint
