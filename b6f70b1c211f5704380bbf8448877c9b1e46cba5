@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "947a8e37_29949899",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-08-28T22:24:43Z",
+      "side": 1,
+      "message": "This helps a lot when we get a validation error from the SPIR-V --\u003e Tint AST flow.",
+      "revId": "b6f70b1c211f5704380bbf8448877c9b1e46cba5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    }
+  ]
+}
