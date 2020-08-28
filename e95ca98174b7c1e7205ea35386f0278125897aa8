@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9ae99237_7d4750d2",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 1954,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-28T16:16:06Z",
+      "side": 1,
+      "message": "nit: Don\u0027t think you need the `SpvDim_::` here",
+      "revId": "e95ca98174b7c1e7205ea35386f0278125897aa8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2765f6bc_37a561d5",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 1964,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-28T16:16:06Z",
+      "side": 1,
+      "message": "nit: each of the unsigned values (0, 1, etc) need to be 0u, 1u, etc or the chrome compile bots will complain.",
+      "revId": "e95ca98174b7c1e7205ea35386f0278125897aa8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb020546_474a55fa",
+        "filename": "src/writer/spirv/builder_type_test.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 766,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-28T16:16:06Z",
+      "side": 1,
+      "message": "nit: the else\u0027s aren\u0027t needed as the if\u0027s return.",
+      "revId": "e95ca98174b7c1e7205ea35386f0278125897aa8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1bc6b329_71060a0b",
+        "filename": "src/writer/spirv/builder_type_test.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 775,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-28T16:16:06Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "e95ca98174b7c1e7205ea35386f0278125897aa8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
