@@ -1467,6 +1467,10 @@ uint32_t Builder::GenerateIntrinsic(const std::string& name,
     params.push_back(Operand::Int(val_id));
   }
 
+  if (ast::intrinsic::IsTextureOperationIntrinsic(name)) {
+    return GenerateTextureIntrinsic(name, call, result_id, params);
+  }
+
   if (ast::intrinsic::IsFineDerivative(name) ||
       ast::intrinsic::IsCoarseDerivative(name)) {
     push_capability(SpvCapabilityDerivativeControl);
@@ -1505,6 +1509,67 @@ uint32_t Builder::GenerateIntrinsic(const std::string& name,
     op = spv::Op::OpOuterProduct;
   } else if (name == "select") {
     op = spv::Op::OpSelect;
+  }
+  if (op == spv::Op::OpNop) {
+    error_ = "unable to determine operator for: " + name;
+    return 0;
+  }
+  push_function_inst(op, params);
+
+  return result_id;
+}
+
+uint32_t Builder::GenerateTextureIntrinsic(const std::string& name,
+                                           ast::CallExpression* call,
+                                           uint32_t result_id,
+                                           OperandList params) {
+  auto* texture_type = call->params()[0]
+                           .get()
+                           ->result_type()
+                           ->UnwrapAliasPtrAlias()
+                           ->AsTexture();
+
+  if (name == "texture_load" && texture_type->IsStorage()) {
+    params.insert(params.begin() + 4, Operand::Int(SpvImageOperandsLodMask));
+    push_function_inst(spv::Op::OpImageRead, params);
+    return result_id;
+  }
+  if (name == "texture_load" && texture_type->IsSampled()) {
+    params.insert(params.begin() + 4, Operand::Int(SpvImageOperandsLodMask));
+    push_function_inst(spv::Op::OpImageFetch, params);
+    return result_id;
+  }
+
+  auto texture_operand = params.begin() + 2;
+  auto sampler_operand = params.begin() + 3;
+
+  auto sampled_image_type = result_op();
+  auto sampled_image_type_id = sampled_image_type.to_i();
+  push_type(spv::Op::OpTypeSampledImage,
+            {sampled_image_type, *texture_operand});
+
+  auto sampled_image = result_op();
+  auto sampled_image_id = sampled_image.to_i();
+  push_function_inst(spv::Op::OpSampledImage,
+                     {Operand::Int(sampled_image_type_id), sampled_image,
+                      *texture_operand, *sampler_operand});
+
+  params.erase(texture_operand);
+  params.erase(sampler_operand);
+  params.insert(params.begin() + 2, Operand::Int(sampled_image_id));
+
+  spv::Op op = spv::Op::OpNop;
+  if (name == "texture_sample") {
+    op = spv::Op::OpImageSampleImplicitLod;
+  } else if (name == "texture_sample_level") {
+    op = spv::Op::OpImageSampleExplicitLod;
+    params.insert(params.begin() + 4, Operand::Int(SpvImageOperandsLodMask));
+  } else if (name == "texture_sample_bias") {
+    op = spv::Op::OpImageSampleImplicitLod;
+    params.insert(params.begin() + 4, Operand::Int(SpvImageOperandsBiasMask));
+  } else if (name == "texture_sample_compare") {
+    op = spv::Op::OpImageSampleDrefImplicitLod;
+    params.insert(params.begin() + 4, Operand::Int(SpvImageOperandsLodMask));
   }
   if (op == spv::Op::OpNop) {
     error_ = "unable to determine operator for: " + name;
