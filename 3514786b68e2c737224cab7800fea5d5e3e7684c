@@ -16,6 +16,24 @@
       "revId": "3514786b68e2c737224cab7800fea5d5e3e7684c",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3301a6d5_4ced1e07",
+        "filename": "src/reader/spirv/function_var_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 937,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-08-28T16:22:35Z",
+      "side": 1,
+      "message": "My confusing language \"next enclosing\", I mean next parent.  I\u0027ll reword.",
+      "parentUuid": "a27d481a_b77f8238",
+      "revId": "3514786b68e2c737224cab7800fea5d5e3e7684c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
     }
   ]
 }
