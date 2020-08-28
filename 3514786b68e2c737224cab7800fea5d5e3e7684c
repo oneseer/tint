@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a27d481a_b77f8238",
+        "filename": "src/reader/spirv/function_var_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 937,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-28T15:52:56Z",
+      "side": 1,
+      "message": "I thought it moved to the parent, so the previous enclosing construct? Or is my ordering backwards?",
+      "revId": "3514786b68e2c737224cab7800fea5d5e3e7684c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
