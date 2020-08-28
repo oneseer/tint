@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2c7f0c37_1f73da99",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-08-28T21:18:07Z",
+      "side": 1,
+      "message": "There is already an existing test which checks that we don\u0027t sink an arithmetic operation (that would become a const definition) into a loop.  That\u0027s why I needed the extra hoops on ",
+      "revId": "9eb34a37b120d391062f59c2113059b7311149fc",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f45ae2c_c899f41f",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3340,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-08-28T21:18:07Z",
+      "side": 1,
+      "message": "There is already an existing test which checks that we don\u0027t sink an arithmetic operation (that would become a const definition) into a loop.  That\u0027s why I needed the extra conditions here rather than simply doing the hoisting when the defining construct doesn\u0027t contain all the uses.",
+      "revId": "9eb34a37b120d391062f59c2113059b7311149fc",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
