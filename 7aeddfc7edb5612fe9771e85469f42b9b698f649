@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "535ac081_e8a794e8",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 1987,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2020-08-31T11:57:21Z",
+      "side": 1,
+      "message": "I think we\u0027ll have have StorageAccess::kReadWrite, so this could become:\n\n if (kWriteOnly) {\n   type_id \u003d void\n } else {\n   type_id \u003d texture-\u003eAsStorage()-\u003etype();\n }",
+      "revId": "7aeddfc7edb5612fe9771e85469f42b9b698f649",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
