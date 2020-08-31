@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d4abd67c_7a659ac1",
+        "filename": "src/type_determiner_test.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 2303,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2020-08-31T11:26:29Z",
+      "side": 1,
+      "message": "There seems to be a bunch of duplication between U32 I32 and F32 tests for the same function. Would it be possible to apply a cartesian product to the params to have a single test per intrinsic function?",
+      "revId": "bf963d84d23478d57be68c0351b8485065f4f197",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
