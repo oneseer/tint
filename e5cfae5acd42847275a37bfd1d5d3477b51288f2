@@ -108,6 +108,24 @@
     },
     {
       "key": {
+        "uuid": "2c1a75e1_05e72dbe",
+        "filename": "src/type_determiner.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-31T13:45:00Z",
+      "side": 1,
+      "message": "I\u0027m not sure I understand what went wrong? We shouldn\u0027t have determination in the type manager, that isn\u0027t its job. If we\u0027re determining types, it should be done in the type manager.\n\nWhat problems are created by doing type determination on intrinsics?\n\nType manager can already register types with the type manager, any time a `ctx_.type_mgr().Get` call is made the type maybe registered with the type manager if it isn\u0027t already.",
+      "parentUuid": "36f0e8ac_8a33bc8b",
+      "revId": "e5cfae5acd42847275a37bfd1d5d3477b51288f2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4e5da542_630ea4c0",
         "filename": "src/type_determiner.cc",
         "patchSetId": 10

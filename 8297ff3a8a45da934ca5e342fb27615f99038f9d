@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8475cd6f_02b089df",
+        "filename": "src/ast/type/storage_texture_type_test.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-31T13:45:00Z",
+      "side": 1,
+      "message": "```\nASSERT_TRUE(s-\u003eIsTexture());\nASSERT_TRUE(s-\u003eAsTexture()-\u003eIsStorage());\nEXPECT_TRUE(s-\u003eAsTexture()-\u003eAsStorage()-\u003etype()-\u003eIsF32());\n```",
+      "revId": "8297ff3a8a45da934ca5e342fb27615f99038f9d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e957492_ca8ab851",
+        "filename": "src/ast/type/storage_texture_type_test.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-31T13:45:00Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "8297ff3a8a45da934ca5e342fb27615f99038f9d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81c5e981_5c6c1870",
+        "filename": "src/ast/type/storage_texture_type_test.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-31T13:45:00Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "8297ff3a8a45da934ca5e342fb27615f99038f9d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
