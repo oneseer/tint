@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "040f5dc6_b401c935",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1478,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-08-31T14:11:15Z",
+      "side": 1,
+      "message": "At first I was concerned about name clashes, but WGSL doesn\u0027t allow shadowing, so I think there is no problem.\n\nAnother concern is transforming a \u0027const\u0027 declaration into an MSL variable.  I think this is ok because MSL allows pointer variables, and so all const-declared values can be stored into an MSL variable.",
+      "revId": "5e88e9d1b49a0f81bc06f8eddfa4bbfc69eac53e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "72cc0a39_f5854ac8",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1518,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-08-31T14:11:15Z",
+      "side": 1,
+      "message": "Good to think of this.",
+      "revId": "5e88e9d1b49a0f81bc06f8eddfa4bbfc69eac53e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    }
+  ]
+}
