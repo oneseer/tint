@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "6d1a0a00_7d0dc148",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1642,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-08-31T18:42:34Z",
+      "side": 1,
+      "message": "Good point.  In the places I ended up using it, I still have the instruction in hand.  I\u0027ll simplify",
+      "parentUuid": "931deaaa_91b2857e",
+      "revId": "be6711371038a5d6e2e2e2183be6c0f350a4f406",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1253d7f3_c29237e9",
         "filename": "src/reader/spirv/function.cc",
         "patchSetId": 6
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "70b3d0ff_1e554faa",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3500,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-08-31T18:42:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1253d7f3_c29237e9",
+      "revId": "be6711371038a5d6e2e2e2183be6c0f350a4f406",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a04e5f4f_256fadeb",
         "filename": "src/reader/spirv/function.h",
         "patchSetId": 6
@@ -47,6 +83,24 @@
       "writtenOn": "2020-08-31T14:27:40Z",
       "side": 1,
       "message": "What is the prev_size calculation for? Why do we only make the stack bigger? That\u0027s not really removing our source?",
+      "revId": "be6711371038a5d6e2e2e2183be6c0f350a4f406",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e9fe826_bb119846",
+        "filename": "src/reader/spirv/function.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 784,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-08-31T18:42:34Z",
+      "side": 1,
+      "message": "Right, it was backward!\n\nRemoved this code anyway.",
+      "parentUuid": "a04e5f4f_256fadeb",
       "revId": "be6711371038a5d6e2e2e2183be6c0f350a4f406",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
