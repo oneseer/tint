@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7183fa85_035155b8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2020-08-31T11:04:49Z",
+      "side": 1,
+      "message": "LGTM, no additional comments.",
+      "revId": "adcdaa6f74422375db50aa97a6cc391c5508fbda",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa0aa6ff_cf19800d",
+        "filename": "src/ast/type/storage_texture_type.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2020-08-31T11:04:49Z",
+      "side": 1,
+      "message": "nit: This include is unused.",
+      "revId": "adcdaa6f74422375db50aa97a6cc391c5508fbda",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
