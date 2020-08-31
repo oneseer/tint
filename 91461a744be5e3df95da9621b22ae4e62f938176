@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "85e063b9_ddb4ee93",
+        "filename": "src/ast/type/storage_texture_type.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-31T14:32:25Z",
+      "side": 1,
+      "message": "I don\u0027t think we want to add a \u0027source\u0027 here. It\u0027s never set by the parser, so will always be `0:0` which isn\u0027t useful.",
+      "revId": "91461a744be5e3df95da9621b22ae4e62f938176",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "658e43dd_e9252134",
+        "filename": "src/ast/type/storage_texture_type.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-31T14:32:25Z",
+      "side": 1,
+      "message": "nit: explicit is only needed if there is 1 param. Looks like the constructor above is also wrong.",
+      "revId": "91461a744be5e3df95da9621b22ae4e62f938176",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c92be636_c0d9680d",
+        "filename": "src/type_determiner.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-31T14:32:25Z",
+      "side": 1,
+      "message": "```\nif (!type-\u003eIsTexture() || !type-\u003eAsTexture()-\u003eIsStorage()) {\n  continue;\n}\n```",
+      "revId": "91461a744be5e3df95da9621b22ae4e62f938176",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9aa12f2e_7a0977d6",
+        "filename": "src/type_determiner.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-31T14:32:25Z",
+      "side": 1,
+      "message": "I think we can just do:\n\n```\nset_error(Source{}, \"unable to determine storage texture subtype for: \" + type-\u003etype_name());\n```",
+      "revId": "91461a744be5e3df95da9621b22ae4e62f938176",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
