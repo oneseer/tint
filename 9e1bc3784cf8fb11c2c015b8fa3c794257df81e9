@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7cf3b583_33a2dc5f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-08-31T14:00:38Z",
+      "side": 1,
+      "message": "Fixed a typo in the test that cause the debug version of the optimizer to assert out.",
+      "revId": "9e1bc3784cf8fb11c2c015b8fa3c794257df81e9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    }
+  ]
+}
