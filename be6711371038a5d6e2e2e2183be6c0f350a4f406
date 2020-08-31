@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "931deaaa_91b2857e",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1642,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-31T14:27:40Z",
+      "side": 1,
+      "message": "This seems overly complicated. Why not just create a `Source` here by calling the `parser_impl_.GetSourceForInst(inst)` method and then passing that `Source` directly into `AddStatement`. Then drop the scope stack completely.",
+      "revId": "be6711371038a5d6e2e2e2183be6c0f350a4f406",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1253d7f3_c29237e9",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3500,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-31T14:27:40Z",
+      "side": 1,
+      "message": "Move this to the anonymous namespace at the top of the function and drop the `static`",
+      "revId": "be6711371038a5d6e2e2e2183be6c0f350a4f406",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a04e5f4f_256fadeb",
+        "filename": "src/reader/spirv/function.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 784,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-31T14:27:40Z",
+      "side": 1,
+      "message": "What is the prev_size calculation for? Why do we only make the stack bigger? That\u0027s not really removing our source?",
+      "revId": "be6711371038a5d6e2e2e2183be6c0f350a4f406",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
