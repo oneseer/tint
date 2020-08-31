@@ -16,6 +16,24 @@
       "revId": "26a416f36648e79206db631fe588ad5284c2bb73",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3e3624f_10a8b94e",
+        "filename": "src/writer/spirv/builder_type_test.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 948,
+      "author": {
+        "id": 1000961
+      },
+      "writtenOn": "2020-08-31T14:06:56Z",
+      "side": 1,
+      "message": "This one needs to be registered for the computation of its subtype to happen. Type determiner won\u0027t include it in the type manager itself.",
+      "parentUuid": "87e8ed56_1fcd9fd9",
+      "revId": "26a416f36648e79206db631fe588ad5284c2bb73",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     }
   ]
 }
