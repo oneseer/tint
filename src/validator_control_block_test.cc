@@ -33,8 +33,7 @@ namespace {
 class ValidateControlBlockTest : public ValidatorTestHelper,
                                  public testing::Test {};
 
-TEST_F(ValidateControlBlockTest,
-       DISABLED_CaseEndedWithOutReturnBreakFallthrough_Fail) {
+TEST_F(ValidateControlBlockTest, CaseEndedWithOutReturnBreakFallthrough_Fail) {
   // var a : i32 = 2;
   // switch (a) {
   //   case 1: {}
@@ -65,7 +64,7 @@ TEST_F(ValidateControlBlockTest,
 }
 
 TEST_F(ValidateControlBlockTest,
-       DISABLED_OneCaseEndedWithOutReturnBreakFallthrough_Fail) {
+       OneCaseEndedWithOutReturnBreakFallthrough_Fail) {
   // var a : i32 = 2;
   // switch (a) {
   //   case 1: { return; }
