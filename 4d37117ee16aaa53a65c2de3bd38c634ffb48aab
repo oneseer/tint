@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "06b2c4ed_8e9aa511",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1541,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-31T14:01:15Z",
+      "side": 1,
+      "message": "A bunch of this is the same as the above, I think we should just combine the two to remove the duplication.",
+      "revId": "4d37117ee16aaa53a65c2de3bd38c634ffb48aab",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1fc0d7af_dade3572",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1548,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-31T14:01:15Z",
+      "side": 1,
+      "message": "These should just be `push_back`. We shouldn\u0027t have an incorrect number of parameters pushed already, if we do, it\u0027s a validation error for this texture call.",
+      "revId": "4d37117ee16aaa53a65c2de3bd38c634ffb48aab",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed7ff5d8_a5f2e2e9",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1549,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-31T14:01:15Z",
+      "side": 1,
+      "message": "nit: remove the `SpvImageOperandsMask_::` here and below",
+      "revId": "4d37117ee16aaa53a65c2de3bd38c634ffb48aab",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5919c25_968343a6",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1603,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-31T14:01:15Z",
+      "side": 1,
+      "message": "tests?",
+      "revId": "4d37117ee16aaa53a65c2de3bd38c634ffb48aab",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
