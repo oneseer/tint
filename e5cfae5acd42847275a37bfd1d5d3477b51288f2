@@ -162,6 +162,24 @@
     },
     {
       "key": {
+        "uuid": "d2443013_8e7b87c3",
+        "filename": "src/type_determiner.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1000961
+      },
+      "writtenOn": "2020-08-31T14:29:22Z",
+      "side": 1,
+      "message": "Should be done now, I initially thought type determiner could potentially create the storage texture type but it seems that won\u0027t happen.",
+      "parentUuid": "28a80176_26e927b8",
+      "revId": "e5cfae5acd42847275a37bfd1d5d3477b51288f2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4e5da542_630ea4c0",
         "filename": "src/type_determiner.cc",
         "patchSetId": 10
