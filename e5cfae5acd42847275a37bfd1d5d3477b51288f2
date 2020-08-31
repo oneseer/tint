@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "3ed8092c_b9e795b6",
+        "filename": "src/type_determiner.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1000961
+      },
+      "writtenOn": "2020-08-31T08:55:02Z",
+      "side": 1,
+      "message": "In [type-determination] Adding builtin texture operations (https://dawn-review.googlesource.com/c/tint/+/27360) we\u0027re using type() of StorageTextureType in type_determiner.cc so this can actually cause some problems if we\u0027d try to determine a texture intrinsic operation before the loop at the end of Determine(). The tests there pass because we do Determine() first and then DetermineResultType(\u0026expression) which wasn\u0027t included in the first determination.",
+      "parentUuid": "89e9cb85_beed4e15",
+      "revId": "e5cfae5acd42847275a37bfd1d5d3477b51288f2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4e5da542_630ea4c0",
         "filename": "src/type_determiner.cc",
         "patchSetId": 10
