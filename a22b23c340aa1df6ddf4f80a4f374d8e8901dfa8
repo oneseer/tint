@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b13deab2_761afc9d",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1526,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-31T16:39:45Z",
+      "side": 1,
+      "message": "nit: `auto*`",
+      "revId": "a22b23c340aa1df6ddf4f80a4f374d8e8901dfa8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef706bce_1bde928a",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1527,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-31T16:39:45Z",
+      "side": 1,
+      "message": "This should probably be `UnwrapAliasPtrAlias()` in case its an aliased type.",
+      "revId": "a22b23c340aa1df6ddf4f80a4f374d8e8901dfa8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
