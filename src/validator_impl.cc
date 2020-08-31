@@ -16,6 +16,7 @@
 #include "src/ast/call_statement.h"
 #include "src/ast/function.h"
 #include "src/ast/intrinsic.h"
+#include "src/ast/switch_statement.h"
 #include "src/ast/type/void_type.h"
 #include "src/ast/variable_decl_statement.h"
 
@@ -232,6 +233,39 @@ bool ValidatorImpl::ValidateStatement(const ast::Statement* stmt) {
   }
   if (stmt->IsCall()) {
     return ValidateCallExpr(stmt->AsCall()->expr());
+  }
+  if (stmt->IsSwitch()) {
+    return ValidateSwitch(stmt->AsSwitch());
+  }
+  if (stmt->IsCase()) {
+    return ValidateCase(stmt->AsCase());
+  }
+  return true;
+}
+
+bool ValidatorImpl::ValidateSwitch(const ast::SwitchStatement* s) {
+  if (!ValidateExpression(s->condition())) {
+    return false;
+  }
+  for (const auto& case_stmt : s->body()) {
+    if (!ValidateStatement(case_stmt.get())) {
+      return false;
+    }
+  }
+  return true;
+}
+
+bool ValidatorImpl::ValidateCase(const ast::CaseStatement* c) {
+  auto* last = c->body()->last();
+  if (!last ||
+      !(last->IsReturn() || last->IsBreak() || last->IsFallthrough())) {
+    set_error(c->source(),
+              "v-0008: all members of a switch must end with a return, "
+              "break, or fallthrough");
+    return false;
+  }
+  if (!ValidateStatement(c->body())) {
+    return false;
   }
   return true;
 }
