@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f4ef1794_b2129f23",
+        "filename": "src/writer/spirv/builder_type_test.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 962,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-31T16:12:26Z",
+      "side": 1,
+      "message": "These can just be `auto*`",
+      "revId": "e7e5e05077dfc9f7e872ab1be25b4e2fc058bcce",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
