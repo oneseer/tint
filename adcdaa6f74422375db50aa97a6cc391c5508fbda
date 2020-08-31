@@ -33,6 +33,24 @@
       "revId": "adcdaa6f74422375db50aa97a6cc391c5508fbda",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "541cff49_3c51a991",
+        "filename": "src/ast/type/storage_texture_type.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000961
+      },
+      "writtenOn": "2020-08-31T12:28:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa0aa6ff_cf19800d",
+      "revId": "adcdaa6f74422375db50aa97a6cc391c5508fbda",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     }
   ]
 }
