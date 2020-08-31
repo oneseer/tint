@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bfac7587_78004f75",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1482,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-08-31T14:43:07Z",
+      "side": 1,
+      "message": "Whoops.  This won\u0027t work for pointer-valued const for HLSL.\nI filed https://bugs.chromium.org/p/tint/issues/detail?id\u003d221 for that.",
+      "revId": "764110d6751ea1d603e70d439ebd93466f875abc",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
