@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4ab99574_a42efea7",
+        "filename": "src/type_determiner_test.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 1812,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-31T13:48:00Z",
+      "side": 1,
+      "message": "Instead of a string type, create an:\n\n```\nenum class TextureType {\n  kF32,\n  kI32,\n  kU32\n}\n```",
+      "revId": "adb0773aec550cbde06f52295687d9d8339aeff0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
