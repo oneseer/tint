@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "17fd7c47_58558b95",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-08-31T18:40:07Z",
+      "side": 1,
+      "message": "I think the rule is not what\u0027s called for in the WGSL spec.",
+      "revId": "5750a6cddc74284fa65611880c30d9658bba435c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f08cb28e_0428da09",
+        "filename": "src/validator_control_block_test.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-08-31T18:40:07Z",
+      "side": 1,
+      "message": "I think this should be valid.\n\n\u003e When control reaches the end of a case body, control normally transfers to the first statement after the switch statement.\n\nAlso, a bit related:\n\n\u003e A fallthrough statement must not appear as the last statement in the last clause of a switch.",
+      "revId": "5750a6cddc74284fa65611880c30d9658bba435c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d661ec7_00dbaa75",
+        "filename": "test/all-members-of-switch-must-end-with-return-break-or-fallthrough.fail.wgsl",
+        "patchSetId": 11
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-08-31T18:40:07Z",
+      "side": 1,
+      "message": "This isn\u0027t the reason that it\u0027s invalid.\n\nInstead, \n\n\u003e Each switch statement must have exactly one default clause.",
+      "revId": "5750a6cddc74284fa65611880c30d9658bba435c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
