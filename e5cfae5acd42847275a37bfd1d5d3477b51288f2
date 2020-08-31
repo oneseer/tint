@@ -90,6 +90,24 @@
     },
     {
       "key": {
+        "uuid": "36f0e8ac_8a33bc8b",
+        "filename": "src/type_determiner.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1000961
+      },
+      "writtenOn": "2020-08-31T10:15:15Z",
+      "side": 1,
+      "message": "I moved this computation directly to TypeManager then. This also solves the problem that we were relying on the type determiner to register the storage texture type to type manager somehow.",
+      "parentUuid": "3ed8092c_b9e795b6",
+      "revId": "e5cfae5acd42847275a37bfd1d5d3477b51288f2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4e5da542_630ea4c0",
         "filename": "src/type_determiner.cc",
         "patchSetId": 10
