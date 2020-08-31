@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9ceedb76_5cf20cda",
+        "filename": "test/all-members-of-switch-must-end-with-return-break-or-fallthrough.fail.wgsl",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2020-08-31T15:28:34Z",
+      "side": 1,
+      "message": "Let\u0027s review this here, I\u0027ll remove it from this change then will submit it to CTS.",
+      "revId": "bc485ff26dbaee957db8b95cdcfa4546c5c1b1b9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
