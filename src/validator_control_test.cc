@@ -32,8 +32,7 @@ namespace {
 
 class ValidateBlockTest : public ValidatorTestHelper, public testing::Test {};
 
-TEST_F(ValidateBlockTest,
-       DISABLED_CaseEndedWithOutReturnBreakFallthrough_Fail) {
+TEST_F(ValidateBlockTest, CaseEndedWithOutReturnBreakFallthrough_Fail) {
   // var a : i32 = 2;
   // switch (a) {
   //   case 1: {}
