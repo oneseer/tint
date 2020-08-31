@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "44869eaf_40ad002f",
+        "filename": "src/CMakeLists.txt",
+        "patchSetId": 6
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-31T17:23:56Z",
+      "side": 1,
+      "message": "nit: put this in sorted order",
+      "revId": "0965d434dd38bd6d219bd347589a3ab9fff578ad",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1dfe2995_afd284b0",
+        "filename": "test/all-members-of-switch-must-end-with-return-break-or-fallthrough.fail.wgsl",
+        "patchSetId": 6
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-31T17:23:56Z",
+      "side": 1,
+      "message": "nit: fix indenting",
+      "revId": "0965d434dd38bd6d219bd347589a3ab9fff578ad",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
