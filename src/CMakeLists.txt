@@ -354,6 +354,7 @@ set(TINT_TEST_SRCS
   type_manager_test.cc
   validator_test.cc
   validator_function_test.cc
+  validator_control_test.cc
 )
 
 ## Tint library
