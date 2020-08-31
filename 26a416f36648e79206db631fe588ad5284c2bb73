@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "87e8ed56_1fcd9fd9",
+        "filename": "src/writer/spirv/builder_type_test.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 948,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-31T13:51:41Z",
+      "side": 1,
+      "message": "You don\u0027t need to register the type with the type manager in tests typically if you don\u0027t want too.",
+      "revId": "26a416f36648e79206db631fe588ad5284c2bb73",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
