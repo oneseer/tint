@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f6735d6c_df778e87",
+        "filename": "src/validator_control_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-31T17:26:35Z",
+      "side": 1,
+      "message": "How is this different from the above?",
+      "revId": "452cd751509060823bb7cbec1bede2a5b906db3f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48b90124_54d6420d",
+        "filename": "src/validator_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-31T17:26:35Z",
+      "side": 1,
+      "message": "Let\u0027s move most of this into ValidateSwitch() and just do a `return ValidateSwitch(stmt-\u003eAsSwitch()` here.",
+      "revId": "452cd751509060823bb7cbec1bede2a5b906db3f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c24b6e9e_dfc3924f",
+        "filename": "src/validator_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-31T17:26:35Z",
+      "side": 1,
+      "message": "ditto: `ValidateCase`",
+      "revId": "452cd751509060823bb7cbec1bede2a5b906db3f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
