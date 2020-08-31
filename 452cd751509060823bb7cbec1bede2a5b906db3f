@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "bedd097a_f5dc82a3",
+        "filename": "src/validator_control_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-31T18:41:19Z",
+      "side": 1,
+      "message": "Sorry, how is `validator_control_test` different from `validator_control_block_test`? Seems like there are 2 files with the same tests here?",
+      "parentUuid": "a3af4c4a_bb5bdea6",
+      "revId": "452cd751509060823bb7cbec1bede2a5b906db3f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "48b90124_54d6420d",
         "filename": "src/validator_impl.cc",
         "patchSetId": 4
