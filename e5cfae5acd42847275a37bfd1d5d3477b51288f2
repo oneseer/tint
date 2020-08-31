@@ -144,6 +144,24 @@
     },
     {
       "key": {
+        "uuid": "28a80176_26e927b8",
+        "filename": "src/type_determiner.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-08-31T14:18:48Z",
+      "side": 1,
+      "message": "In which case, can you just move the determination of the storage texture type to the beginning on Determine? Then it\u0027s done when the texture intrinsic needs it.",
+      "parentUuid": "caa19f47_3801c55a",
+      "revId": "e5cfae5acd42847275a37bfd1d5d3477b51288f2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4e5da542_630ea4c0",
         "filename": "src/type_determiner.cc",
         "patchSetId": 10
