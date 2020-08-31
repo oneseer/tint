@@ -16,6 +16,24 @@
       "revId": "e7e5e05077dfc9f7e872ab1be25b4e2fc058bcce",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec029249_344cefed",
+        "filename": "src/writer/spirv/builder_type_test.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 962,
+      "author": {
+        "id": 1000961
+      },
+      "writtenOn": "2020-08-31T16:17:01Z",
+      "side": 1,
+      "message": "Ah, thanks, I\u0027ll use that next time since leaving this that way should be fine now.",
+      "parentUuid": "f4ef1794_b2129f23",
+      "revId": "e7e5e05077dfc9f7e872ab1be25b4e2fc058bcce",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
     }
   ]
 }
