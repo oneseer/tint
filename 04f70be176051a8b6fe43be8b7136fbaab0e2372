@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c8d373ec_8108e234",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000961
+      },
+      "writtenOn": "2020-09-01T16:27:12Z",
+      "side": 1,
+      "message": "PTAL. ",
+      "revId": "04f70be176051a8b6fe43be8b7136fbaab0e2372",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9df5ee3e_82affe1d",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 1549,
+      "author": {
+        "id": 1000961
+      },
+      "writtenOn": "2020-09-01T16:27:12Z",
+      "side": 1,
+      "message": "TODO: this should be type not object.",
+      "range": {
+        "startLine": 1549,
+        "startChar": 33,
+        "endLine": 1549,
+        "endChar": 49
+      },
+      "revId": "04f70be176051a8b6fe43be8b7136fbaab0e2372",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
