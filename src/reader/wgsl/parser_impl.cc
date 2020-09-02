@@ -51,6 +51,7 @@
 #include "src/ast/type/i32_type.h"
 #include "src/ast/type/matrix_type.h"
 #include "src/ast/type/pointer_type.h"
+#include "src/ast/type/sampled_texture_type.h"
 #include "src/ast/type/sampler_type.h"
 #include "src/ast/type/struct_type.h"
 #include "src/ast/type/u32_type.h"
@@ -611,6 +612,75 @@ ast::type::Type* ParserImpl::sampler_type() {
     next();  // Consume the peek
     return ctx_.type_mgr().Get(std::make_unique<ast::type::SamplerType>(
         ast::type::SamplerKind::kComparisonSampler));
+  }
+  return nullptr;
+}
+
+// sampled_texture_type
+//  : TEXTURE_SAMPLED_1D
+//  | TEXTURE_SAMPLED_1D_ARRAY
+//  | TEXTURE_SAMPLED_2D
+//  | TEXTURE_SAMPLED_2D_ARRAY
+//  | TEXTURE_SAMPLED_2D_MS
+//  | TEXTURE_SAMPLED_2D_MS_ARRAY
+//  | TEXTURE_SAMPLED_3D
+//  | TEXTURE_SAMPLED_CUBE
+//  | TEXTURE_SAMPLED_CUBE_ARRAY
+ast::type::Type* ParserImpl::sampled_texture_type() {
+  auto t = peek();
+  if (t.IsTextureSampled1d()) {
+    next();  // Consume the peek
+    auto* f32 = ctx_.type_mgr().Get(std::make_unique<ast::type::F32Type>());
+    return ctx_.type_mgr().Get(std::make_unique<ast::type::SampledTextureType>(
+        ast::type::TextureDimension::k1d, f32));
+  }
+  if (t.IsTextureSampled1dArray()) {
+    next();  // Consume the peek
+    auto* f32 = ctx_.type_mgr().Get(std::make_unique<ast::type::F32Type>());
+    return ctx_.type_mgr().Get(std::make_unique<ast::type::SampledTextureType>(
+        ast::type::TextureDimension::k1dArray, f32));
+  }
+  if (t.IsTextureSampled2d()) {
+    next();  // Consume the peek
+    auto* f32 = ctx_.type_mgr().Get(std::make_unique<ast::type::F32Type>());
+    return ctx_.type_mgr().Get(std::make_unique<ast::type::SampledTextureType>(
+        ast::type::TextureDimension::k2d, f32));
+  }
+  if (t.IsTextureSampled2dArray()) {
+    next();  // Consume the peek
+    auto* f32 = ctx_.type_mgr().Get(std::make_unique<ast::type::F32Type>());
+    return ctx_.type_mgr().Get(std::make_unique<ast::type::SampledTextureType>(
+        ast::type::TextureDimension::k2dArray, f32));
+  }
+  if (t.IsTextureSampled2dMs()) {
+    next();  // Consume the peek
+    auto* f32 = ctx_.type_mgr().Get(std::make_unique<ast::type::F32Type>());
+    return ctx_.type_mgr().Get(std::make_unique<ast::type::SampledTextureType>(
+        ast::type::TextureDimension::k2dMs, f32));
+  }
+  if (t.IsTextureSampled2dMsArray()) {
+    next();  // Consume the peek
+    auto* f32 = ctx_.type_mgr().Get(std::make_unique<ast::type::F32Type>());
+    return ctx_.type_mgr().Get(std::make_unique<ast::type::SampledTextureType>(
+        ast::type::TextureDimension::k2dMsArray, f32));
+  }
+  if (t.IsTextureSampled3d()) {
+    next();  // Consume the peek
+    auto* f32 = ctx_.type_mgr().Get(std::make_unique<ast::type::F32Type>());
+    return ctx_.type_mgr().Get(std::make_unique<ast::type::SampledTextureType>(
+        ast::type::TextureDimension::k3d, f32));
+  }
+  if (t.IsTextureSampledCube()) {
+    next();  // Consume the peek
+    auto* f32 = ctx_.type_mgr().Get(std::make_unique<ast::type::F32Type>());
+    return ctx_.type_mgr().Get(std::make_unique<ast::type::SampledTextureType>(
+        ast::type::TextureDimension::kCube, f32));
+  }
+  if (t.IsTextureSampledCubeArray()) {
+    next();  // Consume the peek
+    auto* f32 = ctx_.type_mgr().Get(std::make_unique<ast::type::F32Type>());
+    return ctx_.type_mgr().Get(std::make_unique<ast::type::SampledTextureType>(
+        ast::type::TextureDimension::kCubeArray, f32));
   }
   return nullptr;
 }
