@@ -50,6 +50,8 @@
 #include "src/ast/type/i32_type.h"
 #include "src/ast/type/matrix_type.h"
 #include "src/ast/type/pointer_type.h"
+#include "src/ast/type/sampled_texture_type.h"
+#include "src/ast/type/sampler_type.h"
 #include "src/ast/type/struct_type.h"
 #include "src/ast/type/u32_type.h"
 #include "src/ast/type/vector_type.h"
@@ -349,6 +351,7 @@ std::unique_ptr<ast::Import> ParserImpl::import_decl() {
 
 // global_variable_decl
 //  : variable_decoration_list variable_decl
+//  | variable_decoration_list sampler_or_texture_decl
 //  | variable_decoration_list variable_decl EQUAL const_expr
 std::unique_ptr<ast::Variable> ParserImpl::global_variable_decl() {
   auto decos = variable_decoration_list();
@@ -358,6 +361,16 @@ std::unique_ptr<ast::Variable> ParserImpl::global_variable_decl() {
   auto var = variable_decl();
   if (has_error())
     return nullptr;
+
+  bool is_sampler_or_texture = false;
+  if (var == nullptr) {
+    is_sampler_or_texture = true;
+    var = sampler_or_texture_decl();
+
+    if (has_error())
+      return nullptr;
+  }
+
   if (var == nullptr) {
     if (decos.size() > 0)
       set_error(peek(), "error parsing variable declaration");
@@ -371,6 +384,9 @@ std::unique_ptr<ast::Variable> ParserImpl::global_variable_decl() {
 
     var = std::move(dv);
   }
+
+  if (is_sampler_or_texture)
+    return var;
 
   auto t = peek();
   if (t.IsEqual()) {
@@ -626,6 +642,194 @@ ast::StorageClass ParserImpl::variable_storage_decoration() {
   }
 
   return sc;
+}
+
+// sampler_or_texture_decl
+//  : VAR variable_storage_decoration? IDENT COLON texture_sampler_types
+std::unique_ptr<ast::Variable> ParserImpl::sampler_or_texture_decl() {
+  auto t = peek();
+  auto source = t.source();
+  if (!t.IsVar())
+    return nullptr;
+
+  next();  // Consume the peek
+
+  auto sc = variable_storage_decoration();
+  if (has_error())
+    return {};
+
+  t = peek();
+  if (!t.IsIdentifier())
+    return {};
+
+  auto name = t.to_str();
+  next();  // Consume the peek
+
+  t = next();
+  if (!t.IsColon()) {
+    set_error(t, "missing : for sampler or texture declaration");
+    return {};
+  }
+
+  auto* type = texture_sampler_types();
+  if (has_error())
+    return {};
+  if (type == nullptr) {
+    set_error(peek(), "invalid type for sampler or texture declaration");
+    return {};
+  }
+
+  return std::make_unique<ast::Variable>(source, name, sc, type);
+}
+
+// texture_sampler_types
+//  : sampler_type
+//  | depth_texture_type
+//  | sampled_texture_type LESS_THAN type_decl GREATER_THAN
+//  | storage_texture_type LESS_THAN image_storage_type GREATER_THAN
+ast::type::Type* ParserImpl::texture_sampler_types() {
+  auto* type = sampler_type();
+  if (type != nullptr) {
+    return type;
+  }
+  // type = depth_texture_type();
+  // if (type != nullptr) {
+  //  return type;
+  //}
+
+  auto dim = sampled_texture_type();
+  if (dim != nullptr) {
+    auto t = next();
+    if (!t.IsLessThan()) {
+      set_error(peek(), "missing '<' for sampled texture type");
+      return nullptr;
+    }
+
+    auto* subtype = type_decl();
+    if (has_error())
+      return nullptr;
+    if (subtype == nullptr) {
+      set_error(peek(), "invalid subtype for sampled texture type");
+      return nullptr;
+    }
+
+    t = next();
+    if (!t.IsGreaterThan()) {
+      set_error(peek(), "missing '>' for sampled texture type");
+      return nullptr;
+    }
+
+    return ctx_.type_mgr().Get(
+        std::make_unique<ast::type::SampledTextureType>(*dim.get(), subtype));
+  }
+
+  /*auto data = storage_texture_type();
+  if (data != nullptr) {
+    auto t = next();
+    if (!t.IsLessThan()) {
+      set_error(peek(), "missing '<' for storage texture type");
+      return nullptr;
+    }
+
+    auto* format = image_storage_type();
+    if (has_error())
+      return nullptr;
+    if (format == nullptr) {
+      set_error(peek(), "invalid subtype for storage texture type");
+      return nullptr;
+    }
+
+    t = next();
+    if (!t.IsGreaterThan()) {
+      set_error(peek(), "missing '>' for storage texture type");
+      return nullptr;
+    }
+
+    return
+  ctx_.type_mgr().Get(std::make_unique<ast::type::StorageTextureType>(data->dim,
+  data->access, *format));
+  }*/
+
+  return nullptr;
+}
+
+// sampler_type
+//  : SAMPLER
+//  | SAMPLER_COMPARISON
+ast::type::Type* ParserImpl::sampler_type() {
+  auto t = peek();
+  if (t.IsSampler()) {
+    next();  // Consume the peek
+    return ctx_.type_mgr().Get(std::make_unique<ast::type::SamplerType>(
+        ast::type::SamplerKind::kSampler));
+  }
+  if (t.IsComparisonSampler()) {
+    next();  // Consume the peek
+    return ctx_.type_mgr().Get(std::make_unique<ast::type::SamplerType>(
+        ast::type::SamplerKind::kComparisonSampler));
+  }
+  return nullptr;
+}
+
+// sampled_texture_type
+//  : TEXTURE_SAMPLED_1D
+//  | TEXTURE_SAMPLED_1D_ARRAY
+//  | TEXTURE_SAMPLED_2D
+//  | TEXTURE_SAMPLED_2D_ARRAY
+//  | TEXTURE_SAMPLED_2D_MS
+//  | TEXTURE_SAMPLED_2D_MS_ARRAY
+//  | TEXTURE_SAMPLED_3D
+//  | TEXTURE_SAMPLED_CUBE
+//  | TEXTURE_SAMPLED_CUBE_ARRAY
+std::unique_ptr<ast::type::TextureDimension>
+ParserImpl::sampled_texture_type() {
+  auto t = peek();
+  if (t.IsTextureSampled1d()) {
+    next();  // Consume the peek
+    return std::make_unique<ast::type::TextureDimension>(
+        ast::type::TextureDimension::k1d);
+  }
+  if (t.IsTextureSampled1dArray()) {
+    next();  // Consume the peek
+    return std::make_unique<ast::type::TextureDimension>(
+        ast::type::TextureDimension::k1dArray);
+  }
+  if (t.IsTextureSampled2d()) {
+    next();  // Consume the peek
+    return std::make_unique<ast::type::TextureDimension>(
+        ast::type::TextureDimension::k2d);
+  }
+  if (t.IsTextureSampled2dArray()) {
+    next();  // Consume the peek
+    return std::make_unique<ast::type::TextureDimension>(
+        ast::type::TextureDimension::k2dArray);
+  }
+  if (t.IsTextureSampled2dMs()) {
+    next();  // Consume the peek
+    return std::make_unique<ast::type::TextureDimension>(
+        ast::type::TextureDimension::k2dMs);
+  }
+  if (t.IsTextureSampled2dMsArray()) {
+    next();  // Consume the peek
+    return std::make_unique<ast::type::TextureDimension>(
+        ast::type::TextureDimension::k2dMsArray);
+  }
+  if (t.IsTextureSampled3d()) {
+    next();  // Consume the peek
+    return std::make_unique<ast::type::TextureDimension>(
+        ast::type::TextureDimension::k3d);
+  }
+  if (t.IsTextureSampledCube()) {
+    next();  // Consume the peek
+    return std::make_unique<ast::type::TextureDimension>(
+        ast::type::TextureDimension::kCube);
+  }
+  if (t.IsTextureSampledCubeArray()) {
+    next();  // Consume the peek
+    return std::make_unique<ast::type::TextureDimension>(
+        ast::type::TextureDimension::kCubeArray);
+  }
+  return {};
 }
 
 // type_alias
