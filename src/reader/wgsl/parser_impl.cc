@@ -51,6 +51,7 @@
 #include "src/ast/type/i32_type.h"
 #include "src/ast/type/matrix_type.h"
 #include "src/ast/type/pointer_type.h"
+#include "src/ast/type/sampled_texture_type.h"
 #include "src/ast/type/sampler_type.h"
 #include "src/ast/type/struct_type.h"
 #include "src/ast/type/u32_type.h"
@@ -593,6 +594,67 @@ ast::type::Type* ParserImpl::sampler_type() {
         ast::type::SamplerKind::kComparisonSampler));
   }
   return nullptr;
+}
+
+// sampled_texture_type
+//  : TEXTURE_SAMPLED_1D
+//  | TEXTURE_SAMPLED_1D_ARRAY
+//  | TEXTURE_SAMPLED_2D
+//  | TEXTURE_SAMPLED_2D_ARRAY
+//  | TEXTURE_SAMPLED_2D_MS
+//  | TEXTURE_SAMPLED_2D_MS_ARRAY
+//  | TEXTURE_SAMPLED_3D
+//  | TEXTURE_SAMPLED_CUBE
+//  | TEXTURE_SAMPLED_CUBE_ARRAY
+std::unique_ptr<ast::type::TextureDimension>
+ParserImpl::sampled_texture_type() {
+  auto t = peek();
+  if (t.IsTextureSampled1d()) {
+    next();  // Consume the peek
+    return std::make_unique<ast::type::TextureDimension>(
+        ast::type::TextureDimension::k1d);
+  }
+  if (t.IsTextureSampled1dArray()) {
+    next();  // Consume the peek
+    return std::make_unique<ast::type::TextureDimension>(
+        ast::type::TextureDimension::k1dArray);
+  }
+  if (t.IsTextureSampled2d()) {
+    next();  // Consume the peek
+    return std::make_unique<ast::type::TextureDimension>(
+        ast::type::TextureDimension::k2d);
+  }
+  if (t.IsTextureSampled2dArray()) {
+    next();  // Consume the peek
+    return std::make_unique<ast::type::TextureDimension>(
+        ast::type::TextureDimension::k2dArray);
+  }
+  if (t.IsTextureSampled2dMs()) {
+    next();  // Consume the peek
+    return std::make_unique<ast::type::TextureDimension>(
+        ast::type::TextureDimension::k2dMs);
+  }
+  if (t.IsTextureSampled2dMsArray()) {
+    next();  // Consume the peek
+    return std::make_unique<ast::type::TextureDimension>(
+        ast::type::TextureDimension::k2dMsArray);
+  }
+  if (t.IsTextureSampled3d()) {
+    next();  // Consume the peek
+    return std::make_unique<ast::type::TextureDimension>(
+        ast::type::TextureDimension::k3d);
+  }
+  if (t.IsTextureSampledCube()) {
+    next();  // Consume the peek
+    return std::make_unique<ast::type::TextureDimension>(
+        ast::type::TextureDimension::kCube);
+  }
+  if (t.IsTextureSampledCubeArray()) {
+    next();  // Consume the peek
+    return std::make_unique<ast::type::TextureDimension>(
+        ast::type::TextureDimension::kCubeArray);
+  }
+  return {};
 }
 
 // depth_texture_type
