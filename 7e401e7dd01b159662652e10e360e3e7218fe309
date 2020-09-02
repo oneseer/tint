@@ -369,6 +369,24 @@
     },
     {
       "key": {
+        "uuid": "956d60a9_a6ef3009",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 1000961
+      },
+      "writtenOn": "2020-09-02T15:42:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f1dc7893_79f9a701",
+      "revId": "7e401e7dd01b159662652e10e360e3e7218fe309",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "09a354e3_070286f0",
         "filename": "src/reader/wgsl/token.cc",
         "patchSetId": 4
