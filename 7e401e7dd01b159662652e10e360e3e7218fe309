@@ -351,6 +351,24 @@
     },
     {
       "key": {
+        "uuid": "f1dc7893_79f9a701",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-09-02T15:15:21Z",
+      "side": 1,
+      "message": "Crap. Good point. So then just returning the texture kind is the right thing to do here and building the type when we know the type_name as it will get registered wrong otherwise.\n\nMaybe add a kNone to the texture kinds so we don\u0027t have to return bool and can detect the kNone being set.",
+      "parentUuid": "d89466f4_bb0bf348",
+      "revId": "7e401e7dd01b159662652e10e360e3e7218fe309",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "09a354e3_070286f0",
         "filename": "src/reader/wgsl/token.cc",
         "patchSetId": 4
