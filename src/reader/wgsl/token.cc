@@ -231,6 +231,10 @@ std::string Token::TypeToName(Type type) {
       return "void";
     case Token::Type::kWorkgroup:
       return "workgroup";
+    case Token::Type::kSampler:
+      return "sampler";
+    case Token::Type::kComparisonSampler:
+      return "sampler_comparison";
   }
 
   return "<unknown>";
