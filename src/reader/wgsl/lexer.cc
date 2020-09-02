@@ -599,6 +599,16 @@ Token Lexer::check_keyword(const Source& source, const std::string& str) {
     return {Token::Type::kSampler, source, "sampler"};
   if (str == "sampler_comparison")
     return {Token::Type::kComparisonSampler, source, "sampler_comparison"};
+  if (str == "texture_depth_2d")
+    return {Token::Type::kTextureDepth2d, source, "texture_depth_2d"};
+  if (str == "texture_depth_2d_array")
+    return {Token::Type::kTextureDepth2dArray, source,
+            "texture_depth_2d_array"};
+  if (str == "texture_depth_cube")
+    return {Token::Type::kTextureDepthCube, source, "texture_depth_cube"};
+  if (str == "texture_depth_cube_array")
+    return {Token::Type::kTextureDepthCubeArray, source,
+            "texture_depth_cube_array"};
   return {};
 }
 
