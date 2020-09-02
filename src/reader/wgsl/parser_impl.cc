@@ -51,6 +51,7 @@
 #include "src/ast/type/i32_type.h"
 #include "src/ast/type/matrix_type.h"
 #include "src/ast/type/pointer_type.h"
+#include "src/ast/type/sampled_texture_type.h"
 #include "src/ast/type/sampler_type.h"
 #include "src/ast/type/struct_type.h"
 #include "src/ast/type/u32_type.h"
@@ -593,6 +594,66 @@ ast::type::Type* ParserImpl::sampler_type() {
         ast::type::SamplerKind::kComparisonSampler));
   }
   return nullptr;
+}
+
+// sampled_texture_type
+//  : TEXTURE_SAMPLED_1D
+//  | TEXTURE_SAMPLED_1D_ARRAY
+//  | TEXTURE_SAMPLED_2D
+//  | TEXTURE_SAMPLED_2D_ARRAY
+//  | TEXTURE_SAMPLED_2D_MS
+//  | TEXTURE_SAMPLED_2D_MS_ARRAY
+//  | TEXTURE_SAMPLED_3D
+//  | TEXTURE_SAMPLED_CUBE
+//  | TEXTURE_SAMPLED_CUBE_ARRAY
+bool ParserImpl::sampled_texture_type(ast::type::TextureDimension* res) {
+  auto t = peek();
+  if (t.IsTextureSampled1d()) {
+    next();  // Consume the peek
+    *res = ast::type::TextureDimension::k1d;
+    return true;
+  }
+  if (t.IsTextureSampled1dArray()) {
+    next();  // Consume the peek
+    *res = ast::type::TextureDimension::k1dArray;
+    return true;
+  }
+  if (t.IsTextureSampled2d()) {
+    next();  // Consume the peek
+    *res = ast::type::TextureDimension::k2d;
+    return true;
+  }
+  if (t.IsTextureSampled2dArray()) {
+    next();  // Consume the peek
+    *res = ast::type::TextureDimension::k2dArray;
+    return true;
+  }
+  if (t.IsTextureSampled2dMs()) {
+    next();  // Consume the peek
+    *res = ast::type::TextureDimension::k2dMs;
+    return true;
+  }
+  if (t.IsTextureSampled2dMsArray()) {
+    next();  // Consume the peek
+    *res = ast::type::TextureDimension::k2dMsArray;
+    return true;
+  }
+  if (t.IsTextureSampled3d()) {
+    next();  // Consume the peek
+    *res = ast::type::TextureDimension::k3d;
+    return true;
+  }
+  if (t.IsTextureSampledCube()) {
+    next();  // Consume the peek
+    *res = ast::type::TextureDimension::kCube;
+    return true;
+  }
+  if (t.IsTextureSampledCubeArray()) {
+    next();  // Consume the peek
+    *res = ast::type::TextureDimension::kCubeArray;
+    return true;
+  }
+  return false;
 }
 
 // depth_texture_type
