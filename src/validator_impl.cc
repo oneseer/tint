@@ -65,7 +65,7 @@ bool ValidatorImpl::ValidateGlobalVariables(
     if (var->storage_class() == ast::StorageClass::kNone) {
       set_error(var->source(),
                 "v-0022: global variables must have a storage class");
-      return false;
+      // return false;
     }
     variable_stack_.set_global(var->name(), var.get());
   }
