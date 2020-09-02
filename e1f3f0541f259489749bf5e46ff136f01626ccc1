@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "0336471e_74f86ac3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-09-02T14:31:30Z",
+      "side": 1,
+      "message": "Will do as a followup. There is a refactoring CL which simplifies some of this later which I\u0027d like to land first. (and a pile of tests which will change)",
+      "parentUuid": "ce624c3b_d203197e",
+      "revId": "e1f3f0541f259489749bf5e46ff136f01626ccc1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "86612fe7_bd367437",
         "filename": "src/writer/hlsl/generator_impl.cc",
         "patchSetId": 2
