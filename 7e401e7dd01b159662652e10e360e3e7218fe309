@@ -36,6 +36,23 @@
     },
     {
       "key": {
+        "uuid": "eccd6a31_af443556",
+        "filename": "src/reader/wgsl/lexer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 602,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-09-02T12:55:00Z",
+      "side": 1,
+      "message": "nit: sorted order",
+      "revId": "7e401e7dd01b159662652e10e360e3e7218fe309",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "90a03a84_20d4fd68",
         "filename": "src/reader/wgsl/lexer.cc",
         "patchSetId": 4
@@ -47,6 +64,176 @@
       "writtenOn": "2020-09-02T12:18:35Z",
       "side": 1,
       "message": "nit: I\u0027m not sure WebGPU will have 1D array texture support at start, but it can\u0027t hurt to have it in Tint.",
+      "revId": "7e401e7dd01b159662652e10e360e3e7218fe309",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f3e7599_295a7d0f",
+        "filename": "src/reader/wgsl/lexer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 605,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-09-02T12:55:00Z",
+      "side": 1,
+      "message": "nit: Add {}\u0027s as body is multiple lines",
+      "revId": "7e401e7dd01b159662652e10e360e3e7218fe309",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c7a0c46_e36a3e42",
+        "filename": "src/reader/wgsl/lexer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 610,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-09-02T12:55:00Z",
+      "side": 1,
+      "message": "nit: {}\u0027s",
+      "revId": "7e401e7dd01b159662652e10e360e3e7218fe309",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b310041_5e436604",
+        "filename": "src/reader/wgsl/lexer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 615,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-09-02T12:55:00Z",
+      "side": 1,
+      "message": "nit: {}\u0027s",
+      "revId": "7e401e7dd01b159662652e10e360e3e7218fe309",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c79164d3_cb0c9dce",
+        "filename": "src/reader/wgsl/lexer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 622,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-09-02T12:55:00Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "7e401e7dd01b159662652e10e360e3e7218fe309",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4cb4217d_e5180739",
+        "filename": "src/reader/wgsl/lexer_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-09-02T12:55:00Z",
+      "side": 1,
+      "message": "ditto sorted",
+      "revId": "7e401e7dd01b159662652e10e360e3e7218fe309",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35c92bd3_93ba9a02",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 599,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-09-02T12:55:00Z",
+      "side": 1,
+      "message": "I\u0027d suggest adding `texture_sampler_types` into this CL so we can fully parse the sampled_texture data.\n\n(Or, create a CL between this one and the previous which creates the `texgture_samper_types` and adds the appropriate calls in)",
+      "revId": "7e401e7dd01b159662652e10e360e3e7218fe309",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0fd34a1_ef9918c2",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-09-02T12:55:00Z",
+      "side": 1,
+      "message": "Let\u0027s have this return the created sampled texture type, or nullptr. Then in `texture_sampler_types` we can fill in the type as we have to have the type information if we got one of these types.",
+      "revId": "7e401e7dd01b159662652e10e360e3e7218fe309",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09a354e3_070286f0",
+        "filename": "src/reader/wgsl/token.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-09-02T12:55:00Z",
+      "side": 1,
+      "message": "nit: sort",
+      "revId": "7e401e7dd01b159662652e10e360e3e7218fe309",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b1f03dc_505b7a3b",
+        "filename": "src/reader/wgsl/token.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-09-02T12:55:00Z",
+      "side": 1,
+      "message": "nit: sort",
+      "revId": "7e401e7dd01b159662652e10e360e3e7218fe309",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d240995a_469aa7e3",
+        "filename": "src/reader/wgsl/token.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 538,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-09-02T12:55:00Z",
+      "side": 1,
+      "message": "nit: sort",
       "revId": "7e401e7dd01b159662652e10e360e3e7218fe309",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
