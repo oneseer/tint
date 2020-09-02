@@ -40,6 +40,7 @@
 #include "src/ast/struct_decoration.h"
 #include "src/ast/struct_member.h"
 #include "src/ast/struct_member_decoration.h"
+#include "src/ast/type/storage_texture_type.h"
 #include "src/ast/type/texture_type.h"
 #include "src/ast/type/type.h"
 #include "src/ast/variable.h"
@@ -186,6 +187,14 @@ class ParserImpl {
   /// @returns the parsed Type or nullptr if none matched. The returned type
   //           is owned by the TypeManager.
   ast::type::Type* sampler_type();
+  /// Parses a `storage_texture_type` grammar element
+  /// @param dim pointer to a variable where a call of this function will store
+  ///            the texture dimension result
+  /// @param access pointer to a variable where a call of this function will
+  ///                store the storage access result
+  /// @returns returns true if matched and false otherwise.
+  bool storage_texture_type(ast::type::TextureDimension* dim,
+                            ast::type::StorageAccess* access);
   /// Parses a `sampled_texture_type` grammar element
   /// @param res pointer to a variable where a call of this function will store
   ///            the texture dimension result

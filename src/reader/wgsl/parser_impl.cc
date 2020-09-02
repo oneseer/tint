@@ -656,6 +656,83 @@ bool ParserImpl::sampled_texture_type(ast::type::TextureDimension* res) {
   return false;
 }
 
+// storage_texture_type
+//  : TEXTURE_RO_1D
+//  | TEXTURE_RO_1D_ARRAY
+//  | TEXTURE_RO_2D
+//  | TEXTURE_RO_2D_ARRAY
+//  | TEXTURE_RO_3D
+//  | TEXTURE_WO_1D
+//  | TEXTURE_WO_1D_ARRAY
+//  | TEXTURE_WO_2D
+//  | TEXTURE_WO_2D_ARRAY
+//  | TEXTURE_WO_3D
+bool ParserImpl::storage_texture_type(ast::type::TextureDimension* dim,
+                                      ast::type::StorageAccess* access) {
+  auto t = peek();
+  if (t.IsTextureStorageReadonly1d()) {
+    next();  // Consume the peek
+    *dim = ast::type::TextureDimension::k1d;
+    *access = ast::type::StorageAccess::kRead;
+    return true;
+  }
+  if (t.IsTextureStorageReadonly1dArray()) {
+    next();  // Consume the peek
+    *dim = ast::type::TextureDimension::k1dArray;
+    *access = ast::type::StorageAccess::kRead;
+    return true;
+  }
+  if (t.IsTextureStorageReadonly2d()) {
+    next();  // Consume the peek
+    *dim = ast::type::TextureDimension::k2d;
+    *access = ast::type::StorageAccess::kRead;
+    return true;
+  }
+  if (t.IsTextureStorageReadonly2dArray()) {
+    next();  // Consume the peek
+    *dim = ast::type::TextureDimension::k2dArray;
+    *access = ast::type::StorageAccess::kRead;
+    return true;
+  }
+  if (t.IsTextureStorageReadonly3d()) {
+    next();  // Consume the peek
+    *dim = ast::type::TextureDimension::k3d;
+    *access = ast::type::StorageAccess::kRead;
+    return true;
+  }
+  if (t.IsTextureStorageWriteonly1d()) {
+    next();  // Consume the peek
+    *dim = ast::type::TextureDimension::k1d;
+    *access = ast::type::StorageAccess::kWrite;
+    return true;
+  }
+  if (t.IsTextureStorageWriteonly1dArray()) {
+    next();  // Consume the peek
+    *dim = ast::type::TextureDimension::k1dArray;
+    *access = ast::type::StorageAccess::kWrite;
+    return true;
+  }
+  if (t.IsTextureStorageWriteonly2d()) {
+    next();  // Consume the peek
+    *dim = ast::type::TextureDimension::k2d;
+    *access = ast::type::StorageAccess::kWrite;
+    return true;
+  }
+  if (t.IsTextureStorageWriteonly2dArray()) {
+    next();  // Consume the peek
+    *dim = ast::type::TextureDimension::k2dArray;
+    *access = ast::type::StorageAccess::kWrite;
+    return true;
+  }
+  if (t.IsTextureStorageWriteonly3d()) {
+    next();  // Consume the peek
+    *dim = ast::type::TextureDimension::k3d;
+    *access = ast::type::StorageAccess::kWrite;
+    return true;
+  }
+  return false;
+}
+
 // depth_texture_type
 //  : TEXTURE_DEPTH_2D
 //  | TEXTURE_DEPTH_2D_ARRAY
