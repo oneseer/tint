@@ -439,6 +439,9 @@ if(${TINT_BUILD_WGSL_READER})
     reader/wgsl/parser_impl_postfix_expression_test.cc
     reader/wgsl/parser_impl_primary_expression_test.cc
     reader/wgsl/parser_impl_relational_expression_test.cc
+    reader/wgsl/parser_impl_sampled_texture_type_test.cc
+    reader/wgsl/parser_impl_sampler_or_texture_decl_test.cc
+    reader/wgsl/parser_impl_sampler_type_test.cc
     reader/wgsl/parser_impl_shift_expression_test.cc
     reader/wgsl/parser_impl_statement_test.cc
     reader/wgsl/parser_impl_statements_test.cc
@@ -455,6 +458,7 @@ if(${TINT_BUILD_WGSL_READER})
     reader/wgsl/parser_impl_test.cc
     reader/wgsl/parser_impl_test_helper.cc
     reader/wgsl/parser_impl_test_helper.h
+    reader/wgsl/parser_impl_texture_sampler_types_test.cc
     reader/wgsl/parser_impl_type_alias_test.cc
     reader/wgsl/parser_impl_type_decl_test.cc
     reader/wgsl/parser_impl_unary_expression_test.cc
