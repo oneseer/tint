@@ -241,7 +241,39 @@ class Token {
     /// A 'void'
     kVoid,
     /// A 'workgroup'
-    kWorkgroup
+    kWorkgroup,
+
+    /// A 'sampler'
+    kSampler,
+    /// A 'sampler_comparison'
+    kComparisonSampler,
+    /// A 'texture_sampled_1d'
+    kTextureSampled1d,
+    /// A 'texture_sampled_1d_array'
+    kTextureSampled1dArray,
+    /// A 'texture_sampled_2d'
+    kTextureSampled2d,
+    /// A 'texture_sampled_2d_array'
+    kTextureSampled2dArray,
+    /// A 'texture_sampled_2d_ms'
+    kTextureSampled2dMs,
+    /// A 'texture_sampled_2d_ms_array'
+    kTextureSampled2dMsArray,
+    /// A 'texture_sampled_3d'
+    kTextureSampled3d,
+    /// A 'texture_sampled_cube'
+    kTextureSampledCube,
+    /// A 'texture_sampled_cube_array'
+    kTextureSampledCubeArray,
+    /// A 'texture_depth_2d'
+    kTextureDepth2d,
+    /// A 'texture_depth_2d_array'
+    kTextureDepth2dArray,
+    /// A 'texture_depth_2d_ms'
+    /// A 'texture_depth_cube'
+    kTextureDepthCube,
+    /// A 'texture_depth_cube_array'
+    kTextureDepthCubeArray,
   };
 
   /// Converts a token type to a name
@@ -499,6 +531,53 @@ class Token {
   bool IsVoid() const { return type_ == Type::kVoid; }
   /// @returns true if token is a 'workgroup'
   bool IsWorkgroup() const { return type_ == Type::kWorkgroup; }
+
+  /// @returns true if token is a 'sampler'
+  bool IsSampler() const { return type_ == Type::kSampler; }
+  /// @returns true if token is a 'comparison_sampler'
+  bool IsComparisonSampler() const { return type_ == Type::kComparisonSampler; }
+  /// @returns true if token is a 'texture_sampled_1d'
+  bool IsTextureSampled1d() const { return type_ == Type::kTextureSampled1d; }
+  /// @returns true if token is a 'texture_sampled_1d_array'
+  bool IsTextureSampled1dArray() const {
+    return type_ == Type::kTextureSampled1dArray;
+  }
+  /// @returns true if token is a 'texture_sampled_2d'
+  bool IsTextureSampled2d() const { return type_ == Type::kTextureSampled2d; }
+  /// @returns true if token is a 'texture_sampled_2d_array'
+  bool IsTextureSampled2dArray() const {
+    return type_ == Type::kTextureSampled2dArray;
+  }
+  /// @returns true if token is a 'texture_sampled_2d_ms'
+  bool IsTextureSampled2dMs() const {
+    return type_ == Type::kTextureSampled2dMs;
+  }
+  /// @returns true if token is a 'texture_sampled_2d_ms_array'
+  bool IsTextureSampled2dMsArray() const {
+    return type_ == Type::kTextureSampled2dMsArray;
+  }
+  /// @returns true if token is a 'texture_sampled_3d'
+  bool IsTextureSampled3d() const { return type_ == Type::kTextureSampled3d; }
+  /// @returns true if token is a 'texture_sampled_cube'
+  bool IsTextureSampledCube() const {
+    return type_ == Type::kTextureSampledCube;
+  }
+  /// @returns true if token is a 'texture_sampled_cube_array'
+  bool IsTextureSampledCubeArray() const {
+    return type_ == Type::kTextureSampledCubeArray;
+  }
+  /// @returns true if token is a 'texture_depth_2d'
+  bool IsTextureDepth2d() const { return type_ == Type::kTextureDepth2d; }
+  /// @returns true if token is a 'texture_depth_2d_array'
+  bool IsTextureDepth2dArray() const {
+    return type_ == Type::kTextureDepth2dArray;
+  }
+  /// @returns true if token is a 'texture_depth_cube'
+  bool IsTextureDepthCube() const { return type_ == Type::kTextureDepthCube; }
+  /// @returns true if token is a 'texture_depth_cube_array'
+  bool IsTextureDepthCubeArray() const {
+    return type_ == Type::kTextureDepthCubeArray;
+  }
 
   /// @returns the source line of the token
   size_t line() const { return source_.line; }

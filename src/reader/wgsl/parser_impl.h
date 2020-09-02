@@ -40,6 +40,7 @@
 #include "src/ast/struct_decoration.h"
 #include "src/ast/struct_member.h"
 #include "src/ast/struct_member_decoration.h"
+#include "src/ast/type/storage_texture_type.h"
 #include "src/ast/type/type.h"
 #include "src/ast/variable.h"
 #include "src/ast/variable_decoration.h"
@@ -146,6 +147,24 @@ class ParserImpl {
   /// Parses a `variable_storage_decoration` grammar element
   /// @returns the storage class or StorageClass::kNone if none matched
   ast::StorageClass variable_storage_decoration();
+  /// Parses a `sampler_or_texture_decl` grammar element
+  /// @returns the identifier and type parsed or empty otherwise
+  std::unique_ptr<ast::Variable> sampler_or_texture_decl();
+  /// Parses a `texture_sampler_types` grammar element
+  /// @returns the parsed Type or nullptr if none matched. The returned type
+  //           is owned by the TypeManager.
+  ast::type::Type* texture_sampler_types();
+  /// Parses a `sampler_type` grammar element
+  /// @returns the parsed Type or nullptr if none matched. The returned type
+  //           is owned by the TypeManager.
+  ast::type::Type* sampler_type();
+  /// Parses a `sampled_texture_type` grammar element
+  /// @returns the texture dimension or nullptr if none matched.
+  std::unique_ptr<ast::type::TextureDimension> sampled_texture_type();
+  /// Parses a `depth_texture_type` grammar element
+  /// @returns the parsed Type or nullptr if none matched. The returned type
+  //           is owned by the TypeManager.
+  ast::type::Type* depth_texture_type();
   /// Parses a `type_alias` grammar element
   /// @returns the type alias or nullptr on error
   ast::type::AliasType* type_alias();
