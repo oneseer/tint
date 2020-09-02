@@ -16,6 +16,159 @@
       "revId": "f0c3ceaa748a293b1d84fe69d257f354a4452bba",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f0902cd_01758db1",
+        "filename": "src/reader/wgsl/lexer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 602,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-09-02T12:46:44Z",
+      "side": 1,
+      "message": "sorted order",
+      "revId": "f0c3ceaa748a293b1d84fe69d257f354a4452bba",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab4a59bc_932cdb51",
+        "filename": "src/reader/wgsl/lexer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 604,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-09-02T12:46:44Z",
+      "side": 1,
+      "message": "nit: add {}\u0027s as the body is multiple lines.",
+      "revId": "f0c3ceaa748a293b1d84fe69d257f354a4452bba",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef047589_b9dd14f3",
+        "filename": "src/reader/wgsl/lexer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-09-02T12:46:44Z",
+      "side": 1,
+      "message": "ditto {}\u0027s",
+      "revId": "f0c3ceaa748a293b1d84fe69d257f354a4452bba",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db283a21_bdd4f206",
+        "filename": "src/reader/wgsl/lexer_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-09-02T12:46:44Z",
+      "side": 1,
+      "message": "sorted order",
+      "revId": "f0c3ceaa748a293b1d84fe69d257f354a4452bba",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b89ddd43_38733a78",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 625,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-09-02T12:46:44Z",
+      "side": 1,
+      "message": "nit: `return nullptr`",
+      "revId": "f0c3ceaa748a293b1d84fe69d257f354a4452bba",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09bcead4_da97ac7c",
+        "filename": "src/reader/wgsl/parser_impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-09-02T12:46:44Z",
+      "side": 1,
+      "message": "Remove comment about owned by type manager",
+      "revId": "f0c3ceaa748a293b1d84fe69d257f354a4452bba",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7896b92_fbd92b38",
+        "filename": "src/reader/wgsl/token.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-09-02T12:46:44Z",
+      "side": 1,
+      "message": "ditto sorted order",
+      "revId": "f0c3ceaa748a293b1d84fe69d257f354a4452bba",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d514c59b_4511b6af",
+        "filename": "src/reader/wgsl/token.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-09-02T12:46:44Z",
+      "side": 1,
+      "message": "nit: sort",
+      "revId": "f0c3ceaa748a293b1d84fe69d257f354a4452bba",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "588cecd2_0df840fd",
+        "filename": "src/reader/wgsl/token.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-09-02T12:46:44Z",
+      "side": 1,
+      "message": "ditto sorted order",
+      "revId": "f0c3ceaa748a293b1d84fe69d257f354a4452bba",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
     }
   ]
 }
