@@ -53,6 +53,24 @@
     },
     {
       "key": {
+        "uuid": "6400e9bd_cb8d8911",
+        "filename": "src/reader/wgsl/lexer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 602,
+      "author": {
+        "id": 1000961
+      },
+      "writtenOn": "2020-09-02T14:39:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eccd6a31_af443556",
+      "revId": "7e401e7dd01b159662652e10e360e3e7218fe309",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "90a03a84_20d4fd68",
         "filename": "src/reader/wgsl/lexer.cc",
         "patchSetId": 4
@@ -67,6 +85,24 @@
       "revId": "7e401e7dd01b159662652e10e360e3e7218fe309",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3b9f598_0c1cac18",
+        "filename": "src/reader/wgsl/lexer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 604,
+      "author": {
+        "id": 1000961
+      },
+      "writtenOn": "2020-09-02T14:39:20Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "90a03a84_20d4fd68",
+      "revId": "7e401e7dd01b159662652e10e360e3e7218fe309",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +123,24 @@
     },
     {
       "key": {
+        "uuid": "5a551dc0_80a07d6a",
+        "filename": "src/reader/wgsl/lexer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 605,
+      "author": {
+        "id": 1000961
+      },
+      "writtenOn": "2020-09-02T14:39:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f3e7599_295a7d0f",
+      "revId": "7e401e7dd01b159662652e10e360e3e7218fe309",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7c7a0c46_e36a3e42",
         "filename": "src/reader/wgsl/lexer.cc",
         "patchSetId": 4
@@ -101,6 +155,24 @@
       "revId": "7e401e7dd01b159662652e10e360e3e7218fe309",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2caf4965_ebceee27",
+        "filename": "src/reader/wgsl/lexer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 610,
+      "author": {
+        "id": 1000961
+      },
+      "writtenOn": "2020-09-02T14:39:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7c7a0c46_e36a3e42",
+      "revId": "7e401e7dd01b159662652e10e360e3e7218fe309",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     },
     {
       "key": {
@@ -121,6 +193,24 @@
     },
     {
       "key": {
+        "uuid": "ea354917_f0ee382f",
+        "filename": "src/reader/wgsl/lexer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 615,
+      "author": {
+        "id": 1000961
+      },
+      "writtenOn": "2020-09-02T14:39:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b310041_5e436604",
+      "revId": "7e401e7dd01b159662652e10e360e3e7218fe309",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c79164d3_cb0c9dce",
         "filename": "src/reader/wgsl/lexer.cc",
         "patchSetId": 4
@@ -135,6 +225,24 @@
       "revId": "7e401e7dd01b159662652e10e360e3e7218fe309",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57149799_d65143eb",
+        "filename": "src/reader/wgsl/lexer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 622,
+      "author": {
+        "id": 1000961
+      },
+      "writtenOn": "2020-09-02T14:39:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c79164d3_cb0c9dce",
+      "revId": "7e401e7dd01b159662652e10e360e3e7218fe309",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     },
     {
       "key": {
@@ -155,6 +263,24 @@
     },
     {
       "key": {
+        "uuid": "79d3f5c9_913d4c69",
+        "filename": "src/reader/wgsl/lexer_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 1000961
+      },
+      "writtenOn": "2020-09-02T14:39:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4cb4217d_e5180739",
+      "revId": "7e401e7dd01b159662652e10e360e3e7218fe309",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "35c92bd3_93ba9a02",
         "filename": "src/reader/wgsl/parser_impl.cc",
         "patchSetId": 4
@@ -172,6 +298,24 @@
     },
     {
       "key": {
+        "uuid": "47ef6fb9_ca480052",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 599,
+      "author": {
+        "id": 1000961
+      },
+      "writtenOn": "2020-09-02T14:39:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35c92bd3_93ba9a02",
+      "revId": "7e401e7dd01b159662652e10e360e3e7218fe309",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b0fd34a1_ef9918c2",
         "filename": "src/reader/wgsl/parser_impl.cc",
         "patchSetId": 4
@@ -183,6 +327,24 @@
       "writtenOn": "2020-09-02T12:55:00Z",
       "side": 1,
       "message": "Let\u0027s have this return the created sampled texture type, or nullptr. Then in `texture_sampler_types` we can fill in the type as we have to have the type information if we got one of these types.",
+      "revId": "7e401e7dd01b159662652e10e360e3e7218fe309",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d89466f4_bb0bf348",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 1000961
+      },
+      "writtenOn": "2020-09-02T14:39:20Z",
+      "side": 1,
+      "message": "I\u0027m not sure how we can create the sampled texture type before we know the exact subtype. Changing the subtype later will mean that the type_name of the sampled texture type will change which can cause some problems with the type manager.",
+      "parentUuid": "b0fd34a1_ef9918c2",
       "revId": "7e401e7dd01b159662652e10e360e3e7218fe309",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
@@ -206,6 +368,24 @@
     },
     {
       "key": {
+        "uuid": "abf715d8_7ff65a47",
+        "filename": "src/reader/wgsl/token.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1000961
+      },
+      "writtenOn": "2020-09-02T14:39:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09a354e3_070286f0",
+      "revId": "7e401e7dd01b159662652e10e360e3e7218fe309",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4b1f03dc_505b7a3b",
         "filename": "src/reader/wgsl/token.h",
         "patchSetId": 4
@@ -223,6 +403,24 @@
     },
     {
       "key": {
+        "uuid": "3a4ae0d6_117c64d8",
+        "filename": "src/reader/wgsl/token.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1000961
+      },
+      "writtenOn": "2020-09-02T14:39:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b1f03dc_505b7a3b",
+      "revId": "7e401e7dd01b159662652e10e360e3e7218fe309",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d240995a_469aa7e3",
         "filename": "src/reader/wgsl/token.h",
         "patchSetId": 4
@@ -237,6 +435,24 @@
       "revId": "7e401e7dd01b159662652e10e360e3e7218fe309",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2b5280f_0b6fa266",
+        "filename": "src/reader/wgsl/token.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 538,
+      "author": {
+        "id": 1000961
+      },
+      "writtenOn": "2020-09-02T14:39:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d240995a_469aa7e3",
+      "revId": "7e401e7dd01b159662652e10e360e3e7218fe309",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     }
   ]
 }
