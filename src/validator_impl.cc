@@ -16,6 +16,7 @@
 #include "src/ast/call_statement.h"
 #include "src/ast/function.h"
 #include "src/ast/intrinsic.h"
+#include "src/ast/switch_statement.h"
 #include "src/ast/type/void_type.h"
 #include "src/ast/variable_decl_statement.h"
 
@@ -232,6 +233,67 @@ bool ValidatorImpl::ValidateStatement(const ast::Statement* stmt) {
   }
   if (stmt->IsCall()) {
     return ValidateCallExpr(stmt->AsCall()->expr());
+  }
+  if (stmt->IsSwitch()) {
+    return ValidateSwitch(stmt->AsSwitch());
+  }
+  if (stmt->IsCase()) {
+    return ValidateCase(stmt->AsCase());
+  }
+  return true;
+}
+
+bool ValidatorImpl::ValidateSwitch(const ast::SwitchStatement* s) {
+  if (!ValidateExpression(s->condition())) {
+    return false;
+  }
+
+  auto* cond_type = s->condition()->result_type()->UnwrapAliasPtrAlias();
+  if (!(cond_type->IsI32() || cond_type->IsU32())) {
+    set_error(s->condition()->source(),
+              "v-switch01: switch statement selector expression must be of a "
+              "scalar integer type");
+    return false;
+  }
+  int default_counter = 0;
+  for (const auto& case_stmt : s->body()) {
+    if (!ValidateStatement(case_stmt.get())) {
+      return false;
+    }
+    if (case_stmt.get()->IsDefault()) {
+      default_counter++;
+    }
+    for (const auto& selector : case_stmt.get()->selectors())
+      if (!((cond_type->IsI32() && selector.get()->type()->IsI32()) ||
+            (cond_type->IsU32() && selector.get()->type()->IsU32()))) {
+        set_error(case_stmt.get()->source(),
+                  "v-switch03: the case selector values must have the same "
+                  "type as the selector expression.");
+        return false;
+      }
+  }
+
+  if (default_counter != 1) {
+    set_error(
+        s->source(),
+        "v-switch02: switch statement must have exactly one default clause");
+    return false;
+  }
+
+  auto* last_clause = s->body()[s->body().size() - 1].get();
+  auto* last_stmt_of_last_clause = last_clause->AsCase()->body()->last();
+  if (last_stmt_of_last_clause && last_stmt_of_last_clause->IsFallthrough()) {
+    set_error(last_stmt_of_last_clause->source(),
+              "v-switch05: a fallthrough statement must not appear as "
+              "the last statement in last clause of a switch");
+    return false;
+  }
+  return true;
+}
+
+bool ValidatorImpl::ValidateCase(const ast::CaseStatement* c) {
+  if (!ValidateStatement(c->body())) {
+    return false;
   }
   return true;
 }
