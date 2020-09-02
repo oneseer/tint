@@ -33,6 +33,24 @@
       "revId": "1ff6f0e5ffbe63fbff21e96683844a5863ab4b8f",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "452c1a10_f6a3935f",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-09-02T14:55:48Z",
+      "side": 1,
+      "message": "Why? It\u0027s the same as the old code, but if this is a logicalOr, emit the else. That\u0027s the only difference.",
+      "parentUuid": "a53be210_c2259b83",
+      "revId": "1ff6f0e5ffbe63fbff21e96683844a5863ab4b8f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
     }
   ]
 }
