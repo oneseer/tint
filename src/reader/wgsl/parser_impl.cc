@@ -577,6 +577,23 @@ std::unique_ptr<ast::Variable> ParserImpl::variable_decl() {
   return std::make_unique<ast::Variable>(source, name, sc, type);
 }
 
+// texture_sampler_types
+//  : sampler_type
+//  | depth_texture_type
+ast::type::Type* ParserImpl::texture_sampler_types() {
+  auto* type = sampler_type();
+  if (type != nullptr) {
+    return type;
+  }
+
+  type = depth_texture_type();
+  if (type != nullptr) {
+    return type;
+  }
+
+  return nullptr;
+}
+
 // sampler_type
 //  : SAMPLER
 //  | SAMPLER_COMPARISON
