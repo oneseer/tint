@@ -16,6 +16,23 @@
       "revId": "2d55fe7cb356ade51985d67f4b62758259ed7afe",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a8ee1bf7_31d7f33f",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-09-02T15:08:07Z",
+      "side": 1,
+      "message": "Wonderful.\n\nNote that it\u0027s a good thing that neither of these expression types can *declare* a new value, or the \u0027pre\u0027s might have gotten out of order.  :-)",
+      "revId": "2d55fe7cb356ade51985d67f4b62758259ed7afe",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
     }
   ]
 }
