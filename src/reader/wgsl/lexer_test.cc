@@ -476,7 +476,12 @@ INSTANTIATE_TEST_SUITE_P(
         TokenData{"void", Token::Type::kVoid},
         TokenData{"workgroup", Token::Type::kWorkgroup},
         TokenData{"sampler", Token::Type::kSampler},
-        TokenData{"sampler_comparison", Token::Type::kComparisonSampler}));
+        TokenData{"sampler_comparison", Token::Type::kComparisonSampler},
+        TokenData{"texture_depth_2d", Token::Type::kTextureDepth2d},
+        TokenData{"texture_depth_2d_array", Token::Type::kTextureDepth2dArray},
+        TokenData{"texture_depth_cube", Token::Type::kTextureDepthCube},
+        TokenData{"texture_depth_cube_array",
+                  Token::Type::kTextureDepthCubeArray}));
 
 using KeywordTest_Reserved = testing::TestWithParam<const char*>;
 TEST_P(KeywordTest_Reserved, Parses) {
