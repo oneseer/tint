@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "951fad28_7e312db7",
+        "filename": "src/validator_control_block_test.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-09-02T02:23:31Z",
+      "side": 1,
+      "message": "Maybe add a case into this after the default clause.",
+      "revId": "712d44506a78f7d051533dc2ed2f1a30b4da3e86",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
