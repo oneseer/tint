@@ -16,6 +16,57 @@
       "revId": "e1f3f0541f259489749bf5e46ff136f01626ccc1",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ce624c3b_d203197e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-09-02T14:29:03Z",
+      "side": 1,
+      "message": "Please emit simpler expressions: You can get by with one if instead of two.",
+      "revId": "e1f3f0541f259489749bf5e46ff136f01626ccc1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "86612fe7_bd367437",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-09-02T14:29:03Z",
+      "side": 1,
+      "message": "Recommend simplifying this to:\n\n   bool  name \u003d LHS;\n   if (name) { name \u003d RHS; }\n   (name)\n\n(That\u0027s the way I think of it in shell)",
+      "revId": "e1f3f0541f259489749bf5e46ff136f01626ccc1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e293c1b2_1c79d0fc",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-09-02T14:29:03Z",
+      "side": 1,
+      "message": "Recommend simplifying this to:\n\n\n    bool name \u003d LHS;\n    if (!name) { name \u003d RHS; }\n    (name)",
+      "revId": "e1f3f0541f259489749bf5e46ff136f01626ccc1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
     }
   ]
 }
