@@ -2003,6 +2003,10 @@ bool Builder::GenerateTextureType(ast::type::TextureType* texture,
         convert_image_format_to_spv(texture->AsStorage()->image_format());
   }
 
+  if (format_literal == SpvImageFormat_::SpvImageFormatUnknown) {
+    return false;
+  }
+
   push_type(spv::Op::OpTypeImage,
             {result, Operand::Int(type_id), Operand::Int(dim_literal),
              Operand::Int(depth_literal), Operand::Int(array_literal),
@@ -2316,6 +2320,7 @@ SpvImageFormat Builder::convert_image_format_to_spv(
     case ast::type::ImageFormat::kRgba32Float:
       return SpvImageFormatRgba32f;
   }
+  return SpvImageFormatUnknown;
 }
 
 }  // namespace spirv
