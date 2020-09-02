@@ -40,6 +40,7 @@
 #include "src/ast/struct_decoration.h"
 #include "src/ast/struct_member.h"
 #include "src/ast/struct_member_decoration.h"
+#include "src/ast/type/texture_type.h"
 #include "src/ast/type/type.h"
 #include "src/ast/variable.h"
 #include "src/ast/variable_decoration.h"
@@ -185,6 +186,9 @@ class ParserImpl {
   /// @returns the parsed Type or nullptr if none matched. The returned type
   //           is owned by the TypeManager.
   ast::type::Type* sampler_type();
+  /// Parses a `sampled_texture_type` grammar element
+  /// @returns the texture dimension or nullptr if none matched.
+  std::unique_ptr<ast::type::TextureDimension> sampled_texture_type();
   /// Parses a `depth_texture_type` grammar element
   /// @returns the parsed Type or nullptr if none matched. The returned type
   //           is owned by the TypeManager.
