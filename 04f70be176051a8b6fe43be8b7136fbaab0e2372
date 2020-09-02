@@ -74,6 +74,24 @@
       "revId": "04f70be176051a8b6fe43be8b7136fbaab0e2372",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "171ea8e0_4df91d96",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 1557,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-09-02T15:17:40Z",
+      "side": 1,
+      "message": "That could work. So this bit would just turn into `OperandsList params \u003d {std::move(wgsl_params[0]), std::move(wgsL_params[1]), Operand::Int(sampled_image_id)}` or something along those lines and the above would just move texture_operand and sampler_operand out of wgsl_params, yea?",
+      "parentUuid": "8c3deb56_19600775",
+      "revId": "04f70be176051a8b6fe43be8b7136fbaab0e2372",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
     }
   ]
 }
