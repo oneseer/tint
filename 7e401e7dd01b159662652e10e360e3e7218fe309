@@ -16,6 +16,40 @@
       "revId": "7e401e7dd01b159662652e10e360e3e7218fe309",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0c71d909_c7f2c40d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2020-09-02T12:18:35Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "7e401e7dd01b159662652e10e360e3e7218fe309",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "90a03a84_20d4fd68",
+        "filename": "src/reader/wgsl/lexer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 604,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2020-09-02T12:18:35Z",
+      "side": 1,
+      "message": "nit: I\u0027m not sure WebGPU will have 1D array texture support at start, but it can\u0027t hurt to have it in Tint.",
+      "revId": "7e401e7dd01b159662652e10e360e3e7218fe309",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
     }
   ]
 }
