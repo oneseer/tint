@@ -265,6 +265,26 @@ class Token {
     kTextureSampledCube,
     /// A 'texture_sampled_cube_array'
     kTextureSampledCubeArray,
+    /// A 'texture_ro_1d'
+    kTextureStorageReadonly1d,
+    /// A 'texture_ro_2d_array'
+    kTextureStorageReadonly1dArray,
+    /// A 'texture_ro_2d'
+    kTextureStorageReadonly2d,
+    /// A 'texture_ro_2d_array'
+    kTextureStorageReadonly2dArray,
+    /// A 'texture_ro_3d'
+    kTextureStorageReadonly3d,
+    /// A 'texture_wo_1d'
+    kTextureStorageWriteonly1d,
+    /// A 'texture_wo_2d_array'
+    kTextureStorageWriteonly1dArray,
+    /// A 'texture_wo_2d'
+    kTextureStorageWriteonly2d,
+    /// A 'texture_wo_2d_array'
+    kTextureStorageWriteonly2dArray,
+    /// A 'texture_wo_3d'
+    kTextureStorageWriteonly3d,
     /// A 'texture_depth_2d'
     kTextureDepth2d,
     /// A 'texture_depth_2d_array'
@@ -564,6 +584,46 @@ class Token {
   /// @returns true if token is a 'texture_sampled_cube_array'
   bool IsTextureSampledCubeArray() const {
     return type_ == Type::kTextureSampledCubeArray;
+  }
+  /// @returns true if token is a 'texture_ro_1d'
+  bool IsTextureStorageReadonly1d() const {
+    return type_ == Type::kTextureStorageReadonly1d;
+  }
+  /// @returns true if token is a 'texture_ro_1d_array'
+  bool IsTextureStorageReadonly1dArray() const {
+    return type_ == Type::kTextureStorageReadonly1dArray;
+  }
+  /// @returns true if token is a 'texture_ro_2d'
+  bool IsTextureStorageReadonly2d() const {
+    return type_ == Type::kTextureStorageReadonly1d;
+  }
+  /// @returns true if token is a 'texture_ro_2d_array'
+  bool IsTextureStorageReadonly2dArray() const {
+    return type_ == Type::kTextureStorageReadonly2dArray;
+  }
+  /// @returns true if token is a 'texture_ro_3d'
+  bool IsTextureStorageReadonly3d() const {
+    return type_ == Type::kTextureStorageReadonly3d;
+  }
+  /// @returns true if token is a 'texture_wo_1d'
+  bool IsTextureStorageWriteonly1d() const {
+    return type_ == Type::kTextureStorageWriteonly1d;
+  }
+  /// @returns true if token is a 'texture_wo_1d_array'
+  bool IsTextureStorageWriteonly1dArray() const {
+    return type_ == Type::kTextureStorageWriteonly1d;
+  }
+  /// @returns true if token is a 'texture_wo_2d'
+  bool IsTextureStorageWriteonly2d() const {
+    return type_ == Type::kTextureStorageWriteonly2d;
+  }
+  /// @returns true if token is a 'texture_wo_2d_array'
+  bool IsTextureStorageWriteonly2dArray() const {
+    return type_ == Type::kTextureStorageWriteonly2dArray;
+  }
+  /// @returns true if token is a 'texture_wo_3d'
+  bool IsTextureStorageWriteonly3d() const {
+    return type_ == Type::kTextureStorageWriteonly3d;
   }
   /// @returns true if token is a 'texture_depth_2d'
   bool IsTextureDepth2d() const { return type_ == Type::kTextureDepth2d; }
