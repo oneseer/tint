@@ -39,6 +39,23 @@
       "revId": "04f70be176051a8b6fe43be8b7136fbaab0e2372",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13c92b0e_dca4cfd9",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 1557,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-09-02T14:01:43Z",
+      "side": 1,
+      "message": "I\u0027m not a huge fan of this. It seems like this should be separated from the other code and we don\u0027t build the params list ahead of time as this doesn\u0027t follow the usual params structure.\n\nMaybe texture intrinsics are sufficiently different they shouldn\u0027t do the for loop to generate the params, but each chunk makes them as needed and we build the params list in the correct order. This would get rid of the `insert` calls and cleanup this bit of code as well?\n\nThoughts?",
+      "revId": "04f70be176051a8b6fe43be8b7136fbaab0e2372",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
     }
   ]
 }
