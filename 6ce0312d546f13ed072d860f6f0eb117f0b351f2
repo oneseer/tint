@@ -33,6 +33,24 @@
       "revId": "6ce0312d546f13ed072d860f6f0eb117f0b351f2",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ed76fa6_0acc0e91",
+        "filename": "src/writer/hlsl/generator_impl_if_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-09-02T14:24:42Z",
+      "side": 1,
+      "message": "Heh, I\u0027m sure that would go over quite well ....",
+      "parentUuid": "e693af36_da54d46c",
+      "revId": "6ce0312d546f13ed072d860f6f0eb117f0b351f2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
     }
   ]
 }
