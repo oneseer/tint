@@ -33,6 +33,91 @@
       "revId": "d90b6637b076555e86b98f37465aa3c949700274",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6bb89451_0eacc9d3",
+        "filename": "src/reader/wgsl/lexer_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-09-02T12:43:20Z",
+      "side": 1,
+      "message": "Move these up between `return` and `set` to keep in sorted order.",
+      "revId": "d90b6637b076555e86b98f37465aa3c949700274",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6dd867f8_616668d4",
+        "filename": "src/reader/wgsl/parser_impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-09-02T12:43:20Z",
+      "side": 1,
+      "message": "nit: Remove the \u0027The returned type is owned by the TypeManager\u0027 part. Types should _always_ be owned by the type manager. (There are a couple exceptions, in tests and in the backends we sometimes create very short lived one off types).",
+      "revId": "d90b6637b076555e86b98f37465aa3c949700274",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f021da14_6c0a774c",
+        "filename": "src/reader/wgsl/token.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-09-02T12:43:20Z",
+      "side": 1,
+      "message": "ditto sorted order",
+      "revId": "d90b6637b076555e86b98f37465aa3c949700274",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dfc5f249_e29f5321",
+        "filename": "src/reader/wgsl/token.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-09-02T12:43:20Z",
+      "side": 1,
+      "message": "Move these up between `return` and `set` to keep sorted",
+      "revId": "d90b6637b076555e86b98f37465aa3c949700274",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32b59bee_a5b72033",
+        "filename": "src/reader/wgsl/token.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-09-02T12:43:20Z",
+      "side": 1,
+      "message": "Ditto, move up between `return` and `set` for sorting",
+      "revId": "d90b6637b076555e86b98f37465aa3c949700274",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
     }
   ]
 }
