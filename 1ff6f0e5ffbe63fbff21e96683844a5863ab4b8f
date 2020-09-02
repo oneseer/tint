@@ -16,6 +16,23 @@
       "revId": "1ff6f0e5ffbe63fbff21e96683844a5863ab4b8f",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a53be210_c2259b83",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-09-02T14:33:09Z",
+      "side": 1,
+      "message": "Now I find this harder to follow.",
+      "revId": "1ff6f0e5ffbe63fbff21e96683844a5863ab4b8f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
     }
   ]
 }
