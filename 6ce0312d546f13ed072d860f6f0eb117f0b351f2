@@ -16,6 +16,23 @@
       "revId": "6ce0312d546f13ed072d860f6f0eb117f0b351f2",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e693af36_da54d46c",
+        "filename": "src/writer/hlsl/generator_impl_if_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-09-02T14:21:47Z",
+      "side": 1,
+      "message": "I wonder if we should propose removing else-if.  :-)",
+      "revId": "6ce0312d546f13ed072d860f6f0eb117f0b351f2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
     }
   ]
 }
