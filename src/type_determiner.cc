@@ -938,9 +938,10 @@ bool TypeDeterminer::DetermineStorageTextureSubtype(
           ctx_.type_mgr().Get(std::make_unique<ast::type::F32Type>()));
       return true;
     }
-  }
 
-  return false;
+    case ast::type::ImageFormat::kNone:
+      return false;
+  }
 }
 
 ast::type::Type* TypeDeterminer::GetImportData(
