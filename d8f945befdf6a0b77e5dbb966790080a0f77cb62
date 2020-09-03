@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7798d378_67d8b8b5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-09-03T17:15:43Z",
+      "side": 1,
+      "message": "A bit of a runaround, but thankfully we can put this to rest. :-)\nThanks!",
+      "revId": "d8f945befdf6a0b77e5dbb966790080a0f77cb62",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    }
+  ]
+}
