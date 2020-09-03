@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e8055616_7da26e8d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 25
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2020-09-03T16:48:35Z",
+      "side": 1,
+      "message": "Looks good overall. I\u0027m surprised WGSL doesn\u0027t have grad, bias + level etc yet, but I assume it will come.",
+      "revId": "7e8841c0e9f747c315c9da87a2d933ce6f491f13",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1625f2be_fd83922d",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 1587,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2020-09-03T16:48:35Z",
+      "side": 1,
+      "message": "nit: explain that we cache stuff here.",
+      "revId": "7e8841c0e9f747c315c9da87a2d933ce6f491f13",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94a969cd_38ddacf8",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 1610,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2020-09-03T16:48:35Z",
+      "side": 1,
+      "message": "This isn\u0027t a type, is there another place where this could be put so it could be emitted in the header too?",
+      "revId": "7e8841c0e9f747c315c9da87a2d933ce6f491f13",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fba2af37_bceaae96",
+        "filename": "src/writer/spirv/builder_intrinsic_test.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2020-09-03T16:48:35Z",
+      "side": 1,
+      "message": "I didn\u0027t review this. (Sorry :X)",
+      "revId": "7e8841c0e9f747c315c9da87a2d933ce6f491f13",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
