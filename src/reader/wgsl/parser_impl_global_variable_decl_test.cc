@@ -101,6 +101,81 @@ TEST_F(ParserImplTest, GlobalVariableDecl_InvalidVariableDecl) {
   EXPECT_EQ(p->error(), "1:5: invalid storage class for variable decoration");
 }
 
+TEST_F(ParserImplTest, GlobalVariableDecl_Sampler) {
+  auto* p = parser("var<out> a : sampler");
+  auto e = p->global_variable_decl();
+  ASSERT_FALSE(p->has_error()) << p->error();
+  ASSERT_NE(e, nullptr);
+
+  EXPECT_EQ(e->name(), "a");
+  EXPECT_TRUE(e->type()->IsSampler());
+  EXPECT_EQ(e->storage_class(), ast::StorageClass::kOutput);
+
+  ASSERT_EQ(e->constructor(), nullptr);
+  ASSERT_FALSE(e->IsDecorated());
+}
+
+TEST_F(ParserImplTest, GlobalVariableDecl_Texture) {
+  auto* p = parser("var a : texture_ro_1d<r8unorm>");
+  auto e = p->global_variable_decl();
+  ASSERT_FALSE(p->has_error()) << p->error();
+  ASSERT_NE(e, nullptr);
+
+  EXPECT_EQ(e->name(), "a");
+  EXPECT_TRUE(e->type()->IsTexture());
+  EXPECT_TRUE(e->type()->AsTexture()->IsStorage());
+  EXPECT_EQ(e->storage_class(), ast::StorageClass::kNone);
+
+  ASSERT_EQ(e->constructor(), nullptr);
+  ASSERT_FALSE(e->IsDecorated());
+}
+
+TEST_F(ParserImplTest, GlobalVariableDecl_SamplerWithDecoration) {
+  auto* p = parser("[[binding 2, set 1]] var a : sampler_comparison");
+  auto e = p->global_variable_decl();
+  ASSERT_FALSE(p->has_error()) << p->error();
+  ASSERT_NE(e, nullptr);
+  ASSERT_TRUE(e->IsDecorated());
+
+  EXPECT_EQ(e->name(), "a");
+  ASSERT_NE(e->type(), nullptr);
+  EXPECT_TRUE(e->type()->IsSampler());
+  EXPECT_EQ(e->storage_class(), ast::StorageClass::kNone);
+
+  ASSERT_EQ(e->constructor(), nullptr);
+
+  ASSERT_TRUE(e->IsDecorated());
+  auto* v = e->AsDecorated();
+
+  auto& decos = v->decorations();
+  ASSERT_EQ(decos.size(), 2u);
+  ASSERT_TRUE(decos[0]->IsBinding());
+  ASSERT_TRUE(decos[1]->IsSet());
+}
+
+TEST_F(ParserImplTest, GlobalVariableDecl_TextureWithDecoration) {
+  auto* p = parser("[[binding 2, set 1]] var<out> a : texture_sampled_1d<f32>");
+  auto e = p->global_variable_decl();
+  ASSERT_FALSE(p->has_error()) << p->error();
+  ASSERT_NE(e, nullptr);
+  ASSERT_TRUE(e->IsDecorated());
+
+  EXPECT_EQ(e->name(), "a");
+  ASSERT_NE(e->type(), nullptr);
+  EXPECT_TRUE(e->type()->IsTexture());
+  EXPECT_EQ(e->storage_class(), ast::StorageClass::kOutput);
+
+  ASSERT_EQ(e->constructor(), nullptr);
+
+  ASSERT_TRUE(e->IsDecorated());
+  auto* v = e->AsDecorated();
+
+  auto& decos = v->decorations();
+  ASSERT_EQ(decos.size(), 2u);
+  ASSERT_TRUE(decos[0]->IsBinding());
+  ASSERT_TRUE(decos[1]->IsSet());
+}
+
 }  // namespace
 }  // namespace wgsl
 }  // namespace reader
