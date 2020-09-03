@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8d800274_15700be7",
+        "filename": "src/validator_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-09-03T17:18:05Z",
+      "side": 1,
+      "message": "Later we\u0027ll tighten this up.  We\u0027ll have an allow-list.\n(E.g. Function storage class is not allowed at module scope.)",
+      "revId": "da37d536df7aa735d5bdf486af7a1a5b3e27d757",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
