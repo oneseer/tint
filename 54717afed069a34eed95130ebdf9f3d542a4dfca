@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bc03db60_3dbde9ee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2020-09-03T09:44:54Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "54717afed069a34eed95130ebdf9f3d542a4dfca",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4a21a124_c6b4612d",
+        "filename": "src/reader/wgsl/lexer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2020-09-03T09:44:54Z",
+      "side": 1,
+      "message": "Dan, the same information is repeated here and at [1]: maybe it would be possible to have a single source for both? Right now there\u0027s a lot of boilerplate for each new token type. It almost feel like the fixed word tokens should be using an X macro so adding one is just adding a new line in one place vs. the many many lines in this CL.",
+      "revId": "54717afed069a34eed95130ebdf9f3d542a4dfca",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2fc3bdbc_9eb7a1e6",
+        "filename": "src/reader/wgsl/token.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2020-09-03T09:44:54Z",
+      "side": 1,
+      "message": "[1]",
+      "revId": "54717afed069a34eed95130ebdf9f3d542a4dfca",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
