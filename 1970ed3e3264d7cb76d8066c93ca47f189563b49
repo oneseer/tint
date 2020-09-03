@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c6da2e10_4270f2d5",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2005,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-09-03T01:00:05Z",
+      "side": 1,
+      "message": "This should also set the error_ member before returning false.",
+      "revId": "1970ed3e3264d7cb76d8066c93ca47f189563b49",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
