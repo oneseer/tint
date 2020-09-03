@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "a18cc489_d2e953f9",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 1553,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-09-03T17:22:15Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3ede67fb_95d83684",
+      "revId": "dfcf1597b7f7c30ef3fa66b1d59caf0423512810",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0b32f5df_45e0a9f7",
         "filename": "src/writer/spirv/builder.cc",
         "patchSetId": 23
@@ -60,6 +78,30 @@
     },
     {
       "key": {
+        "uuid": "d71969fd_dd366771",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 1563,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-09-03T17:22:15Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0b32f5df_45e0a9f7",
+      "range": {
+        "startLine": 1563,
+        "startChar": 30,
+        "endLine": 1563,
+        "endChar": 41
+      },
+      "revId": "dfcf1597b7f7c30ef3fa66b1d59caf0423512810",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1e6f7880_4d2c1445",
         "filename": "src/writer/spirv/builder.cc",
         "patchSetId": 23
@@ -74,6 +116,24 @@
       "revId": "dfcf1597b7f7c30ef3fa66b1d59caf0423512810",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4358b1e_76341bbd",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 1582,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-09-03T17:22:15Z",
+      "side": 1,
+      "message": "Ack. I filed https://bugs.chromium.org/p/tint/issues/detail?id\u003d227 to deduplicate constants.",
+      "parentUuid": "1e6f7880_4d2c1445",
+      "revId": "dfcf1597b7f7c30ef3fa66b1d59caf0423512810",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     },
     {
       "key": {

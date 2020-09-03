@@ -53,6 +53,24 @@
     },
     {
       "key": {
+        "uuid": "9e5d0791_7189de02",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 1587,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-09-03T17:22:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1625f2be_fd83922d",
+      "revId": "7e8841c0e9f747c315c9da87a2d933ce6f491f13",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "94a969cd_38ddacf8",
         "filename": "src/writer/spirv/builder.cc",
         "patchSetId": 25
@@ -102,6 +120,24 @@
       "revId": "7e8841c0e9f747c315c9da87a2d933ce6f491f13",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b011909e_fc9436be",
+        "filename": "src/writer/spirv/builder_intrinsic_test.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-09-03T17:22:15Z",
+      "side": 1,
+      "message": "Ack.  I reviewed it",
+      "parentUuid": "fba2af37_bceaae96",
+      "revId": "7e8841c0e9f747c315c9da87a2d933ce6f491f13",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     }
   ]
 }
