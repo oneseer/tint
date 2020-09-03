@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "3ede67fb_95d83684",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 1553,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-09-03T17:15:01Z",
+      "side": 1,
+      "message": "I filed https://bugs.chromium.org/p/tint/issues/detail?id\u003d227 to dsinclair@ to fix this.",
+      "parentUuid": "754c3e96_b716b55a",
+      "revId": "dfcf1597b7f7c30ef3fa66b1d59caf0423512810",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0b32f5df_45e0a9f7",
         "filename": "src/writer/spirv/builder.cc",
         "patchSetId": 23
