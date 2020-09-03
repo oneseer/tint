@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "157c9c6c_2cb80a01",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 1581,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-09-03T19:45:10Z",
+      "side": 1,
+      "message": "This should probably be `GenerateSampledImageIfNeeded` and handle the caching like the other types.",
+      "revId": "e46282a95609e57a4ebfcca54eb2403d97ace562",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48a2c8d2_534cb0d6",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 1609,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-09-03T19:45:10Z",
+      "side": 1,
+      "message": "Why not use `GenerateLiteralIfNeeded`, why create an new method?",
+      "revId": "e46282a95609e57a4ebfcca54eb2403d97ace562",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
