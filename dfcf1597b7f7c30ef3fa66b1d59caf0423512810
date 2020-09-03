@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "754c3e96_b716b55a",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 1553,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-09-03T17:08:07Z",
+      "side": 1,
+      "message": "Should we only be making one of these per texture type?\nIt\u0027s valid to make many, but possibly confusing and a bit wasteful.\nCould fix this in a followup CL.",
+      "revId": "dfcf1597b7f7c30ef3fa66b1d59caf0423512810",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b32f5df_45e0a9f7",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 1563,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-09-03T17:08:07Z",
+      "side": 1,
+      "message": "It\u0027s strange that only this one didn\u0027t need a std::move.\n\nOk with me if it compiles.",
+      "range": {
+        "startLine": 1563,
+        "startChar": 30,
+        "endLine": 1563,
+        "endChar": 41
+      },
+      "revId": "dfcf1597b7f7c30ef3fa66b1d59caf0423512810",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e6f7880_4d2c1445",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 1582,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-09-03T17:08:07Z",
+      "side": 1,
+      "message": "Constants can also be made to be unique.\nMaybe the enhancement to be done is to implement the unique\u0027ing process behind push_type, and maybe rename it to \"save_type\".\nFor a future CL.",
+      "revId": "dfcf1597b7f7c30ef3fa66b1d59caf0423512810",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74906bc3_2f905ccd",
+        "filename": "src/writer/spirv/builder_intrinsic_test.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 563,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-09-03T17:08:07Z",
+      "side": 1,
+      "message": "The complexity of this test code is a bit on the high side.   It\u0027s not so easy to verify that even the test code is right.\n\nBut you\u0027re covering a big space of possibilities, so it\u0027s ok.",
+      "revId": "dfcf1597b7f7c30ef3fa66b1d59caf0423512810",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    }
+  ]
+}

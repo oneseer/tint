@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "2419ae87_d8a2b369",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 25
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-09-03T17:08:07Z",
+      "side": 1,
+      "message": "Approved.\nLetting you address the nit from the cwallez\u0027 review before submitting.",
+      "revId": "7e8841c0e9f747c315c9da87a2d933ce6f491f13",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1625f2be_fd83922d",
         "filename": "src/writer/spirv/builder.cc",
         "patchSetId": 25
@@ -50,6 +67,24 @@
       "revId": "7e8841c0e9f747c315c9da87a2d933ce6f491f13",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d36f9bb2_7a50e1a3",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 1610,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-09-03T17:08:07Z",
+      "side": 1,
+      "message": "In SPIR-V types and constants go into the same section of the binary.  So really it\u0027s a somewhat confusing name for the method (or we could use two methods that do the same thing).\nIt\u0027s a problem with the existing code, not a problem with this CL.",
+      "parentUuid": "94a969cd_38ddacf8",
+      "revId": "7e8841c0e9f747c315c9da87a2d933ce6f491f13",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     },
     {
       "key": {
