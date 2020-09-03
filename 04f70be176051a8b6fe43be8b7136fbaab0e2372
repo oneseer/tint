@@ -92,6 +92,24 @@
       "revId": "04f70be176051a8b6fe43be8b7136fbaab0e2372",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9432f73c_62d1dfc7",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 1557,
+      "author": {
+        "id": 1000961
+      },
+      "writtenOn": "2020-09-03T10:06:40Z",
+      "side": 1,
+      "message": "Sounds good.",
+      "parentUuid": "171ea8e0_4df91d96",
+      "revId": "04f70be176051a8b6fe43be8b7136fbaab0e2372",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
     }
   ]
 }
