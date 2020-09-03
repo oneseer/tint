@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f0bfa103_41b53dce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-09-03T14:52:00Z",
+      "side": 1,
+      "message": "The rule is either removed or going to be removed from the WGSL spec.",
+      "revId": "1128aecf6c09669371f841077cdd1b9bc6b6fd9a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7f8a975a_32230674",
+        "filename": "src/validator_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-09-03T14:52:00Z",
+      "side": 1,
+      "message": "This rule is on its way to being removed from the spec.",
+      "revId": "1128aecf6c09669371f841077cdd1b9bc6b6fd9a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
