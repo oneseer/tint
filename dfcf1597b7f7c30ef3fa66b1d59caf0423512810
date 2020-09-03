@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "3036b171_686b2e60",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 1553,
+      "author": {
+        "id": 1000961
+      },
+      "writtenOn": "2020-09-03T17:23:01Z",
+      "side": 1,
+      "message": "I added caching in the next patchset. It can be removed after this bug is fixed.",
+      "parentUuid": "754c3e96_b716b55a",
+      "revId": "dfcf1597b7f7c30ef3fa66b1d59caf0423512810",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0b32f5df_45e0a9f7",
         "filename": "src/writer/spirv/builder.cc",
         "patchSetId": 23
@@ -102,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "36c5e854_cf8ebabd",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 1563,
+      "author": {
+        "id": 1000961
+      },
+      "writtenOn": "2020-09-03T17:23:01Z",
+      "side": 1,
+      "message": "This param is used again in the texture_sample_compare case as we need the float type id there.",
+      "parentUuid": "0b32f5df_45e0a9f7",
+      "range": {
+        "startLine": 1563,
+        "startChar": 30,
+        "endLine": 1563,
+        "endChar": 41
+      },
+      "revId": "dfcf1597b7f7c30ef3fa66b1d59caf0423512810",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1e6f7880_4d2c1445",
         "filename": "src/writer/spirv/builder.cc",
         "patchSetId": 23
@@ -130,6 +172,24 @@
       "writtenOn": "2020-09-03T17:22:15Z",
       "side": 1,
       "message": "Ack. I filed https://bugs.chromium.org/p/tint/issues/detail?id\u003d227 to deduplicate constants.",
+      "parentUuid": "1e6f7880_4d2c1445",
+      "revId": "dfcf1597b7f7c30ef3fa66b1d59caf0423512810",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ffd045be_4744b77b",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 1582,
+      "author": {
+        "id": 1000961
+      },
+      "writtenOn": "2020-09-03T17:23:01Z",
+      "side": 1,
+      "message": "Done in the next patchset.",
       "parentUuid": "1e6f7880_4d2c1445",
       "revId": "dfcf1597b7f7c30ef3fa66b1d59caf0423512810",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
