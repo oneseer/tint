@@ -16,6 +16,109 @@
       "revId": "0a73630a899a35b952d1a309e599a3c7652fdbbd",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7703c2d3_4a1afd58",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-09-03T00:55:25Z",
+      "side": 1,
+      "message": "Also the bots failed due to chromium style requirement.",
+      "revId": "0a73630a899a35b952d1a309e599a3c7652fdbbd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0de64972_b2f67f42",
+        "filename": "src/ast/function.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-09-03T00:55:25Z",
+      "side": 1,
+      "message": "\u0027ancestor\u0027",
+      "range": {
+        "startLine": 120,
+        "startChar": 36,
+        "endLine": 120,
+        "endChar": 45
+      },
+      "revId": "0a73630a899a35b952d1a309e599a3c7652fdbbd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "164853c1_ad79b89d",
+        "filename": "src/ast/function.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-09-03T00:55:25Z",
+      "side": 1,
+      "message": "This would read better to me as HasAncestorEntryPoint\nThe important bit is \"has\" vs. \"is\".   With \"is\" it reads as if the \"this\" object is the entry point itself.",
+      "range": {
+        "startLine": 121,
+        "startChar": 7,
+        "endLine": 121,
+        "endChar": 9
+      },
+      "revId": "0a73630a899a35b952d1a309e599a3c7652fdbbd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d62f39a_026a98f2",
+        "filename": "src/ast/function.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-09-03T00:55:25Z",
+      "side": 1,
+      "message": "spelling \u0027ancestor\u0027",
+      "range": {
+        "startLine": 121,
+        "startChar": 16,
+        "endLine": 121,
+        "endChar": 17
+      },
+      "revId": "0a73630a899a35b952d1a309e599a3c7652fdbbd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "908917d6_52de6078",
+        "filename": "src/writer/wgsl/generator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-09-03T00:55:25Z",
+      "side": 1,
+      "message": "set found_func_variable_ to true.",
+      "revId": "0a73630a899a35b952d1a309e599a3c7652fdbbd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
     }
   ]
 }
