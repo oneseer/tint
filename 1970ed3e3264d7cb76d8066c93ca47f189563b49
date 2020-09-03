@@ -25,6 +25,23 @@
     },
     {
       "key": {
+        "uuid": "2e3cdb31_38c084ac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-09-03T14:49:56Z",
+      "side": 1,
+      "message": "Ok, the correct thing is to go back to your original patch.\nSorry for the misunderstanding.",
+      "revId": "1970ed3e3264d7cb76d8066c93ca47f189563b49",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c6da2e10_4270f2d5",
         "filename": "src/writer/spirv/builder.cc",
         "patchSetId": 3
@@ -42,6 +59,24 @@
     },
     {
       "key": {
+        "uuid": "fe7db460_65353690",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2005,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-09-03T14:49:56Z",
+      "side": 1,
+      "message": "It turns out this whole if-condition should be removed.  Tomek says ImageFormatUnknown is a valid case. No error needs to be signaled.",
+      "parentUuid": "c6da2e10_4270f2d5",
+      "revId": "1970ed3e3264d7cb76d8066c93ca47f189563b49",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "91b93da1_623750c2",
         "filename": "src/writer/spirv/builder.cc",
         "patchSetId": 3
@@ -53,6 +88,30 @@
       "writtenOn": "2020-09-03T07:36:15Z",
       "side": 1,
       "message": "We do return SpvImageFormatUnknown for some valid image formats and we shouldn\u0027t throw errors in that case in GenerateTextureType.",
+      "range": {
+        "startLine": 2293,
+        "startChar": 13,
+        "endLine": 2293,
+        "endChar": 34
+      },
+      "revId": "1970ed3e3264d7cb76d8066c93ca47f189563b49",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9fa6d92_8057bf78",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2293,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-09-03T14:49:56Z",
+      "side": 1,
+      "message": "Ah, ok.  So we should *not* error out at line 2005. (In fact take that \"if\" statement out again).\n\nI was trying to think if there should be an error triggered at line 2322.  But I think we don\u0027t need one because there is no default clause, and Clang will complain if we haven\u0027t covered all the enums in switch cases.\n\nSo, Sarah\u0027s original fix was the right one.",
+      "parentUuid": "91b93da1_623750c2",
       "range": {
         "startLine": 2293,
         "startChar": 13,
