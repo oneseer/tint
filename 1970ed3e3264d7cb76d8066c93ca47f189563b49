@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "e66bd2a5_a7eef6e6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000961
+      },
+      "writtenOn": "2020-09-03T07:36:15Z",
+      "side": 1,
+      "message": "nit: writer?",
+      "range": {
+        "startLine": 7,
+        "startChar": 1,
+        "endLine": 7,
+        "endChar": 7
+      },
+      "revId": "1970ed3e3264d7cb76d8066c93ca47f189563b49",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c6da2e10_4270f2d5",
         "filename": "src/writer/spirv/builder.cc",
         "patchSetId": 3
@@ -13,6 +36,29 @@
       "writtenOn": "2020-09-03T01:00:05Z",
       "side": 1,
       "message": "This should also set the error_ member before returning false.",
+      "revId": "1970ed3e3264d7cb76d8066c93ca47f189563b49",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91b93da1_623750c2",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2293,
+      "author": {
+        "id": 1000961
+      },
+      "writtenOn": "2020-09-03T07:36:15Z",
+      "side": 1,
+      "message": "We do return SpvImageFormatUnknown for some valid image formats and we shouldn\u0027t throw errors in that case in GenerateTextureType.",
+      "range": {
+        "startLine": 2293,
+        "startChar": 13,
+        "endLine": 2293,
+        "endChar": 34
+      },
       "revId": "1970ed3e3264d7cb76d8066c93ca47f189563b49",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
