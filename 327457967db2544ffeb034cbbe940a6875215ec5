@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5dd65ffe_01224ca3",
+        "filename": "src/validator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-09-04T21:00:06Z",
+      "side": 1,
+      "message": "I was getting a \u0027func might be used before initialization error\u0027 here.",
+      "revId": "327457967db2544ffeb034cbbe940a6875215ec5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
