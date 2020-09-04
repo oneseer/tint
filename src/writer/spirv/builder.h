@@ -289,6 +289,8 @@ class Builder {
   /// Generates a texture intrinsic call
   /// @param name the texture intrinsic name
   /// @param call the call expression
+  /// @param result_id result ID of the texture instruction
+  /// @param params SPIR-V arguments for intrinsic's call parameters
   /// @returns the expression ID on success or 0 otherwise
   uint32_t GenerateTextureIntrinsic(const std::string& name,
                                     ast::CallExpression* call,
