@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "2cefad0a_2676baa6",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 1581,
+      "author": {
+        "id": 1000961
+      },
+      "writtenOn": "2020-09-07T09:25:27Z",
+      "side": 1,
+      "message": "Only a sampled image type is generated if needed here, a sampled image is generated always. \n\nThere\u0027s a new map for caching because sampled image types are not included in the AST so here we\u0027re just mapping texture type names to the ids.\n\nIf we wanted to use type_name_to_id_ for these types as well we could generate new type names here or include sampled image types in the AST specifically for this purpose.",
+      "parentUuid": "157c9c6c_2cb80a01",
+      "revId": "e46282a95609e57a4ebfcca54eb2403d97ace562",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "48a2c8d2_534cb0d6",
         "filename": "src/writer/spirv/builder.cc",
         "patchSetId": 27
@@ -33,6 +51,24 @@
       "revId": "e46282a95609e57a4ebfcca54eb2403d97ace562",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a82d9b21_e9fd6f42",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 1609,
+      "author": {
+        "id": 1000961
+      },
+      "writtenOn": "2020-09-07T09:25:27Z",
+      "side": 1,
+      "message": "Done here: https://dawn-review.googlesource.com/c/tint/+/28162",
+      "parentUuid": "48a2c8d2_534cb0d6",
+      "revId": "e46282a95609e57a4ebfcca54eb2403d97ace562",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     }
   ]
 }
