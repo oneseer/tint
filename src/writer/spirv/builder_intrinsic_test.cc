@@ -468,15 +468,11 @@ class Builder_TextureOperation
     }
   }
 
-  void add_call_param(std::string name,
-                      ast::type::Type* type,
-                      ast::ExpressionList* call_params) {
-    auto var =
-        std::make_unique<ast::Variable>(name, ast::StorageClass::kNone, type);
-    td()->RegisterVariableForTesting(var.get());
-
-    call_params->push_back(std::make_unique<ast::IdentifierExpression>(name));
-    ASSERT_TRUE(b()->GenerateGlobalVariable(var.release())) << b()->error();
+  void add_call_param(ast::Variable* var, ast::ExpressionList* call_params) {
+    td()->RegisterVariableForTesting(var);
+    call_params->push_back(
+        std::make_unique<ast::IdentifierExpression>(var->name()));
+    ASSERT_TRUE(b()->GenerateGlobalVariable(var)) << b()->error();
   }
 
   std::unique_ptr<ast::type::Type> subtype(TextureType type) {
@@ -658,9 +654,13 @@ TEST_P(Builder_TextureLoad, StorageReadonly) {
   ast::ExpressionList call_params;
   b()->push_function(Function{});
 
-  add_call_param("texture", texture_type, &call_params);
-  add_call_param("coords", coords_type.get(), &call_params);
-  add_call_param("lod", &i32, &call_params);
+  ast::Variable texture_var("texture", ast::StorageClass::kNone, texture_type);
+  add_call_param(&texture_var, &call_params);
+  ast::Variable coords_var("coords", ast::StorageClass::kNone,
+                           coords_type.get());
+  add_call_param(&coords_var, &call_params);
+  ast::Variable lod_var("lod", ast::StorageClass::kNone, &i32);
+  add_call_param(&lod_var, &call_params);
 
   ast::CallExpression expr(
       std::make_unique<ast::IdentifierExpression>("texture_load"),
@@ -717,9 +717,13 @@ TEST_P(Builder_TextureLoad, Sampled) {
   ast::ExpressionList call_params;
   b()->push_function(Function{});
 
-  add_call_param("texture", texture_type, &call_params);
-  add_call_param("coords", coords_type.get(), &call_params);
-  add_call_param("lod", &i32, &call_params);
+  ast::Variable texture_var("texture", ast::StorageClass::kNone, texture_type);
+  add_call_param(&texture_var, &call_params);
+  ast::Variable coords_var("coords", ast::StorageClass::kNone,
+                           coords_type.get());
+  add_call_param(&coords_var, &call_params);
+  ast::Variable lod_var("lod", ast::StorageClass::kNone, &i32);
+  add_call_param(&lod_var, &call_params);
 
   ast::CallExpression expr(
       std::make_unique<ast::IdentifierExpression>("texture_load"),
@@ -926,9 +930,14 @@ TEST_P(Builder_SampledTextureOperation, TextureSample) {
   ast::ExpressionList call_params;
   b()->push_function(Function{});
 
-  add_call_param("texture", texture_type, &call_params);
-  add_call_param("sampler", sampler_type.get(), &call_params);
-  add_call_param("coords", coords_type.get(), &call_params);
+  ast::Variable texture_var("texture", ast::StorageClass::kNone, texture_type);
+  add_call_param(&texture_var, &call_params);
+  ast::Variable sampler_var("sampler", ast::StorageClass::kNone,
+                            sampler_type.get());
+  add_call_param(&sampler_var, &call_params);
+  ast::Variable coords_var("coords", ast::StorageClass::kNone,
+                           coords_type.get());
+  add_call_param(&coords_var, &call_params);
 
   ast::CallExpression expr(
       std::make_unique<ast::IdentifierExpression>("texture_sample"),
@@ -986,10 +995,16 @@ TEST_P(Builder_SampledTextureOperation, TextureSampleLevel) {
   ast::ExpressionList call_params;
   b()->push_function(Function{});
 
-  add_call_param("texture", texture_type, &call_params);
-  add_call_param("sampler", sampler_type.get(), &call_params);
-  add_call_param("coords", coords_type.get(), &call_params);
-  add_call_param("lod", &f32, &call_params);
+  ast::Variable texture_var("texture", ast::StorageClass::kNone, texture_type);
+  add_call_param(&texture_var, &call_params);
+  ast::Variable sampler_var("sampler", ast::StorageClass::kNone,
+                            sampler_type.get());
+  add_call_param(&sampler_var, &call_params);
+  ast::Variable coords_var("coords", ast::StorageClass::kNone,
+                           coords_type.get());
+  add_call_param(&coords_var, &call_params);
+  ast::Variable lod_var("lod", ast::StorageClass::kNone, &f32);
+  add_call_param(&lod_var, &call_params);
 
   ast::CallExpression expr(
       std::make_unique<ast::IdentifierExpression>("texture_sample_level"),
@@ -1047,10 +1062,16 @@ TEST_P(Builder_SampledTextureOperation, TextureSampleBias) {
   ast::ExpressionList call_params;
   b()->push_function(Function{});
 
-  add_call_param("texture", texture_type, &call_params);
-  add_call_param("sampler", sampler_type.get(), &call_params);
-  add_call_param("coords", coords_type.get(), &call_params);
-  add_call_param("bias", &f32, &call_params);
+  ast::Variable texture_var("texture", ast::StorageClass::kNone, texture_type);
+  add_call_param(&texture_var, &call_params);
+  ast::Variable sampler_var("sampler", ast::StorageClass::kNone,
+                            sampler_type.get());
+  add_call_param(&sampler_var, &call_params);
+  ast::Variable coords_var("coords", ast::StorageClass::kNone,
+                           coords_type.get());
+  add_call_param(&coords_var, &call_params);
+  ast::Variable bias_var("bias", ast::StorageClass::kNone, &f32);
+  add_call_param(&bias_var, &call_params);
 
   ast::CallExpression expr(
       std::make_unique<ast::IdentifierExpression>("texture_sample_bias"),
@@ -1168,10 +1189,17 @@ TEST_P(Builder_DepthTextureOperation, TextureSampleCompare) {
   ast::ExpressionList call_params;
   b()->push_function(Function{});
 
-  add_call_param("texture", texture_type, &call_params);
-  add_call_param("sampler", sampler_type.get(), &call_params);
-  add_call_param("coords", coords_type.get(), &call_params);
-  add_call_param("depth_reference", &f32, &call_params);
+  ast::Variable texture_var("texture", ast::StorageClass::kNone, texture_type);
+  add_call_param(&texture_var, &call_params);
+  ast::Variable sampler_var("sampler", ast::StorageClass::kNone,
+                            sampler_type.get());
+  add_call_param(&sampler_var, &call_params);
+  ast::Variable coords_var("coords", ast::StorageClass::kNone,
+                           coords_type.get());
+  add_call_param(&coords_var, &call_params);
+  ast::Variable depth_reference_var("depth_reference", ast::StorageClass::kNone,
+                                    &f32);
+  add_call_param(&depth_reference_var, &call_params);
 
   ast::CallExpression expr(
       std::make_unique<ast::IdentifierExpression>("texture_sample_compare"),
@@ -1212,16 +1240,23 @@ TEST_F(Builder_TextureOperation, TextureSampleCompareTwice) {
   b()->push_function(Function{});
 
   ast::ExpressionList call_params_first;
-  add_call_param("texture", texture_type, &call_params_first);
-  add_call_param("sampler", sampler_type.get(), &call_params_first);
-  add_call_param("coords", coords_type.get(), &call_params_first);
-  add_call_param("depth_reference", &f32, &call_params_first);
+  ast::Variable texture_var("texture", ast::StorageClass::kNone, texture_type);
+  add_call_param(&texture_var, &call_params_first);
+  ast::Variable sampler_var("sampler", ast::StorageClass::kNone,
+                            sampler_type.get());
+  add_call_param(&sampler_var, &call_params_first);
+  ast::Variable coords_var("coords", ast::StorageClass::kNone,
+                           coords_type.get());
+  add_call_param(&coords_var, &call_params_first);
+  ast::Variable depth_reference_var("depth_reference", ast::StorageClass::kNone,
+                                    &f32);
+  add_call_param(&depth_reference_var, &call_params_first);
 
   ast::ExpressionList call_params_second;
-  add_call_param("texture", texture_type, &call_params_second);
-  add_call_param("sampler", sampler_type.get(), &call_params_second);
-  add_call_param("coords", coords_type.get(), &call_params_second);
-  add_call_param("depth_reference", &f32, &call_params_second);
+  add_call_param(&texture_var, &call_params_second);
+  add_call_param(&sampler_var, &call_params_second);
+  add_call_param(&coords_var, &call_params_second);
+  add_call_param(&depth_reference_var, &call_params_second);
 
   ast::CallExpression expr_first(
       std::make_unique<ast::IdentifierExpression>("texture_sample_compare"),
