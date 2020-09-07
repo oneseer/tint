@@ -16,6 +16,24 @@
       "revId": "f51a48dc49c0028d7c605e5cea2b5f5d9c852291",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "857150e4_847536e6",
+        "filename": "src/writer/spirv/builder_intrinsic_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 1000961
+      },
+      "writtenOn": "2020-09-07T11:56:48Z",
+      "side": 0,
+      "message": "Done, that\u0027s a lot better.",
+      "parentUuid": "bf13b389_326f9825",
+      "revId": "f51a48dc49c0028d7c605e5cea2b5f5d9c852291",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     }
   ]
 }
