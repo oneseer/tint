@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bf13b389_326f9825",
+        "filename": "src/writer/spirv/builder_intrinsic_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2020-09-07T11:44:41Z",
+      "side": 0,
+      "message": "Alternatively to avoid the need to declare the variable in the outer scope, we could have a vector\u003cunique_ptr\u003cVar\u003e\u003e as a member of Builder_TextureOperation",
+      "revId": "f51a48dc49c0028d7c605e5cea2b5f5d9c852291",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
