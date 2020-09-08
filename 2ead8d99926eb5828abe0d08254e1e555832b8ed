@@ -33,6 +33,24 @@
       "revId": "2ead8d99926eb5828abe0d08254e1e555832b8ed",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8cafbebf_edfc3853",
+        "filename": "src/validator_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-09-08T17:23:10Z",
+      "side": 1,
+      "message": "Done.\n\nAh. Then this whole sequence can be simplified, by calling \u0027get\u0027 once.\nBut I\u0027ll do that in another CL, as it\u0027s a style change too. I only want to eliminate warnings in this CL.",
+      "parentUuid": "97fb6249_bd4246c8",
+      "revId": "2ead8d99926eb5828abe0d08254e1e555832b8ed",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
     }
   ]
 }
