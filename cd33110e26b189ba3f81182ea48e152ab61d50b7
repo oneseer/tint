@@ -34,6 +34,24 @@
       "revId": "cd33110e26b189ba3f81182ea48e152ab61d50b7",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8895a33c_ff58d72f",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 634,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-09-08T16:32:42Z",
+      "side": 1,
+      "message": "Ah. Thanks for catching this inconsistency.\n\nI filed https://github.com/gpuweb/gpuweb/issues/1056 to fix WGSL",
+      "parentUuid": "a57c1667_2c07c048",
+      "revId": "cd33110e26b189ba3f81182ea48e152ab61d50b7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     }
   ]
 }
