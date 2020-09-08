@@ -16,6 +16,23 @@
       "revId": "5576ffea24a8706f19b448b769a10295fc0db7ac",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "92112617_40d84be7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-09-08T19:03:53Z",
+      "side": 1,
+      "message": "dsinclair@\u0027s rule is to update Tint\u0027s parsing in response to a change in the grammar upstream.\nThat way changes only flow in one direction.\n\nSo this should wait until https://github.com/gpuweb/gpuweb/pull/1058 is reviewed and approved.",
+      "revId": "5576ffea24a8706f19b448b769a10295fc0db7ac",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     }
   ]
 }
