@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6e60992f_531162e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-09-08T16:04:26Z",
+      "side": 1,
+      "message": "Need to fix the WGSL spelling of the srgb formats.",
+      "revId": "5d529d43b5a5151ee13be75b9409e967e36e1190",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3630ab26_5fd06e63",
+        "filename": "src/reader/wgsl/lexer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-09-08T16:04:26Z",
+      "side": 1,
+      "message": "The WGSL draft has bgra8unorm_srgb here",
+      "revId": "5d529d43b5a5151ee13be75b9409e967e36e1190",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0824fa8d_d197f026",
+        "filename": "src/reader/wgsl/lexer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 587,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-09-08T16:04:26Z",
+      "side": 1,
+      "message": "The WGSL draft has rgba8unorm_srgb here.",
+      "revId": "5d529d43b5a5151ee13be75b9409e967e36e1190",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b503f27_d6190367",
+        "filename": "src/type_determiner.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 944,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-09-08T16:04:26Z",
+      "side": 1,
+      "message": "I expect GCC will complain that we reach the end of a non-void function without returning a value.\nI\u0027d prefer to have the case explicitly break, and rely on the \u0027return false\u0027 at the end.",
+      "revId": "5d529d43b5a5151ee13be75b9409e967e36e1190",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}

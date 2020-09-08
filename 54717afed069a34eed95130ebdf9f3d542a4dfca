@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "bd4ff95d_77e8c348",
+        "filename": "src/reader/wgsl/lexer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-09-08T16:04:26Z",
+      "side": 1,
+      "message": "I filed https://bugs.chromium.org/p/tint/issues/detail?id\u003d230 for this suggestion.",
+      "parentUuid": "4a21a124_c6b4612d",
+      "revId": "54717afed069a34eed95130ebdf9f3d542a4dfca",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2fc3bdbc_9eb7a1e6",
         "filename": "src/reader/wgsl/token.cc",
         "patchSetId": 3
