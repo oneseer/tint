@@ -16,6 +16,24 @@
       "revId": "cd33110e26b189ba3f81182ea48e152ab61d50b7",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a57c1667_2c07c048",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 634,
+      "author": {
+        "id": 1000961
+      },
+      "writtenOn": "2020-09-08T16:22:51Z",
+      "side": 1,
+      "message": "This is not included in the texture_sampler_types grammar element in the spec (https://gpuweb.github.io/gpuweb/wgsl.html#texture-types-grammar). It contains:\n\nstorage_texture_type LESS_THAN image_storage_type GREATER_THAN\n\nMoreover we create the storage texture elements in the AST using only the image format, deducing the subtype in type determination, so it seems it might not be necessary.\n\nIn any case the spec needs a fix there since it\u0027s inconsistent.",
+      "parentUuid": "4010090b_2c2d261e",
+      "revId": "cd33110e26b189ba3f81182ea48e152ab61d50b7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
     }
   ]
 }
