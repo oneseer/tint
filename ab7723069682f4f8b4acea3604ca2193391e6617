@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "11400c6d_e0506c17",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-09-08T23:55:33Z",
+      "side": 1,
+      "message": "This might have gone back and forth before.  But I need this to make the build work on my macOS.",
+      "revId": "ab7723069682f4f8b4acea3604ca2193391e6617",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    }
+  ]
+}
