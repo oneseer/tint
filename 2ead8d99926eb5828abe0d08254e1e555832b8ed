@@ -16,6 +16,23 @@
       "revId": "2ead8d99926eb5828abe0d08254e1e555832b8ed",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "97fb6249_bd4246c8",
+        "filename": "src/validator_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2020-09-08T16:52:28Z",
+      "side": 1,
+      "message": "on line 87 we check if function_stack_ has this function, and error out if it doesn\u0027t. As a result line 98 never asserts and I think you can remove it.",
+      "revId": "2ead8d99926eb5828abe0d08254e1e555832b8ed",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
     }
   ]
 }
