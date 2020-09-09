@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4ad64ed2_9a733e1e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-09-09T18:23:19Z",
+      "side": 1,
+      "message": "The comment at the top is wrong for two cases.",
+      "revId": "096157eb8c8914a765f5ea294ea52b9c200bc028",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c07d11bb_95713a17",
+        "filename": "test/switch-must-have-exactly-one-default-clause-2.fail.wgsl",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-09-09T18:23:19Z",
+      "side": 1,
+      "message": "This is a different error: switch should have exactly one default clause.\nI guess the problem is the message at the top is wrong/misleading.",
+      "revId": "096157eb8c8914a765f5ea294ea52b9c200bc028",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bdfdb199_9c4169fe",
+        "filename": "test/switch-must-have-exactly-one-default-clause.fail.wgsl",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-09-09T18:23:19Z",
+      "side": 1,
+      "message": "The error is that the switch does not have exactly one default clause.",
+      "revId": "096157eb8c8914a765f5ea294ea52b9c200bc028",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
