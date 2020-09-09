@@ -89,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "99f19587_851a02ca",
+        "filename": "src/validator_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-09-09T18:17:58Z",
+      "side": 1,
+      "message": "Interesting.\nIn the previous situation the key was already a string.  So there was no loss of efficiency.\nIn this case the value is an integer scalar.  So on the cases that *pass* validation we can avoid creating a string. (We generally don\u0027t care much about performance in error cases.)\nSo I still would prefer an unorderd_set\u003cuint32_t\u003e here.\n\n\nIf there had been no performance or space loss in the valid cases, then would be fine with being consistent and using the scopestack.",
+      "parentUuid": "33440c6d_3ffa1acf",
+      "revId": "f88308d54938dfd23bff4ac34da0d75febf91b4f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b3d19406_19c3acac",
         "filename": "src/validator_impl.cc",
         "patchSetId": 4
@@ -136,6 +154,30 @@
     },
     {
       "key": {
+        "uuid": "4312306d_eb3803dd",
+        "filename": "src/validator_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-09-09T18:17:58Z",
+      "side": 1,
+      "message": "Ack\n\nThis is easier to read.",
+      "parentUuid": "b8938281_bf24c4d2",
+      "range": {
+        "startLine": 278,
+        "startChar": 35,
+        "endLine": 278,
+        "endChar": 56
+      },
+      "revId": "f88308d54938dfd23bff4ac34da0d75febf91b4f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "87451e87_9cd5bcea",
         "filename": "src/validator_impl.cc",
         "patchSetId": 4
@@ -171,6 +213,30 @@
       "side": 1,
       "message": "If I continue using scope_stack then the key has to be a string, and as you mentioned it\u0027s best to print out the repeated value in the error message so I have to change it to string anyways.\nIn any case please let me know if you think it\u0027s best to change this to an unordered map with integer keys.",
       "parentUuid": "87451e87_9cd5bcea",
+      "range": {
+        "startLine": 286,
+        "startChar": 25,
+        "endLine": 286,
+        "endChar": 57
+      },
+      "revId": "f88308d54938dfd23bff4ac34da0d75febf91b4f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4726d3b_7eac0b5f",
+        "filename": "src/validator_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-09-09T18:17:58Z",
+      "side": 1,
+      "message": "I think unordered_set with integer key would be better.\nIt avoids the allocations for the string values.\n\nI do realize that generating the error does still do the string conversion.",
+      "parentUuid": "26cb8d30_627f9e77",
       "range": {
         "startLine": 286,
         "startChar": 25,
@@ -265,6 +331,30 @@
     },
     {
       "key": {
+        "uuid": "704d12a4_8ff9c03f",
+        "filename": "src/validator_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-09-09T18:17:58Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "cbb2e310_844d6f94",
+      "range": {
+        "startLine": 303,
+        "startChar": 19,
+        "endLine": 303,
+        "endChar": 21
+      },
+      "revId": "f88308d54938dfd23bff4ac34da0d75febf91b4f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7adf8c4d_03b6dbcd",
         "filename": "src/validator_impl.cc",
         "patchSetId": 4
@@ -309,6 +399,30 @@
       "revId": "f88308d54938dfd23bff4ac34da0d75febf91b4f",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dee2f366_2ab2bc55",
+        "filename": "src/validator_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-09-09T18:17:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf1ec763_098bd8d3",
+      "range": {
+        "startLine": 307,
+        "startChar": 32,
+        "endLine": 307,
+        "endChar": 52
+      },
+      "revId": "f88308d54938dfd23bff4ac34da0d75febf91b4f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     }
   ]
 }

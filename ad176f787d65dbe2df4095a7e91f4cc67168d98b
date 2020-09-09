@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9eeba342_83ffaba6",
+        "filename": "src/validator_control_block_test.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-09-09T18:17:58Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "ad176f787d65dbe2df4095a7e91f4cc67168d98b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    }
+  ]
+}
