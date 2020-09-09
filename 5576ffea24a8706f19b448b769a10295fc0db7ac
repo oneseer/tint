@@ -33,6 +33,23 @@
       "revId": "5576ffea24a8706f19b448b769a10295fc0db7ac",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "aa56d393_91426e6c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2020-09-09T07:59:49Z",
+      "side": 1,
+      "message": "To be clear, the change looks good, but let\u0027s not land right now for the reason David gave.",
+      "revId": "5576ffea24a8706f19b448b769a10295fc0db7ac",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     }
   ]
 }
