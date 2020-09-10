@@ -50,6 +50,24 @@
       "revId": "096157eb8c8914a765f5ea294ea52b9c200bc028",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4056567e_d2422ec2",
+        "filename": "test/switch-must-have-exactly-one-default-clause.fail.wgsl",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2020-09-10T01:41:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bdfdb199_9c4169fe",
+      "revId": "096157eb8c8914a765f5ea294ea52b9c200bc028",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     }
   ]
 }
