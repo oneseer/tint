@@ -249,6 +249,30 @@
     },
     {
       "key": {
+        "uuid": "0c729f43_69e7f52b",
+        "filename": "src/validator_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2020-09-10T01:41:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d4726d3b_7eac0b5f",
+      "range": {
+        "startLine": 286,
+        "startChar": 25,
+        "endLine": 286,
+        "endChar": 57
+      },
+      "revId": "f88308d54938dfd23bff4ac34da0d75febf91b4f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9dbed614_fd611c81",
         "filename": "src/validator_impl.cc",
         "patchSetId": 4
@@ -355,6 +379,30 @@
     },
     {
       "key": {
+        "uuid": "ce267e35_e452bc17",
+        "filename": "src/validator_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2020-09-10T01:41:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cbb2e310_844d6f94",
+      "range": {
+        "startLine": 303,
+        "startChar": 19,
+        "endLine": 303,
+        "endChar": 21
+      },
+      "revId": "f88308d54938dfd23bff4ac34da0d75febf91b4f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7adf8c4d_03b6dbcd",
         "filename": "src/validator_impl.cc",
         "patchSetId": 4
@@ -411,6 +459,30 @@
         "id": 1000033
       },
       "writtenOn": "2020-09-09T18:17:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf1ec763_098bd8d3",
+      "range": {
+        "startLine": 307,
+        "startChar": 32,
+        "endLine": 307,
+        "endChar": 52
+      },
+      "revId": "f88308d54938dfd23bff4ac34da0d75febf91b4f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "69c92ed6_d0cee5e6",
+        "filename": "src/validator_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2020-09-10T01:41:58Z",
       "side": 1,
       "message": "Done",
       "parentUuid": "bf1ec763_098bd8d3",
