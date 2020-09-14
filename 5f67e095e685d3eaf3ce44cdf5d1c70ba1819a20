@@ -16,6 +16,23 @@
       "revId": "5f67e095e685d3eaf3ce44cdf5d1c70ba1819a20",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fd08c5ad_6c442428",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2020-09-14T19:40:41Z",
+      "side": 1,
+      "message": "nit: I think you the commit message is misleading. A few tests are enabled, no new disabled tests are added.",
+      "revId": "5f67e095e685d3eaf3ce44cdf5d1c70ba1819a20",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     }
   ]
 }
