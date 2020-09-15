@@ -401,7 +401,7 @@ TEST_P(KeywordTest, Parses) {
   Lexer l(params.input);
 
   auto t = l.next();
-  EXPECT_TRUE(t.Is(params.type));
+  EXPECT_TRUE(t.Is(params.type)) << params.input;
   EXPECT_EQ(1u, t.line());
   EXPECT_EQ(1u, t.column());
 
@@ -505,6 +505,8 @@ INSTANTIATE_TEST_SUITE_P(
         TokenData{"texture_depth_cube", Token::Type::kTextureDepthCube},
         TokenData{"texture_depth_cube_array",
                   Token::Type::kTextureDepthCubeArray},
+        TokenData{"texture_multisampled_2d",
+                  Token::Type::kTextureMultisampled2d},
         TokenData{"texture_ro_1d", Token::Type::kTextureStorageReadonly1d},
         TokenData{"texture_ro_1d_array",
                   Token::Type::kTextureStorageReadonly1dArray},

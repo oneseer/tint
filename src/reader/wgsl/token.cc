@@ -289,6 +289,8 @@ std::string Token::TypeToName(Type type) {
       return "texture_depth_cube";
     case Token::Type::kTextureDepthCubeArray:
       return "texture_depth_cube_array";
+    case Token::Type::kTextureMultisampled2d:
+      return "texture_multisampled_2d";
     case Token::Type::kTextureStorageReadonly1d:
       return "texture_ro_1d";
     case Token::Type::kTextureStorageReadonly1dArray:

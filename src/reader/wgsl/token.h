@@ -300,6 +300,8 @@ class Token {
     kTextureDepthCube,
     /// A 'texture_depth_cube_array'
     kTextureDepthCubeArray,
+    /// A 'texture_multisampled_2d'
+    kTextureMultisampled2d,
     /// A 'texture_ro_1d'
     kTextureStorageReadonly1d,
     /// A 'texture_ro_2d_array'
@@ -688,6 +690,10 @@ class Token {
   /// @returns true if token is a 'texture_depth_cube_array'
   bool IsTextureDepthCubeArray() const {
     return type_ == Type::kTextureDepthCubeArray;
+  }
+  /// @returns true if the token is a 'texture_multisample_2d'
+  bool IsTextureMultisampled2d() const {
+    return type_ == Type::kTextureMultisampled2d;
   }
   /// @returns true if token is a 'texture_ro_1d'
   bool IsTextureStorageReadonly1d() const {
