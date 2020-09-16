@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c026b0af_af1cb1c8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-09-16T21:05:51Z",
+      "side": 1,
+      "message": "LGTM with nit for missing parsing tests.",
+      "revId": "ad29ee89ba41a966bda3d448bc4fc56827d512b9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "55c7523a_abcc71a1",
+        "filename": "src/reader/wgsl/parser_impl_texture_sampler_types_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-09-16T21:05:51Z",
+      "side": 1,
+      "message": "Nit:  Missing tests to check missing or bad type parameter:\n\nTextureSamplerTypes_MultisampledTexture_MissingType and\nTextureSamplerTypes_MultiSampledTexture_Invalid\n\nThe SampledTexture variants have these at lines 95 and 102.",
+      "revId": "ad29ee89ba41a966bda3d448bc4fc56827d512b9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5cd5873d_a5b19578",
+        "filename": "src/writer/spirv/builder_intrinsic_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 531,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-09-16T21:05:51Z",
+      "side": 1,
+      "message": "Seems wrong that we never generate an MS\u003d1 case anymore?\n\nAh, that\u0027s because the 2dMS test is more specific and doesn\u0027t use this templating. \nMakes sense.",
+      "revId": "ad29ee89ba41a966bda3d448bc4fc56827d512b9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    }
+  ]
+}
