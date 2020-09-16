@@ -25,6 +25,54 @@
     },
     {
       "key": {
+        "uuid": "5315f60b_19f4548d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-09-16T19:25:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ebc8634_41d50ed5",
+      "range": {
+        "startLine": 9,
+        "startChar": 50,
+        "endLine": 9,
+        "endChar": 55
+      },
+      "revId": "3d1a68e648d5e4a1c452e1971978c4f342c4c623",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5832aece_f3c046be",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-09-16T19:25:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ebc8634_41d50ed5",
+      "range": {
+        "startLine": 9,
+        "startChar": 50,
+        "endLine": 9,
+        "endChar": 55
+      },
+      "revId": "3d1a68e648d5e4a1c452e1971978c4f342c4c623",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "de6c7936_d5e1d2c9",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
@@ -105,6 +153,30 @@
     },
     {
       "key": {
+        "uuid": "a700ae5e_09570c13",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1862,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-09-16T19:25:34Z",
+      "side": 1,
+      "message": "Yes, this one matches empty. I\u0027m not sure if this change needs to be sent up stream or not. Maybe it does, as technically you can\u0027t have an empty body statement at the end of statement at the moment.",
+      "parentUuid": "e63ea33d_5342decc",
+      "range": {
+        "startLine": 1861,
+        "startChar": 0,
+        "endLine": 1862,
+        "endChar": 44
+      },
+      "revId": "3d1a68e648d5e4a1c452e1971978c4f342c4c623",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d17cb2ad_180033b7",
         "filename": "src/reader/wgsl/parser_impl.cc",
         "patchSetId": 3
@@ -116,6 +188,30 @@
       "writtenOn": "2020-09-16T19:18:58Z",
       "side": 1,
       "message": "This change to the grammar is not in the upstream WGSL spec or in a PR for it.\nI don\u0027t understand why this is needed.",
+      "range": {
+        "startLine": 1942,
+        "startChar": 5,
+        "endLine": 1942,
+        "endChar": 20
+      },
+      "revId": "3d1a68e648d5e4a1c452e1971978c4f342c4c623",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3b133b8_5639a66a",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1942,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-09-16T19:25:34Z",
+      "side": 1,
+      "message": "Because here not having a body statement isn\u0027t an error. But for a function not having a body statement _is_ an error. Using different rules allows me to do that.",
+      "parentUuid": "d17cb2ad_180033b7",
       "range": {
         "startLine": 1942,
         "startChar": 5,
