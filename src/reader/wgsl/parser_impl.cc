@@ -1645,6 +1645,12 @@ std::unique_ptr<ast::Function> ParserImpl::function_decl() {
   if (f == nullptr)
     return nullptr;
 
+  auto t = peek();
+  if (!t.IsBraceLeft()) {
+    set_error(t, "missing {");
+    return nullptr;
+  }
+
   auto body = body_stmt();
   if (has_error())
     return nullptr;
@@ -1834,19 +1840,20 @@ ast::PipelineStage ParserImpl::pipeline_stage() {
 //   : BRACKET_LEFT statements BRACKET_RIGHT
 std::unique_ptr<ast::BlockStatement> ParserImpl::body_stmt() {
   auto t = peek();
-  if (!t.IsBraceLeft())
-    return {};
+  if (!t.IsBraceLeft()) {
+    return nullptr;
+  }
 
   next();  // Consume the peek
 
   auto stmts = statements();
   if (has_error())
-    return {};
+    return nullptr;
 
   t = next();
   if (!t.IsBraceRight()) {
     set_error(t, "missing }");
-    return {};
+    return nullptr;
   }
 
   return stmts;
@@ -2634,8 +2641,14 @@ std::unique_ptr<ast::BlockStatement> ParserImpl::continuing_stmt() {
   if (!t.IsContinuing()) {
     return std::make_unique<ast::BlockStatement>();
   }
-
   next();  // Consume the peek
+
+  t = peek();
+  if (!t.IsBraceLeft()) {
+    set_error(t, "missing {");
+    return nullptr;
+  }
+
   return body_stmt();
 }
 
