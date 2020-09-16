@@ -1834,19 +1834,48 @@ ast::PipelineStage ParserImpl::pipeline_stage() {
 //   : BRACKET_LEFT statements BRACKET_RIGHT
 std::unique_ptr<ast::BlockStatement> ParserImpl::body_stmt() {
   auto t = peek();
-  if (!t.IsBraceLeft())
-    return {};
+  if (!t.IsBraceLeft()) {
+    set_error(t, "missing {");
+    return nullptr;
+  }
 
   next();  // Consume the peek
 
   auto stmts = statements();
   if (has_error())
-    return {};
+    return nullptr;
 
   t = next();
   if (!t.IsBraceRight()) {
     set_error(t, "missing }");
+    return nullptr;
+  }
+
+  return stmts;
+}
+
+// This method makes the body optional, it's used for the statement case above
+// as we don't want to return an error in that case. In other cases, the body
+// is required and the |body_stmt| above returns an error if the { is missing.
+//
+// body_stmt_opt
+//   : BRACKET_LEFT statements BRACKET_RIGHT
+std::unique_ptr<ast::BlockStatement> ParserImpl::body_stmt_opt() {
+  auto t = peek();
+  if (!t.IsBraceLeft()) {
     return {};
+  }
+
+  next();  // Consume the peek
+
+  auto stmts = statements();
+  if (has_error())
+    return nullptr;
+
+  t = next();
+  if (!t.IsBraceRight()) {
+    set_error(t, "missing }");
+    return nullptr;
   }
 
   return stmts;
@@ -1910,7 +1939,7 @@ std::unique_ptr<ast::BlockStatement> ParserImpl::statements() {
 //   | continue_stmt SEMICOLON
 //   | DISCARD SEMICOLON
 //   | assignment_stmt SEMICOLON
-//   | body_stmt
+//   | body_stmt_opt
 std::unique_ptr<ast::Statement> ParserImpl::statement() {
   auto t = peek();
   if (t.IsSemicolon()) {
@@ -2026,7 +2055,7 @@ std::unique_ptr<ast::Statement> ParserImpl::statement() {
     return assign;
   }
 
-  auto body = body_stmt();
+  auto body = body_stmt_opt();
   if (has_error())
     return nullptr;
   if (body != nullptr)

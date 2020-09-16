@@ -220,6 +220,9 @@ class ParserImpl {
   /// Parses a `body_stmt` grammar element
   /// @returns the parsed statements
   std::unique_ptr<ast::BlockStatement> body_stmt();
+  /// Parses a `body_stmt_opt` grammar element
+  /// @returns the parsed statements
+  std::unique_ptr<ast::BlockStatement> body_stmt_opt();
   /// Parses a `paren_rhs_stmt` grammar element
   /// @returns the parsed element or nullptr
   std::unique_ptr<ast::Expression> paren_rhs_stmt();
