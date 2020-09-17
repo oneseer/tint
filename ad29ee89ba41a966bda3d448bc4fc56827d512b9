@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "3bf53b37_86b18f64",
+        "filename": "src/reader/wgsl/parser_impl_texture_sampler_types_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-09-17T03:43:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55c7523a_abcc71a1",
+      "revId": "ad29ee89ba41a966bda3d448bc4fc56827d512b9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5cd5873d_a5b19578",
         "filename": "src/writer/spirv/builder_intrinsic_test.cc",
         "patchSetId": 2
@@ -47,6 +65,24 @@
       "writtenOn": "2020-09-16T21:05:51Z",
       "side": 1,
       "message": "Seems wrong that we never generate an MS\u003d1 case anymore?\n\nAh, that\u0027s because the 2dMS test is more specific and doesn\u0027t use this templating. \nMakes sense.",
+      "revId": "ad29ee89ba41a966bda3d448bc4fc56827d512b9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3b679025_84f915c6",
+        "filename": "src/writer/spirv/builder_intrinsic_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 531,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-09-17T03:43:04Z",
+      "side": 1,
+      "message": "Nope, there is no 2dMS test. Multisampled isn\u0027t tested in here. I\u0027m going to add this builder test as a followup as I think I have to tease apart how these tests are working.",
+      "parentUuid": "5cd5873d_a5b19578",
       "revId": "ad29ee89ba41a966bda3d448bc4fc56827d512b9",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": false
