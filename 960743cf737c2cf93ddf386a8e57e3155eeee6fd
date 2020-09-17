@@ -39,6 +39,30 @@
       "revId": "960743cf737c2cf93ddf386a8e57e3155eeee6fd",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87874f32_8fa70bbf",
+        "filename": "src/writer/wgsl/generator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 692,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-09-17T02:46:28Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ae5b0acb_5a973352",
+      "range": {
+        "startLine": 687,
+        "startChar": 1,
+        "endLine": 692,
+        "endChar": 14
+      },
+      "revId": "960743cf737c2cf93ddf386a8e57e3155eeee6fd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     }
   ]
 }
