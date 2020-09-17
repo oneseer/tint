@@ -320,6 +320,30 @@
     },
     {
       "key": {
+        "uuid": "4a6d6255_870bb169",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1942,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-09-17T18:11:14Z",
+      "side": 1,
+      "message": "Yes, but it breaks statement. My next step was to change statement in the spec to be `body_stmt*` so it\u0027s optional. We could also flip all this around I guess and have statement pre-check for {, seems about the same in general.",
+      "parentUuid": "9eaa01db_69fbf2bd",
+      "range": {
+        "startLine": 1942,
+        "startChar": 5,
+        "endLine": 1942,
+        "endChar": 20
+      },
+      "revId": "3d1a68e648d5e4a1c452e1971978c4f342c4c623",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7af0b0e4_739ba99b",
         "filename": "src/reader/wgsl/parser_impl_function_decl_test.cc",
         "patchSetId": 3
