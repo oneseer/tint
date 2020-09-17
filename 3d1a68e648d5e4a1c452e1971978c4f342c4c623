@@ -296,6 +296,30 @@
     },
     {
       "key": {
+        "uuid": "9eaa01db_69fbf2bd",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1942,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-09-17T17:59:01Z",
+      "side": 1,
+      "message": "This CL is an improvement.\nBut now it begs the issue:  Checking the grammar in the draft spec, it seems that body_stmt() should *not* match an empty token sequence.  So you could push the initial brace check into body_stmt(). \nThat would have fixed the two issues this CL fixes, to ensure function_header and continuing are both followed by an actual body_stmt.",
+      "parentUuid": "549c8d20_e7ff0309",
+      "range": {
+        "startLine": 1942,
+        "startChar": 5,
+        "endLine": 1942,
+        "endChar": 20
+      },
+      "revId": "3d1a68e648d5e4a1c452e1971978c4f342c4c623",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7af0b0e4_739ba99b",
         "filename": "src/reader/wgsl/parser_impl_function_decl_test.cc",
         "patchSetId": 3

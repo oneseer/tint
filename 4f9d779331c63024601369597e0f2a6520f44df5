@@ -16,6 +16,23 @@
       "revId": "4f9d779331c63024601369597e0f2a6520f44df5",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eb7df7dd_06f270da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-09-17T17:59:01Z",
+      "side": 1,
+      "message": "This is better. But it begs the question: it seems the better fix is to push the brace check into the body_stmt method itself.",
+      "revId": "4f9d779331c63024601369597e0f2a6520f44df5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     }
   ]
 }
