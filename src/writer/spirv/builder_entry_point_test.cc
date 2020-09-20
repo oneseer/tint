@@ -36,6 +36,9 @@ namespace writer {
 namespace spirv {
 namespace {
 
+// TODO(dsinclair): These have all been ported to stage decorations and this
+// whole file can be deleted when we remove EntryPoint.
+
 using BuilderTest = testing::Test;
 
 TEST_F(BuilderTest, EntryPoint) {
@@ -230,55 +233,6 @@ OpName %11 "main"
 )");
   EXPECT_EQ(DumpInstructions(b.preamble()),
             R"(OpEntryPoint Vertex %11 "main" %4 %1
-)");
-}
-
-TEST_F(BuilderTest, ExecutionModel_Fragment_OriginUpperLeft) {
-  ast::type::VoidType void_type;
-
-  ast::Function func("frag_main", {}, &void_type);
-  ast::EntryPoint ep(ast::PipelineStage::kFragment, "main", "frag_main");
-
-  ast::Module mod;
-  Builder b(&mod);
-  ASSERT_TRUE(b.GenerateFunction(&func)) << b.error();
-  ASSERT_TRUE(b.GenerateExecutionModes(&ep));
-
-  EXPECT_EQ(DumpInstructions(b.preamble()),
-            R"(OpExecutionMode %3 OriginUpperLeft
-)");
-}
-
-TEST_F(BuilderTest, ExecutionModel_Compute_LocalSize) {
-  ast::type::VoidType void_type;
-
-  ast::Function func("main", {}, &void_type);
-  ast::EntryPoint ep(ast::PipelineStage::kCompute, "main", "main");
-
-  ast::Module mod;
-  Builder b(&mod);
-  ASSERT_TRUE(b.GenerateFunction(&func)) << b.error();
-  ASSERT_TRUE(b.GenerateExecutionModes(&ep));
-
-  EXPECT_EQ(DumpInstructions(b.preamble()),
-            R"(OpExecutionMode %3 LocalSize 1 1 1
-)");
-}
-
-TEST_F(BuilderTest, ExecutionModel_Compute_LocalSize_WithWorkgroup) {
-  ast::type::VoidType void_type;
-
-  ast::Function func("main", {}, &void_type);
-  func.add_decoration(std::make_unique<ast::WorkgroupDecoration>(2u, 4u, 6u));
-  ast::EntryPoint ep(ast::PipelineStage::kCompute, "main", "main");
-
-  ast::Module mod;
-  Builder b(&mod);
-  ASSERT_TRUE(b.GenerateFunction(&func)) << b.error();
-  ASSERT_TRUE(b.GenerateExecutionModes(&ep));
-
-  EXPECT_EQ(DumpInstructions(b.preamble()),
-            R"(OpExecutionMode %3 LocalSize 2 4 6
 )");
 }
 
