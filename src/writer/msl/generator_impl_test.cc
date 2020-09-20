@@ -17,7 +17,6 @@
 #include <memory>
 
 #include "gtest/gtest.h"
-#include "src/ast/entry_point.h"
 #include "src/ast/function.h"
 #include "src/ast/identifier_expression.h"
 #include "src/ast/module.h"
@@ -50,8 +49,6 @@ TEST_F(MslGeneratorImplTest, DISABLED_Generate) {
   ast::Module m;
   m.AddFunction(std::make_unique<ast::Function>("my_func", ast::VariableList{},
                                                 &void_type));
-  m.AddEntryPoint(std::make_unique<ast::EntryPoint>(
-      ast::PipelineStage::kCompute, "my_func", ""));
 
   GeneratorImpl g(&m);
 
