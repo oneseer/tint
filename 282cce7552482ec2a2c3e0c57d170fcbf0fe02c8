@@ -36,6 +36,40 @@
     },
     {
       "key": {
+        "uuid": "586acedb_df53d38b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-09-21T17:51:52Z",
+      "side": 1,
+      "message": "LGTM with nits.\n\nI filed https://bugs.chromium.org/p/tint/issues/detail?id\u003d246 for the issue that output variables need to be initialized.",
+      "revId": "282cce7552482ec2a2c3e0c57d170fcbf0fe02c8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3e6689d4_d9f9780f",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1487,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-09-21T17:51:52Z",
+      "side": 1,
+      "message": "This TODO is out of date.",
+      "revId": "282cce7552482ec2a2c3e0c57d170fcbf0fe02c8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "01b75d63_a9712d15",
         "filename": "src/writer/hlsl/generator_impl.cc",
         "patchSetId": 1
@@ -47,6 +81,23 @@
       "writtenOn": "2020-09-21T17:37:53Z",
       "side": 1,
       "message": "As mentioned in previous commit by @dneto the issue is resolved.",
+      "revId": "282cce7552482ec2a2c3e0c57d170fcbf0fe02c8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a8f9f92_c0b5336e",
+        "filename": "src/writer/hlsl/generator_impl_function_entry_point_data_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-09-21T17:51:52Z",
+      "side": 1,
+      "message": "nit: it\u0027s a bit confusing that the 2 lines above are the relevant WGSL, and these lines are the expected output.",
       "revId": "282cce7552482ec2a2c3e0c57d170fcbf0fe02c8",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
