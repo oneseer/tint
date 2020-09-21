@@ -16,6 +16,40 @@
       "revId": "282cce7552482ec2a2c3e0c57d170fcbf0fe02c8",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3054564c_5df46131",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2020-09-21T17:37:53Z",
+      "side": 1,
+      "message": "LGTM with nit",
+      "revId": "282cce7552482ec2a2c3e0c57d170fcbf0fe02c8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "01b75d63_a9712d15",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1491,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2020-09-21T17:37:53Z",
+      "side": 1,
+      "message": "As mentioned in previous commit by @dneto the issue is resolved.",
+      "revId": "282cce7552482ec2a2c3e0c57d170fcbf0fe02c8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
     }
   ]
 }
