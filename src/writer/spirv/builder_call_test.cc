@@ -38,7 +38,7 @@ namespace {
 
 using BuilderTest = testing::Test;
 
-TEST_F(BuilderTest, Call_GLSLMethod) {
+TEST_F(BuilderTest, Call_BuiltinMethod) {
   ast::type::F32Type f32;
   ast::type::VoidType void_type;
 
@@ -46,24 +46,18 @@ TEST_F(BuilderTest, Call_GLSLMethod) {
   params.push_back(std::make_unique<ast::ScalarConstructorExpression>(
       std::make_unique<ast::FloatLiteral>(&f32, 1.f)));
 
-  ast::CallExpression expr(std::make_unique<ast::IdentifierExpression>(
-                               std::vector<std::string>{"std", "round"}),
+  ast::CallExpression expr(std::make_unique<ast::IdentifierExpression>("round"),
                            std::move(params));
 
   Context ctx;
   ast::Module mod;
   TypeDeterminer td(&ctx, &mod);
 
-  auto imp = std::make_unique<ast::Import>("GLSL.std.450", "std");
-  auto* glsl = imp.get();
-  mod.AddImport(std::move(imp));
-
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
 
   ast::Function func("a_func", {}, &void_type);
 
   Builder b(&mod);
-  b.GenerateImport(glsl);
   ASSERT_TRUE(b.GenerateFunction(&func)) << b.error();
 
   EXPECT_EQ(b.GenerateCallExpression(&expr), 7u) << b.error();
@@ -90,8 +84,7 @@ TEST_F(BuilderTest, Call_GLSLMethod_WithLoad) {
   ast::ExpressionList params;
   params.push_back(std::make_unique<ast::IdentifierExpression>("ident"));
 
-  ast::CallExpression expr(std::make_unique<ast::IdentifierExpression>(
-                               std::vector<std::string>{"std", "round"}),
+  ast::CallExpression expr(std::make_unique<ast::IdentifierExpression>("round"),
                            std::move(params));
 
   Context ctx;
@@ -99,16 +92,11 @@ TEST_F(BuilderTest, Call_GLSLMethod_WithLoad) {
   TypeDeterminer td(&ctx, &mod);
   td.RegisterVariableForTesting(var.get());
 
-  auto imp = std::make_unique<ast::Import>("GLSL.std.450", "std");
-  auto* glsl = imp.get();
-  mod.AddImport(std::move(imp));
-
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
 
   ast::Function func("a_func", {}, &void_type);
 
   Builder b(&mod);
-  b.GenerateImport(glsl);
   ASSERT_TRUE(b.GenerateGlobalVariable(var.get())) << b.error();
   ASSERT_TRUE(b.GenerateFunction(&func)) << b.error();
 
