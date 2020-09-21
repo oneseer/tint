@@ -33,6 +33,24 @@
       "revId": "4289fc323c3b968acfe262a481b16709a6fa543a",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e05f48c2_140ece45",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-09-21T17:53:47Z",
+      "side": 1,
+      "message": "It does. The if check is if this is a compute shader, if it is a compute shader we output LocalSize. The default is 1,1,1.",
+      "parentUuid": "d4af40bd_8f11aa79",
+      "revId": "4289fc323c3b968acfe262a481b16709a6fa543a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
     }
   ]
 }
