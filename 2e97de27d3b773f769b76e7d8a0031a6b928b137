@@ -16,6 +16,23 @@
       "revId": "2e97de27d3b773f769b76e7d8a0031a6b928b137",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "30c28db3_edd56f20",
+        "filename": "src/type_determiner.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-09-21T16:14:29Z",
+      "side": 1,
+      "message": "I filed https://bugs.chromium.org/p/tint/issues/detail?id\u003d245 for the issue that this is subject to exponential runtimes when it doesn\u0027t have to.  (The problem already exists, so shouldn\u0027t block this CL.)",
+      "revId": "2e97de27d3b773f769b76e7d8a0031a6b928b137",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
     }
   ]
 }
