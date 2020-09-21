@@ -76,6 +76,30 @@
     },
     {
       "key": {
+        "uuid": "8d519038_b4f673fd",
+        "filename": "src/writer/msl/generator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1043,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-09-21T17:56:22Z",
+      "side": 1,
+      "message": "In this case the decoration is a LocationDecoration, so we\u0027re getting the location value. Other decorations wouldn\u0027t affect this code.",
+      "parentUuid": "6f501ebc_665b608f",
+      "range": {
+        "startLine": 1043,
+        "startChar": 35,
+        "endLine": 1043,
+        "endChar": 48
+      },
+      "revId": "80ba984a4146f16128f5b438b785718a7e9154a1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "69665289_af5f9779",
         "filename": "src/writer/msl/generator_impl.cc",
         "patchSetId": 1
@@ -90,6 +114,24 @@
       "revId": "80ba984a4146f16128f5b438b785718a7e9154a1",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d12b8519_ad70bbff",
+        "filename": "src/writer/msl/generator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1061,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-09-21T17:56:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "69665289_af5f9779",
+      "revId": "80ba984a4146f16128f5b438b785718a7e9154a1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     }
   ]
 }
