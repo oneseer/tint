@@ -70,6 +70,24 @@
     },
     {
       "key": {
+        "uuid": "c3d73cf4_269eca42",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1487,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-09-21T17:58:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e6689d4_d9f9780f",
+      "revId": "282cce7552482ec2a2c3e0c57d170fcbf0fe02c8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "01b75d63_a9712d15",
         "filename": "src/writer/hlsl/generator_impl.cc",
         "patchSetId": 1
@@ -87,6 +105,24 @@
     },
     {
       "key": {
+        "uuid": "264e730a_d6035e74",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1491,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-09-21T17:58:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01b75d63_a9712d15",
+      "revId": "282cce7552482ec2a2c3e0c57d170fcbf0fe02c8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3a8f9f92_c0b5336e",
         "filename": "src/writer/hlsl/generator_impl_function_entry_point_data_test.cc",
         "patchSetId": 1
@@ -101,6 +137,24 @@
       "revId": "282cce7552482ec2a2c3e0c57d170fcbf0fe02c8",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91bb8d59_a1d42bba",
+        "filename": "src/writer/hlsl/generator_impl_function_entry_point_data_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-09-21T17:58:00Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3a8f9f92_c0b5336e",
+      "revId": "282cce7552482ec2a2c3e0c57d170fcbf0fe02c8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     }
   ]
 }
