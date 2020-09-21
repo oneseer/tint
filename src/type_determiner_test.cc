@@ -664,10 +664,8 @@ TEST_F(TypeDeterminerTest, Expr_Call_WithParams) {
   EXPECT_TRUE(param_ptr->result_type()->IsF32());
 }
 
-TEST_F(TypeDeterminerTest, Expr_Call_GLSLImport) {
+TEST_F(TypeDeterminerTest, Expr_Call_Intrinsic) {
   ast::type::F32Type f32;
-
-  mod()->AddImport(std::make_unique<ast::Import>("GLSL.std.450", "std"));
 
   // Register the function
   EXPECT_TRUE(td()->Determine());
@@ -676,8 +674,7 @@ TEST_F(TypeDeterminerTest, Expr_Call_GLSLImport) {
   call_params.push_back(std::make_unique<ast::ScalarConstructorExpression>(
       std::make_unique<ast::FloatLiteral>(&f32, 2.4)));
 
-  std::vector<std::string> name{"std", "round"};
-  ast::CallExpression call(std::make_unique<ast::IdentifierExpression>(name),
+  ast::CallExpression call(std::make_unique<ast::IdentifierExpression>("round"),
                            std::move(call_params));
 
   EXPECT_TRUE(td()->DetermineResultType(&call));

@@ -58,11 +58,8 @@ TEST_P(HlslImportData_SingleParamTest, FloatScalar) {
   params.push_back(std::make_unique<ast::ScalarConstructorExpression>(
       std::make_unique<ast::FloatLiteral>(&f32, 1.f)));
 
-  ast::CallExpression expr(std::make_unique<ast::IdentifierExpression>(
-                               std::vector<std::string>{"std", param.name}),
-                           std::move(params));
-
-  mod()->AddImport(std::make_unique<ast::Import>("GLSL.std.450", "std"));
+  auto ident = std::make_unique<ast::IdentifierExpression>(param.name);
+  ast::CallExpression expr(std::move(ident), std::move(params));
 
   ASSERT_TRUE(td().DetermineResultType(&expr)) << td().error();
   ASSERT_TRUE(gen().EmitImportFunction(pre(), out(), &expr)) << gen().error();
@@ -123,11 +120,9 @@ TEST_P(HlslImportData_SingleIntParamTest, IntScalar) {
   params.push_back(std::make_unique<ast::ScalarConstructorExpression>(
       std::make_unique<ast::SintLiteral>(&i32, 1)));
 
-  ast::CallExpression expr(std::make_unique<ast::IdentifierExpression>(
-                               std::vector<std::string>{"std", param.name}),
-                           std::move(params));
-
-  mod()->AddImport(std::make_unique<ast::Import>("GLSL.std.450", "std"));
+  ast::CallExpression expr(
+      std::make_unique<ast::IdentifierExpression>(param.name),
+      std::move(params));
 
   ASSERT_TRUE(td().DetermineResultType(&expr)) << td().error();
   ASSERT_TRUE(gen().EmitImportFunction(pre(), out(), &expr)) << gen().error();
@@ -151,11 +146,9 @@ TEST_P(HlslImportData_DualParamTest, FloatScalar) {
   params.push_back(std::make_unique<ast::ScalarConstructorExpression>(
       std::make_unique<ast::FloatLiteral>(&f32, 2.f)));
 
-  ast::CallExpression expr(std::make_unique<ast::IdentifierExpression>(
-                               std::vector<std::string>{"std", param.name}),
-                           std::move(params));
-
-  mod()->AddImport(std::make_unique<ast::Import>("GLSL.std.450", "std"));
+  ast::CallExpression expr(
+      std::make_unique<ast::IdentifierExpression>(param.name),
+      std::move(params));
 
   ASSERT_TRUE(td().DetermineResultType(&expr)) << td().error();
   ASSERT_TRUE(gen().EmitImportFunction(pre(), out(), &expr)) << gen().error();
@@ -203,11 +196,9 @@ TEST_P(HlslImportData_DualParam_VectorTest, FloatVector) {
   params.push_back(std::make_unique<ast::TypeConstructorExpression>(
       &vec, std::move(type_params)));
 
-  ast::CallExpression expr(std::make_unique<ast::IdentifierExpression>(
-                               std::vector<std::string>{"std", param.name}),
-                           std::move(params));
-
-  mod()->AddImport(std::make_unique<ast::Import>("GLSL.std.450", "std"));
+  ast::CallExpression expr(
+      std::make_unique<ast::IdentifierExpression>(param.name),
+      std::move(params));
 
   ASSERT_TRUE(td().DetermineResultType(&expr)) << td().error();
   ASSERT_TRUE(gen().EmitImportFunction(pre(), out(), &expr)) << gen().error();
@@ -233,11 +224,9 @@ TEST_P(HlslImportData_DualParam_Int_Test, IntScalar) {
   params.push_back(std::make_unique<ast::ScalarConstructorExpression>(
       std::make_unique<ast::SintLiteral>(&i32, 2)));
 
-  ast::CallExpression expr(std::make_unique<ast::IdentifierExpression>(
-                               std::vector<std::string>{"std", param.name}),
-                           std::move(params));
-
-  mod()->AddImport(std::make_unique<ast::Import>("GLSL.std.450", "std"));
+  ast::CallExpression expr(
+      std::make_unique<ast::IdentifierExpression>(param.name),
+      std::move(params));
 
   ASSERT_TRUE(td().DetermineResultType(&expr)) << td().error();
   ASSERT_TRUE(gen().EmitImportFunction(pre(), out(), &expr)) << gen().error();
@@ -265,11 +254,9 @@ TEST_P(HlslImportData_TripleParamTest, FloatScalar) {
   params.push_back(std::make_unique<ast::ScalarConstructorExpression>(
       std::make_unique<ast::FloatLiteral>(&f32, 3.f)));
 
-  ast::CallExpression expr(std::make_unique<ast::IdentifierExpression>(
-                               std::vector<std::string>{"std", param.name}),
-                           std::move(params));
-
-  mod()->AddImport(std::make_unique<ast::Import>("GLSL.std.450", "std"));
+  ast::CallExpression expr(
+      std::make_unique<ast::IdentifierExpression>(param.name),
+      std::move(params));
 
   ASSERT_TRUE(td().DetermineResultType(&expr)) << td().error();
   ASSERT_TRUE(gen().EmitImportFunction(pre(), out(), &expr)) << gen().error();
@@ -304,11 +291,9 @@ TEST_P(HlslImportData_TripleParam_Int_Test, IntScalar) {
   params.push_back(std::make_unique<ast::ScalarConstructorExpression>(
       std::make_unique<ast::SintLiteral>(&i32, 3)));
 
-  ast::CallExpression expr(std::make_unique<ast::IdentifierExpression>(
-                               std::vector<std::string>{"std", param.name}),
-                           std::move(params));
-
-  mod()->AddImport(std::make_unique<ast::Import>("GLSL.std.450", "std"));
+  ast::CallExpression expr(
+      std::make_unique<ast::IdentifierExpression>(param.name),
+      std::move(params));
 
   ASSERT_TRUE(td().DetermineResultType(&expr)) << td().error();
   ASSERT_TRUE(gen().EmitImportFunction(pre(), out(), &expr)) << gen().error();
@@ -329,12 +314,11 @@ TEST_F(HlslGeneratorImplTest_Import, HlslImportData_Determinant) {
   ast::ExpressionList params;
   params.push_back(std::make_unique<ast::IdentifierExpression>("var"));
 
-  ast::CallExpression expr(std::make_unique<ast::IdentifierExpression>(
-                               std::vector<std::string>{"std", "determinant"}),
-                           std::move(params));
+  ast::CallExpression expr(
+      std::make_unique<ast::IdentifierExpression>("determinant"),
+      std::move(params));
 
   mod()->AddGlobalVariable(std::move(var));
-  mod()->AddImport(std::make_unique<ast::Import>("GLSL.std.450", "std"));
 
   // Register the global
   ASSERT_TRUE(td().Determine()) << td().error();

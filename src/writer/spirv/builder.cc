@@ -165,9 +165,7 @@ bool Builder::Build() {
   push_preamble(spv::Op::OpExtension,
                 {Operand::String("SPV_KHR_vulkan_memory_model")});
 
-  for (const auto& imp : mod_->imports()) {
-    GenerateImport(imp.get());
-  }
+  GenerateGLSLstd450Import();
 
   push_preamble(spv::Op::OpMemoryModel,
                 {Operand::Int(SpvAddressingModelLogical),
@@ -873,18 +871,19 @@ uint32_t Builder::GenerateAccessorExpression(ast::Expression* expr) {
 uint32_t Builder::GenerateIdentifierExpression(
     ast::IdentifierExpression* expr) {
   uint32_t val = 0;
-  if (expr->has_path()) {
-    auto* imp = mod_->FindImportByName(expr->path());
-    if (imp == nullptr) {
-      error_ = "unable to find import for " + expr->path();
-      return 0;
-    }
-    val = imp->GetIdForMethod(expr->name());
-    if (val == 0) {
-      error_ = "unable to lookup: " + expr->name() + " in " + expr->path();
-    }
-    return val;
-  }
+  // TODO(dsinclair): Fixup intrinsics
+  // if (expr->has_path()) {
+  //   auto* imp = mod_->FindImportByName(expr->path());
+  //   if (imp == nullptr) {
+  //     error_ = "unable to find import for " + expr->path();
+  //     return 0;
+  //   }
+  //   val = imp->GetIdForMethod(expr->name());
+  //   if (val == 0) {
+  //     error_ = "unable to lookup: " + expr->name() + " in " + expr->path();
+  //   }
+  //   return val;
+  // }
   if (scope_stack_.get(expr->name(), &val)) {
     return val;
   }
@@ -940,14 +939,14 @@ uint32_t Builder::GenerateUnaryOpExpression(ast::UnaryOpExpression* expr) {
   return result_id;
 }
 
-void Builder::GenerateImport(ast::Import* imp) {
+void Builder::GenerateGLSLstd450Import() {
   auto result = result_op();
   auto id = result.to_i();
 
   push_preamble(spv::Op::OpExtInstImport,
-                {result, Operand::String(imp->path())});
+                {result, Operand::String("GLSL.std.450")});
 
-  import_name_to_id_[imp->name()] = id;
+  import_name_to_id_["GLSL.std.450"] = id;
 }
 
 uint32_t Builder::GenerateConstructorExpression(
@@ -1381,8 +1380,8 @@ uint32_t Builder::GenerateCallExpression(ast::CallExpression* expr) {
 
   auto* ident = expr->func()->AsIdentifier();
 
-  if (!ident->has_path() && ast::intrinsic::IsIntrinsic(ident->name())) {
-    return GenerateIntrinsic(ident->name(), expr);
+  if (ident->IsIntrinsic()) {
+    return GenerateIntrinsic(ident, expr);
   }
 
   auto type_id = GenerateTypeIfNeeded(expr->func()->result_type());
@@ -1396,42 +1395,41 @@ uint32_t Builder::GenerateCallExpression(ast::CallExpression* expr) {
   spv::Op op = spv::Op::OpNop;
   OperandList ops = {Operand::Int(type_id), result};
 
-  // Handle regular function calls
-  if (!ident->has_path()) {
-    auto func_id = func_name_to_id_[ident->name()];
-    if (func_id == 0) {
-      error_ = "unable to find called function: " + ident->name();
-      return 0;
-    }
-    ops.push_back(Operand::Int(func_id));
-
-    op = spv::Op::OpFunctionCall;
-  } else {
-    // Imported function call
-    auto set_iter = import_name_to_id_.find(ident->path());
-    if (set_iter == import_name_to_id_.end()) {
-      error_ = "unknown import " + ident->path();
-      return 0;
-    }
-    auto set_id = set_iter->second;
-
-    auto* imp = mod_->FindImportByName(ident->path());
-    if (imp == nullptr) {
-      error_ = "unknown import " + ident->path();
-      return 0;
-    }
-
-    auto inst_id = imp->GetIdForMethod(ident->name());
-    if (inst_id == 0) {
-      error_ = "unknown method " + ident->name();
-      return 0;
-    }
-
-    ops.push_back(Operand::Int(set_id));
-    ops.push_back(Operand::Int(inst_id));
-
-    op = spv::Op::OpExtInst;
+  auto func_id = func_name_to_id_[ident->name()];
+  if (func_id == 0) {
+    error_ = "unable to find called function: " + ident->name();
+    return 0;
   }
+  ops.push_back(Operand::Int(func_id));
+
+  op = spv::Op::OpFunctionCall;
+  // TODO(dsinclair): Move to the intrinsic code
+  // } else {
+  //   // Imported function call
+  //   auto set_iter = import_name_to_id_.find(ident->path());
+  //   if (set_iter == import_name_to_id_.end()) {
+  //     error_ = "unknown import " + ident->path();
+  //     return 0;
+  //   }
+  //   auto set_id = set_iter->second;
+
+  //   auto* imp = mod_->FindImportByName(ident->path());
+  //   if (imp == nullptr) {
+  //     error_ = "unknown import " + ident->path();
+  //     return 0;
+  //   }
+
+  //   auto inst_id = imp->GetIdForMethod(ident->name());
+  //   if (inst_id == 0) {
+  //     error_ = "unknown method " + ident->name();
+  //     return 0;
+  //   }
+
+  //   ops.push_back(Operand::Int(set_id));
+  //   ops.push_back(Operand::Int(inst_id));
+
+  //   op = spv::Op::OpExtInst;
+  // }
 
   for (const auto& param : expr->params()) {
     auto id = GenerateExpression(param.get());
@@ -1447,7 +1445,7 @@ uint32_t Builder::GenerateCallExpression(ast::CallExpression* expr) {
   return result_id;
 }
 
-uint32_t Builder::GenerateIntrinsic(const std::string& name,
+uint32_t Builder::GenerateIntrinsic(ast::IdentifierExpression* ident,
                                     ast::CallExpression* call) {
   auto result = result_op();
   auto result_id = result.to_i();
@@ -1468,59 +1466,60 @@ uint32_t Builder::GenerateIntrinsic(const std::string& name,
     params.push_back(Operand::Int(val_id));
   }
 
-  if (ast::intrinsic::IsTextureOperationIntrinsic(name)) {
-    return GenerateTextureIntrinsic(name, call, result_id, params);
+  if (ast::intrinsic::IsTextureIntrinsic(ident->intrinsic())) {
+    return GenerateTextureIntrinsic(ident, call, result_id, params);
   }
 
-  if (ast::intrinsic::IsFineDerivative(name) ||
-      ast::intrinsic::IsCoarseDerivative(name)) {
+  if (ast::intrinsic::IsFineDerivative(ident->intrinsic()) ||
+      ast::intrinsic::IsCoarseDerivative(ident->intrinsic())) {
     push_capability(SpvCapabilityDerivativeControl);
   }
 
   spv::Op op = spv::Op::OpNop;
-  if (name == "any") {
-    op = spv::Op::OpAny;
-  } else if (name == "all") {
-    op = spv::Op::OpAll;
-  } else if (name == "dot") {
-    op = spv::Op::OpDot;
-  } else if (name == "dpdx") {
-    op = spv::Op::OpDPdx;
-  } else if (name == "dpdxCoarse") {
-    op = spv::Op::OpDPdxCoarse;
-  } else if (name == "dpdxFine") {
-    op = spv::Op::OpDPdxFine;
-  } else if (name == "dpdy") {
-    op = spv::Op::OpDPdy;
-  } else if (name == "dpdyCoarse") {
-    op = spv::Op::OpDPdyCoarse;
-  } else if (name == "dpdyFine") {
-    op = spv::Op::OpDPdyFine;
-  } else if (name == "fwidth") {
-    op = spv::Op::OpFwidth;
-  } else if (name == "fwidthCoarse") {
-    op = spv::Op::OpFwidthCoarse;
-  } else if (name == "fwidthFine") {
-    op = spv::Op::OpFwidthFine;
-  } else if (name == "isInf") {
-    op = spv::Op::OpIsInf;
-  } else if (name == "isNan") {
-    op = spv::Op::OpIsNan;
-  } else if (name == "outerProduct") {
-    op = spv::Op::OpOuterProduct;
-  } else if (name == "select") {
-    op = spv::Op::OpSelect;
-  }
-  if (op == spv::Op::OpNop) {
-    error_ = "unable to determine operator for: " + name;
-    return 0;
-  }
+  // TODO(dsinclair): Fixup intrinsics
+  // if (name == "any") {
+  //   op = spv::Op::OpAny;
+  // } else if (name == "all") {
+  //   op = spv::Op::OpAll;
+  // } else if (name == "dot") {
+  //   op = spv::Op::OpDot;
+  // } else if (name == "dpdx") {
+  //   op = spv::Op::OpDPdx;
+  // } else if (name == "dpdxCoarse") {
+  //   op = spv::Op::OpDPdxCoarse;
+  // } else if (name == "dpdxFine") {
+  //   op = spv::Op::OpDPdxFine;
+  // } else if (name == "dpdy") {
+  //   op = spv::Op::OpDPdy;
+  // } else if (name == "dpdyCoarse") {
+  //   op = spv::Op::OpDPdyCoarse;
+  // } else if (name == "dpdyFine") {
+  //   op = spv::Op::OpDPdyFine;
+  // } else if (name == "fwidth") {
+  //   op = spv::Op::OpFwidth;
+  // } else if (name == "fwidthCoarse") {
+  //   op = spv::Op::OpFwidthCoarse;
+  // } else if (name == "fwidthFine") {
+  //   op = spv::Op::OpFwidthFine;
+  // } else if (name == "isInf") {
+  //   op = spv::Op::OpIsInf;
+  // } else if (name == "isNan") {
+  //   op = spv::Op::OpIsNan;
+  // } else if (name == "outerProduct") {
+  //   op = spv::Op::OpOuterProduct;
+  // } else if (name == "select") {
+  //   op = spv::Op::OpSelect;
+  // }
+  // if (op == spv::Op::OpNop) {
+  //   error_ = "unable to determine operator for: " + name;
+  //   return 0;
+  // }
   push_function_inst(op, params);
 
   return result_id;
 }
 
-uint32_t Builder::GenerateTextureIntrinsic(const std::string& name,
+uint32_t Builder::GenerateTextureIntrinsic(ast::IdentifierExpression* ident,
                                            ast::CallExpression* call,
                                            uint32_t result_id,
                                            OperandList wgsl_params) {
@@ -1532,7 +1531,7 @@ uint32_t Builder::GenerateTextureIntrinsic(const std::string& name,
 
   // TODO: Remove the LOD param from textureLoad on storage textures when
   // https://github.com/gpuweb/gpuweb/pull/1032 gets merged.
-  if (name == "textureLoad") {
+  if (ident->intrinsic() == ast::Intrinsic::kTextureLoad) {
     auto spirv_params = {std::move(wgsl_params[0]),
                          std::move(wgsl_params[1]),
                          std::move(wgsl_params[2]),
@@ -1554,17 +1553,17 @@ uint32_t Builder::GenerateTextureIntrinsic(const std::string& name,
                                         std::move(wgsl_params[3]))),
       std::move(wgsl_params[4])};
 
-  if (name == "textureSample") {
+  if (ident->intrinsic() == ast::Intrinsic::kTextureSample) {
     op = spv::Op::OpImageSampleImplicitLod;
-  } else if (name == "textureSampleLevel") {
+  } else if (ident->intrinsic() == ast::Intrinsic::kTextureSampleLevel) {
     op = spv::Op::OpImageSampleExplicitLod;
     spirv_params.push_back(Operand::Int(SpvImageOperandsLodMask));
     spirv_params.push_back(std::move(wgsl_params[5]));
-  } else if (name == "textureSampleBias") {
+  } else if (ident->intrinsic() == ast::Intrinsic::kTextureSampleBias) {
     op = spv::Op::OpImageSampleImplicitLod;
     spirv_params.push_back(Operand::Int(SpvImageOperandsBiasMask));
     spirv_params.push_back(std::move(wgsl_params[5]));
-  } else if (name == "textureSampleCompare") {
+  } else if (ident->intrinsic() == ast::Intrinsic::kTextureSampleCompare) {
     op = spv::Op::OpImageSampleDrefExplicitLod;
     spirv_params.push_back(std::move(wgsl_params[5]));
 
@@ -1574,7 +1573,7 @@ uint32_t Builder::GenerateTextureIntrinsic(const std::string& name,
     spirv_params.push_back(Operand::Int(GenerateLiteralIfNeeded(&float_0)));
   }
   if (op == spv::Op::OpNop) {
-    error_ = "unable to determine operator for: " + name;
+    error_ = "unable to determine operator for: " + ident->name();
     return 0;
   }
   push_function_inst(op, spirv_params);
