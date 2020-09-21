@@ -16,6 +16,23 @@
       "revId": "4289fc323c3b968acfe262a481b16709a6fa543a",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d4af40bd_8f11aa79",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-09-21T16:26:46Z",
+      "side": 1,
+      "message": "Vulkan requires that a compute shader either have a LocalSize execution mode or an object decorated with WorkgroupSize.\n\nWe won\u0027t be doing the latter, so this code needs emit a LocalSize execution mode even if the attribute is not present in the AST.",
+      "revId": "4289fc323c3b968acfe262a481b16709a6fa543a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
     }
   ]
 }
