@@ -16,6 +16,80 @@
       "revId": "80ba984a4146f16128f5b438b785718a7e9154a1",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "56c99d44_cd618147",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-09-21T16:39:08Z",
+      "side": 1,
+      "message": "nit: There\u0027s a TODO comment dependent on the resolution to WGSL spec issue #662.\nThat TODO can be removed as the resolution went the way removed the case where there would be a bug.\n\nLGTM with nit.",
+      "revId": "80ba984a4146f16128f5b438b785718a7e9154a1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "aa97c74a_ef1142ea",
+        "filename": "src/writer/msl/generator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-09-21T16:39:08Z",
+      "side": 1,
+      "message": "This is only confusing because both methods are present at the same time.  Ok with me.",
+      "revId": "80ba984a4146f16128f5b438b785718a7e9154a1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6f501ebc_665b608f",
+        "filename": "src/writer/msl/generator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1043,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-09-21T16:39:08Z",
+      "side": 1,
+      "message": "I think we\u0027ll end up with other directions, like \"flat\". \nBut that\u0027s a future thing.  This is good for now.",
+      "range": {
+        "startLine": 1043,
+        "startChar": 35,
+        "endLine": 1043,
+        "endChar": 48
+      },
+      "revId": "80ba984a4146f16128f5b438b785718a7e9154a1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "69665289_af5f9779",
+        "filename": "src/writer/msl/generator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1061,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-09-21T16:39:08Z",
+      "side": 1,
+      "message": "#662 has been resolved, and entry point function names are unique across all identifers at module scope.",
+      "revId": "80ba984a4146f16128f5b438b785718a7e9154a1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
     }
   ]
 }
