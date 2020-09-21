@@ -51,6 +51,24 @@
       "revId": "4289fc323c3b968acfe262a481b16709a6fa543a",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8ecdf7f_f42637dc",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-09-21T18:39:26Z",
+      "side": 1,
+      "message": "Ack.\nI was misreading.  And the defaulting is in ast::Function",
+      "parentUuid": "e05f48c2_140ece45",
+      "revId": "4289fc323c3b968acfe262a481b16709a6fa543a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     }
   ]
 }
