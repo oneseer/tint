@@ -33,6 +33,24 @@
       "revId": "2e97de27d3b773f769b76e7d8a0031a6b928b137",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db2a7b7a_350663e6",
+        "filename": "src/type_determiner.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-09-21T17:43:13Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "30c28db3_edd56f20",
+      "revId": "2e97de27d3b773f769b76e7d8a0031a6b928b137",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     }
   ]
 }
