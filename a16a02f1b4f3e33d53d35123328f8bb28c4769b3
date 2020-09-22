@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "374d3859_98f1472c",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1441,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2020-09-22T13:42:13Z",
+      "side": 1,
+      "message": "nit: remove",
+      "revId": "a16a02f1b4f3e33d53d35123328f8bb28c4769b3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
