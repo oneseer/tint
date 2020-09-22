@@ -39,6 +39,24 @@
       "revId": "6c641118b250d706789ffc5815a6594b003bfa59",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69bce7f0_25d5538e",
+        "filename": "src/type_determiner.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 795,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-09-22T17:59:59Z",
+      "side": 1,
+      "message": "Is there a good way to initialize the map? We can\u0027t have static constructors, and I\u0027d prefer not to have two lists I loop over to make the map?",
+      "parentUuid": "03446bf8_ce432037",
+      "revId": "6c641118b250d706789ffc5815a6594b003bfa59",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
     }
   ]
 }
