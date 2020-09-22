@@ -30,6 +30,7 @@
 #include "src/ast/type/sampler_type.h"
 #include "src/ast/type/u32_type.h"
 #include "src/ast/type/vector_type.h"
+#include "src/ast/type/void_type.h"
 #include "src/ast/type_constructor_expression.h"
 #include "src/ast/variable.h"
 #include "src/context.h"
@@ -1214,6 +1215,174 @@ TEST_F(BuilderTest, Call_TextureSampleCompare_Twice) {
 %18 = OpImageSampleDrefExplicitLod %4 %21 %14 %13 Lod %17
 )");
 }
+
+TEST_F(BuilderTest, Call_GLSLMethod_WithLoad) {
+  ast::type::F32Type f32;
+  ast::type::VoidType void_type;
+
+  auto var = std::make_unique<ast::Variable>("ident",
+                                             ast::StorageClass::kPrivate, &f32);
+
+  ast::ExpressionList params;
+  params.push_back(std::make_unique<ast::IdentifierExpression>("ident"));
+
+  ast::CallExpression expr(std::make_unique<ast::IdentifierExpression>("round"),
+                           std::move(params));
+
+  Context ctx;
+  ast::Module mod;
+  TypeDeterminer td(&ctx, &mod);
+  td.RegisterVariableForTesting(var.get());
+
+  ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
+
+  ast::Function func("a_func", {}, &void_type);
+
+  Builder b(&mod);
+  ASSERT_TRUE(b.GenerateGlobalVariable(var.get())) << b.error();
+  ASSERT_TRUE(b.GenerateFunction(&func)) << b.error();
+
+  EXPECT_EQ(b.GenerateCallExpression(&expr), 10u) << b.error();
+  EXPECT_EQ(DumpBuilder(b), R"(%1 = OpExtInstImport "GLSL.std.450"
+OpName %2 "ident"
+OpName %8 "a_func"
+%4 = OpTypeFloat 32
+%3 = OpTypePointer Private %4
+%5 = OpConstantNull %4
+%2 = OpVariable %3 Private %5
+%7 = OpTypeVoid
+%6 = OpTypeFunction %7
+%8 = OpFunction %7 None %6
+%9 = OpLabel
+%11 = OpLoad %4 %2
+%10 = OpExtInst %4 %1 Round %11
+OpFunctionEnd
+)");
+}
+
+using Intrinsic_Builtin_SingleParam_Test =
+    testing::TestWithParam<IntrinsicData>;
+
+TEST_F(Intrinsic_Builtin_SingleParam_Test, Call_Scalar) {
+  auto param = GetParam();
+
+  ast::type::F32Type f32;
+  ast::type::VoidType void_type;
+
+  ast::ExpressionList params;
+  params.push_back(std::make_unique<ast::ScalarConstructorExpression>(
+      std::make_unique<ast::FloatLiteral>(&f32, 1.f)));
+
+  ast::CallExpression expr(
+      std::make_unique<ast::IdentifierExpression>(param.name),
+      std::move(params));
+
+  Context ctx;
+  ast::Module mod;
+  TypeDeterminer td(&ctx, &mod);
+
+  ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
+
+  ast::Function func("a_func", {}, &void_type);
+
+  Builder b(&mod);
+  ASSERT_TRUE(b.GenerateFunction(&func)) << b.error();
+
+  EXPECT_EQ(b.GenerateCallExpression(&expr), 7u) << b.error();
+  EXPECT_EQ(DumpBuilder(b), R"(%1 = OpExtInstImport "GLSL.std.450"
+OpName %4 "a_func"
+%3 = OpTypeVoid
+%2 = OpTypeFunction %3
+%6 = OpTypeFloat 32
+%8 = OpConstant %6 1
+%4 = OpFunction %3 None %2
+%5 = OpLabel
+%7 = OpExtInst %6 %1 )" + param.op +
+                                R"( %8
+OpFunctionEnd
+)");
+}
+
+TEST_F(Intrinsic_Builtin_SingleParam_Test, Call_Vector) {
+  auto param = GetParam();
+
+  ast::type::F32Type f32;
+  ast::type::VoidType void_type;
+
+  ast::ExpressionList params;
+  // params.push_back(std::make_unique<ast::ScalarConstructorExpression>(
+  //     std::make_unique<ast::FloatLiteral>(&f32, 1.f)));
+
+  ast::CallExpression expr(
+      std::make_unique<ast::IdentifierExpression>(param.name),
+      std::move(params));
+
+  Context ctx;
+  ast::Module mod;
+  TypeDeterminer td(&ctx, &mod);
+
+  ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
+
+  ast::Function func("a_func", {}, &void_type);
+
+  Builder b(&mod);
+  ASSERT_TRUE(b.GenerateFunction(&func)) << b.error();
+
+  EXPECT_EQ(b.GenerateCallExpression(&expr), 7u) << b.error();
+  EXPECT_EQ(DumpBuilder(b), R"(%1 = OpExtInstImport "GLSL.std.450"
+OpName %4 "a_func"
+%3 = OpTypeVoid
+%2 = OpTypeFunction %3
+%6 = OpTypeFloat 32
+%8 = OpConstant %6 1
+%4 = OpFunction %3 None %2
+%5 = OpLabel
+%7 = OpExtInst %6 %1 )" + param.op +
+                                R"( %8
+OpFunctionEnd
+)");
+}
+INSTANTIATE_TEST_SUITE_P(BuilderTest,
+                         Intrinsic_Builtin_SingleParam_Test,
+                         testing::Values(IntrinsicData{"abs", "Abs"},
+                                         IntrinsicData{"acos", "Acos"},
+                                         IntrinsicData{"asin", "Asin"},
+                                         IntrinsicData{"atan", "Atan"},
+                                         IntrinsicData{"ceil", "Ceil"},
+                                         IntrinsicData{"cos", "Cos"},
+                                         IntrinsicData{"cosh", "Cosh"},
+                                         IntrinsicData{"exp", "Exp"},
+                                         IntrinsicData{"exp2", "Exp2"},
+                                         IntrinsicData{"floor", "Floor"},
+                                         IntrinsicData{"fract", "Fract"},
+                                         IntrinsicData{"inverseSqrt",
+                                                       "InverseSqrt"},
+                                         IntrinsicData{"length", "Length"},
+                                         IntrinsicData{"log", "Log"},
+                                         IntrinsicData{"log2", "Log2"},
+                                         IntrinsicData{"round", "Round"},
+                                         IntrinsicData{"sign", "Sign"},
+                                         IntrinsicData{"sin", "Sin"},
+                                         IntrinsicData{"sinh", "Sinh"},
+                                         IntrinsicData{"sqrt", "Sqrt"},
+                                         IntrinsicData{"tan", "Tan"},
+                                         IntrinsicData{"tanh", "Tanh"},
+                                         IntrinsicData{"trunc", "Trunc"}));
+
+// atan2
+// cross
+// distance
+// fma
+// step
+// clamp
+// faceForward
+// smoothstep
+// max
+// min
+// mix
+// normalize
+// pow
+// reflect
 
 }  // namespace
 }  // namespace spirv
