@@ -57,6 +57,24 @@
       "revId": "6c641118b250d706789ffc5815a6594b003bfa59",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f03404d4_ea517622",
+        "filename": "src/type_determiner.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 795,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2020-09-22T18:05:16Z",
+      "side": 1,
+      "message": "Forgot about the static initializers restriction.\nIf you really wanted, you could have a static pointer, and initialize that on first pass, through you have to make sure to wrap it in C++\u0027s equivalent of dispatch_once.\nProbably not worth doing, unless we identify this code as being on a hot path in the future.",
+      "parentUuid": "69bce7f0_25d5538e",
+      "revId": "6c641118b250d706789ffc5815a6594b003bfa59",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     }
   ]
 }
