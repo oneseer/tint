@@ -16,6 +16,24 @@
       "revId": "a16a02f1b4f3e33d53d35123328f8bb28c4769b3",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "069d44c8_66a2754a",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1441,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-09-22T13:46:00Z",
+      "side": 1,
+      "message": "This is a note to future self that we need to deal with the `set` value when we have information coming in from dawn. Actually, maybe this should just be used for the `space` value which will be a future CL.",
+      "parentUuid": "374d3859_98f1472c",
+      "revId": "a16a02f1b4f3e33d53d35123328f8bb28c4769b3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
     }
   ]
 }
