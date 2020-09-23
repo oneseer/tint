@@ -13,7 +13,6 @@
 // limitations under the License.
 
 #include "gtest/gtest.h"
-#include "src/ast/cast_expression.h"
 #include "src/ast/float_literal.h"
 #include "src/ast/identifier_expression.h"
 #include "src/ast/module.h"
@@ -23,6 +22,7 @@
 #include "src/ast/type/i32_type.h"
 #include "src/ast/type/u32_type.h"
 #include "src/ast/type/vector_type.h"
+#include "src/ast/type_constructor_expression.h"
 #include "src/ast/uint_literal.h"
 #include "src/context.h"
 #include "src/type_determiner.h"
@@ -40,9 +40,11 @@ TEST_F(BuilderTest, Cast_FloatToU32) {
   ast::type::U32Type u32;
   ast::type::F32Type f32;
 
-  ast::CastExpression cast(&u32,
-                           std::make_unique<ast::ScalarConstructorExpression>(
-                               std::make_unique<ast::FloatLiteral>(&f32, 2.4)));
+  ast::ExpressionList params;
+  params.push_back(std::make_unique<ast::ScalarConstructorExpression>(
+      std::make_unique<ast::FloatLiteral>(&f32, 2.4)));
+
+  ast::TypeConstructorExpression cast(&u32, std::move(params));
 
   Context ctx;
   ast::Module mod;
@@ -51,7 +53,7 @@ TEST_F(BuilderTest, Cast_FloatToU32) {
 
   Builder b(&mod);
   b.push_function(Function{});
-  EXPECT_EQ(b.GenerateCastExpression(&cast), 1u);
+  EXPECT_EQ(b.GenerateExpression(&cast), 1u);
 
   EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeInt 32 0
 %3 = OpTypeFloat 32
@@ -66,9 +68,11 @@ TEST_F(BuilderTest, Cast_FloatToI32) {
   ast::type::I32Type i32;
   ast::type::F32Type f32;
 
-  ast::CastExpression cast(&i32,
-                           std::make_unique<ast::ScalarConstructorExpression>(
-                               std::make_unique<ast::FloatLiteral>(&f32, 2.4)));
+  ast::ExpressionList params;
+  params.push_back(std::make_unique<ast::ScalarConstructorExpression>(
+      std::make_unique<ast::FloatLiteral>(&f32, 2.4)));
+
+  ast::TypeConstructorExpression cast(&i32, std::move(params));
 
   Context ctx;
   ast::Module mod;
@@ -77,7 +81,7 @@ TEST_F(BuilderTest, Cast_FloatToI32) {
 
   Builder b(&mod);
   b.push_function(Function{});
-  EXPECT_EQ(b.GenerateCastExpression(&cast), 1u);
+  EXPECT_EQ(b.GenerateExpression(&cast), 1u);
 
   EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeInt 32 1
 %3 = OpTypeFloat 32
@@ -92,9 +96,11 @@ TEST_F(BuilderTest, Cast_I32ToFloat) {
   ast::type::I32Type i32;
   ast::type::F32Type f32;
 
-  ast::CastExpression cast(&f32,
-                           std::make_unique<ast::ScalarConstructorExpression>(
-                               std::make_unique<ast::SintLiteral>(&i32, 2)));
+  ast::ExpressionList params;
+  params.push_back(std::make_unique<ast::ScalarConstructorExpression>(
+      std::make_unique<ast::SintLiteral>(&i32, 2)));
+
+  ast::TypeConstructorExpression cast(&f32, std::move(params));
 
   Context ctx;
   ast::Module mod;
@@ -103,7 +109,7 @@ TEST_F(BuilderTest, Cast_I32ToFloat) {
 
   Builder b(&mod);
   b.push_function(Function{});
-  EXPECT_EQ(b.GenerateCastExpression(&cast), 1u);
+  EXPECT_EQ(b.GenerateExpression(&cast), 1u);
 
   EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeFloat 32
 %3 = OpTypeInt 32 1
@@ -118,9 +124,11 @@ TEST_F(BuilderTest, Cast_U32ToFloat) {
   ast::type::U32Type u32;
   ast::type::F32Type f32;
 
-  ast::CastExpression cast(&f32,
-                           std::make_unique<ast::ScalarConstructorExpression>(
-                               std::make_unique<ast::UintLiteral>(&u32, 2)));
+  ast::ExpressionList params;
+  params.push_back(std::make_unique<ast::ScalarConstructorExpression>(
+      std::make_unique<ast::UintLiteral>(&u32, 2)));
+
+  ast::TypeConstructorExpression cast(&f32, std::move(params));
 
   Context ctx;
   ast::Module mod;
@@ -129,7 +137,7 @@ TEST_F(BuilderTest, Cast_U32ToFloat) {
 
   Builder b(&mod);
   b.push_function(Function{});
-  EXPECT_EQ(b.GenerateCastExpression(&cast), 1u);
+  EXPECT_EQ(b.GenerateExpression(&cast), 1u);
 
   EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeFloat 32
 %3 = OpTypeInt 32 0
@@ -149,8 +157,10 @@ TEST_F(BuilderTest, Cast_WithLoad) {
   auto var =
       std::make_unique<ast::Variable>("i", ast::StorageClass::kPrivate, &i32);
 
-  ast::CastExpression cast(&f32,
-                           std::make_unique<ast::IdentifierExpression>("i"));
+  ast::ExpressionList params;
+  params.push_back(std::make_unique<ast::IdentifierExpression>("i"));
+
+  ast::TypeConstructorExpression cast(&f32, std::move(params));
 
   Context ctx;
   ast::Module mod;
@@ -161,7 +171,7 @@ TEST_F(BuilderTest, Cast_WithLoad) {
   Builder b(&mod);
   b.push_function(Function{});
   ASSERT_TRUE(b.GenerateGlobalVariable(var.get())) << b.error();
-  EXPECT_EQ(b.GenerateCastExpression(&cast), 5u) << b.error();
+  EXPECT_EQ(b.GenerateExpression(&cast), 5u) << b.error();
 
   EXPECT_EQ(DumpInstructions(b.types()), R"(%3 = OpTypeInt 32 1
 %2 = OpTypePointer Private %3
@@ -184,9 +194,11 @@ TEST_F(BuilderTest, Cast_WithAlias) {
 
   ast::type::AliasType alias("Int", &i32);
 
-  ast::CastExpression cast(&alias,
-                           std::make_unique<ast::ScalarConstructorExpression>(
-                               std::make_unique<ast::FloatLiteral>(&f32, 2.3)));
+  ast::ExpressionList params;
+  params.push_back(std::make_unique<ast::ScalarConstructorExpression>(
+      std::make_unique<ast::FloatLiteral>(&f32, 2.3)));
+
+  ast::TypeConstructorExpression cast(&alias, std::move(params));
 
   Context ctx;
   ast::Module mod;
@@ -195,7 +207,7 @@ TEST_F(BuilderTest, Cast_WithAlias) {
 
   Builder b(&mod);
   b.push_function(Function{});
-  EXPECT_EQ(b.GenerateCastExpression(&cast), 1u);
+  EXPECT_EQ(b.GenerateExpression(&cast), 1u);
 
   EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeInt 32 1
 %3 = OpTypeFloat 32
@@ -210,9 +222,11 @@ TEST_F(BuilderTest, Cast_I32ToU32) {
   ast::type::U32Type u32;
   ast::type::I32Type i32;
 
-  ast::CastExpression cast(&u32,
-                           std::make_unique<ast::ScalarConstructorExpression>(
-                               std::make_unique<ast::SintLiteral>(&i32, 2)));
+  ast::ExpressionList params;
+  params.push_back(std::make_unique<ast::ScalarConstructorExpression>(
+      std::make_unique<ast::SintLiteral>(&i32, 2)));
+
+  ast::TypeConstructorExpression cast(&u32, std::move(params));
 
   Context ctx;
   ast::Module mod;
@@ -221,7 +235,7 @@ TEST_F(BuilderTest, Cast_I32ToU32) {
 
   Builder b(&mod);
   b.push_function(Function{});
-  EXPECT_EQ(b.GenerateCastExpression(&cast), 1u);
+  EXPECT_EQ(b.GenerateExpression(&cast), 1u);
 
   EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeInt 32 0
 %3 = OpTypeInt 32 1
@@ -236,9 +250,11 @@ TEST_F(BuilderTest, Cast_U32ToI32) {
   ast::type::U32Type u32;
   ast::type::I32Type i32;
 
-  ast::CastExpression cast(&i32,
-                           std::make_unique<ast::ScalarConstructorExpression>(
-                               std::make_unique<ast::UintLiteral>(&u32, 2)));
+  ast::ExpressionList params;
+  params.push_back(std::make_unique<ast::ScalarConstructorExpression>(
+      std::make_unique<ast::UintLiteral>(&u32, 2)));
+
+  ast::TypeConstructorExpression cast(&i32, std::move(params));
 
   Context ctx;
   ast::Module mod;
@@ -247,7 +263,7 @@ TEST_F(BuilderTest, Cast_U32ToI32) {
 
   Builder b(&mod);
   b.push_function(Function{});
-  EXPECT_EQ(b.GenerateCastExpression(&cast), 1u);
+  EXPECT_EQ(b.GenerateExpression(&cast), 1u);
 
   EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeInt 32 1
 %3 = OpTypeInt 32 0
@@ -261,9 +277,11 @@ TEST_F(BuilderTest, Cast_U32ToI32) {
 TEST_F(BuilderTest, Cast_I32ToI32) {
   ast::type::I32Type i32;
 
-  ast::CastExpression cast(&i32,
-                           std::make_unique<ast::ScalarConstructorExpression>(
-                               std::make_unique<ast::SintLiteral>(&i32, 2)));
+  ast::ExpressionList params;
+  params.push_back(std::make_unique<ast::ScalarConstructorExpression>(
+      std::make_unique<ast::SintLiteral>(&i32, 2)));
+
+  ast::TypeConstructorExpression cast(&i32, std::move(params));
 
   Context ctx;
   ast::Module mod;
@@ -272,7 +290,7 @@ TEST_F(BuilderTest, Cast_I32ToI32) {
 
   Builder b(&mod);
   b.push_function(Function{});
-  EXPECT_EQ(b.GenerateCastExpression(&cast), 1u);
+  EXPECT_EQ(b.GenerateExpression(&cast), 1u);
 
   EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeInt 32 1
 %3 = OpConstant %2 2
@@ -285,9 +303,11 @@ TEST_F(BuilderTest, Cast_I32ToI32) {
 TEST_F(BuilderTest, Cast_U32ToU32) {
   ast::type::U32Type u32;
 
-  ast::CastExpression cast(&u32,
-                           std::make_unique<ast::ScalarConstructorExpression>(
-                               std::make_unique<ast::UintLiteral>(&u32, 2)));
+  ast::ExpressionList params;
+  params.push_back(std::make_unique<ast::ScalarConstructorExpression>(
+      std::make_unique<ast::UintLiteral>(&u32, 2)));
+
+  ast::TypeConstructorExpression cast(&u32, std::move(params));
 
   Context ctx;
   ast::Module mod;
@@ -296,7 +316,7 @@ TEST_F(BuilderTest, Cast_U32ToU32) {
 
   Builder b(&mod);
   b.push_function(Function{});
-  EXPECT_EQ(b.GenerateCastExpression(&cast), 1u);
+  EXPECT_EQ(b.GenerateExpression(&cast), 1u);
 
   EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeInt 32 0
 %3 = OpConstant %2 2
@@ -309,9 +329,11 @@ TEST_F(BuilderTest, Cast_U32ToU32) {
 TEST_F(BuilderTest, Cast_F32ToF32) {
   ast::type::F32Type f32;
 
-  ast::CastExpression cast(&f32,
-                           std::make_unique<ast::ScalarConstructorExpression>(
-                               std::make_unique<ast::FloatLiteral>(&f32, 2.0)));
+  ast::ExpressionList params;
+  params.push_back(std::make_unique<ast::ScalarConstructorExpression>(
+      std::make_unique<ast::FloatLiteral>(&f32, 2.0)));
+
+  ast::TypeConstructorExpression cast(&f32, std::move(params));
 
   Context ctx;
   ast::Module mod;
@@ -320,7 +342,7 @@ TEST_F(BuilderTest, Cast_F32ToF32) {
 
   Builder b(&mod);
   b.push_function(Function{});
-  EXPECT_EQ(b.GenerateCastExpression(&cast), 1u);
+  EXPECT_EQ(b.GenerateExpression(&cast), 1u);
 
   EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeFloat 32
 %3 = OpConstant %2 2
@@ -339,8 +361,10 @@ TEST_F(BuilderTest, Cast_Vectors_I32_to_F32) {
   auto var =
       std::make_unique<ast::Variable>("i", ast::StorageClass::kPrivate, &ivec3);
 
-  ast::CastExpression cast(&fvec3,
-                           std::make_unique<ast::IdentifierExpression>("i"));
+  ast::ExpressionList params;
+  params.push_back(std::make_unique<ast::IdentifierExpression>("i"));
+
+  ast::TypeConstructorExpression cast(&fvec3, std::move(params));
 
   Context ctx;
   ast::Module mod;
@@ -351,7 +375,7 @@ TEST_F(BuilderTest, Cast_Vectors_I32_to_F32) {
   Builder b(&mod);
   b.push_function(Function{});
   ASSERT_TRUE(b.GenerateGlobalVariable(var.get())) << b.error();
-  EXPECT_EQ(b.GenerateCastExpression(&cast), 6u) << b.error();
+  EXPECT_EQ(b.GenerateExpression(&cast), 6u) << b.error();
 
   EXPECT_EQ(DumpInstructions(b.types()), R"(%4 = OpTypeInt 32 1
 %3 = OpTypeVector %4 3
@@ -376,8 +400,10 @@ TEST_F(BuilderTest, Cast_Vectors_U32_to_F32) {
   auto var =
       std::make_unique<ast::Variable>("i", ast::StorageClass::kPrivate, &uvec3);
 
-  ast::CastExpression cast(&fvec3,
-                           std::make_unique<ast::IdentifierExpression>("i"));
+  ast::ExpressionList params;
+  params.push_back(std::make_unique<ast::IdentifierExpression>("i"));
+
+  ast::TypeConstructorExpression cast(&fvec3, std::move(params));
 
   Context ctx;
   ast::Module mod;
@@ -388,7 +414,7 @@ TEST_F(BuilderTest, Cast_Vectors_U32_to_F32) {
   Builder b(&mod);
   b.push_function(Function{});
   ASSERT_TRUE(b.GenerateGlobalVariable(var.get())) << b.error();
-  EXPECT_EQ(b.GenerateCastExpression(&cast), 6u) << b.error();
+  EXPECT_EQ(b.GenerateExpression(&cast), 6u) << b.error();
 
   EXPECT_EQ(DumpInstructions(b.types()), R"(%4 = OpTypeInt 32 0
 %3 = OpTypeVector %4 3
@@ -413,8 +439,10 @@ TEST_F(BuilderTest, Cast_Vectors_F32_to_I32) {
   auto var =
       std::make_unique<ast::Variable>("i", ast::StorageClass::kPrivate, &fvec3);
 
-  ast::CastExpression cast(&ivec3,
-                           std::make_unique<ast::IdentifierExpression>("i"));
+  ast::ExpressionList params;
+  params.push_back(std::make_unique<ast::IdentifierExpression>("i"));
+
+  ast::TypeConstructorExpression cast(&ivec3, std::move(params));
 
   Context ctx;
   ast::Module mod;
@@ -425,7 +453,7 @@ TEST_F(BuilderTest, Cast_Vectors_F32_to_I32) {
   Builder b(&mod);
   b.push_function(Function{});
   ASSERT_TRUE(b.GenerateGlobalVariable(var.get())) << b.error();
-  EXPECT_EQ(b.GenerateCastExpression(&cast), 6u) << b.error();
+  EXPECT_EQ(b.GenerateExpression(&cast), 6u) << b.error();
 
   EXPECT_EQ(DumpInstructions(b.types()), R"(%4 = OpTypeFloat 32
 %3 = OpTypeVector %4 3
@@ -450,8 +478,10 @@ TEST_F(BuilderTest, Cast_Vectors_F32_to_U32) {
   auto var =
       std::make_unique<ast::Variable>("i", ast::StorageClass::kPrivate, &fvec3);
 
-  ast::CastExpression cast(&uvec3,
-                           std::make_unique<ast::IdentifierExpression>("i"));
+  ast::ExpressionList params;
+  params.push_back(std::make_unique<ast::IdentifierExpression>("i"));
+
+  ast::TypeConstructorExpression cast(&uvec3, std::move(params));
 
   Context ctx;
   ast::Module mod;
@@ -462,7 +492,7 @@ TEST_F(BuilderTest, Cast_Vectors_F32_to_U32) {
   Builder b(&mod);
   b.push_function(Function{});
   ASSERT_TRUE(b.GenerateGlobalVariable(var.get())) << b.error();
-  EXPECT_EQ(b.GenerateCastExpression(&cast), 6u) << b.error();
+  EXPECT_EQ(b.GenerateExpression(&cast), 6u) << b.error();
 
   EXPECT_EQ(DumpInstructions(b.types()), R"(%4 = OpTypeFloat 32
 %3 = OpTypeVector %4 3
@@ -485,8 +515,10 @@ TEST_F(BuilderTest, Cast_Vectors_U32_to_U32) {
   auto var =
       std::make_unique<ast::Variable>("i", ast::StorageClass::kPrivate, &uvec3);
 
-  ast::CastExpression cast(&uvec3,
-                           std::make_unique<ast::IdentifierExpression>("i"));
+  ast::ExpressionList params;
+  params.push_back(std::make_unique<ast::IdentifierExpression>("i"));
+
+  ast::TypeConstructorExpression cast(&uvec3, std::move(params));
 
   Context ctx;
   ast::Module mod;
@@ -497,7 +529,7 @@ TEST_F(BuilderTest, Cast_Vectors_U32_to_U32) {
   Builder b(&mod);
   b.push_function(Function{});
   ASSERT_TRUE(b.GenerateGlobalVariable(var.get())) << b.error();
-  EXPECT_EQ(b.GenerateCastExpression(&cast), 6u) << b.error();
+  EXPECT_EQ(b.GenerateExpression(&cast), 6u) << b.error();
 
   EXPECT_EQ(DumpInstructions(b.types()), R"(%4 = OpTypeInt 32 0
 %3 = OpTypeVector %4 3
@@ -520,8 +552,10 @@ TEST_F(BuilderTest, Cast_Vectors_I32_to_U32) {
   auto var =
       std::make_unique<ast::Variable>("i", ast::StorageClass::kPrivate, &ivec3);
 
-  ast::CastExpression cast(&uvec3,
-                           std::make_unique<ast::IdentifierExpression>("i"));
+  ast::ExpressionList params;
+  params.push_back(std::make_unique<ast::IdentifierExpression>("i"));
+
+  ast::TypeConstructorExpression cast(&uvec3, std::move(params));
 
   Context ctx;
   ast::Module mod;
@@ -532,7 +566,7 @@ TEST_F(BuilderTest, Cast_Vectors_I32_to_U32) {
   Builder b(&mod);
   b.push_function(Function{});
   ASSERT_TRUE(b.GenerateGlobalVariable(var.get())) << b.error();
-  EXPECT_EQ(b.GenerateCastExpression(&cast), 6u) << b.error();
+  EXPECT_EQ(b.GenerateExpression(&cast), 6u) << b.error();
 
   EXPECT_EQ(DumpInstructions(b.types()), R"(%4 = OpTypeInt 32 1
 %3 = OpTypeVector %4 3
