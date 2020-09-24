@@ -16,6 +16,23 @@
       "revId": "29890123855c3b11a9ced212337bb9549fe19d14",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f6ee216e_212d9ccd",
+        "filename": "src/transform/robust_buffer_access_transform_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-09-24T21:19:46Z",
+      "side": 1,
+      "message": "This is a yes, and is gated on https://github.com/gpuweb/gpuweb/issues/1107 so we know the bounds to clamp too.",
+      "revId": "29890123855c3b11a9ced212337bb9549fe19d14",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
     }
   ]
 }
