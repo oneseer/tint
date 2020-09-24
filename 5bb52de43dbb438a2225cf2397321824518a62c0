@@ -34,6 +34,24 @@
       "revId": "5bb52de43dbb438a2225cf2397321824518a62c0",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c70881e_21a2282e",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1116,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-09-24T16:33:42Z",
+      "side": 1,
+      "message": "Actually, it\u0027s that vectors are handled later. In the case of all others, we can just dump out the initializer values. If the value is a vector and we\u0027re writing to a vector we may need to do operand extraction.",
+      "parentUuid": "d27b3a9c_19005a51",
+      "revId": "5bb52de43dbb438a2225cf2397321824518a62c0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
     }
   ]
 }
