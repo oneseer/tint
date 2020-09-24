@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6cd8c2f8_99422539",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1116,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-09-24T16:27:28Z",
+      "side": 1,
+      "message": "I guess if we get vectory-identity construction, then we\u0027ll add vectors to this case.\nhttps://github.com/gpuweb/gpuweb/issues/1103 Thanks for filing that.",
+      "revId": "5bb52de43dbb438a2225cf2397321824518a62c0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
