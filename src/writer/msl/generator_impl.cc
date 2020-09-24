@@ -523,7 +523,6 @@ bool GeneratorImpl::EmitCall(ast::CallExpression* expr) {
         }
       }
 
-      make_indent();
       out_ << name << "(";
 
       bool first = true;

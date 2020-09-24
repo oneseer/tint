@@ -593,7 +593,6 @@ bool GeneratorImpl::EmitCall(std::ostream& pre,
         }
       }
 
-      make_indent(out);
       out << name << "(";
 
       bool first = true;
