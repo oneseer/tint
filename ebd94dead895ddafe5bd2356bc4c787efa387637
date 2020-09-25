@@ -1,0 +1,169 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6e1917e9_4e2fee2d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-09-25T20:03:12Z",
+      "side": 1,
+      "message": "Looking good so far.",
+      "revId": "ebd94dead895ddafe5bd2356bc4c787efa387637",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1db95e8e_c6cd8d3a",
+        "filename": "src/transform/robust_buffer_access_transform.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-09-25T20:03:12Z",
+      "side": 1,
+      "message": "It\u0027s worth asking:  Can a constructor expression ever have an array accessor in it?\nCurrently the grammar has const_expr and that disallows it.  \nI would probably delete this code but leave a comment describing this argument as to why the case does not occur.",
+      "range": {
+        "startLine": 43,
+        "startChar": 8,
+        "endLine": 43,
+        "endChar": 46
+      },
+      "revId": "ebd94dead895ddafe5bd2356bc4c787efa387637",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58f3347c_380dfe19",
+        "filename": "src/transform/robust_buffer_access_transform.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-09-25T20:03:12Z",
+      "side": 1,
+      "message": "This case analysis seems to beg for a refactoring into a visitor pattern on a statement which is \"visit all the subexpressions below here\":\n\nbool Node::VisitSubExpressions(std::function\u003cbool(Expression*)\u003e visitor);\nIt would return the \"and\" of all the visited sub-results.",
+      "revId": "ebd94dead895ddafe5bd2356bc4c787efa387637",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f593c41_3bf9e04b",
+        "filename": "src/transform/robust_buffer_access_transform.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-09-25T20:03:12Z",
+      "side": 1,
+      "message": "The initializer can have an array accessor.",
+      "range": {
+        "startLine": 110,
+        "startChar": 4,
+        "endLine": 110,
+        "endChar": 13
+      },
+      "revId": "ebd94dead895ddafe5bd2356bc4c787efa387637",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1ad1b93_b1bda4cf",
+        "filename": "src/transform/robust_buffer_access_transform.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-09-25T20:03:12Z",
+      "side": 1,
+      "message": "I\u0027d add an else clause that errors out, in case a new expression type is added and we don\u0027t remember to add it here.",
+      "revId": "ebd94dead895ddafe5bd2356bc4c787efa387637",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a39b066f_acf1bb1f",
+        "filename": "src/transform/robust_buffer_access_transform.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-09-25T20:03:12Z",
+      "side": 1,
+      "message": "This should say what it does.\n\nAlso, is the name could be improved given that WGSL constrains the issue to be solely about array access.\n\nE.g.\n\nRobustArrayAccess    - this is a property  / goal\nInBoundsArrayAccess  - this is a property / goal\nBoundArrayAccessors  - this is a verb\n\nI probably like the verb best.",
+      "revId": "ebd94dead895ddafe5bd2356bc4c787efa387637",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1eda39c0_94f4031c",
+        "filename": "src/transform/robust_buffer_access_transform_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-09-25T20:03:12Z",
+      "side": 1,
+      "message": "I believe this is correct in two ways:\n -  only ArrayAccessor requires clamping\n -  ArrayAccessor only appears on array, vector, and matrix\n\nThe cases below cover \u0027var\u0027.\nWe need to expand along these dimensions:\n  - var at function scope or module scope\n  - const vs. var.  \n  - a const which is pointer-to-inside-a-var.  (This only happens at function scope):\n      \n       var arr : array\u003ci32, 10\u003e;\n       const i : i32 \u003d  ...;\n       const p : ptr\u003cfunction, i32\u003e \u003d arr[i];  // this has to be clamped.",
+      "revId": "ebd94dead895ddafe5bd2356bc4c787efa387637",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e6c99d0_d4cb409f",
+        "filename": "src/transform/robust_buffer_access_transform_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-09-25T20:03:12Z",
+      "side": 1,
+      "message": "I don\u0027t think we have type rules yet, but I expect we can have both signed and unsigned indices.  Will need test cases that show we insert the right value conversions.",
+      "revId": "ebd94dead895ddafe5bd2356bc4c787efa387637",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7581c235_020c585b",
+        "filename": "src/transform/robust_buffer_access_transform_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-09-25T20:03:12Z",
+      "side": 1,
+      "message": "Use signed-argument clamp function instead of using min and max.",
+      "revId": "ebd94dead895ddafe5bd2356bc4c787efa387637",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    }
+  ]
+}
