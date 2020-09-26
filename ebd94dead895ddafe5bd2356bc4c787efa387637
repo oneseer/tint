@@ -59,6 +59,24 @@
     },
     {
       "key": {
+        "uuid": "d11c6c23_1694388f",
+        "filename": "src/transform/robust_buffer_access_transform.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-09-26T01:58:45Z",
+      "side": 1,
+      "message": "I thought about that, but my current things doing the visiting are all different in how they operate. So, I\u0027m holding off until i have a clear picture of how this will work. It maybe useful for transforms in general, but VertexPulling doesn\u0027t need it either.",
+      "parentUuid": "58f3347c_380dfe19",
+      "revId": "ebd94dead895ddafe5bd2356bc4c787efa387637",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7f593c41_3bf9e04b",
         "filename": "src/transform/robust_buffer_access_transform.cc",
         "patchSetId": 3
@@ -99,6 +117,24 @@
     },
     {
       "key": {
+        "uuid": "6371189b_f4abaf07",
+        "filename": "src/transform/robust_buffer_access_transform.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-09-26T01:58:45Z",
+      "side": 1,
+      "message": "That\u0027s probably the safer route. Was debating going the other way and removing the nop entries.",
+      "parentUuid": "d1ad1b93_b1bda4cf",
+      "revId": "ebd94dead895ddafe5bd2356bc4c787efa387637",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a39b066f_acf1bb1f",
         "filename": "src/transform/robust_buffer_access_transform.h",
         "patchSetId": 3
@@ -116,6 +152,24 @@
     },
     {
       "key": {
+        "uuid": "38e9db50_1e744c9f",
+        "filename": "src/transform/robust_buffer_access_transform.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-09-26T01:58:45Z",
+      "side": 1,
+      "message": "Will rename. Haven\u0027t gotten to the actual implementation yet, so comments aren\u0027t done.",
+      "parentUuid": "a39b066f_acf1bb1f",
+      "revId": "ebd94dead895ddafe5bd2356bc4c787efa387637",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1eda39c0_94f4031c",
         "filename": "src/transform/robust_buffer_access_transform_test.cc",
         "patchSetId": 3
@@ -127,6 +181,24 @@
       "writtenOn": "2020-09-25T20:03:12Z",
       "side": 1,
       "message": "I believe this is correct in two ways:\n -  only ArrayAccessor requires clamping\n -  ArrayAccessor only appears on array, vector, and matrix\n\nThe cases below cover \u0027var\u0027.\nWe need to expand along these dimensions:\n  - var at function scope or module scope\n  - const vs. var.  \n  - a const which is pointer-to-inside-a-var.  (This only happens at function scope):\n      \n       var arr : array\u003ci32, 10\u003e;\n       const i : i32 \u003d  ...;\n       const p : ptr\u003cfunction, i32\u003e \u003d arr[i];  // this has to be clamped.",
+      "revId": "ebd94dead895ddafe5bd2356bc4c787efa387637",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b3564c6_27b120b3",
+        "filename": "src/transform/robust_buffer_access_transform_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-09-26T01:58:45Z",
+      "side": 1,
+      "message": "Need to add a test for global variables in a module.\n\nConst vs var shouldn\u0027t matter as it\u0027s still just a variable.\n\nThe const which is a pointer also shouldn\u0027t matter as it\u0027s just an array accessor of `arr`. Shouldn\u0027t need any special handling.",
+      "parentUuid": "1eda39c0_94f4031c",
       "revId": "ebd94dead895ddafe5bd2356bc4c787efa387637",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
@@ -161,6 +233,41 @@
       "writtenOn": "2020-09-25T20:03:12Z",
       "side": 1,
       "message": "Use signed-argument clamp function instead of using min and max.",
+      "revId": "ebd94dead895ddafe5bd2356bc4c787efa387637",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb3d304e_fe1dd3ba",
+        "filename": "src/transform/robust_buffer_access_transform_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-09-26T01:58:45Z",
+      "side": 1,
+      "message": "In WGSL, there is `min` and `max. That will get converted to the signed or unsigned version at conversion time. Although, thinking now, maybe these should all be  of the form `clamp((b + 2 - 3), 0, 2)` as we have clamp.",
+      "parentUuid": "7581c235_020c585b",
+      "revId": "ebd94dead895ddafe5bd2356bc4c787efa387637",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "786c617f_474bd6cb",
+        "filename": "src/transform/robust_buffer_access_transform_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-09-26T01:58:45Z",
+      "side": 1,
+      "message": "Add a TODO for atomic clamping?",
       "revId": "ebd94dead895ddafe5bd2356bc4c787efa387637",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
