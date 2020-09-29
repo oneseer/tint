@@ -16,6 +16,63 @@
       "revId": "98ce86e7ef88e25450b5f4e8afecabfbd69b9b5b",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9874736d_74f5ad1b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-09-29T20:36:02Z",
+      "side": 1,
+      "message": "This handles a case that\u0027s not valid WGSL.",
+      "revId": "98ce86e7ef88e25450b5f4e8afecabfbd69b9b5b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "778091a6_cc94a583",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1219,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-09-29T20:36:02Z",
+      "side": 1,
+      "message": "This is confusing to me, and I think wrong.\nis_spec_constant is true if and only if the generating variable is decorated with a specialization ID.\n\nBut by WGSL rules, the value must be of scalar type.\nSee the first rule for constant_id at https://gpuweb.github.io/gpuweb/wgsl#module-constants\n\nSo you\u0027ll never have the case where is_spec_constant is true, and you\u0027re generating an OpSpecConstantComposite",
+      "range": {
+        "startLine": 1219,
+        "startChar": 31,
+        "endLine": 1219,
+        "endChar": 50
+      },
+      "revId": "98ce86e7ef88e25450b5f4e8afecabfbd69b9b5b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df64875e_e2362636",
+        "filename": "src/writer/spirv/builder_global_variable_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-09-29T20:36:02Z",
+      "side": 1,
+      "message": "This is an invalid case.\n\nThere\u0027s something that is permitted in SPIR-V spec constants that WGSL doesn\u0027t allow.\nSomething that would be like this:\n\n     [[constant_id(12)]] const foo : i32 \u003d 14;\n     const foos : vec2\u003ci32\u003e \u003d  vec2\u003ci32\u003e( foo, 19 );  // Grammar doesn\u0027t allow this because foo is an identifier.",
+      "revId": "98ce86e7ef88e25450b5f4e8afecabfbd69b9b5b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
     }
   ]
 }
