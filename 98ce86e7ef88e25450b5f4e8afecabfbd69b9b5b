@@ -76,6 +76,30 @@
     },
     {
       "key": {
+        "uuid": "aa98f171_1b029987",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1219,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-09-29T20:43:34Z",
+      "side": 1,
+      "message": "Ah, crap, missed that first bit and try to make this work with scalars. Now I understand your other comment as it\u0027s also disallowed.\n\nWill fix, that simplifies things.",
+      "parentUuid": "778091a6_cc94a583",
+      "range": {
+        "startLine": 1219,
+        "startChar": 31,
+        "endLine": 1219,
+        "endChar": 50
+      },
+      "revId": "98ce86e7ef88e25450b5f4e8afecabfbd69b9b5b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "df64875e_e2362636",
         "filename": "src/writer/spirv/builder_global_variable_test.cc",
         "patchSetId": 1
@@ -87,6 +111,24 @@
       "writtenOn": "2020-09-29T20:36:02Z",
       "side": 1,
       "message": "This is an invalid case.\n\nThere\u0027s something that is permitted in SPIR-V spec constants that WGSL doesn\u0027t allow.\nSomething that would be like this:\n\n     [[constant_id(12)]] const foo : i32 \u003d 14;\n     const foos : vec2\u003ci32\u003e \u003d  vec2\u003ci32\u003e( foo, 19 );  // Grammar doesn\u0027t allow this because foo is an identifier.",
+      "revId": "98ce86e7ef88e25450b5f4e8afecabfbd69b9b5b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea7d0cc1_bbfbf253",
+        "filename": "src/writer/spirv/builder_global_variable_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-09-29T20:43:34Z",
+      "side": 1,
+      "message": "This is testing:\n\n```\n[[constant_id(0)]] const v : vec4\u003cf32\u003e \u003d vec4\u003cf32\u003e(1, 1, 2, 0);\n```\n\nSo, a spec constant vector. Which I think is allowed in both spirv and wgsl.",
+      "parentUuid": "df64875e_e2362636",
       "revId": "98ce86e7ef88e25450b5f4e8afecabfbd69b9b5b",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
