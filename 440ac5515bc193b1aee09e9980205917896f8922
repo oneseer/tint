@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d1957ad8_97c08e3a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-09-29T21:10:23Z",
+      "side": 1,
+      "message": "Looks good now.\n\nI filed https://bugs.chromium.org/p/tint/issues/detail?id\u003d254 to support spec constant declaration without an initializer.",
+      "revId": "440ac5515bc193b1aee09e9980205917896f8922",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    }
+  ]
+}
