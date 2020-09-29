@@ -31,6 +31,7 @@ TEST_F(SetDecorationTest, Is) {
   SetDecoration d{2};
   EXPECT_FALSE(d.IsBinding());
   EXPECT_FALSE(d.IsBuiltin());
+  EXPECT_FALSE(d.IsConstantId());
   EXPECT_FALSE(d.IsLocation());
   EXPECT_TRUE(d.IsSet());
 }
