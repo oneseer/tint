@@ -36,6 +36,23 @@
     },
     {
       "key": {
+        "uuid": "7fd67c32_153958a7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-09-29T20:40:23Z",
+      "side": 1,
+      "message": "For a WGSL spec constant, there might be no initializer.\n\nExample:\n\n    [[constant_id(12)]] const myfoo : i32;   # no initializer!\n\nPlease cover that case in testing here, or in a future CL.",
+      "revId": "98ce86e7ef88e25450b5f4e8afecabfbd69b9b5b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "778091a6_cc94a583",
         "filename": "src/writer/spirv/builder.cc",
         "patchSetId": 1
