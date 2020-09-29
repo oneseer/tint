@@ -16,6 +16,29 @@
       "revId": "481864011da52f83cb911746a5cf18c1fa77e9c2",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "24736b74_238d65d7",
+        "filename": "src/writer/wgsl/generator_impl_variable_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-09-29T20:37:32Z",
+      "side": 1,
+      "message": "WGSL only permits this on const declarations. But this test case is fine for showing the general mechanism works.",
+      "range": {
+        "startLine": 81,
+        "startChar": 2,
+        "endLine": 83,
+        "endChar": 28
+      },
+      "revId": "481864011da52f83cb911746a5cf18c1fa77e9c2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
     }
   ]
 }
