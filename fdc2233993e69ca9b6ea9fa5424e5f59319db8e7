@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "86d3bec7_16ab4fdb",
+        "filename": "src/ast/intrinsic.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-09-30T20:05:50Z",
+      "side": 1,
+      "message": "This is good to fix.\nI\u0027d have to think hard whether this actually changes the behaviour.",
+      "revId": "fdc2233993e69ca9b6ea9fa5424e5f59319db8e7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    }
+  ]
+}
