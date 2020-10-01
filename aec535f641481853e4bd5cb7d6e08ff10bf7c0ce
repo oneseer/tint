@@ -16,6 +16,86 @@
       "revId": "aec535f641481853e4bd5cb7d6e08ff10bf7c0ce",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "90c3fc78_c9f1341a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-10-01T15:18:49Z",
+      "side": 1,
+      "message": "Almost there.",
+      "revId": "aec535f641481853e4bd5cb7d6e08ff10bf7c0ce",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "800e2bff_b8a8ed8f",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1455,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-10-01T15:18:49Z",
+      "side": 1,
+      "message": "I totally missed how this worked.  Should use pointer-to argument.",
+      "revId": "aec535f641481853e4bd5cb7d6e08ff10bf7c0ce",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "adcd6b28_8a8b2f35",
+        "filename": "src/reader/wgsl/parser_impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-10-01T15:18:49Z",
+      "side": 1,
+      "message": "Description should be better.  Should say \"appends parsed attributes to the end of |decos|.",
+      "range": {
+        "startLine": 158,
+        "startChar": 6,
+        "endLine": 158,
+        "endChar": 55
+      },
+      "revId": "aec535f641481853e4bd5cb7d6e08ff10bf7c0ce",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6d22f25_97f54df4",
+        "filename": "src/reader/wgsl/parser_impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-10-01T15:18:49Z",
+      "side": 1,
+      "message": "This threw me. Should  be a pointer-to- argument.\n\nReference args should be const.  Otherwise it\u0027s hard to see that the passed-in object is expected to change.",
+      "range": {
+        "startLine": 161,
+        "startChar": 30,
+        "endLine": 161,
+        "endChar": 63
+      },
+      "revId": "aec535f641481853e4bd5cb7d6e08ff10bf7c0ce",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
     }
   ]
 }
