@@ -16,6 +16,52 @@
       "revId": "17868460f69454e32940c07a6f91b6d3840729c2",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "81eb3dd7_d8f23996",
+        "filename": "src/reader/wgsl/parser_impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-10-01T15:38:45Z",
+      "side": 1,
+      "message": "Should say also \"appending new elements to the end of |decos|\"",
+      "range": {
+        "startLine": 172,
+        "startChar": 6,
+        "endLine": 172,
+        "endChar": 62
+      },
+      "revId": "17868460f69454e32940c07a6f91b6d3840729c2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c356413a_cbead3aa",
+        "filename": "src/reader/wgsl/parser_impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-10-01T15:38:45Z",
+      "side": 1,
+      "message": "Should be pointer-to argument.\nReference arguments should be const.\n(I see the style guide has changed, but this style makes it hard for me to read and understand the code quickly.)",
+      "range": {
+        "startLine": 175,
+        "startChar": 37,
+        "endLine": 175,
+        "endChar": 76
+      },
+      "revId": "17868460f69454e32940c07a6f91b6d3840729c2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
     }
   ]
 }
