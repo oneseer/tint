@@ -53,6 +53,24 @@
     },
     {
       "key": {
+        "uuid": "9fa1ccdd_c2636321",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1455,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-10-01T15:28:58Z",
+      "side": 1,
+      "message": "Styleguide has changed in reference to this.",
+      "parentUuid": "800e2bff_b8a8ed8f",
+      "revId": "aec535f641481853e4bd5cb7d6e08ff10bf7c0ce",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "adcd6b28_8a8b2f35",
         "filename": "src/reader/wgsl/parser_impl.h",
         "patchSetId": 1
@@ -76,6 +94,30 @@
     },
     {
       "key": {
+        "uuid": "3f69b9fa_5246fb5a",
+        "filename": "src/reader/wgsl/parser_impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-10-01T15:28:58Z",
+      "side": 1,
+      "message": "That\u0027s an implementation detail, which can also be see in the comment of the decos param below.",
+      "parentUuid": "adcd6b28_8a8b2f35",
+      "range": {
+        "startLine": 158,
+        "startChar": 6,
+        "endLine": 158,
+        "endChar": 55
+      },
+      "revId": "aec535f641481853e4bd5cb7d6e08ff10bf7c0ce",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f6d22f25_97f54df4",
         "filename": "src/reader/wgsl/parser_impl.h",
         "patchSetId": 1
@@ -87,6 +129,30 @@
       "writtenOn": "2020-10-01T15:18:49Z",
       "side": 1,
       "message": "This threw me. Should  be a pointer-to- argument.\n\nReference args should be const.  Otherwise it\u0027s hard to see that the passed-in object is expected to change.",
+      "range": {
+        "startLine": 161,
+        "startChar": 30,
+        "endLine": 161,
+        "endChar": 63
+      },
+      "revId": "aec535f641481853e4bd5cb7d6e08ff10bf7c0ce",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c03c47d_31b34874",
+        "filename": "src/reader/wgsl/parser_impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-10-01T15:28:58Z",
+      "side": 1,
+      "message": "Style guide has changed and the preference is reference arguments.\n\n`while non-optional output and input/output parameters should usually be references (which cannot be null)`",
+      "parentUuid": "f6d22f25_97f54df4",
       "range": {
         "startLine": 161,
         "startChar": 30,
