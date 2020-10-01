@@ -156,8 +156,9 @@ class ParserImpl {
   /// @returns the struct type or nullptr on error
   std::unique_ptr<ast::type::StructType> struct_decl();
   /// Parses a `struct_decoration_decl` grammar element
-  /// @returns the struct decoration or StructDecoraton::kNone
-  ast::StructDecoration struct_decoration_decl();
+  /// @param decos list to store the parsed decorations
+  /// @returns the true on successful parse; false otherwise
+  bool struct_decoration_decl(ast::StructDecorationList& decos);
   /// Parses a `struct_decoration` grammar element
   /// @param t the current token
   /// @returns the struct decoration or StructDecoraton::kNone if none matched
