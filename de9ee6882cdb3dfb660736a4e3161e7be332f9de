@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "52edd663_d203ee8a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-10-02T15:51:58Z",
+      "side": 1,
+      "message": "nit: \"setting\" ?\n\nWill the transforms be part of the \"inspector\"?  That makes sense from a mac-os perspective where the \"inspector\" is used to examine and set attributes.\nI\u0027m not sure it makes as much senses in a software component, as \"inspecting\" sounds like a read-only operation.\nBut as long as the class comment is clear about it then it\u0027s ok.",
+      "range": {
+        "startLine": 11,
+        "startChar": 42,
+        "endLine": 11,
+        "endChar": 43
+      },
+      "revId": "de9ee6882cdb3dfb660736a4e3161e7be332f9de",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "111accdf_bab3e628",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -16,6 +39,40 @@
       "revId": "de9ee6882cdb3dfb660736a4e3161e7be332f9de",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ce4bc1a1_307d51ae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-10-02T15:51:58Z",
+      "side": 1,
+      "message": "LGTM with nits.",
+      "revId": "de9ee6882cdb3dfb660736a4e3161e7be332f9de",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a1b3ae6b_6c1e3fa3",
+        "filename": "src/inspector.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-10-02T15:51:58Z",
+      "side": 1,
+      "message": "nit: Shouldn\u0027t this also have src/ast/pipeline_stage.h ?",
+      "revId": "de9ee6882cdb3dfb660736a4e3161e7be332f9de",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
     }
   ]
 }
