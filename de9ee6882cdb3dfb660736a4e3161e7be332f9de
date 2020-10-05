@@ -59,6 +59,40 @@
     },
     {
       "key": {
+        "uuid": "02d84b9b_4af5ad73",
+        "filename": "src/inspector.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-10-05T13:39:49Z",
+      "side": 1,
+      "message": "Can the module be a const ref instead of a pointer?",
+      "revId": "de9ee6882cdb3dfb660736a4e3161e7be332f9de",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b767eb29_d42a97b0",
+        "filename": "src/inspector.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-10-05T13:39:49Z",
+      "side": 1,
+      "message": "nit: remove the \\n in the error message",
+      "revId": "de9ee6882cdb3dfb660736a4e3161e7be332f9de",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a1b3ae6b_6c1e3fa3",
         "filename": "src/inspector.h",
         "patchSetId": 1
@@ -70,6 +104,108 @@
       "writtenOn": "2020-10-02T15:51:58Z",
       "side": 1,
       "message": "nit: Shouldn\u0027t this also have src/ast/pipeline_stage.h ?",
+      "revId": "de9ee6882cdb3dfb660736a4e3161e7be332f9de",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa1d8c92_a0283351",
+        "filename": "src/inspector.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-10-05T13:39:49Z",
+      "side": 1,
+      "message": "nit: document parameter",
+      "revId": "de9ee6882cdb3dfb660736a4e3161e7be332f9de",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29afefb1_d2e22051",
+        "filename": "src/inspector.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-10-05T13:39:49Z",
+      "side": 1,
+      "message": "return !error_.empty()",
+      "revId": "de9ee6882cdb3dfb660736a4e3161e7be332f9de",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2212521e_c214ba1f",
+        "filename": "src/inspector.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-10-05T13:39:49Z",
+      "side": 1,
+      "message": "nit: ast::Module* module_ \u003d nullptr;",
+      "revId": "de9ee6882cdb3dfb660736a4e3161e7be332f9de",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bfc04cbe_4b797ed2",
+        "filename": "src/inspector_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-10-05T13:39:49Z",
+      "side": 1,
+      "message": "These can both go in the initializer list",
+      "revId": "de9ee6882cdb3dfb660736a4e3161e7be332f9de",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b862f5e2_1cbd1212",
+        "filename": "src/inspector_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-10-05T13:39:49Z",
+      "side": 1,
+      "message": "can name be a const ref?",
+      "revId": "de9ee6882cdb3dfb660736a4e3161e7be332f9de",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10bbd6e4_4d109f90",
+        "filename": "src/inspector_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-10-05T13:39:49Z",
+      "side": 1,
+      "message": "Let\u0027s remove the default, I find these hard to deal with when maintaining code later",
       "revId": "de9ee6882cdb3dfb660736a4e3161e7be332f9de",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
