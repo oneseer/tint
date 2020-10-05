@@ -26,10 +26,19 @@ namespace tint {
 namespace inspector {
 
 struct EntryPoint {
+  explicit EntryPoint(std::string name,
+                      ast::PipelineStage stage,
+                      std::tuple<uint32_t, uint32_t, uint32_t> workgroup_size);
+  explicit EntryPoint(EntryPoint& other);
+  explicit EntryPoint(EntryPoint&& other);
+  ~EntryPoint();
+
   /// The entry point name
   std::string name;
   /// The entry point stage
   ast::PipelineStage stage = ast::PipelineStage::kNone;
+  /// The size of the workgroup in {x,y,z} format
+  std::tuple<uint32_t, uint32_t, uint32_t> workgroup_size;
 };
 
 /// Extracts information from a module

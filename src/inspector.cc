@@ -19,6 +19,25 @@
 namespace tint {
 namespace inspector {
 
+EntryPoint::EntryPoint(std::string name,
+                       ast::PipelineStage stage,
+                       std::tuple<uint32_t, uint32_t, uint32_t> workgroup_size)
+    : name(name), stage(stage), workgroup_size(workgroup_size) {}
+
+EntryPoint::EntryPoint(EntryPoint& other) {
+  name = other.name;
+  stage = other.stage;
+  workgroup_size = other.workgroup_size;
+}
+
+EntryPoint::EntryPoint(EntryPoint&& other) {
+  name = other.name;
+  stage = other.stage;
+  workgroup_size = other.workgroup_size;
+}
+
+EntryPoint::~EntryPoint() = default;
+
 Inspector::Inspector(const ast::Module& module) : module_(module) {}
 
 Inspector::~Inspector() = default;
@@ -27,7 +46,8 @@ std::vector<EntryPoint> Inspector::GetEntryPoints() {
   std::vector<EntryPoint> result;
   for (const auto& func : module_.functions()) {
     if (func->IsEntryPoint()) {
-      result.push_back({func->name(), func->pipeline_stage()});
+      result.push_back(EntryPoint(func->name(), func->pipeline_stage(),
+                                  func->workgroup_size()));
     }
   }
 
