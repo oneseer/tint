@@ -162,6 +162,30 @@
       "revId": "aec535f641481853e4bd5cb7d6e08ff10bf7c0ce",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2daaede9_d6a79f40",
+        "filename": "src/reader/wgsl/parser_impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-10-05T14:53:56Z",
+      "side": 1,
+      "message": "I should also point out, this style has already landed in Tint with the `function_decoration_decl` below.",
+      "parentUuid": "5c03c47d_31b34874",
+      "range": {
+        "startLine": 161,
+        "startChar": 30,
+        "endLine": 161,
+        "endChar": 63
+      },
+      "revId": "aec535f641481853e4bd5cb7d6e08ff10bf7c0ce",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
     }
   ]
 }
