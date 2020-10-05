@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c379c111_1228d70e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-10-05T18:27:46Z",
+      "side": 1,
+      "message": "PTAL. This causes a warning/error on my build.",
+      "revId": "c93cc1f6d665ddb52bef2a111e1c0d3fdf79a161",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": false
+    }
+  ]
+}
