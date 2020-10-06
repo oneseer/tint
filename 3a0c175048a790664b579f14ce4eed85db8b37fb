@@ -16,6 +16,91 @@
       "revId": "3a0c175048a790664b579f14ce4eed85db8b37fb",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bc222541_5e8f27a4",
+        "filename": "src/inspector.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-10-06T13:25:27Z",
+      "side": 1,
+      "message": "Struct needs a comment",
+      "revId": "3a0c175048a790664b579f14ce4eed85db8b37fb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a4bab4a_320c25d2",
+        "filename": "src/inspector.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-10-06T13:25:27Z",
+      "side": 1,
+      "message": "explicit not needed as there are more then 1 param.",
+      "revId": "3a0c175048a790664b579f14ce4eed85db8b37fb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e76c3de9_1754c3cf",
+        "filename": "src/inspector.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-10-06T13:25:27Z",
+      "side": 1,
+      "message": "Can you comment the method/params?",
+      "revId": "3a0c175048a790664b579f14ce4eed85db8b37fb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d8b31de_2e9d997d",
+        "filename": "src/inspector.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-10-06T13:25:27Z",
+      "side": 1,
+      "message": "I don\u0027t think explicit is needed here. Do we need to define these, won\u0027t the defaults work?",
+      "revId": "3a0c175048a790664b579f14ce4eed85db8b37fb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc848d6f_9c9682b2",
+        "filename": "src/inspector.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-10-06T13:25:27Z",
+      "side": 1,
+      "message": "If this makes it non POD, can we store the workgroup size as `uint32_t x, y, z` and have a getter which returns the set?",
+      "revId": "3a0c175048a790664b579f14ce4eed85db8b37fb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
     }
   ]
 }
