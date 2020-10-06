@@ -1100,19 +1100,24 @@ uint32_t Builder::GenerateTypeConstructorExpression(
   std::ostringstream out;
   out << "__const";
 
+  auto* result_type = init->type()->UnwrapAliasPtrAlias();
+
   OperandList ops;
   bool constructor_is_const = true;
   for (const auto& e : values) {
-    if (!e->IsConstructor()) {
+    // Even if we have constructor parameters if the types are different then
+    // the constructor is not const as we'll generate OpBitcast or OpCopyObject
+    // instructions.
+    if (!e->IsConstructor() ||
+        result_type != e->result_type()->UnwrapAliasPtrAlias()) {
       if (is_global_init) {
         error_ = "constructor must be a constant expression";
         return 0;
       }
       constructor_is_const = false;
+      break;
     }
   }
-
-  auto* result_type = init->type()->UnwrapAliasPtrAlias();
 
   bool can_cast_or_copy = result_type->is_scalar();
   if (result_type->IsVector() && result_type->AsVector()->type()->is_scalar()) {
