@@ -62,6 +62,30 @@
       "revId": "17868460f69454e32940c07a6f91b6d3840729c2",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c8fca82_56e922bc",
+        "filename": "src/reader/wgsl/parser_impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-10-06T13:21:46Z",
+      "side": 1,
+      "message": "I\u0027ll note, this style is already in the code base, and will probably show up more often. Since it\u0027s the approved style, it\u0027s something we\u0027re going to have to get used to seeing.",
+      "parentUuid": "c356413a_cbead3aa",
+      "range": {
+        "startLine": 175,
+        "startChar": 37,
+        "endLine": 175,
+        "endChar": 76
+      },
+      "revId": "17868460f69454e32940c07a6f91b6d3840729c2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
+      "unresolved": true
     }
   ]
 }
