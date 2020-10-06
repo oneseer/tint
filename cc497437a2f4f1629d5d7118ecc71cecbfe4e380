@@ -16,6 +16,69 @@
       "message": "PTAL.",
       "revId": "cc497437a2f4f1629d5d7118ecc71cecbfe4e380",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ef8cf7c_bdfbada6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-10-06T20:51:00Z",
+      "side": 1,
+      "message": "LGTM with nits",
+      "revId": "cc497437a2f4f1629d5d7118ecc71cecbfe4e380",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff6df934_df1ac088",
+        "filename": "src/writer/spirv/builder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-10-06T20:51:00Z",
+      "side": 1,
+      "message": "Out of date.\ncopypasta",
+      "range": {
+        "startLine": 112,
+        "startChar": 19,
+        "endLine": 112,
+        "endChar": 27
+      },
+      "revId": "cc497437a2f4f1629d5d7118ecc71cecbfe4e380",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6b65de7_2579579e",
+        "filename": "src/writer/spirv/builder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-10-06T20:51:00Z",
+      "side": 1,
+      "message": "copypasta",
+      "range": {
+        "startLine": 120,
+        "startChar": 19,
+        "endLine": 120,
+        "endChar": 27
+      },
+      "revId": "cc497437a2f4f1629d5d7118ecc71cecbfe4e380",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
