@@ -167,6 +167,19 @@ Function::referenced_builtin_variables() const {
   return ret;
 }
 
+const std::vector<Variable*> Function::referenced_inout_variables() const {
+  std::vector<Variable*> ret;
+
+  for (auto* var : referenced_module_variables()) {
+    if (var->storage_class() != ast::StorageClass::kInput &&
+        var->storage_class() != ast::StorageClass::kOutput) {
+      continue;
+    }
+    ret.push_back(var);
+  }
+  return ret;
+}
+
 void Function::add_ancestor_entry_point(const std::string& ep) {
   for (const auto& point : ancestor_entry_points_) {
     if (point == ep) {

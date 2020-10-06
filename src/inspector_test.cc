@@ -18,6 +18,7 @@
 #include "src/ast/function.h"
 #include "src/ast/pipeline_stage.h"
 #include "src/ast/stage_decoration.h"
+#include "src/ast/type/u32_type.h"
 #include "src/ast/type/void_type.h"
 #include "src/ast/workgroup_decoration.h"
 #include "src/context.h"
@@ -48,6 +49,25 @@ class InspectorHelper {
         std::make_unique<ast::WorkgroupDecoration>(x, y, z));
   }
 
+  void AddReferencedVariableToLastFunction(ast::Variable* var) {
+    last_function_->add_referenced_module_variable(var);
+  }
+
+  void AddAncestorEntryPointToLastFunction(const std::string& name) {
+    last_function_->add_ancestor_entry_point(name);
+  }
+
+  bool ContainsString(const std::vector<std::string>& vec,
+                      const std::string& str) {
+    for (auto& s : vec) {
+      if (s == str) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  Context& ctx() { return ctx_; }
   ast::Module* mod() { return mod_.get(); }
   Inspector* inspector() { return inspector_.get(); }
 
@@ -105,8 +125,10 @@ TEST_F(InspectorGetEntryPointTest, MultipleEntryPoints) {
 
 TEST_F(InspectorGetEntryPointTest, MixFunctionsAndEntryPoints) {
   AddFunction("foo", ast::PipelineStage::kVertex);
-  AddFunction("func", ast::PipelineStage::kNone);
   AddFunction("bar", ast::PipelineStage::kCompute);
+  AddFunction("func", ast::PipelineStage::kNone);
+  AddAncestorEntryPointToLastFunction("foo");
+  AddAncestorEntryPointToLastFunction("bar");
 
   auto result = inspector()->GetEntryPoints();
   EXPECT_FALSE(inspector()->has_error());
@@ -144,6 +166,233 @@ TEST_F(InspectorGetEntryPointTest, NonDefaultWorkgroupSize) {
   EXPECT_EQ(8u, x);
   EXPECT_EQ(2u, y);
   EXPECT_EQ(1u, z);
+}
+
+TEST_F(InspectorGetEntryPointTest, NoInOutVariables) {
+  AddFunction("foo", ast::PipelineStage::kVertex);
+  AddFunction("func", ast::PipelineStage::kNone);
+  AddAncestorEntryPointToLastFunction("foo");
+
+  auto result = inspector()->GetEntryPoints();
+  ASSERT_FALSE(inspector()->has_error());
+
+  ASSERT_EQ(1u, result.size());
+
+  EXPECT_EQ(0u, result[0].input_variables.size());
+  EXPECT_EQ(0u, result[0].output_variables.size());
+}
+
+TEST_F(InspectorGetEntryPointTest, EntryPointInOutVariables) {
+  ast::type::Type* type =
+      ctx().type_mgr().Get(std::make_unique<ast::type::U32Type>());
+  std::unique_ptr<ast::Variable> in =
+      std::make_unique<ast::Variable>("in", ast::StorageClass::kInput, type);
+  std::unique_ptr<ast::Variable> out =
+      std::make_unique<ast::Variable>("out", ast::StorageClass::kOutput, type);
+
+  AddFunction("foo", ast::PipelineStage::kVertex);
+  AddReferencedVariableToLastFunction(in.get());
+  AddReferencedVariableToLastFunction(out.get());
+  AddFunction("func", ast::PipelineStage::kNone);
+  AddAncestorEntryPointToLastFunction("foo");
+
+  auto result = inspector()->GetEntryPoints();
+  ASSERT_FALSE(inspector()->has_error());
+
+  ASSERT_EQ(1u, result.size());
+
+  EXPECT_EQ(1u, result[0].input_variables.size());
+  EXPECT_EQ("in", result[0].input_variables[0]);
+  EXPECT_EQ(1u, result[0].output_variables.size());
+  EXPECT_EQ("out", result[0].output_variables[0]);
+}
+
+TEST_F(InspectorGetEntryPointTest, FunctionInOutVariables) {
+  ast::type::Type* type =
+      ctx().type_mgr().Get(std::make_unique<ast::type::U32Type>());
+  std::unique_ptr<ast::Variable> in =
+      std::make_unique<ast::Variable>("in", ast::StorageClass::kInput, type);
+  std::unique_ptr<ast::Variable> out =
+      std::make_unique<ast::Variable>("out", ast::StorageClass::kOutput, type);
+
+  AddFunction("foo", ast::PipelineStage::kVertex);
+  AddFunction("func", ast::PipelineStage::kNone);
+  AddReferencedVariableToLastFunction(in.get());
+  AddReferencedVariableToLastFunction(out.get());
+  AddAncestorEntryPointToLastFunction("foo");
+
+  auto result = inspector()->GetEntryPoints();
+  ASSERT_FALSE(inspector()->has_error());
+
+  ASSERT_EQ(1u, result.size());
+
+  EXPECT_EQ(1u, result[0].input_variables.size());
+  EXPECT_EQ("in", result[0].input_variables[0]);
+  EXPECT_EQ(1u, result[0].output_variables.size());
+  EXPECT_EQ("out", result[0].output_variables[0]);
+}
+
+TEST_F(InspectorGetEntryPointTest, SplitInOutVariables) {
+  ast::type::Type* type =
+      ctx().type_mgr().Get(std::make_unique<ast::type::U32Type>());
+  std::unique_ptr<ast::Variable> in =
+      std::make_unique<ast::Variable>("in", ast::StorageClass::kInput, type);
+  std::unique_ptr<ast::Variable> out =
+      std::make_unique<ast::Variable>("out", ast::StorageClass::kOutput, type);
+
+  AddFunction("foo", ast::PipelineStage::kVertex);
+  AddReferencedVariableToLastFunction(in.get());
+  AddFunction("func", ast::PipelineStage::kNone);
+  AddAncestorEntryPointToLastFunction("foo");
+  AddReferencedVariableToLastFunction(out.get());
+
+  auto result = inspector()->GetEntryPoints();
+  ASSERT_FALSE(inspector()->has_error());
+
+  ASSERT_EQ(1u, result.size());
+
+  EXPECT_EQ(1u, result[0].input_variables.size());
+  EXPECT_EQ("in", result[0].input_variables[0]);
+  EXPECT_EQ(1u, result[0].output_variables.size());
+  EXPECT_EQ("out", result[0].output_variables[0]);
+}
+
+TEST_F(InspectorGetEntryPointTest, RepeatedInOutVariables) {
+  ast::type::Type* type =
+      ctx().type_mgr().Get(std::make_unique<ast::type::U32Type>());
+  std::unique_ptr<ast::Variable> in =
+      std::make_unique<ast::Variable>("in", ast::StorageClass::kInput, type);
+  std::unique_ptr<ast::Variable> out =
+      std::make_unique<ast::Variable>("out", ast::StorageClass::kOutput, type);
+
+  AddFunction("foo", ast::PipelineStage::kVertex);
+  AddReferencedVariableToLastFunction(in.get());
+  AddReferencedVariableToLastFunction(out.get());
+  AddFunction("func", ast::PipelineStage::kNone);
+  AddReferencedVariableToLastFunction(in.get());
+  AddReferencedVariableToLastFunction(out.get());
+
+  auto result = inspector()->GetEntryPoints();
+  ASSERT_FALSE(inspector()->has_error());
+
+  ASSERT_EQ(1u, result.size());
+
+  EXPECT_EQ(1u, result[0].input_variables.size());
+  EXPECT_EQ("in", result[0].input_variables[0]);
+  EXPECT_EQ(1u, result[0].output_variables.size());
+  EXPECT_EQ("out", result[0].output_variables[0]);
+}
+
+TEST_F(InspectorGetEntryPointTest, MultipleInOutVariables) {
+  ast::type::Type* type =
+      ctx().type_mgr().Get(std::make_unique<ast::type::U32Type>());
+  std::unique_ptr<ast::Variable> in =
+      std::make_unique<ast::Variable>("in", ast::StorageClass::kInput, type);
+  std::unique_ptr<ast::Variable> in2 =
+      std::make_unique<ast::Variable>("in2", ast::StorageClass::kInput, type);
+  std::unique_ptr<ast::Variable> out =
+      std::make_unique<ast::Variable>("out", ast::StorageClass::kOutput, type);
+  std::unique_ptr<ast::Variable> out2 =
+      std::make_unique<ast::Variable>("out2", ast::StorageClass::kOutput, type);
+
+  AddFunction("foo", ast::PipelineStage::kVertex);
+  AddReferencedVariableToLastFunction(in.get());
+  AddReferencedVariableToLastFunction(out2.get());
+  AddFunction("func", ast::PipelineStage::kNone);
+  AddAncestorEntryPointToLastFunction("foo");
+  AddReferencedVariableToLastFunction(in2.get());
+  AddReferencedVariableToLastFunction(out.get());
+
+  auto result = inspector()->GetEntryPoints();
+  ASSERT_FALSE(inspector()->has_error());
+
+  ASSERT_EQ(1u, result.size());
+
+  EXPECT_EQ(2u, result[0].input_variables.size());
+  EXPECT_TRUE(ContainsString(result[0].input_variables, "in"));
+  EXPECT_TRUE(ContainsString(result[0].input_variables, "in2"));
+  EXPECT_EQ(2u, result[0].output_variables.size());
+  EXPECT_TRUE(ContainsString(result[0].output_variables, "out"));
+  EXPECT_TRUE(ContainsString(result[0].output_variables, "out2"));
+}
+
+TEST_F(InspectorGetEntryPointTest, MultipleEntryPointsInOutVariables) {
+  ast::type::Type* type =
+      ctx().type_mgr().Get(std::make_unique<ast::type::U32Type>());
+  std::unique_ptr<ast::Variable> in =
+      std::make_unique<ast::Variable>("in", ast::StorageClass::kInput, type);
+  std::unique_ptr<ast::Variable> in2 =
+      std::make_unique<ast::Variable>("in2", ast::StorageClass::kInput, type);
+  std::unique_ptr<ast::Variable> out =
+      std::make_unique<ast::Variable>("out", ast::StorageClass::kOutput, type);
+  std::unique_ptr<ast::Variable> out2 =
+      std::make_unique<ast::Variable>("out2", ast::StorageClass::kOutput, type);
+
+  AddFunction("foo", ast::PipelineStage::kVertex);
+  AddReferencedVariableToLastFunction(in.get());
+  AddReferencedVariableToLastFunction(out2.get());
+  AddFunction("bar", ast::PipelineStage::kFragment);
+  AddReferencedVariableToLastFunction(in2.get());
+  AddReferencedVariableToLastFunction(out.get());
+
+  auto result = inspector()->GetEntryPoints();
+  ASSERT_FALSE(inspector()->has_error());
+
+  ASSERT_EQ(2u, result.size());
+
+  ASSERT_EQ("foo", result[0].name);
+  EXPECT_EQ(1u, result[0].input_variables.size());
+  EXPECT_EQ("in", result[0].input_variables[0]);
+  EXPECT_EQ(1u, result[0].output_variables.size());
+  EXPECT_EQ("out2", result[0].output_variables[0]);
+
+  ASSERT_EQ("bar", result[1].name);
+  EXPECT_EQ(1u, result[1].input_variables.size());
+  EXPECT_EQ("in2", result[1].input_variables[0]);
+  EXPECT_EQ(1u, result[1].output_variables.size());
+  EXPECT_EQ("out", result[1].output_variables[0]);
+}
+
+TEST_F(InspectorGetEntryPointTest, MultipleEntryPointsSharedInOutVariables) {
+  ast::type::Type* type =
+      ctx().type_mgr().Get(std::make_unique<ast::type::U32Type>());
+  std::unique_ptr<ast::Variable> in =
+      std::make_unique<ast::Variable>("in", ast::StorageClass::kInput, type);
+  std::unique_ptr<ast::Variable> in2 =
+      std::make_unique<ast::Variable>("in2", ast::StorageClass::kInput, type);
+  std::unique_ptr<ast::Variable> out =
+      std::make_unique<ast::Variable>("out", ast::StorageClass::kOutput, type);
+  std::unique_ptr<ast::Variable> out2 =
+      std::make_unique<ast::Variable>("out2", ast::StorageClass::kOutput, type);
+
+  AddFunction("foo", ast::PipelineStage::kVertex);
+  AddReferencedVariableToLastFunction(in.get());
+  AddReferencedVariableToLastFunction(out.get());
+  AddFunction("bar", ast::PipelineStage::kFragment);
+  AddFunction("func", ast::PipelineStage::kNone);
+  AddAncestorEntryPointToLastFunction("foo");
+  AddAncestorEntryPointToLastFunction("bar");
+  AddReferencedVariableToLastFunction(in2.get());
+  AddReferencedVariableToLastFunction(out2.get());
+
+  auto result = inspector()->GetEntryPoints();
+  ASSERT_FALSE(inspector()->has_error());
+
+  ASSERT_EQ(2u, result.size());
+
+  ASSERT_EQ("foo", result[0].name);
+  EXPECT_EQ(2u, result[0].input_variables.size());
+  EXPECT_TRUE(ContainsString(result[0].input_variables, "in"));
+  EXPECT_TRUE(ContainsString(result[0].input_variables, "in2"));
+  EXPECT_EQ(2u, result[0].output_variables.size());
+  EXPECT_TRUE(ContainsString(result[0].output_variables, "out"));
+  EXPECT_TRUE(ContainsString(result[0].output_variables, "out2"));
+
+  ASSERT_EQ("bar", result[1].name);
+  EXPECT_EQ(1u, result[1].input_variables.size());
+  EXPECT_EQ("in2", result[1].input_variables[0]);
+  EXPECT_EQ(1u, result[1].output_variables.size());
+  EXPECT_EQ("out2", result[1].output_variables[0]);
 }
 
 }  // namespace

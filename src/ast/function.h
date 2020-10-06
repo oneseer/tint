@@ -136,6 +136,10 @@ class Function : public Node {
   const std::vector<std::pair<Variable*, Function::BindingInfo>>
   referenced_storagebuffer_variables() const;
 
+  /// Retrieves any referenced input or output variables.
+  /// @returns the referenced variables
+  const std::vector<Variable*> referenced_inout_variables() const;
+
   /// Adds an ancestor entry point
   /// @param ep the entry point ancestor
   void add_ancestor_entry_point(const std::string& ep);
