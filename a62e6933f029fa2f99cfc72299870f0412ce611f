@@ -16,6 +16,63 @@
       "message": "PTAL.",
       "revId": "a62e6933f029fa2f99cfc72299870f0412ce611f",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cf611ad_71fb12b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-10-07T17:48:29Z",
+      "side": 1,
+      "message": "I think this will have to handle more cases.\nWe need a \"not supported yet\" error for them.",
+      "revId": "a62e6933f029fa2f99cfc72299870f0412ce611f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0eb21553_c59c9cbf",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1632,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-10-07T17:48:29Z",
+      "side": 1,
+      "message": "This assumes the parameter is a member accessor.\nThat\u0027s the easy case.\n\nSee the comment I added to https://github.com/gpuweb/gpuweb/pull/1121#issuecomment-705093454",
+      "revId": "a62e6933f029fa2f99cfc72299870f0412ce611f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7126eab5_3bcd409a",
+        "filename": "src/writer/spirv/builder_intrinsic_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2778,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-10-07T17:48:29Z",
+      "side": 1,
+      "message": "I\u0027d like to see another test case where there is at least one other member in the structure, to prove that your code will compute the right last-member index.",
+      "range": {
+        "startLine": 2778,
+        "startChar": 42,
+        "endLine": 2778,
+        "endChar": 43
+      },
+      "revId": "a62e6933f029fa2f99cfc72299870f0412ce611f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
