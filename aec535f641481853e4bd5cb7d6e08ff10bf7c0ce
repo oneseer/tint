@@ -210,6 +210,30 @@
       },
       "revId": "aec535f641481853e4bd5cb7d6e08ff10bf7c0ce",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07ae4b60_e1224289",
+        "filename": "src/reader/wgsl/parser_impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-10-07T18:35:55Z",
+      "side": 1,
+      "message": "Discussed offline.  We reviewed the Google style guide discussion which was .. extensive and well-considered.\nI give in.",
+      "parentUuid": "d8d07ec9_1f6287e7",
+      "range": {
+        "startLine": 161,
+        "startChar": 30,
+        "endLine": 161,
+        "endChar": 63
+      },
+      "revId": "aec535f641481853e4bd5cb7d6e08ff10bf7c0ce",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
