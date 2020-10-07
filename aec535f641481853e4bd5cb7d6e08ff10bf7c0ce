@@ -70,6 +70,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "809ffcc9_1c6f4e36",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1455,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-10-07T19:21:52Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9fa1ccdd_c2636321",
+      "revId": "aec535f641481853e4bd5cb7d6e08ff10bf7c0ce",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "adcd6b28_8a8b2f35",
@@ -107,6 +125,30 @@
       "side": 1,
       "message": "That\u0027s an implementation detail, which can also be see in the comment of the decos param below.",
       "parentUuid": "adcd6b28_8a8b2f35",
+      "range": {
+        "startLine": 158,
+        "startChar": 6,
+        "endLine": 158,
+        "endChar": 55
+      },
+      "revId": "aec535f641481853e4bd5cb7d6e08ff10bf7c0ce",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7022649_aa815bce",
+        "filename": "src/reader/wgsl/parser_impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-10-07T19:21:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f69b9fa_5246fb5a",
       "range": {
         "startLine": 158,
         "startChar": 6,
@@ -226,6 +268,54 @@
       "side": 1,
       "message": "Discussed offline.  We reviewed the Google style guide discussion which was .. extensive and well-considered.\nI give in.",
       "parentUuid": "d8d07ec9_1f6287e7",
+      "range": {
+        "startLine": 161,
+        "startChar": 30,
+        "endLine": 161,
+        "endChar": 63
+      },
+      "revId": "aec535f641481853e4bd5cb7d6e08ff10bf7c0ce",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4da4a1a3_788dd4d0",
+        "filename": "src/reader/wgsl/parser_impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-10-07T19:21:52Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "07ae4b60_e1224289",
+      "range": {
+        "startLine": 161,
+        "startChar": 30,
+        "endLine": 161,
+        "endChar": 63
+      },
+      "revId": "aec535f641481853e4bd5cb7d6e08ff10bf7c0ce",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "992cec2d_8d4a1220",
+        "filename": "src/reader/wgsl/parser_impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-10-07T19:21:52Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "07ae4b60_e1224289",
       "range": {
         "startLine": 161,
         "startChar": 30,
