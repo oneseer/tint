@@ -25,7 +25,7 @@ namespace {
 TEST_F(ParserImplTest, FunctionDecorationList_Parses) {
   auto* p = parser("[[workgroup_size(2), workgroup_size(3, 4, 5)]]");
   ast::FunctionDecorationList decos;
-  ASSERT_TRUE(p->function_decoration_decl(decos));
+  ASSERT_TRUE(p->function_decoration_decl(&decos));
   ASSERT_FALSE(p->has_error()) << p->error();
   ASSERT_EQ(decos.size(), 2u);
 
@@ -46,7 +46,7 @@ TEST_F(ParserImplTest, FunctionDecorationList_Parses) {
 TEST_F(ParserImplTest, FunctionDecorationList_Empty) {
   auto* p = parser("[[]]");
   ast::FunctionDecorationList decos;
-  ASSERT_FALSE(p->function_decoration_decl(decos));
+  ASSERT_FALSE(p->function_decoration_decl(&decos));
   ASSERT_TRUE(p->has_error());
   ASSERT_EQ(p->error(),
             "1:3: missing decorations for function decoration block");
@@ -55,7 +55,7 @@ TEST_F(ParserImplTest, FunctionDecorationList_Empty) {
 TEST_F(ParserImplTest, FunctionDecorationList_Invalid) {
   auto* p = parser("[[invalid]]");
   ast::FunctionDecorationList decos;
-  ASSERT_TRUE(p->function_decoration_decl(decos));
+  ASSERT_TRUE(p->function_decoration_decl(&decos));
   ASSERT_FALSE(p->has_error());
   ASSERT_TRUE(decos.empty());
 }
@@ -63,7 +63,7 @@ TEST_F(ParserImplTest, FunctionDecorationList_Invalid) {
 TEST_F(ParserImplTest, FunctionDecorationList_ExtraComma) {
   auto* p = parser("[[workgroup_size(2), ]]");
   ast::FunctionDecorationList decos;
-  ASSERT_FALSE(p->function_decoration_decl(decos));
+  ASSERT_FALSE(p->function_decoration_decl(&decos));
   ASSERT_TRUE(p->has_error());
   ASSERT_EQ(p->error(), "1:22: expected decoration but none found");
 }
@@ -71,7 +71,7 @@ TEST_F(ParserImplTest, FunctionDecorationList_ExtraComma) {
 TEST_F(ParserImplTest, FunctionDecorationList_MissingComma) {
   auto* p = parser("[[workgroup_size(2) workgroup_size(2)]]");
   ast::FunctionDecorationList decos;
-  ASSERT_FALSE(p->function_decoration_decl(decos));
+  ASSERT_FALSE(p->function_decoration_decl(&decos));
   ASSERT_TRUE(p->has_error());
   ASSERT_EQ(p->error(), "1:21: missing ]] for function decorations");
 }
@@ -79,7 +79,7 @@ TEST_F(ParserImplTest, FunctionDecorationList_MissingComma) {
 TEST_F(ParserImplTest, FunctionDecorationList_BadDecoration) {
   auto* p = parser("[[workgroup_size()]]");
   ast::FunctionDecorationList decos;
-  ASSERT_FALSE(p->function_decoration_decl(decos));
+  ASSERT_FALSE(p->function_decoration_decl(&decos));
   ASSERT_TRUE(p->has_error());
   ASSERT_EQ(p->error(), "1:18: missing x value for workgroup_size");
 }
@@ -87,7 +87,7 @@ TEST_F(ParserImplTest, FunctionDecorationList_BadDecoration) {
 TEST_F(ParserImplTest, FunctionDecorationList_MissingRightAttr) {
   auto* p = parser("[[workgroup_size(2), workgroup_size(3, 4, 5)");
   ast::FunctionDecorationList decos;
-  ASSERT_FALSE(p->function_decoration_decl(decos));
+  ASSERT_FALSE(p->function_decoration_decl(&decos));
   ASSERT_TRUE(p->has_error());
   ASSERT_EQ(p->error(), "1:45: missing ]] for function decorations");
 }

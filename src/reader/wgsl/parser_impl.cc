@@ -14,6 +14,7 @@
 
 #include "src/reader/wgsl/parser_impl.h"
 
+#include <cassert>
 #include <memory>
 #include <vector>
 
@@ -1665,7 +1666,7 @@ std::unique_ptr<ast::Function> ParserImpl::function_decl() {
   ast::FunctionDecorationList decos;
   for (;;) {
     size_t s = decos.size();
-    if (!function_decoration_decl(decos)) {
+    if (!function_decoration_decl(&decos)) {
       return nullptr;
     }
     if (decos.size() == s) {
@@ -1694,7 +1695,8 @@ std::unique_ptr<ast::Function> ParserImpl::function_decl() {
 
 // function_decoration_decl
 //   : ATTR_LEFT (function_decoration COMMA)* function_decoration ATTR_RIGHT
-bool ParserImpl::function_decoration_decl(ast::FunctionDecorationList& decos) {
+bool ParserImpl::function_decoration_decl(ast::FunctionDecorationList* decos) {
+  assert(decos);
   auto t = peek();
   if (!t.IsAttrLeft()) {
     return true;
@@ -1723,7 +1725,7 @@ bool ParserImpl::function_decoration_decl(ast::FunctionDecorationList& decos) {
       set_error(peek(), "expected decoration but none found");
       return false;
     }
-    decos.push_back(std::move(deco));
+    decos->push_back(std::move(deco));
     count++;
 
     t = peek();

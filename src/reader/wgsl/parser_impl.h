@@ -177,10 +177,11 @@ class ParserImpl {
   /// Parses a `function_decl` grammar element
   /// @returns the parsed function, nullptr otherwise
   std::unique_ptr<ast::Function> function_decl();
-  /// Parses a `function_decoration_decl` grammar element
+  /// Parses a `function_decoration_decl` grammar element, appending newly
+  /// parsed decorations to the end of |decos|.
   /// @param decos list to store the parsed decorations
   /// @returns true on successful parse; false otherwise
-  bool function_decoration_decl(ast::FunctionDecorationList& decos);
+  bool function_decoration_decl(ast::FunctionDecorationList* decos);
   /// Parses a `function_decoration` grammar element
   /// @returns the parsed decoration, nullptr otherwise
   std::unique_ptr<ast::FunctionDecoration> function_decoration();
