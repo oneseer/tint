@@ -70,6 +70,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed55e651_6e864d98",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1632,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-10-07T19:20:26Z",
+      "side": 1,
+      "message": "Filed https://bugs.chromium.org/p/tint/issues/detail?id\u003d266 to add support and added a DISABLED test which I verified it now outputs that the support isn\u0027t available yet.",
+      "parentUuid": "40cc2598_e701c26a",
+      "revId": "a62e6933f029fa2f99cfc72299870f0412ce611f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7126eab5_3bcd409a",
