@@ -16,6 +16,176 @@
       "message": "PTAL",
       "revId": "ee7c248ef493896e2eea5303255ef81af37ed325",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3e01bbb_824f4548",
+        "filename": "src/inspector.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-10-07T13:24:08Z",
+      "side": 1,
+      "message": "Why is this needed? We shouldn\u0027t have duplicates here, if we do we need to fix the reporting methods.",
+      "revId": "ee7c248ef493896e2eea5303255ef81af37ed325",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26826218_abe750da",
+        "filename": "src/inspector.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-10-07T13:24:08Z",
+      "side": 1,
+      "message": "Why does this need to find, the function should only appear once.",
+      "revId": "ee7c248ef493896e2eea5303255ef81af37ed325",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "252b1cbb_d58ad6b6",
+        "filename": "src/inspector.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-10-07T13:24:08Z",
+      "side": 1,
+      "message": "Since you have to do the input/output check anyway, what does this gain over just calling `referenced_module_variables` directly? I don\u0027t think `referenced_inout_variables` buys us anything",
+      "revId": "ee7c248ef493896e2eea5303255ef81af37ed325",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a2b69e1_8c79ddd8",
+        "filename": "src/inspector.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-10-07T13:24:08Z",
+      "side": 1,
+      "message": "The referenced module variables have already propagated up the tree so you shouldn\u0027t need to do anything for non-entry point functions",
+      "revId": "ee7c248ef493896e2eea5303255ef81af37ed325",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "935cab6c_4ff194bc",
+        "filename": "src/inspector.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-10-07T13:24:08Z",
+      "side": 1,
+      "message": "These are all defaulted, are they required or can we remove them?",
+      "revId": "ee7c248ef493896e2eea5303255ef81af37ed325",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01449027_8d1a85b6",
+        "filename": "src/inspector_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-10-07T13:24:08Z",
+      "side": 1,
+      "message": "I think instead of adding `AddAncestorEntryPointToLastFunction` we should have a: `ast::CallExpression call(\"func\", {});` and add that to the body of `foo` and then call the type determiner to setup the accessors. That way we know it works how the type determiner would set it up.",
+      "revId": "ee7c248ef493896e2eea5303255ef81af37ed325",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2e988dc_617920a1",
+        "filename": "src/inspector_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-10-07T13:24:08Z",
+      "side": 1,
+      "message": "You don\u0027t need to get this from the context manager in tests usually. Just: `ast::type::U32Type u32;` should be fine here.",
+      "revId": "ee7c248ef493896e2eea5303255ef81af37ed325",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0cf6bca1_b000e0f8",
+        "filename": "src/inspector_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-10-07T13:24:08Z",
+      "side": 1,
+      "message": "`auto in`",
+      "revId": "ee7c248ef493896e2eea5303255ef81af37ed325",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9580dab4_7425db89",
+        "filename": "src/inspector_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-10-07T13:24:08Z",
+      "side": 1,
+      "message": "`auto out`",
+      "revId": "ee7c248ef493896e2eea5303255ef81af37ed325",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b6f9d7b_858a1ddd",
+        "filename": "src/inspector_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-10-07T13:24:08Z",
+      "side": 1,
+      "message": "Similar to the above, we should add a usage of the in/out variables in the function so the type determiner does the setup work.",
+      "revId": "ee7c248ef493896e2eea5303255ef81af37ed325",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
