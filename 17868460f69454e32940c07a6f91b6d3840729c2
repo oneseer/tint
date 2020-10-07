@@ -1,6 +1,7 @@
 {
   "comments": [
     {
+      "unresolved": false,
       "key": {
         "uuid": "cd039e2b_d4ba2128",
         "filename": "/PATCHSET_LEVEL",
@@ -14,10 +15,10 @@
       "side": 1,
       "message": "PTAL.",
       "revId": "17868460f69454e32940c07a6f91b6d3840729c2",
-      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
-      "unresolved": false
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "81eb3dd7_d8f23996",
         "filename": "src/reader/wgsl/parser_impl.h",
@@ -37,10 +38,34 @@
         "endChar": 62
       },
       "revId": "17868460f69454e32940c07a6f91b6d3840729c2",
-      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
-      "unresolved": true
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1503af3c_aa979bac",
+        "filename": "src/reader/wgsl/parser_impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-10-07T19:23:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81eb3dd7_d8f23996",
+      "range": {
+        "startLine": 172,
+        "startChar": 6,
+        "endLine": 172,
+        "endChar": 62
+      },
+      "revId": "17868460f69454e32940c07a6f91b6d3840729c2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
       "key": {
         "uuid": "c356413a_cbead3aa",
         "filename": "src/reader/wgsl/parser_impl.h",
@@ -60,10 +85,10 @@
         "endChar": 76
       },
       "revId": "17868460f69454e32940c07a6f91b6d3840729c2",
-      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
-      "unresolved": true
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "3c8fca82_56e922bc",
         "filename": "src/reader/wgsl/parser_impl.h",
@@ -84,8 +109,31 @@
         "endChar": 76
       },
       "revId": "17868460f69454e32940c07a6f91b6d3840729c2",
-      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
-      "unresolved": true
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a81a951c_5938df3d",
+        "filename": "src/reader/wgsl/parser_impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-10-07T19:23:32Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3c8fca82_56e922bc",
+      "range": {
+        "startLine": 175,
+        "startChar": 37,
+        "endLine": 175,
+        "endChar": 76
+      },
+      "revId": "17868460f69454e32940c07a6f91b6d3840729c2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
