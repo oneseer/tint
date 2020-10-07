@@ -1,6 +1,7 @@
 {
   "comments": [
     {
+      "unresolved": false,
       "key": {
         "uuid": "a96c54fe_4147b2ec",
         "filename": "/PATCHSET_LEVEL",
@@ -14,10 +15,10 @@
       "side": 1,
       "message": "PTAL.",
       "revId": "aec535f641481853e4bd5cb7d6e08ff10bf7c0ce",
-      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
-      "unresolved": false
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "90c3fc78_c9f1341a",
         "filename": "/PATCHSET_LEVEL",
@@ -31,10 +32,10 @@
       "side": 1,
       "message": "Almost there.",
       "revId": "aec535f641481853e4bd5cb7d6e08ff10bf7c0ce",
-      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
-      "unresolved": false
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "800e2bff_b8a8ed8f",
         "filename": "src/reader/wgsl/parser_impl.cc",
@@ -48,10 +49,10 @@
       "side": 1,
       "message": "I totally missed how this worked.  Should use pointer-to argument.",
       "revId": "aec535f641481853e4bd5cb7d6e08ff10bf7c0ce",
-      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
-      "unresolved": true
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "9fa1ccdd_c2636321",
         "filename": "src/reader/wgsl/parser_impl.cc",
@@ -66,10 +67,10 @@
       "message": "Styleguide has changed in reference to this.",
       "parentUuid": "800e2bff_b8a8ed8f",
       "revId": "aec535f641481853e4bd5cb7d6e08ff10bf7c0ce",
-      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
-      "unresolved": true
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "adcd6b28_8a8b2f35",
         "filename": "src/reader/wgsl/parser_impl.h",
@@ -89,10 +90,10 @@
         "endChar": 55
       },
       "revId": "aec535f641481853e4bd5cb7d6e08ff10bf7c0ce",
-      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
-      "unresolved": true
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "3f69b9fa_5246fb5a",
         "filename": "src/reader/wgsl/parser_impl.h",
@@ -113,10 +114,10 @@
         "endChar": 55
       },
       "revId": "aec535f641481853e4bd5cb7d6e08ff10bf7c0ce",
-      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
-      "unresolved": true
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "f6d22f25_97f54df4",
         "filename": "src/reader/wgsl/parser_impl.h",
@@ -136,10 +137,10 @@
         "endChar": 63
       },
       "revId": "aec535f641481853e4bd5cb7d6e08ff10bf7c0ce",
-      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
-      "unresolved": true
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "5c03c47d_31b34874",
         "filename": "src/reader/wgsl/parser_impl.h",
@@ -160,10 +161,10 @@
         "endChar": 63
       },
       "revId": "aec535f641481853e4bd5cb7d6e08ff10bf7c0ce",
-      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
-      "unresolved": true
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "2daaede9_d6a79f40",
         "filename": "src/reader/wgsl/parser_impl.h",
@@ -184,8 +185,31 @@
         "endChar": 63
       },
       "revId": "aec535f641481853e4bd5cb7d6e08ff10bf7c0ce",
-      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd",
-      "unresolved": true
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8d07ec9_1f6287e7",
+        "filename": "src/reader/wgsl/parser_impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-10-07T18:01:26Z",
+      "side": 1,
+      "message": "I\u0027ll take care of that.\nhttps://dawn-review.googlesource.com/c/tint/+/29740",
+      "parentUuid": "2daaede9_d6a79f40",
+      "range": {
+        "startLine": 161,
+        "startChar": 30,
+        "endLine": 161,
+        "endChar": 63
+      },
+      "revId": "aec535f641481853e4bd5cb7d6e08ff10bf7c0ce",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
