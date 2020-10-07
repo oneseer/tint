@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "40cc2598_e701c26a",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1632,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-10-07T18:02:54Z",
+      "side": 1,
+      "message": "You have to start somewhere. I\u0027d prefer to land this as is and then extend to the pointer case later. I have a feeling there are a lot of places in Tint where pointers will need to be fixed up.",
+      "parentUuid": "0eb21553_c59c9cbf",
+      "revId": "a62e6933f029fa2f99cfc72299870f0412ce611f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7126eab5_3bcd409a",
         "filename": "src/writer/spirv/builder_intrinsic_test.cc",
         "patchSetId": 1
@@ -65,6 +83,30 @@
       "writtenOn": "2020-10-07T17:48:29Z",
       "side": 1,
       "message": "I\u0027d like to see another test case where there is at least one other member in the structure, to prove that your code will compute the right last-member index.",
+      "range": {
+        "startLine": 2778,
+        "startChar": 42,
+        "endLine": 2778,
+        "endChar": 43
+      },
+      "revId": "a62e6933f029fa2f99cfc72299870f0412ce611f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2d39537_98b665cf",
+        "filename": "src/writer/spirv/builder_intrinsic_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2778,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-10-07T18:02:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7126eab5_3bcd409a",
       "range": {
         "startLine": 2778,
         "startChar": 42,
