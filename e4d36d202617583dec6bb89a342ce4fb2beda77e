@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cec11db0_aa164e6f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-10-08T17:28:17Z",
+      "side": 1,
+      "message": "This update was prompted by the discussion Sarah led at https://dawn-review.googlesource.com/c/tint/+/29780/comment/27416a51_a115205f/",
+      "revId": "e4d36d202617583dec6bb89a342ce4fb2beda77e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
