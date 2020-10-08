@@ -16,6 +16,40 @@
       "message": "This update was prompted by the discussion Sarah led at https://dawn-review.googlesource.com/c/tint/+/29780/comment/27416a51_a115205f/",
       "revId": "e4d36d202617583dec6bb89a342ce4fb2beda77e",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4031ffb4_f40814a0",
+        "filename": "docs/arch.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-10-08T17:31:12Z",
+      "side": 1,
+      "message": "nit: `does not constrain the set`",
+      "revId": "e4d36d202617583dec6bb89a342ce4fb2beda77e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea235027_71b24a97",
+        "filename": "docs/arch.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-10-08T17:31:12Z",
+      "side": 1,
+      "message": "I don\u0027t think this should be a function of `IsValid` but a function of `Validation` below.\n\nIsValid is really just a structural check that all pointers exist as needed",
+      "revId": "e4d36d202617583dec6bb89a342ce4fb2beda77e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
