@@ -86,6 +86,47 @@
       "parentUuid": "27416a51_a115205f",
       "revId": "437e67c9b441390a4cc465a9c74bff048507be92",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9704d5ac_87c15c5a",
+        "filename": "src/ast/stride_decoration_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-10-08T17:14:11Z",
+      "side": 1,
+      "message": "Good points. Yes, maybe we should make a clear policy decision for the AST that numeric parameters like these are unchecked by the AST itself. Validation has to occur conceptually as another component.\n\nAnd yes, there are a bunch of constraints on strides that need to take context into account: what\u0027s in the elements, and what kind of buffer this is for.",
+      "parentUuid": "7abbac6e_cb0c9277",
+      "revId": "437e67c9b441390a4cc465a9c74bff048507be92",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fed94d1c_0a4e2fbe",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1109,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-10-08T17:14:11Z",
+      "side": 1,
+      "message": "It\u0027s interesting that the struct_member_decoration_decl was used with a + in the grammar, then had an empty option.\nBoth ways work.",
+      "range": {
+        "startLine": 1109,
+        "startChar": 7,
+        "endLine": 1109,
+        "endChar": 30
+      },
+      "revId": "437e67c9b441390a4cc465a9c74bff048507be92",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
