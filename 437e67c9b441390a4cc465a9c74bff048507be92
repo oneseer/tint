@@ -68,6 +68,24 @@
       "message": "what is the valid range for stride? what happens if we give it 0?",
       "revId": "437e67c9b441390a4cc465a9c74bff048507be92",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7abbac6e_cb0c9277",
+        "filename": "src/ast/stride_decoration_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-10-08T15:28:18Z",
+      "side": 1,
+      "message": "I believe it must be a multiple of the size of the type. We should validate it isn\u0027t zero. I don\u0027t know if there is a max, although `uint32_t::max` would be our max. The max should probably be spec\u0027d, and both min/max should be validated in the validator.",
+      "parentUuid": "27416a51_a115205f",
+      "revId": "437e67c9b441390a4cc465a9c74bff048507be92",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
