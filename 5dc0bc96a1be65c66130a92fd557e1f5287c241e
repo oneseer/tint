@@ -58,6 +58,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5789b0fd_d72450a9",
+        "filename": "src/type_determiner.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-10-08T21:26:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b559cd78_b4b512ef",
+      "range": {
+        "startLine": 357,
+        "startChar": 0,
+        "endLine": 360,
+        "endChar": 0
+      },
+      "revId": "5dc0bc96a1be65c66130a92fd557e1f5287c241e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "be175252_9bcb7486",
@@ -75,6 +99,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "091f11d8_eaaa78ca",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 976,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-10-08T21:26:39Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "be175252_9bcb7486",
+      "revId": "5dc0bc96a1be65c66130a92fd557e1f5287c241e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "50ce69d9_a2caf2f8",
@@ -88,6 +130,30 @@
       "writtenOn": "2020-10-08T21:09:16Z",
       "side": 1,
       "message": "you\u0027re assuming the initializer is a value known at the start of the function.\nBetter to generate the variable without an initializer, then store into it before you do the access chain.",
+      "range": {
+        "startLine": 993,
+        "startChar": 9,
+        "endLine": 993,
+        "endChar": 40
+      },
+      "revId": "5dc0bc96a1be65c66130a92fd557e1f5287c241e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f36df6c7_6a08e7fd",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 993,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-10-08T21:26:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50ce69d9_a2caf2f8",
       "range": {
         "startLine": 993,
         "startChar": 9,
