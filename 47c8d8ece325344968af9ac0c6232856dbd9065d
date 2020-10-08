@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "47c8d8ece325344968af9ac0c6232856dbd9065d",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33c66787_b044bfe2",
+        "filename": "samples/main.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 582,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-10-08T19:35:20Z",
+      "side": 1,
+      "message": "I\u0027d be tempted here to log the error but still emit the SPIR-V. This way, we can get the spvasm to inspect what happened along with the validation error.\n\nMaybe still return 1 after emission though.",
+      "revId": "47c8d8ece325344968af9ac0c6232856dbd9065d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
