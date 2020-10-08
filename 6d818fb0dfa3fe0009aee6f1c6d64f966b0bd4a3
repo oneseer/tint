@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acdb7c59_a1bf4d9d",
+        "filename": "src/writer/wgsl/generator_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 450,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-10-08T17:08:54Z",
+      "side": 1,
+      "message": "\"than\" :-)",
+      "range": {
+        "startLine": 450,
+        "startChar": 61,
+        "endLine": 450,
+        "endChar": 65
+      },
+      "revId": "6d818fb0dfa3fe0009aee6f1c6d64f966b0bd4a3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
