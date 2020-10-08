@@ -33,6 +33,24 @@
       "message": "nit: I\u0027d recommend doing `ASSERT_TRUE(td()-\u003eDetermine()) \u003c\u003c td()-\u003eerror;` to make sure type determination was successful.",
       "revId": "3f38ce893fe13a1945580b14266352b09c8cd98b",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad4677b7_fce30e6a",
+        "filename": "src/inspector_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2020-10-08T18:14:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6096b2f5_9c2d87b7",
+      "revId": "3f38ce893fe13a1945580b14266352b09c8cd98b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }

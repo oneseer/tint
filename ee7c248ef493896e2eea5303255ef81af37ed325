@@ -176,6 +176,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a2f2662_24446bf8",
+        "filename": "src/inspector.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2020-10-08T18:14:47Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "2374c91d_e33d2069",
+      "revId": "ee7c248ef493896e2eea5303255ef81af37ed325",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "935cab6c_4ff194bc",
@@ -225,6 +243,24 @@
       "side": 1,
       "message": "In that case, can you add the doxygen comment to this one? Just \u0027/// constructor\u0027 is fine, otherwise it will give me warnings, heh\n\nI\u0027m surprised it cares about the copy and move constructors.",
       "parentUuid": "e6c45237_06c2d7fa",
+      "revId": "ee7c248ef493896e2eea5303255ef81af37ed325",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68f12f16_f244b87e",
+        "filename": "src/inspector.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2020-10-08T18:14:47Z",
+      "side": 1,
+      "message": "Done, comment.\n\nI think the fact that they are ending up in a vector is why it wants move/copy constructors.",
+      "parentUuid": "bed0234a_ae62b278",
       "revId": "ee7c248ef493896e2eea5303255ef81af37ed325",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
