@@ -127,6 +127,30 @@
       },
       "revId": "437e67c9b441390a4cc465a9c74bff048507be92",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "816bc79b_337a4ebf",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1109,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-10-08T17:24:13Z",
+      "side": 1,
+      "message": "Yea, I wasn\u0027t/am not, totally consistent in how I wrote the grammar rules, heh. I like the * better without the blank entry, but the blank entry is closer to what a parser validator would like.",
+      "parentUuid": "fed94d1c_0a4e2fbe",
+      "range": {
+        "startLine": 1109,
+        "startChar": 7,
+        "endLine": 1109,
+        "endChar": 30
+      },
+      "revId": "437e67c9b441390a4cc465a9c74bff048507be92",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
