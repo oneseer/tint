@@ -108,6 +108,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4d85c70c_7166e36d",
+        "filename": "src/ast/stride_decoration_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-10-08T17:27:32Z",
+      "side": 1,
+      "message": "I posted https://dawn-review.googlesource.com/c/tint/+/29940 to update the doc/arch.md",
+      "parentUuid": "9704d5ac_87c15c5a",
+      "revId": "437e67c9b441390a4cc465a9c74bff048507be92",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fed94d1c_0a4e2fbe",
         "filename": "src/reader/wgsl/parser_impl.cc",
         "patchSetId": 2
@@ -143,6 +161,30 @@
       "side": 1,
       "message": "Yea, I wasn\u0027t/am not, totally consistent in how I wrote the grammar rules, heh. I like the * better without the blank entry, but the blank entry is closer to what a parser validator would like.",
       "parentUuid": "fed94d1c_0a4e2fbe",
+      "range": {
+        "startLine": 1109,
+        "startChar": 7,
+        "endLine": 1109,
+        "endChar": 30
+      },
+      "revId": "437e67c9b441390a4cc465a9c74bff048507be92",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5400273_5b906420",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1109,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-10-08T17:27:32Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "816bc79b_337a4ebf",
       "range": {
         "startLine": 1109,
         "startChar": 7,
