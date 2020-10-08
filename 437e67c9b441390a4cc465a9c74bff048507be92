@@ -51,6 +51,23 @@
       "parentUuid": "12467862_9824d0cd",
       "revId": "437e67c9b441390a4cc465a9c74bff048507be92",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27416a51_a115205f",
+        "filename": "src/ast/stride_decoration_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2020-10-08T15:26:26Z",
+      "side": 1,
+      "message": "what is the valid range for stride? what happens if we give it 0?",
+      "revId": "437e67c9b441390a4cc465a9c74bff048507be92",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
