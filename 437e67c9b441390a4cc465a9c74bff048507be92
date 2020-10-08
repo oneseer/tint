@@ -33,6 +33,24 @@
       "message": "LGTM with question",
       "revId": "437e67c9b441390a4cc465a9c74bff048507be92",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29719812_ccae761a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-10-08T15:23:38Z",
+      "side": 1,
+      "message": "What\u0027s the question?",
+      "parentUuid": "12467862_9824d0cd",
+      "revId": "437e67c9b441390a4cc465a9c74bff048507be92",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
