@@ -35,6 +35,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3391d0eb_4b9932e1",
+        "filename": "src/inspector.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2020-10-08T16:05:00Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e3e01bbb_824f4548",
+      "revId": "ee7c248ef493896e2eea5303255ef81af37ed325",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "26826218_abe750da",
@@ -48,6 +66,24 @@
       "writtenOn": "2020-10-07T13:24:08Z",
       "side": 1,
       "message": "Why does this need to find, the function should only appear once.",
+      "revId": "ee7c248ef493896e2eea5303255ef81af37ed325",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f8c9d43_20d1e1a1",
+        "filename": "src/inspector.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2020-10-08T16:05:00Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "26826218_abe750da",
       "revId": "ee7c248ef493896e2eea5303255ef81af37ed325",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -69,6 +105,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a0c079f_c8adb770",
+        "filename": "src/inspector.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2020-10-08T16:05:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "252b1cbb_d58ad6b6",
+      "revId": "ee7c248ef493896e2eea5303255ef81af37ed325",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3a2b69e1_8c79ddd8",
@@ -82,6 +136,24 @@
       "writtenOn": "2020-10-07T13:24:08Z",
       "side": 1,
       "message": "The referenced module variables have already propagated up the tree so you shouldn\u0027t need to do anything for non-entry point functions",
+      "revId": "ee7c248ef493896e2eea5303255ef81af37ed325",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb4a2e32_394e6eb9",
+        "filename": "src/inspector.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2020-10-08T16:05:00Z",
+      "side": 1,
+      "message": "This wasn\u0027t obvious from reading the documentation in function.h, but having looked at the callsites in type_determiner.cc I see that now.",
+      "parentUuid": "3a2b69e1_8c79ddd8",
       "revId": "ee7c248ef493896e2eea5303255ef81af37ed325",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -103,6 +175,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6c45237_06c2d7fa",
+        "filename": "src/inspector.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2020-10-08T16:05:00Z",
+      "side": 1,
+      "message": "[chromium-style] gets salty if they are not there, having a vector in the struct appears to make it a non-POD and the linter wants all the constructors that are used to be explicitly declared.",
+      "parentUuid": "935cab6c_4ff194bc",
+      "revId": "ee7c248ef493896e2eea5303255ef81af37ed325",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "01449027_8d1a85b6",
@@ -116,6 +206,24 @@
       "writtenOn": "2020-10-07T13:24:08Z",
       "side": 1,
       "message": "I think instead of adding `AddAncestorEntryPointToLastFunction` we should have a: `ast::CallExpression call(\"func\", {});` and add that to the body of `foo` and then call the type determiner to setup the accessors. That way we know it works how the type determiner would set it up.",
+      "revId": "ee7c248ef493896e2eea5303255ef81af37ed325",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3be5f58_30800f19",
+        "filename": "src/inspector_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2020-10-08T16:05:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01449027_8d1a85b6",
       "revId": "ee7c248ef493896e2eea5303255ef81af37ed325",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -137,6 +245,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "54896fc8_21c6de29",
+        "filename": "src/inspector_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2020-10-08T16:05:00Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f2e988dc_617920a1",
+      "revId": "ee7c248ef493896e2eea5303255ef81af37ed325",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0cf6bca1_b000e0f8",
@@ -150,6 +276,24 @@
       "writtenOn": "2020-10-07T13:24:08Z",
       "side": 1,
       "message": "`auto in`",
+      "revId": "ee7c248ef493896e2eea5303255ef81af37ed325",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cafc0cc_80bbf89f",
+        "filename": "src/inspector_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2020-10-08T16:05:00Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0cf6bca1_b000e0f8",
       "revId": "ee7c248ef493896e2eea5303255ef81af37ed325",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -171,6 +315,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb3d5ce5_203678c5",
+        "filename": "src/inspector_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2020-10-08T16:05:00Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9580dab4_7425db89",
+      "revId": "ee7c248ef493896e2eea5303255ef81af37ed325",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0b6f9d7b_858a1ddd",
@@ -184,6 +346,24 @@
       "writtenOn": "2020-10-07T13:24:08Z",
       "side": 1,
       "message": "Similar to the above, we should add a usage of the in/out variables in the function so the type determiner does the setup work.",
+      "revId": "ee7c248ef493896e2eea5303255ef81af37ed325",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0964469e_414b0744",
+        "filename": "src/inspector_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2020-10-08T16:05:00Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0b6f9d7b_858a1ddd",
       "revId": "ee7c248ef493896e2eea5303255ef81af37ed325",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
