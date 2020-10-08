@@ -124,6 +124,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "90a74e30_f4884c55",
+        "filename": "src/ast/stride_decoration_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-10-08T21:00:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4d85c70c_7166e36d",
+      "revId": "437e67c9b441390a4cc465a9c74bff048507be92",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fed94d1c_0a4e2fbe",
