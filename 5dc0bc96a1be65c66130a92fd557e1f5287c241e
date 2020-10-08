@@ -16,6 +16,86 @@
       "message": "PTAL.",
       "revId": "5dc0bc96a1be65c66130a92fd557e1f5287c241e",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc13b031_b6384d03",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-10-08T21:09:16Z",
+      "side": 1,
+      "message": "The main thing to fix is that the initializer isn\u0027t always the right value before the variable is declared. In fact it might not even be defined at all at the location of the SPIR-V variable declaration.",
+      "revId": "5dc0bc96a1be65c66130a92fd557e1f5287c241e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b559cd78_b4b512ef",
+        "filename": "src/type_determiner.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-10-08T21:09:16Z",
+      "side": 1,
+      "message": "This assumes a particular translation, that you\u0027ll manufacture a variable to store it into.\n\nIt should say so.",
+      "range": {
+        "startLine": 357,
+        "startChar": 0,
+        "endLine": 360,
+        "endChar": 0
+      },
+      "revId": "5dc0bc96a1be65c66130a92fd557e1f5287c241e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be175252_9bcb7486",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 976,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-10-08T21:09:16Z",
+      "side": 1,
+      "message": "This is a concerning increase in the register footprint of the generated function.\nWe lose some round-trippiness. \n\nIf the indices are literals then we could use OpCompositeExtract, and avoid the new variable.\n\nOtherwise, we should consider restricting WGSL to avoid this case?\n\nThe motivating example is good though:\n\n\nconst pos : array\u003cvec2\u003cf32\u003e, 3\u003e \u003d array\u003cvec2\u003cf32\u003e, 3\u003e(\n    vec2\u003cf32\u003e(0.0, 0.5),\n    vec2\u003cf32\u003e(-0.5, -0.5),\n    vec2\u003cf32\u003e(0.5, -0.5));\n..\nPosition \u003d vec4\u003cf32\u003e(pos[VertexIndex], 0.0, 1.0);\n\nSeems very straightforward, but VertexIndex is a pipeline input, hence a variable value from the shader\u0027s perspective.",
+      "revId": "5dc0bc96a1be65c66130a92fd557e1f5287c241e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50ce69d9_a2caf2f8",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 993,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-10-08T21:09:16Z",
+      "side": 1,
+      "message": "you\u0027re assuming the initializer is a value known at the start of the function.\nBetter to generate the variable without an initializer, then store into it before you do the access chain.",
+      "range": {
+        "startLine": 993,
+        "startChar": 9,
+        "endLine": 993,
+        "endChar": 40
+      },
+      "revId": "5dc0bc96a1be65c66130a92fd557e1f5287c241e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
