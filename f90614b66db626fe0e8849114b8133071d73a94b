@@ -1,0 +1,157 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62284813_5981ba56",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-10-13T14:53:08Z",
+      "side": 1,
+      "message": "s/happend/happened",
+      "revId": "f90614b66db626fe0e8849114b8133071d73a94b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03a0519c_d62d75cb",
+        "filename": "tools/known_tint_failures",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-10-13T14:53:08Z",
+      "side": 1,
+      "message": "Can we make these the part after: `../third_party/gpuweb-cts/src/webgpu/shader/validation/wgsl/` ?",
+      "revId": "f90614b66db626fe0e8849114b8133071d73a94b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb141f31_9b0eeff7",
+        "filename": "tools/known_tint_failures",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-10-13T14:53:08Z",
+      "side": 1,
+      "message": "We fail all these tests? Some of these seems surprising as I thought we had validation for them?",
+      "revId": "f90614b66db626fe0e8849114b8133071d73a94b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15214bd0_ce7adbc9",
+        "filename": "tools/run_tests.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-10-13T14:53:08Z",
+      "side": 1,
+      "message": "Should this return `True` as we\u0027ve successfully not passed?",
+      "revId": "f90614b66db626fe0e8849114b8133071d73a94b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c7c6177_877b8458",
+        "filename": "tools/run_tests.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-10-13T14:53:08Z",
+      "side": 1,
+      "message": "I don\u0027t think this print is needed. This is the common error case, so just seeing the result should be enough I think",
+      "revId": "f90614b66db626fe0e8849114b8133071d73a94b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0da45dc1_4100001e",
+        "filename": "tools/run_tests.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-10-13T14:53:08Z",
+      "side": 1,
+      "message": "I don\u0027t think this is needed as we don\u0027t check the result of this operation, so the returns aren\u0027t needed.",
+      "revId": "f90614b66db626fe0e8849114b8133071d73a94b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46c01fe4_8d7d94d4",
+        "filename": "tools/run_tests.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-10-13T14:53:08Z",
+      "side": 1,
+      "message": "I don\u0027t think the extra description adds anything.",
+      "revId": "f90614b66db626fe0e8849114b8133071d73a94b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a570c02d_b8694866",
+        "filename": "tools/run_tests.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-10-13T14:53:08Z",
+      "side": 1,
+      "message": "I wouldn\u0027t bother adding this extra header, they\u0027re all part of the failures the error reason should be enough",
+      "revId": "f90614b66db626fe0e8849114b8133071d73a94b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e4f0c4a_09846b90",
+        "filename": "tools/run_tests.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-10-13T14:53:08Z",
+      "side": 1,
+      "message": "I don\u0027t understand how this differs from the above two entries? Is this telling me things that failed correctly when we\u0027d suppressed them?",
+      "revId": "f90614b66db626fe0e8849114b8133071d73a94b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
