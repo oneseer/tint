@@ -16,6 +16,57 @@
       "message": "PTAL.",
       "revId": "8e75d3453befd9e2c63bac5edf45dc0a538e47af",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94b465c3_245b0b1f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2020-10-14T15:53:35Z",
+      "side": 1,
+      "message": "LGTM with nit",
+      "revId": "8e75d3453befd9e2c63bac5edf45dc0a538e47af",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98bb2488_43740ba2",
+        "filename": "src/validator_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2020-10-14T15:53:35Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "8e75d3453befd9e2c63bac5edf45dc0a538e47af",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f90fff9_812bcc7b",
+        "filename": "src/validator_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2020-10-14T15:53:35Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "8e75d3453befd9e2c63bac5edf45dc0a538e47af",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
