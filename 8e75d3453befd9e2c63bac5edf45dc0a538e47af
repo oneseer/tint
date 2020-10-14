@@ -52,6 +52,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa998ff0_e5f4365b",
+        "filename": "src/validator_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-10-14T17:12:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "98bb2488_43740ba2",
+      "revId": "8e75d3453befd9e2c63bac5edf45dc0a538e47af",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1f90fff9_812bcc7b",
@@ -65,6 +83,24 @@
       "writtenOn": "2020-10-14T15:53:35Z",
       "side": 1,
       "message": "ditto",
+      "revId": "8e75d3453befd9e2c63bac5edf45dc0a538e47af",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc9da458_a5fb16c1",
+        "filename": "src/validator_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-10-14T17:12:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f90fff9_812bcc7b",
       "revId": "8e75d3453befd9e2c63bac5edf45dc0a538e47af",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }

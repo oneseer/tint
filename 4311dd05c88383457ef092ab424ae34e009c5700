@@ -16,6 +16,24 @@
       "message": "Could you add the error number? v-0006?\nv-0006 of spec needs to be updated to \"Identifiers must be defined before use\" to include variables, constants, etc.\nOr do you think is best to add new validation rules for each of them?",
       "revId": "4311dd05c88383457ef092ab424ae34e009c5700",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c76d068_e203031a",
+        "filename": "src/type_determiner_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-10-14T17:12:35Z",
+      "side": 0,
+      "message": "Removing v-0005 and updating v-0006 is probably the right way to go.",
+      "parentUuid": "b8e6617e_7349a6d3",
+      "revId": "4311dd05c88383457ef092ab424ae34e009c5700",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
