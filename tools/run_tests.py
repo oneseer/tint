@@ -55,6 +55,13 @@ class TestCase:
     def GetResult(self, fmt):
         return self.results[fmt]
 
+    def GetReason(self):
+        with open(self.GetInputPath()) as test:
+            first_line = test.readline()
+        if ("# v-" in first_line):
+            reason = first_line[2:8]
+        return reason
+
 
 """
 The test runner, will execute a series of test cases and record the
@@ -81,40 +88,74 @@ class TestRunner:
                                               stderr=subprocess.STDOUT)
 
         except Exception as e:
-            if not tc.IsExpectedFail():
-                print("{}".format("".join(map(chr, bytearray(e.output)))))
-                print(e)
-            return False
+            failure_reason = "{}".format("".join(map(chr,
+                                                     bytearray(e.output))))
+            if tc.IsExpectedFail():
+                right_reason = tc.GetReason()
+                if (right_reason in failure_reason):
+                    return False, ""
+                else:
+                    return False, right_reason
 
-        return True
+            if not tc.IsExpectedFail():
+                print(failure_reason)
+                print(e)
+                return False, ""
+
+        return True, ""
 
     def RunTests(self):
         """Runs a set of test cases"""
         for tc in self.test_cases:
-            result = self.RunTest(tc)
+            result, reason = self.RunTest(tc)
 
-            if not tc.IsExpectedFail() and not result:
-                self.failures.append(tc.GetInputPath())
-            elif tc.IsExpectedFail() and result:
+            if not result:
+                if not tc.IsExpectedFail():
+                    print("Expected: " + tc.GetInputPath() +
+                          " to pass but failed.")
+                    self.failures.append(tc.GetInputPath())
+                else:
+                    if "v-" in reason:
+                        print("Failed for a wrong reason: " +
+                              tc.GetInputPath() +
+                              " expected with error code: " + reason)
+                        self.failures_wrong_reason.append(tc.GetInputPath())
+            elif tc.IsExpectedFail():
                 print("Expected: " + tc.GetInputPath() +
                       " to fail but passed.")
                 self.failures.append(tc.GetInputPath())
 
+    def GetUnexpectedFailures(self):
+        for failure in self.failures + self.failures_wrong_reason:
+            if failure not in self.known_failures:
+                self.unexpected_failures.append(failure)
+        return
+
     def SummarizeResults(self):
         """Prints a summarization of the test results to STDOUT"""
 
-        if len(self.failures) > 0:
-            self.failures.sort()
-
+        if len(self.failures) + len(self.unexpected_failures) > 0:
+            all_failures = self.failures + self.failures_wrong_reason
+            all_failures.sort()
             print('\nSummary of Failures:')
-            for failure in self.failures:
+            for failure in all_failures:
                 print(failure)
+
+        if len(self.unexpected_failures) > 0:
+            self.unexpected_failures.sort()
+            print('\nSummary of Unexpected Failures:')
+            for unexpected_fail in self.unexpected_failures:
+                print(unexpected_fail)
 
         print('')
         print('Test cases executed: {}'.format(len(self.test_cases)))
         print('  Successes:  {}'.format(
-            (len(self.test_cases) - len(self.failures))))
-        print('  Failures:   {}'.format(len(self.failures)))
+            (len(self.test_cases) - len(self.failures) -
+             len(self.failures_wrong_reason))))
+        print('  Failures:   {}'.format(
+            len(self.failures) + len(self.failures_wrong_reason)))
+        print('  Unexpectped Failures:  {}'.format(
+            len(self.unexpected_failures)))
         print('')
 
     def Run(self):
@@ -179,13 +220,24 @@ class TestRunner:
                         if os.path.isfile(input_path):
                             self.test_cases.append(
                                 TestCase(input_path, self.options.parse_only))
+            known_failure_file = os.path.join(self.options.build_dir, '..',
+                                              '..', 'tools',
+                                              'known_tint_failures')
+            self.known_failures = []
+            with open(known_failure_file, 'r') as f:
+                for failure_filename in f.read().splitlines():
+                    self.known_failures.append(
+                        os.path.join(self.options.test_dir, failure_filename))
 
         self.failures = []
+        self.failures_wrong_reason = []
+        self.unexpected_failures = []
 
         self.RunTests()
+        self.GetUnexpectedFailures()
         self.SummarizeResults()
 
-        return len(self.failures)
+        return not len(self.unexpected_failures)
 
 
 def main():
