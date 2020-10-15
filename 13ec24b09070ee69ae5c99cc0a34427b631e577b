@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de290514_01c07af9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-10-15T13:19:56Z",
+      "side": 1,
+      "message": "LGTM. Can we land this before the previous one? Doesn\u0027t seem like it needs to be dependent?",
+      "revId": "13ec24b09070ee69ae5c99cc0a34427b631e577b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
