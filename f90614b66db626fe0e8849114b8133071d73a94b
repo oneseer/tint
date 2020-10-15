@@ -18,6 +18,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "536e8354_dc285ac4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-10-15T21:15:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "62284813_5981ba56",
+      "revId": "f90614b66db626fe0e8849114b8133071d73a94b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "03a0519c_d62d75cb",
@@ -84,6 +102,24 @@
       "side": 1,
       "message": "At the time, the entry point syntax was outdated and they were all failing.\nNow we pass 19 out of 35.",
       "parentUuid": "eb141f31_9b0eeff7",
+      "revId": "f90614b66db626fe0e8849114b8133071d73a94b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2de2be0e_ea238fdb",
+        "filename": "tools/known_tint_failures",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-10-15T21:15:18Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "fcd34fc4_3666c10f",
       "revId": "f90614b66db626fe0e8849114b8133071d73a94b",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
