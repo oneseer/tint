@@ -125,6 +125,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3365a1e7_b46bebb5",
+        "filename": "tools/run_tests.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-10-15T13:18:47Z",
+      "side": 1,
+      "message": "Why? We know this is a pass as it failed for the right reason? So the result is `True` is it not?",
+      "parentUuid": "732fc9e1_2330eed5",
+      "revId": "f90614b66db626fe0e8849114b8133071d73a94b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3c7c6177_877b8458",
         "filename": "tools/run_tests.py",
         "patchSetId": 5
@@ -294,6 +312,24 @@
       "side": 1,
       "message": "If a tests fails and it\u0027s not suppressed (known_failure) then it\u0027s an unexpected failure.\nMy intention is to have bots run this scrips. Then as long as there\u0027s no unexpected failure, the change did not break the cts.",
       "parentUuid": "4e4f0c4a_09846b90",
+      "revId": "f90614b66db626fe0e8849114b8133071d73a94b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a64200f3_639af268",
+        "filename": "tools/run_tests.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-10-15T13:18:47Z",
+      "side": 1,
+      "message": "I don\u0027t think we should be printing suppressed tests as failures. They should just get ignored if they fail. We _should_ print suppressed test failures if they pass, and that should be considered a `failure` in terms of the bots so we make sure the suppressions file is updated before commit.\n\nSo, any failure should fail the bots.",
+      "parentUuid": "537a38d8_d852ab15",
       "revId": "f90614b66db626fe0e8849114b8133071d73a94b",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
