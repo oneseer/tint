@@ -16,6 +16,57 @@
       "message": "PTAL",
       "revId": "a1214d7c9b37fdf9f66578b2372ff7d2b95b3653",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b4c9cf0_89059bef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-10-15T21:22:08Z",
+      "side": 1,
+      "message": "lgtm w/ nits.",
+      "revId": "a1214d7c9b37fdf9f66578b2372ff7d2b95b3653",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1db0ac2_1b2e17fa",
+        "filename": "src/inspector/scalar.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-10-15T21:22:08Z",
+      "side": 1,
+      "message": "nit: ///",
+      "revId": "a1214d7c9b37fdf9f66578b2372ff7d2b95b3653",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8857a6d_93321ffa",
+        "filename": "src/inspector/scalar.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-10-15T21:22:08Z",
+      "side": 1,
+      "message": "nit: Can you add a comment per constructor otherwise doxygen will complain at me.\n\n(If you install doxygen and re-run cmake it should find it and run doxygen during the build for you)",
+      "revId": "a1214d7c9b37fdf9f66578b2372ff7d2b95b3653",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
