@@ -12,9 +12,10 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-#ifndef SRC_INSPECTOR_H_
-#define SRC_INSPECTOR_H_
+#ifndef SRC_INSPECTOR_INSPECTOR_H_
+#define SRC_INSPECTOR_INSPECTOR_H_
 
+#include <map>
 #include <memory>
 #include <string>
 #include <tuple>
@@ -22,39 +23,11 @@
 
 #include "src/ast/module.h"
 #include "src/ast/pipeline_stage.h"
+#include "src/inspector/entry_point.h"
+#include "src/inspector/scalar.h"
 
 namespace tint {
 namespace inspector {
-
-/// Container of reflection data for an entry point in the shader.
-struct EntryPoint {
-  /// Constructors
-  EntryPoint();
-  EntryPoint(EntryPoint&);
-  EntryPoint(EntryPoint&&);
-  ~EntryPoint();
-
-  /// The entry point name
-  std::string name;
-  /// The entry point stage
-  ast::PipelineStage stage = ast::PipelineStage::kNone;
-  /// The workgroup x size
-  uint32_t workgroup_size_x;
-  /// The workgroup y size
-  uint32_t workgroup_size_y;
-  /// The workgroup z size
-  uint32_t workgroup_size_z;
-  /// List of the input variable accessed via this entry point.
-  std::vector<std::string> input_variables;
-  /// List of the output variable accessed via this entry point.
-  std::vector<std::string> output_variables;
-
-  /// @returns the size of the workgroup in {x,y,z} format
-  std::tuple<uint32_t, uint32_t, uint32_t> workgroup_size() {
-    return std::tuple<uint32_t, uint32_t, uint32_t>(
-        workgroup_size_x, workgroup_size_y, workgroup_size_z);
-  }
-};
 
 /// Extracts information from a module
 class Inspector {
@@ -72,6 +45,9 @@ class Inspector {
   /// @returns vector of entry point information
   std::vector<EntryPoint> GetEntryPoints();
 
+  /// @returns map of const_id to initial value
+  std::map<uint32_t, Scalar> GetConstantIDs();
+
  private:
   const ast::Module& module_;
   std::string error_;
@@ -80,4 +56,4 @@ class Inspector {
 }  // namespace inspector
 }  // namespace tint
 
-#endif  // SRC_INSPECTOR_H_
+#endif  // SRC_INSPECTOR_INSPECTOR_H_
