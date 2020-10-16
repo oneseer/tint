@@ -179,6 +179,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9c91089d_d4561388",
+        "filename": "tools/run_tests.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2020-10-16T15:28:14Z",
+      "side": 1,
+      "message": "In that case I also need to update what we do if there is no expectation, ie. the return True on line 105. (if IsExpectedFalie() return false).\nI just think it\u0027s easier to separate these. A sub-function to run the test and return the result, a function to evaluate the result and reason based on exceptions.",
+      "parentUuid": "3365a1e7_b46bebb5",
+      "revId": "f90614b66db626fe0e8849114b8133071d73a94b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3c7c6177_877b8458",
         "filename": "tools/run_tests.py",
         "patchSetId": 5
@@ -366,6 +384,24 @@
       "side": 1,
       "message": "I don\u0027t think we should be printing suppressed tests as failures. They should just get ignored if they fail. We _should_ print suppressed test failures if they pass, and that should be considered a `failure` in terms of the bots so we make sure the suppressions file is updated before commit.\n\nSo, any failure should fail the bots.",
       "parentUuid": "537a38d8_d852ab15",
+      "revId": "f90614b66db626fe0e8849114b8133071d73a94b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25b3f4ec_73283452",
+        "filename": "tools/run_tests.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2020-10-16T15:28:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a64200f3_639af268",
       "revId": "f90614b66db626fe0e8849114b8133071d73a94b",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
