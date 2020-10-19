@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1da1f72e_2f08df5f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-10-19T14:59:18Z",
+      "side": 1,
+      "message": "@rharrison can you give this a python review?",
+      "revId": "7b27f0f4b90b8381495db771704e2f81cbde09dc",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b97cd64c_8cfd9f7d",
+        "filename": "tools/run_tests.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-10-19T14:59:18Z",
+      "side": 1,
+      "message": "nit: true",
+      "revId": "7b27f0f4b90b8381495db771704e2f81cbde09dc",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16a54bee_09da0ca9",
+        "filename": "tools/run_tests.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-10-19T14:59:18Z",
+      "side": 1,
+      "message": "nit: Unexpected",
+      "revId": "7b27f0f4b90b8381495db771704e2f81cbde09dc",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
