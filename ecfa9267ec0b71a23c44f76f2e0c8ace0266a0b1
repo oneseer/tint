@@ -39,6 +39,30 @@
       },
       "revId": "ecfa9267ec0b71a23c44f76f2e0c8ace0266a0b1",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3824142_2967642e",
+        "filename": "src/reader/spirv/parser_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 939,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-10-19T14:55:53Z",
+      "side": 1,
+      "message": "Done. Caught that the first time I wrote this CL, but appear to have missed it the second time ....",
+      "parentUuid": "a0afdcec_5fd777f5",
+      "range": {
+        "startLine": 939,
+        "startChar": 24,
+        "endLine": 939,
+        "endChar": 32
+      },
+      "revId": "ecfa9267ec0b71a23c44f76f2e0c8ace0266a0b1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
