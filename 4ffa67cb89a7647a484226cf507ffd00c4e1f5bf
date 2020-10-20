@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "794ee39d_627e2177",
+        "filename": "tools/run_tests.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2020-10-20T15:24:29Z",
+      "side": 1,
+      "message": "nit: in matches an occurance of \"# v-\" anywhere in the string, but it appears your code below assumes that it is at the beginning, consider using startswith() instead.",
+      "revId": "4ffa67cb89a7647a484226cf507ffd00c4e1f5bf",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46f1be3c_475c2982",
+        "filename": "tools/run_tests.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2020-10-20T15:24:29Z",
+      "side": 1,
+      "message": "nit: I think this bubbles up from GetReason, so the v- that we are looking for is at the beginning of the line, so startswith can be used.",
+      "revId": "4ffa67cb89a7647a484226cf507ffd00c4e1f5bf",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e19562e_bf78e8cb",
+        "filename": "tools/run_tests.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2020-10-20T15:24:29Z",
+      "side": 1,
+      "message": "nit: \u0027if len(self.unexpected_failures):\u0027 is the pythonic/idiomatic way to write this since len can never be less than 0.",
+      "revId": "4ffa67cb89a7647a484226cf507ffd00c4e1f5bf",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5b368e5_4ea86cf7",
+        "filename": "tools/run_tests.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2020-10-20T15:24:29Z",
+      "side": 1,
+      "message": "nit: same as above, don\u0027t need \u003e 0",
+      "range": {
+        "startLine": 149,
+        "startChar": 1,
+        "endLine": 149,
+        "endChar": 2
+      },
+      "revId": "4ffa67cb89a7647a484226cf507ffd00c4e1f5bf",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be7e46de_a9add39a",
+        "filename": "tools/run_tests.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2020-10-20T15:24:29Z",
+      "side": 1,
+      "message": "I would prefer adding another flag to options for the known failures files directory instead of re-using the build directory flag, since this code currently implicitly hardcodes that build directory to being two-levels below the root of the checkout, i.e. it doesn\u0027t allow for a user to have their build directory in \u0027out/\u0027 instead of \u0027out/Debug\u0027, or to do an out of tree build.",
+      "revId": "4ffa67cb89a7647a484226cf507ffd00c4e1f5bf",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
