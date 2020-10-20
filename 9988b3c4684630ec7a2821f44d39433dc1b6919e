@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4903bcb_2aaaa066",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-10-20T21:13:35Z",
+      "side": 1,
+      "message": "PTAL. This is a bit gross, but I\u0027m not sure if a better way to handle it given we use the type_name for dedupe and these are different types in WGSL.",
+      "revId": "9988b3c4684630ec7a2821f44d39433dc1b6919e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
