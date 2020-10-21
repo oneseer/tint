@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5db15999_febb2dec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-10-21T18:42:36Z",
+      "side": 1,
+      "message": "PTAL. Dawn, CTS and webgpu-samples changes have all landed.",
+      "revId": "bc651aafcce33efdc0740432a17be80ea7940f6a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
