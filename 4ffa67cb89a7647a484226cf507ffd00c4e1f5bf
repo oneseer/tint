@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d59fff76_44d175b5",
+        "filename": "tools/run_tests.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2020-10-21T17:55:46Z",
+      "side": 1,
+      "message": "yes, done in the latest patch.",
+      "parentUuid": "89f3e016_83fab9df",
+      "revId": "4ffa67cb89a7647a484226cf507ffd00c4e1f5bf",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0e19562e_bf78e8cb",
         "filename": "tools/run_tests.py",
         "patchSetId": 12
