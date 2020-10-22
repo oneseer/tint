@@ -29,6 +29,13 @@
 namespace tint {
 namespace inspector {
 
+// Container for information about how a resource is bound
+typedef struct ResourceBinding {
+  uint32_t binding_group;  // aka set
+  uint32_t binding_number;
+  uint64_t min_buffer_binding_size;
+} ResourceBinding;
+
 /// Extracts information from a module
 class Inspector {
  public:
@@ -47,6 +54,11 @@ class Inspector {
 
   /// @returns map of const_id to initial value
   std::map<uint32_t, Scalar> GetConstantIDs();
+
+  /// @param entry_point name of the entry point to get information about.
+  /// @returns vector of all of the bindings for Uniform buffers.
+  std::vector<ResourceBinding> GetUniformBufferResourceBindings(
+      const std::string& entry_point);
 
  private:
   const ast::Module& module_;
