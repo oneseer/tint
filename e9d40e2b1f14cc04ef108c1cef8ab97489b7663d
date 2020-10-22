@@ -16,6 +16,142 @@
       "message": "PTAL",
       "revId": "e9d40e2b1f14cc04ef108c1cef8ab97489b7663d",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b5d2a08_d3f136b1",
+        "filename": "BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-10-22T17:42:00Z",
+      "side": 1,
+      "message": "Files missing?",
+      "revId": "e9d40e2b1f14cc04ef108c1cef8ab97489b7663d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b4e6d01_45164dc1",
+        "filename": "src/ast/type/struct_type.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-10-22T17:42:00Z",
+      "side": 1,
+      "message": "Maybe add a comment that if there is no offset decoration then this is not host-sharable so we don\u0027t return a value?",
+      "revId": "e9d40e2b1f14cc04ef108c1cef8ab97489b7663d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85373624_889ef407",
+        "filename": "src/inspector/inspector.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-10-22T17:42:00Z",
+      "side": 1,
+      "message": "```\nauto* func \u003d module_. FindFunctionByName(entry_point);\nif (!func || !func-\u003eIsEntryPoint()) {\n ... error\n}\n```",
+      "revId": "e9d40e2b1f14cc04ef108c1cef8ab97489b7663d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7734d395_a867e067",
+        "filename": "src/inspector/inspector.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-10-22T17:42:00Z",
+      "side": 1,
+      "message": "nit: \u003d nullptr",
+      "revId": "e9d40e2b1f14cc04ef108c1cef8ab97489b7663d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "768f6ae0_2cf10d9c",
+        "filename": "src/inspector/inspector_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-10-22T17:42:00Z",
+      "side": 1,
+      "message": "nit: AddIn",
+      "revId": "e9d40e2b1f14cc04ef108c1cef8ab97489b7663d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03316034_810367ea",
+        "filename": "src/inspector/inspector_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-10-22T17:42:00Z",
+      "side": 1,
+      "message": "nit: param",
+      "revId": "e9d40e2b1f14cc04ef108c1cef8ab97489b7663d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fc2dc01_32902a3d",
+        "filename": "src/inspector/inspector_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 795,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-10-22T17:42:00Z",
+      "side": 1,
+      "message": "nit: check error value",
+      "revId": "e9d40e2b1f14cc04ef108c1cef8ab97489b7663d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "879e9fc1_20484a88",
+        "filename": "src/inspector/inspector_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 814,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-10-22T17:42:00Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "e9d40e2b1f14cc04ef108c1cef8ab97489b7663d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
