@@ -228,6 +228,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "59e6de3d_d68b73e8",
+        "filename": "src/inspector/inspector_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-10-22T18:12:42Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a8d7e0e0_85c414dd",
+      "revId": "e9d40e2b1f14cc04ef108c1cef8ab97489b7663d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4fc2dc01_32902a3d",
