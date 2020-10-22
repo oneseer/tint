@@ -18,6 +18,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "52bf89e6_64b9be25",
+        "filename": "src/inspector/inspector.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2020-10-22T18:51:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16d31a03_60afa790",
+      "revId": "a00e0c8d503e258a47303b00dc00bc0c5f4b0e9a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8b4e60c1_97e70500",
@@ -35,6 +53,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b250c3b6_70bc0cd1",
+        "filename": "src/inspector/inspector.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2020-10-22T18:51:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b4e60c1_97e70500",
+      "revId": "a00e0c8d503e258a47303b00dc00bc0c5f4b0e9a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b341d849_bd26d62c",
@@ -48,6 +84,24 @@
       "writtenOn": "2020-10-22T18:12:42Z",
       "side": 1,
       "message": "Do these names match the dawn side? Why not use binding and set here?",
+      "revId": "a00e0c8d503e258a47303b00dc00bc0c5f4b0e9a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a4b936a_ca0d2899",
+        "filename": "src/inspector/inspector.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2020-10-22T18:51:16Z",
+      "side": 1,
+      "message": "The WebGPU API doc and Dawn use bind group \u0026 binding, so I am going to standardize on that.",
+      "parentUuid": "b341d849_bd26d62c",
       "revId": "a00e0c8d503e258a47303b00dc00bc0c5f4b0e9a",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
