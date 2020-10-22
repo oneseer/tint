@@ -25,6 +25,7 @@
 #include "src/ast/null_literal.h"
 #include "src/ast/scalar_constructor_expression.h"
 #include "src/ast/sint_literal.h"
+#include "src/ast/type/struct_type.h"
 #include "src/ast/uint_literal.h"
 
 namespace tint {
@@ -129,6 +130,51 @@ std::map<uint32_t, Scalar> Inspector::GetConstantIDs() {
     }
 
     result[constant_id] = Scalar();
+  }
+
+  return result;
+}
+
+std::vector<ResourceBinding> Inspector::GetUniformBufferResourceBindings(
+    const std::string& entry_point) {
+  std::vector<ResourceBinding> result;
+  bool found_ep = false;
+  for (auto& func : module_.functions()) {
+    if (func->name() != entry_point) {
+      continue;
+    }
+
+    found_ep = true;
+    if (!func->IsEntryPoint()) {
+      error_ += entry_point + " is not an entry point!";
+      break;
+    }
+
+    for (auto& ruv : func->referenced_uniform_variables()) {
+      ResourceBinding entry;
+      ast::Variable* var;
+      ast::Function::BindingInfo binding_info;
+      std::tie(var, binding_info) = ruv;
+      if (!var->type()->IsStruct()) {
+        continue;
+      }
+
+      if (!var->type()->AsStruct()->IsBlockDecorated()) {
+        continue;
+      }
+
+      entry.binding_group = binding_info.set->value();
+      entry.binding_number = binding_info.binding->value();
+      entry.min_buffer_binding_size = var->type()->MinBufferBindingSize();
+
+      result.push_back(std::move(entry));
+    }
+
+    break;
+  }
+
+  if (!found_ep) {
+    error_ += entry_point + " was not found!";
   }
 
   return result;

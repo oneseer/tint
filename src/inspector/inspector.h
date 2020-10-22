@@ -24,6 +24,7 @@
 #include "src/ast/module.h"
 #include "src/ast/pipeline_stage.h"
 #include "src/inspector/entry_point.h"
+#include "src/inspector/resource_binding.h"
 #include "src/inspector/scalar.h"
 
 namespace tint {
@@ -47,6 +48,11 @@ class Inspector {
 
   /// @returns map of const_id to initial value
   std::map<uint32_t, Scalar> GetConstantIDs();
+
+  /// @param entry_point name of the entry point to get information about.
+  /// @returns vector of all of the bindings for Uniform buffers.
+  std::vector<ResourceBinding> GetUniformBufferResourceBindings(
+      const std::string& entry_point);
 
  private:
   const ast::Module& module_;
