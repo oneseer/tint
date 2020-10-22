@@ -377,6 +377,8 @@ source_set("libtint_core_src") {
     "src/inspector/entry_point.h",
     "src/inspector/inspector.cc",
     "src/inspector/inspector.h",
+    "src/inspector/resource_binding.cc",
+    "src/inspector/resource_binding.h",
     "src/inspector/scalar.cc",
     "src/inspector/scalar.h",
     "src/reader/reader.cc",
