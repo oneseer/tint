@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e94aca3c_950d4430",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1996,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-10-23T17:37:47Z",
+      "side": 1,
+      "message": "Is this in the spec, or planned? Can we create an issue somewhere to make sure this gets into the spec?",
+      "revId": "17064da62356b7546c70f2503b5928de5b6dfa07",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
