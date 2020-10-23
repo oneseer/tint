@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e044a7d_f7f15240",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-10-23T15:36:23Z",
+      "side": 1,
+      "message": "Without this change, I was getting a warning from Clang on Mac, where it said that the memo variable needed an exit-time-destructor (in order to avoid leaking the data).\n\nThis is in a test helper class, so I made the table a member variable.\nThat will clean it up at the end of each test.  This also keeps tests isolated from each other.",
+      "revId": "5b155d885be1df8216b5ce36d6177af054f5a1d4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
