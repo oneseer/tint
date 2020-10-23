@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a13b772d_ca089a1d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-10-23T17:03:18Z",
+      "side": 1,
+      "message": "This is requires so the AST dump can show the difference between a const decl and a function-scope var decl without storage class.",
+      "revId": "ff5784baef9f9c05b83a2d03b3ef62b140ae2fc8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
