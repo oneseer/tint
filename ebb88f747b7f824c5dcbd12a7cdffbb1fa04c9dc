@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb1846d1_80006e7d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-10-24T13:25:17Z",
+      "side": 1,
+      "message": "I think you need to merge the follow-on CL into this one in order to get the tests passing again.",
+      "revId": "ebb88f747b7f824c5dcbd12a7cdffbb1fa04c9dc",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
