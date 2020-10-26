@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed2dd50e_60320d5e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-10-26T14:12:08Z",
+      "side": 1,
+      "message": "Absorbed https://dawn-review.googlesource.com/c/tint/+/30925/ into this CL.",
+      "revId": "190d304f5d59ee4e73ab0534c07cc5846d90c5d9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
