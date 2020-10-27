@@ -52,6 +52,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "129f2d66_55d13f99",
+        "filename": "src/ast/type/array_type.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2020-10-27T17:56:29Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8b363893_85b0c3f2",
+      "revId": "0a76540c54d0fa1b6151444103605711f946502d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "33920c1b_b0cfdcc7",
@@ -65,6 +83,24 @@
       "writtenOn": "2020-10-27T16:27:49Z",
       "side": 1,
       "message": "https://dawn-review.googlesource.com/c/tint/+/31060 should have the AST you need for this.",
+      "revId": "0a76540c54d0fa1b6151444103605711f946502d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b98b37c_420061b6",
+        "filename": "src/inspector/inspector.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2020-10-27T17:56:29Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "33920c1b_b0cfdcc7",
       "revId": "0a76540c54d0fa1b6151444103605711f946502d",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -86,6 +122,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ca18293_8cc4bc5c",
+        "filename": "src/inspector/inspector.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2020-10-27T17:56:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4f2b131_93e3eeae",
+      "revId": "0a76540c54d0fa1b6151444103605711f946502d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a28aba93_36a24b80",
@@ -99,6 +153,24 @@
       "writtenOn": "2020-10-27T16:27:49Z",
       "side": 1,
       "message": "Private methods don\u0027t require doxy, so up to you if you want to keep this or not.",
+      "revId": "0a76540c54d0fa1b6151444103605711f946502d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d9b4521_f9692ecf",
+        "filename": "src/inspector/inspector.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2020-10-27T17:56:29Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a28aba93_36a24b80",
       "revId": "0a76540c54d0fa1b6151444103605711f946502d",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
