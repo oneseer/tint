@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b39a9575_0ba14591",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-10-27T16:22:54Z",
+      "side": 1,
+      "message": "LGTM w/ nit.",
+      "revId": "8a16a6569a4d3f031e74ff5b87233e3856b7a0fd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f56c8c22_9fb78b29",
+        "filename": "src/validator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-10-27T16:22:54Z",
+      "side": 1,
+      "message": "There should be a blank line before this include and after the unordered_set include",
+      "revId": "8a16a6569a4d3f031e74ff5b87233e3856b7a0fd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
