@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e71d9b79_7c2ebfd1",
+        "filename": "src/writer/spirv/builder_function_variable_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-10-27T19:10:57Z",
+      "side": 1,
+      "message": "I\u0027m hoping to stick with this direction until we find drivers which break. We should get CTS tests in place to cover this.",
+      "parentUuid": "a356b4b5_23e5f950",
+      "range": {
+        "startLine": 229,
+        "startChar": 2,
+        "endLine": 229,
+        "endChar": 70
+      },
+      "revId": "03a6cbfd0b6e6673727290a2eca3db39238f505f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3e111618_ec8d99cb",
         "filename": "src/writer/spirv/builder_function_variable_test.cc",
         "patchSetId": 2
@@ -83,6 +107,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "319e7d54_4c979d05",
+        "filename": "src/writer/spirv/builder_function_variable_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-10-27T19:10:57Z",
+      "side": 1,
+      "message": "No, in theory these should be block decorated, but for purposes of the test it doesn\u0027t matter.",
+      "parentUuid": "3e111618_ec8d99cb",
+      "range": {
+        "startLine": 276,
+        "startChar": 13,
+        "endLine": 276,
+        "endChar": 31
+      },
+      "revId": "03a6cbfd0b6e6673727290a2eca3db39238f505f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8d1cd9f3_43e06645",
         "filename": "src/writer/spirv/builder_global_variable_test.cc",
         "patchSetId": 2
@@ -94,6 +142,24 @@
       "writtenOn": "2020-10-27T19:00:53Z",
       "side": 1,
       "message": "I suspect this will go away?",
+      "revId": "03a6cbfd0b6e6673727290a2eca3db39238f505f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5dc899f3_239be429",
+        "filename": "src/writer/spirv/builder_global_variable_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-10-27T19:10:57Z",
+      "side": 1,
+      "message": "Why?\n\n`var\u003cstorage\u003e b : [[access(read)]] A` \n\nis valid, is it not?",
+      "parentUuid": "8d1cd9f3_43e06645",
       "revId": "03a6cbfd0b6e6673727290a2eca3db39238f505f",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
