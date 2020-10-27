@@ -166,6 +166,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8ef3e38d_bbfaece3",
+        "filename": "src/writer/spirv/builder_global_variable_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-10-27T19:50:17Z",
+      "side": 1,
+      "message": "It\u0027s the fact that it\u0027s function storage class.\n\nIf it\u0027s kStorage storage class, then that\u0027s what we\u0027ll see.",
+      "parentUuid": "5dc899f3_239be429",
+      "revId": "03a6cbfd0b6e6673727290a2eca3db39238f505f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8bee4cdd_d03b82b0",
         "filename": "src/writer/spirv/builder_global_variable_test.cc",
         "patchSetId": 2
@@ -177,6 +195,24 @@
       "writtenOn": "2020-10-27T19:00:53Z",
       "side": 1,
       "message": "I suspect this will go away.",
+      "revId": "03a6cbfd0b6e6673727290a2eca3db39238f505f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d60e6ce2_f2c651ba",
+        "filename": "src/writer/spirv/builder_global_variable_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 550,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-10-27T19:50:17Z",
+      "side": 1,
+      "message": "Actually, write-only storage buffer is not a thing in Vulkan. It shouldn\u0027t be a thing in WGSL.\n\nDid you mean kReadWrite?",
+      "parentUuid": "8bee4cdd_d03b82b0",
       "revId": "03a6cbfd0b6e6673727290a2eca3db39238f505f",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
