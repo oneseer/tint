@@ -59,25 +59,25 @@ TEST_F(AliasTypeTest, TypeName) {
   EXPECT_EQ(at.type_name(), "__alias_Particle__i32");
 }
 
-TEST_F(AliasTypeTest, UnwrapAliasesIfNeeded) {
+TEST_F(AliasTypeTest, UnwrapIfNeeded) {
   U32Type u32;
   AliasType a{"a_type", &u32};
   EXPECT_EQ(a.name(), "a_type");
   EXPECT_EQ(a.type(), &u32);
-  EXPECT_EQ(a.UnwrapAliasesIfNeeded(), &u32);
-  EXPECT_EQ(u32.UnwrapAliasesIfNeeded(), &u32);
+  EXPECT_EQ(a.UnwrapIfNeeded(), &u32);
+  EXPECT_EQ(u32.UnwrapIfNeeded(), &u32);
 }
 
-TEST_F(AliasTypeTest, UnwrapAliasesIfNeeded_MultiLevel) {
+TEST_F(AliasTypeTest, UnwrapIfNeeded_MultiLevel) {
   U32Type u32;
   AliasType a{"a_type", &u32};
   AliasType aa{"aa_type", &a};
   EXPECT_EQ(aa.name(), "aa_type");
   EXPECT_EQ(aa.type(), &a);
-  EXPECT_EQ(aa.UnwrapAliasesIfNeeded(), &u32);
+  EXPECT_EQ(aa.UnwrapIfNeeded(), &u32);
 }
 
-TEST_F(AliasTypeTest, UnwrapAliasPtrAlias_TwiceAliasPointerTwiceAlias) {
+TEST_F(AliasTypeTest, UnwrapAll_TwiceAliasPointerTwiceAlias) {
   U32Type u32;
   AliasType a{"a_type", &u32};
   AliasType aa{"aa_type", &a};
@@ -86,23 +86,21 @@ TEST_F(AliasTypeTest, UnwrapAliasPtrAlias_TwiceAliasPointerTwiceAlias) {
   AliasType aapaa{"aapaa_type", &apaa};
   EXPECT_EQ(aapaa.name(), "aapaa_type");
   EXPECT_EQ(aapaa.type(), &apaa);
-  EXPECT_EQ(aapaa.UnwrapAliasPtrAlias(), &u32);
-  EXPECT_EQ(u32.UnwrapAliasPtrAlias(), &u32);
+  EXPECT_EQ(aapaa.UnwrapAll(), &u32);
+  EXPECT_EQ(u32.UnwrapAll(), &u32);
 }
 
-TEST_F(AliasTypeTest,
-       UnwrapAliasPtrAlias_SecondConsecutivePointerBlocksWUnrapping) {
+TEST_F(AliasTypeTest, UnwrapAll_SecondConsecutivePointerBlocksWUnrapping) {
   U32Type u32;
   AliasType a{"a_type", &u32};
   AliasType aa{"aa_type", &a};
   PointerType paa{&aa, StorageClass::kUniform};
   PointerType ppaa{&paa, StorageClass::kUniform};
   AliasType appaa{"appaa_type", &ppaa};
-  EXPECT_EQ(appaa.UnwrapAliasPtrAlias(), &paa);
+  EXPECT_EQ(appaa.UnwrapAll(), &paa);
 }
 
-TEST_F(AliasTypeTest,
-       UnwrapAliasPtrAlias_SecondNonConsecutivePointerBlocksWUnrapping) {
+TEST_F(AliasTypeTest, UnwrapAll_SecondNonConsecutivePointerBlocksWUnrapping) {
   U32Type u32;
   AliasType a{"a_type", &u32};
   AliasType aa{"aa_type", &a};
@@ -111,7 +109,7 @@ TEST_F(AliasTypeTest,
   AliasType aapaa{"aapaa_type", &apaa};
   PointerType paapaa{&aapaa, StorageClass::kUniform};
   AliasType apaapaa{"apaapaa_type", &paapaa};
-  EXPECT_EQ(apaapaa.UnwrapAliasPtrAlias(), &paa);
+  EXPECT_EQ(apaapaa.UnwrapAll(), &paa);
 }
 
 }  // namespace
