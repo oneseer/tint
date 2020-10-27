@@ -16,6 +16,80 @@
       "message": "PTAL",
       "revId": "c04f5d9ae205b2cd467836ba4d7aafe65f6e8088",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c13d30d_58bd443a",
+        "filename": "src/ast/expression.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-10-27T20:31:23Z",
+      "side": 1,
+      "message": "nit: alias or access-controlled",
+      "range": {
+        "startLine": 39,
+        "startChar": 46,
+        "endLine": 39,
+        "endChar": 51
+      },
+      "revId": "c04f5d9ae205b2cd467836ba4d7aafe65f6e8088",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c20e34a8_066cc25c",
+        "filename": "src/ast/type/alias_type_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-10-27T20:31:23Z",
+      "side": 1,
+      "message": "Please add a test to show:\n\n- unwrapping an AccessControl.\n- unwrapping mixture of Alias and AccessControl.",
+      "revId": "c04f5d9ae205b2cd467836ba4d7aafe65f6e8088",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9f5d6ca_43e78201",
+        "filename": "src/ast/type/alias_type_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-10-27T20:31:23Z",
+      "side": 1,
+      "message": "Please add a test to show:\n\n- unwrapping an AccessControl before Ptr\n- unwrapping an Ptr before AccessControl.",
+      "revId": "c04f5d9ae205b2cd467836ba4d7aafe65f6e8088",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09053c2d_b4fc5748",
+        "filename": "src/ast/type/type.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-10-27T20:31:23Z",
+      "side": 1,
+      "message": "I suspect I\u0027ll have to return to these comments repeatedly. But my alternative names are worse.",
+      "revId": "c04f5d9ae205b2cd467836ba4d7aafe65f6e8088",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
