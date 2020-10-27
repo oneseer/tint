@@ -25,7 +25,10 @@
 #include "src/ast/scalar_constructor_expression.h"
 #include "src/ast/set_decoration.h"
 #include "src/ast/storage_class.h"
+#include "src/ast/struct.h"
+#include "src/ast/type/access_control_type.h"
 #include "src/ast/type/f32_type.h"
+#include "src/ast/type/struct_type.h"
 #include "src/ast/type/vector_type.h"
 #include "src/ast/type_constructor_expression.h"
 #include "src/ast/variable.h"
@@ -206,6 +209,159 @@ TEST_F(BuilderTest, FunctionVar_Const) {
 %3 = OpConstant %2 1
 %4 = OpConstant %2 3
 %5 = OpConstantComposite %1 %3 %3 %4
+)");
+}
+
+TEST_F(BuilderTest, FunctionVar_DeclReadOnly) {
+  // struct A {}
+  // var b : [[access(read)]] A
+
+  ast::type::StructType A("A", std::make_unique<ast::Struct>());
+  ast::type::AccessControlType ac{ast::type::AccessControl::kReadOnly, &A};
+
+  ast::Variable var("b", ast::StorageClass::kFunction, &ac);
+
+  ast::Module mod;
+  Builder b(&mod);
+  b.push_function(Function{});
+  EXPECT_TRUE(b.GenerateFunctionVariable(&var)) << b.error();
+
+  EXPECT_EQ(DumpInstructions(b.annots()), R"(OpDecorate %1 NonWritable
+)");
+  EXPECT_EQ(DumpInstructions(b.debug()), R"(OpName %3 "A"
+OpName %1 "b"
+)");
+  EXPECT_EQ(DumpInstructions(b.types()), R"(%3 = OpTypeStruct
+%2 = OpTypePointer Function %3
+%4 = OpConstantNull %3
+)");
+  EXPECT_EQ(DumpInstructions(b.functions()[0].variables()),
+            R"(%1 = OpVariable %2 Function %4
+)");
+}
+
+TEST_F(BuilderTest, FunctionVar_DeclWriteOnly) {
+  // struct A {}
+  // # This isn't valid WGSL, but allows us to test WriteOnly which will be
+  // # attached to storage textures
+  // var b : [[access(write)]] A
+
+  ast::type::StructType A("A", std::make_unique<ast::Struct>());
+  ast::type::AccessControlType ac{ast::type::AccessControl::kWriteOnly, &A};
+
+  ast::Variable var("b", ast::StorageClass::kFunction, &ac);
+
+  ast::Module mod;
+  Builder b(&mod);
+  b.push_function(Function{});
+  EXPECT_TRUE(b.GenerateFunctionVariable(&var)) << b.error();
+
+  EXPECT_EQ(DumpInstructions(b.annots()), R"(OpDecorate %1 NonReadable
+)");
+  EXPECT_EQ(DumpInstructions(b.debug()), R"(OpName %3 "A"
+OpName %1 "b"
+)");
+  EXPECT_EQ(DumpInstructions(b.types()), R"(%3 = OpTypeStruct
+%2 = OpTypePointer Function %3
+%4 = OpConstantNull %3
+)");
+  EXPECT_EQ(DumpInstructions(b.functions()[0].variables()),
+            R"(%1 = OpVariable %2 Function %4
+)");
+}
+
+TEST_F(BuilderTest, FunctionVar_TypeAliasDeclReadOnly) {
+  // struct A {}
+  // type B = A;
+  // var b : [[access(read)]] B
+
+  ast::type::StructType A("A", std::make_unique<ast::Struct>());
+  ast::type::AliasType B("B", &A);
+  ast::type::AccessControlType ac{ast::type::AccessControl::kReadOnly, &B};
+
+  ast::Variable var("b", ast::StorageClass::kFunction, &ac);
+
+  ast::Module mod;
+  Builder b(&mod);
+  b.push_function(Function{});
+  EXPECT_TRUE(b.GenerateFunctionVariable(&var)) << b.error();
+
+  EXPECT_EQ(DumpInstructions(b.annots()), R"(OpDecorate %1 NonWritable
+)");
+  EXPECT_EQ(DumpInstructions(b.debug()), R"(OpName %3 "A"
+OpName %1 "b"
+)");
+  EXPECT_EQ(DumpInstructions(b.types()), R"(%3 = OpTypeStruct
+%2 = OpTypePointer Function %3
+%4 = OpConstantNull %3
+)");
+  EXPECT_EQ(DumpInstructions(b.functions()[0].variables()),
+            R"(%1 = OpVariable %2 Function %4
+)");
+}
+
+TEST_F(BuilderTest, FunctionVar_TypeAliasAssignReadOnly) {
+  // struct A {}
+  // type B = [[access(read)]] A;
+  // var b : B
+
+  ast::type::StructType A("A", std::make_unique<ast::Struct>());
+  ast::type::AccessControlType ac{ast::type::AccessControl::kReadOnly, &A};
+  ast::type::AliasType B("B", &ac);
+
+  ast::Variable var("b", ast::StorageClass::kFunction, &B);
+
+  ast::Module mod;
+  Builder b(&mod);
+  b.push_function(Function{});
+  EXPECT_TRUE(b.GenerateFunctionVariable(&var)) << b.error();
+
+  EXPECT_EQ(DumpInstructions(b.annots()), R"(OpDecorate %1 NonWritable
+)");
+  EXPECT_EQ(DumpInstructions(b.debug()), R"(OpName %3 "A"
+OpName %1 "b"
+)");
+  EXPECT_EQ(DumpInstructions(b.types()), R"(%3 = OpTypeStruct
+%2 = OpTypePointer Function %3
+%4 = OpConstantNull %3
+)");
+  EXPECT_EQ(DumpInstructions(b.functions()[0].variables()),
+            R"(%1 = OpVariable %2 Function %4
+)");
+}
+
+TEST_F(BuilderTest, FunctionVar_TwoVarDeclReadOnly) {
+  // struct A {}
+  // var b : [[access(read)]] A
+  // var c : [[access(read_write)]] A
+
+  ast::type::StructType A("A", std::make_unique<ast::Struct>());
+  ast::type::AccessControlType read{ast::type::AccessControl::kReadOnly, &A};
+  ast::type::AccessControlType rw{ast::type::AccessControl::kReadWrite, &A};
+
+  ast::Variable var_b("b", ast::StorageClass::kFunction, &read);
+  ast::Variable var_c("c", ast::StorageClass::kFunction, &rw);
+
+  ast::Module mod;
+  Builder b(&mod);
+  b.push_function(Function{});
+  EXPECT_TRUE(b.GenerateFunctionVariable(&var_b)) << b.error();
+  EXPECT_TRUE(b.GenerateFunctionVariable(&var_c)) << b.error();
+
+  EXPECT_EQ(DumpInstructions(b.annots()), R"(OpDecorate %1 NonWritable
+)");
+  EXPECT_EQ(DumpInstructions(b.debug()), R"(OpName %3 "A"
+OpName %1 "b"
+OpName %5 "c"
+)");
+  EXPECT_EQ(DumpInstructions(b.types()), R"(%3 = OpTypeStruct
+%2 = OpTypePointer Function %3
+%4 = OpConstantNull %3
+%6 = OpConstantNull %3
+)");
+  EXPECT_EQ(DumpInstructions(b.functions()[0].variables()),
+            R"(%1 = OpVariable %2 Function %4
+%5 = OpVariable %2 Function %6
 )");
 }
 
