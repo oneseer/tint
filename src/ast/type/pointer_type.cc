@@ -14,6 +14,8 @@
 
 #include "src/ast/type/pointer_type.h"
 
+#include "src/ast/type/access_control_type.h"
+
 namespace tint {
 namespace ast {
 namespace type {
@@ -31,7 +33,13 @@ uint64_t PointerType::MinBufferBindingSize() const {
 
 std::string PointerType::type_name() const {
   std::ostringstream out;
-  out << "__ptr_" << storage_class_ << subtype_->type_name();
+  out << "__ptr_" << storage_class_;
+
+  if (subtype_->IsAccessControl()) {
+    out << subtype_->AsAccessControl()->type()->type_name();
+  } else {
+    out << subtype_->UnwrapAliasesIfNeeded()->type_name();
+  }
   return out.str();
 }
 

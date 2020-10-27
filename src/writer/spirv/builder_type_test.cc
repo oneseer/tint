@@ -20,6 +20,7 @@
 #include "src/ast/struct.h"
 #include "src/ast/struct_member.h"
 #include "src/ast/struct_member_offset_decoration.h"
+#include "src/ast/type/access_control_type.h"
 #include "src/ast/type/alias_type.h"
 #include "src/ast/type/array_type.h"
 #include "src/ast/type/bool_type.h"
@@ -251,6 +252,26 @@ TEST_F(BuilderTest_Type, ReturnsGeneratedI32) {
   ASSERT_FALSE(b.has_error()) << b.error();
   EXPECT_EQ(b.GenerateTypeIfNeeded(&i32), 1u);
   ASSERT_FALSE(b.has_error()) << b.error();
+}
+
+TEST_F(BuilderTest_Type, Returns_SameTypeForAccessControl) {
+  ast::type::I32Type i32;
+  ast::type::F32Type f32;
+  ast::type::AccessControlType ac(ast::type::AccessControl::kReadOnly, &i32);
+
+  ast::Module mod;
+  Builder b(&mod);
+  EXPECT_EQ(b.GenerateTypeIfNeeded(&ac), 1u);
+  ASSERT_FALSE(b.has_error()) << b.error();
+  EXPECT_EQ(b.GenerateTypeIfNeeded(&f32), 2u);
+  ASSERT_FALSE(b.has_error()) << b.error();
+  EXPECT_EQ(b.GenerateTypeIfNeeded(&i32), 1u);
+  ASSERT_FALSE(b.has_error()) << b.error();
+
+  ASSERT_EQ(b.types().size(), 2u);
+  EXPECT_EQ(DumpInstructions(b.types()), R"(%1 = OpTypeInt 32 1
+%2 = OpTypeFloat 32
+)");
 }
 
 TEST_F(BuilderTest_Type, GenerateMatrix) {
