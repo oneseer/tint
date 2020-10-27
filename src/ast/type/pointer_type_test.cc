@@ -15,6 +15,8 @@
 #include "src/ast/type/pointer_type.h"
 
 #include "gtest/gtest.h"
+#include "src/ast/type/access_control_type.h"
+#include "src/ast/type/alias_type.h"
 #include "src/ast/type/i32_type.h"
 
 namespace tint {
@@ -51,6 +53,24 @@ TEST_F(PointerTypeTest, Is) {
 
 TEST_F(PointerTypeTest, TypeName) {
   I32Type i32;
+  PointerType p{&i32, StorageClass::kWorkgroup};
+  EXPECT_EQ(p.type_name(), "__ptr_workgroup__i32");
+}
+
+// The alias should be ignored for the purpose of determining the pointer type
+// as it's ignored in general.
+TEST_F(PointerTypeTest, TypeName_AliasType) {
+  I32Type i32;
+  AliasType at{"at", &i32};
+  PointerType p{&i32, StorageClass::kWorkgroup};
+  EXPECT_EQ(p.type_name(), "__ptr_workgroup__i32");
+}
+
+// The access control should be ignored for the purpose of determing the pointer
+// type because it effects the attached variable, not the type.
+TEST_F(PointerTypeTest, TypeName_AccessControlType) {
+  I32Type i32;
+  AccessControlType ac{AccessControl::kReadOnly, &i32};
   PointerType p{&i32, StorageClass::kWorkgroup};
   EXPECT_EQ(p.type_name(), "__ptr_workgroup__i32");
 }
