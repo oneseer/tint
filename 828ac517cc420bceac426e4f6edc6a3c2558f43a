@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ee37beb_38b70cba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-10-27T16:21:36Z",
+      "side": 1,
+      "message": "PTAL. This is the AST portion, I think it\u0027s safe to land now as I believe this is what we want regardless of the exact WGSL syntax.",
+      "revId": "828ac517cc420bceac426e4f6edc6a3c2558f43a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
