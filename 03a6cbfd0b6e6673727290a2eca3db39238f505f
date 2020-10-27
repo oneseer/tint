@@ -1,0 +1,118 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "911254d0_4738d247",
+        "filename": "src/ast/type/pointer_type.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-10-27T19:00:53Z",
+      "side": 1,
+      "message": "nit: Should update the commit message to capture this behaviour change.",
+      "revId": "03a6cbfd0b6e6673727290a2eca3db39238f505f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd2f1006_245528dd",
+        "filename": "src/ast/type/pointer_type_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-10-27T19:00:53Z",
+      "side": 1,
+      "message": "This is debatable.  But it\u0027s an ok direction.",
+      "revId": "03a6cbfd0b6e6673727290a2eca3db39238f505f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a356b4b5_23e5f950",
+        "filename": "src/writer/spirv/builder_function_variable_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-10-27T19:00:53Z",
+      "side": 1,
+      "message": "You\u0027d think this would work.  It\u0027s what the spec says.\nBut it\u0027s not what Glslang generates. Sadly.  And I don\u0027t know if Vulkan CTS covers the way you\u0027ve done it. (Again, you\u0027ve done what the spec says is ok.)\n\nGlslang puts the NonWritable on the structure members.\nSee investigation at https://bugs.chromium.org/p/tint/issues/detail?id\u003d108#c4",
+      "range": {
+        "startLine": 229,
+        "startChar": 2,
+        "endLine": 229,
+        "endChar": 70
+      },
+      "revId": "03a6cbfd0b6e6673727290a2eca3db39238f505f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e111618_ec8d99cb",
+        "filename": "src/writer/spirv/builder_function_variable_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-10-27T19:00:53Z",
+      "side": 1,
+      "message": "Did WGSL decide to make this work on anything other than storage buffer?\n\nI raised that now with https://github.com/gpuweb/gpuweb/pull/1183/files#r512951517",
+      "range": {
+        "startLine": 276,
+        "startChar": 13,
+        "endLine": 276,
+        "endChar": 31
+      },
+      "revId": "03a6cbfd0b6e6673727290a2eca3db39238f505f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d1cd9f3_43e06645",
+        "filename": "src/writer/spirv/builder_global_variable_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-10-27T19:00:53Z",
+      "side": 1,
+      "message": "I suspect this will go away?",
+      "revId": "03a6cbfd0b6e6673727290a2eca3db39238f505f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bee4cdd_d03b82b0",
+        "filename": "src/writer/spirv/builder_global_variable_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 550,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-10-27T19:00:53Z",
+      "side": 1,
+      "message": "I suspect this will go away.",
+      "revId": "03a6cbfd0b6e6673727290a2eca3db39238f505f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
