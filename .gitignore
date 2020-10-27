@@ -6,6 +6,7 @@
 .vscode
 build
 buildtools
+lcov.info
 out
 testing
 third_party/cpplint
