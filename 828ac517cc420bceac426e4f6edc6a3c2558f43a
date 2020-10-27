@@ -16,6 +16,23 @@
       "message": "PTAL. This is the AST portion, I think it\u0027s safe to land now as I believe this is what we want regardless of the exact WGSL syntax.",
       "revId": "828ac517cc420bceac426e4f6edc6a3c2558f43a",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "793be80c_5d0f220f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2020-10-27T17:58:57Z",
+      "side": 1,
+      "message": "lgtm, but want dneto@ to confirm",
+      "revId": "828ac517cc420bceac426e4f6edc6a3c2558f43a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
