@@ -55,6 +55,12 @@ TEST_F(MatrixTypeTest, TypeName) {
   EXPECT_EQ(m.type_name(), "__mat_2_3__i32");
 }
 
+TEST_F(MatrixTypeTest, MinBufferBindingSize) {
+  I32Type i32;
+  MatrixType m{&i32, 2, 4};
+  EXPECT_EQ(32u, m.MinBufferBindingSize());
+}
+
 }  // namespace
 }  // namespace type
 }  // namespace ast

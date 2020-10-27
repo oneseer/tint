@@ -84,6 +84,18 @@ TEST_F(ArrayTypeTest, TypeName_WithStride) {
   EXPECT_EQ(arr.type_name(), "__array__i32_3_stride_16");
 }
 
+TEST_F(ArrayTypeTest, MinBufferBindingSizeArray) {
+  U32Type u32;
+  ArrayType arr(&u32, 4);
+  EXPECT_EQ(16u, arr.MinBufferBindingSize());
+}
+
+TEST_F(ArrayTypeTest, MinBufferBindingSizeRuntimeArray) {
+  U32Type u32;
+  ArrayType arr(&u32);
+  EXPECT_EQ(4u, arr.MinBufferBindingSize());
+}
+
 }  // namespace
 }  // namespace type
 }  // namespace ast

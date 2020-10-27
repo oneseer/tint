@@ -54,6 +54,12 @@ TEST_F(PointerTypeTest, TypeName) {
   EXPECT_EQ(p.type_name(), "__ptr_workgroup__i32");
 }
 
+TEST_F(PointerTypeTest, MinBufferBindingSize) {
+  I32Type i32;
+  PointerType p{&i32, StorageClass::kStorageBuffer};
+  EXPECT_EQ(4u, p.MinBufferBindingSize());
+}
+
 }  // namespace
 }  // namespace type
 }  // namespace ast

@@ -117,6 +117,12 @@ TEST_F(StorageTextureTypeTest, I32Type) {
   EXPECT_TRUE(s->AsTexture()->AsStorage()->type()->IsI32());
 }
 
+TEST_F(StorageTextureTypeTest, MinBufferBindingSize) {
+  StorageTextureType s(TextureDimension::k2dArray, StorageAccess::kRead,
+                       ImageFormat::kRgba32Float);
+  EXPECT_EQ(0u, s.MinBufferBindingSize());
+}
+
 }  // namespace
 }  // namespace type
 }  // namespace ast
