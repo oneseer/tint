@@ -49,6 +49,7 @@
 #include "src/ast/struct_member.h"
 #include "src/ast/struct_member_offset_decoration.h"
 #include "src/ast/switch_statement.h"
+#include "src/ast/type/access_control_type.h"
 #include "src/ast/type/array_type.h"
 #include "src/ast/type/depth_texture_type.h"
 #include "src/ast/type/f32_type.h"
@@ -594,6 +595,22 @@ uint32_t Builder::GenerateFunctionTypeIfNeeded(ast::Function* func) {
   return func_type_id;
 }
 
+void Builder::GenerateAccessControlIfNeeded(ast::type::Type* type,
+                                            uint32_t id) {
+  if (!type->IsAccessControl()) {
+    return;
+  }
+
+  auto* ac = type->AsAccessControl();
+  if (ac->IsReadOnly()) {
+    push_annot(spv::Op::OpDecorate,
+               {Operand::Int(id), Operand::Int(SpvDecorationNonWritable)});
+  } else if (ac->IsWriteOnly()) {
+    push_annot(spv::Op::OpDecorate,
+               {Operand::Int(id), Operand::Int(SpvDecorationNonReadable)});
+  }
+}
+
 bool Builder::GenerateFunctionVariable(ast::Variable* var) {
   uint32_t init_id = 0;
   if (var->has_constructor()) {
@@ -625,9 +642,12 @@ bool Builder::GenerateFunctionVariable(ast::Variable* var) {
   push_debug(spv::Op::OpName,
              {Operand::Int(var_id), Operand::String(var->name())});
 
+  auto* type = var->type()->UnwrapAliasPtrAlias();
+  GenerateAccessControlIfNeeded(type, var_id);
+
   // TODO(dsinclair) We could detect if the constructor is fully const and emit
   // an initializer value for the variable instead of doing the OpLoad.
-  ast::NullLiteral nl(var->type()->UnwrapPtrIfNeeded());
+  ast::NullLiteral nl(type);
   auto null_id = GenerateLiteralIfNeeded(var, &nl);
   if (null_id == 0) {
     return 0;
@@ -695,11 +715,14 @@ bool Builder::GenerateGlobalVariable(ast::Variable* var) {
   push_debug(spv::Op::OpName,
              {Operand::Int(var_id), Operand::String(var->name())});
 
+  auto* type = var->type()->UnwrapAliasPtrAlias();
+  GenerateAccessControlIfNeeded(type, var_id);
+
   OperandList ops = {Operand::Int(type_id), result,
                      Operand::Int(ConvertStorageClass(sc))};
   if (var->has_constructor()) {
     ops.push_back(Operand::Int(init_id));
-  } else if (!var->type()->IsTexture() && !var->type()->IsSampler()) {
+  } else if (!type->IsTexture() && !type->IsSampler()) {
     // Certain cases require us to generate a constructor value.
     //
     // 1- ConstantId's must be attached to the OpConstant, if we have a
@@ -707,7 +730,6 @@ bool Builder::GenerateGlobalVariable(ast::Variable* var) {
     //    one
     // 2- If we don't have a constructor and we're an Output or Private variable
     //    then WGSL requires an initializer.
-    auto* type = var->type()->UnwrapPtrIfNeeded();
     if (var->IsDecorated() && var->AsDecorated()->HasConstantIdDecoration()) {
       if (type->IsF32()) {
         ast::FloatLiteral l(type, 0.0f);
@@ -2260,6 +2282,12 @@ uint32_t Builder::GenerateTypeIfNeeded(ast::type::Type* type) {
     return 0;
   }
 
+  // The access control type doesn't emit directly. The control will attach to
+  // the variable, so the type to emit is the subtype.
+  if (type->IsAccessControl()) {
+    return GenerateTypeIfNeeded(type->AsAccessControl()->type());
+  }
+  // The alias is a wrapper around the subtype, so emit the subtype
   if (type->IsAlias()) {
     return GenerateTypeIfNeeded(type->AsAlias()->type());
   }

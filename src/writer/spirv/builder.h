@@ -238,6 +238,10 @@ class Builder {
   /// @param func the function to generate for
   /// @returns the ID to use for the function type. Returns 0 on failure.
   uint32_t GenerateFunctionTypeIfNeeded(ast::Function* func);
+  /// Generates access control annotations if needed
+  /// @param type the type to generate for
+  /// @param id the variable id
+  void GenerateAccessControlIfNeeded(ast::type::Type* type, uint32_t id);
   /// Generates a function variable
   /// @param var the variable
   /// @returns true if the variable was generated
