@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9fb933c_ac25aaa9",
+        "filename": "src/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-10-28T20:21:11Z",
+      "side": 1,
+      "message": "This also needs to be added to the BUILD.gn file otherwise it won\u0027t run on the bots.",
+      "revId": "5cb08c0f070e3b0ac783e8c9da14e5104342aa32",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
