@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25e02193_f57376cc",
+        "filename": "src/reader/spirv/parser_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-10-28T13:21:16Z",
+      "side": 1,
+      "message": "Why was NonReadable removed from here, we don\u0027t have a specific member decoration for that either.",
+      "revId": "dea022203535334b20e216282db0a117208cde85",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84417edd_3b23909e",
+        "filename": "src/reader/spirv/parser_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 849,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-10-28T13:21:16Z",
+      "side": 1,
+      "message": "This comment is misleading. Maybe:\n\n`// WGSL doesn\u0027t represent individual members as non-writable but translates that up to the struct itself`\n\nor something ... Reading this comment makes me think  you\u0027re going to discard the decoration.",
+      "revId": "dea022203535334b20e216282db0a117208cde85",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00ca8de2_258a4a5b",
+        "filename": "src/reader/spirv/parser_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 862,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-10-28T13:21:16Z",
+      "side": 1,
+      "message": "Maybe add a comment here that we don\u0027t do this on line 850 to guard against duplicate decorations on any individual member?",
+      "revId": "dea022203535334b20e216282db0a117208cde85",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
