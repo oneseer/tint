@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9f5c070_aba4b99c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-10-28T14:44:59Z",
+      "side": 1,
+      "message": "I removed the function tests as I realize you can\u0027t have `var\u003cstorage\u003e` in a function scope as the var must be `function` storage class.\n\nThe global tests are updated to add OpMemberDecorations.",
+      "revId": "1fb32b38c4594d9c8cea1d36475e7d7dc7b2e9f1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}

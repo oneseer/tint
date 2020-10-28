@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "68b107c6_a813b3a3",
+        "filename": "src/ast/type/pointer_type.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-10-28T14:44:59Z",
+      "side": 1,
+      "message": "Undoing this part of the change.",
+      "parentUuid": "911254d0_4738d247",
+      "revId": "03a6cbfd0b6e6673727290a2eca3db39238f505f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bd2f1006_245528dd",
         "filename": "src/ast/type/pointer_type_test.cc",
         "patchSetId": 2
@@ -31,6 +49,24 @@
       "writtenOn": "2020-10-27T19:00:53Z",
       "side": 1,
       "message": "This is debatable.  But it\u0027s an ok direction.",
+      "revId": "03a6cbfd0b6e6673727290a2eca3db39238f505f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "075f35f5_beeb97a2",
+        "filename": "src/ast/type/pointer_type_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-10-28T14:44:59Z",
+      "side": 1,
+      "message": "I\u0027m thinking now this is a bad idea and will be undoing this part......",
+      "parentUuid": "bd2f1006_245528dd",
       "revId": "03a6cbfd0b6e6673727290a2eca3db39238f505f",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -184,6 +220,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "df0de3f8_7167f291",
+        "filename": "src/writer/spirv/builder_global_variable_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-10-28T14:44:59Z",
+      "side": 1,
+      "message": "Changed to `var\u003cstorage\u003e`",
+      "parentUuid": "8ef3e38d_bbfaece3",
+      "revId": "03a6cbfd0b6e6673727290a2eca3db39238f505f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8bee4cdd_d03b82b0",
         "filename": "src/writer/spirv/builder_global_variable_test.cc",
         "patchSetId": 2
@@ -213,6 +267,24 @@
       "side": 1,
       "message": "Actually, write-only storage buffer is not a thing in Vulkan. It shouldn\u0027t be a thing in WGSL.\n\nDid you mean kReadWrite?",
       "parentUuid": "8bee4cdd_d03b82b0",
+      "revId": "03a6cbfd0b6e6673727290a2eca3db39238f505f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf0a2742_f79a795a",
+        "filename": "src/writer/spirv/builder_global_variable_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 550,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-10-28T14:44:59Z",
+      "side": 1,
+      "message": "I was hacking it in to test something else, but realize it didn\u0027t make sense anyway, test removed.",
+      "parentUuid": "d60e6ce2_f2c651ba",
       "revId": "03a6cbfd0b6e6673727290a2eca3db39238f505f",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
