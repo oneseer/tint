@@ -120,7 +120,7 @@ bool Type::IsVoid() const {
   return false;
 }
 
-uint64_t Type::MinBufferBindingSize() const {
+uint64_t Type::MinBufferBindingSize(MemoryLayout) const {
   return 0;
 }
 

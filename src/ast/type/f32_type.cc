@@ -30,7 +30,7 @@ std::string F32Type::type_name() const {
   return "__f32";
 }
 
-uint64_t F32Type::MinBufferBindingSize() const {
+uint64_t F32Type::MinBufferBindingSize(MemoryLayout mem_layout) const {
   return 4;
 }
 

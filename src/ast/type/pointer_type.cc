@@ -25,7 +25,7 @@ bool PointerType::IsPointer() const {
   return true;
 }
 
-uint64_t PointerType::MinBufferBindingSize() const {
+uint64_t PointerType::MinBufferBindingSize(MemoryLayout mem_layout) const {
   return 4;
 }
 
