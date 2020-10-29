@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b01092ac_da8345f8",
+        "filename": "src/ast/type/vector_type.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-10-29T20:16:15Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be 2 * type_-\u003eMinBufferBindingSize ? (similar with the others?)",
+      "revId": "29409e2bbd815b7fe2664b6d7b9dfbe22f913d63",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
