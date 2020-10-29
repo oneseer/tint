@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0cf0c14_29414567",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-10-29T00:53:08Z",
+      "side": 1,
+      "message": "Looks good but I\u0027d like to see a case that proves we can \"typedef it\", in Jeff Gilbert\u0027s phrasing.\n",
+      "revId": "f4bd254a21b87791d598f743571ebda08eb0e959",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e612cd9b_1cebb49d",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2285,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-10-29T00:53:08Z",
+      "side": 1,
+      "message": "This works because the struct can\u0027t already exist.  That is, the type graph for structs and access-controlled structs is a tree (there is no sharing of subtypes).",
+      "revId": "f4bd254a21b87791d598f743571ebda08eb0e959",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b1bafea_83ad19ef",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2507,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-10-29T00:53:08Z",
+      "side": 1,
+      "message": "nit: It\u0027s also how Glslang happens to do it.  So we have high confidence this will work.",
+      "revId": "f4bd254a21b87791d598f743571ebda08eb0e959",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60dca875_edf41bfa",
+        "filename": "src/writer/spirv/builder_global_variable_test.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 605,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-10-29T00:53:08Z",
+      "side": 1,
+      "message": "Please also test this case:\n\n\n[[block]] struct A { a: i32 };\ntype B \u003d [[access(read)]] A;\ntype C \u003d B;\nvar\u003cstorage\u003e c : C;  // should have read-only on it.",
+      "revId": "f4bd254a21b87791d598f743571ebda08eb0e959",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
