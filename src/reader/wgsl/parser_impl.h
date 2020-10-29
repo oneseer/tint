@@ -45,6 +45,8 @@
 #include "src/ast/variable.h"
 #include "src/ast/variable_decoration.h"
 #include "src/context.h"
+#include "src/diagnostic/diagnostic.h"
+#include "src/diagnostic/formatter.h"
 #include "src/reader/wgsl/token.h"
 
 namespace tint {
@@ -78,18 +80,24 @@ class ParserImpl {
  public:
   /// Creates a new parser
   /// @param ctx the non-null context object
-  /// @param input the input string to parse
-  ParserImpl(Context* ctx, const std::string& input);
+  /// @param file the input source file to parse
+  ParserImpl(Context* ctx, Source::File const* file);
   ~ParserImpl();
 
   /// Run the parser
   /// @returns true if the parse was successful, false otherwise.
   bool Parse();
 
-  /// @returns true if an error was encountered
-  bool has_error() const { return error_.size() > 0; }
+  /// @returns true if an error was encountered.
+  bool has_error() const { return diags_.contains_errors(); }
+
   /// @returns the parser error string
-  const std::string& error() const { return error_; }
+  std::string error() const {
+    return diag::Formatter::basic(false, false, false)->format(diags_);
+  }
+
+  /// @returns the diagnostic messages
+  const diag::List& diagnostics() const { return diags_; }
 
   /// @returns the module. The module in the parser will be reset after this.
   ast::Module module() { return std::move(module_); }
@@ -406,7 +414,7 @@ class ParserImpl {
       uint32_t depth);
 
   Context& ctx_;
-  std::string error_;
+  diag::List diags_;
   std::unique_ptr<Lexer> lexer_;
   std::deque<Token> token_queue_;
   std::unordered_map<std::string, ast::type::Type*> registered_constructs_;

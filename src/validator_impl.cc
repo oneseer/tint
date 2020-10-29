@@ -36,8 +36,8 @@ ValidatorImpl::ValidatorImpl() = default;
 ValidatorImpl::~ValidatorImpl() = default;
 
 void ValidatorImpl::set_error(const Source& src, const std::string& msg) {
-  error_ +=
-      std::to_string(src.line) + ":" + std::to_string(src.column) + ": " + msg;
+  error_ += std::to_string(src.range.begin.line) + ":" +
+            std::to_string(src.range.begin.column) + ": " + msg;
 }
 
 bool ValidatorImpl::Validate(const ast::Module* module) {
@@ -134,7 +134,7 @@ bool ValidatorImpl::ValidateFunctions(const ast::FunctionList& funcs) {
   }
 
   if (pipeline_count == 0) {
-    set_error(Source{0, 0},
+    set_error(Source{},
               "v-0003: At least one of vertex, fragment or compute shader must "
               "be present");
     return false;

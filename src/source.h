@@ -18,14 +18,48 @@
 
 #include <stddef.h>
 
+#include <string>
+#include <vector>
+
 namespace tint {
 
-/// Represents a line and column position
-struct Source {
-  /// The line the token appeared on
-  size_t line = 0;
-  /// The column the token appeared in
-  size_t column = 0;
+/// Source describes a source file character range.
+class Source {
+ public:
+  /// File describes a source file, including path and content.
+  class File {
+   public:
+    File(const std::string& file_path, const std::string& file_content);
+    ~File();
+
+    const std::string path;
+    const std::string content;
+    const std::vector<std::string> lines;  // content split by lines
+  };
+
+  /// Location holds a 1-based line and column index.
+  class Location {
+   public:
+    size_t line = 0;
+    size_t column = 0;
+  };
+
+  /// Range holds a Location interval.
+  class Range {
+   public:
+    inline Range() = default;
+    inline Range(const Location loc) : begin(loc), end(loc) {}
+
+    Location begin;
+    Location end;
+  };
+
+  inline Source() = default;
+  inline Source(const Range& rng) : range(rng) {}
+  inline Source(const Range& rng, File const* f) : range(rng), file(f) {}
+
+  Range range;
+  File const* file = nullptr;
 };
 
 }  // namespace tint
