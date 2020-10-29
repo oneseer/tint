@@ -33,6 +33,24 @@
       "message": "This is a good insight. Thanks for capturing it.\n\nAdditionally, this is how Glslang does it:  It propagates the readonly down to struct members. So we have high confidence this works. :-)",
       "revId": "bde88eb82c82f290f62617261d5d2572b83f3ef3",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21c9d370_2814b437",
+        "filename": "docs/translations.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-10-29T03:14:11Z",
+      "side": 1,
+      "message": "Ack. I don\u0027t think that adds anything to the docs, so skipping it.",
+      "parentUuid": "d93ac444_3f6cdfbf",
+      "revId": "bde88eb82c82f290f62617261d5d2572b83f3ef3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
