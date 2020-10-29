@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "c80162c3_129841a6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-10-29T03:12:55Z",
+      "side": 1,
+      "message": "The typedef example is GlobalVar_TypeAliasAssignReadOnly. I can add a typedef of a typedef, but if desired.",
+      "parentUuid": "f0cf0c14_29414567",
+      "revId": "f4bd254a21b87791d598f743571ebda08eb0e959",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "e612cd9b_1cebb49d",
         "filename": "src/writer/spirv/builder.cc",
         "patchSetId": 8
@@ -31,6 +49,24 @@
       "writtenOn": "2020-10-29T00:53:08Z",
       "side": 1,
       "message": "This works because the struct can\u0027t already exist.  That is, the type graph for structs and access-controlled structs is a tree (there is no sharing of subtypes).",
+      "revId": "f4bd254a21b87791d598f743571ebda08eb0e959",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87ce4b75_31f8e77e",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2285,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-10-29T03:12:55Z",
+      "side": 1,
+      "message": "Even if the underlying structs are the same, the generated type will be different because the access controlled struct ends up being a different type in spir-v.",
+      "parentUuid": "e612cd9b_1cebb49d",
       "revId": "f4bd254a21b87791d598f743571ebda08eb0e959",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -52,6 +88,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "94dbb4d2_337498f2",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2507,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-10-29T03:12:55Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6b1bafea_83ad19ef",
+      "revId": "f4bd254a21b87791d598f743571ebda08eb0e959",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "60dca875_edf41bfa",
@@ -65,6 +119,24 @@
       "writtenOn": "2020-10-29T00:53:08Z",
       "side": 1,
       "message": "Please also test this case:\n\n\n[[block]] struct A { a: i32 };\ntype B \u003d [[access(read)]] A;\ntype C \u003d B;\nvar\u003cstorage\u003e c : C;  // should have read-only on it.",
+      "revId": "f4bd254a21b87791d598f743571ebda08eb0e959",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7486891c_344dd5f2",
+        "filename": "src/writer/spirv/builder_global_variable_test.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 605,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-10-29T03:12:55Z",
+      "side": 1,
+      "message": "I can add, but I\"m not sure what it gives us other then alias\u0027ing an alias.",
+      "parentUuid": "60dca875_edf41bfa",
       "revId": "f4bd254a21b87791d598f743571ebda08eb0e959",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
