@@ -778,10 +778,6 @@ class Token {
   /// @returns true if token is a 'workgroup_size'
   bool IsWorkgroupSize() const { return type_ == Type::kWorkgroupSize; }
 
-  /// @returns the source line of the token
-  size_t line() const { return source_.line; }
-  /// @returns the source column of the token
-  size_t column() const { return source_.column; }
   /// @returns the source information for this token
   Source source() const { return source_; }
 
