@@ -23,10 +23,14 @@ namespace {
 using BreakStatementTest = testing::Test;
 
 TEST_F(BreakStatementTest, Creation_WithSource) {
-  BreakStatement stmt(Source{20, 2});
-  auto src = stmt.source();
-  EXPECT_EQ(src.line, 20u);
-  EXPECT_EQ(src.column, 2u);
+  Source src{};
+  src.range.begin.line = 20u;
+  src.range.begin.column = 2u;
+
+  BreakStatement stmt(src);
+  auto got = stmt.source();
+  EXPECT_EQ(got.range.begin.line, 20u);
+  EXPECT_EQ(got.range.begin.column, 2u);
 }
 
 TEST_F(BreakStatementTest, IsBreak) {
