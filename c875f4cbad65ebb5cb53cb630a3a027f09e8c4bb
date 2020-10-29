@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36ba2aad_66acc77c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-10-29T19:18:54Z",
+      "side": 1,
+      "message": "PTAL. We shouldn\u0027t land until the spec change lands, but wanted to get the implementation read.",
+      "revId": "c875f4cbad65ebb5cb53cb630a3a027f09e8c4bb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
