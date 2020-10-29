@@ -35,6 +35,9 @@ bool AccessControlType::IsAccessControl() const {
 std::string AccessControlType::type_name() const {
   std::string name = "__access_control_";
   switch (access_) {
+    case AccessControl::kNone:
+      name += "none";
+      break;
     case AccessControl::kReadOnly:
       name += "read_only";
       break;
