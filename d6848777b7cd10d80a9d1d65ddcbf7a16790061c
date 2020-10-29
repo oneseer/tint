@@ -16,6 +16,23 @@
       "message": "PTAL.",
       "revId": "d6848777b7cd10d80a9d1d65ddcbf7a16790061c",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2550254_b65f0488",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-10-29T17:54:45Z",
+      "side": 1,
+      "message": "LGTM, given my current expectation of maximum index size.\nI filed https://bugs.chromium.org/p/tint/issues/detail?id\u003d288 to track the impact of decisions at WGSL which may affect the correctness of this algorithm.",
+      "revId": "d6848777b7cd10d80a9d1d65ddcbf7a16790061c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
