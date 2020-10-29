@@ -139,6 +139,24 @@
       "parentUuid": "60dca875_edf41bfa",
       "revId": "f4bd254a21b87791d598f743571ebda08eb0e959",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fec851d3_4d1bcd77",
+        "filename": "src/writer/spirv/builder_global_variable_test.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 605,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-10-29T13:17:50Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7486891c_344dd5f2",
+      "revId": "f4bd254a21b87791d598f743571ebda08eb0e959",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
