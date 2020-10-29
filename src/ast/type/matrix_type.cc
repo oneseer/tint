@@ -16,6 +16,8 @@
 
 #include <assert.h>
 
+#include "src/ast/type/vector_type.h"
+
 namespace tint {
 namespace ast {
 namespace type {
@@ -39,8 +41,9 @@ std::string MatrixType::type_name() const {
          subtype_->type_name();
 }
 
-uint64_t MatrixType::MinBufferBindingSize() const {
-  return rows_ * columns_ * subtype_->MinBufferBindingSize();
+uint64_t MatrixType::MinBufferBindingSize(MemoryLayout mem_layout) const {
+  VectorType vec(subtype_, rows_);
+  return columns_ * vec.MinBufferBindingSize(mem_layout);
 }
 
 }  // namespace type

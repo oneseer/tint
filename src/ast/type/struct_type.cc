@@ -14,7 +14,10 @@
 
 #include "src/ast/type/struct_type.h"
 
+#include <cmath>
 #include <utility>
+
+#include "src/ast/type/vector_type.h"
 
 namespace tint {
 namespace ast {
@@ -35,7 +38,7 @@ std::string StructType::type_name() const {
   return "__struct_" + name_;
 }
 
-uint64_t StructType::MinBufferBindingSize() const {
+uint64_t StructType::MinBufferBindingSize(MemoryLayout mem_layout) const {
   if (!struct_->members().size()) {
     return 0;
   }
@@ -48,7 +51,17 @@ uint64_t StructType::MinBufferBindingSize() const {
     return 0;
   }
 
-  return last_member->offset() + last_member->type()->MinBufferBindingSize();
+  uint64_t size = last_member->type()->MinBufferBindingSize(mem_layout);
+  if (!size) {
+    return 0;
+  }
+
+  float unaligned = last_member->offset() + size;
+  if (mem_layout == MemoryLayout::kStd430) {
+    return unaligned;
+  } else {
+    return 16.0 * std::ceil(unaligned / 16.0);
+  }
 }
 
 }  // namespace type
