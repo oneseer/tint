@@ -198,6 +198,9 @@ set(TINT_LIB_SRCS
   ast/workgroup_decoration.h
   context.cc
   context.h
+  diagnostic/diagnostic.h
+  diagnostic/formatter.cc
+  diagnostic/formatter.h
   inspector/entry_point.cc
   inspector/entry_point.h
   inspector/inspector.cc
@@ -207,6 +210,7 @@ set(TINT_LIB_SRCS
   reader/reader.cc
   reader/reader.h
   scope_stack.h
+  source.cc
   source.h
   transform/bound_array_accessors_transform.cc
   transform/bound_array_accessors_transform.h
