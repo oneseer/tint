@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2eaf8d99_2e8481d0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-10-29T00:55:51Z",
+      "side": 1,
+      "message": "LGTM with slight nit.",
+      "revId": "bde88eb82c82f290f62617261d5d2572b83f3ef3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d93ac444_3f6cdfbf",
+        "filename": "docs/translations.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-10-29T00:55:51Z",
+      "side": 1,
+      "message": "This is a good insight. Thanks for capturing it.\n\nAdditionally, this is how Glslang does it:  It propagates the readonly down to struct members. So we have high confidence this works. :-)",
+      "revId": "bde88eb82c82f290f62617261d5d2572b83f3ef3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
