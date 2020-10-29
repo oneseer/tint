@@ -28,12 +28,16 @@ TEST_F(IdentifierExpressionTest, Creation) {
 }
 
 TEST_F(IdentifierExpressionTest, Creation_WithSource) {
-  IdentifierExpression i(Source{20, 2}, "ident");
+  Source src{};
+  src.range.begin.line = 20u;
+  src.range.begin.column = 2u;
+
+  IdentifierExpression i(src, "ident");
   EXPECT_EQ(i.name(), "ident");
 
-  auto src = i.source();
-  EXPECT_EQ(src.line, 20u);
-  EXPECT_EQ(src.column, 2u);
+  auto got_src = i.source();
+  EXPECT_EQ(got_src.range.begin.line, 20u);
+  EXPECT_EQ(got_src.range.begin.column, 2u);
 }
 
 TEST_F(IdentifierExpressionTest, IsIdentifier) {
