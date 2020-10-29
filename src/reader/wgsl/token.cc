@@ -261,6 +261,10 @@ std::string Token::TypeToName(Type type) {
       return "private";
     case Token::Type::kPtr:
       return "ptr";
+    case Token::Type::kRead:
+      return "read";
+    case Token::Type::kReadWrite:
+      return "read_write";
     case Token::Type::kReturn:
       return "return";
     case Token::Type::kSampler:
@@ -289,16 +293,26 @@ std::string Token::TypeToName(Type type) {
       return "texture_depth_cube_array";
     case Token::Type::kTextureMultisampled2d:
       return "texture_multisampled_2d";
+    case Token::Type::kTextureStorage1d:
+      return "texture_storage_1d";
+    case Token::Type::kTextureStorage1dArray:
+      return "texture_storage_1d_array";
+    case Token::Type::kTextureStorage2d:
+      return "texture_storage_2d";
+    case Token::Type::kTextureStorage2dArray:
+      return "texture_storage_2d_array";
+    case Token::Type::kTextureStorage3d:
+      return "texture_storage_3d";
     case Token::Type::kTextureStorageReadonly1d:
-      return "texture_ro_1d";
+      return "texture_storage_1d";
     case Token::Type::kTextureStorageReadonly1dArray:
-      return "texture_ro_1d_array";
+      return "texture_storage_1d_array";
     case Token::Type::kTextureStorageReadonly2d:
-      return "texture_ro_2d";
+      return "texture_storage_2d";
     case Token::Type::kTextureStorageReadonly2dArray:
-      return "texture_ro_2d_array";
+      return "texture_storage_2d_array";
     case Token::Type::kTextureStorageReadonly3d:
-      return "texture_ro_3d";
+      return "texture_storage_3d";
     case Token::Type::kTextureSampled1d:
       return "texture_1d";
     case Token::Type::kTextureSampled1dArray:
@@ -349,6 +363,8 @@ std::string Token::TypeToName(Type type) {
       return "workgroup";
     case Token::Type::kWorkgroupSize:
       return "workgroup_size";
+    case Token::Type::kWrite:
+      return "write";
   }
 
   return "<unknown>";
