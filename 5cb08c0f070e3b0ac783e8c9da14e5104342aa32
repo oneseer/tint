@@ -16,6 +16,24 @@
       "message": "This also needs to be added to the BUILD.gn file otherwise it won\u0027t run on the bots.",
       "revId": "5cb08c0f070e3b0ac783e8c9da14e5104342aa32",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b632e41e_cdea433b",
+        "filename": "src/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-10-29T12:21:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e9fb933c_ac25aaa9",
+      "revId": "5cb08c0f070e3b0ac783e8c9da14e5104342aa32",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
