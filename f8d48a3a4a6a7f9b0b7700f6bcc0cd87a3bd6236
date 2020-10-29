@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca2d360c_bd52a4ae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-10-29T19:19:32Z",
+      "side": 1,
+      "message": "PTAL. Can\u0027t land until the spec changes land, but wanted to get ahead with the implementation.",
+      "revId": "f8d48a3a4a6a7f9b0b7700f6bcc0cd87a3bd6236",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
