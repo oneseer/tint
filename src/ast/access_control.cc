@@ -19,6 +19,10 @@ namespace ast {
 
 std::ostream& operator<<(std::ostream& out, AccessControl access) {
   switch (access) {
+    case AccessControl::kNone: {
+      out << "none";
+      break;
+    }
     case AccessControl::kReadOnly: {
       out << "read_only";
       break;

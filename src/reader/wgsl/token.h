@@ -272,6 +272,10 @@ class Token {
     kPrivate,
     /// A 'ptr'
     kPtr,
+    /// A 'read'
+    kRead,
+    /// A 'read_write'
+    kReadWrite,
     /// A 'return'
     kReturn,
     /// A 'sampler'
@@ -300,6 +304,16 @@ class Token {
     kTextureDepthCubeArray,
     /// A 'texture_multisampled_2d'
     kTextureMultisampled2d,
+    /// A 'texture_storage_1d'
+    kTextureStorage1d,
+    /// A 'texture_storage_2d_array'
+    kTextureStorage1dArray,
+    /// A 'texture_storage_2d'
+    kTextureStorage2d,
+    /// A 'texture_storage_2d_array'
+    kTextureStorage2dArray,
+    /// A 'texture_storage_3d'
+    kTextureStorage3d,
     /// A 'texture_ro_1d'
     kTextureStorageReadonly1d,
     /// A 'texture_ro_2d_array'
@@ -360,6 +374,8 @@ class Token {
     kWorkgroup,
     /// A 'workgroup_size'
     kWorkgroupSize,
+    /// A 'write'
+    kWrite,
   };
 
   /// Converts a token type to a name
@@ -657,6 +673,10 @@ class Token {
   bool IsPrivate() const { return type_ == Type::kPrivate; }
   /// @returns true if token is a 'ptr'
   bool IsPtr() const { return type_ == Type::kPtr; }
+  /// @returns true if token is a 'read'
+  bool IsRead() const { return type_ == Type::kRead; }
+  /// @returns true if token is a 'read_write'
+  bool IsReadWrite() const { return type_ == Type::kReadWrite; }
   /// @returns true if token is a 'return'
   bool IsReturn() const { return type_ == Type::kReturn; }
   /// @returns true if token is a 'sampler'
@@ -731,6 +751,20 @@ class Token {
   bool IsTextureSampledCubeArray() const {
     return type_ == Type::kTextureSampledCubeArray;
   }
+  /// @returns true if token is a 'texture_storage_1d'
+  bool IsTextureStorage1d() const { return type_ == Type::kTextureStorage1d; }
+  /// @returns true if token is a 'texture_storage_1d_array'
+  bool IsTextureStorage1dArray() const {
+    return type_ == Type::kTextureStorage1dArray;
+  }
+  /// @returns true if token is a 'texture_storage_2d'
+  bool IsTextureStorage2d() const { return type_ == Type::kTextureStorage2d; }
+  /// @returns true if token is a 'texture_storage_2d_array'
+  bool IsTextureStorage2dArray() const {
+    return type_ == Type::kTextureStorage2dArray;
+  }
+  /// @returns true if token is a 'texture_storage_3d'
+  bool IsTextureStorage3d() const { return type_ == Type::kTextureStorage3d; }
   /// @returns true if token is a 'texture_wo_1d'
   bool IsTextureStorageWriteonly1d() const {
     return type_ == Type::kTextureStorageWriteonly1d;
@@ -777,6 +811,8 @@ class Token {
   bool IsWorkgroup() const { return type_ == Type::kWorkgroup; }
   /// @returns true if token is a 'workgroup_size'
   bool IsWorkgroupSize() const { return type_ == Type::kWorkgroupSize; }
+  /// @returns true if token is a 'write'
+  bool IsWrite() const { return type_ == Type::kWrite; }
 
   /// @returns the source line of the token
   size_t line() const { return source_.line; }
