@@ -334,19 +334,33 @@ TEST_F(ParserImplErrorTest, GlobalDeclConstExprMissingRParen) {
          "1:37: missing ) for type constructor");
 }
 
-TEST_F(ParserImplErrorTest, GlobalDeclSampledTextureMissingLessThan) {
+TEST_F(ParserImplErrorTest, GlobalDeclSampledTextureMissingLessThan_Old) {
   expect("var x : texture_sampled_1d;",
          "1:28: missing '<' for sampled texture type");
 }
 
-TEST_F(ParserImplErrorTest, GlobalDeclSampledTextureMissingGreaterThan) {
+TEST_F(ParserImplErrorTest, GlobalDeclSampledTextureMissingGreaterThan_Old) {
   expect("var x : texture_sampled_1d<f32;",
          "1:32: missing '>' for sampled texture type");
 }
 
-TEST_F(ParserImplErrorTest, GlobalDeclSampledTextureInvalidSubtype) {
+TEST_F(ParserImplErrorTest, GlobalDeclSampledTextureInvalidSubtype_Old) {
   expect("var x : texture_sampled_1d<1>;",
          "1:28: invalid subtype for sampled texture type");
+}
+
+TEST_F(ParserImplErrorTest, GlobalDeclSampledTextureMissingLessThan) {
+  expect("var x : texture_1d;", "1:20: missing '<' for sampled texture type");
+}
+
+TEST_F(ParserImplErrorTest, GlobalDeclSampledTextureMissingGreaterThan) {
+  expect("var x : texture_1d<f32;",
+         "1:24: missing '>' for sampled texture type");
+}
+
+TEST_F(ParserImplErrorTest, GlobalDeclSampledTextureInvalidSubtype) {
+  expect("var x : texture_1d<1>;",
+         "1:20: invalid subtype for sampled texture type");
 }
 
 TEST_F(ParserImplErrorTest, GlobalDeclMultisampledTextureMissingLessThan) {
