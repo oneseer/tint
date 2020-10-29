@@ -195,6 +195,9 @@ class ParserImpl {
   /// Parses a `texture_sampler_types` grammar element
   /// @returns the parsed Type or nullptr if none matched.
   ast::type::Type* texture_sampler_types();
+  /// Parses a `access_type` grammar element
+  /// @returns the parse AccessControl or none.
+  ast::AccessControl access_type();
   /// Parses a `sampler_type` grammar element
   /// @returns the parsed Type or nullptr if none matched.
   ast::type::Type* sampler_type();
@@ -206,9 +209,10 @@ class ParserImpl {
   /// @returns returns the sample texture dimension or kNone if none matched.
   ast::type::TextureDimension sampled_texture_type();
   /// Parses a `storage_texture_type` grammar element
-  /// @returns returns the storage texture dimension and the storage access.
+  /// @returns returns the storage texture dimension and the storage access. The
+  ///          bool flag indicates if this is a _storage_ or a _ro_/_wo_.
   ///          Returns kNone and kRead if none matched.
-  std::pair<ast::type::TextureDimension, ast::AccessControl>
+  std::tuple<ast::type::TextureDimension, ast::AccessControl, bool>
   storage_texture_type();
   /// Parses a `depth_texture_type` grammar element
   /// @returns the parsed Type or nullptr if none matched.

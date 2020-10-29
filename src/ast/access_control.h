@@ -22,8 +22,10 @@ namespace ast {
 
 /// The access control settings
 enum class AccessControl {
+  /// None
+  kNone = 0,
   /// Read only
-  kReadOnly = 0,
+  kReadOnly = 1,
   /// Write only
   kWriteOnly,
   /// Read write

@@ -378,19 +378,54 @@ TEST_F(ParserImplErrorTest, GlobalDeclMultisampledTextureInvalidSubtype) {
          "1:33: invalid subtype for multisampled texture type");
 }
 
-TEST_F(ParserImplErrorTest, GlobalDeclStorageTextureMissingLessThan) {
+TEST_F(ParserImplErrorTest, GlobalDeclStorageTextureMissingLessThan_Old) {
   expect("var x : texture_ro_2d;",
          "1:23: missing '<' for storage texture type");
 }
 
-TEST_F(ParserImplErrorTest, GlobalDeclStorageTextureMissingGreaterThan) {
+TEST_F(ParserImplErrorTest, GlobalDeclStorageTextureMissingGreaterThan_Old) {
   expect("var x : texture_ro_2d<r8uint;",
          "1:30: missing '>' for storage texture type");
 }
 
-TEST_F(ParserImplErrorTest, GlobalDeclStorageTextureMissingInvalidSubtype) {
+TEST_F(ParserImplErrorTest, GlobalDeclStorageTextureMissingInvalidSubtype_Old) {
   expect("var x : texture_ro_2d<1>;",
          "1:23: invalid format for storage texture type");
+}
+
+TEST_F(ParserImplErrorTest, GlobalDeclStorageTextureMissingLessThan) {
+  expect("var x : texture_storage_2d;",
+         "1:28: missing '<' for storage texture type");
+}
+
+TEST_F(ParserImplErrorTest, GlobalDeclStorageTextureMissingGreaterThan) {
+  expect("var x : texture_storage_2d<read, r8uint;",
+         "1:41: missing '>' for storage texture type");
+}
+
+TEST_F(ParserImplErrorTest, GlobalDeclStorageTextureMissingInvalidAccess) {
+  expect("var x : texture_storage_2d<read_write, r16float>;",
+         "1:38: invalid access control for storage texture");
+}
+
+TEST_F(ParserImplErrorTest, GlobalDeclStorageTextureMissingComma) {
+  expect("var x : texture_storage_2d<read r16float>;",
+         "1:41: missing , for storage texture");
+}
+
+TEST_F(ParserImplErrorTest, GlobalDeclStorageTextureMissingSubtype) {
+  expect("var x : texture_storage_2d<read>;",
+         "1:33: missing , for storage texture");
+}
+
+TEST_F(ParserImplErrorTest, GlobalDeclStorageTextureMissingAccess) {
+  expect("var x : texture_storage_2d<r16float>;",
+         "1:36: invalid access control for storage texture");
+}
+
+TEST_F(ParserImplErrorTest, GlobalDeclStorageTextureMissingInvalidSubtype) {
+  expect("var x : texture_storage_2d<read, 1>;",
+         "1:34: invalid format for storage texture type");
 }
 
 TEST_F(ParserImplErrorTest, GlobalDeclStructDecoMissingStruct) {
