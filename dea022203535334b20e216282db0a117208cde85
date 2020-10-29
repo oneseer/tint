@@ -18,6 +18,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbf88bcf_0c08d31b",
+        "filename": "src/reader/spirv/parser_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-10-29T14:13:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25e02193_f57376cc",
+      "revId": "dea022203535334b20e216282db0a117208cde85",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "84417edd_3b23909e",
@@ -35,6 +53,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fcbdafd_fbbacc2f",
+        "filename": "src/reader/spirv/parser_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 849,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-10-29T14:13:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "84417edd_3b23909e",
+      "revId": "dea022203535334b20e216282db0a117208cde85",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "00ca8de2_258a4a5b",
@@ -48,6 +84,24 @@
       "writtenOn": "2020-10-28T13:21:16Z",
       "side": 1,
       "message": "Maybe add a comment here that we don\u0027t do this on line 850 to guard against duplicate decorations on any individual member?",
+      "revId": "dea022203535334b20e216282db0a117208cde85",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2e0a862_1a74145f",
+        "filename": "src/reader/spirv/parser_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 862,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-10-29T14:13:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00ca8de2_258a4a5b",
       "revId": "dea022203535334b20e216282db0a117208cde85",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
