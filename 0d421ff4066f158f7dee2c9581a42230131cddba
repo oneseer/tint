@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6aaf41a_dd5c1d86",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-10-30T17:17:08Z",
+      "side": 1,
+      "message": "I see, so the issue here is that using the original `line` and `column` isn\u0027t really clear because what does that mean when you\u0027re dealing with a range.",
+      "revId": "0d421ff4066f158f7dee2c9581a42230131cddba",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
