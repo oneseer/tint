@@ -16,6 +16,24 @@
       "message": "Shouldn\u0027t this be 2 * type_-\u003eMinBufferBindingSize ? (similar with the others?)",
       "revId": "29409e2bbd815b7fe2664b6d7b9dfbe22f913d63",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9fa6df6_547889fc",
+        "filename": "src/ast/type/vector_type.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2020-10-30T14:57:20Z",
+      "side": 1,
+      "message": "I think you are correct, I re-read the spec text, and I think I was getting confused thinking that N base machine units was concrete number like a byte, but it is actually relative to the type.",
+      "parentUuid": "b01092ac_da8345f8",
+      "revId": "29409e2bbd815b7fe2664b6d7b9dfbe22f913d63",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
