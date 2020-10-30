@@ -51,6 +51,46 @@
       "parentUuid": "1f11f6d0_75987d24",
       "revId": "2848700e15e8a7420ce20ab91ccde984ac52072a",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f9c44b5_9c4b3e13",
+        "filename": "src/reader/spirv/parser_impl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-10-30T20:43:20Z",
+      "side": 1,
+      "message": "So... interestingly, OpLine has a reference to a File Id that references a source file name. so this could get better. \nI filed https://bugs.chromium.org/p/tint/issues/detail?id\u003d290 for that enhancement.",
+      "revId": "2848700e15e8a7420ce20ab91ccde984ac52072a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bdaae2b_810859b6",
+        "filename": "src/source.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-10-30T20:43:20Z",
+      "side": 1,
+      "message": "Explicit is pointless on a multi-parameter constructor, isn\u0027t it?",
+      "range": {
+        "startLine": 81,
+        "startChar": 9,
+        "endLine": 81,
+        "endChar": 17
+      },
+      "revId": "2848700e15e8a7420ce20ab91ccde984ac52072a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
