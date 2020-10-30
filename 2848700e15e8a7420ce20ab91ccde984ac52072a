@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "061b4e11_061c0a4a",
+        "filename": "src/source.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-10-30T17:15:23Z",
+      "side": 0,
+      "message": "I guess my question here is, what\u0027s wrong with this constructor? It makes the source lines shorter. Is the issue one of clarity?",
+      "revId": "2848700e15e8a7420ce20ab91ccde984ac52072a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
