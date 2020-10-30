@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "069a9b01_fdb4bc18",
+        "filename": "src/ast/type/array_type.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-10-30T17:01:11Z",
+      "side": 1,
+      "message": "I believe the array rounds up the base alignment, not multiplies. `rounded up to the base alignment of a vec4`",
+      "revId": "62dfa16087ab69c742ee4e8d461b66a24a2a24ff",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01eb35cc_e61bdaa5",
+        "filename": "src/ast/type/array_type.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-10-30T17:01:11Z",
+      "side": 1,
+      "message": "Is this missing a return?",
+      "revId": "62dfa16087ab69c742ee4e8d461b66a24a2a24ff",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56cdd568_e6ec4873",
+        "filename": "src/ast/type/matrix_type.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-10-30T17:01:11Z",
+      "side": 1,
+      "message": "`If the member is a column-major matrix with C columns and R rows, the\nmatrix is stored identically to an array of C column vectors with R components each, according to rule (4).`\n\nThis needs to follow the array rules and round up in 140 I think?",
+      "revId": "62dfa16087ab69c742ee4e8d461b66a24a2a24ff",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbc4ba27_e539d7cc",
+        "filename": "src/ast/type/struct_type.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-10-30T17:01:11Z",
+      "side": 1,
+      "message": "This needs to find the largest member alignment and round that up to a multiple of 16.\n\n`N is the largest base alignment value of any of its members, and rounded\nup to the base alignment of a vec4.`",
+      "revId": "62dfa16087ab69c742ee4e8d461b66a24a2a24ff",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb18515d_fcf0fe3b",
+        "filename": "src/ast/type/type.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-10-30T17:01:11Z",
+      "side": 1,
+      "message": "Can these two be pure virtual so we don\u0027t accidentally forget them on new types?",
+      "revId": "62dfa16087ab69c742ee4e8d461b66a24a2a24ff",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
