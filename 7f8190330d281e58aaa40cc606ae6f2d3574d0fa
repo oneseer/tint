@@ -33,6 +33,24 @@
       "message": "Would these be easier with raw strings?\n\n```\nR\"(test.wgsl:1:31 error: unable to parse right side of + expression\nfn f() -\u003e void { return 1.0 + \u003c; }\n                              ^\n)\");\n```",
       "revId": "7f8190330d281e58aaa40cc606ae6f2d3574d0fa",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "864889a1_bc4cd9f1",
+        "filename": "src/reader/wgsl/parser_impl_error_msg_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-10-30T19:25:32Z",
+      "side": 1,
+      "message": "I did start with these, but I didn\u0027t like the misalignment of the first line and those that come after. I also found the no-indent jarring when scanning through the file.\n\nSo, I personally prefer this style, but I really don\u0027t feel strongly, so will change if you like.",
+      "parentUuid": "97229606_4720a9da",
+      "revId": "7f8190330d281e58aaa40cc606ae6f2d3574d0fa",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
