@@ -72,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ed5e5c66_d84b0370",
+        "filename": "src/reader/spirv/parser_impl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-10-30T21:23:02Z",
+      "side": 1,
+      "message": "Yes, I\u0027ve been intending to take a look at the SPIR-V side of things. I also suspect the Source changes could help here. \nGiven the sweeping changes I\u0027ve already made, I just tried to keep this code semantically identical for now.",
+      "parentUuid": "9f9c44b5_9c4b3e13",
+      "revId": "2848700e15e8a7420ce20ab91ccde984ac52072a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3bdaae2b_810859b6",
         "filename": "src/source.h",
         "patchSetId": 4
@@ -83,6 +101,30 @@
       "writtenOn": "2020-10-30T20:43:20Z",
       "side": 1,
       "message": "Explicit is pointless on a multi-parameter constructor, isn\u0027t it?",
+      "range": {
+        "startLine": 81,
+        "startChar": 9,
+        "endLine": 81,
+        "endChar": 17
+      },
+      "revId": "2848700e15e8a7420ce20ab91ccde984ac52072a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "772a5808_9bc14d42",
+        "filename": "src/source.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-10-30T21:23:02Z",
+      "side": 1,
+      "message": "Yes. copypasta mistake - good spot. This method only lives for about 3 CLs before it\u0027s removed again.",
+      "parentUuid": "3bdaae2b_810859b6",
       "range": {
         "startLine": 81,
         "startChar": 9,
