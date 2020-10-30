@@ -51,6 +51,24 @@
       "parentUuid": "97229606_4720a9da",
       "revId": "7f8190330d281e58aaa40cc606ae6f2d3574d0fa",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "056b1c28_ce34cf09",
+        "filename": "src/reader/wgsl/parser_impl_error_msg_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-10-30T19:41:41Z",
+      "side": 1,
+      "message": "This way is fine, was just curious if it might be better. Sounds like the answer is no, heh.",
+      "parentUuid": "864889a1_bc4cd9f1",
+      "revId": "7f8190330d281e58aaa40cc606ae6f2d3574d0fa",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
