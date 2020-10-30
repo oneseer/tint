@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c46fa317_0786e046",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-10-30T17:12:59Z",
+      "side": 1,
+      "message": "lgtm w/ question",
+      "revId": "2848700e15e8a7420ce20ab91ccde984ac52072a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f11f6d0_75987d24",
+        "filename": "src/ast/node.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-10-30T17:12:59Z",
+      "side": 1,
+      "message": "Why? The helper makes things more concise?",
+      "revId": "2848700e15e8a7420ce20ab91ccde984ac52072a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
