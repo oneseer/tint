@@ -3,6 +3,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d9aaaf56_d7ad4781",
+        "filename": "src/ast/type/array_type.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-10-30T19:17:43Z",
+      "side": 1,
+      "message": "Thanks for putting in this direct quote. It\u0027s really helpful!",
+      "revId": "62dfa16087ab69c742ee4e8d461b66a24a2a24ff",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29a03d11_9fa94f5b",
+        "filename": "src/ast/type/array_type.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-10-30T19:17:43Z",
+      "side": 1,
+      "message": "This assumes sized arrays have at least one element.\nI filed spec issue https://github.com/gpuweb/gpuweb/issues/1195 for that.",
+      "revId": "62dfa16087ab69c742ee4e8d461b66a24a2a24ff",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "069a9b01_fdb4bc18",
         "filename": "src/ast/type/array_type.cc",
         "patchSetId": 6
@@ -14,6 +48,24 @@
       "writtenOn": "2020-10-30T17:01:11Z",
       "side": 1,
       "message": "I believe the array rounds up the base alignment, not multiplies. `rounded up to the base alignment of a vec4`",
+      "revId": "62dfa16087ab69c742ee4e8d461b66a24a2a24ff",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbb0af57_45991b9b",
+        "filename": "src/ast/type/array_type.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-10-30T19:17:43Z",
+      "side": 1,
+      "message": "For std140, the base alignment rounds up to a multiple of 16 bytes.\n\nThe \"extended alignment\" rule from Vulkan kicks in.",
+      "parentUuid": "069a9b01_fdb4bc18",
       "revId": "62dfa16087ab69c742ee4e8d461b66a24a2a24ff",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -37,6 +89,47 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0f5cc9c7_9e2d6ce8",
+        "filename": "src/ast/type/array_type.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-10-30T19:17:43Z",
+      "side": 1,
+      "message": "Yup, it\u0027s missing a return.  Good catch.",
+      "parentUuid": "01eb35cc_e61bdaa5",
+      "revId": "62dfa16087ab69c742ee4e8d461b66a24a2a24ff",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0428bfbd_953a38b2",
+        "filename": "src/ast/type/matrix_type.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-10-30T19:17:43Z",
+      "side": 1,
+      "message": "WGSL matrices are column-major.  And they act like an array of columns.\n\nSo it\u0027s \n    (num_cols_-1) * base-alignment-of-vec\u003cnum_rows_\u003e(type)\n   + MinBufferBindingSize(  vec\u003cnum_rows_\u003e(type) )\n\nThe difference is that a vec3\u003cf32\u003e has a base alignment of 16, but a min-buffer size of 12. (the 4the element is padding that is never stored to).",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 7
+      },
+      "revId": "62dfa16087ab69c742ee4e8d461b66a24a2a24ff",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "56cdd568_e6ec4873",
         "filename": "src/ast/type/matrix_type.cc",
         "patchSetId": 6
@@ -48,6 +141,41 @@
       "writtenOn": "2020-10-30T17:01:11Z",
       "side": 1,
       "message": "`If the member is a column-major matrix with C columns and R rows, the\nmatrix is stored identically to an array of C column vectors with R components each, according to rule (4).`\n\nThis needs to follow the array rules and round up in 140 I think?",
+      "revId": "62dfa16087ab69c742ee4e8d461b66a24a2a24ff",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8eec8e8_cf368863",
+        "filename": "src/ast/type/matrix_type.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-10-30T19:17:43Z",
+      "side": 1,
+      "message": "I agree.  WGSL only has column-major, and so for base alignment it acts like an array where the  column vector is the array element.",
+      "parentUuid": "56cdd568_e6ec4873",
+      "revId": "62dfa16087ab69c742ee4e8d461b66a24a2a24ff",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f615500f_2eb236f7",
+        "filename": "src/ast/type/pointer_type.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-10-30T19:17:43Z",
+      "side": 1,
+      "message": "Pointers don\u0027t have a size in WGSL.  This should return 0.",
       "revId": "62dfa16087ab69c742ee4e8d461b66a24a2a24ff",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -71,6 +199,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "90f85803_1b576dd9",
+        "filename": "src/ast/type/struct_type.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-10-30T19:17:43Z",
+      "side": 1,
+      "message": "I agree. \nThe \"extended alignment\" rule in Vulkan kicks in.\n\nThe calculation of the max member alignment can be shared with the std430 case.",
+      "parentUuid": "cbc4ba27_e539d7cc",
+      "revId": "62dfa16087ab69c742ee4e8d461b66a24a2a24ff",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fb18515d_fcf0fe3b",
         "filename": "src/ast/type/type.cc",
         "patchSetId": 6
@@ -82,6 +228,63 @@
       "writtenOn": "2020-10-30T17:01:11Z",
       "side": 1,
       "message": "Can these two be pure virtual so we don\u0027t accidentally forget them on new types?",
+      "revId": "62dfa16087ab69c742ee4e8d461b66a24a2a24ff",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5cf25c35_c277687d",
+        "filename": "src/ast/type/type.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-10-30T19:17:43Z",
+      "side": 1,
+      "message": "nitpick to be resolved with a future CL:  \n\nIt would be more correct to have this be uniform-buffer vs. storage-buffer layout.\nSee https://github.com/gpuweb/spirv-execution-env/blob/main/execution-env.md#standard-uniform-buffer-layout and https://github.com/gpuweb/spirv-execution-env/blob/main/execution-env.md#standard-storage-buffer-layout\n\nThose mimic the Vulkan rules https://www.khronos.org/registry/vulkan/specs/1.2/html/chap15.html#interfaces-resources-layout \n\nAs the Vulkan spec puts it the std140 and std430 layouts satisfy the rules, but IIRC the Vulkan rules are slight generalizations.",
+      "revId": "62dfa16087ab69c742ee4e8d461b66a24a2a24ff",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcf72f53_b2d0bd2a",
+        "filename": "src/ast/type/vector_type.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-10-30T19:17:43Z",
+      "side": 1,
+      "message": "I guess the question is:   Does a vec3\u003cf32\u003e  have a minbuffer size of 12 bytes or 16?\n\nIt\u0027s not written down, but my understanding from Vulkan discussion is that backing store only has to be 12 bytes big in order to avoid an out-of-bounds violation.\n\nI *think* the answer here is size-of-element * num_elements.\n\nBut that hasn\u0027t been hammered out at the WGSL committee.",
+      "revId": "62dfa16087ab69c742ee4e8d461b66a24a2a24ff",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12fa868c_3355bf53",
+        "filename": "src/ast/type/vector_type.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-10-30T19:17:43Z",
+      "side": 1,
+      "message": "I think this std::ceil expression is a no-op?  It\u0027s always 1, I think:\n\nsize_ is the number of elements in the vector.  alignment is always positive and at least as big as size_.  So 0 \u003c unaligned/alignment \u003c\u003d 1.\nSo the std::ceil resolves to 1.",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 42
+      },
       "revId": "62dfa16087ab69c742ee4e8d461b66a24a2a24ff",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
