@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd610fb4_cc83d10c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-10-30T17:23:38Z",
+      "side": 1,
+      "message": "lgtm w/ nit.",
+      "revId": "3e07b1f46376242c1d5ca4ea9bf352dd6a886df0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c465fadc_6bbe5108",
+        "filename": "src/reader/wgsl/parser_impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-10-30T17:23:38Z",
+      "side": 1,
+      "message": "nit: Returned",
+      "revId": "3e07b1f46376242c1d5ca4ea9bf352dd6a886df0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
