@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "337cfbb3_e834625a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-10-30T18:09:36Z",
+      "side": 1,
+      "message": "lgtm w/ question",
+      "revId": "7f8190330d281e58aaa40cc606ae6f2d3574d0fa",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97229606_4720a9da",
+        "filename": "src/reader/wgsl/parser_impl_error_msg_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-10-30T18:09:36Z",
+      "side": 1,
+      "message": "Would these be easier with raw strings?\n\n```\nR\"(test.wgsl:1:31 error: unable to parse right side of + expression\nfn f() -\u003e void { return 1.0 + \u003c; }\n                              ^\n)\");\n```",
+      "revId": "7f8190330d281e58aaa40cc606ae6f2d3574d0fa",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
