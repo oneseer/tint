@@ -33,6 +33,24 @@
       "message": "Why? The helper makes things more concise?",
       "revId": "2848700e15e8a7420ce20ab91ccde984ac52072a",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d06d9cd_9ff4689b",
+        "filename": "src/ast/node.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-10-30T17:36:31Z",
+      "side": 1,
+      "message": "Because this is only used in tests, prod code should always be considering the full range and file. I don\u0027t want to encourage no-end, no-file.\n\nTests will also need to consider range (see next changes, however there are plenty where file isn\u0027t necessary).\n\nThe other reason is to keep the number of overloads down.",
+      "parentUuid": "1f11f6d0_75987d24",
+      "revId": "2848700e15e8a7420ce20ab91ccde984ac52072a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
