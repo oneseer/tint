@@ -16,6 +16,24 @@
       "message": "I see, so the issue here is that using the original `line` and `column` isn\u0027t really clear because what does that mean when you\u0027re dealing with a range.",
       "revId": "0d421ff4066f158f7dee2c9581a42230131cddba",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc40c61f_c9d72756",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-10-30T17:42:53Z",
+      "side": 1,
+      "message": "Yes. I\u0027d like to ensure that we always consider (and test) the full range. With helpers like this, it\u0027s really easy to forget about the span, which will result in less helpful diagnostics. While verbose, I believe the explicitness of all this will make the lack of any `.range.end` logic stand out.",
+      "parentUuid": "d6aaf41a_dd5c1d86",
+      "revId": "0d421ff4066f158f7dee2c9581a42230131cddba",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
