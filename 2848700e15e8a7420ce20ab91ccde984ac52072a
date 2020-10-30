@@ -16,6 +16,24 @@
       "message": "I guess my question here is, what\u0027s wrong with this constructor? It makes the source lines shorter. Is the issue one of clarity?",
       "revId": "2848700e15e8a7420ce20ab91ccde984ac52072a",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cec3b20_5a69c16a",
+        "filename": "src/source.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-10-30T17:40:55Z",
+      "side": 0,
+      "message": "Repeating from the base change:\n\nBecause this is only used in tests, prod code should always be considering the full range and file. I don\u0027t want to encourage no-end, no-file.\n\nTests will also need to consider range (see next changes, however there are plenty where file isn\u0027t necessary).\n\nThe other reason is to keep the number of overloads down.",
+      "parentUuid": "061b4e11_061c0a4a",
+      "revId": "2848700e15e8a7420ce20ab91ccde984ac52072a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
