@@ -545,6 +545,8 @@ INSTANTIATE_TEST_SUITE_P(
         TokenData{"out", Token::Type::kOut},
         TokenData{"private", Token::Type::kPrivate},
         TokenData{"ptr", Token::Type::kPtr},
+        TokenData{"read", Token::Type::kRead},
+        TokenData{"read_write", Token::Type::kReadWrite},
         TokenData{"return", Token::Type::kReturn},
         TokenData{"sampler", Token::Type::kSampler},
         TokenData{"sampler_comparison", Token::Type::kComparisonSampler},
@@ -575,6 +577,13 @@ INSTANTIATE_TEST_SUITE_P(
         TokenData{"texture_ro_2d_array",
                   Token::Type::kTextureStorageReadonly2dArray},
         TokenData{"texture_ro_3d", Token::Type::kTextureStorageReadonly3d},
+        TokenData{"texture_storage_1d", Token::Type::kTextureStorage1d},
+        TokenData{"texture_storage_1d_array",
+                  Token::Type::kTextureStorage1dArray},
+        TokenData{"texture_storage_2d", Token::Type::kTextureStorage2d},
+        TokenData{"texture_storage_2d_array",
+                  Token::Type::kTextureStorage2dArray},
+        TokenData{"texture_storage_3d", Token::Type::kTextureStorage3d},
         TokenData{"texture_sampled_1d", Token::Type::kTextureSampled1d},
         TokenData{"texture_sampled_1d_array",
                   Token::Type::kTextureSampled1dArray},
@@ -604,7 +613,8 @@ INSTANTIATE_TEST_SUITE_P(
         TokenData{"vertex", Token::Type::kVertex},
         TokenData{"void", Token::Type::kVoid},
         TokenData{"workgroup", Token::Type::kWorkgroup},
-        TokenData{"workgroup_size", Token::Type::kWorkgroupSize}));
+        TokenData{"workgroup_size", Token::Type::kWorkgroupSize},
+        TokenData{"write", Token::Type::kWrite}));
 
 using KeywordTest_Reserved = testing::TestWithParam<const char*>;
 TEST_P(KeywordTest_Reserved, Parses) {

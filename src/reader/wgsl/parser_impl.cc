@@ -643,12 +643,28 @@ ast::type::Type* ParserImpl::texture_sampler_types() {
 
   ast::type::TextureDimension storage_dim;
   ast::AccessControl access;
-  std::tie(storage_dim, access) = storage_texture_type();
+  bool new_style = false;
+  std::tie(storage_dim, access, new_style) = storage_texture_type();
   if (storage_dim != ast::type::TextureDimension::kNone) {
     auto t = next();
     if (!t.IsLessThan()) {
       set_error(peek(), "missing '<' for storage texture type");
       return nullptr;
+    }
+
+    if (new_style) {
+      access = access_type();
+      if (access != ast::AccessControl::kReadOnly &&
+          access != ast::AccessControl::kWriteOnly) {
+        set_error(peek(), "invalid access control for storage texture");
+        return nullptr;
+      }
+
+      t = next();
+      if (!t.IsComma()) {
+        set_error(peek(), "missing , for storage texture");
+        return nullptr;
+      }
     }
 
     auto format = image_storage_type();
@@ -670,6 +686,24 @@ ast::type::Type* ParserImpl::texture_sampler_types() {
   }
 
   return nullptr;
+}
+
+// access_type
+//  : READ
+//  | WRITE
+//  | READ_WRITE
+ast::AccessControl ParserImpl::access_type() {
+  auto t = next();
+  if (t.IsRead()) {
+    return ast::AccessControl::kReadOnly;
+  }
+  if (t.IsWrite()) {
+    return ast::AccessControl::kWriteOnly;
+  }
+  if (t.IsReadWrite()) {
+    return ast::AccessControl::kReadWrite;
+  }
+  return ast::AccessControl::kNone;
 }
 
 // sampler_type
@@ -753,54 +787,91 @@ ast::type::TextureDimension ParserImpl::multisampled_texture_type() {
 //  | TEXTURE_WO_2D
 //  | TEXTURE_WO_2D_ARRAY
 //  | TEXTURE_WO_3D
-std::pair<ast::type::TextureDimension, ast::AccessControl>
+//  | TEXTURE_STORAGE_1D
+//  | TEXTURE_STORAGE_1D_ARRAY
+//  | TEXTURE_STORAGE_2D
+//  | TEXTURE_STORAGE_2D_ARRAY
+//  | TEXTURE_STORAGE_3D
+std::tuple<ast::type::TextureDimension, ast::AccessControl, bool>
 ParserImpl::storage_texture_type() {
   auto t = peek();
+  if (t.IsTextureStorage1d()) {
+    next();  // Consume the peek
+    return {ast::type::TextureDimension::k1d, ast::AccessControl::kReadOnly,
+            true};
+  }
+  if (t.IsTextureStorage1dArray()) {
+    next();  // Consume the peek
+    return {ast::type::TextureDimension::k1dArray,
+            ast::AccessControl::kReadOnly, true};
+  }
+  if (t.IsTextureStorage2d()) {
+    next();  // Consume the peek
+    return {ast::type::TextureDimension::k2d, ast::AccessControl::kReadOnly,
+            true};
+  }
+  if (t.IsTextureStorage2dArray()) {
+    next();  // Consume the peek
+    return {ast::type::TextureDimension::k2dArray,
+            ast::AccessControl::kReadOnly, true};
+  }
+  if (t.IsTextureStorage3d()) {
+    next();  // Consume the peek
+    return {ast::type::TextureDimension::k3d, ast::AccessControl::kReadOnly,
+            true};
+  }
   if (t.IsTextureStorageReadonly1d()) {
     next();  // Consume the peek
-    return {ast::type::TextureDimension::k1d, ast::AccessControl::kReadOnly};
+    return {ast::type::TextureDimension::k1d, ast::AccessControl::kReadOnly,
+            false};
   }
   if (t.IsTextureStorageReadonly1dArray()) {
     next();  // Consume the peek
     return {ast::type::TextureDimension::k1dArray,
-            ast::AccessControl::kReadOnly};
+            ast::AccessControl::kReadOnly, false};
   }
   if (t.IsTextureStorageReadonly2d()) {
     next();  // Consume the peek
-    return {ast::type::TextureDimension::k2d, ast::AccessControl::kReadOnly};
+    return {ast::type::TextureDimension::k2d, ast::AccessControl::kReadOnly,
+            false};
   }
   if (t.IsTextureStorageReadonly2dArray()) {
     next();  // Consume the peek
     return {ast::type::TextureDimension::k2dArray,
-            ast::AccessControl::kReadOnly};
+            ast::AccessControl::kReadOnly, false};
   }
   if (t.IsTextureStorageReadonly3d()) {
     next();  // Consume the peek
-    return {ast::type::TextureDimension::k3d, ast::AccessControl::kReadOnly};
+    return {ast::type::TextureDimension::k3d, ast::AccessControl::kReadOnly,
+            false};
   }
   if (t.IsTextureStorageWriteonly1d()) {
     next();  // Consume the peek
-    return {ast::type::TextureDimension::k1d, ast::AccessControl::kWriteOnly};
+    return {ast::type::TextureDimension::k1d, ast::AccessControl::kWriteOnly,
+            false};
   }
   if (t.IsTextureStorageWriteonly1dArray()) {
     next();  // Consume the peek
     return {ast::type::TextureDimension::k1dArray,
-            ast::AccessControl::kWriteOnly};
+            ast::AccessControl::kWriteOnly, false};
   }
   if (t.IsTextureStorageWriteonly2d()) {
     next();  // Consume the peek
-    return {ast::type::TextureDimension::k2d, ast::AccessControl::kWriteOnly};
+    return {ast::type::TextureDimension::k2d, ast::AccessControl::kWriteOnly,
+            false};
   }
   if (t.IsTextureStorageWriteonly2dArray()) {
     next();  // Consume the peek
     return {ast::type::TextureDimension::k2dArray,
-            ast::AccessControl::kWriteOnly};
+            ast::AccessControl::kWriteOnly, false};
   }
   if (t.IsTextureStorageWriteonly3d()) {
     next();  // Consume the peek
-    return {ast::type::TextureDimension::k3d, ast::AccessControl::kWriteOnly};
+    return {ast::type::TextureDimension::k3d, ast::AccessControl::kWriteOnly,
+            false};
   }
-  return {ast::type::TextureDimension::kNone, ast::AccessControl::kReadOnly};
+  return {ast::type::TextureDimension::kNone, ast::AccessControl::kReadOnly,
+          false};
 }
 
 // depth_texture_type

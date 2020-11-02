@@ -906,6 +906,7 @@ source_set("tint_unittests_spv_writer_src") {
 source_set("tint_unittests_wgsl_reader_src") {
   sources = [
     "src/reader/wgsl/lexer_test.cc",
+    "src/reader/wgsl/parser_impl_access_type_test.cc",
     "src/reader/wgsl/parser_impl_additive_expression_test.cc",
     "src/reader/wgsl/parser_impl_and_expression_test.cc",
     "src/reader/wgsl/parser_impl_argument_expression_list_test.cc",

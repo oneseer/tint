@@ -442,6 +442,7 @@ if(${TINT_BUILD_WGSL_READER})
   list(APPEND TINT_TEST_SRCS
     reader/wgsl/lexer_test.cc
     reader/wgsl/parser_test.cc
+    reader/wgsl/parser_impl_access_type_test.cc
     reader/wgsl/parser_impl_additive_expression_test.cc
     reader/wgsl/parser_impl_and_expression_test.cc
     reader/wgsl/parser_impl_argument_expression_list_test.cc

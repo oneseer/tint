@@ -651,6 +651,10 @@ Token Lexer::check_keyword(const Source& source, const std::string& str) {
     return {Token::Type::kPrivate, source, "private"};
   if (str == "ptr")
     return {Token::Type::kPtr, source, "ptr"};
+  if (str == "read")
+    return {Token::Type::kRead, source, "read"};
+  if (str == "read_write")
+    return {Token::Type::kReadWrite, source, "read_write"};
   if (str == "return")
     return {Token::Type::kReturn, source, "return"};
   if (str == "sampler")
@@ -735,6 +739,18 @@ Token Lexer::check_keyword(const Source& source, const std::string& str) {
     return {Token::Type::kTextureSampledCubeArray, source,
             "texture_sampled_cube_array"};
   }
+  if (str == "texture_storage_1d")
+    return {Token::Type::kTextureStorage1d, source, "texture_storage_1d"};
+  if (str == "texture_storage_1d_array")
+    return {Token::Type::kTextureStorage1dArray, source,
+            "texture_storage_1d_array"};
+  if (str == "texture_storage_2d")
+    return {Token::Type::kTextureStorage2d, source, "texture_storage_2d"};
+  if (str == "texture_storage_2d_array")
+    return {Token::Type::kTextureStorage2dArray, source,
+            "texture_storage_2d_array"};
+  if (str == "texture_storage_3d")
+    return {Token::Type::kTextureStorage3d, source, "texture_storage_3d"};
   if (str == "texture_wo_1d")
     return {Token::Type::kTextureStorageWriteonly1d, source, "texture_wo_1d"};
   if (str == "texture_wo_1d_array")
@@ -773,6 +789,8 @@ Token Lexer::check_keyword(const Source& source, const std::string& str) {
     return {Token::Type::kWorkgroup, source, "workgroup"};
   if (str == "workgroup_size")
     return {Token::Type::kWorkgroupSize, source, "workgroup_size"};
+  if (str == "write")
+    return {Token::Type::kWrite, source, "write"};
   return {};
 }
 
