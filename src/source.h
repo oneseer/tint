@@ -30,19 +30,25 @@ class Source {
   class File {
    public:
     /// Constructs the File with the given file path and content.
+    /// @param file_path the local path for the file
+    /// @param file_content the source file content
     File(const std::string& file_path, const std::string& file_content);
     ~File();
 
-    const std::string path;                /// file path (optional)
-    const std::string content;             /// file content
-    const std::vector<std::string> lines;  /// |content| split by lines
+    /// file path (optional)
+    const std::string path;
+    /// file content
+    const std::string content;
+    /// |content| split by lines
+    const std::vector<std::string> lines;
   };
 
   /// Location holds a 1-based line and column index.
-  /// 0's for |line| or |column| represent invalid values.
   class Location {
    public:
+    /// the 1-based line number. 0 represents no line information.
     size_t line = 0;
+    /// the 1-based column number. 0 represents no column information.
     size_t column = 0;
   };
 
@@ -53,28 +59,39 @@ class Source {
     inline Range() = default;
 
     /// Constructs a zero-length Range starting at |loc|.
+    /// @param loc the start and end location for the range.
     inline explicit Range(const Location& loc) : begin(loc), end(loc) {}
 
     /// Constructs the Range beginning at |b| and ending at |e|.
+    /// @param b the range start location.
+    /// @param e the range end location.
     inline Range(const Location& b, const Location& e) : begin(b), end(e) {}
 
-    Location begin;  /// The location of the first character in the range.
-    Location end;  /// The location of one-past the last character in the range.
+    /// The location of the first character in the range.
+    Location begin;
+    /// The location of one-past the last character in the range.
+    Location end;
   };
 
   /// Constructs the Source with an zero initialized Range and null File.
   inline Source() = default;
 
   /// Constructs the Source with the Range |rng| and a null File.
+  /// @param rng the source range
   inline explicit Source(const Range& rng) : range(rng) {}
 
   /// Constructs the Source with the Range |loc| and a null File.
+  /// @param loc the start and end location for the source range
   inline explicit Source(const Location& loc) : range(Range(loc)) {}
 
   /// Constructs the Source with the Range |rng| and File |f|.
+  /// @param rng the source range
+  /// @param f the source file
   inline Source(const Range& rng, File const* f) : range(rng), file(f) {}
 
+  /// range is the span of text this source refers to in |file|
   Range range;
+  /// file is the source file this source refers to
   File const* file = nullptr;
 };
 
