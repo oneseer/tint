@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d90b31d_dcc92ee2",
+        "filename": "src/diagnostic/formatter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-02T17:44:09Z",
+      "side": 1,
+      "message": "Can this be removed since we set the style 2 lines down?",
+      "revId": "bbca5a95bacd1ffe6a9bc690458cf9986ea64eaa",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b507a341_20b9827d",
+        "filename": "src/diagnostic/formatter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-02T17:44:09Z",
+      "side": 1,
+      "message": "Should this set to Color::Default? Or is that the same as {}?",
+      "revId": "bbca5a95bacd1ffe6a9bc690458cf9986ea64eaa",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1657986_49ffb328",
+        "filename": "src/diagnostic/printer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-02T17:44:09Z",
+      "side": 1,
+      "message": "nit: these should all being with a \u0027k\u0027. kDefault, kBlack, etc.",
+      "revId": "bbca5a95bacd1ffe6a9bc690458cf9986ea64eaa",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10e6a4d8_0a9d8a27",
+        "filename": "src/diagnostic/printer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-02T17:44:09Z",
+      "side": 1,
+      "message": "nit: maybe extend this to say the Style is ignored?",
+      "revId": "bbca5a95bacd1ffe6a9bc690458cf9986ea64eaa",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04e53453_0b95ed78",
+        "filename": "src/diagnostic/printer_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-02T17:44:09Z",
+      "side": 1,
+      "message": "What is this testing?",
+      "revId": "bbca5a95bacd1ffe6a9bc690458cf9986ea64eaa",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
