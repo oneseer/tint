@@ -36,6 +36,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "901bfc57_d6f7c0f4",
+        "filename": "src/diagnostic/formatter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-11-02T17:59:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a8a64a2_465199e0",
+      "revId": "bbca5a95bacd1ffe6a9bc690458cf9986ea64eaa",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b507a341_20b9827d",
@@ -106,6 +124,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "73b4a27c_e44af481",
+        "filename": "src/diagnostic/printer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-11-02T17:59:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb24a0bd_ae7261ac",
+      "revId": "bbca5a95bacd1ffe6a9bc690458cf9986ea64eaa",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "10e6a4d8_0a9d8a27",
@@ -141,6 +177,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "107fd089_798b95c9",
+        "filename": "src/diagnostic/printer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-11-02T17:59:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9189966e_f1432966",
+      "revId": "bbca5a95bacd1ffe6a9bc690458cf9986ea64eaa",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "04e53453_0b95ed78",
@@ -172,6 +226,24 @@
       "side": 1,
       "message": "It exercises the code and prints the pretty colored text. There\u0027s no real sane way to test this, unless you start doing something really horrendous like spawning shells. At least with this you know the code doesn\u0027t explode.\nI\u0027ll add some comments.",
       "parentUuid": "04e53453_0b95ed78",
+      "revId": "bbca5a95bacd1ffe6a9bc690458cf9986ea64eaa",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfd1ebb7_cd5ace92",
+        "filename": "src/diagnostic/printer_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-11-02T17:59:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bbb10936_a4ace509",
       "revId": "bbca5a95bacd1ffe6a9bc690458cf9986ea64eaa",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
