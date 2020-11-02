@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d664a8f_46e9c74d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-02T14:24:01Z",
+      "side": 1,
+      "message": "lgtm w/ nit.",
+      "revId": "187f0ee6b0005a06ef7b8ae242c30a70c9caeb63",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07f1067b_a410cb27",
+        "filename": "src/reader/spirv/parser_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 994,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-02T14:24:01Z",
+      "side": 1,
+      "message": "nit: put the breaks inside the \u0027}\u0027s",
+      "revId": "187f0ee6b0005a06ef7b8ae242c30a70c9caeb63",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
