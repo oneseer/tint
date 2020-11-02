@@ -33,6 +33,24 @@
       "message": "nit: \u003d default",
       "revId": "9a148b04c3f2b18583a838f776cd85b62e19c051",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f92a94b9_6d85a61e",
+        "filename": "src/diagnostic/formatter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-11-02T18:00:03Z",
+      "side": 1,
+      "message": "No can do:\n\n  ./src/diagnostic/formatter.cc:117:12: error: defaulting this default constructor would delete it after its first declaration\nFormatter::Formatter() \u003d default;\n           ^\n  ../src/diagnostic/formatter.h:63:15: note: default constructor of \u0027Formatter\u0027 is implicitly deleted because field \u0027style_\u0027 of const-qualified type \u0027const tint::diag::Formatter::Style\u0027 would not be initialized\n  Style const style_;",
+      "parentUuid": "f31cb719_b1c40d46",
+      "revId": "9a148b04c3f2b18583a838f776cd85b62e19c051",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
