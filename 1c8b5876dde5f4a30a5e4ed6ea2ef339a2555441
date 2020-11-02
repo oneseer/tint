@@ -16,6 +16,24 @@
       "message": "This doesn\u0027t belong in this CL.",
       "revId": "1c8b5876dde5f4a30a5e4ed6ea2ef339a2555441",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11413d23_d2f329b0",
+        "filename": "src/writer/spirv/builder_binary_expression_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-11-02T19:20:11Z",
+      "side": 1,
+      "message": "Oh, never mind.  The functionality is there, but it didn\u0027t have an associated test.",
+      "parentUuid": "1ebb471d_7be0574f",
+      "revId": "1c8b5876dde5f4a30a5e4ed6ea2ef339a2555441",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
