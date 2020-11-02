@@ -18,6 +18,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "37dda3b3_116dd8f1",
+        "filename": "src/ast/type/array_type.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2020-11-02T21:20:22Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d9aaaf56_d7ad4781",
+      "revId": "62dfa16087ab69c742ee4e8d461b66a24a2a24ff",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "29a03d11_9fa94f5b",
@@ -31,6 +49,24 @@
       "writtenOn": "2020-10-30T19:17:43Z",
       "side": 1,
       "message": "This assumes sized arrays have at least one element.\nI filed spec issue https://github.com/gpuweb/gpuweb/issues/1195 for that.",
+      "revId": "62dfa16087ab69c742ee4e8d461b66a24a2a24ff",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a414aaea_a7711457",
+        "filename": "src/ast/type/array_type.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2020-11-02T21:20:22Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "29a03d11_9fa94f5b",
       "revId": "62dfa16087ab69c742ee4e8d461b66a24a2a24ff",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -70,6 +106,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5117d05_e8af5e09",
+        "filename": "src/ast/type/array_type.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2020-11-02T21:20:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dbb0af57_45991b9b",
+      "revId": "62dfa16087ab69c742ee4e8d461b66a24a2a24ff",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "01eb35cc_e61bdaa5",
@@ -105,6 +159,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8a837a7_8d52d14c",
+        "filename": "src/ast/type/array_type.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2020-11-02T21:20:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f5cc9c7_9e2d6ce8",
+      "revId": "62dfa16087ab69c742ee4e8d461b66a24a2a24ff",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0428bfbd_953a38b2",
@@ -118,6 +190,30 @@
       "writtenOn": "2020-10-30T19:17:43Z",
       "side": 1,
       "message": "WGSL matrices are column-major.  And they act like an array of columns.\n\nSo it\u0027s \n    (num_cols_-1) * base-alignment-of-vec\u003cnum_rows_\u003e(type)\n   + MinBufferBindingSize(  vec\u003cnum_rows_\u003e(type) )\n\nThe difference is that a vec3\u003cf32\u003e has a base alignment of 16, but a min-buffer size of 12. (the 4the element is padding that is never stored to).",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 7
+      },
+      "revId": "62dfa16087ab69c742ee4e8d461b66a24a2a24ff",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7a2f0b1_b9596cdd",
+        "filename": "src/ast/type/matrix_type.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2020-11-02T21:20:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0428bfbd_953a38b2",
       "range": {
         "startLine": 45,
         "startChar": 0,
@@ -163,6 +259,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a0fed79_4e9a84cd",
+        "filename": "src/ast/type/matrix_type.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2020-11-02T21:20:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a8eec8e8_cf368863",
+      "revId": "62dfa16087ab69c742ee4e8d461b66a24a2a24ff",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f615500f_2eb236f7",
@@ -176,6 +290,24 @@
       "writtenOn": "2020-10-30T19:17:43Z",
       "side": 1,
       "message": "Pointers don\u0027t have a size in WGSL.  This should return 0.",
+      "revId": "62dfa16087ab69c742ee4e8d461b66a24a2a24ff",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10c881b4_a781004d",
+        "filename": "src/ast/type/pointer_type.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2020-11-02T21:20:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f615500f_2eb236f7",
       "revId": "62dfa16087ab69c742ee4e8d461b66a24a2a24ff",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -215,6 +347,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "91aac037_f051c256",
+        "filename": "src/ast/type/struct_type.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2020-11-02T21:20:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "90f85803_1b576dd9",
+      "revId": "62dfa16087ab69c742ee4e8d461b66a24a2a24ff",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fb18515d_fcf0fe3b",
@@ -228,6 +378,24 @@
       "writtenOn": "2020-10-30T17:01:11Z",
       "side": 1,
       "message": "Can these two be pure virtual so we don\u0027t accidentally forget them on new types?",
+      "revId": "62dfa16087ab69c742ee4e8d461b66a24a2a24ff",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83c2dba6_fcda0457",
+        "filename": "src/ast/type/type.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2020-11-02T21:20:22Z",
+      "side": 1,
+      "message": "That would require defining them to be return 0 for all of the non-hosteable types. I was viewing this as a similar pattern to the Is* functions, where there is a a default value, and then we specifying it for the cases where it varies.",
+      "parentUuid": "fb18515d_fcf0fe3b",
       "revId": "62dfa16087ab69c742ee4e8d461b66a24a2a24ff",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -249,6 +417,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9e2e441_798ff5c7",
+        "filename": "src/ast/type/type.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2020-11-02T21:20:22Z",
+      "side": 1,
+      "message": "Since we are introducing these terms in this patch, I am just going change them now, so we never commit a name we don\u0027t intend to use for an extended period of time.",
+      "parentUuid": "5cf25c35_c277687d",
+      "revId": "62dfa16087ab69c742ee4e8d461b66a24a2a24ff",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dcf72f53_b2d0bd2a",
@@ -266,6 +452,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9543ba9c_16be6fd3",
+        "filename": "src/ast/type/vector_type.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2020-11-02T21:20:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dcf72f53_b2d0bd2a",
+      "revId": "62dfa16087ab69c742ee4e8d461b66a24a2a24ff",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "12fa868c_3355bf53",
@@ -279,6 +483,30 @@
       "writtenOn": "2020-10-30T19:17:43Z",
       "side": 1,
       "message": "I think this std::ceil expression is a no-op?  It\u0027s always 1, I think:\n\nsize_ is the number of elements in the vector.  alignment is always positive and at least as big as size_.  So 0 \u003c unaligned/alignment \u003c\u003d 1.\nSo the std::ceil resolves to 1.",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 42
+      },
+      "revId": "62dfa16087ab69c742ee4e8d461b66a24a2a24ff",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef2e5594_4ad33680",
+        "filename": "src/ast/type/vector_type.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2020-11-02T21:20:22Z",
+      "side": 1,
+      "message": "I pulled out the element size, but didn\u0027t take the simplifcation to its conclusion.",
+      "parentUuid": "12fa868c_3355bf53",
       "range": {
         "startLine": 53,
         "startChar": 0,
