@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0a8a64a2_465199e0",
+        "filename": "src/diagnostic/formatter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-11-02T17:49:30Z",
+      "side": 1,
+      "message": "Bad rebase. Will fix.",
+      "parentUuid": "2d90b31d_dcc92ee2",
+      "revId": "bbca5a95bacd1ffe6a9bc690458cf9986ea64eaa",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b507a341_20b9827d",
         "filename": "src/diagnostic/formatter.cc",
         "patchSetId": 4
@@ -31,6 +49,24 @@
       "writtenOn": "2020-11-02T17:44:09Z",
       "side": 1,
       "message": "Should this set to Color::Default? Or is that the same as {}?",
+      "revId": "bbca5a95bacd1ffe6a9bc690458cf9986ea64eaa",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c93d37d_6a109b98",
+        "filename": "src/diagnostic/formatter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-11-02T17:49:30Z",
+      "side": 1,
+      "message": "Yes, defaults are Color::Default, not-bold.",
+      "parentUuid": "b507a341_20b9827d",
       "revId": "bbca5a95bacd1ffe6a9bc690458cf9986ea64eaa",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -54,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bb24a0bd_ae7261ac",
+        "filename": "src/diagnostic/printer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-11-02T17:49:30Z",
+      "side": 1,
+      "message": "Even in a enum class?\nAck. Will change.",
+      "parentUuid": "d1657986_49ffb328",
+      "revId": "bbca5a95bacd1ffe6a9bc690458cf9986ea64eaa",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "10e6a4d8_0a9d8a27",
         "filename": "src/diagnostic/printer.h",
         "patchSetId": 4
@@ -71,6 +125,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9189966e_f1432966",
+        "filename": "src/diagnostic/printer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-11-02T17:49:30Z",
+      "side": 1,
+      "message": "Ack.",
+      "parentUuid": "10e6a4d8_0a9d8a27",
+      "revId": "bbca5a95bacd1ffe6a9bc690458cf9986ea64eaa",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "04e53453_0b95ed78",
         "filename": "src/diagnostic/printer_test.cc",
         "patchSetId": 4
@@ -82,6 +154,24 @@
       "writtenOn": "2020-11-02T17:44:09Z",
       "side": 1,
       "message": "What is this testing?",
+      "revId": "bbca5a95bacd1ffe6a9bc690458cf9986ea64eaa",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbb10936_a4ace509",
+        "filename": "src/diagnostic/printer_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-11-02T17:49:30Z",
+      "side": 1,
+      "message": "It exercises the code and prints the pretty colored text. There\u0027s no real sane way to test this, unless you start doing something really horrendous like spawning shells. At least with this you know the code doesn\u0027t explode.\nI\u0027ll add some comments.",
+      "parentUuid": "04e53453_0b95ed78",
       "revId": "bbca5a95bacd1ffe6a9bc690458cf9986ea64eaa",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
