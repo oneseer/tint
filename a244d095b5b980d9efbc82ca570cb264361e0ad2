@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2662ace_7441baf8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-11-02T14:28:59Z",
+      "side": 1,
+      "message": "https://dawn-review.googlesource.com/c/dawn/+/31562 has now landed",
+      "revId": "a244d095b5b980d9efbc82ca570cb264361e0ad2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
