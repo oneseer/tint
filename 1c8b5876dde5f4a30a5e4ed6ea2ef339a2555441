@@ -34,6 +34,24 @@
       "parentUuid": "1ebb471d_7be0574f",
       "revId": "1c8b5876dde5f4a30a5e4ed6ea2ef339a2555441",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91d424a9_3f145a0e",
+        "filename": "src/writer/spirv/builder_binary_expression_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-02T19:21:05Z",
+      "side": 1,
+      "message": "Yea, the bug mentions this case, which I thought was an issue, but this case proves it wasn\u0027t the problem, heh.",
+      "parentUuid": "11413d23_d2f329b0",
+      "revId": "1c8b5876dde5f4a30a5e4ed6ea2ef339a2555441",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
