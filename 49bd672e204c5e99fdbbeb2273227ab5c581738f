@@ -16,6 +16,23 @@
       "message": "PTAL.",
       "revId": "49bd672e204c5e99fdbbeb2273227ab5c581738f",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "066b50c6_9d2f50ea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-11-02T15:57:58Z",
+      "side": 1,
+      "message": "Thanks. Maybe we should have a presubmit for this?",
+      "revId": "49bd672e204c5e99fdbbeb2273227ab5c581738f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
