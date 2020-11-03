@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64705531_194c79bc",
+        "filename": "src/ast/decoration.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-03T18:08:54Z",
+      "side": 1,
+      "message": "The general pattern so far in Tint has been to have concrete versions of these so:\n\n`IsArray`\n`IsFunction`\n\netc.\n\nI\u0027m not really sure which is better ....",
+      "revId": "c3b3b9259d70de1cf70119011cd81df882e315a0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9549acf8_c92b2ccd",
+        "filename": "src/ast/decoration.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-03T18:08:54Z",
+      "side": 1,
+      "message": "We\u0027ve been using `AsFoo` as opposed to `Cast`\n\nAlthough, the As methods just return the pointer instead of a unique_pointer so I guess this is a different type of thing.",
+      "revId": "c3b3b9259d70de1cf70119011cd81df882e315a0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afa8c70c_c04d10d5",
+        "filename": "src/ast/struct.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-03T18:08:54Z",
+      "side": 1,
+      "message": "I don\u0027t think the \u0026\u0026 is needed here, you can move into it in either case, just this makes it move only? (and in other places)",
+      "revId": "c3b3b9259d70de1cf70119011cd81df882e315a0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7691cba9_5161a3f2",
+        "filename": "src/ast/struct_block_decoration.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-03T18:08:54Z",
+      "side": 1,
+      "message": "Should we just drop these and accept the DecorationList where we use the custom ones. Then we just check the types when we receive a DecorationList?",
+      "revId": "c3b3b9259d70de1cf70119011cd81df882e315a0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}

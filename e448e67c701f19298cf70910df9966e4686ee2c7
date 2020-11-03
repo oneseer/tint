@@ -22,6 +22,30 @@
       },
       "revId": "e448e67c701f19298cf70910df9966e4686ee2c7",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f88aa329_63966b26",
+        "filename": "src/ast/function_decoration.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-03T18:08:54Z",
+      "side": 0,
+      "message": "I\u0027m on 1.8.17 so maybe they fixed the issue where it wasn\u0027t able to figure out at a return isn\u0027t needed.",
+      "parentUuid": "8aa8d2f3_a72e59ed",
+      "range": {
+        "startLine": 44,
+        "startChar": 41,
+        "endLine": 48,
+        "endChar": 0
+      },
+      "revId": "e448e67c701f19298cf70910df9966e4686ee2c7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
