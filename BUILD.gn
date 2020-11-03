@@ -1283,6 +1283,7 @@ executable("tint") {
   sources = [ "samples/main.cc" ]
   deps = [
     ":libtint",
+    ":libtint_core_src",
     "${tint_spirv_tools_dir}/:spvtools",
     "${tint_spirv_tools_dir}/:spvtools_opt",
     "${tint_spirv_tools_dir}/:spvtools_val",
