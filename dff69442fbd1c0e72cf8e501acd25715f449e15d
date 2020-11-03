@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0b2c325_df11108b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2020-11-03T20:11:38Z",
+      "side": 1,
+      "message": "PTAL\n\nI will have a follow on CL that converts the uniform-buffer code to assuming the struct is wrapped in an access control",
+      "revId": "dff69442fbd1c0e72cf8e501acd25715f449e15d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
