@@ -16,6 +16,24 @@
       "message": "You technically don\u0027t need the blocks here. You can just remove line 129 and the test will work as expected. The move on 126 will give you an empty `deco` array that you can then push into with the new decorations.",
       "revId": "f77f3e59704d32979d4a638747e7291504364d3f",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64ee7bde_bbd32def",
+        "filename": "src/ast/type/access_control_type_test.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2020-11-03T16:20:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f7dab20_510de022",
+      "revId": "f77f3e59704d32979d4a638747e7291504364d3f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
