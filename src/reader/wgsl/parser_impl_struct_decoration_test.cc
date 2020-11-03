@@ -24,7 +24,7 @@ namespace {
 
 struct StructDecorationData {
   const char* input;
-  ast::StructDecoration result;
+  bool is_block;
 };
 inline std::ostream& operator<<(std::ostream& out, StructDecorationData data) {
   out << std::string(data.input);
@@ -38,23 +38,21 @@ TEST_P(StructDecorationTest, Parses) {
   auto params = GetParam();
   auto* p = parser(params.input);
 
-  auto deco = p->struct_decoration(p->peek());
+  auto deco = p->decoration();
   ASSERT_FALSE(p->has_error());
-  EXPECT_EQ(deco, params.result);
+  ASSERT_NE(deco, nullptr);
+  auto struct_deco = ast::Cast<ast::StructDecoration>(std::move(deco));
+  ASSERT_NE(struct_deco, nullptr);
+  EXPECT_EQ(struct_deco->IsBlock(), params.is_block);
 }
 INSTANTIATE_TEST_SUITE_P(ParserImplTest,
                          StructDecorationTest,
-                         testing::Values(StructDecorationData{
-                             "block", ast::StructDecoration::kBlock}));
+                         testing::Values(StructDecorationData{"block", true}));
 
 TEST_F(ParserImplTest, StructDecoration_NoMatch) {
   auto* p = parser("not-a-stage");
-  auto deco = p->struct_decoration(p->peek());
-  ASSERT_EQ(deco, ast::StructDecoration::kNone);
-
-  auto t = p->next();
-  EXPECT_TRUE(t.IsIdentifier());
-  EXPECT_EQ(t.to_str(), "not");
+  auto deco = p->decoration();
+  ASSERT_EQ(deco, nullptr);
 }
 
 }  // namespace

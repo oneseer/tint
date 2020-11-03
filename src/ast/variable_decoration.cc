@@ -25,7 +25,8 @@
 namespace tint {
 namespace ast {
 
-VariableDecoration::VariableDecoration() = default;
+VariableDecoration::VariableDecoration(const Source& source)
+    : Decoration(Kind, source) {}
 
 VariableDecoration::~VariableDecoration() = default;
 

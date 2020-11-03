@@ -78,7 +78,7 @@ TEST_F(ArrayTypeTest, TypeName_RuntimeArray) {
 TEST_F(ArrayTypeTest, TypeName_WithStride) {
   I32Type i32;
   ArrayDecorationList decos;
-  decos.push_back(std::make_unique<StrideDecoration>(16));
+  decos.push_back(std::make_unique<StrideDecoration>(16, Source{}));
 
   ArrayType arr{&i32, 3};
   arr.set_decorations(std::move(decos));

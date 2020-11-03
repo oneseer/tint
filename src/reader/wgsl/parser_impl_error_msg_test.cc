@@ -126,7 +126,7 @@ TEST_F(ParserImplErrorTest, CallExprMissingRParen) {
 
 TEST_F(ParserImplErrorTest, CallStmtMissingRParen) {
   EXPECT("fn f() -> void { f(1.; }",
-         "test.wgsl:1:22 error: missing ) for call statement\n"
+         "test.wgsl:1:22 error: expected ) for call statement\n"
          "fn f() -> void { f(1.; }\n"
          "                     ^\n");
 }
@@ -253,28 +253,28 @@ TEST_F(ParserImplErrorTest, ForLoopMissingRBrace) {
 
 TEST_F(ParserImplErrorTest, FunctionDeclInvalid) {
   EXPECT("[[stage(vertex)]] x;",
-         "test.wgsl:1:19 error: error parsing function declaration\n"
+         "test.wgsl:1:19 error: expected declaration after decorations\n"
          "[[stage(vertex)]] x;\n"
          "                  ^\n");
 }
 
 TEST_F(ParserImplErrorTest, FunctionDeclDecoMissingEnd) {
   EXPECT("[[stage(vertex) fn f() -> void {}",
-         "test.wgsl:1:17 error: missing ]] for function decorations\n"
+         "test.wgsl:1:17 error: expected ]] for decoration list\n"
          "[[stage(vertex) fn f() -> void {}\n"
          "                ^^\n");
 }
 
 TEST_F(ParserImplErrorTest, FunctionDeclDecoStageMissingLParen) {
   EXPECT("[[stage vertex]] fn f() -> void {}",
-         "test.wgsl:1:9 error: missing ( for stage decoration\n"
+         "test.wgsl:1:9 error: expected ( for stage decoration\n"
          "[[stage vertex]] fn f() -> void {}\n"
          "        ^^^^^^\n");
 }
 
 TEST_F(ParserImplErrorTest, FunctionDeclDecoStageMissingRParen) {
   EXPECT("[[stage(vertex]] fn f() -> void {}",
-         "test.wgsl:1:15 error: missing ) for stage decoration\n"
+         "test.wgsl:1:15 error: expected ) for stage decoration\n"
          "[[stage(vertex]] fn f() -> void {}\n"
          "              ^^\n");
 }
@@ -289,63 +289,69 @@ TEST_F(ParserImplErrorTest, FunctionDeclDecoStageInvalid) {
 TEST_F(ParserImplErrorTest, FunctionDeclDecoStageTypeInvalid) {
   // TODO(bclayton) - BUG(https://crbug.com/tint/291)
   EXPECT("[[shader(vertex)]] fn main() -> void {}",
-         "test.wgsl:1:1 error: invalid token ([[) encountered\n"
+         "test.wgsl:1:3 error: expected decoration\n"
          "[[shader(vertex)]] fn main() -> void {}\n"
-         "^^\n");
+         "  ^^^^^^\n");
 }
 
 TEST_F(ParserImplErrorTest, FunctionDeclDecoWorkgroupSizeMissingLParen) {
   EXPECT("[[workgroup_size 1]] fn f() -> void {}",
-         "test.wgsl:1:18 error: missing ( for workgroup_size\n"
+         "test.wgsl:1:18 error: expected ( for workgroup_size decoration\n"
          "[[workgroup_size 1]] fn f() -> void {}\n"
          "                 ^\n");
 }
 
 TEST_F(ParserImplErrorTest, FunctionDeclDecoWorkgroupSizeMissingRParen) {
   EXPECT("[[workgroup_size(1]] fn f() -> void {}",
-         "test.wgsl:1:19 error: missing ) for workgroup_size\n"
+         "test.wgsl:1:19 error: expected ) for workgroup_size decoration\n"
          "[[workgroup_size(1]] fn f() -> void {}\n"
          "                  ^^\n");
 }
 
 TEST_F(ParserImplErrorTest, FunctionDeclDecoWorkgroupSizeXInvalid) {
   EXPECT("[[workgroup_size(x)]] fn f() -> void {}",
-         "test.wgsl:1:18 error: missing x value for workgroup_size\n"
+         "test.wgsl:1:18 error: expected unsigned integer literal for "
+         "workgroup_size x parameter\n"
          "[[workgroup_size(x)]] fn f() -> void {}\n"
          "                 ^\n");
 }
 
 TEST_F(ParserImplErrorTest, FunctionDeclDecoWorkgroupSizeXNegative) {
   EXPECT("[[workgroup_size(-1)]] fn f() -> void {}",
-         "test.wgsl:1:18 error: invalid value for workgroup_size x parameter\n"
+         "test.wgsl:1:18 error: expected unsigned integer literal for "
+         "workgroup_size x parameter\n"
          "[[workgroup_size(-1)]] fn f() -> void {}\n"
          "                 ^^\n");
 }
 
 TEST_F(ParserImplErrorTest, FunctionDeclDecoWorkgroupSizeYInvalid) {
   EXPECT("[[workgroup_size(1, x)]] fn f() -> void {}",
-         "test.wgsl:1:21 error: missing y value for workgroup_size\n"
+         "test.wgsl:1:21 error: expected unsigned integer literal for "
+         "workgroup_size y parameter\n"
          "[[workgroup_size(1, x)]] fn f() -> void {}\n"
          "                    ^\n");
 }
 
 TEST_F(ParserImplErrorTest, FunctionDeclDecoWorkgroupSizeYNegative) {
   EXPECT("[[workgroup_size(1, -1)]] fn f() -> void {}",
-         "test.wgsl:1:21 error: invalid value for workgroup_size y parameter\n"
+         "test.wgsl:1:21 error: expected unsigned integer literal for "
+         "workgroup_size y parameter\n"
          "[[workgroup_size(1, -1)]] fn f() -> void {}\n"
          "                    ^^\n");
 }
 
 TEST_F(ParserImplErrorTest, FunctionDeclDecoWorkgroupSizeZInvalid) {
   EXPECT("[[workgroup_size(1, 2, x)]] fn f() -> void {}",
-         "test.wgsl:1:24 error: missing z value for workgroup_size\n"
+         "test.wgsl:1:24 error: expected unsigned integer literal for "
+         "workgroup_size z parameter\n"
          "[[workgroup_size(1, 2, x)]] fn f() -> void {}\n"
          "                       ^\n");
 }
 
 TEST_F(ParserImplErrorTest, FunctionDeclDecoWorkgroupSizeZNegative) {
   EXPECT("[[workgroup_size(1, 2, -1)]] fn f() -> void {}",
-         "test.wgsl:1:24 error: invalid value for workgroup_size z parameter\n"
+         "test.wgsl:1:24 error: expected unsigned integer literal for "
+         "workgroup_size z parameter\n"
          "[[workgroup_size(1, 2, -1)]] fn f() -> void {}\n"
          "                       ^^\n");
 }
@@ -568,21 +574,21 @@ TEST_F(ParserImplErrorTest, GlobalDeclStorageTextureMissingInvalidSubtype) {
 
 TEST_F(ParserImplErrorTest, GlobalDeclStructDecoMissingStruct) {
   EXPECT("[[block]];",
-         "test.wgsl:1:10 error: missing struct declaration\n"
+         "test.wgsl:1:10 error: expected declaration after decorations\n"
          "[[block]];\n"
          "         ^\n");
 }
 
 TEST_F(ParserImplErrorTest, GlobalDeclStructDecoMissingEnd) {
   EXPECT("[[block struct {};",
-         "test.wgsl:1:9 error: missing ]] for struct decoration\n"
+         "test.wgsl:1:9 error: expected ]] for decoration list\n"
          "[[block struct {};\n"
          "        ^^^^^^\n");
 }
 
 TEST_F(ParserImplErrorTest, GlobalDeclStructDeclMissingIdentifier) {
   EXPECT("struct {};",
-         "test.wgsl:1:8 error: missing identifier for struct declaration\n"
+         "test.wgsl:1:8 error: expected identifier for struct declaration\n"
          "struct {};\n"
          "       ^\n");
 }
@@ -610,14 +616,14 @@ TEST_F(ParserImplErrorTest, GlobalDeclStructDeclMissingRBrace) {
 
 TEST_F(ParserImplErrorTest, GlobalDeclStructMemberDecoEmpty) {
   EXPECT("struct S { [[]] i : i32; };",
-         "test.wgsl:1:14 error: empty struct member decoration found\n"
+         "test.wgsl:1:14 error: empty decoration list\n"
          "struct S { [[]] i : i32; };\n"
          "             ^^\n");
 }
 
 TEST_F(ParserImplErrorTest, GlobalDeclStructMemberDecoMissingEnd) {
   EXPECT("struct S { [[ i : i32; };",
-         "test.wgsl:1:15 error: missing ]] for struct member decoration\n"
+         "test.wgsl:1:15 error: expected decoration\n"
          "struct S { [[ i : i32; };\n"
          "              ^\n");
 }
@@ -638,28 +644,30 @@ TEST_F(ParserImplErrorTest, GlobalDeclStructMemberMissingSemicolon) {
 
 TEST_F(ParserImplErrorTest, GlobalDeclStructMemberOffsetMissingLParen) {
   EXPECT("struct S { [[offset 1)]] i : i32 };",
-         "test.wgsl:1:21 error: missing ( for offset\n"
+         "test.wgsl:1:21 error: expected ( for offset decoration\n"
          "struct S { [[offset 1)]] i : i32 };\n"
          "                    ^\n");
 }
 
 TEST_F(ParserImplErrorTest, GlobalDeclStructMemberOffsetMissingRParen) {
   EXPECT("struct S { [[offset(1]] i : i32 };",
-         "test.wgsl:1:22 error: missing ) for offset\n"
+         "test.wgsl:1:22 error: expected ) for offset decoration\n"
          "struct S { [[offset(1]] i : i32 };\n"
          "                     ^^\n");
 }
 
 TEST_F(ParserImplErrorTest, GlobalDeclStructMemberOffsetInvaldValue) {
   EXPECT("struct S { [[offset(x)]] i : i32 };",
-         "test.wgsl:1:21 error: invalid value for offset decoration\n"
+         "test.wgsl:1:21 error: expected unsigned integer literal for offset "
+         "decoration\n"
          "struct S { [[offset(x)]] i : i32 };\n"
          "                    ^\n");
 }
 
 TEST_F(ParserImplErrorTest, GlobalDeclStructMemberOffsetNegativeValue) {
   EXPECT("struct S { [[offset(-2)]] i : i32 };",
-         "test.wgsl:1:21 error: offset value must be >= 0\n"
+         "test.wgsl:1:21 error: expected unsigned integer literal for offset "
+         "decoration\n"
          "struct S { [[offset(-2)]] i : i32 };\n"
          "                    ^^\n");
 }
@@ -701,9 +709,9 @@ TEST_F(ParserImplErrorTest, GlobalDeclTypeInvalid) {
 
 TEST_F(ParserImplErrorTest, GlobalDeclTypeDecoInvalid) {
   EXPECT("var x : [[]] i32;",
-         "test.wgsl:1:9 error: invalid type for identifier declaration\n"
+         "test.wgsl:1:11 error: empty decoration list\n"
          "var x : [[]] i32;\n"
-         "        ^^\n");
+         "          ^^\n");
 }
 
 TEST_F(ParserImplErrorTest, GlobalDeclVarArrayMissingLessThan) {
@@ -722,42 +730,44 @@ TEST_F(ParserImplErrorTest, GlobalDeclVarArrayMissingGreaterThan) {
 
 TEST_F(ParserImplErrorTest, GlobalDeclVarArrayDecoNotArray) {
   EXPECT("var i : [[stride(1)]] i32;",
-         "test.wgsl:1:23 error: found array decoration but no array\n"
+         "test.wgsl:1:11 error: unexpected decorations\n"
          "var i : [[stride(1)]] i32;\n"
-         "                      ^^^\n");
+         "          ^^^^^^\n");
 }
 
 TEST_F(ParserImplErrorTest, GlobalDeclVarArrayDecoMissingEnd) {
   EXPECT("var i : [[stride(1) array<i32>;",
-         "test.wgsl:1:21 error: missing ]] for array decoration\n"
+         "test.wgsl:1:21 error: expected ]] for decoration list\n"
          "var i : [[stride(1) array<i32>;\n"
          "                    ^^^^^\n");
 }
 
 TEST_F(ParserImplErrorTest, GlobalDeclVarArrayDecoStrideMissingLParen) {
   EXPECT("var i : [[stride 1)]] array<i32>;",
-         "test.wgsl:1:18 error: missing ( for stride attribute\n"
+         "test.wgsl:1:18 error: expected ( for stride decoration\n"
          "var i : [[stride 1)]] array<i32>;\n"
          "                 ^\n");
 }
 
 TEST_F(ParserImplErrorTest, GlobalDeclVarArrayDecoStrideMissingRParen) {
   EXPECT("var i : [[stride(1]] array<i32>;",
-         "test.wgsl:1:19 error: missing ) for stride attribute\n"
+         "test.wgsl:1:19 error: expected ) for stride decoration\n"
          "var i : [[stride(1]] array<i32>;\n"
          "                  ^^\n");
 }
 
 TEST_F(ParserImplErrorTest, GlobalDeclVarArrayDecoStrideInvalid) {
   EXPECT("var i : [[stride(x)]] array<i32>;",
-         "test.wgsl:1:18 error: missing value for stride decoration\n"
+         "test.wgsl:1:18 error: expected unsigned integer literal for stride "
+         "decoration\n"
          "var i : [[stride(x)]] array<i32>;\n"
          "                 ^\n");
 }
 
 TEST_F(ParserImplErrorTest, GlobalDeclVarArrayDecoStrideNegative) {
   EXPECT("var i : [[stride(-1)]] array<i32>;",
-         "test.wgsl:1:18 error: invalid stride value: -1\n"
+         "test.wgsl:1:18 error: expected unsigned integer literal for stride "
+         "decoration\n"
          "var i : [[stride(-1)]] array<i32>;\n"
          "                 ^^\n");
 }
@@ -785,70 +795,71 @@ TEST_F(ParserImplErrorTest, GlobalDeclVarArrayNegativeSize) {
 
 TEST_F(ParserImplErrorTest, GlobalDeclVarDecoListEmpty) {
   EXPECT("[[]] var i : i32;",
-         "test.wgsl:1:3 error: empty variable decoration list\n"
+         "test.wgsl:1:3 error: empty decoration list\n"
          "[[]] var i : i32;\n"
          "  ^^\n");
 }
 
 TEST_F(ParserImplErrorTest, GlobalDeclVarDecoListInvalid) {
   EXPECT("[[location(1), meow]] var i : i32;",
-         "test.wgsl:1:16 error: missing variable decoration after comma\n"
+         "test.wgsl:1:16 error: expected decoration\n"
          "[[location(1), meow]] var i : i32;\n"
          "               ^^^^\n");
 }
 
 TEST_F(ParserImplErrorTest, GlobalDeclVarDecoListMissingComma) {
   EXPECT("[[location(1) set(2)]] var i : i32;",
-         "test.wgsl:1:15 error: missing comma in variable decoration list\n"
+         "test.wgsl:1:15 error: expected , for decoration list\n"
          "[[location(1) set(2)]] var i : i32;\n"
          "              ^^^\n");
 }
 
 TEST_F(ParserImplErrorTest, GlobalDeclVarDecoListMissingEnd) {
   EXPECT("[[location(1) meow]] var i : i32;",
-         "test.wgsl:1:15 error: missing ]] for variable decoration\n"
+         "test.wgsl:1:15 error: expected ]] for decoration list\n"
          "[[location(1) meow]] var i : i32;\n"
          "              ^^^^\n");
 }
 
 TEST_F(ParserImplErrorTest, GlobalDeclVarDecoLocationMissingLParen) {
   EXPECT("[[location 1]] var i : i32;",
-         "test.wgsl:1:12 error: missing ( for location decoration\n"
+         "test.wgsl:1:12 error: expected ( for location decoration\n"
          "[[location 1]] var i : i32;\n"
          "           ^\n");
 }
 
 TEST_F(ParserImplErrorTest, GlobalDeclVarDecoLocationMissingRParen) {
   EXPECT("[[location (1]] var i : i32;",
-         "test.wgsl:1:14 error: missing ) for location decoration\n"
+         "test.wgsl:1:14 error: expected ) for location decoration\n"
          "[[location (1]] var i : i32;\n"
          "             ^^\n");
 }
 
 TEST_F(ParserImplErrorTest, GlobalDeclVarDecoLocationInvalidValue) {
   EXPECT("[[location(x)]] var i : i32;",
-         "test.wgsl:1:12 error: invalid value for location decoration\n"
+         "test.wgsl:1:12 error: expected unsigned integer literal for location "
+         "decoration\n"
          "[[location(x)]] var i : i32;\n"
          "           ^\n");
 }
 
 TEST_F(ParserImplErrorTest, GlobalDeclVarDecoBuiltinMissingLParen) {
   EXPECT("[[builtin position]] var i : i32;",
-         "test.wgsl:1:11 error: missing ( for builtin decoration\n"
+         "test.wgsl:1:11 error: expected ( for builtin decoration\n"
          "[[builtin position]] var i : i32;\n"
          "          ^^^^^^^^\n");
 }
 
 TEST_F(ParserImplErrorTest, GlobalDeclVarDecoBuiltinMissingRParen) {
   EXPECT("[[builtin(position]] var i : i32;",
-         "test.wgsl:1:19 error: missing ) for builtin decoration\n"
+         "test.wgsl:1:19 error: expected ) for builtin decoration\n"
          "[[builtin(position]] var i : i32;\n"
          "                  ^^\n");
 }
 
 TEST_F(ParserImplErrorTest, GlobalDeclVarDecoBuiltinInvalidIdentifer) {
   EXPECT("[[builtin(1)]] var i : i32;",
-         "test.wgsl:1:11 error: expected identifier for builtin\n"
+         "test.wgsl:1:11 error: expected identifier for builtin decoration\n"
          "[[builtin(1)]] var i : i32;\n"
          "          ^\n");
 }
@@ -862,42 +873,44 @@ TEST_F(ParserImplErrorTest, GlobalDeclVarDecoBuiltinInvalidValue) {
 
 TEST_F(ParserImplErrorTest, GlobalDeclVarDecoBindingMissingLParen) {
   EXPECT("[[binding 1]] var i : i32;",
-         "test.wgsl:1:11 error: missing ( for binding decoration\n"
+         "test.wgsl:1:11 error: expected ( for binding decoration\n"
          "[[binding 1]] var i : i32;\n"
          "          ^\n");
 }
 
 TEST_F(ParserImplErrorTest, GlobalDeclVarDecoBindingMissingRParen) {
   EXPECT("[[binding(1]] var i : i32;",
-         "test.wgsl:1:12 error: missing ) for binding decoration\n"
+         "test.wgsl:1:12 error: expected ) for binding decoration\n"
          "[[binding(1]] var i : i32;\n"
          "           ^^\n");
 }
 
 TEST_F(ParserImplErrorTest, GlobalDeclVarDecoBindingInvalidValue) {
   EXPECT("[[binding(x)]] var i : i32;",
-         "test.wgsl:1:11 error: invalid value for binding decoration\n"
+         "test.wgsl:1:11 error: expected unsigned integer literal for binding "
+         "decoration\n"
          "[[binding(x)]] var i : i32;\n"
          "          ^\n");
 }
 
 TEST_F(ParserImplErrorTest, GlobalDeclVarDecoSetMissingLParen) {
   EXPECT("[[set 1]] var i : i32;",
-         "test.wgsl:1:7 error: missing ( for set decoration\n"
+         "test.wgsl:1:7 error: expected ( for set decoration\n"
          "[[set 1]] var i : i32;\n"
          "      ^\n");
 }
 
 TEST_F(ParserImplErrorTest, GlobalDeclVarDecoSetMissingRParen) {
   EXPECT("[[set(1]] var i : i32;",
-         "test.wgsl:1:8 error: missing ) for set decoration\n"
+         "test.wgsl:1:8 error: expected ) for set decoration\n"
          "[[set(1]] var i : i32;\n"
          "       ^^\n");
 }
 
 TEST_F(ParserImplErrorTest, GlobalDeclVarDecoBindingSetValue) {
   EXPECT("[[set(x)]] var i : i32;",
-         "test.wgsl:1:7 error: invalid value for set decoration\n"
+         "test.wgsl:1:7 error: expected unsigned integer literal for set "
+         "decoration\n"
          "[[set(x)]] var i : i32;\n"
          "      ^\n");
 }
@@ -1178,7 +1191,7 @@ TEST_F(ParserImplErrorTest, UnaryInvalidExpr) {
 
 TEST_F(ParserImplErrorTest, UnexpectedToken) {
   EXPECT("unexpected",
-         "test.wgsl:1:1 error: invalid token (kIdentifier) encountered\n"
+         "test.wgsl:1:1 error: unexpected token\n"
          "unexpected\n"
          "^^^^^^^^^^\n");
 }

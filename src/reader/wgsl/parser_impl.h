@@ -18,6 +18,7 @@
 #include <deque>
 #include <memory>
 #include <string>
+#include <type_traits>
 #include <unordered_map>
 #include <utility>
 
@@ -125,13 +126,22 @@ class ParserImpl {
   /// @param idx the index of the token to return
   /// @returns the token |idx| positions ahead without advancing
   Token peek(size_t idx);
-  /// Sets the error from |t|
-  /// @param t the token to set the error from
-  void set_error(const Token& t);
-  /// Sets the error from |t| or |msg| if |t| is not in error
-  /// @param t the token to set the error from
+  /// Appends an error at |t| with the message |msg|
+  /// @param t the token to associate the error with
   /// @param msg the error message
   void set_error(const Token& t, const std::string& msg);
+  /// Appends an error raised when parsing |use| at |t| with the message |msg|
+  /// @param t the token to associate the error with
+  /// @param msg the error message
+  /// @param use a description of what was being parsed when the error was
+  /// raised.
+  void set_error(const Token& t,
+                 const std::string& msg,
+                 const std::string& use);
+  /// Appends an error at |source| with the message |msg|
+  /// @param source the source to associate the error with
+  /// @param msg the error message
+  void set_error(const Source& source, const std::string& msg);
 
   /// Registers a constructed type into the parser
   /// @param name the constructed name
@@ -148,18 +158,12 @@ class ParserImpl {
   void global_decl();
   /// Parses a `global_variable_decl` grammar element
   /// @returns the variable parsed or nullptr
-  std::unique_ptr<ast::Variable> global_variable_decl();
+  /// @param decos the list of decorations for the variable declaration.
+  std::unique_ptr<ast::Variable> global_variable_decl(
+      ast::DecorationList& decos);
   /// Parses a `global_constant_decl` grammar element
   /// @returns the const object or nullptr
   std::unique_ptr<ast::Variable> global_constant_decl();
-  /// Parses a `variable_decoration_list` grammar element, appending newly
-  /// parsed decorations to the end of |decos|.
-  /// @param decos list to store the parsed decorations
-  /// @returns the true on successful parse; false otherwise
-  bool variable_decoration_list(ast::VariableDecorationList& decos);
-  /// Parses a `variable_decoration` grammar element
-  /// @returns the variable decoration or nullptr if an error is encountered
-  std::unique_ptr<ast::VariableDecoration> variable_decoration();
   /// Parses a `variable_decl` grammar element
   /// @returns the parsed variable or nullptr otherwise
   std::unique_ptr<ast::Variable> variable_decl();
@@ -180,41 +184,20 @@ class ParserImpl {
   ast::StorageClass storage_class();
   /// Parses a `struct_decl` grammar element
   /// @returns the struct type or nullptr on error
-  std::unique_ptr<ast::type::StructType> struct_decl();
-  /// Parses a `struct_decoration_decl` grammar element, appending newly
-  /// parsed decorations to the end of |decos|.
-  /// @param decos list to store the parsed decorations
-  /// @returns the true on successful parse; false otherwise
-  bool struct_decoration_decl(ast::StructDecorationList& decos);
-  /// Parses a `struct_decoration` grammar element
-  /// @param t the current token
-  /// @returns the struct decoration or StructDecoraton::kNone if none matched
-  ast::StructDecoration struct_decoration(Token t);
+  /// @param decos the list of decorations for the struct declaration.
+  std::unique_ptr<ast::type::StructType> struct_decl(
+      ast::DecorationList& decos);
   /// Parses a `struct_body_decl` grammar element
   /// @returns the struct members
   ast::StructMemberList struct_body_decl();
   /// Parses a `struct_member` grammar element
+  /// @param decos the list of decorations for the struct member.
   /// @returns the struct member or nullptr
-  std::unique_ptr<ast::StructMember> struct_member();
-  /// Parses a `struct_member_decoration_decl` grammar element, appending newly
-  /// parsed decorations to the end of |decos|.
-  /// @param decos the decoration list
-  /// @returns true if parsing was successful.
-  bool struct_member_decoration_decl(ast::StructMemberDecorationList& decos);
-  /// Parses a `struct_member_decoration` grammar element
-  /// @returns the decoration or nullptr if none found
-  std::unique_ptr<ast::StructMemberDecoration> struct_member_decoration();
+  std::unique_ptr<ast::StructMember> struct_member(ast::DecorationList& decos);
   /// Parses a `function_decl` grammar element
+  /// @param decos the list of decorations for the function declaration.
   /// @returns the parsed function, nullptr otherwise
-  std::unique_ptr<ast::Function> function_decl();
-  /// Parses a `function_decoration_decl` grammar element, appending newly
-  /// parsed decorations to the end of |decos|.
-  /// @param decos list to store the parsed decorations
-  /// @returns true on successful parse; false otherwise
-  bool function_decoration_decl(ast::FunctionDecorationList& decos);
-  /// Parses a `function_decoration` grammar element
-  /// @returns the parsed decoration, nullptr otherwise
-  std::unique_ptr<ast::FunctionDecoration> function_decoration();
+  std::unique_ptr<ast::Function> function_decl(ast::DecorationList& decos);
   /// Parses a `texture_sampler_types` grammar element
   /// @returns the parsed Type or nullptr if none matched.
   ast::type::Type* texture_sampler_types();
@@ -417,12 +400,50 @@ class ParserImpl {
   /// Parses a `assignment_stmt` grammar element
   /// @returns the parsed assignment or nullptr
   std::unique_ptr<ast::AssignmentStatement> assignment_stmt();
+  /// Parses a one or more decoration lists.
+  /// @return true if a decorations could be parsed, otherwise false.
+  ast::DecorationList decoration_list();
+  /// Parses a list of decorations between `ATTR_LEFT` and `ATTR_RIGHT`
+  /// brackets.
+  /// @param decos the list to append newly parsed decorations to.
+  /// @return true if any decorations were be parsed, otherwise false.
+  bool decoration_bracketed_list(ast::DecorationList& decos);
+  /// Parses a single decoration of the following types:
+  /// * `struct_decoration`
+  /// * `struct_member_decoration`,
+  /// * `array_decoration`
+  /// * `variable_decoration`
+  /// * `global_const_decoration`
+  /// * `function_decoration`
+  /// @return the parsed decoration, or nullptr.
+  std::unique_ptr<ast::Decoration> decoration();
 
  private:
+  bool match(Token::Type tok);
+  bool expect(const std::string& use, Token::Type tok);
+  bool expect_sint(const std::string& use, int32_t* out);
+  bool expect_uint(const std::string& use, uint32_t* out);
+  bool expect_nonzero_uint(const std::string& use, uint32_t* out);
+  bool expect_ident(const std::string& use, std::string* out);
+  std::unique_ptr<ast::Decoration> expect_decoration();
+
+  template <typename F, typename T = typename std::result_of<F()>::type>
+  T expect_block(Token::Type start,
+                 Token::Type end,
+                 const std::string& use,
+                 F&& body);
+
+  template <typename F, typename T = typename std::result_of<F()>::type>
+  T expect_paren_block(const std::string& use, F&& body);
+
+  template <typename LIST>
+  void filter_decorations(ast::DecorationList& in, LIST& out);
+
+  bool expect_decorations_consumed(const ast::DecorationList& in);
+
   ast::type::Type* type_decl_pointer(Token t);
   ast::type::Type* type_decl_vector(Token t);
   ast::type::Type* type_decl_array(Token t, ast::ArrayDecorationList decos);
-  bool array_decoration_list(ast::ArrayDecorationList& decos);
   ast::type::Type* type_decl_matrix(Token t);
 
   std::unique_ptr<ast::ConstructorExpression> const_expr_internal(
