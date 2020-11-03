@@ -16,6 +16,23 @@
       "message": "PTAL!",
       "revId": "0ca669e470799cc643906e8f2a1e58412505f269",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d71197a9_da48d8fc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2020-11-03T18:47:06Z",
+      "side": 1,
+      "message": "I have uploaded https://dawn-review.googlesource.com/c/tint/+/31720 which moves the problematic header into the public API",
+      "revId": "0ca669e470799cc643906e8f2a1e58412505f269",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
