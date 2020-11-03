@@ -29,7 +29,7 @@ class StructMemberOffsetDecoration : public StructMemberDecoration {
  public:
   /// constructor
   /// @param offset the offset value
-  explicit StructMemberOffsetDecoration(uint32_t offset);
+  StructMemberOffsetDecoration(uint32_t offset);
   ~StructMemberOffsetDecoration() override;
 
   /// @returns true if this is an offset decoration
