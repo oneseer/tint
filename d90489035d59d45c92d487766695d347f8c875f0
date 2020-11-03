@@ -33,6 +33,24 @@
       "message": "Maybe add:\n\n`TODO(bclayton): Clarify error message. https://crbug.com/tint/291`\n\nso we know this is a) a bad error and b) the bug to track?",
       "revId": "d90489035d59d45c92d487766695d347f8c875f0",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81454b4f_285428ea",
+        "filename": "src/reader/wgsl/parser_impl_error_msg_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-11-03T15:10:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b32bd04_79b1dbf7",
+      "revId": "d90489035d59d45c92d487766695d347f8c875f0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
