@@ -21,7 +21,8 @@
 namespace tint {
 namespace ast {
 
-StructMemberDecoration::StructMemberDecoration() = default;
+StructMemberDecoration::StructMemberDecoration()
+    : Decoration(DecorationKind::kStructMember) {}
 
 StructMemberDecoration::~StructMemberDecoration() = default;
 

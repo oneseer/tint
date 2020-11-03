@@ -22,7 +22,7 @@
 namespace tint {
 namespace ast {
 
-FunctionDecoration::FunctionDecoration() = default;
+FunctionDecoration::FunctionDecoration() : Decoration(Kind) {}
 
 FunctionDecoration::~FunctionDecoration() = default;
 

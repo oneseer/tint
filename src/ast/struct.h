@@ -37,7 +37,7 @@ class Struct : public Node {
   /// Create a new struct statement
   /// @param decorations The struct decorations
   /// @param members The struct members
-  Struct(StructDecorationList decorations, StructMemberList members);
+  Struct(StructDecorationList&& decorations, StructMemberList members);
   /// Create a new struct statement
   /// @param source The input source for the import statement
   /// @param members The struct members
@@ -47,7 +47,7 @@ class Struct : public Node {
   /// @param decorations The struct decorations
   /// @param members The struct members
   Struct(const Source& source,
-         StructDecorationList decorations,
+         StructDecorationList&& decorations,
          StructMemberList members);
   /// Move constructor
   Struct(Struct&&);
