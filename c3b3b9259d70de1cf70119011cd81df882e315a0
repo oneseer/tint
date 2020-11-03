@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "29ff31ad_05e6b68a",
+        "filename": "src/ast/decoration.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-11-03T18:43:07Z",
+      "side": 1,
+      "message": "Renamed",
+      "parentUuid": "24e38e73_be41e068",
+      "revId": "c3b3b9259d70de1cf70119011cd81df882e315a0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "afa8c70c_c04d10d5",
         "filename": "src/ast/struct.h",
         "patchSetId": 3
@@ -102,6 +120,24 @@
       "side": 1,
       "message": "Dropping the \u0026\u0026 means you end up requiring two moves, right?\nI don\u0027t mind either way - I\u0027ll change what you\u0027re suggesting.",
       "parentUuid": "afa8c70c_c04d10d5",
+      "revId": "c3b3b9259d70de1cf70119011cd81df882e315a0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "829d521d_50129212",
+        "filename": "src/ast/struct.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-11-03T18:43:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "96c9f259_39130282",
       "revId": "c3b3b9259d70de1cf70119011cd81df882e315a0",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
