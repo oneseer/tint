@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2ac758c_3e062b63",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-03T14:10:42Z",
+      "side": 1,
+      "message": "lgtm w/ nit.",
+      "revId": "d90489035d59d45c92d487766695d347f8c875f0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b32bd04_79b1dbf7",
+        "filename": "src/reader/wgsl/parser_impl_error_msg_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-03T14:10:42Z",
+      "side": 1,
+      "message": "Maybe add:\n\n`TODO(bclayton): Clarify error message. https://crbug.com/tint/291`\n\nso we know this is a) a bad error and b) the bug to track?",
+      "revId": "d90489035d59d45c92d487766695d347f8c875f0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
