@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "560e2081_27afb4b5",
+        "filename": "src/ast/decoration.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-11-03T18:17:42Z",
+      "side": 1,
+      "message": "I need to be able to use the template form to implement this:\n\nhttps://dawn-review.googlesource.com/c/tint/+/31660/1/src/reader/wgsl/parser_impl.cc#3242",
+      "parentUuid": "64705531_194c79bc",
+      "revId": "c3b3b9259d70de1cf70119011cd81df882e315a0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9549acf8_c92b2ccd",
         "filename": "src/ast/decoration.h",
         "patchSetId": 3
@@ -31,6 +49,24 @@
       "writtenOn": "2020-11-03T18:08:54Z",
       "side": 1,
       "message": "We\u0027ve been using `AsFoo` as opposed to `Cast`\n\nAlthough, the As methods just return the pointer instead of a unique_pointer so I guess this is a different type of thing.",
+      "revId": "c3b3b9259d70de1cf70119011cd81df882e315a0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24e38e73_be41e068",
+        "filename": "src/ast/decoration.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-11-03T18:17:42Z",
+      "side": 1,
+      "message": "Happy to rename to As\u003cT\u003e()",
+      "parentUuid": "9549acf8_c92b2ccd",
       "revId": "c3b3b9259d70de1cf70119011cd81df882e315a0",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -54,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "96c9f259_39130282",
+        "filename": "src/ast/struct.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-11-03T18:17:42Z",
+      "side": 1,
+      "message": "Dropping the \u0026\u0026 means you end up requiring two moves, right?\nI don\u0027t mind either way - I\u0027ll change what you\u0027re suggesting.",
+      "parentUuid": "afa8c70c_c04d10d5",
+      "revId": "c3b3b9259d70de1cf70119011cd81df882e315a0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7691cba9_5161a3f2",
         "filename": "src/ast/struct_block_decoration.h",
         "patchSetId": 3
@@ -65,6 +119,24 @@
       "writtenOn": "2020-11-03T18:08:54Z",
       "side": 1,
       "message": "Should we just drop these and accept the DecorationList where we use the custom ones. Then we just check the types when we receive a DecorationList?",
+      "revId": "c3b3b9259d70de1cf70119011cd81df882e315a0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "312f7404_8c436744",
+        "filename": "src/ast/struct_block_decoration.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-11-03T18:17:42Z",
+      "side": 1,
+      "message": "They\u0027re still used. See https://dawn-review.googlesource.com/c/tint/+/31660 to see where I\u0027m heading with all this.",
+      "parentUuid": "7691cba9_5161a3f2",
       "revId": "c3b3b9259d70de1cf70119011cd81df882e315a0",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }

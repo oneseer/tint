@@ -46,6 +46,30 @@
       },
       "revId": "e448e67c701f19298cf70910df9966e4686ee2c7",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22c20a83_a7fef919",
+        "filename": "src/ast/function_decoration.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-11-03T18:17:42Z",
+      "side": 0,
+      "message": "Ack. What do you want to do here?",
+      "parentUuid": "f88aa329_63966b26",
+      "range": {
+        "startLine": 44,
+        "startChar": 41,
+        "endLine": 48,
+        "endChar": 0
+      },
+      "revId": "e448e67c701f19298cf70910df9966e4686ee2c7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
