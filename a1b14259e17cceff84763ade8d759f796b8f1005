@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81a6917d_dd09e732",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-04T22:10:56Z",
+      "side": 1,
+      "message": "PTAL. The committee decision was that this is an implementation detail. I still need to land the spec change, but I think it\u0027s safe to push this through before the spec update.",
+      "revId": "a1b14259e17cceff84763ade8d759f796b8f1005",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
