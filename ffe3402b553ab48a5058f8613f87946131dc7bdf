@@ -18,6 +18,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef4e35c4_ac16f2e9",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2809,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-11-04T20:19:41Z",
+      "side": 1,
+      "message": "Tweaked the logic to be simpler, added comment.",
+      "parentUuid": "5ff730e0_99831024",
+      "revId": "ffe3402b553ab48a5058f8613f87946131dc7bdf",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "98f5b475_c548ee63",
@@ -31,6 +49,24 @@
       "writtenOn": "2020-11-04T20:11:24Z",
       "side": 1,
       "message": "Why do we expect a comma? Didn\u0027t we already match the comma and return?",
+      "revId": "ffe3402b553ab48a5058f8613f87946131dc7bdf",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc055bf6_ef781f76",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2813,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-11-04T20:19:41Z",
+      "side": 1,
+      "message": "Tweaked the logic to be simpler, added comment",
+      "parentUuid": "98f5b475_c548ee63",
       "revId": "ffe3402b553ab48a5058f8613f87946131dc7bdf",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -52,6 +88,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e10f0689_29cc49b1",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2946,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-11-04T20:19:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3311ffba_da7cb179",
+      "revId": "ffe3402b553ab48a5058f8613f87946131dc7bdf",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "958e2683_191d2b3a",
@@ -69,6 +123,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cefd7300_f8134c75",
+        "filename": "src/reader/wgsl/parser_impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-11-04T20:19:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "958e2683_191d2b3a",
+      "revId": "ffe3402b553ab48a5058f8613f87946131dc7bdf",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2bd79878_06080e14",
@@ -82,6 +154,24 @@
       "writtenOn": "2020-11-04T20:11:24Z",
       "side": 1,
       "message": "This does not appear to return true false, but a `DecorationList` ?",
+      "revId": "ffe3402b553ab48a5058f8613f87946131dc7bdf",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "daa0d4c8_daaded63",
+        "filename": "src/reader/wgsl/parser_impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-11-04T20:19:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2bd79878_06080e14",
       "revId": "ffe3402b553ab48a5058f8613f87946131dc7bdf",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
