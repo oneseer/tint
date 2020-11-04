@@ -87,6 +87,24 @@
       "parentUuid": "01c05d2f_7602194d",
       "revId": "32cd6a5469bb9b945adfcfadabb6538e852fcbcf",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "681d7e83_0afe7d0d",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1794,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-04T17:01:55Z",
+      "side": 1,
+      "message": "I think for this refactoring we should leave it as a `peek()` so it matches what would have happened previous. When we get to multiple errors we can update in the context of that change instead of mixing the two things.",
+      "parentUuid": "c469e5a0_78d9fb73",
+      "revId": "32cd6a5469bb9b945adfcfadabb6538e852fcbcf",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
