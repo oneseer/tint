@@ -36,6 +36,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "75116978_c477ebbe",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1783,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-04T16:52:06Z",
+      "side": 1,
+      "message": "That\u0027s fair. I\u0027ve just been looking at the grammar, but the call sites aren\u0027t as clear. In that case, I think adding the `expect_` for the ones that set an error is probably a good first step.",
+      "parentUuid": "d653b941_0b7d83c1",
+      "revId": "32cd6a5469bb9b945adfcfadabb6538e852fcbcf",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "01c05d2f_7602194d",
