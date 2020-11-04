@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bf6c0b3_814b8a42",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1794,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-04T15:58:50Z",
+      "side": 1,
+      "message": "This one I\u0027m fine with as there is no actual builtin production in the grammar so `expect_builtin` is good here.",
+      "revId": "080d00beb5b96f841168cccba2b68be443a02a78",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
