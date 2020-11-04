@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c14e6ef4_62583bc6",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3659,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-04T02:25:58Z",
+      "side": 1,
+      "message": "Why not `!t.IsUintLiteral` ?",
+      "revId": "a8e5b1803f708e211b53a28131249fe5818e7bb5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d05721e_1146c310",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3663,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-04T02:25:58Z",
+      "side": 1,
+      "message": "Then this would be `to_u32`",
+      "revId": "a8e5b1803f708e211b53a28131249fe5818e7bb5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
