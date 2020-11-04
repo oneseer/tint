@@ -18,6 +18,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f007bd3f_4df6c215",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3659,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-11-04T10:38:14Z",
+      "side": 1,
+      "message": "The function was (poorly) named after the output integer type, not the token type.\n\nThis does raise an interesting question about the spec - all the places where we validate that an integer is \u003e 0 or \u003e\u003d 1, expect a INT_LITERAL, not a UINT_LITERAL:\n\nhttps://dawn.googlesource.com/tint/+/refs/heads/main/src/reader/wgsl/parser_impl.cc#1308\nhttps://dawn.googlesource.com/tint/+/refs/heads/main/src/reader/wgsl/parser_impl.cc#1365\n\nWould it make sense to accept either?\n\nAnyway, fixed.",
+      "parentUuid": "c14e6ef4_62583bc6",
+      "revId": "a8e5b1803f708e211b53a28131249fe5818e7bb5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5d05721e_1146c310",
@@ -31,6 +49,24 @@
       "writtenOn": "2020-11-04T02:25:58Z",
       "side": 1,
       "message": "Then this would be `to_u32`",
+      "revId": "a8e5b1803f708e211b53a28131249fe5818e7bb5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca2828ff_4fd6f41e",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3663,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-11-04T10:38:14Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5d05721e_1146c310",
       "revId": "a8e5b1803f708e211b53a28131249fe5818e7bb5",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
