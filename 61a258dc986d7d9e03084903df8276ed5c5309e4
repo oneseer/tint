@@ -16,6 +16,24 @@
       "message": "I think I\u0027d like to see the `source` passed into each of these so it\u0027s clearer that it\u0027s being set to the matched token\u0027s source.\n\nHard to tell without reading `match` that it\u0027s always set.",
       "revId": "61a258dc986d7d9e03084903df8276ed5c5309e4",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "859f9838_3b6e75af",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-11-04T17:57:46Z",
+      "side": 1,
+      "message": "Agree this was not nice. Done",
+      "parentUuid": "71ae38a3_dbf3c11e",
+      "revId": "61a258dc986d7d9e03084903df8276ed5c5309e4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
