@@ -69,6 +69,24 @@
       "message": "Why `next`?",
       "revId": "32cd6a5469bb9b945adfcfadabb6538e852fcbcf",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c469e5a0_78d9fb73",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1794,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-11-04T16:56:57Z",
+      "side": 1,
+      "message": "To make forward progress. None of the match() calls above progressed the scan, and we have a token that we don\u0027t know what to do with. I\u0027ve opted for erroring on the unexpected token and eating it before continuing the parse. I guess it could be a peek instead, if you feel that\u0027s better?\n\nIn the current one-error state of play, a peek() will likely behave identically to next(). In the multiple error world, I\u0027m not sure what\u0027s better (maybe peek()?)",
+      "parentUuid": "01c05d2f_7602194d",
+      "revId": "32cd6a5469bb9b945adfcfadabb6538e852fcbcf",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
