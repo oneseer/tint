@@ -16,6 +16,29 @@
       "message": "PTAL.",
       "revId": "b7037a6d185d564973fe2d4d83605c31153ca8af",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63fbace4_25c42617",
+        "filename": "src/reader/wgsl/lexer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 674,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-11-04T14:56:33Z",
+      "side": 1,
+      "message": "nit: odd mix of { } and no { }",
+      "range": {
+        "startLine": 674,
+        "startChar": 33,
+        "endLine": 674,
+        "endChar": 34
+      },
+      "revId": "b7037a6d185d564973fe2d4d83605c31153ca8af",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
