@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "547dfbb9_22ead9cb",
+        "filename": "src/reader/wgsl/parser_impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 432,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-04T15:48:00Z",
+      "side": 1,
+      "message": "These comments aren\u0027t quite right. In both cases they _always_ write the source regardless of if there is a match. The comment makes it sound like it\u0027s only written on match.",
+      "revId": "d9d992c395356bc8f79336c2688733fc299c2346",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
