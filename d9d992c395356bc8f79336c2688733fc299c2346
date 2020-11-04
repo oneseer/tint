@@ -16,6 +16,24 @@
       "message": "These comments aren\u0027t quite right. In both cases they _always_ write the source regardless of if there is a match. The comment makes it sound like it\u0027s only written on match.",
       "revId": "d9d992c395356bc8f79336c2688733fc299c2346",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4242e62_0f718071",
+        "filename": "src/reader/wgsl/parser_impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 432,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-11-04T17:57:14Z",
+      "side": 1,
+      "message": "Re-written to clarify.",
+      "parentUuid": "547dfbb9_22ead9cb",
+      "revId": "d9d992c395356bc8f79336c2688733fc299c2346",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
