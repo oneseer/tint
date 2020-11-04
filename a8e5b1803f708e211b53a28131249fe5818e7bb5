@@ -36,6 +36,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "13cec741_bb51d0f0",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3659,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-04T14:13:13Z",
+      "side": 1,
+      "message": "Those names are much better, thanks. I remembered why the parsing is that way. A uint literal requires a trailing `u` but we don\u0027t want to have to type `binding(0u)` all over the place so we read it as an signed number which doesn\u0027t have a suffix.",
+      "parentUuid": "f007bd3f_4df6c215",
+      "revId": "a8e5b1803f708e211b53a28131249fe5818e7bb5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5d05721e_1146c310",
