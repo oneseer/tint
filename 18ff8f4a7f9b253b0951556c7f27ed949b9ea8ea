@@ -33,6 +33,24 @@
       "message": "Are you consuming here so we can continue parsing in the future?",
       "revId": "18ff8f4a7f9b253b0951556c7f27ed949b9ea8ea",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbb2f1a8_fe799df3",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1291,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-11-04T10:51:00Z",
+      "side": 1,
+      "message": "Nope, this was a mistake that would have eaten the next token on error - good spot!\n\nThis wasn\u0027t caught by tests as once we\u0027ve errored once, parsing is pretty much over. I hope to add support for multiple error messages later.\n\nFixed.",
+      "parentUuid": "dfb792e9_e92c31e6",
+      "revId": "18ff8f4a7f9b253b0951556c7f27ed949b9ea8ea",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
