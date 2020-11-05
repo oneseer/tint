@@ -16,6 +16,57 @@
       "message": "PTAL",
       "revId": "d02aefd7338eeffb72868a66095d4da65bf8e6fc",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eaa910aa_e28456b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-05T19:18:51Z",
+      "side": 1,
+      "message": "lgtm w/ nit.",
+      "revId": "d02aefd7338eeffb72868a66095d4da65bf8e6fc",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd923fd9_7b2c67b8",
+        "filename": "src/inspector/inspector.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-05T19:18:51Z",
+      "side": 1,
+      "message": "Should this set an error?",
+      "revId": "d02aefd7338eeffb72868a66095d4da65bf8e6fc",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86263926_f096007a",
+        "filename": "src/inspector/inspector_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1599,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-05T19:18:51Z",
+      "side": 1,
+      "message": "Test the unknown entry point path.",
+      "revId": "d02aefd7338eeffb72868a66095d4da65bf8e6fc",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
