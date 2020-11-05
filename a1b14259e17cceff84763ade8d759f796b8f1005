@@ -16,6 +16,23 @@
       "message": "PTAL. The committee decision was that this is an implementation detail. I still need to land the spec change, but I think it\u0027s safe to push this through before the spec update.",
       "revId": "a1b14259e17cceff84763ade8d759f796b8f1005",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "739e4aa6_4cf931b1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2020-11-05T14:43:53Z",
+      "side": 1,
+      "message": "David, is this going to break our usages of spirv-val in dawn/tint? i.e. does Vulkan 1.1 validation require the Vulkan memory model?",
+      "revId": "a1b14259e17cceff84763ade8d759f796b8f1005",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
