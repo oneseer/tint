@@ -433,17 +433,6 @@ class InspectorHelper {
                binding);
   }
 
-  /// Adds a comparison sampler variable to the module
-  /// @param name the name of the variable
-  /// @param set the binding group/set to use for the storage buffer
-  /// @param binding the binding number to use for the storage buffer
-  void AddComparisonSampler(const std::string& name,
-                            uint32_t set,
-                            uint32_t binding) {
-    AddBinding(name, comparison_sampler_type(),
-               ast::StorageClass::kUniformConstant, set, binding);
-  }
-
   /// Generates a SampledTextureType appropriate for the params
   /// @param dim the dimensions of the texture
   /// @param type the data type of the sampled texture
@@ -527,9 +516,6 @@ class InspectorHelper {
   }
   ast::type::VoidType* void_type() { return &void_type_; }
   ast::type::SamplerType* sampler_type() { return &sampler_type_; }
-  ast::type::SamplerType* comparison_sampler_type() {
-    return &comparison_sampler_type_;
-  }
 
  private:
   Context ctx_;
