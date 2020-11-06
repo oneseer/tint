@@ -1023,28 +1023,28 @@ TEST_F(ParserImplErrorTest, GlobalDeclVarMissingSemicolon) {
 
 TEST_F(ParserImplErrorTest, GlobalDeclVarPtrMissingLessThan) {
   EXPECT("var i : ptr;",
-         "test.wgsl:1:12 error: missing < for ptr declaration\n"
+         "test.wgsl:1:12 error: expected '<' for ptr declaration\n"
          "var i : ptr;\n"
          "           ^\n");
 }
 
 TEST_F(ParserImplErrorTest, GlobalDeclVarPtrMissingGreaterThan) {
   EXPECT("var i : ptr<in, u32;",
-         "test.wgsl:1:20 error: missing > for ptr declaration\n"
+         "test.wgsl:1:20 error: expected '>' for ptr declaration\n"
          "var i : ptr<in, u32;\n"
          "                   ^\n");
 }
 
 TEST_F(ParserImplErrorTest, GlobalDeclVarPtrMissingComma) {
   EXPECT("var i : ptr<in u32>;",
-         "test.wgsl:1:16 error: missing , for ptr declaration\n"
+         "test.wgsl:1:16 error: expected ',' for ptr declaration\n"
          "var i : ptr<in u32>;\n"
          "               ^^^\n");
 }
 
 TEST_F(ParserImplErrorTest, GlobalDeclVarPtrMissingStorageClass) {
   EXPECT("var i : ptr<meow, u32>;",
-         "test.wgsl:1:13 error: missing storage class for ptr declaration\n"
+         "test.wgsl:1:13 error: invalid storage class for ptr declaration\n"
          "var i : ptr<meow, u32>;\n"
          "            ^^^^\n");
 }
