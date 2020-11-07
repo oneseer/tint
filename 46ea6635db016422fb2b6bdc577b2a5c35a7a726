@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d25c1b56_d5f35f38",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-07T03:39:36Z",
+      "side": 1,
+      "message": "PTAL. I\u0027m just converting the strings to hex at this point. Seems like a good start at least, stops the strings from passing through at least.",
+      "revId": "46ea6635db016422fb2b6bdc577b2a5c35a7a726",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
