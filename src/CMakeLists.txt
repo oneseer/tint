@@ -237,6 +237,8 @@ set(TINT_LIB_SRCS
   validator/validator_impl.h
   validator/validator_test_helper.cc
   validator/validator_test_helper.h
+  writer/namer.cc
+  writer/namer.h
   writer/text.cc
   writer/text.h
   writer/text_generator.cc
@@ -407,6 +409,7 @@ set(TINT_TEST_SRCS
   validator/validator_control_block_test.cc
   validator/validator_function_test.cc
   validator/validator_test.cc
+  writer/namer_test.cc
 )
 
 ## Tint library
