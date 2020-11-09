@@ -16,6 +16,23 @@
       "message": "Is this still valid after Ryans\u0027 change from today?",
       "revId": "dbad81b03cfa39e25a3d9c1b8feabe8ccb0f92a1",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c355f75a_cf3140b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2020-11-09T15:23:56Z",
+      "side": 1,
+      "message": "Those functions should be used now.",
+      "revId": "dbad81b03cfa39e25a3d9c1b8feabe8ccb0f92a1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
