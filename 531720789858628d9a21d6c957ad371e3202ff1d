@@ -36,6 +36,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0aa8e69c_6cc231fa",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-09T18:15:27Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "fb5869e2_ef1e23bd",
+      "revId": "531720789858628d9a21d6c957ad371e3202ff1d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ee6e0c17_465d6fb1",
@@ -71,6 +89,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7c27500_4c13a549",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-09T18:15:27Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1629832c_8d9be964",
+      "revId": "531720789858628d9a21d6c957ad371e3202ff1d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "74765777_0e7504c7",
@@ -102,6 +138,24 @@
       "side": 1,
       "message": "This is done in the next change. I kept behavior identical to the parent change here.",
       "parentUuid": "74765777_0e7504c7",
+      "revId": "531720789858628d9a21d6c957ad371e3202ff1d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1ee3408_28f7e3cf",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 856,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-09T18:15:27Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f98d57b3_f22a08c2",
       "revId": "531720789858628d9a21d6c957ad371e3202ff1d",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -155,6 +209,24 @@
       "side": 1,
       "message": "Merged 32140 into this change and child change.",
       "parentUuid": "2989484e_1280e8dd",
+      "revId": "531720789858628d9a21d6c957ad371e3202ff1d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b5705fc_9209d99e",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2092,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-09T18:15:27Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e800f06f_dd9f320e",
       "revId": "531720789858628d9a21d6c957ad371e3202ff1d",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -439,6 +511,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8f52daa_93c64bee",
+        "filename": "src/reader/wgsl/parser_impl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-09T18:15:27Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "543ed575_aa35650f",
+      "revId": "531720789858628d9a21d6c957ad371e3202ff1d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e8f51bae_2314cdd9",
@@ -470,6 +560,24 @@
       "side": 1,
       "message": "Discussed offline. I personally would like to avoid all the () spew.\nWill add if you feel strongly.",
       "parentUuid": "e8f51bae_2314cdd9",
+      "revId": "531720789858628d9a21d6c957ad371e3202ff1d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d2b6de6_f313c976",
+        "filename": "src/reader/wgsl/parser_impl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-09T18:15:27Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ad6df9c7_f9146e10",
       "revId": "531720789858628d9a21d6c957ad371e3202ff1d",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
