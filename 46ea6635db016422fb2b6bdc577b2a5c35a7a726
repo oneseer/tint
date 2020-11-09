@@ -16,6 +16,23 @@
       "message": "PTAL. I\u0027m just converting the strings to hex at this point. Seems like a good start at least, stops the strings from passing through at least.",
       "revId": "46ea6635db016422fb2b6bdc577b2a5c35a7a726",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08ac2f55_d663b709",
+        "filename": "src/namer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-11-09T16:18:44Z",
+      "side": 1,
+      "message": "So, write each character as the length-two hex value for its byte value.",
+      "revId": "46ea6635db016422fb2b6bdc577b2a5c35a7a726",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
