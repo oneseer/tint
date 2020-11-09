@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fb5869e2_ef1e23bd",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-11-09T16:57:16Z",
+      "side": 1,
+      "message": "The return type is not scoped to the struct / class, so all the places we have Expect\u003cT\u003e as the return type would become ParserImpl::Expect\u003cT\u003e.\nJust trying to keep the chaff down.",
+      "parentUuid": "bdd5f86e_132d5816",
+      "revId": "531720789858628d9a21d6c957ad371e3202ff1d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ee6e0c17_465d6fb1",
         "filename": "src/reader/wgsl/parser_impl.cc",
         "patchSetId": 11
@@ -31,6 +49,24 @@
       "writtenOn": "2020-11-09T16:08:53Z",
       "side": 1,
       "message": "My preference would be for these to be `if (decl.has_error())` or something similar",
+      "revId": "531720789858628d9a21d6c957ad371e3202ff1d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1629832c_8d9be964",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-11-09T16:57:16Z",
+      "side": 1,
+      "message": "Discussed offline - I think we\u0027re okay with this?",
+      "parentUuid": "ee6e0c17_465d6fb1",
       "revId": "531720789858628d9a21d6c957ad371e3202ff1d",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -54,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f98d57b3_f22a08c2",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 856,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-11-09T16:57:16Z",
+      "side": 1,
+      "message": "This is done in the next change. I kept behavior identical to the parent change here.",
+      "parentUuid": "74765777_0e7504c7",
+      "revId": "531720789858628d9a21d6c957ad371e3202ff1d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9f193c86_eefe983a",
         "filename": "src/reader/wgsl/parser_impl.cc",
         "patchSetId": 11
@@ -65,6 +119,24 @@
       "writtenOn": "2020-11-09T16:08:53Z",
       "side": 1,
       "message": "I kinda wish we could force these to be inside a `return {errored}` to make it clear it\u0027s building an object. As is, I keep having to think about it.",
+      "revId": "531720789858628d9a21d6c957ad371e3202ff1d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2989484e_1280e8dd",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2092,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-11-09T16:57:16Z",
+      "side": 1,
+      "message": "Wrapping with brackets doesn\u0027t work for most cases, unfortunately. Hopefully the Failure::kErrored changes in https://dawn-review.googlesource.com/c/tint/+/32140 help?",
+      "parentUuid": "9f193c86_eefe983a",
       "revId": "531720789858628d9a21d6c957ad371e3202ff1d",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
