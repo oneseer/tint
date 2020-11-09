@@ -668,11 +668,14 @@ class ParserImpl {
   /// and |end| arguments, respectively.
   /// @param use a description of what was being parsed if an error was raised
   /// @param body a function or lambda that is called to parse the lexical block
-  /// body, with the signature: `Expect<Result>()`.
+  /// body, with the signature: `Expect<Result>()` or `Maybe<Result>()`.
   /// @return the value returned by |body| if no errors are raised, otherwise
   /// an Expect with error state.
   template <typename F, typename T = ReturnType<F>>
   T expect_brace_block(const std::string& use, F&& body);
+
+  /// resynchronize attempts to skip ahead to the next token that matches |tok|.
+  void resynchronize(Token::Type tok);
 
   /// Downcasts all the decorations in |list| to the type |T|, raising a parser
   /// error if any of the decorations aren't of the type |T|.
@@ -699,6 +702,7 @@ class ParserImpl {
   diag::List diags_;
   std::unique_ptr<Lexer> lexer_;
   std::deque<Token> token_queue_;
+  bool synchronized_ = true;
   std::unordered_map<std::string, ast::type::Type*> registered_constructs_;
   ast::Module module_;
 };

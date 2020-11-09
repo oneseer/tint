@@ -1274,6 +1274,23 @@ TEST_F(ParserImplErrorTest, XorInvalidExpr) {
          "                            ^\n");
 }
 
+TEST_F(ParserImplErrorTest, ResynchonizeStatments) {
+  EXPECT(R"(
+fn f() -> void {
+  blah blah blah blah;
+  a = 1;
+  blah blah blah blah;
+}
+)",
+         "test.wgsl:3:8 error: expected '=' for assignment\n"
+         "  blah blah blah blah;\n"
+         "       ^^^^\n"
+         "\n"
+         "test.wgsl:5:8 error: expected '=' for assignment\n"
+         "  blah blah blah blah;\n"
+         "       ^^^^\n");
+}
+
 }  // namespace
 }  // namespace wgsl
 }  // namespace reader

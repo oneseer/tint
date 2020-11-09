@@ -83,7 +83,9 @@ using Maybe = ParserImpl::Maybe<T>;
 /// Controls the maximum number of times we'll call into the const_expr function
 /// from itself. This is to guard against stack overflow when there is an
 /// excessive number of type constructors inside the const_expr.
-uint32_t kMaxConstExprDepth = 128;
+constexpr uint32_t kMaxConstExprDepth = 128;
+
+constexpr size_t const kMaxResynchronizeLookahead = 8;
 
 ast::Builtin ident_to_builtin(const std::string& str) {
   if (str == "position") {
@@ -219,16 +221,14 @@ Expect<bool> ParserImpl::expect_global_decl() {
     return true;
 
   auto decos = decoration_list();
-
-  // FUDGE - Abort early if we enter with an error state to avoid accumulating
-  // multiple error messages.
-  // TODO(ben-clayton) - remove this once resynchronization is implemented.
-  if (has_error())
+  if (decos.errored)
     return Failure::kErrored;
 
   auto gv = global_variable_decl(decos.value);
-  if (gv.errored)
+  if (gv.errored) {
+    resynchronize(Token::Type::kSemicolon);
     return Failure::kErrored;
+  }
   if (gv.matched) {
     if (!expect("variable declaration", Token::Type::kSemicolon))
       return Failure::kErrored;
@@ -239,6 +239,7 @@ Expect<bool> ParserImpl::expect_global_decl() {
 
   auto gc = global_constant_decl();
   if (gc.errored) {
+    resynchronize(Token::Type::kSemicolon);
     return Failure::kErrored;
   }
   if (gc.matched) {
@@ -250,9 +251,10 @@ Expect<bool> ParserImpl::expect_global_decl() {
   }
 
   auto ta = type_alias();
-  if (ta.errored)
+  if (ta.errored) {
+    resynchronize(Token::Type::kSemicolon);
     return Failure::kErrored;
-
+  }
   if (ta.matched) {
     if (!expect("type alias", Token::Type::kSemicolon))
       return Failure::kErrored;
@@ -262,8 +264,10 @@ Expect<bool> ParserImpl::expect_global_decl() {
   }
 
   auto str = struct_decl(decos.value);
-  if (str.errored)
+  if (str.errored) {
+    resynchronize(Token::Type::kSemicolon);
     return Failure::kErrored;
+  }
 
   if (str.matched) {
     if (!expect("struct declaration", Token::Type::kSemicolon))
@@ -1113,27 +1117,15 @@ Expect<ast::StructMemberList> ParserImpl::expect_struct_body_decl() {
 //   : struct_member_decoration_decl+ variable_ident_decl SEMICOLON
 Expect<std::unique_ptr<ast::StructMember>> ParserImpl::expect_struct_member(
     ast::DecorationList& decos) {
-  // FUDGE - Abort early if we enter with an error state to avoid accumulating
-  // multiple error messages. This is a work around for the unit tests that
-  // call:
-  //   auto decos = p->decoration_list();
-  //   auto m = p->expect_struct_member(decos);
-  // ... and expect a single error message due to bad decorations.
-  // While expect_struct_body_decl() aborts after checking for decoration parse
-  // errors (and so these tests do not currently reflect full-parse behaviour),
-  // they do test the long-term desired behavior where the parser can
-  // resynchronize at the ']]'.
-  // TODO(ben-clayton) - remove this once resynchronization is implemented.
-  if (has_error())
-    return Failure::kErrored;
-
   auto decl = expect_variable_ident_decl("struct member");
   if (decl.errored)
     return Failure::kErrored;
 
   auto member_decos = cast_decorations<ast::StructMemberDecoration>(decos);
-  if (member_decos.errored)
+  if (member_decos.errored) {
+    resynchronize(Token::Type::kSemicolon);
     return Failure::kErrored;
+  }
 
   if (!expect("struct member", Token::Type::kSemicolon))
     return Failure::kErrored;
@@ -1293,17 +1285,24 @@ Expect<std::unique_ptr<ast::Expression>> ParserImpl::expect_paren_rhs_stmt() {
 // statements
 //   : statement*
 Expect<std::unique_ptr<ast::BlockStatement>> ParserImpl::expect_statements() {
+  bool errored = false;
   auto ret = std::make_unique<ast::BlockStatement>();
 
-  for (;;) {
-    auto stmt = statement();
-    if (stmt.errored)
-      return Failure::kErrored;
-    if (!stmt.matched)
-      break;
+  assert(synchronized_);
 
-    ret->append(std::move(stmt.value));
+  while (synchronized_) {
+    auto stmt = statement();
+    if (stmt.errored) {
+      errored = true;
+    } else if (stmt.matched) {
+      ret->append(std::move(stmt.value));
+    } else {
+      break;
+    }
   }
+
+  if (errored)
+    return Failure::kErrored;
 
   return ret;
 }
@@ -1329,8 +1328,10 @@ Maybe<std::unique_ptr<ast::Statement>> ParserImpl::statement() {
 
   auto t = peek();
   auto ret_stmt = return_stmt();
-  if (ret_stmt.errored)
+  if (ret_stmt.errored) {
+    resynchronize(Token::Type::kSemicolon);
     return Failure::kErrored;
+  }
   if (ret_stmt.matched) {
     if (!expect("return statement", Token::Type::kSemicolon))
       return Failure::kErrored;
@@ -1363,8 +1364,10 @@ Maybe<std::unique_ptr<ast::Statement>> ParserImpl::statement() {
     return std::move(stmt_for.value);
 
   auto func = func_call_stmt();
-  if (func.errored)
+  if (func.errored) {
+    resynchronize(Token::Type::kSemicolon);
     return Failure::kErrored;
+  }
   if (func.matched) {
     if (!expect("function call", Token::Type::kSemicolon))
       return Failure::kErrored;
@@ -1373,8 +1376,10 @@ Maybe<std::unique_ptr<ast::Statement>> ParserImpl::statement() {
   }
 
   auto var = variable_stmt();
-  if (var.errored)
+  if (var.errored) {
+    resynchronize(Token::Type::kSemicolon);
     return Failure::kErrored;
+  }
   if (var.matched) {
     if (!expect("variable declaration", Token::Type::kSemicolon))
       return Failure::kErrored;
@@ -1383,8 +1388,10 @@ Maybe<std::unique_ptr<ast::Statement>> ParserImpl::statement() {
   }
 
   auto b = break_stmt();
-  if (b.errored)
+  if (b.errored) {
+    resynchronize(Token::Type::kSemicolon);
     return Failure::kErrored;
+  }
   if (b.matched) {
     if (!expect("break statement", Token::Type::kSemicolon))
       return Failure::kErrored;
@@ -1393,8 +1400,10 @@ Maybe<std::unique_ptr<ast::Statement>> ParserImpl::statement() {
   }
 
   auto cont = continue_stmt();
-  if (cont.errored)
+  if (cont.errored) {
+    resynchronize(Token::Type::kSemicolon);
     return Failure::kErrored;
+  }
   if (cont.matched) {
     if (!expect("continue statement", Token::Type::kSemicolon))
       return Failure::kErrored;
@@ -1402,10 +1411,8 @@ Maybe<std::unique_ptr<ast::Statement>> ParserImpl::statement() {
     return std::move(cont.value);
   }
 
-  if (t.IsDiscard()) {
-    auto source = t.source();
-    next();  // Consume the peek
-
+  Source source;
+  if (match(Token::Type::kDiscard, &source)) {
     if (!expect("discard statement", Token::Type::kSemicolon))
       return Failure::kErrored;
 
@@ -1413,8 +1420,10 @@ Maybe<std::unique_ptr<ast::Statement>> ParserImpl::statement() {
   }
 
   auto assign = assignment_stmt();
-  if (assign.errored)
+  if (assign.errored) {
+    resynchronize(Token::Type::kSemicolon);
     return Failure::kErrored;
+  }
   if (assign.matched) {
     if (!expect("assignment statement", Token::Type::kSemicolon))
       return Failure::kErrored;
@@ -1446,6 +1455,7 @@ Maybe<std::unique_ptr<ast::ReturnStatement>> ParserImpl::return_stmt() {
   auto expr = logical_or_expression();
   if (expr.errored)
     return Failure::kErrored;
+
   // TODO(bclayton): Check matched?
   return std::make_unique<ast::ReturnStatement>(source, std::move(expr.value));
 }
@@ -2644,6 +2654,8 @@ Maybe<ast::DecorationList> ParserImpl::decoration_list() {
 }
 
 Maybe<bool> ParserImpl::decoration_bracketed_list(ast::DecorationList& decos) {
+  const char* use = "decoration list";
+
   if (!match(Token::Type::kAttrLeft)) {
     return Failure::kNoMatch;
   }
@@ -2654,8 +2666,10 @@ Maybe<bool> ParserImpl::decoration_bracketed_list(ast::DecorationList& decos) {
 
   while (true) {
     auto deco = expect_decoration();
-    if (deco.errored)
+    if (deco.errored) {
+      resynchronize(Token::Type::kAttrRight);
       return Failure::kErrored;
+    }
 
     decos.emplace_back(std::move(deco.value));
 
@@ -2667,12 +2681,15 @@ Maybe<bool> ParserImpl::decoration_bracketed_list(ast::DecorationList& decos) {
       // We have two decorations in a bracket without a separating comma.
       // e.g. [[location(1) set(2)]]
       //                    ^^^ expected comma
-      expect("decoration list", Token::Type::kComma);
+      expect(use, Token::Type::kComma);
+      resynchronize(Token::Type::kAttrRight);
       return Failure::kErrored;
     }
 
-    if (!expect("decoration list", Token::Type::kAttrRight))
+    if (!expect(use, Token::Type::kAttrRight)) {
+      resynchronize(Token::Type::kAttrRight);
       return Failure::kErrored;
+    }
 
     return true;
   }
@@ -2852,6 +2869,7 @@ bool ParserImpl::expect(const std::string& use, Token::Type tok) {
       err << " for " << use;
     }
     add_error(t, err.str());
+    synchronized_ = false;
     return false;
   }
   return true;
@@ -2891,8 +2909,10 @@ Expect<uint32_t> ParserImpl::expect_nonzero_positive_sint(
 
 Expect<std::string> ParserImpl::expect_ident(const std::string& use) {
   auto t = next();
-  if (!t.IsIdentifier())
+  if (!t.IsIdentifier()) {
+    synchronized_ = false;
     return add_error(t.source(), "expected identifier", use);
+  }
 
   return {t.to_str(), t.source()};
 }
@@ -2907,6 +2927,7 @@ T ParserImpl::expect_block(Token::Type start,
   }
   auto res = body();
   if (res.errored) {
+    resynchronize(end);
     return Failure::kErrored;
   }
   if (!expect(use, end)) {
@@ -2925,6 +2946,19 @@ template <typename F, typename T>
 T ParserImpl::expect_brace_block(const std::string& use, F&& body) {
   return expect_block(Token::Type::kBraceLeft, Token::Type::kBraceRight, use,
                       std::forward<F>(body));
+}
+
+void ParserImpl::resynchronize(Token::Type tok) {
+  for (size_t i = 0; i < kMaxResynchronizeLookahead; i++) {
+    if (peek(i).Is(tok)) {
+      do {
+        next();
+      } while (i-- > 0);
+      synchronized_ = true;
+      return;
+    }
+  }
+  synchronized_ = false;
 }
 
 }  // namespace wgsl
