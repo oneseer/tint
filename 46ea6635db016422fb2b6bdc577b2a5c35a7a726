@@ -51,6 +51,24 @@
       "parentUuid": "08ac2f55_d663b709",
       "revId": "46ea6635db016422fb2b6bdc577b2a5c35a7a726",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "616d2f33_33a7eb84",
+        "filename": "src/namer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-11-09T19:45:53Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f3dd4bdd_e102da43",
+      "revId": "46ea6635db016422fb2b6bdc577b2a5c35a7a726",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
