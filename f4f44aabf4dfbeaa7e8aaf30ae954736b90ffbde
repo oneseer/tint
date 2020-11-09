@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c18e797_e42738c1",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1257,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-09T15:42:26Z",
+      "side": 1,
+      "message": "This seems like the wrong place for this, we\u0027re mixing function specific checking into the generic param_list code which seems wrong.",
+      "revId": "f4f44aabf4dfbeaa7e8aaf30ae954736b90ffbde",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
