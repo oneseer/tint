@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9a94765f_82f54658",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 731,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-11-09T17:10:19Z",
+      "side": 0,
+      "message": "Probably. I didn\u0027t touch it as the AST is shared with the other readers. Will take a look.",
+      "parentUuid": "7d3a3122_74d698d8",
+      "revId": "6331d9fdf8a74fdc5fec15ff87a61b9145a61cc7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "17b6e274_56bc77d7",
         "filename": "src/reader/wgsl/parser_impl.cc",
         "patchSetId": 11
@@ -31,6 +49,24 @@
       "writtenOn": "2020-11-09T16:08:53Z",
       "side": 0,
       "message": "nit: add blank line",
+      "revId": "6331d9fdf8a74fdc5fec15ff87a61b9145a61cc7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfaeec18_3fca93d1",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2949,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-11-09T17:10:19Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "17b6e274_56bc77d7",
       "revId": "6331d9fdf8a74fdc5fec15ff87a61b9145a61cc7",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }

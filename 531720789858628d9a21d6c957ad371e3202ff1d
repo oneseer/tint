@@ -158,6 +158,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d162cbae_a0a57738",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2103,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-11-09T17:10:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "776406fe_85a32bb0",
+      "revId": "531720789858628d9a21d6c957ad371e3202ff1d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "70960eb1_edf8456b",
@@ -171,6 +189,24 @@
       "writtenOn": "2020-11-09T16:08:53Z",
       "side": 1,
       "message": "nit {}\u0027s",
+      "revId": "531720789858628d9a21d6c957ad371e3202ff1d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "861f8f74_39d6e690",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2167,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-11-09T17:10:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70960eb1_edf8456b",
       "revId": "531720789858628d9a21d6c957ad371e3202ff1d",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -192,6 +228,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec2f012b_6e39e1f1",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2255,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-11-09T17:10:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6fb6dc60_d891f3e9",
+      "revId": "531720789858628d9a21d6c957ad371e3202ff1d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6b489024_e8d366c3",
@@ -205,6 +259,24 @@
       "writtenOn": "2020-11-09T16:08:53Z",
       "side": 1,
       "message": "ditto",
+      "revId": "531720789858628d9a21d6c957ad371e3202ff1d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6490e43_ab26128c",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2302,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-11-09T17:10:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b489024_e8d366c3",
       "revId": "531720789858628d9a21d6c957ad371e3202ff1d",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -226,6 +298,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "305022b7_2b476838",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2344,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-11-09T17:10:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18d09e3a_de684c19",
+      "revId": "531720789858628d9a21d6c957ad371e3202ff1d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2ed7acd1_3751c964",
@@ -243,6 +333,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecda06f8_416539d0",
+        "filename": "src/reader/wgsl/parser_impl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-11-09T17:10:19Z",
+      "side": 1,
+      "message": "Afraid not. The compiler needs a forward declaration for this.",
+      "parentUuid": "2ed7acd1_3751c964",
+      "revId": "531720789858628d9a21d6c957ad371e3202ff1d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "00c38b98_e599b6d6",
@@ -256,6 +364,24 @@
       "writtenOn": "2020-11-09T16:08:53Z",
       "side": 1,
       "message": "Can this be `enum class Errored { kErrored}` ?\n\nWe haven\u0027t been using the `_t` form of declaring things, and anywhere possible enums should be `enum class`",
+      "revId": "531720789858628d9a21d6c957ad371e3202ff1d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39e9a1d7_f32bb22a",
+        "filename": "src/reader/wgsl/parser_impl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-11-09T17:10:19Z",
+      "side": 1,
+      "message": "https://dawn-review.googlesource.com/c/tint/+/32140/",
+      "parentUuid": "00c38b98_e599b6d6",
       "revId": "531720789858628d9a21d6c957ad371e3202ff1d",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -279,6 +405,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "543ed575_aa35650f",
+        "filename": "src/reader/wgsl/parser_impl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-11-09T17:10:19Z",
+      "side": 1,
+      "message": "This is the operator to: res-\u003emember (I know the pointer return type is bonkers, that\u0027s C++ for you!)\nIn order to hold the address of something you\u0027d have to write: \u0026res-\u003emember, which is clearly taking the address of the member.",
+      "parentUuid": "99a07a39_809dd020",
+      "revId": "531720789858628d9a21d6c957ad371e3202ff1d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e8f51bae_2314cdd9",
         "filename": "src/reader/wgsl/parser_impl.h",
         "patchSetId": 11
@@ -290,6 +434,24 @@
       "writtenOn": "2020-11-09T16:08:53Z",
       "side": 1,
       "message": "Can these be private and we add accessors?",
+      "revId": "531720789858628d9a21d6c957ad371e3202ff1d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad6df9c7_f9146e10",
+        "filename": "src/reader/wgsl/parser_impl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-11-09T17:10:19Z",
+      "side": 1,
+      "message": "Discussed offline. I personally would like to avoid all the () spew.\nWill add if you feel strongly.",
+      "parentUuid": "e8f51bae_2314cdd9",
       "revId": "531720789858628d9a21d6c957ad371e3202ff1d",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
