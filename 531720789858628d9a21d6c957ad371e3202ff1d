@@ -1,0 +1,225 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdd5f86e_132d5816",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-09T16:08:53Z",
+      "side": 1,
+      "message": "Why is this needed? Shouldn\u0027t we just be able to do Expect\u003cT\u003e in here without needing the ParserImpl::?",
+      "revId": "531720789858628d9a21d6c957ad371e3202ff1d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee6e0c17_465d6fb1",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-09T16:08:53Z",
+      "side": 1,
+      "message": "My preference would be for these to be `if (decl.has_error())` or something similar",
+      "revId": "531720789858628d9a21d6c957ad371e3202ff1d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74765777_0e7504c7",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 856,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-09T16:08:53Z",
+      "side": 1,
+      "message": "This seems like it should be broken in to two steps, and we only `.value` if the expect is valid. (and others below)",
+      "revId": "531720789858628d9a21d6c957ad371e3202ff1d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f193c86_eefe983a",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2092,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-09T16:08:53Z",
+      "side": 1,
+      "message": "I kinda wish we could force these to be inside a `return {errored}` to make it clear it\u0027s building an object. As is, I keep having to think about it.",
+      "revId": "531720789858628d9a21d6c957ad371e3202ff1d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "776406fe_85a32bb0",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2103,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-09T16:08:53Z",
+      "side": 1,
+      "message": "nit : add {}\u0027s",
+      "revId": "531720789858628d9a21d6c957ad371e3202ff1d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70960eb1_edf8456b",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2167,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-09T16:08:53Z",
+      "side": 1,
+      "message": "nit {}\u0027s",
+      "revId": "531720789858628d9a21d6c957ad371e3202ff1d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fb6dc60_d891f3e9",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2255,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-09T16:08:53Z",
+      "side": 1,
+      "message": "nit: {}s",
+      "revId": "531720789858628d9a21d6c957ad371e3202ff1d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b489024_e8d366c3",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2302,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-09T16:08:53Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "531720789858628d9a21d6c957ad371e3202ff1d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18d09e3a_de684c19",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2344,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-09T16:08:53Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "531720789858628d9a21d6c957ad371e3202ff1d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ed7acd1_3751c964",
+        "filename": "src/reader/wgsl/parser_impl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-09T16:08:53Z",
+      "side": 1,
+      "message": "Can we put this in the `private` section at the bottom?",
+      "revId": "531720789858628d9a21d6c957ad371e3202ff1d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00c38b98_e599b6d6",
+        "filename": "src/reader/wgsl/parser_impl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-09T16:08:53Z",
+      "side": 1,
+      "message": "Can this be `enum class Errored { kErrored}` ?\n\nWe haven\u0027t been using the `_t` form of declaring things, and anywhere possible enums should be `enum class`",
+      "revId": "531720789858628d9a21d6c957ad371e3202ff1d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99a07a39_809dd020",
+        "filename": "src/reader/wgsl/parser_impl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-09T16:08:53Z",
+      "side": 1,
+      "message": "This seems like the potential for bugs as we\u0027re taking a pointer to the internal thing, but if expected_t goes away it\u0027s going to point at random memory.",
+      "revId": "531720789858628d9a21d6c957ad371e3202ff1d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8f51bae_2314cdd9",
+        "filename": "src/reader/wgsl/parser_impl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-09T16:08:53Z",
+      "side": 1,
+      "message": "Can these be private and we add accessors?",
+      "revId": "531720789858628d9a21d6c957ad371e3202ff1d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}

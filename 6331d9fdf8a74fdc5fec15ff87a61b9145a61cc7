@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d3a3122_74d698d8",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 731,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-09T16:08:53Z",
+      "side": 0,
+      "message": "Can we remove ImageFormat::kNone completely now?",
+      "revId": "6331d9fdf8a74fdc5fec15ff87a61b9145a61cc7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17b6e274_56bc77d7",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2949,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-09T16:08:53Z",
+      "side": 0,
+      "message": "nit: add blank line",
+      "revId": "6331d9fdf8a74fdc5fec15ff87a61b9145a61cc7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
