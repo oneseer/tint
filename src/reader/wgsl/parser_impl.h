@@ -84,6 +84,9 @@ class ParserImpl {
   /// Dummy enumerator for the constructing an Expect in the error state.
   enum errored_t { errored };
 
+  /// Dummy enumerator for the constructing a Match in the no-match state.
+  enum no_match_t { no_match };
+
   /// Expect is the return type of the parser methods that are expected to
   /// return a parsed value of type T, unless there was an parse error.
   /// In the case of a parse error the called method will have called
@@ -130,6 +133,67 @@ class ParserImpl {
     Source source;
     /// True if there was a error parsing.
     bool errored = false;
+  };
+
+  template <typename T>
+  struct Maybe {
+    inline Maybe(std::nullptr_t) = delete;  // NOLINT
+
+    /// Constructor for a successful parse.
+    /// @param val the result value of the parse
+    /// @param s the optional source of the value
+    template <typename U>
+    inline Maybe(U&& val, const Source& s = {})  // NOLINT
+        : value(std::forward<U>(val)), source(s), matched(true) {}
+
+    /// Constructor for parse error state.
+    inline Maybe(errored_t) : errored(true) {}  // NOLINT
+
+    /// Constructor for the no-match state.
+    inline Maybe(no_match_t) {}  // NOLINT
+
+    /// Constructor from an Expect.
+    template <typename U>
+    inline Maybe(const Expect<U>& e)
+        : value(e.value),
+          source(e.value),
+          errored(e.errored),
+          matched(!e.errored) {}  // NOLINT
+
+    /// Move from an Expect.
+    template <typename U>
+    inline Maybe(Expect<U>&& e)
+        : value(std::move(e.value)),
+          source(std::move(e.source)),
+          errored(e.errored),
+          matched(!e.errored) {}  // NOLINT
+
+    /// Copy constructor
+    inline Maybe(const Maybe&) = default;
+    /// Move constructor
+    inline Maybe(Maybe&&) = default;
+    /// Assignment operator
+    /// @return this Maybe
+    inline Maybe& operator=(const Maybe&) = default;
+    /// Assignment move operator
+    /// @return this Maybe
+    inline Maybe& operator=(Maybe&&) = default;
+
+    /// @return a pointer to |value|. |errored| must be false to call.
+    inline T* operator->() {
+      assert(!errored);
+      return &value;
+    }
+
+    /// The value of a successful parse.
+    /// Zero-initialized when there was a parse error.
+    T value{};
+    /// Optional source of the value.
+    Source source;
+    /// True if there was a error parsing.
+    bool errored = false;
+    /// True if there was a error parsing.
+    bool matched = false;
   };
 
   /// TypedIdentifier holds a parsed identifier and type. Returned by
@@ -220,14 +284,14 @@ class ParserImpl {
   /// `variable_decoration_list*` provided as |decos|.
   /// @returns the variable parsed or nullptr
   /// @param decos the list of decorations for the variable declaration.
-  std::unique_ptr<ast::Variable> global_variable_decl(
+  Maybe<std::unique_ptr<ast::Variable>> global_variable_decl(
       ast::DecorationList& decos);
   /// Parses a `global_constant_decl` grammar element
   /// @returns the const object or nullptr
-  std::unique_ptr<ast::Variable> global_constant_decl();
+  Maybe<std::unique_ptr<ast::Variable>> global_constant_decl();
   /// Parses a `variable_decl` grammar element
   /// @returns the parsed variable or nullptr otherwise
-  std::unique_ptr<ast::Variable> variable_decl();
+  Maybe<std::unique_ptr<ast::Variable>> variable_decl();
   /// Parses a `variable_ident_decl` grammar element, erroring on parse
   /// failure.
   /// @param use a description of what was being parsed if an error was raised.
@@ -235,21 +299,22 @@ class ParserImpl {
   Expect<TypedIdentifier> expect_variable_ident_decl(const std::string& use);
   /// Parses a `variable_storage_decoration` grammar element
   /// @returns the storage class or StorageClass::kNone if none matched
-  ast::StorageClass variable_storage_decoration();
+  Maybe<ast::StorageClass> variable_storage_decoration();
   /// Parses a `type_alias` grammar element
   /// @returns the type alias or nullptr on error
-  ast::type::Type* type_alias();
+  Maybe<ast::type::Type*> type_alias();
   /// Parses a `type_decl` grammar element
   /// @returns the parsed Type or nullptr if none matched.
-  ast::type::Type* type_decl();
-  /// Parses a `storage_class` grammar element
+  Maybe<ast::type::Type*> type_decl();
+  /// Parses a `storage_class` grammar element, erroring on parse failure.
+  /// @param use a description of what was being parsed if an error was raised.
   /// @returns the storage class or StorageClass::kNone if none matched
-  ast::StorageClass storage_class();
+  Expect<ast::StorageClass> expect_storage_class(const std::string& use);
   /// Parses a `struct_decl` grammar element with the initial
   /// `struct_decoration_decl*` provided as |decos|.
   /// @returns the struct type or nullptr on error
   /// @param decos the list of decorations for the struct declaration.
-  std::unique_ptr<ast::type::StructType> struct_decl(
+  Maybe<std::unique_ptr<ast::type::StructType>> struct_decl(
       ast::DecorationList& decos);
   /// Parses a `struct_body_decl` grammar element, erroring on parse failure.
   /// @returns the struct members
@@ -265,37 +330,40 @@ class ParserImpl {
   /// `function_decoration_decl*` provided as |decos|.
   /// @param decos the list of decorations for the function declaration.
   /// @returns the parsed function, nullptr otherwise
-  std::unique_ptr<ast::Function> function_decl(ast::DecorationList& decos);
+  Maybe<std::unique_ptr<ast::Function>> function_decl(
+      ast::DecorationList& decos);
   /// Parses a `texture_sampler_types` grammar element
   /// @returns the parsed Type or nullptr if none matched.
-  ast::type::Type* texture_sampler_types();
+  Maybe<ast::type::Type*> texture_sampler_types();
   /// Parses a `sampler_type` grammar element
   /// @returns the parsed Type or nullptr if none matched.
-  ast::type::Type* sampler_type();
+  Maybe<ast::type::Type*> sampler_type();
   /// Parses a `multisampled_texture_type` grammar element
   /// @returns returns the multisample texture dimension or kNone if none
   /// matched.
-  ast::type::TextureDimension multisampled_texture_type();
+  Maybe<ast::type::TextureDimension> multisampled_texture_type();
   /// Parses a `sampled_texture_type` grammar element
   /// @returns returns the sample texture dimension or kNone if none matched.
-  ast::type::TextureDimension sampled_texture_type();
+  Maybe<ast::type::TextureDimension> sampled_texture_type();
   /// Parses a `storage_texture_type` grammar element
   /// @returns returns the storage texture dimension and the storage access.
   ///          Returns kNone and kRead if none matched.
-  std::pair<ast::type::TextureDimension, ast::AccessControl>
+  Maybe<std::pair<ast::type::TextureDimension, ast::AccessControl>>
   storage_texture_type();
   /// Parses a `depth_texture_type` grammar element
   /// @returns the parsed Type or nullptr if none matched.
-  ast::type::Type* depth_texture_type();
+  Maybe<ast::type::Type*> depth_texture_type();
   /// Parses a `image_storage_type` grammar element
+  /// @param use a description of what was being parsed if an error was raised
   /// @returns returns the image format or kNone if none matched.
-  ast::type::ImageFormat image_storage_type();
+  Expect<ast::type::ImageFormat> expect_image_storage_type(
+      const std::string& use);
   /// Parses a `function_type_decl` grammar element
   /// @returns the parsed type or nullptr otherwise
-  ast::type::Type* function_type_decl();
+  Maybe<ast::type::Type*> function_type_decl();
   /// Parses a `function_header` grammar element
   /// @returns the parsed function nullptr otherwise
-  std::unique_ptr<ast::Function> function_header();
+  Maybe<std::unique_ptr<ast::Function>> function_header();
   /// Parses a `param_list` grammar element, erroring on parse failure.
   /// @returns the parsed variables
   Expect<ast::VariableList> expect_param_list();
@@ -315,67 +383,67 @@ class ParserImpl {
   Expect<std::unique_ptr<ast::Expression>> expect_paren_rhs_stmt();
   /// Parses a `statements` grammar element
   /// @returns the statements parsed
-  std::unique_ptr<ast::BlockStatement> statements();
+  Expect<std::unique_ptr<ast::BlockStatement>> expect_statements();
   /// Parses a `statement` grammar element
   /// @returns the parsed statement or nullptr
-  std::unique_ptr<ast::Statement> statement();
+  Maybe<std::unique_ptr<ast::Statement>> statement();
   /// Parses a `break_stmt` grammar element
   /// @returns the parsed statement or nullptr
-  std::unique_ptr<ast::BreakStatement> break_stmt();
+  Maybe<std::unique_ptr<ast::BreakStatement>> break_stmt();
   /// Parses a `return_stmt` grammar element
   /// @returns the parsed statement or nullptr
-  std::unique_ptr<ast::ReturnStatement> return_stmt();
+  Maybe<std::unique_ptr<ast::ReturnStatement>> return_stmt();
   /// Parses a `continue_stmt` grammar element
   /// @returns the parsed statement or nullptr
-  std::unique_ptr<ast::ContinueStatement> continue_stmt();
+  Maybe<std::unique_ptr<ast::ContinueStatement>> continue_stmt();
   /// Parses a `variable_stmt` grammar element
   /// @returns the parsed variable or nullptr
-  std::unique_ptr<ast::VariableDeclStatement> variable_stmt();
+  Maybe<std::unique_ptr<ast::VariableDeclStatement>> variable_stmt();
   /// Parses a `if_stmt` grammar element
   /// @returns the parsed statement or nullptr
-  std::unique_ptr<ast::IfStatement> if_stmt();
+  Maybe<std::unique_ptr<ast::IfStatement>> if_stmt();
   /// Parses a `elseif_stmt` grammar element
   /// @returns the parsed elements
-  ast::ElseStatementList elseif_stmt();
+  Maybe<ast::ElseStatementList> elseif_stmt();
   /// Parses a `else_stmt` grammar element
   /// @returns the parsed statement or nullptr
-  std::unique_ptr<ast::ElseStatement> else_stmt();
+  Maybe<std::unique_ptr<ast::ElseStatement>> else_stmt();
   /// Parses a `switch_stmt` grammar element
   /// @returns the parsed statement or nullptr
-  std::unique_ptr<ast::SwitchStatement> switch_stmt();
+  Maybe<std::unique_ptr<ast::SwitchStatement>> switch_stmt();
   /// Parses a `switch_body` grammar element
   /// @returns the parsed statement or nullptr
-  std::unique_ptr<ast::CaseStatement> switch_body();
+  Maybe<std::unique_ptr<ast::CaseStatement>> switch_body();
   /// Parses a `case_selectors` grammar element
   /// @returns the list of literals
-  ast::CaseSelectorList case_selectors();
+  Expect<ast::CaseSelectorList> expect_case_selectors();
   /// Parses a `case_body` grammar element
   /// @returns the parsed statements
-  std::unique_ptr<ast::BlockStatement> case_body();
+  Maybe<std::unique_ptr<ast::BlockStatement>> case_body();
   /// Parses a `func_call_stmt` grammar element
   /// @returns the parsed function call or nullptr
-  std::unique_ptr<ast::CallStatement> func_call_stmt();
+  Maybe<std::unique_ptr<ast::CallStatement>> func_call_stmt();
   /// Parses a `loop_stmt` grammar element
   /// @returns the parsed loop or nullptr
-  std::unique_ptr<ast::LoopStatement> loop_stmt();
+  Maybe<std::unique_ptr<ast::LoopStatement>> loop_stmt();
   /// Parses a `for_header` grammar element, erroring on parse failure.
   /// @returns the parsed for header or nullptr
   Expect<std::unique_ptr<ForHeader>> expect_for_header();
   /// Parses a `for_stmt` grammar element
   /// @returns the parsed for loop or nullptr
-  std::unique_ptr<ast::Statement> for_stmt();
+  Maybe<std::unique_ptr<ast::Statement>> for_stmt();
   /// Parses a `continuing_stmt` grammar element
   /// @returns the parsed statements
-  std::unique_ptr<ast::BlockStatement> continuing_stmt();
+  Maybe<std::unique_ptr<ast::BlockStatement>> continuing_stmt();
   /// Parses a `const_literal` grammar element
   /// @returns the const literal parsed or nullptr if none found
-  std::unique_ptr<ast::Literal> const_literal();
+  Maybe<std::unique_ptr<ast::Literal>> const_literal();
   /// Parses a `const_expr` grammar element, erroring on parse failure.
   /// @returns the parsed constructor expression or nullptr on error
   Expect<std::unique_ptr<ast::ConstructorExpression>> expect_const_expr();
   /// Parses a `primary_expression` grammar element
   /// @returns the parsed expression or nullptr
-  std::unique_ptr<ast::Expression> primary_expression();
+  Maybe<std::unique_ptr<ast::Expression>> primary_expression();
   /// Parses a `argument_expression_list` grammar element, erroring on parse
   /// failure.
   /// @returns the list of arguments
@@ -383,14 +451,14 @@ class ParserImpl {
   /// Parses the recursive portion of the postfix_expression
   /// @param prefix the left side of the expression
   /// @returns the parsed expression or nullptr
-  std::unique_ptr<ast::Expression> postfix_expr(
+  Maybe<std::unique_ptr<ast::Expression>> postfix_expr(
       std::unique_ptr<ast::Expression> prefix);
   /// Parses a `postfix_expression` grammar elment
   /// @returns the parsed expression or nullptr
-  std::unique_ptr<ast::Expression> postfix_expression();
+  Maybe<std::unique_ptr<ast::Expression>> postfix_expression();
   /// Parses a `unary_expression` grammar element
   /// @returns the parsed expression or nullptr
-  std::unique_ptr<ast::Expression> unary_expression();
+  Maybe<std::unique_ptr<ast::Expression>> unary_expression();
   /// Parses the recursive part of the `multiplicative_expression`, erroring on
   /// parse failure.
   /// @param lhs the left side of the expression
@@ -399,7 +467,7 @@ class ParserImpl {
       std::unique_ptr<ast::Expression> lhs);
   /// Parses the `multiplicative_expression` grammar element
   /// @returns the parsed expression or nullptr
-  std::unique_ptr<ast::Expression> multiplicative_expression();
+  Maybe<std::unique_ptr<ast::Expression>> multiplicative_expression();
   /// Parses the recursive part of the `additive_expression`, erroring on parse
   /// failure.
   /// @param lhs the left side of the expression
@@ -408,7 +476,7 @@ class ParserImpl {
       std::unique_ptr<ast::Expression> lhs);
   /// Parses the `additive_expression` grammar element
   /// @returns the parsed expression or nullptr
-  std::unique_ptr<ast::Expression> additive_expression();
+  Maybe<std::unique_ptr<ast::Expression>> additive_expression();
   /// Parses the recursive part of the `shift_expression`, erroring on parse
   /// failure.
   /// @param lhs the left side of the expression
@@ -417,7 +485,7 @@ class ParserImpl {
       std::unique_ptr<ast::Expression> lhs);
   /// Parses the `shift_expression` grammar element
   /// @returns the parsed expression or nullptr
-  std::unique_ptr<ast::Expression> shift_expression();
+  Maybe<std::unique_ptr<ast::Expression>> shift_expression();
   /// Parses the recursive part of the `relational_expression`, erroring on
   /// parse failure.
   /// @param lhs the left side of the expression
@@ -426,16 +494,16 @@ class ParserImpl {
       std::unique_ptr<ast::Expression> lhs);
   /// Parses the `relational_expression` grammar element
   /// @returns the parsed expression or nullptr
-  std::unique_ptr<ast::Expression> relational_expression();
+  Maybe<std::unique_ptr<ast::Expression>> relational_expression();
   /// Parses the recursive part of the `equality_expression`, erroring on parse
   /// failure.
   /// @param lhs the left side of the expression
   /// @returns the parsed expression or nullptr
-  std::unique_ptr<ast::Expression> expect_equality_expr(
+  Expect<std::unique_ptr<ast::Expression>> expect_equality_expr(
       std::unique_ptr<ast::Expression> lhs);
   /// Parses the `equality_expression` grammar element
   /// @returns the parsed expression or nullptr
-  std::unique_ptr<ast::Expression> equality_expression();
+  Maybe<std::unique_ptr<ast::Expression>> equality_expression();
   /// Parses the recursive part of the `and_expression`, erroring on parse
   /// failure.
   /// @param lhs the left side of the expression
@@ -444,7 +512,7 @@ class ParserImpl {
       std::unique_ptr<ast::Expression> lhs);
   /// Parses the `and_expression` grammar element
   /// @returns the parsed expression or nullptr
-  std::unique_ptr<ast::Expression> and_expression();
+  Maybe<std::unique_ptr<ast::Expression>> and_expression();
   /// Parses the recursive part of the `exclusive_or_expression`, erroring on
   /// parse failure.
   /// @param lhs the left side of the expression
@@ -453,7 +521,7 @@ class ParserImpl {
       std::unique_ptr<ast::Expression> lhs);
   /// Parses the `exclusive_or_expression` grammar elememnt
   /// @returns the parsed expression or nullptr
-  std::unique_ptr<ast::Expression> exclusive_or_expression();
+  Maybe<std::unique_ptr<ast::Expression>> exclusive_or_expression();
   /// Parses the recursive part of the `inclusive_or_expression`, erroring on
   /// parse failure.
   /// @param lhs the left side of the expression
@@ -462,7 +530,7 @@ class ParserImpl {
       std::unique_ptr<ast::Expression> lhs);
   /// Parses the `inclusive_or_expression` grammar element
   /// @returns the parsed expression or nullptr
-  std::unique_ptr<ast::Expression> inclusive_or_expression();
+  Maybe<std::unique_ptr<ast::Expression>> inclusive_or_expression();
   /// Parses the recursive part of the `logical_and_expression`, erroring on
   /// parse failure.
   /// @param lhs the left side of the expression
@@ -471,7 +539,7 @@ class ParserImpl {
       std::unique_ptr<ast::Expression> lhs);
   /// Parses a `logical_and_expression` grammar element
   /// @returns the parsed expression or nullptr
-  std::unique_ptr<ast::Expression> logical_and_expression();
+  Maybe<std::unique_ptr<ast::Expression>> logical_and_expression();
   /// Parses the recursive part of the `logical_or_expression`, erroring on
   /// parse failure.
   /// @param lhs the left side of the expression
@@ -480,18 +548,18 @@ class ParserImpl {
       std::unique_ptr<ast::Expression> lhs);
   /// Parses a `logical_or_expression` grammar element
   /// @returns the parsed expression or nullptr
-  std::unique_ptr<ast::Expression> logical_or_expression();
+  Maybe<std::unique_ptr<ast::Expression>> logical_or_expression();
   /// Parses a `assignment_stmt` grammar element
   /// @returns the parsed assignment or nullptr
-  std::unique_ptr<ast::AssignmentStatement> assignment_stmt();
+  Maybe<std::unique_ptr<ast::AssignmentStatement>> assignment_stmt();
   /// Parses one or more bracketed decoration lists.
   /// @return the parsed decoration list, or an empty list on error.
-  ast::DecorationList decoration_list();
+  Maybe<ast::DecorationList> decoration_list();
   /// Parses a list of decorations between `ATTR_LEFT` and `ATTR_RIGHT`
   /// brackets.
   /// @param decos the list to append newly parsed decorations to.
   /// @return true if any decorations were be parsed, otherwise false.
-  bool decoration_bracketed_list(ast::DecorationList& decos);
+  Maybe<bool> decoration_bracketed_list(ast::DecorationList& decos);
   /// Parses a single decoration of the following types:
   /// * `struct_decoration`
   /// * `struct_member_decoration`
@@ -500,12 +568,12 @@ class ParserImpl {
   /// * `global_const_decoration`
   /// * `function_decoration`
   /// @return the parsed decoration, or nullptr.
-  std::unique_ptr<ast::Decoration> decoration();
+  Maybe<std::unique_ptr<ast::Decoration>> decoration();
   /// Parses a single decoration, reporting an error if the next token does not
   /// represent a decoration.
   /// @see #decoration for the full list of decorations this method parses.
   /// @return the parsed decoration, or nullptr on error.
-  std::unique_ptr<ast::Decoration> expect_decoration();
+  Expect<std::unique_ptr<ast::Decoration>> expect_decoration();
 
  private:
   /// ReturnType resolves to the return type for the function or lambda F.
@@ -562,7 +630,7 @@ class ParserImpl {
   /// @param body a function or lambda that is called to parse the lexical block
   /// body, with the signature: `Expect<Result>()`.
   /// @return the value returned by |body| if no errors are raised, otherwise
-  /// a zero-initialized |T|.
+  /// an Expect with error state.
   template <typename F, typename T = ReturnType<F>>
   T expect_block(Token::Type start,
                  Token::Type end,
@@ -575,7 +643,7 @@ class ParserImpl {
   /// @param body a function or lambda that is called to parse the lexical block
   /// body, with the signature: `Expect<Result>()`.
   /// @return the value returned by |body| if no errors are raised, otherwise
-  /// a zero-initialized |T|.
+  /// an Expect with error state.
   template <typename F, typename T = ReturnType<F>>
   T expect_paren_block(const std::string& use, F&& body);
   /// A convenience function that calls |expect_block| passing
@@ -585,33 +653,20 @@ class ParserImpl {
   /// @param body a function or lambda that is called to parse the lexical block
   /// body, with the signature: `Expect<Result>()`.
   /// @return the value returned by |body| if no errors are raised, otherwise
-  /// a zero-initialized |T|.
+  /// an Expect with error state.
   template <typename F, typename T = ReturnType<F>>
   T expect_brace_block(const std::string& use, F&& body);
-
-  // Versions of expect_block(), expect_paren_block_old(),
-  // expect_brace_block_old() that do not take an Expect for T.
-  // These will be removed in the near future.
-  // TODO(ben-clayton) - migrate remaining uses of these.
-  template <typename F, typename T = ReturnType<F>>
-  T expect_block_old(Token::Type start,
-                     Token::Type end,
-                     const std::string& use,
-                     F&& body);
-  template <typename F, typename T = ReturnType<F>>
-  T expect_paren_block_old(const std::string& use, F&& body);
-  template <typename F, typename T = ReturnType<F>>
-  T expect_brace_block_old(const std::string& use, F&& body);
 
   /// Downcasts all the decorations in |list| to the type |T|, raising a parser
   /// error if any of the decorations aren't of the type |T|.
   template <typename T>
-  std::vector<std::unique_ptr<T>> cast_decorations(ast::DecorationList& in);
+  Expect<std::vector<std::unique_ptr<T>>> cast_decorations(
+      ast::DecorationList& in);
   /// Reports an error if the decoration list |list| is not empty.
   /// Used to ensure that all decorations are consumed.
   bool expect_decorations_consumed(const ast::DecorationList& list);
 
-  Expect<ast::type::Type*> expect_type_decl_pointer(Token t);
+  Expect<ast::type::Type*> expect_type_decl_pointer();
   Expect<ast::type::Type*> expect_type_decl_vector(Token t);
   Expect<ast::type::Type*> expect_type_decl_array(
       ast::ArrayDecorationList decos);
@@ -619,6 +674,9 @@ class ParserImpl {
 
   Expect<std::unique_ptr<ast::ConstructorExpression>>
   expect_const_expr_internal(uint32_t depth);
+
+  Maybe<std::unique_ptr<ast::Statement>> for_header_initializer();
+  Maybe<std::unique_ptr<ast::Statement>> for_header_continuing();
 
   Context& ctx_;
   diag::List diags_;
