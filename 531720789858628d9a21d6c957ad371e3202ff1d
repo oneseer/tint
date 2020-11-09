@@ -143,6 +143,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e800f06f_dd9f320e",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2092,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-11-09T17:57:45Z",
+      "side": 1,
+      "message": "Merged 32140 into this change and child change.",
+      "parentUuid": "2989484e_1280e8dd",
+      "revId": "531720789858628d9a21d6c957ad371e3202ff1d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "776406fe_85a32bb0",
         "filename": "src/reader/wgsl/parser_impl.cc",
         "patchSetId": 11
