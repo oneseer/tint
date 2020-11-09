@@ -129,32 +129,31 @@ ParserImpl::ParserImpl(Context* ctx, Source::File const* file)
 
 ParserImpl::~ParserImpl() = default;
 
-ParserImpl::errored_t ParserImpl::add_error(const Source& source,
-                                            const std::string& err,
-                                            const std::string& use) {
+ParserImpl::Failure::Errored ParserImpl::add_error(const Source& source,
+                                                   const std::string& err,
+                                                   const std::string& use) {
   std::stringstream msg;
   msg << err;
   if (!use.empty()) {
     msg << " for " << use;
   }
   add_error(source, msg.str());
-  return errored;
+  return Failure::kErrored;
 }
 
-ParserImpl::errored_t ParserImpl::add_error(const Token& t,
-                                            const std::string& err) {
-  add_error(t.source(), err);
-  return errored;
+ParserImpl::Failure::Errored ParserImpl::add_error(const Token& t,
+                                                   const std::string& err) {
+  return add_error(t.source(), err);
 }
 
-ParserImpl::errored_t ParserImpl::add_error(const Source& source,
-                                            const std::string& err) {
+ParserImpl::Failure::Errored ParserImpl::add_error(const Source& source,
+                                                   const std::string& err) {
   diag::Diagnostic diagnostic;
   diagnostic.severity = diag::Severity::Error;
   diagnostic.message = err;
   diagnostic.source = source;
   diags_.add(std::move(diagnostic));
-  return errored;
+  return Failure::kErrored;
 }
 
 Token ParserImpl::next() {
@@ -224,14 +223,14 @@ Expect<bool> ParserImpl::expect_global_decl() {
   // multiple error messages.
   // TODO(ben-clayton) - remove this once resynchronization is implemented.
   if (has_error())
-    return errored;
+    return Failure::kErrored;
 
   auto gv = global_variable_decl(decos.value);
   if (gv.errored)
-    return errored;
+    return Failure::kErrored;
   if (gv.matched) {
     if (!expect("variable declaration", Token::Type::kSemicolon))
-      return errored;
+      return Failure::kErrored;
 
     module_.AddGlobalVariable(std::move(gv.value));
     return true;
@@ -239,11 +238,11 @@ Expect<bool> ParserImpl::expect_global_decl() {
 
   auto gc = global_constant_decl();
   if (gc.errored) {
-    return errored;
+    return Failure::kErrored;
   }
   if (gc.matched) {
     if (!expect("constant declaration", Token::Type::kSemicolon))
-      return errored;
+      return Failure::kErrored;
 
     module_.AddGlobalVariable(std::move(gc.value));
     return true;
@@ -251,11 +250,11 @@ Expect<bool> ParserImpl::expect_global_decl() {
 
   auto ta = type_alias();
   if (ta.errored)
-    return errored;
+    return Failure::kErrored;
 
   if (ta.matched) {
     if (!expect("type alias", Token::Type::kSemicolon))
-      return errored;
+      return Failure::kErrored;
 
     module_.AddConstructedType(ta.value);
     return true;
@@ -263,11 +262,11 @@ Expect<bool> ParserImpl::expect_global_decl() {
 
   auto str = struct_decl(decos.value);
   if (str.errored)
-    return errored;
+    return Failure::kErrored;
 
   if (str.matched) {
     if (!expect("struct declaration", Token::Type::kSemicolon))
-      return errored;
+      return Failure::kErrored;
 
     auto* type = ctx_.type_mgr().Get(std::move(str.value));
     register_constructed(type->AsStruct()->name(), type);
@@ -277,7 +276,7 @@ Expect<bool> ParserImpl::expect_global_decl() {
 
   auto func = function_decl(decos.value);
   if (func.errored)
-    return errored;
+    return Failure::kErrored;
   if (func.matched) {
     module_.AddFunction(std::move(func.value));
     return true;
@@ -288,7 +287,7 @@ Expect<bool> ParserImpl::expect_global_decl() {
   } else {
     add_error(peek(), "invalid token");
   }
-  return errored;
+  return Failure::kErrored;
 }
 
 // global_variable_decl
@@ -298,13 +297,13 @@ Maybe<std::unique_ptr<ast::Variable>> ParserImpl::global_variable_decl(
     ast::DecorationList& decos) {
   auto var = variable_decl();
   if (var.errored)
-    return errored;
+    return Failure::kErrored;
   if (!var.matched)
-    return no_match;
+    return Failure::kNoMatch;
 
   auto var_decos = cast_decorations<ast::VariableDecoration>(decos);
   if (var_decos.errored)
-    return errored;
+    return Failure::kErrored;
 
   if (var_decos.value.size() > 0) {
     auto dv = std::make_unique<ast::DecoratedVariable>(std::move(var.value));
@@ -315,7 +314,7 @@ Maybe<std::unique_ptr<ast::Variable>> ParserImpl::global_variable_decl(
   if (match(Token::Type::kEqual)) {
     auto expr = expect_const_expr();
     if (expr.errored)
-      return errored;
+      return Failure::kErrored;
     var.value->set_constructor(std::move(expr.value));
   }
   return std::move(var.value);
@@ -325,24 +324,24 @@ Maybe<std::unique_ptr<ast::Variable>> ParserImpl::global_variable_decl(
 //  : CONST variable_ident_decl EQUAL const_expr
 Maybe<std::unique_ptr<ast::Variable>> ParserImpl::global_constant_decl() {
   if (!match(Token::Type::kConst))
-    return no_match;
+    return Failure::kNoMatch;
 
   const char* use = "constant declaration";
 
   auto decl = expect_variable_ident_decl(use);
   if (decl.errored)
-    return errored;
+    return Failure::kErrored;
 
   auto var = std::make_unique<ast::Variable>(
       decl->source, decl->name, ast::StorageClass::kNone, decl->type);
   var->set_is_const(true);
 
   if (!expect(use, Token::Type::kEqual))
-    return errored;
+    return Failure::kErrored;
 
   auto init = expect_const_expr();
   if (init.errored)
-    return errored;
+    return Failure::kErrored;
 
   var->set_constructor(std::move(init.value));
 
@@ -353,15 +352,15 @@ Maybe<std::unique_ptr<ast::Variable>> ParserImpl::global_constant_decl() {
 //   : VAR variable_storage_decoration? variable_ident_decl
 Maybe<std::unique_ptr<ast::Variable>> ParserImpl::variable_decl() {
   if (!match(Token::Type::kVar))
-    return no_match;
+    return Failure::kNoMatch;
 
   auto sc = variable_storage_decoration();
   if (sc.errored)
-    return errored;
+    return Failure::kErrored;
 
   auto decl = expect_variable_ident_decl("variable declaration");
   if (decl.errored)
-    return errored;
+    return Failure::kErrored;
 
   return std::make_unique<ast::Variable>(
       decl->source, decl->name,
@@ -388,16 +387,16 @@ Maybe<ast::type::Type*> ParserImpl::texture_sampler_types() {
     const char* use = "sampled texture type";
 
     if (!expect(use, Token::Type::kLessThan))
-      return errored;
+      return Failure::kErrored;
 
     auto subtype = type_decl();
     if (subtype.errored)
-      return errored;
+      return Failure::kErrored;
     if (!subtype.matched)
       return add_error(peek().source(), "invalid subtype", use);
 
     if (!expect(use, Token::Type::kGreaterThan))
-      return errored;
+      return Failure::kErrored;
 
     return ctx_.type_mgr().Get(std::make_unique<ast::type::SampledTextureType>(
         dim.value, subtype.value));
@@ -408,16 +407,16 @@ Maybe<ast::type::Type*> ParserImpl::texture_sampler_types() {
     const char* use = "multisampled texture type";
 
     if (!expect(use, Token::Type::kLessThan))
-      return errored;
+      return Failure::kErrored;
 
     auto subtype = type_decl();
     if (subtype.errored)
-      return errored;
+      return Failure::kErrored;
     if (!subtype.matched)
       return add_error(peek().source(), "invalid subtype", use);
 
     if (!expect(use, Token::Type::kGreaterThan))
-      return errored;
+      return Failure::kErrored;
 
     return ctx_.type_mgr().Get(
         std::make_unique<ast::type::MultisampledTextureType>(ms_dim.value,
@@ -429,20 +428,20 @@ Maybe<ast::type::Type*> ParserImpl::texture_sampler_types() {
     const char* use = "storage texture type";
 
     if (!expect(use, Token::Type::kLessThan))
-      return errored;
+      return Failure::kErrored;
 
     auto format = expect_image_storage_type(use);
     if (format.errored)
-      return errored;
+      return Failure::kErrored;
 
     if (!expect(use, Token::Type::kGreaterThan))
-      return errored;
+      return Failure::kErrored;
 
     return ctx_.type_mgr().Get(std::make_unique<ast::type::StorageTextureType>(
         storage->first, storage->second, format.value));
   }
 
-  return no_match;
+  return Failure::kNoMatch;
 }
 
 // sampler_type
@@ -457,7 +456,7 @@ Maybe<ast::type::Type*> ParserImpl::sampler_type() {
     return ctx_.type_mgr().Get(std::make_unique<ast::type::SamplerType>(
         ast::type::SamplerKind::kComparisonSampler));
 
-  return no_match;
+  return Failure::kNoMatch;
 }
 
 // sampled_texture_type
@@ -490,7 +489,7 @@ Maybe<ast::type::TextureDimension> ParserImpl::sampled_texture_type() {
   if (match(Token::Type::kTextureSampledCubeArray))
     return ast::type::TextureDimension::kCubeArray;
 
-  return no_match;
+  return Failure::kNoMatch;
 }
 
 // multisampled_texture_type
@@ -499,7 +498,7 @@ Maybe<ast::type::TextureDimension> ParserImpl::multisampled_texture_type() {
   if (match(Token::Type::kTextureMultisampled2d))
     return ast::type::TextureDimension::k2d;
 
-  return no_match;
+  return Failure::kNoMatch;
 }
 
 // storage_texture_type
@@ -566,7 +565,7 @@ ParserImpl::storage_texture_type() {
     return Type{ast::type::TextureDimension::k3d,
                 ast::AccessControl::kWriteOnly};
 
-  return no_match;
+  return Failure::kNoMatch;
 }
 
 // depth_texture_type
@@ -591,7 +590,7 @@ Maybe<ast::type::Type*> ParserImpl::depth_texture_type() {
     return ctx_.type_mgr().Get(std::make_unique<ast::type::DepthTextureType>(
         ast::type::TextureDimension::kCubeArray));
 
-  return no_match;
+  return Failure::kNoMatch;
 }
 
 // image_storage_type
@@ -746,15 +745,15 @@ Expect<ParserImpl::TypedIdentifier> ParserImpl::expect_variable_ident_decl(
     const std::string& use) {
   auto ident = expect_ident(use);
   if (ident.errored)
-    return errored;
+    return Failure::kErrored;
 
   if (!expect(use, Token::Type::kColon))
-    return errored;
+    return Failure::kErrored;
 
   auto t = peek();
   auto type = type_decl();
   if (type.errored)
-    return errored;
+    return Failure::kErrored;
   if (!type.matched)
     return add_error(t.source(), "invalid type", use);
 
@@ -765,16 +764,16 @@ Expect<ParserImpl::TypedIdentifier> ParserImpl::expect_variable_ident_decl(
 //   : LESS_THAN storage_class GREATER_THAN
 Maybe<ast::StorageClass> ParserImpl::variable_storage_decoration() {
   if (!match(Token::Type::kLessThan))
-    return no_match;
+    return Failure::kNoMatch;
 
   const char* use = "variable decoration";
 
   auto sc = expect_storage_class(use);
   if (sc.errored)
-    return errored;
+    return Failure::kErrored;
 
   if (!expect(use, Token::Type::kGreaterThan))
-    return errored;
+    return Failure::kErrored;
 
   return sc.value;
 }
@@ -784,7 +783,7 @@ Maybe<ast::StorageClass> ParserImpl::variable_storage_decoration() {
 Maybe<ast::type::Type*> ParserImpl::type_alias() {
   auto t = peek();
   if (!t.IsType())
-    return no_match;
+    return Failure::kNoMatch;
 
   next();  // Consume the peek
 
@@ -792,14 +791,14 @@ Maybe<ast::type::Type*> ParserImpl::type_alias() {
 
   auto name = expect_ident(use);
   if (name.errored)
-    return errored;
+    return Failure::kErrored;
 
   if (!expect(use, Token::Type::kEqual))
-    return errored;
+    return Failure::kErrored;
 
   auto type = type_decl();
   if (type.errored)
-    return errored;
+    return Failure::kErrored;
   if (!type.matched)
     return add_error(peek(), "invalid type alias");
 
@@ -866,18 +865,18 @@ Maybe<ast::type::Type*> ParserImpl::type_decl() {
 
   auto decos = decoration_list();
   if (decos.errored)
-    return errored;
+    return Failure::kErrored;
 
   if (match(Token::Type::kArray)) {
     auto array_decos = cast_decorations<ast::ArrayDecoration>(decos.value);
     if (array_decos.errored)
-      return errored;
+      return Failure::kErrored;
 
     return expect_type_decl_array(std::move(array_decos.value));
   }
 
   if (!expect_decorations_consumed(decos.value))
-    return errored;
+    return Failure::kErrored;
 
   if (t.IsMat2x2() || t.IsMat2x3() || t.IsMat2x4() || t.IsMat3x2() ||
       t.IsMat3x3() || t.IsMat3x4() || t.IsMat4x2() || t.IsMat4x3() ||
@@ -888,34 +887,34 @@ Maybe<ast::type::Type*> ParserImpl::type_decl() {
 
   auto texture_or_sampler = texture_sampler_types();
   if (texture_or_sampler.errored)
-    return errored;
+    return Failure::kErrored;
   if (texture_or_sampler.matched)
     return texture_or_sampler.value;
 
-  return no_match;
+  return Failure::kNoMatch;
 }
 
 Expect<ast::type::Type*> ParserImpl::expect_type_decl_pointer() {
   const char* use = "ptr declaration";
 
   if (!expect(use, Token::Type::kLessThan))
-    return errored;
+    return Failure::kErrored;
 
   auto sc = expect_storage_class(use);
   if (sc.errored)
-    return errored;
+    return Failure::kErrored;
 
   if (!expect(use, Token::Type::kComma))
-    return errored;
+    return Failure::kErrored;
 
   auto subtype = type_decl();
   if (subtype.errored)
-    return errored;
+    return Failure::kErrored;
   if (!subtype.matched)
     return add_error(peek().source(), "missing type", use);
 
   if (!expect(use, Token::Type::kGreaterThan))
-    return errored;
+    return Failure::kErrored;
 
   return ctx_.type_mgr().Get(
       std::make_unique<ast::type::PointerType>(subtype.value, sc.value));
@@ -931,16 +930,16 @@ Expect<ast::type::Type*> ParserImpl::expect_type_decl_vector(Token t) {
   const char* use = "vector";
 
   if (!expect(use, Token::Type::kLessThan))
-    return errored;
+    return Failure::kErrored;
 
   auto subtype = type_decl();
   if (subtype.errored)
-    return errored;
+    return Failure::kErrored;
   if (!subtype.matched)
     return add_error(peek().source(), "unable to determine subtype", use);
 
   if (!expect(use, Token::Type::kGreaterThan))
-    return errored;
+    return Failure::kErrored;
 
   return ctx_.type_mgr().Get(
       std::make_unique<ast::type::VectorType>(subtype.value, count));
@@ -951,11 +950,11 @@ Expect<ast::type::Type*> ParserImpl::expect_type_decl_array(
   const char* use = "array declaration";
 
   if (!expect(use, Token::Type::kLessThan))
-    return errored;
+    return Failure::kErrored;
 
   auto subtype = type_decl();
   if (subtype.errored)
-    return errored;
+    return Failure::kErrored;
   if (!subtype.matched)
     return add_error(peek(), "invalid type for array declaration");
 
@@ -963,12 +962,12 @@ Expect<ast::type::Type*> ParserImpl::expect_type_decl_array(
   if (match(Token::Type::kComma)) {
     auto val = expect_nonzero_positive_sint("array size");
     if (val.errored)
-      return errored;
+      return Failure::kErrored;
     size = val.value;
   }
 
   if (!expect(use, Token::Type::kGreaterThan))
-    return errored;
+    return Failure::kErrored;
 
   auto ty = std::make_unique<ast::type::ArrayType>(subtype.value, size);
   ty->set_decorations(std::move(decos));
@@ -992,16 +991,16 @@ Expect<ast::type::Type*> ParserImpl::expect_type_decl_matrix(Token t) {
   const char* use = "matrix";
 
   if (!expect(use, Token::Type::kLessThan))
-    return errored;
+    return Failure::kErrored;
 
   auto subtype = type_decl();
   if (subtype.errored)
-    return errored;
+    return Failure::kErrored;
   if (!subtype.matched)
     return add_error(peek().source(), "unable to determine subtype", use);
 
   if (!expect(use, Token::Type::kGreaterThan))
-    return errored;
+    return Failure::kErrored;
 
   return ctx_.type_mgr().Get(
       std::make_unique<ast::type::MatrixType>(subtype.value, rows, columns));
@@ -1057,19 +1056,19 @@ Maybe<std::unique_ptr<ast::type::StructType>> ParserImpl::struct_decl(
   auto source = t.source();
 
   if (!match(Token::Type::kStruct))
-    return no_match;
+    return Failure::kNoMatch;
 
   auto struct_decos = cast_decorations<ast::StructDecoration>(decos);
   if (struct_decos.errored)
-    return errored;
+    return Failure::kErrored;
 
   auto name = expect_ident("struct declaration");
   if (name.errored)
-    return errored;
+    return Failure::kErrored;
 
   auto body = expect_struct_body_decl();
   if (body.errored)
-    return errored;
+    return Failure::kErrored;
 
   return std::make_unique<ast::type::StructType>(
       name.value,
@@ -1087,11 +1086,11 @@ Expect<ast::StructMemberList> ParserImpl::expect_struct_body_decl() {
         while (!peek().IsBraceRight() && !peek().IsEof()) {
           auto decos = decoration_list();
           if (decos.errored)
-            return errored;
+            return Failure::kErrored;
 
           auto mem = expect_struct_member(decos.value);
           if (mem.errored)
-            return errored;
+            return Failure::kErrored;
 
           members.push_back(std::move(mem.value));
         }
@@ -1116,18 +1115,18 @@ Expect<std::unique_ptr<ast::StructMember>> ParserImpl::expect_struct_member(
   // resynchronize at the ']]'.
   // TODO(ben-clayton) - remove this once resynchronization is implemented.
   if (has_error())
-    return errored;
+    return Failure::kErrored;
 
   auto decl = expect_variable_ident_decl("struct member");
   if (decl.errored)
-    return errored;
+    return Failure::kErrored;
 
   auto member_decos = cast_decorations<ast::StructMemberDecoration>(decos);
   if (member_decos.errored)
-    return errored;
+    return Failure::kErrored;
 
   if (!expect("struct member", Token::Type::kSemicolon))
-    return errored;
+    return Failure::kErrored;
 
   return std::make_unique<ast::StructMember>(
       decl->source, decl->name, decl->type, std::move(member_decos.value));
@@ -1139,19 +1138,19 @@ Maybe<std::unique_ptr<ast::Function>> ParserImpl::function_decl(
     ast::DecorationList& decos) {
   auto f = function_header();
   if (f.errored)
-    return errored;
+    return Failure::kErrored;
   if (!f.matched)
-    return no_match;
+    return Failure::kNoMatch;
 
   auto func_decos = cast_decorations<ast::FunctionDecoration>(decos);
   if (func_decos.errored)
-    return errored;
+    return Failure::kErrored;
 
   f.value->set_decorations(std::move(func_decos.value));
 
   auto body = expect_body_stmt();
   if (body.errored)
-    return errored;
+    return Failure::kErrored;
 
   f.value->set_body(std::move(body.value));
   return std::move(f.value);
@@ -1172,24 +1171,24 @@ Maybe<ast::type::Type*> ParserImpl::function_type_decl() {
 Maybe<std::unique_ptr<ast::Function>> ParserImpl::function_header() {
   Source source;
   if (!match(Token::Type::kFn, &source))
-    return no_match;
+    return Failure::kNoMatch;
 
   const char* use = "function declaration";
 
   auto name = expect_ident(use);
   if (name.errored)
-    return errored;
+    return Failure::kErrored;
 
   auto params = expect_paren_block(use, [&] { return expect_param_list(); });
   if (params.errored)
-    return errored;
+    return Failure::kErrored;
 
   if (!expect(use, Token::Type::kArrow))
-    return errored;
+    return Failure::kErrored;
 
   auto type = function_type_decl();
   if (type.errored)
-    return errored;
+    return Failure::kErrored;
   if (!type.matched)
     return add_error(peek(), "unable to determine function return type");
 
@@ -1206,7 +1205,7 @@ Expect<ast::VariableList> ParserImpl::expect_param_list() {
 
   auto decl = expect_variable_ident_decl("parameter");
   if (decl.errored)
-    return errored;
+    return Failure::kErrored;
 
   ast::VariableList ret;
   for (;;) {
@@ -1224,7 +1223,7 @@ Expect<ast::VariableList> ParserImpl::expect_param_list() {
 
     decl = expect_variable_ident_decl("parameter");
     if (decl.errored)
-      return errored;
+      return Failure::kErrored;
   }
 
   return ret;
@@ -1251,7 +1250,7 @@ Expect<ast::PipelineStage> ParserImpl::expect_pipeline_stage() {
 Expect<ast::Builtin> ParserImpl::expect_builtin() {
   auto ident = expect_ident("builtin");
   if (ident.errored)
-    return errored;
+    return Failure::kErrored;
 
   ast::Builtin builtin = ident_to_builtin(ident.value);
   if (builtin == ast::Builtin::kNone)
@@ -1273,7 +1272,7 @@ Expect<std::unique_ptr<ast::Expression>> ParserImpl::expect_paren_rhs_stmt() {
       "", [&]() -> Expect<std::unique_ptr<ast::Expression>> {
         auto expr = logical_or_expression();
         if (expr.errored)
-          return errored;
+          return Failure::kErrored;
         if (!expr.matched)
           return add_error(peek(), "unable to parse expression");
 
@@ -1289,7 +1288,7 @@ Expect<std::unique_ptr<ast::BlockStatement>> ParserImpl::expect_statements() {
   for (;;) {
     auto stmt = statement();
     if (stmt.errored)
-      return errored;
+      return Failure::kErrored;
     if (!stmt.matched)
       break;
 
@@ -1321,74 +1320,74 @@ Maybe<std::unique_ptr<ast::Statement>> ParserImpl::statement() {
   auto t = peek();
   auto ret_stmt = return_stmt();
   if (ret_stmt.errored)
-    return errored;
+    return Failure::kErrored;
   if (ret_stmt.matched) {
     if (!expect("return statement", Token::Type::kSemicolon))
-      return errored;
+      return Failure::kErrored;
 
     return std::move(ret_stmt.value);
   }
 
   auto stmt_if = if_stmt();
   if (stmt_if.errored)
-    return errored;
+    return Failure::kErrored;
   if (stmt_if.matched)
     return std::move(stmt_if.value);
 
   auto sw = switch_stmt();
   if (sw.errored)
-    return errored;
+    return Failure::kErrored;
   if (sw.matched)
     return std::move(sw.value);
 
   auto loop = loop_stmt();
   if (loop.errored)
-    return errored;
+    return Failure::kErrored;
   if (loop.matched)
     return std::move(loop.value);
 
   auto stmt_for = for_stmt();
   if (stmt_for.errored)
-    return errored;
+    return Failure::kErrored;
   if (stmt_for.matched)
     return std::move(stmt_for.value);
 
   auto func = func_call_stmt();
   if (func.errored)
-    return errored;
+    return Failure::kErrored;
   if (func.matched) {
     if (!expect("function call", Token::Type::kSemicolon))
-      return errored;
+      return Failure::kErrored;
 
     return std::move(func.value);
   }
 
   auto var = variable_stmt();
   if (var.errored)
-    return errored;
+    return Failure::kErrored;
   if (var.matched) {
     if (!expect("variable declaration", Token::Type::kSemicolon))
-      return errored;
+      return Failure::kErrored;
 
     return std::move(var.value);
   }
 
   auto b = break_stmt();
   if (b.errored)
-    return errored;
+    return Failure::kErrored;
   if (b.matched) {
     if (!expect("break statement", Token::Type::kSemicolon))
-      return errored;
+      return Failure::kErrored;
 
     return std::move(b.value);
   }
 
   auto cont = continue_stmt();
   if (cont.errored)
-    return errored;
+    return Failure::kErrored;
   if (cont.matched) {
     if (!expect("continue statement", Token::Type::kSemicolon))
-      return errored;
+      return Failure::kErrored;
 
     return std::move(cont.value);
   }
@@ -1398,17 +1397,17 @@ Maybe<std::unique_ptr<ast::Statement>> ParserImpl::statement() {
     next();  // Consume the peek
 
     if (!expect("discard statement", Token::Type::kSemicolon))
-      return errored;
+      return Failure::kErrored;
 
     return std::make_unique<ast::DiscardStatement>(source);
   }
 
   auto assign = assignment_stmt();
   if (assign.errored)
-    return errored;
+    return Failure::kErrored;
   if (assign.matched) {
     if (!expect("assignment statement", Token::Type::kSemicolon))
-      return errored;
+      return Failure::kErrored;
 
     return std::move(assign.value);
   }
@@ -1417,11 +1416,11 @@ Maybe<std::unique_ptr<ast::Statement>> ParserImpl::statement() {
   if (t.IsBraceLeft()) {
     auto body = expect_body_stmt();
     if (body.errored)
-      return errored;
+      return Failure::kErrored;
     return std::move(body.value);
   }
 
-  return no_match;
+  return Failure::kNoMatch;
 }
 
 // return_stmt
@@ -1429,14 +1428,14 @@ Maybe<std::unique_ptr<ast::Statement>> ParserImpl::statement() {
 Maybe<std::unique_ptr<ast::ReturnStatement>> ParserImpl::return_stmt() {
   Source source;
   if (!match(Token::Type::kReturn, &source))
-    return no_match;
+    return Failure::kNoMatch;
 
   if (peek().IsSemicolon())
     return std::make_unique<ast::ReturnStatement>(source, nullptr);
 
   auto expr = logical_or_expression();
   if (expr.errored)
-    return errored;
+    return Failure::kErrored;
   // TODO: Check matched?
   return std::make_unique<ast::ReturnStatement>(source, std::move(expr.value));
 }
@@ -1449,14 +1448,14 @@ Maybe<std::unique_ptr<ast::VariableDeclStatement>> ParserImpl::variable_stmt() {
   if (match(Token::Type::kConst)) {
     auto decl = expect_variable_ident_decl("constant declaration");
     if (decl.errored)
-      return errored;
+      return Failure::kErrored;
 
     if (!expect("constant declaration", Token::Type::kEqual))
-      return errored;
+      return Failure::kErrored;
 
     auto constructor = logical_or_expression();
     if (constructor.errored)
-      return errored;
+      return Failure::kErrored;
     if (!constructor.matched)
       return add_error(peek(), "missing constructor for const declaration");
 
@@ -1471,14 +1470,14 @@ Maybe<std::unique_ptr<ast::VariableDeclStatement>> ParserImpl::variable_stmt() {
 
   auto var = variable_decl();
   if (var.errored)
-    return errored;
+    return Failure::kErrored;
   if (!var.matched)
-    return no_match;
+    return Failure::kNoMatch;
 
   if (match(Token::Type::kEqual)) {
     auto constructor = logical_or_expression();
     if (constructor.errored)
-      return errored;
+      return Failure::kErrored;
     if (!constructor.matched)
       return add_error(peek(), "missing constructor for variable declaration");
 
@@ -1494,23 +1493,23 @@ Maybe<std::unique_ptr<ast::VariableDeclStatement>> ParserImpl::variable_stmt() {
 Maybe<std::unique_ptr<ast::IfStatement>> ParserImpl::if_stmt() {
   Source source;
   if (!match(Token::Type::kIf, &source))
-    return no_match;
+    return Failure::kNoMatch;
 
   auto condition = expect_paren_rhs_stmt();
   if (condition.errored)
-    return errored;
+    return Failure::kErrored;
 
   auto body = expect_body_stmt();
   if (body.errored)
-    return errored;
+    return Failure::kErrored;
 
   auto elseif = elseif_stmt();
   if (elseif.errored)
-    return errored;
+    return Failure::kErrored;
 
   auto el = else_stmt();
   if (el.errored)
-    return errored;
+    return Failure::kErrored;
 
   auto stmt = std::make_unique<ast::IfStatement>(
       source, std::move(condition.value), std::move(body.value));
@@ -1527,17 +1526,17 @@ Maybe<std::unique_ptr<ast::IfStatement>> ParserImpl::if_stmt() {
 Maybe<ast::ElseStatementList> ParserImpl::elseif_stmt() {
   Source source;
   if (!match(Token::Type::kElseIf, &source))
-    return no_match;
+    return Failure::kNoMatch;
 
   ast::ElseStatementList ret;
   for (;;) {
     auto condition = expect_paren_rhs_stmt();
     if (condition.errored)
-      return errored;
+      return Failure::kErrored;
 
     auto body = expect_body_stmt();
     if (body.errored)
-      return errored;
+      return Failure::kErrored;
 
     ret.push_back(std::make_unique<ast::ElseStatement>(
         source, std::move(condition.value), std::move(body.value)));
@@ -1554,11 +1553,11 @@ Maybe<ast::ElseStatementList> ParserImpl::elseif_stmt() {
 Maybe<std::unique_ptr<ast::ElseStatement>> ParserImpl::else_stmt() {
   Source source;
   if (!match(Token::Type::kElse, &source))
-    return no_match;
+    return Failure::kNoMatch;
 
   auto body = expect_body_stmt();
   if (body.errored)
-    return errored;
+    return Failure::kErrored;
 
   return std::make_unique<ast::ElseStatement>(source, std::move(body.value));
 }
@@ -1568,11 +1567,11 @@ Maybe<std::unique_ptr<ast::ElseStatement>> ParserImpl::else_stmt() {
 Maybe<std::unique_ptr<ast::SwitchStatement>> ParserImpl::switch_stmt() {
   Source source;
   if (!match(Token::Type::kSwitch, &source))
-    return no_match;
+    return Failure::kNoMatch;
 
   auto condition = expect_paren_rhs_stmt();
   if (condition.errored)
-    return errored;
+    return Failure::kErrored;
 
   auto body = expect_brace_block("switch statement",
                                  [&]() -> Expect<ast::CaseStatementList> {
@@ -1580,7 +1579,7 @@ Maybe<std::unique_ptr<ast::SwitchStatement>> ParserImpl::switch_stmt() {
                                    for (;;) {
                                      auto stmt = switch_body();
                                      if (stmt.errored)
-                                       return errored;
+                                       return Failure::kErrored;
                                      if (!stmt.matched)
                                        break;
 
@@ -1590,7 +1589,7 @@ Maybe<std::unique_ptr<ast::SwitchStatement>> ParserImpl::switch_stmt() {
                                  });
 
   if (body.errored)
-    return errored;
+    return Failure::kErrored;
 
   return std::make_unique<ast::SwitchStatement>(
       source, std::move(condition.value), std::move(body.value));
@@ -1602,7 +1601,7 @@ Maybe<std::unique_ptr<ast::SwitchStatement>> ParserImpl::switch_stmt() {
 Maybe<std::unique_ptr<ast::CaseStatement>> ParserImpl::switch_body() {
   auto t = peek();
   if (!t.IsCase() && !t.IsDefault())
-    return no_match;
+    return Failure::kNoMatch;
 
   auto source = t.source();
   next();  // Consume the peek
@@ -1612,7 +1611,7 @@ Maybe<std::unique_ptr<ast::CaseStatement>> ParserImpl::switch_body() {
   if (t.IsCase()) {
     auto selectors = expect_case_selectors();
     if (selectors.errored)
-      return errored;
+      return Failure::kErrored;
 
     stmt->set_selectors(std::move(selectors.value));
   }
@@ -1620,12 +1619,12 @@ Maybe<std::unique_ptr<ast::CaseStatement>> ParserImpl::switch_body() {
   const char* use = "case statement";
 
   if (!expect(use, Token::Type::kColon))
-    return errored;
+    return Failure::kErrored;
 
   auto body = expect_brace_block(use, [&] { return case_body(); });
 
   if (body.errored)
-    return errored;
+    return Failure::kErrored;
   if (!body.matched)
     return add_error(body.source, "expected case body");
 
@@ -1643,7 +1642,7 @@ Expect<ast::CaseSelectorList> ParserImpl::expect_case_selectors() {
     auto t = peek();
     auto cond = const_literal();
     if (cond.errored)
-      return errored;
+      return Failure::kErrored;
     if (!cond.matched)
       break;
     if (!cond.value->IsInt())
@@ -1672,7 +1671,7 @@ Maybe<std::unique_ptr<ast::BlockStatement>> ParserImpl::case_body() {
       next();  // Consume the peek
 
       if (!expect("fallthrough statement", Token::Type::kSemicolon))
-        return errored;
+        return Failure::kErrored;
 
       ret->append(std::make_unique<ast::FallthroughStatement>(source));
       break;
@@ -1680,7 +1679,7 @@ Maybe<std::unique_ptr<ast::BlockStatement>> ParserImpl::case_body() {
 
     auto stmt = statement();
     if (stmt.errored)
-      return errored;
+      return Failure::kErrored;
     if (!stmt.matched)
       break;
 
@@ -1695,17 +1694,17 @@ Maybe<std::unique_ptr<ast::BlockStatement>> ParserImpl::case_body() {
 Maybe<std::unique_ptr<ast::LoopStatement>> ParserImpl::loop_stmt() {
   Source source;
   if (!match(Token::Type::kLoop, &source))
-    return no_match;
+    return Failure::kNoMatch;
 
   return expect_brace_block(
       "loop", [&]() -> Maybe<std::unique_ptr<ast::LoopStatement>> {
         auto body = expect_statements();
         if (body.errored)
-          return errored;
+          return Failure::kErrored;
 
         auto continuing = continuing_stmt();
         if (continuing.errored)
-          return errored;
+          return Failure::kErrored;
 
         return std::make_unique<ast::LoopStatement>(
             source, std::move(body.value), std::move(continuing.value));
@@ -1725,40 +1724,40 @@ ForHeader::~ForHeader() = default;
 Maybe<std::unique_ptr<ast::Statement>> ParserImpl::for_header_initializer() {
   auto call = func_call_stmt();
   if (call.errored)
-    return errored;
+    return Failure::kErrored;
   if (call.matched)
     return std::move(call.value);
 
   auto var = variable_stmt();
   if (var.errored)
-    return errored;
+    return Failure::kErrored;
   if (var.matched)
     return std::move(var.value);
 
   auto assign = assignment_stmt();
   if (assign.errored)
-    return errored;
+    return Failure::kErrored;
   if (assign.matched)
     return std::move(assign.value);
 
-  return no_match;
+  return Failure::kNoMatch;
 }
 
 // (assignment_stmt | func_call_stmt)?
 Maybe<std::unique_ptr<ast::Statement>> ParserImpl::for_header_continuing() {
   auto call_stmt = func_call_stmt();
   if (call_stmt.errored)
-    return errored;
+    return Failure::kErrored;
   if (call_stmt.matched)
     return std::move(call_stmt.value);
 
   auto assign = assignment_stmt();
   if (assign.errored)
-    return errored;
+    return Failure::kErrored;
   if (assign.matched)
     return std::move(assign.value);
 
-  return no_match;
+  return Failure::kNoMatch;
 }
 
 // for_header
@@ -1769,21 +1768,21 @@ Maybe<std::unique_ptr<ast::Statement>> ParserImpl::for_header_continuing() {
 Expect<std::unique_ptr<ForHeader>> ParserImpl::expect_for_header() {
   auto initializer = for_header_initializer();
   if (initializer.errored)
-    return errored;
+    return Failure::kErrored;
 
   if (!expect("initializer in for loop", Token::Type::kSemicolon))
-    return errored;
+    return Failure::kErrored;
 
   auto condition = logical_or_expression();
   if (condition.errored)
-    return errored;
+    return Failure::kErrored;
 
   if (!expect("condition in for loop", Token::Type::kSemicolon))
-    return errored;
+    return Failure::kErrored;
 
   auto continuing = for_header_continuing();
   if (continuing.errored)
-    return errored;
+    return Failure::kErrored;
 
   return std::make_unique<ForHeader>(std::move(initializer.value),
                                      std::move(condition.value),
@@ -1795,17 +1794,17 @@ Expect<std::unique_ptr<ForHeader>> ParserImpl::expect_for_header() {
 Maybe<std::unique_ptr<ast::Statement>> ParserImpl::for_stmt() {
   Source source;
   if (!match(Token::Type::kFor, &source))
-    return no_match;
+    return Failure::kNoMatch;
 
   auto header =
       expect_paren_block("for loop", [&] { return expect_for_header(); });
   if (header.errored)
-    return errored;
+    return Failure::kErrored;
 
   auto body =
       expect_brace_block("for loop", [&] { return expect_statements(); });
   if (body.errored)
-    return errored;
+    return Failure::kErrored;
 
   // The for statement is a syntactic sugar on top of the loop statement.
   // We create corresponding nodes in ast with the exact same behaviour
@@ -1854,7 +1853,7 @@ Maybe<std::unique_ptr<ast::CallStatement>> ParserImpl::func_call_stmt() {
   auto t = peek();
   auto t2 = peek(1);
   if (!t.IsIdentifier() || !t2.IsParenLeft())
-    return no_match;
+    return Failure::kNoMatch;
 
   auto source = t.source();
 
@@ -1869,12 +1868,12 @@ Maybe<std::unique_ptr<ast::CallStatement>> ParserImpl::func_call_stmt() {
   if (!t.IsParenRight() && !t.IsEof()) {
     auto list = expect_argument_expression_list();
     if (list.errored)
-      return errored;
+      return Failure::kErrored;
     params = std::move(list.value);
   }
 
   if (!expect("call statement", Token::Type::kParenRight))
-    return errored;
+    return Failure::kErrored;
 
   return std::make_unique<ast::CallStatement>(
       std::make_unique<ast::CallExpression>(
@@ -1887,7 +1886,7 @@ Maybe<std::unique_ptr<ast::CallStatement>> ParserImpl::func_call_stmt() {
 Maybe<std::unique_ptr<ast::BreakStatement>> ParserImpl::break_stmt() {
   Source source;
   if (!match(Token::Type::kBreak, &source))
-    return no_match;
+    return Failure::kNoMatch;
 
   return std::make_unique<ast::BreakStatement>(source);
 }
@@ -1897,7 +1896,7 @@ Maybe<std::unique_ptr<ast::BreakStatement>> ParserImpl::break_stmt() {
 Maybe<std::unique_ptr<ast::ContinueStatement>> ParserImpl::continue_stmt() {
   Source source;
   if (!match(Token::Type::kContinue, &source))
-    return no_match;
+    return Failure::kNoMatch;
 
   return std::make_unique<ast::ContinueStatement>(source);
 }
@@ -1923,7 +1922,7 @@ Maybe<std::unique_ptr<ast::Expression>> ParserImpl::primary_expression() {
 
   auto lit = const_literal();
   if (lit.errored)
-    return errored;
+    return Failure::kErrored;
   if (lit.matched)
     return std::make_unique<ast::ScalarConstructorExpression>(
         source, std::move(lit.value));
@@ -1931,7 +1930,7 @@ Maybe<std::unique_ptr<ast::Expression>> ParserImpl::primary_expression() {
   if (t.IsParenLeft()) {
     auto paren = expect_paren_rhs_stmt();
     if (paren.errored)
-      return errored;
+      return Failure::kErrored;
 
     return std::move(paren.value);
   }
@@ -1940,20 +1939,20 @@ Maybe<std::unique_ptr<ast::Expression>> ParserImpl::primary_expression() {
     const char* use = "bitcast expression";
 
     if (!expect(use, Token::Type::kLessThan))
-      return errored;
+      return Failure::kErrored;
 
     auto type = type_decl();
     if (type.errored)
-      return errored;
+      return Failure::kErrored;
     if (!type.matched)
       return add_error(peek().source(), "missing type", use);
 
     if (!expect(use, Token::Type::kGreaterThan))
-      return errored;
+      return Failure::kErrored;
 
     auto params = expect_paren_rhs_stmt();
     if (params.errored)
-      return errored;
+      return Failure::kErrored;
 
     return std::make_unique<ast::BitcastExpression>(source, type.value,
                                                     std::move(params.value));
@@ -1964,7 +1963,7 @@ Maybe<std::unique_ptr<ast::Expression>> ParserImpl::primary_expression() {
 
   auto type = type_decl();
   if (type.errored)
-    return errored;
+    return Failure::kErrored;
   if (type.matched) {
     auto expr = expect_paren_block(
         "type constructor",
@@ -1976,19 +1975,19 @@ Maybe<std::unique_ptr<ast::Expression>> ParserImpl::primary_expression() {
 
           auto params = expect_argument_expression_list();
           if (params.errored)
-            return errored;
+            return Failure::kErrored;
 
           return std::make_unique<ast::TypeConstructorExpression>(
               source, type.value, std::move(params.value));
         });
 
     if (expr.errored)
-      return errored;
+      return Failure::kErrored;
 
     return std::move(expr.value);
   }
 
-  return no_match;
+  return Failure::kNoMatch;
 }
 
 // postfix_expr
@@ -2002,12 +2001,12 @@ Maybe<std::unique_ptr<ast::Expression>> ParserImpl::postfix_expr(
   if (match(Token::Type::kBracketLeft, &source)) {
     auto param = logical_or_expression();
     if (param.errored)
-      return errored;
+      return Failure::kErrored;
     if (!param.matched)
       return add_error(peek(), "unable to parse expression inside []");
 
     if (!expect("array accessor", Token::Type::kBracketRight))
-      return errored;
+      return Failure::kErrored;
 
     return postfix_expr(std::make_unique<ast::ArrayAccessorExpression>(
         source, std::move(prefix), std::move(param.value)));
@@ -2020,12 +2019,12 @@ Maybe<std::unique_ptr<ast::Expression>> ParserImpl::postfix_expr(
     if (!t.IsParenRight() && !t.IsEof()) {
       auto list = expect_argument_expression_list();
       if (list.errored)
-        return errored;
+        return Failure::kErrored;
       params = std::move(list.value);
     }
 
     if (!expect("call expression", Token::Type::kParenRight))
-      return errored;
+      return Failure::kErrored;
 
     return postfix_expr(std::make_unique<ast::CallExpression>(
         source, std::move(prefix), std::move(params)));
@@ -2034,7 +2033,7 @@ Maybe<std::unique_ptr<ast::Expression>> ParserImpl::postfix_expr(
   if (match(Token::Type::kPeriod)) {
     auto ident = expect_ident("member accessor");
     if (ident.errored)
-      return errored;
+      return Failure::kErrored;
 
     return postfix_expr(std::make_unique<ast::MemberAccessorExpression>(
         ident.source, std::move(prefix),
@@ -2050,9 +2049,9 @@ Maybe<std::unique_ptr<ast::Expression>> ParserImpl::postfix_expr(
 Maybe<std::unique_ptr<ast::Expression>> ParserImpl::postfix_expression() {
   auto prefix = primary_expression();
   if (prefix.errored)
-    return errored;
+    return Failure::kErrored;
   if (!prefix.matched)
-    return no_match;
+    return Failure::kNoMatch;
 
   return postfix_expr(std::move(prefix.value));
 }
@@ -2062,7 +2061,7 @@ Maybe<std::unique_ptr<ast::Expression>> ParserImpl::postfix_expression() {
 Expect<ast::ExpressionList> ParserImpl::expect_argument_expression_list() {
   auto arg = logical_or_expression();
   if (arg.errored)
-    return errored;
+    return Failure::kErrored;
   if (!arg.matched)
     return add_error(peek(), "unable to parse argument expression");
 
@@ -2072,7 +2071,7 @@ Expect<ast::ExpressionList> ParserImpl::expect_argument_expression_list() {
   while (match(Token::Type::kComma)) {
     arg = logical_or_expression();
     if (arg.errored)
-      return errored;
+      return Failure::kErrored;
     if (!arg.matched)
       return add_error(peek(),
                        "unable to parse argument expression after comma");
@@ -2099,7 +2098,7 @@ Maybe<std::unique_ptr<ast::Expression>> ParserImpl::unary_expression() {
 
     auto expr = unary_expression();
     if (expr.errored)
-      return errored;
+      return Failure::kErrored;
     if (!expr.matched)
       return add_error(peek(),
                        "unable to parse right side of " + name + " expression");
@@ -2135,7 +2134,7 @@ Expect<std::unique_ptr<ast::Expression>> ParserImpl::expect_multiplicative_expr(
 
   auto rhs = unary_expression();
   if (rhs.errored)
-    return errored;
+    return Failure::kErrored;
   if (!rhs.matched)
     return add_error(peek(),
                      "unable to parse right side of " + name + " expression");
@@ -2150,9 +2149,9 @@ Maybe<std::unique_ptr<ast::Expression>>
 ParserImpl::multiplicative_expression() {
   auto lhs = unary_expression();
   if (lhs.errored)
-    return errored;
+    return Failure::kErrored;
   if (!lhs.matched)
-    return no_match;
+    return Failure::kNoMatch;
 
   return expect_multiplicative_expr(std::move(lhs.value));
 }
@@ -2178,7 +2177,7 @@ Expect<std::unique_ptr<ast::Expression>> ParserImpl::expect_additive_expr(
 
   auto rhs = multiplicative_expression();
   if (rhs.errored)
-    return errored;
+    return Failure::kErrored;
   if (!rhs.matched)
     return add_error(peek(), "unable to parse right side of + expression");
 
@@ -2191,9 +2190,9 @@ Expect<std::unique_ptr<ast::Expression>> ParserImpl::expect_additive_expr(
 Maybe<std::unique_ptr<ast::Expression>> ParserImpl::additive_expression() {
   auto lhs = multiplicative_expression();
   if (lhs.errored)
-    return errored;
+    return Failure::kErrored;
   if (!lhs.matched)
-    return no_match;
+    return Failure::kNoMatch;
 
   return expect_additive_expr(std::move(lhs.value));
 }
@@ -2226,7 +2225,7 @@ Expect<std::unique_ptr<ast::Expression>> ParserImpl::expect_shift_expr(
 
   auto rhs = additive_expression();
   if (rhs.errored)
-    return errored;
+    return Failure::kErrored;
   if (!rhs.matched)
     return add_error(peek(), std::string("unable to parse right side of ") +
                                  name + " expression");
@@ -2239,9 +2238,9 @@ Expect<std::unique_ptr<ast::Expression>> ParserImpl::expect_shift_expr(
 Maybe<std::unique_ptr<ast::Expression>> ParserImpl::shift_expression() {
   auto lhs = additive_expression();
   if (lhs.errored)
-    return errored;
+    return Failure::kErrored;
   if (!lhs.matched)
-    return no_match;
+    return Failure::kNoMatch;
 
   return expect_shift_expr(std::move(lhs.value));
 }
@@ -2273,7 +2272,7 @@ Expect<std::unique_ptr<ast::Expression>> ParserImpl::expect_relational_expr(
 
   auto rhs = shift_expression();
   if (rhs.errored)
-    return errored;
+    return Failure::kErrored;
   if (!rhs.matched)
     return add_error(peek(),
                      "unable to parse right side of " + name + " expression");
@@ -2287,9 +2286,9 @@ Expect<std::unique_ptr<ast::Expression>> ParserImpl::expect_relational_expr(
 Maybe<std::unique_ptr<ast::Expression>> ParserImpl::relational_expression() {
   auto lhs = shift_expression();
   if (lhs.errored)
-    return errored;
+    return Failure::kErrored;
   if (!lhs.matched)
-    return no_match;
+    return Failure::kNoMatch;
 
   return expect_relational_expr(std::move(lhs.value));
 }
@@ -2315,7 +2314,7 @@ Expect<std::unique_ptr<ast::Expression>> ParserImpl::expect_equality_expr(
 
   auto rhs = relational_expression();
   if (rhs.errored)
-    return errored;
+    return Failure::kErrored;
   if (!rhs.matched)
     return add_error(peek(),
                      "unable to parse right side of " + name + " expression");
@@ -2329,9 +2328,9 @@ Expect<std::unique_ptr<ast::Expression>> ParserImpl::expect_equality_expr(
 Maybe<std::unique_ptr<ast::Expression>> ParserImpl::equality_expression() {
   auto lhs = relational_expression();
   if (lhs.errored)
-    return errored;
+    return Failure::kErrored;
   if (!lhs.matched)
-    return no_match;
+    return Failure::kNoMatch;
 
   return expect_equality_expr(std::move(lhs.value));
 }
@@ -2350,7 +2349,7 @@ Expect<std::unique_ptr<ast::Expression>> ParserImpl::expect_and_expr(
 
   auto rhs = equality_expression();
   if (rhs.errored)
-    return errored;
+    return Failure::kErrored;
   if (!rhs.matched)
     return add_error(peek(), "unable to parse right side of & expression");
 
@@ -2363,9 +2362,9 @@ Expect<std::unique_ptr<ast::Expression>> ParserImpl::expect_and_expr(
 Maybe<std::unique_ptr<ast::Expression>> ParserImpl::and_expression() {
   auto lhs = equality_expression();
   if (lhs.errored)
-    return errored;
+    return Failure::kErrored;
   if (!lhs.matched)
-    return no_match;
+    return Failure::kNoMatch;
 
   return expect_and_expr(std::move(lhs.value));
 }
@@ -2381,7 +2380,7 @@ Expect<std::unique_ptr<ast::Expression>> ParserImpl::expect_exclusive_or_expr(
 
   auto rhs = and_expression();
   if (rhs.errored)
-    return errored;
+    return Failure::kErrored;
   if (!rhs.matched)
     return add_error(peek(), "unable to parse right side of ^ expression");
 
@@ -2394,9 +2393,9 @@ Expect<std::unique_ptr<ast::Expression>> ParserImpl::expect_exclusive_or_expr(
 Maybe<std::unique_ptr<ast::Expression>> ParserImpl::exclusive_or_expression() {
   auto lhs = and_expression();
   if (lhs.errored)
-    return errored;
+    return Failure::kErrored;
   if (!lhs.matched)
-    return no_match;
+    return Failure::kNoMatch;
 
   return expect_exclusive_or_expr(std::move(lhs.value));
 }
@@ -2412,7 +2411,7 @@ Expect<std::unique_ptr<ast::Expression>> ParserImpl::expect_inclusive_or_expr(
 
   auto rhs = exclusive_or_expression();
   if (rhs.errored)
-    return errored;
+    return Failure::kErrored;
   if (!rhs.matched)
     return add_error(peek(), "unable to parse right side of | expression");
 
@@ -2425,9 +2424,9 @@ Expect<std::unique_ptr<ast::Expression>> ParserImpl::expect_inclusive_or_expr(
 Maybe<std::unique_ptr<ast::Expression>> ParserImpl::inclusive_or_expression() {
   auto lhs = exclusive_or_expression();
   if (lhs.errored)
-    return errored;
+    return Failure::kErrored;
   if (!lhs.matched)
-    return no_match;
+    return Failure::kNoMatch;
 
   return expect_inclusive_or_expr(std::move(lhs.value));
 }
@@ -2446,7 +2445,7 @@ Expect<std::unique_ptr<ast::Expression>> ParserImpl::expect_logical_and_expr(
 
   auto rhs = inclusive_or_expression();
   if (rhs.errored)
-    return errored;
+    return Failure::kErrored;
   if (!rhs.matched)
     return add_error(peek(), "unable to parse right side of && expression");
 
@@ -2460,9 +2459,9 @@ Expect<std::unique_ptr<ast::Expression>> ParserImpl::expect_logical_and_expr(
 Maybe<std::unique_ptr<ast::Expression>> ParserImpl::logical_and_expression() {
   auto lhs = inclusive_or_expression();
   if (lhs.errored)
-    return errored;
+    return Failure::kErrored;
   if (!lhs.matched)
-    return no_match;
+    return Failure::kNoMatch;
 
   return expect_logical_and_expr(std::move(lhs.value));
 }
@@ -2478,7 +2477,7 @@ Expect<std::unique_ptr<ast::Expression>> ParserImpl::expect_logical_or_expr(
 
   auto rhs = logical_and_expression();
   if (rhs.errored)
-    return errored;
+    return Failure::kErrored;
   if (!rhs.matched)
     return add_error(peek(), "unable to parse right side of || expression");
 
@@ -2491,9 +2490,9 @@ Expect<std::unique_ptr<ast::Expression>> ParserImpl::expect_logical_or_expr(
 Maybe<std::unique_ptr<ast::Expression>> ParserImpl::logical_or_expression() {
   auto lhs = logical_and_expression();
   if (lhs.errored)
-    return errored;
+    return Failure::kErrored;
   if (!lhs.matched)
-    return no_match;
+    return Failure::kNoMatch;
 
   return expect_logical_or_expr(std::move(lhs.value));
 }
@@ -2506,16 +2505,16 @@ Maybe<std::unique_ptr<ast::AssignmentStatement>> ParserImpl::assignment_stmt() {
 
   auto lhs = unary_expression();
   if (lhs.errored)
-    return errored;
+    return Failure::kErrored;
   if (!lhs.matched)
-    return no_match;
+    return Failure::kNoMatch;
 
   if (!expect("assignment", Token::Type::kEqual))
-    return errored;
+    return Failure::kErrored;
 
   auto rhs = logical_or_expression();
   if (rhs.errored)
-    return errored;
+    return Failure::kErrored;
   if (!rhs.matched)
     return add_error(peek(), "unable to parse right side of assignment");
 
@@ -2551,7 +2550,7 @@ Maybe<std::unique_ptr<ast::Literal>> ParserImpl::const_literal() {
     auto* type = ctx_.type_mgr().Get(std::make_unique<ast::type::F32Type>());
     return std::make_unique<ast::FloatLiteral>(type, t.to_f32());
   }
-  return no_match;
+  return Failure::kNoMatch;
 }
 
 // const_expr
@@ -2574,26 +2573,26 @@ ParserImpl::expect_const_expr_internal(uint32_t depth) {
 
   auto type = type_decl();
   if (type.errored)
-    return errored;
+    return Failure::kErrored;
   if (type.matched) {
     auto params = expect_paren_block(
         "type constructor", [&]() -> Expect<ast::ExpressionList> {
           ast::ExpressionList list;
           auto param = expect_const_expr_internal(depth + 1);
           if (param.errored)
-            return errored;
+            return Failure::kErrored;
           list.emplace_back(std::move(param.value));
           while (match(Token::Type::kComma)) {
             param = expect_const_expr_internal(depth + 1);
             if (param.errored)
-              return errored;
+              return Failure::kErrored;
             list.emplace_back(std::move(param.value));
           }
           return list;
         });
 
     if (params.errored)
-      return errored;
+      return Failure::kErrored;
 
     return std::make_unique<ast::TypeConstructorExpression>(
         source, type.value, std::move(params.value));
@@ -2601,7 +2600,7 @@ ParserImpl::expect_const_expr_internal(uint32_t depth) {
 
   auto lit = const_literal();
   if (lit.errored)
-    return errored;
+    return Failure::kErrored;
   if (!lit.matched)
     return add_error(peek(), "unable to parse const literal");
 
@@ -2616,7 +2615,7 @@ Maybe<ast::DecorationList> ParserImpl::decoration_list() {
   while (true) {
     auto list = decoration_bracketed_list(decos);
     if (list.errored)
-      return errored;
+      return Failure::kErrored;
     if (!list.matched)
       break;
 
@@ -2624,14 +2623,14 @@ Maybe<ast::DecorationList> ParserImpl::decoration_list() {
   }
 
   if (!matched)
-    return no_match;
+    return Failure::kNoMatch;
 
   return decos;
 }
 
 Maybe<bool> ParserImpl::decoration_bracketed_list(ast::DecorationList& decos) {
   if (!match(Token::Type::kAttrLeft)) {
-    return no_match;
+    return Failure::kNoMatch;
   }
 
   Source source;
@@ -2641,7 +2640,7 @@ Maybe<bool> ParserImpl::decoration_bracketed_list(ast::DecorationList& decos) {
   while (true) {
     auto deco = expect_decoration();
     if (deco.errored)
-      return errored;
+      return Failure::kErrored;
 
     decos.emplace_back(std::move(deco.value));
 
@@ -2654,11 +2653,11 @@ Maybe<bool> ParserImpl::decoration_bracketed_list(ast::DecorationList& decos) {
       // e.g. [[location(1) set(2)]]
       //                    ^^^ expected comma
       expect("decoration list", Token::Type::kComma);
-      return errored;
+      return Failure::kErrored;
     }
 
     if (!expect("decoration list", Token::Type::kAttrRight))
-      return errored;
+      return Failure::kErrored;
 
     return true;
   }
@@ -2668,7 +2667,7 @@ Expect<std::unique_ptr<ast::Decoration>> ParserImpl::expect_decoration() {
   auto t = peek();
   auto deco = decoration();
   if (deco.errored)
-    return errored;
+    return Failure::kErrored;
   if (deco.matched)
     return std::move(deco.value);
   return add_error(t, "expected decoration");
@@ -2682,7 +2681,7 @@ Maybe<std::unique_ptr<ast::Decoration>> ParserImpl::decoration() {
     return expect_paren_block(use, [&]() -> Result {
       auto val = expect_positive_sint(use);
       if (val.errored)
-        return errored;
+        return Failure::kErrored;
 
       return std::make_unique<ast::LocationDecoration>(val.value, val.source);
     });
@@ -2692,7 +2691,7 @@ Maybe<std::unique_ptr<ast::Decoration>> ParserImpl::decoration() {
     return expect_paren_block(use, [&]() -> Result {
       auto val = expect_positive_sint(use);
       if (val.errored)
-        return errored;
+        return Failure::kErrored;
 
       return std::make_unique<ast::BindingDecoration>(val.value, val.source);
     });
@@ -2702,7 +2701,7 @@ Maybe<std::unique_ptr<ast::Decoration>> ParserImpl::decoration() {
     return expect_paren_block(use, [&]() -> Result {
       auto val = expect_positive_sint(use);
       if (val.errored)
-        return errored;
+        return Failure::kErrored;
 
       return std::make_unique<ast::SetDecoration>(val.value, val.source);
     });
@@ -2711,7 +2710,7 @@ Maybe<std::unique_ptr<ast::Decoration>> ParserImpl::decoration() {
     return expect_paren_block("builtin decoration", [&]() -> Result {
       auto builtin = expect_builtin();
       if (builtin.errored)
-        return errored;
+        return Failure::kErrored;
 
       return std::make_unique<ast::BuiltinDecoration>(builtin.value,
                                                       builtin.source);
@@ -2725,19 +2724,19 @@ Maybe<std::unique_ptr<ast::Decoration>> ParserImpl::decoration() {
 
       auto val = expect_nonzero_positive_sint("workgroup_size x parameter");
       if (val.errored)
-        return errored;
+        return Failure::kErrored;
       x = val.value;
 
       if (match(Token::Type::kComma)) {
         val = expect_nonzero_positive_sint("workgroup_size y parameter");
         if (val.errored)
-          return errored;
+          return Failure::kErrored;
         y = val.value;
 
         if (match(Token::Type::kComma)) {
           val = expect_nonzero_positive_sint("workgroup_size z parameter");
           if (val.errored)
-            return errored;
+            return Failure::kErrored;
           z = val.value;
         }
       }
@@ -2749,7 +2748,7 @@ Maybe<std::unique_ptr<ast::Decoration>> ParserImpl::decoration() {
     return expect_paren_block("stage decoration", [&]() -> Result {
       auto stage = expect_pipeline_stage();
       if (stage.errored)
-        return errored;
+        return Failure::kErrored;
 
       return std::make_unique<ast::StageDecoration>(stage.value, stage.source);
     });
@@ -2762,7 +2761,7 @@ Maybe<std::unique_ptr<ast::Decoration>> ParserImpl::decoration() {
     return expect_paren_block(use, [&]() -> Result {
       auto val = expect_nonzero_positive_sint(use);
       if (val.errored)
-        return errored;
+        return Failure::kErrored;
 
       return std::make_unique<ast::StrideDecoration>(val.value, t.source());
     });
@@ -2772,13 +2771,13 @@ Maybe<std::unique_ptr<ast::Decoration>> ParserImpl::decoration() {
     return expect_paren_block(use, [&]() -> Result {
       auto val = expect_positive_sint(use);
       if (val.errored)
-        return errored;
+        return Failure::kErrored;
 
       return std::make_unique<ast::StructMemberOffsetDecoration>(val.value,
                                                                  t.source());
     });
   }
-  return no_match;
+  return Failure::kNoMatch;
 }
 
 template <typename T>
@@ -2803,7 +2802,7 @@ Expect<std::vector<std::unique_ptr<T>>> ParserImpl::cast_decorations(
   in.clear();
 
   if (!ok)
-    return errored;
+    return Failure::kErrored;
 
   return out;
 }
@@ -2855,7 +2854,7 @@ Expect<int32_t> ParserImpl::expect_sint(const std::string& use) {
 Expect<uint32_t> ParserImpl::expect_positive_sint(const std::string& use) {
   auto sint = expect_sint(use);
   if (sint.errored)
-    return errored;
+    return Failure::kErrored;
 
   if (sint.value < 0)
     return add_error(sint.source, use + " must be positive");
@@ -2867,7 +2866,7 @@ Expect<uint32_t> ParserImpl::expect_nonzero_positive_sint(
     const std::string& use) {
   auto sint = expect_sint(use);
   if (sint.errored)
-    return errored;
+    return Failure::kErrored;
 
   if (sint.value <= 0)
     return add_error(sint.source, use + " must be greater than 0");
@@ -2889,14 +2888,14 @@ T ParserImpl::expect_block(Token::Type start,
                            const std::string& use,
                            F&& body) {
   if (!expect(use, start)) {
-    return errored;
+    return Failure::kErrored;
   }
   auto res = body();
   if (res.errored) {
-    return errored;
+    return Failure::kErrored;
   }
   if (!expect(use, end)) {
-    return errored;
+    return Failure::kErrored;
   }
   return res;
 }

@@ -80,11 +80,12 @@ struct ForHeader {
 
 /// ParserImpl for WGSL source data
 class ParserImpl {
-  /// Dummy enumerator for the constructing an Expect in the error state.
-  enum errored_t { errored };
-
-  /// Dummy enumerator for the constructing a Match in the no-match state.
-  enum no_match_t { no_match };
+  /// Failure holds enumerator values used for the constructing an Expect and
+  /// Match in the error state.
+  struct Failure {
+    enum Errored { kErrored };
+    enum NoMatch { kNoMatch };
+  };
 
  public:
   /// Expect is the return type of the parser methods that are expected to
@@ -107,7 +108,7 @@ class ParserImpl {
         : value(std::forward<U>(val)), source(s) {}
 
     /// Constructor for parse error.
-    inline Expect(errored_t) : errored(true) {}  // NOLINT
+    inline Expect(Failure::Errored) : errored(true) {}  // NOLINT
 
     /// Copy constructor
     inline Expect(const Expect&) = default;
@@ -154,10 +155,10 @@ class ParserImpl {
         : value(std::forward<U>(val)), source(s), matched(true) {}
 
     /// Constructor for parse error state.
-    inline Maybe(errored_t) : errored(true) {}  // NOLINT
+    inline Maybe(Failure::Errored) : errored(true) {}  // NOLINT
 
-    /// Constructor for the no-match state.
-    inline Maybe(no_match_t) {}  // NOLINT
+    /// Constructor for parse error state.
+    inline Maybe(Failure::NoMatch) {}  // NOLINT
 
     /// Constructor from an Expect.
     template <typename U>
@@ -255,7 +256,7 @@ class ParserImpl {
   /// @param msg the error message
   /// @return |errored| so that you can combine an add_error call and return on
   /// the same line.
-  errored_t add_error(const Token& t, const std::string& msg);
+  Failure::Errored add_error(const Token& t, const std::string& msg);
   /// Appends an error raised when parsing |use| at |t| with the message |msg|
   /// @param source the source to associate the error with
   /// @param msg the error message
@@ -263,15 +264,15 @@ class ParserImpl {
   /// raised.
   /// @return |errored| so that you can combine an add_error call and return on
   /// the same line.
-  errored_t add_error(const Source& source,
-                      const std::string& msg,
-                      const std::string& use);
+  Failure::Errored add_error(const Source& source,
+                             const std::string& msg,
+                             const std::string& use);
   /// Appends an error at |source| with the message |msg|
   /// @param source the source to associate the error with
   /// @param msg the error message
   /// @return |errored| so that you can combine an add_error call and return on
   /// the same line.
-  errored_t add_error(const Source& source, const std::string& msg);
+  Failure::Errored add_error(const Source& source, const std::string& msg);
 
   /// Registers a constructed type into the parser
   /// @param name the constructed name
