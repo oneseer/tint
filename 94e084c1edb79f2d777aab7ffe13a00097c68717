@@ -1,0 +1,157 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b675a1c_dd3a8304",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-09T18:41:28Z",
+      "side": 1,
+      "message": "So, is this creating a Maybe with `std::move(dv)` as the value and assigning that to `var`? (this bit is a bit confusing)",
+      "revId": "94e084c1edb79f2d777aab7ffe13a00097c68717",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67e49939_5148310c",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 528,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-09T18:41:28Z",
+      "side": 1,
+      "message": "Using Type  here is confusing as there is an `ast::type::Type` already and I was trying to figure out why this was attempting to create that class.\n\n`Ret` maybe?",
+      "revId": "94e084c1edb79f2d777aab7ffe13a00097c68717",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77196a09_d8fd8eed",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-09T18:41:28Z",
+      "side": 1,
+      "message": "nit: some of these are existing, but these should all have {}s now.",
+      "revId": "94e084c1edb79f2d777aab7ffe13a00097c68717",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73c0cbb8_91f442c0",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 859,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-09T18:41:28Z",
+      "side": 1,
+      "message": "Can these be matches so we don\u0027t need the `next`?",
+      "revId": "94e084c1edb79f2d777aab7ffe13a00097c68717",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b2c6e99_3833a7e8",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 882,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-09T18:41:28Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "94e084c1edb79f2d777aab7ffe13a00097c68717",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8dc48827_c367dda3",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 1440,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-09T18:41:28Z",
+      "side": 1,
+      "message": "nit: TODO(bclayton)",
+      "revId": "94e084c1edb79f2d777aab7ffe13a00097c68717",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4181994_5dd3ec60",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 2287,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-09T18:41:28Z",
+      "side": 1,
+      "message": "This comment seems wrong?",
+      "revId": "94e084c1edb79f2d777aab7ffe13a00097c68717",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb619cf1_97bbe285",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 2330,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-09T18:41:28Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "94e084c1edb79f2d777aab7ffe13a00097c68717",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25d535c2_24e0a209",
+        "filename": "src/reader/wgsl/parser_impl.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-09T18:41:28Z",
+      "side": 1,
+      "message": "nit: attempts",
+      "revId": "94e084c1edb79f2d777aab7ffe13a00097c68717",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
