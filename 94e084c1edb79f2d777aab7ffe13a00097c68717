@@ -18,6 +18,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6166fd0_206f56c4",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-11-09T19:12:02Z",
+      "side": 1,
+      "message": "Yes, you were correct in what it was doing. I\u0027ve changed things to try and make it simpler to read.",
+      "parentUuid": "6b675a1c_dd3a8304",
+      "revId": "94e084c1edb79f2d777aab7ffe13a00097c68717",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "67e49939_5148310c",
@@ -31,6 +49,24 @@
       "writtenOn": "2020-11-09T18:41:28Z",
       "side": 1,
       "message": "Using Type  here is confusing as there is an `ast::type::Type` already and I was trying to figure out why this was attempting to create that class.\n\n`Ret` maybe?",
+      "revId": "94e084c1edb79f2d777aab7ffe13a00097c68717",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1594b2e3_462c0f70",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 528,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-11-09T19:12:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "67e49939_5148310c",
       "revId": "94e084c1edb79f2d777aab7ffe13a00097c68717",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -52,6 +88,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca4023f0_43421b80",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-11-09T19:12:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77196a09_d8fd8eed",
+      "revId": "94e084c1edb79f2d777aab7ffe13a00097c68717",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "73c0cbb8_91f442c0",
@@ -65,6 +119,24 @@
       "writtenOn": "2020-11-09T18:41:28Z",
       "side": 1,
       "message": "Can these be matches so we don\u0027t need the `next`?",
+      "revId": "94e084c1edb79f2d777aab7ffe13a00097c68717",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd3df901_369ee87e",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 859,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-11-09T19:12:02Z",
+      "side": 1,
+      "message": "It\u0027s in my mental TODO list. The tricky bit is that we\u0027re wanting to match N options, and use what was matched for the parameter into expect_type_decl_vector().\n\n  auto t \u003d peek();\n  if(match_any(Token::Type::kVec2, Token::Type::kVec3, Token::Type::kVec4))\n    return expect_type_decl_vector(t);\n\nCould work, I guess.\n\nAnyway, one for another change.",
+      "parentUuid": "73c0cbb8_91f442c0",
       "revId": "94e084c1edb79f2d777aab7ffe13a00097c68717",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -86,6 +158,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c9a4bb2_0abc7dce",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 882,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-11-09T19:12:02Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8b2c6e99_3833a7e8",
+      "revId": "94e084c1edb79f2d777aab7ffe13a00097c68717",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8dc48827_c367dda3",
@@ -99,6 +189,24 @@
       "writtenOn": "2020-11-09T18:41:28Z",
       "side": 1,
       "message": "nit: TODO(bclayton)",
+      "revId": "94e084c1edb79f2d777aab7ffe13a00097c68717",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "167b1c58_2ddc86d3",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 1440,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-11-09T19:12:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8dc48827_c367dda3",
       "revId": "94e084c1edb79f2d777aab7ffe13a00097c68717",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -120,6 +228,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e749d6ba_9371470e",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 2287,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-11-09T19:12:02Z",
+      "side": 1,
+      "message": "clang-format doing it\u0027s thing when you accidentally format-and-save with a mismatch of braces.\n\nFixed.",
+      "parentUuid": "d4181994_5dd3ec60",
+      "revId": "94e084c1edb79f2d777aab7ffe13a00097c68717",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bb619cf1_97bbe285",
@@ -137,6 +263,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbc25cc9_75e84c01",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 2330,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-11-09T19:12:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb619cf1_97bbe285",
+      "revId": "94e084c1edb79f2d777aab7ffe13a00097c68717",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "25d535c2_24e0a209",
@@ -150,6 +294,24 @@
       "writtenOn": "2020-11-09T18:41:28Z",
       "side": 1,
       "message": "nit: attempts",
+      "revId": "94e084c1edb79f2d777aab7ffe13a00097c68717",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc3944db_d76f08b2",
+        "filename": "src/reader/wgsl/parser_impl.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-11-09T19:12:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25d535c2_24e0a209",
       "revId": "94e084c1edb79f2d777aab7ffe13a00097c68717",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
