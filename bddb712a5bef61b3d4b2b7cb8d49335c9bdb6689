@@ -33,6 +33,24 @@
       "message": "c++ is wacky.",
       "revId": "bddb712a5bef61b3d4b2b7cb8d49335c9bdb6689",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f58849ca_93e4170a",
+        "filename": "src/reader/wgsl/parser_impl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-11-09T19:43:36Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8dce44dd_43405881",
+      "revId": "bddb712a5bef61b3d4b2b7cb8d49335c9bdb6689",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
