@@ -33,6 +33,24 @@
       "message": "So, write each character as the length-two hex value for its byte value.",
       "revId": "46ea6635db016422fb2b6bdc577b2a5c35a7a726",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3dd4bdd_e102da43",
+        "filename": "src/namer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-09T18:09:37Z",
+      "side": 1,
+      "message": "Yea, seemed like the simplest change for now that is a) easily done by both the backends and the inspector and b) removes the string from the resulting binary.",
+      "parentUuid": "08ac2f55_d663b709",
+      "revId": "46ea6635db016422fb2b6bdc577b2a5c35a7a726",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
