@@ -16,6 +16,23 @@
       "message": "Feel free to reject this. I get the impression you prefer verbosity to template magic.",
       "revId": "bddb712a5bef61b3d4b2b7cb8d49335c9bdb6689",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8dce44dd_43405881",
+        "filename": "src/reader/wgsl/parser_impl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-09T19:42:10Z",
+      "side": 1,
+      "message": "c++ is wacky.",
+      "revId": "bddb712a5bef61b3d4b2b7cb8d49335c9bdb6689",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
