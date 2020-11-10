@@ -35,6 +35,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b53c32b_ea3decb6",
+        "filename": "src/ast/function.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2020-11-10T19:36:07Z",
+      "side": 1,
+      "message": "Bad copy/replace. Done",
+      "parentUuid": "f990fa08_0e78e88b",
+      "revId": "f0ee451df56cfa9c2d4759f35ab8b651754fecee",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4d68d582_0a753936",
@@ -48,6 +66,24 @@
       "writtenOn": "2020-11-10T18:53:37Z",
       "side": 1,
       "message": "Should this \u0027storagebuffer\u0027 be sampled buffer?",
+      "revId": "f0ee451df56cfa9c2d4759f35ab8b651754fecee",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ea92f1e_8ef86317",
+        "filename": "src/ast/function.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2020-11-10T19:36:07Z",
+      "side": 1,
+      "message": "Bad copy/replace. Done",
+      "parentUuid": "4d68d582_0a753936",
       "revId": "f0ee451df56cfa9c2d4759f35ab8b651754fecee",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
