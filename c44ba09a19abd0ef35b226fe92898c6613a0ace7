@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70d239e1_60a1f366",
+        "filename": "src/reader/wgsl/parser_impl_error_msg_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-10T20:32:36Z",
+      "side": 1,
+      "message": "What was the 2nd error here? Or, are you attributing the first } to the fn instead of the for?",
+      "revId": "c44ba09a19abd0ef35b226fe92898c6613a0ace7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4e56efc_7ceb6c71",
+        "filename": "src/reader/wgsl/parser_impl_error_msg_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1130,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-10T20:32:36Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "c44ba09a19abd0ef35b226fe92898c6613a0ace7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8b1d194_31013922",
+        "filename": "src/reader/wgsl/parser_impl_error_msg_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1222,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-10T20:32:36Z",
+      "side": 1,
+      "message": "ditto, the three }\u0027s are close case, close switch and close fn.",
+      "revId": "c44ba09a19abd0ef35b226fe92898c6613a0ace7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
