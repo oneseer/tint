@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e22fd837_b1610f03",
+        "filename": "src/validator/validator_function_test.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-10T18:50:04Z",
+      "side": 1,
+      "message": "nit: fragment",
+      "revId": "1c0bcd88182110f127d97af6df8fca3c05ea054a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3996aa65_a78b48e6",
+        "filename": "src/validator/validator_function_test.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-10T18:50:04Z",
+      "side": 1,
+      "message": "This error message doesn\u0027t make sense given the error above. Maybe something along the lines of `only one stage decoration permitted per entry point`?",
+      "revId": "1c0bcd88182110f127d97af6df8fca3c05ea054a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d612536_d215436f",
+        "filename": "src/validator/validator_impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-10T18:50:04Z",
+      "side": 1,
+      "message": "`if (func-\u003eparams().empty())`",
+      "revId": "1c0bcd88182110f127d97af6df8fca3c05ea054a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
