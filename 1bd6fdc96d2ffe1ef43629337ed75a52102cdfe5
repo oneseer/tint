@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a939d90_e6df335b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-10T20:24:38Z",
+      "side": 1,
+      "message": "lgtm w/ nits.",
+      "revId": "1bd6fdc96d2ffe1ef43629337ed75a52102cdfe5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e504247_5c34a190",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 885,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-10T20:24:38Z",
+      "side": 1,
+      "message": "I think we can probably remove this one and just call `expect_type` where we use this?",
+      "revId": "1bd6fdc96d2ffe1ef43629337ed75a52102cdfe5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3e8d4e2_ab4f9975",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 914,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-10T20:24:38Z",
+      "side": 1,
+      "message": "Isn\u0027t this `expect_type`?",
+      "revId": "1bd6fdc96d2ffe1ef43629337ed75a52102cdfe5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
