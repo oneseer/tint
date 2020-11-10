@@ -149,6 +149,11 @@ class Function : public Node {
   /// @returns the referenced storagebuffers
   const std::vector<std::pair<Variable*, Function::BindingInfo>>
   referenced_comparison_sampler_variables() const;
+  /// Retrieves any referenced sampled textures variables. Note, the
+  /// storagebuffer must be decorated with both binding and set decorations.
+  /// @returns the referenced sampled textures
+  const std::vector<std::pair<Variable*, Function::BindingInfo>>
+  referenced_sampled_textures_sampler_variables() const;
 
   /// Adds an ancestor entry point
   /// @param ep the entry point ancestor
