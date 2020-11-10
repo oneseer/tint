@@ -16,6 +16,23 @@
       "message": "PTAL.",
       "revId": "f31865793011e786f0af8852c5a750d58defeb0d",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24e59fcb_cc169282",
+        "filename": "src/writer/msl/generator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1783,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-11-10T22:22:30Z",
+      "side": 1,
+      "message": "This works because we don\u0027t have multi-sampled array.\nMSL has texture2d_ms_array, but WGSL doesn\u0027t.\n\nThis is fine.",
+      "revId": "f31865793011e786f0af8852c5a750d58defeb0d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
