@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28013e32_87b588be",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-10T20:30:13Z",
+      "side": 1,
+      "message": "lgtm w/ nits",
+      "revId": "045b37ce48850fe768f6c8a7a516ebadd53ceb80",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6483bdfd_9e663692",
+        "filename": "src/ast/statement.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-10T20:30:13Z",
+      "side": 1,
+      "message": "Let\u0027s call this `name`. Seeing `Type` I assumed it had something to do with the Type class.",
+      "revId": "045b37ce48850fe768f6c8a7a516ebadd53ceb80",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a698d59b_cf63e37c",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1283,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-10T20:30:13Z",
+      "side": 1,
+      "message": "nit: Remove from this list the lines that are in the next list",
+      "revId": "045b37ce48850fe768f6c8a7a516ebadd53ceb80",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81bd1a20_a453658f",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1342,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-10T20:30:13Z",
+      "side": 1,
+      "message": "nit: add a `// statement (continued)` before this line. Or something similar",
+      "revId": "045b37ce48850fe768f6c8a7a516ebadd53ceb80",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
