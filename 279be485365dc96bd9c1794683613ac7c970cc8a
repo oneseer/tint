@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1810a4a_c15b1086",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3532,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-10T16:19:23Z",
+      "side": 1,
+      "message": "In this case, can you add a comment to the `operator\u003c\u003c` method in intrinsic.cc that the capitalization of the names must match spec? I think it\u0027s just coincidental at the moment.",
+      "revId": "279be485365dc96bd9c1794683613ac7c970cc8a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
