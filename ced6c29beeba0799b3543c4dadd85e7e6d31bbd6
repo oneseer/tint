@@ -16,6 +16,24 @@
       "message": "I\u0027m not sure I understand what this is checking now? We should have filtered out duplicate function names in the function check before, yea? So we should never hit this?",
       "revId": "ced6c29beeba0799b3543c4dadd85e7e6d31bbd6",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9cc235bc_3bd497fb",
+        "filename": "src/validator/validator_impl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2020-11-10T23:23:46Z",
+      "side": 1,
+      "message": "Yes, you\u0027re right. It was a left over from the last WGSL entry-point syntax.\nThe new patch deletes this.",
+      "parentUuid": "36cc7c6c_f1e076a7",
+      "revId": "ced6c29beeba0799b3543c4dadd85e7e6d31bbd6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
