@@ -16,6 +16,40 @@
       "message": "PTAL",
       "revId": "f0ee451df56cfa9c2d4759f35ab8b651754fecee",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f990fa08_0e78e88b",
+        "filename": "src/ast/function.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-10T18:53:37Z",
+      "side": 1,
+      "message": "Where does the extra `_sampler_variables` come from in the name? Aren\u0027t these just sampled textures?",
+      "revId": "f0ee451df56cfa9c2d4759f35ab8b651754fecee",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d68d582_0a753936",
+        "filename": "src/ast/function.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-10T18:53:37Z",
+      "side": 1,
+      "message": "Should this \u0027storagebuffer\u0027 be sampled buffer?",
+      "revId": "f0ee451df56cfa9c2d4759f35ab8b651754fecee",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
