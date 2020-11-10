@@ -16,6 +16,23 @@
       "message": "PTAL.",
       "revId": "6ae1b388c40f91d45f218f9b3687addda16d2a02",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80f78d51_9929f607",
+        "filename": "docs/translations.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-11-10T21:35:50Z",
+      "side": 1,
+      "message": "I\u0027d probably elaborate here, and pretend you have named parameters that default to 0.  \n\ntexture_1d |  OpTypeImage Dim\u003d1D Sampled\u003d1\ntexture_1d_array | OptypeImage Dim\u003d1D Arrayed\u003d1 Sampled\u003d1",
+      "revId": "6ae1b388c40f91d45f218f9b3687addda16d2a02",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
