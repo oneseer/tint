@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36cc7c6c_f1e076a7",
+        "filename": "src/validator/validator_impl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-10T20:44:52Z",
+      "side": 1,
+      "message": "I\u0027m not sure I understand what this is checking now? We should have filtered out duplicate function names in the function check before, yea? So we should never hit this?",
+      "revId": "ced6c29beeba0799b3543c4dadd85e7e6d31bbd6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
