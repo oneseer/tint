@@ -221,7 +221,7 @@ TEST_P(VecMissingType, Handles_Missing_Type) {
   EXPECT_FALSE(t.matched);
   ASSERT_EQ(t.value, nullptr);
   ASSERT_TRUE(p->has_error());
-  ASSERT_EQ(p->error(), "1:6: unable to determine subtype for vector");
+  ASSERT_EQ(p->error(), "1:6: invalid subtype for vector");
 }
 INSTANTIATE_TEST_SUITE_P(ParserImplTest,
                          VecMissingType,
@@ -718,7 +718,7 @@ TEST_P(MatrixMissingType, Handles_Missing_Type) {
   EXPECT_FALSE(t.matched);
   ASSERT_EQ(t.value, nullptr);
   ASSERT_TRUE(p->has_error());
-  ASSERT_EQ(p->error(), "1:8: unable to determine subtype for matrix");
+  ASSERT_EQ(p->error(), "1:8: invalid subtype for matrix");
 }
 INSTANTIATE_TEST_SUITE_P(ParserImplTest,
                          MatrixMissingType,
