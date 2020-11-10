@@ -16,6 +16,29 @@
       "message": "PTAL.",
       "revId": "b62fe4a923921c529b7ba9b16f13537aa94e8a49",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b462e6f_1345a751",
+        "filename": "docs/translations.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-11-10T22:15:03Z",
+      "side": 1,
+      "message": "Glslang uses this. But Vulkan says the Depth parameter is ignored.\nThis is ok with me then.  And it\u0027s more likely to work.",
+      "range": {
+        "startLine": 127,
+        "startChar": 36,
+        "endLine": 127,
+        "endChar": 43
+      },
+      "revId": "b62fe4a923921c529b7ba9b16f13537aa94e8a49",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
