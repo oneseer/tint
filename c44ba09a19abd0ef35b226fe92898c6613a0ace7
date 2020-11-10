@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3a3603cd_787f44ef",
+        "filename": "src/reader/wgsl/parser_impl_error_msg_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-11-10T22:17:53Z",
+      "side": 1,
+      "message": "Yes, the parser was pairing the brackets, and the last bracket was erroring as unexpected.\nIt\u0027s somewhat debatable which of these you\u0027d consider correct - and it is possible with the bracket counting I added that I can revert this. I\u0027ll try tomorrow.",
+      "parentUuid": "70d239e1_60a1f366",
+      "revId": "c44ba09a19abd0ef35b226fe92898c6613a0ace7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e4e56efc_7ceb6c71",
         "filename": "src/reader/wgsl/parser_impl_error_msg_test.cc",
         "patchSetId": 2
