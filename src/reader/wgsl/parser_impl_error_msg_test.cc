@@ -105,7 +105,7 @@ TEST_F(ParserImplErrorTest, BitcastExprMissingGreaterThan) {
 
 TEST_F(ParserImplErrorTest, BitcastExprMissingType) {
   EXPECT("fn f() -> void { x = bitcast<>(y); }",
-         "test.wgsl:1:30 error: missing type for bitcast expression\n"
+         "test.wgsl:1:30 error: invalid type for bitcast expression\n"
          "fn f() -> void { x = bitcast<>(y); }\n"
          "                             ^\n");
 }
@@ -844,7 +844,7 @@ TEST_F(ParserImplErrorTest, GlobalDeclVarArrayDecoStrideNegative) {
 
 TEST_F(ParserImplErrorTest, GlobalDeclVarArrayMissingType) {
   EXPECT("var i : array<1, 3>;",
-         "test.wgsl:1:15 error: invalid type for array declaration\n"
+         "test.wgsl:1:15 error: invalid subtype for array declaration\n"
          "var i : array<1, 3>;\n"
          "              ^\n");
 }
@@ -1009,7 +1009,7 @@ TEST_F(ParserImplErrorTest, GlobalDeclVarMatrixMissingGreaterThan) {
 
 TEST_F(ParserImplErrorTest, GlobalDeclVarMatrixMissingType) {
   EXPECT("var i : mat4x4<1>;",
-         "test.wgsl:1:16 error: unable to determine subtype for matrix\n"
+         "test.wgsl:1:16 error: invalid subtype for matrix\n"
          "var i : mat4x4<1>;\n"
          "               ^\n");
 }
@@ -1086,7 +1086,7 @@ TEST_F(ParserImplErrorTest, GlobalDeclVarVectorMissingGreaterThan) {
 
 TEST_F(ParserImplErrorTest, GlobalDeclVarVectorMissingType) {
   EXPECT("var i : vec3<1>;",
-         "test.wgsl:1:14 error: unable to determine subtype for vector\n"
+         "test.wgsl:1:14 error: invalid subtype for vector\n"
          "var i : vec3<1>;\n"
          "             ^\n");
 }
