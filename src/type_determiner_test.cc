@@ -2564,6 +2564,7 @@ INSTANTIATE_TEST_SUITE_P(
         IntrinsicData{"textureSampleBias", ast::Intrinsic::kTextureSampleBias},
         IntrinsicData{"textureSampleCompare",
                       ast::Intrinsic::kTextureSampleCompare},
+        IntrinsicData{"textureSampleGrad", ast::Intrinsic::kTextureSampleGrad},
         IntrinsicData{"textureSampleLevel",
                       ast::Intrinsic::kTextureSampleLevel},
         IntrinsicData{"trunc", ast::Intrinsic::kTrunc}));

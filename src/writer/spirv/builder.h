@@ -334,14 +334,15 @@ class Builder {
   /// Generates a texture intrinsic call
   /// @param ident the texture intrinsic
   /// @param call the call expression
-  /// @param result_id result ID of the texture instruction
+  /// @param result_type result type operand of the texture instruction
+  /// @param result_id result identifier operand of the texture instruction
   /// @param wgsl_params SPIR-V arguments for WGSL-specific intrinsic's call
   /// parameters
-  /// @returns the expression ID on success or 0 otherwise
-  uint32_t GenerateTextureIntrinsic(ast::IdentifierExpression* ident,
-                                    ast::CallExpression* call,
-                                    uint32_t result_id,
-                                    OperandList wgsl_params);
+  void GenerateTextureIntrinsic(ast::IdentifierExpression* ident,
+                                ast::CallExpression* call,
+                                spirv::Operand result_type,
+                                spirv::Operand result_id,
+                                OperandList wgsl_params);
   /// Generates a sampled image
   /// @param texture_type the texture type
   /// @param texture_operand the texture operand
