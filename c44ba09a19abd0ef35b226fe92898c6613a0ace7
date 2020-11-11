@@ -54,6 +54,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0217c772_e0185564",
+        "filename": "src/reader/wgsl/parser_impl_error_msg_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-11T14:11:01Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "67f6983f_d9453f55",
+      "revId": "c44ba09a19abd0ef35b226fe92898c6613a0ace7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e4e56efc_7ceb6c71",
