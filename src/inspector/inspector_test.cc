@@ -1949,24 +1949,25 @@ INSTANTIATE_TEST_SUITE_P(
         GetSampledTextureTestParams{
             ast::type::TextureDimension::k1d,
             inspector::ResourceBinding::TextureDimension::k1d},
-        GetSampledTextureTestParams{
-            ast::type::TextureDimension::k1dArray,
-            inspector::ResourceBinding::TextureDimension::k1dArray},
+        // GetSampledTextureTestParams{
+        //     ast::type::TextureDimension::k1dArray,
+        //     inspector::ResourceBinding::TextureDimension::k1dArray},
         GetSampledTextureTestParams{
             ast::type::TextureDimension::k2d,
             inspector::ResourceBinding::TextureDimension::k2d},
-        GetSampledTextureTestParams{
-            ast::type::TextureDimension::k2dArray,
-            inspector::ResourceBinding::TextureDimension::k2dArray},
+        // GetSampledTextureTestParams{
+        //     ast::type::TextureDimension::k2dArray,
+        //     inspector::ResourceBinding::TextureDimension::k2dArray},
         GetSampledTextureTestParams{
             ast::type::TextureDimension::k3d,
             inspector::ResourceBinding::TextureDimension::k3d},
         GetSampledTextureTestParams{
             ast::type::TextureDimension::kCube,
-            inspector::ResourceBinding::TextureDimension::kCube},
-        GetSampledTextureTestParams{
-            ast::type::TextureDimension::kCubeArray,
-            inspector::ResourceBinding::TextureDimension::kCubeArray}));
+            inspector::ResourceBinding::TextureDimension::kCube}
+        // GetSampledTextureTestParams{
+        //     ast::type::TextureDimension::kCubeArray,
+        //     inspector::ResourceBinding::TextureDimension::kCubeArray}
+        ));
 
 }  // namespace
 }  // namespace inspector

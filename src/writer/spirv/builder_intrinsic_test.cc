@@ -50,15 +50,15 @@ namespace writer {
 namespace spirv {
 namespace {
 
-class IntrinsicBuilderTest : public testing::Test {
- protected:
-  /// `i32` is a type alias to `int`
-  using i32 = int;
-  /// `u32` is a type alias to `unsigned int`
-  using u32 = unsigned int;
-  /// `f32` is a type alias to `float`
-  using f32 = float;
+/// `i32` is a type alias to `int`
+using i32 = int;
+/// `u32` is a type alias to `unsigned int`
+using u32 = unsigned int;
+/// `f32` is a type alias to `float`
+using f32 = float;
 
+class IntrinsicBuilderTest : public testing::Test {
+ public:
   class Types {
    public:
     Types(TypeManager* tm) : tm_(tm) {}
@@ -206,13 +206,21 @@ class IntrinsicBuilderTest : public testing::Test {
     return var;
   }
 
+  /// @returns a `ast::ExpressionList` with each of the  arguments of `exprs`
+  /// converted to `ast::Expression`s using `make_expr()`.
+  template <typename... ARGS>
+  ast::ExpressionList expr_list(ARGS&&... args) {
+    ast::ExpressionList params;
+    append_expr(params, std::forward<ARGS>(args)...);
+    return params;
+  }
+
   /// @returns a `ast::CallExpression` to the function `func`, with the
   /// arguments of `args` converted to `ast::Expression`s using `make_expr()`.
   template <typename... ARGS>
   ast::CallExpression call_expr(const std::string& func, ARGS&&... args) {
-    ast::ExpressionList params;
-    append_expr(params, std::forward<ARGS>(args)...);
-    return ast::CallExpression{make_expr(func), std::move(params)};
+    return ast::CallExpression{make_expr(func),
+                               expr_list(std::forward<ARGS>(args)...)};
   }
 
   Context ctx;
@@ -241,9 +249,9 @@ ast::type::Type* IntrinsicBuilderTest::Types::vec4() {
 }
 
 // clang-format off
-template <> struct IntrinsicBuilderTest::Types::CToAST<IntrinsicBuilderTest::i32> { static ast::type::Type* get(Types* t) { return &t->i32; } };
-template <> struct IntrinsicBuilderTest::Types::CToAST<IntrinsicBuilderTest::u32> { static ast::type::Type* get(Types* t) { return &t->u32; } };
-template <> struct IntrinsicBuilderTest::Types::CToAST<IntrinsicBuilderTest::f32> { static ast::type::Type* get(Types* t) { return &t->f32; } };
+template <> struct IntrinsicBuilderTest::Types::CToAST<i32> { static ast::type::Type* get(Types* t) { return &t->i32; } };
+template <> struct IntrinsicBuilderTest::Types::CToAST<u32> { static ast::type::Type* get(Types* t) { return &t->u32; } };
+template <> struct IntrinsicBuilderTest::Types::CToAST<f32> { static ast::type::Type* get(Types* t) { return &t->f32; } };
 template <> struct IntrinsicBuilderTest::Types::CToAST<bool> { static ast::type::Type* get(Types* t) { return &t->bool_; } };
 template <> struct IntrinsicBuilderTest::Types::CToAST<void> { static ast::type::Type* get(Types* t) { return &t->void_; } };
 // clang-format on
@@ -1042,6 +1050,241 @@ TEST_F(IntrinsicBuilderTest, Call_TextureSampleBias_2d) {
 %17 = OpSampledImage %16 %10 %11
 %8 = OpImageSampleImplicitLod %9 %17 %15 Bias %14
 )");
+}
+
+enum class TextureDataType { kF32, kU32, kI32 };
+
+inline std::ostream& operator<<(std::ostream& out, const TextureDataType& ty) {
+  switch (ty) {
+    case TextureDataType::kF32:
+      out << "f32";
+      break;
+    case TextureDataType::kU32:
+      out << "u32";
+      break;
+    case TextureDataType::kI32:
+      out << "i32";
+      break;
+  }
+  return out;
+}
+
+struct IntrinsicTextureData {
+  std::string function;
+  ast::type::SamplerKind sampler;
+  ast::type::TextureDimension texture_dimension;
+  TextureDataType texture_data_type;
+  std::function<ast::ExpressionList(IntrinsicBuilderTest*)> args;
+  struct Expected {
+    std::string spirv_types;
+    std::string spirv_inst;
+  };
+  Expected expected;
+};
+
+inline std::ostream& operator<<(std::ostream& out,
+                                const IntrinsicTextureData& data) {
+  out << data.function << "() " << data.sampler << " " << data.texture_dimension
+      << " " << data.texture_data_type;
+  return out;
+}
+
+using IntrinsicTextureTest =
+    IntrinsicBuilderTestWithParam<IntrinsicTextureData>;
+
+INSTANTIATE_TEST_SUITE_P(
+    IntrinsicBuilderTest,
+    IntrinsicTextureTest,
+    testing::Values(
+        // textureSample(t : texture_1d<f32>,
+        //               s : sampler,
+        //               coords : f32) -> vec4<f32>
+        IntrinsicTextureData{"textureSample",
+                             ast::type::SamplerKind::kSampler,
+                             ast::type::TextureDimension::k1d,
+                             TextureDataType::kF32,
+                             [](IntrinsicBuilderTest* b) {
+                               return b->expr_list("texture",  // t
+                                                   "sampler",  // s
+                                                   1.0f);      // coords
+                             },
+                             {R"(%4 = OpTypeFloat 32
+%3 = OpTypeImage %4 1D 0 0 0 1 Unknown
+%2 = OpTypePointer Private %3
+%1 = OpVariable %2 Private
+%7 = OpTypeSampler
+%6 = OpTypePointer Private %7
+%5 = OpVariable %6 Private
+%9 = OpTypeVector %4 4
+%12 = OpConstant %4 1
+%13 = OpTypeSampledImage %3
+)",
+                              R"(%10 = OpLoad %3 %1
+%11 = OpLoad %7 %5
+%14 = OpSampledImage %13 %10 %11
+%8 = OpImageSampleImplicitLod %9 %14 %12
+)"}},
+        // textureSample(t : texture_1d_array<f32>,
+        //               s : sampler,
+        //               coords : f32,
+        //               array_index : u32) -> vec4<f32>
+        IntrinsicTextureData{"textureSample",
+                             ast::type::SamplerKind::kSampler,
+                             ast::type::TextureDimension::k1dArray,
+                             TextureDataType::kF32,
+                             [](IntrinsicBuilderTest* b) {
+                               return b->expr_list("texture",  // t
+                                                   "sampler",  // s
+                                                   1.0f,       // coords
+                                                   2u);        // array_index
+                             },
+                             {R"(%4 = OpTypeFloat 32
+%3 = OpTypeImage %4 1D 0 1 0 1 Unknown
+%2 = OpTypePointer Private %3
+%1 = OpVariable %2 Private
+%7 = OpTypeSampler
+%6 = OpTypePointer Private %7
+%5 = OpVariable %6 Private
+%9 = OpTypeVector %4 4
+%12 = OpConstant %4 1
+%13 = OpTypeInt 32 0
+%14 = OpConstant %13 2
+%15 = OpTypeSampledImage %3
+)",
+                              R"(%10 = OpLoad %3 %1
+%11 = OpLoad %7 %5
+%16 = OpSampledImage %15 %10 %11
+%8 = OpImageSampleImplicitLod %9 %16 %12 Offset %14
+)"}},
+        // textureSample(t : texture_2d<f32>,
+        //               s : sampler,
+        //               coords : vec2<f32>,) -> vec4<f32>
+        // textureSample(t : texture_2d<f32>,
+        //               s : sampler,
+        //               coords : vec2<f32>
+        //               offset : vec2<i32>) -> vec4<f32>
+        // textureSample(t : texture_2d_array<f32>,
+        //               s : sampler,
+        //               coords : vec2<f32>,
+        //               array_index : u32) -> vec4<f32>
+        // textureSample(t : texture_2d_array<f32>,
+        //               s : sampler,
+        //               coords : vec2<f32>,
+        //               array_index : u32
+        //               offset : vec2<i32>) -> vec4<f32>
+        // textureSample(t : texture_3d<f32>,
+        //               s : sampler,
+        //               coords : vec3<f32>) -> vec4<f32>
+        // textureSample(t : texture_3d<f32>,
+        //               s : sampler,
+        //               coords : vec3<f32>
+        //               offset : vec3<i32>) -> vec4<f32>
+        // textureSample(t : texture_cube<f32>,
+        //               s : sampler,
+        //               coords : vec3<f32>) -> vec4<f32>
+        // textureSample(t : texture_cube_array<f32>,
+        //               s : sampler,
+        //               coords : vec3<f32>,
+        //               array_index : u32) -> vec4<f32>
+        // textureSample(t : texture_depth_2d,
+        //               s : sampler,
+        //               coords : vec2<f32>) -> f32
+        // textureSample(t : texture_depth_2d,
+        //               s : sampler,
+        //               coords : vec2<f32>
+        //               offset : vec2<i32>) -> f32
+        // textureSample(t : texture_depth_2d_array,
+        //               s : sampler,
+        //               coords : vec2<f32>,
+        //               array_index : u32) -> f32
+        // textureSample(t : texture_depth_2d_array,
+        //               s : sampler,
+        //               coords : vec2<f32>,
+        //               array_index : u32
+        //               offset : vec2<i32>) -> f32
+        // textureSample(t : texture_depth_cube,
+        //               s : sampler,
+        //               coords : vec3<f32>) -> f32
+        // textureSample(t : texture_depth_cube_array,
+        //               s : sampler,
+        //               coords : vec3<f32>,
+        //               array_index : u32) -> f32
+        ////////////////////////////////////////////////////////////////////////
+        IntrinsicTextureData{"textureSampleGrad",
+                             ast::type::SamplerKind::kSampler,
+                             ast::type::TextureDimension::k2d,
+                             TextureDataType::kF32,
+                             [](IntrinsicBuilderTest* b) {
+                               return b->expr_list(
+                                   "texture",                  // t
+                                   "sampler",                  // s
+                                   b->vec2<f32>(1.0f, 2.0f),   // coords
+                                   b->vec2<f32>(3.0f, 4.0f),   // ddx
+                                   b->vec2<f32>(5.0f, 6.0f));  // ddy
+                             },
+                             {R"(%4 = OpTypeFloat 32
+%3 = OpTypeImage %4 2D 0 0 0 1 Unknown
+%2 = OpTypePointer Private %3
+%1 = OpVariable %2 Private
+%7 = OpTypeSampler
+%6 = OpTypePointer Private %7
+%5 = OpVariable %6 Private
+%9 = OpTypeVector %4 4
+%12 = OpTypeVector %4 2
+%13 = OpConstant %4 1
+%14 = OpConstant %4 2
+%15 = OpConstantComposite %12 %13 %14
+%16 = OpConstant %4 3
+%17 = OpConstant %4 4
+%18 = OpConstantComposite %12 %16 %17
+%19 = OpConstant %4 5
+%20 = OpConstant %4 6
+%21 = OpConstantComposite %12 %19 %20
+%22 = OpTypeSampledImage %3
+)",
+                              R"(%10 = OpLoad %3 %1
+%11 = OpLoad %7 %5
+%23 = OpSampledImage %22 %10 %11
+%8 = OpImageSampleImplicitLod %9 %23 %15 Grad %18 %21
+)"}}));
+
+TEST_P(IntrinsicTextureTest, Call) {
+  auto param = GetParam();
+
+  b.push_function(Function{});
+
+  ast::type::Type* datatype = nullptr;
+  switch (param.texture_data_type) {
+    case TextureDataType::kF32:
+      datatype = &ty.f32;
+      break;
+    case TextureDataType::kU32:
+      datatype = &ty.u32;
+      break;
+    case TextureDataType::kI32:
+      datatype = &ty.i32;
+      break;
+  }
+
+  ast::type::SamplerType sampler_type{param.sampler};
+  ast::type::SampledTextureType texture_type{param.texture_dimension, datatype};
+
+  ast::Variable tex("texture", ast::StorageClass::kNone, &texture_type);
+  td.RegisterVariableForTesting(&tex);
+  ASSERT_TRUE(b.GenerateGlobalVariable(&tex)) << b.error();
+
+  ast::Variable sampler("sampler", ast::StorageClass::kNone, &sampler_type);
+  td.RegisterVariableForTesting(&sampler);
+  ASSERT_TRUE(b.GenerateGlobalVariable(&sampler)) << b.error();
+
+  ast::CallExpression call{make_expr(param.function), param.args(this)};
+
+  EXPECT_TRUE(td.DetermineResultType(&call)) << td.error();
+  EXPECT_EQ(b.GenerateExpression(&call), 8u) << b.error();
+
+  EXPECT_EQ(param.expected.spirv_types, DumpInstructions(b.types()));
+  EXPECT_EQ(param.expected.spirv_inst,
+            DumpInstructions(b.functions()[0].instructions()));
 }
 
 TEST_F(IntrinsicBuilderTest, Call_TextureSampleCompare) {

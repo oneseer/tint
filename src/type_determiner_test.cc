@@ -2054,7 +2054,7 @@ TEST_P(Intrinsic_SampledTextureOperation, TextureSample) {
   EXPECT_EQ(expr.result_type()->AsVector()->size(), 4u);
 }
 
-TEST_P(Intrinsic_SampledTextureOperation, TextureSampleLevel) {
+TEST_P(Intrinsic_SampledTextureOperation, DISABLED_TextureSampleLevel) {
   auto dim = GetParam().dim;
   auto type = GetParam().type;
 
@@ -2564,6 +2564,7 @@ INSTANTIATE_TEST_SUITE_P(
         IntrinsicData{"textureSampleBias", ast::Intrinsic::kTextureSampleBias},
         IntrinsicData{"textureSampleCompare",
                       ast::Intrinsic::kTextureSampleCompare},
+        IntrinsicData{"textureSampleGrad", ast::Intrinsic::kTextureSampleGrad},
         IntrinsicData{"textureSampleLevel",
                       ast::Intrinsic::kTextureSampleLevel},
         IntrinsicData{"trunc", ast::Intrinsic::kTrunc}));
