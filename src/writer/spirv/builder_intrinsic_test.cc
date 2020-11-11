@@ -957,6 +957,62 @@ TEST_F(IntrinsicBuilderTest, Call_TextureSampleBias_2d) {
 )");
 }
 
+TEST_F(IntrinsicBuilderTest, Call_TextureSampleGrad_2d) {
+  ast::type::VectorType vec2(&f32, 2);
+
+  ast::type::SamplerType s(ast::type::SamplerKind::kSampler);
+  ast::type::SampledTextureType t(ast::type::TextureDimension::k1d, &f32);
+
+  b.push_function(Function{});
+
+  ast::Variable tex("texture", ast::StorageClass::kNone, &t);
+  td.RegisterVariableForTesting(&tex);
+  ASSERT_TRUE(b.GenerateGlobalVariable(&tex)) << b.error();
+
+  ast::Variable sampler("sampler", ast::StorageClass::kNone, &s);
+  td.RegisterVariableForTesting(&sampler);
+  ASSERT_TRUE(b.GenerateGlobalVariable(&sampler)) << b.error();
+
+  auto expr = call_expr("textureSampleGrad",
+                        "texture",                     // t : texture_2d<f32>
+                        "sampler",                     // s : sampler
+                        construct(vec2, 1.0f, 2.0f),   // coords : vec2<f32>
+                        construct(vec2, 3.0f, 4.0f),   // ddx : vec2<f32>
+                        construct(vec2, 5.0f, 6.0f));  // ddy : vec2<f32>
+
+  EXPECT_TRUE(td.DetermineResultType(&expr)) << td.error();
+  EXPECT_EQ(b.GenerateExpression(&expr), 8u) << b.error();
+
+  EXPECT_EQ(DumpInstructions(b.types()),
+            R"(%4 = OpTypeFloat 32
+%3 = OpTypeImage %4 1D 0 0 0 1 Unknown
+%2 = OpTypePointer Private %3
+%1 = OpVariable %2 Private
+%7 = OpTypeSampler
+%6 = OpTypePointer Private %7
+%5 = OpVariable %6 Private
+%9 = OpTypeVector %4 4
+%12 = OpTypeVector %4 2
+%13 = OpConstant %4 1
+%14 = OpConstant %4 2
+%15 = OpConstantComposite %12 %13 %14
+%16 = OpConstant %4 3
+%17 = OpConstant %4 4
+%18 = OpConstantComposite %12 %16 %17
+%19 = OpConstant %4 5
+%20 = OpConstant %4 6
+%21 = OpConstantComposite %12 %19 %20
+%22 = OpTypeSampledImage %3
+)");
+
+  EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()),
+            R"(%10 = OpLoad %3 %1
+%11 = OpLoad %7 %5
+%23 = OpSampledImage %22 %10 %11
+%8 = OpImageSampleImplicitLod %9 %23 %15 Grad %18 %21
+)");
+}
+
 TEST_F(IntrinsicBuilderTest, Call_TextureSampleCompare) {
   ast::type::VectorType vec2(&f32, 2);
 

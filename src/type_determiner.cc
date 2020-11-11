@@ -552,26 +552,7 @@ bool TypeDeterminer::DetermineIntrinsic(ast::IdentifierExpression* ident,
     return true;
   }
   if (ast::intrinsic::IsTextureIntrinsic(ident->intrinsic())) {
-    // TODO(dsinclair): Remove the LOD param from textureLoad on storage
-    // textures when https://github.com/gpuweb/gpuweb/pull/1032 gets merged.
-    uint32_t num_of_params =
-        (ident->intrinsic() == ast::Intrinsic::kTextureLoad ||
-         ident->intrinsic() == ast::Intrinsic::kTextureSample)
-            ? 3
-            : 4;
-    if (expr->params().size() != num_of_params) {
-      set_error(expr->source(),
-                "incorrect number of parameters for " + ident->name() +
-                    ", got " + std::to_string(expr->params().size()) +
-                    " and expected " + std::to_string(num_of_params));
-      return false;
-    }
-
-    if (ident->intrinsic() == ast::Intrinsic::kTextureSampleCompare) {
-      expr->func()->set_result_type(
-          ctx_.type_mgr().Get(std::make_unique<ast::type::F32Type>()));
-      return true;
-    }
+    ast::intrinsic::TextureSignature::Parameters parameters;
 
     auto& texture_param = expr->params()[0];
     if (!texture_param->result_type()->UnwrapPtrIfNeeded()->IsTexture()) {
@@ -580,6 +561,102 @@ bool TypeDeterminer::DetermineIntrinsic(ast::IdentifierExpression* ident,
     }
     ast::type::TextureType* texture =
         texture_param->result_type()->UnwrapPtrIfNeeded()->AsTexture();
+
+    switch (ident->intrinsic()) {
+      case ast::Intrinsic::kTextureLoad:
+        parameters.texture = parameters.count++;
+        parameters.coords = parameters.count++;
+        if (texture->IsArray()) {
+          parameters.array_index = parameters.count++;
+        }
+
+        // TODO(dsinclair): Remove the LOD param from textureLoad on storage
+        // textures when https://github.com/gpuweb/gpuweb/pull/1032 gets merged.
+        if (expr->params().size() > parameters.count) {
+          parameters.level = parameters.count++;
+        }
+
+        break;
+      case ast::Intrinsic::kTextureSample:
+        parameters.texture = parameters.count++;
+        parameters.sampler = parameters.count++;
+        parameters.coords = parameters.count++;
+        if (texture->IsArray()) {
+          parameters.array_index = parameters.count++;
+        }
+        if (expr->params().size() > parameters.count) {
+          parameters.offset = parameters.count++;
+        }
+        break;
+      case ast::Intrinsic::kTextureSampleBias:
+        parameters.texture = parameters.count++;
+        parameters.sampler = parameters.count++;
+        parameters.coords = parameters.count++;
+        if (texture->IsArray()) {
+          parameters.array_index = parameters.count++;
+        }
+        parameters.bias = parameters.count++;
+        if (expr->params().size() > parameters.count) {
+          parameters.offset = parameters.count++;
+        }
+        break;
+      case ast::Intrinsic::kTextureSampleLevel:
+        parameters.texture = parameters.count++;
+        parameters.sampler = parameters.count++;
+        parameters.coords = parameters.count++;
+        if (texture->IsArray()) {
+          parameters.array_index = parameters.count++;
+        }
+        parameters.level = parameters.count++;
+        if (expr->params().size() > parameters.count) {
+          parameters.offset = parameters.count++;
+        }
+        break;
+      case ast::Intrinsic::kTextureSampleCompare:
+        parameters.texture = parameters.count++;
+        parameters.sampler = parameters.count++;
+        parameters.coords = parameters.count++;
+        if (texture->IsArray()) {
+          parameters.array_index = parameters.count++;
+        }
+        parameters.depth_ref = parameters.count++;
+        if (expr->params().size() > parameters.count) {
+          parameters.offset = parameters.count++;
+        }
+        break;
+      case ast::Intrinsic::kTextureSampleGrad:
+        parameters.texture = parameters.count++;
+        parameters.sampler = parameters.count++;
+        parameters.coords = parameters.count++;
+        if (texture->IsArray()) {
+          parameters.array_index = parameters.count++;
+        }
+        parameters.ddx = parameters.count++;
+        parameters.ddy = parameters.count++;
+        if (expr->params().size() > parameters.count) {
+          parameters.offset = parameters.count++;
+        }
+        break;
+      default:
+        break;  // Unreachable.
+    }
+
+    if (expr->params().size() != parameters.count) {
+      set_error(expr->source(),
+                "incorrect number of parameters for " + ident->name() +
+                    ", got " + std::to_string(expr->params().size()) +
+                    " and expected " + std::to_string(parameters.count));
+      return false;
+    }
+
+    ident->set_intrinsic_signature(
+        std::make_unique<ast::intrinsic::TextureSignature>(parameters));
+
+    if (texture->IsDepth()) {
+      expr->func()->set_result_type(
+          ctx_.type_mgr().Get(std::make_unique<ast::type::F32Type>()));
+      return true;
+    }
 
     if (!texture->IsStorage() &&
         !(texture->IsSampled() || texture->IsMultisampled())) {
@@ -925,6 +1002,8 @@ bool TypeDeterminer::SetIntrinsicIfNeeded(ast::IdentifierExpression* ident) {
     ident->set_intrinsic(ast::Intrinsic::kTextureSampleBias);
   } else if (ident->name() == "textureSampleCompare") {
     ident->set_intrinsic(ast::Intrinsic::kTextureSampleCompare);
+  } else if (ident->name() == "textureSampleGrad") {
+    ident->set_intrinsic(ast::Intrinsic::kTextureSampleGrad);
   } else if (ident->name() == "textureSampleLevel") {
     ident->set_intrinsic(ast::Intrinsic::kTextureSampleLevel);
   } else if (ident->name() == "trunc") {

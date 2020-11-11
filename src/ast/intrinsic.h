@@ -89,6 +89,7 @@ enum class Intrinsic {
   kTextureSample,
   kTextureSampleBias,
   kTextureSampleCompare,
+  kTextureSampleGrad,
   kTextureSampleLevel,
   kTrunc
 };
@@ -98,6 +99,33 @@ enum class Intrinsic {
 std::ostream& operator<<(std::ostream& out, Intrinsic i);
 
 namespace intrinsic {
+
+struct Signature {
+  virtual ~Signature();
+};
+
+struct TextureSignature : public Signature {
+  struct Parameters {
+    static constexpr const size_t kNotUsed = ~static_cast<size_t>(0u);
+
+    size_t array_index = kNotUsed;
+    size_t bias = kNotUsed;
+    size_t coords = kNotUsed;
+    size_t depth_ref = kNotUsed;
+    size_t ddx = kNotUsed;
+    size_t ddy = kNotUsed;
+    size_t level = kNotUsed;
+    size_t offset = kNotUsed;
+    size_t sampler = kNotUsed;
+    size_t texture = kNotUsed;
+    size_t count = 0;
+  };
+
+  TextureSignature(const Parameters& p) : params(p) {}
+  ~TextureSignature();
+
+  const Parameters params;
+};
 
 /// Determines if the given |name| is a coarse derivative
 /// @param i the intrinsic

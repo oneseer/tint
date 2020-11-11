@@ -1733,9 +1733,36 @@ uint32_t Builder::GenerateIntrinsic(ast::IdentifierExpression* ident,
     return 0;
   }
 
+  auto intrinsic = ident->intrinsic();
+
+  // generate_call_params generates the expressions for each of the instrinsic
+  // call parameters appending them to list. Returns true on success, otherwise
+  // sets an error and returns false.
+  auto generate_call_params = [&](OperandList& list) {
+    for (const auto& p : call->params()) {
+      auto val_id = GenerateExpression(p.get());
+      if (val_id == 0) {
+        return false;
+      }
+      val_id = GenerateLoadIfNeeded(p->result_type(), val_id);
+
+      list.emplace_back(Operand::Int(val_id));
+    }
+    return true;
+  };
+
+  if (ast::intrinsic::IsTextureIntrinsic(intrinsic)) {
+    OperandList params;
+    if (!generate_call_params(params)) {
+      return 0;
+    }
+    GenerateTextureIntrinsic(ident, call, Operand::Int(result_type_id), result,
+                             params);
+    return result_id;
+  }
+
   OperandList params = {Operand::Int(result_type_id), result};
 
-  auto intrinsic = ident->intrinsic();
   if (ast::intrinsic::IsFineDerivative(intrinsic) ||
       ast::intrinsic::IsCoarseDerivative(intrinsic)) {
     push_capability(SpvCapabilityDerivativeControl);
@@ -1809,7 +1836,7 @@ uint32_t Builder::GenerateIntrinsic(ast::IdentifierExpression* ident,
     op = spv::Op::OpBitReverse;
   } else if (intrinsic == ast::Intrinsic::kSelect) {
     op = spv::Op::OpSelect;
-  } else if (!ast::intrinsic::IsTextureIntrinsic(intrinsic)) {
+  } else {
     GenerateGLSLstd450Import();
 
     auto set_iter = import_name_to_id_.find(kGLSLstd450);
@@ -1830,23 +1857,14 @@ uint32_t Builder::GenerateIntrinsic(ast::IdentifierExpression* ident,
 
     op = spv::Op::OpExtInst;
   }
-  if (!ast::intrinsic::IsTextureIntrinsic(intrinsic) && op == spv::Op::OpNop) {
+
+  if (op == spv::Op::OpNop) {
     error_ = "unable to determine operator for: " + ident->name();
     return 0;
   }
 
-  for (const auto& p : call->params()) {
-    auto val_id = GenerateExpression(p.get());
-    if (val_id == 0) {
-      return 0;
-    }
-    val_id = GenerateLoadIfNeeded(p->result_type(), val_id);
-
-    params.push_back(Operand::Int(val_id));
-  }
-
-  if (ast::intrinsic::IsTextureIntrinsic(intrinsic)) {
-    return GenerateTextureIntrinsic(ident, call, result_id, params);
+  if (!generate_call_params(params)) {
+    return false;
   }
 
   push_function_inst(op, params);
@@ -1854,68 +1872,113 @@ uint32_t Builder::GenerateIntrinsic(ast::IdentifierExpression* ident,
   return result_id;
 }
 
-uint32_t Builder::GenerateTextureIntrinsic(ast::IdentifierExpression* ident,
-                                           ast::CallExpression* call,
-                                           uint32_t result_id,
-                                           OperandList wgsl_params) {
+void Builder::GenerateTextureIntrinsic(ast::IdentifierExpression* ident,
+                                       ast::CallExpression* call,
+                                       spirv::Operand result_type,
+                                       spirv::Operand result_id,
+                                       OperandList wgsl_params) {
   auto* texture_type =
       call->params()[0].get()->result_type()->UnwrapAll()->AsTexture();
 
-  // TODO(dsinclair): Remove the LOD param from textureLoad on storage textures
-  // when https://github.com/gpuweb/gpuweb/pull/1032 gets merged.
+  auto* sig = static_cast<const ast::intrinsic::TextureSignature*>(
+      ident->intrinsic_signature());
+  assert(sig != nullptr);
+  auto* pidx = &sig->params;
+  auto const kNotUsed = ast::intrinsic::TextureSignature::Parameters::kNotUsed;
+
+  assert(pidx->texture != kNotUsed);
+
+  auto op = spv::Op::OpNop;
+
+  // Populate the spirv_params with common parameters
+  OperandList spirv_params;
+  spirv_params.reserve(8);  // Enough to fit most parameter lists
+  spirv_params.emplace_back(std::move(result_type));  // result type
+  spirv_params.emplace_back(std::move(result_id));    // result id
+
   if (ident->intrinsic() == ast::Intrinsic::kTextureLoad) {
-    std::vector<Operand> spirv_params = {
-        std::move(wgsl_params[0]), std::move(wgsl_params[1]),
-        std::move(wgsl_params[2]), std::move(wgsl_params[3])};
-    if (texture_type->IsMultisampled()) {
-      spirv_params.push_back(Operand::Int(SpvImageOperandsSampleMask));
-    } else {
-      spirv_params.push_back(Operand::Int(SpvImageOperandsLodMask));
-    }
-    spirv_params.push_back(std::move(wgsl_params[4]));
+    op = texture_type->IsStorage() ? spv::Op::OpImageRead
+                                   : spv::Op::OpImageFetch;
+    spirv_params.emplace_back(std::move(wgsl_params[pidx->texture]));
+    spirv_params.emplace_back(std::move(wgsl_params[pidx->coords]));
 
-    auto op = spv::Op::OpImageFetch;
-    if (texture_type->IsStorage()) {
-      op = spv::Op::OpImageRead;
+    // TODO(dsinclair): Remove the LOD param from textureLoad on storage
+    // textures when https://github.com/gpuweb/gpuweb/pull/1032 gets merged.
+    if (pidx->level != kNotUsed) {
+      if (texture_type->IsMultisampled()) {
+        spirv_params.emplace_back(Operand::Int(SpvImageOperandsSampleMask));
+      } else {
+        spirv_params.emplace_back(Operand::Int(SpvImageOperandsLodMask));
+      }
+      spirv_params.emplace_back(std::move(wgsl_params[pidx->level]));
     }
-    push_function_inst(op, spirv_params);
-    return result_id;
+  } else {
+    assert(pidx->sampler != kNotUsed);
+
+    auto sampled_image = GenerateSampledImage(
+        texture_type, wgsl_params[pidx->texture], wgsl_params[pidx->sampler]);
+
+    // Populate the spirv_params with the common parameters
+    spirv_params.emplace_back(Operand::Int(sampled_image));  // sampled image
+    spirv_params.emplace_back(
+        std::move(wgsl_params[pidx->coords]));  // coordinates
+
+    switch (ident->intrinsic()) {
+      case ast::Intrinsic::kTextureSample: {
+        op = spv::Op::OpImageSampleImplicitLod;
+        break;
+      }
+      case ast::Intrinsic::kTextureSampleLevel: {
+        op = spv::Op::OpImageSampleExplicitLod;
+        assert(pidx->level != kNotUsed);
+        spirv_params.emplace_back(Operand::Int(SpvImageOperandsLodMask));
+        spirv_params.emplace_back(std::move(wgsl_params[pidx->level]));
+        break;
+      }
+      case ast::Intrinsic::kTextureSampleBias: {
+        op = spv::Op::OpImageSampleImplicitLod;
+        assert(pidx->bias != kNotUsed);
+        spirv_params.emplace_back(Operand::Int(SpvImageOperandsBiasMask));
+        spirv_params.emplace_back(std::move(wgsl_params[pidx->bias]));
+        break;
+      }
+      case ast::Intrinsic::kTextureSampleGrad: {
+        op = spv::Op::OpImageSampleImplicitLod;
+        assert(pidx->ddx != kNotUsed);
+        assert(pidx->ddy != kNotUsed);
+        spirv_params.emplace_back(Operand::Int(SpvImageOperandsGradMask));
+        spirv_params.emplace_back(std::move(wgsl_params[pidx->ddx]));
+        spirv_params.emplace_back(std::move(wgsl_params[pidx->ddy]));
+        break;
+      }
+      case ast::Intrinsic::kTextureSampleCompare: {
+        op = spv::Op::OpImageSampleDrefExplicitLod;
+        assert(pidx->depth_ref != kNotUsed);
+        spirv_params.emplace_back(std::move(wgsl_params[pidx->depth_ref]));
+
+        spirv_params.emplace_back(Operand::Int(SpvImageOperandsLodMask));
+        ast::type::F32Type f32;
+        ast::FloatLiteral float_0(&f32, 0.0);
+        spirv_params.emplace_back(
+            Operand::Int(GenerateLiteralIfNeeded(nullptr, &float_0)));
+        break;
+      }
+      default:
+        break;  // unreachable
+    }
   }
 
-  spv::Op op = spv::Op::OpNop;
-  OperandList spirv_params = {
-      wgsl_params[0], std::move(wgsl_params[1]),
-      Operand::Int(GenerateSampledImage(texture_type, std::move(wgsl_params[2]),
-                                        std::move(wgsl_params[3]))),
-      std::move(wgsl_params[4])};
-
-  if (ident->intrinsic() == ast::Intrinsic::kTextureSample) {
-    op = spv::Op::OpImageSampleImplicitLod;
-  } else if (ident->intrinsic() == ast::Intrinsic::kTextureSampleLevel) {
-    op = spv::Op::OpImageSampleExplicitLod;
-    spirv_params.push_back(Operand::Int(SpvImageOperandsLodMask));
-    spirv_params.push_back(std::move(wgsl_params[5]));
-  } else if (ident->intrinsic() == ast::Intrinsic::kTextureSampleBias) {
-    op = spv::Op::OpImageSampleImplicitLod;
-    spirv_params.push_back(Operand::Int(SpvImageOperandsBiasMask));
-    spirv_params.push_back(std::move(wgsl_params[5]));
-  } else if (ident->intrinsic() == ast::Intrinsic::kTextureSampleCompare) {
-    op = spv::Op::OpImageSampleDrefExplicitLod;
-    spirv_params.push_back(std::move(wgsl_params[5]));
-
-    spirv_params.push_back(Operand::Int(SpvImageOperandsLodMask));
-    ast::type::F32Type f32;
-    ast::FloatLiteral float_0(&f32, 0.0);
-    spirv_params.push_back(
-        Operand::Int(GenerateLiteralIfNeeded(nullptr, &float_0)));
+  if (pidx->offset != kNotUsed) {
+    spirv_params.push_back(Operand::Int(SpvImageOperandsOffsetMask));
+    spirv_params.push_back(std::move(wgsl_params[pidx->offset]));
   }
+
   if (op == spv::Op::OpNop) {
     error_ = "unable to determine operator for: " + ident->name();
-    return 0;
+    return;
   }
-  push_function_inst(op, spirv_params);
 
-  return result_id;
+  push_function_inst(op, spirv_params);
 }
 
 uint32_t Builder::GenerateSampledImage(ast::type::Type* texture_type,
