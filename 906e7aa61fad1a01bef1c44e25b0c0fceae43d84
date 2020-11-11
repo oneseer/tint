@@ -16,6 +16,24 @@
       "message": "Ugh, post increment. Does this return the value from before incrementing? Is that what we want?",
       "revId": "906e7aa61fad1a01bef1c44e25b0c0fceae43d84",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c14cd6f_049287b9",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-11-11T16:53:37Z",
+      "side": 1,
+      "message": "Yes. Yes.",
+      "parentUuid": "1cc12c9b_eb28fbcf",
+      "revId": "906e7aa61fad1a01bef1c44e25b0c0fceae43d84",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
