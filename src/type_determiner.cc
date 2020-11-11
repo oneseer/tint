@@ -986,8 +986,8 @@ bool TypeDeterminer::DetermineMemberAccessor(
           std::make_unique<ast::type::VectorType>(vec->type(), size));
     }
   } else {
-    set_error(expr->source(),
-              "invalid type " + data_type->type_name() + " in member accessor");
+    set_error(expr->source(), "v-0007: invalid type " + data_type->type_name() +
+                                  " in member accessor ");
     return false;
   }
 
