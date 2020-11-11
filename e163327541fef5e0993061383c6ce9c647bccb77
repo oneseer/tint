@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b683a53_87ad651c",
+        "filename": "src/validator/validator_impl.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-11-11T14:01:30Z",
+      "side": 1,
+      "message": "I guess the other failure stage_deco_count \u003d\u003d 0.\nBut then I see that the implementation of function::IsEntryPoint can only return true if there is a stage decoration.\nSo this is fine.",
+      "revId": "e163327541fef5e0993061383c6ce9c647bccb77",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
