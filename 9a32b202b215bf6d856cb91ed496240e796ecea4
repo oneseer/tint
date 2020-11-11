@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08d8ec06_9ed19e5b",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-11T14:28:58Z",
+      "side": 1,
+      "message": "We don\u0027t use this return value anymore, can we remove it?",
+      "revId": "9a32b202b215bf6d856cb91ed496240e796ecea4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "381fa105_295b8f28",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2991,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-11T14:28:58Z",
+      "side": 1,
+      "message": "I think we should return error here instead of assert. We don\u0027t want to assert inside embedding applications. Can we set a failed result instead?",
+      "revId": "9a32b202b215bf6d856cb91ed496240e796ecea4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
