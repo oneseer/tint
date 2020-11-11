@@ -25,50 +25,19 @@ namespace {
 
 using ::testing::Eq;
 
-TEST_F(SpvParserTest, TextureUsage_Creation) {
-  TextureUsage u;
-  EXPECT_TRUE(u.IsTexture());
+TEST_F(SpvParserTest, Usage_Trivial_Properties) {
+  Usage u;
+  EXPECT_FALSE(u.IsTexture());
   EXPECT_FALSE(u.IsSampler());
   EXPECT_TRUE(u.IsValid());
   EXPECT_FALSE(u.IsComplete());
-  EXPECT_EQ(&u, u.AsTexture());
-  EXPECT_EQ(nullptr, u.AsSampler());
-
-  const TextureUsage cu;
-  EXPECT_EQ(&cu, cu.AsTexture());
-  EXPECT_EQ(nullptr, cu.AsSampler());
-
-  EXPECT_NE(cu.AsTexture(), u.AsTexture());
 }
 
-TEST_F(SpvParserTest, TextureUsage_Output) {
+TEST_F(SpvParserTest, Usage_Trivial_Output) {
   std::ostringstream ss;
-  TextureUsage u;
+  Usage u;
   ss << u;
-  EXPECT_THAT(ss.str(), Eq("TextureUsage( )"));
-}
-
-TEST_F(SpvParserTest, SamplerUsage_Creation) {
-  SamplerUsage u;
-  EXPECT_FALSE(u.IsTexture());
-  EXPECT_TRUE(u.IsSampler());
-  EXPECT_TRUE(u.IsValid());
-  EXPECT_TRUE(u.IsComplete());
-  EXPECT_EQ(&u, u.AsSampler());
-  EXPECT_EQ(nullptr, u.AsTexture());
-
-  const SamplerUsage cu;
-  EXPECT_EQ(&cu, cu.AsSampler());
-  EXPECT_EQ(nullptr, cu.AsTexture());
-
-  EXPECT_NE(cu.AsSampler(), u.AsSampler());
-}
-
-TEST_F(SpvParserTest, SamplerUsage_Output) {
-  std::ostringstream ss;
-  SamplerUsage u;
-  ss << u;
-  EXPECT_THAT(ss.str(), Eq("SamplerUsage( )"));
+  EXPECT_THAT(ss.str(), Eq("Usage()"));
 }
 
 }  // namespace

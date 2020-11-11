@@ -74,6 +74,7 @@
 #include "src/ast/variable_decoration.h"
 #include "src/reader/spirv/enum_converter.h"
 #include "src/reader/spirv/function.h"
+#include "src/reader/spirv/usage.h"
 #include "src/type_manager.h"
 
 namespace tint {
@@ -1512,6 +1513,84 @@ bool ParserImpl::EmitFunctions() {
         success_ = emitter.Emit();
         if (!success_) {
           return false;
+        }
+      }
+    }
+  }
+  return success_;
+}
+
+bool ParserImpl::RegisterHandleUsage() {
+  if (!success_) {
+    return false;
+  }
+
+  // Returns the memory object declaration underlying the given value.
+  // If we reach an OpSampledImage instruction and follow_image is true, then
+  // follow the image operand; otherwise follow the sampler operand.
+  auto get_decl = [this](const spvtools::opt::Instruction* inst,
+                         bool follow_image) {
+    // Trace backward in the SSA data flow until we hit a memory object
+    // declaration.
+    // Limit the number of iterations, to protect against badly constructed
+    // input.
+    const auto max_iters = inst_source_.size();
+    size_t iter_count = 0;
+    while (iter_count++ < max_iters) {
+      if (inst == nullptr) {
+        break;
+      }
+      switch (inst->opcode()) {
+        case SpvOpFunctionParameter:
+        case SpvOpVariable:
+          // We've bottomed out.
+          return inst;
+        case SpvOpCopyObject:
+          // Follow the object being copied.
+          inst = def_use_mgr_->GetDef(inst->GetSingleWordInOperand(0));
+          break;
+        case SpvOpAccessChain:
+        case SpvOpInBoundsAccessChain:
+          // Follow the base pointer.
+          inst = def_use_mgr_->GetDef(inst->GetSingleWordInOperand(0));
+          break;
+        case SpvOpPtrAccessChain:
+        case SpvOpInBoundsPtrAccessChain:
+          // Follow the base pointer.
+          inst = def_use_mgr_->GetDef(inst->GetSingleWordInOperand(0));
+          break;
+        case SpvOpSampledImage:
+          // Follow the image or the sampler, depending on the follow_image
+          // parameter.
+          inst = def_use_mgr_->GetDef(
+              inst->GetSingleWordInOperand(follow_image ? 0 : 1));
+          break;
+        case SpvOpImage:
+          // Follow the sampled image
+          inst = def_use_mgr_->GetDef(inst->GetSingleWordInOperand(0));
+          break;
+        default:
+          inst = nullptr;
+          break;
+      }
+    }
+    return inst;
+  };
+
+  // Scan the bodies of functions for image operations.
+  for (const auto& f : *module_) {
+    for (const auto& bb : f) {
+      for (const auto& inst : bb) {
+        switch (inst.opcode()) {
+          case SpvOpImageRead: {
+            handle_usage_[get_decl(&inst, true)];  // .AddUsage(&inst);
+            break;
+          }
+          case SpvOpImageWrite:
+            handle_usage_[get_decl(&inst, true)];  // .AddWrite(&inst);
+            break;
+          default:
+            break;
         }
       }
     }

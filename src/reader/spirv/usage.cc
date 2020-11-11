@@ -18,79 +18,91 @@ namespace tint {
 namespace reader {
 namespace spirv {
 
+Usage::Usage() {}
+Usage::Usage(const Usage& other) = default;
 Usage::~Usage() = default;
 
 std::ostream& Usage::operator<<(std::ostream& out) const {
+  out << "Usage(";
   if (IsSampler()) {
-    AsSampler()->operator<<(out);
-  } else if (IsTexture()) {
-    AsTexture()->operator<<(out);
+    out << "Sampler(";
+    if (is_comparison_sampler_) {
+      out << " comparison";
+    }
+    out << " )";
   }
+  if (IsTexture()) {
+    out << "Texture(";
+    if (needs_sampled_) {
+      out << " needs_sampled";
+    }
+    if (needs_multisampled_) {
+      out << " ms";
+    }
+    if (needs_storage_read_) {
+      out << " read";
+    }
+    if (needs_storage_write_) {
+      out << " write";
+    }
+    out << " )";
+  }
+  out << ")";
   return out;
 }
 
-TextureUsage::~TextureUsage() = default;
-
-bool TextureUsage::IsValid() const {
-  // Multisampled implies sampled.
-  if (needs_multisampled_) {
-    if (!needs_sampled_) {
-      return false;
-    }
-  }
-
-  // Sampled can't be storage.
-  if (needs_sampled_) {
-    if (NeedsStorage()) {
-      return false;
-    }
-  }
-
-  // Storage can't be sampled.
-  if (NeedsStorage()) {
-    if (needs_sampled_) {
-      return false;
-    }
-  }
-
-  // Can't be both read and write.  This is a restriction in WebGPU.
-  if (needs_storage_read_ && needs_storage_write_) {
+bool Usage::IsValid() const {
+  // Check sampler state.
+  if (is_comparison_sampler_ && !IsSampler()) {
     return false;
+  }
+
+  // Check texture state.
+  if ((NeedsStorage() || needs_sampled_ || needs_multisampled_) &&
+      !IsTexture()) {
+    return false;
+  }
+  if (IsTexture()) {
+    // Multisampled implies sampled.
+    if (needs_multisampled_) {
+      if (!needs_sampled_) {
+        return false;
+      }
+    }
+
+    // Sampled can't be storage.
+    if (needs_sampled_) {
+      if (NeedsStorage()) {
+        return false;
+      }
+    }
+
+    // Storage can't be sampled.
+    if (NeedsStorage()) {
+      if (needs_sampled_) {
+        return false;
+      }
+    }
+
+    // Can't be both read and write.  This is a restriction in WebGPU.
+    if (needs_storage_read_ && needs_storage_write_) {
+      return false;
+    }
   }
   return true;
 }
 
-bool TextureUsage::IsComplete() const {
-  return IsValid() && (needs_sampled_ || NeedsStorage());
-}
-
-std::ostream& TextureUsage::operator<<(std::ostream& out) const {
-  out << "TextureUsage(";
-  if (needs_sampled_) {
-    out << " needs_sampled";
+bool Usage::IsComplete() const {
+  if (!IsValid()) {
+    return false;
   }
-  if (needs_multisampled_) {
-    out << " ms";
+  if (IsSampler()) {
+    return true;
   }
-  if (needs_storage_read_) {
-    out << " read";
+  if (IsTexture()) {
+    needs_sampled_ || NeedsStorage();
   }
-  if (needs_storage_write_) {
-    out << " write";
-  }
-  out << " )";
-  return out;
-}
-
-SamplerUsage::~SamplerUsage() = default;
-
-std::ostream& SamplerUsage::operator<<(std::ostream& out) const {
-  out << "SamplerUsage(";
-  if (is_comparison_sampler_) {
-    out << " comparison";
-  }
-  out << " )";
-  return out;
+  return false;
 }
 
 }  // namespace spirv

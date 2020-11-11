@@ -41,6 +41,7 @@
 #include "src/reader/spirv/enum_converter.h"
 #include "src/reader/spirv/fail_stream.h"
 #include "src/reader/spirv/namer.h"
+#include "src/reader/spirv/usage.h"
 #include "src/source.h"
 
 namespace tint {
@@ -245,6 +246,12 @@ class ParserImpl : Reader {
   /// needed.  This is a no-op if the parser has already failed.
   /// @returns true if parser is still successful.
   bool RegisterTypes();
+
+  /// Register sampler and texture usage for memory object declarations.
+  /// This must be called after we've registered line numbers for all
+  /// instructions. This is a no-op if the parser has already failed.
+  /// @returns true if parser is still successful.
+  bool RegisterHandleUsage();
 
   /// Emit const definitions for scalar specialization constants generated
   /// by one of OpConstantTrue, OpConstantFalse, or OpSpecConstant.
@@ -509,6 +516,12 @@ class ParserImpl : Reader {
   // Maps function_id to a list of entrypoint information
   std::unordered_map<uint32_t, std::vector<EntryPointInfo>>
       function_to_ep_info_;
+
+  // Maps a memory-object-declaration instruction (an OpVariable or
+  // OpFunctionParameter) to any sampler or texture usages implied by usages of
+  // the memory-object-declaration.
+  std::unordered_map<const spvtools::opt::Instruction*, std::unique_ptr<Usage>>
+      handle_usage_;
 };
 
 }  // namespace spirv
