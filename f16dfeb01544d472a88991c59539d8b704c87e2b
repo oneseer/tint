@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "320f3cfc_6ee606a8",
+        "filename": "src/type_determiner.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 990,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2020-11-11T22:08:57Z",
+      "side": 0,
+      "message": "What do you think of this error message? for example:   \n   [[stage(vertex)]]\n   fn main() -\u003e void {\n     var f : f32;\n     f.x \u003d 4.0;\n     return;\n   }\ncurrent output: Type Determination: 18:9: v-0007: struct member x not found\nsuggested output: Type Determination: 18:9: v-0007: f does not have a member x\n\nI\u0027m making the suggestion because f could be a vector and f.x could be a swizzling.\n\nHowever I couldn\u0027t find an easy way to print the expr (here it\u0027s f). Any suggestions?\n\ndo you think we need another error number for this types of errors? v-0007 is \"Structures must be defined before use\"",
+      "revId": "f16dfeb01544d472a88991c59539d8b704c87e2b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
