@@ -40,7 +40,7 @@ TEST_F(MslGeneratorImplTest, EmitExpression_Cast_Scalar) {
   ast::Module m;
   GeneratorImpl g(&m);
   ASSERT_TRUE(g.EmitExpression(&cast)) << g.error();
-  EXPECT_EQ(g.result(), "float(id)");
+  EXPECT_EQ(g.result(), "float(tint_6964)");
 }
 
 TEST_F(MslGeneratorImplTest, EmitExpression_Cast_Vector) {
@@ -55,7 +55,7 @@ TEST_F(MslGeneratorImplTest, EmitExpression_Cast_Vector) {
   ast::Module m;
   GeneratorImpl g(&m);
   ASSERT_TRUE(g.EmitExpression(&cast)) << g.error();
-  EXPECT_EQ(g.result(), "float3(id)");
+  EXPECT_EQ(g.result(), "float3(tint_6964)");
 }
 
 }  // namespace

@@ -75,7 +75,7 @@ TEST_F(MslGeneratorImplTest, Emit_Function) {
   ASSERT_TRUE(g.Generate()) << g.error();
   EXPECT_EQ(g.result(), R"(#include <metal_stdlib>
 
-  void my_func() {
+  void tint_6d795f66756e63() {
     return;
   }
 
@@ -101,7 +101,7 @@ TEST_F(MslGeneratorImplTest, Emit_Function_Name_Collision) {
   ASSERT_TRUE(g.Generate()) << g.error();
   EXPECT_EQ(g.result(), R"(#include <metal_stdlib>
 
-  void main_tint_0() {
+  void tint_6d61696e() {
     return;
   }
 
@@ -135,7 +135,7 @@ TEST_F(MslGeneratorImplTest, Emit_Function_WithParams) {
   ASSERT_TRUE(g.Generate()) << g.error();
   EXPECT_EQ(g.result(), R"(#include <metal_stdlib>
 
-  void my_func(float a, int b) {
+  void tint_6d795f66756e63(float tint_61, int tint_62) {
     return;
   }
 
@@ -188,18 +188,18 @@ TEST_F(MslGeneratorImplTest, Emit_FunctionDecoration_EntryPoint_WithInOutVars) {
   ASSERT_TRUE(g.Generate()) << g.error();
   EXPECT_EQ(g.result(), R"(#include <metal_stdlib>
 
-struct frag_main_in {
-  float foo [[user(locn0)]];
+struct tint_667261675f6d61696e5f696e {
+  float tint_666f6f [[user(locn0)]];
 };
 
-struct frag_main_out {
-  float bar [[color(1)]];
+struct tint_667261675f6d61696e5f6f7574 {
+  float tint_626172 [[color(1)]];
 };
 
-fragment frag_main_out frag_main(frag_main_in tint_in [[stage_in]]) {
-  frag_main_out tint_out = {};
-  tint_out.bar = tint_in.foo;
-  return tint_out;
+fragment tint_667261675f6d61696e5f6f7574 tint_667261675f6d61696e(tint_667261675f6d61696e5f696e tint_74696e745f696e [[stage_in]]) {
+  tint_667261675f6d61696e5f6f7574 tint_74696e745f6f7574 = {};
+  tint_74696e745f6f7574.tint_626172 = tint_74696e745f696e.tint_666f6f;
+  return tint_74696e745f6f7574;
 }
 
 )");
@@ -259,14 +259,14 @@ TEST_F(MslGeneratorImplTest,
   ASSERT_TRUE(g.Generate()) << g.error();
   EXPECT_EQ(g.result(), R"(#include <metal_stdlib>
 
-struct frag_main_out {
-  float depth [[depth(any)]];
+struct tint_667261675f6d61696e5f6f7574 {
+  float tint_6465707468 [[depth(any)]];
 };
 
-fragment frag_main_out frag_main(float4 coord [[position]]) {
-  frag_main_out tint_out = {};
-  tint_out.depth = coord.x;
-  return tint_out;
+fragment tint_667261675f6d61696e5f6f7574 tint_667261675f6d61696e(float4 tint_636f6f7264 [[position]]) {
+  tint_667261675f6d61696e5f6f7574 tint_74696e745f6f7574 = {};
+  tint_74696e745f6f7574.tint_6465707468 = tint_636f6f7264.x;
+  return tint_74696e745f6f7574;
 }
 
 )");
@@ -318,8 +318,8 @@ TEST_F(MslGeneratorImplTest, Emit_FunctionDecoration_EntryPoint_With_Uniform) {
   ASSERT_TRUE(g.Generate()) << g.error();
   EXPECT_EQ(g.result(), R"(#include <metal_stdlib>
 
-fragment void frag_main(constant float4& coord [[buffer(0)]]) {
-  float v = coord.x;
+fragment void tint_667261675f6d61696e(constant float4& tint_636f6f7264 [[buffer(0)]]) {
+  float tint_76 = tint_636f6f7264.x;
   return;
 }
 
@@ -394,13 +394,13 @@ TEST_F(MslGeneratorImplTest,
   ASSERT_TRUE(g.Generate()) << g.error();
   EXPECT_EQ(g.result(), R"(#include <metal_stdlib>
 
-struct Data {
-  int a;
-  float b;
+struct tint_44617461 {
+  int tint_61;
+  float tint_62;
 };
 
-fragment void frag_main(device Data& coord [[buffer(0)]]) {
-  float v = coord.b;
+fragment void tint_667261675f6d61696e(device tint_44617461& tint_636f6f7264 [[buffer(0)]]) {
+  float tint_76 = tint_636f6f7264.tint_62;
   return;
 }
 
@@ -475,13 +475,13 @@ TEST_F(MslGeneratorImplTest,
   ASSERT_TRUE(g.Generate()) << g.error();
   EXPECT_EQ(g.result(), R"(#include <metal_stdlib>
 
-struct Data {
-  int a;
-  float b;
+struct tint_44617461 {
+  int tint_61;
+  float tint_62;
 };
 
-fragment void frag_main(const device Data& coord [[buffer(0)]]) {
-  float v = coord.b;
+fragment void tint_667261675f6d61696e(const device tint_44617461& tint_636f6f7264 [[buffer(0)]]) {
+  float tint_76 = tint_636f6f7264.tint_62;
   return;
 }
 
@@ -567,25 +567,25 @@ TEST_F(
   ASSERT_TRUE(g.Generate()) << g.error();
   EXPECT_EQ(g.result(), R"(#include <metal_stdlib>
 
-struct ep_1_in {
-  float foo [[user(locn0)]];
+struct tint_65705f315f696e {
+  float tint_666f6f [[user(locn0)]];
 };
 
-struct ep_1_out {
-  float bar [[color(1)]];
-  float val [[color(0)]];
+struct tint_65705f315f6f7574 {
+  float tint_626172 [[color(1)]];
+  float tint_76616c [[color(0)]];
 };
 
-float sub_func_ep_1(thread ep_1_in& tint_in, thread ep_1_out& tint_out, float param) {
-  tint_out.bar = tint_in.foo;
-  tint_out.val = param;
-  return tint_in.foo;
+float tint_7375625f66756e635f65705f31(thread tint_65705f315f696e& tint_74696e745f696e, thread tint_65705f315f6f7574& tint_74696e745f6f7574, float tint_706172616d) {
+  tint_74696e745f6f7574.tint_626172 = tint_74696e745f696e.tint_666f6f;
+  tint_74696e745f6f7574.tint_76616c = tint_706172616d;
+  return tint_74696e745f696e.tint_666f6f;
 }
 
-fragment ep_1_out ep_1(ep_1_in tint_in [[stage_in]]) {
-  ep_1_out tint_out = {};
-  tint_out.bar = sub_func_ep_1(tint_in, tint_out, 1.00000000f);
-  return tint_out;
+fragment tint_65705f315f6f7574 tint_65705f31(tint_65705f315f696e tint_74696e745f696e [[stage_in]]) {
+  tint_65705f315f6f7574 tint_74696e745f6f7574 = {};
+  tint_74696e745f6f7574.tint_626172 = tint_7375625f66756e635f65705f31(tint_74696e745f696e, tint_74696e745f6f7574, 1.00000000f);
+  return tint_74696e745f6f7574;
 }
 
 )");
@@ -652,18 +652,18 @@ TEST_F(MslGeneratorImplTest,
   ASSERT_TRUE(g.Generate()) << g.error();
   EXPECT_EQ(g.result(), R"(#include <metal_stdlib>
 
-struct ep_1_out {
-  float depth [[depth(any)]];
+struct tint_65705f315f6f7574 {
+  float tint_6465707468 [[depth(any)]];
 };
 
-float sub_func(float param) {
-  return param;
+float tint_7375625f66756e63(float tint_706172616d) {
+  return tint_706172616d;
 }
 
-fragment ep_1_out ep_1() {
-  ep_1_out tint_out = {};
-  tint_out.depth = sub_func(1.00000000f);
-  return tint_out;
+fragment tint_65705f315f6f7574 tint_65705f31() {
+  tint_65705f315f6f7574 tint_74696e745f6f7574 = {};
+  tint_74696e745f6f7574.tint_6465707468 = tint_7375625f66756e63(1.00000000f);
+  return tint_74696e745f6f7574;
 }
 
 )");
@@ -745,19 +745,19 @@ TEST_F(
   ASSERT_TRUE(g.Generate()) << g.error();
   EXPECT_EQ(g.result(), R"(#include <metal_stdlib>
 
-struct ep_1_out {
-  float depth [[depth(any)]];
+struct tint_65705f315f6f7574 {
+  float tint_6465707468 [[depth(any)]];
 };
 
-float sub_func_ep_1(thread ep_1_out& tint_out, thread float4& coord, float param) {
-  tint_out.depth = coord.x;
-  return param;
+float tint_7375625f66756e635f65705f31(thread tint_65705f315f6f7574& tint_74696e745f6f7574, thread float4& tint_636f6f7264, float tint_706172616d) {
+  tint_74696e745f6f7574.tint_6465707468 = tint_636f6f7264.x;
+  return tint_706172616d;
 }
 
-fragment ep_1_out ep_1(float4 coord [[position]]) {
-  ep_1_out tint_out = {};
-  tint_out.depth = sub_func_ep_1(tint_out, coord, 1.00000000f);
-  return tint_out;
+fragment tint_65705f315f6f7574 tint_65705f31(float4 tint_636f6f7264 [[position]]) {
+  tint_65705f315f6f7574 tint_74696e745f6f7574 = {};
+  tint_74696e745f6f7574.tint_6465707468 = tint_7375625f66756e635f65705f31(tint_74696e745f6f7574, tint_636f6f7264, 1.00000000f);
+  return tint_74696e745f6f7574;
 }
 
 )");
@@ -828,12 +828,12 @@ TEST_F(MslGeneratorImplTest,
   ASSERT_TRUE(g.Generate()) << g.error();
   EXPECT_EQ(g.result(), R"(#include <metal_stdlib>
 
-float sub_func(constant float4& coord, float param) {
-  return coord.x;
+float tint_7375625f66756e63(constant float4& tint_636f6f7264, float tint_706172616d) {
+  return tint_636f6f7264.x;
 }
 
-fragment void frag_main(constant float4& coord [[buffer(0)]]) {
-  float v = sub_func(coord, 1.00000000f);
+fragment void tint_667261675f6d61696e(constant float4& tint_636f6f7264 [[buffer(0)]]) {
+  float tint_76 = tint_7375625f66756e63(tint_636f6f7264, 1.00000000f);
   return;
 }
 
@@ -926,17 +926,17 @@ TEST_F(MslGeneratorImplTest,
   ASSERT_TRUE(g.Generate()) << g.error();
   EXPECT_EQ(g.result(), R"(#include <metal_stdlib>
 
-struct Data {
-  int a;
-  float b;
+struct tint_44617461 {
+  int tint_61;
+  float tint_62;
 };
 
-float sub_func(device Data& coord, float param) {
-  return coord.b;
+float tint_7375625f66756e63(device tint_44617461& tint_636f6f7264, float tint_706172616d) {
+  return tint_636f6f7264.tint_62;
 }
 
-fragment void frag_main(device Data& coord [[buffer(0)]]) {
-  float v = sub_func(coord, 1.00000000f);
+fragment void tint_667261675f6d61696e(device tint_44617461& tint_636f6f7264 [[buffer(0)]]) {
+  float tint_76 = tint_7375625f66756e63(tint_636f6f7264, 1.00000000f);
   return;
 }
 
@@ -1029,17 +1029,17 @@ TEST_F(MslGeneratorImplTest,
   ASSERT_TRUE(g.Generate()) << g.error();
   EXPECT_EQ(g.result(), R"(#include <metal_stdlib>
 
-struct Data {
-  int a;
-  float b;
+struct tint_44617461 {
+  int tint_61;
+  float tint_62;
 };
 
-float sub_func(const device Data& coord, float param) {
-  return coord.b;
+float tint_7375625f66756e63(const device tint_44617461& tint_636f6f7264, float tint_706172616d) {
+  return tint_636f6f7264.tint_62;
 }
 
-fragment void frag_main(const device Data& coord [[buffer(0)]]) {
-  float v = sub_func(coord, 1.00000000f);
+fragment void tint_667261675f6d61696e(const device tint_44617461& tint_636f6f7264 [[buffer(0)]]) {
+  float tint_76 = tint_7375625f66756e63(tint_636f6f7264, 1.00000000f);
   return;
 }
 
@@ -1099,17 +1099,17 @@ TEST_F(MslGeneratorImplTest,
   ASSERT_TRUE(g.Generate()) << g.error();
   EXPECT_EQ(g.result(), R"(#include <metal_stdlib>
 
-struct ep_1_out {
-  float bar [[color(1)]];
+struct tint_65705f315f6f7574 {
+  float tint_626172 [[color(1)]];
 };
 
-fragment ep_1_out ep_1() {
-  ep_1_out tint_out = {};
-  tint_out.bar = 1.00000000f;
+fragment tint_65705f315f6f7574 tint_65705f31() {
+  tint_65705f315f6f7574 tint_74696e745f6f7574 = {};
+  tint_74696e745f6f7574.tint_626172 = 1.00000000f;
   if ((1 == 1)) {
-    return tint_out;
+    return tint_74696e745f6f7574;
   }
-  return tint_out;
+  return tint_74696e745f6f7574;
 }
 
 )");
@@ -1131,7 +1131,7 @@ TEST_F(MslGeneratorImplTest,
   ASSERT_TRUE(g.Generate()) << g.error();
   EXPECT_EQ(g.result(), R"(#include <metal_stdlib>
 
-kernel void main_tint_0() {
+kernel void tint_6d61696e() {
 }
 
 )");
@@ -1162,7 +1162,7 @@ TEST_F(MslGeneratorImplTest, Emit_Function_WithArrayParams) {
   ASSERT_TRUE(g.Generate()) << g.error();
   EXPECT_EQ(g.result(), R"(#include <metal_stdlib>
 
-  void my_func(float a[5]) {
+  void tint_6d795f66756e63(float tint_61[5]) {
     return;
   }
 
@@ -1272,17 +1272,17 @@ TEST_F(MslGeneratorImplTest,
   ASSERT_TRUE(g.Generate()) << g.error();
   EXPECT_EQ(g.result(), R"(#include <metal_stdlib>
 
-struct Data {
-  float d;
+struct tint_44617461 {
+  float tint_64;
 };
 
-kernel void a(device Data& data [[buffer(0)]]) {
-  float v = data.d;
+kernel void tint_61(device tint_44617461& tint_64617461 [[buffer(0)]]) {
+  float tint_76 = tint_64617461.tint_64;
   return;
 }
 
-kernel void b(device Data& data [[buffer(0)]]) {
-  float v = data.d;
+kernel void tint_62(device tint_44617461& tint_64617461 [[buffer(0)]]) {
+  float tint_76 = tint_64617461.tint_64;
   return;
 }
 

@@ -48,7 +48,7 @@ TEST_F(MslGeneratorImplTest, Emit_ReturnWithValue) {
   g.increment_indent();
 
   ASSERT_TRUE(g.EmitStatement(&r)) << g.error();
-  EXPECT_EQ(g.result(), "  return expr;\n");
+  EXPECT_EQ(g.result(), "  return tint_65787072;\n");
 }
 
 }  // namespace

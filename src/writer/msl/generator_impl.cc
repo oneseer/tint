@@ -90,6 +90,18 @@ uint32_t adjust_for_alignment(uint32_t count, uint32_t alignment) {
   return count + alignment - spill;
 }
 
+bool is_swizzle(const std::string& name) {
+  for (size_t i = 0; i < name.size(); i++) {
+    char ch = name[i];
+    if (ch == 'r' || ch == 'g' || ch == 'b' || ch == 'a' || ch == 'x' ||
+        ch == 'y' || ch == 'z' || ch == 'w') {
+      continue;
+    }
+    return false;
+  }
+  return true;
+}
+
 }  // namespace
 
 GeneratorImpl::GeneratorImpl(ast::Module* module) : module_(module) {}
@@ -103,8 +115,7 @@ std::string GeneratorImpl::generate_name(const std::string& prefix) {
     name = prefix + "_" + std::to_string(i);
     ++i;
   }
-  namer_.RegisterRemappedName(name);
-  return name;
+  return namer_.NameFor(name);
 }
 
 bool GeneratorImpl::Generate() {
@@ -573,7 +584,7 @@ bool GeneratorImpl::EmitCall(ast::CallExpression* expr) {
   }
 
   auto name = ident->name();
-  auto it = ep_func_name_remapped_.find(current_ep_name_ + "_" + name);
+  auto it = ep_func_name_remapped_.find(name + "_" + current_ep_name_);
   if (it != ep_func_name_remapped_.end()) {
     name = it->second;
   }
@@ -584,7 +595,7 @@ bool GeneratorImpl::EmitCall(ast::CallExpression* expr) {
     return false;
   }
 
-  out_ << name << "(";
+  out_ << namer_.NameFor(name) << "(";
 
   bool first = true;
   if (has_referenced_in_var_needing_struct(func)) {
@@ -614,7 +625,7 @@ bool GeneratorImpl::EmitCall(ast::CallExpression* expr) {
       out_ << ", ";
     }
     first = false;
-    out_ << var->name();
+    out_ << namer_.NameFor(var->name());
   }
 
   for (const auto& data : func->referenced_uniform_variables()) {
@@ -623,7 +634,7 @@ bool GeneratorImpl::EmitCall(ast::CallExpression* expr) {
       out_ << ", ";
     }
     first = false;
-    out_ << var->name();
+    out_ << namer_.NameFor(var->name());
   }
 
   for (const auto& data : func->referenced_storagebuffer_variables()) {
@@ -632,7 +643,7 @@ bool GeneratorImpl::EmitCall(ast::CallExpression* expr) {
       out_ << ", ";
     }
     first = false;
-    out_ << var->name();
+    out_ << namer_.NameFor(var->name());
   }
 
   const auto& params = expr->params();
@@ -927,7 +938,7 @@ bool GeneratorImpl::EmitEntryPointData(ast::Function* func) {
         return false;
       }
 
-      out_ << " " << var->name() << " [[";
+      out_ << " " << namer_.NameFor(var->name()) << " [[";
       if (func->pipeline_stage() == ast::PipelineStage::kVertex) {
         out_ << "attribute(" << loc << ")";
       } else if (func->pipeline_stage() == ast::PipelineStage::kFragment) {
@@ -963,7 +974,7 @@ bool GeneratorImpl::EmitEntryPointData(ast::Function* func) {
         return false;
       }
 
-      out_ << " " << var->name() << " [[";
+      out_ << " " << namer_.NameFor(var->name()) << " [[";
 
       if (deco->IsLocation()) {
         auto loc = deco->AsLocation()->value();
@@ -1118,8 +1129,9 @@ bool GeneratorImpl::EmitFunctionInternal(ast::Function* func,
 
   out_ << " ";
   if (emit_duplicate_functions) {
-    name = generate_name(name + "_" + ep_name);
-    ep_func_name_remapped_[ep_name + "_" + func->name()] = name;
+    auto gen_name = func->name() + "_" + ep_name;
+    name = generate_name(gen_name);
+    ep_func_name_remapped_[gen_name] = gen_name;
   } else {
     name = namer_.NameFor(name);
   }
@@ -1164,7 +1176,7 @@ bool GeneratorImpl::EmitFunctionInternal(ast::Function* func,
     if (!EmitType(var->type(), "")) {
       return false;
     }
-    out_ << "& " << var->name();
+    out_ << "& " << namer_.NameFor(var->name());
   }
 
   for (const auto& data : func->referenced_uniform_variables()) {
@@ -1179,7 +1191,7 @@ bool GeneratorImpl::EmitFunctionInternal(ast::Function* func,
     if (!EmitType(var->type(), "")) {
       return false;
     }
-    out_ << "& " << var->name();
+    out_ << "& " << namer_.NameFor(var->name());
   }
 
   for (const auto& data : func->referenced_storagebuffer_variables()) {
@@ -1202,7 +1214,7 @@ bool GeneratorImpl::EmitFunctionInternal(ast::Function* func,
     if (!EmitType(ac->type(), "")) {
       return false;
     }
-    out_ << "& " << var->name();
+    out_ << "& " << namer_.NameFor(var->name());
   }
 
   for (const auto& v : func->params()) {
@@ -1216,7 +1228,7 @@ bool GeneratorImpl::EmitFunctionInternal(ast::Function* func,
     }
     // Array name is output as part of the type
     if (!v->type()->IsArray()) {
-      out_ << " " << v->name();
+      out_ << " " << namer_.NameFor(v->name());
     }
   }
 
@@ -1308,7 +1320,7 @@ bool GeneratorImpl::EmitEntryPointFunction(ast::Function* func) {
       error_ = "unknown builtin";
       return false;
     }
-    out_ << " " << var->name() << " [[" << attr << "]]";
+    out_ << " " << namer_.NameFor(var->name()) << " [[" << attr << "]]";
   }
 
   for (auto data : func->referenced_uniform_variables()) {
@@ -1334,7 +1346,8 @@ bool GeneratorImpl::EmitEntryPointFunction(ast::Function* func) {
     if (!EmitType(var->type(), "")) {
       return false;
     }
-    out_ << "& " << var->name() << " [[buffer(" << binding->value() << ")]]";
+    out_ << "& " << namer_.NameFor(var->name()) << " [[buffer("
+         << binding->value() << ")]]";
   }
 
   for (auto data : func->referenced_storagebuffer_variables()) {
@@ -1363,7 +1376,8 @@ bool GeneratorImpl::EmitEntryPointFunction(ast::Function* func) {
     if (!EmitType(ac->type(), "")) {
       return false;
     }
-    out_ << "& " << var->name() << " [[buffer(" << binding->value() << ")]]";
+    out_ << "& " << namer_.NameFor(var->name()) << " [[buffer("
+         << binding->value() << ")]]";
   }
 
   out_ << ") {" << std::endl;
@@ -1417,6 +1431,12 @@ bool GeneratorImpl::EmitIdentifier(ast::IdentifierExpression* expr) {
         return false;
       }
       out_ << name << ".";
+
+      // Special case swizzles
+      if (var->type()->UnwrapAll()->IsVector() && is_swizzle(ident->name())) {
+        out_ << ident->name();
+        return true;
+      }
     }
   }
   out_ << namer_.NameFor(ident->name());
@@ -1478,7 +1498,7 @@ bool GeneratorImpl::EmitLoop(ast::LoopStatement* stmt) {
       make_indent();
 
       auto* var = s->AsVariableDecl()->variable();
-      out_ << var->name() << " = ";
+      out_ << namer_.NameFor(var->name()) << " = ";
       if (var->constructor() != nullptr) {
         if (!EmitExpression(var->constructor())) {
           return false;
@@ -1562,6 +1582,17 @@ bool GeneratorImpl::EmitMemberAccessor(ast::MemberAccessorExpression* expr) {
   }
 
   out_ << ".";
+
+  // Handle swizzles separate. We don't want to run the swizzle through the
+  // namer, so catch it here and emit it.
+  if (expr->structure()->result_type()->UnwrapAll()->IsVector() &&
+      expr->member()->IsIdentifier()) {
+    auto* ident = expr->member()->AsIdentifier();
+    if (is_swizzle(ident->name())) {
+      out_ << ident->name();
+      return true;
+    }
+  }
 
   return EmitExpression(expr->member());
 }
@@ -1743,7 +1774,7 @@ bool GeneratorImpl::EmitType(ast::type::Type* type, const std::string& name) {
   } else if (type->IsStruct()) {
     // The struct type emits as just the name. The declaration would be emitted
     // as part of emitting the constructed types.
-    out_ << type->AsStruct()->name();
+    out_ << namer_.NameFor(type->AsStruct()->name());
   } else if (type->IsTexture()) {
     auto* tex = type->AsTexture();
 
@@ -1837,7 +1868,7 @@ bool GeneratorImpl::EmitStructType(const ast::type::StructType* str) {
   // TODO(dsinclair): Block decoration?
   // if (str->impl()->decoration() != ast::StructDecoration::kNone) {
   // }
-  out_ << "struct " << str->name() << " {" << std::endl;
+  out_ << "struct " << namer_.NameFor(str->name()) << " {" << std::endl;
 
   increment_indent();
   uint32_t current_offset = 0;
@@ -1919,7 +1950,7 @@ bool GeneratorImpl::EmitVariable(ast::Variable* var, bool skip_constructor) {
     return false;
   }
   if (!var->type()->IsArray()) {
-    out_ << " " << var->name();
+    out_ << " " << namer_.NameFor(var->name());
   }
 
   if (!skip_constructor) {
@@ -1959,7 +1990,7 @@ bool GeneratorImpl::EmitProgramConstVariable(const ast::Variable* var) {
     return false;
   }
   if (!var->type()->IsArray()) {
-    out_ << " " << var->name();
+    out_ << " " << namer_.NameFor(var->name());
   }
 
   if (var->IsDecorated() && var->AsDecorated()->HasConstantIdDecoration()) {

@@ -44,7 +44,7 @@ TEST_F(MslGeneratorImplTest, EmitExpression_Call_WithoutParams) {
 
   GeneratorImpl g(&m);
   ASSERT_TRUE(g.EmitExpression(&call)) << g.error();
-  EXPECT_EQ(g.result(), "my_func()");
+  EXPECT_EQ(g.result(), "tint_6d795f66756e63()");
 }
 
 TEST_F(MslGeneratorImplTest, EmitExpression_Call_WithParams) {
@@ -64,7 +64,8 @@ TEST_F(MslGeneratorImplTest, EmitExpression_Call_WithParams) {
 
   GeneratorImpl g(&m);
   ASSERT_TRUE(g.EmitExpression(&call)) << g.error();
-  EXPECT_EQ(g.result(), "my_func(param1, param2)");
+  EXPECT_EQ(g.result(),
+            "tint_6d795f66756e63(tint_706172616d31, tint_706172616d32)");
 }
 
 TEST_F(MslGeneratorImplTest, EmitStatement_Call) {
@@ -86,7 +87,8 @@ TEST_F(MslGeneratorImplTest, EmitStatement_Call) {
   GeneratorImpl g(&m);
   g.increment_indent();
   ASSERT_TRUE(g.EmitStatement(&call)) << g.error();
-  EXPECT_EQ(g.result(), "  my_func(param1, param2);\n");
+  EXPECT_EQ(g.result(),
+            "  tint_6d795f66756e63(tint_706172616d31, tint_706172616d32);\n");
 }
 
 }  // namespace

@@ -334,7 +334,7 @@ TEST_F(MslGeneratorImplTest, MslImportData_Determinant) {
 
   GeneratorImpl g(&mod);
   ASSERT_TRUE(g.EmitCall(&expr)) << g.error();
-  EXPECT_EQ(g.result(), std::string("metal::determinant(var)"));
+  EXPECT_EQ(g.result(), std::string("metal::determinant(tint_766172)"));
 }
 
 }  // namespace

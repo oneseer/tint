@@ -83,7 +83,7 @@ TEST_F(MslGeneratorImplTest, DISABLED_Intrinsic_OuterProduct) {
   params.push_back(std::make_unique<ast::IdentifierExpression>("b"));
 
   ast::CallExpression call(
-      std::make_unique<ast::IdentifierExpression>("outer_product"),
+      std::make_unique<ast::IdentifierExpression>("outerProduct"),
       std::move(params));
 
   Context ctx;
@@ -102,7 +102,9 @@ TEST_F(MslGeneratorImplTest, DISABLED_Intrinsic_OuterProduct) {
 
   g.increment_indent();
   ASSERT_TRUE(g.EmitExpression(&call)) << g.error();
-  EXPECT_EQ(g.result(), "  float3x2(a * b[0], a * b[1], a * b[2])");
+  EXPECT_EQ(g.result(),
+            "  float3x2(tint_61 * tint_62[0], tint_61 * tint_62[1], tint_61 * "
+            "tint_62[2])");
 }
 
 TEST_F(MslGeneratorImplTest, Intrinsic_Bad_Name) {
@@ -137,7 +139,7 @@ TEST_F(MslGeneratorImplTest, Intrinsic_Call) {
   GeneratorImpl g(&m);
   g.increment_indent();
   ASSERT_TRUE(g.EmitExpression(&call)) << g.error();
-  EXPECT_EQ(g.result(), "  dot(param1, param2)");
+  EXPECT_EQ(g.result(), "  dot(tint_706172616d31, tint_706172616d32)");
 }
 
 }  // namespace
