@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "67f6983f_d9453f55",
+        "filename": "src/reader/wgsl/parser_impl_error_msg_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-11-11T09:32:34Z",
+      "side": 1,
+      "message": "Still complains about the extraneous bracket. I\u0027d argue that the error handling is currently working for the more common type of mistake, where the developer does not think you need brackets for these loops / conditionals. For example:\n\n  fn f() -\u003e void {\n    for (i : u32 \u003d 0; i \u003c 3; i++)\n      blah;\n  }\n\nIs more common a mistake than:\n\n  fn f() -\u003e void {\n    for (i : u32 \u003d 0; i \u003c 3; i++)\n      blah;\n    }\n  }\n \nWhere the former will only give you one error, and the latter would give you two.",
+      "parentUuid": "3a3603cd_787f44ef",
+      "revId": "c44ba09a19abd0ef35b226fe92898c6613a0ace7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e4e56efc_7ceb6c71",
         "filename": "src/reader/wgsl/parser_impl_error_msg_test.cc",
         "patchSetId": 2
