@@ -257,6 +257,8 @@ endif()
 
 if(${TINT_BUILD_SPV_READER})
   list(APPEND TINT_LIB_SRCS
+    reader/spirv/binding_slot.cc
+    reader/spirv/binding_slot.h
     reader/spirv/construct.h
     reader/spirv/construct.cc
     reader/spirv/entry_point_info.h
@@ -428,6 +430,7 @@ endif()
 
 if(${TINT_BUILD_SPV_READER})
   list(APPEND TINT_TEST_SRCS
+    reader/spirv/binding_slot_test.cc
     reader/spirv/enum_converter_test.cc
     reader/spirv/fail_stream_test.cc
     reader/spirv/function_arithmetic_test.cc
