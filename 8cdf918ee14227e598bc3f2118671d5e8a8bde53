@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "502546ed_bc1286d8",
+        "filename": "src/validator/validator_function_test.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-11T01:00:14Z",
+      "side": 1,
+      "message": "This should be allowed, as they\u0027re different entry points.",
+      "revId": "8cdf918ee14227e598bc3f2118671d5e8a8bde53",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
