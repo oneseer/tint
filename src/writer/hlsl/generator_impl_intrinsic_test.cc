@@ -86,7 +86,7 @@ TEST_F(HlslGeneratorImplTest_Intrinsic, DISABLED_Intrinsic_OuterProduct) {
   params.push_back(std::make_unique<ast::IdentifierExpression>("b"));
 
   ast::CallExpression call(
-      std::make_unique<ast::IdentifierExpression>("outer_product"),
+      std::make_unique<ast::IdentifierExpression>("outerProduct"),
       std::move(params));
 
   td().RegisterVariableForTesting(a.get());
@@ -128,7 +128,7 @@ TEST_F(HlslGeneratorImplTest_Intrinsic, Intrinsic_Call) {
 
   gen().increment_indent();
   ASSERT_TRUE(gen().EmitExpression(pre(), out(), &call)) << gen().error();
-  EXPECT_EQ(result(), "  dot(param1, param2)");
+  EXPECT_EQ(result(), "  dot(tint_706172616d31, tint_706172616d32)");
 }
 
 }  // namespace

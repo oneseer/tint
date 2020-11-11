@@ -40,7 +40,7 @@ TEST_F(HlslGeneratorImplTest_Call, EmitExpression_Call_WithoutParams) {
   mod()->AddFunction(std::move(func));
 
   ASSERT_TRUE(gen().EmitExpression(pre(), out(), &call)) << gen().error();
-  EXPECT_EQ(result(), "my_func()");
+  EXPECT_EQ(result(), "tint_6d795f66756e63()");
 }
 
 TEST_F(HlslGeneratorImplTest_Call, EmitExpression_Call_WithParams) {
@@ -57,7 +57,8 @@ TEST_F(HlslGeneratorImplTest_Call, EmitExpression_Call_WithParams) {
   mod()->AddFunction(std::move(func));
 
   ASSERT_TRUE(gen().EmitExpression(pre(), out(), &call)) << gen().error();
-  EXPECT_EQ(result(), "my_func(param1, param2)");
+  EXPECT_EQ(result(),
+            "tint_6d795f66756e63(tint_706172616d31, tint_706172616d32)");
 }
 
 TEST_F(HlslGeneratorImplTest_Call, EmitStatement_Call) {
@@ -75,7 +76,8 @@ TEST_F(HlslGeneratorImplTest_Call, EmitStatement_Call) {
   mod()->AddFunction(std::move(func));
   gen().increment_indent();
   ASSERT_TRUE(gen().EmitStatement(out(), &call)) << gen().error();
-  EXPECT_EQ(result(), "  my_func(param1, param2);\n");
+  EXPECT_EQ(result(),
+            "  tint_6d795f66756e63(tint_706172616d31, tint_706172616d32);\n");
 }
 
 }  // namespace

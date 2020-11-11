@@ -35,7 +35,7 @@ TEST_F(HlslGeneratorImplTest_Assign, Emit_Assign) {
   gen().increment_indent();
 
   ASSERT_TRUE(gen().EmitStatement(out(), &assign)) << gen().error();
-  EXPECT_EQ(result(), "  lhs = rhs;\n");
+  EXPECT_EQ(result(), "  tint_6c6873 = tint_726873;\n");
 }
 
 }  // namespace

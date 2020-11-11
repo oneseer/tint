@@ -59,12 +59,12 @@ TEST_F(HlslGeneratorImplTest_Loop, Emit_LoopWithContinuing) {
 
   ASSERT_TRUE(gen().EmitStatement(out(), &l)) << gen().error();
   EXPECT_EQ(result(), R"(  {
-    bool tint_hlsl_is_first_1 = true;
+    bool tint_74696e745f686c736c5f69735f66697273745f31 = true;
     for(;;) {
-      if (!tint_hlsl_is_first_1) {
+      if (!tint_74696e745f686c736c5f69735f66697273745f31) {
         return;
       }
-      tint_hlsl_is_first_1 = false;
+      tint_74696e745f686c736c5f69735f66697273745f31 = false;
 
       discard;
     }
@@ -99,20 +99,20 @@ TEST_F(HlslGeneratorImplTest_Loop, Emit_LoopNestedWithContinuing) {
 
   ASSERT_TRUE(gen().EmitStatement(out(), &outer)) << gen().error();
   EXPECT_EQ(result(), R"(  {
-    bool tint_hlsl_is_first_1 = true;
+    bool tint_74696e745f686c736c5f69735f66697273745f31 = true;
     for(;;) {
-      if (!tint_hlsl_is_first_1) {
-        lhs = rhs;
+      if (!tint_74696e745f686c736c5f69735f66697273745f31) {
+        tint_6c6873 = tint_726873;
       }
-      tint_hlsl_is_first_1 = false;
+      tint_74696e745f686c736c5f69735f66697273745f31 = false;
 
       {
-        bool tint_hlsl_is_first_2 = true;
+        bool tint_74696e745f686c736c5f69735f66697273745f32 = true;
         for(;;) {
-          if (!tint_hlsl_is_first_2) {
+          if (!tint_74696e745f686c736c5f69735f66697273745f32) {
             return;
           }
-          tint_hlsl_is_first_2 = false;
+          tint_74696e745f686c736c5f69735f66697273745f32 = false;
 
           discard;
         }
@@ -169,17 +169,17 @@ TEST_F(HlslGeneratorImplTest_Loop, Emit_LoopWithVarUsedInContinuing) {
 
   ASSERT_TRUE(gen().EmitStatement(out(), &outer)) << gen().error();
   EXPECT_EQ(result(), R"(  {
-    bool tint_hlsl_is_first_1 = true;
-    float lhs;
-    float other;
+    bool tint_74696e745f686c736c5f69735f66697273745f31 = true;
+    float tint_6c6873;
+    float tint_6f74686572;
     for(;;) {
-      if (!tint_hlsl_is_first_1) {
-        lhs = rhs;
+      if (!tint_74696e745f686c736c5f69735f66697273745f31) {
+        tint_6c6873 = tint_726873;
       }
-      tint_hlsl_is_first_1 = false;
+      tint_74696e745f686c736c5f69735f66697273745f31 = false;
 
-      lhs = 2.40000010f;
-      other = 0.0f;
+      tint_6c6873 = 2.40000010f;
+      tint_6f74686572 = 0.0f;
     }
   }
 )");

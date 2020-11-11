@@ -94,9 +94,9 @@ TEST_F(HlslGeneratorImplTest_EntryPoint,
   ASSERT_TRUE(td().Determine()) << td().error();
   ASSERT_TRUE(gen().EmitEntryPointData(out(), func_ptr, globals))
       << gen().error();
-  EXPECT_EQ(result(), R"(struct vtx_main_in {
-  float foo : TEXCOORD0;
-  int bar : TEXCOORD1;
+  EXPECT_EQ(result(), R"(struct tint_7674785f6d61696e5f696e {
+  float tint_666f6f : TEXCOORD0;
+  int tint_626172 : TEXCOORD1;
 };
 
 )");
@@ -156,9 +156,9 @@ TEST_F(HlslGeneratorImplTest_EntryPoint,
   ASSERT_TRUE(td().Determine()) << td().error();
   ASSERT_TRUE(gen().EmitEntryPointData(out(), func_ptr, globals))
       << gen().error();
-  EXPECT_EQ(result(), R"(struct vtx_main_out {
-  float foo : TEXCOORD0;
-  int bar : TEXCOORD1;
+  EXPECT_EQ(result(), R"(struct tint_7674785f6d61696e5f6f7574 {
+  float tint_666f6f : TEXCOORD0;
+  int tint_626172 : TEXCOORD1;
 };
 
 )");
@@ -217,9 +217,9 @@ TEST_F(HlslGeneratorImplTest_EntryPoint,
   ASSERT_TRUE(td().Determine()) << td().error();
   ASSERT_TRUE(gen().EmitEntryPointData(out(), func_ptr, globals))
       << gen().error();
-  EXPECT_EQ(result(), R"(struct main_in {
-  float foo : TEXCOORD0;
-  int bar : TEXCOORD1;
+  EXPECT_EQ(result(), R"(struct tint_6d61696e5f696e {
+  float tint_666f6f : TEXCOORD0;
+  int tint_626172 : TEXCOORD1;
 };
 
 )");
@@ -278,9 +278,9 @@ TEST_F(HlslGeneratorImplTest_EntryPoint,
   ASSERT_TRUE(td().Determine()) << td().error();
   ASSERT_TRUE(gen().EmitEntryPointData(out(), func_ptr, globals))
       << gen().error();
-  EXPECT_EQ(result(), R"(struct main_out {
-  float foo : SV_Target0;
-  int bar : SV_Target1;
+  EXPECT_EQ(result(), R"(struct tint_6d61696e5f6f7574 {
+  float tint_666f6f : SV_Target0;
+  int tint_626172 : SV_Target1;
 };
 
 )");
@@ -453,12 +453,12 @@ TEST_F(HlslGeneratorImplTest_EntryPoint,
   ASSERT_TRUE(td().Determine()) << td().error();
   ASSERT_TRUE(gen().EmitEntryPointData(out(), func_ptr, globals))
       << gen().error();
-  EXPECT_EQ(result(), R"(struct main_in {
-  vector<float, 4> coord : SV_Position;
+  EXPECT_EQ(result(), R"(struct tint_6d61696e5f696e {
+  vector<float, 4> tint_636f6f7264 : SV_Position;
 };
 
-struct main_out {
-  float depth : SV_Depth;
+struct tint_6d61696e5f6f7574 {
+  float tint_6465707468 : SV_Depth;
 };
 
 )");

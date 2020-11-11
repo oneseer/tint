@@ -55,7 +55,7 @@ TEST_F(HlslGeneratorImplTest_Switch, Emit_Switch) {
   gen().increment_indent();
 
   ASSERT_TRUE(gen().EmitStatement(out(), &s)) << gen().error();
-  EXPECT_EQ(result(), R"(  switch(cond) {
+  EXPECT_EQ(result(), R"(  switch(tint_636f6e64) {
     case 5: {
       break;
     }

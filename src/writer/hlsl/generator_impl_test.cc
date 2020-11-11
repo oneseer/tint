@@ -34,14 +34,15 @@ TEST_F(HlslGeneratorImplTest, Generate) {
   mod()->AddFunction(std::move(func));
 
   ASSERT_TRUE(gen().Generate(out())) << gen().error();
-  EXPECT_EQ(result(), R"(void my_func() {
+  EXPECT_EQ(result(), R"(void tint_6d795f66756e63() {
 }
 
 )");
 }
 
 TEST_F(HlslGeneratorImplTest, InputStructName) {
-  ASSERT_EQ(gen().generate_name("func_main_in"), "func_main_in");
+  ASSERT_EQ(gen().generate_name("func_main_in"),
+            "tint_66756e635f6d61696e5f696e");
 }
 
 TEST_F(HlslGeneratorImplTest, InputStructName_ConflictWithExisting) {
@@ -49,15 +50,17 @@ TEST_F(HlslGeneratorImplTest, InputStructName_ConflictWithExisting) {
   auto* namer = gen().namer_for_testing();
   namer->NameFor("func_main_out");
 
-  ASSERT_EQ(gen().generate_name("func_main_out"), "func_main_out_0");
+  ASSERT_EQ(gen().generate_name("func_main_out"),
+            "tint_66756e635f6d61696e5f6f75745f30");
 }
 
 TEST_F(HlslGeneratorImplTest, NameConflictWith_InputStructName) {
-  ASSERT_EQ(gen().generate_name("func_main_in"), "func_main_in");
+  ASSERT_EQ(gen().generate_name("func_main_in"),
+            "tint_66756e635f6d61696e5f696e");
 
   ast::IdentifierExpression ident("func_main_in");
   ASSERT_TRUE(gen().EmitIdentifier(pre(), out(), &ident));
-  EXPECT_EQ(result(), "func_main_in_0");
+  EXPECT_EQ(result(), "tint_66756e635f6d61696e5f696e");
 }
 
 struct HlslBuiltinData {

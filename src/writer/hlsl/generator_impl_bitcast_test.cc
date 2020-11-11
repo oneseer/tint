@@ -35,7 +35,7 @@ TEST_F(HlslGeneratorImplTest_Bitcast, EmitExpression_Bitcast_Float) {
   ast::BitcastExpression bitcast(&f32, std::move(id));
 
   ASSERT_TRUE(gen().EmitExpression(pre(), out(), &bitcast)) << gen().error();
-  EXPECT_EQ(result(), "asfloat(id)");
+  EXPECT_EQ(result(), "asfloat(tint_6964)");
 }
 
 TEST_F(HlslGeneratorImplTest_Bitcast, EmitExpression_Bitcast_Int) {
@@ -44,7 +44,7 @@ TEST_F(HlslGeneratorImplTest_Bitcast, EmitExpression_Bitcast_Int) {
   ast::BitcastExpression bitcast(&i32, std::move(id));
 
   ASSERT_TRUE(gen().EmitExpression(pre(), out(), &bitcast)) << gen().error();
-  EXPECT_EQ(result(), "asint(id)");
+  EXPECT_EQ(result(), "asint(tint_6964)");
 }
 
 TEST_F(HlslGeneratorImplTest_Bitcast, EmitExpression_Bitcast_Uint) {
@@ -53,7 +53,7 @@ TEST_F(HlslGeneratorImplTest_Bitcast, EmitExpression_Bitcast_Uint) {
   ast::BitcastExpression bitcast(&u32, std::move(id));
 
   ASSERT_TRUE(gen().EmitExpression(pre(), out(), &bitcast)) << gen().error();
-  EXPECT_EQ(result(), "asuint(id)");
+  EXPECT_EQ(result(), "asuint(tint_6964)");
 }
 
 }  // namespace

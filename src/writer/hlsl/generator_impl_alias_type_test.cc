@@ -34,7 +34,7 @@ TEST_F(HlslGeneratorImplTest_AliasType, EmitAliasType_F32) {
   ast::type::AliasType alias("a", &f32);
 
   ASSERT_TRUE(gen().EmitConstructedType(out(), &alias)) << gen().error();
-  EXPECT_EQ(result(), R"(typedef float a;
+  EXPECT_EQ(result(), R"(typedef float tint_61;
 )");
 }
 
@@ -43,7 +43,7 @@ TEST_F(HlslGeneratorImplTest_AliasType, EmitAliasType_NameCollision) {
   ast::type::AliasType alias("float", &f32);
 
   ASSERT_TRUE(gen().EmitConstructedType(out(), &alias)) << gen().error();
-  EXPECT_EQ(result(), R"(typedef float float_tint_0;
+  EXPECT_EQ(result(), R"(typedef float tint_666c6f6174;
 )");
 }
 
@@ -70,9 +70,9 @@ TEST_F(HlslGeneratorImplTest_AliasType, EmitAliasType_Struct) {
   ast::Module m;
   GeneratorImpl g(&m);
   ASSERT_TRUE(gen().EmitConstructedType(out(), &alias)) << gen().error();
-  EXPECT_EQ(result(), R"(struct B {
-  float a;
-  int b;
+  EXPECT_EQ(result(), R"(struct tint_42 {
+  float tint_61;
+  int tint_62;
 };
 )");
 }
