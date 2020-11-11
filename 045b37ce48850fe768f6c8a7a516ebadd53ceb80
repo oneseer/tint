@@ -35,6 +35,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "941b94d6_b7d524bc",
+        "filename": "src/ast/statement.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-11-11T09:28:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6483bdfd_9e663692",
+      "revId": "045b37ce48850fe768f6c8a7a516ebadd53ceb80",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a698d59b_cf63e37c",
@@ -54,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6d4504e6_28ccbaac",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1283,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-11-11T09:28:33Z",
+      "side": 1,
+      "message": "I\u0027ve keep them, but put them under a non_block_statement node so that it still resembles the spec. Will remove them entirely if you don\u0027t like this.",
+      "parentUuid": "a698d59b_cf63e37c",
+      "revId": "045b37ce48850fe768f6c8a7a516ebadd53ceb80",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "81bd1a20_a453658f",
         "filename": "src/reader/wgsl/parser_impl.cc",
         "patchSetId": 2
@@ -65,6 +101,24 @@
       "writtenOn": "2020-11-10T20:30:13Z",
       "side": 1,
       "message": "nit: add a `// statement (continued)` before this line. Or something similar",
+      "revId": "045b37ce48850fe768f6c8a7a516ebadd53ceb80",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6544236e_402642b9",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1342,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-11-11T09:28:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81bd1a20_a453658f",
       "revId": "045b37ce48850fe768f6c8a7a516ebadd53ceb80",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
