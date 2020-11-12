@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b71427e0_ae92babc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-11-12T15:12:44Z",
+      "side": 1,
+      "message": "LGTM with nits",
+      "revId": "119bce0cee75b2c95efa7f2155cdbd8cfeced4f5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66d9f40b_061b8ab9",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-11-12T15:12:44Z",
+      "side": 1,
+      "message": "This needs a method comment.\nAnd a better name:  has_only_swizzle_chars",
+      "revId": "119bce0cee75b2c95efa7f2155cdbd8cfeced4f5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47569ca3_44b643e9",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 935,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-11-12T15:12:44Z",
+      "side": 1,
+      "message": "This logic is relying on the upstream namer *never* maps a user identifier to an identifier with only swizzle letters. That\u0027s a pretty strong dependence that should be noted?",
+      "revId": "119bce0cee75b2c95efa7f2155cdbd8cfeced4f5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
