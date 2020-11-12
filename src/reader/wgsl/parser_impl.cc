@@ -872,7 +872,8 @@ Maybe<ast::type::Type*> ParserImpl::type_decl() {
   if (match(Token::Type::kIdentifier)) {
     auto* ty = get_constructed(t.to_str());
     if (ty == nullptr)
-      return add_error(t, "unknown constructed type '" + t.to_str() + "'");
+      return add_error(t,
+                       "v-0007: unknown constructed type '" + t.to_str() + "'");
 
     return ty;
   }
