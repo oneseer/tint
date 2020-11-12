@@ -36,7 +36,7 @@ TEST_F(MslGeneratorImplTest, EmitExpression_Bitcast) {
   ast::Module m;
   GeneratorImpl g(&m);
   ASSERT_TRUE(g.EmitExpression(&bitcast)) << g.error();
-  EXPECT_EQ(g.result(), "as_type<float>(id)");
+  EXPECT_EQ(g.result(), "as_type<float>(tint_6964)");
 }
 
 }  // namespace

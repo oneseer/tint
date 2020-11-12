@@ -66,12 +66,12 @@ TEST_F(MslGeneratorImplTest, Emit_LoopWithContinuing) {
 
   ASSERT_TRUE(g.EmitStatement(&l)) << g.error();
   EXPECT_EQ(g.result(), R"(  {
-    bool tint_msl_is_first_1 = true;
+    bool tint_74696e745f6d736c5f69735f66697273745f31 = true;
     for(;;) {
-      if (!tint_msl_is_first_1) {
+      if (!tint_74696e745f6d736c5f69735f66697273745f31) {
         return;
       }
-      tint_msl_is_first_1 = false;
+      tint_74696e745f6d736c5f69735f66697273745f31 = false;
 
       discard_fragment();
     }
@@ -109,20 +109,20 @@ TEST_F(MslGeneratorImplTest, Emit_LoopNestedWithContinuing) {
 
   ASSERT_TRUE(g.EmitStatement(&outer)) << g.error();
   EXPECT_EQ(g.result(), R"(  {
-    bool tint_msl_is_first_1 = true;
+    bool tint_74696e745f6d736c5f69735f66697273745f31 = true;
     for(;;) {
-      if (!tint_msl_is_first_1) {
-        lhs = rhs;
+      if (!tint_74696e745f6d736c5f69735f66697273745f31) {
+        tint_6c6873 = tint_726873;
       }
-      tint_msl_is_first_1 = false;
+      tint_74696e745f6d736c5f69735f66697273745f31 = false;
 
       {
-        bool tint_msl_is_first_2 = true;
+        bool tint_74696e745f6d736c5f69735f66697273745f32 = true;
         for(;;) {
-          if (!tint_msl_is_first_2) {
+          if (!tint_74696e745f6d736c5f69735f66697273745f32) {
             return;
           }
-          tint_msl_is_first_2 = false;
+          tint_74696e745f6d736c5f69735f66697273745f32 = false;
 
           discard_fragment();
         }
@@ -182,17 +182,17 @@ TEST_F(MslGeneratorImplTest, Emit_LoopWithVarUsedInContinuing) {
 
   ASSERT_TRUE(g.EmitStatement(&outer)) << g.error();
   EXPECT_EQ(g.result(), R"(  {
-    bool tint_msl_is_first_1 = true;
-    float lhs;
-    float other;
+    bool tint_74696e745f6d736c5f69735f66697273745f31 = true;
+    float tint_6c6873;
+    float tint_6f74686572;
     for(;;) {
-      if (!tint_msl_is_first_1) {
-        lhs = rhs;
+      if (!tint_74696e745f6d736c5f69735f66697273745f31) {
+        tint_6c6873 = tint_726873;
       }
-      tint_msl_is_first_1 = false;
+      tint_74696e745f6d736c5f69735f66697273745f31 = false;
 
-      lhs = 2.40000010f;
-      other = 0.0f;
+      tint_6c6873 = 2.40000010f;
+      tint_6f74686572 = 0.0f;
     }
   }
 )");

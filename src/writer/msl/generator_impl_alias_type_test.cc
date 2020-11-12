@@ -37,18 +37,7 @@ TEST_F(MslGeneratorImplTest, EmitConstructedType_F32) {
   ast::Module m;
   GeneratorImpl g(&m);
   ASSERT_TRUE(g.EmitConstructedType(&alias)) << g.error();
-  EXPECT_EQ(g.result(), R"(typedef float a;
-)");
-}
-
-TEST_F(MslGeneratorImplTest, EmitConstructedType_NameCollision) {
-  ast::type::F32Type f32;
-  ast::type::AliasType alias("float", &f32);
-
-  ast::Module m;
-  GeneratorImpl g(&m);
-  ASSERT_TRUE(g.EmitConstructedType(&alias)) << g.error();
-  EXPECT_EQ(g.result(), R"(typedef float float_tint_0;
+  EXPECT_EQ(g.result(), R"(typedef float tint_61;
 )");
 }
 
@@ -74,9 +63,9 @@ TEST_F(MslGeneratorImplTest, EmitConstructedType_Struct) {
   ast::Module m;
   GeneratorImpl g(&m);
   ASSERT_TRUE(g.EmitConstructedType(&s)) << g.error();
-  EXPECT_EQ(g.result(), R"(struct a {
-  float a;
-  int b;
+  EXPECT_EQ(g.result(), R"(struct tint_61 {
+  float tint_61;
+  int tint_62;
 };
 )");
 }
@@ -104,7 +93,7 @@ TEST_F(MslGeneratorImplTest, EmitConstructedType_AliasStructIdent) {
   ast::Module m;
   GeneratorImpl g(&m);
   ASSERT_TRUE(g.EmitConstructedType(&alias)) << g.error();
-  EXPECT_EQ(g.result(), R"(typedef b a;
+  EXPECT_EQ(g.result(), R"(typedef tint_62 tint_61;
 )");
 }
 

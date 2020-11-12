@@ -41,7 +41,7 @@ TEST_F(MslGeneratorImplTest, EmitExpression_ArrayAccessor) {
   ast::Module m;
   GeneratorImpl g(&m);
   ASSERT_TRUE(g.EmitExpression(&expr)) << g.error();
-  EXPECT_EQ(g.result(), "ary[5]");
+  EXPECT_EQ(g.result(), "tint_617279[5]");
 }
 
 TEST_F(MslGeneratorImplTest, EmitArrayAccessor) {
@@ -53,7 +53,7 @@ TEST_F(MslGeneratorImplTest, EmitArrayAccessor) {
   ast::Module m;
   GeneratorImpl g(&m);
   ASSERT_TRUE(g.EmitArrayAccessor(&expr)) << g.error();
-  EXPECT_EQ(g.result(), "ary[idx]");
+  EXPECT_EQ(g.result(), "tint_617279[tint_696478]");
 }
 
 }  // namespace

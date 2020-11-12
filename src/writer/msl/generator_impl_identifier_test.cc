@@ -30,16 +30,7 @@ TEST_F(MslGeneratorImplTest, EmitIdentifierExpression) {
   ast::Module m;
   GeneratorImpl g(&m);
   ASSERT_TRUE(g.EmitExpression(&i)) << g.error();
-  EXPECT_EQ(g.result(), "foo");
-}
-
-TEST_F(MslGeneratorImplTest, EmitIdentifierExpression_Single_WithCollision) {
-  ast::IdentifierExpression i("virtual");
-
-  ast::Module m;
-  GeneratorImpl g(&m);
-  ASSERT_TRUE(g.EmitExpression(&i)) << g.error();
-  EXPECT_EQ(g.result(), "virtual_tint_0");
+  EXPECT_EQ(g.result(), "tint_666f6f");
 }
 
 }  // namespace

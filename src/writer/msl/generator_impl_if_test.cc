@@ -39,7 +39,7 @@ TEST_F(MslGeneratorImplTest, Emit_If) {
   g.increment_indent();
 
   ASSERT_TRUE(g.EmitStatement(&i)) << g.error();
-  EXPECT_EQ(g.result(), R"(  if (cond) {
+  EXPECT_EQ(g.result(), R"(  if (tint_636f6e64) {
     return;
   }
 )");
@@ -66,9 +66,9 @@ TEST_F(MslGeneratorImplTest, Emit_IfWithElseIf) {
   g.increment_indent();
 
   ASSERT_TRUE(g.EmitStatement(&i)) << g.error();
-  EXPECT_EQ(g.result(), R"(  if (cond) {
+  EXPECT_EQ(g.result(), R"(  if (tint_636f6e64) {
     return;
-  } else if (else_cond) {
+  } else if (tint_656c73655f636f6e64) {
     return;
   }
 )");
@@ -93,7 +93,7 @@ TEST_F(MslGeneratorImplTest, Emit_IfWithElse) {
   g.increment_indent();
 
   ASSERT_TRUE(g.EmitStatement(&i)) << g.error();
-  EXPECT_EQ(g.result(), R"(  if (cond) {
+  EXPECT_EQ(g.result(), R"(  if (tint_636f6e64) {
     return;
   } else {
     return;
@@ -127,9 +127,9 @@ TEST_F(MslGeneratorImplTest, Emit_IfWithMultiple) {
   g.increment_indent();
 
   ASSERT_TRUE(g.EmitStatement(&i)) << g.error();
-  EXPECT_EQ(g.result(), R"(  if (cond) {
+  EXPECT_EQ(g.result(), R"(  if (tint_636f6e64) {
     return;
-  } else if (else_cond) {
+  } else if (tint_656c73655f636f6e64) {
     return;
   } else {
     return;

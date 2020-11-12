@@ -59,7 +59,7 @@ TEST_F(MslGeneratorImplTest, Emit_Switch) {
   g.increment_indent();
 
   ASSERT_TRUE(g.EmitStatement(&s)) << g.error();
-  EXPECT_EQ(g.result(), R"(  switch(cond) {
+  EXPECT_EQ(g.result(), R"(  switch(tint_636f6e64) {
     case 5: {
       break;
     }

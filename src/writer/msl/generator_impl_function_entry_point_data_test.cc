@@ -94,9 +94,9 @@ TEST_F(MslGeneratorImplTest, Emit_Function_EntryPointData_Vertex_Input) {
 
   GeneratorImpl g(&mod);
   ASSERT_TRUE(g.EmitEntryPointData(func_ptr)) << g.error();
-  EXPECT_EQ(g.result(), R"(struct vtx_main_in {
-  float foo [[attribute(0)]];
-  int bar [[attribute(1)]];
+  EXPECT_EQ(g.result(), R"(struct tint_7674785f6d61696e5f696e {
+  float tint_666f6f [[attribute(0)]];
+  int tint_626172 [[attribute(1)]];
 };
 
 )");
@@ -157,9 +157,9 @@ TEST_F(MslGeneratorImplTest, Emit_Function_EntryPointData_Vertex_Output) {
 
   GeneratorImpl g(&mod);
   ASSERT_TRUE(g.EmitEntryPointData(func_ptr)) << g.error();
-  EXPECT_EQ(g.result(), R"(struct vtx_main_out {
-  float foo [[user(locn0)]];
-  int bar [[user(locn1)]];
+  EXPECT_EQ(g.result(), R"(struct tint_7674785f6d61696e5f6f7574 {
+  float tint_666f6f [[user(locn0)]];
+  int tint_626172 [[user(locn1)]];
 };
 
 )");
@@ -219,9 +219,9 @@ TEST_F(MslGeneratorImplTest, Emit_Function_EntryPointData_Fragment_Input) {
 
   GeneratorImpl g(&mod);
   ASSERT_TRUE(g.EmitEntryPointData(func_ptr)) << g.error();
-  EXPECT_EQ(g.result(), R"(struct main_in {
-  float foo [[user(locn0)]];
-  int bar [[user(locn1)]];
+  EXPECT_EQ(g.result(), R"(struct tint_6d61696e5f696e {
+  float tint_666f6f [[user(locn0)]];
+  int tint_626172 [[user(locn1)]];
 };
 
 )");
@@ -281,9 +281,9 @@ TEST_F(MslGeneratorImplTest, Emit_Function_EntryPointData_Fragment_Output) {
 
   GeneratorImpl g(&mod);
   ASSERT_TRUE(g.EmitEntryPointData(func_ptr)) << g.error();
-  EXPECT_EQ(g.result(), R"(struct main_out {
-  float foo [[color(0)]];
-  int bar [[color(1)]];
+  EXPECT_EQ(g.result(), R"(struct tint_6d61696e5f6f7574 {
+  float tint_666f6f [[color(0)]];
+  int tint_626172 [[color(1)]];
 };
 
 )");
@@ -458,8 +458,8 @@ TEST_F(MslGeneratorImplTest, Emit_Function_EntryPointData_Builtins) {
 
   GeneratorImpl g(&mod);
   ASSERT_TRUE(g.EmitEntryPointData(func_ptr)) << g.error();
-  EXPECT_EQ(g.result(), R"(struct main_out {
-  float depth [[depth(any)]];
+  EXPECT_EQ(g.result(), R"(struct tint_6d61696e5f6f7574 {
+  float tint_6465707468 [[depth(any)]];
 };
 
 )");

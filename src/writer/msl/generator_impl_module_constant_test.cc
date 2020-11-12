@@ -55,9 +55,9 @@ TEST_F(MslGeneratorImplTest, Emit_ModuleConstant) {
   ast::Module m;
   GeneratorImpl g(&m);
   ASSERT_TRUE(g.EmitProgramConstVariable(var.get())) << g.error();
-  EXPECT_EQ(
-      g.result(),
-      "constant float pos[3] = {1.00000000f, 2.00000000f, 3.00000000f};\n");
+  EXPECT_EQ(g.result(),
+            "constant float tint_706f73[3] = {1.00000000f, 2.00000000f, "
+            "3.00000000f};\n");
 }
 
 TEST_F(MslGeneratorImplTest, Emit_SpecConstant) {
@@ -76,7 +76,8 @@ TEST_F(MslGeneratorImplTest, Emit_SpecConstant) {
   ast::Module m;
   GeneratorImpl g(&m);
   ASSERT_TRUE(g.EmitProgramConstVariable(var.get())) << g.error();
-  EXPECT_EQ(g.result(), "constant float pos [[function_constant(23)]];\n");
+  EXPECT_EQ(g.result(),
+            "constant float tint_706f73 [[function_constant(23)]];\n");
 }
 
 }  // namespace

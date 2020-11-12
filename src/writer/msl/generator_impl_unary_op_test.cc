@@ -44,7 +44,7 @@ TEST_P(MslUnaryOpTest, Emit) {
   ast::Module m;
   GeneratorImpl g(&m);
   ASSERT_TRUE(g.EmitExpression(&op)) << g.error();
-  EXPECT_EQ(g.result(), std::string(params.name) + "(expr)");
+  EXPECT_EQ(g.result(), std::string(params.name) + "(tint_65787072)");
 }
 INSTANTIATE_TEST_SUITE_P(MslGeneratorImplTest,
                          MslUnaryOpTest,

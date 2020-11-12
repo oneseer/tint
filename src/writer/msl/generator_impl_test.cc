@@ -37,7 +37,6 @@
 #include "src/ast/type/u32_type.h"
 #include "src/ast/type/vector_type.h"
 #include "src/ast/type/void_type.h"
-#include "src/writer/msl/namer.h"
 
 namespace tint {
 namespace writer {
@@ -61,7 +60,7 @@ TEST_F(MslGeneratorImplTest, Generate) {
   ASSERT_TRUE(g.Generate()) << g.error();
   EXPECT_EQ(g.result(), R"(#include <metal_stdlib>
 
-kernel void my_func() {
+kernel void tint_6d795f66756e63() {
 }
 
 )");
@@ -70,28 +69,7 @@ kernel void my_func() {
 TEST_F(MslGeneratorImplTest, InputStructName) {
   ast::Module m;
   GeneratorImpl g(&m);
-  ASSERT_EQ(g.generate_name("func_main_in"), "func_main_in");
-}
-
-TEST_F(MslGeneratorImplTest, InputStructName_ConflictWithExisting) {
-  ast::Module m;
-  GeneratorImpl g(&m);
-
-  // Register the struct name as existing.
-  auto* namer = g.namer_for_testing();
-  namer->NameFor("func_main_out");
-
-  ASSERT_EQ(g.generate_name("func_main_out"), "func_main_out_0");
-}
-
-TEST_F(MslGeneratorImplTest, NameConflictWith_InputStructName) {
-  ast::Module m;
-  GeneratorImpl g(&m);
-  ASSERT_EQ(g.generate_name("func_main_in"), "func_main_in");
-
-  ast::IdentifierExpression ident("func_main_in");
-  ASSERT_TRUE(g.EmitIdentifier(&ident));
-  EXPECT_EQ(g.result(), "func_main_in_0");
+  ASSERT_EQ(g.generate_name("func_main_in"), "tint_66756e635f6d61696e5f696e");
 }
 
 struct MslBuiltinData {
