@@ -61,8 +61,13 @@ class Builder {
   };
 
   /// Constructor
+  /// DEPRECATED
   /// @param mod the module to generate from
   explicit Builder(ast::Module* mod);
+  /// Constructor
+  /// @param ctx the context
+  /// @param mod the module to generate from
+  Builder(Context* ctx, ast::Module* mod);
   ~Builder();
 
   /// Generates the SPIR-V instructions for the given module
@@ -469,6 +474,8 @@ class Builder {
     return func_name_to_id_[name];
   }
 
+  Context* ctx_ = nullptr;
+  bool context_is_owned_ = false;
   ast::Module* mod_;
   std::string error_;
   Namer namer_;

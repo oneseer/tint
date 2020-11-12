@@ -36,8 +36,9 @@ namespace hlsl {
 class GeneratorImpl {
  public:
   /// Constructor
+  /// @param ctx the context object
   /// @param module the module to generate
-  explicit GeneratorImpl(ast::Module* module);
+  GeneratorImpl(Context* ctx, ast::Module* module);
   ~GeneratorImpl();
 
   /// Increment the emitter indent level
@@ -371,6 +372,7 @@ class GeneratorImpl {
   size_t indent_ = 0;
 
   Namer namer_;
+  Context* ctx_ = nullptr;
   ast::Module* module_ = nullptr;
   std::string current_ep_name_;
   bool generating_entry_point_ = false;

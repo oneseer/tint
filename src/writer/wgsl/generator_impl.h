@@ -38,7 +38,7 @@ namespace wgsl {
 class GeneratorImpl : public TextGenerator {
  public:
   /// Constructor
-  GeneratorImpl();
+  explicit GeneratorImpl(Context* ctx);
   ~GeneratorImpl();
 
   /// Generates the result data

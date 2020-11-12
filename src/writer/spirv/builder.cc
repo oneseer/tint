@@ -270,9 +270,16 @@ Builder::AccessorInfo::AccessorInfo() : source_id(0), source_type(nullptr) {}
 
 Builder::AccessorInfo::~AccessorInfo() {}
 
-Builder::Builder(ast::Module* mod) : mod_(mod), scope_stack_({}) {}
+Builder::Builder(ast::Module* mod) : ctx_(new Context()), context_is_owned_(true), mod_(mod), scope_stack_({}) {}
 
-Builder::~Builder() = default;
+Builder::Builder(Context* ctx, ast::Module* mod) : ctx_(ctx), context_is_owned_(false), mod_(mod), scope_stack_({}) {
+  assert(ctx_);
+}
+
+Builder::~Builder() {
+  if (context_is_owned_)
+    delete ctx_;
+}
 
 bool Builder::Build() {
   push_capability(SpvCapabilityShader);

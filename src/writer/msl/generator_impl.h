@@ -37,8 +37,9 @@ namespace msl {
 class GeneratorImpl : public TextGenerator {
  public:
   /// Constructor
+  /// @param ctx the context
   /// @param module the module to generate
-  explicit GeneratorImpl(ast::Module* module);
+  GeneratorImpl(Context* ctx, ast::Module* module);
   ~GeneratorImpl();
 
   /// @returns true on successful generation; false otherwise
