@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b97372dd_78088777",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 875,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2020-11-12T21:08:18Z",
+      "side": 0,
+      "message": "v-0005 is currently redundant (we refer to both variables and functions as identifiers and use v-0006).\nMy plan is to submit a change to wgsl spec to change \"v-0005: Functions must be defined before use\" to \"v-0005: Types must be defined before use\".",
+      "revId": "1980095da7f4325ab474166ab84ebe953afe80c3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
