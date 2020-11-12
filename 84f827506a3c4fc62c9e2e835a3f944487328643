@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "387eda3e_b7a1172d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2020-11-12T11:45:20Z",
+      "side": 1,
+      "message": "Can we revert this CL? It makes the roll of Tint into Dawn fail but the revert doesn\u0027t apply cleanly.",
+      "revId": "84f827506a3c4fc62c9e2e835a3f944487328643",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
