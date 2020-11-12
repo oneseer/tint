@@ -16,6 +16,24 @@
       "message": "What do you think of this error message? for example:   \n   [[stage(vertex)]]\n   fn main() -\u003e void {\n     var f : f32;\n     f.x \u003d 4.0;\n     return;\n   }\ncurrent output: Type Determination: 18:9: v-0007: struct member x not found\nsuggested output: Type Determination: 18:9: v-0007: f does not have a member x\n\nI\u0027m making the suggestion because f could be a vector and f.x could be a swizzling.\n\nHowever I couldn\u0027t find an easy way to print the expr (here it\u0027s f). Any suggestions?\n\ndo you think we need another error number for this types of errors? v-0007 is \"Structures must be defined before use\"",
       "revId": "f16dfeb01544d472a88991c59539d8b704c87e2b",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6188af86_6eec97e3",
+        "filename": "src/type_determiner.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 990,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-12T14:35:52Z",
+      "side": 0,
+      "message": "Hm, that error seems weird to me. For some reason the type determiner things the result type is a structure, which it shouldn\u0027t be? I would have expected it to take the non-struct and non-vector path which would have output: `invalid type \" + data_type-\u003etype_name() + \" in member accessor` which also isn\u0027t great but a bit better.\n\nCan you try to see what is causing us to take the `data_type-\u003eIsStruct()` path of `TypeDeterminer::DetermineMemberAccessor`?\n\nIn theory, that `f` in this case the `expr-\u003estructure()` will be an IdentifierExpression and the `f` is the `name`.",
+      "parentUuid": "320f3cfc_6ee606a8",
+      "revId": "f16dfeb01544d472a88991c59539d8b704c87e2b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
