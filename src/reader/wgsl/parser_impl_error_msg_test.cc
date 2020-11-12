@@ -773,7 +773,7 @@ TEST_F(ParserImplErrorTest, GlobalDeclTypeAliasMissingSemicolon) {
 
 TEST_F(ParserImplErrorTest, GlobalDeclTypeInvalid) {
   EXPECT("var x : fish;",
-         "test.wgsl:1:9 error: unknown constructed type 'fish'\n"
+         "test.wgsl:1:9 error: v-0005: unknown constructed type 'fish'\n"
          "var x : fish;\n"
          "        ^^^^\n");
 }
