@@ -16,6 +16,46 @@
       "message": "PTAL.",
       "revId": "d0ba7b67883145b919d4fd37b87a3616e083291f",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69bcdba5_4ec86dd6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-11-12T18:37:10Z",
+      "side": 1,
+      "message": "Looks good so far. Bots aren\u0027t happy though!",
+      "revId": "d0ba7b67883145b919d4fd37b87a3616e083291f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a109e6e_703fd9f6",
+        "filename": "src/ast/builder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-11-12T18:37:10Z",
+      "side": 1,
+      "message": "Do you think we\u0027ll ever want to switch contexts? It might be saner to just have ctx_ be immutable.",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 48
+      },
+      "revId": "d0ba7b67883145b919d4fd37b87a3616e083291f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
