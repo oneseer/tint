@@ -52,6 +52,24 @@
       "parentUuid": "6188af86_6eec97e3",
       "revId": "f16dfeb01544d472a88991c59539d8b704c87e2b",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c800c86_4efd09be",
+        "filename": "src/type_determiner.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 990,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-12T15:38:58Z",
+      "side": 0,
+      "message": "Ok, that makes more sense. The error message is still bad, but makes sense now, heh. It should probably be something along the lines of invalid use of member accessor on a non-vector or something.",
+      "parentUuid": "a0957891_61d50cb7",
+      "revId": "f16dfeb01544d472a88991c59539d8b704c87e2b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
