@@ -98,6 +98,30 @@
       },
       "revId": "d0ba7b67883145b919d4fd37b87a3616e083291f",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0764cde_35a1e1cb",
+        "filename": "src/ast/builder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-11-12T19:24:22Z",
+      "side": 1,
+      "message": "Does:\n\n   IntrinsicBuilderTest() : Builder(\u0026ctx) {}\n\nWarn about initialization order?",
+      "parentUuid": "8d0bd90c_f2150448",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 48
+      },
+      "revId": "d0ba7b67883145b919d4fd37b87a3616e083291f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
