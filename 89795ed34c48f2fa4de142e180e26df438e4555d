@@ -16,6 +16,23 @@
       "message": "PTAL. I believe this should fix the Dawn roll. Please don\u0027t land, as I\u0027m waiting for Eric to tell me the bots have been updated to run the Dawn CQ, but please review so it\u0027s ready to land.",
       "revId": "89795ed34c48f2fa4de142e180e26df438e4555d",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e928f18_0aa0be18",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-12T15:28:20Z",
+      "side": 1,
+      "message": "Actually, I guess we can land this as the autoroller is off, just need to run the roller after it\u0027s updated.",
+      "revId": "89795ed34c48f2fa4de142e180e26df438e4555d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
