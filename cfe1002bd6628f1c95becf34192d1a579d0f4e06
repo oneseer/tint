@@ -16,6 +16,126 @@
       "message": "PTAL",
       "revId": "cfe1002bd6628f1c95becf34192d1a579d0f4e06",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8175b5d4_1c2d9681",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-11-12T15:06:41Z",
+      "side": 1,
+      "message": "Looking good.\nS",
+      "revId": "cfe1002bd6628f1c95becf34192d1a579d0f4e06",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4389ac3_09e985c4",
+        "filename": "src/inspector/inspector.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-11-12T15:06:41Z",
+      "side": 1,
+      "message": "nit: Suggest saying  \"Component type of the texture\u0027s data\"\nPerhaps also: \"Same as the Sampled Type parameter in SPIR-V OpTypeImage.\"",
+      "range": {
+        "startLine": 54,
+        "startChar": 6,
+        "endLine": 54,
+        "endChar": 23
+      },
+      "revId": "cfe1002bd6628f1c95becf34192d1a579d0f4e06",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83006749_2dc87694",
+        "filename": "src/inspector/inspector.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-11-12T15:06:41Z",
+      "side": 1,
+      "message": "This name is going to be confusing down the road.\n\nCan I suggest \"SampledKind\" instead?\n\nDown the road you\u0027ll have storage textures too.\nA storage texture with texel format rgba8snorm  will still have a kFloat SampledKind.\n\nSo \"Kind\" gets at the difference between float, unsigned int, and signed int without committing to bit widths or precisions.  It\u0027s not a full \"type\" in a programming language sense.",
+      "range": {
+        "startLine": 55,
+        "startChar": 13,
+        "endLine": 55,
+        "endChar": 24
+      },
+      "revId": "cfe1002bd6628f1c95becf34192d1a579d0f4e06",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee94763e_a6c3b707",
+        "filename": "src/inspector/inspector_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1933,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-11-12T15:06:41Z",
+      "side": 1,
+      "message": "Also make sure GetMultiSampledTextureResourceBindings returns an empty result.",
+      "range": {
+        "startLine": 1933,
+        "startChar": 1,
+        "endLine": 1933,
+        "endChar": 67
+      },
+      "revId": "cfe1002bd6628f1c95becf34192d1a579d0f4e06",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c6c4dd7_868f624e",
+        "filename": "src/inspector/inspector_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2052,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-11-12T15:06:41Z",
+      "side": 1,
+      "message": "Also make sure GetSampledTextureResourceBindings returns an empty result.",
+      "revId": "cfe1002bd6628f1c95becf34192d1a579d0f4e06",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37edaa13_9992c202",
+        "filename": "src/inspector/inspector_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2065,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-11-12T15:06:41Z",
+      "side": 1,
+      "message": "Multisampled textures only exist for 2D and 2D array at best.\nCovering the whole axes if dimensions is overkill here.",
+      "revId": "cfe1002bd6628f1c95becf34192d1a579d0f4e06",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
