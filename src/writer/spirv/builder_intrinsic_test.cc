@@ -52,6 +52,55 @@ namespace {
 
 class IntrinsicBuilderTest : public testing::Test {
  protected:
+  /// `i32` is a type alias to `int`
+  using i32 = int;
+  /// `u32` is a type alias to `unsigned int`
+  using u32 = unsigned int;
+  /// `f32` is a type alias to `float`
+  using f32 = float;
+
+  class Types {
+   public:
+    Types(TypeManager* tm) : tm_(tm) {}
+
+    /// A boolean type
+    ast::type::BoolType bool_;
+    /// A f32 type
+    ast::type::F32Type f32;
+    /// A i32 type
+    ast::type::I32Type i32;
+    /// A u32 type
+    ast::type::U32Type u32;
+    /// A void type
+    ast::type::VoidType void_;
+
+    /// @return the tint AST type for the C type `T`.
+    template <typename T>
+    ast::type::Type* of();
+
+    /// @return the tint AST type for a 2-element vector of the C type `T`.
+    template <typename T>
+    ast::type::Type* vec2();
+
+    /// @return the tint AST type for a 3-element vector of the C type `T`.
+    template <typename T>
+    ast::type::Type* vec3();
+
+    /// @return the tint AST type for a 4-element vector of the C type `T`.
+    template <typename T>
+    ast::type::Type* vec4();
+
+    /// CToAST<T> is specialized for various `T` types.
+    /// CToAST<T> contains a single static `get()` method for obtaining the
+    /// corresponding AST type for the C type `T`. `get()` has the signature:
+    /// `   static ast::type::Type* get(Types* t)`
+    template <typename T>
+    struct CToAST {};
+
+   private:
+    TypeManager* tm_;
+  };
+
   /// @return expr
   std::unique_ptr<ast::Expression> make_expr(
       std::unique_ptr<ast::Expression> expr) {
@@ -69,18 +118,18 @@ class IntrinsicBuilderTest : public testing::Test {
   /// @return a FloatLiteral with the given value
   std::unique_ptr<ast::ScalarConstructorExpression> make_expr(float value) {
     return std::make_unique<ast::ScalarConstructorExpression>(
-        std::make_unique<ast::FloatLiteral>(&f32, value));
+        std::make_unique<ast::FloatLiteral>(&ty.f32, value));
   }
   /// @return a SintLiteral with the given value
   std::unique_ptr<ast::ScalarConstructorExpression> make_expr(int value) {
     return std::make_unique<ast::ScalarConstructorExpression>(
-        std::make_unique<ast::SintLiteral>(&i32, value));
+        std::make_unique<ast::SintLiteral>(&ty.i32, value));
   }
   /// @return a UintLiteral with the given value
   std::unique_ptr<ast::ScalarConstructorExpression> make_expr(
       unsigned int value) {
     return std::make_unique<ast::ScalarConstructorExpression>(
-        std::make_unique<ast::UintLiteral>(&u32, value));
+        std::make_unique<ast::UintLiteral>(&ty.u32, value));
   }
 
   /// Converts `arg` to an `ast::Expression` using `make_expr()`, then appends
@@ -100,12 +149,50 @@ class IntrinsicBuilderTest : public testing::Test {
 
   /// @return an `ast::TypeConstructorExpression` of type `ty`, with the values
   /// of `args` converted to `ast::Expression`s using `make_expr()`
-  template <typename... ARGS>
-  std::unique_ptr<ast::TypeConstructorExpression> construct(ast::type::Type& ty,
-                                                            ARGS&&... args) {
+  template <typename T, typename... ARGS>
+  std::unique_ptr<ast::TypeConstructorExpression> construct(ARGS&&... args) {
     ast::ExpressionList vals;
     append_expr(vals, std::forward<ARGS>(args)...);
-    return std::make_unique<ast::TypeConstructorExpression>(&ty,
+    return std::make_unique<ast::TypeConstructorExpression>(ty.of<T>(),
+                                                            std::move(vals));
+  }
+
+  /// @return an `ast::TypeConstructorExpression` of a 2-element vector of type
+  /// `T`, constructed with the values `x` and `y`.
+  template <typename T>
+  std::unique_ptr<ast::TypeConstructorExpression> vec2(T&& x, T&& y) {
+    ast::ExpressionList vals;
+    vals.emplace_back(make_expr(std::move(x)));
+    vals.emplace_back(make_expr(std::move(y)));
+    return std::make_unique<ast::TypeConstructorExpression>(ty.vec2<T>(),
+                                                            std::move(vals));
+  }
+
+  /// @return an `ast::TypeConstructorExpression` of a 3-element vector of type
+  /// `T`, constructed with the values `x`, `y` and `z`.
+  template <typename T>
+  std::unique_ptr<ast::TypeConstructorExpression> vec3(T&& x, T&& y, T&& z) {
+    ast::ExpressionList vals;
+    vals.emplace_back(make_expr(std::move(x)));
+    vals.emplace_back(make_expr(std::move(y)));
+    vals.emplace_back(make_expr(std::move(z)));
+    return std::make_unique<ast::TypeConstructorExpression>(ty.vec3<T>(),
+                                                            std::move(vals));
+  }
+
+  /// @return an `ast::TypeConstructorExpression` of a 4-element vector of type
+  /// `T`, constructed with the values `x`, `y`, `z` and `w`.
+  template <typename T>
+  std::unique_ptr<ast::TypeConstructorExpression> vec4(T&& x,
+                                                       T&& y,
+                                                       T&& z,
+                                                       T&& w) {
+    ast::ExpressionList vals;
+    vals.emplace_back(make_expr(std::move(x)));
+    vals.emplace_back(make_expr(std::move(y)));
+    vals.emplace_back(make_expr(std::move(z)));
+    vals.emplace_back(make_expr(std::move(w)));
+    return std::make_unique<ast::TypeConstructorExpression>(ty.vec4<T>(),
                                                             std::move(vals));
   }
 
@@ -132,13 +219,40 @@ class IntrinsicBuilderTest : public testing::Test {
   ast::Module mod;
   TypeDeterminer td{&ctx, &mod};
   Builder b{&mod};
-
-  ast::type::VoidType void_type;
-  ast::type::BoolType bool_type;
-  ast::type::F32Type f32;
-  ast::type::I32Type i32;
-  ast::type::U32Type u32;
+  Types ty{&ctx.type_mgr()};
 };
+
+template <typename T>
+ast::type::Type* IntrinsicBuilderTest::Types::of() {
+  return CToAST<T>::get(this);
+}
+
+template <typename T>
+ast::type::Type* IntrinsicBuilderTest::Types::vec2() {
+  return tm_->Get(std::make_unique<ast::type::VectorType>(of<T>(), 2));
+}
+template <typename T>
+ast::type::Type* IntrinsicBuilderTest::Types::vec3() {
+  return tm_->Get(std::make_unique<ast::type::VectorType>(of<T>(), 3));
+}
+template <typename T>
+ast::type::Type* IntrinsicBuilderTest::Types::vec4() {
+  return tm_->Get(std::make_unique<ast::type::VectorType>(of<T>(), 4));
+}
+
+// clang-format off
+template <> struct IntrinsicBuilderTest::Types::CToAST<IntrinsicBuilderTest::i32> { static ast::type::Type* get(Types* t) { return &t->i32; } };
+template <> struct IntrinsicBuilderTest::Types::CToAST<IntrinsicBuilderTest::u32> { static ast::type::Type* get(Types* t) { return &t->u32; } };
+template <> struct IntrinsicBuilderTest::Types::CToAST<IntrinsicBuilderTest::f32> { static ast::type::Type* get(Types* t) { return &t->f32; } };
+template <> struct IntrinsicBuilderTest::Types::CToAST<bool> { static ast::type::Type* get(Types* t) { return &t->bool_; } };
+template <> struct IntrinsicBuilderTest::Types::CToAST<void> { static ast::type::Type* get(Types* t) { return &t->void_; } };
+// clang-format on
+
+TEST_F(IntrinsicBuilderTest, HACK_DISABLE_UNUSED_METHOD_WARNING) {
+  vec4<f32>(1.0f, 1.0f, 1.0f, 1.0f);
+  construct<f32>(1.0f);
+  ty.of<void>();
+}
 
 template <typename T>
 class IntrinsicBuilderTestWithParam : public IntrinsicBuilderTest,
@@ -157,9 +271,7 @@ using IntrinsicBoolTest = IntrinsicBuilderTestWithParam<IntrinsicData>;
 TEST_P(IntrinsicBoolTest, Call_Bool) {
   auto param = GetParam();
 
-  ast::type::VectorType vec3(&bool_type, 3);
-
-  auto var = make_var("v", ast::StorageClass::kPrivate, &vec3);
+  auto var = make_var("v", ast::StorageClass::kPrivate, ty.vec3<bool>());
 
   auto expr = call_expr(param.name, "v");
 
@@ -189,7 +301,7 @@ using IntrinsicFloatTest = IntrinsicBuilderTestWithParam<IntrinsicData>;
 TEST_P(IntrinsicFloatTest, Call_Float_Scalar) {
   auto param = GetParam();
 
-  auto var = make_var("v", ast::StorageClass::kPrivate, &f32);
+  auto var = make_var("v", ast::StorageClass::kPrivate, &ty.f32);
 
   auto expr = call_expr(param.name, "v");
 
@@ -214,9 +326,7 @@ TEST_P(IntrinsicFloatTest, Call_Float_Scalar) {
 TEST_P(IntrinsicFloatTest, Call_Float_Vector) {
   auto param = GetParam();
 
-  ast::type::VectorType vec3(&f32, 3);
-
-  auto var = make_var("v", ast::StorageClass::kPrivate, &vec3);
+  auto var = make_var("v", ast::StorageClass::kPrivate, ty.vec3<f32>());
 
   auto expr = call_expr(param.name, "v");
 
@@ -248,7 +358,7 @@ using IntrinsicIntTest = IntrinsicBuilderTestWithParam<IntrinsicData>;
 TEST_P(IntrinsicIntTest, Call_SInt_Scalar) {
   auto param = GetParam();
 
-  auto var = make_var("v", ast::StorageClass::kPrivate, &i32);
+  auto var = make_var("v", ast::StorageClass::kPrivate, &ty.i32);
 
   auto expr = call_expr(param.name, "v");
 
@@ -272,9 +382,7 @@ TEST_P(IntrinsicIntTest, Call_SInt_Scalar) {
 TEST_P(IntrinsicIntTest, Call_SInt_Vector) {
   auto param = GetParam();
 
-  ast::type::VectorType vec3(&i32, 3);
-
-  auto var = make_var("v", ast::StorageClass::kPrivate, &vec3);
+  auto var = make_var("v", ast::StorageClass::kPrivate, ty.vec3<i32>());
 
   auto expr = call_expr(param.name, "v");
 
@@ -299,7 +407,7 @@ TEST_P(IntrinsicIntTest, Call_SInt_Vector) {
 TEST_P(IntrinsicIntTest, Call_UInt_Scalar) {
   auto param = GetParam();
 
-  auto var = make_var("v", ast::StorageClass::kPrivate, &u32);
+  auto var = make_var("v", ast::StorageClass::kPrivate, &ty.u32);
 
   auto expr = call_expr(param.name, "v");
 
@@ -323,9 +431,7 @@ TEST_P(IntrinsicIntTest, Call_UInt_Scalar) {
 TEST_P(IntrinsicIntTest, Call_UInt_Vector) {
   auto param = GetParam();
 
-  ast::type::VectorType vec3(&u32, 3);
-
-  auto var = make_var("v", ast::StorageClass::kPrivate, &vec3);
+  auto var = make_var("v", ast::StorageClass::kPrivate, ty.vec3<u32>());
 
   auto expr = call_expr(param.name, "v");
 
@@ -353,9 +459,7 @@ INSTANTIATE_TEST_SUITE_P(
                     IntrinsicData{"reverseBits", "OpBitReverse"}));
 
 TEST_F(IntrinsicBuilderTest, Call_Dot) {
-  ast::type::VectorType vec3(&f32, 3);
-
-  auto var = make_var("v", ast::StorageClass::kPrivate, &vec3);
+  auto var = make_var("v", ast::StorageClass::kPrivate, ty.vec3<f32>());
 
   auto expr = call_expr("dot", "v", "v");
 
@@ -382,7 +486,7 @@ using IntrinsicDeriveTest = IntrinsicBuilderTestWithParam<IntrinsicData>;
 TEST_P(IntrinsicDeriveTest, Call_Derivative_Scalar) {
   auto param = GetParam();
 
-  auto var = make_var("v", ast::StorageClass::kPrivate, &f32);
+  auto var = make_var("v", ast::StorageClass::kPrivate, &ty.f32);
 
   auto expr = call_expr(param.name, "v");
 
@@ -406,9 +510,7 @@ TEST_P(IntrinsicDeriveTest, Call_Derivative_Scalar) {
 TEST_P(IntrinsicDeriveTest, Call_Derivative_Vector) {
   auto param = GetParam();
 
-  ast::type::VectorType vec3(&f32, 3);
-
-  auto var = make_var("v", ast::StorageClass::kPrivate, &vec3);
+  auto var = make_var("v", ast::StorageClass::kPrivate, ty.vec3<f32>());
 
   auto expr = call_expr(param.name, "v");
 
@@ -450,12 +552,10 @@ INSTANTIATE_TEST_SUITE_P(
                     IntrinsicData{"fwidthCoarse", "OpFwidthCoarse"}));
 
 TEST_F(IntrinsicBuilderTest, Call_OuterProduct) {
-  ast::type::VectorType vec2(&f32, 2);
-  ast::type::VectorType vec3(&f32, 3);
-  ast::type::MatrixType mat(&f32, 2, 3);
+  ast::type::MatrixType mat(&ty.f32, 2, 3);
 
-  auto v2 = make_var("v2", ast::StorageClass::kPrivate, &vec2);
-  auto v3 = make_var("v3", ast::StorageClass::kPrivate, &vec3);
+  auto v2 = make_var("v2", ast::StorageClass::kPrivate, ty.vec2<f32>());
+  auto v3 = make_var("v3", ast::StorageClass::kPrivate, ty.vec3<f32>());
 
   auto expr = call_expr("outerProduct", "v2", "v3");
 
@@ -486,11 +586,9 @@ TEST_F(IntrinsicBuilderTest, Call_OuterProduct) {
 }
 
 TEST_F(IntrinsicBuilderTest, Call_Select) {
-  ast::type::VectorType bool_vec3(&bool_type, 3);
-  ast::type::VectorType vec3(&f32, 3);
-
-  auto v3 = make_var("v3", ast::StorageClass::kPrivate, &vec3);
-  auto bool_v3 = make_var("bool_v3", ast::StorageClass::kPrivate, &bool_vec3);
+  auto v3 = make_var("v3", ast::StorageClass::kPrivate, ty.vec3<f32>());
+  auto bool_v3 =
+      make_var("bool_v3", ast::StorageClass::kPrivate, ty.vec3<bool>());
 
   auto expr = call_expr("select", "v3", "v3", "bool_v3");
 
@@ -557,7 +655,6 @@ TEST_F(IntrinsicBuilderTest, Call_TextureLoad_Storage_RO_1d) {
 }
 
 TEST_F(IntrinsicBuilderTest, Call_TextureLoad_Storage_RO_2d) {
-  ast::type::VectorType vec2(&f32, 2);
   ast::type::StorageTextureType s(ast::type::TextureDimension::k2d,
                                   ast::AccessControl::kReadOnly,
                                   ast::type::ImageFormat::kR16Float);
@@ -570,8 +667,7 @@ TEST_F(IntrinsicBuilderTest, Call_TextureLoad_Storage_RO_2d) {
   td.RegisterVariableForTesting(&tex);
   ASSERT_TRUE(b.GenerateGlobalVariable(&tex)) << b.error();
 
-  auto expr =
-      call_expr("textureLoad", "texture", construct(vec2, 1.0f, 2.0f), 2);
+  auto expr = call_expr("textureLoad", "texture", vec2<f32>(1.0f, 2.0f), 2);
 
   EXPECT_TRUE(td.DetermineResultType(&expr)) << td.error();
   EXPECT_EQ(b.GenerateExpression(&expr), 5u) << b.error();
@@ -597,7 +693,7 @@ TEST_F(IntrinsicBuilderTest, Call_TextureLoad_Storage_RO_2d) {
 }
 
 TEST_F(IntrinsicBuilderTest, Call_TextureLoad_Sampled_1d) {
-  ast::type::SampledTextureType s(ast::type::TextureDimension::k1d, &f32);
+  ast::type::SampledTextureType s(ast::type::TextureDimension::k1d, &ty.f32);
 
   b.push_function(Function{});
 
@@ -628,8 +724,7 @@ TEST_F(IntrinsicBuilderTest, Call_TextureLoad_Sampled_1d) {
 }
 
 TEST_F(IntrinsicBuilderTest, Call_TextureLoad_Sampled_2d) {
-  ast::type::VectorType vec2(&f32, 2);
-  ast::type::SampledTextureType s(ast::type::TextureDimension::k2d, &f32);
+  ast::type::SampledTextureType s(ast::type::TextureDimension::k2d, &ty.f32);
 
   b.push_function(Function{});
 
@@ -637,8 +732,7 @@ TEST_F(IntrinsicBuilderTest, Call_TextureLoad_Sampled_2d) {
   td.RegisterVariableForTesting(&tex);
   ASSERT_TRUE(b.GenerateGlobalVariable(&tex)) << b.error();
 
-  auto expr =
-      call_expr("textureLoad", "texture", construct(vec2, 1.0f, 2.0f), 2);
+  auto expr = call_expr("textureLoad", "texture", vec2<f32>(1.0f, 2.0f), 2);
 
   EXPECT_TRUE(td.DetermineResultType(&expr)) << td.error();
   EXPECT_EQ(b.GenerateExpression(&expr), 5u) << b.error();
@@ -664,8 +758,8 @@ TEST_F(IntrinsicBuilderTest, Call_TextureLoad_Sampled_2d) {
 }
 
 TEST_F(IntrinsicBuilderTest, Call_TextureLoad_Multisampled_2d) {
-  ast::type::VectorType vec2(&f32, 2);
-  ast::type::MultisampledTextureType s(ast::type::TextureDimension::k2d, &f32);
+  ast::type::MultisampledTextureType s(ast::type::TextureDimension::k2d,
+                                       &ty.f32);
 
   b.push_function(Function{});
 
@@ -673,8 +767,7 @@ TEST_F(IntrinsicBuilderTest, Call_TextureLoad_Multisampled_2d) {
   td.RegisterVariableForTesting(&tex);
   ASSERT_TRUE(b.GenerateGlobalVariable(&tex)) << b.error();
 
-  auto expr =
-      call_expr("textureLoad", "texture", construct(vec2, 1.0f, 2.0f), 2);
+  auto expr = call_expr("textureLoad", "texture", vec2<f32>(1.0f, 2.0f), 2);
 
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
   EXPECT_EQ(b.GenerateExpression(&expr), 5u) << b.error();
@@ -739,8 +832,6 @@ TEST_F(IntrinsicBuilderTest, Call_TextureSample_1d) {
 }
 
 TEST_F(IntrinsicBuilderTest, Call_TextureSample_2d) {
-  ast::type::VectorType vec2(&f32, 2);
-
   ast::type::SamplerType s(ast::type::SamplerKind::kSampler);
   ast::type::SampledTextureType t(ast::type::TextureDimension::k2d, &s);
 
@@ -754,8 +845,8 @@ TEST_F(IntrinsicBuilderTest, Call_TextureSample_2d) {
   td.RegisterVariableForTesting(&sampler);
   ASSERT_TRUE(b.GenerateGlobalVariable(&sampler)) << b.error();
 
-  auto expr = call_expr("textureSample", "texture", "sampler",
-                        construct(vec2, 1.0f, 2.0f));
+  auto expr =
+      call_expr("textureSample", "texture", "sampler", vec2<f32>(1.0f, 2.0f));
 
   EXPECT_TRUE(td.DetermineResultType(&expr)) << td.error();
   EXPECT_EQ(b.GenerateExpression(&expr), 7u) << b.error();
@@ -785,7 +876,7 @@ TEST_F(IntrinsicBuilderTest, Call_TextureSample_2d) {
 
 TEST_F(IntrinsicBuilderTest, Call_TextureSampleLevel_1d) {
   ast::type::SamplerType s(ast::type::SamplerKind::kSampler);
-  ast::type::SampledTextureType t(ast::type::TextureDimension::k1d, &f32);
+  ast::type::SampledTextureType t(ast::type::TextureDimension::k1d, &ty.f32);
 
   b.push_function(Function{});
 
@@ -825,10 +916,8 @@ TEST_F(IntrinsicBuilderTest, Call_TextureSampleLevel_1d) {
 }
 
 TEST_F(IntrinsicBuilderTest, Call_TextureSampleLevel_2d) {
-  ast::type::VectorType vec2(&f32, 2);
-
   ast::type::SamplerType s(ast::type::SamplerKind::kSampler);
-  ast::type::SampledTextureType t(ast::type::TextureDimension::k2d, &f32);
+  ast::type::SampledTextureType t(ast::type::TextureDimension::k2d, &ty.f32);
 
   b.push_function(Function{});
 
@@ -841,7 +930,7 @@ TEST_F(IntrinsicBuilderTest, Call_TextureSampleLevel_2d) {
   ASSERT_TRUE(b.GenerateGlobalVariable(&sampler)) << b.error();
 
   auto expr = call_expr("textureSampleLevel", "texture", "sampler",
-                        construct(vec2, 1.0f, 2.0f), 2.0f);
+                        vec2<f32>(1.0f, 2.0f), 2.0f);
 
   EXPECT_TRUE(td.DetermineResultType(&expr)) << td.error();
   EXPECT_EQ(b.GenerateExpression(&expr), 8u) << b.error();
@@ -872,7 +961,7 @@ TEST_F(IntrinsicBuilderTest, Call_TextureSampleLevel_2d) {
 
 TEST_F(IntrinsicBuilderTest, Call_TextureSampleBias_1d) {
   ast::type::SamplerType s(ast::type::SamplerKind::kSampler);
-  ast::type::SampledTextureType t(ast::type::TextureDimension::k1d, &f32);
+  ast::type::SampledTextureType t(ast::type::TextureDimension::k1d, &ty.f32);
 
   b.push_function(Function{});
 
@@ -912,10 +1001,8 @@ TEST_F(IntrinsicBuilderTest, Call_TextureSampleBias_1d) {
 }
 
 TEST_F(IntrinsicBuilderTest, Call_TextureSampleBias_2d) {
-  ast::type::VectorType vec2(&f32, 2);
-
   ast::type::SamplerType s(ast::type::SamplerKind::kSampler);
-  ast::type::SampledTextureType t(ast::type::TextureDimension::k1d, &f32);
+  ast::type::SampledTextureType t(ast::type::TextureDimension::k1d, &ty.f32);
 
   b.push_function(Function{});
 
@@ -928,7 +1015,7 @@ TEST_F(IntrinsicBuilderTest, Call_TextureSampleBias_2d) {
   ASSERT_TRUE(b.GenerateGlobalVariable(&sampler)) << b.error();
 
   auto expr = call_expr("textureSampleBias", "texture", "sampler",
-                        construct(vec2, 1.0f, 2.0f), 2.0f);
+                        vec2<f32>(1.0f, 2.0f), 2.0f);
 
   EXPECT_TRUE(td.DetermineResultType(&expr)) << td.error();
   EXPECT_EQ(b.GenerateExpression(&expr), 8u) << b.error();
@@ -958,8 +1045,6 @@ TEST_F(IntrinsicBuilderTest, Call_TextureSampleBias_2d) {
 }
 
 TEST_F(IntrinsicBuilderTest, Call_TextureSampleCompare) {
-  ast::type::VectorType vec2(&f32, 2);
-
   ast::type::SamplerType s(ast::type::SamplerKind::kComparisonSampler);
   ast::type::DepthTextureType t(ast::type::TextureDimension::k2d);
 
@@ -974,7 +1059,7 @@ TEST_F(IntrinsicBuilderTest, Call_TextureSampleCompare) {
   ASSERT_TRUE(b.GenerateGlobalVariable(&sampler)) << b.error();
 
   auto expr = call_expr("textureSampleCompare", "texture", "sampler",
-                        construct(vec2, 1.0f, 2.0f), 2.0f);
+                        vec2<f32>(1.0f, 2.0f), 2.0f);
 
   EXPECT_TRUE(td.DetermineResultType(&expr)) << td.error();
   EXPECT_EQ(b.GenerateExpression(&expr), 8u) << b.error();
@@ -1004,8 +1089,6 @@ TEST_F(IntrinsicBuilderTest, Call_TextureSampleCompare) {
 
 // This tests that we do not push OpTypeSampledImage and float_0 type twice.
 TEST_F(IntrinsicBuilderTest, Call_TextureSampleCompare_Twice) {
-  ast::type::VectorType vec2(&f32, 2);
-
   ast::type::SamplerType s(ast::type::SamplerKind::kComparisonSampler);
   ast::type::DepthTextureType t(ast::type::TextureDimension::k2d);
 
@@ -1020,10 +1103,10 @@ TEST_F(IntrinsicBuilderTest, Call_TextureSampleCompare_Twice) {
   ASSERT_TRUE(b.GenerateGlobalVariable(&sampler)) << b.error();
 
   auto expr1 = call_expr("textureSampleCompare", "texture", "sampler",
-                         construct(vec2, 1.0f, 2.0f), 2.0f);
+                         vec2<f32>(1.0f, 2.0f), 2.0f);
 
   auto expr2 = call_expr("textureSampleCompare", "texture", "sampler",
-                         construct(vec2, 1.0f, 2.0f), 2.0f);
+                         vec2<f32>(1.0f, 2.0f), 2.0f);
 
   EXPECT_TRUE(td.DetermineResultType(&expr1)) << td.error();
   EXPECT_TRUE(td.DetermineResultType(&expr2)) << td.error();
@@ -1059,7 +1142,7 @@ TEST_F(IntrinsicBuilderTest, Call_TextureSampleCompare_Twice) {
 }
 
 TEST_F(IntrinsicBuilderTest, Call_GLSLMethod_WithLoad) {
-  auto var = make_var("ident", ast::StorageClass::kPrivate, &f32);
+  auto var = make_var("ident", ast::StorageClass::kPrivate, &ty.f32);
 
   auto expr = call_expr("round", "ident");
 
@@ -1067,7 +1150,7 @@ TEST_F(IntrinsicBuilderTest, Call_GLSLMethod_WithLoad) {
 
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
 
-  ast::Function func("a_func", {}, &void_type);
+  ast::Function func("a_func", {}, &ty.void_);
 
   ASSERT_TRUE(b.GenerateGlobalVariable(var.get())) << b.error();
   ASSERT_TRUE(b.GenerateFunction(&func)) << b.error();
@@ -1099,7 +1182,7 @@ TEST_P(Intrinsic_Builtin_SingleParam_Float_Test, Call_Scalar) {
 
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
 
-  ast::Function func("a_func", {}, &void_type);
+  ast::Function func("a_func", {}, &ty.void_);
 
   ASSERT_TRUE(b.GenerateFunction(&func)) << b.error();
 
@@ -1121,13 +1204,11 @@ OpFunctionEnd
 TEST_P(Intrinsic_Builtin_SingleParam_Float_Test, Call_Vector) {
   auto param = GetParam();
 
-  ast::type::VectorType vec(&f32, 2);
-
-  auto expr = call_expr(param.name, construct(vec, 1.0f, 1.0f));
+  auto expr = call_expr(param.name, vec2<f32>(1.0f, 1.0f));
 
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
 
-  ast::Function func("a_func", {}, &void_type);
+  ast::Function func("a_func", {}, &ty.void_);
 
   ASSERT_TRUE(b.GenerateFunction(&func)) << b.error();
 
@@ -1178,7 +1259,7 @@ TEST_F(IntrinsicBuilderTest, Call_Length_Scalar) {
 
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
 
-  ast::Function func("a_func", {}, &void_type);
+  ast::Function func("a_func", {}, &ty.void_);
 
   ASSERT_TRUE(b.GenerateFunction(&func)) << b.error();
 
@@ -1197,13 +1278,11 @@ OpFunctionEnd
 }
 
 TEST_F(IntrinsicBuilderTest, Call_Length_Vector) {
-  ast::type::VectorType vec(&f32, 2);
-
-  auto expr = call_expr("length", construct(vec, 1.0f, 1.0f));
+  auto expr = call_expr("length", vec2<f32>(1.0f, 1.0f));
 
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
 
-  ast::Function func("a_func", {}, &void_type);
+  ast::Function func("a_func", {}, &ty.void_);
 
   ASSERT_TRUE(b.GenerateFunction(&func)) << b.error();
 
@@ -1224,13 +1303,11 @@ OpFunctionEnd
 }
 
 TEST_F(IntrinsicBuilderTest, Call_Normalize) {
-  ast::type::VectorType vec(&f32, 2);
-
-  auto expr = call_expr("normalize", construct(vec, 1.0f, 1.0f));
+  auto expr = call_expr("normalize", vec2<f32>(1.0f, 1.0f));
 
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
 
-  ast::Function func("a_func", {}, &void_type);
+  ast::Function func("a_func", {}, &ty.void_);
 
   ASSERT_TRUE(b.GenerateFunction(&func)) << b.error();
 
@@ -1259,7 +1336,7 @@ TEST_P(Intrinsic_Builtin_DualParam_Float_Test, Call_Scalar) {
 
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
 
-  ast::Function func("a_func", {}, &void_type);
+  ast::Function func("a_func", {}, &ty.void_);
 
   ASSERT_TRUE(b.GenerateFunction(&func)) << b.error();
 
@@ -1281,14 +1358,12 @@ OpFunctionEnd
 TEST_P(Intrinsic_Builtin_DualParam_Float_Test, Call_Vector) {
   auto param = GetParam();
 
-  ast::type::VectorType vec(&f32, 2);
-
-  auto expr = call_expr(param.name, construct(vec, 1.0f, 1.0f),
-                        construct(vec, 1.0f, 1.0f));
+  auto expr =
+      call_expr(param.name, vec2<f32>(1.0f, 1.0f), vec2<f32>(1.0f, 1.0f));
 
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
 
-  ast::Function func("a_func", {}, &void_type);
+  ast::Function func("a_func", {}, &ty.void_);
 
   ASSERT_TRUE(b.GenerateFunction(&func)) << b.error();
 
@@ -1322,7 +1397,7 @@ TEST_F(IntrinsicBuilderTest, Call_Distance_Scalar) {
 
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
 
-  ast::Function func("a_func", {}, &void_type);
+  ast::Function func("a_func", {}, &ty.void_);
 
   ASSERT_TRUE(b.GenerateFunction(&func)) << b.error();
 
@@ -1341,14 +1416,12 @@ OpFunctionEnd
 }
 
 TEST_F(IntrinsicBuilderTest, Call_Distance_Vector) {
-  ast::type::VectorType vec(&f32, 2);
-
-  auto expr = call_expr("distance", construct(vec, 1.0f, 1.0f),
-                        construct(vec, 1.0f, 1.0f));
+  auto expr =
+      call_expr("distance", vec2<f32>(1.0f, 1.0f), vec2<f32>(1.0f, 1.0f));
 
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
 
-  ast::Function func("a_func", {}, &void_type);
+  ast::Function func("a_func", {}, &ty.void_);
 
   ASSERT_TRUE(b.GenerateFunction(&func)) << b.error();
 
@@ -1369,14 +1442,12 @@ OpFunctionEnd
 }
 
 TEST_F(IntrinsicBuilderTest, Call_Cross) {
-  ast::type::VectorType vec(&f32, 3);
-
-  auto expr = call_expr("cross", construct(vec, 1.0f, 1.0f, 1.0f),
-                        construct(vec, 1.0f, 1.0f, 1.0f));
+  auto expr = call_expr("cross", vec3<f32>(1.0f, 1.0f, 1.0f),
+                        vec3<f32>(1.0f, 1.0f, 1.0f));
 
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
 
-  ast::Function func("a_func", {}, &void_type);
+  ast::Function func("a_func", {}, &ty.void_);
 
   ASSERT_TRUE(b.GenerateFunction(&func)) << b.error();
 
@@ -1405,7 +1476,7 @@ TEST_P(Intrinsic_Builtin_ThreeParam_Float_Test, Call_Scalar) {
 
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
 
-  ast::Function func("a_func", {}, &void_type);
+  ast::Function func("a_func", {}, &ty.void_);
 
   ASSERT_TRUE(b.GenerateFunction(&func)) << b.error();
 
@@ -1427,14 +1498,12 @@ OpFunctionEnd
 TEST_P(Intrinsic_Builtin_ThreeParam_Float_Test, Call_Vector) {
   auto param = GetParam();
 
-  ast::type::VectorType vec(&f32, 2);
-
-  auto expr = call_expr(param.name, construct(vec, 1.0f, 1.0f),
-                        construct(vec, 1.0f, 1.0f), construct(vec, 1.0f, 1.0f));
+  auto expr = call_expr(param.name, vec2<f32>(1.0f, 1.0f),
+                        vec2<f32>(1.0f, 1.0f), vec2<f32>(1.0f, 1.0f));
 
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
 
-  ast::Function func("a_func", {}, &void_type);
+  ast::Function func("a_func", {}, &ty.void_);
 
   ASSERT_TRUE(b.GenerateFunction(&func)) << b.error();
 
@@ -1473,7 +1542,7 @@ TEST_P(Intrinsic_Builtin_SingleParam_Sint_Test, Call_Scalar) {
 
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
 
-  ast::Function func("a_func", {}, &void_type);
+  ast::Function func("a_func", {}, &ty.void_);
 
   ASSERT_TRUE(b.GenerateFunction(&func)) << b.error();
 
@@ -1495,13 +1564,11 @@ OpFunctionEnd
 TEST_P(Intrinsic_Builtin_SingleParam_Sint_Test, Call_Vector) {
   auto param = GetParam();
 
-  ast::type::VectorType vec(&i32, 2);
-
-  auto expr = call_expr(param.name, construct(vec, 1, 1));
+  auto expr = call_expr(param.name, vec2<i32>(1, 1));
 
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
 
-  ast::Function func("a_func", {}, &void_type);
+  ast::Function func("a_func", {}, &ty.void_);
 
   ASSERT_TRUE(b.GenerateFunction(&func)) << b.error();
 
@@ -1534,7 +1601,7 @@ TEST_P(Intrinsic_Builtin_SingleParam_Uint_Test, Call_Scalar) {
 
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
 
-  ast::Function func("a_func", {}, &void_type);
+  ast::Function func("a_func", {}, &ty.void_);
 
   ASSERT_TRUE(b.GenerateFunction(&func)) << b.error();
 
@@ -1556,13 +1623,11 @@ OpFunctionEnd
 TEST_P(Intrinsic_Builtin_SingleParam_Uint_Test, Call_Vector) {
   auto param = GetParam();
 
-  ast::type::VectorType vec(&u32, 2);
-
-  auto expr = call_expr(param.name, construct(vec, 1u, 1u));
+  auto expr = call_expr(param.name, vec2<u32>(1u, 1u));
 
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
 
-  ast::Function func("a_func", {}, &void_type);
+  ast::Function func("a_func", {}, &ty.void_);
 
   ASSERT_TRUE(b.GenerateFunction(&func)) << b.error();
 
@@ -1595,7 +1660,7 @@ TEST_P(Intrinsic_Builtin_DualParam_SInt_Test, Call_Scalar) {
 
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
 
-  ast::Function func("a_func", {}, &void_type);
+  ast::Function func("a_func", {}, &ty.void_);
 
   ASSERT_TRUE(b.GenerateFunction(&func)) << b.error();
 
@@ -1617,13 +1682,11 @@ OpFunctionEnd
 TEST_P(Intrinsic_Builtin_DualParam_SInt_Test, Call_Vector) {
   auto param = GetParam();
 
-  ast::type::VectorType vec(&i32, 2);
-
-  auto expr = call_expr(param.name, construct(vec, 1, 1), construct(vec, 1, 1));
+  auto expr = call_expr(param.name, vec2<i32>(1, 1), vec2<i32>(1, 1));
 
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
 
-  ast::Function func("a_func", {}, &void_type);
+  ast::Function func("a_func", {}, &ty.void_);
 
   ASSERT_TRUE(b.GenerateFunction(&func)) << b.error();
 
@@ -1657,7 +1720,7 @@ TEST_P(Intrinsic_Builtin_DualParam_UInt_Test, Call_Scalar) {
 
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
 
-  ast::Function func("a_func", {}, &void_type);
+  ast::Function func("a_func", {}, &ty.void_);
 
   ASSERT_TRUE(b.GenerateFunction(&func)) << b.error();
 
@@ -1679,14 +1742,11 @@ OpFunctionEnd
 TEST_P(Intrinsic_Builtin_DualParam_UInt_Test, Call_Vector) {
   auto param = GetParam();
 
-  ast::type::VectorType vec(&u32, 2);
-
-  auto expr =
-      call_expr(param.name, construct(vec, 1u, 1u), construct(vec, 1u, 1u));
+  auto expr = call_expr(param.name, vec2<u32>(1u, 1u), vec2<u32>(1u, 1u));
 
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
 
-  ast::Function func("a_func", {}, &void_type);
+  ast::Function func("a_func", {}, &ty.void_);
 
   ASSERT_TRUE(b.GenerateFunction(&func)) << b.error();
 
@@ -1720,7 +1780,7 @@ TEST_P(Intrinsic_Builtin_ThreeParam_Sint_Test, Call_Scalar) {
 
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
 
-  ast::Function func("a_func", {}, &void_type);
+  ast::Function func("a_func", {}, &ty.void_);
 
   ASSERT_TRUE(b.GenerateFunction(&func)) << b.error();
 
@@ -1742,14 +1802,12 @@ OpFunctionEnd
 TEST_P(Intrinsic_Builtin_ThreeParam_Sint_Test, Call_Vector) {
   auto param = GetParam();
 
-  ast::type::VectorType vec(&i32, 2);
-
-  auto expr = call_expr(param.name, construct(vec, 1, 1), construct(vec, 1, 1),
-                        construct(vec, 1, 1));
+  auto expr =
+      call_expr(param.name, vec2<i32>(1, 1), vec2<i32>(1, 1), vec2<i32>(1, 1));
 
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
 
-  ast::Function func("a_func", {}, &void_type);
+  ast::Function func("a_func", {}, &ty.void_);
 
   ASSERT_TRUE(b.GenerateFunction(&func)) << b.error();
 
@@ -1782,7 +1840,7 @@ TEST_P(Intrinsic_Builtin_ThreeParam_Uint_Test, Call_Scalar) {
 
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
 
-  ast::Function func("a_func", {}, &void_type);
+  ast::Function func("a_func", {}, &ty.void_);
 
   ASSERT_TRUE(b.GenerateFunction(&func)) << b.error();
 
@@ -1804,14 +1862,12 @@ OpFunctionEnd
 TEST_P(Intrinsic_Builtin_ThreeParam_Uint_Test, Call_Vector) {
   auto param = GetParam();
 
-  ast::type::VectorType vec(&u32, 2);
-
-  auto expr = call_expr(param.name, construct(vec, 1u, 1u),
-                        construct(vec, 1u, 1u), construct(vec, 1u, 1u));
+  auto expr = call_expr(param.name, vec2<u32>(1u, 1u), vec2<u32>(1u, 1u),
+                        vec2<u32>(1u, 1u));
 
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
 
-  ast::Function func("a_func", {}, &void_type);
+  ast::Function func("a_func", {}, &ty.void_);
 
   ASSERT_TRUE(b.GenerateFunction(&func)) << b.error();
 
@@ -1836,7 +1892,7 @@ INSTANTIATE_TEST_SUITE_P(IntrinsicBuilderTest,
                          testing::Values(IntrinsicData{"clamp", "UClamp"}));
 
 TEST_F(IntrinsicBuilderTest, Call_Determinant) {
-  ast::type::MatrixType mat(&f32, 3, 3);
+  ast::type::MatrixType mat(&ty.f32, 3, 3);
 
   auto var = make_var("var", ast::StorageClass::kPrivate, &mat);
 
@@ -1846,7 +1902,7 @@ TEST_F(IntrinsicBuilderTest, Call_Determinant) {
 
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
 
-  ast::Function func("a_func", {}, &void_type);
+  ast::Function func("a_func", {}, &ty.void_);
 
   ASSERT_TRUE(b.GenerateFunction(&func)) << b.error();
 
@@ -1873,7 +1929,7 @@ OpFunctionEnd
 }
 
 TEST_F(IntrinsicBuilderTest, Call_ArrayLength) {
-  ast::type::ArrayType ary(&f32);
+  ast::type::ArrayType ary(&ty.f32);
 
   ast::StructMemberDecorationList decos;
   ast::StructMemberList members;
@@ -1893,7 +1949,7 @@ TEST_F(IntrinsicBuilderTest, Call_ArrayLength) {
 
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
 
-  ast::Function func("a_func", {}, &void_type);
+  ast::Function func("a_func", {}, &ty.void_);
 
   ASSERT_TRUE(b.GenerateFunction(&func)) << b.error();
   ASSERT_TRUE(b.GenerateGlobalVariable(var.get())) << b.error();
@@ -1917,12 +1973,12 @@ TEST_F(IntrinsicBuilderTest, Call_ArrayLength) {
 }
 
 TEST_F(IntrinsicBuilderTest, Call_ArrayLength_OtherMembersInStruct) {
-  ast::type::ArrayType ary(&f32);
+  ast::type::ArrayType ary(&ty.f32);
 
   ast::StructMemberDecorationList decos;
   ast::StructMemberList members;
   members.push_back(
-      std::make_unique<ast::StructMember>("z", &f32, std::move(decos)));
+      std::make_unique<ast::StructMember>("z", &ty.f32, std::move(decos)));
   members.push_back(
       std::make_unique<ast::StructMember>("a", &ary, std::move(decos)));
 
@@ -1939,7 +1995,7 @@ TEST_F(IntrinsicBuilderTest, Call_ArrayLength_OtherMembersInStruct) {
 
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
 
-  ast::Function func("a_func", {}, &void_type);
+  ast::Function func("a_func", {}, &ty.void_);
 
   ASSERT_TRUE(b.GenerateFunction(&func)) << b.error();
   ASSERT_TRUE(b.GenerateGlobalVariable(var.get())) << b.error();
@@ -1964,13 +2020,13 @@ TEST_F(IntrinsicBuilderTest, Call_ArrayLength_OtherMembersInStruct) {
 
 // TODO(dsinclair): https://bugs.chromium.org/p/tint/issues/detail?id=266
 TEST_F(IntrinsicBuilderTest, DISABLED_Call_ArrayLength_Ptr) {
-  ast::type::ArrayType ary(&f32);
+  ast::type::ArrayType ary(&ty.f32);
   ast::type::PointerType ptr(&ary, ast::StorageClass::kStorageBuffer);
 
   ast::StructMemberDecorationList decos;
   ast::StructMemberList members;
   members.push_back(
-      std::make_unique<ast::StructMember>("z", &f32, std::move(decos)));
+      std::make_unique<ast::StructMember>("z", &ty.f32, std::move(decos)));
   members.push_back(
       std::make_unique<ast::StructMember>("a", &ary, std::move(decos)));
 
@@ -1990,7 +2046,7 @@ TEST_F(IntrinsicBuilderTest, DISABLED_Call_ArrayLength_Ptr) {
 
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
 
-  ast::Function func("a_func", {}, &void_type);
+  ast::Function func("a_func", {}, &ty.void_);
 
   ASSERT_TRUE(b.GenerateFunction(&func)) << b.error();
   ASSERT_TRUE(b.GenerateGlobalVariable(var.get())) << b.error();
