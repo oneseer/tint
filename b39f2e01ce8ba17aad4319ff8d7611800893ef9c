@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38aa7cdc_66089d60",
+        "filename": "src/test_helper.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1001736
+      },
+      "writtenOn": "2020-11-12T13:12:42Z",
+      "side": 1,
+      "message": "Would it make more sense for this to be in the AST namespace (and so in the ast directory too?)",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 16
+      },
+      "revId": "b39f2e01ce8ba17aad4319ff8d7611800893ef9c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42916e92_91684e60",
+        "filename": "src/test_helper.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1001736
+      },
+      "writtenOn": "2020-11-12T13:12:42Z",
+      "side": 1,
+      "message": "writing tests",
+      "range": {
+        "startLine": 52,
+        "startChar": 21,
+        "endLine": 52,
+        "endChar": 34
+      },
+      "revId": "b39f2e01ce8ba17aad4319ff8d7611800893ef9c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3312c0c_2e1151bc",
+        "filename": "src/test_helper.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1001736
+      },
+      "writtenOn": "2020-11-12T13:12:42Z",
+      "side": 1,
+      "message": "On a drive last night, I had a few ideas about how to make some of these helpers more fluent (and more like WSGL itself):\n\n  https://dawn-review.googlesource.com/c/tint/+/32403\n\nIf you like this direction, let\u0027s land this, and then I can apply it to this class.",
+      "range": {
+        "startLine": 285,
+        "startChar": 0,
+        "endLine": 294,
+        "endChar": 32
+      },
+      "revId": "b39f2e01ce8ba17aad4319ff8d7611800893ef9c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
