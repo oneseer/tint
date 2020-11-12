@@ -74,7 +74,7 @@ TEST_F(ParserImplTest, TypeDecl_Identifier_NotFound) {
   EXPECT_FALSE(t.matched);
   ASSERT_EQ(t.value, nullptr);
   EXPECT_TRUE(p->has_error());
-  EXPECT_EQ(p->error(), "1:1: unknown constructed type 'B'");
+  EXPECT_EQ(p->error(), "1:1: v-0006: unknown constructed type 'B'");
 }
 
 TEST_F(ParserImplTest, TypeDecl_Bool) {
@@ -203,7 +203,7 @@ TEST_P(VecBadType, Handles_Unknown_Type) {
   EXPECT_FALSE(t.matched);
   ASSERT_EQ(t.value, nullptr);
   ASSERT_TRUE(p->has_error());
-  ASSERT_EQ(p->error(), "1:6: unknown constructed type 'unknown'");
+  ASSERT_EQ(p->error(), "1:6: v-0006: unknown constructed type 'unknown'");
 }
 INSTANTIATE_TEST_SUITE_P(ParserImplTest,
                          VecBadType,
@@ -338,7 +338,7 @@ TEST_F(ParserImplTest, TypeDecl_Ptr_BadType) {
   EXPECT_FALSE(t.matched);
   ASSERT_EQ(t.value, nullptr);
   ASSERT_TRUE(p->has_error());
-  ASSERT_EQ(p->error(), "1:15: unknown constructed type 'unknown'");
+  ASSERT_EQ(p->error(), "1:15: v-0006: unknown constructed type 'unknown'");
 }
 
 TEST_F(ParserImplTest, TypeDecl_Array) {
@@ -535,7 +535,7 @@ TEST_F(ParserImplTest, TypeDecl_Array_BadType) {
   EXPECT_FALSE(t.matched);
   ASSERT_EQ(t.value, nullptr);
   ASSERT_TRUE(p->has_error());
-  ASSERT_EQ(p->error(), "1:7: unknown constructed type 'unknown'");
+  ASSERT_EQ(p->error(), "1:7: v-0006: unknown constructed type 'unknown'");
 }
 
 TEST_F(ParserImplTest, TypeDecl_Array_ZeroSize) {
@@ -694,7 +694,7 @@ TEST_P(MatrixBadType, Handles_Unknown_Type) {
   EXPECT_FALSE(t.matched);
   ASSERT_EQ(t.value, nullptr);
   ASSERT_TRUE(p->has_error());
-  ASSERT_EQ(p->error(), "1:8: unknown constructed type 'unknown'");
+  ASSERT_EQ(p->error(), "1:8: v-0006: unknown constructed type 'unknown'");
 }
 INSTANTIATE_TEST_SUITE_P(ParserImplTest,
                          MatrixBadType,

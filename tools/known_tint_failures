@@ -14,4 +14,3 @@ struct-member-def-before-use-v3.fail.wgsl
 struct-member-def-before-use-v4.fail.wgsl
 struct-member-def-before-use-v5.fail.wgsl
 struct-member-def-before-use.fail.wgsl
-struct-use-before-def.fail.wgsl

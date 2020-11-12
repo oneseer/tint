@@ -98,7 +98,7 @@ TEST_F(ParserImplTest, TypeDecl_InvalidType) {
   EXPECT_FALSE(t.matched);
   EXPECT_TRUE(p->has_error());
   EXPECT_EQ(t.value, nullptr);
-  EXPECT_EQ(p->error(), "1:10: unknown constructed type 'B'");
+  EXPECT_EQ(p->error(), "1:10: v-0006: unknown constructed type 'B'");
 }
 
 }  // namespace

@@ -57,7 +57,7 @@ TEST_F(ParserImplTest, FunctionTypeDecl_InvalidType) {
   EXPECT_TRUE(e.errored);
   EXPECT_TRUE(p->has_error());
   EXPECT_EQ(e.value, nullptr);
-  EXPECT_EQ(p->error(), "1:6: unknown constructed type 'invalid'");
+  EXPECT_EQ(p->error(), "1:6: v-0006: unknown constructed type 'invalid'");
 }
 
 }  // namespace

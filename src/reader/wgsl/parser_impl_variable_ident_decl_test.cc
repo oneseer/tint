@@ -73,7 +73,7 @@ TEST_F(ParserImplTest, VariableIdentDecl_InvalidType) {
   auto decl = p->expect_variable_ident_decl("test");
   ASSERT_TRUE(p->has_error());
   ASSERT_TRUE(decl.errored);
-  ASSERT_EQ(p->error(), "1:10: unknown constructed type 'invalid'");
+  ASSERT_EQ(p->error(), "1:10: v-0006: unknown constructed type 'invalid'");
 }
 
 }  // namespace

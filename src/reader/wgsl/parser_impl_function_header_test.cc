@@ -105,7 +105,7 @@ TEST_F(ParserImplTest, FunctionHeader_InvalidReturnType) {
   EXPECT_TRUE(f.errored);
   EXPECT_TRUE(p->has_error());
   EXPECT_EQ(f.value, nullptr);
-  EXPECT_EQ(p->error(), "1:14: unknown constructed type 'invalid'");
+  EXPECT_EQ(p->error(), "1:14: v-0006: unknown constructed type 'invalid'");
 }
 
 TEST_F(ParserImplTest, FunctionHeader_MissingReturnType) {

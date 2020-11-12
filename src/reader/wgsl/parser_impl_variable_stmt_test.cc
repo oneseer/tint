@@ -69,7 +69,7 @@ TEST_F(ParserImplTest, VariableStmt_VariableDecl_Invalid) {
   EXPECT_TRUE(e.errored);
   EXPECT_EQ(e.value, nullptr);
   EXPECT_TRUE(p->has_error());
-  EXPECT_EQ(p->error(), "1:9: unknown constructed type 'invalid'");
+  EXPECT_EQ(p->error(), "1:9: v-0006: unknown constructed type 'invalid'");
 }
 
 TEST_F(ParserImplTest, VariableStmt_VariableDecl_ConstructorInvalid) {
@@ -104,7 +104,7 @@ TEST_F(ParserImplTest, VariableStmt_Const_InvalidVarIdent) {
   EXPECT_TRUE(e.errored);
   EXPECT_EQ(e.value, nullptr);
   EXPECT_TRUE(p->has_error());
-  EXPECT_EQ(p->error(), "1:11: unknown constructed type 'invalid'");
+  EXPECT_EQ(p->error(), "1:11: v-0006: unknown constructed type 'invalid'");
 }
 
 TEST_F(ParserImplTest, VariableStmt_Const_MissingEqual) {
