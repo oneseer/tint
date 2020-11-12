@@ -12,8 +12,6 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-#include "src/ast/discard_statement.h"
-#include "src/ast/module.h"
 #include "src/writer/hlsl/test_helper.h"
 
 namespace tint {
@@ -24,11 +22,11 @@ namespace {
 using HlslGeneratorImplTest_Discard = TestHelper;
 
 TEST_F(HlslGeneratorImplTest_Discard, Emit_Discard) {
-  ast::DiscardStatement stmt;
+  auto stmt = make_discard();
 
-  gen().increment_indent();
+  gen.increment_indent();
 
-  ASSERT_TRUE(gen().EmitStatement(out(), &stmt)) << gen().error();
+  ASSERT_TRUE(gen.EmitStatement(out, stmt.get())) << gen.error();
   EXPECT_EQ(result(), "  discard;\n");
 }
 

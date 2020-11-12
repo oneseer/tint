@@ -12,13 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-#include "src/ast/module.h"
-#include "src/ast/struct.h"
-#include "src/ast/struct_member.h"
-#include "src/ast/struct_member_decoration.h"
-#include "src/ast/struct_member_offset_decoration.h"
-#include "src/ast/type/f32_type.h"
-#include "src/ast/type/i32_type.h"
+#include "src/ast/type/alias_type.h"
 #include "src/ast/type/struct_type.h"
 #include "src/writer/hlsl/test_helper.h"
 
@@ -30,46 +24,32 @@ namespace {
 using HlslGeneratorImplTest_AliasType = TestHelper;
 
 TEST_F(HlslGeneratorImplTest_AliasType, EmitAliasType_F32) {
-  ast::type::F32Type f32;
   ast::type::AliasType alias("a", &f32);
 
-  ASSERT_TRUE(gen().EmitConstructedType(out(), &alias)) << gen().error();
+  ASSERT_TRUE(gen.EmitConstructedType(out, &alias)) << gen.error();
   EXPECT_EQ(result(), R"(typedef float tint_61;
 )");
 }
 
 TEST_F(HlslGeneratorImplTest_AliasType, EmitAliasType_NameCollision) {
-  ast::type::F32Type f32;
   ast::type::AliasType alias("float", &f32);
 
-  ASSERT_TRUE(gen().EmitConstructedType(out(), &alias)) << gen().error();
+  ASSERT_TRUE(gen.EmitConstructedType(out, &alias)) << gen.error();
   EXPECT_EQ(result(), R"(typedef float tint_666c6f6174;
 )");
 }
 
 TEST_F(HlslGeneratorImplTest_AliasType, EmitAliasType_Struct) {
-  ast::type::I32Type i32;
-  ast::type::F32Type f32;
-
   ast::StructMemberList members;
-  members.push_back(std::make_unique<ast::StructMember>(
-      "a", &f32, ast::StructMemberDecorationList{}));
+  append_struct_member(members, "a", &f32);
+  append_struct_member_with_offset(members, "b", &i32, 4);
 
-  ast::StructMemberDecorationList b_deco;
-  b_deco.push_back(
-      std::make_unique<ast::StructMemberOffsetDecoration>(4, Source{}));
-  members.push_back(
-      std::make_unique<ast::StructMember>("b", &i32, std::move(b_deco)));
-
-  auto str = std::make_unique<ast::Struct>();
-  str->set_members(std::move(members));
+  auto str = make_struct(std::move(members));
 
   ast::type::StructType s("A", std::move(str));
   ast::type::AliasType alias("B", &s);
 
-  ast::Module m;
-  GeneratorImpl g(&m);
-  ASSERT_TRUE(gen().EmitConstructedType(out(), &alias)) << gen().error();
+  ASSERT_TRUE(gen.EmitConstructedType(out, &alias)) << gen.error();
   EXPECT_EQ(result(), R"(struct tint_42 {
   float tint_61;
   int tint_62;

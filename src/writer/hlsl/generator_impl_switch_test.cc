@@ -14,13 +14,8 @@
 
 #include <memory>
 
-#include "src/ast/break_statement.h"
 #include "src/ast/case_statement.h"
-#include "src/ast/identifier_expression.h"
-#include "src/ast/module.h"
-#include "src/ast/sint_literal.h"
 #include "src/ast/switch_statement.h"
-#include "src/ast/type/i32_type.h"
 #include "src/writer/hlsl/test_helper.h"
 
 namespace tint {
@@ -32,17 +27,12 @@ using HlslGeneratorImplTest_Switch = TestHelper;
 
 TEST_F(HlslGeneratorImplTest_Switch, Emit_Switch) {
   auto def = std::make_unique<ast::CaseStatement>();
-  auto def_body = std::make_unique<ast::BlockStatement>();
-  def_body->append(std::make_unique<ast::BreakStatement>());
-  def->set_body(std::move(def_body));
+  def->set_body(make_block(make_break()));
 
-  ast::type::I32Type i32;
   ast::CaseSelectorList case_val;
-  case_val.push_back(std::make_unique<ast::SintLiteral>(&i32, 5));
+  case_val.push_back(make_literal(5));
 
-  auto case_body = std::make_unique<ast::BlockStatement>();
-  case_body->append(std::make_unique<ast::BreakStatement>());
-
+  auto case_body = make_block(make_break());
   auto case_stmt = std::make_unique<ast::CaseStatement>(std::move(case_val),
                                                         std::move(case_body));
 
@@ -50,8 +40,7 @@ TEST_F(HlslGeneratorImplTest_Switch, Emit_Switch) {
   body.push_back(std::move(case_stmt));
   body.push_back(std::move(def));
 
-  auto cond = std::make_unique<ast::IdentifierExpression>("cond");
-  ast::SwitchStatement s(std::move(cond), std::move(body));
+  ast::SwitchStatement s(make_expr("cond"), std::move(body));
   gen().increment_indent();
 
   ASSERT_TRUE(gen().EmitStatement(out(), &s)) << gen().error();

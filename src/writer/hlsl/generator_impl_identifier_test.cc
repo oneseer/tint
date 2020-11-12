@@ -12,8 +12,6 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-#include "src/ast/identifier_expression.h"
-#include "src/ast/module.h"
 #include "src/writer/hlsl/test_helper.h"
 
 namespace tint {
@@ -24,8 +22,8 @@ namespace {
 using HlslGeneratorImplTest_Identifier = TestHelper;
 
 TEST_F(HlslGeneratorImplTest_Identifier, EmitIdentifierExpression) {
-  ast::IdentifierExpression i("foo");
-  ASSERT_TRUE(gen().EmitExpression(pre(), out(), &i)) << gen().error();
+  auto i = make_expr("foo");
+  ASSERT_TRUE(gen.EmitExpression(pre, out, i.get())) << gen.error();
   EXPECT_EQ(result(), "tint_666f6f");
 }
 

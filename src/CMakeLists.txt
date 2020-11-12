@@ -400,6 +400,7 @@ set(TINT_TEST_SRCS
   inspector/inspector_test.cc
   namer_test.cc
   scope_stack_test.cc
+  test_helper.h
   transform/bound_array_accessors_transform_test.cc
   transform/vertex_pulling_transform_test.cc
   type_determiner_test.cc

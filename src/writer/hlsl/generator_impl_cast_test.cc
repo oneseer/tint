@@ -12,13 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-#include <memory>
-
-#include "src/ast/identifier_expression.h"
-#include "src/ast/module.h"
-#include "src/ast/type/f32_type.h"
 #include "src/ast/type/vector_type.h"
-#include "src/ast/type_constructor_expression.h"
 #include "src/writer/hlsl/test_helper.h"
 
 namespace tint {
@@ -29,27 +23,16 @@ namespace {
 using HlslGeneratorImplTest_Cast = TestHelper;
 
 TEST_F(HlslGeneratorImplTest_Cast, EmitExpression_Cast_Scalar) {
-  ast::type::F32Type f32;
-
-  ast::ExpressionList params;
-  params.push_back(std::make_unique<ast::IdentifierExpression>("id"));
-
-  ast::TypeConstructorExpression cast(&f32, std::move(params));
-
-  ASSERT_TRUE(gen().EmitExpression(pre(), out(), &cast)) << gen().error();
+  auto cast = construct(&f32, "id");
+  ASSERT_TRUE(gen.EmitExpression(pre, out, cast.get())) << gen.error();
   EXPECT_EQ(result(), "float(tint_6964)");
 }
 
 TEST_F(HlslGeneratorImplTest_Cast, EmitExpression_Cast_Vector) {
-  ast::type::F32Type f32;
   ast::type::VectorType vec3(&f32, 3);
 
-  ast::ExpressionList params;
-  params.push_back(std::make_unique<ast::IdentifierExpression>("id"));
-
-  ast::TypeConstructorExpression cast(&vec3, std::move(params));
-
-  ASSERT_TRUE(gen().EmitExpression(pre(), out(), &cast)) << gen().error();
+  auto cast = construct(&vec3, "id");
+  ASSERT_TRUE(gen.EmitExpression(pre, out, cast.get())) << gen.error();
   EXPECT_EQ(result(), "vector<float, 3>(tint_6964)");
 }
 

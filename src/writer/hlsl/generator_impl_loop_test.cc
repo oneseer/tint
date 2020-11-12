@@ -34,13 +34,10 @@ namespace {
 using HlslGeneratorImplTest_Loop = TestHelper;
 
 TEST_F(HlslGeneratorImplTest_Loop, Emit_Loop) {
-  auto body = std::make_unique<ast::BlockStatement>();
-  body->append(std::make_unique<ast::DiscardStatement>());
+  ast::LoopStatement l(make_block(make_discard()), {});
+  gen.increment_indent();
 
-  ast::LoopStatement l(std::move(body), {});
-  gen().increment_indent();
-
-  ASSERT_TRUE(gen().EmitStatement(out(), &l)) << gen().error();
+  ASSERT_TRUE(gen.EmitStatement(out, &l)) << gen.error();
   EXPECT_EQ(result(), R"(  for(;;) {
     discard;
   }
@@ -48,16 +45,10 @@ TEST_F(HlslGeneratorImplTest_Loop, Emit_Loop) {
 }
 
 TEST_F(HlslGeneratorImplTest_Loop, Emit_LoopWithContinuing) {
-  auto body = std::make_unique<ast::BlockStatement>();
-  body->append(std::make_unique<ast::DiscardStatement>());
+  ast::LoopStatement l(make_block(make_discard()), make_block(make_return()));
+  gen.increment_indent();
 
-  auto continuing = std::make_unique<ast::BlockStatement>();
-  continuing->append(std::make_unique<ast::ReturnStatement>());
-
-  ast::LoopStatement l(std::move(body), std::move(continuing));
-  gen().increment_indent();
-
-  ASSERT_TRUE(gen().EmitStatement(out(), &l)) << gen().error();
+  ASSERT_TRUE(gen.EmitStatement(out, &l)) << gen.error();
   EXPECT_EQ(result(), R"(  {
     bool tint_74696e745f686c736c5f69735f66697273745f31 = true;
     for(;;) {
@@ -73,31 +64,16 @@ TEST_F(HlslGeneratorImplTest_Loop, Emit_LoopWithContinuing) {
 }
 
 TEST_F(HlslGeneratorImplTest_Loop, Emit_LoopNestedWithContinuing) {
-  ast::type::F32Type f32;
+  auto body = make_block(std::make_unique<ast::LoopStatement>(
+      make_block(make_discard()), make_block(make_return())));
 
-  auto body = std::make_unique<ast::BlockStatement>();
-  body->append(std::make_unique<ast::DiscardStatement>());
-
-  auto continuing = std::make_unique<ast::BlockStatement>();
-  continuing->append(std::make_unique<ast::ReturnStatement>());
-
-  auto inner = std::make_unique<ast::LoopStatement>(std::move(body),
-                                                    std::move(continuing));
-
-  body = std::make_unique<ast::BlockStatement>();
-  body->append(std::move(inner));
-
-  auto lhs = std::make_unique<ast::IdentifierExpression>("lhs");
-  auto rhs = std::make_unique<ast::IdentifierExpression>("rhs");
-
-  continuing = std::make_unique<ast::BlockStatement>();
-  continuing->append(std::make_unique<ast::AssignmentStatement>(
-      std::move(lhs), std::move(rhs)));
+  auto continuing = make_block(std::make_unique<ast::AssignmentStatement>(
+      make_expr("lhs"), make_expr("rhs")));
 
   ast::LoopStatement outer(std::move(body), std::move(continuing));
-  gen().increment_indent();
+  gen.increment_indent();
 
-  ASSERT_TRUE(gen().EmitStatement(out(), &outer)) << gen().error();
+  ASSERT_TRUE(gen.EmitStatement(out, &outer)) << gen.error();
   EXPECT_EQ(result(), R"(  {
     bool tint_74696e745f686c736c5f69735f66697273745f31 = true;
     for(;;) {
@@ -144,30 +120,21 @@ TEST_F(HlslGeneratorImplTest_Loop, Emit_LoopWithVarUsedInContinuing) {
   //   }
   // }
 
-  ast::type::F32Type f32;
+  auto var = make_var("lhs", ast::StorageClass::kFunction, &f32);
+  var->set_constructor(make_expr(2.4f));
 
-  auto var = std::make_unique<ast::Variable>(
-      "lhs", ast::StorageClass::kFunction, &f32);
-  var->set_constructor(std::make_unique<ast::ScalarConstructorExpression>(
-      std::make_unique<ast::FloatLiteral>(&f32, 2.4)));
+  auto body =
+      make_block(std::make_unique<ast::VariableDeclStatement>(std::move(var)),
+                 std::make_unique<ast::VariableDeclStatement>(
+                     make_var("other", ast::StorageClass::kFunction, &f32)));
 
-  auto body = std::make_unique<ast::BlockStatement>();
-  body->append(std::make_unique<ast::VariableDeclStatement>(std::move(var)));
-  body->append(std::make_unique<ast::VariableDeclStatement>(
-      std::make_unique<ast::Variable>("other", ast::StorageClass::kFunction,
-                                      &f32)));
-
-  auto lhs = std::make_unique<ast::IdentifierExpression>("lhs");
-  auto rhs = std::make_unique<ast::IdentifierExpression>("rhs");
-
-  auto continuing = std::make_unique<ast::BlockStatement>();
-  continuing->append(std::make_unique<ast::AssignmentStatement>(
-      std::move(lhs), std::move(rhs)));
+  auto continuing = make_block(std::make_unique<ast::AssignmentStatement>(
+      make_expr("lhs"), make_expr("rhs")));
 
   ast::LoopStatement outer(std::move(body), std::move(continuing));
-  gen().increment_indent();
+  gen.increment_indent();
 
-  ASSERT_TRUE(gen().EmitStatement(out(), &outer)) << gen().error();
+  ASSERT_TRUE(gen.EmitStatement(out, &outer)) << gen.error();
   EXPECT_EQ(result(), R"(  {
     bool tint_74696e745f686c736c5f69735f66697273745f31 = true;
     float tint_6c6873;

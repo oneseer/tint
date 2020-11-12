@@ -12,11 +12,6 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-#include <memory>
-#include <vector>
-
-#include "src/ast/break_statement.h"
-#include "src/ast/module.h"
 #include "src/writer/hlsl/test_helper.h"
 
 namespace tint {
@@ -27,11 +22,10 @@ namespace {
 using HlslGeneratorImplTest_Break = TestHelper;
 
 TEST_F(HlslGeneratorImplTest_Break, Emit_Break) {
-  ast::BreakStatement b;
+  auto b = make_break();
+  gen.increment_indent();
 
-  gen().increment_indent();
-
-  ASSERT_TRUE(gen().EmitStatement(out(), &b)) << gen().error();
+  ASSERT_TRUE(gen.EmitStatement(out, b.get())) << gen.error();
   EXPECT_EQ(result(), "  break;\n");
 }
 
