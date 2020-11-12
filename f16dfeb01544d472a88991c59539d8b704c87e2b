@@ -34,6 +34,24 @@
       "parentUuid": "320f3cfc_6ee606a8",
       "revId": "f16dfeb01544d472a88991c59539d8b704c87e2b",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0957891_61d50cb7",
+        "filename": "src/type_determiner.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 990,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2020-11-12T15:33:12Z",
+      "side": 0,
+      "message": "I was mistaken, the current output message is what you expected:\ninvalid type __f32 in member accessor.",
+      "parentUuid": "6188af86_6eec97e3",
+      "revId": "f16dfeb01544d472a88991c59539d8b704c87e2b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
