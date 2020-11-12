@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c06f024_050d78a2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-11-12T21:58:59Z",
+      "side": 1,
+      "message": "This test proves that the list of sampled/multisampled textures is actually kept in two different containers.",
+      "revId": "0da6dd8ce278cca5365edc8cde615752068fa0ed",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
