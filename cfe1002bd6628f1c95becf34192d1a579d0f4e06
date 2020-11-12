@@ -75,6 +75,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8452465a_60be87c3",
+        "filename": "src/inspector/inspector.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2020-11-12T21:07:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4389ac3_09e985c4",
+      "range": {
+        "startLine": 54,
+        "startChar": 6,
+        "endLine": 54,
+        "endChar": 23
+      },
+      "revId": "cfe1002bd6628f1c95becf34192d1a579d0f4e06",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "83006749_2dc87694",
@@ -88,6 +112,30 @@
       "writtenOn": "2020-11-12T15:06:41Z",
       "side": 1,
       "message": "This name is going to be confusing down the road.\n\nCan I suggest \"SampledKind\" instead?\n\nDown the road you\u0027ll have storage textures too.\nA storage texture with texel format rgba8snorm  will still have a kFloat SampledKind.\n\nSo \"Kind\" gets at the difference between float, unsigned int, and signed int without committing to bit widths or precisions.  It\u0027s not a full \"type\" in a programming language sense.",
+      "range": {
+        "startLine": 55,
+        "startChar": 13,
+        "endLine": 55,
+        "endChar": 24
+      },
+      "revId": "cfe1002bd6628f1c95becf34192d1a579d0f4e06",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28ae8bda_95e56d23",
+        "filename": "src/inspector/inspector.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2020-11-12T21:07:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83006749_2dc87694",
       "range": {
         "startLine": 55,
         "startChar": 13,
@@ -121,6 +169,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "98afc32b_f3f8d030",
+        "filename": "src/inspector/inspector_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1933,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2020-11-12T21:07:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee94763e_a6c3b707",
+      "range": {
+        "startLine": 1933,
+        "startChar": 1,
+        "endLine": 1933,
+        "endChar": 67
+      },
+      "revId": "cfe1002bd6628f1c95becf34192d1a579d0f4e06",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3c6c4dd7_868f624e",
@@ -138,6 +210,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "980aa366_1fb34f94",
+        "filename": "src/inspector/inspector_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2052,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2020-11-12T21:07:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c6c4dd7_868f624e",
+      "revId": "cfe1002bd6628f1c95becf34192d1a579d0f4e06",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "37edaa13_9992c202",
@@ -151,6 +241,24 @@
       "writtenOn": "2020-11-12T15:06:41Z",
       "side": 1,
       "message": "Multisampled textures only exist for 2D and 2D array at best.\nCovering the whole axes if dimensions is overkill here.",
+      "revId": "cfe1002bd6628f1c95becf34192d1a579d0f4e06",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8cf87cff_15f02160",
+        "filename": "src/inspector/inspector_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2065,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2020-11-12T21:07:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "37edaa13_9992c202",
       "revId": "cfe1002bd6628f1c95becf34192d1a579d0f4e06",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
