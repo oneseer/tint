@@ -122,6 +122,30 @@
       },
       "revId": "d0ba7b67883145b919d4fd37b87a3616e083291f",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c90ee77d_fd873d55",
+        "filename": "src/ast/builder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-12T19:47:09Z",
+      "side": 1,
+      "message": "Even if it doesn\u0027t ... that still strikes me as a bad idea, heh. I\u0027m going to run with this for now and we can update later to remove the const if we feel it\u0027s necessary.",
+      "parentUuid": "d0764cde_35a1e1cb",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 48
+      },
+      "revId": "d0ba7b67883145b919d4fd37b87a3616e083291f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
