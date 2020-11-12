@@ -66,22 +66,32 @@ INSTANTIATE_TEST_SUITE_P(
     HlslGeneratorImplTest,
     HlslBinaryTest,
     testing::Values(
-        BinaryData{"(left & right)", ast::BinaryOp::kAnd},
-        BinaryData{"(left | right)", ast::BinaryOp::kOr},
-        BinaryData{"(left ^ right)", ast::BinaryOp::kXor},
-        BinaryData{"(left == right)", ast::BinaryOp::kEqual},
-        BinaryData{"(left != right)", ast::BinaryOp::kNotEqual},
-        BinaryData{"(left < right)", ast::BinaryOp::kLessThan},
-        BinaryData{"(left > right)", ast::BinaryOp::kGreaterThan},
-        BinaryData{"(left <= right)", ast::BinaryOp::kLessThanEqual},
-        BinaryData{"(left >= right)", ast::BinaryOp::kGreaterThanEqual},
-        BinaryData{"(left << right)", ast::BinaryOp::kShiftLeft},
-        BinaryData{"(left >> right)", ast::BinaryOp::kShiftRight},
-        BinaryData{"(left + right)", ast::BinaryOp::kAdd},
-        BinaryData{"(left - right)", ast::BinaryOp::kSubtract},
-        BinaryData{"(left * right)", ast::BinaryOp::kMultiply},
-        BinaryData{"(left / right)", ast::BinaryOp::kDivide},
-        BinaryData{"(left % right)", ast::BinaryOp::kModulo}));
+        BinaryData{"(tint_6c656674 & tint_7269676874)", ast::BinaryOp::kAnd},
+        BinaryData{"(tint_6c656674 | tint_7269676874)", ast::BinaryOp::kOr},
+        BinaryData{"(tint_6c656674 ^ tint_7269676874)", ast::BinaryOp::kXor},
+        BinaryData{"(tint_6c656674 == tint_7269676874)", ast::BinaryOp::kEqual},
+        BinaryData{"(tint_6c656674 != tint_7269676874)",
+                   ast::BinaryOp::kNotEqual},
+        BinaryData{"(tint_6c656674 < tint_7269676874)",
+                   ast::BinaryOp::kLessThan},
+        BinaryData{"(tint_6c656674 > tint_7269676874)",
+                   ast::BinaryOp::kGreaterThan},
+        BinaryData{"(tint_6c656674 <= tint_7269676874)",
+                   ast::BinaryOp::kLessThanEqual},
+        BinaryData{"(tint_6c656674 >= tint_7269676874)",
+                   ast::BinaryOp::kGreaterThanEqual},
+        BinaryData{"(tint_6c656674 << tint_7269676874)",
+                   ast::BinaryOp::kShiftLeft},
+        BinaryData{"(tint_6c656674 >> tint_7269676874)",
+                   ast::BinaryOp::kShiftRight},
+        BinaryData{"(tint_6c656674 + tint_7269676874)", ast::BinaryOp::kAdd},
+        BinaryData{"(tint_6c656674 - tint_7269676874)",
+                   ast::BinaryOp::kSubtract},
+        BinaryData{"(tint_6c656674 * tint_7269676874)",
+                   ast::BinaryOp::kMultiply},
+        BinaryData{"(tint_6c656674 / tint_7269676874)", ast::BinaryOp::kDivide},
+        BinaryData{"(tint_6c656674 % tint_7269676874)",
+                   ast::BinaryOp::kModulo}));
 
 TEST_F(HlslGeneratorImplTest_Binary, Logical_And) {
   auto left = std::make_unique<ast::IdentifierExpression>("left");
@@ -91,10 +101,10 @@ TEST_F(HlslGeneratorImplTest_Binary, Logical_And) {
                              std::move(right));
 
   ASSERT_TRUE(gen().EmitExpression(pre(), out(), &expr)) << gen().error();
-  EXPECT_EQ(result(), "(_tint_tmp)");
-  EXPECT_EQ(pre_result(), R"(bool _tint_tmp = left;
-if (_tint_tmp) {
-  _tint_tmp = right;
+  EXPECT_EQ(result(), "(tint_5f74696e745f746d70)");
+  EXPECT_EQ(pre_result(), R"(bool tint_5f74696e745f746d70 = tint_6c656674;
+if (tint_5f74696e745f746d70) {
+  tint_5f74696e745f746d70 = tint_7269676874;
 }
 )");
 }
@@ -114,18 +124,18 @@ TEST_F(HlslGeneratorImplTest_Binary, Logical_Multi) {
                                               std::move(c), std::move(d)));
 
   ASSERT_TRUE(gen().EmitExpression(pre(), out(), &expr)) << gen().error();
-  EXPECT_EQ(result(), "(_tint_tmp_0)");
-  EXPECT_EQ(pre_result(), R"(bool _tint_tmp = a;
-if (_tint_tmp) {
-  _tint_tmp = b;
+  EXPECT_EQ(result(), "(tint_5f74696e745f746d705f30)");
+  EXPECT_EQ(pre_result(), R"(bool tint_5f74696e745f746d70 = tint_61;
+if (tint_5f74696e745f746d70) {
+  tint_5f74696e745f746d70 = tint_62;
 }
-bool _tint_tmp_0 = (_tint_tmp);
-if (!_tint_tmp_0) {
-  bool _tint_tmp_1 = c;
-  if (!_tint_tmp_1) {
-    _tint_tmp_1 = d;
+bool tint_5f74696e745f746d705f30 = (tint_5f74696e745f746d70);
+if (!tint_5f74696e745f746d705f30) {
+  bool tint_5f74696e745f746d705f31 = tint_63;
+  if (!tint_5f74696e745f746d705f31) {
+    tint_5f74696e745f746d705f31 = tint_64;
   }
-  _tint_tmp_0 = (_tint_tmp_1);
+  tint_5f74696e745f746d705f30 = (tint_5f74696e745f746d705f31);
 }
 )");
 }
@@ -138,10 +148,10 @@ TEST_F(HlslGeneratorImplTest_Binary, Logical_Or) {
                              std::move(right));
 
   ASSERT_TRUE(gen().EmitExpression(pre(), out(), &expr)) << gen().error();
-  EXPECT_EQ(result(), "(_tint_tmp)");
-  EXPECT_EQ(pre_result(), R"(bool _tint_tmp = left;
-if (!_tint_tmp) {
-  _tint_tmp = right;
+  EXPECT_EQ(result(), "(tint_5f74696e745f746d70)");
+  EXPECT_EQ(pre_result(), R"(bool tint_5f74696e745f746d70 = tint_6c656674;
+if (!tint_5f74696e745f746d70) {
+  tint_5f74696e745f746d70 = tint_7269676874;
 }
 )");
 }
@@ -191,18 +201,18 @@ TEST_F(HlslGeneratorImplTest_Binary, If_WithLogical) {
   expr.set_else_statements(std::move(else_stmts));
 
   ASSERT_TRUE(gen().EmitStatement(out(), &expr)) << gen().error();
-  EXPECT_EQ(result(), R"(bool _tint_tmp = a;
-if (_tint_tmp) {
-  _tint_tmp = b;
+  EXPECT_EQ(result(), R"(bool tint_5f74696e745f746d70 = tint_61;
+if (tint_5f74696e745f746d70) {
+  tint_5f74696e745f746d70 = tint_62;
 }
-if ((_tint_tmp)) {
+if ((tint_5f74696e745f746d70)) {
   return 1;
 } else {
-  bool _tint_tmp_0 = b;
-  if (!_tint_tmp_0) {
-    _tint_tmp_0 = c;
+  bool tint_5f74696e745f746d705f30 = tint_62;
+  if (!tint_5f74696e745f746d705f30) {
+    tint_5f74696e745f746d705f30 = tint_63;
   }
-  if ((_tint_tmp_0)) {
+  if ((tint_5f74696e745f746d705f30)) {
     return 2;
   } else {
     return 3;
@@ -224,15 +234,15 @@ TEST_F(HlslGeneratorImplTest_Binary, Return_WithLogical) {
       std::move(c)));
 
   ASSERT_TRUE(gen().EmitStatement(out(), &expr)) << gen().error();
-  EXPECT_EQ(result(), R"(bool _tint_tmp = a;
-if (_tint_tmp) {
-  _tint_tmp = b;
+  EXPECT_EQ(result(), R"(bool tint_5f74696e745f746d70 = tint_61;
+if (tint_5f74696e745f746d70) {
+  tint_5f74696e745f746d70 = tint_62;
 }
-bool _tint_tmp_0 = (_tint_tmp);
-if (!_tint_tmp_0) {
-  _tint_tmp_0 = c;
+bool tint_5f74696e745f746d705f30 = (tint_5f74696e745f746d70);
+if (!tint_5f74696e745f746d705f30) {
+  tint_5f74696e745f746d705f30 = tint_63;
 }
-return (_tint_tmp_0);
+return (tint_5f74696e745f746d705f30);
 )");
 }
 
@@ -252,15 +262,15 @@ TEST_F(HlslGeneratorImplTest_Binary, Assign_WithLogical) {
           std::move(d)));
 
   ASSERT_TRUE(gen().EmitStatement(out(), &expr)) << gen().error();
-  EXPECT_EQ(result(), R"(bool _tint_tmp = b;
-if (!_tint_tmp) {
-  _tint_tmp = c;
+  EXPECT_EQ(result(), R"(bool tint_5f74696e745f746d70 = tint_62;
+if (!tint_5f74696e745f746d70) {
+  tint_5f74696e745f746d70 = tint_63;
 }
-bool _tint_tmp_0 = (_tint_tmp);
-if (_tint_tmp_0) {
-  _tint_tmp_0 = d;
+bool tint_5f74696e745f746d705f30 = (tint_5f74696e745f746d70);
+if (tint_5f74696e745f746d705f30) {
+  tint_5f74696e745f746d705f30 = tint_64;
 }
-a = (_tint_tmp_0);
+tint_61 = (tint_5f74696e745f746d705f30);
 )");
 }
 
@@ -283,15 +293,15 @@ TEST_F(HlslGeneratorImplTest_Binary, Decl_WithLogical) {
   ast::VariableDeclStatement expr(std::move(var));
 
   ASSERT_TRUE(gen().EmitStatement(out(), &expr)) << gen().error();
-  EXPECT_EQ(result(), R"(bool _tint_tmp = b;
-if (_tint_tmp) {
-  _tint_tmp = c;
+  EXPECT_EQ(result(), R"(bool tint_5f74696e745f746d70 = tint_62;
+if (tint_5f74696e745f746d70) {
+  tint_5f74696e745f746d70 = tint_63;
 }
-bool _tint_tmp_0 = (_tint_tmp);
-if (!_tint_tmp_0) {
-  _tint_tmp_0 = d;
+bool tint_5f74696e745f746d705f30 = (tint_5f74696e745f746d70);
+if (!tint_5f74696e745f746d705f30) {
+  tint_5f74696e745f746d705f30 = tint_64;
 }
-bool a = (_tint_tmp_0);
+bool tint_61 = (tint_5f74696e745f746d705f30);
 )");
 }
 
@@ -310,16 +320,16 @@ TEST_F(HlslGeneratorImplTest_Binary, Bitcast_WithLogical) {
                     ast::BinaryOp::kLogicalOr, std::move(b), std::move(c))));
 
   ASSERT_TRUE(gen().EmitExpression(pre(), out(), &expr)) << gen().error();
-  EXPECT_EQ(pre_result(), R"(bool _tint_tmp = a;
-if (_tint_tmp) {
-  bool _tint_tmp_0 = b;
-  if (!_tint_tmp_0) {
-    _tint_tmp_0 = c;
+  EXPECT_EQ(pre_result(), R"(bool tint_5f74696e745f746d70 = tint_61;
+if (tint_5f74696e745f746d70) {
+  bool tint_5f74696e745f746d705f30 = tint_62;
+  if (!tint_5f74696e745f746d705f30) {
+    tint_5f74696e745f746d705f30 = tint_63;
   }
-  _tint_tmp = (_tint_tmp_0);
+  tint_5f74696e745f746d70 = (tint_5f74696e745f746d705f30);
 }
 )");
-  EXPECT_EQ(result(), R"(asint((_tint_tmp)))");
+  EXPECT_EQ(result(), R"(asint((tint_5f74696e745f746d70)))");
 }
 
 TEST_F(HlslGeneratorImplTest_Binary, Call_WithLogical) {
@@ -355,27 +365,27 @@ TEST_F(HlslGeneratorImplTest_Binary, Call_WithLogical) {
       std::make_unique<ast::IdentifierExpression>("foo"), std::move(params)));
 
   ASSERT_TRUE(gen().EmitStatement(out(), &expr)) << gen().error();
-  EXPECT_EQ(result(), R"(bool _tint_tmp = a;
-if (_tint_tmp) {
-  _tint_tmp = b;
+  EXPECT_EQ(result(), R"(bool tint_5f74696e745f746d70 = tint_61;
+if (tint_5f74696e745f746d70) {
+  tint_5f74696e745f746d70 = tint_62;
 }
-bool _tint_tmp_0 = c;
-if (!_tint_tmp_0) {
-  _tint_tmp_0 = d;
+bool tint_5f74696e745f746d705f30 = tint_63;
+if (!tint_5f74696e745f746d705f30) {
+  tint_5f74696e745f746d705f30 = tint_64;
 }
-bool _tint_tmp_1 = a;
-if (!_tint_tmp_1) {
-  _tint_tmp_1 = c;
+bool tint_5f74696e745f746d705f31 = tint_61;
+if (!tint_5f74696e745f746d705f31) {
+  tint_5f74696e745f746d705f31 = tint_63;
 }
-bool _tint_tmp_2 = (_tint_tmp_1);
-if (_tint_tmp_2) {
-  bool _tint_tmp_3 = b;
-  if (!_tint_tmp_3) {
-    _tint_tmp_3 = d;
+bool tint_5f74696e745f746d705f32 = (tint_5f74696e745f746d705f31);
+if (tint_5f74696e745f746d705f32) {
+  bool tint_5f74696e745f746d705f33 = tint_62;
+  if (!tint_5f74696e745f746d705f33) {
+    tint_5f74696e745f746d705f33 = tint_64;
   }
-  _tint_tmp_2 = (_tint_tmp_3);
+  tint_5f74696e745f746d705f32 = (tint_5f74696e745f746d705f33);
 }
-foo((_tint_tmp), (_tint_tmp_0), (_tint_tmp_2));
+tint_666f6f((tint_5f74696e745f746d70), (tint_5f74696e745f746d705f30), (tint_5f74696e745f746d705f32));
 )");
 }
 

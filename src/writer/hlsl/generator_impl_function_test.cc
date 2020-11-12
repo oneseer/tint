@@ -68,7 +68,7 @@ TEST_F(HlslGeneratorImplTest_Function, Emit_Function) {
   gen().increment_indent();
 
   ASSERT_TRUE(gen().Generate(out())) << gen().error();
-  EXPECT_EQ(result(), R"(  void my_func() {
+  EXPECT_EQ(result(), R"(  void tint_6d795f66756e63() {
     return;
   }
 
@@ -89,7 +89,7 @@ TEST_F(HlslGeneratorImplTest_Function, Emit_Function_Name_Collision) {
   gen().increment_indent();
 
   ASSERT_TRUE(gen().Generate(out())) << gen().error();
-  EXPECT_EQ(result(), R"(  void GeometryShader_tint_0() {
+  EXPECT_EQ(result(), R"(  void tint_47656f6d65747279536861646572() {
     return;
   }
 
@@ -118,7 +118,8 @@ TEST_F(HlslGeneratorImplTest_Function, Emit_Function_WithParams) {
   gen().increment_indent();
 
   ASSERT_TRUE(gen().Generate(out())) << gen().error();
-  EXPECT_EQ(result(), R"(  void my_func(float a, int b) {
+  EXPECT_EQ(result(),
+            R"(  void tint_6d795f66756e63(float tint_61, int tint_62) {
     return;
   }
 
@@ -165,18 +166,18 @@ TEST_F(HlslGeneratorImplTest_Function,
 
   ASSERT_TRUE(td().Determine()) << td().error();
   ASSERT_TRUE(gen().Generate(out())) << gen().error();
-  EXPECT_EQ(result(), R"(struct frag_main_in {
-  float foo : TEXCOORD0;
+  EXPECT_EQ(result(), R"(struct tint_667261675f6d61696e5f696e {
+  float tint_666f6f : TEXCOORD0;
 };
 
-struct frag_main_out {
-  float bar : SV_Target1;
+struct tint_667261675f6d61696e5f6f7574 {
+  float tint_626172 : SV_Target1;
 };
 
-frag_main_out frag_main(frag_main_in tint_in) {
-  frag_main_out tint_out;
-  tint_out.bar = tint_in.foo;
-  return tint_out;
+tint_667261675f6d61696e5f6f7574 tint_667261675f6d61696e(tint_667261675f6d61696e5f696e tint_74696e745f696e) {
+  tint_667261675f6d61696e5f6f7574 tint_74696e745f6f7574;
+  tint_74696e745f6f7574.tint_626172 = tint_74696e745f696e.tint_666f6f;
+  return tint_74696e745f6f7574;
 }
 
 )");
@@ -229,18 +230,18 @@ TEST_F(HlslGeneratorImplTest_Function,
 
   ASSERT_TRUE(td().Determine()) << td().error();
   ASSERT_TRUE(gen().Generate(out())) << gen().error();
-  EXPECT_EQ(result(), R"(struct frag_main_in {
-  vector<float, 4> coord : SV_Position;
+  EXPECT_EQ(result(), R"(struct tint_667261675f6d61696e5f696e {
+  vector<float, 4> tint_636f6f7264 : SV_Position;
 };
 
-struct frag_main_out {
-  float depth : SV_Depth;
+struct tint_667261675f6d61696e5f6f7574 {
+  float tint_6465707468 : SV_Depth;
 };
 
-frag_main_out frag_main(frag_main_in tint_in) {
-  frag_main_out tint_out;
-  tint_out.depth = tint_in.coord.x;
-  return tint_out;
+tint_667261675f6d61696e5f6f7574 tint_667261675f6d61696e(tint_667261675f6d61696e5f696e tint_74696e745f696e) {
+  tint_667261675f6d61696e5f6f7574 tint_74696e745f6f7574;
+  tint_74696e745f6f7574.tint_6465707468 = tint_74696e745f696e.tint_636f6f7264.x;
+  return tint_74696e745f6f7574;
 }
 
 )");
@@ -286,11 +287,11 @@ TEST_F(HlslGeneratorImplTest_Function,
   ASSERT_TRUE(td().Determine()) << td().error();
   ASSERT_TRUE(gen().Generate(out())) << gen().error();
   EXPECT_EQ(result(), R"(cbuffer : register(b0) {
-  vector<float, 4> coord;
+  vector<float, 4> tint_636f6f7264;
 };
 
-void frag_main() {
-  float v = coord.x;
+void tint_667261675f6d61696e() {
+  float tint_76 = tint_636f6f7264.x;
   return;
 }
 
@@ -349,14 +350,14 @@ TEST_F(HlslGeneratorImplTest_Function,
 
   ASSERT_TRUE(td().Determine()) << td().error();
   ASSERT_TRUE(gen().Generate(out())) << gen().error();
-  EXPECT_EQ(result(), R"(struct Uniforms {
-  vector<float, 4> coord;
+  EXPECT_EQ(result(), R"(struct tint_556e69666f726d73 {
+  vector<float, 4> tint_636f6f7264;
 };
 
-ConstantBuffer<Uniforms> uniforms : register(b0);
+ConstantBuffer<tint_556e69666f726d73> tint_756e69666f726d73 : register(b0);
 
-void frag_main() {
-  float v = uniforms.coord.x;
+void tint_667261675f6d61696e() {
+  float tint_76 = tint_756e69666f726d73.tint_636f6f7264.x;
   return;
 }
 
@@ -421,10 +422,10 @@ TEST_F(HlslGeneratorImplTest_Function,
 
   ASSERT_TRUE(td().Determine()) << td().error();
   ASSERT_TRUE(gen().Generate(out())) << gen().error();
-  EXPECT_EQ(result(), R"(RWByteAddressBuffer coord : register(u0);
+  EXPECT_EQ(result(), R"(RWByteAddressBuffer tint_636f6f7264 : register(u0);
 
-void frag_main() {
-  float v = asfloat(coord.Load(4));
+void tint_667261675f6d61696e() {
+  float tint_76 = asfloat(tint_636f6f7264.Load(4));
   return;
 }
 
@@ -489,10 +490,10 @@ TEST_F(HlslGeneratorImplTest_Function,
 
   ASSERT_TRUE(td().Determine()) << td().error();
   ASSERT_TRUE(gen().Generate(out())) << gen().error();
-  EXPECT_EQ(result(), R"(ByteAddressBuffer coord : register(u0);
+  EXPECT_EQ(result(), R"(ByteAddressBuffer tint_636f6f7264 : register(u0);
 
-void frag_main() {
-  float v = asfloat(coord.Load(4));
+void tint_667261675f6d61696e() {
+  float tint_76 = asfloat(tint_636f6f7264.Load(4));
   return;
 }
 
@@ -559,10 +560,10 @@ TEST_F(HlslGeneratorImplTest_Function,
 
   ASSERT_TRUE(td().Determine()) << td().error();
   ASSERT_TRUE(gen().Generate(out())) << gen().error();
-  EXPECT_EQ(result(), R"(RWByteAddressBuffer coord : register(u0);
+  EXPECT_EQ(result(), R"(RWByteAddressBuffer tint_636f6f7264 : register(u0);
 
-void frag_main() {
-  coord.Store(4, asuint(2.00000000f));
+void tint_667261675f6d61696e() {
+  tint_636f6f7264.Store(4, asuint(2.00000000f));
   return;
 }
 
@@ -641,25 +642,25 @@ TEST_F(
 
   ASSERT_TRUE(td().Determine()) << td().error();
   ASSERT_TRUE(gen().Generate(out())) << gen().error();
-  EXPECT_EQ(result(), R"(struct ep_1_in {
-  float foo : TEXCOORD0;
+  EXPECT_EQ(result(), R"(struct tint_65705f315f696e {
+  float tint_666f6f : TEXCOORD0;
 };
 
-struct ep_1_out {
-  float bar : SV_Target1;
-  float val : SV_Target0;
+struct tint_65705f315f6f7574 {
+  float tint_626172 : SV_Target1;
+  float tint_76616c : SV_Target0;
 };
 
-float sub_func_ep_1(in ep_1_in tint_in, out ep_1_out tint_out, float param) {
-  tint_out.bar = tint_in.foo;
-  tint_out.val = param;
-  return tint_in.foo;
+float tint_7375625f66756e635f65705f31(in tint_65705f315f696e tint_74696e745f696e, out tint_65705f315f6f7574 tint_74696e745f6f7574, float tint_706172616d) {
+  tint_74696e745f6f7574.tint_626172 = tint_74696e745f696e.tint_666f6f;
+  tint_74696e745f6f7574.tint_76616c = tint_706172616d;
+  return tint_74696e745f696e.tint_666f6f;
 }
 
-ep_1_out ep_1(ep_1_in tint_in) {
-  ep_1_out tint_out;
-  tint_out.bar = sub_func_ep_1(tint_in, tint_out, 1.00000000f);
-  return tint_out;
+tint_65705f315f6f7574 tint_65705f31(tint_65705f315f696e tint_74696e745f696e) {
+  tint_65705f315f6f7574 tint_74696e745f6f7574;
+  tint_74696e745f6f7574.tint_626172 = tint_7375625f66756e635f65705f31(tint_74696e745f696e, tint_74696e745f6f7574, 1.00000000f);
+  return tint_74696e745f6f7574;
 }
 
 )");
@@ -719,18 +720,18 @@ TEST_F(HlslGeneratorImplTest_Function,
 
   ASSERT_TRUE(td().Determine()) << td().error();
   ASSERT_TRUE(gen().Generate(out())) << gen().error();
-  EXPECT_EQ(result(), R"(struct ep_1_out {
-  float depth : SV_Depth;
+  EXPECT_EQ(result(), R"(struct tint_65705f315f6f7574 {
+  float tint_6465707468 : SV_Depth;
 };
 
-float sub_func(float param) {
-  return param;
+float tint_7375625f66756e63(float tint_706172616d) {
+  return tint_706172616d;
 }
 
-ep_1_out ep_1() {
-  ep_1_out tint_out;
-  tint_out.depth = sub_func(1.00000000f);
-  return tint_out;
+tint_65705f315f6f7574 tint_65705f31() {
+  tint_65705f315f6f7574 tint_74696e745f6f7574;
+  tint_74696e745f6f7574.tint_6465707468 = tint_7375625f66756e63(1.00000000f);
+  return tint_74696e745f6f7574;
 }
 
 )");
@@ -805,23 +806,23 @@ TEST_F(
 
   ASSERT_TRUE(td().Determine()) << td().error();
   ASSERT_TRUE(gen().Generate(out())) << gen().error();
-  EXPECT_EQ(result(), R"(struct ep_1_in {
-  vector<float, 4> coord : SV_Position;
+  EXPECT_EQ(result(), R"(struct tint_65705f315f696e {
+  vector<float, 4> tint_636f6f7264 : SV_Position;
 };
 
-struct ep_1_out {
-  float depth : SV_Depth;
+struct tint_65705f315f6f7574 {
+  float tint_6465707468 : SV_Depth;
 };
 
-float sub_func_ep_1(in ep_1_in tint_in, out ep_1_out tint_out, float param) {
-  tint_out.depth = tint_in.coord.x;
-  return param;
+float tint_7375625f66756e635f65705f31(in tint_65705f315f696e tint_74696e745f696e, out tint_65705f315f6f7574 tint_74696e745f6f7574, float tint_706172616d) {
+  tint_74696e745f6f7574.tint_6465707468 = tint_74696e745f696e.tint_636f6f7264.x;
+  return tint_706172616d;
 }
 
-ep_1_out ep_1(ep_1_in tint_in) {
-  ep_1_out tint_out;
-  tint_out.depth = sub_func_ep_1(tint_in, tint_out, 1.00000000f);
-  return tint_out;
+tint_65705f315f6f7574 tint_65705f31(tint_65705f315f696e tint_74696e745f696e) {
+  tint_65705f315f6f7574 tint_74696e745f6f7574;
+  tint_74696e745f6f7574.tint_6465707468 = tint_7375625f66756e635f65705f31(tint_74696e745f696e, tint_74696e745f6f7574, 1.00000000f);
+  return tint_74696e745f6f7574;
 }
 
 )");
@@ -886,15 +887,15 @@ TEST_F(HlslGeneratorImplTest_Function,
   ASSERT_TRUE(td().Determine()) << td().error();
   ASSERT_TRUE(gen().Generate(out())) << gen().error();
   EXPECT_EQ(result(), R"(cbuffer : register(b0) {
-  vector<float, 4> coord;
+  vector<float, 4> tint_636f6f7264;
 };
 
-float sub_func(float param) {
-  return coord.x;
+float tint_7375625f66756e63(float tint_706172616d) {
+  return tint_636f6f7264.x;
 }
 
-void frag_main() {
-  float v = sub_func(1.00000000f);
+void tint_667261675f6d61696e() {
+  float tint_76 = tint_7375625f66756e63(1.00000000f);
   return;
 }
 
@@ -959,14 +960,14 @@ TEST_F(HlslGeneratorImplTest_Function,
 
   ASSERT_TRUE(td().Determine()) << td().error();
   ASSERT_TRUE(gen().Generate(out())) << gen().error();
-  EXPECT_EQ(result(), R"(RWByteAddressBuffer coord : register(u0);
+  EXPECT_EQ(result(), R"(RWByteAddressBuffer tint_636f6f7264 : register(u0);
 
-float sub_func(float param) {
-  return asfloat(coord.Load((4 * 0)));
+float tint_7375625f66756e63(float tint_706172616d) {
+  return asfloat(tint_636f6f7264.Load((4 * 0)));
 }
 
-void frag_main() {
-  float v = sub_func(1.00000000f);
+void tint_667261675f6d61696e() {
+  float tint_76 = tint_7375625f66756e63(1.00000000f);
   return;
 }
 
@@ -1019,17 +1020,17 @@ TEST_F(HlslGeneratorImplTest_Function,
 
   ASSERT_TRUE(td().Determine()) << td().error();
   ASSERT_TRUE(gen().Generate(out())) << gen().error();
-  EXPECT_EQ(result(), R"(struct ep_1_out {
-  float bar : SV_Target1;
+  EXPECT_EQ(result(), R"(struct tint_65705f315f6f7574 {
+  float tint_626172 : SV_Target1;
 };
 
-ep_1_out ep_1() {
-  ep_1_out tint_out;
-  tint_out.bar = 1.00000000f;
+tint_65705f315f6f7574 tint_65705f31() {
+  tint_65705f315f6f7574 tint_74696e745f6f7574;
+  tint_74696e745f6f7574.tint_626172 = 1.00000000f;
   if ((1 == 1)) {
-    return tint_out;
+    return tint_74696e745f6f7574;
   }
-  return tint_out;
+  return tint_74696e745f6f7574;
 }
 
 )");
@@ -1047,7 +1048,7 @@ TEST_F(HlslGeneratorImplTest_Function,
   mod()->AddFunction(std::move(func));
 
   ASSERT_TRUE(gen().Generate(out())) << gen().error();
-  EXPECT_EQ(result(), R"(void GeometryShader_tint_0() {
+  EXPECT_EQ(result(), R"(void tint_47656f6d65747279536861646572() {
 }
 
 )");
@@ -1072,7 +1073,7 @@ TEST_F(HlslGeneratorImplTest_Function,
   ASSERT_TRUE(td().Determine()) << td().error();
   ASSERT_TRUE(gen().Generate(out())) << gen().error();
   EXPECT_EQ(result(), R"([numthreads(1, 1, 1)]
-void main() {
+void tint_6d61696e() {
   return;
 }
 
@@ -1100,7 +1101,7 @@ TEST_F(HlslGeneratorImplTest_Function,
   ASSERT_TRUE(td().Determine()) << td().error();
   ASSERT_TRUE(gen().Generate(out())) << gen().error();
   EXPECT_EQ(result(), R"([numthreads(2, 4, 6)]
-void main() {
+void tint_6d61696e() {
   return;
 }
 
@@ -1127,7 +1128,7 @@ TEST_F(HlslGeneratorImplTest_Function, Emit_Function_WithArrayParams) {
   gen().increment_indent();
 
   ASSERT_TRUE(gen().Generate(out())) << gen().error();
-  EXPECT_EQ(result(), R"(  void my_func(float a[5]) {
+  EXPECT_EQ(result(), R"(  void tint_6d795f66756e63(float tint_61[5]) {
     return;
   }
 
@@ -1228,21 +1229,21 @@ TEST_F(HlslGeneratorImplTest_Function,
 
   ASSERT_TRUE(td().Determine()) << td().error();
   ASSERT_TRUE(gen().Generate(out())) << gen().error();
-  EXPECT_EQ(result(), R"(struct Data {
-  float d;
+  EXPECT_EQ(result(), R"(struct tint_44617461 {
+  float tint_64;
 };
 
-RWByteAddressBuffer data : register(u0);
+RWByteAddressBuffer tint_64617461 : register(u0);
 
 [numthreads(1, 1, 1)]
-void a() {
-  float v = asfloat(data.Load(0));
+void tint_61() {
+  float tint_76 = asfloat(tint_64617461.Load(0));
   return;
 }
 
 [numthreads(1, 1, 1)]
-void b() {
-  float v = asfloat(data.Load(0));
+void tint_62() {
+  float tint_76 = asfloat(tint_64617461.Load(0));
   return;
 }
 

@@ -41,7 +41,7 @@ TEST_F(HlslGeneratorImplTest_VariableDecl, Emit_VariableDeclStatement) {
   gen().increment_indent();
 
   ASSERT_TRUE(gen().EmitStatement(out(), &stmt)) << gen().error();
-  EXPECT_EQ(result(), "  float a;\n");
+  EXPECT_EQ(result(), "  float tint_61;\n");
 }
 
 TEST_F(HlslGeneratorImplTest_VariableDecl, Emit_VariableDeclStatement_Const) {
@@ -54,7 +54,7 @@ TEST_F(HlslGeneratorImplTest_VariableDecl, Emit_VariableDeclStatement_Const) {
   gen().increment_indent();
 
   ASSERT_TRUE(gen().EmitStatement(out(), &stmt)) << gen().error();
-  EXPECT_EQ(result(), "  const float a;\n");
+  EXPECT_EQ(result(), "  const float tint_61;\n");
 }
 
 TEST_F(HlslGeneratorImplTest_VariableDecl, Emit_VariableDeclStatement_Array) {
@@ -68,7 +68,7 @@ TEST_F(HlslGeneratorImplTest_VariableDecl, Emit_VariableDeclStatement_Array) {
   gen().increment_indent();
 
   ASSERT_TRUE(gen().EmitStatement(out(), &stmt)) << gen().error();
-  EXPECT_EQ(result(), "  float a[5];\n");
+  EXPECT_EQ(result(), "  float tint_61[5];\n");
 }
 
 TEST_F(HlslGeneratorImplTest_VariableDecl,
@@ -81,7 +81,7 @@ TEST_F(HlslGeneratorImplTest_VariableDecl,
   gen().increment_indent();
 
   ASSERT_TRUE(gen().EmitStatement(out(), &stmt)) << gen().error();
-  EXPECT_EQ(result(), "  float a;\n");
+  EXPECT_EQ(result(), "  float tint_61;\n");
 }
 
 TEST_F(HlslGeneratorImplTest_VariableDecl, Emit_VariableDeclStatement_Private) {
@@ -93,7 +93,7 @@ TEST_F(HlslGeneratorImplTest_VariableDecl, Emit_VariableDeclStatement_Private) {
   gen().increment_indent();
 
   ASSERT_TRUE(gen().EmitStatement(out(), &stmt)) << gen().error();
-  EXPECT_EQ(result(), "  float a;\n");
+  EXPECT_EQ(result(), "  float tint_61;\n");
 }
 
 TEST_F(HlslGeneratorImplTest_VariableDecl,
@@ -107,7 +107,7 @@ TEST_F(HlslGeneratorImplTest_VariableDecl,
 
   ast::VariableDeclStatement stmt(std::move(var));
   ASSERT_TRUE(gen().EmitStatement(out(), &stmt)) << gen().error();
-  EXPECT_EQ(result(), R"(float a = initializer;
+  EXPECT_EQ(result(), R"(float tint_61 = tint_696e697469616c697a6572;
 )");
 }
 
@@ -126,7 +126,7 @@ TEST_F(HlslGeneratorImplTest_VariableDecl,
 
   ast::VariableDeclStatement stmt(std::move(var));
   ASSERT_TRUE(gen().EmitStatement(out(), &stmt)) << gen().error();
-  EXPECT_EQ(result(), R"(vector<float, 3> a = vector<float, 3>(0.0f);
+  EXPECT_EQ(result(), R"(vector<float, 3> tint_61 = vector<float, 3>(0.0f);
 )");
 }
 
@@ -147,7 +147,7 @@ TEST_F(HlslGeneratorImplTest_VariableDecl,
   ASSERT_TRUE(gen().EmitStatement(out(), &stmt)) << gen().error();
   EXPECT_EQ(
       result(),
-      R"(matrix<float, 3, 2> a = matrix<float, 3, 2>(0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f);
+      R"(matrix<float, 3, 2> tint_61 = matrix<float, 3, 2>(0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f);
 )");
 }
 
