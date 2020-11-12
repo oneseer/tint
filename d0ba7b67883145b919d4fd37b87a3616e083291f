@@ -35,6 +35,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "652ec589_f81d4200",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-12T18:38:44Z",
+      "side": 1,
+      "message": "Yea, Chromium doesn\u0027t allow virtual bodies in the header.",
+      "parentUuid": "69bcdba5_4ec86dd6",
+      "revId": "d0ba7b67883145b919d4fd37b87a3616e083291f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9a109e6e_703fd9f6",
@@ -48,6 +66,30 @@
       "writtenOn": "2020-11-12T18:37:10Z",
       "side": 1,
       "message": "Do you think we\u0027ll ever want to switch contexts? It might be saner to just have ctx_ be immutable.",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 48
+      },
+      "revId": "d0ba7b67883145b919d4fd37b87a3616e083291f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d0bd90c_f2150448",
+        "filename": "src/ast/builder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-12T18:38:44Z",
+      "side": 1,
+      "message": "We probably won\u0027t but I didn\u0027t see another way to use this from the Intrinsic builder as I want to set it to the Context that the test has, so I have to do it later then the constructor.\n\nIs there a trick I\u0027m missing here?",
+      "parentUuid": "9a109e6e_703fd9f6",
       "range": {
         "startLine": 56,
         "startChar": 0,
