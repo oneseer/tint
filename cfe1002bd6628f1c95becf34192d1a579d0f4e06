@@ -228,6 +228,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d9d1700_f04e49b0",
+        "filename": "src/inspector/inspector_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2052,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-11-12T21:49:35Z",
+      "side": 1,
+      "message": "Not what I meant.  :-)\nI\u0027ll file a followup patch to do what I had in mind.",
+      "parentUuid": "980aa366_1fb34f94",
+      "revId": "cfe1002bd6628f1c95becf34192d1a579d0f4e06",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "37edaa13_9992c202",
