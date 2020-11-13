@@ -68,28 +68,7 @@ TEST_F(HlslGeneratorImplTest_Function, Emit_Function) {
   gen.increment_indent();
 
   ASSERT_TRUE(gen.Generate(out)) << gen.error();
-  EXPECT_EQ(result(), R"(  void my_func() {
-    return;
-  }
-
-)");
-}
-
-TEST_F(HlslGeneratorImplTest_Function, Emit_Function_Name_Collision) {
-  ast::type::VoidType void_type;
-
-  auto func = std::make_unique<ast::Function>("GeometryShader",
-                                              ast::VariableList{}, &void_type);
-
-  auto body = std::make_unique<ast::BlockStatement>();
-  body->append(std::make_unique<ast::ReturnStatement>());
-  func->set_body(std::move(body));
-
-  mod.AddFunction(std::move(func));
-  gen.increment_indent();
-
-  ASSERT_TRUE(gen.Generate(out)) << gen.error();
-  EXPECT_EQ(result(), R"(  void GeometryShader_tint_0() {
+  EXPECT_EQ(result(), R"(  void test_my_func() {
     return;
   }
 
@@ -118,7 +97,7 @@ TEST_F(HlslGeneratorImplTest_Function, Emit_Function_WithParams) {
   gen.increment_indent();
 
   ASSERT_TRUE(gen.Generate(out)) << gen.error();
-  EXPECT_EQ(result(), R"(  void my_func(float a, int b) {
+  EXPECT_EQ(result(), R"(  void test_my_func(float test_a, int test_b) {
     return;
   }
 
@@ -165,18 +144,18 @@ TEST_F(HlslGeneratorImplTest_Function,
 
   ASSERT_TRUE(td.Determine()) << td.error();
   ASSERT_TRUE(gen.Generate(out)) << gen.error();
-  EXPECT_EQ(result(), R"(struct frag_main_in {
-  float foo : TEXCOORD0;
+  EXPECT_EQ(result(), R"(struct test_frag_main_in {
+  float test_foo : TEXCOORD0;
 };
 
-struct frag_main_out {
-  float bar : SV_Target1;
+struct test_frag_main_out {
+  float test_bar : SV_Target1;
 };
 
-frag_main_out frag_main(frag_main_in tint_in) {
-  frag_main_out tint_out;
-  tint_out.bar = tint_in.foo;
-  return tint_out;
+test_frag_main_out test_frag_main(test_frag_main_in test_tint_in) {
+  test_frag_main_out test_tint_out;
+  test_tint_out.test_bar = test_tint_in.test_foo;
+  return test_tint_out;
 }
 
 )");
@@ -229,18 +208,18 @@ TEST_F(HlslGeneratorImplTest_Function,
 
   ASSERT_TRUE(td.Determine()) << td.error();
   ASSERT_TRUE(gen.Generate(out)) << gen.error();
-  EXPECT_EQ(result(), R"(struct frag_main_in {
-  vector<float, 4> coord : SV_Position;
+  EXPECT_EQ(result(), R"(struct test_frag_main_in {
+  vector<float, 4> test_coord : SV_Position;
 };
 
-struct frag_main_out {
-  float depth : SV_Depth;
+struct test_frag_main_out {
+  float test_depth : SV_Depth;
 };
 
-frag_main_out frag_main(frag_main_in tint_in) {
-  frag_main_out tint_out;
-  tint_out.depth = tint_in.coord.x;
-  return tint_out;
+test_frag_main_out test_frag_main(test_frag_main_in test_tint_in) {
+  test_frag_main_out test_tint_out;
+  test_tint_out.test_depth = test_tint_in.test_coord.x;
+  return test_tint_out;
 }
 
 )");
@@ -286,11 +265,11 @@ TEST_F(HlslGeneratorImplTest_Function,
   ASSERT_TRUE(td.Determine()) << td.error();
   ASSERT_TRUE(gen.Generate(out)) << gen.error();
   EXPECT_EQ(result(), R"(cbuffer : register(b0) {
-  vector<float, 4> coord;
+  vector<float, 4> test_coord;
 };
 
-void frag_main() {
-  float v = coord.x;
+void test_frag_main() {
+  float test_v = test_coord.x;
   return;
 }
 
@@ -349,14 +328,14 @@ TEST_F(HlslGeneratorImplTest_Function,
 
   ASSERT_TRUE(td.Determine()) << td.error();
   ASSERT_TRUE(gen.Generate(out)) << gen.error();
-  EXPECT_EQ(result(), R"(struct Uniforms {
-  vector<float, 4> coord;
+  EXPECT_EQ(result(), R"(struct test_Uniforms {
+  vector<float, 4> test_coord;
 };
 
-ConstantBuffer<Uniforms> uniforms : register(b0);
+ConstantBuffer<test_Uniforms> test_uniforms : register(b0);
 
-void frag_main() {
-  float v = uniforms.coord.x;
+void test_frag_main() {
+  float test_v = test_uniforms.test_coord.x;
   return;
 }
 
@@ -421,10 +400,10 @@ TEST_F(HlslGeneratorImplTest_Function,
 
   ASSERT_TRUE(td.Determine()) << td.error();
   ASSERT_TRUE(gen.Generate(out)) << gen.error();
-  EXPECT_EQ(result(), R"(RWByteAddressBuffer coord : register(u0);
+  EXPECT_EQ(result(), R"(RWByteAddressBuffer test_coord : register(u0);
 
-void frag_main() {
-  float v = asfloat(coord.Load(4));
+void test_frag_main() {
+  float test_v = asfloat(test_coord.Load(4));
   return;
 }
 
@@ -489,10 +468,10 @@ TEST_F(HlslGeneratorImplTest_Function,
 
   ASSERT_TRUE(td.Determine()) << td.error();
   ASSERT_TRUE(gen.Generate(out)) << gen.error();
-  EXPECT_EQ(result(), R"(ByteAddressBuffer coord : register(u0);
+  EXPECT_EQ(result(), R"(ByteAddressBuffer test_coord : register(u0);
 
-void frag_main() {
-  float v = asfloat(coord.Load(4));
+void test_frag_main() {
+  float test_v = asfloat(test_coord.Load(4));
   return;
 }
 
@@ -559,10 +538,10 @@ TEST_F(HlslGeneratorImplTest_Function,
 
   ASSERT_TRUE(td.Determine()) << td.error();
   ASSERT_TRUE(gen.Generate(out)) << gen.error();
-  EXPECT_EQ(result(), R"(RWByteAddressBuffer coord : register(u0);
+  EXPECT_EQ(result(), R"(RWByteAddressBuffer test_coord : register(u0);
 
-void frag_main() {
-  coord.Store(4, asuint(2.00000000f));
+void test_frag_main() {
+  test_coord.Store(4, asuint(2.00000000f));
   return;
 }
 
@@ -641,25 +620,25 @@ TEST_F(
 
   ASSERT_TRUE(td.Determine()) << td.error();
   ASSERT_TRUE(gen.Generate(out)) << gen.error();
-  EXPECT_EQ(result(), R"(struct ep_1_in {
-  float foo : TEXCOORD0;
+  EXPECT_EQ(result(), R"(struct test_ep_1_in {
+  float test_foo : TEXCOORD0;
 };
 
-struct ep_1_out {
-  float bar : SV_Target1;
-  float val : SV_Target0;
+struct test_ep_1_out {
+  float test_bar : SV_Target1;
+  float test_val : SV_Target0;
 };
 
-float sub_func_ep_1(in ep_1_in tint_in, out ep_1_out tint_out, float param) {
-  tint_out.bar = tint_in.foo;
-  tint_out.val = param;
-  return tint_in.foo;
+float test_sub_func_ep_1(in test_ep_1_in test_tint_in, out test_ep_1_out test_tint_out, float test_param) {
+  test_tint_out.test_bar = test_tint_in.test_foo;
+  test_tint_out.test_val = test_param;
+  return test_tint_in.test_foo;
 }
 
-ep_1_out ep_1(ep_1_in tint_in) {
-  ep_1_out tint_out;
-  tint_out.bar = sub_func_ep_1(tint_in, tint_out, 1.00000000f);
-  return tint_out;
+test_ep_1_out test_ep_1(test_ep_1_in test_tint_in) {
+  test_ep_1_out test_tint_out;
+  test_tint_out.test_bar = test_sub_func_ep_1(test_tint_in, test_tint_out, 1.00000000f);
+  return test_tint_out;
 }
 
 )");
@@ -719,18 +698,18 @@ TEST_F(HlslGeneratorImplTest_Function,
 
   ASSERT_TRUE(td.Determine()) << td.error();
   ASSERT_TRUE(gen.Generate(out)) << gen.error();
-  EXPECT_EQ(result(), R"(struct ep_1_out {
-  float depth : SV_Depth;
+  EXPECT_EQ(result(), R"(struct test_ep_1_out {
+  float test_depth : SV_Depth;
 };
 
-float sub_func(float param) {
-  return param;
+float test_sub_func(float test_param) {
+  return test_param;
 }
 
-ep_1_out ep_1() {
-  ep_1_out tint_out;
-  tint_out.depth = sub_func(1.00000000f);
-  return tint_out;
+test_ep_1_out test_ep_1() {
+  test_ep_1_out test_tint_out;
+  test_tint_out.test_depth = test_sub_func(1.00000000f);
+  return test_tint_out;
 }
 
 )");
@@ -805,23 +784,23 @@ TEST_F(
 
   ASSERT_TRUE(td.Determine()) << td.error();
   ASSERT_TRUE(gen.Generate(out)) << gen.error();
-  EXPECT_EQ(result(), R"(struct ep_1_in {
-  vector<float, 4> coord : SV_Position;
+  EXPECT_EQ(result(), R"(struct test_ep_1_in {
+  vector<float, 4> test_coord : SV_Position;
 };
 
-struct ep_1_out {
-  float depth : SV_Depth;
+struct test_ep_1_out {
+  float test_depth : SV_Depth;
 };
 
-float sub_func_ep_1(in ep_1_in tint_in, out ep_1_out tint_out, float param) {
-  tint_out.depth = tint_in.coord.x;
-  return param;
+float test_sub_func_ep_1(in test_ep_1_in test_tint_in, out test_ep_1_out test_tint_out, float test_param) {
+  test_tint_out.test_depth = test_tint_in.test_coord.x;
+  return test_param;
 }
 
-ep_1_out ep_1(ep_1_in tint_in) {
-  ep_1_out tint_out;
-  tint_out.depth = sub_func_ep_1(tint_in, tint_out, 1.00000000f);
-  return tint_out;
+test_ep_1_out test_ep_1(test_ep_1_in test_tint_in) {
+  test_ep_1_out test_tint_out;
+  test_tint_out.test_depth = test_sub_func_ep_1(test_tint_in, test_tint_out, 1.00000000f);
+  return test_tint_out;
 }
 
 )");
@@ -886,15 +865,15 @@ TEST_F(HlslGeneratorImplTest_Function,
   ASSERT_TRUE(td.Determine()) << td.error();
   ASSERT_TRUE(gen.Generate(out)) << gen.error();
   EXPECT_EQ(result(), R"(cbuffer : register(b0) {
-  vector<float, 4> coord;
+  vector<float, 4> test_coord;
 };
 
-float sub_func(float param) {
-  return coord.x;
+float test_sub_func(float test_param) {
+  return test_coord.x;
 }
 
-void frag_main() {
-  float v = sub_func(1.00000000f);
+void test_frag_main() {
+  float test_v = test_sub_func(1.00000000f);
   return;
 }
 
@@ -959,14 +938,14 @@ TEST_F(HlslGeneratorImplTest_Function,
 
   ASSERT_TRUE(td.Determine()) << td.error();
   ASSERT_TRUE(gen.Generate(out)) << gen.error();
-  EXPECT_EQ(result(), R"(RWByteAddressBuffer coord : register(u0);
+  EXPECT_EQ(result(), R"(RWByteAddressBuffer test_coord : register(u0);
 
-float sub_func(float param) {
-  return asfloat(coord.Load((4 * 0)));
+float test_sub_func(float test_param) {
+  return asfloat(test_coord.Load((4 * 0)));
 }
 
-void frag_main() {
-  float v = sub_func(1.00000000f);
+void test_frag_main() {
+  float test_v = test_sub_func(1.00000000f);
   return;
 }
 
@@ -1019,17 +998,17 @@ TEST_F(HlslGeneratorImplTest_Function,
 
   ASSERT_TRUE(td.Determine()) << td.error();
   ASSERT_TRUE(gen.Generate(out)) << gen.error();
-  EXPECT_EQ(result(), R"(struct ep_1_out {
-  float bar : SV_Target1;
+  EXPECT_EQ(result(), R"(struct test_ep_1_out {
+  float test_bar : SV_Target1;
 };
 
-ep_1_out ep_1() {
-  ep_1_out tint_out;
-  tint_out.bar = 1.00000000f;
+test_ep_1_out test_ep_1() {
+  test_ep_1_out test_tint_out;
+  test_tint_out.test_bar = 1.00000000f;
   if ((1 == 1)) {
-    return tint_out;
+    return test_tint_out;
   }
-  return tint_out;
+  return test_tint_out;
 }
 
 )");
@@ -1047,7 +1026,7 @@ TEST_F(HlslGeneratorImplTest_Function,
   mod.AddFunction(std::move(func));
 
   ASSERT_TRUE(gen.Generate(out)) << gen.error();
-  EXPECT_EQ(result(), R"(void GeometryShader_tint_0() {
+  EXPECT_EQ(result(), R"(void test_GeometryShader() {
 }
 
 )");
@@ -1072,7 +1051,7 @@ TEST_F(HlslGeneratorImplTest_Function,
   ASSERT_TRUE(td.Determine()) << td.error();
   ASSERT_TRUE(gen.Generate(out)) << gen.error();
   EXPECT_EQ(result(), R"([numthreads(1, 1, 1)]
-void main() {
+void test_main() {
   return;
 }
 
@@ -1100,7 +1079,7 @@ TEST_F(HlslGeneratorImplTest_Function,
   ASSERT_TRUE(td.Determine()) << td.error();
   ASSERT_TRUE(gen.Generate(out)) << gen.error();
   EXPECT_EQ(result(), R"([numthreads(2, 4, 6)]
-void main() {
+void test_main() {
   return;
 }
 
@@ -1127,7 +1106,7 @@ TEST_F(HlslGeneratorImplTest_Function, Emit_Function_WithArrayParams) {
   gen.increment_indent();
 
   ASSERT_TRUE(gen.Generate(out)) << gen.error();
-  EXPECT_EQ(result(), R"(  void my_func(float a[5]) {
+  EXPECT_EQ(result(), R"(  void test_my_func(float test_a[5]) {
     return;
   }
 
@@ -1228,21 +1207,21 @@ TEST_F(HlslGeneratorImplTest_Function,
 
   ASSERT_TRUE(td.Determine()) << td.error();
   ASSERT_TRUE(gen.Generate(out)) << gen.error();
-  EXPECT_EQ(result(), R"(struct Data {
-  float d;
+  EXPECT_EQ(result(), R"(struct test_Data {
+  float test_d;
 };
 
-RWByteAddressBuffer data : register(u0);
+RWByteAddressBuffer test_data : register(u0);
 
 [numthreads(1, 1, 1)]
-void a() {
-  float v = asfloat(data.Load(0));
+void test_a() {
+  float test_v = asfloat(test_data.Load(0));
   return;
 }
 
 [numthreads(1, 1, 1)]
-void b() {
-  float v = asfloat(data.Load(0));
+void test_b() {
+  float test_v = asfloat(test_data.Load(0));
   return;
 }
 
