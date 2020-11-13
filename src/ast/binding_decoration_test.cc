@@ -14,13 +14,13 @@
 
 #include "src/ast/binding_decoration.h"
 
-#include "gtest/gtest.h"
+#include "src/ast/test_helper.h"
 
 namespace tint {
 namespace ast {
 namespace {
 
-using BindingDecorationTest = testing::Test;
+using BindingDecorationTest = TestHelper;
 
 TEST_F(BindingDecorationTest, Creation) {
   BindingDecoration d{2, Source{}};
