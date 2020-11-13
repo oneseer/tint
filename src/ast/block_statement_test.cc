@@ -18,6 +18,7 @@
 #include <sstream>
 
 #include "gtest/gtest.h"
+#include "src/ast/context.h"
 #include "src/ast/discard_statement.h"
 #include "src/ast/if_statement.h"
 
@@ -25,38 +26,37 @@ namespace tint {
 namespace ast {
 namespace {
 
-using BlockStatementTest = testing::Test;
+class BlockStatementTest : public testing::Test {
+ protected:
+  ast::Context ctx;
+};
 
 TEST_F(BlockStatementTest, Creation) {
-  auto d = std::make_unique<DiscardStatement>();
-  auto* ptr = d.get();
+  auto d = ctx.create<DiscardStatement>();
 
   BlockStatement b;
-  b.append(std::move(d));
+  b.append(d);
 
   ASSERT_EQ(b.size(), 1u);
-  EXPECT_EQ(b[0], ptr);
+  EXPECT_EQ(b[0], d);
 }
 
 TEST_F(BlockStatementTest, Creation_WithInsert) {
-  auto s1 = std::make_unique<DiscardStatement>();
-  auto s2 = std::make_unique<DiscardStatement>();
-  auto s3 = std::make_unique<DiscardStatement>();
-  auto* p1 = s1.get();
-  auto* p2 = s2.get();
-  auto* p3 = s3.get();
+  auto s1 = ctx.create<DiscardStatement>();
+  auto s2 = ctx.create<DiscardStatement>();
+  auto s3 = ctx.create<DiscardStatement>();
 
   BlockStatement b;
-  b.insert(0, std::move(s1));
-  b.insert(0, std::move(s2));
-  b.insert(1, std::move(s3));
+  b.insert(0, s1);
+  b.insert(0, s2);
+  b.insert(1, s3);
 
   // |b| should contain s2, s3, s1
 
   ASSERT_EQ(b.size(), 3u);
-  EXPECT_EQ(b[0], p2);
-  EXPECT_EQ(b[1], p3);
-  EXPECT_EQ(b[2], p1);
+  EXPECT_EQ(b[0], s2);
+  EXPECT_EQ(b[1], s3);
+  EXPECT_EQ(b[2], s1);
 }
 
 TEST_F(BlockStatementTest, Creation_WithSource) {
@@ -73,7 +73,7 @@ TEST_F(BlockStatementTest, IsBlock) {
 
 TEST_F(BlockStatementTest, IsValid) {
   BlockStatement b;
-  b.append(std::make_unique<DiscardStatement>());
+  b.append(ctx.create<DiscardStatement>());
   EXPECT_TRUE(b.IsValid());
 }
 
@@ -84,20 +84,20 @@ TEST_F(BlockStatementTest, IsValid_Empty) {
 
 TEST_F(BlockStatementTest, IsValid_NullBodyStatement) {
   BlockStatement b;
-  b.append(std::make_unique<DiscardStatement>());
+  b.append(ctx.create<DiscardStatement>());
   b.append(nullptr);
   EXPECT_FALSE(b.IsValid());
 }
 
 TEST_F(BlockStatementTest, IsValid_InvalidBodyStatement) {
   BlockStatement b;
-  b.append(std::make_unique<IfStatement>());
+  b.append(ctx.create<IfStatement>(nullptr, nullptr));
   EXPECT_FALSE(b.IsValid());
 }
 
 TEST_F(BlockStatementTest, ToStr) {
   BlockStatement b;
-  b.append(std::make_unique<DiscardStatement>());
+  b.append(ctx.create<DiscardStatement>());
 
   std::ostringstream out;
   b.to_str(out, 2);

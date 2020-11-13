@@ -28,16 +28,16 @@ namespace writer {
 namespace hlsl {
 namespace {
 
-using HlslGeneratorImplTest_Case = TestHelper;
+using HlslGeneratorImplCastTest = TestHelper;
 
-TEST_F(HlslGeneratorImplTest_Case, Emit_Case) {
+TEST_F(HlslGeneratorImplCastTest, Emit) {
   ast::type::I32Type i32;
 
-  auto body = std::make_unique<ast::BlockStatement>();
-  body->append(std::make_unique<ast::BreakStatement>());
+  auto body = create<ast::BlockStatement>();
+  body->append(create<ast::BreakStatement>());
 
   ast::CaseSelectorList lit;
-  lit.push_back(std::make_unique<ast::SintLiteral>(&i32, 5));
+  lit.push_back(create<ast::SintLiteral>(&i32, 5));
   ast::CaseStatement c(std::move(lit), std::move(body));
 
   gen().increment_indent();
@@ -49,12 +49,12 @@ TEST_F(HlslGeneratorImplTest_Case, Emit_Case) {
 )");
 }
 
-TEST_F(HlslGeneratorImplTest_Case, Emit_Case_BreaksByDefault) {
+TEST_F(HlslGeneratorImplCastTest, Emit_BreaksByDefault) {
   ast::type::I32Type i32;
 
   ast::CaseSelectorList lit;
-  lit.push_back(std::make_unique<ast::SintLiteral>(&i32, 5));
-  ast::CaseStatement c(std::move(lit), std::make_unique<ast::BlockStatement>());
+  lit.push_back(create<ast::SintLiteral>(&i32, 5));
+  ast::CaseStatement c(std::move(lit), create<ast::BlockStatement>());
 
   gen().increment_indent();
 
@@ -65,14 +65,14 @@ TEST_F(HlslGeneratorImplTest_Case, Emit_Case_BreaksByDefault) {
 )");
 }
 
-TEST_F(HlslGeneratorImplTest_Case, Emit_Case_WithFallthrough) {
+TEST_F(HlslGeneratorImplCastTest, Emit_WithFallthrough) {
   ast::type::I32Type i32;
 
-  auto body = std::make_unique<ast::BlockStatement>();
-  body->append(std::make_unique<ast::FallthroughStatement>());
+  auto body = create<ast::BlockStatement>();
+  body->append(create<ast::FallthroughStatement>());
 
   ast::CaseSelectorList lit;
-  lit.push_back(std::make_unique<ast::SintLiteral>(&i32, 5));
+  lit.push_back(create<ast::SintLiteral>(&i32, 5));
   ast::CaseStatement c(std::move(lit), std::move(body));
 
   gen().increment_indent();
@@ -84,15 +84,15 @@ TEST_F(HlslGeneratorImplTest_Case, Emit_Case_WithFallthrough) {
 )");
 }
 
-TEST_F(HlslGeneratorImplTest_Case, Emit_Case_MultipleSelectors) {
+TEST_F(HlslGeneratorImplCastTest, Emit_MultipleSelectors) {
   ast::type::I32Type i32;
 
-  auto body = std::make_unique<ast::BlockStatement>();
-  body->append(std::make_unique<ast::BreakStatement>());
+  auto body = create<ast::BlockStatement>();
+  body->append(create<ast::BreakStatement>());
 
   ast::CaseSelectorList lit;
-  lit.push_back(std::make_unique<ast::SintLiteral>(&i32, 5));
-  lit.push_back(std::make_unique<ast::SintLiteral>(&i32, 6));
+  lit.push_back(create<ast::SintLiteral>(&i32, 5));
+  lit.push_back(create<ast::SintLiteral>(&i32, 6));
   ast::CaseStatement c(std::move(lit), std::move(body));
 
   gen().increment_indent();
@@ -105,12 +105,10 @@ TEST_F(HlslGeneratorImplTest_Case, Emit_Case_MultipleSelectors) {
 )");
 }
 
-TEST_F(HlslGeneratorImplTest_Case, Emit_Case_Default) {
-  ast::CaseStatement c;
-
-  auto body = std::make_unique<ast::BlockStatement>();
-  body->append(std::make_unique<ast::BreakStatement>());
-  c.set_body(std::move(body));
+TEST_F(HlslGeneratorImplCastTest, Emit_Default) {
+  auto body = create<ast::BlockStatement>();
+  body->append(create<ast::BreakStatement>());
+  ast::CaseStatement c(body);
 
   gen().increment_indent();
 

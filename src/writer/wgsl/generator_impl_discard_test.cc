@@ -21,9 +21,9 @@ namespace writer {
 namespace wgsl {
 namespace {
 
-using WgslGeneratorImplTest = testing::Test;
+using WgslGeneratorImplDiscardTest = testing::Test;
 
-TEST_F(WgslGeneratorImplTest, Emit_Discard) {
+TEST_F(WgslGeneratorImplDiscardTest, Emit) {
   ast::DiscardStatement k;
 
   GeneratorImpl g;

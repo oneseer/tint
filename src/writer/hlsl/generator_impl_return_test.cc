@@ -25,9 +25,9 @@ namespace writer {
 namespace hlsl {
 namespace {
 
-using HlslGeneratorImplTest_Return = TestHelper;
+using HlslGeneratorImplReturnTest = TestHelper;
 
-TEST_F(HlslGeneratorImplTest_Return, Emit_Return) {
+TEST_F(HlslGeneratorImplReturnTest, Emit) {
   ast::ReturnStatement r;
   gen().increment_indent();
 
@@ -35,8 +35,8 @@ TEST_F(HlslGeneratorImplTest_Return, Emit_Return) {
   EXPECT_EQ(result(), "  return;\n");
 }
 
-TEST_F(HlslGeneratorImplTest_Return, Emit_ReturnWithValue) {
-  auto expr = std::make_unique<ast::IdentifierExpression>("expr");
+TEST_F(HlslGeneratorImplReturnTest, EmitWithValue) {
+  auto expr = create<ast::IdentifierExpression>("expr");
   ast::ReturnStatement r(std::move(expr));
   gen().increment_indent();
 

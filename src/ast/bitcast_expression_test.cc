@@ -15,6 +15,7 @@
 #include "src/ast/bitcast_expression.h"
 
 #include "gtest/gtest.h"
+#include "src/ast/context.h"
 #include "src/ast/identifier_expression.h"
 #include "src/ast/type/f32_type.h"
 
@@ -22,24 +23,25 @@ namespace tint {
 namespace ast {
 namespace {
 
-using BitcastExpressionTest = testing::Test;
+class BitcastExpressionTest : public testing::Test {
+ protected:
+  ast::Context ctx;
+};
 
 TEST_F(BitcastExpressionTest, Create) {
   type::F32Type f32;
-  auto expr = std::make_unique<IdentifierExpression>("expr");
+  auto expr = ctx.create<IdentifierExpression>("expr");
 
-  auto* expr_ptr = expr.get();
-
-  BitcastExpression exp(&f32, std::move(expr));
+  BitcastExpression exp(&f32, expr);
   ASSERT_EQ(exp.type(), &f32);
-  ASSERT_EQ(exp.expr(), expr_ptr);
+  ASSERT_EQ(exp.expr(), expr);
 }
 
 TEST_F(BitcastExpressionTest, CreateWithSource) {
   type::F32Type f32;
-  auto expr = std::make_unique<IdentifierExpression>("expr");
+  auto expr = ctx.create<IdentifierExpression>("expr");
 
-  BitcastExpression exp(Source{Source::Location{20, 2}}, &f32, std::move(expr));
+  BitcastExpression exp(Source{Source::Location{20, 2}}, &f32, expr);
   auto src = exp.source();
   EXPECT_EQ(src.range.begin.line, 20u);
   EXPECT_EQ(src.range.begin.column, 2u);
@@ -52,17 +54,17 @@ TEST_F(BitcastExpressionTest, IsBitcast) {
 
 TEST_F(BitcastExpressionTest, IsValid) {
   type::F32Type f32;
-  auto expr = std::make_unique<IdentifierExpression>("expr");
+  auto expr = ctx.create<IdentifierExpression>("expr");
 
-  BitcastExpression exp(&f32, std::move(expr));
+  BitcastExpression exp(&f32, expr);
   EXPECT_TRUE(exp.IsValid());
 }
 
 TEST_F(BitcastExpressionTest, IsValid_MissingType) {
-  auto expr = std::make_unique<IdentifierExpression>("expr");
+  auto expr = ctx.create<IdentifierExpression>("expr");
 
   BitcastExpression exp;
-  exp.set_expr(std::move(expr));
+  exp.set_expr(expr);
   EXPECT_FALSE(exp.IsValid());
 }
 
@@ -76,16 +78,16 @@ TEST_F(BitcastExpressionTest, IsValid_MissingExpr) {
 
 TEST_F(BitcastExpressionTest, IsValid_InvalidExpr) {
   type::F32Type f32;
-  auto expr = std::make_unique<IdentifierExpression>("");
-  BitcastExpression e(&f32, std::move(expr));
+  auto expr = ctx.create<IdentifierExpression>("");
+  BitcastExpression e(&f32, expr);
   EXPECT_FALSE(e.IsValid());
 }
 
 TEST_F(BitcastExpressionTest, ToStr) {
   type::F32Type f32;
-  auto expr = std::make_unique<IdentifierExpression>("expr");
+  auto expr = ctx.create<IdentifierExpression>("expr");
 
-  BitcastExpression exp(&f32, std::move(expr));
+  BitcastExpression exp(&f32, expr);
   std::ostringstream out;
   exp.to_str(out, 2);
 

@@ -18,6 +18,7 @@
 #include <sstream>
 
 #include "gtest/gtest.h"
+#include "src/ast/context.h"
 #include "src/ast/discard_statement.h"
 #include "src/ast/if_statement.h"
 
@@ -25,18 +26,21 @@ namespace tint {
 namespace ast {
 namespace {
 
-using LoopStatementTest = testing::Test;
+class LoopStatementTest : public testing::Test {
+ protected:
+  ast::Context ctx;
+};
 
 TEST_F(LoopStatementTest, Creation) {
-  auto body = std::make_unique<BlockStatement>();
-  body->append(std::make_unique<DiscardStatement>());
+  auto body = ctx.create<BlockStatement>();
+  body->append(ctx.create<DiscardStatement>());
   auto* b_ptr = body->last();
 
-  auto continuing = std::make_unique<BlockStatement>();
-  continuing->append(std::make_unique<DiscardStatement>());
+  auto continuing = ctx.create<BlockStatement>();
+  continuing->append(ctx.create<DiscardStatement>());
   auto* c_ptr = continuing->last();
 
-  LoopStatement l(std::move(body), std::move(continuing));
+  LoopStatement l(body, continuing);
   ASSERT_EQ(l.body()->size(), 1u);
   EXPECT_EQ(l.body()->get(0), b_ptr);
   ASSERT_EQ(l.continuing()->size(), 1u);
@@ -44,121 +48,119 @@ TEST_F(LoopStatementTest, Creation) {
 }
 
 TEST_F(LoopStatementTest, Creation_WithSource) {
-  auto body = std::make_unique<BlockStatement>();
-  body->append(std::make_unique<DiscardStatement>());
+  auto body = ctx.create<BlockStatement>();
+  body->append(ctx.create<DiscardStatement>());
 
-  auto continuing = std::make_unique<BlockStatement>();
-  continuing->append(std::make_unique<DiscardStatement>());
+  auto continuing = ctx.create<BlockStatement>();
+  continuing->append(ctx.create<DiscardStatement>());
 
-  LoopStatement l(Source{Source::Location{20, 2}}, std::move(body),
-                  std::move(continuing));
+  LoopStatement l(Source{Source::Location{20, 2}}, body, continuing);
   auto src = l.source();
   EXPECT_EQ(src.range.begin.line, 20u);
   EXPECT_EQ(src.range.begin.column, 2u);
 }
 
 TEST_F(LoopStatementTest, IsLoop) {
-  LoopStatement l;
+  LoopStatement l(nullptr, nullptr);
   EXPECT_TRUE(l.IsLoop());
 }
 
 TEST_F(LoopStatementTest, HasContinuing_WithoutContinuing) {
-  auto body = std::make_unique<BlockStatement>();
-  body->append(std::make_unique<DiscardStatement>());
+  auto body = ctx.create<BlockStatement>();
+  body->append(ctx.create<DiscardStatement>());
 
-  LoopStatement l(std::move(body), {});
+  LoopStatement l(body, {});
   EXPECT_FALSE(l.has_continuing());
 }
 
 TEST_F(LoopStatementTest, HasContinuing_WithContinuing) {
-  auto body = std::make_unique<BlockStatement>();
-  body->append(std::make_unique<DiscardStatement>());
+  auto body = ctx.create<BlockStatement>();
+  body->append(ctx.create<DiscardStatement>());
 
-  auto continuing = std::make_unique<BlockStatement>();
-  continuing->append(std::make_unique<DiscardStatement>());
+  auto continuing = ctx.create<BlockStatement>();
+  continuing->append(ctx.create<DiscardStatement>());
 
-  LoopStatement l(std::move(body), std::move(continuing));
+  LoopStatement l(body, continuing);
   EXPECT_TRUE(l.has_continuing());
 }
 
 TEST_F(LoopStatementTest, IsValid) {
-  auto body = std::make_unique<BlockStatement>();
-  body->append(std::make_unique<DiscardStatement>());
+  auto body = ctx.create<BlockStatement>();
+  body->append(ctx.create<DiscardStatement>());
 
-  auto continuing = std::make_unique<BlockStatement>();
-  continuing->append(std::make_unique<DiscardStatement>());
+  auto continuing = ctx.create<BlockStatement>();
+  continuing->append(ctx.create<DiscardStatement>());
 
-  LoopStatement l(std::move(body), std::move(continuing));
+  LoopStatement l(body, continuing);
   EXPECT_TRUE(l.IsValid());
 }
 
 TEST_F(LoopStatementTest, IsValid_WithoutContinuing) {
-  auto body = std::make_unique<BlockStatement>();
-  body->append(std::make_unique<DiscardStatement>());
+  auto body = ctx.create<BlockStatement>();
+  body->append(ctx.create<DiscardStatement>());
 
-  LoopStatement l(std::move(body), std::make_unique<BlockStatement>());
+  LoopStatement l(body, ctx.create<BlockStatement>());
   EXPECT_TRUE(l.IsValid());
 }
 
 TEST_F(LoopStatementTest, IsValid_WithoutBody) {
-  LoopStatement l(std::make_unique<BlockStatement>(),
-                  std::make_unique<BlockStatement>());
+  LoopStatement l(ctx.create<BlockStatement>(), ctx.create<BlockStatement>());
   EXPECT_TRUE(l.IsValid());
 }
 
 TEST_F(LoopStatementTest, IsValid_NullBodyStatement) {
-  auto body = std::make_unique<BlockStatement>();
-  body->append(std::make_unique<DiscardStatement>());
+  auto body = ctx.create<BlockStatement>();
+  body->append(ctx.create<DiscardStatement>());
   body->append(nullptr);
 
-  auto continuing = std::make_unique<BlockStatement>();
-  continuing->append(std::make_unique<DiscardStatement>());
+  auto continuing = ctx.create<BlockStatement>();
+  continuing->append(ctx.create<DiscardStatement>());
 
-  LoopStatement l(std::move(body), std::move(continuing));
+  LoopStatement l(body, continuing);
   EXPECT_FALSE(l.IsValid());
 }
 
 TEST_F(LoopStatementTest, IsValid_InvalidBodyStatement) {
-  auto body = std::make_unique<BlockStatement>();
-  body->append(std::make_unique<DiscardStatement>());
-  body->append(std::make_unique<IfStatement>());
+  auto body = ctx.create<BlockStatement>();
+  body->append(ctx.create<DiscardStatement>());
+  body->append(ctx.create<IfStatement>(nullptr, nullptr));
 
-  auto continuing = std::make_unique<BlockStatement>();
-  continuing->append(std::make_unique<DiscardStatement>());
+  auto continuing = ctx.create<BlockStatement>();
+  continuing->append(ctx.create<DiscardStatement>());
 
-  LoopStatement l(std::move(body), std::move(continuing));
+  LoopStatement l(body, continuing);
   EXPECT_FALSE(l.IsValid());
 }
 
 TEST_F(LoopStatementTest, IsValid_NullContinuingStatement) {
-  auto body = std::make_unique<BlockStatement>();
-  body->append(std::make_unique<DiscardStatement>());
+  auto body = ctx.create<BlockStatement>();
+  body->append(ctx.create<DiscardStatement>());
 
-  auto continuing = std::make_unique<BlockStatement>();
-  continuing->append(std::make_unique<DiscardStatement>());
+  auto continuing = ctx.create<BlockStatement>();
+  continuing->append(ctx.create<DiscardStatement>());
   continuing->append(nullptr);
 
-  LoopStatement l(std::move(body), std::move(continuing));
+  LoopStatement l(body, continuing);
   EXPECT_FALSE(l.IsValid());
 }
 
 TEST_F(LoopStatementTest, IsValid_InvalidContinuingStatement) {
-  auto body = std::make_unique<BlockStatement>();
-  body->append(std::make_unique<DiscardStatement>());
+  auto body = ctx.create<BlockStatement>();
+  body->append(ctx.create<DiscardStatement>());
 
-  auto continuing = std::make_unique<BlockStatement>();
-  continuing->append(std::make_unique<DiscardStatement>());
-  continuing->append(std::make_unique<IfStatement>());
+  auto continuing = ctx.create<BlockStatement>();
+  continuing->append(ctx.create<DiscardStatement>());
+  continuing->append(ctx.create<IfStatement>(nullptr, nullptr));
 
-  LoopStatement l(std::move(body), std::move(continuing));
+  LoopStatement l(body, continuing);
   EXPECT_FALSE(l.IsValid());
 }
 
 TEST_F(LoopStatementTest, ToStr) {
-  auto body = std::make_unique<BlockStatement>();
-  body->append(std::make_unique<DiscardStatement>());
+  auto body = ctx.create<BlockStatement>();
+  body->append(ctx.create<DiscardStatement>());
 
-  LoopStatement l(std::move(body), {});
+  LoopStatement l(body, {});
   std::ostringstream out;
   l.to_str(out, 2);
   EXPECT_EQ(out.str(), R"(  Loop{
@@ -168,13 +170,13 @@ TEST_F(LoopStatementTest, ToStr) {
 }
 
 TEST_F(LoopStatementTest, ToStr_WithContinuing) {
-  auto body = std::make_unique<BlockStatement>();
-  body->append(std::make_unique<DiscardStatement>());
+  auto body = ctx.create<BlockStatement>();
+  body->append(ctx.create<DiscardStatement>());
 
-  auto continuing = std::make_unique<BlockStatement>();
-  continuing->append(std::make_unique<DiscardStatement>());
+  auto continuing = ctx.create<BlockStatement>();
+  continuing->append(ctx.create<DiscardStatement>());
 
-  LoopStatement l(std::move(body), std::move(continuing));
+  LoopStatement l(body, continuing);
   std::ostringstream out;
   l.to_str(out, 2);
   EXPECT_EQ(out.str(), R"(  Loop{

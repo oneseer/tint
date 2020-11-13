@@ -24,9 +24,9 @@ namespace writer {
 namespace wgsl {
 namespace {
 
-using WgslGeneratorImplTest = testing::Test;
+using WgslGeneratorImplContinueTest = testing::Test;
 
-TEST_F(WgslGeneratorImplTest, Emit_Continue) {
+TEST_F(WgslGeneratorImplContinueTest, Emit) {
   ast::ContinueStatement c;
 
   GeneratorImpl g;

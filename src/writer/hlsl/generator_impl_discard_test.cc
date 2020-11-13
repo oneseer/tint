@@ -21,9 +21,9 @@ namespace writer {
 namespace hlsl {
 namespace {
 
-using HlslGeneratorImplTest_Discard = TestHelper;
+using HlslGeneratorImplDiscardTest = TestHelper;
 
-TEST_F(HlslGeneratorImplTest_Discard, Emit_Discard) {
+TEST_F(HlslGeneratorImplDiscardTest, Emit) {
   ast::DiscardStatement stmt;
 
   gen().increment_indent();

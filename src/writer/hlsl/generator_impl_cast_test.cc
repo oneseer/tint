@@ -26,13 +26,13 @@ namespace writer {
 namespace hlsl {
 namespace {
 
-using HlslGeneratorImplTest_Cast = TestHelper;
+using HlslGeneratorImplCastTest = TestHelper;
 
-TEST_F(HlslGeneratorImplTest_Cast, EmitExpression_Cast_Scalar) {
+TEST_F(HlslGeneratorImplCastTest, EmitExpression_Scalar) {
   ast::type::F32Type f32;
 
   ast::ExpressionList params;
-  params.push_back(std::make_unique<ast::IdentifierExpression>("id"));
+  params.push_back(create<ast::IdentifierExpression>("id"));
 
   ast::TypeConstructorExpression cast(&f32, std::move(params));
 
@@ -40,12 +40,12 @@ TEST_F(HlslGeneratorImplTest_Cast, EmitExpression_Cast_Scalar) {
   EXPECT_EQ(result(), "float(id)");
 }
 
-TEST_F(HlslGeneratorImplTest_Cast, EmitExpression_Cast_Vector) {
+TEST_F(HlslGeneratorImplCastTest, EmitExpression_Vector) {
   ast::type::F32Type f32;
   ast::type::VectorType vec3(&f32, 3);
 
   ast::ExpressionList params;
-  params.push_back(std::make_unique<ast::IdentifierExpression>("id"));
+  params.push_back(create<ast::IdentifierExpression>("id"));
 
   ast::TypeConstructorExpression cast(&vec3, std::move(params));
 

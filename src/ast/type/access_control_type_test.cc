@@ -18,6 +18,7 @@
 #include <utility>
 
 #include "gtest/gtest.h"
+#include "src/ast/context.h"
 #include "src/ast/storage_class.h"
 #include "src/ast/stride_decoration.h"
 #include "src/ast/struct_member.h"
@@ -34,7 +35,10 @@ namespace ast {
 namespace type {
 namespace {
 
-using AccessControlTypeTest = testing::Test;
+class AccessControlTypeTest : public testing::Test {
+ public:
+  ast::Context ctx;
+};
 
 TEST_F(AccessControlTypeTest, Create) {
   U32Type u32;
@@ -102,8 +106,8 @@ TEST_F(AccessControlTypeTest, MinBufferBindingSizeArray) {
   U32Type u32;
   ArrayType array(&u32, 4);
   ArrayDecorationList decos;
-  decos.push_back(std::make_unique<StrideDecoration>(4, Source{}));
-  array.set_decorations(std::move(decos));
+  decos.push_back(ctx.create<StrideDecoration>(4, Source{}));
+  array.set_decorations(decos);
   AccessControlType at{AccessControl::kReadOnly, &array};
   EXPECT_EQ(16u, at.MinBufferBindingSize(MemoryLayout::kUniformBuffer));
 }
@@ -112,8 +116,8 @@ TEST_F(AccessControlTypeTest, MinBufferBindingSizeRuntimeArray) {
   U32Type u32;
   ArrayType array(&u32);
   ArrayDecorationList decos;
-  decos.push_back(std::make_unique<StrideDecoration>(4, Source{}));
-  array.set_decorations(std::move(decos));
+  decos.push_back(ctx.create<StrideDecoration>(4, Source{}));
+  array.set_decorations(decos);
   AccessControlType at{AccessControl::kReadOnly, &array};
   EXPECT_EQ(4u, at.MinBufferBindingSize(MemoryLayout::kUniformBuffer));
 }
@@ -123,20 +127,17 @@ TEST_F(AccessControlTypeTest, MinBufferBindingSizeStruct) {
   StructMemberList members;
 
   StructMemberDecorationList deco;
-  deco.push_back(std::make_unique<StructMemberOffsetDecoration>(0, Source{}));
-  members.push_back(
-      std::make_unique<StructMember>("foo", &u32, std::move(deco)));
+  deco.push_back(ctx.create<StructMemberOffsetDecoration>(0, Source{}));
+  members.push_back(ctx.create<StructMember>("foo", &u32, deco));
 
   deco = StructMemberDecorationList();
-  deco.push_back(std::make_unique<StructMemberOffsetDecoration>(4, Source{}));
-  members.push_back(
-      std::make_unique<StructMember>("bar", &u32, std::move(deco)));
+  deco.push_back(ctx.create<StructMemberOffsetDecoration>(4, Source{}));
+  members.push_back(ctx.create<StructMember>("bar", &u32, deco));
 
   ast::StructDecorationList decos;
 
-  auto str =
-      std::make_unique<ast::Struct>(std::move(decos), std::move(members));
-  StructType struct_type("struct_type", std::move(str));
+  auto str = ctx.create<ast::Struct>(decos, members);
+  StructType struct_type("struct_type", str);
   AccessControlType at{AccessControl::kReadOnly, &struct_type};
   EXPECT_EQ(16u, at.MinBufferBindingSize(MemoryLayout::kUniformBuffer));
   EXPECT_EQ(8u, at.MinBufferBindingSize(MemoryLayout::kStorageBuffer));
@@ -152,8 +153,8 @@ TEST_F(AccessControlTypeTest, BaseAlignmentArray) {
   U32Type u32;
   ArrayType array(&u32, 4);
   ArrayDecorationList decos;
-  decos.push_back(std::make_unique<StrideDecoration>(4, Source{}));
-  array.set_decorations(std::move(decos));
+  decos.push_back(ctx.create<StrideDecoration>(4, Source{}));
+  array.set_decorations(decos);
   AccessControlType at{AccessControl::kReadOnly, &array};
   EXPECT_EQ(16u, at.BaseAlignment(MemoryLayout::kUniformBuffer));
 }
@@ -162,8 +163,8 @@ TEST_F(AccessControlTypeTest, BaseAlignmentRuntimeArray) {
   U32Type u32;
   ArrayType array(&u32);
   ArrayDecorationList decos;
-  decos.push_back(std::make_unique<StrideDecoration>(4, Source{}));
-  array.set_decorations(std::move(decos));
+  decos.push_back(ctx.create<StrideDecoration>(4, Source{}));
+  array.set_decorations(decos);
   AccessControlType at{AccessControl::kReadOnly, &array};
   EXPECT_EQ(16u, at.BaseAlignment(MemoryLayout::kUniformBuffer));
 }
@@ -174,21 +175,18 @@ TEST_F(AccessControlTypeTest, BaseAlignmentStruct) {
 
   {
     StructMemberDecorationList deco;
-    deco.push_back(std::make_unique<StructMemberOffsetDecoration>(0, Source{}));
-    members.push_back(
-        std::make_unique<StructMember>("foo", &u32, std::move(deco)));
+    deco.push_back(ctx.create<StructMemberOffsetDecoration>(0, Source{}));
+    members.push_back(ctx.create<StructMember>("foo", &u32, deco));
   }
   {
     StructMemberDecorationList deco;
-    deco.push_back(std::make_unique<StructMemberOffsetDecoration>(4, Source{}));
-    members.push_back(
-        std::make_unique<StructMember>("bar", &u32, std::move(deco)));
+    deco.push_back(ctx.create<StructMemberOffsetDecoration>(4, Source{}));
+    members.push_back(ctx.create<StructMember>("bar", &u32, deco));
   }
   ast::StructDecorationList decos;
 
-  auto str =
-      std::make_unique<ast::Struct>(std::move(decos), std::move(members));
-  StructType struct_type("struct_type", std::move(str));
+  auto str = ctx.create<ast::Struct>(decos, members);
+  StructType struct_type("struct_type", str);
   AccessControlType at{AccessControl::kReadOnly, &struct_type};
   EXPECT_EQ(16u, at.BaseAlignment(MemoryLayout::kUniformBuffer));
   EXPECT_EQ(4u, at.BaseAlignment(MemoryLayout::kStorageBuffer));

@@ -22,9 +22,9 @@ namespace writer {
 namespace msl {
 namespace {
 
-using MslGeneratorImplTest = testing::Test;
+using MslGeneratorImplDiscardTest = testing::Test;
 
-TEST_F(MslGeneratorImplTest, Emit_Discard) {
+TEST_F(MslGeneratorImplDiscardTest, Emit) {
   ast::DiscardStatement stmt;
 
   ast::Module m;
