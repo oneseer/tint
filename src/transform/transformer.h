@@ -39,6 +39,11 @@ class Transformer {
   const std::string& error() { return error_; }
 
  protected:
+  template <typename T, typename... ARGS>
+  T* create(ARGS&&... args) {
+    return ctx_->create<T>(std::forward<ARGS>(args)...);
+  }
+
   /// The context
   Context* ctx_ = nullptr;
   /// The module

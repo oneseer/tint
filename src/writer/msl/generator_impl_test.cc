@@ -70,7 +70,10 @@ TEST_F(MslGeneratorImplTest, InputStructName) {
 }
 
 TEST_F(MslGeneratorImplTest, InputStructName_ConflictWithExisting) {
-  gen.namer_for_testing()->NameFor("func_main_out");
+  // Register the struct name as existing.
+  auto* namer = gen.namer_for_testing();
+  namer->NameFor("func_main_out");
+
   ASSERT_EQ(gen.generate_name("func_main_out"), "func_main_out_0");
 }
 

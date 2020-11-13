@@ -31,7 +31,7 @@ namespace {
 
 using MslGeneratorImplTest = TestHelper;
 
-TEST_F(MslGeneratorImplTest, EmitExpression_Call_WithoutParams) {
+TEST_F(MslGeneratorImplTest, EmitExpression_WithoutParams) {
   ast::type::VoidType void_type;
 
   auto id = create<ast::IdentifierExpression>("my_func");
@@ -39,13 +39,14 @@ TEST_F(MslGeneratorImplTest, EmitExpression_Call_WithoutParams) {
 
   auto func = create<ast::Function>("my_func", ast::VariableList{}, &void_type,
                                     create<ast::BlockStatement>());
+
   mod.AddFunction(std::move(func));
 
   ASSERT_TRUE(gen.EmitExpression(&call)) << gen.error();
   EXPECT_EQ(gen.result(), "my_func()");
 }
 
-TEST_F(MslGeneratorImplTest, EmitExpression_Call_WithParams) {
+TEST_F(MslGeneratorImplTest, EmitExpression_WithParams) {
   ast::type::VoidType void_type;
 
   auto id = create<ast::IdentifierExpression>("my_func");
@@ -56,6 +57,7 @@ TEST_F(MslGeneratorImplTest, EmitExpression_Call_WithParams) {
 
   auto func = create<ast::Function>("my_func", ast::VariableList{}, &void_type,
                                     create<ast::BlockStatement>());
+
   mod.AddFunction(std::move(func));
 
   ASSERT_TRUE(gen.EmitExpression(&call)) << gen.error();
@@ -73,7 +75,8 @@ TEST_F(MslGeneratorImplTest, EmitStatement_Call) {
       create<ast::CallExpression>(std::move(id), std::move(params)));
 
   auto func = create<ast::Function>("my_func", ast::VariableList{}, &void_type,
-                                    create<ast::BlockStatement>());
+                                    nullptr);
+
   mod.AddFunction(std::move(func));
 
   gen.increment_indent();

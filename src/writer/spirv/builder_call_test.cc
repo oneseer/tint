@@ -26,7 +26,6 @@
 #include "src/ast/type/f32_type.h"
 #include "src/ast/type/i32_type.h"
 #include "src/ast/type/void_type.h"
-#include "src/context.h"
 #include "src/type_determiner.h"
 #include "src/writer/spirv/builder.h"
 #include "src/writer/spirv/spv_dump.h"
@@ -53,7 +52,7 @@ TEST_F(BuilderTest, Expression_Call) {
   body->append(create<ast::ReturnStatement>(create<ast::BinaryExpression>(
       ast::BinaryOp::kAdd, create<ast::IdentifierExpression>("a"),
       create<ast::IdentifierExpression>("b"))));
-  ast::Function a_func("a_func", std::move(func_params), &f32, std::move(body));
+  ast::Function a_func("a_func", std::move(func_params), &f32, body);
 
   ast::Function func("main", {}, &void_type, create<ast::BlockStatement>());
 
@@ -113,9 +112,7 @@ TEST_F(BuilderTest, Statement_Call) {
   body->append(create<ast::ReturnStatement>(create<ast::BinaryExpression>(
       ast::BinaryOp::kAdd, create<ast::IdentifierExpression>("a"),
       create<ast::IdentifierExpression>("b"))));
-
-  ast::Function a_func("a_func", std::move(func_params), &void_type,
-                       std::move(body));
+  ast::Function a_func("a_func", std::move(func_params), &void_type, body);
 
   ast::Function func("main", {}, &void_type, create<ast::BlockStatement>());
 

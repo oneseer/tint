@@ -14,14 +14,14 @@
 
 #include "src/ast/type/sampler_type.h"
 
-#include "src/ast/test_helper.h"
+#include "gtest/gtest.h"
 
 namespace tint {
 namespace ast {
 namespace type {
 namespace {
 
-using SamplerTypeTest = TestHelper;
+using SamplerTypeTest = testing::Test;
 
 TEST_F(SamplerTypeTest, Creation) {
   SamplerType s{SamplerKind::kSampler};
