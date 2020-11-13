@@ -52,15 +52,7 @@ TEST_F(MslGeneratorImplTest, EmitType_Alias) {
   ast::type::AliasType alias("alias", &f32);
 
   ASSERT_TRUE(gen.EmitType(&alias, "")) << gen.error();
-  EXPECT_EQ(gen.result(), "alias");
-}
-
-TEST_F(MslGeneratorImplTest, EmitType_Alias_NameCollision) {
-  ast::type::F32Type f32;
-  ast::type::AliasType alias("bool", &f32);
-
-  ASSERT_TRUE(gen.EmitType(&alias, "")) << gen.error();
-  EXPECT_EQ(gen.result(), "bool_tint_0");
+  EXPECT_EQ(gen.result(), "test_alias");
 }
 
 TEST_F(MslGeneratorImplTest, EmitType_Array) {
@@ -68,7 +60,7 @@ TEST_F(MslGeneratorImplTest, EmitType_Array) {
   ast::type::ArrayType a(&b, 4);
 
   ASSERT_TRUE(gen.EmitType(&a, "ary")) << gen.error();
-  EXPECT_EQ(gen.result(), "bool ary[4]");
+  EXPECT_EQ(gen.result(), "bool test_ary[4]");
 }
 
 TEST_F(MslGeneratorImplTest, EmitType_ArrayOfArray) {
@@ -77,7 +69,7 @@ TEST_F(MslGeneratorImplTest, EmitType_ArrayOfArray) {
   ast::type::ArrayType c(&a, 5);
 
   ASSERT_TRUE(gen.EmitType(&c, "ary")) << gen.error();
-  EXPECT_EQ(gen.result(), "bool ary[5][4]");
+  EXPECT_EQ(gen.result(), "bool test_ary[5][4]");
 }
 
 // TODO(dsinclair): Is this possible? What order should it output in?
@@ -88,7 +80,7 @@ TEST_F(MslGeneratorImplTest, DISABLED_EmitType_ArrayOfArrayOfRuntimeArray) {
   ast::type::ArrayType d(&c);
 
   ASSERT_TRUE(gen.EmitType(&c, "ary")) << gen.error();
-  EXPECT_EQ(gen.result(), "bool ary[5][4][1]");
+  EXPECT_EQ(gen.result(), "bool test_ary[5][4][1]");
 }
 
 TEST_F(MslGeneratorImplTest, EmitType_ArrayOfArrayOfArray) {
@@ -98,15 +90,7 @@ TEST_F(MslGeneratorImplTest, EmitType_ArrayOfArrayOfArray) {
   ast::type::ArrayType d(&c, 6);
 
   ASSERT_TRUE(gen.EmitType(&d, "ary")) << gen.error();
-  EXPECT_EQ(gen.result(), "bool ary[6][5][4]");
-}
-
-TEST_F(MslGeneratorImplTest, EmitType_Array_NameCollision) {
-  ast::type::BoolType b;
-  ast::type::ArrayType a(&b, 4);
-
-  ASSERT_TRUE(gen.EmitType(&a, "bool")) << gen.error();
-  EXPECT_EQ(gen.result(), "bool bool_tint_0[4]");
+  EXPECT_EQ(gen.result(), "bool test_ary[6][5][4]");
 }
 
 TEST_F(MslGeneratorImplTest, EmitType_Array_WithoutName) {
@@ -122,15 +106,7 @@ TEST_F(MslGeneratorImplTest, EmitType_RuntimeArray) {
   ast::type::ArrayType a(&b);
 
   ASSERT_TRUE(gen.EmitType(&a, "ary")) << gen.error();
-  EXPECT_EQ(gen.result(), "bool ary[1]");
-}
-
-TEST_F(MslGeneratorImplTest, EmitType_RuntimeArray_NameCollision) {
-  ast::type::BoolType b;
-  ast::type::ArrayType a(&b);
-
-  ASSERT_TRUE(gen.EmitType(&a, "discard_fragment")) << gen.error();
-  EXPECT_EQ(gen.result(), "bool discard_fragment_tint_0[1]");
+  EXPECT_EQ(gen.result(), "bool test_ary[1]");
 }
 
 TEST_F(MslGeneratorImplTest, EmitType_Bool) {
@@ -191,7 +167,7 @@ TEST_F(MslGeneratorImplTest, EmitType_Struct) {
   ast::type::StructType s("S", std::move(str));
 
   ASSERT_TRUE(gen.EmitType(&s, "")) << gen.error();
-  EXPECT_EQ(gen.result(), "S");
+  EXPECT_EQ(gen.result(), "test_S");
 }
 
 TEST_F(MslGeneratorImplTest, EmitType_StructDecl) {
@@ -214,9 +190,9 @@ TEST_F(MslGeneratorImplTest, EmitType_StructDecl) {
   ast::type::StructType s("S", std::move(str));
 
   ASSERT_TRUE(gen.EmitStructType(&s)) << gen.error();
-  EXPECT_EQ(gen.result(), R"(struct S {
-  int a;
-  float b;
+  EXPECT_EQ(gen.result(), R"(struct test_S {
+  int test_a;
+  float test_b;
 };
 )");
 }
@@ -249,38 +225,13 @@ TEST_F(MslGeneratorImplTest, EmitType_Struct_InjectPadding) {
   ast::type::StructType s("S", std::move(str));
 
   ASSERT_TRUE(gen.EmitStructType(&s)) << gen.error();
-  EXPECT_EQ(gen.result(), R"(struct S {
+  EXPECT_EQ(gen.result(), R"(struct test_S {
   int8_t pad_0[4];
-  int a;
+  int test_a;
   int8_t pad_1[24];
-  float b;
+  float test_b;
   int8_t pad_2[92];
-  float c;
-};
-)");
-}
-
-TEST_F(MslGeneratorImplTest, EmitType_Struct_NameCollision) {
-  ast::type::I32Type i32;
-  ast::type::F32Type f32;
-
-  ast::StructMemberList members;
-  members.push_back(std::make_unique<ast::StructMember>(
-      "main", &i32, ast::StructMemberDecorationList{}));
-
-  ast::StructMemberDecorationList b_deco;
-  members.push_back(
-      std::make_unique<ast::StructMember>("float", &f32, std::move(b_deco)));
-
-  auto str = std::make_unique<ast::Struct>();
-  str->set_members(std::move(members));
-
-  ast::type::StructType s("S", std::move(str));
-
-  ASSERT_TRUE(gen.EmitStructType(&s)) << gen.error();
-  EXPECT_EQ(gen.result(), R"(struct S {
-  int main_tint_0;
-  float float_tint_0;
+  float test_c;
 };
 )");
 }
@@ -309,8 +260,8 @@ TEST_F(MslGeneratorImplTest, DISABLED_EmitType_Struct_WithDecoration) {
 
   ASSERT_TRUE(gen.EmitType(&s, "")) << gen.error();
   EXPECT_EQ(gen.result(), R"(struct {
-  int a;
-  float b;
+  int test_a;
+  float test_b;
 })");
 }
 

@@ -35,7 +35,7 @@ TEST_F(MslGeneratorImplTest, EmitExpression_Bitcast) {
   ast::BitcastExpression bitcast(&f32, std::move(id));
 
   ASSERT_TRUE(gen.EmitExpression(&bitcast)) << gen.error();
-  EXPECT_EQ(gen.result(), "as_type<float>(id)");
+  EXPECT_EQ(gen.result(), "as_type<float>(test_id)");
 }
 
 }  // namespace

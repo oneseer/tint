@@ -15,9 +15,12 @@
 #ifndef SRC_WRITER_MSL_TEST_HELPER_H_
 #define SRC_WRITER_MSL_TEST_HELPER_H_
 
+#include <memory>
+
 #include "gtest/gtest.h"
 #include "src/ast/module.h"
 #include "src/context.h"
+#include "src/test_namer.h"
 #include "src/type_determiner.h"
 #include "src/writer/wgsl/generator_impl.h"
 
@@ -29,7 +32,11 @@ namespace msl {
 template <typename T>
 class TestHelperBase : public T {
  public:
-  TestHelperBase() : td(&ctx, &mod), gen(&ctx, &mod) {}
+  TestHelperBase()
+      : ctx(std::make_unique<test::TestNamer>()),
+        td(&ctx, &mod),
+        gen(&ctx, &mod) {}
+
   ~TestHelperBase() = default;
 
   /// The context
