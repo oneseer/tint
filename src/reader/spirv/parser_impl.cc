@@ -57,10 +57,15 @@
 #include "src/ast/type/alias_type.h"
 #include "src/ast/type/array_type.h"
 #include "src/ast/type/bool_type.h"
+#include "src/ast/type/depth_texture_type.h"
 #include "src/ast/type/f32_type.h"
 #include "src/ast/type/i32_type.h"
 #include "src/ast/type/matrix_type.h"
+#include "src/ast/type/multisampled_texture_type.h"
 #include "src/ast/type/pointer_type.h"
+#include "src/ast/type/sampled_texture_type.h"
+#include "src/ast/type/sampler_type.h"
+#include "src/ast/type/storage_texture_type.h"
 #include "src/ast/type/struct_type.h"
 #include "src/ast/type/type.h"
 #include "src/ast/type/u32_type.h"
@@ -74,6 +79,7 @@
 #include "src/ast/variable_decoration.h"
 #include "src/reader/spirv/enum_converter.h"
 #include "src/reader/spirv/function.h"
+#include "src/reader/spirv/usage.h"
 #include "src/type_manager.h"
 
 namespace tint {
@@ -448,6 +454,9 @@ bool ParserImpl::BuildInternalModule() {
   type_mgr_ = ir_context_->get_type_mgr();
   deco_mgr_ = ir_context_->get_decoration_mgr();
 
+  topologically_ordered_functions_ =
+      FunctionTraverser(*module_).TopologicallyOrderedFunctions();
+
   return success_;
 }
 
@@ -532,6 +541,9 @@ bool ParserImpl::ParseInternalModuleExceptFunctions() {
     return false;
   }
   if (!RegisterEntryPoints()) {
+    return false;
+  }
+  if (!RegisterHandleUsage()) {
     return false;
   }
   if (!RegisterTypes()) {
@@ -907,11 +919,18 @@ ast::type::Type* ParserImpl::ConvertType(
   const auto* inst = def_use_mgr_->GetDef(type_id);
   const auto pointee_type_id = inst->GetSingleWordInOperand(1);
   const auto storage_class = SpvStorageClass(inst->GetSingleWordInOperand(0));
+
+  if (storage_class == SpvStorageClassUniformConstant) {
+    // Pointers to samplers, images, and sampled images are treated elsewhere.
+    return nullptr;
+  }
+
   if (pointee_type_id == builtin_position_.struct_type_id) {
     builtin_position_.pointer_type_id = type_id;
     builtin_position_.storage_class = storage_class;
     return nullptr;
   }
+
   auto* ast_elem_ty = ConvertType(pointee_type_id);
   if (ast_elem_ty == nullptr) {
     Fail() << "SPIR-V pointer type with ID " << type_id
@@ -1110,18 +1129,28 @@ bool ParserImpl::EmitModuleScopeVariables() {
     if (!success_) {
       return false;
     }
-    auto* ast_type = id_to_type_[type_id];
-    if (ast_type == nullptr) {
-      return Fail() << "internal error: failed to register Tint AST type for "
-                       "SPIR-V type with ID: "
-                    << var.type_id();
+    ast::type::Type* ast_type = nullptr;
+    if (spirv_storage_class == SpvStorageClassUniformConstant) {
+      ast_type = GetTypeForHandleVar(var);
+      if (!ast_type) {
+        return false;
+      }
+    } else {
+      ast_type = id_to_type_[type_id];
+      if (ast_type == nullptr) {
+        return Fail() << "internal error: failed to register Tint AST type for "
+                         "SPIR-V type with ID: "
+                      << var.type_id();
+      }
+      if (!ast_type->IsPointer()) {
+        return Fail() << "variable with ID " << var.result_id()
+                      << " has non-pointer type " << var.type_id();
+      }
     }
-    if (!ast_type->IsPointer()) {
-      return Fail() << "variable with ID " << var.result_id()
-                    << " has non-pointer type " << var.type_id();
-    }
+
     auto* ast_store_type = ast_type->AsPointer()->type();
     auto ast_storage_class = ast_type->AsPointer()->storage_class();
+
     auto ast_var =
         MakeVariable(var.result_id(), ast_storage_class, ast_store_type);
     if (var.NumInOperands() > 1) {
@@ -1495,8 +1524,7 @@ bool ParserImpl::EmitFunctions() {
   if (!success_) {
     return false;
   }
-  for (const auto* f :
-       FunctionTraverser(*module_).TopologicallyOrderedFunctions()) {
+  for (const auto* f : topologically_ordered_functions_) {
     if (!success_) {
       return false;
     }
@@ -1596,10 +1624,294 @@ ParserImpl::GetMemoryObjectDeclarationForHandle(uint32_t id,
         id = inst->GetSingleWordInOperand(0);
         break;
       default:
-        // This is not valid.
-        return local_fail();
+        // We don't know how to go further.
+        return nullptr;
     }
   }
+}
+
+ast::type::Type* ParserImpl::GetTypeForHandleVar(
+    const spvtools::opt::Instruction& var) {
+  // This can be a sampler or image.
+  // Determine it from the usage inferred for the variable.
+  const Usage& usage = handle_usage_[&var];
+  if (!usage.IsValid()) {
+    Fail() << "Invalid sampler or texture usage for variable "
+           << var.PrettyPrint() << "\n"
+           << usage;
+    return nullptr;
+  }
+  if (!usage.IsComplete()) {
+    // TODO(dneto): In SPIR-V you could statically reference a texture or
+    // sampler without using it in a way that gives us a clue on how to declare
+    // it.  In that case look at the underlying OpTypeSampler or OpTypeImage; in
+    // the OpTypeImage see if it has a format.  Sampled images alway have
+    // Unknown format.  For WGSL, storage images always have a format.  And then
+    // check for NonWritable or NonReadabl
+    Fail() << "Unsupported: Incomplete usage on samper or texture usage for "
+              "variable "
+           << var.PrettyPrint() << "\n"
+           << usage;
+    return nullptr;
+  }
+  ast::type::Type* ast_store_type = nullptr;
+  if (usage.IsSampler()) {
+    ast_store_type =
+        ctx_.type_mgr().Get(std::make_unique<ast::type::SamplerType>(
+            usage.IsComparisonSampler()
+                ? ast::type::SamplerKind::kComparisonSampler
+                : ast::type::SamplerKind::kSampler));
+  } else if (usage.IsTexture()) {
+    const auto* ptr_type = def_use_mgr_->GetDef(var.type_id());
+    if (!ptr_type) {
+      Fail() << "Invalid type for variable " << var.PrettyPrint();
+      return nullptr;
+    }
+    const auto* raw_image_type =
+        def_use_mgr_->GetDef(ptr_type->GetSingleWordInOperand(1));
+    if (!raw_image_type) {
+      Fail() << "Invalid pointer type for variable " << var.PrettyPrint();
+      return nullptr;
+    }
+    switch (raw_image_type->opcode()) {
+      case SpvOpTypeImage:  // The expected case.
+        break;
+      case SpvOpTypeArray:
+      case SpvOpTypeRuntimeArray:
+        Fail() << "arrays of textures are not supported in WGSL; can't "
+                  "translate variable "
+               << var.PrettyPrint();
+        return nullptr;
+      default:
+        Fail() << "invalid type for image variable " << var.PrettyPrint();
+        return nullptr;
+    }
+    const spvtools::opt::analysis::Image* image_type =
+        type_mgr_->GetType(raw_image_type->result_id())->AsImage();
+    if (!image_type) {
+      Fail() << "internal error: Couldn't look up image type"
+             << raw_image_type->PrettyPrint();
+      return nullptr;
+    }
+
+    const ast::type::TextureDimension dim =
+        enum_converter_.ToDim(image_type->dim(), image_type->is_arrayed());
+    if (dim == ast::type::TextureDimension::kNone) {
+      return nullptr;
+    }
+
+    // WGSL textures are always formatted.  Unformatted textures are always
+    // sampled.
+    if (usage.IsSampledTexture() ||
+        (image_type->format() == SpvImageFormatUnknown)) {
+      // Make a sampled texture type.
+      auto* ast_sampled_component_type =
+          ConvertType(raw_image_type->GetSingleWordInOperand(0));
+
+      if (image_type->depth() || usage.IsDepthTexture()) {
+        ast_store_type = ctx_.type_mgr().Get(
+            std::make_unique<ast::type::DepthTextureType>(dim));
+      } else if (image_type->is_multisampled()) {
+        ast_store_type = ctx_.type_mgr().Get(
+            std::make_unique<ast::type::MultisampledTextureType>(
+                dim, ast_sampled_component_type));
+      } else {
+        ast_store_type =
+            ctx_.type_mgr().Get(std::make_unique<ast::type::SampledTextureType>(
+                dim, ast_sampled_component_type));
+      }
+    } else {
+      // Make a storage texture.
+      bool is_nonwritable = false;
+      bool is_nonreadable = false;
+      for (const auto& deco : GetDecorationsFor(var.result_id())) {
+        if (deco.size() != 1) {
+          continue;
+        }
+        if (deco[0] == SpvDecorationNonWritable) {
+          is_nonwritable = true;
+        }
+        if (deco[0] == SpvDecorationNonReadable) {
+          is_nonreadable = true;
+        }
+      }
+      if (is_nonwritable && is_nonreadable) {
+        Fail() << "storage image variable is both NonWritable and NonReadable"
+               << var.PrettyPrint();
+      }
+      if (!(is_nonwritable || is_nonreadable)) {
+        Fail()
+            << "storage image variable is neither NonWritable nor NonReadable"
+            << var.PrettyPrint();
+      }
+      const auto access = is_nonwritable ? ast::AccessControl::kReadOnly
+                                         : ast::AccessControl::kWriteOnly;
+      const auto format = enum_converter_.ToFormat(image_type->format());
+      if (format == ast::type::ImageFormat::kNone) {
+        return nullptr;
+      }
+      ast_store_type = ctx_.type_mgr().Get(
+          std::make_unique<ast::type::StorageTextureType>(dim, access, format));
+    }
+  } else {
+    Fail() << "unsupported: UniformConstant variable is not a recognized "
+              "sampler or texture"
+           << var.PrettyPrint();
+    return nullptr;
+  }
+  // Form the pointer type.
+  return ctx_.type_mgr().Get(std::make_unique<ast::type::PointerType>(
+      ast_store_type, ast::StorageClass::kUniformConstant));
+}
+
+bool ParserImpl::RegisterHandleUsage() {
+  if (!success_) {
+    return false;
+  }
+
+  // Map a function ID to the list of its function parameter instructions, in
+  // order.
+  std::unordered_map<uint32_t, std::vector<const spvtools::opt::Instruction*>>
+      function_params;
+  for (const auto* f : topologically_ordered_functions_) {
+    // Record the instructions defining this function's parameters.
+    auto& params = function_params[f->result_id()];
+    f->ForEachParam([&params](const spvtools::opt::Instruction* param) {
+      params.push_back(param);
+    });
+  }
+
+  // Returns the memory object declaration for an image underlying the given
+  // image instruction.
+  auto get_image = [this](const spvtools::opt::Instruction& image_inst) {
+    return this->GetMemoryObjectDeclarationForHandle(
+        image_inst.GetSingleWordInOperand(0), true);
+  };
+  //
+  // Returns the memory object declaration for a sampler underling the given
+  // image instruction.
+  auto get_sampler = [this](const spvtools::opt::Instruction& image_inst) {
+    return this->GetMemoryObjectDeclarationForHandle(
+        image_inst.GetSingleWordInOperand(0), false);
+  };
+
+  // Scan the bodies of functions for image operations, recording their implied
+  // usage properties on the memory object declarations (i.e. variables or
+  // function parameters).  We scan the functions in an order so that callees
+  // precede callers. That way the usage on a function parameter is already
+  // computed before we see the call to that function.  So when we reach
+  // a function call, we can add the uage from 
+  for (const auto* f : topologically_ordered_functions_) {
+    for (const auto& bb : *f) {
+      for (const auto& inst : bb) {
+        switch (inst.opcode()) {
+
+            // Single texel reads and writes
+
+          case SpvOpImageRead:
+            handle_usage_[get_image(inst)].AddStorageReadTexture();
+            break;
+          case SpvOpImageWrite:
+            handle_usage_[get_image(inst)].AddStorageWriteTexture();
+            break;
+          case SpvOpImageFetch:
+            handle_usage_[get_image(inst)].AddSampledTexture();
+            break;
+
+            // Sampling and gathering from a sampled image.
+
+          case SpvOpImageSampleImplicitLod:
+          case SpvOpImageSampleExplicitLod:
+          case SpvOpImageSampleProjImplicitLod:
+          case SpvOpImageSampleProjExplicitLod:
+          case SpvOpImageGather:
+            handle_usage_[get_image(inst)].AddSampledTexture();
+            handle_usage_[get_sampler(inst)].AddSampler();
+            break;
+          case SpvOpImageSampleDrefImplicitLod:
+          case SpvOpImageSampleDrefExplicitLod:
+          case SpvOpImageSampleProjDrefImplicitLod:
+          case SpvOpImageSampleProjDrefExplicitLod:
+          case SpvOpImageDrefGather:
+            // Depth reference access implies usage as a depth texture, which
+            // in turn is a sampled texture.
+            handle_usage_[get_image(inst)].AddDepthTexture();
+            handle_usage_[get_sampler(inst)].AddComparisonSampler();
+            break;
+
+            // Image queries
+
+          case SpvOpImageQuerySizeLod:
+          case SpvOpImageQuerySize:
+            // Applies to NonReadable, and hence a write-only storage image
+            handle_usage_[get_image(inst)].AddStorageWriteTexture();
+            break;
+          case SpvOpImageQueryLod:
+            handle_usage_[get_image(inst)].AddSampledTexture();
+            handle_usage_[get_sampler(inst)].AddSampler();
+            break;
+          case SpvOpImageQueryLevels:
+            // We can't tell anything more than that it's an image.
+            handle_usage_[get_image(inst)].AddTexture();
+            break;
+          case SpvOpImageQuerySamples:
+            handle_usage_[get_image(inst)].AddMultisampledTexture();
+            break;
+
+            // Function calls
+
+          case SpvOpFunctionCall: {
+            // Propagate handle usages from callee function parameterss to the
+            // caller parameters that line up.
+            const auto num_in_operands = inst.NumInOperands();
+            // The first operand of the call is the function ID.
+            // The remaining operands are the operannds to the function.
+            if (num_in_operands < 1) {
+              return Fail() << "Call instruction must have at least one operand" << inst.PrettyPrint();
+            }
+            const auto function_id = inst.GetSingleWordInOperand(0);
+            const auto& formal_params = function_params[function_id];
+            if (formal_params.size() != (num_in_operands - 1)) {
+              return Fail() << "Called function has " << formal_params.size()
+                            << " parameters, but function call has "
+                            << (num_in_operands - 1) << " parameters"
+                            << inst.PrettyPrint();
+            }
+            for (uint32_t i = 1; i < num_in_operands ;  ++i) {
+              auto where = handle_usage_.find(formal_params[i-1]);
+              if (where == handle_usage_.end()) {
+                // We haven't recorded any handle usage on the formal parameter.
+                continue;
+              }
+              const Usage& formal_param_usage = where->second;
+
+              const auto operand_id = inst.GetSingleWordInOperand(i);
+              const auto* operand = def_use_mgr_->GetDef(operand_id);
+              if (!operand) {
+                return Fail()
+                       << "Invalid function call operand with ID " << operand_id
+                       << " at position " << (i - 1) << inst.PrettyPrint();
+              }
+              const auto* operand_as_sampler = get_sampler(*operand);
+              const auto* operand_as_image = get_image(*operand);
+              if (operand_as_sampler) {
+                handle_usage_[operand_as_sampler].Add(formal_param_usage);
+              }
+              if (operand_as_image &&
+                  (operand_as_image != operand_as_sampler)) {
+                handle_usage_[operand_as_image].Add(formal_param_usage);
+              }
+            }
+            break;
+          }
+
+          default:
+            break;
+        }
+      }
+    }
+  }
+  return success_;
 }
 
 }  // namespace spirv

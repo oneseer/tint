@@ -717,9 +717,10 @@ TEST_F(SpvParserTest, ConvertType_PointerUniformConstant) {
   EXPECT_TRUE(p->BuildInternalModule());
 
   auto* type = p->ConvertType(3);
+  ASSERT_NE(type, nullptr);
   EXPECT_TRUE(type->IsPointer());
   auto* ptr_ty = type->AsPointer();
-  EXPECT_NE(ptr_ty, nullptr);
+  ASSERT_NE(ptr_ty, nullptr);
   EXPECT_TRUE(ptr_ty->type()->IsF32());
   EXPECT_EQ(ptr_ty->storage_class(), ast::StorageClass::kUniformConstant);
   EXPECT_TRUE(p->error().empty());

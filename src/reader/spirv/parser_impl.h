@@ -41,6 +41,7 @@
 #include "src/reader/spirv/enum_converter.h"
 #include "src/reader/spirv/fail_stream.h"
 #include "src/reader/spirv/namer.h"
+#include "src/reader/spirv/usage.h"
 #include "src/source.h"
 
 namespace tint {
@@ -201,7 +202,8 @@ class ParserImpl : Reader {
   /// Builds the internal representation of the SPIR-V module.
   /// Assumes the module is somewhat well-formed.  Normally you
   /// would want to validate the SPIR-V module before attempting
-  /// to build this internal representation.
+  /// to build this internal representation. Also computes a topological
+  /// ordering of the functions.
   /// This is a no-op if the parser has already failed.
   /// @returns true if the parser is still successful.
   bool BuildInternalModule();
@@ -245,6 +247,12 @@ class ParserImpl : Reader {
   /// needed.  This is a no-op if the parser has already failed.
   /// @returns true if parser is still successful.
   bool RegisterTypes();
+
+  /// Register sampler and texture usage for memory object declarations.
+  /// This must be called after we've registered line numbers for all
+  /// instructions. This is a no-op if the parser has already failed.
+  /// @returns true if parser is still successful.
+  bool RegisterHandleUsage();
 
   /// Emit const definitions for scalar specialization constants generated
   /// by one of OpConstantTrue, OpConstantFalse, or OpSpecConstant.
@@ -387,13 +395,15 @@ class ParserImpl : Reader {
     return scalar_spec_constants_.find(id) != scalar_spec_constants_.end();
   }
 
-  /// For a SPIR-V ID that defines a sampler, image, or sampled image value,
-  /// return the SPIR-V instruction that represents the memory object
+  /// For a SPIR-V ID that might define a sampler, image, or sampled image
+  /// value, return the SPIR-V instruction that represents the memory object
   /// declaration for the object.  If we encounter an OpSampledImage along the
   /// way, follow the image operand when follow_image is true; otherwise follow
-  /// the sampler operand. Returns null and emits an error if it can't trace
-  /// back to a memory object declaration.
-  /// This method can be used any time after BuildInternalModule has been
+  /// the sampler operand. Returns null error if we can't trace back to a memory
+  /// object declaration.  Emits an error and returns nullptr when the the scan
+  /// fails due to a malformed module. This method can be used any time after
+  //BuildInternalModule
+  ///ahas been
   /// invoked.
   /// @param id the SPIR-V ID of the sampler, image, or sampled image
   /// @param follow_image indicates whether to follow the image operand of
@@ -402,6 +412,14 @@ class ParserImpl : Reader {
   const spvtools::opt::Instruction* GetMemoryObjectDeclarationForHandle(
       uint32_t id,
       bool follow_image);
+
+  /// Returns the AST type for the pointer-to-sampler or pointer-to-texture type
+  /// for the given variable in UniformConstant storage class.  Returns null and
+  /// emits an error on failure.
+  /// @param var the OpVariable instruction
+  /// @returns the Tint AST type for the poiner-to-{sampler|texture} or null on
+  /// error
+  ast::type::Type* GetTypeForHandleVar(const spvtools::opt::Instruction& var);
 
  private:
   /// Converts a specific SPIR-V type to a Tint type. Integer case
@@ -480,6 +498,9 @@ class ParserImpl : Reader {
   spvtools::opt::analysis::TypeManager* type_mgr_ = nullptr;
   spvtools::opt::analysis::DecorationManager* deco_mgr_ = nullptr;
 
+  // The functions ordered so that callees precede their callers.
+  std::vector<const spvtools::opt::Function*> topologically_ordered_functions_;
+
   // Maps an instruction to its source location. If no OpLine information
   // is in effect for the instruction, map the instruction to its position
   // in the SPIR-V module, counting by instructions, where the first
@@ -537,6 +558,10 @@ class ParserImpl : Reader {
   // GetMemoryObjectDeclarationForHandle.
   std::unordered_map<uint32_t, const spvtools::opt::Instruction*>
       mem_obj_decl_sampler_;
+
+  // Maps a memory-object-declaration instruction to any sampler or texture
+  // usages implied by usages of the memory-object-declaration.
+  std::unordered_map<const spvtools::opt::Instruction*, Usage> handle_usage_;
 };
 
 }  // namespace spirv

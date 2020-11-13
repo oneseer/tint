@@ -56,7 +56,7 @@ std::string CommonTypes() {
     %v4int = OpTypeVector %int 4
     %v4float = OpTypeVector %float 4
 
-; Define types for all smapler and texture types that can map to WGSL,
+; Define types for all sampler and texture types that can map to WGSL,
 ; modulo texel formats for storage textures. For now, we limit
 ; ourselves to 2-channel 32-bit texel formats.
 
@@ -179,6 +179,21 @@ std::string CommonTypes() {
   )";
 }
 
+TEST_F(SpvParserTest, GetMemoryObjectDeclarationForHandle_Unknown) {
+  const auto assembly = Preamble() + CommonTypes() + R"(
+     %10 = OpConstantNull %ptr_sampler
+  )";
+  auto* p = parser(test::Assemble(assembly));
+  ASSERT_TRUE(p->BuildInternalModule());
+  EXPECT_TRUE(p->error().empty());
+  const auto* sampler = p->GetMemoryObjectDeclarationForHandle(10, false);
+  const auto* image = p->GetMemoryObjectDeclarationForHandle(10, true);
+  EXPECT_TRUE(p->error().empty());
+
+  ASSERT_EQ(sampler, nullptr);
+  ASSERT_EQ(image, nullptr);
+}
+
 TEST_F(SpvParserTest, GetMemoryObjectDeclarationForHandle_Variable_Direct) {
   const auto assembly = Preamble() + CommonTypes() + R"(
      %10 = OpVariable %ptr_sampler UniformConstant
@@ -196,6 +211,7 @@ TEST_F(SpvParserTest, GetMemoryObjectDeclarationForHandle_Variable_Direct) {
   ASSERT_TRUE(image != nullptr);
   EXPECT_EQ(image->result_id(), 20u);
 }
+
 
 TEST_F(SpvParserTest,
        GetMemoryObjectDeclarationForHandle_Variable_AccessChain) {
