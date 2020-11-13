@@ -44,13 +44,14 @@
 #include "src/type_determiner.h"
 #include "src/writer/spirv/builder.h"
 #include "src/writer/spirv/spv_dump.h"
+#include "src/writer/spirv/test_helper.h"
 
 namespace tint {
 namespace writer {
 namespace spirv {
 namespace {
 
-class IntrinsicBuilderTest : public testing::Test {
+class IntrinsicBuilderTest : public TestHelper {
  protected:
   /// @return expr
   std::unique_ptr<ast::Expression> make_expr(
@@ -127,11 +128,6 @@ class IntrinsicBuilderTest : public testing::Test {
     append_expr(params, std::forward<ARGS>(args)...);
     return ast::CallExpression{make_expr(func), std::move(params)};
   }
-
-  Context ctx;
-  ast::Module mod;
-  TypeDeterminer td{&ctx, &mod};
-  Builder b{&mod};
 
   ast::type::VoidType void_type;
   ast::type::BoolType bool_type;
