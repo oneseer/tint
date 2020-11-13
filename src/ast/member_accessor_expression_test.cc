@@ -18,86 +18,86 @@
 
 #include "gtest/gtest.h"
 #include "src/ast/identifier_expression.h"
+#include "src/ast/test_helper.h"
 
 namespace tint {
 namespace ast {
 namespace {
 
-using MemberAccessorExpressionTest = testing::Test;
+using MemberAccessorExpressionTest = TestHelper;
 
 TEST_F(MemberAccessorExpressionTest, Creation) {
-  auto str = std::make_unique<IdentifierExpression>("structure");
-  auto mem = std::make_unique<IdentifierExpression>("member");
+  auto str = create<IdentifierExpression>("structure");
+  auto mem = create<IdentifierExpression>("member");
 
-  auto* str_ptr = str.get();
-  auto* mem_ptr = mem.get();
-
-  MemberAccessorExpression stmt(std::move(str), std::move(mem));
-  EXPECT_EQ(stmt.structure(), str_ptr);
-  EXPECT_EQ(stmt.member(), mem_ptr);
+  MemberAccessorExpression stmt(str, mem);
+  EXPECT_EQ(stmt.structure(), str);
+  EXPECT_EQ(stmt.member(), mem);
 }
 
 TEST_F(MemberAccessorExpressionTest, Creation_WithSource) {
-  auto str = std::make_unique<IdentifierExpression>("structure");
-  auto mem = std::make_unique<IdentifierExpression>("member");
+  auto str = create<IdentifierExpression>("structure");
+  auto mem = create<IdentifierExpression>("member");
 
-  MemberAccessorExpression stmt(Source{Source::Location{20, 2}}, std::move(str),
-                                std::move(mem));
+  MemberAccessorExpression stmt(Source{Source::Location{20, 2}}, str, mem);
   auto src = stmt.source();
   EXPECT_EQ(src.range.begin.line, 20u);
   EXPECT_EQ(src.range.begin.column, 2u);
 }
 
 TEST_F(MemberAccessorExpressionTest, IsMemberAccessor) {
-  MemberAccessorExpression stmt;
+  auto str = create<IdentifierExpression>("structure");
+  auto mem = create<IdentifierExpression>("member");
+
+  MemberAccessorExpression stmt(str, mem);
   EXPECT_TRUE(stmt.IsMemberAccessor());
 }
 
 TEST_F(MemberAccessorExpressionTest, IsValid) {
-  auto str = std::make_unique<IdentifierExpression>("structure");
-  auto mem = std::make_unique<IdentifierExpression>("member");
+  auto str = create<IdentifierExpression>("structure");
+  auto mem = create<IdentifierExpression>("member");
 
-  MemberAccessorExpression stmt(std::move(str), std::move(mem));
+  MemberAccessorExpression stmt(str, mem);
   EXPECT_TRUE(stmt.IsValid());
 }
 
 TEST_F(MemberAccessorExpressionTest, IsValid_NullStruct) {
-  auto mem = std::make_unique<IdentifierExpression>("member");
+  auto mem = create<IdentifierExpression>("member");
 
   MemberAccessorExpression stmt;
-  stmt.set_member(std::move(mem));
+  stmt.set_member(mem);
   EXPECT_FALSE(stmt.IsValid());
 }
 
 TEST_F(MemberAccessorExpressionTest, IsValid_InvalidStruct) {
-  auto str = std::make_unique<IdentifierExpression>("");
-  auto mem = std::make_unique<IdentifierExpression>("member");
+  auto str = create<IdentifierExpression>("");
+  auto mem = create<IdentifierExpression>("member");
 
-  MemberAccessorExpression stmt(std::move(str), std::move(mem));
+  MemberAccessorExpression stmt(str, mem);
   EXPECT_FALSE(stmt.IsValid());
 }
 
 TEST_F(MemberAccessorExpressionTest, IsValid_NullMember) {
-  auto str = std::make_unique<IdentifierExpression>("structure");
+  auto str = create<IdentifierExpression>("structure");
 
   MemberAccessorExpression stmt;
-  stmt.set_structure(std::move(str));
+  stmt.set_structure(str);
   EXPECT_FALSE(stmt.IsValid());
 }
 
 TEST_F(MemberAccessorExpressionTest, IsValid_InvalidMember) {
-  auto str = std::make_unique<IdentifierExpression>("structure");
-  auto mem = std::make_unique<IdentifierExpression>("");
+  auto str = create<IdentifierExpression>("structure");
+  auto mem = create<IdentifierExpression>("");
 
-  MemberAccessorExpression stmt(std::move(str), std::move(mem));
+  MemberAccessorExpression stmt(str, mem);
   EXPECT_FALSE(stmt.IsValid());
 }
 
 TEST_F(MemberAccessorExpressionTest, ToStr) {
-  auto str = std::make_unique<IdentifierExpression>("structure");
-  auto mem = std::make_unique<IdentifierExpression>("member");
+  auto str = create<IdentifierExpression>("structure");
+  auto mem = create<IdentifierExpression>("member");
 
-  MemberAccessorExpression stmt(std::move(str), std::move(mem));
+  MemberAccessorExpression stmt(str, mem);
   std::ostringstream out;
   stmt.to_str(out, 2);
   EXPECT_EQ(out.str(), R"(  MemberAccessor{

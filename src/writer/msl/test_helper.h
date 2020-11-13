@@ -17,7 +17,6 @@
 
 #include "gtest/gtest.h"
 #include "src/ast/module.h"
-#include "src/context.h"
 #include "src/type_determiner.h"
 #include "src/writer/wgsl/generator_impl.h"
 
@@ -26,8 +25,8 @@ namespace writer {
 namespace msl {
 
 /// Helper class for testing
-template <typename T>
-class TestHelperBase : public T {
+template <typename BASE>
+class TestHelperBase : public BASE {
  public:
   TestHelperBase() : td(&ctx, &mod), gen(&ctx, &mod) {}
   ~TestHelperBase() = default;
@@ -40,6 +39,11 @@ class TestHelperBase : public T {
   TypeDeterminer td;
   /// The generator
   GeneratorImpl gen;
+
+  template <typename T, typename... ARGS>
+  T* create(ARGS&&... args) {
+    return ctx.create<T>(std::forward<ARGS>(args)...);
+  }
 };
 using TestHelper = TestHelperBase<testing::Test>;
 

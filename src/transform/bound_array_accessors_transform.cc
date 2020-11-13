@@ -73,7 +73,7 @@ bool BoundArrayAccessorsTransform::ProcessStatement(ast::Statement* stmt) {
     return ProcessExpression(as->lhs()) && ProcessExpression(as->rhs());
   } else if (stmt->IsBlock()) {
     for (auto& s : *(stmt->AsBlock())) {
-      if (!ProcessStatement(s.get())) {
+      if (!ProcessStatement(s)) {
         return false;
       }
     }
@@ -98,7 +98,7 @@ bool BoundArrayAccessorsTransform::ProcessStatement(ast::Statement* stmt) {
       return false;
     }
     for (auto& s : e->else_statements()) {
-      if (!ProcessStatement(s.get())) {
+      if (!ProcessStatement(s)) {
         return false;
       }
     }
@@ -119,7 +119,7 @@ bool BoundArrayAccessorsTransform::ProcessStatement(ast::Statement* stmt) {
     }
 
     for (auto& c : s->body()) {
-      if (!ProcessStatement(c.get())) {
+      if (!ProcessStatement(c)) {
         return false;
       }
     }
@@ -147,7 +147,7 @@ bool BoundArrayAccessorsTransform::ProcessExpression(ast::Expression* expr) {
       return false;
     }
     for (auto& e : c->params()) {
-      if (!ProcessExpression(e.get())) {
+      if (!ProcessExpression(e)) {
         return false;
       }
     }
@@ -157,7 +157,7 @@ bool BoundArrayAccessorsTransform::ProcessExpression(ast::Expression* expr) {
     auto* c = expr->AsConstructor();
     if (c->IsTypeConstructor()) {
       for (auto& e : c->AsTypeConstructor()->values()) {
-        if (!ProcessExpression(e.get())) {
+        if (!ProcessExpression(e)) {
           return false;
         }
       }
@@ -241,16 +241,16 @@ bool BoundArrayAccessorsTransform::ProcessAccessExpression(
     auto* u32 = ctx_->type_mgr().Get(std::make_unique<ast::type::U32Type>());
 
     ast::ExpressionList cast_expr;
-    cast_expr.push_back(expr->take_idx_expr());
+    cast_expr.push_back(expr->idx_expr());
 
     ast::ExpressionList params;
-    params.push_back(std::make_unique<ast::TypeConstructorExpression>(
+    params.push_back(ctx_->create<ast::TypeConstructorExpression>(
         u32, std::move(cast_expr)));
-    params.push_back(std::make_unique<ast::ScalarConstructorExpression>(
-        std::make_unique<ast::UintLiteral>(u32, size - 1)));
+    params.push_back(ctx_->create<ast::ScalarConstructorExpression>(
+        ctx_->create<ast::UintLiteral>(u32, size - 1)));
 
-    auto call_expr = std::make_unique<ast::CallExpression>(
-        std::make_unique<ast::IdentifierExpression>("min"), std::move(params));
+    auto call_expr = ctx_->create<ast::CallExpression>(
+        ctx_->create<ast::IdentifierExpression>("min"), std::move(params));
     call_expr->set_result_type(u32);
 
     expr->set_idx_expr(std::move(call_expr));

@@ -74,6 +74,8 @@ set(TINT_LIB_SRCS
   ast/constant_id_decoration.h
   ast/constructor_expression.cc
   ast/constructor_expression.h
+  ast/context.cc
+  ast/context.h
   ast/continue_statement.cc
   ast/continue_statement.h
   ast/decorated_variable.cc
@@ -379,6 +381,7 @@ set(TINT_TEST_SRCS
   ast/struct_member_offset_decoration_test.cc
   ast/struct_test.cc
   ast/switch_statement_test.cc
+  ast/test_helper.h
   ast/type/access_control_type_test.cc
   ast/type/alias_type_test.cc
   ast/type/array_type_test.cc

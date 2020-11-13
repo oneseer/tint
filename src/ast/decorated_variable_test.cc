@@ -21,6 +21,7 @@
 #include "src/ast/identifier_expression.h"
 #include "src/ast/location_decoration.h"
 #include "src/ast/set_decoration.h"
+#include "src/ast/test_helper.h"
 #include "src/ast/type/f32_type.h"
 #include "src/ast/type/i32_type.h"
 #include "src/ast/variable.h"
@@ -30,12 +31,12 @@ namespace tint {
 namespace ast {
 namespace {
 
-using DecoratedVariableTest = testing::Test;
+using DecoratedVariableTest = TestHelper;
 
 TEST_F(DecoratedVariableTest, Creation) {
   type::I32Type t;
-  auto var = std::make_unique<Variable>("my_var", StorageClass::kFunction, &t);
-  DecoratedVariable dv(std::move(var));
+  auto var = create<Variable>("my_var", StorageClass::kFunction, &t);
+  DecoratedVariable dv(var);
 
   EXPECT_EQ(dv.name(), "my_var");
   EXPECT_EQ(dv.storage_class(), StorageClass::kFunction);
@@ -49,8 +50,8 @@ TEST_F(DecoratedVariableTest, Creation) {
 TEST_F(DecoratedVariableTest, CreationWithSource) {
   Source s{Source::Range{Source::Location{27, 4}, Source::Location{27, 5}}};
   type::F32Type t;
-  auto var = std::make_unique<Variable>(s, "i", StorageClass::kPrivate, &t);
-  DecoratedVariable dv(std::move(var));
+  auto var = create<Variable>(s, "i", StorageClass::kPrivate, &t);
+  DecoratedVariable dv(var);
 
   EXPECT_EQ(dv.name(), "i");
   EXPECT_EQ(dv.storage_class(), StorageClass::kPrivate);
@@ -63,8 +64,8 @@ TEST_F(DecoratedVariableTest, CreationWithSource) {
 
 TEST_F(DecoratedVariableTest, NoDecorations) {
   type::I32Type t;
-  auto var = std::make_unique<Variable>("my_var", StorageClass::kFunction, &t);
-  DecoratedVariable dv(std::move(var));
+  auto var = create<Variable>("my_var", StorageClass::kFunction, &t);
+  DecoratedVariable dv(var);
   EXPECT_FALSE(dv.HasLocationDecoration());
   EXPECT_FALSE(dv.HasBuiltinDecoration());
   EXPECT_FALSE(dv.HasConstantIdDecoration());
@@ -72,16 +73,15 @@ TEST_F(DecoratedVariableTest, NoDecorations) {
 
 TEST_F(DecoratedVariableTest, WithDecorations) {
   type::F32Type t;
-  auto var = std::make_unique<Variable>("my_var", StorageClass::kFunction, &t);
-  DecoratedVariable dv(std::move(var));
+  auto var = create<Variable>("my_var", StorageClass::kFunction, &t);
+  DecoratedVariable dv(var);
 
   VariableDecorationList decos;
-  decos.push_back(std::make_unique<LocationDecoration>(1, Source{}));
-  decos.push_back(
-      std::make_unique<BuiltinDecoration>(ast::Builtin::kPosition, Source{}));
-  decos.push_back(std::make_unique<ConstantIdDecoration>(1200, Source{}));
+  decos.push_back(create<LocationDecoration>(1, Source{}));
+  decos.push_back(create<BuiltinDecoration>(ast::Builtin::kPosition, Source{}));
+  decos.push_back(create<ConstantIdDecoration>(1200, Source{}));
 
-  dv.set_decorations(std::move(decos));
+  dv.set_decorations(decos);
 
   EXPECT_TRUE(dv.HasLocationDecoration());
   EXPECT_TRUE(dv.HasBuiltinDecoration());
@@ -90,20 +90,20 @@ TEST_F(DecoratedVariableTest, WithDecorations) {
 
 TEST_F(DecoratedVariableTest, ConstantId) {
   type::F32Type t;
-  auto var = std::make_unique<Variable>("my_var", StorageClass::kFunction, &t);
-  DecoratedVariable dv(std::move(var));
+  auto var = create<Variable>("my_var", StorageClass::kFunction, &t);
+  DecoratedVariable dv(var);
 
   VariableDecorationList decos;
-  decos.push_back(std::make_unique<ConstantIdDecoration>(1200, Source{}));
-  dv.set_decorations(std::move(decos));
+  decos.push_back(create<ConstantIdDecoration>(1200, Source{}));
+  dv.set_decorations(decos);
 
   EXPECT_EQ(dv.constant_id(), 1200u);
 }
 
 TEST_F(DecoratedVariableTest, IsValid) {
   type::I32Type t;
-  auto var = std::make_unique<Variable>("my_var", StorageClass::kNone, &t);
-  DecoratedVariable dv(std::move(var));
+  auto var = create<Variable>("my_var", StorageClass::kNone, &t);
+  DecoratedVariable dv(var);
   EXPECT_TRUE(dv.IsValid());
 }
 
@@ -114,15 +114,15 @@ TEST_F(DecoratedVariableTest, IsDecorated) {
 
 TEST_F(DecoratedVariableTest, to_str) {
   type::F32Type t;
-  auto var = std::make_unique<Variable>("my_var", StorageClass::kFunction, &t);
-  DecoratedVariable dv(std::move(var));
-  dv.set_constructor(std::make_unique<IdentifierExpression>("expr"));
+  auto var = create<Variable>("my_var", StorageClass::kFunction, &t);
+  DecoratedVariable dv(var);
+  dv.set_constructor(create<IdentifierExpression>("expr"));
 
   VariableDecorationList decos;
-  decos.push_back(std::make_unique<BindingDecoration>(2, Source{}));
-  decos.push_back(std::make_unique<SetDecoration>(1, Source{}));
+  decos.push_back(create<BindingDecoration>(2, Source{}));
+  decos.push_back(create<SetDecoration>(1, Source{}));
 
-  dv.set_decorations(std::move(decos));
+  dv.set_decorations(decos);
   std::ostringstream out;
   dv.to_str(out, 2);
   EXPECT_EQ(out.str(), R"(  DecoratedVariable{

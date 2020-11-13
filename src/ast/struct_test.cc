@@ -21,21 +21,22 @@
 #include "gtest/gtest.h"
 #include "src/ast/struct_block_decoration.h"
 #include "src/ast/struct_member.h"
+#include "src/ast/test_helper.h"
 #include "src/ast/type/i32_type.h"
 
 namespace tint {
 namespace ast {
 namespace {
 
-using StructTest = testing::Test;
+using StructTest = TestHelper;
 
 TEST_F(StructTest, Creation) {
   type::I32Type i32;
   StructMemberList members;
   members.push_back(
-      std::make_unique<StructMember>("a", &i32, StructMemberDecorationList()));
+      create<StructMember>("a", &i32, StructMemberDecorationList()));
 
-  Struct s{std::move(members)};
+  Struct s{members};
   EXPECT_EQ(s.members().size(), 1u);
   EXPECT_TRUE(s.decorations().empty());
   EXPECT_EQ(s.source().range.begin.line, 0u);
@@ -49,12 +50,12 @@ TEST_F(StructTest, Creation_WithDecorations) {
 
   StructMemberList members;
   members.push_back(
-      std::make_unique<StructMember>("a", &i32, StructMemberDecorationList()));
+      create<StructMember>("a", &i32, StructMemberDecorationList()));
 
   StructDecorationList decos;
-  decos.push_back(std::make_unique<StructBlockDecoration>(Source{}));
+  decos.push_back(create<StructBlockDecoration>(Source{}));
 
-  Struct s{std::move(decos), std::move(members)};
+  Struct s{decos, members};
   EXPECT_EQ(s.members().size(), 1u);
   ASSERT_EQ(s.decorations().size(), 1u);
   EXPECT_TRUE(s.decorations()[0]->IsBlock());
@@ -69,14 +70,14 @@ TEST_F(StructTest, CreationWithSourceAndDecorations) {
 
   StructMemberList members;
   members.emplace_back(
-      std::make_unique<StructMember>("a", &i32, StructMemberDecorationList()));
+      create<StructMember>("a", &i32, StructMemberDecorationList()));
 
   StructDecorationList decos;
-  decos.push_back(std::make_unique<StructBlockDecoration>(Source{}));
+  decos.push_back(create<StructBlockDecoration>(Source{}));
 
   Struct s{
       Source{Source::Range{Source::Location{27, 4}, Source::Location{27, 8}}},
-      std::move(decos), std::move(members)};
+      decos, members};
   EXPECT_EQ(s.members().size(), 1u);
   ASSERT_EQ(s.decorations().size(), 1u);
   EXPECT_TRUE(s.decorations()[0]->IsBlock());
@@ -96,10 +97,10 @@ TEST_F(StructTest, IsValid_Null_StructMember) {
 
   StructMemberList members;
   members.push_back(
-      std::make_unique<StructMember>("a", &i32, StructMemberDecorationList()));
+      create<StructMember>("a", &i32, StructMemberDecorationList()));
   members.push_back(nullptr);
 
-  Struct s{std::move(members)};
+  Struct s{members};
   EXPECT_FALSE(s.IsValid());
 }
 
@@ -108,9 +109,9 @@ TEST_F(StructTest, IsValid_Invalid_StructMember) {
 
   StructMemberList members;
   members.push_back(
-      std::make_unique<StructMember>("", &i32, StructMemberDecorationList()));
+      create<StructMember>("", &i32, StructMemberDecorationList()));
 
-  Struct s{std::move(members)};
+  Struct s{members};
   EXPECT_FALSE(s.IsValid());
 }
 
@@ -119,12 +120,12 @@ TEST_F(StructTest, ToStr) {
 
   StructMemberList members;
   members.emplace_back(
-      std::make_unique<StructMember>("a", &i32, StructMemberDecorationList()));
+      create<StructMember>("a", &i32, StructMemberDecorationList()));
 
   StructDecorationList decos;
-  decos.push_back(std::make_unique<StructBlockDecoration>(Source{}));
+  decos.push_back(create<StructBlockDecoration>(Source{}));
 
-  Struct s{std::move(decos), std::move(members)};
+  Struct s{decos, members};
 
   std::ostringstream out;
   s.to_str(out, 2);
