@@ -57,7 +57,7 @@ using DecorationList = std::vector<Decoration>;
 /// An AST expression with its type.
 struct TypedExpression {
   /// The type
-  ast::type::Type* type = nullptr;
+  ast::type::Type* type;
   /// The expression
   ast::Expression* expr = nullptr;
 };

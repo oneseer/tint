@@ -572,10 +572,10 @@ bool GeneratorImpl::EmitCall(std::ostream& pre,
 
       // // We create variables to hold the two parameters in case they're
       // // function calls with side effects.
-      // auto* param0 = param[0].get();
+      // auto* param0 = param[0];
       // auto* name0 = generate_name("outer_product_expr_0");
 
-      // auto* param1 = param[1].get();
+      // auto* param1 = param[1];
       // auto* name1 = generate_name("outer_product_expr_1");
 
       // make_indent(out);
@@ -596,12 +596,12 @@ bool GeneratorImpl::EmitCall(std::ostream& pre,
       //     out << ", ";
       //   }
 
-      //   if (!EmitExpression(pre, out, params[0].get())) {
+      //   if (!EmitExpression(pre, out, params[0])) {
       //     return false;
       //   }
       //   out << " * ";
 
-      //   if (!EmitExpression(pre, out, params[1].get())) {
+      //   if (!EmitExpression(pre, out, params[1])) {
       //     return false;
       //   }
       //   out << "[" << i << "]";

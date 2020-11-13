@@ -43,7 +43,6 @@
 #include "src/ast/variable.h"
 #include "src/ast/variable_decl_statement.h"
 #include "src/ast/workgroup_decoration.h"
-#include "src/context.h"
 #include "src/type_determiner.h"
 #include "src/writer/hlsl/test_helper.h"
 
@@ -59,8 +58,8 @@ TEST_F(HlslGeneratorImplTest_Function, Emit_Function) {
 
   auto body = create<ast::BlockStatement>();
   body->append(create<ast::ReturnStatement>());
-  auto func = create<ast::Function>("my_func", ast::VariableList{}, &void_type,
-                                    std::move(body));
+  auto func =
+      create<ast::Function>("my_func", ast::VariableList{}, &void_type, body);
 
   mod.AddFunction(std::move(func));
   gen.increment_indent();
@@ -79,7 +78,7 @@ TEST_F(HlslGeneratorImplTest_Function, Emit_Function_Name_Collision) {
   auto body = create<ast::BlockStatement>();
   body->append(create<ast::ReturnStatement>());
   auto func = create<ast::Function>("GeometryShader", ast::VariableList{},
-                                    &void_type, std::move(body));
+                                    &void_type, body);
 
   mod.AddFunction(std::move(func));
   gen.increment_indent();
@@ -101,11 +100,10 @@ TEST_F(HlslGeneratorImplTest_Function, Emit_Function_WithParams) {
   params.push_back(create<ast::Variable>("b", ast::StorageClass::kNone, &i32));
 
   ast::type::VoidType void_type;
-
   auto body = create<ast::BlockStatement>();
   body->append(create<ast::ReturnStatement>());
-  auto func = create<ast::Function>("my_func", std::move(params), &void_type,
-                                    std::move(body));
+  auto func =
+      create<ast::Function>("my_func", std::move(params), &void_type, body);
 
   mod.AddFunction(std::move(func));
   gen.increment_indent();
@@ -147,8 +145,8 @@ TEST_F(HlslGeneratorImplTest_Function,
       create<ast::IdentifierExpression>("bar"),
       create<ast::IdentifierExpression>("foo")));
   body->append(create<ast::ReturnStatement>());
-  auto func = create<ast::Function>("frag_main", std::move(params), &void_type,
-                                    std::move(body));
+  auto func =
+      create<ast::Function>("frag_main", std::move(params), &void_type, body);
   func->add_decoration(
       create<ast::StageDecoration>(ast::PipelineStage::kFragment, Source{}));
 
@@ -207,8 +205,8 @@ TEST_F(HlslGeneratorImplTest_Function,
           create<ast::IdentifierExpression>("coord"),
           create<ast::IdentifierExpression>("x"))));
   body->append(create<ast::ReturnStatement>());
-  auto func = create<ast::Function>("frag_main", std::move(params), &void_type,
-                                    std::move(body));
+  auto func =
+      create<ast::Function>("frag_main", std::move(params), &void_type, body);
   func->add_decoration(
       create<ast::StageDecoration>(ast::PipelineStage::kFragment, Source{}));
 
@@ -259,8 +257,8 @@ TEST_F(HlslGeneratorImplTest_Function,
   auto body = create<ast::BlockStatement>();
   body->append(create<ast::VariableDeclStatement>(std::move(var)));
   body->append(create<ast::ReturnStatement>());
-  auto func = create<ast::Function>("frag_main", std::move(params), &void_type,
-                                    std::move(body));
+  auto func =
+      create<ast::Function>("frag_main", std::move(params), &void_type, body);
   func->add_decoration(
       create<ast::StageDecoration>(ast::PipelineStage::kFragment, Source{}));
 
@@ -319,8 +317,8 @@ TEST_F(HlslGeneratorImplTest_Function,
   auto body = create<ast::BlockStatement>();
   body->append(create<ast::VariableDeclStatement>(std::move(var)));
   body->append(create<ast::ReturnStatement>());
-  auto func = create<ast::Function>("frag_main", std::move(params), &void_type,
-                                    std::move(body));
+  auto func =
+      create<ast::Function>("frag_main", std::move(params), &void_type, body);
   func->add_decoration(
       create<ast::StageDecoration>(ast::PipelineStage::kFragment, Source{}));
 
@@ -383,8 +381,8 @@ TEST_F(HlslGeneratorImplTest_Function,
   auto body = create<ast::BlockStatement>();
   body->append(create<ast::VariableDeclStatement>(std::move(var)));
   body->append(create<ast::ReturnStatement>());
-  auto func = create<ast::Function>("frag_main", std::move(params), &void_type,
-                                    std::move(body));
+  auto func =
+      create<ast::Function>("frag_main", std::move(params), &void_type, body);
   func->add_decoration(
       create<ast::StageDecoration>(ast::PipelineStage::kFragment, Source{}));
 
@@ -443,8 +441,8 @@ TEST_F(HlslGeneratorImplTest_Function,
   auto body = create<ast::BlockStatement>();
   body->append(create<ast::VariableDeclStatement>(std::move(var)));
   body->append(create<ast::ReturnStatement>());
-  auto func = create<ast::Function>("frag_main", std::move(params), &void_type,
-                                    std::move(body));
+  auto func =
+      create<ast::Function>("frag_main", std::move(params), &void_type, body);
   func->add_decoration(
       create<ast::StageDecoration>(ast::PipelineStage::kFragment, Source{}));
 
@@ -506,8 +504,8 @@ TEST_F(HlslGeneratorImplTest_Function,
   auto body = create<ast::BlockStatement>();
   body->append(std::move(assign));
   body->append(create<ast::ReturnStatement>());
-  auto func = create<ast::Function>("frag_main", std::move(params), &void_type,
-                                    std::move(body));
+  auto func =
+      create<ast::Function>("frag_main", std::move(params), &void_type, body);
   func->add_decoration(
       create<ast::StageDecoration>(ast::PipelineStage::kFragment, Source{}));
 
@@ -569,8 +567,8 @@ TEST_F(
       create<ast::IdentifierExpression>("param")));
   body->append(
       create<ast::ReturnStatement>(create<ast::IdentifierExpression>("foo")));
-  auto sub_func = create<ast::Function>("sub_func", std::move(params), &f32,
-                                        std::move(body));
+  auto sub_func =
+      create<ast::Function>("sub_func", std::move(params), &f32, body);
 
   mod.AddFunction(std::move(sub_func));
 
@@ -584,8 +582,8 @@ TEST_F(
       create<ast::CallExpression>(create<ast::IdentifierExpression>("sub_func"),
                                   std::move(expr))));
   body->append(create<ast::ReturnStatement>());
-  auto func_1 = create<ast::Function>("ep_1", std::move(params), &void_type,
-                                      std::move(body));
+  auto func_1 =
+      create<ast::Function>("ep_1", std::move(params), &void_type, body);
   func_1->add_decoration(
       create<ast::StageDecoration>(ast::PipelineStage::kFragment, Source{}));
 
@@ -642,8 +640,8 @@ TEST_F(HlslGeneratorImplTest_Function,
   auto body = create<ast::BlockStatement>();
   body->append(
       create<ast::ReturnStatement>(create<ast::IdentifierExpression>("param")));
-  auto sub_func = create<ast::Function>("sub_func", std::move(params), &f32,
-                                        std::move(body));
+  auto sub_func =
+      create<ast::Function>("sub_func", std::move(params), &f32, body);
 
   mod.AddFunction(std::move(sub_func));
 
@@ -657,8 +655,8 @@ TEST_F(HlslGeneratorImplTest_Function,
       create<ast::CallExpression>(create<ast::IdentifierExpression>("sub_func"),
                                   std::move(expr))));
   body->append(create<ast::ReturnStatement>());
-  auto func_1 = create<ast::Function>("ep_1", std::move(params), &void_type,
-                                      std::move(body));
+  auto func_1 =
+      create<ast::Function>("ep_1", std::move(params), &void_type, body);
   func_1->add_decoration(
       create<ast::StageDecoration>(ast::PipelineStage::kFragment, Source{}));
 
@@ -722,8 +720,8 @@ TEST_F(
           create<ast::IdentifierExpression>("x"))));
   body->append(
       create<ast::ReturnStatement>(create<ast::IdentifierExpression>("param")));
-  auto sub_func = create<ast::Function>("sub_func", std::move(params), &f32,
-                                        std::move(body));
+  auto sub_func =
+      create<ast::Function>("sub_func", std::move(params), &f32, body);
 
   mod.AddFunction(std::move(sub_func));
 
@@ -737,8 +735,8 @@ TEST_F(
       create<ast::CallExpression>(create<ast::IdentifierExpression>("sub_func"),
                                   std::move(expr))));
   body->append(create<ast::ReturnStatement>());
-  auto func_1 = create<ast::Function>("ep_1", std::move(params), &void_type,
-                                      std::move(body));
+  auto func_1 =
+      create<ast::Function>("ep_1", std::move(params), &void_type, body);
   func_1->add_decoration(
       create<ast::StageDecoration>(ast::PipelineStage::kFragment, Source{}));
 
@@ -795,8 +793,8 @@ TEST_F(HlslGeneratorImplTest_Function,
       create<ast::ReturnStatement>(create<ast::MemberAccessorExpression>(
           create<ast::IdentifierExpression>("coord"),
           create<ast::IdentifierExpression>("x"))));
-  auto sub_func = create<ast::Function>("sub_func", std::move(params), &f32,
-                                        std::move(body));
+  auto sub_func =
+      create<ast::Function>("sub_func", std::move(params), &f32, body);
 
   mod.AddFunction(std::move(sub_func));
 
@@ -811,8 +809,8 @@ TEST_F(HlslGeneratorImplTest_Function,
   body = create<ast::BlockStatement>();
   body->append(create<ast::VariableDeclStatement>(std::move(var)));
   body->append(create<ast::ReturnStatement>());
-  auto func = create<ast::Function>("frag_main", std::move(params), &void_type,
-                                    std::move(body));
+  auto func =
+      create<ast::Function>("frag_main", std::move(params), &void_type, body);
   func->add_decoration(
       create<ast::StageDecoration>(ast::PipelineStage::kFragment, Source{}));
 
@@ -863,8 +861,8 @@ TEST_F(HlslGeneratorImplTest_Function,
       create<ast::ReturnStatement>(create<ast::MemberAccessorExpression>(
           create<ast::IdentifierExpression>("coord"),
           create<ast::IdentifierExpression>("x"))));
-  auto sub_func = create<ast::Function>("sub_func", std::move(params), &f32,
-                                        std::move(body));
+  auto sub_func =
+      create<ast::Function>("sub_func", std::move(params), &f32, body);
 
   mod.AddFunction(std::move(sub_func));
 
@@ -879,8 +877,8 @@ TEST_F(HlslGeneratorImplTest_Function,
   body = create<ast::BlockStatement>();
   body->append(create<ast::VariableDeclStatement>(std::move(var)));
   body->append(create<ast::ReturnStatement>());
-  auto func = create<ast::Function>("frag_main", std::move(params), &void_type,
-                                    std::move(body));
+  auto func =
+      create<ast::Function>("frag_main", std::move(params), &void_type, body);
   func->add_decoration(
       create<ast::StageDecoration>(ast::PipelineStage::kFragment, Source{}));
 
@@ -936,8 +934,8 @@ TEST_F(HlslGeneratorImplTest_Function,
       std::move(list)));
 
   body->append(create<ast::ReturnStatement>());
-  auto func_1 = create<ast::Function>("ep_1", std::move(params), &void_type,
-                                      std::move(body));
+  auto func_1 =
+      create<ast::Function>("ep_1", std::move(params), &void_type, body);
   func_1->add_decoration(
       create<ast::StageDecoration>(ast::PipelineStage::kFragment, Source{}));
 
@@ -986,8 +984,8 @@ TEST_F(HlslGeneratorImplTest_Function,
   ast::VariableList params;
   auto body = create<ast::BlockStatement>();
   body->append(create<ast::ReturnStatement>());
-  auto func = create<ast::Function>("main", std::move(params), &void_type,
-                                    std::move(body));
+  auto func =
+      create<ast::Function>("main", std::move(params), &void_type, body);
   func->add_decoration(
       create<ast::StageDecoration>(ast::PipelineStage::kCompute, Source{}));
 
@@ -1010,8 +1008,8 @@ TEST_F(HlslGeneratorImplTest_Function,
   ast::VariableList params;
   auto body = create<ast::BlockStatement>();
   body->append(create<ast::ReturnStatement>());
-  auto func = create<ast::Function>("main", std::move(params), &void_type,
-                                    std::move(body));
+  auto func =
+      create<ast::Function>("main", std::move(params), &void_type, body);
   func->add_decoration(
       create<ast::StageDecoration>(ast::PipelineStage::kCompute, Source{}));
   func->add_decoration(create<ast::WorkgroupDecoration>(2u, 4u, 6u, Source{}));
@@ -1036,11 +1034,10 @@ TEST_F(HlslGeneratorImplTest_Function, Emit_Function_WithArrayParams) {
   params.push_back(create<ast::Variable>("a", ast::StorageClass::kNone, &ary));
 
   ast::type::VoidType void_type;
-
   auto body = create<ast::BlockStatement>();
   body->append(create<ast::ReturnStatement>());
-  auto func = create<ast::Function>("my_func", std::move(params), &void_type,
-                                    std::move(body));
+  auto func =
+      create<ast::Function>("my_func", std::move(params), &void_type, body);
 
   mod.AddFunction(std::move(func));
   gen.increment_indent();
@@ -1109,8 +1106,7 @@ TEST_F(HlslGeneratorImplTest_Function,
     auto body = create<ast::BlockStatement>();
     body->append(create<ast::VariableDeclStatement>(std::move(var)));
     body->append(create<ast::ReturnStatement>());
-    auto func = create<ast::Function>("a", std::move(params), &void_type,
-                                      std::move(body));
+    auto func = create<ast::Function>("a", std::move(params), &void_type, body);
     func->add_decoration(
         create<ast::StageDecoration>(ast::PipelineStage::kCompute, Source{}));
 
@@ -1127,8 +1123,7 @@ TEST_F(HlslGeneratorImplTest_Function,
     auto body = create<ast::BlockStatement>();
     body->append(create<ast::VariableDeclStatement>(std::move(var)));
     body->append(create<ast::ReturnStatement>());
-    auto func = create<ast::Function>("b", std::move(params), &void_type,
-                                      std::move(body));
+    auto func = create<ast::Function>("b", std::move(params), &void_type, body);
     func->add_decoration(
         create<ast::StageDecoration>(ast::PipelineStage::kCompute, Source{}));
 

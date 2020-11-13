@@ -14,7 +14,7 @@
 
 #include "src/ast/type/sampled_texture_type.h"
 
-#include "src/ast/test_helper.h"
+#include "gtest/gtest.h"
 #include "src/ast/type/f32_type.h"
 
 namespace tint {
@@ -22,7 +22,7 @@ namespace ast {
 namespace type {
 namespace {
 
-using SampledTextureTypeTest = TestHelper;
+using SampledTextureTypeTest = testing::Test;
 
 TEST_F(SampledTextureTypeTest, Is) {
   F32Type f32;

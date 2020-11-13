@@ -228,8 +228,7 @@ TEST_F(HlslGeneratorImplTest_Constructor, EmitConstructor_Type_Array) {
 }
 
 // TODO(dsinclair): Add struct constructor test.
-TEST_F(HlslGeneratorImplTest_Constructor,
-       DISABLED_EmitConstructor_Type_Struct) {}
+TEST_F(HlslGeneratorImplTest_Constructor, DISABLED_EmitType_Struct) {}
 
 }  // namespace
 }  // namespace hlsl

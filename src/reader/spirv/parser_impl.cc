@@ -376,7 +376,8 @@ ast::StructMemberDecoration* ParserImpl::ConvertMemberDecoration(
             << ShowType(struct_type_id);
         return nullptr;
       }
-      return create<ast::StructMemberOffsetDecoration>(decoration[1], Source{});
+      return ctx_.create<ast::StructMemberOffsetDecoration>(decoration[1],
+                                                            Source{});
     case SpvDecorationNonReadable:
       // WGSL doesn't have a member decoration for this.  Silently drop it.
       return nullptr;
@@ -765,7 +766,7 @@ bool ParserImpl::ApplyArrayDecorations(
                       << ": multiple ArrayStride decorations";
       }
       ast::ArrayDecorationList decos;
-      decos.push_back(create<ast::StrideDecoration>(stride, Source{}));
+      decos.push_back(ctx_.create<ast::StrideDecoration>(stride, Source{}));
       ast_type->set_decorations(std::move(decos));
     } else {
       return Fail() << "invalid array type ID " << type_id
@@ -788,10 +789,10 @@ ast::type::Type* ParserImpl::ConvertType(
     const auto decoration = struct_decorations[0][0];
     if (decoration == SpvDecorationBlock) {
       ast_struct_decorations.push_back(
-          create<ast::StructBlockDecoration>(Source{}));
+          ctx_.create<ast::StructBlockDecoration>(Source{}));
     } else if (decoration == SpvDecorationBufferBlock) {
       ast_struct_decorations.push_back(
-          create<ast::StructBlockDecoration>(Source{}));
+          ctx_.create<ast::StructBlockDecoration>(Source{}));
       remap_buffer_block_type_.insert(type_id);
     } else {
       Fail() << "struct with ID " << type_id
@@ -851,7 +852,7 @@ ast::type::Type* ParserImpl::ConvertType(
           return nullptr;
         }
         if (ast_member_decoration) {
-          ast_member_decorations.push_back(std::move(ast_member_decoration));
+          ast_member_decorations.push_back(ast_member_decoration);
         }
       }
     }
@@ -861,14 +862,14 @@ ast::type::Type* ParserImpl::ConvertType(
       ++num_non_writable_members;
     }
     const auto member_name = namer_.GetMemberName(type_id, member_index);
-    auto ast_struct_member = create<ast::StructMember>(
+    auto ast_struct_member = ctx_.create<ast::StructMember>(
         member_name, ast_member_ty, std::move(ast_member_decorations));
-    ast_members.push_back(std::move(ast_struct_member));
+    ast_members.push_back(ast_struct_member);
   }
 
   // Now make the struct.
-  auto ast_struct = create<ast::Struct>(std::move(ast_struct_decorations),
-                                        std::move(ast_members));
+  auto ast_struct = ctx_.create<ast::Struct>(std::move(ast_struct_decorations),
+                                             std::move(ast_members));
 
   namer_.SuggestSanitizedName(type_id, "S");
   auto ast_struct_type = std::make_unique<ast::type::StructType>(
@@ -953,8 +954,8 @@ bool ParserImpl::EmitScalarSpecConstants() {
       case SpvOpSpecConstantTrue:
       case SpvOpSpecConstantFalse: {
         ast_type = ConvertType(inst.type_id());
-        ast_expr =
-            create<ast::ScalarConstructorExpression>(create<ast::BoolLiteral>(
+        ast_expr = ctx_.create<ast::ScalarConstructorExpression>(
+            ctx_.create<ast::BoolLiteral>(
                 ast_type, inst.opcode() == SpvOpSpecConstantTrue));
         break;
       }
@@ -962,19 +963,19 @@ bool ParserImpl::EmitScalarSpecConstants() {
         ast_type = ConvertType(inst.type_id());
         const uint32_t literal_value = inst.GetSingleWordInOperand(0);
         if (ast_type->IsI32()) {
-          ast_expr =
-              create<ast::ScalarConstructorExpression>(create<ast::SintLiteral>(
+          ast_expr = ctx_.create<ast::ScalarConstructorExpression>(
+              ctx_.create<ast::SintLiteral>(
                   ast_type, static_cast<int32_t>(literal_value)));
         } else if (ast_type->IsU32()) {
-          ast_expr =
-              create<ast::ScalarConstructorExpression>(create<ast::UintLiteral>(
+          ast_expr = ctx_.create<ast::ScalarConstructorExpression>(
+              ctx_.create<ast::UintLiteral>(
                   ast_type, static_cast<uint32_t>(literal_value)));
         } else if (ast_type->IsF32()) {
           float float_value;
           // Copy the bits so we can read them as a float.
           std::memcpy(&float_value, &literal_value, sizeof(float_value));
-          ast_expr = create<ast::ScalarConstructorExpression>(
-              create<ast::FloatLiteral>(ast_type, float_value));
+          ast_expr = ctx_.create<ast::ScalarConstructorExpression>(
+              ctx_.create<ast::FloatLiteral>(ast_type, float_value));
         } else {
           return Fail() << " invalid result type for OpSpecConstant "
                         << inst.PrettyPrint();
@@ -990,22 +991,22 @@ bool ParserImpl::EmitScalarSpecConstants() {
       ast::VariableDecorationList spec_id_decos;
       for (const auto& deco : GetDecorationsFor(inst.result_id())) {
         if ((deco.size() == 2) && (deco[0] == SpvDecorationSpecId)) {
-          auto cid = create<ast::ConstantIdDecoration>(deco[1], Source{});
-          spec_id_decos.push_back(std::move(cid));
+          auto cid = ctx_.create<ast::ConstantIdDecoration>(deco[1], Source{});
+          spec_id_decos.push_back(cid);
           break;
         }
       }
       if (spec_id_decos.empty()) {
         // Register it as a named constant, without specialization id.
         ast_var->set_is_const(true);
-        ast_var->set_constructor(std::move(ast_expr));
-        ast_module_.AddGlobalVariable(std::move(ast_var));
+        ast_var->set_constructor(ast_expr);
+        ast_module_.AddGlobalVariable(ast_var);
       } else {
-        auto ast_deco_var = create<ast::DecoratedVariable>(std::move(ast_var));
+        auto ast_deco_var = ctx_.create<ast::DecoratedVariable>(ast_var);
         ast_deco_var->set_is_const(true);
-        ast_deco_var->set_constructor(std::move(ast_expr));
+        ast_deco_var->set_constructor(ast_expr);
         ast_deco_var->set_decorations(std::move(spec_id_decos));
-        ast_module_.AddGlobalVariable(std::move(ast_deco_var));
+        ast_module_.AddGlobalVariable(ast_deco_var);
       }
       scalar_spec_constants_.insert(inst.result_id());
     }
@@ -1112,7 +1113,7 @@ bool ParserImpl::EmitModuleScopeVariables() {
           MakeConstantExpression(var.GetSingleWordInOperand(1)).expr);
     }
     // TODO(dneto): initializers (a.k.a. constructor expression)
-    ast_module_.AddGlobalVariable(std::move(ast_var));
+    ast_module_.AddGlobalVariable(ast_var);
   }
 
   // Emit gl_Position instead of gl_PerVertex
@@ -1120,16 +1121,16 @@ bool ParserImpl::EmitModuleScopeVariables() {
     // Make sure the variable has a name.
     namer_.SuggestSanitizedName(builtin_position_.per_vertex_var_id,
                                 "gl_Position");
-    auto var = create<ast::DecoratedVariable>(MakeVariable(
+    auto var = ctx_.create<ast::DecoratedVariable>(MakeVariable(
         builtin_position_.per_vertex_var_id,
         enum_converter_.ToStorageClass(builtin_position_.storage_class),
         ConvertType(builtin_position_.member_type_id)));
     ast::VariableDecorationList decos;
     decos.push_back(
-        create<ast::BuiltinDecoration>(ast::Builtin::kPosition, Source{}));
+        ctx_.create<ast::BuiltinDecoration>(ast::Builtin::kPosition, Source{}));
     var->set_decorations(std::move(decos));
 
-    ast_module_.AddGlobalVariable(std::move(var));
+    ast_module_.AddGlobalVariable(var);
   }
   return success_;
 }
@@ -1151,7 +1152,7 @@ ast::Variable* ParserImpl::MakeVariable(uint32_t id,
         std::make_unique<ast::type::AccessControlType>(access, type));
   }
 
-  auto ast_var = create<ast::Variable>(namer_.Name(id), sc, type);
+  auto ast_var = ctx_.create<ast::Variable>(namer_.Name(id), sc, type);
 
   ast::VariableDecorationList ast_decorations;
   for (auto& deco : GetDecorationsFor(id)) {
@@ -1171,7 +1172,7 @@ ast::Variable* ParserImpl::MakeVariable(uint32_t id,
         return nullptr;
       }
       ast_decorations.emplace_back(
-          create<ast::BuiltinDecoration>(ast_builtin, Source{}));
+          ctx_.create<ast::BuiltinDecoration>(ast_builtin, Source{}));
     }
     if (deco[0] == SpvDecorationLocation) {
       if (deco.size() != 2) {
@@ -1180,7 +1181,7 @@ ast::Variable* ParserImpl::MakeVariable(uint32_t id,
         return nullptr;
       }
       ast_decorations.emplace_back(
-          create<ast::LocationDecoration>(deco[1], Source{}));
+          ctx_.create<ast::LocationDecoration>(deco[1], Source{}));
     }
     if (deco[0] == SpvDecorationDescriptorSet) {
       if (deco.size() == 1) {
@@ -1189,7 +1190,7 @@ ast::Variable* ParserImpl::MakeVariable(uint32_t id,
         return nullptr;
       }
       ast_decorations.emplace_back(
-          create<ast::SetDecoration>(deco[1], Source{}));
+          ctx_.create<ast::SetDecoration>(deco[1], Source{}));
     }
     if (deco[0] == SpvDecorationBinding) {
       if (deco.size() == 1) {
@@ -1198,13 +1199,13 @@ ast::Variable* ParserImpl::MakeVariable(uint32_t id,
         return nullptr;
       }
       ast_decorations.emplace_back(
-          create<ast::BindingDecoration>(deco[1], Source{}));
+          ctx_.create<ast::BindingDecoration>(deco[1], Source{}));
     }
   }
   if (!ast_decorations.empty()) {
-    auto decorated_var = create<ast::DecoratedVariable>(std::move(ast_var));
+    auto decorated_var = ctx_.create<ast::DecoratedVariable>(ast_var);
     decorated_var->set_decorations(std::move(ast_decorations));
-    ast_var = std::move(decorated_var);
+    ast_var = decorated_var;
   }
   return ast_var;
 }
@@ -1242,26 +1243,26 @@ TypedExpression ParserImpl::MakeConstantExpression(uint32_t id) {
   // Currently "null<type>" is missing from the WGSL parser.
   // See https://bugs.chromium.org/p/tint/issues/detail?id=34
   if (ast_type->IsU32()) {
-    return {ast_type,
-            create<ast::ScalarConstructorExpression>(
-                create<ast::UintLiteral>(ast_type, spirv_const->GetU32()))};
+    return {ast_type, ctx_.create<ast::ScalarConstructorExpression>(
+                          ctx_.create<ast::UintLiteral>(
+                              ast_type, spirv_const->GetU32()))};
   }
   if (ast_type->IsI32()) {
-    return {ast_type,
-            create<ast::ScalarConstructorExpression>(
-                create<ast::SintLiteral>(ast_type, spirv_const->GetS32()))};
+    return {ast_type, ctx_.create<ast::ScalarConstructorExpression>(
+                          ctx_.create<ast::SintLiteral>(
+                              ast_type, spirv_const->GetS32()))};
   }
   if (ast_type->IsF32()) {
-    return {ast_type,
-            create<ast::ScalarConstructorExpression>(
-                create<ast::FloatLiteral>(ast_type, spirv_const->GetFloat()))};
+    return {ast_type, ctx_.create<ast::ScalarConstructorExpression>(
+                          ctx_.create<ast::FloatLiteral>(
+                              ast_type, spirv_const->GetFloat()))};
   }
   if (ast_type->IsBool()) {
     const bool value = spirv_const->AsNullConstant()
                            ? false
                            : spirv_const->AsBoolConstant()->value();
-    return {ast_type, create<ast::ScalarConstructorExpression>(
-                          create<ast::BoolLiteral>(ast_type, value))};
+    return {ast_type, ctx_.create<ast::ScalarConstructorExpression>(
+                          ctx_.create<ast::BoolLiteral>(ast_type, value))};
   }
   auto* spirv_composite_const = spirv_const->AsCompositeConstant();
   if (spirv_composite_const != nullptr) {
@@ -1284,11 +1285,11 @@ TypedExpression ParserImpl::MakeConstantExpression(uint32_t id) {
         // We've already emitted a diagnostic.
         return {};
       }
-      ast_components.emplace_back(std::move(ast_component.expr));
+      ast_components.emplace_back(ast_component.expr);
     }
     return {original_ast_type,
-            create<ast::TypeConstructorExpression>(original_ast_type,
-                                                   std::move(ast_components))};
+            ctx_.create<ast::TypeConstructorExpression>(
+                original_ast_type, std::move(ast_components))};
   }
   auto* spirv_null_const = spirv_const->AsNullConstant();
   if (spirv_null_const != nullptr) {
@@ -1314,20 +1315,20 @@ ast::Expression* ParserImpl::MakeNullValue(ast::type::Type* type) {
   type = type->UnwrapIfNeeded();
 
   if (type->IsBool()) {
-    return create<ast::ScalarConstructorExpression>(
-        create<ast::BoolLiteral>(type, false));
+    return ctx_.create<ast::ScalarConstructorExpression>(
+        ctx_.create<ast::BoolLiteral>(type, false));
   }
   if (type->IsU32()) {
-    return create<ast::ScalarConstructorExpression>(
-        create<ast::UintLiteral>(type, 0u));
+    return ctx_.create<ast::ScalarConstructorExpression>(
+        ctx_.create<ast::UintLiteral>(type, 0u));
   }
   if (type->IsI32()) {
-    return create<ast::ScalarConstructorExpression>(
-        create<ast::SintLiteral>(type, 0));
+    return ctx_.create<ast::ScalarConstructorExpression>(
+        ctx_.create<ast::SintLiteral>(type, 0));
   }
   if (type->IsF32()) {
-    return create<ast::ScalarConstructorExpression>(
-        create<ast::FloatLiteral>(type, 0.0f));
+    return ctx_.create<ast::ScalarConstructorExpression>(
+        ctx_.create<ast::FloatLiteral>(type, 0.0f));
   }
   if (type->IsVector()) {
     const auto* vec_ty = type->AsVector();
@@ -1335,8 +1336,8 @@ ast::Expression* ParserImpl::MakeNullValue(ast::type::Type* type) {
     for (size_t i = 0; i < vec_ty->size(); ++i) {
       ast_components.emplace_back(MakeNullValue(vec_ty->type()));
     }
-    return create<ast::TypeConstructorExpression>(type,
-                                                  std::move(ast_components));
+    return ctx_.create<ast::TypeConstructorExpression>(
+        type, std::move(ast_components));
   }
   if (type->IsMatrix()) {
     const auto* mat_ty = type->AsMatrix();
@@ -1348,8 +1349,8 @@ ast::Expression* ParserImpl::MakeNullValue(ast::type::Type* type) {
     for (size_t i = 0; i < mat_ty->columns(); ++i) {
       ast_components.emplace_back(MakeNullValue(column_ty));
     }
-    return create<ast::TypeConstructorExpression>(type,
-                                                  std::move(ast_components));
+    return ctx_.create<ast::TypeConstructorExpression>(
+        type, std::move(ast_components));
   }
   if (type->IsArray()) {
     auto* arr_ty = type->AsArray();
@@ -1357,8 +1358,8 @@ ast::Expression* ParserImpl::MakeNullValue(ast::type::Type* type) {
     for (size_t i = 0; i < arr_ty->size(); ++i) {
       ast_components.emplace_back(MakeNullValue(arr_ty->type()));
     }
-    return create<ast::TypeConstructorExpression>(original_type,
-                                                  std::move(ast_components));
+    return ctx_.create<ast::TypeConstructorExpression>(
+        original_type, std::move(ast_components));
   }
   if (type->IsStruct()) {
     auto* struct_ty = type->AsStruct();
@@ -1366,8 +1367,8 @@ ast::Expression* ParserImpl::MakeNullValue(ast::type::Type* type) {
     for (auto& member : struct_ty->impl()->members()) {
       ast_components.emplace_back(MakeNullValue(member->type()));
     }
-    return create<ast::TypeConstructorExpression>(original_type,
-                                                  std::move(ast_components));
+    return ctx_.create<ast::TypeConstructorExpression>(
+        original_type, std::move(ast_components));
   }
   Fail() << "can't make null value for type: " << type->type_name();
   return nullptr;
@@ -1379,7 +1380,7 @@ TypedExpression ParserImpl::RectifyOperandSignedness(SpvOp op,
   const bool requires_unsigned = AssumesUnsignedOperands(op);
   if (!requires_signed && !requires_unsigned) {
     // No conversion is required, assuming our tables are complete.
-    return std::move(expr);
+    return expr;
   }
   if (!expr.expr) {
     Fail() << "internal error: RectifyOperandSignedness given a null expr\n";
@@ -1394,19 +1395,19 @@ TypedExpression ParserImpl::RectifyOperandSignedness(SpvOp op,
     auto* unsigned_ty = unsigned_type_for_[type];
     if (unsigned_ty != nullptr) {
       // Conversion is required.
-      return {unsigned_ty, create<ast::BitcastExpression>(
-                               unsigned_ty, std::move(expr.expr))};
+      return {unsigned_ty,
+              ctx_.create<ast::BitcastExpression>(unsigned_ty, expr.expr)};
     }
   } else if (requires_signed) {
     auto* signed_ty = signed_type_for_[type];
     if (signed_ty != nullptr) {
       // Conversion is required.
       return {signed_ty,
-              create<ast::BitcastExpression>(signed_ty, std::move(expr.expr))};
+              ctx_.create<ast::BitcastExpression>(signed_ty, expr.expr)};
     }
   }
   // We should not reach here.
-  return std::move(expr);
+  return expr;
 }
 
 ast::type::Type* ParserImpl::ForcedResultType(
@@ -1465,8 +1466,7 @@ TypedExpression ParserImpl::RectifyForcedResultType(
   if ((forced_result_ty == nullptr) || (forced_result_ty == expr.type)) {
     return expr;
   }
-  return {expr.type,
-          create<ast::BitcastExpression>(expr.type, std::move(expr.expr))};
+  return {expr.type, ctx_.create<ast::BitcastExpression>(expr.type, expr.expr)};
 }
 
 bool ParserImpl::EmitFunctions() {

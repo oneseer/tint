@@ -14,14 +14,14 @@
 
 #include "src/ast/type/bool_type.h"
 
-#include "src/ast/test_helper.h"
+#include "gtest/gtest.h"
 
 namespace tint {
 namespace ast {
 namespace type {
 namespace {
 
-using BoolTypeTest = TestHelper;
+using BoolTypeTest = testing::Test;
 
 TEST_F(BoolTypeTest, Is) {
   BoolType b;

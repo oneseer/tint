@@ -488,11 +488,11 @@ FunctionEmitter::StatementBlock::StatementBlock(
     uint32_t end_id,
     CompletionAction completion_action,
     ast::BlockStatement* statements,
-    ast::CaseStatementList* cases)
+    std::unique_ptr<ast::CaseStatementList> cases)
     : construct_(construct),
       end_id_(end_id),
       completion_action_(completion_action),
-      statements_(std::move(statements)),
+      statements_(statements),
       cases_(std::move(cases)) {}
 
 FunctionEmitter::StatementBlock::StatementBlock(StatementBlock&&) = default;
@@ -515,13 +515,13 @@ void FunctionEmitter::PushGuard(const std::string& guard_name,
   // as the statement block at the top of the stack.
   const auto& top = statements_stack_.back();
   auto cond = create<ast::IdentifierExpression>(guard_name);
-  auto body = create<ast::BlockStatement>();
   auto* const guard_stmt =
-      AddStatement(create<ast::IfStatement>(std::move(cond), std::move(body)))
+      AddStatement(
+          create<ast::IfStatement>(cond, create<ast::BlockStatement>()))
           ->AsIf();
   PushNewStatementBlock(top.construct_, end_id,
                         [guard_stmt](StatementBlock* s) {
-                          guard_stmt->set_body(std::move(s->statements_));
+                          guard_stmt->set_body(s->statements_);
                         });
 }
 
@@ -529,14 +529,13 @@ void FunctionEmitter::PushTrueGuard(uint32_t end_id) {
   assert(!statements_stack_.empty());
   const auto& top = statements_stack_.back();
   auto cond = MakeTrue();
-  auto body = create<ast::BlockStatement>();
   auto* const guard_stmt =
-      AddStatement(create<ast::IfStatement>(std::move(cond), std::move(body)))
+      AddStatement(
+          create<ast::IfStatement>(cond, create<ast::BlockStatement>()))
           ->AsIf();
-  guard_stmt->set_condition(MakeTrue());
   PushNewStatementBlock(top.construct_, end_id,
                         [guard_stmt](StatementBlock* s) {
-                          guard_stmt->set_body(std::move(s->statements_));
+                          guard_stmt->set_body(s->statements_);
                         });
 }
 
@@ -547,17 +546,16 @@ const ast::BlockStatement* FunctionEmitter::ast_body() {
 
 ast::Statement* FunctionEmitter::AddStatement(ast::Statement* statement) {
   assert(!statements_stack_.empty());
-  auto* result = statement;
-  if (result != nullptr) {
-    statements_stack_.back().statements_->append(std::move(statement));
+  if (statement != nullptr) {
+    statements_stack_.back().statements_->append(statement);
   }
-  return result;
+  return statement;
 }
 
 ast::Statement* FunctionEmitter::AddStatementForInstruction(
     ast::Statement* statement,
     const spvtools::opt::Instruction& inst) {
-  auto* node = AddStatement(std::move(statement));
+  auto* node = AddStatement(statement);
   ApplySourceForInstruction(node, inst);
   return node;
 }
@@ -647,15 +645,15 @@ bool FunctionEmitter::EmitFunctionDeclaration() {
     return false;
   }
 
-  auto* ast_fn = create<ast::Function>(name, std::move(ast_params), ret_ty,
-                                       create<ast::BlockStatement>());
+  auto ast_fn = create<ast::Function>(name, std::move(ast_params), ret_ty,
+                                      create<ast::BlockStatement>());
 
   if (ep_info_ != nullptr) {
     ast_fn->add_decoration(
         create<ast::StageDecoration>(ep_info_->stage, Source{}));
   }
 
-  ast_module_.AddFunction(std::move(ast_fn));
+  ast_module_.AddFunction(ast_fn);
 
   return success();
 }
@@ -1716,6 +1714,7 @@ TypedExpression FunctionEmitter::MakeExpression(uint32_t id) {
   if (failed()) {
     return {};
   }
+
   if (identifier_values_.count(id) || parser_impl_.IsScalarSpecConstant(id)) {
     return TypedExpression{
         parser_impl_.ConvertType(def_use_mgr_->GetDef(id)->type_id()),
@@ -1978,13 +1977,11 @@ bool FunctionEmitter::EmitIfStart(const BlockInfo& block_info) {
 
   const auto condition_id =
       block_info.basic_block->terminator()->GetSingleWordInOperand(0);
-  auto cond = MakeExpression(condition_id).expr;
-  auto body = create<ast::BlockStatement>();
-  auto* const if_stmt =
-      AddStatement(create<ast::IfStatement>(std::move(cond), std::move(body)))
-          ->AsIf();
-
   // Generate the code for the condition.
+  auto cond = MakeExpression(condition_id).expr;
+  auto* const if_stmt = AddStatement(create<ast::IfStatement>(
+                                         cond, create<ast::BlockStatement>()))
+                            ->AsIf();
 
   // Compute the block IDs that should end the then-clause and the else-clause.
 
@@ -2025,7 +2022,7 @@ bool FunctionEmitter::EmitIfStart(const BlockInfo& block_info) {
 
   auto push_then = [this, if_stmt, then_end, construct]() {
     // Push the then clause onto the stack.
-    PushNewStatementBlock(construct, then_end, [if_stmt](StatementBlock* s) {
+    PushNewStatementBlock(construct, then_end, [=](StatementBlock* s) {
       // The "then" consists of the statement list
       // from the top of statments stack, without an
       // elseif condition.
@@ -2033,20 +2030,19 @@ bool FunctionEmitter::EmitIfStart(const BlockInfo& block_info) {
     });
   };
 
-  auto push_else = [this, if_stmt, else_end, construct]() {
+  auto push_else = [=]() {
     // Push the else clause onto the stack first.
-    PushNewStatementBlock(
-        construct, else_end, [this, if_stmt](StatementBlock* s) {
-          // Only set the else-clause if there are statements to fill it.
-          if (!s->statements_->empty()) {
-            // The "else" consists of the statement list from the top of
-            // statments stack, without an elseif condition.
-            ast::ElseStatementList else_stmts;
-            else_stmts.emplace_back(
-                create<ast::ElseStatement>(nullptr, std::move(s->statements_)));
-            if_stmt->set_else_statements(std::move(else_stmts));
-          }
-        });
+    PushNewStatementBlock(construct, else_end, [=](StatementBlock* s) {
+      // Only set the else-clause if there are statements to fill it.
+      if (!s->statements_->empty()) {
+        // The "else" consists of the statement list from the top of statments
+        // stack, without an elseif condition.
+        ast::ElseStatementList else_stmts;
+        else_stmts.emplace_back(
+            create<ast::ElseStatement>(nullptr, s->statements_));
+        if_stmt->set_else_statements(std::move(else_stmts));
+      }
+    });
   };
 
   if (GetBlockInfo(else_end)->pos < GetBlockInfo(then_end)->pos) {
@@ -2103,10 +2099,9 @@ bool FunctionEmitter::EmitSwitchStart(const BlockInfo& block_info) {
 
   // First, push the statement block for the entire switch.  All the actual
   // work is done by completion actions of the case/default clauses.
-  PushNewStatementBlock(
-      construct, construct->end_id, [switch_stmt](StatementBlock* s) {
-        switch_stmt->set_body(std::move(*std::move(s->cases_)));
-      });
+  PushNewStatementBlock(construct, construct->end_id, [=](StatementBlock* s) {
+    switch_stmt->set_body(std::move(*std::move(s->cases_)));
+  });
   statements_stack_.back().cases_ = std::make_unique<ast::CaseStatementList>();
   // Grab a pointer to the case list.  It will get buried in the statement block
   // stack.
@@ -2184,7 +2179,7 @@ bool FunctionEmitter::EmitSwitchStart(const BlockInfo& block_info) {
     const auto end_id = (i + 1 < clause_heads.size()) ? clause_heads[i + 1]->id
                                                       : construct->end_id;
 
-    PushNewStatementBlock(construct, end_id, [clause](StatementBlock* s) {
+    PushNewStatementBlock(construct, end_id, [=](StatementBlock* s) {
       clause->set_body(std::move(s->statements_));
     });
 
@@ -2193,7 +2188,9 @@ bool FunctionEmitter::EmitSwitchStart(const BlockInfo& block_info) {
       // Generate a default clause with a just fallthrough.
       auto stmts = create<ast::BlockStatement>();
       stmts->append(create<ast::FallthroughStatement>());
-      auto case_stmt = create<ast::CaseStatement>(std::move(stmts));
+      auto case_stmt =
+          create<ast::CaseStatement>(create<ast::BlockStatement>());
+      case_stmt->set_body(std::move(stmts));
       cases->emplace_back(std::move(case_stmt));
     }
 
@@ -2211,9 +2208,7 @@ bool FunctionEmitter::EmitSwitchStart(const BlockInfo& block_info) {
 
 bool FunctionEmitter::EmitLoopStart(const Construct* construct) {
   auto* loop =
-      AddStatement(create<ast::LoopStatement>(create<ast::BlockStatement>(),
-                                              create<ast::BlockStatement>()))
-          ->AsLoop();
+      AddStatement(create<ast::LoopStatement>(nullptr, nullptr))->AsLoop();
   PushNewStatementBlock(
       construct, construct->end_id,
       [loop](StatementBlock* s) { loop->set_body(std::move(s->statements_)); });
@@ -2229,10 +2224,9 @@ bool FunctionEmitter::EmitContinuingStart(const Construct* construct) {
                      "expected loop on top of stack";
   }
   auto* loop = loop_candidate->AsLoop();
-  PushNewStatementBlock(construct, construct->end_id,
-                        [loop](StatementBlock* s) {
-                          loop->set_continuing(std::move(s->statements_));
-                        });
+  PushNewStatementBlock(construct, construct->end_id, [=](StatementBlock* s) {
+    loop->set_continuing(std::move(s->statements_));
+  });
   return success();
 }
 
@@ -2296,11 +2290,11 @@ bool FunctionEmitter::EmitNormalTerminator(const BlockInfo& block_info) {
       // The fallthrough case is special because WGSL requires the fallthrough
       // statement to be last in the case clause.
       if (true_kind == EdgeKind::kCaseFallThrough) {
-        return EmitConditionalCaseFallThrough(block_info, std::move(cond),
-                                              false_kind, *false_info, true);
+        return EmitConditionalCaseFallThrough(block_info, cond, false_kind,
+                                              *false_info, true);
       } else if (false_kind == EdgeKind::kCaseFallThrough) {
-        return EmitConditionalCaseFallThrough(block_info, std::move(cond),
-                                              true_kind, *true_info, false);
+        return EmitConditionalCaseFallThrough(block_info, cond, true_kind,
+                                              *true_info, false);
       }
 
       // At this point, at most one edge is kForward or kIfBreak.
@@ -2312,9 +2306,9 @@ bool FunctionEmitter::EmitNormalTerminator(const BlockInfo& block_info) {
       // requiring a flow guard, then get that flow guard name too.  It will
       // come from at most one of these two branches.
       std::string flow_guard;
-      auto* true_branch =
+      auto true_branch =
           MakeBranchDetailed(block_info, *true_info, false, &flow_guard);
-      auto* false_branch =
+      auto false_branch =
           MakeBranchDetailed(block_info, *false_info, false, &flow_guard);
 
       AddStatement(MakeSimpleIf(std::move(cond), std::move(true_branch),
@@ -2413,8 +2407,8 @@ ast::Statement* FunctionEmitter::MakeSimpleIf(ast::Expression* condition,
   if ((then_stmt == nullptr) && (else_stmt == nullptr)) {
     return nullptr;
   }
-  auto if_stmt = create<ast::IfStatement>(std::move(condition),
-                                          create<ast::BlockStatement>());
+  auto if_stmt =
+      create<ast::IfStatement>(condition, create<ast::BlockStatement>());
   if (then_stmt != nullptr) {
     auto stmts = create<ast::BlockStatement>();
     stmts->append(std::move(then_stmt));
@@ -2670,9 +2664,9 @@ bool FunctionEmitter::EmitStatement(const spvtools::opt::Instruction& inst) {
     }
     case SpvOpPhi: {
       // Emit a read from the associated state variable.
-      TypedExpression expr{
-          parser_impl_.ConvertType(inst.type_id()),
-          create<ast::IdentifierExpression>(def_info->phi_var)};
+      auto expr =
+          TypedExpression{parser_impl_.ConvertType(inst.type_id()),
+                          create<ast::IdentifierExpression>(def_info->phi_var)};
       return EmitConstDefOrWriteToHoistedVar(inst, std::move(expr));
     }
     case SpvOpFunctionCall:
@@ -2706,21 +2700,18 @@ TypedExpression FunctionEmitter::MaybeEmitCombinatorialValue(
   if (binary_op != ast::BinaryOp::kNone) {
     auto arg0 = MakeOperand(inst, 0);
     auto arg1 = MakeOperand(inst, 1);
-    auto binary_expr = create<ast::BinaryExpression>(
-        binary_op, std::move(arg0.expr), std::move(arg1.expr));
-    TypedExpression result{ast_type, std::move(binary_expr)};
-    return parser_impl_.RectifyForcedResultType(std::move(result), opcode,
-                                                arg0.type);
+    auto binary_expr =
+        create<ast::BinaryExpression>(binary_op, arg0.expr, arg1.expr);
+    TypedExpression result{ast_type, binary_expr};
+    return parser_impl_.RectifyForcedResultType(result, opcode, arg0.type);
   }
 
   auto unary_op = ast::UnaryOp::kNegation;
   if (GetUnaryOp(opcode, &unary_op)) {
     auto arg0 = MakeOperand(inst, 0);
-    auto unary_expr =
-        create<ast::UnaryOpExpression>(unary_op, std::move(arg0.expr));
-    TypedExpression result{ast_type, std::move(unary_expr)};
-    return parser_impl_.RectifyForcedResultType(std::move(result), opcode,
-                                                arg0.type);
+    auto unary_expr = create<ast::UnaryOpExpression>(unary_op, arg0.expr);
+    TypedExpression result{ast_type, unary_expr};
+    return parser_impl_.RectifyForcedResultType(result, opcode, arg0.type);
   }
 
   const char* unary_builtin_name = GetUnaryBuiltInFunctionName(opcode);
@@ -3020,7 +3011,7 @@ TypedExpression FunctionEmitter::MakeAccessChain(
     auto* ast_pointer_type = parser_impl_.ConvertType(pointer_type_id);
     assert(ast_pointer_type);
     assert(ast_pointer_type->IsPointer());
-    current_expr = TypedExpression{ast_pointer_type, std::move(next_expr)};
+    current_expr = TypedExpression{ast_pointer_type, next_expr};
   }
   return current_expr;
 }
@@ -3037,7 +3028,7 @@ TypedExpression FunctionEmitter::MakeCompositeExtract(
   // expressions.
   TypedExpression current_expr(MakeOperand(inst, 0));
 
-  auto make_index = [this](uint32_t literal) {
+  auto make_index = [&](uint32_t literal) {
     ast::type::U32Type u32;
     return create<ast::ScalarConstructorExpression>(
         create<ast::UintLiteral>(&u32, literal));
@@ -3138,8 +3129,8 @@ TypedExpression FunctionEmitter::MakeCompositeExtract(
                << current_type_inst->PrettyPrint();
         return {};
     }
-    current_expr = TypedExpression{parser_impl_.ConvertType(current_type_id),
-                                   std::move(next_expr)};
+    current_expr =
+        TypedExpression{parser_impl_.ConvertType(current_type_id), next_expr};
   }
   return current_expr;
 }

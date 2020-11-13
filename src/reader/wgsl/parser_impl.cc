@@ -348,14 +348,14 @@ Maybe<ast::Variable*> ParserImpl::global_variable_decl(
   if (!decl.matched)
     return Failure::kNoMatch;
 
-  auto var = std::move(decl.value);
+  auto var = decl.value;
 
   auto var_decos = cast_decorations<ast::VariableDecoration>(decos);
   if (var_decos.errored)
     return Failure::kErrored;
 
   if (var_decos.value.size() > 0) {
-    auto dv = create<ast::DecoratedVariable>(std::move(var));
+    auto dv = create<ast::DecoratedVariable>(var);
     dv->set_decorations(std::move(var_decos.value));
     var = std::move(dv);
   }
@@ -1647,14 +1647,13 @@ Maybe<ast::CaseStatement*> ParserImpl::switch_body() {
   auto source = t.source();
   next();  // Consume the peek
 
-  auto stmt = create<ast::CaseStatement>(create<ast::BlockStatement>());
-  stmt->set_source(source);
-  if (t.IsCase()) {
-    auto selectors = expect_case_selectors();
-    if (selectors.errored)
-      return Failure::kErrored;
+  ast::CaseSelectorList selectors;
 
-    stmt->set_selectors(std::move(selectors.value));
+  if (t.IsCase()) {
+    auto sel = expect_case_selectors();
+    if (sel.errored)
+      return Failure::kErrored;
+    selectors = sel.value;
   }
 
   const char* use = "case statement";
@@ -1669,9 +1668,7 @@ Maybe<ast::CaseStatement*> ParserImpl::switch_body() {
   if (!body.matched)
     return add_error(body.source, "expected case body");
 
-  stmt->set_body(std::move(body.value));
-
-  return stmt;
+  return create<ast::CaseStatement>(source, selectors, body.value);
 }
 
 // case_selectors
@@ -1689,7 +1686,8 @@ Expect<ast::CaseSelectorList> ParserImpl::expect_case_selectors() {
     if (!cond->IsInt())
       return add_error(t, "invalid case selector must be an integer value");
 
-    selectors.push_back(cond.value->AsInt());
+    ast::IntLiteral* selector(cond.value->AsInt());
+    selectors.push_back(std::move(selector));
   }
 
   if (selectors.empty())

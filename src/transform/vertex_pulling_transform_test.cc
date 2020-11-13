@@ -47,7 +47,7 @@ class VertexPullingTransformHelper {
         create<ast::BlockStatement>());
     func->add_decoration(
         create<ast::StageDecoration>(ast::PipelineStage ::kVertex, Source{}));
-    mod()->AddFunction(std::move(func));
+    mod()->AddFunction(func);
   }
 
   // Set up the transformation, after building the module
@@ -80,10 +80,6 @@ class VertexPullingTransformHelper {
   ast::Module* mod() { return mod_.get(); }
   VertexPullingTransform* transform() { return transform_.get(); }
 
-  /// Creates a new `ast::Node` owned by the Context. When the Context is
-  /// destructed, the `ast::Node` will also be destructed.
-  /// @param args the arguments to pass to the type constructor
-  /// @returns the node pointer
   template <typename T, typename... ARGS>
   T* create(ARGS&&... args) {
     return ctx_.create<T>(std::forward<ARGS>(args)...);

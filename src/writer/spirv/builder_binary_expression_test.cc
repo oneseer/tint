@@ -29,7 +29,6 @@
 #include "src/ast/type/vector_type.h"
 #include "src/ast/type_constructor_expression.h"
 #include "src/ast/uint_literal.h"
-#include "src/context.h"
 #include "src/type_determiner.h"
 #include "src/writer/spirv/builder.h"
 #include "src/writer/spirv/spv_dump.h"
@@ -547,7 +546,7 @@ INSTANTIATE_TEST_SUITE_P(
         BinaryData{ast::BinaryOp::kLessThanEqual, "OpFOrdLessThanEqual"},
         BinaryData{ast::BinaryOp::kNotEqual, "OpFOrdNotEqual"}));
 
-TEST_F(BuilderTest, Binary_Multiply_VectorScalar) {
+TEST_F(BuilderTest, Multiply_VectorScalar) {
   ast::type::F32Type f32;
   ast::type::VectorType vec3(&f32, 3);
 
@@ -580,7 +579,7 @@ TEST_F(BuilderTest, Binary_Multiply_VectorScalar) {
             "%5 = OpVectorTimesScalar %1 %4 %3\n");
 }
 
-TEST_F(BuilderTest, Binary_Multiply_ScalarVector) {
+TEST_F(BuilderTest, Multiply_ScalarVector) {
   ast::type::F32Type f32;
   ast::type::VectorType vec3(&f32, 3);
 
@@ -613,7 +612,7 @@ TEST_F(BuilderTest, Binary_Multiply_ScalarVector) {
             "%5 = OpVectorTimesScalar %3 %4 %2\n");
 }
 
-TEST_F(BuilderTest, Binary_Multiply_MatrixScalar) {
+TEST_F(BuilderTest, Multiply_MatrixScalar) {
   ast::type::F32Type f32;
   ast::type::MatrixType mat3(&f32, 3, 3);
 
@@ -646,7 +645,7 @@ TEST_F(BuilderTest, Binary_Multiply_MatrixScalar) {
 )");
 }
 
-TEST_F(BuilderTest, Binary_Multiply_ScalarMatrix) {
+TEST_F(BuilderTest, Multiply_ScalarMatrix) {
   ast::type::F32Type f32;
   ast::type::MatrixType mat3(&f32, 3, 3);
 
@@ -679,7 +678,7 @@ TEST_F(BuilderTest, Binary_Multiply_ScalarMatrix) {
 )");
 }
 
-TEST_F(BuilderTest, Binary_Multiply_MatrixVector) {
+TEST_F(BuilderTest, Multiply_MatrixVector) {
   ast::type::F32Type f32;
   ast::type::VectorType vec3(&f32, 3);
   ast::type::MatrixType mat3(&f32, 3, 3);
@@ -721,7 +720,7 @@ TEST_F(BuilderTest, Binary_Multiply_MatrixVector) {
 )");
 }
 
-TEST_F(BuilderTest, Binary_Multiply_VectorMatrix) {
+TEST_F(BuilderTest, Multiply_VectorMatrix) {
   ast::type::F32Type f32;
   ast::type::VectorType vec3(&f32, 3);
   ast::type::MatrixType mat3(&f32, 3, 3);
@@ -764,7 +763,7 @@ TEST_F(BuilderTest, Binary_Multiply_VectorMatrix) {
 )");
 }
 
-TEST_F(BuilderTest, Binary_Multiply_MatrixMatrix) {
+TEST_F(BuilderTest, Multiply_MatrixMatrix) {
   ast::type::F32Type f32;
   ast::type::VectorType vec3(&f32, 3);
   ast::type::MatrixType mat3(&f32, 3, 3);
@@ -797,7 +796,7 @@ TEST_F(BuilderTest, Binary_Multiply_MatrixMatrix) {
 )");
 }
 
-TEST_F(BuilderTest, Binary_LogicalAnd) {
+TEST_F(BuilderTest, LogicalAnd) {
   ast::type::I32Type i32;
 
   auto lhs =
@@ -843,7 +842,7 @@ OpBranch %7
 )");
 }
 
-TEST_F(BuilderTest, Binary_LogicalAnd_WithLoads) {
+TEST_F(BuilderTest, LogicalAnd_WithLoads) {
   ast::type::BoolType bool_type;
 
   auto a_var =
@@ -893,7 +892,7 @@ OpBranch %9
 )");
 }
 
-TEST_F(BuilderTest, Binary_LogicalOr) {
+TEST_F(BuilderTest, LogicalOr) {
   ast::type::I32Type i32;
 
   auto lhs =
@@ -939,7 +938,7 @@ OpBranch %7
 )");
 }
 
-TEST_F(BuilderTest, Binary_LogicalOr_WithLoads) {
+TEST_F(BuilderTest, LogicalOr_WithLoads) {
   ast::type::BoolType bool_type;
 
   auto a_var =

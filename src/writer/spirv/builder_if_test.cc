@@ -28,7 +28,6 @@
 #include "src/ast/sint_literal.h"
 #include "src/ast/type/bool_type.h"
 #include "src/ast/type/i32_type.h"
-#include "src/context.h"
 #include "src/type_determiner.h"
 #include "src/writer/spirv/builder.h"
 #include "src/writer/spirv/spv_dump.h"
@@ -367,7 +366,7 @@ TEST_F(BuilderTest, If_WithBreak) {
   auto loop_body = create<ast::BlockStatement>();
   loop_body->append(std::move(if_stmt));
 
-  ast::LoopStatement expr(std::move(loop_body), create<ast::BlockStatement>());
+  ast::LoopStatement expr(loop_body, create<ast::BlockStatement>());
 
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
 
@@ -419,7 +418,7 @@ TEST_F(BuilderTest, If_WithElseBreak) {
   auto loop_body = create<ast::BlockStatement>();
   loop_body->append(std::move(if_stmt));
 
-  ast::LoopStatement expr(std::move(loop_body), create<ast::BlockStatement>());
+  ast::LoopStatement expr(loop_body, create<ast::BlockStatement>());
 
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
 
@@ -467,7 +466,7 @@ TEST_F(BuilderTest, If_WithContinue) {
   auto loop_body = create<ast::BlockStatement>();
   loop_body->append(std::move(if_stmt));
 
-  ast::LoopStatement expr(std::move(loop_body), create<ast::BlockStatement>());
+  ast::LoopStatement expr(loop_body, create<ast::BlockStatement>());
 
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
 
@@ -519,7 +518,7 @@ TEST_F(BuilderTest, If_WithElseContinue) {
   auto loop_body = create<ast::BlockStatement>();
   loop_body->append(std::move(if_stmt));
 
-  ast::LoopStatement expr(std::move(loop_body), create<ast::BlockStatement>());
+  ast::LoopStatement expr(loop_body, create<ast::BlockStatement>());
 
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
 

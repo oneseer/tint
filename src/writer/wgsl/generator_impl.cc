@@ -85,7 +85,7 @@ bool GeneratorImpl::Generate(const ast::Module& module) {
   if (!module.constructed_types().empty())
     out_ << std::endl;
 
-  for (const auto& var : module.global_variables()) {
+  for (auto* var : module.global_variables()) {
     if (!EmitVariable(var)) {
       return false;
     }
