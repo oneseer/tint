@@ -40,6 +40,11 @@ class ValidatorTestHelper {
   /// @return a pointer to the test module
   ast::Module* mod() { return &mod_; }
 
+  template <typename T, typename... ARGS>
+  T* create(ARGS&&... args) {
+    return ctx_.create<T>(std::forward<ARGS>(args)...);
+  }
+
  private:
   std::unique_ptr<ValidatorImpl> v_;
   Context ctx_;
