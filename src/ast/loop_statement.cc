@@ -17,21 +17,13 @@
 namespace tint {
 namespace ast {
 
-LoopStatement::LoopStatement()
-    : Statement(),
-      body_(std::make_unique<BlockStatement>()),
-      continuing_(std::make_unique<BlockStatement>()) {}
-
-LoopStatement::LoopStatement(std::unique_ptr<BlockStatement> body,
-                             std::unique_ptr<BlockStatement> continuing)
-    : Statement(), body_(std::move(body)), continuing_(std::move(continuing)) {}
+LoopStatement::LoopStatement(BlockStatement* body, BlockStatement* continuing)
+    : Statement(), body_(body), continuing_(continuing) {}
 
 LoopStatement::LoopStatement(const Source& source,
-                             std::unique_ptr<BlockStatement> body,
-                             std::unique_ptr<BlockStatement> continuing)
-    : Statement(source),
-      body_(std::move(body)),
-      continuing_(std::move(continuing)) {}
+                             BlockStatement* body,
+                             BlockStatement* continuing)
+    : Statement(source), body_(body), continuing_(continuing) {}
 
 LoopStatement::LoopStatement(LoopStatement&&) = default;
 

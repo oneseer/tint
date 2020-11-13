@@ -27,7 +27,6 @@
 #include "src/ast/switch_statement.h"
 #include "src/ast/type/bool_type.h"
 #include "src/ast/type/i32_type.h"
-#include "src/context.h"
 #include "src/type_determiner.h"
 #include "src/writer/spirv/builder.h"
 #include "src/writer/spirv/spv_dump.h"
@@ -107,14 +106,14 @@ TEST_F(BuilderTest, Switch_WithCase) {
   ast::SwitchStatement expr(create<ast::IdentifierExpression>("a"),
                             std::move(cases));
 
-  td.RegisterVariableForTesting(v.get());
-  td.RegisterVariableForTesting(a.get());
+  td.RegisterVariableForTesting(v);
+  td.RegisterVariableForTesting(a);
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
 
-  ast::Function func("a_func", {}, &i32);
+  ast::Function func("a_func", {}, &i32, create<ast::BlockStatement>());
 
-  ASSERT_TRUE(b.GenerateGlobalVariable(v.get())) << b.error();
-  ASSERT_TRUE(b.GenerateGlobalVariable(a.get())) << b.error();
+  ASSERT_TRUE(b.GenerateGlobalVariable(v)) << b.error();
+  ASSERT_TRUE(b.GenerateGlobalVariable(a)) << b.error();
   ASSERT_TRUE(b.GenerateFunction(&func)) << b.error();
 
   EXPECT_TRUE(b.GenerateSwitchStatement(&expr)) << b.error();
@@ -171,14 +170,14 @@ TEST_F(BuilderTest, Switch_WithDefault) {
   ast::SwitchStatement expr(create<ast::IdentifierExpression>("a"),
                             std::move(cases));
 
-  td.RegisterVariableForTesting(v.get());
-  td.RegisterVariableForTesting(a.get());
+  td.RegisterVariableForTesting(v);
+  td.RegisterVariableForTesting(a);
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
 
-  ast::Function func("a_func", {}, &i32);
+  ast::Function func("a_func", {}, &i32, create<ast::BlockStatement>());
 
-  ASSERT_TRUE(b.GenerateGlobalVariable(v.get())) << b.error();
-  ASSERT_TRUE(b.GenerateGlobalVariable(a.get())) << b.error();
+  ASSERT_TRUE(b.GenerateGlobalVariable(v)) << b.error();
+  ASSERT_TRUE(b.GenerateGlobalVariable(a)) << b.error();
   ASSERT_TRUE(b.GenerateFunction(&func)) << b.error();
 
   EXPECT_TRUE(b.GenerateSwitchStatement(&expr)) << b.error();
@@ -256,14 +255,14 @@ TEST_F(BuilderTest, Switch_WithCaseAndDefault) {
   ast::SwitchStatement expr(create<ast::IdentifierExpression>("a"),
                             std::move(cases));
 
-  td.RegisterVariableForTesting(v.get());
-  td.RegisterVariableForTesting(a.get());
+  td.RegisterVariableForTesting(v);
+  td.RegisterVariableForTesting(a);
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
 
-  ast::Function func("a_func", {}, &i32);
+  ast::Function func("a_func", {}, &i32, create<ast::BlockStatement>());
 
-  ASSERT_TRUE(b.GenerateGlobalVariable(v.get())) << b.error();
-  ASSERT_TRUE(b.GenerateGlobalVariable(a.get())) << b.error();
+  ASSERT_TRUE(b.GenerateGlobalVariable(v)) << b.error();
+  ASSERT_TRUE(b.GenerateGlobalVariable(a)) << b.error();
   ASSERT_TRUE(b.GenerateFunction(&func)) << b.error();
 
   EXPECT_TRUE(b.GenerateSwitchStatement(&expr)) << b.error();
@@ -350,14 +349,14 @@ TEST_F(BuilderTest, Switch_CaseWithFallthrough) {
   ast::SwitchStatement expr(create<ast::IdentifierExpression>("a"),
                             std::move(cases));
 
-  td.RegisterVariableForTesting(v.get());
-  td.RegisterVariableForTesting(a.get());
+  td.RegisterVariableForTesting(v);
+  td.RegisterVariableForTesting(a);
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
 
-  ast::Function func("a_func", {}, &i32);
+  ast::Function func("a_func", {}, &i32, create<ast::BlockStatement>());
 
-  ASSERT_TRUE(b.GenerateGlobalVariable(v.get())) << b.error();
-  ASSERT_TRUE(b.GenerateGlobalVariable(a.get())) << b.error();
+  ASSERT_TRUE(b.GenerateGlobalVariable(v)) << b.error();
+  ASSERT_TRUE(b.GenerateGlobalVariable(a)) << b.error();
   ASSERT_TRUE(b.GenerateFunction(&func)) << b.error();
 
   EXPECT_TRUE(b.GenerateSwitchStatement(&expr)) << b.error();
@@ -422,14 +421,14 @@ TEST_F(BuilderTest, Switch_CaseFallthroughLastStatement) {
   ast::SwitchStatement expr(create<ast::IdentifierExpression>("a"),
                             std::move(cases));
 
-  td.RegisterVariableForTesting(v.get());
-  td.RegisterVariableForTesting(a.get());
+  td.RegisterVariableForTesting(v);
+  td.RegisterVariableForTesting(a);
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
 
-  ast::Function func("a_func", {}, &i32);
+  ast::Function func("a_func", {}, &i32, create<ast::BlockStatement>());
 
-  ASSERT_TRUE(b.GenerateGlobalVariable(v.get())) << b.error();
-  ASSERT_TRUE(b.GenerateGlobalVariable(a.get())) << b.error();
+  ASSERT_TRUE(b.GenerateGlobalVariable(v)) << b.error();
+  ASSERT_TRUE(b.GenerateGlobalVariable(a)) << b.error();
   ASSERT_TRUE(b.GenerateFunction(&func)) << b.error();
 
   EXPECT_FALSE(b.GenerateSwitchStatement(&expr)) << b.error();
@@ -475,14 +474,14 @@ TEST_F(BuilderTest, Switch_WithNestedBreak) {
   ast::SwitchStatement expr(create<ast::IdentifierExpression>("a"),
                             std::move(cases));
 
-  td.RegisterVariableForTesting(v.get());
-  td.RegisterVariableForTesting(a.get());
+  td.RegisterVariableForTesting(v);
+  td.RegisterVariableForTesting(a);
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
 
-  ast::Function func("a_func", {}, &i32);
+  ast::Function func("a_func", {}, &i32, create<ast::BlockStatement>());
 
-  ASSERT_TRUE(b.GenerateGlobalVariable(v.get())) << b.error();
-  ASSERT_TRUE(b.GenerateGlobalVariable(a.get())) << b.error();
+  ASSERT_TRUE(b.GenerateGlobalVariable(v)) << b.error();
+  ASSERT_TRUE(b.GenerateGlobalVariable(a)) << b.error();
   ASSERT_TRUE(b.GenerateFunction(&func)) << b.error();
 
   EXPECT_TRUE(b.GenerateSwitchStatement(&expr)) << b.error();

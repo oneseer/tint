@@ -17,22 +17,15 @@
 namespace tint {
 namespace ast {
 
-CaseStatement::CaseStatement()
-    : Statement(), body_(std::make_unique<BlockStatement>()) {}
+CaseStatement::CaseStatement(BlockStatement* body) : Statement(), body_(body) {}
 
-CaseStatement::CaseStatement(std::unique_ptr<BlockStatement> body)
-    : Statement(), body_(std::move(body)) {}
-
-CaseStatement::CaseStatement(CaseSelectorList selectors,
-                             std::unique_ptr<BlockStatement> body)
-    : Statement(), selectors_(std::move(selectors)), body_(std::move(body)) {}
+CaseStatement::CaseStatement(CaseSelectorList selectors, BlockStatement* body)
+    : Statement(), selectors_(selectors), body_(body) {}
 
 CaseStatement::CaseStatement(const Source& source,
                              CaseSelectorList selectors,
-                             std::unique_ptr<BlockStatement> body)
-    : Statement(source),
-      selectors_(std::move(selectors)),
-      body_(std::move(body)) {}
+                             BlockStatement* body)
+    : Statement(source), selectors_(selectors), body_(body) {}
 
 CaseStatement::CaseStatement(CaseStatement&&) = default;
 

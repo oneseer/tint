@@ -17,7 +17,6 @@
 #include "src/ast/module.h"
 #include "src/ast/type/f32_type.h"
 #include "src/ast/type/vector_type.h"
-#include "src/context.h"
 #include "src/type_determiner.h"
 #include "src/writer/hlsl/test_helper.h"
 
@@ -86,8 +85,8 @@ TEST_F(HlslGeneratorImplTest_Intrinsic, DISABLED_Intrinsic_OuterProduct) {
   ast::CallExpression call(create<ast::IdentifierExpression>("outer_product"),
                            std::move(params));
 
-  td.RegisterVariableForTesting(a.get());
-  td.RegisterVariableForTesting(b.get());
+  td.RegisterVariableForTesting(a);
+  td.RegisterVariableForTesting(b);
 
   mod.AddGlobalVariable(std::move(a));
   mod.AddGlobalVariable(std::move(b));
