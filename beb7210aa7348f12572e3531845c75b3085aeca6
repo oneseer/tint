@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a24a297f_acb41ceb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-11-13T15:32:38Z",
+      "side": 1,
+      "message": "Nit on the method comment on test namer.",
+      "revId": "beb7210aa7348f12572e3531845c75b3085aeca6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60da74d4_3cd93461",
+        "filename": "src/test_namer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-11-13T15:32:38Z",
+      "side": 1,
+      "message": "nit: This is false. It returns |name| prepended by \"test_\"",
+      "revId": "beb7210aa7348f12572e3531845c75b3085aeca6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef72c184_e1f6b7e8",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-11-13T15:32:38Z",
+      "side": 1,
+      "message": "nit: Should have method comment.",
+      "revId": "beb7210aa7348f12572e3531845c75b3085aeca6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd30b649_e2c7c111",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-11-13T15:32:38Z",
+      "side": 1,
+      "message": "This comment belongs on the declaration in the header. It\u0027s part of the method contract.",
+      "revId": "beb7210aa7348f12572e3531845c75b3085aeca6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}

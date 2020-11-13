@@ -85,6 +85,24 @@
       "parentUuid": "47569ca3_44b643e9",
       "revId": "119bce0cee75b2c95efa7f2155cdbd8cfeced4f5",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83942242_16b37ee2",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 935,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-11-13T15:32:38Z",
+      "side": 1,
+      "message": "Got it. I see it\u0027s conditional on being a vector expression.",
+      "parentUuid": "ac079524_d28513c9",
+      "revId": "119bce0cee75b2c95efa7f2155cdbd8cfeced4f5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eec74bbb_6e8d373a",
+        "filename": "src/writer/hlsl/namer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 640,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-11-13T15:32:38Z",
+      "side": 0,
+      "message": "The generic namer now doesn\u0027t know to avoid collisions, which can occur accidentally.\nI filed https://bugs.chromium.org/p/tint/issues/detail?id\u003d325 for followup.",
+      "revId": "01508efa117fb84754eb6a2e896276e1986665d0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
