@@ -60,6 +60,7 @@
 #include "src/ast/variable_decoration.h"
 #include "src/ast/workgroup_decoration.h"
 #include "src/context.h"
+#include "src/test_namer.h"
 #include "src/type_determiner.h"
 #include "tint/tint.h"
 
@@ -70,7 +71,8 @@ namespace {
 class InspectorHelper {
  public:
   InspectorHelper()
-      : td_(std::make_unique<TypeDeterminer>(&ctx_, &mod_)),
+      : ctx_(std::make_unique<test::TestNamer>()),
+        td_(std::make_unique<TypeDeterminer>(&ctx_, &mod_)),
         inspector_(std::make_unique<Inspector>(mod_)),
         sampler_type_(ast::type::SamplerKind::kSampler),
         comparison_sampler_type_(ast::type::SamplerKind::kComparisonSampler) {}
@@ -1055,18 +1057,14 @@ TEST_F(InspectorGetEntryPointTest, MultipleEntryPointsSharedInOutVariables) {
   EXPECT_EQ("out2_var", result[1].output_variables[0]);
 }
 
-// TODO(rharrison): Reenable once GetRemappedNameForEntryPoint isn't a pass
-// through
-TEST_F(InspectorGetRemappedNameForEntryPointTest, DISABLED_NoFunctions) {
+TEST_F(InspectorGetRemappedNameForEntryPointTest, NoFunctions) {
   auto result = inspector()->GetRemappedNameForEntryPoint("foo");
   ASSERT_TRUE(inspector()->has_error());
 
   EXPECT_EQ("", result);
 }
 
-// TODO(rharrison): Reenable once GetRemappedNameForEntryPoint isn't a pass
-// through
-TEST_F(InspectorGetRemappedNameForEntryPointTest, DISABLED_NoEntryPoints) {
+TEST_F(InspectorGetRemappedNameForEntryPointTest, NoEntryPoints) {
   mod()->AddFunction(MakeEmptyBodyFunction("foo"));
 
   auto result = inspector()->GetRemappedNameForEntryPoint("foo");
@@ -1075,9 +1073,7 @@ TEST_F(InspectorGetRemappedNameForEntryPointTest, DISABLED_NoEntryPoints) {
   EXPECT_EQ("", result);
 }
 
-// TODO(rharrison): Reenable once GetRemappedNameForEntryPoint isn't a pass
-// through
-TEST_F(InspectorGetRemappedNameForEntryPointTest, DISABLED_OneEntryPoint) {
+TEST_F(InspectorGetRemappedNameForEntryPointTest, OneEntryPoint) {
   auto foo = MakeEmptyBodyFunction("foo");
   foo->add_decoration(std::make_unique<ast::StageDecoration>(
       ast::PipelineStage::kVertex, Source{}));
@@ -1086,13 +1082,10 @@ TEST_F(InspectorGetRemappedNameForEntryPointTest, DISABLED_OneEntryPoint) {
   auto result = inspector()->GetRemappedNameForEntryPoint("foo");
   ASSERT_FALSE(inspector()->has_error()) << inspector()->error();
 
-  EXPECT_EQ("tint_666f6f", result);
+  EXPECT_EQ("test_foo", result);
 }
 
-// TODO(rharrison): Reenable once GetRemappedNameForEntryPoint isn't a pass
-// through
-TEST_F(InspectorGetRemappedNameForEntryPointTest,
-       DISABLED_MultipleEntryPoints) {
+TEST_F(InspectorGetRemappedNameForEntryPointTest, MultipleEntryPoints) {
   auto foo = MakeEmptyBodyFunction("foo");
   foo->add_decoration(std::make_unique<ast::StageDecoration>(
       ast::PipelineStage::kVertex, Source{}));
@@ -1106,12 +1099,12 @@ TEST_F(InspectorGetRemappedNameForEntryPointTest,
   {
     auto result = inspector()->GetRemappedNameForEntryPoint("foo");
     ASSERT_FALSE(inspector()->has_error()) << inspector()->error();
-    EXPECT_EQ("tint_666f6f", result);
+    EXPECT_EQ("test_foo", result);
   }
   {
     auto result = inspector()->GetRemappedNameForEntryPoint("bar");
     ASSERT_FALSE(inspector()->has_error()) << inspector()->error();
-    EXPECT_EQ("tint_626172", result);
+    EXPECT_EQ("test_bar", result);
   }
 }
 
