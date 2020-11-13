@@ -51,7 +51,7 @@ TEST_F(BuilderTest, Function_Empty) {
   ast::Function func("a_func", {}, &void_type);
 
   ASSERT_TRUE(b.GenerateFunction(&func));
-  EXPECT_EQ(DumpInstructions(b.debug()), R"(OpName %3 "tint_615f66756e63"
+  EXPECT_EQ(DumpInstructions(b.debug()), R"(OpName %3 "test_a_func"
 )");
   EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeVoid
 %1 = OpTypeFunction %2
@@ -90,9 +90,9 @@ TEST_F(BuilderTest, Function_WithParams) {
   EXPECT_TRUE(td.DetermineFunction(&func));
 
   ASSERT_TRUE(b.GenerateFunction(&func));
-  EXPECT_EQ(DumpBuilder(b), R"(OpName %4 "tint_615f66756e63"
-OpName %5 "tint_61"
-OpName %6 "tint_62"
+  EXPECT_EQ(DumpBuilder(b), R"(OpName %4 "test_a_func"
+OpName %5 "test_a"
+OpName %6 "test_b"
 %2 = OpTypeFloat 32
 %3 = OpTypeInt 32 1
 %1 = OpTypeFunction %2 %2 %3
@@ -115,7 +115,7 @@ TEST_F(BuilderTest, Function_WithBody) {
   func.set_body(std::move(body));
 
   ASSERT_TRUE(b.GenerateFunction(&func));
-  EXPECT_EQ(DumpBuilder(b), R"(OpName %3 "tint_615f66756e63"
+  EXPECT_EQ(DumpBuilder(b), R"(OpName %3 "test_a_func"
 %2 = OpTypeVoid
 %1 = OpTypeFunction %2
 %3 = OpFunction %2 None %1
@@ -244,17 +244,17 @@ TEST_F(BuilderTest, Emit_Multiple_EntryPoint_With_Same_ModuleVar) {
   ASSERT_TRUE(b.Build());
   EXPECT_EQ(DumpBuilder(b), R"(OpCapability Shader
 OpMemoryModel Logical GLSL450
-OpEntryPoint GLCompute %7 "a"
-OpEntryPoint GLCompute %17 "b"
+OpEntryPoint GLCompute %7 "test_a"
+OpEntryPoint GLCompute %17 "test_b"
 OpExecutionMode %7 LocalSize 1 1 1
 OpExecutionMode %17 LocalSize 1 1 1
-OpName %3 "tint_44617461"
-OpMemberName %3 0 "tint_64"
-OpName %1 "tint_64617461"
-OpName %7 "tint_61"
-OpName %13 "tint_76"
-OpName %17 "tint_62"
-OpName %20 "tint_76"
+OpName %3 "test_Data"
+OpMemberName %3 0 "test_d"
+OpName %1 "test_data"
+OpName %7 "test_a"
+OpName %13 "test_v"
+OpName %17 "test_b"
+OpName %20 "test_v"
 OpDecorate %3 Block
 OpMemberDecorate %3 0 Offset 0
 OpDecorate %1 Binding 0
