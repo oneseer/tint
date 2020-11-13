@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8866a2b_661a35dc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-11-13T12:55:13Z",
+      "side": 1,
+      "message": "+1 with comments fixed.\n\nI hope that was as fun to author as it was to review!",
+      "revId": "01508efa117fb84754eb6a2e896276e1986665d0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2512109d_e1cc963e",
+        "filename": "src/writer/msl/generator_impl_function_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1106,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-11-13T12:55:13Z",
+      "side": 1,
+      "message": "nope",
+      "range": {
+        "startLine": 1106,
+        "startChar": 3,
+        "endLine": 1106,
+        "endChar": 31
+      },
+      "revId": "01508efa117fb84754eb6a2e896276e1986665d0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3bd91c3_94a8b95f",
+        "filename": "src/writer/wgsl/generator_impl_function_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-11-13T12:55:13Z",
+      "side": 1,
+      "message": "again, nope",
+      "range": {
+        "startLine": 160,
+        "startChar": 10,
+        "endLine": 160,
+        "endChar": 31
+      },
+      "revId": "01508efa117fb84754eb6a2e896276e1986665d0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "376546b7_6380f1c0",
+        "filename": "src/writer/wgsl/generator_impl_variable_decl_statement_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-11-13T12:55:13Z",
+      "side": 1,
+      "message": "nope",
+      "range": {
+        "startLine": 48,
+        "startChar": 29,
+        "endLine": 48,
+        "endChar": 41
+      },
+      "revId": "01508efa117fb84754eb6a2e896276e1986665d0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
