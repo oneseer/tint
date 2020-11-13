@@ -45,9 +45,10 @@ class FunctionDecoration : public Decoration {
   /// @returns the decoration as a workgroup decoration
   const WorkgroupDecoration* AsWorkgroup() const;
 
-  /// Outputs the function decoration to the given stream
-  /// @param out the stream to output too
-  virtual void to_str(std::ostream& out) const = 0;
+  /// Outputs the decoration to the given stream
+  /// @param out the stream to write to
+  /// @param indent number of spaces to indent the node when writing
+  void to_str(std::ostream& out, size_t indent) const override;
 
  protected:
   /// Constructor
@@ -55,8 +56,8 @@ class FunctionDecoration : public Decoration {
   explicit FunctionDecoration(const Source& source);
 };
 
-/// A list of unique function decorations
-using FunctionDecorationList = std::vector<std::unique_ptr<FunctionDecoration>>;
+/// A list of function decorations
+using FunctionDecorationList = std::vector<FunctionDecoration*>;
 
 }  // namespace ast
 }  // namespace tint

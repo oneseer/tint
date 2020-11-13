@@ -53,34 +53,29 @@ namespace {
 class IntrinsicBuilderTest : public testing::Test {
  protected:
   /// @return expr
-  std::unique_ptr<ast::Expression> make_expr(
-      std::unique_ptr<ast::Expression> expr) {
-    return expr;
+  ast::Expression* make_expr(ast::Expression* expr) { return expr; }
+  /// @return an IdentifierExpression with the given name
+  ast::IdentifierExpression* make_expr(const std::string& name) {
+    return create<ast::IdentifierExpression>(name);
   }
   /// @return an IdentifierExpression with the given name
-  std::unique_ptr<ast::IdentifierExpression> make_expr(
-      const std::string& name) {
-    return std::make_unique<ast::IdentifierExpression>(name);
-  }
-  /// @return an IdentifierExpression with the given name
-  std::unique_ptr<ast::IdentifierExpression> make_expr(const char* name) {
-    return std::make_unique<ast::IdentifierExpression>(name);
+  ast::IdentifierExpression* make_expr(const char* name) {
+    return create<ast::IdentifierExpression>(name);
   }
   /// @return a FloatLiteral with the given value
-  std::unique_ptr<ast::ScalarConstructorExpression> make_expr(float value) {
-    return std::make_unique<ast::ScalarConstructorExpression>(
-        std::make_unique<ast::FloatLiteral>(&f32, value));
+  ast::ScalarConstructorExpression* make_expr(float value) {
+    return create<ast::ScalarConstructorExpression>(
+        create<ast::FloatLiteral>(&f32, value));
   }
   /// @return a SintLiteral with the given value
-  std::unique_ptr<ast::ScalarConstructorExpression> make_expr(int value) {
-    return std::make_unique<ast::ScalarConstructorExpression>(
-        std::make_unique<ast::SintLiteral>(&i32, value));
+  ast::ScalarConstructorExpression* make_expr(int value) {
+    return create<ast::ScalarConstructorExpression>(
+        create<ast::SintLiteral>(&i32, value));
   }
   /// @return a UintLiteral with the given value
-  std::unique_ptr<ast::ScalarConstructorExpression> make_expr(
-      unsigned int value) {
-    return std::make_unique<ast::ScalarConstructorExpression>(
-        std::make_unique<ast::UintLiteral>(&u32, value));
+  ast::ScalarConstructorExpression* make_expr(unsigned int value) {
+    return create<ast::ScalarConstructorExpression>(
+        create<ast::UintLiteral>(&u32, value));
   }
 
   /// Converts `arg` to an `ast::Expression` using `make_expr()`, then appends
@@ -101,21 +96,20 @@ class IntrinsicBuilderTest : public testing::Test {
   /// @return an `ast::TypeConstructorExpression` of type `ty`, with the values
   /// of `args` converted to `ast::Expression`s using `make_expr()`
   template <typename... ARGS>
-  std::unique_ptr<ast::TypeConstructorExpression> construct(ast::type::Type& ty,
-                                                            ARGS&&... args) {
+  ast::TypeConstructorExpression* construct(ast::type::Type& ty,
+                                            ARGS&&... args) {
     ast::ExpressionList vals;
     append_expr(vals, std::forward<ARGS>(args)...);
-    return std::make_unique<ast::TypeConstructorExpression>(&ty,
-                                                            std::move(vals));
+    return create<ast::TypeConstructorExpression>(&ty, std::move(vals));
   }
 
   /// @returns a `ast::Variable` with the given name, storage and type, that is
   /// automatically registered with the test's `TypeDeterminer`.
-  std::unique_ptr<ast::Variable> make_var(const std::string& name,
-                                          ast::StorageClass storage,
-                                          ast::type::Type* type) {
-    auto var = std::make_unique<ast::Variable>(name, storage, type);
-    td.RegisterVariableForTesting(var.get());
+  ast::Variable* make_var(const std::string& name,
+                          ast::StorageClass storage,
+                          ast::type::Type* type) {
+    auto var = create<ast::Variable>(name, storage, type);
+    td.RegisterVariableForTesting(var);
     return var;
   }
 
@@ -126,6 +120,11 @@ class IntrinsicBuilderTest : public testing::Test {
     ast::ExpressionList params;
     append_expr(params, std::forward<ARGS>(args)...);
     return ast::CallExpression{make_expr(func), std::move(params)};
+  }
+
+  template <typename T, typename... ARGS>
+  T* create(ARGS&&... args) {
+    return ctx.create<T>(std::forward<ARGS>(args)...);
   }
 
   Context ctx;
@@ -166,7 +165,7 @@ TEST_P(IntrinsicBoolTest, Call_Bool) {
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
 
   b.push_function(Function{});
-  ASSERT_TRUE(b.GenerateGlobalVariable(var.get())) << b.error();
+  ASSERT_TRUE(b.GenerateGlobalVariable(var)) << b.error();
 
   EXPECT_EQ(b.GenerateCallExpression(&expr), 6u) << b.error();
   EXPECT_EQ(DumpInstructions(b.types()), R"(%4 = OpTypeBool
@@ -196,7 +195,7 @@ TEST_P(IntrinsicFloatTest, Call_Float_Scalar) {
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
 
   b.push_function(Function{});
-  ASSERT_TRUE(b.GenerateGlobalVariable(var.get())) << b.error();
+  ASSERT_TRUE(b.GenerateGlobalVariable(var)) << b.error();
 
   EXPECT_EQ(b.GenerateCallExpression(&expr), 5u) << b.error();
   EXPECT_EQ(DumpInstructions(b.types()), R"(%3 = OpTypeFloat 32
@@ -223,7 +222,7 @@ TEST_P(IntrinsicFloatTest, Call_Float_Vector) {
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
 
   b.push_function(Function{});
-  ASSERT_TRUE(b.GenerateGlobalVariable(var.get())) << b.error();
+  ASSERT_TRUE(b.GenerateGlobalVariable(var)) << b.error();
 
   EXPECT_EQ(b.GenerateCallExpression(&expr), 6u) << b.error();
   EXPECT_EQ(DumpInstructions(b.types()), R"(%4 = OpTypeFloat 32
@@ -255,7 +254,7 @@ TEST_P(IntrinsicIntTest, Call_SInt_Scalar) {
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
 
   b.push_function(Function{});
-  ASSERT_TRUE(b.GenerateGlobalVariable(var.get())) << b.error();
+  ASSERT_TRUE(b.GenerateGlobalVariable(var)) << b.error();
 
   EXPECT_EQ(b.GenerateCallExpression(&expr), 5u) << b.error();
   EXPECT_EQ(DumpInstructions(b.types()), R"(%3 = OpTypeInt 32 1
@@ -281,7 +280,7 @@ TEST_P(IntrinsicIntTest, Call_SInt_Vector) {
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
 
   b.push_function(Function{});
-  ASSERT_TRUE(b.GenerateGlobalVariable(var.get())) << b.error();
+  ASSERT_TRUE(b.GenerateGlobalVariable(var)) << b.error();
 
   EXPECT_EQ(b.GenerateCallExpression(&expr), 6u) << b.error();
   EXPECT_EQ(DumpInstructions(b.types()), R"(%4 = OpTypeInt 32 1
@@ -306,7 +305,7 @@ TEST_P(IntrinsicIntTest, Call_UInt_Scalar) {
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
 
   b.push_function(Function{});
-  ASSERT_TRUE(b.GenerateGlobalVariable(var.get())) << b.error();
+  ASSERT_TRUE(b.GenerateGlobalVariable(var)) << b.error();
 
   EXPECT_EQ(b.GenerateCallExpression(&expr), 5u) << b.error();
   EXPECT_EQ(DumpInstructions(b.types()), R"(%3 = OpTypeInt 32 0
@@ -332,7 +331,7 @@ TEST_P(IntrinsicIntTest, Call_UInt_Vector) {
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
 
   b.push_function(Function{});
-  ASSERT_TRUE(b.GenerateGlobalVariable(var.get())) << b.error();
+  ASSERT_TRUE(b.GenerateGlobalVariable(var)) << b.error();
 
   EXPECT_EQ(b.GenerateCallExpression(&expr), 6u) << b.error();
   EXPECT_EQ(DumpInstructions(b.types()), R"(%4 = OpTypeInt 32 0
@@ -362,7 +361,7 @@ TEST_F(IntrinsicBuilderTest, Call_Dot) {
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
 
   b.push_function(Function{});
-  ASSERT_TRUE(b.GenerateGlobalVariable(var.get())) << b.error();
+  ASSERT_TRUE(b.GenerateGlobalVariable(var)) << b.error();
 
   EXPECT_EQ(b.GenerateCallExpression(&expr), 6u) << b.error();
   EXPECT_EQ(DumpInstructions(b.types()), R"(%4 = OpTypeFloat 32
@@ -389,7 +388,7 @@ TEST_P(IntrinsicDeriveTest, Call_Derivative_Scalar) {
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
 
   b.push_function(Function{});
-  ASSERT_TRUE(b.GenerateGlobalVariable(var.get())) << b.error();
+  ASSERT_TRUE(b.GenerateGlobalVariable(var)) << b.error();
 
   EXPECT_EQ(b.GenerateCallExpression(&expr), 5u) << b.error();
   EXPECT_EQ(DumpInstructions(b.types()), R"(%3 = OpTypeFloat 32
@@ -415,7 +414,7 @@ TEST_P(IntrinsicDeriveTest, Call_Derivative_Vector) {
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
 
   b.push_function(Function{});
-  ASSERT_TRUE(b.GenerateGlobalVariable(var.get())) << b.error();
+  ASSERT_TRUE(b.GenerateGlobalVariable(var)) << b.error();
 
   EXPECT_EQ(b.GenerateCallExpression(&expr), 6u) << b.error();
 
@@ -462,8 +461,8 @@ TEST_F(IntrinsicBuilderTest, Call_OuterProduct) {
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
 
   b.push_function(Function{});
-  ASSERT_TRUE(b.GenerateGlobalVariable(v2.get())) << b.error();
-  ASSERT_TRUE(b.GenerateGlobalVariable(v3.get())) << b.error();
+  ASSERT_TRUE(b.GenerateGlobalVariable(v2)) << b.error();
+  ASSERT_TRUE(b.GenerateGlobalVariable(v3)) << b.error();
 
   EXPECT_EQ(b.GenerateCallExpression(&expr), 10u) << b.error();
 
@@ -497,8 +496,8 @@ TEST_F(IntrinsicBuilderTest, Call_Select) {
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
 
   b.push_function(Function{});
-  ASSERT_TRUE(b.GenerateGlobalVariable(v3.get())) << b.error();
-  ASSERT_TRUE(b.GenerateGlobalVariable(bool_v3.get())) << b.error();
+  ASSERT_TRUE(b.GenerateGlobalVariable(v3)) << b.error();
+  ASSERT_TRUE(b.GenerateGlobalVariable(bool_v3)) << b.error();
 
   EXPECT_EQ(b.GenerateCallExpression(&expr), 11u) << b.error();
 
@@ -1063,13 +1062,13 @@ TEST_F(IntrinsicBuilderTest, Call_GLSLMethod_WithLoad) {
 
   auto expr = call_expr("round", "ident");
 
-  td.RegisterVariableForTesting(var.get());
+  td.RegisterVariableForTesting(var);
 
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
 
-  ast::Function func("a_func", {}, &void_type);
+  ast::Function func("a_func", {}, &void_type, nullptr);
 
-  ASSERT_TRUE(b.GenerateGlobalVariable(var.get())) << b.error();
+  ASSERT_TRUE(b.GenerateGlobalVariable(var)) << b.error();
   ASSERT_TRUE(b.GenerateFunction(&func)) << b.error();
 
   EXPECT_EQ(b.GenerateCallExpression(&expr), 9u) << b.error();
@@ -1099,7 +1098,7 @@ TEST_P(Intrinsic_Builtin_SingleParam_Float_Test, Call_Scalar) {
 
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
 
-  ast::Function func("a_func", {}, &void_type);
+  ast::Function func("a_func", {}, &void_type, nullptr);
 
   ASSERT_TRUE(b.GenerateFunction(&func)) << b.error();
 
@@ -1127,7 +1126,7 @@ TEST_P(Intrinsic_Builtin_SingleParam_Float_Test, Call_Vector) {
 
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
 
-  ast::Function func("a_func", {}, &void_type);
+  ast::Function func("a_func", {}, &void_type, nullptr);
 
   ASSERT_TRUE(b.GenerateFunction(&func)) << b.error();
 
@@ -1178,7 +1177,7 @@ TEST_F(IntrinsicBuilderTest, Call_Length_Scalar) {
 
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
 
-  ast::Function func("a_func", {}, &void_type);
+  ast::Function func("a_func", {}, &void_type, nullptr);
 
   ASSERT_TRUE(b.GenerateFunction(&func)) << b.error();
 
@@ -1203,7 +1202,7 @@ TEST_F(IntrinsicBuilderTest, Call_Length_Vector) {
 
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
 
-  ast::Function func("a_func", {}, &void_type);
+  ast::Function func("a_func", {}, &void_type, nullptr);
 
   ASSERT_TRUE(b.GenerateFunction(&func)) << b.error();
 
@@ -1230,7 +1229,7 @@ TEST_F(IntrinsicBuilderTest, Call_Normalize) {
 
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
 
-  ast::Function func("a_func", {}, &void_type);
+  ast::Function func("a_func", {}, &void_type, nullptr);
 
   ASSERT_TRUE(b.GenerateFunction(&func)) << b.error();
 
@@ -1259,7 +1258,7 @@ TEST_P(Intrinsic_Builtin_DualParam_Float_Test, Call_Scalar) {
 
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
 
-  ast::Function func("a_func", {}, &void_type);
+  ast::Function func("a_func", {}, &void_type, nullptr);
 
   ASSERT_TRUE(b.GenerateFunction(&func)) << b.error();
 
@@ -1288,7 +1287,7 @@ TEST_P(Intrinsic_Builtin_DualParam_Float_Test, Call_Vector) {
 
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
 
-  ast::Function func("a_func", {}, &void_type);
+  ast::Function func("a_func", {}, &void_type, nullptr);
 
   ASSERT_TRUE(b.GenerateFunction(&func)) << b.error();
 
@@ -1322,7 +1321,7 @@ TEST_F(IntrinsicBuilderTest, Call_Distance_Scalar) {
 
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
 
-  ast::Function func("a_func", {}, &void_type);
+  ast::Function func("a_func", {}, &void_type, nullptr);
 
   ASSERT_TRUE(b.GenerateFunction(&func)) << b.error();
 
@@ -1348,7 +1347,7 @@ TEST_F(IntrinsicBuilderTest, Call_Distance_Vector) {
 
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
 
-  ast::Function func("a_func", {}, &void_type);
+  ast::Function func("a_func", {}, &void_type, nullptr);
 
   ASSERT_TRUE(b.GenerateFunction(&func)) << b.error();
 
@@ -1376,7 +1375,7 @@ TEST_F(IntrinsicBuilderTest, Call_Cross) {
 
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
 
-  ast::Function func("a_func", {}, &void_type);
+  ast::Function func("a_func", {}, &void_type, nullptr);
 
   ASSERT_TRUE(b.GenerateFunction(&func)) << b.error();
 
@@ -1405,7 +1404,7 @@ TEST_P(Intrinsic_Builtin_ThreeParam_Float_Test, Call_Scalar) {
 
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
 
-  ast::Function func("a_func", {}, &void_type);
+  ast::Function func("a_func", {}, &void_type, nullptr);
 
   ASSERT_TRUE(b.GenerateFunction(&func)) << b.error();
 
@@ -1434,7 +1433,7 @@ TEST_P(Intrinsic_Builtin_ThreeParam_Float_Test, Call_Vector) {
 
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
 
-  ast::Function func("a_func", {}, &void_type);
+  ast::Function func("a_func", {}, &void_type, nullptr);
 
   ASSERT_TRUE(b.GenerateFunction(&func)) << b.error();
 
@@ -1473,7 +1472,7 @@ TEST_P(Intrinsic_Builtin_SingleParam_Sint_Test, Call_Scalar) {
 
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
 
-  ast::Function func("a_func", {}, &void_type);
+  ast::Function func("a_func", {}, &void_type, nullptr);
 
   ASSERT_TRUE(b.GenerateFunction(&func)) << b.error();
 
@@ -1501,7 +1500,7 @@ TEST_P(Intrinsic_Builtin_SingleParam_Sint_Test, Call_Vector) {
 
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
 
-  ast::Function func("a_func", {}, &void_type);
+  ast::Function func("a_func", {}, &void_type, nullptr);
 
   ASSERT_TRUE(b.GenerateFunction(&func)) << b.error();
 
@@ -1534,7 +1533,7 @@ TEST_P(Intrinsic_Builtin_SingleParam_Uint_Test, Call_Scalar) {
 
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
 
-  ast::Function func("a_func", {}, &void_type);
+  ast::Function func("a_func", {}, &void_type, nullptr);
 
   ASSERT_TRUE(b.GenerateFunction(&func)) << b.error();
 
@@ -1562,7 +1561,7 @@ TEST_P(Intrinsic_Builtin_SingleParam_Uint_Test, Call_Vector) {
 
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
 
-  ast::Function func("a_func", {}, &void_type);
+  ast::Function func("a_func", {}, &void_type, nullptr);
 
   ASSERT_TRUE(b.GenerateFunction(&func)) << b.error();
 
@@ -1595,7 +1594,7 @@ TEST_P(Intrinsic_Builtin_DualParam_SInt_Test, Call_Scalar) {
 
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
 
-  ast::Function func("a_func", {}, &void_type);
+  ast::Function func("a_func", {}, &void_type, nullptr);
 
   ASSERT_TRUE(b.GenerateFunction(&func)) << b.error();
 
@@ -1623,7 +1622,7 @@ TEST_P(Intrinsic_Builtin_DualParam_SInt_Test, Call_Vector) {
 
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
 
-  ast::Function func("a_func", {}, &void_type);
+  ast::Function func("a_func", {}, &void_type, nullptr);
 
   ASSERT_TRUE(b.GenerateFunction(&func)) << b.error();
 
@@ -1657,7 +1656,7 @@ TEST_P(Intrinsic_Builtin_DualParam_UInt_Test, Call_Scalar) {
 
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
 
-  ast::Function func("a_func", {}, &void_type);
+  ast::Function func("a_func", {}, &void_type, nullptr);
 
   ASSERT_TRUE(b.GenerateFunction(&func)) << b.error();
 
@@ -1686,7 +1685,7 @@ TEST_P(Intrinsic_Builtin_DualParam_UInt_Test, Call_Vector) {
 
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
 
-  ast::Function func("a_func", {}, &void_type);
+  ast::Function func("a_func", {}, &void_type, nullptr);
 
   ASSERT_TRUE(b.GenerateFunction(&func)) << b.error();
 
@@ -1720,7 +1719,7 @@ TEST_P(Intrinsic_Builtin_ThreeParam_Sint_Test, Call_Scalar) {
 
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
 
-  ast::Function func("a_func", {}, &void_type);
+  ast::Function func("a_func", {}, &void_type, nullptr);
 
   ASSERT_TRUE(b.GenerateFunction(&func)) << b.error();
 
@@ -1749,7 +1748,7 @@ TEST_P(Intrinsic_Builtin_ThreeParam_Sint_Test, Call_Vector) {
 
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
 
-  ast::Function func("a_func", {}, &void_type);
+  ast::Function func("a_func", {}, &void_type, nullptr);
 
   ASSERT_TRUE(b.GenerateFunction(&func)) << b.error();
 
@@ -1782,7 +1781,7 @@ TEST_P(Intrinsic_Builtin_ThreeParam_Uint_Test, Call_Scalar) {
 
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
 
-  ast::Function func("a_func", {}, &void_type);
+  ast::Function func("a_func", {}, &void_type, nullptr);
 
   ASSERT_TRUE(b.GenerateFunction(&func)) << b.error();
 
@@ -1811,7 +1810,7 @@ TEST_P(Intrinsic_Builtin_ThreeParam_Uint_Test, Call_Vector) {
 
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
 
-  ast::Function func("a_func", {}, &void_type);
+  ast::Function func("a_func", {}, &void_type, nullptr);
 
   ASSERT_TRUE(b.GenerateFunction(&func)) << b.error();
 
@@ -1842,15 +1841,15 @@ TEST_F(IntrinsicBuilderTest, Call_Determinant) {
 
   auto expr = call_expr("determinant", "var");
 
-  td.RegisterVariableForTesting(var.get());
+  td.RegisterVariableForTesting(var);
 
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
 
-  ast::Function func("a_func", {}, &void_type);
+  ast::Function func("a_func", {}, &void_type, nullptr);
 
   ASSERT_TRUE(b.GenerateFunction(&func)) << b.error();
 
-  ASSERT_TRUE(b.GenerateGlobalVariable(var.get())) << b.error();
+  ASSERT_TRUE(b.GenerateGlobalVariable(var)) << b.error();
   EXPECT_EQ(b.GenerateCallExpression(&expr), 11u) << b.error();
 
   EXPECT_EQ(DumpBuilder(b), R"(%12 = OpExtInstImport "GLSL.std.450"
@@ -1877,26 +1876,24 @@ TEST_F(IntrinsicBuilderTest, Call_ArrayLength) {
 
   ast::StructMemberDecorationList decos;
   ast::StructMemberList members;
-  members.push_back(
-      std::make_unique<ast::StructMember>("a", &ary, std::move(decos)));
+  members.push_back(create<ast::StructMember>("a", &ary, std::move(decos)));
 
-  auto s = std::make_unique<ast::Struct>(std::move(members));
+  auto s = create<ast::Struct>(std::move(members));
   ast::type::StructType s_type("my_struct", std::move(s));
 
   auto var = make_var("b", ast::StorageClass::kPrivate, &s_type);
 
-  auto expr =
-      call_expr("arrayLength", std::make_unique<ast::MemberAccessorExpression>(
-                                   make_expr("b"), make_expr("a")));
+  auto expr = call_expr("arrayLength", create<ast::MemberAccessorExpression>(
+                                           make_expr("b"), make_expr("a")));
 
-  td.RegisterVariableForTesting(var.get());
+  td.RegisterVariableForTesting(var);
 
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
 
-  ast::Function func("a_func", {}, &void_type);
+  ast::Function func("a_func", {}, &void_type, nullptr);
 
   ASSERT_TRUE(b.GenerateFunction(&func)) << b.error();
-  ASSERT_TRUE(b.GenerateGlobalVariable(var.get())) << b.error();
+  ASSERT_TRUE(b.GenerateGlobalVariable(var)) << b.error();
   EXPECT_EQ(b.GenerateExpression(&expr), 11u) << b.error();
 
   EXPECT_EQ(DumpInstructions(b.types()),
@@ -1921,28 +1918,25 @@ TEST_F(IntrinsicBuilderTest, Call_ArrayLength_OtherMembersInStruct) {
 
   ast::StructMemberDecorationList decos;
   ast::StructMemberList members;
-  members.push_back(
-      std::make_unique<ast::StructMember>("z", &f32, std::move(decos)));
-  members.push_back(
-      std::make_unique<ast::StructMember>("a", &ary, std::move(decos)));
+  members.push_back(create<ast::StructMember>("z", &f32, std::move(decos)));
+  members.push_back(create<ast::StructMember>("a", &ary, std::move(decos)));
 
-  auto s = std::make_unique<ast::Struct>(std::move(members));
+  auto s = create<ast::Struct>(std::move(members));
   ast::type::StructType s_type("my_struct", std::move(s));
 
   auto var = make_var("b", ast::StorageClass::kPrivate, &s_type);
 
-  auto expr =
-      call_expr("arrayLength", std::make_unique<ast::MemberAccessorExpression>(
-                                   make_expr("b"), make_expr("a")));
+  auto expr = call_expr("arrayLength", create<ast::MemberAccessorExpression>(
+                                           make_expr("b"), make_expr("a")));
 
-  td.RegisterVariableForTesting(var.get());
+  td.RegisterVariableForTesting(var);
 
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
 
-  ast::Function func("a_func", {}, &void_type);
+  ast::Function func("a_func", {}, &void_type, nullptr);
 
   ASSERT_TRUE(b.GenerateFunction(&func)) << b.error();
-  ASSERT_TRUE(b.GenerateGlobalVariable(var.get())) << b.error();
+  ASSERT_TRUE(b.GenerateGlobalVariable(var)) << b.error();
   EXPECT_EQ(b.GenerateExpression(&expr), 11u) << b.error();
 
   EXPECT_EQ(DumpInstructions(b.types()),
@@ -1969,31 +1963,29 @@ TEST_F(IntrinsicBuilderTest, DISABLED_Call_ArrayLength_Ptr) {
 
   ast::StructMemberDecorationList decos;
   ast::StructMemberList members;
-  members.push_back(
-      std::make_unique<ast::StructMember>("z", &f32, std::move(decos)));
-  members.push_back(
-      std::make_unique<ast::StructMember>("a", &ary, std::move(decos)));
+  members.push_back(create<ast::StructMember>("z", &f32, std::move(decos)));
+  members.push_back(create<ast::StructMember>("a", &ary, std::move(decos)));
 
-  auto s = std::make_unique<ast::Struct>(std::move(members));
+  auto s = create<ast::Struct>(std::move(members));
   ast::type::StructType s_type("my_struct", std::move(s));
 
   auto var = make_var("b", ast::StorageClass::kPrivate, &s_type);
 
   auto ptr_var = make_var("ptr_var", ast::StorageClass::kPrivate, &ptr);
-  ptr_var->set_constructor(std::make_unique<ast::MemberAccessorExpression>(
-      make_expr("b"), make_expr("a")));
+  ptr_var->set_constructor(
+      create<ast::MemberAccessorExpression>(make_expr("b"), make_expr("a")));
 
   auto expr = call_expr("arrayLength", "ptr_var");
 
-  td.RegisterVariableForTesting(var.get());
-  td.RegisterVariableForTesting(ptr_var.get());
+  td.RegisterVariableForTesting(var);
+  td.RegisterVariableForTesting(ptr_var);
 
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
 
-  ast::Function func("a_func", {}, &void_type);
+  ast::Function func("a_func", {}, &void_type, nullptr);
 
   ASSERT_TRUE(b.GenerateFunction(&func)) << b.error();
-  ASSERT_TRUE(b.GenerateGlobalVariable(var.get())) << b.error();
+  ASSERT_TRUE(b.GenerateGlobalVariable(var)) << b.error();
   EXPECT_EQ(b.GenerateExpression(&expr), 11u) << b.error();
 
   EXPECT_EQ(DumpInstructions(b.types()), R"( ... )");

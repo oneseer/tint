@@ -16,6 +16,7 @@
 
 #include "gtest/gtest.h"
 #include "src/ast/bool_literal.h"
+#include "src/ast/context.h"
 #include "src/ast/discard_statement.h"
 #include "src/ast/if_statement.h"
 #include "src/ast/scalar_constructor_expression.h"
@@ -25,27 +26,29 @@ namespace tint {
 namespace ast {
 namespace {
 
-using ElseStatementTest = testing::Test;
+class ElseStatementTest : public testing::Test {
+ protected:
+  ast::Context ctx;
+};
 
 TEST_F(ElseStatementTest, Creation) {
   ast::type::BoolType bool_type;
-  auto cond = std::make_unique<ScalarConstructorExpression>(
-      std::make_unique<BoolLiteral>(&bool_type, true));
-  auto body = std::make_unique<BlockStatement>();
-  body->append(std::make_unique<DiscardStatement>());
+  auto cond = ctx.create<ScalarConstructorExpression>(
+      ctx.create<BoolLiteral>(&bool_type, true));
+  auto body = ctx.create<BlockStatement>();
+  body->append(ctx.create<DiscardStatement>());
 
-  auto* cond_ptr = cond.get();
-  auto* discard_ptr = body->get(0);
+  auto* discard = body->get(0);
 
-  ElseStatement e(std::move(cond), std::move(body));
-  EXPECT_EQ(e.condition(), cond_ptr);
+  ElseStatement e(cond, body);
+  EXPECT_EQ(e.condition(), cond);
   ASSERT_EQ(e.body()->size(), 1u);
-  EXPECT_EQ(e.body()->get(0), discard_ptr);
+  EXPECT_EQ(e.body()->get(0), discard);
 }
 
 TEST_F(ElseStatementTest, Creation_WithSource) {
   ElseStatement e(Source{Source::Location{20, 2}},
-                  std::make_unique<BlockStatement>());
+                  ctx.create<BlockStatement>());
   auto src = e.source();
   EXPECT_EQ(src.range.begin.line, 20u);
   EXPECT_EQ(src.range.begin.column, 2u);
@@ -58,9 +61,9 @@ TEST_F(ElseStatementTest, IsElse) {
 
 TEST_F(ElseStatementTest, HasCondition) {
   ast::type::BoolType bool_type;
-  auto cond = std::make_unique<ScalarConstructorExpression>(
-      std::make_unique<BoolLiteral>(&bool_type, true));
-  ElseStatement e(std::move(cond), std::make_unique<BlockStatement>());
+  auto cond = ctx.create<ScalarConstructorExpression>(
+      ctx.create<BoolLiteral>(&bool_type, true));
+  ElseStatement e(cond, ctx.create<BlockStatement>());
   EXPECT_TRUE(e.HasCondition());
 }
 
@@ -75,44 +78,44 @@ TEST_F(ElseStatementTest, IsValid) {
 }
 
 TEST_F(ElseStatementTest, IsValid_WithBody) {
-  auto body = std::make_unique<BlockStatement>();
-  body->append(std::make_unique<DiscardStatement>());
+  auto body = ctx.create<BlockStatement>();
+  body->append(ctx.create<DiscardStatement>());
 
-  ElseStatement e(std::move(body));
+  ElseStatement e(body);
   EXPECT_TRUE(e.IsValid());
 }
 
 TEST_F(ElseStatementTest, IsValid_WithNullBodyStatement) {
-  auto body = std::make_unique<BlockStatement>();
-  body->append(std::make_unique<DiscardStatement>());
+  auto body = ctx.create<BlockStatement>();
+  body->append(ctx.create<DiscardStatement>());
   body->append(nullptr);
 
-  ElseStatement e(std::move(body));
+  ElseStatement e(body);
   EXPECT_FALSE(e.IsValid());
 }
 
 TEST_F(ElseStatementTest, IsValid_InvalidCondition) {
-  auto cond = std::make_unique<ScalarConstructorExpression>();
-  ElseStatement e(std::move(cond), std::make_unique<BlockStatement>());
+  auto cond = ctx.create<ScalarConstructorExpression>();
+  ElseStatement e(cond, ctx.create<BlockStatement>());
   EXPECT_FALSE(e.IsValid());
 }
 
 TEST_F(ElseStatementTest, IsValid_InvalidBodyStatement) {
-  auto body = std::make_unique<BlockStatement>();
-  body->append(std::make_unique<IfStatement>());
+  auto body = ctx.create<BlockStatement>();
+  body->append(ctx.create<IfStatement>(nullptr, nullptr));
 
-  ElseStatement e(std::move(body));
+  ElseStatement e(body);
   EXPECT_FALSE(e.IsValid());
 }
 
 TEST_F(ElseStatementTest, ToStr) {
   ast::type::BoolType bool_type;
-  auto cond = std::make_unique<ScalarConstructorExpression>(
-      std::make_unique<BoolLiteral>(&bool_type, true));
-  auto body = std::make_unique<BlockStatement>();
-  body->append(std::make_unique<DiscardStatement>());
+  auto cond = ctx.create<ScalarConstructorExpression>(
+      ctx.create<BoolLiteral>(&bool_type, true));
+  auto body = ctx.create<BlockStatement>();
+  body->append(ctx.create<DiscardStatement>());
 
-  ElseStatement e(std::move(cond), std::move(body));
+  ElseStatement e(cond, body);
   std::ostringstream out;
   e.to_str(out, 2);
   EXPECT_EQ(out.str(), R"(  Else{
@@ -127,10 +130,10 @@ TEST_F(ElseStatementTest, ToStr) {
 }
 
 TEST_F(ElseStatementTest, ToStr_NoCondition) {
-  auto body = std::make_unique<BlockStatement>();
-  body->append(std::make_unique<DiscardStatement>());
+  auto body = ctx.create<BlockStatement>();
+  body->append(ctx.create<DiscardStatement>());
 
-  ElseStatement e(std::move(body));
+  ElseStatement e(body);
   std::ostringstream out;
   e.to_str(out, 2);
   EXPECT_EQ(out.str(), R"(  Else{

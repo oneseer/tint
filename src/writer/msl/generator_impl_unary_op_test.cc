@@ -19,12 +19,29 @@
 #include "src/ast/identifier_expression.h"
 #include "src/ast/module.h"
 #include "src/ast/unary_op_expression.h"
+#include "src/context.h"
 #include "src/writer/msl/generator_impl.h"
 
 namespace tint {
 namespace writer {
 namespace msl {
 namespace {
+
+class MslGeneratorImplTest : public testing::Test {
+ protected:
+  template <typename T, typename... ARGS>
+  T* create(ARGS&&... args) {
+    return ctx.create<T>(std::forward<ARGS>(args)...);
+  }
+
+  Context ctx;
+  ast::Module mod;
+  GeneratorImpl g{&mod};
+};
+
+template <typename T>
+class MslGeneratorImplTestWithParam : public MslGeneratorImplTest,
+                                      public testing::WithParamInterface<T> {};
 
 struct UnaryOpData {
   const char* name;
@@ -34,15 +51,13 @@ inline std::ostream& operator<<(std::ostream& out, UnaryOpData data) {
   out << data.op;
   return out;
 }
-using MslUnaryOpTest = testing::TestWithParam<UnaryOpData>;
+using MslUnaryOpTest = MslGeneratorImplTestWithParam<UnaryOpData>;
 TEST_P(MslUnaryOpTest, Emit) {
   auto params = GetParam();
 
-  auto expr = std::make_unique<ast::IdentifierExpression>("expr");
+  auto expr = create<ast::IdentifierExpression>("expr");
   ast::UnaryOpExpression op(params.op, std::move(expr));
 
-  ast::Module m;
-  GeneratorImpl g(&m);
   ASSERT_TRUE(g.EmitExpression(&op)) << g.error();
   EXPECT_EQ(g.result(), std::string(params.name) + "(expr)");
 }

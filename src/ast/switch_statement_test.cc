@@ -18,6 +18,7 @@
 
 #include "gtest/gtest.h"
 #include "src/ast/case_statement.h"
+#include "src/ast/context.h"
 #include "src/ast/identifier_expression.h"
 #include "src/ast/sint_literal.h"
 #include "src/ast/type/i32_type.h"
@@ -26,32 +27,36 @@ namespace tint {
 namespace ast {
 namespace {
 
-using SwitchStatementTest = testing::Test;
+class SwitchStatementTest : public testing::Test {
+ protected:
+  template <typename T, typename... ARGS>
+  T* create(ARGS&&... args) {
+    return ctx.create<T>(std::forward<ARGS>(args)...);
+  }
+
+  ast::Context ctx;
+};
 
 TEST_F(SwitchStatementTest, Creation) {
   ast::type::I32Type i32;
 
   CaseSelectorList lit;
-  lit.push_back(std::make_unique<SintLiteral>(&i32, 1));
+  lit.push_back(create<SintLiteral>(&i32, 1));
 
-  auto ident = std::make_unique<IdentifierExpression>("ident");
+  auto ident = create<IdentifierExpression>("ident");
   CaseStatementList body;
-  body.push_back(std::make_unique<CaseStatement>(
-      std::move(lit), std::make_unique<ast::BlockStatement>()));
+  body.push_back(create<CaseStatement>(lit, create<ast::BlockStatement>()));
 
-  auto* ident_ptr = ident.get();
-  auto* case_ptr = body[0].get();
-
-  SwitchStatement stmt(std::move(ident), std::move(body));
-  EXPECT_EQ(stmt.condition(), ident_ptr);
+  SwitchStatement stmt(ident, body);
+  EXPECT_EQ(stmt.condition(), ident);
   ASSERT_EQ(stmt.body().size(), 1u);
-  EXPECT_EQ(stmt.body()[0].get(), case_ptr);
+  EXPECT_EQ(stmt.body()[0], body[0]);
 }
 
 TEST_F(SwitchStatementTest, Creation_WithSource) {
-  auto ident = std::make_unique<IdentifierExpression>("ident");
+  auto ident = create<IdentifierExpression>("ident");
 
-  SwitchStatement stmt(Source{Source::Location{20, 2}}, std::move(ident),
+  SwitchStatement stmt(Source{Source::Location{20, 2}}, ident,
                        CaseStatementList());
   auto src = stmt.source();
   EXPECT_EQ(src.range.begin.line, 20u);
@@ -67,14 +72,13 @@ TEST_F(SwitchStatementTest, IsValid) {
   ast::type::I32Type i32;
 
   CaseSelectorList lit;
-  lit.push_back(std::make_unique<SintLiteral>(&i32, 2));
+  lit.push_back(create<SintLiteral>(&i32, 2));
 
-  auto ident = std::make_unique<IdentifierExpression>("ident");
+  auto ident = create<IdentifierExpression>("ident");
   CaseStatementList body;
-  body.push_back(std::make_unique<CaseStatement>(
-      std::move(lit), std::make_unique<ast::BlockStatement>()));
+  body.push_back(create<CaseStatement>(lit, create<ast::BlockStatement>()));
 
-  SwitchStatement stmt(std::move(ident), std::move(body));
+  SwitchStatement stmt(ident, body);
   EXPECT_TRUE(stmt.IsValid());
 }
 
@@ -82,14 +86,13 @@ TEST_F(SwitchStatementTest, IsValid_Null_Condition) {
   ast::type::I32Type i32;
 
   CaseSelectorList lit;
-  lit.push_back(std::make_unique<SintLiteral>(&i32, 2));
+  lit.push_back(create<SintLiteral>(&i32, 2));
 
   CaseStatementList body;
-  body.push_back(std::make_unique<CaseStatement>(
-      std::move(lit), std::make_unique<ast::BlockStatement>()));
+  body.push_back(create<CaseStatement>(lit, create<ast::BlockStatement>()));
 
   SwitchStatement stmt;
-  stmt.set_body(std::move(body));
+  stmt.set_body(body);
   EXPECT_FALSE(stmt.IsValid());
 }
 
@@ -97,14 +100,13 @@ TEST_F(SwitchStatementTest, IsValid_Invalid_Condition) {
   ast::type::I32Type i32;
 
   CaseSelectorList lit;
-  lit.push_back(std::make_unique<SintLiteral>(&i32, 2));
+  lit.push_back(create<SintLiteral>(&i32, 2));
 
-  auto ident = std::make_unique<IdentifierExpression>("");
+  auto ident = create<IdentifierExpression>("");
   CaseStatementList body;
-  body.push_back(std::make_unique<CaseStatement>(
-      std::move(lit), std::make_unique<ast::BlockStatement>()));
+  body.push_back(create<CaseStatement>(lit, create<ast::BlockStatement>()));
 
-  SwitchStatement stmt(std::move(ident), std::move(body));
+  SwitchStatement stmt(ident, body);
   EXPECT_FALSE(stmt.IsValid());
 }
 
@@ -112,36 +114,34 @@ TEST_F(SwitchStatementTest, IsValid_Null_BodyStatement) {
   ast::type::I32Type i32;
 
   CaseSelectorList lit;
-  lit.push_back(std::make_unique<SintLiteral>(&i32, 2));
+  lit.push_back(create<SintLiteral>(&i32, 2));
 
-  auto ident = std::make_unique<IdentifierExpression>("ident");
+  auto ident = create<IdentifierExpression>("ident");
   CaseStatementList body;
-  body.push_back(std::make_unique<CaseStatement>(
-      std::move(lit), std::make_unique<ast::BlockStatement>()));
+  body.push_back(create<CaseStatement>(lit, create<ast::BlockStatement>()));
   body.push_back(nullptr);
 
-  SwitchStatement stmt(std::move(ident), std::move(body));
+  SwitchStatement stmt(ident, body);
   EXPECT_FALSE(stmt.IsValid());
 }
 
 TEST_F(SwitchStatementTest, IsValid_Invalid_BodyStatement) {
-  auto ident = std::make_unique<IdentifierExpression>("ident");
+  auto ident = create<IdentifierExpression>("ident");
 
-  auto case_body = std::make_unique<ast::BlockStatement>();
+  auto case_body = create<ast::BlockStatement>();
   case_body->append(nullptr);
 
   CaseStatementList body;
-  body.push_back(std::make_unique<CaseStatement>(CaseSelectorList{},
-                                                 std::move(case_body)));
+  body.push_back(create<CaseStatement>(CaseSelectorList{}, case_body));
 
-  SwitchStatement stmt(std::move(ident), std::move(body));
+  SwitchStatement stmt(ident, body);
   EXPECT_FALSE(stmt.IsValid());
 }
 
 TEST_F(SwitchStatementTest, ToStr_Empty) {
-  auto ident = std::make_unique<IdentifierExpression>("ident");
+  auto ident = create<IdentifierExpression>("ident");
 
-  SwitchStatement stmt(std::move(ident), {});
+  SwitchStatement stmt(ident, {});
   std::ostringstream out;
   stmt.to_str(out, 2);
   EXPECT_EQ(out.str(), R"(  Switch{
@@ -156,14 +156,13 @@ TEST_F(SwitchStatementTest, ToStr) {
   ast::type::I32Type i32;
 
   CaseSelectorList lit;
-  lit.push_back(std::make_unique<SintLiteral>(&i32, 2));
+  lit.push_back(create<SintLiteral>(&i32, 2));
 
-  auto ident = std::make_unique<IdentifierExpression>("ident");
+  auto ident = create<IdentifierExpression>("ident");
   CaseStatementList body;
-  body.push_back(std::make_unique<CaseStatement>(
-      std::move(lit), std::make_unique<ast::BlockStatement>()));
+  body.push_back(create<CaseStatement>(lit, create<ast::BlockStatement>()));
 
-  SwitchStatement stmt(std::move(ident), std::move(body));
+  SwitchStatement stmt(ident, body);
   std::ostringstream out;
   stmt.to_str(out, 2);
   EXPECT_EQ(out.str(), R"(  Switch{

@@ -15,6 +15,7 @@
 #ifndef SRC_CONTEXT_H_
 #define SRC_CONTEXT_H_
 
+#include "src/ast/context.h"
 #include "src/type_manager.h"
 
 namespace tint {
@@ -33,8 +34,14 @@ class Context {
   /// @returns the Type Manager
   TypeManager& type_mgr() { return type_mgr_; }
 
+  template <typename T, typename... ARGS>
+  T* create(ARGS&&... args) {
+    return ast_.create<T>(std::forward<ARGS>(args)...);
+  }
+
  private:
   TypeManager type_mgr_;
+  ast::Context ast_;
 };
 
 }  // namespace tint

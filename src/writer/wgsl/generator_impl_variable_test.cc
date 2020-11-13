@@ -18,6 +18,7 @@
 #include "src/ast/binding_decoration.h"
 #include "src/ast/builtin_decoration.h"
 #include "src/ast/constant_id_decoration.h"
+#include "src/ast/context.h"
 #include "src/ast/decorated_variable.h"
 #include "src/ast/location_decoration.h"
 #include "src/ast/set_decoration.h"
@@ -30,13 +31,21 @@ namespace writer {
 namespace wgsl {
 namespace {
 
-using WgslGeneratorImplTest = testing::Test;
+class WgslGeneratorImplTest : public testing::Test {
+ protected:
+  template <typename T, typename... ARGS>
+  T* create(ARGS&&... args) {
+    return ast_.create<T>(std::forward<ARGS>(args)...);
+  }
+
+  ast::Context ast_;
+  GeneratorImpl g;
+};
 
 TEST_F(WgslGeneratorImplTest, EmitVariable) {
   ast::type::F32Type f32;
   ast::Variable v("a", ast::StorageClass::kNone, &f32);
 
-  GeneratorImpl g;
   ASSERT_TRUE(g.EmitVariable(&v)) << g.error();
   EXPECT_EQ(g.result(), R"(var a : f32;
 )");
@@ -46,7 +55,6 @@ TEST_F(WgslGeneratorImplTest, EmitVariable_StorageClass) {
   ast::type::F32Type f32;
   ast::Variable v("a", ast::StorageClass::kInput, &f32);
 
-  GeneratorImpl g;
   ASSERT_TRUE(g.EmitVariable(&v)) << g.error();
   EXPECT_EQ(g.result(), R"(var<in> a : f32;
 )");
@@ -56,14 +64,13 @@ TEST_F(WgslGeneratorImplTest, EmitVariable_Decorated) {
   ast::type::F32Type f32;
 
   ast::VariableDecorationList decos;
-  decos.push_back(std::make_unique<ast::LocationDecoration>(2, Source{}));
+  decos.push_back(create<ast::LocationDecoration>(2, Source{}));
 
   ast::DecoratedVariable dv;
   dv.set_name("a");
   dv.set_type(&f32);
   dv.set_decorations(std::move(decos));
 
-  GeneratorImpl g;
   ASSERT_TRUE(g.EmitVariable(&dv)) << g.error();
   EXPECT_EQ(g.result(), R"([[location(2)]] var a : f32;
 )");
@@ -73,19 +80,18 @@ TEST_F(WgslGeneratorImplTest, EmitVariable_Decorated_Multiple) {
   ast::type::F32Type f32;
 
   ast::VariableDecorationList decos;
-  decos.push_back(std::make_unique<ast::BuiltinDecoration>(
-      ast::Builtin::kPosition, Source{}));
-  decos.push_back(std::make_unique<ast::BindingDecoration>(0, Source{}));
-  decos.push_back(std::make_unique<ast::SetDecoration>(1, Source{}));
-  decos.push_back(std::make_unique<ast::LocationDecoration>(2, Source{}));
-  decos.push_back(std::make_unique<ast::ConstantIdDecoration>(42, Source{}));
+  decos.push_back(
+      create<ast::BuiltinDecoration>(ast::Builtin::kPosition, Source{}));
+  decos.push_back(create<ast::BindingDecoration>(0, Source{}));
+  decos.push_back(create<ast::SetDecoration>(1, Source{}));
+  decos.push_back(create<ast::LocationDecoration>(2, Source{}));
+  decos.push_back(create<ast::ConstantIdDecoration>(42, Source{}));
 
   ast::DecoratedVariable dv;
   dv.set_name("a");
   dv.set_type(&f32);
   dv.set_decorations(std::move(decos));
 
-  GeneratorImpl g;
   ASSERT_TRUE(g.EmitVariable(&dv)) << g.error();
   EXPECT_EQ(
       g.result(),
@@ -94,27 +100,25 @@ TEST_F(WgslGeneratorImplTest, EmitVariable_Decorated_Multiple) {
 }
 
 TEST_F(WgslGeneratorImplTest, EmitVariable_Constructor) {
-  auto ident = std::make_unique<ast::IdentifierExpression>("initializer");
+  auto ident = create<ast::IdentifierExpression>("initializer");
 
   ast::type::F32Type f32;
   ast::Variable v("a", ast::StorageClass::kNone, &f32);
   v.set_constructor(std::move(ident));
 
-  GeneratorImpl g;
   ASSERT_TRUE(g.EmitVariable(&v)) << g.error();
   EXPECT_EQ(g.result(), R"(var a : f32 = initializer;
 )");
 }
 
 TEST_F(WgslGeneratorImplTest, EmitVariable_Const) {
-  auto ident = std::make_unique<ast::IdentifierExpression>("initializer");
+  auto ident = create<ast::IdentifierExpression>("initializer");
 
   ast::type::F32Type f32;
   ast::Variable v("a", ast::StorageClass::kNone, &f32);
   v.set_constructor(std::move(ident));
   v.set_is_const(true);
 
-  GeneratorImpl g;
   ASSERT_TRUE(g.EmitVariable(&v)) << g.error();
   EXPECT_EQ(g.result(), R"(const a : f32 = initializer;
 )");

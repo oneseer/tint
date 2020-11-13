@@ -36,7 +36,17 @@ namespace writer {
 namespace spirv {
 namespace {
 
-using BuilderTest = testing::Test;
+class BuilderTest : public testing::Test {
+ protected:
+  template <typename T, typename... ARGS>
+  T* create(ARGS&&... args) {
+    return ctx.create<T>(std::forward<ARGS>(args)...);
+  }
+
+  Context ctx;
+  ast::Module mod;
+  TypeDeterminer td{&ctx, &mod};
+};
 
 TEST_F(BuilderTest, Expression_Call) {
   ast::type::F32Type f32;
@@ -44,34 +54,27 @@ TEST_F(BuilderTest, Expression_Call) {
 
   ast::VariableList func_params;
   func_params.push_back(
-      std::make_unique<ast::Variable>("a", ast::StorageClass::kFunction, &f32));
+      create<ast::Variable>("a", ast::StorageClass::kFunction, &f32));
   func_params.push_back(
-      std::make_unique<ast::Variable>("b", ast::StorageClass::kFunction, &f32));
+      create<ast::Variable>("b", ast::StorageClass::kFunction, &f32));
 
-  ast::Function a_func("a_func", std::move(func_params), &f32);
+  auto body = create<ast::BlockStatement>();
+  body->append(create<ast::ReturnStatement>(create<ast::BinaryExpression>(
+      ast::BinaryOp::kAdd, create<ast::IdentifierExpression>("a"),
+      create<ast::IdentifierExpression>("b"))));
+  ast::Function a_func("a_func", std::move(func_params), &f32, body);
 
-  auto body = std::make_unique<ast::BlockStatement>();
-  body->append(std::make_unique<ast::ReturnStatement>(
-      std::make_unique<ast::BinaryExpression>(
-          ast::BinaryOp::kAdd, std::make_unique<ast::IdentifierExpression>("a"),
-          std::make_unique<ast::IdentifierExpression>("b"))));
-  a_func.set_body(std::move(body));
-
-  ast::Function func("main", {}, &void_type);
+  ast::Function func("main", {}, &void_type, nullptr);
 
   ast::ExpressionList call_params;
-  call_params.push_back(std::make_unique<ast::ScalarConstructorExpression>(
-      std::make_unique<ast::FloatLiteral>(&f32, 1.f)));
-  call_params.push_back(std::make_unique<ast::ScalarConstructorExpression>(
-      std::make_unique<ast::FloatLiteral>(&f32, 1.f)));
+  call_params.push_back(create<ast::ScalarConstructorExpression>(
+      create<ast::FloatLiteral>(&f32, 1.f)));
+  call_params.push_back(create<ast::ScalarConstructorExpression>(
+      create<ast::FloatLiteral>(&f32, 1.f)));
 
-  ast::CallExpression expr(
-      std::make_unique<ast::IdentifierExpression>("a_func"),
-      std::move(call_params));
+  ast::CallExpression expr(create<ast::IdentifierExpression>("a_func"),
+                           std::move(call_params));
 
-  Context ctx;
-  ast::Module mod;
-  TypeDeterminer td(&ctx, &mod);
   ASSERT_TRUE(td.DetermineFunction(&func)) << td.error();
   ASSERT_TRUE(td.DetermineFunction(&a_func)) << td.error();
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
@@ -112,34 +115,27 @@ TEST_F(BuilderTest, Statement_Call) {
 
   ast::VariableList func_params;
   func_params.push_back(
-      std::make_unique<ast::Variable>("a", ast::StorageClass::kFunction, &f32));
+      create<ast::Variable>("a", ast::StorageClass::kFunction, &f32));
   func_params.push_back(
-      std::make_unique<ast::Variable>("b", ast::StorageClass::kFunction, &f32));
+      create<ast::Variable>("b", ast::StorageClass::kFunction, &f32));
 
-  ast::Function a_func("a_func", std::move(func_params), &void_type);
+  auto body = create<ast::BlockStatement>();
+  body->append(create<ast::ReturnStatement>(create<ast::BinaryExpression>(
+      ast::BinaryOp::kAdd, create<ast::IdentifierExpression>("a"),
+      create<ast::IdentifierExpression>("b"))));
+  ast::Function a_func("a_func", std::move(func_params), &void_type, body);
 
-  auto body = std::make_unique<ast::BlockStatement>();
-  body->append(std::make_unique<ast::ReturnStatement>(
-      std::make_unique<ast::BinaryExpression>(
-          ast::BinaryOp::kAdd, std::make_unique<ast::IdentifierExpression>("a"),
-          std::make_unique<ast::IdentifierExpression>("b"))));
-  a_func.set_body(std::move(body));
-
-  ast::Function func("main", {}, &void_type);
+  ast::Function func("main", {}, &void_type, nullptr);
 
   ast::ExpressionList call_params;
-  call_params.push_back(std::make_unique<ast::ScalarConstructorExpression>(
-      std::make_unique<ast::FloatLiteral>(&f32, 1.f)));
-  call_params.push_back(std::make_unique<ast::ScalarConstructorExpression>(
-      std::make_unique<ast::FloatLiteral>(&f32, 1.f)));
+  call_params.push_back(create<ast::ScalarConstructorExpression>(
+      create<ast::FloatLiteral>(&f32, 1.f)));
+  call_params.push_back(create<ast::ScalarConstructorExpression>(
+      create<ast::FloatLiteral>(&f32, 1.f)));
 
-  ast::CallStatement expr(std::make_unique<ast::CallExpression>(
-      std::make_unique<ast::IdentifierExpression>("a_func"),
-      std::move(call_params)));
+  ast::CallStatement expr(create<ast::CallExpression>(
+      create<ast::IdentifierExpression>("a_func"), std::move(call_params)));
 
-  Context ctx;
-  ast::Module mod;
-  TypeDeterminer td(&ctx, &mod);
   ASSERT_TRUE(td.DetermineFunction(&func)) << td.error();
   ASSERT_TRUE(td.DetermineFunction(&a_func)) << td.error();
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();

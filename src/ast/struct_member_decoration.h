@@ -40,8 +40,10 @@ class StructMemberDecoration : public Decoration {
   /// @returns the decoration as an offset decoration
   StructMemberOffsetDecoration* AsOffset();
 
-  /// @returns the decoration as a string
-  virtual std::string to_str() const = 0;
+  /// Outputs the decoration to the given stream
+  /// @param out the stream to write to
+  /// @param indent number of spaces to indent the node when writing
+  void to_str(std::ostream& out, size_t indent) const override;
 
  protected:
   /// Constructor
@@ -49,9 +51,8 @@ class StructMemberDecoration : public Decoration {
   explicit StructMemberDecoration(const Source& source);
 };
 
-/// A list of unique struct member decorations
-using StructMemberDecorationList =
-    std::vector<std::unique_ptr<StructMemberDecoration>>;
+/// A list of struct member decorations
+using StructMemberDecorationList = std::vector<StructMemberDecoration*>;
 
 }  // namespace ast
 }  // namespace tint

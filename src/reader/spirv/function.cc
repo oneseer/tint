@@ -487,12 +487,12 @@ FunctionEmitter::StatementBlock::StatementBlock(
     const Construct* construct,
     uint32_t end_id,
     CompletionAction completion_action,
-    std::unique_ptr<ast::BlockStatement> statements,
+    ast::BlockStatement* statements,
     std::unique_ptr<ast::CaseStatementList> cases)
     : construct_(construct),
       end_id_(end_id),
       completion_action_(completion_action),
-      statements_(std::move(statements)),
+      statements_(statements),
       cases_(std::move(cases)) {}
 
 FunctionEmitter::StatementBlock::StatementBlock(StatementBlock&&) = default;
@@ -502,60 +502,55 @@ FunctionEmitter::StatementBlock::~StatementBlock() = default;
 void FunctionEmitter::PushNewStatementBlock(const Construct* construct,
                                             uint32_t end_id,
                                             CompletionAction action) {
-  statements_stack_.emplace_back(
-      StatementBlock{construct, end_id, action,
-                     std::make_unique<ast::BlockStatement>(), nullptr});
+  auto& ctx = parser_impl_.context();
+  statements_stack_.emplace_back(StatementBlock{
+      construct, end_id, action, ctx.create<ast::BlockStatement>(), nullptr});
 }
 
 void FunctionEmitter::PushGuard(const std::string& guard_name,
                                 uint32_t end_id) {
   assert(!statements_stack_.empty());
   assert(!guard_name.empty());
+  auto& ctx = parser_impl_.context();
   // Guard control flow by the guard variable.  Introduce a new
   // if-selection with a then-clause ending at the same block
   // as the statement block at the top of the stack.
   const auto& top = statements_stack_.back();
-  auto* const guard_stmt =
-      AddStatement(std::make_unique<ast::IfStatement>())->AsIf();
-  guard_stmt->set_condition(
-      std::make_unique<ast::IdentifierExpression>(guard_name));
-  PushNewStatementBlock(top.construct_, end_id,
-                        [guard_stmt](StatementBlock* s) {
-                          guard_stmt->set_body(std::move(s->statements_));
-                        });
+  PushNewStatementBlock(top.construct_, end_id, [&](StatementBlock* s) {
+    auto cond = ctx.create<ast::IdentifierExpression>(guard_name);
+    auto body = s->statements_;
+    AddStatement(ctx.create<ast::IfStatement>(cond, body));
+  });
 }
 
 void FunctionEmitter::PushTrueGuard(uint32_t end_id) {
   assert(!statements_stack_.empty());
+  auto& ctx = parser_impl_.context();
   const auto& top = statements_stack_.back();
-  auto* const guard_stmt =
-      AddStatement(std::make_unique<ast::IfStatement>())->AsIf();
-  guard_stmt->set_condition(MakeTrue());
-  PushNewStatementBlock(top.construct_, end_id,
-                        [guard_stmt](StatementBlock* s) {
-                          guard_stmt->set_body(std::move(s->statements_));
-                        });
+  PushNewStatementBlock(top.construct_, end_id, [&](StatementBlock* s) {
+    auto condition = MakeTrue();
+    auto body = s->statements_;
+    AddStatement(ctx.create<ast::IfStatement>(condition, body));
+  });
 }
 
 const ast::BlockStatement* FunctionEmitter::ast_body() {
   assert(!statements_stack_.empty());
-  return statements_stack_[0].statements_.get();
+  return statements_stack_[0].statements_;
 }
 
-ast::Statement* FunctionEmitter::AddStatement(
-    std::unique_ptr<ast::Statement> statement) {
+ast::Statement* FunctionEmitter::AddStatement(ast::Statement* statement) {
   assert(!statements_stack_.empty());
-  auto* result = statement.get();
-  if (result != nullptr) {
-    statements_stack_.back().statements_->append(std::move(statement));
+  if (statement != nullptr) {
+    statements_stack_.back().statements_->append(statement);
   }
-  return result;
+  return statement;
 }
 
 ast::Statement* FunctionEmitter::AddStatementForInstruction(
-    std::unique_ptr<ast::Statement> statement,
+    ast::Statement* statement,
     const spvtools::opt::Instruction& inst) {
-  auto* node = AddStatement(std::move(statement));
+  auto* node = AddStatement(statement);
   ApplySourceForInstruction(node, inst);
   return node;
 }
@@ -604,6 +599,8 @@ bool FunctionEmitter::EmitFunctionDeclaration() {
     return false;
   }
 
+  auto& ctx = parser_impl_.context();
+
   std::string name;
   if (ep_info_ == nullptr) {
     name = namer_.Name(function_.result_id());
@@ -645,15 +642,15 @@ bool FunctionEmitter::EmitFunctionDeclaration() {
     return false;
   }
 
-  auto ast_fn =
-      std::make_unique<ast::Function>(name, std::move(ast_params), ret_ty);
+  auto ast_fn = ctx.create<ast::Function>(name, std::move(ast_params), ret_ty,
+                                          ctx.create<ast::BlockStatement>());
 
   if (ep_info_ != nullptr) {
     ast_fn->add_decoration(
-        std::make_unique<ast::StageDecoration>(ep_info_->stage, Source{}));
+        ctx.create<ast::StageDecoration>(ep_info_->stage, Source{}));
   }
 
-  ast_module_.AddFunction(std::move(ast_fn));
+  ast_module_.AddFunction(ast_fn);
 
   return success();
 }
@@ -1684,6 +1681,9 @@ bool FunctionEmitter::EmitFunctionVariables() {
   if (failed()) {
     return false;
   }
+
+  auto& ctx = parser_impl_.context();
+
   for (auto& inst : *function_.entry()) {
     if (inst.opcode() != SpvOpVariable) {
       continue;
@@ -1702,8 +1702,7 @@ bool FunctionEmitter::EmitFunctionVariables() {
           parser_impl_.MakeConstantExpression(inst.GetSingleWordInOperand(1))
               .expr);
     }
-    auto var_decl_stmt =
-        std::make_unique<ast::VariableDeclStatement>(std::move(var));
+    auto var_decl_stmt = ctx.create<ast::VariableDeclStatement>(std::move(var));
     AddStatementForInstruction(std::move(var_decl_stmt), inst);
     // Save this as an already-named value.
     identifier_values_.insert(inst.result_id());
@@ -1715,10 +1714,13 @@ TypedExpression FunctionEmitter::MakeExpression(uint32_t id) {
   if (failed()) {
     return {};
   }
+
+  auto& ctx = parser_impl_.context();
+
   if (identifier_values_.count(id) || parser_impl_.IsScalarSpecConstant(id)) {
-    return TypedExpression(
+    return TypedExpression{
         parser_impl_.ConvertType(def_use_mgr_->GetDef(id)->type_id()),
-        std::make_unique<ast::IdentifierExpression>(namer_.Name(id)));
+        ctx.create<ast::IdentifierExpression>(namer_.Name(id))};
   }
   if (singly_used_values_.count(id)) {
     auto expr = std::move(singly_used_values_[id]);
@@ -1737,9 +1739,9 @@ TypedExpression FunctionEmitter::MakeExpression(uint32_t id) {
   switch (inst->opcode()) {
     case SpvOpVariable:
       // This occurs for module-scope variables.
-      return TypedExpression(parser_impl_.ConvertType(inst->type_id()),
-                             std::make_unique<ast::IdentifierExpression>(
-                                 namer_.Name(inst->result_id())));
+      return TypedExpression{parser_impl_.ConvertType(inst->type_id()),
+                             ctx.create<ast::IdentifierExpression>(
+                                 namer_.Name(inst->result_id()))};
     default:
       break;
   }
@@ -1956,6 +1958,8 @@ bool FunctionEmitter::EmitBasicBlock(const BlockInfo& block_info) {
 }
 
 bool FunctionEmitter::EmitIfStart(const BlockInfo& block_info) {
+  auto& ctx = parser_impl_.context();
+
   // The block is the if-header block.  So its construct is the if construct.
   auto* construct = block_info.construct;
   assert(construct->kind == Construct::kIfSelection);
@@ -1968,20 +1972,22 @@ bool FunctionEmitter::EmitIfStart(const BlockInfo& block_info) {
   const std::string guard_name = block_info.flow_guard_name;
   if (!guard_name.empty()) {
     // Declare the guard variable just before the "if", initialized to true.
-    auto guard_var = std::make_unique<ast::Variable>(
+    auto guard_var = ctx.create<ast::Variable>(
         guard_name, ast::StorageClass::kFunction, parser_impl_.BoolType());
     guard_var->set_constructor(MakeTrue());
     auto guard_decl =
-        std::make_unique<ast::VariableDeclStatement>(std::move(guard_var));
+        ctx.create<ast::VariableDeclStatement>(std::move(guard_var));
     AddStatement(std::move(guard_decl));
   }
 
-  auto* const if_stmt =
-      AddStatement(std::make_unique<ast::IfStatement>())->AsIf();
   const auto condition_id =
       block_info.basic_block->terminator()->GetSingleWordInOperand(0);
+  auto cond = MakeExpression(condition_id).expr;
   // Generate the code for the condition.
-  if_stmt->set_condition(std::move(MakeExpression(condition_id).expr));
+  auto* const if_stmt =
+      AddStatement(
+          ctx.create<ast::IfStatement>(cond, ctx.create<ast::BlockStatement>()))
+          ->AsIf();
 
   // Compute the block IDs that should end the then-clause and the else-clause.
 
@@ -2030,16 +2036,16 @@ bool FunctionEmitter::EmitIfStart(const BlockInfo& block_info) {
     });
   };
 
-  auto push_else = [this, if_stmt, else_end, construct]() {
+  auto push_else = [&]() {
     // Push the else clause onto the stack first.
-    PushNewStatementBlock(construct, else_end, [if_stmt](StatementBlock* s) {
+    PushNewStatementBlock(construct, else_end, [&](StatementBlock* s) {
       // Only set the else-clause if there are statements to fill it.
       if (!s->statements_->empty()) {
         // The "else" consists of the statement list from the top of statments
         // stack, without an elseif condition.
         ast::ElseStatementList else_stmts;
-        else_stmts.emplace_back(std::make_unique<ast::ElseStatement>(
-            nullptr, std::move(s->statements_)));
+        else_stmts.emplace_back(
+            ctx.create<ast::ElseStatement>(nullptr, std::move(s->statements_)));
         if_stmt->set_else_statements(std::move(else_stmts));
       }
     });
@@ -2084,6 +2090,8 @@ bool FunctionEmitter::EmitIfStart(const BlockInfo& block_info) {
 }
 
 bool FunctionEmitter::EmitSwitchStart(const BlockInfo& block_info) {
+  auto& ctx = parser_impl_.context();
+
   // The block is the if-header block.  So its construct is the if construct.
   auto* construct = block_info.construct;
   assert(construct->kind == Construct::kSwitchSelection);
@@ -2091,7 +2099,7 @@ bool FunctionEmitter::EmitSwitchStart(const BlockInfo& block_info) {
   const auto* branch = block_info.basic_block->terminator();
 
   auto* const switch_stmt =
-      AddStatement(std::make_unique<ast::SwitchStatement>())->AsSwitch();
+      AddStatement(ctx.create<ast::SwitchStatement>())->AsSwitch();
   const auto selector_id = branch->GetSingleWordInOperand(0);
   // Generate the code for the selector.
   auto selector = MakeExpression(selector_id);
@@ -2149,8 +2157,9 @@ bool FunctionEmitter::EmitSwitchStart(const BlockInfo& block_info) {
   for (size_t i = last_clause_index;; --i) {
     // Create the case clause.  Temporarily put it in the wrong order
     // on the case statement list.
-    cases->emplace_back(std::make_unique<ast::CaseStatement>());
-    auto* clause = cases->back().get();
+    cases->emplace_back(
+        ctx.create<ast::CaseStatement>(ctx.create<ast::BlockStatement>()));
+    auto* clause = cases->back();
 
     // Create a list of integer literals for the selector values leading to
     // this case clause.
@@ -2166,10 +2175,10 @@ bool FunctionEmitter::EmitSwitchStart(const BlockInfo& block_info) {
         const uint32_t value32 = uint32_t(value & 0xFFFFFFFF);
         if (selector.type->is_unsigned_scalar_or_vector()) {
           selectors.emplace_back(
-              std::make_unique<ast::UintLiteral>(selector.type, value32));
+              ctx.create<ast::UintLiteral>(selector.type, value32));
         } else {
           selectors.emplace_back(
-              std::make_unique<ast::SintLiteral>(selector.type, value32));
+              ctx.create<ast::SintLiteral>(selector.type, value32));
         }
       }
       clause->set_selectors(std::move(selectors));
@@ -2186,9 +2195,10 @@ bool FunctionEmitter::EmitSwitchStart(const BlockInfo& block_info) {
     if ((default_info == clause_heads[i]) && has_selectors &&
         construct->ContainsPos(default_info->pos)) {
       // Generate a default clause with a just fallthrough.
-      auto stmts = std::make_unique<ast::BlockStatement>();
-      stmts->append(std::make_unique<ast::FallthroughStatement>());
-      auto case_stmt = std::make_unique<ast::CaseStatement>();
+      auto stmts = ctx.create<ast::BlockStatement>();
+      stmts->append(ctx.create<ast::FallthroughStatement>());
+      auto case_stmt =
+          ctx.create<ast::CaseStatement>(ctx.create<ast::BlockStatement>());
       case_stmt->set_body(std::move(stmts));
       cases->emplace_back(std::move(case_stmt));
     }
@@ -2206,10 +2216,11 @@ bool FunctionEmitter::EmitSwitchStart(const BlockInfo& block_info) {
 }
 
 bool FunctionEmitter::EmitLoopStart(const Construct* construct) {
-  auto* loop = AddStatement(std::make_unique<ast::LoopStatement>())->AsLoop();
-  PushNewStatementBlock(
-      construct, construct->end_id,
-      [loop](StatementBlock* s) { loop->set_body(std::move(s->statements_)); });
+  auto& ctx = parser_impl_.context();
+  PushNewStatementBlock(construct, construct->end_id, [&](StatementBlock* s) {
+    AddStatement(ctx.create<ast::LoopStatement>(
+        s->statements_, ctx.create<ast::BlockStatement>()));
+  });
   return success();
 }
 
@@ -2230,21 +2241,21 @@ bool FunctionEmitter::EmitContinuingStart(const Construct* construct) {
 }
 
 bool FunctionEmitter::EmitNormalTerminator(const BlockInfo& block_info) {
+  auto& ctx = parser_impl_.context();
   const auto& terminator = *(block_info.basic_block->terminator());
   switch (terminator.opcode()) {
     case SpvOpReturn:
-      AddStatement(std::make_unique<ast::ReturnStatement>());
+      AddStatement(ctx.create<ast::ReturnStatement>());
       return true;
     case SpvOpReturnValue: {
       auto value = MakeExpression(terminator.GetSingleWordInOperand(0));
-      AddStatement(
-          std::make_unique<ast::ReturnStatement>(std::move(value.expr)));
+      AddStatement(ctx.create<ast::ReturnStatement>(std::move(value.expr)));
     }
       return true;
     case SpvOpKill:
       // For now, assume SPIR-V OpKill has same semantics as WGSL discard.
       // TODO(dneto): https://github.com/gpuweb/gpuweb/issues/676
-      AddStatement(std::make_unique<ast::DiscardStatement>());
+      AddStatement(ctx.create<ast::DiscardStatement>());
       return true;
     case SpvOpUnreachable:
       // Translate as if it's a return. This avoids the problem where WGSL
@@ -2252,10 +2263,10 @@ bool FunctionEmitter::EmitNormalTerminator(const BlockInfo& block_info) {
       {
         const auto* result_type = type_mgr_->GetType(function_.type_id());
         if (result_type->AsVoid() != nullptr) {
-          AddStatement(std::make_unique<ast::ReturnStatement>());
+          AddStatement(ctx.create<ast::ReturnStatement>());
         } else {
           auto* ast_type = parser_impl_.ConvertType(function_.type_id());
-          AddStatement(std::make_unique<ast::ReturnStatement>(
+          AddStatement(ctx.create<ast::ReturnStatement>(
               parser_impl_.MakeNullValue(ast_type)));
         }
       }
@@ -2290,11 +2301,11 @@ bool FunctionEmitter::EmitNormalTerminator(const BlockInfo& block_info) {
       // The fallthrough case is special because WGSL requires the fallthrough
       // statement to be last in the case clause.
       if (true_kind == EdgeKind::kCaseFallThrough) {
-        return EmitConditionalCaseFallThrough(block_info, std::move(cond),
-                                              false_kind, *false_info, true);
+        return EmitConditionalCaseFallThrough(block_info, cond, false_kind,
+                                              *false_info, true);
       } else if (false_kind == EdgeKind::kCaseFallThrough) {
-        return EmitConditionalCaseFallThrough(block_info, std::move(cond),
-                                              true_kind, *true_info, false);
+        return EmitConditionalCaseFallThrough(block_info, cond, true_kind,
+                                              *true_info, false);
       }
 
       // At this point, at most one edge is kForward or kIfBreak.
@@ -2327,11 +2338,12 @@ bool FunctionEmitter::EmitNormalTerminator(const BlockInfo& block_info) {
   return success();
 }
 
-std::unique_ptr<ast::Statement> FunctionEmitter::MakeBranchDetailed(
+ast::Statement* FunctionEmitter::MakeBranchDetailed(
     const BlockInfo& src_info,
     const BlockInfo& dest_info,
     bool forced,
     std::string* flow_guard_name_ptr) const {
+  auto& ctx = parser_impl_.context();
   auto kind = src_info.succ_edge.find(dest_info.id)->second;
   switch (kind) {
     case EdgeKind::kBack:
@@ -2339,7 +2351,7 @@ std::unique_ptr<ast::Statement> FunctionEmitter::MakeBranchDetailed(
       break;
     case EdgeKind::kSwitchBreak: {
       if (forced) {
-        return std::make_unique<ast::BreakStatement>();
+        return ctx.create<ast::BreakStatement>();
       }
       // Unless forced, don't bother with a break at the end of a case/default
       // clause.
@@ -2364,10 +2376,10 @@ std::unique_ptr<ast::Statement> FunctionEmitter::MakeBranchDetailed(
         }
       }
       // We need a break.
-      return std::make_unique<ast::BreakStatement>();
+      return ctx.create<ast::BreakStatement>();
     }
     case EdgeKind::kLoopBreak:
-      return std::make_unique<ast::BreakStatement>();
+      return ctx.create<ast::BreakStatement>();
     case EdgeKind::kLoopContinue:
       // An unconditional continue to the next block is redundant and ugly.
       // Skip it in that case.
@@ -2375,7 +2387,7 @@ std::unique_ptr<ast::Statement> FunctionEmitter::MakeBranchDetailed(
         break;
       }
       // Otherwise, emit a regular continue statement.
-      return std::make_unique<ast::ContinueStatement>();
+      return ctx.create<ast::ContinueStatement>();
     case EdgeKind::kIfBreak: {
       const auto& flow_guard =
           GetBlockInfo(dest_info.header_for_merge)->flow_guard_name;
@@ -2384,9 +2396,8 @@ std::unique_ptr<ast::Statement> FunctionEmitter::MakeBranchDetailed(
           *flow_guard_name_ptr = flow_guard;
         }
         // Signal an exit from the branch.
-        return std::make_unique<ast::AssignmentStatement>(
-            std::make_unique<ast::IdentifierExpression>(flow_guard),
-            MakeFalse());
+        return ctx.create<ast::AssignmentStatement>(
+            ctx.create<ast::IdentifierExpression>(flow_guard), MakeFalse());
       }
 
       // For an unconditional branch, the break out to an if-selection
@@ -2394,34 +2405,34 @@ std::unique_ptr<ast::Statement> FunctionEmitter::MakeBranchDetailed(
       break;
     }
     case EdgeKind::kCaseFallThrough:
-      return std::make_unique<ast::FallthroughStatement>();
+      return ctx.create<ast::FallthroughStatement>();
     case EdgeKind::kForward:
       // Unconditional forward branch is implicit.
       break;
   }
-  return {nullptr};
+  return nullptr;
 }
 
-std::unique_ptr<ast::Statement> FunctionEmitter::MakeSimpleIf(
-    std::unique_ptr<ast::Expression> condition,
-    std::unique_ptr<ast::Statement> then_stmt,
-    std::unique_ptr<ast::Statement> else_stmt) const {
+ast::Statement* FunctionEmitter::MakeSimpleIf(ast::Expression* condition,
+                                              ast::Statement* then_stmt,
+                                              ast::Statement* else_stmt) const {
+  auto& ctx = parser_impl_.context();
   if ((then_stmt == nullptr) && (else_stmt == nullptr)) {
     return nullptr;
   }
-  auto if_stmt = std::make_unique<ast::IfStatement>();
-  if_stmt->set_condition(std::move(condition));
+  auto if_stmt = ctx.create<ast::IfStatement>(
+      condition, ctx.create<ast::BlockStatement>());
   if (then_stmt != nullptr) {
-    auto stmts = std::make_unique<ast::BlockStatement>();
+    auto stmts = ctx.create<ast::BlockStatement>();
     stmts->append(std::move(then_stmt));
     if_stmt->set_body(std::move(stmts));
   }
   if (else_stmt != nullptr) {
-    auto stmts = std::make_unique<ast::BlockStatement>();
+    auto stmts = ctx.create<ast::BlockStatement>();
     stmts->append(std::move(else_stmt));
     ast::ElseStatementList else_stmts;
     else_stmts.emplace_back(
-        std::make_unique<ast::ElseStatement>(nullptr, std::move(stmts)));
+        ctx.create<ast::ElseStatement>(nullptr, std::move(stmts)));
     if_stmt->set_else_statements(std::move(else_stmts));
   }
   return if_stmt;
@@ -2429,10 +2440,11 @@ std::unique_ptr<ast::Statement> FunctionEmitter::MakeSimpleIf(
 
 bool FunctionEmitter::EmitConditionalCaseFallThrough(
     const BlockInfo& src_info,
-    std::unique_ptr<ast::Expression> cond,
+    ast::Expression* cond,
     EdgeKind other_edge_kind,
     const BlockInfo& other_dest,
     bool fall_through_is_true_branch) {
+  auto& ctx = parser_impl_.context();
   // In WGSL, the fallthrough statement must come last in the case clause.
   // So we'll emit an if statement for the other branch, and then emit
   // the fallthrough.
@@ -2468,13 +2480,14 @@ bool FunctionEmitter::EmitConditionalCaseFallThrough(
     AddStatement(
         MakeSimpleIf(std::move(cond), std::move(other_branch), nullptr));
   }
-  AddStatement(std::make_unique<ast::FallthroughStatement>());
+  AddStatement(ctx.create<ast::FallthroughStatement>());
 
   return success();
 }
 
 bool FunctionEmitter::EmitStatementsInBasicBlock(const BlockInfo& block_info,
                                                  bool* already_emitted) {
+  auto& ctx = parser_impl_.context();
   if (*already_emitted) {
     // Only emit this part of the basic block once.
     return true;
@@ -2495,7 +2508,7 @@ bool FunctionEmitter::EmitStatementsInBasicBlock(const BlockInfo& block_info,
     assert(def_inst);
     auto* ast_type =
         RemapStorageClass(parser_impl_.ConvertType(def_inst->type_id()), id);
-    AddStatement(std::make_unique<ast::VariableDeclStatement>(
+    AddStatement(ctx.create<ast::VariableDeclStatement>(
         parser_impl_.MakeVariable(id, ast::StorageClass::kFunction, ast_type)));
     // Save this as an already-named value.
     identifier_values_.insert(id);
@@ -2506,10 +2519,10 @@ bool FunctionEmitter::EmitStatementsInBasicBlock(const BlockInfo& block_info,
     assert(def_inst);
     const auto phi_var_name = GetDefInfo(id)->phi_var;
     assert(!phi_var_name.empty());
-    auto var = std::make_unique<ast::Variable>(
+    auto var = ctx.create<ast::Variable>(
         phi_var_name, ast::StorageClass::kFunction,
         parser_impl_.ConvertType(def_inst->type_id()));
-    AddStatement(std::make_unique<ast::VariableDeclStatement>(std::move(var)));
+    AddStatement(ctx.create<ast::VariableDeclStatement>(std::move(var)));
   }
 
   // Emit regular statements.
@@ -2539,8 +2552,8 @@ bool FunctionEmitter::EmitStatementsInBasicBlock(const BlockInfo& block_info,
     for (auto assignment : block_info.phi_assignments) {
       const auto var_name = GetDefInfo(assignment.phi_id)->phi_var;
       auto expr = MakeExpression(assignment.value);
-      AddStatement(std::make_unique<ast::AssignmentStatement>(
-          std::make_unique<ast::IdentifierExpression>(var_name),
+      AddStatement(ctx.create<ast::AssignmentStatement>(
+          ctx.create<ast::IdentifierExpression>(var_name),
           std::move(expr.expr)));
     }
   }
@@ -2552,6 +2565,7 @@ bool FunctionEmitter::EmitStatementsInBasicBlock(const BlockInfo& block_info,
 bool FunctionEmitter::EmitConstDefinition(
     const spvtools::opt::Instruction& inst,
     TypedExpression ast_expr) {
+  auto& ctx = parser_impl_.context();
   if (!ast_expr.expr) {
     return false;
   }
@@ -2563,7 +2577,7 @@ bool FunctionEmitter::EmitConstDefinition(
   ast_const->set_constructor(std::move(ast_expr.expr));
   ast_const->set_is_const(true);
   AddStatementForInstruction(
-      std::make_unique<ast::VariableDeclStatement>(std::move(ast_const)), inst);
+      ctx.create<ast::VariableDeclStatement>(std::move(ast_const)), inst);
   // Save this as an already-named value.
   identifier_values_.insert(inst.result_id());
   return success();
@@ -2572,13 +2586,14 @@ bool FunctionEmitter::EmitConstDefinition(
 bool FunctionEmitter::EmitConstDefOrWriteToHoistedVar(
     const spvtools::opt::Instruction& inst,
     TypedExpression ast_expr) {
+  auto& ctx = parser_impl_.context();
   const auto result_id = inst.result_id();
   const auto* def_info = GetDefInfo(result_id);
   if (def_info && def_info->requires_hoisted_def) {
     // Emit an assignment of the expression to the hoisted variable.
     AddStatementForInstruction(
-        std::make_unique<ast::AssignmentStatement>(
-            std::make_unique<ast::IdentifierExpression>(namer_.Name(result_id)),
+        ctx.create<ast::AssignmentStatement>(
+            ctx.create<ast::IdentifierExpression>(namer_.Name(result_id)),
             std::move(ast_expr.expr)),
         inst);
     return true;
@@ -2587,6 +2602,7 @@ bool FunctionEmitter::EmitConstDefOrWriteToHoistedVar(
 }
 
 bool FunctionEmitter::EmitStatement(const spvtools::opt::Instruction& inst) {
+  auto& ctx = parser_impl_.context();
   const auto result_id = inst.result_id();
   const auto type_id = inst.type_id();
 
@@ -2643,7 +2659,7 @@ bool FunctionEmitter::EmitStatement(const spvtools::opt::Instruction& inst) {
       // TODO(dneto): Order of evaluation?
       auto lhs = MakeExpression(ptr_id);
       auto rhs = MakeExpression(value_id);
-      AddStatementForInstruction(std::make_unique<ast::AssignmentStatement>(
+      AddStatementForInstruction(ctx.create<ast::AssignmentStatement>(
                                      std::move(lhs.expr), std::move(rhs.expr)),
                                  inst);
       return success();
@@ -2667,9 +2683,9 @@ bool FunctionEmitter::EmitStatement(const spvtools::opt::Instruction& inst) {
     }
     case SpvOpPhi: {
       // Emit a read from the associated state variable.
-      auto expr = TypedExpression(
+      auto expr = TypedExpression{
           parser_impl_.ConvertType(inst.type_id()),
-          std::make_unique<ast::IdentifierExpression>(def_info->phi_var));
+          ctx.create<ast::IdentifierExpression>(def_info->phi_var)};
       return EmitConstDefOrWriteToHoistedVar(inst, std::move(expr));
     }
     case SpvOpFunctionCall:
@@ -2690,6 +2706,7 @@ TypedExpression FunctionEmitter::MakeOperand(
 
 TypedExpression FunctionEmitter::MaybeEmitCombinatorialValue(
     const spvtools::opt::Instruction& inst) {
+  auto& ctx = parser_impl_.context();
   if (inst.result_id() == 0) {
     return {};
   }
@@ -2703,21 +2720,18 @@ TypedExpression FunctionEmitter::MaybeEmitCombinatorialValue(
   if (binary_op != ast::BinaryOp::kNone) {
     auto arg0 = MakeOperand(inst, 0);
     auto arg1 = MakeOperand(inst, 1);
-    auto binary_expr = std::make_unique<ast::BinaryExpression>(
-        binary_op, std::move(arg0.expr), std::move(arg1.expr));
-    TypedExpression result(ast_type, std::move(binary_expr));
-    return parser_impl_.RectifyForcedResultType(std::move(result), opcode,
-                                                arg0.type);
+    auto binary_expr =
+        ctx.create<ast::BinaryExpression>(binary_op, arg0.expr, arg1.expr);
+    TypedExpression result{ast_type, binary_expr};
+    return parser_impl_.RectifyForcedResultType(result, opcode, arg0.type);
   }
 
   auto unary_op = ast::UnaryOp::kNegation;
   if (GetUnaryOp(opcode, &unary_op)) {
     auto arg0 = MakeOperand(inst, 0);
-    auto unary_expr = std::make_unique<ast::UnaryOpExpression>(
-        unary_op, std::move(arg0.expr));
-    TypedExpression result(ast_type, std::move(unary_expr));
-    return parser_impl_.RectifyForcedResultType(std::move(result), opcode,
-                                                arg0.type);
+    auto unary_expr = ctx.create<ast::UnaryOpExpression>(unary_op, arg0.expr);
+    TypedExpression result{ast_type, unary_expr};
+    return parser_impl_.RectifyForcedResultType(result, opcode, arg0.type);
   }
 
   const char* unary_builtin_name = GetUnaryBuiltInFunctionName(opcode);
@@ -2725,8 +2739,8 @@ TypedExpression FunctionEmitter::MaybeEmitCombinatorialValue(
     ast::ExpressionList params;
     params.emplace_back(MakeOperand(inst, 0).expr);
     return {ast_type,
-            std::make_unique<ast::CallExpression>(
-                std::make_unique<ast::IdentifierExpression>(unary_builtin_name),
+            ctx.create<ast::CallExpression>(
+                ctx.create<ast::IdentifierExpression>(unary_builtin_name),
                 std::move(params))};
   }
 
@@ -2740,7 +2754,7 @@ TypedExpression FunctionEmitter::MaybeEmitCombinatorialValue(
   }
 
   if (opcode == SpvOpBitcast) {
-    return {ast_type, std::make_unique<ast::BitcastExpression>(
+    return {ast_type, ctx.create<ast::BitcastExpression>(
                           ast_type, MakeOperand(inst, 0).expr)};
   }
 
@@ -2748,9 +2762,9 @@ TypedExpression FunctionEmitter::MaybeEmitCombinatorialValue(
   if (negated_op != ast::BinaryOp::kNone) {
     auto arg0 = MakeOperand(inst, 0);
     auto arg1 = MakeOperand(inst, 1);
-    auto binary_expr = std::make_unique<ast::BinaryExpression>(
+    auto binary_expr = ctx.create<ast::BinaryExpression>(
         negated_op, std::move(arg0.expr), std::move(arg1.expr));
-    auto negated_expr = std::make_unique<ast::UnaryOpExpression>(
+    auto negated_expr = ctx.create<ast::UnaryOpExpression>(
         ast::UnaryOp::kNot, std::move(binary_expr));
     return {ast_type, std::move(negated_expr)};
   }
@@ -2769,7 +2783,7 @@ TypedExpression FunctionEmitter::MaybeEmitCombinatorialValue(
     for (uint32_t iarg = 0; iarg < inst.NumInOperands(); ++iarg) {
       operands.emplace_back(MakeOperand(inst, iarg).expr);
     }
-    return {ast_type, std::make_unique<ast::TypeConstructorExpression>(
+    return {ast_type, ctx.create<ast::TypeConstructorExpression>(
                           ast_type, std::move(operands))};
   }
 
@@ -2820,6 +2834,7 @@ TypedExpression FunctionEmitter::MaybeEmitCombinatorialValue(
 
 TypedExpression FunctionEmitter::EmitGlslStd450ExtInst(
     const spvtools::opt::Instruction& inst) {
+  auto& ctx = parser_impl_.context();
   const auto ext_opcode = inst.GetSingleWordInOperand(1);
   const auto name = GetGlslStd450FuncName(ext_opcode);
   if (name.empty()) {
@@ -2827,20 +2842,21 @@ TypedExpression FunctionEmitter::EmitGlslStd450ExtInst(
     return {};
   }
 
-  auto func = std::make_unique<ast::IdentifierExpression>(name);
+  auto func = ctx.create<ast::IdentifierExpression>(name);
   ast::ExpressionList operands;
   // All parameters to GLSL.std.450 extended instructions are IDs.
   for (uint32_t iarg = 2; iarg < inst.NumInOperands(); ++iarg) {
     operands.emplace_back(MakeOperand(inst, iarg).expr);
   }
   auto* ast_type = parser_impl_.ConvertType(inst.type_id());
-  auto call = std::make_unique<ast::CallExpression>(std::move(func),
-                                                    std::move(operands));
+  auto call =
+      ctx.create<ast::CallExpression>(std::move(func), std::move(operands));
   return {ast_type, std::move(call)};
 }
 
 TypedExpression FunctionEmitter::MakeAccessChain(
     const spvtools::opt::Instruction& inst) {
+  auto& ctx = parser_impl_.context();
   if (inst.NumInOperands() < 1) {
     // Binary parsing will fail on this anyway.
     Fail() << "invalid access chain: has no input operands";
@@ -2902,7 +2918,7 @@ TypedExpression FunctionEmitter::MakeAccessChain(
       // Replace the gl_PerVertex reference with the gl_Position reference
       ptr_ty_id = builtin_position_info.member_pointer_type_id;
       current_expr.expr =
-          std::make_unique<ast::IdentifierExpression>(namer_.Name(base_id));
+          ctx.create<ast::IdentifierExpression>(namer_.Name(base_id));
       current_expr.type = parser_impl_.ConvertType(ptr_ty_id);
     }
   }
@@ -2925,7 +2941,7 @@ TypedExpression FunctionEmitter::MakeAccessChain(
         constants[index] ? constants[index]->AsIntConstant() : nullptr;
     const int64_t index_const_val =
         index_const ? index_const->GetSignExtendedValue() : 0;
-    std::unique_ptr<ast::Expression> next_expr;
+    ast::Expression* next_expr;
 
     const auto* pointee_type_inst = def_use_mgr_->GetDef(pointee_type_id);
     if (!pointee_type_inst) {
@@ -2952,13 +2968,13 @@ TypedExpression FunctionEmitter::MakeAccessChain(
                    << " is too big. Max handled index is "
                    << ((sizeof(swizzles) / sizeof(swizzles[0])) - 1);
           }
-          auto letter_index = std::make_unique<ast::IdentifierExpression>(
-              swizzles[index_const_val]);
-          next_expr = std::make_unique<ast::MemberAccessorExpression>(
+          auto letter_index =
+              ctx.create<ast::IdentifierExpression>(swizzles[index_const_val]);
+          next_expr = ctx.create<ast::MemberAccessorExpression>(
               std::move(current_expr.expr), std::move(letter_index));
         } else {
           // Non-constant index. Use array syntax
-          next_expr = std::make_unique<ast::ArrayAccessorExpression>(
+          next_expr = ctx.create<ast::ArrayAccessorExpression>(
               std::move(current_expr.expr),
               std::move(MakeOperand(inst, index).expr));
         }
@@ -2967,20 +2983,20 @@ TypedExpression FunctionEmitter::MakeAccessChain(
         break;
       case SpvOpTypeMatrix:
         // Use array syntax.
-        next_expr = std::make_unique<ast::ArrayAccessorExpression>(
+        next_expr = ctx.create<ast::ArrayAccessorExpression>(
             std::move(current_expr.expr),
             std::move(MakeOperand(inst, index).expr));
         // All matrix components are the same type.
         pointee_type_id = pointee_type_inst->GetSingleWordInOperand(0);
         break;
       case SpvOpTypeArray:
-        next_expr = std::make_unique<ast::ArrayAccessorExpression>(
+        next_expr = ctx.create<ast::ArrayAccessorExpression>(
             std::move(current_expr.expr),
             std::move(MakeOperand(inst, index).expr));
         pointee_type_id = pointee_type_inst->GetSingleWordInOperand(0);
         break;
       case SpvOpTypeRuntimeArray:
-        next_expr = std::make_unique<ast::ArrayAccessorExpression>(
+        next_expr = ctx.create<ast::ArrayAccessorExpression>(
             std::move(current_expr.expr),
             std::move(MakeOperand(inst, index).expr));
         pointee_type_id = pointee_type_inst->GetSingleWordInOperand(0);
@@ -3000,10 +3016,10 @@ TypedExpression FunctionEmitter::MakeAccessChain(
                  << pointee_type_id << " having " << num_members << " members";
           return {};
         }
-        auto member_access = std::make_unique<ast::IdentifierExpression>(
+        auto member_access = ctx.create<ast::IdentifierExpression>(
             namer_.GetMemberName(pointee_type_id, uint32_t(index_const_val)));
 
-        next_expr = std::make_unique<ast::MemberAccessorExpression>(
+        next_expr = ctx.create<ast::MemberAccessorExpression>(
             std::move(current_expr.expr), std::move(member_access));
         pointee_type_id = pointee_type_inst->GetSingleWordInOperand(
             static_cast<uint32_t>(index_const_val));
@@ -3019,13 +3035,14 @@ TypedExpression FunctionEmitter::MakeAccessChain(
     auto* ast_pointer_type = parser_impl_.ConvertType(pointer_type_id);
     assert(ast_pointer_type);
     assert(ast_pointer_type->IsPointer());
-    current_expr.reset(TypedExpression(ast_pointer_type, std::move(next_expr)));
+    current_expr = TypedExpression{ast_pointer_type, std::move(next_expr)};
   }
   return current_expr;
 }
 
 TypedExpression FunctionEmitter::MakeCompositeExtract(
     const spvtools::opt::Instruction& inst) {
+  auto& ctx = parser_impl_.context();
   // This is structurally similar to creating an access chain, but
   // the SPIR-V instruction has literal indices instead of IDs for indices.
 
@@ -3036,10 +3053,10 @@ TypedExpression FunctionEmitter::MakeCompositeExtract(
   // expressions.
   TypedExpression current_expr(MakeOperand(inst, 0));
 
-  auto make_index = [](uint32_t literal) {
+  auto make_index = [&](uint32_t literal) {
     ast::type::U32Type u32;
-    return std::make_unique<ast::ScalarConstructorExpression>(
-        std::make_unique<ast::UintLiteral>(&u32, literal));
+    return ctx.create<ast::ScalarConstructorExpression>(
+        ctx.create<ast::UintLiteral>(&u32, literal));
   };
   static const char* swizzles[] = {"x", "y", "z", "w"};
 
@@ -3059,7 +3076,7 @@ TypedExpression FunctionEmitter::MakeCompositeExtract(
              << " indices: " << inst.PrettyPrint();
       return {};
     }
-    std::unique_ptr<ast::Expression> next_expr;
+    ast::Expression* next_expr;
     switch (current_type_inst->opcode()) {
       case SpvOpTypeVector: {
         // Try generating a MemberAccessor expression. That result in something
@@ -3077,8 +3094,8 @@ TypedExpression FunctionEmitter::MakeCompositeExtract(
                  << ((sizeof(swizzles) / sizeof(swizzles[0])) - 1);
         }
         auto letter_index =
-            std::make_unique<ast::IdentifierExpression>(swizzles[index_val]);
-        next_expr = std::make_unique<ast::MemberAccessorExpression>(
+            ctx.create<ast::IdentifierExpression>(swizzles[index_val]);
+        next_expr = ctx.create<ast::MemberAccessorExpression>(
             std::move(current_expr.expr), std::move(letter_index));
         // All vector components are the same type.
         current_type_id = current_type_inst->GetSingleWordInOperand(0);
@@ -3099,7 +3116,7 @@ TypedExpression FunctionEmitter::MakeCompositeExtract(
                  << ((sizeof(swizzles) / sizeof(swizzles[0])) - 1);
         }
         // Use array syntax.
-        next_expr = std::make_unique<ast::ArrayAccessorExpression>(
+        next_expr = ctx.create<ast::ArrayAccessorExpression>(
             std::move(current_expr.expr), make_index(index_val));
         // All matrix components are the same type.
         current_type_id = current_type_inst->GetSingleWordInOperand(0);
@@ -3109,7 +3126,7 @@ TypedExpression FunctionEmitter::MakeCompositeExtract(
         // The array size could be a spec constant, and so it's not always
         // statically checkable.  Instead, rely on a runtime index clamp
         // or runtime check to keep this safe.
-        next_expr = std::make_unique<ast::ArrayAccessorExpression>(
+        next_expr = ctx.create<ast::ArrayAccessorExpression>(
             std::move(current_expr.expr), make_index(index_val));
         current_type_id = current_type_inst->GetSingleWordInOperand(0);
         break;
@@ -3124,10 +3141,10 @@ TypedExpression FunctionEmitter::MakeCompositeExtract(
                  << current_type_id << " having " << num_members << " members";
           return {};
         }
-        auto member_access = std::make_unique<ast::IdentifierExpression>(
+        auto member_access = ctx.create<ast::IdentifierExpression>(
             namer_.GetMemberName(current_type_id, uint32_t(index_val)));
 
-        next_expr = std::make_unique<ast::MemberAccessorExpression>(
+        next_expr = ctx.create<ast::MemberAccessorExpression>(
             std::move(current_expr.expr), std::move(member_access));
         current_type_id = current_type_inst->GetSingleWordInOperand(index_val);
         break;
@@ -3137,25 +3154,28 @@ TypedExpression FunctionEmitter::MakeCompositeExtract(
                << current_type_inst->PrettyPrint();
         return {};
     }
-    current_expr.reset(TypedExpression(
-        parser_impl_.ConvertType(current_type_id), std::move(next_expr)));
+    current_expr =
+        TypedExpression{parser_impl_.ConvertType(current_type_id), next_expr};
   }
   return current_expr;
 }
 
-std::unique_ptr<ast::Expression> FunctionEmitter::MakeTrue() const {
-  return std::make_unique<ast::ScalarConstructorExpression>(
-      std::make_unique<ast::BoolLiteral>(parser_impl_.BoolType(), true));
+ast::Expression* FunctionEmitter::MakeTrue() const {
+  auto& ctx = parser_impl_.context();
+  return ctx.create<ast::ScalarConstructorExpression>(
+      ctx.create<ast::BoolLiteral>(parser_impl_.BoolType(), true));
 }
 
-std::unique_ptr<ast::Expression> FunctionEmitter::MakeFalse() const {
+ast::Expression* FunctionEmitter::MakeFalse() const {
+  auto& ctx = parser_impl_.context();
   ast::type::BoolType bool_type;
-  return std::make_unique<ast::ScalarConstructorExpression>(
-      std::make_unique<ast::BoolLiteral>(parser_impl_.BoolType(), false));
+  return ctx.create<ast::ScalarConstructorExpression>(
+      ctx.create<ast::BoolLiteral>(parser_impl_.BoolType(), false));
 }
 
 TypedExpression FunctionEmitter::MakeVectorShuffle(
     const spvtools::opt::Instruction& inst) {
+  auto& ctx = parser_impl_.context();
   const auto vec0_id = inst.GetSingleWordInOperand(0);
   const auto vec1_id = inst.GetSingleWordInOperand(1);
   const spvtools::opt::Instruction& vec0 = *(def_use_mgr_->GetDef(vec0_id));
@@ -3177,15 +3197,15 @@ TypedExpression FunctionEmitter::MakeVectorShuffle(
     const auto index = inst.GetSingleWordInOperand(i);
     if (index < vec0_len) {
       assert(index < sizeof(swizzles) / sizeof(swizzles[0]));
-      values.emplace_back(std::make_unique<ast::MemberAccessorExpression>(
+      values.emplace_back(ctx.create<ast::MemberAccessorExpression>(
           MakeExpression(vec0_id).expr,
-          std::make_unique<ast::IdentifierExpression>(swizzles[index])));
+          ctx.create<ast::IdentifierExpression>(swizzles[index])));
     } else if (index < vec0_len + vec1_len) {
       const auto sub_index = index - vec0_len;
       assert(sub_index < sizeof(swizzles) / sizeof(swizzles[0]));
-      values.emplace_back(std::make_unique<ast::MemberAccessorExpression>(
+      values.emplace_back(ctx.create<ast::MemberAccessorExpression>(
           MakeExpression(vec1_id).expr,
-          std::make_unique<ast::IdentifierExpression>(swizzles[sub_index])));
+          ctx.create<ast::IdentifierExpression>(swizzles[sub_index])));
     } else if (index == 0xFFFFFFFF) {
       // By rule, this maps to OpUndef.  Instead, make it zero.
       values.emplace_back(parser_impl_.MakeNullValue(result_type->type()));
@@ -3195,7 +3215,7 @@ TypedExpression FunctionEmitter::MakeVectorShuffle(
       return {};
     }
   }
-  return {result_type, std::make_unique<ast::TypeConstructorExpression>(
+  return {result_type, ctx.create<ast::TypeConstructorExpression>(
                            result_type, std::move(values))};
 }
 
@@ -3446,6 +3466,7 @@ const Construct* FunctionEmitter::GetEnclosingScope(uint32_t first_pos,
 
 TypedExpression FunctionEmitter::MakeNumericConversion(
     const spvtools::opt::Instruction& inst) {
+  auto& ctx = parser_impl_.context();
   const auto opcode = inst.opcode();
   auto* requested_type = parser_impl_.ConvertType(inst.type_id());
   auto arg_expr = MakeOperand(inst, 0);
@@ -3486,28 +3507,28 @@ TypedExpression FunctionEmitter::MakeNumericConversion(
 
   ast::ExpressionList params;
   params.push_back(std::move(arg_expr.expr));
-  TypedExpression result(expr_type,
-                         std::make_unique<ast::TypeConstructorExpression>(
-                             expr_type, std::move(params)));
+  TypedExpression result{expr_type, ctx.create<ast::TypeConstructorExpression>(
+                                        expr_type, std::move(params))};
 
   if (requested_type == expr_type) {
     return result;
   }
-  return {requested_type, std::make_unique<ast::BitcastExpression>(
+  return {requested_type, ctx.create<ast::BitcastExpression>(
                               requested_type, std::move(result.expr))};
 }
 
 bool FunctionEmitter::EmitFunctionCall(const spvtools::opt::Instruction& inst) {
+  auto& ctx = parser_impl_.context();
   // We ignore function attributes such as Inline, DontInline, Pure, Const.
-  auto function = std::make_unique<ast::IdentifierExpression>(
+  auto function = ctx.create<ast::IdentifierExpression>(
       namer_.Name(inst.GetSingleWordInOperand(0)));
 
   ast::ExpressionList params;
   for (uint32_t iarg = 1; iarg < inst.NumInOperands(); ++iarg) {
     params.emplace_back(MakeOperand(inst, iarg).expr);
   }
-  auto call_expr = std::make_unique<ast::CallExpression>(std::move(function),
-                                                         std::move(params));
+  auto call_expr =
+      ctx.create<ast::CallExpression>(std::move(function), std::move(params));
   auto* result_type = parser_impl_.ConvertType(inst.type_id());
   if (!result_type) {
     return Fail() << "internal error: no mapped type result of call: "
@@ -3517,8 +3538,7 @@ bool FunctionEmitter::EmitFunctionCall(const spvtools::opt::Instruction& inst) {
   if (result_type->IsVoid()) {
     return nullptr !=
            AddStatementForInstruction(
-               std::make_unique<ast::CallStatement>(std::move(call_expr)),
-               inst);
+               ctx.create<ast::CallStatement>(std::move(call_expr)), inst);
   }
 
   return EmitConstDefOrWriteToHoistedVar(inst,
@@ -3527,18 +3547,19 @@ bool FunctionEmitter::EmitFunctionCall(const spvtools::opt::Instruction& inst) {
 
 TypedExpression FunctionEmitter::MakeIntrinsicCall(
     const spvtools::opt::Instruction& inst) {
+  auto& ctx = parser_impl_.context();
   const auto intrinsic = GetIntrinsic(inst.opcode());
   std::ostringstream ss;
   ss << intrinsic;
-  auto ident = std::make_unique<ast::IdentifierExpression>(ss.str());
+  auto ident = ctx.create<ast::IdentifierExpression>(ss.str());
   ident->set_intrinsic(intrinsic);
 
   ast::ExpressionList params;
   for (uint32_t iarg = 0; iarg < inst.NumInOperands(); ++iarg) {
     params.emplace_back(MakeOperand(inst, iarg).expr);
   }
-  auto call_expr = std::make_unique<ast::CallExpression>(std::move(ident),
-                                                         std::move(params));
+  auto call_expr =
+      ctx.create<ast::CallExpression>(std::move(ident), std::move(params));
   auto* result_type = parser_impl_.ConvertType(inst.type_id());
   if (!result_type) {
     Fail() << "internal error: no mapped type result of call: "
@@ -3550,6 +3571,7 @@ TypedExpression FunctionEmitter::MakeIntrinsicCall(
 
 TypedExpression FunctionEmitter::MakeSimpleSelect(
     const spvtools::opt::Instruction& inst) {
+  auto& ctx = parser_impl_.context();
   auto condition = MakeOperand(inst, 0);
   auto operand1 = MakeOperand(inst, 1);
   auto operand2 = MakeOperand(inst, 2);
@@ -3567,10 +3589,9 @@ TypedExpression FunctionEmitter::MakeSimpleSelect(
     params.push_back(std::move(operand2.expr));
     // The condition goes last.
     params.push_back(std::move(condition.expr));
-    return {operand1.type,
-            std::make_unique<ast::CallExpression>(
-                std::make_unique<ast::IdentifierExpression>("select"),
-                std::move(params))};
+    return {operand1.type, ctx.create<ast::CallExpression>(
+                               ctx.create<ast::IdentifierExpression>("select"),
+                               std::move(params))};
   }
   return {};
 }

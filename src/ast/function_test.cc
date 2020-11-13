@@ -16,6 +16,7 @@
 
 #include "gtest/gtest.h"
 #include "src/ast/builtin_decoration.h"
+#include "src/ast/context.h"
 #include "src/ast/decorated_variable.h"
 #include "src/ast/discard_statement.h"
 #include "src/ast/location_decoration.h"
@@ -30,22 +31,24 @@ namespace tint {
 namespace ast {
 namespace {
 
-using FunctionTest = testing::Test;
+class FunctionTest : public testing::Test {
+ protected:
+  ast::Context ctx;
+};
 
 TEST_F(FunctionTest, Creation) {
   type::VoidType void_type;
   type::I32Type i32;
 
   VariableList params;
-  params.push_back(
-      std::make_unique<Variable>("var", StorageClass::kNone, &i32));
-  auto* var_ptr = params[0].get();
+  params.push_back(ctx.create<Variable>("var", StorageClass::kNone, &i32));
+  auto* var = params[0];
 
-  Function f("func", std::move(params), &void_type);
+  Function f("func", params, &void_type, ctx.create<BlockStatement>());
   EXPECT_EQ(f.name(), "func");
   ASSERT_EQ(f.params().size(), 1u);
   EXPECT_EQ(f.return_type(), &void_type);
-  EXPECT_EQ(f.params()[0].get(), var_ptr);
+  EXPECT_EQ(f.params()[0], var);
 }
 
 TEST_F(FunctionTest, Creation_WithSource) {
@@ -53,11 +56,10 @@ TEST_F(FunctionTest, Creation_WithSource) {
   type::I32Type i32;
 
   VariableList params;
-  params.push_back(
-      std::make_unique<Variable>("var", StorageClass::kNone, &i32));
+  params.push_back(ctx.create<Variable>("var", StorageClass::kNone, &i32));
 
-  Function f(Source{Source::Location{20, 2}}, "func", std::move(params),
-             &void_type);
+  Function f(Source{Source::Location{20, 2}}, "func", params, &void_type,
+             ctx.create<BlockStatement>());
   auto src = f.source();
   EXPECT_EQ(src.range.begin.line, 20u);
   EXPECT_EQ(src.range.begin.column, 2u);
@@ -68,7 +70,8 @@ TEST_F(FunctionTest, AddDuplicateReferencedVariables) {
   type::I32Type i32;
 
   Variable v("var", StorageClass::kInput, &i32);
-  Function f("func", VariableList{}, &void_type);
+  Function f("func", VariableList{}, &void_type,
+             ctx.create<ast::BlockStatement>());
 
   f.add_referenced_module_variable(&v);
   ASSERT_EQ(f.referenced_module_variables().size(), 1u);
@@ -89,28 +92,29 @@ TEST_F(FunctionTest, GetReferenceLocations) {
 
   VariableDecorationList decos;
   DecoratedVariable loc1(
-      std::make_unique<ast::Variable>("loc1", StorageClass::kInput, &i32));
-  decos.push_back(std::make_unique<ast::LocationDecoration>(0, Source{}));
-  loc1.set_decorations(std::move(decos));
+      ctx.create<ast::Variable>("loc1", StorageClass::kInput, &i32));
+  decos.push_back(ctx.create<ast::LocationDecoration>(0, Source{}));
+  loc1.set_decorations(decos);
 
   DecoratedVariable loc2(
-      std::make_unique<ast::Variable>("loc2", StorageClass::kInput, &i32));
-  decos.push_back(std::make_unique<ast::LocationDecoration>(1, Source{}));
-  loc2.set_decorations(std::move(decos));
+      ctx.create<ast::Variable>("loc2", StorageClass::kInput, &i32));
+  decos.push_back(ctx.create<ast::LocationDecoration>(1, Source{}));
+  loc2.set_decorations(decos);
 
   DecoratedVariable builtin1(
-      std::make_unique<ast::Variable>("builtin1", StorageClass::kInput, &i32));
-  decos.push_back(std::make_unique<ast::BuiltinDecoration>(
-      ast::Builtin::kPosition, Source{}));
-  builtin1.set_decorations(std::move(decos));
+      ctx.create<ast::Variable>("builtin1", StorageClass::kInput, &i32));
+  decos.push_back(
+      ctx.create<ast::BuiltinDecoration>(ast::Builtin::kPosition, Source{}));
+  builtin1.set_decorations(decos);
 
   DecoratedVariable builtin2(
-      std::make_unique<ast::Variable>("builtin2", StorageClass::kInput, &i32));
-  decos.push_back(std::make_unique<ast::BuiltinDecoration>(
-      ast::Builtin::kFragDepth, Source{}));
-  builtin2.set_decorations(std::move(decos));
+      ctx.create<ast::Variable>("builtin2", StorageClass::kInput, &i32));
+  decos.push_back(
+      ctx.create<ast::BuiltinDecoration>(ast::Builtin::kFragDepth, Source{}));
+  builtin2.set_decorations(decos);
 
-  Function f("func", VariableList{}, &void_type);
+  Function f("func", VariableList{}, &void_type,
+             ctx.create<ast::BlockStatement>());
 
   f.add_referenced_module_variable(&loc1);
   f.add_referenced_module_variable(&builtin1);
@@ -132,28 +136,29 @@ TEST_F(FunctionTest, GetReferenceBuiltins) {
 
   VariableDecorationList decos;
   DecoratedVariable loc1(
-      std::make_unique<ast::Variable>("loc1", StorageClass::kInput, &i32));
-  decos.push_back(std::make_unique<ast::LocationDecoration>(0, Source{}));
-  loc1.set_decorations(std::move(decos));
+      ctx.create<ast::Variable>("loc1", StorageClass::kInput, &i32));
+  decos.push_back(ctx.create<ast::LocationDecoration>(0, Source{}));
+  loc1.set_decorations(decos);
 
   DecoratedVariable loc2(
-      std::make_unique<ast::Variable>("loc2", StorageClass::kInput, &i32));
-  decos.push_back(std::make_unique<ast::LocationDecoration>(1, Source{}));
-  loc2.set_decorations(std::move(decos));
+      ctx.create<ast::Variable>("loc2", StorageClass::kInput, &i32));
+  decos.push_back(ctx.create<ast::LocationDecoration>(1, Source{}));
+  loc2.set_decorations(decos);
 
   DecoratedVariable builtin1(
-      std::make_unique<ast::Variable>("builtin1", StorageClass::kInput, &i32));
-  decos.push_back(std::make_unique<ast::BuiltinDecoration>(
-      ast::Builtin::kPosition, Source{}));
-  builtin1.set_decorations(std::move(decos));
+      ctx.create<ast::Variable>("builtin1", StorageClass::kInput, &i32));
+  decos.push_back(
+      ctx.create<ast::BuiltinDecoration>(ast::Builtin::kPosition, Source{}));
+  builtin1.set_decorations(decos);
 
   DecoratedVariable builtin2(
-      std::make_unique<ast::Variable>("builtin2", StorageClass::kInput, &i32));
-  decos.push_back(std::make_unique<ast::BuiltinDecoration>(
-      ast::Builtin::kFragDepth, Source{}));
-  builtin2.set_decorations(std::move(decos));
+      ctx.create<ast::Variable>("builtin2", StorageClass::kInput, &i32));
+  decos.push_back(
+      ctx.create<ast::BuiltinDecoration>(ast::Builtin::kFragDepth, Source{}));
+  builtin2.set_decorations(decos);
 
-  Function f("func", VariableList{}, &void_type);
+  Function f("func", VariableList{}, &void_type,
+             ctx.create<ast::BlockStatement>());
 
   f.add_referenced_module_variable(&loc1);
   f.add_referenced_module_variable(&builtin1);
@@ -171,7 +176,8 @@ TEST_F(FunctionTest, GetReferenceBuiltins) {
 
 TEST_F(FunctionTest, AddDuplicateEntryPoints) {
   ast::type::VoidType void_type;
-  Function f("func", VariableList{}, &void_type);
+  Function f("func", VariableList{}, &void_type,
+             ctx.create<ast::BlockStatement>());
 
   f.add_ancestor_entry_point("main");
   ASSERT_EQ(1u, f.ancestor_entry_points().size());
@@ -187,14 +193,13 @@ TEST_F(FunctionTest, IsValid) {
   type::I32Type i32;
 
   VariableList params;
-  params.push_back(
-      std::make_unique<Variable>("var", StorageClass::kNone, &i32));
+  params.push_back(ctx.create<Variable>("var", StorageClass::kNone, &i32));
 
-  auto block = std::make_unique<ast::BlockStatement>();
-  block->append(std::make_unique<DiscardStatement>());
+  auto block = ctx.create<ast::BlockStatement>();
+  block->append(ctx.create<DiscardStatement>());
 
-  Function f("func", std::move(params), &void_type);
-  f.set_body(std::move(block));
+  Function f("func", params, &void_type, block);
+
   EXPECT_TRUE(f.IsValid());
 }
 
@@ -203,10 +208,9 @@ TEST_F(FunctionTest, IsValid_EmptyName) {
   type::I32Type i32;
 
   VariableList params;
-  params.push_back(
-      std::make_unique<Variable>("var", StorageClass::kNone, &i32));
+  params.push_back(ctx.create<Variable>("var", StorageClass::kNone, &i32));
 
-  Function f("", std::move(params), &void_type);
+  Function f("", params, &void_type, ctx.create<BlockStatement>());
   EXPECT_FALSE(f.IsValid());
 }
 
@@ -214,10 +218,9 @@ TEST_F(FunctionTest, IsValid_MissingReturnType) {
   type::I32Type i32;
 
   VariableList params;
-  params.push_back(
-      std::make_unique<Variable>("var", StorageClass::kNone, &i32));
+  params.push_back(ctx.create<Variable>("var", StorageClass::kNone, &i32));
 
-  Function f("func", std::move(params), nullptr);
+  Function f("func", params, nullptr, ctx.create<BlockStatement>());
   EXPECT_FALSE(f.IsValid());
 }
 
@@ -226,11 +229,10 @@ TEST_F(FunctionTest, IsValid_NullParam) {
   type::I32Type i32;
 
   VariableList params;
-  params.push_back(
-      std::make_unique<Variable>("var", StorageClass::kNone, &i32));
+  params.push_back(ctx.create<Variable>("var", StorageClass::kNone, &i32));
   params.push_back(nullptr);
 
-  Function f("func", std::move(params), &void_type);
+  Function f("func", params, &void_type, ctx.create<BlockStatement>());
   EXPECT_FALSE(f.IsValid());
 }
 
@@ -238,10 +240,9 @@ TEST_F(FunctionTest, IsValid_InvalidParam) {
   type::VoidType void_type;
 
   VariableList params;
-  params.push_back(
-      std::make_unique<Variable>("var", StorageClass::kNone, nullptr));
+  params.push_back(ctx.create<Variable>("var", StorageClass::kNone, nullptr));
 
-  Function f("func", std::move(params), &void_type);
+  Function f("func", params, &void_type, ctx.create<BlockStatement>());
   EXPECT_FALSE(f.IsValid());
 }
 
@@ -250,15 +251,14 @@ TEST_F(FunctionTest, IsValid_NullBodyStatement) {
   type::I32Type i32;
 
   VariableList params;
-  params.push_back(
-      std::make_unique<Variable>("var", StorageClass::kNone, &i32));
+  params.push_back(ctx.create<Variable>("var", StorageClass::kNone, &i32));
 
-  auto block = std::make_unique<ast::BlockStatement>();
-  block->append(std::make_unique<DiscardStatement>());
+  auto block = ctx.create<ast::BlockStatement>();
+  block->append(ctx.create<DiscardStatement>());
   block->append(nullptr);
 
-  Function f("func", std::move(params), &void_type);
-  f.set_body(std::move(block));
+  Function f("func", params, &void_type, block);
+
   EXPECT_FALSE(f.IsValid());
 }
 
@@ -267,15 +267,14 @@ TEST_F(FunctionTest, IsValid_InvalidBodyStatement) {
   type::I32Type i32;
 
   VariableList params;
-  params.push_back(
-      std::make_unique<Variable>("var", StorageClass::kNone, &i32));
+  params.push_back(ctx.create<Variable>("var", StorageClass::kNone, &i32));
 
-  auto block = std::make_unique<ast::BlockStatement>();
-  block->append(std::make_unique<DiscardStatement>());
+  auto block = ctx.create<ast::BlockStatement>();
+  block->append(ctx.create<DiscardStatement>());
   block->append(nullptr);
 
-  Function f("func", std::move(params), &void_type);
-  f.set_body(std::move(block));
+  Function f("func", params, &void_type, block);
+
   EXPECT_FALSE(f.IsValid());
 }
 
@@ -283,11 +282,10 @@ TEST_F(FunctionTest, ToStr) {
   type::VoidType void_type;
   type::I32Type i32;
 
-  auto block = std::make_unique<ast::BlockStatement>();
-  block->append(std::make_unique<DiscardStatement>());
+  auto block = ctx.create<ast::BlockStatement>();
+  block->append(ctx.create<DiscardStatement>());
 
-  Function f("func", {}, &void_type);
-  f.set_body(std::move(block));
+  Function f("func", {}, &void_type, block);
 
   std::ostringstream out;
   f.to_str(out, 2);
@@ -303,12 +301,12 @@ TEST_F(FunctionTest, ToStr_WithDecoration) {
   type::VoidType void_type;
   type::I32Type i32;
 
-  auto block = std::make_unique<ast::BlockStatement>();
-  block->append(std::make_unique<DiscardStatement>());
+  auto block = ctx.create<ast::BlockStatement>();
+  block->append(ctx.create<DiscardStatement>());
 
-  Function f("func", {}, &void_type);
-  f.set_body(std::move(block));
-  f.add_decoration(std::make_unique<WorkgroupDecoration>(2, 4, 6, Source{}));
+  Function f("func", {}, &void_type, block);
+
+  f.add_decoration(ctx.create<WorkgroupDecoration>(2, 4, 6, Source{}));
 
   std::ostringstream out;
   f.to_str(out, 2);
@@ -326,14 +324,12 @@ TEST_F(FunctionTest, ToStr_WithParams) {
   type::I32Type i32;
 
   VariableList params;
-  params.push_back(
-      std::make_unique<Variable>("var", StorageClass::kNone, &i32));
+  params.push_back(ctx.create<Variable>("var", StorageClass::kNone, &i32));
 
-  auto block = std::make_unique<ast::BlockStatement>();
-  block->append(std::make_unique<DiscardStatement>());
+  auto block = ctx.create<ast::BlockStatement>();
+  block->append(ctx.create<DiscardStatement>());
 
-  Function f("func", std::move(params), &void_type);
-  f.set_body(std::move(block));
+  Function f("func", params, &void_type, block);
 
   std::ostringstream out;
   f.to_str(out, 2);
@@ -354,7 +350,7 @@ TEST_F(FunctionTest, ToStr_WithParams) {
 TEST_F(FunctionTest, TypeName) {
   type::VoidType void_type;
 
-  Function f("func", {}, &void_type);
+  Function f("func", {}, &void_type, ctx.create<ast::BlockStatement>());
   EXPECT_EQ(f.type_name(), "__func__void");
 }
 
@@ -364,12 +360,11 @@ TEST_F(FunctionTest, TypeName_WithParams) {
   type::F32Type f32;
 
   VariableList params;
-  params.push_back(
-      std::make_unique<Variable>("var1", StorageClass::kNone, &i32));
-  params.push_back(
-      std::make_unique<Variable>("var2", StorageClass::kNone, &f32));
+  params.push_back(ctx.create<Variable>("var1", StorageClass::kNone, &i32));
+  params.push_back(ctx.create<Variable>("var2", StorageClass::kNone, &f32));
 
-  Function f("func", std::move(params), &void_type);
+  auto body = ctx.create<BlockStatement>();
+  Function f("func", params, &void_type, body);
   EXPECT_EQ(f.type_name(), "__func__void__i32__f32");
 }
 
@@ -377,30 +372,27 @@ TEST_F(FunctionTest, GetLastStatement) {
   type::VoidType void_type;
 
   VariableList params;
-  auto body = std::make_unique<ast::BlockStatement>();
-  auto stmt = std::make_unique<DiscardStatement>();
-  auto* stmt_ptr = stmt.get();
-  body->append(std::move(stmt));
-  Function f("func", std::move(params), &void_type);
-  f.set_body(std::move(body));
+  auto body = ctx.create<ast::BlockStatement>();
+  auto stmt = ctx.create<DiscardStatement>();
+  body->append(stmt);
+  Function f("func", params, &void_type, body);
 
-  EXPECT_EQ(f.get_last_statement(), stmt_ptr);
+  EXPECT_EQ(f.get_last_statement(), stmt);
 }
 
 TEST_F(FunctionTest, GetLastStatement_nullptr) {
   type::VoidType void_type;
 
   VariableList params;
-  auto body = std::make_unique<ast::BlockStatement>();
-  Function f("func", std::move(params), &void_type);
-  f.set_body(std::move(body));
+  auto body = ctx.create<ast::BlockStatement>();
+  Function f("func", params, &void_type, body);
 
   EXPECT_EQ(f.get_last_statement(), nullptr);
 }
 
 TEST_F(FunctionTest, WorkgroupSize_NoneSet) {
   type::VoidType void_type;
-  Function f("f", {}, &void_type);
+  Function f("f", {}, &void_type, ctx.create<ast::BlockStatement>());
   uint32_t x = 0;
   uint32_t y = 0;
   uint32_t z = 0;
@@ -412,8 +404,8 @@ TEST_F(FunctionTest, WorkgroupSize_NoneSet) {
 
 TEST_F(FunctionTest, WorkgroupSize) {
   type::VoidType void_type;
-  Function f("f", {}, &void_type);
-  f.add_decoration(std::make_unique<WorkgroupDecoration>(2u, 4u, 6u, Source{}));
+  Function f("f", {}, &void_type, ctx.create<ast::BlockStatement>());
+  f.add_decoration(ctx.create<WorkgroupDecoration>(2u, 4u, 6u, Source{}));
 
   uint32_t x = 0;
   uint32_t y = 0;

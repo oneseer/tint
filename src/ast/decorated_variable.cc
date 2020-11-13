@@ -23,7 +23,7 @@ namespace ast {
 
 DecoratedVariable::DecoratedVariable() = default;
 
-DecoratedVariable::DecoratedVariable(std::unique_ptr<Variable> var)
+DecoratedVariable::DecoratedVariable(Variable* var)
     : Variable(var->source(), var->name(), var->storage_class(), var->type()) {}
 
 DecoratedVariable::DecoratedVariable(DecoratedVariable&&) = default;

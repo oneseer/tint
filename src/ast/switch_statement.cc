@@ -21,16 +21,13 @@ namespace ast {
 
 SwitchStatement::SwitchStatement() : Statement() {}
 
-SwitchStatement::SwitchStatement(std::unique_ptr<Expression> condition,
-                                 CaseStatementList body)
-    : Statement(), condition_(std::move(condition)), body_(std::move(body)) {}
+SwitchStatement::SwitchStatement(Expression* condition, CaseStatementList body)
+    : condition_(condition), body_(body) {}
 
 SwitchStatement::SwitchStatement(const Source& source,
-                                 std::unique_ptr<Expression> condition,
+                                 Expression* condition,
                                  CaseStatementList body)
-    : Statement(source),
-      condition_(std::move(condition)),
-      body_(std::move(body)) {}
+    : Statement(source), condition_(condition), body_(body) {}
 
 bool SwitchStatement::IsSwitch() const {
   return true;

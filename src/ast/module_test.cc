@@ -18,6 +18,7 @@
 #include <utility>
 
 #include "gmock/gmock.h"
+#include "src/ast/context.h"
 #include "src/ast/function.h"
 #include "src/ast/type/alias_type.h"
 #include "src/ast/type/f32_type.h"
@@ -28,7 +29,10 @@ namespace tint {
 namespace ast {
 namespace {
 
-using ModuleTest = testing::Test;
+class ModuleTest : public testing::Test {
+ public:
+  ast::Context ctx;
+};
 
 TEST_F(ModuleTest, Creation) {
   Module m;
@@ -47,9 +51,9 @@ TEST_F(ModuleTest, LookupFunction) {
   type::F32Type f32;
   Module m;
 
-  auto func = std::make_unique<Function>("main", VariableList{}, &f32);
-  auto* func_ptr = func.get();
-  m.AddFunction(std::move(func));
+  auto func = ctx.create<Function>("main", VariableList{}, &f32, nullptr);
+  auto* func_ptr = func;
+  m.AddFunction(func);
   EXPECT_EQ(func_ptr, m.FindFunctionByName("main"));
 }
 
@@ -65,10 +69,10 @@ TEST_F(ModuleTest, IsValid_Empty) {
 
 TEST_F(ModuleTest, IsValid_GlobalVariable) {
   type::F32Type f32;
-  auto var = std::make_unique<Variable>("var", StorageClass::kInput, &f32);
+  auto var = ctx.create<Variable>("var", StorageClass::kInput, &f32);
 
   Module m;
-  m.AddGlobalVariable(std::move(var));
+  m.AddGlobalVariable(var);
   EXPECT_TRUE(m.IsValid());
 }
 
@@ -79,10 +83,10 @@ TEST_F(ModuleTest, IsValid_Null_GlobalVariable) {
 }
 
 TEST_F(ModuleTest, IsValid_Invalid_GlobalVariable) {
-  auto var = std::make_unique<Variable>("var", StorageClass::kInput, nullptr);
+  auto var = ctx.create<Variable>("var", StorageClass::kInput, nullptr);
 
   Module m;
-  m.AddGlobalVariable(std::move(var));
+  m.AddGlobalVariable(var);
   EXPECT_FALSE(m.IsValid());
 }
 
@@ -123,10 +127,10 @@ TEST_F(ModuleTest, IsValid_Struct_EmptyName) {
 
 TEST_F(ModuleTest, IsValid_Function) {
   type::F32Type f32;
-  auto func = std::make_unique<Function>("main", VariableList(), &f32);
+  auto func = ctx.create<Function>("main", VariableList(), &f32, nullptr);
 
   Module m;
-  m.AddFunction(std::move(func));
+  m.AddFunction(func);
   EXPECT_TRUE(m.IsValid());
 }
 
@@ -137,10 +141,10 @@ TEST_F(ModuleTest, IsValid_Null_Function) {
 }
 
 TEST_F(ModuleTest, IsValid_Invalid_Function) {
-  auto func = std::make_unique<Function>();
+  auto func = ctx.create<Function>();
 
   Module m;
-  m.AddFunction(std::move(func));
+  m.AddFunction(func);
   EXPECT_FALSE(m.IsValid());
 }
 
