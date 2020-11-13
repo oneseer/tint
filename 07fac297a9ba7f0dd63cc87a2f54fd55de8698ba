@@ -16,6 +16,24 @@
       "message": "Will this cause issue if we want to use the ast::Builder in the test files as they both have `create`? Would it be better to `public ast::Builder` into the test base?",
       "revId": "07fac297a9ba7f0dd63cc87a2f54fd55de8698ba",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af91c0b0_22b71bce",
+        "filename": "src/ast/test_helper.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-11-13T21:43:35Z",
+      "side": 1,
+      "message": "It might, but it should be easy enough to fix if/when we come to that.\nThe main reason for these scattered functions right now is to break up a 11k LOC change. I\u0027m not too bothered if these need to be moved later.",
+      "parentUuid": "5af24d45_a2b9bffb",
+      "revId": "07fac297a9ba7f0dd63cc87a2f54fd55de8698ba",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
