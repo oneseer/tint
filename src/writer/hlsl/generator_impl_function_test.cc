@@ -64,32 +64,11 @@ TEST_F(HlslGeneratorImplTest_Function, Emit_Function) {
   body->append(std::make_unique<ast::ReturnStatement>());
   func->set_body(std::move(body));
 
-  mod()->AddFunction(std::move(func));
-  gen().increment_indent();
+  mod.AddFunction(std::move(func));
+  gen.increment_indent();
 
-  ASSERT_TRUE(gen().Generate(out())) << gen().error();
-  EXPECT_EQ(result(), R"(  void my_func() {
-    return;
-  }
-
-)");
-}
-
-TEST_F(HlslGeneratorImplTest_Function, Emit_Function_Name_Collision) {
-  ast::type::VoidType void_type;
-
-  auto func = std::make_unique<ast::Function>("GeometryShader",
-                                              ast::VariableList{}, &void_type);
-
-  auto body = std::make_unique<ast::BlockStatement>();
-  body->append(std::make_unique<ast::ReturnStatement>());
-  func->set_body(std::move(body));
-
-  mod()->AddFunction(std::move(func));
-  gen().increment_indent();
-
-  ASSERT_TRUE(gen().Generate(out())) << gen().error();
-  EXPECT_EQ(result(), R"(  void GeometryShader_tint_0() {
+  ASSERT_TRUE(gen.Generate(out)) << gen.error();
+  EXPECT_EQ(result(), R"(  void test_my_func() {
     return;
   }
 
@@ -114,11 +93,11 @@ TEST_F(HlslGeneratorImplTest_Function, Emit_Function_WithParams) {
   body->append(std::make_unique<ast::ReturnStatement>());
   func->set_body(std::move(body));
 
-  mod()->AddFunction(std::move(func));
-  gen().increment_indent();
+  mod.AddFunction(std::move(func));
+  gen.increment_indent();
 
-  ASSERT_TRUE(gen().Generate(out())) << gen().error();
-  EXPECT_EQ(result(), R"(  void my_func(float a, int b) {
+  ASSERT_TRUE(gen.Generate(out)) << gen.error();
+  EXPECT_EQ(result(), R"(  void test_my_func(float test_a, int test_b) {
     return;
   }
 
@@ -142,11 +121,11 @@ TEST_F(HlslGeneratorImplTest_Function,
   decos.push_back(std::make_unique<ast::LocationDecoration>(1, Source{}));
   bar_var->set_decorations(std::move(decos));
 
-  td().RegisterVariableForTesting(foo_var.get());
-  td().RegisterVariableForTesting(bar_var.get());
+  td.RegisterVariableForTesting(foo_var.get());
+  td.RegisterVariableForTesting(bar_var.get());
 
-  mod()->AddGlobalVariable(std::move(foo_var));
-  mod()->AddGlobalVariable(std::move(bar_var));
+  mod.AddGlobalVariable(std::move(foo_var));
+  mod.AddGlobalVariable(std::move(bar_var));
 
   ast::VariableList params;
   auto func = std::make_unique<ast::Function>("frag_main", std::move(params),
@@ -161,22 +140,22 @@ TEST_F(HlslGeneratorImplTest_Function,
   body->append(std::make_unique<ast::ReturnStatement>());
   func->set_body(std::move(body));
 
-  mod()->AddFunction(std::move(func));
+  mod.AddFunction(std::move(func));
 
-  ASSERT_TRUE(td().Determine()) << td().error();
-  ASSERT_TRUE(gen().Generate(out())) << gen().error();
-  EXPECT_EQ(result(), R"(struct frag_main_in {
-  float foo : TEXCOORD0;
+  ASSERT_TRUE(td.Determine()) << td.error();
+  ASSERT_TRUE(gen.Generate(out)) << gen.error();
+  EXPECT_EQ(result(), R"(struct test_frag_main_in {
+  float test_foo : TEXCOORD0;
 };
 
-struct frag_main_out {
-  float bar : SV_Target1;
+struct test_frag_main_out {
+  float test_bar : SV_Target1;
 };
 
-frag_main_out frag_main(frag_main_in tint_in) {
-  frag_main_out tint_out;
-  tint_out.bar = tint_in.foo;
-  return tint_out;
+test_frag_main_out test_frag_main(test_frag_main_in test_tint_in) {
+  test_frag_main_out test_tint_out;
+  test_tint_out.test_bar = test_tint_in.test_foo;
+  return test_tint_out;
 }
 
 )");
@@ -204,11 +183,11 @@ TEST_F(HlslGeneratorImplTest_Function,
       ast::Builtin::kFragDepth, Source{}));
   depth_var->set_decorations(std::move(decos));
 
-  td().RegisterVariableForTesting(coord_var.get());
-  td().RegisterVariableForTesting(depth_var.get());
+  td.RegisterVariableForTesting(coord_var.get());
+  td.RegisterVariableForTesting(depth_var.get());
 
-  mod()->AddGlobalVariable(std::move(coord_var));
-  mod()->AddGlobalVariable(std::move(depth_var));
+  mod.AddGlobalVariable(std::move(coord_var));
+  mod.AddGlobalVariable(std::move(depth_var));
 
   ast::VariableList params;
   auto func = std::make_unique<ast::Function>("frag_main", std::move(params),
@@ -225,22 +204,22 @@ TEST_F(HlslGeneratorImplTest_Function,
   body->append(std::make_unique<ast::ReturnStatement>());
   func->set_body(std::move(body));
 
-  mod()->AddFunction(std::move(func));
+  mod.AddFunction(std::move(func));
 
-  ASSERT_TRUE(td().Determine()) << td().error();
-  ASSERT_TRUE(gen().Generate(out())) << gen().error();
-  EXPECT_EQ(result(), R"(struct frag_main_in {
-  vector<float, 4> coord : SV_Position;
+  ASSERT_TRUE(td.Determine()) << td.error();
+  ASSERT_TRUE(gen.Generate(out)) << gen.error();
+  EXPECT_EQ(result(), R"(struct test_frag_main_in {
+  vector<float, 4> test_coord : SV_Position;
 };
 
-struct frag_main_out {
-  float depth : SV_Depth;
+struct test_frag_main_out {
+  float test_depth : SV_Depth;
 };
 
-frag_main_out frag_main(frag_main_in tint_in) {
-  frag_main_out tint_out;
-  tint_out.depth = tint_in.coord.x;
-  return tint_out;
+test_frag_main_out test_frag_main(test_frag_main_in test_tint_in) {
+  test_frag_main_out test_tint_out;
+  test_tint_out.test_depth = test_tint_in.test_coord.x;
+  return test_tint_out;
 }
 
 )");
@@ -261,8 +240,8 @@ TEST_F(HlslGeneratorImplTest_Function,
   decos.push_back(std::make_unique<ast::SetDecoration>(1, Source{}));
   coord_var->set_decorations(std::move(decos));
 
-  td().RegisterVariableForTesting(coord_var.get());
-  mod()->AddGlobalVariable(std::move(coord_var));
+  td.RegisterVariableForTesting(coord_var.get());
+  mod.AddGlobalVariable(std::move(coord_var));
 
   ast::VariableList params;
   auto func = std::make_unique<ast::Function>("frag_main", std::move(params),
@@ -281,16 +260,16 @@ TEST_F(HlslGeneratorImplTest_Function,
   body->append(std::make_unique<ast::ReturnStatement>());
   func->set_body(std::move(body));
 
-  mod()->AddFunction(std::move(func));
+  mod.AddFunction(std::move(func));
 
-  ASSERT_TRUE(td().Determine()) << td().error();
-  ASSERT_TRUE(gen().Generate(out())) << gen().error();
+  ASSERT_TRUE(td.Determine()) << td.error();
+  ASSERT_TRUE(gen.Generate(out)) << gen.error();
   EXPECT_EQ(result(), R"(cbuffer : register(b0) {
-  vector<float, 4> coord;
+  vector<float, 4> test_coord;
 };
 
-void frag_main() {
-  float v = coord.x;
+void test_frag_main() {
+  float test_v = test_coord.x;
   return;
 }
 
@@ -316,15 +295,15 @@ TEST_F(HlslGeneratorImplTest_Function,
       std::make_unique<ast::DecoratedVariable>(std::make_unique<ast::Variable>(
           "uniforms", ast::StorageClass::kUniform, &s));
 
-  mod()->AddConstructedType(&s);
+  mod.AddConstructedType(&s);
 
   ast::VariableDecorationList decos;
   decos.push_back(std::make_unique<ast::BindingDecoration>(0, Source{}));
   decos.push_back(std::make_unique<ast::SetDecoration>(1, Source{}));
   coord_var->set_decorations(std::move(decos));
 
-  td().RegisterVariableForTesting(coord_var.get());
-  mod()->AddGlobalVariable(std::move(coord_var));
+  td.RegisterVariableForTesting(coord_var.get());
+  mod.AddGlobalVariable(std::move(coord_var));
 
   ast::VariableList params;
   auto func = std::make_unique<ast::Function>("frag_main", std::move(params),
@@ -345,18 +324,18 @@ TEST_F(HlslGeneratorImplTest_Function,
   body->append(std::make_unique<ast::ReturnStatement>());
   func->set_body(std::move(body));
 
-  mod()->AddFunction(std::move(func));
+  mod.AddFunction(std::move(func));
 
-  ASSERT_TRUE(td().Determine()) << td().error();
-  ASSERT_TRUE(gen().Generate(out())) << gen().error();
-  EXPECT_EQ(result(), R"(struct Uniforms {
-  vector<float, 4> coord;
+  ASSERT_TRUE(td.Determine()) << td.error();
+  ASSERT_TRUE(gen.Generate(out)) << gen.error();
+  EXPECT_EQ(result(), R"(struct test_Uniforms {
+  vector<float, 4> test_coord;
 };
 
-ConstantBuffer<Uniforms> uniforms : register(b0);
+ConstantBuffer<test_Uniforms> test_uniforms : register(b0);
 
-void frag_main() {
-  float v = uniforms.coord.x;
+void test_frag_main() {
+  float test_v = test_uniforms.test_coord.x;
   return;
 }
 
@@ -397,8 +376,8 @@ TEST_F(HlslGeneratorImplTest_Function,
   decos.push_back(std::make_unique<ast::SetDecoration>(1, Source{}));
   coord_var->set_decorations(std::move(decos));
 
-  td().RegisterVariableForTesting(coord_var.get());
-  mod()->AddGlobalVariable(std::move(coord_var));
+  td.RegisterVariableForTesting(coord_var.get());
+  mod.AddGlobalVariable(std::move(coord_var));
 
   ast::VariableList params;
   auto func = std::make_unique<ast::Function>("frag_main", std::move(params),
@@ -417,14 +396,14 @@ TEST_F(HlslGeneratorImplTest_Function,
   body->append(std::make_unique<ast::ReturnStatement>());
   func->set_body(std::move(body));
 
-  mod()->AddFunction(std::move(func));
+  mod.AddFunction(std::move(func));
 
-  ASSERT_TRUE(td().Determine()) << td().error();
-  ASSERT_TRUE(gen().Generate(out())) << gen().error();
-  EXPECT_EQ(result(), R"(RWByteAddressBuffer coord : register(u0);
+  ASSERT_TRUE(td.Determine()) << td.error();
+  ASSERT_TRUE(gen.Generate(out)) << gen.error();
+  EXPECT_EQ(result(), R"(RWByteAddressBuffer test_coord : register(u0);
 
-void frag_main() {
-  float v = asfloat(coord.Load(4));
+void test_frag_main() {
+  float test_v = asfloat(test_coord.Load(4));
   return;
 }
 
@@ -465,8 +444,8 @@ TEST_F(HlslGeneratorImplTest_Function,
   decos.push_back(std::make_unique<ast::SetDecoration>(1, Source{}));
   coord_var->set_decorations(std::move(decos));
 
-  td().RegisterVariableForTesting(coord_var.get());
-  mod()->AddGlobalVariable(std::move(coord_var));
+  td.RegisterVariableForTesting(coord_var.get());
+  mod.AddGlobalVariable(std::move(coord_var));
 
   ast::VariableList params;
   auto func = std::make_unique<ast::Function>("frag_main", std::move(params),
@@ -485,14 +464,14 @@ TEST_F(HlslGeneratorImplTest_Function,
   body->append(std::make_unique<ast::ReturnStatement>());
   func->set_body(std::move(body));
 
-  mod()->AddFunction(std::move(func));
+  mod.AddFunction(std::move(func));
 
-  ASSERT_TRUE(td().Determine()) << td().error();
-  ASSERT_TRUE(gen().Generate(out())) << gen().error();
-  EXPECT_EQ(result(), R"(ByteAddressBuffer coord : register(u0);
+  ASSERT_TRUE(td.Determine()) << td.error();
+  ASSERT_TRUE(gen.Generate(out)) << gen.error();
+  EXPECT_EQ(result(), R"(ByteAddressBuffer test_coord : register(u0);
 
-void frag_main() {
-  float v = asfloat(coord.Load(4));
+void test_frag_main() {
+  float test_v = asfloat(test_coord.Load(4));
   return;
 }
 
@@ -533,9 +512,9 @@ TEST_F(HlslGeneratorImplTest_Function,
   decos.push_back(std::make_unique<ast::SetDecoration>(1, Source{}));
   coord_var->set_decorations(std::move(decos));
 
-  td().RegisterVariableForTesting(coord_var.get());
+  td.RegisterVariableForTesting(coord_var.get());
 
-  mod()->AddGlobalVariable(std::move(coord_var));
+  mod.AddGlobalVariable(std::move(coord_var));
 
   ast::VariableList params;
   auto func = std::make_unique<ast::Function>("frag_main", std::move(params),
@@ -555,14 +534,14 @@ TEST_F(HlslGeneratorImplTest_Function,
   body->append(std::make_unique<ast::ReturnStatement>());
   func->set_body(std::move(body));
 
-  mod()->AddFunction(std::move(func));
+  mod.AddFunction(std::move(func));
 
-  ASSERT_TRUE(td().Determine()) << td().error();
-  ASSERT_TRUE(gen().Generate(out())) << gen().error();
-  EXPECT_EQ(result(), R"(RWByteAddressBuffer coord : register(u0);
+  ASSERT_TRUE(td.Determine()) << td.error();
+  ASSERT_TRUE(gen.Generate(out)) << gen.error();
+  EXPECT_EQ(result(), R"(RWByteAddressBuffer test_coord : register(u0);
 
-void frag_main() {
-  coord.Store(4, asuint(2.00000000f));
+void test_frag_main() {
+  test_coord.Store(4, asuint(2.00000000f));
   return;
 }
 
@@ -592,13 +571,13 @@ TEST_F(
   decos.push_back(std::make_unique<ast::LocationDecoration>(0, Source{}));
   val_var->set_decorations(std::move(decos));
 
-  td().RegisterVariableForTesting(foo_var.get());
-  td().RegisterVariableForTesting(bar_var.get());
-  td().RegisterVariableForTesting(val_var.get());
+  td.RegisterVariableForTesting(foo_var.get());
+  td.RegisterVariableForTesting(bar_var.get());
+  td.RegisterVariableForTesting(val_var.get());
 
-  mod()->AddGlobalVariable(std::move(foo_var));
-  mod()->AddGlobalVariable(std::move(bar_var));
-  mod()->AddGlobalVariable(std::move(val_var));
+  mod.AddGlobalVariable(std::move(foo_var));
+  mod.AddGlobalVariable(std::move(bar_var));
+  mod.AddGlobalVariable(std::move(val_var));
 
   ast::VariableList params;
   params.push_back(std::make_unique<ast::Variable>(
@@ -617,7 +596,7 @@ TEST_F(
       std::make_unique<ast::IdentifierExpression>("foo")));
   sub_func->set_body(std::move(body));
 
-  mod()->AddFunction(std::move(sub_func));
+  mod.AddFunction(std::move(sub_func));
 
   auto func_1 =
       std::make_unique<ast::Function>("ep_1", std::move(params), &void_type);
@@ -637,29 +616,29 @@ TEST_F(
   body->append(std::make_unique<ast::ReturnStatement>());
   func_1->set_body(std::move(body));
 
-  mod()->AddFunction(std::move(func_1));
+  mod.AddFunction(std::move(func_1));
 
-  ASSERT_TRUE(td().Determine()) << td().error();
-  ASSERT_TRUE(gen().Generate(out())) << gen().error();
-  EXPECT_EQ(result(), R"(struct ep_1_in {
-  float foo : TEXCOORD0;
+  ASSERT_TRUE(td.Determine()) << td.error();
+  ASSERT_TRUE(gen.Generate(out)) << gen.error();
+  EXPECT_EQ(result(), R"(struct test_ep_1_in {
+  float test_foo : TEXCOORD0;
 };
 
-struct ep_1_out {
-  float bar : SV_Target1;
-  float val : SV_Target0;
+struct test_ep_1_out {
+  float test_bar : SV_Target1;
+  float test_val : SV_Target0;
 };
 
-float sub_func_ep_1(in ep_1_in tint_in, out ep_1_out tint_out, float param) {
-  tint_out.bar = tint_in.foo;
-  tint_out.val = param;
-  return tint_in.foo;
+float test_sub_func_ep_1(in test_ep_1_in test_tint_in, out test_ep_1_out test_tint_out, float test_param) {
+  test_tint_out.test_bar = test_tint_in.test_foo;
+  test_tint_out.test_val = test_param;
+  return test_tint_in.test_foo;
 }
 
-ep_1_out ep_1(ep_1_in tint_in) {
-  ep_1_out tint_out;
-  tint_out.bar = sub_func_ep_1(tint_in, tint_out, 1.00000000f);
-  return tint_out;
+test_ep_1_out test_ep_1(test_ep_1_in test_tint_in) {
+  test_ep_1_out test_tint_out;
+  test_tint_out.test_bar = test_sub_func_ep_1(test_tint_in, test_tint_out, 1.00000000f);
+  return test_tint_out;
 }
 
 )");
@@ -680,9 +659,9 @@ TEST_F(HlslGeneratorImplTest_Function,
       ast::Builtin::kFragDepth, Source{}));
   depth_var->set_decorations(std::move(decos));
 
-  td().RegisterVariableForTesting(depth_var.get());
+  td.RegisterVariableForTesting(depth_var.get());
 
-  mod()->AddGlobalVariable(std::move(depth_var));
+  mod.AddGlobalVariable(std::move(depth_var));
 
   ast::VariableList params;
   params.push_back(std::make_unique<ast::Variable>(
@@ -695,7 +674,7 @@ TEST_F(HlslGeneratorImplTest_Function,
       std::make_unique<ast::IdentifierExpression>("param")));
   sub_func->set_body(std::move(body));
 
-  mod()->AddFunction(std::move(sub_func));
+  mod.AddFunction(std::move(sub_func));
 
   auto func_1 =
       std::make_unique<ast::Function>("ep_1", std::move(params), &void_type);
@@ -715,22 +694,22 @@ TEST_F(HlslGeneratorImplTest_Function,
   body->append(std::make_unique<ast::ReturnStatement>());
   func_1->set_body(std::move(body));
 
-  mod()->AddFunction(std::move(func_1));
+  mod.AddFunction(std::move(func_1));
 
-  ASSERT_TRUE(td().Determine()) << td().error();
-  ASSERT_TRUE(gen().Generate(out())) << gen().error();
-  EXPECT_EQ(result(), R"(struct ep_1_out {
-  float depth : SV_Depth;
+  ASSERT_TRUE(td.Determine()) << td.error();
+  ASSERT_TRUE(gen.Generate(out)) << gen.error();
+  EXPECT_EQ(result(), R"(struct test_ep_1_out {
+  float test_depth : SV_Depth;
 };
 
-float sub_func(float param) {
-  return param;
+float test_sub_func(float test_param) {
+  return test_param;
 }
 
-ep_1_out ep_1() {
-  ep_1_out tint_out;
-  tint_out.depth = sub_func(1.00000000f);
-  return tint_out;
+test_ep_1_out test_ep_1() {
+  test_ep_1_out test_tint_out;
+  test_tint_out.test_depth = test_sub_func(1.00000000f);
+  return test_tint_out;
 }
 
 )");
@@ -759,11 +738,11 @@ TEST_F(
       ast::Builtin::kFragDepth, Source{}));
   depth_var->set_decorations(std::move(decos));
 
-  td().RegisterVariableForTesting(coord_var.get());
-  td().RegisterVariableForTesting(depth_var.get());
+  td.RegisterVariableForTesting(coord_var.get());
+  td.RegisterVariableForTesting(depth_var.get());
 
-  mod()->AddGlobalVariable(std::move(coord_var));
-  mod()->AddGlobalVariable(std::move(depth_var));
+  mod.AddGlobalVariable(std::move(coord_var));
+  mod.AddGlobalVariable(std::move(depth_var));
 
   ast::VariableList params;
   params.push_back(std::make_unique<ast::Variable>(
@@ -781,7 +760,7 @@ TEST_F(
       std::make_unique<ast::IdentifierExpression>("param")));
   sub_func->set_body(std::move(body));
 
-  mod()->AddFunction(std::move(sub_func));
+  mod.AddFunction(std::move(sub_func));
 
   auto func_1 =
       std::make_unique<ast::Function>("ep_1", std::move(params), &void_type);
@@ -801,27 +780,27 @@ TEST_F(
   body->append(std::make_unique<ast::ReturnStatement>());
   func_1->set_body(std::move(body));
 
-  mod()->AddFunction(std::move(func_1));
+  mod.AddFunction(std::move(func_1));
 
-  ASSERT_TRUE(td().Determine()) << td().error();
-  ASSERT_TRUE(gen().Generate(out())) << gen().error();
-  EXPECT_EQ(result(), R"(struct ep_1_in {
-  vector<float, 4> coord : SV_Position;
+  ASSERT_TRUE(td.Determine()) << td.error();
+  ASSERT_TRUE(gen.Generate(out)) << gen.error();
+  EXPECT_EQ(result(), R"(struct test_ep_1_in {
+  vector<float, 4> test_coord : SV_Position;
 };
 
-struct ep_1_out {
-  float depth : SV_Depth;
+struct test_ep_1_out {
+  float test_depth : SV_Depth;
 };
 
-float sub_func_ep_1(in ep_1_in tint_in, out ep_1_out tint_out, float param) {
-  tint_out.depth = tint_in.coord.x;
-  return param;
+float test_sub_func_ep_1(in test_ep_1_in test_tint_in, out test_ep_1_out test_tint_out, float test_param) {
+  test_tint_out.test_depth = test_tint_in.test_coord.x;
+  return test_param;
 }
 
-ep_1_out ep_1(ep_1_in tint_in) {
-  ep_1_out tint_out;
-  tint_out.depth = sub_func_ep_1(tint_in, tint_out, 1.00000000f);
-  return tint_out;
+test_ep_1_out test_ep_1(test_ep_1_in test_tint_in) {
+  test_ep_1_out test_tint_out;
+  test_tint_out.test_depth = test_sub_func_ep_1(test_tint_in, test_tint_out, 1.00000000f);
+  return test_tint_out;
 }
 
 )");
@@ -842,9 +821,9 @@ TEST_F(HlslGeneratorImplTest_Function,
   decos.push_back(std::make_unique<ast::SetDecoration>(1, Source{}));
   coord_var->set_decorations(std::move(decos));
 
-  td().RegisterVariableForTesting(coord_var.get());
+  td.RegisterVariableForTesting(coord_var.get());
 
-  mod()->AddGlobalVariable(std::move(coord_var));
+  mod.AddGlobalVariable(std::move(coord_var));
 
   ast::VariableList params;
   params.push_back(std::make_unique<ast::Variable>(
@@ -859,7 +838,7 @@ TEST_F(HlslGeneratorImplTest_Function,
           std::make_unique<ast::IdentifierExpression>("x"))));
   sub_func->set_body(std::move(body));
 
-  mod()->AddFunction(std::move(sub_func));
+  mod.AddFunction(std::move(sub_func));
 
   auto func = std::make_unique<ast::Function>("frag_main", std::move(params),
                                               &void_type);
@@ -881,20 +860,20 @@ TEST_F(HlslGeneratorImplTest_Function,
   body->append(std::make_unique<ast::ReturnStatement>());
   func->set_body(std::move(body));
 
-  mod()->AddFunction(std::move(func));
+  mod.AddFunction(std::move(func));
 
-  ASSERT_TRUE(td().Determine()) << td().error();
-  ASSERT_TRUE(gen().Generate(out())) << gen().error();
+  ASSERT_TRUE(td.Determine()) << td.error();
+  ASSERT_TRUE(gen.Generate(out)) << gen.error();
   EXPECT_EQ(result(), R"(cbuffer : register(b0) {
-  vector<float, 4> coord;
+  vector<float, 4> test_coord;
 };
 
-float sub_func(float param) {
-  return coord.x;
+float test_sub_func(float test_param) {
+  return test_coord.x;
 }
 
-void frag_main() {
-  float v = sub_func(1.00000000f);
+void test_frag_main() {
+  float test_v = test_sub_func(1.00000000f);
   return;
 }
 
@@ -916,9 +895,9 @@ TEST_F(HlslGeneratorImplTest_Function,
   decos.push_back(std::make_unique<ast::SetDecoration>(1, Source{}));
   coord_var->set_decorations(std::move(decos));
 
-  td().RegisterVariableForTesting(coord_var.get());
+  td.RegisterVariableForTesting(coord_var.get());
 
-  mod()->AddGlobalVariable(std::move(coord_var));
+  mod.AddGlobalVariable(std::move(coord_var));
 
   ast::VariableList params;
   params.push_back(std::make_unique<ast::Variable>(
@@ -933,7 +912,7 @@ TEST_F(HlslGeneratorImplTest_Function,
           std::make_unique<ast::IdentifierExpression>("x"))));
   sub_func->set_body(std::move(body));
 
-  mod()->AddFunction(std::move(sub_func));
+  mod.AddFunction(std::move(sub_func));
 
   auto func = std::make_unique<ast::Function>("frag_main", std::move(params),
                                               &void_type);
@@ -955,18 +934,18 @@ TEST_F(HlslGeneratorImplTest_Function,
   body->append(std::make_unique<ast::ReturnStatement>());
   func->set_body(std::move(body));
 
-  mod()->AddFunction(std::move(func));
+  mod.AddFunction(std::move(func));
 
-  ASSERT_TRUE(td().Determine()) << td().error();
-  ASSERT_TRUE(gen().Generate(out())) << gen().error();
-  EXPECT_EQ(result(), R"(RWByteAddressBuffer coord : register(u0);
+  ASSERT_TRUE(td.Determine()) << td.error();
+  ASSERT_TRUE(gen.Generate(out)) << gen.error();
+  EXPECT_EQ(result(), R"(RWByteAddressBuffer test_coord : register(u0);
 
-float sub_func(float param) {
-  return asfloat(coord.Load((4 * 0)));
+float test_sub_func(float test_param) {
+  return asfloat(test_coord.Load((4 * 0)));
 }
 
-void frag_main() {
-  float v = sub_func(1.00000000f);
+void test_frag_main() {
+  float test_v = test_sub_func(1.00000000f);
   return;
 }
 
@@ -985,8 +964,8 @@ TEST_F(HlslGeneratorImplTest_Function,
   decos.push_back(std::make_unique<ast::LocationDecoration>(1, Source{}));
   bar_var->set_decorations(std::move(decos));
 
-  td().RegisterVariableForTesting(bar_var.get());
-  mod()->AddGlobalVariable(std::move(bar_var));
+  td.RegisterVariableForTesting(bar_var.get());
+  mod.AddGlobalVariable(std::move(bar_var));
 
   ast::VariableList params;
   auto func_1 =
@@ -1015,21 +994,21 @@ TEST_F(HlslGeneratorImplTest_Function,
   body->append(std::make_unique<ast::ReturnStatement>());
   func_1->set_body(std::move(body));
 
-  mod()->AddFunction(std::move(func_1));
+  mod.AddFunction(std::move(func_1));
 
-  ASSERT_TRUE(td().Determine()) << td().error();
-  ASSERT_TRUE(gen().Generate(out())) << gen().error();
-  EXPECT_EQ(result(), R"(struct ep_1_out {
-  float bar : SV_Target1;
+  ASSERT_TRUE(td.Determine()) << td.error();
+  ASSERT_TRUE(gen.Generate(out)) << gen.error();
+  EXPECT_EQ(result(), R"(struct test_ep_1_out {
+  float test_bar : SV_Target1;
 };
 
-ep_1_out ep_1() {
-  ep_1_out tint_out;
-  tint_out.bar = 1.00000000f;
+test_ep_1_out test_ep_1() {
+  test_ep_1_out test_tint_out;
+  test_tint_out.test_bar = 1.00000000f;
   if ((1 == 1)) {
-    return tint_out;
+    return test_tint_out;
   }
-  return tint_out;
+  return test_tint_out;
 }
 
 )");
@@ -1044,10 +1023,10 @@ TEST_F(HlslGeneratorImplTest_Function,
   func->add_decoration(std::make_unique<ast::StageDecoration>(
       ast::PipelineStage::kFragment, Source{}));
 
-  mod()->AddFunction(std::move(func));
+  mod.AddFunction(std::move(func));
 
-  ASSERT_TRUE(gen().Generate(out())) << gen().error();
-  EXPECT_EQ(result(), R"(void GeometryShader_tint_0() {
+  ASSERT_TRUE(gen.Generate(out)) << gen.error();
+  EXPECT_EQ(result(), R"(void test_GeometryShader() {
 }
 
 )");
@@ -1067,12 +1046,12 @@ TEST_F(HlslGeneratorImplTest_Function,
   body->append(std::make_unique<ast::ReturnStatement>());
   func->set_body(std::move(body));
 
-  mod()->AddFunction(std::move(func));
+  mod.AddFunction(std::move(func));
 
-  ASSERT_TRUE(td().Determine()) << td().error();
-  ASSERT_TRUE(gen().Generate(out())) << gen().error();
+  ASSERT_TRUE(td.Determine()) << td.error();
+  ASSERT_TRUE(gen.Generate(out)) << gen.error();
   EXPECT_EQ(result(), R"([numthreads(1, 1, 1)]
-void main() {
+void test_main() {
   return;
 }
 
@@ -1095,12 +1074,12 @@ TEST_F(HlslGeneratorImplTest_Function,
   body->append(std::make_unique<ast::ReturnStatement>());
   func->set_body(std::move(body));
 
-  mod()->AddFunction(std::move(func));
+  mod.AddFunction(std::move(func));
 
-  ASSERT_TRUE(td().Determine()) << td().error();
-  ASSERT_TRUE(gen().Generate(out())) << gen().error();
+  ASSERT_TRUE(td.Determine()) << td.error();
+  ASSERT_TRUE(gen.Generate(out)) << gen.error();
   EXPECT_EQ(result(), R"([numthreads(2, 4, 6)]
-void main() {
+void test_main() {
   return;
 }
 
@@ -1123,11 +1102,11 @@ TEST_F(HlslGeneratorImplTest_Function, Emit_Function_WithArrayParams) {
   body->append(std::make_unique<ast::ReturnStatement>());
   func->set_body(std::move(body));
 
-  mod()->AddFunction(std::move(func));
-  gen().increment_indent();
+  mod.AddFunction(std::move(func));
+  gen.increment_indent();
 
-  ASSERT_TRUE(gen().Generate(out())) << gen().error();
-  EXPECT_EQ(result(), R"(  void my_func(float a[5]) {
+  ASSERT_TRUE(gen.Generate(out)) << gen.error();
+  EXPECT_EQ(result(), R"(  void test_my_func(float test_a[5]) {
     return;
   }
 
@@ -1180,9 +1159,9 @@ TEST_F(HlslGeneratorImplTest_Function,
   decos.push_back(std::make_unique<ast::SetDecoration>(0, Source{}));
   data_var->set_decorations(std::move(decos));
 
-  mod()->AddConstructedType(&s);
-  td().RegisterVariableForTesting(data_var.get());
-  mod()->AddGlobalVariable(std::move(data_var));
+  mod.AddConstructedType(&s);
+  td.RegisterVariableForTesting(data_var.get());
+  mod.AddGlobalVariable(std::move(data_var));
 
   {
     ast::VariableList params;
@@ -1202,7 +1181,7 @@ TEST_F(HlslGeneratorImplTest_Function,
     body->append(std::make_unique<ast::ReturnStatement>());
     func->set_body(std::move(body));
 
-    mod()->AddFunction(std::move(func));
+    mod.AddFunction(std::move(func));
   }
 
   {
@@ -1223,26 +1202,26 @@ TEST_F(HlslGeneratorImplTest_Function,
     body->append(std::make_unique<ast::ReturnStatement>());
     func->set_body(std::move(body));
 
-    mod()->AddFunction(std::move(func));
+    mod.AddFunction(std::move(func));
   }
 
-  ASSERT_TRUE(td().Determine()) << td().error();
-  ASSERT_TRUE(gen().Generate(out())) << gen().error();
-  EXPECT_EQ(result(), R"(struct Data {
-  float d;
+  ASSERT_TRUE(td.Determine()) << td.error();
+  ASSERT_TRUE(gen.Generate(out)) << gen.error();
+  EXPECT_EQ(result(), R"(struct test_Data {
+  float test_d;
 };
 
-RWByteAddressBuffer data : register(u0);
+RWByteAddressBuffer test_data : register(u0);
 
 [numthreads(1, 1, 1)]
-void a() {
-  float v = asfloat(data.Load(0));
+void test_a() {
+  float test_v = asfloat(test_data.Load(0));
   return;
 }
 
 [numthreads(1, 1, 1)]
-void b() {
-  float v = asfloat(data.Load(0));
+void test_b() {
+  float test_v = asfloat(test_data.Load(0));
   return;
 }
 
