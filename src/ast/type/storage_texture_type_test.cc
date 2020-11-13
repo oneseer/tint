@@ -18,6 +18,7 @@
 
 #include "gtest/gtest.h"
 #include "src/ast/identifier_expression.h"
+#include "src/ast/test_helper.h"
 #include "src/type_determiner.h"
 
 namespace tint {
@@ -25,7 +26,7 @@ namespace ast {
 namespace type {
 namespace {
 
-using StorageTextureTypeTest = testing::Test;
+using StorageTextureTypeTest = TestHelper;
 
 TEST_F(StorageTextureTypeTest, Is) {
   StorageTextureType s(TextureDimension::k2dArray, AccessControl::kReadOnly,
@@ -78,12 +79,13 @@ TEST_F(StorageTextureTypeTest, TypeName) {
 }
 
 TEST_F(StorageTextureTypeTest, F32Type) {
-  Context ctx;
-  ast::type::Type* s = ctx.type_mgr().Get(std::make_unique<StorageTextureType>(
-      TextureDimension::k2dArray, AccessControl::kReadOnly,
-      ImageFormat::kRgba32Float));
+  tint::Context tint_ctx;
+  ast::type::Type* s =
+      tint_ctx.type_mgr().Get(std::make_unique<StorageTextureType>(
+          TextureDimension::k2dArray, AccessControl::kReadOnly,
+          ImageFormat::kRgba32Float));
   ast::Module mod;
-  TypeDeterminer td(&ctx, &mod);
+  TypeDeterminer td(&tint_ctx, &mod);
 
   ASSERT_TRUE(td.Determine()) << td.error();
   ASSERT_TRUE(s->IsTexture());
@@ -92,12 +94,13 @@ TEST_F(StorageTextureTypeTest, F32Type) {
 }
 
 TEST_F(StorageTextureTypeTest, U32Type) {
-  Context ctx;
-  ast::type::Type* s = ctx.type_mgr().Get(std::make_unique<StorageTextureType>(
-      TextureDimension::k2dArray, AccessControl::kReadOnly,
-      ImageFormat::kRgba8Unorm));
+  tint::Context tint_ctx;
+  ast::type::Type* s =
+      tint_ctx.type_mgr().Get(std::make_unique<StorageTextureType>(
+          TextureDimension::k2dArray, AccessControl::kReadOnly,
+          ImageFormat::kRgba8Unorm));
   ast::Module mod;
-  TypeDeterminer td(&ctx, &mod);
+  TypeDeterminer td(&tint_ctx, &mod);
 
   ASSERT_TRUE(td.Determine()) << td.error();
   ASSERT_TRUE(s->IsTexture());
@@ -106,12 +109,13 @@ TEST_F(StorageTextureTypeTest, U32Type) {
 }
 
 TEST_F(StorageTextureTypeTest, I32Type) {
-  Context ctx;
-  ast::type::Type* s = ctx.type_mgr().Get(std::make_unique<StorageTextureType>(
-      TextureDimension::k2dArray, AccessControl::kReadOnly,
-      ImageFormat::kRgba32Sint));
+  tint::Context tint_ctx;
+  ast::type::Type* s =
+      tint_ctx.type_mgr().Get(std::make_unique<StorageTextureType>(
+          TextureDimension::k2dArray, AccessControl::kReadOnly,
+          ImageFormat::kRgba32Sint));
   ast::Module mod;
-  TypeDeterminer td(&ctx, &mod);
+  TypeDeterminer td(&tint_ctx, &mod);
 
   ASSERT_TRUE(td.Determine()) << td.error();
   ASSERT_TRUE(s->IsTexture());

@@ -17,6 +17,7 @@
 
 #include <memory>
 
+#include "src/ast/context.h"
 #include "src/namer.h"
 #include "src/type_manager.h"
 
@@ -42,9 +43,15 @@ class Context {
   /// @returns the namer object
   Namer* namer() const { return namer_.get(); }
 
+  template <typename T, typename... ARGS>
+  T* create(ARGS&&... args) {
+    return ast_.create<T>(std::forward<ARGS>(args)...);
+  }
+
  private:
   TypeManager type_mgr_;
   std::unique_ptr<Namer> namer_;
+  ast::Context ast_;
 };
 
 }  // namespace tint
