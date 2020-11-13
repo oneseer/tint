@@ -35,15 +35,6 @@ class TestHelperBase : public BASE {
   TestHelperBase() : td(&ctx, &mod), b(&ctx, &mod) {}
   ~TestHelperBase() = default;
 
-  /// Creates a new `ast::Node` owned by the Context. When the Context is
-  /// destructed, the `ast::Node` will also be destructed.
-  /// @param args the arguments to pass to the type constructor
-  /// @returns the node pointer
-  template <typename T, typename... ARGS>
-  T* create(ARGS&&... args) {
-    return ctx.create<T>(std::forward<ARGS>(args)...);
-  }
-
   /// The context
   Context ctx;
   /// The module
@@ -52,6 +43,11 @@ class TestHelperBase : public BASE {
   TypeDeterminer td;
   /// The generator
   Builder b;
+
+  template <typename T, typename... ARGS>
+  T* create(ARGS&&... args) {
+    return ctx.create<T>(std::forward<ARGS>(args)...);
+  }
 };
 using TestHelper = TestHelperBase<testing::Test>;
 

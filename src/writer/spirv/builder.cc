@@ -284,13 +284,13 @@ bool Builder::Build() {
                     {Operand::Int(SpvAddressingModelLogical),
                      Operand::Int(SpvMemoryModelGLSL450)});
 
-  for (auto* var : mod_->global_variables()) {
+  for (const auto& var : mod_->global_variables()) {
     if (!GenerateGlobalVariable(var)) {
       return false;
     }
   }
 
-  for (auto* func : mod_->functions()) {
+  for (const auto& func : mod_->functions()) {
     if (!GenerateFunction(func)) {
       return false;
     }
@@ -528,7 +528,7 @@ bool Builder::GenerateFunction(ast::Function* func) {
        Operand::Int(func_type_id)}};
 
   InstructionList params;
-  for (auto* param : func->params()) {
+  for (const auto& param : func->params()) {
     auto param_op = result_op();
     auto param_id = param_op.to_i();
 
@@ -548,7 +548,7 @@ bool Builder::GenerateFunction(ast::Function* func) {
 
   push_function(Function{definition_inst, result_op(), std::move(params)});
 
-  for (auto* stmt : *func->body()) {
+  for (const auto& stmt : *(func->body())) {
     if (!GenerateStatement(stmt)) {
       return false;
     }
@@ -586,7 +586,7 @@ uint32_t Builder::GenerateFunctionTypeIfNeeded(ast::Function* func) {
   }
 
   OperandList ops = {func_op, Operand::Int(ret_id)};
-  for (auto* param : func->params()) {
+  for (const auto& param : func->params()) {
     auto param_type_id = GenerateTypeIfNeeded(param->type());
     if (param_type_id == 0) {
       return 0;
@@ -754,7 +754,7 @@ bool Builder::GenerateGlobalVariable(ast::Variable* var) {
   push_type(spv::Op::OpVariable, std::move(ops));
 
   if (var->IsDecorated()) {
-    for (auto* deco : var->AsDecorated()->decorations()) {
+    for (const auto& deco : var->AsDecorated()->decorations()) {
       if (deco->IsBuiltin()) {
         push_annot(spv::Op::OpDecorate,
                    {Operand::Int(var_id), Operand::Int(SpvDecorationBuiltIn),
@@ -842,7 +842,7 @@ bool Builder::GenerateMemberAccessor(ast::MemberAccessorExpression* expr,
 
     uint32_t i = 0;
     for (; i < strct->members().size(); ++i) {
-      auto* member = strct->members()[i];
+      const auto& member = strct->members()[i];
       if (member->name() == name) {
         break;
       }
@@ -1237,7 +1237,7 @@ uint32_t Builder::GenerateTypeConstructorExpression(
   }
 
   OperandList ops;
-  for (auto* e : values) {
+  for (const auto& e : values) {
     uint32_t id = 0;
     if (constructor_is_const) {
       id = GenerateConstructorExpression(nullptr, e->AsConstructor(),
@@ -1683,7 +1683,7 @@ uint32_t Builder::GenerateBinaryExpression(ast::BinaryExpression* expr) {
 
 bool Builder::GenerateBlockStatement(const ast::BlockStatement* stmt) {
   scope_stack_.push_scope();
-  for (auto* block_stmt : *stmt) {
+  for (const auto& block_stmt : *stmt) {
     if (!GenerateStatement(block_stmt)) {
       return false;
     }
@@ -1722,7 +1722,7 @@ uint32_t Builder::GenerateCallExpression(ast::CallExpression* expr) {
   }
   ops.push_back(Operand::Int(func_id));
 
-  for (auto* param : expr->params()) {
+  for (const auto& param : expr->params()) {
     auto id = GenerateExpression(param);
     if (id == 0) {
       return 0;
@@ -1848,7 +1848,7 @@ uint32_t Builder::GenerateIntrinsic(ast::IdentifierExpression* ident,
     return 0;
   }
 
-  for (auto* p : call->params()) {
+  for (const auto& p : call->params()) {
     auto val_id = GenerateExpression(p);
     if (val_id == 0) {
       return 0;
@@ -2082,7 +2082,7 @@ bool Builder::GenerateSwitchStatement(ast::SwitchStatement* stmt) {
   OperandList params = {Operand::Int(cond_id), Operand::Int(default_block_id)};
 
   std::vector<uint32_t> case_ids;
-  for (const auto* item : stmt->body()) {
+  for (const auto& item : stmt->body()) {
     if (item->IsDefault()) {
       case_ids.push_back(default_block_id);
       continue;
@@ -2092,7 +2092,7 @@ bool Builder::GenerateSwitchStatement(ast::SwitchStatement* stmt) {
     auto block_id = block.to_i();
 
     case_ids.push_back(block_id);
-    for (auto* selector : item->selectors()) {
+    for (const auto& selector : item->selectors()) {
       if (!selector->IsSint()) {
         error_ = "expected integer literal for switch case label";
         return false;
@@ -2115,7 +2115,7 @@ bool Builder::GenerateSwitchStatement(ast::SwitchStatement* stmt) {
   // branch, otherwise the branch is to the merge block which comes after
   // the switch statement.
   for (uint32_t i = 0; i < body.size(); i++) {
-    auto* item = body[i];
+    auto& item = body[i];
 
     if (item->IsDefault()) {
       generated_default = true;
@@ -2528,7 +2528,7 @@ uint32_t Builder::GenerateStructMember(uint32_t struct_id,
               Operand::String(ctx_->namer()->NameFor(member->name()))});
 
   bool has_layout = false;
-  for (auto* deco : member->decorations()) {
+  for (const auto& deco : member->decorations()) {
     if (deco->IsOffset()) {
       push_annot(spv::Op::OpMemberDecorate,
                  {Operand::Int(struct_id), Operand::Int(idx),

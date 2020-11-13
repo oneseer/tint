@@ -29,7 +29,6 @@
 #include "src/ast/type/vector_type.h"
 #include "src/ast/type_constructor_expression.h"
 #include "src/ast/uint_literal.h"
-#include "src/context.h"
 #include "src/type_determiner.h"
 #include "src/writer/spirv/builder.h"
 #include "src/writer/spirv/spv_dump.h"
@@ -57,9 +56,9 @@ TEST_P(BinaryArithSignedIntegerTest, Scalar) {
 
   ast::type::I32Type i32;
 
-  auto* lhs = create<ast::ScalarConstructorExpression>(
+  auto lhs = create<ast::ScalarConstructorExpression>(
       create<ast::SintLiteral>(&i32, 3));
-  auto* rhs = create<ast::ScalarConstructorExpression>(
+  auto rhs = create<ast::ScalarConstructorExpression>(
       create<ast::SintLiteral>(&i32, 4));
 
   ast::BinaryExpression expr(param.op, std::move(lhs), std::move(rhs));
@@ -89,7 +88,7 @@ TEST_P(BinaryArithSignedIntegerTest, Vector) {
       create<ast::SintLiteral>(&i32, 1)));
   vals.push_back(create<ast::ScalarConstructorExpression>(
       create<ast::SintLiteral>(&i32, 1)));
-  auto* lhs = create<ast::TypeConstructorExpression>(&vec3, std::move(vals));
+  auto lhs = create<ast::TypeConstructorExpression>(&vec3, std::move(vals));
 
   vals.push_back(create<ast::ScalarConstructorExpression>(
       create<ast::SintLiteral>(&i32, 1)));
@@ -97,7 +96,7 @@ TEST_P(BinaryArithSignedIntegerTest, Vector) {
       create<ast::SintLiteral>(&i32, 1)));
   vals.push_back(create<ast::ScalarConstructorExpression>(
       create<ast::SintLiteral>(&i32, 1)));
-  auto* rhs = create<ast::TypeConstructorExpression>(&vec3, std::move(vals));
+  auto rhs = create<ast::TypeConstructorExpression>(&vec3, std::move(vals));
 
   ast::BinaryExpression expr(param.op, std::move(lhs), std::move(rhs));
 
@@ -121,8 +120,8 @@ TEST_P(BinaryArithSignedIntegerTest, Scalar_Loads) {
 
   ast::Variable var("param", ast::StorageClass::kFunction, &i32);
 
-  auto* lhs = create<ast::IdentifierExpression>("param");
-  auto* rhs = create<ast::IdentifierExpression>("param");
+  auto lhs = create<ast::IdentifierExpression>("param");
+  auto rhs = create<ast::IdentifierExpression>("param");
 
   ast::BinaryExpression expr(param.op, std::move(lhs), std::move(rhs));
 
@@ -169,9 +168,9 @@ TEST_P(BinaryArithUnsignedIntegerTest, Scalar) {
 
   ast::type::U32Type u32;
 
-  auto* lhs = create<ast::ScalarConstructorExpression>(
+  auto lhs = create<ast::ScalarConstructorExpression>(
       create<ast::UintLiteral>(&u32, 3));
-  auto* rhs = create<ast::ScalarConstructorExpression>(
+  auto rhs = create<ast::ScalarConstructorExpression>(
       create<ast::UintLiteral>(&u32, 4));
 
   ast::BinaryExpression expr(param.op, std::move(lhs), std::move(rhs));
@@ -201,7 +200,7 @@ TEST_P(BinaryArithUnsignedIntegerTest, Vector) {
       create<ast::UintLiteral>(&u32, 1)));
   vals.push_back(create<ast::ScalarConstructorExpression>(
       create<ast::UintLiteral>(&u32, 1)));
-  auto* lhs = create<ast::TypeConstructorExpression>(&vec3, std::move(vals));
+  auto lhs = create<ast::TypeConstructorExpression>(&vec3, std::move(vals));
 
   vals.push_back(create<ast::ScalarConstructorExpression>(
       create<ast::UintLiteral>(&u32, 1)));
@@ -209,7 +208,7 @@ TEST_P(BinaryArithUnsignedIntegerTest, Vector) {
       create<ast::UintLiteral>(&u32, 1)));
   vals.push_back(create<ast::ScalarConstructorExpression>(
       create<ast::UintLiteral>(&u32, 1)));
-  auto* rhs = create<ast::TypeConstructorExpression>(&vec3, std::move(vals));
+  auto rhs = create<ast::TypeConstructorExpression>(&vec3, std::move(vals));
 
   ast::BinaryExpression expr(param.op, std::move(lhs), std::move(rhs));
 
@@ -247,9 +246,9 @@ TEST_P(BinaryArithFloatTest, Scalar) {
 
   ast::type::F32Type f32;
 
-  auto* lhs = create<ast::ScalarConstructorExpression>(
+  auto lhs = create<ast::ScalarConstructorExpression>(
       create<ast::FloatLiteral>(&f32, 3.2f));
-  auto* rhs = create<ast::ScalarConstructorExpression>(
+  auto rhs = create<ast::ScalarConstructorExpression>(
       create<ast::FloatLiteral>(&f32, 4.5f));
 
   ast::BinaryExpression expr(param.op, std::move(lhs), std::move(rhs));
@@ -279,7 +278,7 @@ TEST_P(BinaryArithFloatTest, Vector) {
       create<ast::FloatLiteral>(&f32, 1.f)));
   vals.push_back(create<ast::ScalarConstructorExpression>(
       create<ast::FloatLiteral>(&f32, 1.f)));
-  auto* lhs = create<ast::TypeConstructorExpression>(&vec3, std::move(vals));
+  auto lhs = create<ast::TypeConstructorExpression>(&vec3, std::move(vals));
 
   vals.push_back(create<ast::ScalarConstructorExpression>(
       create<ast::FloatLiteral>(&f32, 1.f)));
@@ -287,7 +286,7 @@ TEST_P(BinaryArithFloatTest, Vector) {
       create<ast::FloatLiteral>(&f32, 1.f)));
   vals.push_back(create<ast::ScalarConstructorExpression>(
       create<ast::FloatLiteral>(&f32, 1.f)));
-  auto* rhs = create<ast::TypeConstructorExpression>(&vec3, std::move(vals));
+  auto rhs = create<ast::TypeConstructorExpression>(&vec3, std::move(vals));
 
   ast::BinaryExpression expr(param.op, std::move(lhs), std::move(rhs));
 
@@ -319,9 +318,9 @@ TEST_P(BinaryCompareUnsignedIntegerTest, Scalar) {
 
   ast::type::U32Type u32;
 
-  auto* lhs = create<ast::ScalarConstructorExpression>(
+  auto lhs = create<ast::ScalarConstructorExpression>(
       create<ast::UintLiteral>(&u32, 3));
-  auto* rhs = create<ast::ScalarConstructorExpression>(
+  auto rhs = create<ast::ScalarConstructorExpression>(
       create<ast::UintLiteral>(&u32, 4));
 
   ast::BinaryExpression expr(param.op, std::move(lhs), std::move(rhs));
@@ -353,7 +352,7 @@ TEST_P(BinaryCompareUnsignedIntegerTest, Vector) {
       create<ast::UintLiteral>(&u32, 1)));
   vals.push_back(create<ast::ScalarConstructorExpression>(
       create<ast::UintLiteral>(&u32, 1)));
-  auto* lhs = create<ast::TypeConstructorExpression>(&vec3, std::move(vals));
+  auto lhs = create<ast::TypeConstructorExpression>(&vec3, std::move(vals));
 
   vals.push_back(create<ast::ScalarConstructorExpression>(
       create<ast::UintLiteral>(&u32, 1)));
@@ -361,7 +360,7 @@ TEST_P(BinaryCompareUnsignedIntegerTest, Vector) {
       create<ast::UintLiteral>(&u32, 1)));
   vals.push_back(create<ast::ScalarConstructorExpression>(
       create<ast::UintLiteral>(&u32, 1)));
-  auto* rhs = create<ast::TypeConstructorExpression>(&vec3, std::move(vals));
+  auto rhs = create<ast::TypeConstructorExpression>(&vec3, std::move(vals));
 
   ast::BinaryExpression expr(param.op, std::move(lhs), std::move(rhs));
 
@@ -397,9 +396,9 @@ TEST_P(BinaryCompareSignedIntegerTest, Scalar) {
 
   ast::type::I32Type i32;
 
-  auto* lhs = create<ast::ScalarConstructorExpression>(
+  auto lhs = create<ast::ScalarConstructorExpression>(
       create<ast::SintLiteral>(&i32, 3));
-  auto* rhs = create<ast::ScalarConstructorExpression>(
+  auto rhs = create<ast::ScalarConstructorExpression>(
       create<ast::SintLiteral>(&i32, 4));
 
   ast::BinaryExpression expr(param.op, std::move(lhs), std::move(rhs));
@@ -431,7 +430,7 @@ TEST_P(BinaryCompareSignedIntegerTest, Vector) {
       create<ast::SintLiteral>(&i32, 1)));
   vals.push_back(create<ast::ScalarConstructorExpression>(
       create<ast::SintLiteral>(&i32, 1)));
-  auto* lhs = create<ast::TypeConstructorExpression>(&vec3, std::move(vals));
+  auto lhs = create<ast::TypeConstructorExpression>(&vec3, std::move(vals));
 
   vals.push_back(create<ast::ScalarConstructorExpression>(
       create<ast::SintLiteral>(&i32, 1)));
@@ -439,7 +438,7 @@ TEST_P(BinaryCompareSignedIntegerTest, Vector) {
       create<ast::SintLiteral>(&i32, 1)));
   vals.push_back(create<ast::ScalarConstructorExpression>(
       create<ast::SintLiteral>(&i32, 1)));
-  auto* rhs = create<ast::TypeConstructorExpression>(&vec3, std::move(vals));
+  auto rhs = create<ast::TypeConstructorExpression>(&vec3, std::move(vals));
 
   ast::BinaryExpression expr(param.op, std::move(lhs), std::move(rhs));
 
@@ -475,9 +474,9 @@ TEST_P(BinaryCompareFloatTest, Scalar) {
 
   ast::type::F32Type f32;
 
-  auto* lhs = create<ast::ScalarConstructorExpression>(
+  auto lhs = create<ast::ScalarConstructorExpression>(
       create<ast::FloatLiteral>(&f32, 3.2f));
-  auto* rhs = create<ast::ScalarConstructorExpression>(
+  auto rhs = create<ast::ScalarConstructorExpression>(
       create<ast::FloatLiteral>(&f32, 4.5f));
 
   ast::BinaryExpression expr(param.op, std::move(lhs), std::move(rhs));
@@ -509,7 +508,7 @@ TEST_P(BinaryCompareFloatTest, Vector) {
       create<ast::FloatLiteral>(&f32, 1.f)));
   vals.push_back(create<ast::ScalarConstructorExpression>(
       create<ast::FloatLiteral>(&f32, 1.f)));
-  auto* lhs = create<ast::TypeConstructorExpression>(&vec3, std::move(vals));
+  auto lhs = create<ast::TypeConstructorExpression>(&vec3, std::move(vals));
 
   vals.push_back(create<ast::ScalarConstructorExpression>(
       create<ast::FloatLiteral>(&f32, 1.f)));
@@ -517,7 +516,7 @@ TEST_P(BinaryCompareFloatTest, Vector) {
       create<ast::FloatLiteral>(&f32, 1.f)));
   vals.push_back(create<ast::ScalarConstructorExpression>(
       create<ast::FloatLiteral>(&f32, 1.f)));
-  auto* rhs = create<ast::TypeConstructorExpression>(&vec3, std::move(vals));
+  auto rhs = create<ast::TypeConstructorExpression>(&vec3, std::move(vals));
 
   ast::BinaryExpression expr(param.op, std::move(lhs), std::move(rhs));
 
@@ -547,7 +546,7 @@ INSTANTIATE_TEST_SUITE_P(
         BinaryData{ast::BinaryOp::kLessThanEqual, "OpFOrdLessThanEqual"},
         BinaryData{ast::BinaryOp::kNotEqual, "OpFOrdNotEqual"}));
 
-TEST_F(BuilderTest, Binary_Multiply_VectorScalar) {
+TEST_F(BuilderTest, Multiply_VectorScalar) {
   ast::type::F32Type f32;
   ast::type::VectorType vec3(&f32, 3);
 
@@ -558,9 +557,9 @@ TEST_F(BuilderTest, Binary_Multiply_VectorScalar) {
       create<ast::FloatLiteral>(&f32, 1.f)));
   vals.push_back(create<ast::ScalarConstructorExpression>(
       create<ast::FloatLiteral>(&f32, 1.f)));
-  auto* lhs = create<ast::TypeConstructorExpression>(&vec3, std::move(vals));
+  auto lhs = create<ast::TypeConstructorExpression>(&vec3, std::move(vals));
 
-  auto* rhs = create<ast::ScalarConstructorExpression>(
+  auto rhs = create<ast::ScalarConstructorExpression>(
       create<ast::FloatLiteral>(&f32, 1.f));
 
   ast::BinaryExpression expr(ast::BinaryOp::kMultiply, std::move(lhs),
@@ -580,11 +579,11 @@ TEST_F(BuilderTest, Binary_Multiply_VectorScalar) {
             "%5 = OpVectorTimesScalar %1 %4 %3\n");
 }
 
-TEST_F(BuilderTest, Binary_Multiply_ScalarVector) {
+TEST_F(BuilderTest, Multiply_ScalarVector) {
   ast::type::F32Type f32;
   ast::type::VectorType vec3(&f32, 3);
 
-  auto* lhs = create<ast::ScalarConstructorExpression>(
+  auto lhs = create<ast::ScalarConstructorExpression>(
       create<ast::FloatLiteral>(&f32, 1.f));
 
   ast::ExpressionList vals;
@@ -594,7 +593,7 @@ TEST_F(BuilderTest, Binary_Multiply_ScalarVector) {
       create<ast::FloatLiteral>(&f32, 1.f)));
   vals.push_back(create<ast::ScalarConstructorExpression>(
       create<ast::FloatLiteral>(&f32, 1.f)));
-  auto* rhs = create<ast::TypeConstructorExpression>(&vec3, std::move(vals));
+  auto rhs = create<ast::TypeConstructorExpression>(&vec3, std::move(vals));
 
   ast::BinaryExpression expr(ast::BinaryOp::kMultiply, std::move(lhs),
                              std::move(rhs));
@@ -613,13 +612,13 @@ TEST_F(BuilderTest, Binary_Multiply_ScalarVector) {
             "%5 = OpVectorTimesScalar %3 %4 %2\n");
 }
 
-TEST_F(BuilderTest, Binary_Multiply_MatrixScalar) {
+TEST_F(BuilderTest, Multiply_MatrixScalar) {
   ast::type::F32Type f32;
   ast::type::MatrixType mat3(&f32, 3, 3);
 
-  auto* var = create<ast::Variable>("mat", ast::StorageClass::kFunction, &mat3);
-  auto* lhs = create<ast::IdentifierExpression>("mat");
-  auto* rhs = create<ast::ScalarConstructorExpression>(
+  auto var = create<ast::Variable>("mat", ast::StorageClass::kFunction, &mat3);
+  auto lhs = create<ast::IdentifierExpression>("mat");
+  auto rhs = create<ast::ScalarConstructorExpression>(
       create<ast::FloatLiteral>(&f32, 1.f));
 
   td.RegisterVariableForTesting(var);
@@ -646,14 +645,14 @@ TEST_F(BuilderTest, Binary_Multiply_MatrixScalar) {
 )");
 }
 
-TEST_F(BuilderTest, Binary_Multiply_ScalarMatrix) {
+TEST_F(BuilderTest, Multiply_ScalarMatrix) {
   ast::type::F32Type f32;
   ast::type::MatrixType mat3(&f32, 3, 3);
 
-  auto* var = create<ast::Variable>("mat", ast::StorageClass::kFunction, &mat3);
-  auto* lhs = create<ast::ScalarConstructorExpression>(
+  auto var = create<ast::Variable>("mat", ast::StorageClass::kFunction, &mat3);
+  auto lhs = create<ast::ScalarConstructorExpression>(
       create<ast::FloatLiteral>(&f32, 1.f));
-  auto* rhs = create<ast::IdentifierExpression>("mat");
+  auto rhs = create<ast::IdentifierExpression>("mat");
 
   td.RegisterVariableForTesting(var);
 
@@ -679,13 +678,13 @@ TEST_F(BuilderTest, Binary_Multiply_ScalarMatrix) {
 )");
 }
 
-TEST_F(BuilderTest, Binary_Multiply_MatrixVector) {
+TEST_F(BuilderTest, Multiply_MatrixVector) {
   ast::type::F32Type f32;
   ast::type::VectorType vec3(&f32, 3);
   ast::type::MatrixType mat3(&f32, 3, 3);
 
-  auto* var = create<ast::Variable>("mat", ast::StorageClass::kFunction, &mat3);
-  auto* lhs = create<ast::IdentifierExpression>("mat");
+  auto var = create<ast::Variable>("mat", ast::StorageClass::kFunction, &mat3);
+  auto lhs = create<ast::IdentifierExpression>("mat");
 
   ast::ExpressionList vals;
   vals.push_back(create<ast::ScalarConstructorExpression>(
@@ -694,7 +693,7 @@ TEST_F(BuilderTest, Binary_Multiply_MatrixVector) {
       create<ast::FloatLiteral>(&f32, 1.f)));
   vals.push_back(create<ast::ScalarConstructorExpression>(
       create<ast::FloatLiteral>(&f32, 1.f)));
-  auto* rhs = create<ast::TypeConstructorExpression>(&vec3, std::move(vals));
+  auto rhs = create<ast::TypeConstructorExpression>(&vec3, std::move(vals));
 
   td.RegisterVariableForTesting(var);
 
@@ -721,12 +720,12 @@ TEST_F(BuilderTest, Binary_Multiply_MatrixVector) {
 )");
 }
 
-TEST_F(BuilderTest, Binary_Multiply_VectorMatrix) {
+TEST_F(BuilderTest, Multiply_VectorMatrix) {
   ast::type::F32Type f32;
   ast::type::VectorType vec3(&f32, 3);
   ast::type::MatrixType mat3(&f32, 3, 3);
 
-  auto* var = create<ast::Variable>("mat", ast::StorageClass::kFunction, &mat3);
+  auto var = create<ast::Variable>("mat", ast::StorageClass::kFunction, &mat3);
 
   ast::ExpressionList vals;
   vals.push_back(create<ast::ScalarConstructorExpression>(
@@ -735,9 +734,9 @@ TEST_F(BuilderTest, Binary_Multiply_VectorMatrix) {
       create<ast::FloatLiteral>(&f32, 1.f)));
   vals.push_back(create<ast::ScalarConstructorExpression>(
       create<ast::FloatLiteral>(&f32, 1.f)));
-  auto* lhs = create<ast::TypeConstructorExpression>(&vec3, std::move(vals));
+  auto lhs = create<ast::TypeConstructorExpression>(&vec3, std::move(vals));
 
-  auto* rhs = create<ast::IdentifierExpression>("mat");
+  auto rhs = create<ast::IdentifierExpression>("mat");
 
   td.RegisterVariableForTesting(var);
 
@@ -764,14 +763,14 @@ TEST_F(BuilderTest, Binary_Multiply_VectorMatrix) {
 )");
 }
 
-TEST_F(BuilderTest, Binary_Multiply_MatrixMatrix) {
+TEST_F(BuilderTest, Multiply_MatrixMatrix) {
   ast::type::F32Type f32;
   ast::type::VectorType vec3(&f32, 3);
   ast::type::MatrixType mat3(&f32, 3, 3);
 
-  auto* var = create<ast::Variable>("mat", ast::StorageClass::kFunction, &mat3);
-  auto* lhs = create<ast::IdentifierExpression>("mat");
-  auto* rhs = create<ast::IdentifierExpression>("mat");
+  auto var = create<ast::Variable>("mat", ast::StorageClass::kFunction, &mat3);
+  auto lhs = create<ast::IdentifierExpression>("mat");
+  auto rhs = create<ast::IdentifierExpression>("mat");
 
   td.RegisterVariableForTesting(var);
 
@@ -797,17 +796,17 @@ TEST_F(BuilderTest, Binary_Multiply_MatrixMatrix) {
 )");
 }
 
-TEST_F(BuilderTest, Binary_LogicalAnd) {
+TEST_F(BuilderTest, LogicalAnd) {
   ast::type::I32Type i32;
 
-  auto* lhs =
+  auto lhs =
       create<ast::BinaryExpression>(ast::BinaryOp::kEqual,
                                     create<ast::ScalarConstructorExpression>(
                                         create<ast::SintLiteral>(&i32, 1)),
                                     create<ast::ScalarConstructorExpression>(
                                         create<ast::SintLiteral>(&i32, 2)));
 
-  auto* rhs =
+  auto rhs =
       create<ast::BinaryExpression>(ast::BinaryOp::kEqual,
                                     create<ast::ScalarConstructorExpression>(
                                         create<ast::SintLiteral>(&i32, 3)),
@@ -843,20 +842,20 @@ OpBranch %7
 )");
 }
 
-TEST_F(BuilderTest, Binary_LogicalAnd_WithLoads) {
+TEST_F(BuilderTest, LogicalAnd_WithLoads) {
   ast::type::BoolType bool_type;
 
-  auto* a_var =
+  auto a_var =
       create<ast::Variable>("a", ast::StorageClass::kFunction, &bool_type);
   a_var->set_constructor(create<ast::ScalarConstructorExpression>(
       create<ast::BoolLiteral>(&bool_type, true)));
-  auto* b_var =
+  auto b_var =
       create<ast::Variable>("b", ast::StorageClass::kFunction, &bool_type);
   b_var->set_constructor(create<ast::ScalarConstructorExpression>(
       create<ast::BoolLiteral>(&bool_type, false)));
 
-  auto* lhs = create<ast::IdentifierExpression>("a");
-  auto* rhs = create<ast::IdentifierExpression>("b");
+  auto lhs = create<ast::IdentifierExpression>("a");
+  auto rhs = create<ast::IdentifierExpression>("b");
 
   td.RegisterVariableForTesting(a_var);
   td.RegisterVariableForTesting(b_var);
@@ -893,17 +892,17 @@ OpBranch %9
 )");
 }
 
-TEST_F(BuilderTest, Binary_LogicalOr) {
+TEST_F(BuilderTest, LogicalOr) {
   ast::type::I32Type i32;
 
-  auto* lhs =
+  auto lhs =
       create<ast::BinaryExpression>(ast::BinaryOp::kEqual,
                                     create<ast::ScalarConstructorExpression>(
                                         create<ast::SintLiteral>(&i32, 1)),
                                     create<ast::ScalarConstructorExpression>(
                                         create<ast::SintLiteral>(&i32, 2)));
 
-  auto* rhs =
+  auto rhs =
       create<ast::BinaryExpression>(ast::BinaryOp::kEqual,
                                     create<ast::ScalarConstructorExpression>(
                                         create<ast::SintLiteral>(&i32, 3)),
@@ -939,20 +938,20 @@ OpBranch %7
 )");
 }
 
-TEST_F(BuilderTest, Binary_LogicalOr_WithLoads) {
+TEST_F(BuilderTest, LogicalOr_WithLoads) {
   ast::type::BoolType bool_type;
 
-  auto* a_var =
+  auto a_var =
       create<ast::Variable>("a", ast::StorageClass::kFunction, &bool_type);
   a_var->set_constructor(create<ast::ScalarConstructorExpression>(
       create<ast::BoolLiteral>(&bool_type, true)));
-  auto* b_var =
+  auto b_var =
       create<ast::Variable>("b", ast::StorageClass::kFunction, &bool_type);
   b_var->set_constructor(create<ast::ScalarConstructorExpression>(
       create<ast::BoolLiteral>(&bool_type, false)));
 
-  auto* lhs = create<ast::IdentifierExpression>("a");
-  auto* rhs = create<ast::IdentifierExpression>("b");
+  auto lhs = create<ast::IdentifierExpression>("a");
+  auto rhs = create<ast::IdentifierExpression>("b");
 
   td.RegisterVariableForTesting(a_var);
   td.RegisterVariableForTesting(b_var);

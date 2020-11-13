@@ -23,7 +23,6 @@
 #include "src/ast/scalar_constructor_expression.h"
 #include "src/ast/sint_literal.h"
 #include "src/ast/type/i32_type.h"
-#include "src/context.h"
 #include "src/type_determiner.h"
 #include "src/writer/spirv/builder.h"
 #include "src/writer/spirv/spv_dump.h"
@@ -66,9 +65,9 @@ TEST_F(BuilderTest, Loop_WithoutContinuing) {
   // loop {
   //   v = 2;
   // }
-  auto* var = create<ast::Variable>("v", ast::StorageClass::kPrivate, &i32);
+  auto var = create<ast::Variable>("v", ast::StorageClass::kPrivate, &i32);
 
-  auto* body = create<ast::BlockStatement>();
+  auto body = create<ast::BlockStatement>();
   body->append(
       create<ast::AssignmentStatement>(create<ast::IdentifierExpression>("v"),
                                        create<ast::ScalarConstructorExpression>(
@@ -112,15 +111,15 @@ TEST_F(BuilderTest, Loop_WithContinuing) {
   //   }
   // }
 
-  auto* var = create<ast::Variable>("v", ast::StorageClass::kPrivate, &i32);
+  auto var = create<ast::Variable>("v", ast::StorageClass::kPrivate, &i32);
 
-  auto* body = create<ast::BlockStatement>();
+  auto body = create<ast::BlockStatement>();
   body->append(
       create<ast::AssignmentStatement>(create<ast::IdentifierExpression>("v"),
                                        create<ast::ScalarConstructorExpression>(
                                            create<ast::SintLiteral>(&i32, 2))));
 
-  auto* continuing = create<ast::BlockStatement>();
+  auto continuing = create<ast::BlockStatement>();
   continuing->append(
       create<ast::AssignmentStatement>(create<ast::IdentifierExpression>("v"),
                                        create<ast::ScalarConstructorExpression>(
@@ -160,7 +159,7 @@ TEST_F(BuilderTest, Loop_WithContinue) {
   // loop {
   //   continue;
   // }
-  auto* body = create<ast::BlockStatement>();
+  auto body = create<ast::BlockStatement>();
   body->append(create<ast::ContinueStatement>());
 
   ast::LoopStatement expr(std::move(body), create<ast::BlockStatement>());
@@ -187,7 +186,7 @@ TEST_F(BuilderTest, Loop_WithBreak) {
   // loop {
   //   break;
   // }
-  auto* body = create<ast::BlockStatement>();
+  auto body = create<ast::BlockStatement>();
   body->append(create<ast::BreakStatement>());
 
   ast::LoopStatement expr(std::move(body), create<ast::BlockStatement>());

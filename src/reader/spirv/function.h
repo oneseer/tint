@@ -21,7 +21,6 @@
 #include <string>
 #include <unordered_map>
 #include <unordered_set>
-#include <utility>
 #include <vector>
 
 #include "source/opt/basic_block.h"
@@ -748,7 +747,7 @@ class FunctionEmitter {
                    uint32_t end_id,
                    CompletionAction completion_action,
                    ast::BlockStatement* statements,
-                   ast::CaseStatementList* cases);
+                   std::unique_ptr<ast::CaseStatementList> cases);
     StatementBlock(StatementBlock&&);
     ~StatementBlock();
 
@@ -769,7 +768,7 @@ class FunctionEmitter {
     // The algorithm will cache a pointer to the vector.  We want that pointer
     // to be stable no matter how |statements_stack_| is resized.  That's
     // why we make this a unique_ptr rather than just a plain vector.
-    std::unique_ptr<ast::CaseStatementList> cases_ = nullptr;
+    std::unique_ptr<ast::CaseStatementList> cases_;
   };
 
   /// Pushes an empty statement block onto the statements stack.
@@ -797,10 +796,6 @@ class FunctionEmitter {
   /// @returns a boolean false expression.
   ast::Expression* MakeFalse() const;
 
-  /// Creates a new `ast::Node` owned by the Context. When the Context is
-  /// destructed, the `ast::Node` will also be destructed.
-  /// @param args the arguments to pass to the type constructor
-  /// @returns the node pointer
   template <typename T, typename... ARGS>
   T* create(ARGS&&... args) const {
     auto& ctx = parser_impl_.context();

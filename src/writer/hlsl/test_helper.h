@@ -31,8 +31,8 @@ namespace writer {
 namespace hlsl {
 
 /// Helper class for testing
-template <typename BODY>
-class TestHelperBase : public BODY {
+template <typename BASE>
+class TestHelperBase : public BASE {
  public:
   TestHelperBase() : td(&ctx, &mod), gen(&ctx, &mod) {}
   ~TestHelperBase() = default;
@@ -42,15 +42,6 @@ class TestHelperBase : public BODY {
 
   /// @returns the pre result string
   std::string pre_result() const { return pre.str(); }
-
-  /// Creates a new `ast::Node` owned by the Context. When the Context is
-  /// destructed, the `ast::Node` will also be destructed.
-  /// @param args the arguments to pass to the type constructor
-  /// @returns the node pointer  template <typename T, typename... ARGS>
-  template <typename T, typename... ARGS>
-  T* create(ARGS&&... args) {
-    return ctx.create<T>(std::forward<ARGS>(args)...);
-  }
 
   /// The context
   Context ctx;
@@ -65,6 +56,11 @@ class TestHelperBase : public BODY {
   std::ostringstream out;
   /// The pre-output stream
   std::ostringstream pre;
+
+  template <typename T, typename... ARGS>
+  T* create(ARGS&&... args) {
+    return ctx.create<T>(std::forward<ARGS>(args)...);
+  }
 };
 using TestHelper = TestHelperBase<testing::Test>;
 

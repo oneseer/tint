@@ -18,7 +18,6 @@
 #include "src/ast/module.h"
 #include "src/ast/type/f32_type.h"
 #include "src/ast/type/vector_type.h"
-#include "src/context.h"
 #include "src/type_determiner.h"
 #include "src/writer/msl/generator_impl.h"
 #include "src/writer/msl/test_helper.h"
@@ -66,13 +65,13 @@ INSTANTIATE_TEST_SUITE_P(
                     IntrinsicData{ast::Intrinsic::kReverseBits, "reverse_bits"},
                     IntrinsicData{ast::Intrinsic::kSelect, "select"}));
 
-TEST_F(MslGeneratorImplTest, DISABLED_Intrinsic_OuterProduct) {
+TEST_F(MslGeneratorImplTest, DISABLED_OuterProduct) {
   ast::type::F32Type f32;
   ast::type::VectorType vec2(&f32, 2);
   ast::type::VectorType vec3(&f32, 3);
 
-  auto* a = create<ast::Variable>("a", ast::StorageClass::kNone, &vec2);
-  auto* b = create<ast::Variable>("b", ast::StorageClass::kNone, &vec3);
+  auto a = create<ast::Variable>("a", ast::StorageClass::kNone, &vec2);
+  auto b = create<ast::Variable>("b", ast::StorageClass::kNone, &vec3);
 
   ast::ExpressionList params;
   params.push_back(create<ast::IdentifierExpression>("a"));

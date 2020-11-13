@@ -14,14 +14,14 @@
 
 #include "src/ast/type/i32_type.h"
 
-#include "src/ast/test_helper.h"
+#include "gtest/gtest.h"
 
 namespace tint {
 namespace ast {
 namespace type {
 namespace {
 
-using I32TypeTest = TestHelper;
+using I32TypeTest = testing::Test;
 
 TEST_F(I32TypeTest, Is) {
   I32Type i;

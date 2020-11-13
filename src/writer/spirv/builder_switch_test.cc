@@ -27,7 +27,6 @@
 #include "src/ast/switch_statement.h"
 #include "src/ast/type/bool_type.h"
 #include "src/ast/type/i32_type.h"
-#include "src/context.h"
 #include "src/type_determiner.h"
 #include "src/writer/spirv/builder.h"
 #include "src/writer/spirv/spv_dump.h"
@@ -45,7 +44,7 @@ TEST_F(BuilderTest, Switch_Empty) {
 
   // switch (1) {
   // }
-  auto* cond = create<ast::ScalarConstructorExpression>(
+  auto cond = create<ast::ScalarConstructorExpression>(
       create<ast::SintLiteral>(&i32, 1));
 
   ast::SwitchStatement expr(std::move(cond), ast::CaseStatementList{});
@@ -77,16 +76,16 @@ TEST_F(BuilderTest, Switch_WithCase) {
   //     v = 2;
   // }
 
-  auto* v = create<ast::Variable>("v", ast::StorageClass::kPrivate, &i32);
-  auto* a = create<ast::Variable>("a", ast::StorageClass::kPrivate, &i32);
+  auto v = create<ast::Variable>("v", ast::StorageClass::kPrivate, &i32);
+  auto a = create<ast::Variable>("a", ast::StorageClass::kPrivate, &i32);
 
-  auto* case_1_body = create<ast::BlockStatement>();
+  auto case_1_body = create<ast::BlockStatement>();
   case_1_body->append(
       create<ast::AssignmentStatement>(create<ast::IdentifierExpression>("v"),
                                        create<ast::ScalarConstructorExpression>(
                                            create<ast::SintLiteral>(&i32, 1))));
 
-  auto* case_2_body = create<ast::BlockStatement>();
+  auto case_2_body = create<ast::BlockStatement>();
   case_2_body->append(
       create<ast::AssignmentStatement>(create<ast::IdentifierExpression>("v"),
                                        create<ast::ScalarConstructorExpression>(
@@ -156,10 +155,10 @@ TEST_F(BuilderTest, Switch_WithDefault) {
   //     v = 1;
   //  }
 
-  auto* v = create<ast::Variable>("v", ast::StorageClass::kPrivate, &i32);
-  auto* a = create<ast::Variable>("a", ast::StorageClass::kPrivate, &i32);
+  auto v = create<ast::Variable>("v", ast::StorageClass::kPrivate, &i32);
+  auto a = create<ast::Variable>("a", ast::StorageClass::kPrivate, &i32);
 
-  auto* default_body = create<ast::BlockStatement>();
+  auto default_body = create<ast::BlockStatement>();
   default_body->append(
       create<ast::AssignmentStatement>(create<ast::IdentifierExpression>("v"),
                                        create<ast::ScalarConstructorExpression>(
@@ -218,22 +217,22 @@ TEST_F(BuilderTest, Switch_WithCaseAndDefault) {
   //      v = 3;
   //  }
 
-  auto* v = create<ast::Variable>("v", ast::StorageClass::kPrivate, &i32);
-  auto* a = create<ast::Variable>("a", ast::StorageClass::kPrivate, &i32);
+  auto v = create<ast::Variable>("v", ast::StorageClass::kPrivate, &i32);
+  auto a = create<ast::Variable>("a", ast::StorageClass::kPrivate, &i32);
 
-  auto* case_1_body = create<ast::BlockStatement>();
+  auto case_1_body = create<ast::BlockStatement>();
   case_1_body->append(
       create<ast::AssignmentStatement>(create<ast::IdentifierExpression>("v"),
                                        create<ast::ScalarConstructorExpression>(
                                            create<ast::SintLiteral>(&i32, 1))));
 
-  auto* case_2_body = create<ast::BlockStatement>();
+  auto case_2_body = create<ast::BlockStatement>();
   case_2_body->append(
       create<ast::AssignmentStatement>(create<ast::IdentifierExpression>("v"),
                                        create<ast::ScalarConstructorExpression>(
                                            create<ast::SintLiteral>(&i32, 2))));
 
-  auto* default_body = create<ast::BlockStatement>();
+  auto default_body = create<ast::BlockStatement>();
   default_body->append(
       create<ast::AssignmentStatement>(create<ast::IdentifierExpression>("v"),
                                        create<ast::ScalarConstructorExpression>(
@@ -312,23 +311,23 @@ TEST_F(BuilderTest, Switch_CaseWithFallthrough) {
   //      v = 3;
   //  }
 
-  auto* v = create<ast::Variable>("v", ast::StorageClass::kPrivate, &i32);
-  auto* a = create<ast::Variable>("a", ast::StorageClass::kPrivate, &i32);
+  auto v = create<ast::Variable>("v", ast::StorageClass::kPrivate, &i32);
+  auto a = create<ast::Variable>("a", ast::StorageClass::kPrivate, &i32);
 
-  auto* case_1_body = create<ast::BlockStatement>();
+  auto case_1_body = create<ast::BlockStatement>();
   case_1_body->append(
       create<ast::AssignmentStatement>(create<ast::IdentifierExpression>("v"),
                                        create<ast::ScalarConstructorExpression>(
                                            create<ast::SintLiteral>(&i32, 1))));
   case_1_body->append(create<ast::FallthroughStatement>());
 
-  auto* case_2_body = create<ast::BlockStatement>();
+  auto case_2_body = create<ast::BlockStatement>();
   case_2_body->append(
       create<ast::AssignmentStatement>(create<ast::IdentifierExpression>("v"),
                                        create<ast::ScalarConstructorExpression>(
                                            create<ast::SintLiteral>(&i32, 2))));
 
-  auto* default_body = create<ast::BlockStatement>();
+  auto default_body = create<ast::BlockStatement>();
   default_body->append(
       create<ast::AssignmentStatement>(create<ast::IdentifierExpression>("v"),
                                        create<ast::ScalarConstructorExpression>(
@@ -402,10 +401,10 @@ TEST_F(BuilderTest, Switch_CaseFallthroughLastStatement) {
   //      fallthrough;
   //  }
 
-  auto* v = create<ast::Variable>("v", ast::StorageClass::kPrivate, &i32);
-  auto* a = create<ast::Variable>("a", ast::StorageClass::kPrivate, &i32);
+  auto v = create<ast::Variable>("v", ast::StorageClass::kPrivate, &i32);
+  auto a = create<ast::Variable>("a", ast::StorageClass::kPrivate, &i32);
 
-  auto* case_1_body = create<ast::BlockStatement>();
+  auto case_1_body = create<ast::BlockStatement>();
   case_1_body->append(
       create<ast::AssignmentStatement>(create<ast::IdentifierExpression>("v"),
                                        create<ast::ScalarConstructorExpression>(
@@ -448,13 +447,13 @@ TEST_F(BuilderTest, Switch_WithNestedBreak) {
   //     v = 1;
   //  }
 
-  auto* v = create<ast::Variable>("v", ast::StorageClass::kPrivate, &i32);
-  auto* a = create<ast::Variable>("a", ast::StorageClass::kPrivate, &i32);
+  auto v = create<ast::Variable>("v", ast::StorageClass::kPrivate, &i32);
+  auto a = create<ast::Variable>("a", ast::StorageClass::kPrivate, &i32);
 
-  auto* if_body = create<ast::BlockStatement>();
+  auto if_body = create<ast::BlockStatement>();
   if_body->append(create<ast::BreakStatement>());
 
-  auto* case_1_body = create<ast::BlockStatement>();
+  auto case_1_body = create<ast::BlockStatement>();
   case_1_body->append(
       create<ast::IfStatement>(create<ast::ScalarConstructorExpression>(
                                    create<ast::BoolLiteral>(&bool_type, true)),

@@ -47,7 +47,7 @@ void CaseStatement::to_str(std::ostream& out, size_t indent) const {
   } else {
     out << "Case ";
     bool first = true;
-    for (auto* selector : selectors_) {
+    for (const auto& selector : selectors_) {
       if (!first)
         out << ", ";
 
@@ -58,7 +58,7 @@ void CaseStatement::to_str(std::ostream& out, size_t indent) const {
   }
 
   if (body_ != nullptr) {
-    for (auto* stmt : *body_) {
+    for (const auto& stmt : *body_) {
       stmt->to_str(out, indent + 2);
     }
   }

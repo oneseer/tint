@@ -348,14 +348,14 @@ Maybe<ast::Variable*> ParserImpl::global_variable_decl(
   if (!decl.matched)
     return Failure::kNoMatch;
 
-  auto* var = std::move(decl.value);
+  auto var = decl.value;
 
   auto var_decos = cast_decorations<ast::VariableDecoration>(decos);
   if (var_decos.errored)
     return Failure::kErrored;
 
   if (var_decos.value.size() > 0) {
-    auto* dv = create<ast::DecoratedVariable>(std::move(var));
+    auto dv = create<ast::DecoratedVariable>(var);
     dv->set_decorations(std::move(var_decos.value));
     var = std::move(dv);
   }
@@ -381,8 +381,8 @@ Maybe<ast::Variable*> ParserImpl::global_constant_decl() {
   if (decl.errored)
     return Failure::kErrored;
 
-  auto* var = create<ast::Variable>(decl->source, decl->name,
-                                    ast::StorageClass::kNone, decl->type);
+  auto var = create<ast::Variable>(decl->source, decl->name,
+                                   ast::StorageClass::kNone, decl->type);
   var->set_is_const(true);
 
   if (!expect(use, Token::Type::kEqual))
@@ -1245,8 +1245,8 @@ Expect<ast::VariableList> ParserImpl::expect_param_list() {
 
   ast::VariableList ret;
   for (;;) {
-    auto* var = create<ast::Variable>(decl->source, decl->name,
-                                      ast::StorageClass::kNone, decl->type);
+    auto var = create<ast::Variable>(decl->source, decl->name,
+                                     ast::StorageClass::kNone, decl->type);
     // Formal parameters are treated like a const declaration where the
     // initializer value is provided by the call's argument.  The key point is
     // that it's not updatable after intially set.  This is unlike C or GLSL
@@ -1319,7 +1319,7 @@ Expect<ast::Expression*> ParserImpl::expect_paren_rhs_stmt() {
 //   : statement*
 Expect<ast::BlockStatement*> ParserImpl::expect_statements() {
   bool errored = false;
-  auto* ret = create<ast::BlockStatement>();
+  auto ret = create<ast::BlockStatement>();
 
   while (synchronized_) {
     auto stmt = statement();
@@ -1497,8 +1497,8 @@ Maybe<ast::VariableDeclStatement*> ParserImpl::variable_stmt() {
     if (!constructor.matched)
       return add_error(peek(), "missing constructor for const declaration");
 
-    auto* var = create<ast::Variable>(decl->source, decl->name,
-                                      ast::StorageClass::kNone, decl->type);
+    auto var = create<ast::Variable>(decl->source, decl->name,
+                                     ast::StorageClass::kNone, decl->type);
     var->set_is_const(true);
     var->set_constructor(std::move(constructor.value));
 
@@ -1548,8 +1548,8 @@ Maybe<ast::IfStatement*> ParserImpl::if_stmt() {
   if (el.errored)
     return Failure::kErrored;
 
-  auto* stmt = create<ast::IfStatement>(source, std::move(condition.value),
-                                        std::move(body.value));
+  auto stmt = create<ast::IfStatement>(source, std::move(condition.value),
+                                       std::move(body.value));
   if (el.matched) {
     elseif.value.push_back(std::move(el.value));
   }
@@ -1647,14 +1647,13 @@ Maybe<ast::CaseStatement*> ParserImpl::switch_body() {
   auto source = t.source();
   next();  // Consume the peek
 
-  auto* stmt = create<ast::CaseStatement>(create<ast::BlockStatement>());
-  stmt->set_source(source);
-  if (t.IsCase()) {
-    auto selectors = expect_case_selectors();
-    if (selectors.errored)
-      return Failure::kErrored;
+  ast::CaseSelectorList selectors;
 
-    stmt->set_selectors(std::move(selectors.value));
+  if (t.IsCase()) {
+    auto sel = expect_case_selectors();
+    if (sel.errored)
+      return Failure::kErrored;
+    selectors = sel.value;
   }
 
   const char* use = "case statement";
@@ -1669,9 +1668,7 @@ Maybe<ast::CaseStatement*> ParserImpl::switch_body() {
   if (!body.matched)
     return add_error(body.source, "expected case body");
 
-  stmt->set_body(std::move(body.value));
-
-  return stmt;
+  return create<ast::CaseStatement>(source, selectors, body.value);
 }
 
 // case_selectors
@@ -1689,7 +1686,8 @@ Expect<ast::CaseSelectorList> ParserImpl::expect_case_selectors() {
     if (!cond->IsInt())
       return add_error(t, "invalid case selector must be an integer value");
 
-    selectors.push_back(cond.value->AsInt());
+    ast::IntLiteral* selector(cond.value->AsInt());
+    selectors.push_back(std::move(selector));
   }
 
   if (selectors.empty())
@@ -1703,7 +1701,7 @@ Expect<ast::CaseSelectorList> ParserImpl::expect_case_selectors() {
 //   | statement case_body
 //   | FALLTHROUGH SEMICOLON
 Maybe<ast::BlockStatement*> ParserImpl::case_body() {
-  auto* ret = create<ast::BlockStatement>();
+  auto ret = create<ast::BlockStatement>();
   for (;;) {
     Source source;
     if (match(Token::Type::kFallthrough, &source)) {
@@ -1847,15 +1845,15 @@ Maybe<ast::Statement*> ParserImpl::for_stmt() {
   // as we would expect from the loop statement.
   if (header->condition != nullptr) {
     // !condition
-    auto* not_condition = create<ast::UnaryOpExpression>(
+    auto not_condition = create<ast::UnaryOpExpression>(
         header->condition->source(), ast::UnaryOp::kNot,
         std::move(header->condition));
     // { break; }
-    auto* break_stmt = create<ast::BreakStatement>(not_condition->source());
-    auto* break_body = create<ast::BlockStatement>(not_condition->source());
+    auto break_stmt = create<ast::BreakStatement>(not_condition->source());
+    auto break_body = create<ast::BlockStatement>(not_condition->source());
     break_body->append(std::move(break_stmt));
     // if (!condition) { break; }
-    auto* break_if_not_condition = create<ast::IfStatement>(
+    auto break_if_not_condition = create<ast::IfStatement>(
         not_condition->source(), std::move(not_condition),
         std::move(break_body));
     body->insert(0, std::move(break_if_not_condition));
@@ -1867,11 +1865,11 @@ Maybe<ast::Statement*> ParserImpl::for_stmt() {
     continuing_body->append(std::move(header->continuing));
   }
 
-  auto* loop = create<ast::LoopStatement>(source, std::move(body.value),
-                                          std::move(continuing_body));
+  auto loop = create<ast::LoopStatement>(source, std::move(body.value),
+                                         std::move(continuing_body));
 
   if (header->initializer != nullptr) {
-    auto* result = create<ast::BlockStatement>(source);
+    auto result = create<ast::BlockStatement>(source);
     result->append(std::move(header->initializer));
     result->append(std::move(loop));
     return result;
@@ -2815,7 +2813,7 @@ Expect<std::vector<T*>> ParserImpl::cast_decorations(ast::DecorationList& in) {
   bool ok = true;
   std::vector<T*> out;
   out.reserve(in.size());
-  for (auto* deco : in) {
+  for (auto& deco : in) {
     if (!deco->Is<T>()) {
       std::stringstream msg;
       msg << deco->GetKind() << " decoration type cannot be used for "

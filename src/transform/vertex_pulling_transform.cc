@@ -121,12 +121,12 @@ void VertexPullingTransform::FindOrInsertVertexIndexIfUsed() {
   }
 
   // Look for an existing vertex index builtin
-  for (auto* v : mod_->global_variables()) {
+  for (auto& v : mod_->global_variables()) {
     if (!v->IsDecorated() || v->storage_class() != ast::StorageClass::kInput) {
       continue;
     }
 
-    for (auto* d : v->AsDecorated()->decorations()) {
+    for (auto& d : v->AsDecorated()->decorations()) {
       if (d->IsBuiltin() &&
           d->AsBuiltin()->value() == ast::Builtin::kVertexIdx) {
         vertex_index_name_ = v->name();
@@ -138,7 +138,7 @@ void VertexPullingTransform::FindOrInsertVertexIndexIfUsed() {
   // We didn't find a vertex index builtin, so create one
   vertex_index_name_ = kDefaultVertexIndexName;
 
-  auto* var = create<ast::DecoratedVariable>(create<ast::Variable>(
+  auto var = create<ast::DecoratedVariable>(create<ast::Variable>(
       vertex_index_name_, ast::StorageClass::kInput, GetI32Type()));
 
   ast::VariableDecorationList decorations;
@@ -163,12 +163,12 @@ void VertexPullingTransform::FindOrInsertInstanceIndexIfUsed() {
   }
 
   // Look for an existing instance index builtin
-  for (auto* v : mod_->global_variables()) {
+  for (auto& v : mod_->global_variables()) {
     if (!v->IsDecorated() || v->storage_class() != ast::StorageClass::kInput) {
       continue;
     }
 
-    for (auto* d : v->AsDecorated()->decorations()) {
+    for (auto& d : v->AsDecorated()->decorations()) {
       if (d->IsBuiltin() &&
           d->AsBuiltin()->value() == ast::Builtin::kInstanceIdx) {
         instance_index_name_ = v->name();
@@ -180,7 +180,7 @@ void VertexPullingTransform::FindOrInsertInstanceIndexIfUsed() {
   // We didn't find an instance index builtin, so create one
   instance_index_name_ = kDefaultInstanceIndexName;
 
-  auto* var = create<ast::DecoratedVariable>(create<ast::Variable>(
+  auto var = create<ast::DecoratedVariable>(create<ast::Variable>(
       instance_index_name_, ast::StorageClass::kInput, GetI32Type()));
 
   ast::VariableDecorationList decorations;
@@ -192,12 +192,12 @@ void VertexPullingTransform::FindOrInsertInstanceIndexIfUsed() {
 }
 
 void VertexPullingTransform::ConvertVertexInputVariablesToPrivate() {
-  for (auto* v : mod_->global_variables()) {
+  for (auto& v : mod_->global_variables()) {
     if (!v->IsDecorated() || v->storage_class() != ast::StorageClass::kInput) {
       continue;
     }
 
-    for (auto* d : v->AsDecorated()->decorations()) {
+    for (auto& d : v->AsDecorated()->decorations()) {
       if (!d->IsLocation()) {
         continue;
       }
@@ -242,7 +242,7 @@ void VertexPullingTransform::AddVertexStorageBuffers() {
 
   for (uint32_t i = 0; i < vertex_state_->vertex_buffers.size(); ++i) {
     // The decorated variable with struct type
-    auto* var = create<ast::DecoratedVariable>(
+    auto var = create<ast::DecoratedVariable>(
         create<ast::Variable>(GetVertexBufferName(i),
                               ast::StorageClass::kStorageBuffer, struct_type));
 
@@ -263,10 +263,10 @@ void VertexPullingTransform::AddVertexPullingPreamble(
   // location.
 
   // A block statement allowing us to use append instead of insert
-  auto* block = create<ast::BlockStatement>();
+  auto block = create<ast::BlockStatement>();
 
   // Declare the |kPullingPosVarName| variable in the shader
-  auto* pos_declaration =
+  auto pos_declaration =
       create<ast::VariableDeclStatement>(create<ast::Variable>(
           kPullingPosVarName, ast::StorageClass::kFunction, GetI32Type()));
 
@@ -288,13 +288,13 @@ void VertexPullingTransform::AddVertexPullingPreamble(
       auto* v = it->second;
 
       // Identifier to index by
-      auto* index_identifier = create<ast::IdentifierExpression>(
+      auto index_identifier = create<ast::IdentifierExpression>(
           buffer_layout.step_mode == InputStepMode::kVertex
               ? vertex_index_name_
               : instance_index_name_);
 
       // An expression for the start of the read in the buffer in bytes
-      auto* pos_value = create<ast::BinaryExpression>(
+      auto pos_value = create<ast::BinaryExpression>(
           ast::BinaryOp::kAdd,
           create<ast::BinaryExpression>(
               ast::BinaryOp::kMultiply, std::move(index_identifier),
@@ -302,7 +302,7 @@ void VertexPullingTransform::AddVertexPullingPreamble(
           GenUint(static_cast<uint32_t>(attribute_desc.offset)));
 
       // Update position of the read
-      auto* set_pos_expr = create<ast::AssignmentStatement>(
+      auto set_pos_expr = create<ast::AssignmentStatement>(
           CreatePullingPositionIdent(), std::move(pos_value));
       block->append(std::move(set_pos_expr));
 
@@ -407,9 +407,9 @@ ast::Expression* VertexPullingTransform::AccessVec(uint32_t buffer,
   ast::ExpressionList expr_list;
   for (uint32_t i = 0; i < count; ++i) {
     // Offset read position by element_stride for each component
-    auto* cur_pos = create<ast::BinaryExpression>(ast::BinaryOp::kAdd,
-                                                  CreatePullingPositionIdent(),
-                                                  GenUint(element_stride * i));
+    auto cur_pos = create<ast::BinaryExpression>(ast::BinaryOp::kAdd,
+                                                 CreatePullingPositionIdent(),
+                                                 GenUint(element_stride * i));
     expr_list.push_back(
         AccessPrimitive(buffer, std::move(cur_pos), base_format));
   }

@@ -29,7 +29,6 @@
 #include "src/ast/type/vector_type.h"
 #include "src/ast/type/void_type.h"
 #include "src/ast/variable.h"
-#include "src/context.h"
 #include "src/type_determiner.h"
 #include "src/writer/hlsl/test_helper.h"
 
@@ -53,14 +52,14 @@ TEST_F(HlslGeneratorImplTest_EntryPoint,
   ast::type::F32Type f32;
   ast::type::I32Type i32;
 
-  auto* foo_var = create<ast::DecoratedVariable>(
+  auto foo_var = create<ast::DecoratedVariable>(
       create<ast::Variable>("foo", ast::StorageClass::kInput, &f32));
 
   ast::VariableDecorationList decos;
   decos.push_back(create<ast::LocationDecoration>(0, Source{}));
   foo_var->set_decorations(std::move(decos));
 
-  auto* bar_var = create<ast::DecoratedVariable>(
+  auto bar_var = create<ast::DecoratedVariable>(
       create<ast::Variable>("bar", ast::StorageClass::kInput, &i32));
   decos.push_back(create<ast::LocationDecoration>(1, Source{}));
   bar_var->set_decorations(std::move(decos));
@@ -72,26 +71,23 @@ TEST_F(HlslGeneratorImplTest_EntryPoint,
   mod.AddGlobalVariable(std::move(bar_var));
 
   ast::VariableList params;
-  auto* body = create<ast::BlockStatement>();
+  auto body = create<ast::BlockStatement>();
   body->append(create<ast::AssignmentStatement>(
       create<ast::IdentifierExpression>("foo"),
       create<ast::IdentifierExpression>("foo")));
   body->append(create<ast::AssignmentStatement>(
       create<ast::IdentifierExpression>("bar"),
       create<ast::IdentifierExpression>("bar")));
-
-  auto* func = create<ast::Function>("vtx_main", std::move(params), &f32,
-                                     std::move(body));
+  auto func = create<ast::Function>("vtx_main", std::move(params), &f32, body);
   func->add_decoration(
       create<ast::StageDecoration>(ast::PipelineStage::kVertex, Source{}));
-  auto* func_ptr = func;
 
   mod.AddFunction(std::move(func));
 
   std::unordered_set<std::string> globals;
 
   ASSERT_TRUE(td.Determine()) << td.error();
-  ASSERT_TRUE(gen.EmitEntryPointData(out, func_ptr, globals)) << gen.error();
+  ASSERT_TRUE(gen.EmitEntryPointData(out, func, globals)) << gen.error();
   EXPECT_EQ(result(), R"(struct vtx_main_in {
   float foo : TEXCOORD0;
   int bar : TEXCOORD1;
@@ -113,14 +109,14 @@ TEST_F(HlslGeneratorImplTest_EntryPoint,
   ast::type::F32Type f32;
   ast::type::I32Type i32;
 
-  auto* foo_var = create<ast::DecoratedVariable>(
+  auto foo_var = create<ast::DecoratedVariable>(
       create<ast::Variable>("foo", ast::StorageClass::kOutput, &f32));
 
   ast::VariableDecorationList decos;
   decos.push_back(create<ast::LocationDecoration>(0, Source{}));
   foo_var->set_decorations(std::move(decos));
 
-  auto* bar_var = create<ast::DecoratedVariable>(
+  auto bar_var = create<ast::DecoratedVariable>(
       create<ast::Variable>("bar", ast::StorageClass::kOutput, &i32));
   decos.push_back(create<ast::LocationDecoration>(1, Source{}));
   bar_var->set_decorations(std::move(decos));
@@ -132,27 +128,23 @@ TEST_F(HlslGeneratorImplTest_EntryPoint,
   mod.AddGlobalVariable(std::move(bar_var));
 
   ast::VariableList params;
-
-  auto* body = create<ast::BlockStatement>();
+  auto body = create<ast::BlockStatement>();
   body->append(create<ast::AssignmentStatement>(
       create<ast::IdentifierExpression>("foo"),
       create<ast::IdentifierExpression>("foo")));
   body->append(create<ast::AssignmentStatement>(
       create<ast::IdentifierExpression>("bar"),
       create<ast::IdentifierExpression>("bar")));
-
-  auto* func = create<ast::Function>("vtx_main", std::move(params), &f32,
-                                     std::move(body));
+  auto func = create<ast::Function>("vtx_main", std::move(params), &f32, body);
   func->add_decoration(
       create<ast::StageDecoration>(ast::PipelineStage::kVertex, Source{}));
-  auto* func_ptr = func;
 
   mod.AddFunction(std::move(func));
 
   std::unordered_set<std::string> globals;
 
   ASSERT_TRUE(td.Determine()) << td.error();
-  ASSERT_TRUE(gen.EmitEntryPointData(out, func_ptr, globals)) << gen.error();
+  ASSERT_TRUE(gen.EmitEntryPointData(out, func, globals)) << gen.error();
   EXPECT_EQ(result(), R"(struct vtx_main_out {
   float foo : TEXCOORD0;
   int bar : TEXCOORD1;
@@ -174,14 +166,14 @@ TEST_F(HlslGeneratorImplTest_EntryPoint,
   ast::type::F32Type f32;
   ast::type::I32Type i32;
 
-  auto* foo_var = create<ast::DecoratedVariable>(
+  auto foo_var = create<ast::DecoratedVariable>(
       create<ast::Variable>("foo", ast::StorageClass::kInput, &f32));
 
   ast::VariableDecorationList decos;
   decos.push_back(create<ast::LocationDecoration>(0, Source{}));
   foo_var->set_decorations(std::move(decos));
 
-  auto* bar_var = create<ast::DecoratedVariable>(
+  auto bar_var = create<ast::DecoratedVariable>(
       create<ast::Variable>("bar", ast::StorageClass::kInput, &i32));
   decos.push_back(create<ast::LocationDecoration>(1, Source{}));
   bar_var->set_decorations(std::move(decos));
@@ -193,27 +185,23 @@ TEST_F(HlslGeneratorImplTest_EntryPoint,
   mod.AddGlobalVariable(std::move(bar_var));
 
   ast::VariableList params;
-
-  auto* body = create<ast::BlockStatement>();
+  auto body = create<ast::BlockStatement>();
   body->append(create<ast::AssignmentStatement>(
       create<ast::IdentifierExpression>("foo"),
       create<ast::IdentifierExpression>("foo")));
   body->append(create<ast::AssignmentStatement>(
       create<ast::IdentifierExpression>("bar"),
       create<ast::IdentifierExpression>("bar")));
-
-  auto* func =
-      create<ast::Function>("main", std::move(params), &f32, std::move(body));
+  auto func = create<ast::Function>("main", std::move(params), &f32, body);
   func->add_decoration(
       create<ast::StageDecoration>(ast::PipelineStage::kVertex, Source{}));
-  auto* func_ptr = func;
 
   mod.AddFunction(std::move(func));
 
   std::unordered_set<std::string> globals;
 
   ASSERT_TRUE(td.Determine()) << td.error();
-  ASSERT_TRUE(gen.EmitEntryPointData(out, func_ptr, globals)) << gen.error();
+  ASSERT_TRUE(gen.EmitEntryPointData(out, func, globals)) << gen.error();
   EXPECT_EQ(result(), R"(struct main_in {
   float foo : TEXCOORD0;
   int bar : TEXCOORD1;
@@ -235,14 +223,14 @@ TEST_F(HlslGeneratorImplTest_EntryPoint,
   ast::type::F32Type f32;
   ast::type::I32Type i32;
 
-  auto* foo_var = create<ast::DecoratedVariable>(
+  auto foo_var = create<ast::DecoratedVariable>(
       create<ast::Variable>("foo", ast::StorageClass::kOutput, &f32));
 
   ast::VariableDecorationList decos;
   decos.push_back(create<ast::LocationDecoration>(0, Source{}));
   foo_var->set_decorations(std::move(decos));
 
-  auto* bar_var = create<ast::DecoratedVariable>(
+  auto bar_var = create<ast::DecoratedVariable>(
       create<ast::Variable>("bar", ast::StorageClass::kOutput, &i32));
   decos.push_back(create<ast::LocationDecoration>(1, Source{}));
   bar_var->set_decorations(std::move(decos));
@@ -254,26 +242,23 @@ TEST_F(HlslGeneratorImplTest_EntryPoint,
   mod.AddGlobalVariable(std::move(bar_var));
 
   ast::VariableList params;
-  auto* body = create<ast::BlockStatement>();
+  auto body = create<ast::BlockStatement>();
   body->append(create<ast::AssignmentStatement>(
       create<ast::IdentifierExpression>("foo"),
       create<ast::IdentifierExpression>("foo")));
   body->append(create<ast::AssignmentStatement>(
       create<ast::IdentifierExpression>("bar"),
       create<ast::IdentifierExpression>("bar")));
-
-  auto* func =
-      create<ast::Function>("main", std::move(params), &f32, std::move(body));
+  auto func = create<ast::Function>("main", std::move(params), &f32, body);
   func->add_decoration(
       create<ast::StageDecoration>(ast::PipelineStage::kFragment, Source{}));
-  auto* func_ptr = func;
 
   mod.AddFunction(std::move(func));
 
   std::unordered_set<std::string> globals;
 
   ASSERT_TRUE(td.Determine()) << td.error();
-  ASSERT_TRUE(gen.EmitEntryPointData(out, func_ptr, globals)) << gen.error();
+  ASSERT_TRUE(gen.EmitEntryPointData(out, func, globals)) << gen.error();
   EXPECT_EQ(result(), R"(struct main_out {
   float foo : SV_Target0;
   int bar : SV_Target1;
@@ -292,14 +277,14 @@ TEST_F(HlslGeneratorImplTest_EntryPoint,
   ast::type::F32Type f32;
   ast::type::I32Type i32;
 
-  auto* foo_var = create<ast::DecoratedVariable>(
+  auto foo_var = create<ast::DecoratedVariable>(
       create<ast::Variable>("foo", ast::StorageClass::kInput, &f32));
 
   ast::VariableDecorationList decos;
   decos.push_back(create<ast::LocationDecoration>(0, Source{}));
   foo_var->set_decorations(std::move(decos));
 
-  auto* bar_var = create<ast::DecoratedVariable>(
+  auto bar_var = create<ast::DecoratedVariable>(
       create<ast::Variable>("bar", ast::StorageClass::kInput, &i32));
   decos.push_back(create<ast::LocationDecoration>(1, Source{}));
   bar_var->set_decorations(std::move(decos));
@@ -311,26 +296,23 @@ TEST_F(HlslGeneratorImplTest_EntryPoint,
   mod.AddGlobalVariable(std::move(bar_var));
 
   ast::VariableList params;
-  auto* body = create<ast::BlockStatement>();
+  auto body = create<ast::BlockStatement>();
   body->append(create<ast::AssignmentStatement>(
       create<ast::IdentifierExpression>("foo"),
       create<ast::IdentifierExpression>("foo")));
   body->append(create<ast::AssignmentStatement>(
       create<ast::IdentifierExpression>("bar"),
       create<ast::IdentifierExpression>("bar")));
-
-  auto* func =
-      create<ast::Function>("main", std::move(params), &f32, std::move(body));
+  auto func = create<ast::Function>("main", std::move(params), &f32, body);
   func->add_decoration(
       create<ast::StageDecoration>(ast::PipelineStage::kCompute, Source{}));
-  auto* func_ptr = func;
 
   mod.AddFunction(std::move(func));
 
   std::unordered_set<std::string> globals;
 
   ASSERT_TRUE(td.Determine()) << td.error();
-  ASSERT_FALSE(gen.EmitEntryPointData(out, func_ptr, globals)) << gen.error();
+  ASSERT_FALSE(gen.EmitEntryPointData(out, func, globals)) << gen.error();
   EXPECT_EQ(gen.error(), R"(invalid location variable for pipeline stage)");
 }
 
@@ -344,14 +326,14 @@ TEST_F(HlslGeneratorImplTest_EntryPoint,
   ast::type::F32Type f32;
   ast::type::I32Type i32;
 
-  auto* foo_var = create<ast::DecoratedVariable>(
+  auto foo_var = create<ast::DecoratedVariable>(
       create<ast::Variable>("foo", ast::StorageClass::kOutput, &f32));
 
   ast::VariableDecorationList decos;
   decos.push_back(create<ast::LocationDecoration>(0, Source{}));
   foo_var->set_decorations(std::move(decos));
 
-  auto* bar_var = create<ast::DecoratedVariable>(
+  auto bar_var = create<ast::DecoratedVariable>(
       create<ast::Variable>("bar", ast::StorageClass::kOutput, &i32));
   decos.push_back(create<ast::LocationDecoration>(1, Source{}));
   bar_var->set_decorations(std::move(decos));
@@ -363,26 +345,23 @@ TEST_F(HlslGeneratorImplTest_EntryPoint,
   mod.AddGlobalVariable(std::move(bar_var));
 
   ast::VariableList params;
-  auto* body = create<ast::BlockStatement>();
+  auto body = create<ast::BlockStatement>();
   body->append(create<ast::AssignmentStatement>(
       create<ast::IdentifierExpression>("foo"),
       create<ast::IdentifierExpression>("foo")));
   body->append(create<ast::AssignmentStatement>(
       create<ast::IdentifierExpression>("bar"),
       create<ast::IdentifierExpression>("bar")));
-
-  auto* func =
-      create<ast::Function>("main", std::move(params), &f32, std::move(body));
+  auto func = create<ast::Function>("main", std::move(params), &f32, body);
   func->add_decoration(
       create<ast::StageDecoration>(ast::PipelineStage::kCompute, Source{}));
-  auto* func_ptr = func;
 
   mod.AddFunction(std::move(func));
 
   std::unordered_set<std::string> globals;
 
   ASSERT_TRUE(td.Determine()) << td.error();
-  ASSERT_FALSE(gen.EmitEntryPointData(out, func_ptr, globals)) << gen.error();
+  ASSERT_FALSE(gen.EmitEntryPointData(out, func, globals)) << gen.error();
   EXPECT_EQ(gen.error(), R"(invalid location variable for pipeline stage)");
 }
 
@@ -403,7 +382,7 @@ TEST_F(HlslGeneratorImplTest_EntryPoint,
   ast::type::VoidType void_type;
   ast::type::VectorType vec4(&f32, 4);
 
-  auto* coord_var = create<ast::DecoratedVariable>(
+  auto coord_var = create<ast::DecoratedVariable>(
       create<ast::Variable>("coord", ast::StorageClass::kInput, &vec4));
 
   ast::VariableDecorationList decos;
@@ -411,7 +390,7 @@ TEST_F(HlslGeneratorImplTest_EntryPoint,
       create<ast::BuiltinDecoration>(ast::Builtin::kFragCoord, Source{}));
   coord_var->set_decorations(std::move(decos));
 
-  auto* depth_var = create<ast::DecoratedVariable>(
+  auto depth_var = create<ast::DecoratedVariable>(
       create<ast::Variable>("depth", ast::StorageClass::kOutput, &f32));
   decos.push_back(
       create<ast::BuiltinDecoration>(ast::Builtin::kFragDepth, Source{}));
@@ -424,25 +403,23 @@ TEST_F(HlslGeneratorImplTest_EntryPoint,
   mod.AddGlobalVariable(std::move(depth_var));
 
   ast::VariableList params;
-  auto* body = create<ast::BlockStatement>();
+  auto body = create<ast::BlockStatement>();
   body->append(create<ast::AssignmentStatement>(
       create<ast::IdentifierExpression>("depth"),
       create<ast::MemberAccessorExpression>(
           create<ast::IdentifierExpression>("coord"),
           create<ast::IdentifierExpression>("x"))));
-
-  auto* func = create<ast::Function>("main", std::move(params), &void_type,
-                                     std::move(body));
+  auto func =
+      create<ast::Function>("main", std::move(params), &void_type, body);
   func->add_decoration(
       create<ast::StageDecoration>(ast::PipelineStage::kFragment, Source{}));
-  auto* func_ptr = func;
 
   mod.AddFunction(std::move(func));
 
   std::unordered_set<std::string> globals;
 
   ASSERT_TRUE(td.Determine()) << td.error();
-  ASSERT_TRUE(gen.EmitEntryPointData(out, func_ptr, globals)) << gen.error();
+  ASSERT_TRUE(gen.EmitEntryPointData(out, func, globals)) << gen.error();
   EXPECT_EQ(result(), R"(struct main_in {
   vector<float, 4> coord : SV_Position;
 };

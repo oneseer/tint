@@ -95,7 +95,7 @@ bool TypeDeterminer::Determine() {
     }
   }
 
-  for (auto* var : mod_->global_variables()) {
+  for (const auto& var : mod_->global_variables()) {
     variable_stack_.set_global(var->name(), var);
 
     if (var->has_constructor()) {
@@ -111,7 +111,7 @@ bool TypeDeterminer::Determine() {
 
   // Walk over the caller to callee information and update functions with which
   // entry points call those functions.
-  for (auto* func : mod_->functions()) {
+  for (const auto& func : mod_->functions()) {
     if (!func->IsEntryPoint()) {
       continue;
     }
@@ -133,7 +133,7 @@ void TypeDeterminer::set_entry_points(const std::string& fn_name,
 }
 
 bool TypeDeterminer::DetermineFunctions(const ast::FunctionList& funcs) {
-  for (auto* func : funcs) {
+  for (const auto& func : funcs) {
     if (!DetermineFunction(func)) {
       return false;
     }
@@ -147,7 +147,7 @@ bool TypeDeterminer::DetermineFunction(ast::Function* func) {
   current_function_ = func;
 
   variable_stack_.push_scope();
-  for (auto* param : func->params()) {
+  for (const auto& param : func->params()) {
     variable_stack_.set(param->name(), param);
   }
 
@@ -162,7 +162,7 @@ bool TypeDeterminer::DetermineFunction(ast::Function* func) {
 }
 
 bool TypeDeterminer::DetermineStatements(const ast::BlockStatement* stmts) {
-  for (auto* stmt : *stmts) {
+  for (const auto& stmt : *stmts) {
     if (!DetermineVariableStorageClass(stmt)) {
       return false;
     }
@@ -238,7 +238,7 @@ bool TypeDeterminer::DetermineResultType(ast::Statement* stmt) {
       return false;
     }
 
-    for (auto* else_stmt : i->else_statements()) {
+    for (const auto& else_stmt : i->else_statements()) {
       if (!DetermineResultType(else_stmt)) {
         return false;
       }
@@ -259,7 +259,7 @@ bool TypeDeterminer::DetermineResultType(ast::Statement* stmt) {
     if (!DetermineResultType(s->condition())) {
       return false;
     }
-    for (auto* case_stmt : s->body()) {
+    for (const auto& case_stmt : s->body()) {
       if (!DetermineResultType(case_stmt)) {
         return false;
       }
@@ -278,7 +278,7 @@ bool TypeDeterminer::DetermineResultType(ast::Statement* stmt) {
 }
 
 bool TypeDeterminer::DetermineResultType(const ast::ExpressionList& list) {
-  for (auto* expr : list) {
+  for (const auto& expr : list) {
     if (!DetermineResultType(expr)) {
       return false;
     }
@@ -573,7 +573,7 @@ bool TypeDeterminer::DetermineIntrinsic(ast::IdentifierExpression* ident,
       return true;
     }
 
-    auto* texture_param = expr->params()[0];
+    auto& texture_param = expr->params()[0];
     if (!texture_param->result_type()->UnwrapPtrIfNeeded()->IsTexture()) {
       set_error(expr->source(), "invalid first argument for " + ident->name());
       return false;
@@ -748,7 +748,7 @@ bool TypeDeterminer::DetermineIntrinsic(ast::IdentifierExpression* ident,
 bool TypeDeterminer::DetermineConstructor(ast::ConstructorExpression* expr) {
   if (expr->IsTypeConstructor()) {
     auto* ty = expr->AsTypeConstructor();
-    for (auto* value : ty->values()) {
+    for (const auto& value : ty->values()) {
       if (!DetermineResultType(value)) {
         return false;
       }
@@ -949,7 +949,7 @@ bool TypeDeterminer::DetermineMemberAccessor(
     auto* strct = data_type->AsStruct()->impl();
     auto name = expr->member()->name();
 
-    for (auto* member : strct->members()) {
+    for (const auto& member : strct->members()) {
       if (member->name() == name) {
         ret = member->type();
         break;

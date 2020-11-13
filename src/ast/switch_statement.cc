@@ -41,7 +41,7 @@ bool SwitchStatement::IsValid() const {
   if (condition_ == nullptr || !condition_->IsValid()) {
     return false;
   }
-  for (auto* stmt : body_) {
+  for (const auto& stmt : body_) {
     if (stmt == nullptr || !stmt->IsValid()) {
       return false;
     }
@@ -57,7 +57,7 @@ void SwitchStatement::to_str(std::ostream& out, size_t indent) const {
   make_indent(out, indent + 2);
   out << "{" << std::endl;
 
-  for (auto* stmt : body_) {
+  for (const auto& stmt : body_) {
     stmt->to_str(out, indent + 4);
   }
 

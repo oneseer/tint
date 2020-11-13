@@ -40,7 +40,7 @@ bool CallExpression::IsValid() const {
     return false;
 
   // All params must be valid
-  for (auto* param : params_) {
+  for (const auto& param : params_) {
     if (param == nullptr || !param->IsValid())
       return false;
   }
@@ -54,7 +54,7 @@ void CallExpression::to_str(std::ostream& out, size_t indent) const {
 
   make_indent(out, indent + 2);
   out << "(" << std::endl;
-  for (auto* param : params_)
+  for (const auto& param : params_)
     param->to_str(out, indent + 4);
 
   make_indent(out, indent + 2);

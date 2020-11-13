@@ -111,7 +111,7 @@ std::string GeneratorImpl::generate_name(const std::string& prefix) {
 bool GeneratorImpl::Generate() {
   out_ << "#include <metal_stdlib>" << std::endl << std::endl;
 
-  for (auto* global : module_->global_variables()) {
+  for (const auto& global : module_->global_variables()) {
     global_variables_.set(global->name(), global);
   }
 
@@ -124,7 +124,7 @@ bool GeneratorImpl::Generate() {
     out_ << std::endl;
   }
 
-  for (auto* var : module_->global_variables()) {
+  for (const auto& var : module_->global_variables()) {
     if (!var->is_const()) {
       continue;
     }
@@ -134,7 +134,7 @@ bool GeneratorImpl::Generate() {
   }
 
   // Make sure all entry point data is emitted before the entry point functions
-  for (auto* func : module_->functions()) {
+  for (const auto& func : module_->functions()) {
     if (!func->IsEntryPoint()) {
       continue;
     }
@@ -144,13 +144,13 @@ bool GeneratorImpl::Generate() {
     }
   }
 
-  for (auto* func : module_->functions()) {
+  for (const auto& func : module_->functions()) {
     if (!EmitFunction(func)) {
       return false;
     }
   }
 
-  for (auto* func : module_->functions()) {
+  for (const auto& func : module_->functions()) {
     if (!func->IsEntryPoint()) {
       continue;
     }
@@ -167,7 +167,7 @@ uint32_t GeneratorImpl::calculate_largest_alignment(
     ast::type::StructType* type) {
   auto* stct = type->AsStruct()->impl();
   uint32_t largest_alignment = 0;
-  for (auto* mem : stct->members()) {
+  for (const auto& mem : stct->members()) {
     auto align = calculate_alignment_size(mem->type());
     if (align == 0) {
       return 0;
@@ -214,8 +214,8 @@ uint32_t GeneratorImpl::calculate_alignment_size(ast::type::Type* type) {
     uint32_t count = 0;
     uint32_t largest_alignment = 0;
     // Offset decorations in WGSL must be in increasing order.
-    for (auto* mem : stct->members()) {
-      for (auto* deco : mem->decorations()) {
+    for (const auto& mem : stct->members()) {
+      for (const auto& deco : mem->decorations()) {
         if (deco->IsOffset()) {
           count = deco->AsOffset()->offset();
         }
@@ -504,10 +504,10 @@ bool GeneratorImpl::EmitCall(ast::CallExpression* expr) {
 
       // // We create variables to hold the two parameters in case they're
       // // function calls with side effects.
-      // auto* param0 = param[0].get();
+      // auto* param0 = param[0];
       // auto* name0 = generate_name("outer_product_expr_0");
 
-      // auto* param1 = param[1].get();
+      // auto* param1 = param[1];
       // auto* name1 = generate_name("outer_product_expr_1");
 
       // make_indent();
@@ -528,12 +528,12 @@ bool GeneratorImpl::EmitCall(ast::CallExpression* expr) {
       //     out_ << ", ";
       //   }
 
-      //   if (!EmitExpression(params[0].get())) {
+      //   if (!EmitExpression(params[0])) {
       //     return false;
       //   }
       //   out_ << " * ";
 
-      //   if (!EmitExpression(params[1].get())) {
+      //   if (!EmitExpression(params[1])) {
       //     return false;
       //   }
       //   out_ << "[" << i << "]";
@@ -557,7 +557,7 @@ bool GeneratorImpl::EmitCall(ast::CallExpression* expr) {
       out_ << name << "(";
 
       bool first = true;
-      for (auto* param : params) {
+      for (const auto& param : params) {
         if (!first) {
           out_ << ", ";
         }
@@ -637,7 +637,7 @@ bool GeneratorImpl::EmitCall(ast::CallExpression* expr) {
   }
 
   const auto& params = expr->params();
-  for (auto* param : params) {
+  for (const auto& param : params) {
     if (!first) {
       out_ << ", ";
     }
@@ -738,7 +738,7 @@ bool GeneratorImpl::EmitCase(ast::CaseStatement* stmt) {
     out_ << "default:";
   } else {
     bool first = true;
-    for (auto* selector : stmt->selectors()) {
+    for (const auto& selector : stmt->selectors()) {
       if (!first) {
         out_ << std::endl;
         make_indent();
@@ -757,7 +757,7 @@ bool GeneratorImpl::EmitCase(ast::CaseStatement* stmt) {
 
   increment_indent();
 
-  for (auto* s : *stmt->body()) {
+  for (const auto& s : *(stmt->body())) {
     if (!EmitStatement(s)) {
       return false;
     }
@@ -806,7 +806,7 @@ bool GeneratorImpl::EmitTypeConstructor(ast::TypeConstructorExpression* expr) {
     }
   } else {
     bool first = true;
-    for (auto* e : expr->values()) {
+    for (const auto& e : expr->values()) {
       if (!first) {
         out_ << ", ";
       }
@@ -1206,7 +1206,7 @@ bool GeneratorImpl::EmitFunctionInternal(ast::Function* func,
     out_ << "& " << var->name();
   }
 
-  for (auto* v : func->params()) {
+  for (const auto& v : func->params()) {
     if (!first) {
       out_ << ", ";
     }
@@ -1378,7 +1378,7 @@ bool GeneratorImpl::EmitEntryPointFunction(ast::Function* func) {
   }
 
   generating_entry_point_ = true;
-  for (auto* s : *func->body()) {
+  for (const auto& s : *(func->body())) {
     if (!EmitStatement(s)) {
       return false;
     }
@@ -1445,7 +1445,7 @@ bool GeneratorImpl::EmitLoop(ast::LoopStatement* stmt) {
     // first pass, if we have a continuing, we pull all declarations outside
     // the for loop into the continuing scope. Then, the variable declarations
     // will be turned into assignments.
-    for (auto* s : *(stmt->body())) {
+    for (const auto& s : *(stmt->body())) {
       if (!s->IsVariableDecl()) {
         continue;
       }
@@ -1472,7 +1472,7 @@ bool GeneratorImpl::EmitLoop(ast::LoopStatement* stmt) {
     out_ << std::endl;
   }
 
-  for (auto* s : *(stmt->body())) {
+  for (const auto& s : *(stmt->body())) {
     // If we have a continuing block we've already emitted the variable
     // declaration before the loop, so treat it as an assignment.
     if (s->IsVariableDecl() && stmt->has_continuing()) {
@@ -1547,7 +1547,7 @@ bool GeneratorImpl::EmitIf(ast::IfStatement* stmt) {
     return false;
   }
 
-  for (auto* e : stmt->else_statements()) {
+  for (const auto& e : stmt->else_statements()) {
     if (!EmitElse(e)) {
       return false;
     }
@@ -1591,7 +1591,7 @@ bool GeneratorImpl::EmitBlock(const ast::BlockStatement* stmt) {
   out_ << "{" << std::endl;
   increment_indent();
 
-  for (auto* s : *stmt) {
+  for (const auto& s : *stmt) {
     if (!EmitStatement(s)) {
       return false;
     }
@@ -1681,7 +1681,7 @@ bool GeneratorImpl::EmitSwitch(ast::SwitchStatement* stmt) {
 
   increment_indent();
 
-  for (auto* s : stmt->body()) {
+  for (const auto& s : stmt->body()) {
     if (!EmitCase(s)) {
       return false;
     }
@@ -1843,9 +1843,9 @@ bool GeneratorImpl::EmitStructType(const ast::type::StructType* str) {
   increment_indent();
   uint32_t current_offset = 0;
   uint32_t pad_count = 0;
-  for (auto* mem : str->impl()->members()) {
+  for (const auto& mem : str->impl()->members()) {
     make_indent();
-    for (auto* deco : mem->decorations()) {
+    for (const auto& deco : mem->decorations()) {
       if (deco->IsOffset()) {
         uint32_t offset = deco->AsOffset()->offset();
         if (offset != current_offset) {

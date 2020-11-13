@@ -37,7 +37,6 @@
 #include "src/ast/type/vector_type.h"
 #include "src/ast/type_constructor_expression.h"
 #include "src/ast/uint_literal.h"
-#include "src/context.h"
 #include "src/type_determiner.h"
 #include "src/writer/spirv/builder.h"
 #include "src/writer/spirv/spv_dump.h"
@@ -52,7 +51,7 @@ using BuilderTest = TestHelper;
 
 TEST_F(BuilderTest, Constructor_Const) {
   ast::type::F32Type f32;
-  auto* fl = create<ast::FloatLiteral>(&f32, 42.2f);
+  auto fl = create<ast::FloatLiteral>(&f32, 42.2f);
   ast::ScalarConstructorExpression c(std::move(fl));
 
   EXPECT_EQ(b.GenerateConstructorExpression(nullptr, &c, true), 2u);
@@ -162,8 +161,7 @@ TEST_F(BuilderTest, Constructor_Type_IdentifierExpression_Param) {
   ast::type::F32Type f32;
   ast::type::VectorType vec(&f32, 2);
 
-  auto* var =
-      create<ast::Variable>("ident", ast::StorageClass::kFunction, &f32);
+  auto var = create<ast::Variable>("ident", ast::StorageClass::kFunction, &f32);
 
   ast::ExpressionList vals;
   vals.push_back(create<ast::ScalarConstructorExpression>(
@@ -233,7 +231,7 @@ TEST_F(BuilderTest, Constructor_Vector_Bitcast_Params) {
 TEST_F(BuilderTest, Constructor_Type_NonConst_Value_Fails) {
   ast::type::F32Type f32;
   ast::type::VectorType vec(&f32, 2);
-  auto* rel =
+  auto rel =
       create<ast::BinaryExpression>(ast::BinaryOp::kAdd,
                                     create<ast::ScalarConstructorExpression>(
                                         create<ast::FloatLiteral>(&f32, 3.0f)),
@@ -1627,7 +1625,7 @@ TEST_F(BuilderTest, Constructor_Type_Struct) {
   members.push_back(create<ast::StructMember>("a", &f32, std::move(decos)));
   members.push_back(create<ast::StructMember>("b", &vec, std::move(decos)));
 
-  auto* s = create<ast::Struct>(std::move(members));
+  auto s = create<ast::Struct>(std::move(members));
   ast::type::StructType s_type("my_struct", std::move(s));
 
   ast::ExpressionList vec_vals;
@@ -1804,7 +1802,7 @@ TEST_F(BuilderTest, Constructor_Type_ZeroInit_Struct) {
   ast::StructMemberList members;
   members.push_back(create<ast::StructMember>("a", &f32, std::move(decos)));
 
-  auto* s = create<ast::Struct>(std::move(members));
+  auto s = create<ast::Struct>(std::move(members));
   ast::type::StructType s_type("my_struct", std::move(s));
 
   ast::ExpressionList vals;
@@ -1973,7 +1971,7 @@ TEST_F(BuilderTest, Constructor_Type_Convert_Vectors_U32_to_I32) {
   ast::type::I32Type i32;
   ast::type::VectorType ivec3(&i32, 3);
 
-  auto* var = create<ast::Variable>("i", ast::StorageClass::kPrivate, &uvec3);
+  auto var = create<ast::Variable>("i", ast::StorageClass::kPrivate, &uvec3);
 
   ast::ExpressionList params;
   params.push_back(create<ast::IdentifierExpression>("i"));
@@ -2007,7 +2005,7 @@ TEST_F(BuilderTest, Constructor_Type_Convert_Vectors_F32_to_I32) {
   ast::type::F32Type f32;
   ast::type::VectorType fvec3(&f32, 3);
 
-  auto* var = create<ast::Variable>("i", ast::StorageClass::kPrivate, &fvec3);
+  auto var = create<ast::Variable>("i", ast::StorageClass::kPrivate, &fvec3);
 
   ast::ExpressionList params;
   params.push_back(create<ast::IdentifierExpression>("i"));
@@ -2041,7 +2039,7 @@ TEST_F(BuilderTest, Constructor_Type_Convert_Vectors_I32_to_U32) {
   ast::type::I32Type i32;
   ast::type::VectorType ivec3(&i32, 3);
 
-  auto* var = create<ast::Variable>("i", ast::StorageClass::kPrivate, &ivec3);
+  auto var = create<ast::Variable>("i", ast::StorageClass::kPrivate, &ivec3);
 
   ast::ExpressionList params;
   params.push_back(create<ast::IdentifierExpression>("i"));
@@ -2075,7 +2073,7 @@ TEST_F(BuilderTest, Constructor_Type_Convert_Vectors_F32_to_U32) {
   ast::type::F32Type f32;
   ast::type::VectorType fvec3(&f32, 3);
 
-  auto* var = create<ast::Variable>("i", ast::StorageClass::kPrivate, &fvec3);
+  auto var = create<ast::Variable>("i", ast::StorageClass::kPrivate, &fvec3);
 
   ast::ExpressionList params;
   params.push_back(create<ast::IdentifierExpression>("i"));
@@ -2109,7 +2107,7 @@ TEST_F(BuilderTest, Constructor_Type_Convert_Vectors_I32_to_F32) {
   ast::type::F32Type f32;
   ast::type::VectorType fvec3(&f32, 3);
 
-  auto* var = create<ast::Variable>("i", ast::StorageClass::kPrivate, &ivec3);
+  auto var = create<ast::Variable>("i", ast::StorageClass::kPrivate, &ivec3);
 
   ast::ExpressionList params;
   params.push_back(create<ast::IdentifierExpression>("i"));
@@ -2143,7 +2141,7 @@ TEST_F(BuilderTest, Constructor_Type_Convert_Vectors_U32_to_F32) {
   ast::type::F32Type f32;
   ast::type::VectorType fvec3(&f32, 3);
 
-  auto* var = create<ast::Variable>("i", ast::StorageClass::kPrivate, &uvec3);
+  auto var = create<ast::Variable>("i", ast::StorageClass::kPrivate, &uvec3);
 
   ast::ExpressionList params;
   params.push_back(create<ast::IdentifierExpression>("i"));
@@ -2171,7 +2169,8 @@ TEST_F(BuilderTest, Constructor_Type_Convert_Vectors_U32_to_F32) {
 )");
 }
 
-TEST_F(BuilderTest, IsConstructorConst_GlobalVectorWithAllConstConstructors) {
+TEST_F(BuilderTest,
+       Constructor_IsConstructorConst_GlobalVectorWithAllConstConstructors) {
   // vec3<f32>(1.0, 2.0, 3.0)  -> true
   ast::type::F32Type f32;
   ast::type::VectorType vec(&f32, 3);
@@ -2191,7 +2190,7 @@ TEST_F(BuilderTest, IsConstructorConst_GlobalVectorWithAllConstConstructors) {
   EXPECT_FALSE(b.has_error());
 }
 
-TEST_F(BuilderTest, IsConstructorConst_GlobalVector_WithIdent) {
+TEST_F(BuilderTest, Constructor_IsConstructorConst_GlobalVector_WithIdent) {
   // vec3<f32>(a, b, c)  -> false -- ERROR
   ast::type::F32Type f32;
   ast::type::VectorType vec(&f32, 3);
@@ -2216,7 +2215,8 @@ TEST_F(BuilderTest, IsConstructorConst_GlobalVector_WithIdent) {
   EXPECT_EQ(b.error(), "constructor must be a constant expression");
 }
 
-TEST_F(BuilderTest, IsConstructorConst_GlobalArrayWithAllConstConstructors) {
+TEST_F(BuilderTest,
+       Constructor_IsConstructorConst_GlobalArrayWithAllConstConstructors) {
   // array<vec3<f32>, 2>(vec3<f32>(1.0, 2.0, 3.0), vec3<f32>(1.0, 2.0, 3.0))
   //   -> true
   ast::type::F32Type f32;
@@ -2230,7 +2230,7 @@ TEST_F(BuilderTest, IsConstructorConst_GlobalArrayWithAllConstConstructors) {
       create<ast::FloatLiteral>(&f32, 2.f)));
   params.push_back(create<ast::ScalarConstructorExpression>(
       create<ast::FloatLiteral>(&f32, 3.f)));
-  auto* first = create<ast::TypeConstructorExpression>(&vec, std::move(params));
+  auto first = create<ast::TypeConstructorExpression>(&vec, std::move(params));
 
   params.push_back(create<ast::ScalarConstructorExpression>(
       create<ast::FloatLiteral>(&f32, 1.f)));
@@ -2238,8 +2238,7 @@ TEST_F(BuilderTest, IsConstructorConst_GlobalArrayWithAllConstConstructors) {
       create<ast::FloatLiteral>(&f32, 2.f)));
   params.push_back(create<ast::ScalarConstructorExpression>(
       create<ast::FloatLiteral>(&f32, 3.f)));
-  auto* second =
-      create<ast::TypeConstructorExpression>(&vec, std::move(params));
+  auto second = create<ast::TypeConstructorExpression>(&vec, std::move(params));
 
   ast::ExpressionList ary_params;
   ary_params.push_back(std::move(first));
@@ -2279,7 +2278,8 @@ TEST_F(BuilderTest,
   EXPECT_FALSE(b.has_error());
 }
 
-TEST_F(BuilderTest, IsConstructorConst_GlobalWithTypeCastConstructor) {
+TEST_F(BuilderTest,
+       Constructor_IsConstructorConst_GlobalWithTypeCastConstructor) {
   // vec3<f32>(f32(1), f32(2)) -> false
   ast::type::F32Type f32;
   ast::type::I32Type i32;
@@ -2306,7 +2306,8 @@ TEST_F(BuilderTest, IsConstructorConst_GlobalWithTypeCastConstructor) {
   EXPECT_FALSE(b.has_error());
 }
 
-TEST_F(BuilderTest, IsConstructorConst_VectorWithAllConstConstructors) {
+TEST_F(BuilderTest,
+       Constructor_IsConstructorConst_VectorWithAllConstConstructors) {
   // vec3<f32>(1.0, 2.0, 3.0)  -> true
   ast::type::F32Type f32;
   ast::type::VectorType vec(&f32, 3);
@@ -2326,7 +2327,7 @@ TEST_F(BuilderTest, IsConstructorConst_VectorWithAllConstConstructors) {
   EXPECT_FALSE(b.has_error());
 }
 
-TEST_F(BuilderTest, IsConstructorConst_Vector_WithIdent) {
+TEST_F(BuilderTest, Constructor_IsConstructorConst_Vector_WithIdent) {
   // vec3<f32>(a, b, c)  -> false
   ast::type::F32Type f32;
   ast::type::VectorType vec(&f32, 3);
@@ -2350,7 +2351,8 @@ TEST_F(BuilderTest, IsConstructorConst_Vector_WithIdent) {
   EXPECT_FALSE(b.has_error());
 }
 
-TEST_F(BuilderTest, IsConstructorConst_ArrayWithAllConstConstructors) {
+TEST_F(BuilderTest,
+       Constructor_IsConstructorConst_ArrayWithAllConstConstructors) {
   // array<vec3<f32>, 2>(vec3<f32>(1.0, 2.0, 3.0), vec3<f32>(1.0, 2.0, 3.0))
   //   -> true
   ast::type::F32Type f32;
@@ -2364,7 +2366,7 @@ TEST_F(BuilderTest, IsConstructorConst_ArrayWithAllConstConstructors) {
       create<ast::FloatLiteral>(&f32, 2.f)));
   params.push_back(create<ast::ScalarConstructorExpression>(
       create<ast::FloatLiteral>(&f32, 3.f)));
-  auto* first = create<ast::TypeConstructorExpression>(&vec, std::move(params));
+  auto first = create<ast::TypeConstructorExpression>(&vec, std::move(params));
 
   params.push_back(create<ast::ScalarConstructorExpression>(
       create<ast::FloatLiteral>(&f32, 1.f)));
@@ -2372,8 +2374,7 @@ TEST_F(BuilderTest, IsConstructorConst_ArrayWithAllConstConstructors) {
       create<ast::FloatLiteral>(&f32, 2.f)));
   params.push_back(create<ast::ScalarConstructorExpression>(
       create<ast::FloatLiteral>(&f32, 3.f)));
-  auto* second =
-      create<ast::TypeConstructorExpression>(&vec, std::move(params));
+  auto second = create<ast::TypeConstructorExpression>(&vec, std::move(params));
 
   ast::ExpressionList ary_params;
   ary_params.push_back(std::move(first));
@@ -2386,7 +2387,8 @@ TEST_F(BuilderTest, IsConstructorConst_ArrayWithAllConstConstructors) {
   EXPECT_FALSE(b.has_error());
 }
 
-TEST_F(BuilderTest, IsConstructorConst_VectorWith_TypeCastConstConstructors) {
+TEST_F(BuilderTest,
+       Constructor_IsConstructorConst_VectorWith_TypeCastConstConstructors) {
   // vec2<f32>(f32(1.0), f32(2.0))  -> false
   ast::type::F32Type f32;
   ast::type::I32Type i32;
@@ -2413,7 +2415,7 @@ TEST_F(BuilderTest, IsConstructorConst_VectorWith_TypeCastConstConstructors) {
   EXPECT_FALSE(b.has_error());
 }
 
-TEST_F(BuilderTest, IsConstructorConst_WithTypeCastConstructor) {
+TEST_F(BuilderTest, Constructor_IsConstructorConst_WithTypeCastConstructor) {
   // vec3<f32>(f32(1), f32(2)) -> false
   ast::type::F32Type f32;
   ast::type::I32Type i32;
@@ -2440,7 +2442,7 @@ TEST_F(BuilderTest, IsConstructorConst_WithTypeCastConstructor) {
   EXPECT_FALSE(b.has_error());
 }
 
-TEST_F(BuilderTest, IsConstructorConst_BitCastScalars) {
+TEST_F(BuilderTest, Constructor_IsConstructorConst_BitCastScalars) {
   ast::type::I32Type i32;
   ast::type::U32Type u32;
   ast::type::VectorType vec(&u32, 2);
@@ -2459,7 +2461,7 @@ TEST_F(BuilderTest, IsConstructorConst_BitCastScalars) {
   EXPECT_FALSE(b.has_error());
 }
 
-TEST_F(BuilderTest, IsConstructorConst_Struct) {
+TEST_F(BuilderTest, Constructor_IsConstructorConst_Struct) {
   ast::type::F32Type f32;
   ast::type::VectorType vec(&f32, 3);
 
@@ -2468,7 +2470,7 @@ TEST_F(BuilderTest, IsConstructorConst_Struct) {
   members.push_back(create<ast::StructMember>("a", &f32, std::move(decos)));
   members.push_back(create<ast::StructMember>("b", &vec, std::move(decos)));
 
-  auto* s = create<ast::Struct>(std::move(members));
+  auto s = create<ast::Struct>(std::move(members));
   ast::type::StructType s_type("my_struct", std::move(s));
 
   ast::ExpressionList vec_vals;
@@ -2493,7 +2495,8 @@ TEST_F(BuilderTest, IsConstructorConst_Struct) {
   EXPECT_FALSE(b.has_error());
 }
 
-TEST_F(BuilderTest, IsConstructorConst_Struct_WithIdentSubExpression) {
+TEST_F(BuilderTest,
+       Constructor_IsConstructorConst_Struct_WithIdentSubExpression) {
   ast::type::F32Type f32;
   ast::type::VectorType vec(&f32, 3);
 
@@ -2502,7 +2505,7 @@ TEST_F(BuilderTest, IsConstructorConst_Struct_WithIdentSubExpression) {
   members.push_back(create<ast::StructMember>("a", &f32, std::move(decos)));
   members.push_back(create<ast::StructMember>("b", &vec, std::move(decos)));
 
-  auto* s = create<ast::Struct>(std::move(members));
+  auto s = create<ast::Struct>(std::move(members));
   ast::type::StructType s_type("my_struct", std::move(s));
 
   ast::ExpressionList vec_vals;

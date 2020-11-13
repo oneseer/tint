@@ -22,7 +22,6 @@
 #include "src/ast/scalar_constructor_expression.h"
 #include "src/ast/type/f32_type.h"
 #include "src/ast/variable_decl_statement.h"
-#include "src/context.h"
 #include "src/type_determiner.h"
 #include "src/writer/spirv/builder.h"
 #include "src/writer/spirv/spv_dump.h"
@@ -49,7 +48,7 @@ TEST_F(BuilderTest, Block) {
       create<ast::ScalarConstructorExpression>(
           create<ast::FloatLiteral>(&f32, 1.0f))));
 
-  auto* inner = create<ast::BlockStatement>();
+  auto inner = create<ast::BlockStatement>();
   inner->append(create<ast::VariableDeclStatement>(
       create<ast::Variable>("var", ast::StorageClass::kFunction, &f32)));
   inner->append(create<ast::AssignmentStatement>(

@@ -94,7 +94,7 @@ bool GeneratorImpl::Generate(const ast::Module& module) {
     out_ << std::endl;
   }
 
-  for (auto* func : module.functions()) {
+  for (const auto& func : module.functions()) {
     if (!EmitFunction(func)) {
       return false;
     }
@@ -126,7 +126,7 @@ bool GeneratorImpl::GenerateEntryPoint(const ast::Module& module,
 
   // TODO(dsinclair): This should be smarter and only emit needed const
   // variables
-  for (auto* var : module.global_variables()) {
+  for (const auto& var : module.global_variables()) {
     if (!var->is_const()) {
       continue;
     }
@@ -146,7 +146,7 @@ bool GeneratorImpl::GenerateEntryPoint(const ast::Module& module,
     out_ << std::endl;
   }
 
-  for (auto* f : module.functions()) {
+  for (const auto& f : module.functions()) {
     if (!f->HasAncestorEntryPoint(name)) {
       continue;
     }
@@ -263,7 +263,7 @@ bool GeneratorImpl::EmitCall(ast::CallExpression* expr) {
 
   bool first = true;
   const auto& params = expr->params();
-  for (auto* param : params) {
+  for (const auto& param : params) {
     if (!first) {
       out_ << ", ";
     }
@@ -294,7 +294,7 @@ bool GeneratorImpl::EmitTypeConstructor(ast::TypeConstructorExpression* expr) {
   out_ << "(";
 
   bool first = true;
-  for (auto* e : expr->values()) {
+  for (const auto& e : expr->values()) {
     if (!first) {
       out_ << ", ";
     }
@@ -346,7 +346,7 @@ bool GeneratorImpl::EmitIdentifier(ast::IdentifierExpression* expr) {
 }
 
 bool GeneratorImpl::EmitFunction(ast::Function* func) {
-  for (auto* deco : func->decorations()) {
+  for (auto& deco : func->decorations()) {
     make_indent();
     out_ << "[[";
     if (deco->IsWorkgroup()) {
@@ -367,7 +367,7 @@ bool GeneratorImpl::EmitFunction(ast::Function* func) {
   out_ << "fn " << func->name() << "(";
 
   bool first = true;
-  for (auto* v : func->params()) {
+  for (const auto& v : func->params()) {
     if (!first) {
       out_ << ", ";
     }
@@ -424,7 +424,7 @@ bool GeneratorImpl::EmitType(ast::type::Type* type) {
   } else if (type->IsArray()) {
     auto* ary = type->AsArray();
 
-    for (auto* deco : ary->decorations()) {
+    for (const auto& deco : ary->decorations()) {
       if (deco->IsStride()) {
         out_ << "[[stride(" << deco->AsStride()->stride() << ")]] ";
       }
@@ -571,7 +571,7 @@ bool GeneratorImpl::EmitType(ast::type::Type* type) {
 
 bool GeneratorImpl::EmitStructType(const ast::type::StructType* str) {
   auto* impl = str->impl();
-  for (auto* deco : impl->decorations()) {
+  for (auto& deco : impl->decorations()) {
     out_ << "[[";
     deco->to_str(out_, 0);
     out_ << "]]" << std::endl;
@@ -579,8 +579,8 @@ bool GeneratorImpl::EmitStructType(const ast::type::StructType* str) {
   out_ << "struct " << str->name() << " {" << std::endl;
 
   increment_indent();
-  for (auto* mem : impl->members()) {
-    for (auto* deco : mem->decorations()) {
+  for (const auto& mem : impl->members()) {
+    for (const auto& deco : mem->decorations()) {
       make_indent();
 
       // TODO(dsinclair): Split this out when we have more then one
@@ -639,7 +639,7 @@ bool GeneratorImpl::EmitVariable(ast::Variable* var) {
 bool GeneratorImpl::EmitVariableDecorations(ast::DecoratedVariable* var) {
   out_ << "[[";
   bool first = true;
-  for (auto* deco : var->decorations()) {
+  for (const auto& deco : var->decorations()) {
     if (!first) {
       out_ << ", ";
     }
@@ -766,7 +766,7 @@ bool GeneratorImpl::EmitBlock(const ast::BlockStatement* stmt) {
   out_ << "{" << std::endl;
   increment_indent();
 
-  for (auto* s : *stmt) {
+  for (const auto& s : *stmt) {
     if (!EmitStatement(s)) {
       return false;
     }
@@ -877,7 +877,7 @@ bool GeneratorImpl::EmitCase(ast::CaseStatement* stmt) {
     out_ << "case ";
 
     bool first = true;
-    for (auto* selector : stmt->selectors()) {
+    for (const auto& selector : stmt->selectors()) {
       if (!first) {
         out_ << ", ";
       }
@@ -932,7 +932,7 @@ bool GeneratorImpl::EmitIf(ast::IfStatement* stmt) {
     return false;
   }
 
-  for (auto* e : stmt->else_statements()) {
+  for (const auto& e : stmt->else_statements()) {
     if (!EmitElse(e)) {
       return false;
     }
@@ -954,7 +954,7 @@ bool GeneratorImpl::EmitLoop(ast::LoopStatement* stmt) {
   out_ << "loop {" << std::endl;
   increment_indent();
 
-  for (auto* s : *(stmt->body())) {
+  for (const auto& s : *(stmt->body())) {
     if (!EmitStatement(s)) {
       return false;
     }
@@ -1003,7 +1003,7 @@ bool GeneratorImpl::EmitSwitch(ast::SwitchStatement* stmt) {
 
   increment_indent();
 
-  for (auto* s : stmt->body()) {
+  for (const auto& s : stmt->body()) {
     if (!EmitCase(s)) {
       return false;
     }

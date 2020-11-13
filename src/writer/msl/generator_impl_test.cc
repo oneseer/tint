@@ -50,8 +50,8 @@ using MslGeneratorImplTest = TestHelper;
 TEST_F(MslGeneratorImplTest, Generate) {
   ast::type::VoidType void_type;
 
-  auto* func = create<ast::Function>("my_func", ast::VariableList{}, &void_type,
-                                     create<ast::BlockStatement>());
+  auto func = create<ast::Function>("my_func", ast::VariableList{}, &void_type,
+                                    create<ast::BlockStatement>());
   func->add_decoration(
       create<ast::StageDecoration>(ast::PipelineStage::kCompute, Source{}));
   mod.AddFunction(std::move(func));
@@ -70,7 +70,10 @@ TEST_F(MslGeneratorImplTest, InputStructName) {
 }
 
 TEST_F(MslGeneratorImplTest, InputStructName_ConflictWithExisting) {
-  gen.namer_for_testing()->NameFor("func_main_out");
+  // Register the struct name as existing.
+  auto* namer = gen.namer_for_testing();
+  namer->NameFor("func_main_out");
+
   ASSERT_EQ(gen.generate_name("func_main_out"), "func_main_out_0");
 }
 
@@ -168,7 +171,7 @@ TEST_F(MslGeneratorImplTest, calculate_alignment_size_struct) {
   decos.push_back(create<ast::StructMemberOffsetDecoration>(128, Source{}));
   members.push_back(create<ast::StructMember>("c", &f32, std::move(decos)));
 
-  auto* str = create<ast::Struct>();
+  auto str = create<ast::Struct>();
   str->set_members(std::move(members));
 
   ast::type::StructType s("S", std::move(str));
@@ -193,7 +196,7 @@ TEST_F(MslGeneratorImplTest, calculate_alignment_size_struct_of_struct) {
   decos.push_back(create<ast::StructMemberOffsetDecoration>(32, Source{}));
   members.push_back(create<ast::StructMember>("c", &f32, std::move(decos)));
 
-  auto* inner_str = create<ast::Struct>();
+  auto inner_str = create<ast::Struct>();
   inner_str->set_members(std::move(members));
 
   ast::type::StructType inner_s("Inner", std::move(inner_str));
@@ -207,7 +210,7 @@ TEST_F(MslGeneratorImplTest, calculate_alignment_size_struct_of_struct) {
   decos.push_back(create<ast::StructMemberOffsetDecoration>(64, Source{}));
   members.push_back(create<ast::StructMember>("f", &f32, std::move(decos)));
 
-  auto* outer_str = create<ast::Struct>();
+  auto outer_str = create<ast::Struct>();
   outer_str->set_members(std::move(members));
 
   ast::type::StructType outer_s("Outer", std::move(outer_str));

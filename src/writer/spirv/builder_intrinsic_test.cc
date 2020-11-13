@@ -41,7 +41,6 @@
 #include "src/ast/type_constructor_expression.h"
 #include "src/ast/uint_literal.h"
 #include "src/ast/variable.h"
-#include "src/context.h"
 #include "src/type_determiner.h"
 #include "src/writer/spirv/builder.h"
 #include "src/writer/spirv/spv_dump.h"
@@ -59,12 +58,12 @@ class IntrinsicBuilderTest : public ast::Builder, public testing::Test {
   ast::Variable* make_var(const std::string& name,
                           ast::StorageClass storage,
                           ast::type::Type* type) override {
-    auto* var = ast::Builder::make_var(name, storage, type);
+    auto var = ast::Builder::make_var(name, storage, type);
     td.RegisterVariableForTesting(var);
     return var;
   }
 
-  Context ctx;
+  tint::Context ctx;
   ast::Module mod;
   TypeDeterminer td{&ctx, &mod};
   spirv::Builder b{&ctx, &mod};
@@ -87,7 +86,7 @@ using IntrinsicBoolTest = IntrinsicBuilderTestWithParam<IntrinsicData>;
 TEST_P(IntrinsicBoolTest, Call_Bool) {
   auto param = GetParam();
 
-  auto* var = make_var("v", ast::StorageClass::kPrivate, vec(bool_type(), 3));
+  auto var = make_var("v", ast::StorageClass::kPrivate, vec(bool_type(), 3));
   auto expr = call_expr(param.name, "v");
 
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
@@ -116,7 +115,7 @@ using IntrinsicFloatTest = IntrinsicBuilderTestWithParam<IntrinsicData>;
 TEST_P(IntrinsicFloatTest, Call_Float_Scalar) {
   auto param = GetParam();
 
-  auto* var = make_var("v", ast::StorageClass::kPrivate, f32());
+  auto var = make_var("v", ast::StorageClass::kPrivate, f32());
   auto expr = call_expr(param.name, "v");
 
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
@@ -140,7 +139,7 @@ TEST_P(IntrinsicFloatTest, Call_Float_Scalar) {
 TEST_P(IntrinsicFloatTest, Call_Float_Vector) {
   auto param = GetParam();
 
-  auto* var = make_var("v", ast::StorageClass::kPrivate, vec(f32(), 3));
+  auto var = make_var("v", ast::StorageClass::kPrivate, vec(f32(), 3));
   auto expr = call_expr(param.name, "v");
 
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
@@ -171,7 +170,7 @@ using IntrinsicIntTest = IntrinsicBuilderTestWithParam<IntrinsicData>;
 TEST_P(IntrinsicIntTest, Call_SInt_Scalar) {
   auto param = GetParam();
 
-  auto* var = make_var("v", ast::StorageClass::kPrivate, i32());
+  auto var = make_var("v", ast::StorageClass::kPrivate, i32());
   auto expr = call_expr(param.name, "v");
 
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
@@ -194,7 +193,7 @@ TEST_P(IntrinsicIntTest, Call_SInt_Scalar) {
 TEST_P(IntrinsicIntTest, Call_SInt_Vector) {
   auto param = GetParam();
 
-  auto* var = make_var("v", ast::StorageClass::kPrivate, vec(i32(), 3));
+  auto var = make_var("v", ast::StorageClass::kPrivate, vec(i32(), 3));
   auto expr = call_expr(param.name, "v");
 
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
@@ -218,7 +217,7 @@ TEST_P(IntrinsicIntTest, Call_SInt_Vector) {
 TEST_P(IntrinsicIntTest, Call_UInt_Scalar) {
   auto param = GetParam();
 
-  auto* var = make_var("v", ast::StorageClass::kPrivate, u32());
+  auto var = make_var("v", ast::StorageClass::kPrivate, u32());
   auto expr = call_expr(param.name, "v");
 
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
@@ -241,7 +240,7 @@ TEST_P(IntrinsicIntTest, Call_UInt_Scalar) {
 TEST_P(IntrinsicIntTest, Call_UInt_Vector) {
   auto param = GetParam();
 
-  auto* var = make_var("v", ast::StorageClass::kPrivate, vec(u32(), 3));
+  auto var = make_var("v", ast::StorageClass::kPrivate, vec(u32(), 3));
   auto expr = call_expr(param.name, "v");
 
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
@@ -268,7 +267,7 @@ INSTANTIATE_TEST_SUITE_P(
                     IntrinsicData{"reverseBits", "OpBitReverse"}));
 
 TEST_F(IntrinsicBuilderTest, Call_Dot) {
-  auto* var = make_var("v", ast::StorageClass::kPrivate, vec(f32(), 3));
+  auto var = make_var("v", ast::StorageClass::kPrivate, vec(f32(), 3));
   auto expr = call_expr("dot", "v", "v");
 
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
@@ -294,7 +293,7 @@ using IntrinsicDeriveTest = IntrinsicBuilderTestWithParam<IntrinsicData>;
 TEST_P(IntrinsicDeriveTest, Call_Derivative_Scalar) {
   auto param = GetParam();
 
-  auto* var = make_var("v", ast::StorageClass::kPrivate, f32());
+  auto var = make_var("v", ast::StorageClass::kPrivate, f32());
   auto expr = call_expr(param.name, "v");
 
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
@@ -317,7 +316,7 @@ TEST_P(IntrinsicDeriveTest, Call_Derivative_Scalar) {
 TEST_P(IntrinsicDeriveTest, Call_Derivative_Vector) {
   auto param = GetParam();
 
-  auto* var = make_var("v", ast::StorageClass::kPrivate, vec(f32(), 3));
+  auto var = make_var("v", ast::StorageClass::kPrivate, vec(f32(), 3));
   auto expr = call_expr(param.name, "v");
 
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
@@ -358,8 +357,8 @@ INSTANTIATE_TEST_SUITE_P(
                     IntrinsicData{"fwidthCoarse", "OpFwidthCoarse"}));
 
 TEST_F(IntrinsicBuilderTest, Call_OuterProduct) {
-  auto* v2 = make_var("v2", ast::StorageClass::kPrivate, vec(f32(), 2));
-  auto* v3 = make_var("v3", ast::StorageClass::kPrivate, vec(f32(), 3));
+  auto v2 = make_var("v2", ast::StorageClass::kPrivate, vec(f32(), 2));
+  auto v3 = make_var("v3", ast::StorageClass::kPrivate, vec(f32(), 3));
 
   auto expr = call_expr("outerProduct", "v2", "v3");
 
@@ -390,8 +389,8 @@ TEST_F(IntrinsicBuilderTest, Call_OuterProduct) {
 }
 
 TEST_F(IntrinsicBuilderTest, Call_Select) {
-  auto* v3 = make_var("v3", ast::StorageClass::kPrivate, vec(f32(), 3));
-  auto* bool_v3 =
+  auto v3 = make_var("v3", ast::StorageClass::kPrivate, vec(f32(), 3));
+  auto bool_v3 =
       make_var("bool_v3", ast::StorageClass::kPrivate, vec(bool_type(), 3));
   auto expr = call_expr("select", "v3", "v3", "bool_v3");
 
@@ -431,7 +430,7 @@ TEST_F(IntrinsicBuilderTest, Call_TextureLoad_Storage_RO_1d) {
 
   b.push_function(Function{});
 
-  auto* tex = make_var("texture", ast::StorageClass::kNone, &s);
+  auto tex = make_var("texture", ast::StorageClass::kNone, &s);
   ASSERT_TRUE(b.GenerateGlobalVariable(tex)) << b.error();
 
   auto expr = call_expr("textureLoad", "texture", 1.0f, 2);
@@ -465,7 +464,7 @@ TEST_F(IntrinsicBuilderTest, Call_TextureLoad_Storage_RO_2d) {
 
   b.push_function(Function{});
 
-  auto* tex = make_var("texture", ast::StorageClass::kNone, &s);
+  auto tex = make_var("texture", ast::StorageClass::kNone, &s);
   ASSERT_TRUE(b.GenerateGlobalVariable(tex)) << b.error();
 
   auto expr = call_expr("textureLoad", "texture",
@@ -499,7 +498,7 @@ TEST_F(IntrinsicBuilderTest, Call_TextureLoad_Sampled_1d) {
 
   b.push_function(Function{});
 
-  auto* tex = make_var("texture", ast::StorageClass::kNone, &s);
+  auto tex = make_var("texture", ast::StorageClass::kNone, &s);
   ASSERT_TRUE(b.GenerateGlobalVariable(tex)) << b.error();
 
   auto expr = call_expr("textureLoad", "texture", 1.0f, 2);
@@ -529,7 +528,7 @@ TEST_F(IntrinsicBuilderTest, Call_TextureLoad_Sampled_2d) {
 
   b.push_function(Function{});
 
-  auto* tex = make_var("texture", ast::StorageClass::kNone, &s);
+  auto tex = make_var("texture", ast::StorageClass::kNone, &s);
   ASSERT_TRUE(b.GenerateGlobalVariable(tex)) << b.error();
 
   auto expr = call_expr("textureLoad", "texture",
@@ -563,7 +562,7 @@ TEST_F(IntrinsicBuilderTest, Call_TextureLoad_Multisampled_2d) {
 
   b.push_function(Function{});
 
-  auto* tex = make_var("texture", ast::StorageClass::kNone, &s);
+  auto tex = make_var("texture", ast::StorageClass::kNone, &s);
   ASSERT_TRUE(b.GenerateGlobalVariable(tex)) << b.error();
 
   auto expr = call_expr("textureLoad", "texture",
@@ -598,10 +597,10 @@ TEST_F(IntrinsicBuilderTest, Call_TextureSample_1d) {
 
   b.push_function(Function{});
 
-  auto* tex = make_var("texture", ast::StorageClass::kNone, &t);
+  auto tex = make_var("texture", ast::StorageClass::kNone, &t);
   ASSERT_TRUE(b.GenerateGlobalVariable(tex)) << b.error();
 
-  auto* sampler = make_var("sampler", ast::StorageClass::kNone, &s);
+  auto sampler = make_var("sampler", ast::StorageClass::kNone, &s);
   ASSERT_TRUE(b.GenerateGlobalVariable(sampler)) << b.error();
 
   auto expr = call_expr("textureSample", "texture", "sampler", 1.0f);
@@ -635,10 +634,10 @@ TEST_F(IntrinsicBuilderTest, Call_TextureSample_2d) {
 
   b.push_function(Function{});
 
-  auto* tex = make_var("texture", ast::StorageClass::kNone, &t);
+  auto tex = make_var("texture", ast::StorageClass::kNone, &t);
   ASSERT_TRUE(b.GenerateGlobalVariable(tex)) << b.error();
 
-  auto* sampler = make_var("sampler", ast::StorageClass::kNone, &s);
+  auto sampler = make_var("sampler", ast::StorageClass::kNone, &s);
   ASSERT_TRUE(b.GenerateGlobalVariable(sampler)) << b.error();
 
   auto expr = call_expr("textureSample", "texture", "sampler",
@@ -676,10 +675,10 @@ TEST_F(IntrinsicBuilderTest, Call_TextureSampleLevel_1d) {
 
   b.push_function(Function{});
 
-  auto* tex = make_var("texture", ast::StorageClass::kNone, &t);
+  auto tex = make_var("texture", ast::StorageClass::kNone, &t);
   ASSERT_TRUE(b.GenerateGlobalVariable(tex)) << b.error();
 
-  auto* sampler = make_var("sampler", ast::StorageClass::kNone, &s);
+  auto sampler = make_var("sampler", ast::StorageClass::kNone, &s);
   ASSERT_TRUE(b.GenerateGlobalVariable(sampler)) << b.error();
 
   auto expr = call_expr("textureSampleLevel", "texture", "sampler", 1.0f, 2.0f);
@@ -715,10 +714,10 @@ TEST_F(IntrinsicBuilderTest, Call_TextureSampleLevel_2d) {
 
   b.push_function(Function{});
 
-  auto* tex = make_var("texture", ast::StorageClass::kNone, &t);
+  auto tex = make_var("texture", ast::StorageClass::kNone, &t);
   ASSERT_TRUE(b.GenerateGlobalVariable(tex)) << b.error();
 
-  auto* sampler = make_var("sampler", ast::StorageClass::kNone, &s);
+  auto sampler = make_var("sampler", ast::StorageClass::kNone, &s);
   ASSERT_TRUE(b.GenerateGlobalVariable(sampler)) << b.error();
 
   auto expr = call_expr("textureSampleLevel", "texture", "sampler",
@@ -757,10 +756,10 @@ TEST_F(IntrinsicBuilderTest, Call_TextureSampleBias_1d) {
 
   b.push_function(Function{});
 
-  auto* tex = make_var("texture", ast::StorageClass::kNone, &t);
+  auto tex = make_var("texture", ast::StorageClass::kNone, &t);
   ASSERT_TRUE(b.GenerateGlobalVariable(tex)) << b.error();
 
-  auto* sampler = make_var("sampler", ast::StorageClass::kNone, &s);
+  auto sampler = make_var("sampler", ast::StorageClass::kNone, &s);
   ASSERT_TRUE(b.GenerateGlobalVariable(sampler)) << b.error();
 
   auto expr = call_expr("textureSampleBias", "texture", "sampler", 1.0f, 2.0f);
@@ -796,10 +795,10 @@ TEST_F(IntrinsicBuilderTest, Call_TextureSampleBias_2d) {
 
   b.push_function(Function{});
 
-  auto* tex = make_var("texture", ast::StorageClass::kNone, &t);
+  auto tex = make_var("texture", ast::StorageClass::kNone, &t);
   ASSERT_TRUE(b.GenerateGlobalVariable(tex)) << b.error();
 
-  auto* sampler = make_var("sampler", ast::StorageClass::kNone, &s);
+  auto sampler = make_var("sampler", ast::StorageClass::kNone, &s);
   ASSERT_TRUE(b.GenerateGlobalVariable(sampler)) << b.error();
 
   auto expr = call_expr("textureSampleBias", "texture", "sampler",
@@ -838,10 +837,10 @@ TEST_F(IntrinsicBuilderTest, Call_TextureSampleCompare) {
 
   b.push_function(Function{});
 
-  auto* tex = make_var("texture", ast::StorageClass::kNone, &t);
+  auto tex = make_var("texture", ast::StorageClass::kNone, &t);
   ASSERT_TRUE(b.GenerateGlobalVariable(tex)) << b.error();
 
-  auto* sampler = make_var("sampler", ast::StorageClass::kNone, &s);
+  auto sampler = make_var("sampler", ast::StorageClass::kNone, &s);
   ASSERT_TRUE(b.GenerateGlobalVariable(sampler)) << b.error();
 
   auto expr = call_expr("textureSampleCompare", "texture", "sampler",
@@ -882,10 +881,10 @@ TEST_F(IntrinsicBuilderTest, Call_TextureSampleCompare_Twice) {
 
   b.push_function(Function{});
 
-  auto* tex = make_var("texture", ast::StorageClass::kNone, &t);
+  auto tex = make_var("texture", ast::StorageClass::kNone, &t);
   ASSERT_TRUE(b.GenerateGlobalVariable(tex)) << b.error();
 
-  auto* sampler = make_var("sampler", ast::StorageClass::kNone, &s);
+  auto sampler = make_var("sampler", ast::StorageClass::kNone, &s);
   ASSERT_TRUE(b.GenerateGlobalVariable(sampler)) << b.error();
 
   auto expr1 = call_expr("textureSampleCompare", "texture", "sampler",
@@ -928,7 +927,7 @@ TEST_F(IntrinsicBuilderTest, Call_TextureSampleCompare_Twice) {
 }
 
 TEST_F(IntrinsicBuilderTest, Call_GLSLMethod_WithLoad) {
-  auto* var = make_var("ident", ast::StorageClass::kPrivate, f32());
+  auto var = make_var("ident", ast::StorageClass::kPrivate, f32());
   auto expr = call_expr("round", "ident");
 
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
@@ -1670,7 +1669,7 @@ INSTANTIATE_TEST_SUITE_P(IntrinsicBuilderTest,
                          testing::Values(IntrinsicData{"clamp", "UClamp"}));
 
 TEST_F(IntrinsicBuilderTest, Call_Determinant) {
-  auto* var = make_var("var", ast::StorageClass::kPrivate, mat(f32(), 3, 3));
+  auto var = make_var("var", ast::StorageClass::kPrivate, mat(f32(), 3, 3));
   auto expr = call_expr("determinant", "var");
 
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
@@ -1708,10 +1707,10 @@ TEST_F(IntrinsicBuilderTest, Call_ArrayLength) {
   ast::StructMemberList members;
   members.push_back(create<ast::StructMember>("a", &ary, std::move(decos)));
 
-  auto* s = create<ast::Struct>(std::move(members));
+  auto s = create<ast::Struct>(std::move(members));
   ast::type::StructType s_type("my_struct", std::move(s));
 
-  auto* var = make_var("b", ast::StorageClass::kPrivate, &s_type);
+  auto var = make_var("b", ast::StorageClass::kPrivate, &s_type);
 
   auto expr = call_expr("arrayLength", create<ast::MemberAccessorExpression>(
                                            make_expr("b"), make_expr("a")));
@@ -1749,10 +1748,10 @@ TEST_F(IntrinsicBuilderTest, Call_ArrayLength_OtherMembersInStruct) {
   members.push_back(create<ast::StructMember>("z", f32(), std::move(decos)));
   members.push_back(create<ast::StructMember>("a", &ary, std::move(decos)));
 
-  auto* s = create<ast::Struct>(std::move(members));
+  auto s = create<ast::Struct>(std::move(members));
   ast::type::StructType s_type("my_struct", std::move(s));
 
-  auto* var = make_var("b", ast::StorageClass::kPrivate, &s_type);
+  auto var = make_var("b", ast::StorageClass::kPrivate, &s_type);
   auto expr = call_expr("arrayLength", create<ast::MemberAccessorExpression>(
                                            make_expr("b"), make_expr("a")));
 
@@ -1791,12 +1790,12 @@ TEST_F(IntrinsicBuilderTest, DISABLED_Call_ArrayLength_Ptr) {
   members.push_back(create<ast::StructMember>("z", f32(), std::move(decos)));
   members.push_back(create<ast::StructMember>("a", &ary, std::move(decos)));
 
-  auto* s = create<ast::Struct>(std::move(members));
+  auto s = create<ast::Struct>(std::move(members));
   ast::type::StructType s_type("my_struct", std::move(s));
 
-  auto* var = make_var("b", ast::StorageClass::kPrivate, &s_type);
+  auto var = make_var("b", ast::StorageClass::kPrivate, &s_type);
 
-  auto* ptr_var = make_var("ptr_var", ast::StorageClass::kPrivate, &ptr);
+  auto ptr_var = make_var("ptr_var", ast::StorageClass::kPrivate, &ptr);
   ptr_var->set_constructor(
       create<ast::MemberAccessorExpression>(make_expr("b"), make_expr("a")));
 

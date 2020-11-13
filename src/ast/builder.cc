@@ -26,7 +26,8 @@ Builder::~Builder() = default;
 ast::Variable* Builder::make_var(const std::string& name,
                                  ast::StorageClass storage,
                                  ast::type::Type* type) {
-  return create<ast::Variable>(name, storage, type);
+  auto var = create<ast::Variable>(name, storage, type);
+  return var;
 }
 
 }  // namespace ast

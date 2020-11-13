@@ -48,7 +48,7 @@ void LoopStatement::to_str(std::ostream& out, size_t indent) const {
   out << "Loop{" << std::endl;
 
   if (body_ != nullptr) {
-    for (auto* stmt : *body_) {
+    for (const auto& stmt : *body_) {
       stmt->to_str(out, indent + 2);
     }
   }
@@ -57,7 +57,7 @@ void LoopStatement::to_str(std::ostream& out, size_t indent) const {
     make_indent(out, indent + 2);
     out << "continuing {" << std::endl;
 
-    for (auto* stmt : *continuing_) {
+    for (const auto& stmt : *continuing_) {
       stmt->to_str(out, indent + 4);
     }
 

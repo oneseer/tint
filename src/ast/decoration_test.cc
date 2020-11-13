@@ -29,20 +29,20 @@ using DecorationTest = TestHelper;
 
 TEST_F(DecorationTest, AsCorrectType) {
   auto* decoration = create<ConstantIdDecoration>(1, Source{});
-  auto* upcast = static_cast<Decoration*>(decoration);
-  auto* downcast = As<VariableDecoration>(upcast);
+  auto upcast = static_cast<Decoration*>(decoration);
+  auto downcast = As<VariableDecoration>(upcast);
   EXPECT_EQ(decoration, downcast);
 }
 
 TEST_F(DecorationTest, AsIncorrectType) {
   auto* decoration = create<ConstantIdDecoration>(1, Source{});
-  auto* upcast = static_cast<Decoration*>(decoration);
-  auto* downcast = As<ArrayDecoration>(upcast);
+  auto upcast = static_cast<Decoration*>(decoration);
+  auto downcast = As<ArrayDecoration>(upcast);
   EXPECT_EQ(nullptr, downcast);
 }
 
 TEST_F(DecorationTest, Is) {
-  auto* decoration = create<ConstantIdDecoration>(1, Source{});
+  auto decoration = create<ConstantIdDecoration>(1, Source{});
   EXPECT_TRUE(decoration->Is<VariableDecoration>());
   EXPECT_FALSE(decoration->Is<ArrayDecoration>());
 }

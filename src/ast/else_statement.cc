@@ -62,7 +62,7 @@ void ElseStatement::to_str(std::ostream& out, size_t indent) const {
   out << "{" << std::endl;
 
   if (body_ != nullptr) {
-    for (auto* stmt : *body_) {
+    for (const auto& stmt : *body_) {
       stmt->to_str(out, indent + 4);
     }
   }

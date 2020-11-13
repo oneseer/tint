@@ -61,7 +61,7 @@ bool ValidatorImpl::Validate(const ast::Module* module) {
 
 bool ValidatorImpl::ValidateGlobalVariables(
     const ast::VariableList& global_vars) {
-  for (auto* var : global_vars) {
+  for (const auto& var : global_vars) {
     if (variable_stack_.has(var->name())) {
       set_error(var->source(),
                 "v-0011: redeclared global identifier '" + var->name() + "'");
@@ -84,7 +84,7 @@ bool ValidatorImpl::ValidateGlobalVariables(
 }
 
 bool ValidatorImpl::ValidateFunctions(const ast::FunctionList& funcs) {
-  for (auto* func : funcs) {
+  for (const auto& func : funcs) {
     if (function_stack_.has(func->name())) {
       set_error(func->source(),
                 "v-0016: function names must be unique '" + func->name() + "'");
@@ -104,7 +104,7 @@ bool ValidatorImpl::ValidateFunctions(const ast::FunctionList& funcs) {
 
 bool ValidatorImpl::ValidateEntryPoint(const ast::FunctionList& funcs) {
   auto shader_is_present = false;
-  for (auto* func : funcs) {
+  for (const auto& func : funcs) {
     if (func->IsEntryPoint()) {
       shader_is_present = true;
       if (!func->params().empty()) {
@@ -121,7 +121,7 @@ bool ValidatorImpl::ValidateEntryPoint(const ast::FunctionList& funcs) {
         return false;
       }
       auto stage_deco_count = 0;
-      for (auto* deco : func->decorations()) {
+      for (const auto& deco : func->decorations()) {
         if (deco->IsStage()) {
           stage_deco_count++;
         }
@@ -146,7 +146,7 @@ bool ValidatorImpl::ValidateEntryPoint(const ast::FunctionList& funcs) {
 bool ValidatorImpl::ValidateFunction(const ast::Function* func) {
   variable_stack_.push_scope();
 
-  for (auto* param : func->params()) {
+  for (const auto& param : func->params()) {
     variable_stack_.set(param->name(), param);
   }
   if (!ValidateStatements(func->body())) {
@@ -190,7 +190,7 @@ bool ValidatorImpl::ValidateStatements(const ast::BlockStatement* block) {
   if (!block) {
     return false;
   }
-  for (auto* stmt : *block) {
+  for (const auto& stmt : *block) {
     if (!ValidateStatement(stmt)) {
       return false;
     }
@@ -261,7 +261,7 @@ bool ValidatorImpl::ValidateSwitch(const ast::SwitchStatement* s) {
 
   int default_counter = 0;
   std::unordered_set<int32_t> selector_set;
-  for (auto* case_stmt : s->body()) {
+  for (const auto& case_stmt : s->body()) {
     if (!ValidateStatement(case_stmt)) {
       return false;
     }
@@ -270,7 +270,7 @@ bool ValidatorImpl::ValidateSwitch(const ast::SwitchStatement* s) {
       default_counter++;
     }
 
-    for (auto* selector : case_stmt->selectors()) {
+    for (const auto& selector : case_stmt->selectors()) {
       auto* selector_ptr = selector;
       if (cond_type != selector_ptr->type()) {
         set_error(case_stmt->source(),

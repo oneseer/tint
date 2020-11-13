@@ -28,7 +28,7 @@ Module::Module(Module&&) = default;
 Module::~Module() = default;
 
 Function* Module::FindFunctionByName(const std::string& name) const {
-  for (auto* func : functions_) {
+  for (const auto& func : functions_) {
     if (func->name() == name) {
       return func;
     }
@@ -38,7 +38,7 @@ Function* Module::FindFunctionByName(const std::string& name) const {
 
 Function* Module::FindFunctionByNameAndStage(const std::string& name,
                                              ast::PipelineStage stage) const {
-  for (auto* func : functions_) {
+  for (const auto& func : functions_) {
     if (func->name() == name && func->pipeline_stage() == stage) {
       return func;
     }
@@ -47,7 +47,7 @@ Function* Module::FindFunctionByNameAndStage(const std::string& name,
 }
 
 bool Module::IsValid() const {
-  for (auto* var : global_variables_) {
+  for (const auto& var : global_variables_) {
     if (var == nullptr || !var->IsValid()) {
       return false;
     }
@@ -74,7 +74,7 @@ bool Module::IsValid() const {
       return false;
     }
   }
-  for (auto* func : functions_) {
+  for (const auto& func : functions_) {
     if (func == nullptr || !func->IsValid()) {
       return false;
     }
@@ -103,10 +103,10 @@ std::string Module::to_str() const {
       str->impl()->to_str(out, indent);
     }
   }
-  for (auto* var : global_variables_) {
+  for (const auto& var : global_variables_) {
     var->to_str(out, indent);
   }
-  for (auto* func : functions_) {
+  for (const auto& func : functions_) {
     func->to_str(out, indent);
   }
   out << "}" << std::endl;

@@ -44,7 +44,7 @@ bool IfStatement::IsValid() const {
   }
 
   bool found_else = false;
-  for (auto* el : else_statements_) {
+  for (const auto& el : else_statements_) {
     // Else statement must be last
     if (found_else)
       return false;
@@ -78,7 +78,7 @@ void IfStatement::to_str(std::ostream& out, size_t indent) const {
   out << "{" << std::endl;
 
   if (body_ != nullptr) {
-    for (auto* stmt : *body_) {
+    for (const auto& stmt : *body_) {
       stmt->to_str(out, indent + 4);
     }
   }
@@ -91,7 +91,7 @@ void IfStatement::to_str(std::ostream& out, size_t indent) const {
   make_indent(out, indent);
   out << "}" << std::endl;
 
-  for (auto* e : else_statements_) {
+  for (const auto& e : else_statements_) {
     e->to_str(out, indent);
   }
 }
