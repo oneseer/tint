@@ -27,29 +27,29 @@ namespace writer {
 namespace hlsl {
 namespace {
 
-using HlslGeneratorImplTest_Bitcast = TestHelper;
+using HlslGeneratorImplBitcastTest = TestHelper;
 
-TEST_F(HlslGeneratorImplTest_Bitcast, EmitExpression_Bitcast_Float) {
+TEST_F(HlslGeneratorImplBitcastTest, Float) {
   ast::type::F32Type f32;
-  auto id = std::make_unique<ast::IdentifierExpression>("id");
+  auto id = create<ast::IdentifierExpression>("id");
   ast::BitcastExpression bitcast(&f32, std::move(id));
 
   ASSERT_TRUE(gen().EmitExpression(pre(), out(), &bitcast)) << gen().error();
   EXPECT_EQ(result(), "asfloat(id)");
 }
 
-TEST_F(HlslGeneratorImplTest_Bitcast, EmitExpression_Bitcast_Int) {
+TEST_F(HlslGeneratorImplBitcastTest, Int) {
   ast::type::I32Type i32;
-  auto id = std::make_unique<ast::IdentifierExpression>("id");
+  auto id = create<ast::IdentifierExpression>("id");
   ast::BitcastExpression bitcast(&i32, std::move(id));
 
   ASSERT_TRUE(gen().EmitExpression(pre(), out(), &bitcast)) << gen().error();
   EXPECT_EQ(result(), "asint(id)");
 }
 
-TEST_F(HlslGeneratorImplTest_Bitcast, EmitExpression_Bitcast_Uint) {
+TEST_F(HlslGeneratorImplBitcastTest, Uint) {
   ast::type::U32Type u32;
-  auto id = std::make_unique<ast::IdentifierExpression>("id");
+  auto id = create<ast::IdentifierExpression>("id");
   ast::BitcastExpression bitcast(&u32, std::move(id));
 
   ASSERT_TRUE(gen().EmitExpression(pre(), out(), &bitcast)) << gen().error();

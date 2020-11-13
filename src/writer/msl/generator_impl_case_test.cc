@@ -22,6 +22,7 @@
 #include "src/ast/module.h"
 #include "src/ast/sint_literal.h"
 #include "src/ast/type/i32_type.h"
+#include "src/context.h"
 #include "src/writer/msl/generator_impl.h"
 
 namespace tint {
@@ -29,20 +30,28 @@ namespace writer {
 namespace msl {
 namespace {
 
-using MslGeneratorImplTest = testing::Test;
+class MslGeneratorImplCaseTest : public testing::Test {
+ protected:
+  template <typename T, typename... ARGS>
+  T* create(ARGS&&... args) {
+    return ctx.create<T>(std::forward<ARGS>(args)...);
+  }
 
-TEST_F(MslGeneratorImplTest, Emit_Case) {
+  Context ctx;
+  ast::Module mod;
+  GeneratorImpl g{&mod};
+};
+
+TEST_F(MslGeneratorImplCaseTest, Emit) {
   ast::type::I32Type i32;
 
-  auto body = std::make_unique<ast::BlockStatement>();
-  body->append(std::make_unique<ast::BreakStatement>());
+  auto body = create<ast::BlockStatement>();
+  body->append(create<ast::BreakStatement>());
 
   ast::CaseSelectorList lit;
-  lit.push_back(std::make_unique<ast::SintLiteral>(&i32, 5));
+  lit.push_back(create<ast::SintLiteral>(&i32, 5));
   ast::CaseStatement c(std::move(lit), std::move(body));
 
-  ast::Module m;
-  GeneratorImpl g(&m);
   g.increment_indent();
 
   ASSERT_TRUE(g.EmitCase(&c)) << g.error();
@@ -52,15 +61,13 @@ TEST_F(MslGeneratorImplTest, Emit_Case) {
 )");
 }
 
-TEST_F(MslGeneratorImplTest, Emit_Case_BreaksByDefault) {
+TEST_F(MslGeneratorImplCaseTest, Emit_BreaksByDefault) {
   ast::type::I32Type i32;
 
   ast::CaseSelectorList lit;
-  lit.push_back(std::make_unique<ast::SintLiteral>(&i32, 5));
-  ast::CaseStatement c(std::move(lit), std::make_unique<ast::BlockStatement>());
+  lit.push_back(create<ast::SintLiteral>(&i32, 5));
+  ast::CaseStatement c(std::move(lit), create<ast::BlockStatement>());
 
-  ast::Module m;
-  GeneratorImpl g(&m);
   g.increment_indent();
 
   ASSERT_TRUE(g.EmitCase(&c)) << g.error();
@@ -70,18 +77,16 @@ TEST_F(MslGeneratorImplTest, Emit_Case_BreaksByDefault) {
 )");
 }
 
-TEST_F(MslGeneratorImplTest, Emit_Case_WithFallthrough) {
+TEST_F(MslGeneratorImplCaseTest, Emit_WithFallthrough) {
   ast::type::I32Type i32;
 
-  auto body = std::make_unique<ast::BlockStatement>();
-  body->append(std::make_unique<ast::FallthroughStatement>());
+  auto body = create<ast::BlockStatement>();
+  body->append(create<ast::FallthroughStatement>());
 
   ast::CaseSelectorList lit;
-  lit.push_back(std::make_unique<ast::SintLiteral>(&i32, 5));
+  lit.push_back(create<ast::SintLiteral>(&i32, 5));
   ast::CaseStatement c(std::move(lit), std::move(body));
 
-  ast::Module m;
-  GeneratorImpl g(&m);
   g.increment_indent();
 
   ASSERT_TRUE(g.EmitCase(&c)) << g.error();
@@ -91,19 +96,17 @@ TEST_F(MslGeneratorImplTest, Emit_Case_WithFallthrough) {
 )");
 }
 
-TEST_F(MslGeneratorImplTest, Emit_Case_MultipleSelectors) {
+TEST_F(MslGeneratorImplCaseTest, Emit_MultipleSelectors) {
   ast::type::I32Type i32;
 
-  auto body = std::make_unique<ast::BlockStatement>();
-  body->append(std::make_unique<ast::BreakStatement>());
+  auto body = create<ast::BlockStatement>();
+  body->append(create<ast::BreakStatement>());
 
   ast::CaseSelectorList lit;
-  lit.push_back(std::make_unique<ast::SintLiteral>(&i32, 5));
-  lit.push_back(std::make_unique<ast::SintLiteral>(&i32, 6));
+  lit.push_back(create<ast::SintLiteral>(&i32, 5));
+  lit.push_back(create<ast::SintLiteral>(&i32, 6));
   ast::CaseStatement c(std::move(lit), std::move(body));
 
-  ast::Module m;
-  GeneratorImpl g(&m);
   g.increment_indent();
 
   ASSERT_TRUE(g.EmitCase(&c)) << g.error();
@@ -114,15 +117,11 @@ TEST_F(MslGeneratorImplTest, Emit_Case_MultipleSelectors) {
 )");
 }
 
-TEST_F(MslGeneratorImplTest, Emit_Case_Default) {
-  ast::CaseStatement c;
+TEST_F(MslGeneratorImplCaseTest, Emit_Default) {
+  auto body = create<ast::BlockStatement>();
+  body->append(create<ast::BreakStatement>());
+  ast::CaseStatement c(body);
 
-  auto body = std::make_unique<ast::BlockStatement>();
-  body->append(std::make_unique<ast::BreakStatement>());
-  c.set_body(std::move(body));
-
-  ast::Module m;
-  GeneratorImpl g(&m);
   g.increment_indent();
 
   ASSERT_TRUE(g.EmitCase(&c)) << g.error();

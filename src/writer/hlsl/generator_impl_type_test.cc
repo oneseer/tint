@@ -41,9 +41,9 @@ namespace writer {
 namespace hlsl {
 namespace {
 
-using HlslGeneratorImplTest_Type = TestHelper;
+using HlslGeneratorImplTypeTest = TestHelper;
 
-TEST_F(HlslGeneratorImplTest_Type, EmitType_Alias) {
+TEST_F(HlslGeneratorImplTypeTest, Alias) {
   ast::type::F32Type f32;
   ast::type::AliasType alias("alias", &f32);
 
@@ -51,7 +51,7 @@ TEST_F(HlslGeneratorImplTest_Type, EmitType_Alias) {
   EXPECT_EQ(result(), "alias");
 }
 
-TEST_F(HlslGeneratorImplTest_Type, EmitType_Alias_NameCollision) {
+TEST_F(HlslGeneratorImplTypeTest, Alias_NameCollision) {
   ast::type::F32Type f32;
   ast::type::AliasType alias("bool", &f32);
 
@@ -59,7 +59,7 @@ TEST_F(HlslGeneratorImplTest_Type, EmitType_Alias_NameCollision) {
   EXPECT_EQ(result(), "bool_tint_0");
 }
 
-TEST_F(HlslGeneratorImplTest_Type, EmitType_Array) {
+TEST_F(HlslGeneratorImplTypeTest, Array) {
   ast::type::BoolType b;
   ast::type::ArrayType a(&b, 4);
 
@@ -67,7 +67,7 @@ TEST_F(HlslGeneratorImplTest_Type, EmitType_Array) {
   EXPECT_EQ(result(), "bool ary[4]");
 }
 
-TEST_F(HlslGeneratorImplTest_Type, EmitType_ArrayOfArray) {
+TEST_F(HlslGeneratorImplTypeTest, ArrayOfArray) {
   ast::type::BoolType b;
   ast::type::ArrayType a(&b, 4);
   ast::type::ArrayType c(&a, 5);
@@ -77,8 +77,7 @@ TEST_F(HlslGeneratorImplTest_Type, EmitType_ArrayOfArray) {
 }
 
 // TODO(dsinclair): Is this possible? What order should it output in?
-TEST_F(HlslGeneratorImplTest_Type,
-       DISABLED_EmitType_ArrayOfArrayOfRuntimeArray) {
+TEST_F(HlslGeneratorImplTypeTest, DISABLED_ArrayOfArrayOfRuntimeArray) {
   ast::type::BoolType b;
   ast::type::ArrayType a(&b, 4);
   ast::type::ArrayType c(&a, 5);
@@ -88,7 +87,7 @@ TEST_F(HlslGeneratorImplTest_Type,
   EXPECT_EQ(result(), "bool ary[5][4][1]");
 }
 
-TEST_F(HlslGeneratorImplTest_Type, EmitType_ArrayOfArrayOfArray) {
+TEST_F(HlslGeneratorImplTypeTest, ArrayOfArrayOfArray) {
   ast::type::BoolType b;
   ast::type::ArrayType a(&b, 4);
   ast::type::ArrayType c(&a, 5);
@@ -98,7 +97,7 @@ TEST_F(HlslGeneratorImplTest_Type, EmitType_ArrayOfArrayOfArray) {
   EXPECT_EQ(result(), "bool ary[6][5][4]");
 }
 
-TEST_F(HlslGeneratorImplTest_Type, EmitType_Array_NameCollision) {
+TEST_F(HlslGeneratorImplTypeTest, Array_NameCollision) {
   ast::type::BoolType b;
   ast::type::ArrayType a(&b, 4);
 
@@ -106,7 +105,7 @@ TEST_F(HlslGeneratorImplTest_Type, EmitType_Array_NameCollision) {
   EXPECT_EQ(result(), "bool bool_tint_0[4]");
 }
 
-TEST_F(HlslGeneratorImplTest_Type, EmitType_Array_WithoutName) {
+TEST_F(HlslGeneratorImplTypeTest, Array_WithoutName) {
   ast::type::BoolType b;
   ast::type::ArrayType a(&b, 4);
 
@@ -114,7 +113,7 @@ TEST_F(HlslGeneratorImplTest_Type, EmitType_Array_WithoutName) {
   EXPECT_EQ(result(), "bool[4]");
 }
 
-TEST_F(HlslGeneratorImplTest_Type, DISABLED_EmitType_RuntimeArray) {
+TEST_F(HlslGeneratorImplTypeTest, DISABLED_RuntimeArray) {
   ast::type::BoolType b;
   ast::type::ArrayType a(&b);
 
@@ -122,8 +121,7 @@ TEST_F(HlslGeneratorImplTest_Type, DISABLED_EmitType_RuntimeArray) {
   EXPECT_EQ(result(), "bool ary[]");
 }
 
-TEST_F(HlslGeneratorImplTest_Type,
-       DISABLED_EmitType_RuntimeArray_NameCollision) {
+TEST_F(HlslGeneratorImplTypeTest, DISABLED_RuntimeArray_NameCollision) {
   ast::type::BoolType b;
   ast::type::ArrayType a(&b);
 
@@ -131,28 +129,28 @@ TEST_F(HlslGeneratorImplTest_Type,
   EXPECT_EQ(result(), "bool double_tint_0[]");
 }
 
-TEST_F(HlslGeneratorImplTest_Type, EmitType_Bool) {
+TEST_F(HlslGeneratorImplTypeTest, Bool) {
   ast::type::BoolType b;
 
   ASSERT_TRUE(gen().EmitType(out(), &b, "")) << gen().error();
   EXPECT_EQ(result(), "bool");
 }
 
-TEST_F(HlslGeneratorImplTest_Type, EmitType_F32) {
+TEST_F(HlslGeneratorImplTypeTest, F32) {
   ast::type::F32Type f32;
 
   ASSERT_TRUE(gen().EmitType(out(), &f32, "")) << gen().error();
   EXPECT_EQ(result(), "float");
 }
 
-TEST_F(HlslGeneratorImplTest_Type, EmitType_I32) {
+TEST_F(HlslGeneratorImplTypeTest, I32) {
   ast::type::I32Type i32;
 
   ASSERT_TRUE(gen().EmitType(out(), &i32, "")) << gen().error();
   EXPECT_EQ(result(), "int");
 }
 
-TEST_F(HlslGeneratorImplTest_Type, EmitType_Matrix) {
+TEST_F(HlslGeneratorImplTypeTest, Matrix) {
   ast::type::F32Type f32;
   ast::type::MatrixType m(&f32, 3, 2);
 
@@ -161,7 +159,7 @@ TEST_F(HlslGeneratorImplTest_Type, EmitType_Matrix) {
 }
 
 // TODO(dsinclair): How to annotate as workgroup?
-TEST_F(HlslGeneratorImplTest_Type, DISABLED_EmitType_Pointer) {
+TEST_F(HlslGeneratorImplTypeTest, DISABLED_Pointer) {
   ast::type::F32Type f32;
   ast::type::PointerType p(&f32, ast::StorageClass::kWorkgroup);
 
@@ -169,21 +167,19 @@ TEST_F(HlslGeneratorImplTest_Type, DISABLED_EmitType_Pointer) {
   EXPECT_EQ(result(), "float*");
 }
 
-TEST_F(HlslGeneratorImplTest_Type, EmitType_StructDecl) {
+TEST_F(HlslGeneratorImplTypeTest, StructDecl) {
   ast::type::I32Type i32;
   ast::type::F32Type f32;
 
   ast::StructMemberList members;
-  members.push_back(std::make_unique<ast::StructMember>(
-      "a", &i32, ast::StructMemberDecorationList{}));
+  members.push_back(
+      create<ast::StructMember>("a", &i32, ast::StructMemberDecorationList{}));
 
   ast::StructMemberDecorationList b_deco;
-  b_deco.push_back(
-      std::make_unique<ast::StructMemberOffsetDecoration>(4, Source{}));
-  members.push_back(
-      std::make_unique<ast::StructMember>("b", &f32, std::move(b_deco)));
+  b_deco.push_back(create<ast::StructMemberOffsetDecoration>(4, Source{}));
+  members.push_back(create<ast::StructMember>("b", &f32, std::move(b_deco)));
 
-  auto str = std::make_unique<ast::Struct>();
+  auto str = create<ast::Struct>();
   str->set_members(std::move(members));
 
   ast::type::StructType s("S", std::move(str));
@@ -196,21 +192,19 @@ TEST_F(HlslGeneratorImplTest_Type, EmitType_StructDecl) {
 )");
 }
 
-TEST_F(HlslGeneratorImplTest_Type, EmitType_Struct) {
+TEST_F(HlslGeneratorImplTypeTest, Struct) {
   ast::type::I32Type i32;
   ast::type::F32Type f32;
 
   ast::StructMemberList members;
-  members.push_back(std::make_unique<ast::StructMember>(
-      "a", &i32, ast::StructMemberDecorationList{}));
+  members.push_back(
+      create<ast::StructMember>("a", &i32, ast::StructMemberDecorationList{}));
 
   ast::StructMemberDecorationList b_deco;
-  b_deco.push_back(
-      std::make_unique<ast::StructMemberOffsetDecoration>(4, Source{}));
-  members.push_back(
-      std::make_unique<ast::StructMember>("b", &f32, std::move(b_deco)));
+  b_deco.push_back(create<ast::StructMemberOffsetDecoration>(4, Source{}));
+  members.push_back(create<ast::StructMember>("b", &f32, std::move(b_deco)));
 
-  auto str = std::make_unique<ast::Struct>();
+  auto str = create<ast::Struct>();
   str->set_members(std::move(members));
 
   ast::type::StructType s("S", std::move(str));
@@ -219,29 +213,23 @@ TEST_F(HlslGeneratorImplTest_Type, EmitType_Struct) {
   EXPECT_EQ(result(), "S");
 }
 
-TEST_F(HlslGeneratorImplTest_Type, DISABLED_EmitType_Struct_InjectPadding) {
+TEST_F(HlslGeneratorImplTypeTest, DISABLED_Struct_InjectPadding) {
   ast::type::I32Type i32;
   ast::type::F32Type f32;
 
   ast::StructMemberDecorationList decos;
-  decos.push_back(
-      std::make_unique<ast::StructMemberOffsetDecoration>(4, Source{}));
+  decos.push_back(create<ast::StructMemberOffsetDecoration>(4, Source{}));
 
   ast::StructMemberList members;
-  members.push_back(
-      std::make_unique<ast::StructMember>("a", &i32, std::move(decos)));
+  members.push_back(create<ast::StructMember>("a", &i32, std::move(decos)));
 
-  decos.push_back(
-      std::make_unique<ast::StructMemberOffsetDecoration>(32, Source{}));
-  members.push_back(
-      std::make_unique<ast::StructMember>("b", &f32, std::move(decos)));
+  decos.push_back(create<ast::StructMemberOffsetDecoration>(32, Source{}));
+  members.push_back(create<ast::StructMember>("b", &f32, std::move(decos)));
 
-  decos.push_back(
-      std::make_unique<ast::StructMemberOffsetDecoration>(128, Source{}));
-  members.push_back(
-      std::make_unique<ast::StructMember>("c", &f32, std::move(decos)));
+  decos.push_back(create<ast::StructMemberOffsetDecoration>(128, Source{}));
+  members.push_back(create<ast::StructMember>("c", &f32, std::move(decos)));
 
-  auto str = std::make_unique<ast::Struct>();
+  auto str = create<ast::Struct>();
   str->set_members(std::move(members));
 
   ast::type::StructType s("S", std::move(str));
@@ -257,19 +245,19 @@ TEST_F(HlslGeneratorImplTest_Type, DISABLED_EmitType_Struct_InjectPadding) {
 })");
 }
 
-TEST_F(HlslGeneratorImplTest_Type, EmitType_Struct_NameCollision) {
+TEST_F(HlslGeneratorImplTypeTest, Struct_NameCollision) {
   ast::type::I32Type i32;
   ast::type::F32Type f32;
 
   ast::StructMemberList members;
-  members.push_back(std::make_unique<ast::StructMember>(
+  members.push_back(create<ast::StructMember>(
       "double", &i32, ast::StructMemberDecorationList{}));
 
   ast::StructMemberDecorationList b_deco;
   members.push_back(
-      std::make_unique<ast::StructMember>("float", &f32, std::move(b_deco)));
+      create<ast::StructMember>("float", &f32, std::move(b_deco)));
 
-  auto str = std::make_unique<ast::Struct>();
+  auto str = create<ast::Struct>();
   str->set_members(std::move(members));
 
   ast::type::StructType s("S", std::move(str));
@@ -283,25 +271,22 @@ TEST_F(HlslGeneratorImplTest_Type, EmitType_Struct_NameCollision) {
 }
 
 // TODO(dsinclair): How to translate [[block]]
-TEST_F(HlslGeneratorImplTest_Type, DISABLED_EmitType_Struct_WithDecoration) {
+TEST_F(HlslGeneratorImplTypeTest, DISABLED_Struct_WithDecoration) {
   ast::type::I32Type i32;
   ast::type::F32Type f32;
 
   ast::StructMemberList members;
-  members.push_back(std::make_unique<ast::StructMember>(
-      "a", &i32, ast::StructMemberDecorationList{}));
+  members.push_back(
+      create<ast::StructMember>("a", &i32, ast::StructMemberDecorationList{}));
 
   ast::StructMemberDecorationList b_deco;
-  b_deco.push_back(
-      std::make_unique<ast::StructMemberOffsetDecoration>(4, Source{}));
-  members.push_back(
-      std::make_unique<ast::StructMember>("b", &f32, std::move(b_deco)));
+  b_deco.push_back(create<ast::StructMemberOffsetDecoration>(4, Source{}));
+  members.push_back(create<ast::StructMember>("b", &f32, std::move(b_deco)));
 
   ast::StructDecorationList decos;
-  decos.push_back(std::make_unique<ast::StructBlockDecoration>(Source{}));
+  decos.push_back(create<ast::StructBlockDecoration>(Source{}));
 
-  auto str =
-      std::make_unique<ast::Struct>(std::move(decos), std::move(members));
+  auto str = create<ast::Struct>(std::move(decos), std::move(members));
 
   ast::type::StructType s("S", std::move(str));
 
@@ -312,14 +297,14 @@ TEST_F(HlslGeneratorImplTest_Type, DISABLED_EmitType_Struct_WithDecoration) {
 })");
 }
 
-TEST_F(HlslGeneratorImplTest_Type, EmitType_U32) {
+TEST_F(HlslGeneratorImplTypeTest, U32) {
   ast::type::U32Type u32;
 
   ASSERT_TRUE(gen().EmitType(out(), &u32, "")) << gen().error();
   EXPECT_EQ(result(), "uint");
 }
 
-TEST_F(HlslGeneratorImplTest_Type, EmitType_Vector) {
+TEST_F(HlslGeneratorImplTypeTest, Vector) {
   ast::type::F32Type f32;
   ast::type::VectorType v(&f32, 3);
 
@@ -327,21 +312,21 @@ TEST_F(HlslGeneratorImplTest_Type, EmitType_Vector) {
   EXPECT_EQ(result(), "vector<float, 3>");
 }
 
-TEST_F(HlslGeneratorImplTest_Type, EmitType_Void) {
+TEST_F(HlslGeneratorImplTypeTest, Void) {
   ast::type::VoidType v;
 
   ASSERT_TRUE(gen().EmitType(out(), &v, "")) << gen().error();
   EXPECT_EQ(result(), "void");
 }
 
-TEST_F(HlslGeneratorImplTest_Type, EmitSampler) {
+TEST_F(HlslGeneratorImplTypeTest, EmitSampler) {
   ast::type::SamplerType sampler(ast::type::SamplerKind::kSampler);
 
   ASSERT_TRUE(gen().EmitType(out(), &sampler, "")) << gen().error();
   EXPECT_EQ(result(), "SamplerState");
 }
 
-TEST_F(HlslGeneratorImplTest_Type, EmitSamplerComparison) {
+TEST_F(HlslGeneratorImplTypeTest, EmitSamplerComparison) {
   ast::type::SamplerType sampler(ast::type::SamplerKind::kComparisonSampler);
 
   ASSERT_TRUE(gen().EmitType(out(), &sampler, "")) << gen().error();
@@ -367,7 +352,7 @@ TEST_P(HlslDepthtexturesTest, Emit) {
   EXPECT_EQ(result(), params.result);
 }
 INSTANTIATE_TEST_SUITE_P(
-    HlslGeneratorImplTest_Type,
+    HlslGeneratorImplTypeTest,
     HlslDepthtexturesTest,
     testing::Values(
         HlslDepthTextureData{ast::type::TextureDimension::k2d, "Texture2D"},
@@ -397,7 +382,7 @@ TEST_P(HlslSampledtexturesTest, Emit) {
   EXPECT_EQ(result(), params.result);
 }
 INSTANTIATE_TEST_SUITE_P(
-    HlslGeneratorImplTest_Type,
+    HlslGeneratorImplTypeTest,
     HlslSampledtexturesTest,
     testing::Values(
         HlslTextureData{ast::type::TextureDimension::k1d, "Texture1D"},
@@ -411,7 +396,7 @@ INSTANTIATE_TEST_SUITE_P(
         HlslTextureData{ast::type::TextureDimension::kCubeArray,
                         "TextureCubeArray"}));
 
-TEST_F(HlslGeneratorImplTest_Type, EmitMultisampledTexture) {
+TEST_F(HlslGeneratorImplTypeTest, EmitMultisampledTexture) {
   ast::type::F32Type f32;
   ast::type::MultisampledTextureType s(ast::type::TextureDimension::k2d, &f32);
 
@@ -443,7 +428,7 @@ TEST_P(HlslStoragetexturesTest, Emit) {
   EXPECT_EQ(result(), params.result);
 }
 INSTANTIATE_TEST_SUITE_P(
-    HlslGeneratorImplTest_Type,
+    HlslGeneratorImplTypeTest,
     HlslStoragetexturesTest,
     testing::Values(
         HlslStorageTextureData{ast::type::TextureDimension::k1d, true,

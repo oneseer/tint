@@ -19,6 +19,7 @@
 #include "src/ast/identifier_expression.h"
 #include "src/ast/module.h"
 #include "src/ast/type/f32_type.h"
+#include "src/context.h"
 #include "src/writer/msl/generator_impl.h"
 
 namespace tint {
@@ -26,15 +27,23 @@ namespace writer {
 namespace msl {
 namespace {
 
-using MslGeneratorImplTest = testing::Test;
+class MslGeneratorImplBitcastTest : public testing::Test {
+ protected:
+  template <typename T, typename... ARGS>
+  T* create(ARGS&&... args) {
+    return ctx.create<T>(std::forward<ARGS>(args)...);
+  }
 
-TEST_F(MslGeneratorImplTest, EmitExpression_Bitcast) {
+  Context ctx;
+  ast::Module mod;
+  GeneratorImpl g{&mod};
+};
+
+TEST_F(MslGeneratorImplBitcastTest, EmitExpression) {
   ast::type::F32Type f32;
-  auto id = std::make_unique<ast::IdentifierExpression>("id");
+  auto id = create<ast::IdentifierExpression>("id");
   ast::BitcastExpression bitcast(&f32, std::move(id));
 
-  ast::Module m;
-  GeneratorImpl g(&m);
   ASSERT_TRUE(g.EmitExpression(&bitcast)) << g.error();
   EXPECT_EQ(g.result(), "as_type<float>(id)");
 }

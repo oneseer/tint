@@ -282,13 +282,13 @@ bool Builder::Build() {
                      Operand::Int(SpvMemoryModelGLSL450)});
 
   for (const auto& var : mod_->global_variables()) {
-    if (!GenerateGlobalVariable(var.get())) {
+    if (!GenerateGlobalVariable(var)) {
       return false;
     }
   }
 
   for (const auto& func : mod_->functions()) {
-    if (!GenerateFunction(func.get())) {
+    if (!GenerateFunction(func)) {
       return false;
     }
   }
@@ -545,7 +545,7 @@ bool Builder::GenerateFunction(ast::Function* func) {
   push_function(Function{definition_inst, result_op(), std::move(params)});
 
   for (const auto& stmt : *(func->body())) {
-    if (!GenerateStatement(stmt.get())) {
+    if (!GenerateStatement(stmt)) {
       return false;
     }
   }
@@ -1141,7 +1141,7 @@ bool Builder::is_constructor_const(ast::Expression* expr, bool is_global_init) {
   auto* tc = expr->AsConstructor()->AsTypeConstructor();
   auto* result_type = tc->type()->UnwrapAll();
   for (size_t i = 0; i < tc->values().size(); ++i) {
-    auto* e = tc->values()[i].get();
+    auto* e = tc->values()[i];
 
     if (!e->IsConstructor()) {
       if (is_global_init) {
@@ -1214,7 +1214,7 @@ uint32_t Builder::GenerateTypeConstructorExpression(
          result_type->AsVector()->size() == value_type->AsVector()->size());
   }
   if (can_cast_or_copy) {
-    return GenerateCastOrCopy(result_type, values[0].get());
+    return GenerateCastOrCopy(result_type, values[0]);
   }
 
   auto type_id = GenerateTypeIfNeeded(init->type());
@@ -1236,7 +1236,7 @@ uint32_t Builder::GenerateTypeConstructorExpression(
       id = GenerateConstructorExpression(nullptr, e->AsConstructor(),
                                          is_global_init);
     } else {
-      id = GenerateExpression(e.get());
+      id = GenerateExpression(e);
       id = GenerateLoadIfNeeded(e->result_type(), id);
     }
     if (id == 0) {
@@ -1258,7 +1258,7 @@ uint32_t Builder::GenerateTypeConstructorExpression(
     // Both scalars, but not the same type so we need to generate a conversion
     // of the value.
     if (value_type->is_scalar() && result_type->is_scalar()) {
-      id = GenerateCastOrCopy(result_type, values[0].get());
+      id = GenerateCastOrCopy(result_type, values[0]);
       out << "_" << id;
       ops.push_back(Operand::Int(id));
       continue;
@@ -1677,7 +1677,7 @@ uint32_t Builder::GenerateBinaryExpression(ast::BinaryExpression* expr) {
 bool Builder::GenerateBlockStatement(const ast::BlockStatement* stmt) {
   scope_stack_.push_scope();
   for (const auto& block_stmt : *stmt) {
-    if (!GenerateStatement(block_stmt.get())) {
+    if (!GenerateStatement(block_stmt)) {
       return false;
     }
   }
@@ -1716,7 +1716,7 @@ uint32_t Builder::GenerateCallExpression(ast::CallExpression* expr) {
   ops.push_back(Operand::Int(func_id));
 
   for (const auto& param : expr->params()) {
-    auto id = GenerateExpression(param.get());
+    auto id = GenerateExpression(param);
     if (id == 0) {
       return 0;
     }
@@ -1842,7 +1842,7 @@ uint32_t Builder::GenerateIntrinsic(ast::IdentifierExpression* ident,
   }
 
   for (const auto& p : call->params()) {
-    auto val_id = GenerateExpression(p.get());
+    auto val_id = GenerateExpression(p);
     if (val_id == 0) {
       return 0;
     }
@@ -1865,7 +1865,7 @@ uint32_t Builder::GenerateTextureIntrinsic(ast::IdentifierExpression* ident,
                                            uint32_t result_id,
                                            OperandList wgsl_params) {
   auto* texture_type =
-      call->params()[0].get()->result_type()->UnwrapAll()->AsTexture();
+      call->params()[0]->result_type()->UnwrapAll()->AsTexture();
 
   // TODO(dsinclair): Remove the LOD param from textureLoad on storage textures
   // when https://github.com/gpuweb/gpuweb/pull/1032 gets merged.
@@ -2025,7 +2025,7 @@ bool Builder::GenerateConditionalBlock(
   if (false_block_id != merge_block_id) {
     GenerateLabel(false_block_id);
 
-    auto* else_stmt = else_stmts[cur_else_idx].get();
+    auto* else_stmt = else_stmts[cur_else_idx];
     // Handle the else case by just outputting the statements.
     if (!else_stmt->HasCondition()) {
       if (!GenerateBlockStatement(else_stmt->body())) {
@@ -2487,7 +2487,7 @@ bool Builder::GenerateStructType(ast::type::StructType* struct_type,
 
   auto& members = impl->members();
   for (uint32_t i = 0; i < members.size(); ++i) {
-    auto mem_id = GenerateStructMember(struct_id, i, members[i].get());
+    auto mem_id = GenerateStructMember(struct_id, i, members[i]);
     if (mem_id == 0) {
       return false;
     }

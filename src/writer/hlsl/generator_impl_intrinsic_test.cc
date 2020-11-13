@@ -26,7 +26,7 @@ namespace writer {
 namespace hlsl {
 namespace {
 
-using HlslGeneratorImplTest_Intrinsic = TestHelper;
+using HlslGeneratorImplIntrinsicTest = TestHelper;
 
 struct IntrinsicData {
   ast::Intrinsic intrinsic;
@@ -42,7 +42,7 @@ TEST_P(HlslIntrinsicTest, Emit) {
   EXPECT_EQ(gen().generate_intrinsic_name(param.intrinsic), param.hlsl_name);
 }
 INSTANTIATE_TEST_SUITE_P(
-    HlslGeneratorImplTest_Intrinsic,
+    HlslGeneratorImplIntrinsicTest,
     HlslIntrinsicTest,
     testing::Values(IntrinsicData{ast::Intrinsic::kAny, "any"},
                     IntrinsicData{ast::Intrinsic::kAll, "all"},
@@ -63,34 +63,31 @@ INSTANTIATE_TEST_SUITE_P(
                     IntrinsicData{ast::Intrinsic::kReverseBits,
                                   "reversebits"}));
 
-TEST_F(HlslGeneratorImplTest_Intrinsic, DISABLED_Intrinsic_IsNormal) {
+TEST_F(HlslGeneratorImplIntrinsicTest, DISABLED_IsNormal) {
   FAIL();
 }
 
-TEST_F(HlslGeneratorImplTest_Intrinsic, DISABLED_Intrinsic_Select) {
+TEST_F(HlslGeneratorImplIntrinsicTest, DISABLED_Select) {
   FAIL();
 }
 
-TEST_F(HlslGeneratorImplTest_Intrinsic, DISABLED_Intrinsic_OuterProduct) {
+TEST_F(HlslGeneratorImplIntrinsicTest, DISABLED_OuterProduct) {
   ast::type::F32Type f32;
   ast::type::VectorType vec2(&f32, 2);
   ast::type::VectorType vec3(&f32, 3);
 
-  auto a =
-      std::make_unique<ast::Variable>("a", ast::StorageClass::kNone, &vec2);
-  auto b =
-      std::make_unique<ast::Variable>("b", ast::StorageClass::kNone, &vec3);
+  auto a = create<ast::Variable>("a", ast::StorageClass::kNone, &vec2);
+  auto b = create<ast::Variable>("b", ast::StorageClass::kNone, &vec3);
 
   ast::ExpressionList params;
-  params.push_back(std::make_unique<ast::IdentifierExpression>("a"));
-  params.push_back(std::make_unique<ast::IdentifierExpression>("b"));
+  params.push_back(create<ast::IdentifierExpression>("a"));
+  params.push_back(create<ast::IdentifierExpression>("b"));
 
-  ast::CallExpression call(
-      std::make_unique<ast::IdentifierExpression>("outer_product"),
-      std::move(params));
+  ast::CallExpression call(create<ast::IdentifierExpression>("outer_product"),
+                           std::move(params));
 
-  td().RegisterVariableForTesting(a.get());
-  td().RegisterVariableForTesting(b.get());
+  td().RegisterVariableForTesting(a);
+  td().RegisterVariableForTesting(b);
 
   mod()->AddGlobalVariable(std::move(a));
   mod()->AddGlobalVariable(std::move(b));
@@ -103,19 +100,19 @@ TEST_F(HlslGeneratorImplTest_Intrinsic, DISABLED_Intrinsic_OuterProduct) {
   EXPECT_EQ(result(), "  float3x2(a * b[0], a * b[1], a * b[2])");
 }
 
-TEST_F(HlslGeneratorImplTest_Intrinsic, Intrinsic_Bad_Name) {
+TEST_F(HlslGeneratorImplIntrinsicTest, Intrinsic_Bad_Name) {
   EXPECT_EQ(gen().generate_intrinsic_name(ast::Intrinsic::kNone), "");
 }
 
-TEST_F(HlslGeneratorImplTest_Intrinsic, Intrinsic_Call) {
+TEST_F(HlslGeneratorImplIntrinsicTest, Intrinsic_Call) {
   ast::type::F32Type f32;
   ast::type::VectorType vec(&f32, 3);
 
   ast::ExpressionList params;
-  params.push_back(std::make_unique<ast::IdentifierExpression>("param1"));
-  params.push_back(std::make_unique<ast::IdentifierExpression>("param2"));
+  params.push_back(create<ast::IdentifierExpression>("param1"));
+  params.push_back(create<ast::IdentifierExpression>("param2"));
 
-  ast::CallExpression call(std::make_unique<ast::IdentifierExpression>("dot"),
+  ast::CallExpression call(create<ast::IdentifierExpression>("dot"),
                            std::move(params));
 
   ast::Variable v1("param1", ast::StorageClass::kFunction, &vec);

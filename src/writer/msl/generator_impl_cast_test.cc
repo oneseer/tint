@@ -20,6 +20,7 @@
 #include "src/ast/type/f32_type.h"
 #include "src/ast/type/vector_type.h"
 #include "src/ast/type_constructor_expression.h"
+#include "src/context.h"
 #include "src/writer/msl/generator_impl.h"
 
 namespace tint {
@@ -27,33 +28,39 @@ namespace writer {
 namespace msl {
 namespace {
 
-using MslGeneratorImplTest = testing::Test;
+class MslGeneratorImplCastTest : public testing::Test {
+ protected:
+  template <typename T, typename... ARGS>
+  T* create(ARGS&&... args) {
+    return ctx.create<T>(std::forward<ARGS>(args)...);
+  }
 
-TEST_F(MslGeneratorImplTest, EmitExpression_Cast_Scalar) {
+  Context ctx;
+  ast::Module mod;
+  GeneratorImpl g{&mod};
+};
+
+TEST_F(MslGeneratorImplCastTest, EmitExpression_Scalar) {
   ast::type::F32Type f32;
 
   ast::ExpressionList params;
-  params.push_back(std::make_unique<ast::IdentifierExpression>("id"));
+  params.push_back(create<ast::IdentifierExpression>("id"));
 
   ast::TypeConstructorExpression cast(&f32, std::move(params));
 
-  ast::Module m;
-  GeneratorImpl g(&m);
   ASSERT_TRUE(g.EmitExpression(&cast)) << g.error();
   EXPECT_EQ(g.result(), "float(id)");
 }
 
-TEST_F(MslGeneratorImplTest, EmitExpression_Cast_Vector) {
+TEST_F(MslGeneratorImplCastTest, EmitExpression_Vector) {
   ast::type::F32Type f32;
   ast::type::VectorType vec3(&f32, 3);
 
   ast::ExpressionList params;
-  params.push_back(std::make_unique<ast::IdentifierExpression>("id"));
+  params.push_back(create<ast::IdentifierExpression>("id"));
 
   ast::TypeConstructorExpression cast(&vec3, std::move(params));
 
-  ast::Module m;
-  GeneratorImpl g(&m);
   ASSERT_TRUE(g.EmitExpression(&cast)) << g.error();
   EXPECT_EQ(g.result(), "float3(id)");
 }

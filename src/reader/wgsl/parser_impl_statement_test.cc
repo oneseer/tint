@@ -23,7 +23,9 @@ namespace reader {
 namespace wgsl {
 namespace {
 
-TEST_F(ParserImplTest, Statement) {
+using ParserImplStatementTest = ParserImplTest;
+
+TEST_F(ParserImplStatementTest, Statement) {
   auto* p = parser("return;");
   auto e = p->statement();
   ASSERT_FALSE(p->has_error()) << p->error();
@@ -32,13 +34,13 @@ TEST_F(ParserImplTest, Statement) {
   ASSERT_TRUE(e->IsReturn());
 }
 
-TEST_F(ParserImplTest, Statement_Semicolon) {
+TEST_F(ParserImplStatementTest, Semicolon) {
   auto* p = parser(";");
-  auto e = p->statement();
+  p->statement();
   ASSERT_FALSE(p->has_error()) << p->error();
 }
 
-TEST_F(ParserImplTest, Statement_Return_NoValue) {
+TEST_F(ParserImplStatementTest, Return_NoValue) {
   auto* p = parser("return;");
   auto e = p->statement();
   ASSERT_FALSE(p->has_error()) << p->error();
@@ -49,7 +51,7 @@ TEST_F(ParserImplTest, Statement_Return_NoValue) {
   ASSERT_EQ(ret->value(), nullptr);
 }
 
-TEST_F(ParserImplTest, Statement_Return_Value) {
+TEST_F(ParserImplStatementTest, Return_Value) {
   auto* p = parser("return a + b * (.1 - .2);");
   auto e = p->statement();
   ASSERT_FALSE(p->has_error()) << p->error();
@@ -62,7 +64,7 @@ TEST_F(ParserImplTest, Statement_Return_Value) {
   EXPECT_TRUE(ret->value()->IsBinary());
 }
 
-TEST_F(ParserImplTest, Statement_Return_MissingSemi) {
+TEST_F(ParserImplStatementTest, Return_MissingSemi) {
   auto* p = parser("return");
   auto e = p->statement();
   EXPECT_TRUE(p->has_error());
@@ -72,7 +74,7 @@ TEST_F(ParserImplTest, Statement_Return_MissingSemi) {
   EXPECT_EQ(p->error(), "1:7: expected ';' for return statement");
 }
 
-TEST_F(ParserImplTest, Statement_Return_Invalid) {
+TEST_F(ParserImplStatementTest, Return_Invalid) {
   auto* p = parser("return if(a) {};");
   auto e = p->statement();
   EXPECT_TRUE(p->has_error());
@@ -82,7 +84,7 @@ TEST_F(ParserImplTest, Statement_Return_Invalid) {
   EXPECT_EQ(p->error(), "1:8: expected ';' for return statement");
 }
 
-TEST_F(ParserImplTest, Statement_If) {
+TEST_F(ParserImplStatementTest, If) {
   auto* p = parser("if (a) {}");
   auto e = p->statement();
   ASSERT_FALSE(p->has_error()) << p->error();
@@ -91,7 +93,7 @@ TEST_F(ParserImplTest, Statement_If) {
   ASSERT_TRUE(e->IsIf());
 }
 
-TEST_F(ParserImplTest, Statement_If_Invalid) {
+TEST_F(ParserImplStatementTest, If_Invalid) {
   auto* p = parser("if (a) { fn main() -> {}}");
   auto e = p->statement();
   EXPECT_TRUE(p->has_error());
@@ -101,7 +103,7 @@ TEST_F(ParserImplTest, Statement_If_Invalid) {
   EXPECT_EQ(p->error(), "1:10: expected '}'");
 }
 
-TEST_F(ParserImplTest, Statement_Variable) {
+TEST_F(ParserImplStatementTest, Variable) {
   auto* p = parser("var a : i32 = 1;");
   auto e = p->statement();
   ASSERT_FALSE(p->has_error()) << p->error();
@@ -110,7 +112,7 @@ TEST_F(ParserImplTest, Statement_Variable) {
   ASSERT_TRUE(e->IsVariableDecl());
 }
 
-TEST_F(ParserImplTest, Statement_Variable_Invalid) {
+TEST_F(ParserImplStatementTest, Variable_Invalid) {
   auto* p = parser("var a : i32 =;");
   auto e = p->statement();
   EXPECT_TRUE(p->has_error());
@@ -120,7 +122,7 @@ TEST_F(ParserImplTest, Statement_Variable_Invalid) {
   EXPECT_EQ(p->error(), "1:14: missing constructor for variable declaration");
 }
 
-TEST_F(ParserImplTest, Statement_Variable_MissingSemicolon) {
+TEST_F(ParserImplStatementTest, Variable_MissingSemicolon) {
   auto* p = parser("var a : i32");
   auto e = p->statement();
   EXPECT_TRUE(p->has_error());
@@ -130,7 +132,7 @@ TEST_F(ParserImplTest, Statement_Variable_MissingSemicolon) {
   EXPECT_EQ(p->error(), "1:12: expected ';' for variable declaration");
 }
 
-TEST_F(ParserImplTest, Statement_Switch) {
+TEST_F(ParserImplStatementTest, Switch) {
   auto* p = parser("switch (a) {}");
   auto e = p->statement();
   ASSERT_FALSE(p->has_error()) << p->error();
@@ -139,7 +141,7 @@ TEST_F(ParserImplTest, Statement_Switch) {
   ASSERT_TRUE(e->IsSwitch());
 }
 
-TEST_F(ParserImplTest, Statement_Switch_Invalid) {
+TEST_F(ParserImplStatementTest, Switch_Invalid) {
   auto* p = parser("switch (a) { case: {}}");
   auto e = p->statement();
   EXPECT_TRUE(p->has_error());
@@ -149,7 +151,7 @@ TEST_F(ParserImplTest, Statement_Switch_Invalid) {
   EXPECT_EQ(p->error(), "1:18: unable to parse case selectors");
 }
 
-TEST_F(ParserImplTest, Statement_Loop) {
+TEST_F(ParserImplStatementTest, Loop) {
   auto* p = parser("loop {}");
   auto e = p->statement();
   ASSERT_FALSE(p->has_error()) << p->error();
@@ -158,7 +160,7 @@ TEST_F(ParserImplTest, Statement_Loop) {
   ASSERT_TRUE(e->IsLoop());
 }
 
-TEST_F(ParserImplTest, Statement_Loop_Invalid) {
+TEST_F(ParserImplStatementTest, Loop_Invalid) {
   auto* p = parser("loop discard; }");
   auto e = p->statement();
   EXPECT_TRUE(p->has_error());
@@ -168,7 +170,7 @@ TEST_F(ParserImplTest, Statement_Loop_Invalid) {
   EXPECT_EQ(p->error(), "1:6: expected '{' for loop");
 }
 
-TEST_F(ParserImplTest, Statement_Assignment) {
+TEST_F(ParserImplStatementTest, Assignment) {
   auto* p = parser("a = b;");
   auto e = p->statement();
   ASSERT_FALSE(p->has_error()) << p->error();
@@ -177,7 +179,7 @@ TEST_F(ParserImplTest, Statement_Assignment) {
   ASSERT_TRUE(e->IsAssign());
 }
 
-TEST_F(ParserImplTest, Statement_Assignment_Invalid) {
+TEST_F(ParserImplStatementTest, Assignment_Invalid) {
   auto* p = parser("a = if(b) {};");
   auto e = p->statement();
   EXPECT_TRUE(p->has_error());
@@ -187,7 +189,7 @@ TEST_F(ParserImplTest, Statement_Assignment_Invalid) {
   EXPECT_EQ(p->error(), "1:5: unable to parse right side of assignment");
 }
 
-TEST_F(ParserImplTest, Statement_Assignment_MissingSemicolon) {
+TEST_F(ParserImplStatementTest, Assignment_MissingSemicolon) {
   auto* p = parser("a = b");
   auto e = p->statement();
   EXPECT_TRUE(p->has_error());
@@ -197,7 +199,7 @@ TEST_F(ParserImplTest, Statement_Assignment_MissingSemicolon) {
   EXPECT_EQ(p->error(), "1:6: expected ';' for assignment statement");
 }
 
-TEST_F(ParserImplTest, Statement_Break) {
+TEST_F(ParserImplStatementTest, Break) {
   auto* p = parser("break;");
   auto e = p->statement();
   ASSERT_FALSE(p->has_error()) << p->error();
@@ -206,7 +208,7 @@ TEST_F(ParserImplTest, Statement_Break) {
   ASSERT_TRUE(e->IsBreak());
 }
 
-TEST_F(ParserImplTest, Statement_Break_MissingSemicolon) {
+TEST_F(ParserImplStatementTest, Break_MissingSemicolon) {
   auto* p = parser("break");
   auto e = p->statement();
   EXPECT_TRUE(p->has_error());
@@ -216,7 +218,7 @@ TEST_F(ParserImplTest, Statement_Break_MissingSemicolon) {
   EXPECT_EQ(p->error(), "1:6: expected ';' for break statement");
 }
 
-TEST_F(ParserImplTest, Statement_Continue) {
+TEST_F(ParserImplStatementTest, Continue) {
   auto* p = parser("continue;");
   auto e = p->statement();
   ASSERT_FALSE(p->has_error()) << p->error();
@@ -225,7 +227,7 @@ TEST_F(ParserImplTest, Statement_Continue) {
   ASSERT_TRUE(e->IsContinue());
 }
 
-TEST_F(ParserImplTest, Statement_Continue_MissingSemicolon) {
+TEST_F(ParserImplStatementTest, Continue_MissingSemicolon) {
   auto* p = parser("continue");
   auto e = p->statement();
   EXPECT_TRUE(p->has_error());
@@ -235,7 +237,7 @@ TEST_F(ParserImplTest, Statement_Continue_MissingSemicolon) {
   EXPECT_EQ(p->error(), "1:9: expected ';' for continue statement");
 }
 
-TEST_F(ParserImplTest, Statement_Discard) {
+TEST_F(ParserImplStatementTest, Discard) {
   auto* p = parser("discard;");
   auto e = p->statement();
   ASSERT_FALSE(p->has_error()) << p->error();
@@ -245,7 +247,7 @@ TEST_F(ParserImplTest, Statement_Discard) {
   ASSERT_TRUE(e->IsDiscard());
 }
 
-TEST_F(ParserImplTest, Statement_Discard_MissingSemicolon) {
+TEST_F(ParserImplStatementTest, Discard_MissingSemicolon) {
   auto* p = parser("discard");
   auto e = p->statement();
   EXPECT_TRUE(p->has_error());
@@ -255,7 +257,7 @@ TEST_F(ParserImplTest, Statement_Discard_MissingSemicolon) {
   EXPECT_EQ(p->error(), "1:8: expected ';' for discard statement");
 }
 
-TEST_F(ParserImplTest, Statement_Body) {
+TEST_F(ParserImplStatementTest, Body) {
   auto* p = parser("{ var i: i32; }");
   auto e = p->statement();
   ASSERT_FALSE(p->has_error()) << p->error();
@@ -265,7 +267,7 @@ TEST_F(ParserImplTest, Statement_Body) {
   EXPECT_TRUE(e->AsBlock()->get(0)->IsVariableDecl());
 }
 
-TEST_F(ParserImplTest, Statement_Body_Invalid) {
+TEST_F(ParserImplStatementTest, Body_Invalid) {
   auto* p = parser("{ fn main() -> {}}");
   auto e = p->statement();
   EXPECT_TRUE(p->has_error());

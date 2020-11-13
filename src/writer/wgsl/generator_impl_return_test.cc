@@ -16,6 +16,7 @@
 #include <vector>
 
 #include "gtest/gtest.h"
+#include "src/ast/context.h"
 #include "src/ast/identifier_expression.h"
 #include "src/ast/return_statement.h"
 #include "src/writer/wgsl/generator_impl.h"
@@ -25,23 +26,30 @@ namespace writer {
 namespace wgsl {
 namespace {
 
-using WgslGeneratorImplTest = testing::Test;
+class WgslGeneratorImplReturnTest : public testing::Test {
+ protected:
+  template <typename T, typename... ARGS>
+  T* create(ARGS&&... args) {
+    return ast_.create<T>(std::forward<ARGS>(args)...);
+  }
 
-TEST_F(WgslGeneratorImplTest, Emit_Return) {
+  ast::Context ast_;
+  GeneratorImpl g;
+};
+
+TEST_F(WgslGeneratorImplReturnTest, Emit) {
   ast::ReturnStatement r;
 
-  GeneratorImpl g;
   g.increment_indent();
 
   ASSERT_TRUE(g.EmitStatement(&r)) << g.error();
   EXPECT_EQ(g.result(), "  return;\n");
 }
 
-TEST_F(WgslGeneratorImplTest, Emit_ReturnWithValue) {
-  auto expr = std::make_unique<ast::IdentifierExpression>("expr");
+TEST_F(WgslGeneratorImplReturnTest, EmitWithValue) {
+  auto expr = create<ast::IdentifierExpression>("expr");
   ast::ReturnStatement r(std::move(expr));
 
-  GeneratorImpl g;
   g.increment_indent();
 
   ASSERT_TRUE(g.EmitStatement(&r)) << g.error();

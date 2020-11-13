@@ -25,9 +25,9 @@ namespace writer {
 namespace msl {
 namespace {
 
-using MslGeneratorImplTest = testing::Test;
+using MslGeneratorImplBreakTest = testing::Test;
 
-TEST_F(MslGeneratorImplTest, Emit_Break) {
+TEST_F(MslGeneratorImplBreakTest, Emit) {
   ast::BreakStatement b;
 
   ast::Module m;

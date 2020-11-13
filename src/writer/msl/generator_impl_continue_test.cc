@@ -25,9 +25,9 @@ namespace writer {
 namespace msl {
 namespace {
 
-using MslGeneratorImplTest = testing::Test;
+using MslGeneratorImplContinueTest = testing::Test;
 
-TEST_F(MslGeneratorImplTest, Emit_Continue) {
+TEST_F(MslGeneratorImplContinueTest, Emit) {
   ast::ContinueStatement c;
 
   ast::Module m;

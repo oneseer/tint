@@ -29,8 +29,8 @@ namespace writer {
 namespace hlsl {
 
 /// Helper class for testing
-template <typename T>
-class TestHelperBase : public T {
+template <typename BASE>
+class TestHelperBase : public BASE {
  public:
   TestHelperBase() : td_(&ctx_, &mod_), impl_(&mod_) {}
   ~TestHelperBase() = default;
@@ -55,6 +55,11 @@ class TestHelperBase : public T {
 
   /// @returns the pre result string
   std::string pre_result() const { return pre_.str(); }
+
+  template <typename T, typename... ARGS>
+  T* create(ARGS&&... args) {
+    return ctx_.create<T>(std::forward<ARGS>(args)...);
+  }
 
  private:
   Context ctx_;

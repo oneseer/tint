@@ -29,19 +29,26 @@ namespace writer {
 namespace spirv {
 namespace {
 
-using BuilderTest = testing::Test;
-
-TEST_F(BuilderTest, Bitcast) {
-  ast::type::U32Type u32;
-  ast::type::F32Type f32;
-
-  ast::BitcastExpression bitcast(
-      &u32, std::make_unique<ast::ScalarConstructorExpression>(
-                std::make_unique<ast::FloatLiteral>(&f32, 2.4)));
+class SpirvBuilderBitcastTest : public testing::Test {
+ protected:
+  template <typename T, typename... ARGS>
+  T* create(ARGS&&... args) {
+    return ctx.create<T>(std::forward<ARGS>(args)...);
+  }
 
   Context ctx;
   ast::Module mod;
-  TypeDeterminer td(&ctx, &mod);
+  TypeDeterminer td{&ctx, &mod};
+};
+
+TEST_F(SpirvBuilderBitcastTest, Bitcast) {
+  ast::type::U32Type u32;
+  ast::type::F32Type f32;
+
+  ast::BitcastExpression bitcast(&u32,
+                                 create<ast::ScalarConstructorExpression>(
+                                     create<ast::FloatLiteral>(&f32, 2.4)));
+
   ASSERT_TRUE(td.DetermineResultType(&bitcast)) << td.error();
 
   Builder b(&mod);
@@ -57,16 +64,13 @@ TEST_F(BuilderTest, Bitcast) {
 )");
 }
 
-TEST_F(BuilderTest, Bitcast_DuplicateType) {
+TEST_F(SpirvBuilderBitcastTest, DuplicateType) {
   ast::type::F32Type f32;
 
-  ast::BitcastExpression bitcast(
-      &f32, std::make_unique<ast::ScalarConstructorExpression>(
-                std::make_unique<ast::FloatLiteral>(&f32, 2.4)));
+  ast::BitcastExpression bitcast(&f32,
+                                 create<ast::ScalarConstructorExpression>(
+                                     create<ast::FloatLiteral>(&f32, 2.4)));
 
-  Context ctx;
-  ast::Module mod;
-  TypeDeterminer td(&ctx, &mod);
   ASSERT_TRUE(td.DetermineResultType(&bitcast)) << td.error();
 
   Builder b(&mod);

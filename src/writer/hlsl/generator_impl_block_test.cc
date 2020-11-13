@@ -23,11 +23,11 @@ namespace writer {
 namespace hlsl {
 namespace {
 
-using HlslGeneratorImplTest_Block = TestHelper;
+using HlslGeneratorImplBlockTest = TestHelper;
 
-TEST_F(HlslGeneratorImplTest_Block, Emit_Block) {
+TEST_F(HlslGeneratorImplBlockTest, Emit) {
   ast::BlockStatement b;
-  b.append(std::make_unique<ast::DiscardStatement>());
+  b.append(create<ast::DiscardStatement>());
 
   gen().increment_indent();
 
@@ -38,9 +38,9 @@ TEST_F(HlslGeneratorImplTest_Block, Emit_Block) {
 )");
 }
 
-TEST_F(HlslGeneratorImplTest_Block, Emit_Block_WithoutNewline) {
+TEST_F(HlslGeneratorImplBlockTest, Emit_WithoutNewline) {
   ast::BlockStatement b;
-  b.append(std::make_unique<ast::DiscardStatement>());
+  b.append(create<ast::DiscardStatement>());
 
   gen().increment_indent();
 

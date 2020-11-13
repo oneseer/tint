@@ -22,9 +22,9 @@ namespace writer {
 namespace msl {
 namespace {
 
-using MslGeneratorImplTest = testing::Test;
+using MslGeneratorImplIdentifierTest = testing::Test;
 
-TEST_F(MslGeneratorImplTest, EmitIdentifierExpression) {
+TEST_F(MslGeneratorImplIdentifierTest, EmitExpression) {
   ast::IdentifierExpression i("foo");
 
   ast::Module m;
@@ -33,7 +33,7 @@ TEST_F(MslGeneratorImplTest, EmitIdentifierExpression) {
   EXPECT_EQ(g.result(), "foo");
 }
 
-TEST_F(MslGeneratorImplTest, EmitIdentifierExpression_Single_WithCollision) {
+TEST_F(MslGeneratorImplIdentifierTest, EmitExpression_Single_WithCollision) {
   ast::IdentifierExpression i("virtual");
 
   ast::Module m;

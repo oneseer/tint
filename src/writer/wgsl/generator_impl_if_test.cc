@@ -13,6 +13,7 @@
 // limitations under the License.
 
 #include "gtest/gtest.h"
+#include "src/ast/context.h"
 #include "src/ast/discard_statement.h"
 #include "src/ast/else_statement.h"
 #include "src/ast/identifier_expression.h"
@@ -24,16 +25,24 @@ namespace writer {
 namespace wgsl {
 namespace {
 
-using WgslGeneratorImplTest = testing::Test;
+class WgslGeneratorImplIfTest : public testing::Test {
+ protected:
+  template <typename T, typename... ARGS>
+  T* create(ARGS&&... args) {
+    return ast_.create<T>(std::forward<ARGS>(args)...);
+  }
 
-TEST_F(WgslGeneratorImplTest, Emit_If) {
-  auto cond = std::make_unique<ast::IdentifierExpression>("cond");
-  auto body = std::make_unique<ast::BlockStatement>();
-  body->append(std::make_unique<ast::DiscardStatement>());
+  ast::Context ast_;
+  GeneratorImpl g;
+};
+
+TEST_F(WgslGeneratorImplIfTest, Emit) {
+  auto cond = create<ast::IdentifierExpression>("cond");
+  auto body = create<ast::BlockStatement>();
+  body->append(create<ast::DiscardStatement>());
 
   ast::IfStatement i(std::move(cond), std::move(body));
 
-  GeneratorImpl g;
   g.increment_indent();
 
   ASSERT_TRUE(g.EmitStatement(&i)) << g.error();
@@ -43,23 +52,22 @@ TEST_F(WgslGeneratorImplTest, Emit_If) {
 )");
 }
 
-TEST_F(WgslGeneratorImplTest, Emit_IfWithElseIf) {
-  auto else_cond = std::make_unique<ast::IdentifierExpression>("else_cond");
-  auto else_body = std::make_unique<ast::BlockStatement>();
-  else_body->append(std::make_unique<ast::DiscardStatement>());
+TEST_F(WgslGeneratorImplIfTest, EmitWithElseIf) {
+  auto else_cond = create<ast::IdentifierExpression>("else_cond");
+  auto else_body = create<ast::BlockStatement>();
+  else_body->append(create<ast::DiscardStatement>());
 
   ast::ElseStatementList elses;
-  elses.push_back(std::make_unique<ast::ElseStatement>(std::move(else_cond),
-                                                       std::move(else_body)));
+  elses.push_back(
+      create<ast::ElseStatement>(std::move(else_cond), std::move(else_body)));
 
-  auto cond = std::make_unique<ast::IdentifierExpression>("cond");
-  auto body = std::make_unique<ast::BlockStatement>();
-  body->append(std::make_unique<ast::DiscardStatement>());
+  auto cond = create<ast::IdentifierExpression>("cond");
+  auto body = create<ast::BlockStatement>();
+  body->append(create<ast::DiscardStatement>());
 
   ast::IfStatement i(std::move(cond), std::move(body));
   i.set_else_statements(std::move(elses));
 
-  GeneratorImpl g;
   g.increment_indent();
 
   ASSERT_TRUE(g.EmitStatement(&i)) << g.error();
@@ -71,21 +79,20 @@ TEST_F(WgslGeneratorImplTest, Emit_IfWithElseIf) {
 )");
 }
 
-TEST_F(WgslGeneratorImplTest, Emit_IfWithElse) {
-  auto else_body = std::make_unique<ast::BlockStatement>();
-  else_body->append(std::make_unique<ast::DiscardStatement>());
+TEST_F(WgslGeneratorImplIfTest, EmitWithElse) {
+  auto else_body = create<ast::BlockStatement>();
+  else_body->append(create<ast::DiscardStatement>());
 
   ast::ElseStatementList elses;
-  elses.push_back(std::make_unique<ast::ElseStatement>(std::move(else_body)));
+  elses.push_back(create<ast::ElseStatement>(std::move(else_body)));
 
-  auto cond = std::make_unique<ast::IdentifierExpression>("cond");
-  auto body = std::make_unique<ast::BlockStatement>();
-  body->append(std::make_unique<ast::DiscardStatement>());
+  auto cond = create<ast::IdentifierExpression>("cond");
+  auto body = create<ast::BlockStatement>();
+  body->append(create<ast::DiscardStatement>());
 
   ast::IfStatement i(std::move(cond), std::move(body));
   i.set_else_statements(std::move(elses));
 
-  GeneratorImpl g;
   g.increment_indent();
 
   ASSERT_TRUE(g.EmitStatement(&i)) << g.error();
@@ -97,28 +104,27 @@ TEST_F(WgslGeneratorImplTest, Emit_IfWithElse) {
 )");
 }
 
-TEST_F(WgslGeneratorImplTest, Emit_IfWithMultiple) {
-  auto else_cond = std::make_unique<ast::IdentifierExpression>("else_cond");
+TEST_F(WgslGeneratorImplIfTest, EmitWithMultiple) {
+  auto else_cond = create<ast::IdentifierExpression>("else_cond");
 
-  auto else_body = std::make_unique<ast::BlockStatement>();
-  else_body->append(std::make_unique<ast::DiscardStatement>());
+  auto else_body = create<ast::BlockStatement>();
+  else_body->append(create<ast::DiscardStatement>());
 
-  auto else_body_2 = std::make_unique<ast::BlockStatement>();
-  else_body_2->append(std::make_unique<ast::DiscardStatement>());
+  auto else_body_2 = create<ast::BlockStatement>();
+  else_body_2->append(create<ast::DiscardStatement>());
 
   ast::ElseStatementList elses;
-  elses.push_back(std::make_unique<ast::ElseStatement>(std::move(else_cond),
-                                                       std::move(else_body)));
-  elses.push_back(std::make_unique<ast::ElseStatement>(std::move(else_body_2)));
+  elses.push_back(
+      create<ast::ElseStatement>(std::move(else_cond), std::move(else_body)));
+  elses.push_back(create<ast::ElseStatement>(std::move(else_body_2)));
 
-  auto cond = std::make_unique<ast::IdentifierExpression>("cond");
-  auto body = std::make_unique<ast::BlockStatement>();
-  body->append(std::make_unique<ast::DiscardStatement>());
+  auto cond = create<ast::IdentifierExpression>("cond");
+  auto body = create<ast::BlockStatement>();
+  body->append(create<ast::DiscardStatement>());
 
   ast::IfStatement i(std::move(cond), std::move(body));
   i.set_else_statements(std::move(elses));
 
-  GeneratorImpl g;
   g.increment_indent();
 
   ASSERT_TRUE(g.EmitStatement(&i)) << g.error();

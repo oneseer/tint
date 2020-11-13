@@ -19,6 +19,7 @@
 
 #include "gtest/gtest.h"
 #include "src/ast/constructor_expression.h"
+#include "src/ast/context.h"
 #include "src/ast/identifier_expression.h"
 #include "src/ast/type/f32_type.h"
 #include "src/ast/type/vector_type.h"
@@ -27,27 +28,28 @@ namespace tint {
 namespace ast {
 namespace {
 
-using TypeConstructorExpressionTest = testing::Test;
+class TypeConstructorExpressionTest : public testing::Test {
+ public:
+  ast::Context ctx;
+};
 
 TEST_F(TypeConstructorExpressionTest, Creation) {
   type::F32Type f32;
   ExpressionList expr;
-  expr.push_back(std::make_unique<IdentifierExpression>("expr"));
-  auto* expr_ptr = expr[0].get();
+  expr.push_back(ctx.create<IdentifierExpression>("expr"));
 
-  TypeConstructorExpression t(&f32, std::move(expr));
+  TypeConstructorExpression t(&f32, expr);
   EXPECT_EQ(t.type(), &f32);
   ASSERT_EQ(t.values().size(), 1u);
-  EXPECT_EQ(t.values()[0].get(), expr_ptr);
+  EXPECT_EQ(t.values()[0], expr[0]);
 }
 
 TEST_F(TypeConstructorExpressionTest, Creation_WithSource) {
   type::F32Type f32;
   ExpressionList expr;
-  expr.push_back(std::make_unique<IdentifierExpression>("expr"));
+  expr.push_back(ctx.create<IdentifierExpression>("expr"));
 
-  TypeConstructorExpression t(Source{Source::Location{20, 2}}, &f32,
-                              std::move(expr));
+  TypeConstructorExpression t(Source{Source::Location{20, 2}}, &f32, expr);
   auto src = t.source();
   EXPECT_EQ(src.range.begin.line, 20u);
   EXPECT_EQ(src.range.begin.column, 2u);
@@ -61,9 +63,9 @@ TEST_F(TypeConstructorExpressionTest, IsTypeConstructor) {
 TEST_F(TypeConstructorExpressionTest, IsValid) {
   type::F32Type f32;
   ExpressionList expr;
-  expr.push_back(std::make_unique<IdentifierExpression>("expr"));
+  expr.push_back(ctx.create<IdentifierExpression>("expr"));
 
-  TypeConstructorExpression t(&f32, std::move(expr));
+  TypeConstructorExpression t(&f32, expr);
   EXPECT_TRUE(t.IsValid());
 }
 
@@ -71,35 +73,35 @@ TEST_F(TypeConstructorExpressionTest, IsValid_EmptyValue) {
   type::F32Type f32;
   ExpressionList expr;
 
-  TypeConstructorExpression t(&f32, std::move(expr));
+  TypeConstructorExpression t(&f32, expr);
   EXPECT_TRUE(t.IsValid());
 }
 
 TEST_F(TypeConstructorExpressionTest, IsValid_NullType) {
   ExpressionList expr;
-  expr.push_back(std::make_unique<IdentifierExpression>("expr"));
+  expr.push_back(ctx.create<IdentifierExpression>("expr"));
 
   TypeConstructorExpression t;
-  t.set_values(std::move(expr));
+  t.set_values(expr);
   EXPECT_FALSE(t.IsValid());
 }
 
 TEST_F(TypeConstructorExpressionTest, IsValid_NullValue) {
   type::F32Type f32;
   ExpressionList expr;
-  expr.push_back(std::make_unique<IdentifierExpression>("expr"));
+  expr.push_back(ctx.create<IdentifierExpression>("expr"));
   expr.push_back(nullptr);
 
-  TypeConstructorExpression t(&f32, std::move(expr));
+  TypeConstructorExpression t(&f32, expr);
   EXPECT_FALSE(t.IsValid());
 }
 
 TEST_F(TypeConstructorExpressionTest, IsValid_InvalidValue) {
   type::F32Type f32;
   ExpressionList expr;
-  expr.push_back(std::make_unique<IdentifierExpression>(""));
+  expr.push_back(ctx.create<IdentifierExpression>(""));
 
-  TypeConstructorExpression t(&f32, std::move(expr));
+  TypeConstructorExpression t(&f32, expr);
   EXPECT_FALSE(t.IsValid());
 }
 
@@ -107,11 +109,11 @@ TEST_F(TypeConstructorExpressionTest, ToStr) {
   type::F32Type f32;
   type::VectorType vec(&f32, 3);
   ExpressionList expr;
-  expr.push_back(std::make_unique<IdentifierExpression>("expr_1"));
-  expr.push_back(std::make_unique<IdentifierExpression>("expr_2"));
-  expr.push_back(std::make_unique<IdentifierExpression>("expr_3"));
+  expr.push_back(ctx.create<IdentifierExpression>("expr_1"));
+  expr.push_back(ctx.create<IdentifierExpression>("expr_2"));
+  expr.push_back(ctx.create<IdentifierExpression>("expr_3"));
 
-  TypeConstructorExpression t(&vec, std::move(expr));
+  TypeConstructorExpression t(&vec, expr);
   std::ostringstream out;
   t.to_str(out, 2);
   EXPECT_EQ(out.str(), R"(  TypeConstructor{

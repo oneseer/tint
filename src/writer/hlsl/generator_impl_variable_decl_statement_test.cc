@@ -30,12 +30,11 @@ namespace writer {
 namespace hlsl {
 namespace {
 
-using HlslGeneratorImplTest_VariableDecl = TestHelper;
+using HlslGeneratorImplVariableDeclStatementTest = TestHelper;
 
-TEST_F(HlslGeneratorImplTest_VariableDecl, Emit_VariableDeclStatement) {
+TEST_F(HlslGeneratorImplVariableDeclStatementTest, Emit) {
   ast::type::F32Type f32;
-  auto var =
-      std::make_unique<ast::Variable>("a", ast::StorageClass::kNone, &f32);
+  auto var = create<ast::Variable>("a", ast::StorageClass::kNone, &f32);
 
   ast::VariableDeclStatement stmt(std::move(var));
   gen().increment_indent();
@@ -44,10 +43,9 @@ TEST_F(HlslGeneratorImplTest_VariableDecl, Emit_VariableDeclStatement) {
   EXPECT_EQ(result(), "  float a;\n");
 }
 
-TEST_F(HlslGeneratorImplTest_VariableDecl, Emit_VariableDeclStatement_Const) {
+TEST_F(HlslGeneratorImplVariableDeclStatementTest, Emit_Const) {
   ast::type::F32Type f32;
-  auto var =
-      std::make_unique<ast::Variable>("a", ast::StorageClass::kNone, &f32);
+  auto var = create<ast::Variable>("a", ast::StorageClass::kNone, &f32);
   var->set_is_const(true);
 
   ast::VariableDeclStatement stmt(std::move(var));
@@ -57,12 +55,11 @@ TEST_F(HlslGeneratorImplTest_VariableDecl, Emit_VariableDeclStatement_Const) {
   EXPECT_EQ(result(), "  const float a;\n");
 }
 
-TEST_F(HlslGeneratorImplTest_VariableDecl, Emit_VariableDeclStatement_Array) {
+TEST_F(HlslGeneratorImplVariableDeclStatementTest, Emit_Array) {
   ast::type::F32Type f32;
   ast::type::ArrayType ary(&f32, 5);
 
-  auto var =
-      std::make_unique<ast::Variable>("a", ast::StorageClass::kNone, &ary);
+  auto var = create<ast::Variable>("a", ast::StorageClass::kNone, &ary);
 
   ast::VariableDeclStatement stmt(std::move(var));
   gen().increment_indent();
@@ -71,11 +68,9 @@ TEST_F(HlslGeneratorImplTest_VariableDecl, Emit_VariableDeclStatement_Array) {
   EXPECT_EQ(result(), "  float a[5];\n");
 }
 
-TEST_F(HlslGeneratorImplTest_VariableDecl,
-       Emit_VariableDeclStatement_Function) {
+TEST_F(HlslGeneratorImplVariableDeclStatementTest, Emit_Function) {
   ast::type::F32Type f32;
-  auto var =
-      std::make_unique<ast::Variable>("a", ast::StorageClass::kFunction, &f32);
+  auto var = create<ast::Variable>("a", ast::StorageClass::kFunction, &f32);
 
   ast::VariableDeclStatement stmt(std::move(var));
   gen().increment_indent();
@@ -84,10 +79,9 @@ TEST_F(HlslGeneratorImplTest_VariableDecl,
   EXPECT_EQ(result(), "  float a;\n");
 }
 
-TEST_F(HlslGeneratorImplTest_VariableDecl, Emit_VariableDeclStatement_Private) {
+TEST_F(HlslGeneratorImplVariableDeclStatementTest, Emit_Private) {
   ast::type::F32Type f32;
-  auto var =
-      std::make_unique<ast::Variable>("a", ast::StorageClass::kPrivate, &f32);
+  auto var = create<ast::Variable>("a", ast::StorageClass::kPrivate, &f32);
 
   ast::VariableDeclStatement stmt(std::move(var));
   gen().increment_indent();
@@ -96,13 +90,11 @@ TEST_F(HlslGeneratorImplTest_VariableDecl, Emit_VariableDeclStatement_Private) {
   EXPECT_EQ(result(), "  float a;\n");
 }
 
-TEST_F(HlslGeneratorImplTest_VariableDecl,
-       Emit_VariableDeclStatement_Initializer_Private) {
-  auto ident = std::make_unique<ast::IdentifierExpression>("initializer");
+TEST_F(HlslGeneratorImplVariableDeclStatementTest, Emit_Initializer_Private) {
+  auto ident = create<ast::IdentifierExpression>("initializer");
 
   ast::type::F32Type f32;
-  auto var =
-      std::make_unique<ast::Variable>("a", ast::StorageClass::kNone, &f32);
+  auto var = create<ast::Variable>("a", ast::StorageClass::kNone, &f32);
   var->set_constructor(std::move(ident));
 
   ast::VariableDeclStatement stmt(std::move(var));
@@ -111,17 +103,15 @@ TEST_F(HlslGeneratorImplTest_VariableDecl,
 )");
 }
 
-TEST_F(HlslGeneratorImplTest_VariableDecl,
-       Emit_VariableDeclStatement_Initializer_ZeroVec) {
+TEST_F(HlslGeneratorImplVariableDeclStatementTest, Emit_Initializer_ZeroVec) {
   ast::type::F32Type f32;
   ast::type::VectorType vec(&f32, 3);
 
   ast::ExpressionList values;
   auto zero_vec =
-      std::make_unique<ast::TypeConstructorExpression>(&vec, std::move(values));
+      create<ast::TypeConstructorExpression>(&vec, std::move(values));
 
-  auto var =
-      std::make_unique<ast::Variable>("a", ast::StorageClass::kNone, &vec);
+  auto var = create<ast::Variable>("a", ast::StorageClass::kNone, &vec);
   var->set_constructor(std::move(zero_vec));
 
   ast::VariableDeclStatement stmt(std::move(var));
@@ -130,17 +120,15 @@ TEST_F(HlslGeneratorImplTest_VariableDecl,
 )");
 }
 
-TEST_F(HlslGeneratorImplTest_VariableDecl,
-       Emit_VariableDeclStatement_Initializer_ZeroMat) {
+TEST_F(HlslGeneratorImplVariableDeclStatementTest, Emit_Initializer_ZeroMat) {
   ast::type::F32Type f32;
   ast::type::MatrixType mat(&f32, 3, 2);
 
   ast::ExpressionList values;
   auto zero_mat =
-      std::make_unique<ast::TypeConstructorExpression>(&mat, std::move(values));
+      create<ast::TypeConstructorExpression>(&mat, std::move(values));
 
-  auto var =
-      std::make_unique<ast::Variable>("a", ast::StorageClass::kNone, &mat);
+  auto var = create<ast::Variable>("a", ast::StorageClass::kNone, &mat);
   var->set_constructor(std::move(zero_mat));
 
   ast::VariableDeclStatement stmt(std::move(var));

@@ -111,7 +111,7 @@ bool GeneratorImpl::Generate() {
   out_ << "#include <metal_stdlib>" << std::endl << std::endl;
 
   for (const auto& global : module_->global_variables()) {
-    global_variables_.set(global->name(), global.get());
+    global_variables_.set(global->name(), global);
   }
 
   for (auto* const ty : module_->constructed_types()) {
@@ -127,7 +127,7 @@ bool GeneratorImpl::Generate() {
     if (!var->is_const()) {
       continue;
     }
-    if (!EmitProgramConstVariable(var.get())) {
+    if (!EmitProgramConstVariable(var)) {
       return false;
     }
   }
@@ -138,13 +138,13 @@ bool GeneratorImpl::Generate() {
       continue;
     }
 
-    if (!EmitEntryPointData(func.get())) {
+    if (!EmitEntryPointData(func)) {
       return false;
     }
   }
 
   for (const auto& func : module_->functions()) {
-    if (!EmitFunction(func.get())) {
+    if (!EmitFunction(func)) {
       return false;
     }
   }
@@ -153,7 +153,7 @@ bool GeneratorImpl::Generate() {
     if (!func->IsEntryPoint()) {
       continue;
     }
-    if (!EmitEntryPointFunction(func.get())) {
+    if (!EmitEntryPointFunction(func)) {
       return false;
     }
     out_ << std::endl;
@@ -503,10 +503,10 @@ bool GeneratorImpl::EmitCall(ast::CallExpression* expr) {
 
       // // We create variables to hold the two parameters in case they're
       // // function calls with side effects.
-      // auto* param0 = param[0].get();
+      // auto* param0 = param[0];
       // auto* name0 = generate_name("outer_product_expr_0");
 
-      // auto* param1 = param[1].get();
+      // auto* param1 = param[1];
       // auto* name1 = generate_name("outer_product_expr_1");
 
       // make_indent();
@@ -527,12 +527,12 @@ bool GeneratorImpl::EmitCall(ast::CallExpression* expr) {
       //     out_ << ", ";
       //   }
 
-      //   if (!EmitExpression(params[0].get())) {
+      //   if (!EmitExpression(params[0])) {
       //     return false;
       //   }
       //   out_ << " * ";
 
-      //   if (!EmitExpression(params[1].get())) {
+      //   if (!EmitExpression(params[1])) {
       //     return false;
       //   }
       //   out_ << "[" << i << "]";
@@ -562,7 +562,7 @@ bool GeneratorImpl::EmitCall(ast::CallExpression* expr) {
         }
         first = false;
 
-        if (!EmitExpression(param.get())) {
+        if (!EmitExpression(param)) {
           return false;
         }
       }
@@ -642,7 +642,7 @@ bool GeneratorImpl::EmitCall(ast::CallExpression* expr) {
     }
     first = false;
 
-    if (!EmitExpression(param.get())) {
+    if (!EmitExpression(param)) {
       return false;
     }
   }
@@ -745,7 +745,7 @@ bool GeneratorImpl::EmitCase(ast::CaseStatement* stmt) {
       first = false;
 
       out_ << "case ";
-      if (!EmitLiteral(selector.get())) {
+      if (!EmitLiteral(selector)) {
         return false;
       }
       out_ << ":";
@@ -757,7 +757,7 @@ bool GeneratorImpl::EmitCase(ast::CaseStatement* stmt) {
   increment_indent();
 
   for (const auto& s : *(stmt->body())) {
-    if (!EmitStatement(s.get())) {
+    if (!EmitStatement(s)) {
       return false;
     }
   }
@@ -811,7 +811,7 @@ bool GeneratorImpl::EmitTypeConstructor(ast::TypeConstructorExpression* expr) {
       }
       first = false;
 
-      if (!EmitExpression(e.get())) {
+      if (!EmitExpression(e)) {
         return false;
       }
     }
@@ -1378,7 +1378,7 @@ bool GeneratorImpl::EmitEntryPointFunction(ast::Function* func) {
 
   generating_entry_point_ = true;
   for (const auto& s : *(func->body())) {
-    if (!EmitStatement(s.get())) {
+    if (!EmitStatement(s)) {
       return false;
     }
   }
@@ -1492,7 +1492,7 @@ bool GeneratorImpl::EmitLoop(ast::LoopStatement* stmt) {
       continue;
     }
 
-    if (!EmitStatement(s.get())) {
+    if (!EmitStatement(s)) {
       return false;
     }
   }
@@ -1547,7 +1547,7 @@ bool GeneratorImpl::EmitIf(ast::IfStatement* stmt) {
   }
 
   for (const auto& e : stmt->else_statements()) {
-    if (!EmitElse(e.get())) {
+    if (!EmitElse(e)) {
       return false;
     }
   }
@@ -1591,7 +1591,7 @@ bool GeneratorImpl::EmitBlock(const ast::BlockStatement* stmt) {
   increment_indent();
 
   for (const auto& s : *stmt) {
-    if (!EmitStatement(s.get())) {
+    if (!EmitStatement(s)) {
       return false;
     }
   }
@@ -1681,7 +1681,7 @@ bool GeneratorImpl::EmitSwitch(ast::SwitchStatement* stmt) {
   increment_indent();
 
   for (const auto& s : stmt->body()) {
-    if (!EmitCase(s.get())) {
+    if (!EmitCase(s)) {
       return false;
     }
   }

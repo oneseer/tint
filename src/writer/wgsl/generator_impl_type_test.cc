@@ -13,6 +13,7 @@
 // limitations under the License.
 
 #include "gtest/gtest.h"
+#include "src/ast/context.h"
 #include "src/ast/stride_decoration.h"
 #include "src/ast/struct.h"
 #include "src/ast/struct_block_decoration.h"
@@ -42,9 +43,18 @@ namespace writer {
 namespace wgsl {
 namespace {
 
-using WgslGeneratorImplTest = testing::Test;
+class WgslGeneratorImplTypeTest : public testing::Test {
+ protected:
+  template <typename T, typename... ARGS>
+  T* create(ARGS&&... args) {
+    return ast_.create<T>(std::forward<ARGS>(args)...);
+  }
 
-TEST_F(WgslGeneratorImplTest, EmitType_Alias) {
+ private:
+  ast::Context ast_;
+};
+
+TEST_F(WgslGeneratorImplTypeTest, Alias) {
   ast::type::F32Type f32;
   ast::type::AliasType alias("alias", &f32);
 
@@ -53,7 +63,7 @@ TEST_F(WgslGeneratorImplTest, EmitType_Alias) {
   EXPECT_EQ(g.result(), "alias");
 }
 
-TEST_F(WgslGeneratorImplTest, EmitType_Array) {
+TEST_F(WgslGeneratorImplTypeTest, Array) {
   ast::type::BoolType b;
   ast::type::ArrayType a(&b, 4);
 
@@ -62,10 +72,10 @@ TEST_F(WgslGeneratorImplTest, EmitType_Array) {
   EXPECT_EQ(g.result(), "array<bool, 4>");
 }
 
-TEST_F(WgslGeneratorImplTest, EmitType_Array_Decoration) {
+TEST_F(WgslGeneratorImplTypeTest, Array_Decoration) {
   ast::type::BoolType b;
   ast::ArrayDecorationList decos;
-  decos.push_back(std::make_unique<ast::StrideDecoration>(16u, Source{}));
+  decos.push_back(create<ast::StrideDecoration>(16u, Source{}));
 
   ast::type::ArrayType a(&b, 4);
   a.set_decorations(std::move(decos));
@@ -75,11 +85,11 @@ TEST_F(WgslGeneratorImplTest, EmitType_Array_Decoration) {
   EXPECT_EQ(g.result(), "[[stride(16)]] array<bool, 4>");
 }
 
-TEST_F(WgslGeneratorImplTest, EmitType_Array_MultipleDecorations) {
+TEST_F(WgslGeneratorImplTypeTest, Array_MultipleDecorations) {
   ast::type::BoolType b;
   ast::ArrayDecorationList decos;
-  decos.push_back(std::make_unique<ast::StrideDecoration>(16u, Source{}));
-  decos.push_back(std::make_unique<ast::StrideDecoration>(32u, Source{}));
+  decos.push_back(create<ast::StrideDecoration>(16u, Source{}));
+  decos.push_back(create<ast::StrideDecoration>(32u, Source{}));
 
   ast::type::ArrayType a(&b, 4);
   a.set_decorations(std::move(decos));
@@ -89,7 +99,7 @@ TEST_F(WgslGeneratorImplTest, EmitType_Array_MultipleDecorations) {
   EXPECT_EQ(g.result(), "[[stride(16)]] [[stride(32)]] array<bool, 4>");
 }
 
-TEST_F(WgslGeneratorImplTest, EmitType_RuntimeArray) {
+TEST_F(WgslGeneratorImplTypeTest, RuntimeArray) {
   ast::type::BoolType b;
   ast::type::ArrayType a(&b);
 
@@ -98,7 +108,7 @@ TEST_F(WgslGeneratorImplTest, EmitType_RuntimeArray) {
   EXPECT_EQ(g.result(), "array<bool>");
 }
 
-TEST_F(WgslGeneratorImplTest, EmitType_Bool) {
+TEST_F(WgslGeneratorImplTypeTest, Bool) {
   ast::type::BoolType b;
 
   GeneratorImpl g;
@@ -106,7 +116,7 @@ TEST_F(WgslGeneratorImplTest, EmitType_Bool) {
   EXPECT_EQ(g.result(), "bool");
 }
 
-TEST_F(WgslGeneratorImplTest, EmitType_F32) {
+TEST_F(WgslGeneratorImplTypeTest, F32) {
   ast::type::F32Type f32;
 
   GeneratorImpl g;
@@ -114,7 +124,7 @@ TEST_F(WgslGeneratorImplTest, EmitType_F32) {
   EXPECT_EQ(g.result(), "f32");
 }
 
-TEST_F(WgslGeneratorImplTest, EmitType_I32) {
+TEST_F(WgslGeneratorImplTypeTest, I32) {
   ast::type::I32Type i32;
 
   GeneratorImpl g;
@@ -122,7 +132,7 @@ TEST_F(WgslGeneratorImplTest, EmitType_I32) {
   EXPECT_EQ(g.result(), "i32");
 }
 
-TEST_F(WgslGeneratorImplTest, EmitType_Matrix) {
+TEST_F(WgslGeneratorImplTypeTest, Matrix) {
   ast::type::F32Type f32;
   ast::type::MatrixType m(&f32, 3, 2);
 
@@ -131,7 +141,7 @@ TEST_F(WgslGeneratorImplTest, EmitType_Matrix) {
   EXPECT_EQ(g.result(), "mat2x3<f32>");
 }
 
-TEST_F(WgslGeneratorImplTest, EmitType_Pointer) {
+TEST_F(WgslGeneratorImplTypeTest, Pointer) {
   ast::type::F32Type f32;
   ast::type::PointerType p(&f32, ast::StorageClass::kWorkgroup);
 
@@ -140,21 +150,19 @@ TEST_F(WgslGeneratorImplTest, EmitType_Pointer) {
   EXPECT_EQ(g.result(), "ptr<workgroup, f32>");
 }
 
-TEST_F(WgslGeneratorImplTest, EmitType_Struct) {
+TEST_F(WgslGeneratorImplTypeTest, Struct) {
   ast::type::I32Type i32;
   ast::type::F32Type f32;
 
   ast::StructMemberList members;
-  members.push_back(std::make_unique<ast::StructMember>(
-      "a", &i32, ast::StructMemberDecorationList{}));
+  members.push_back(
+      create<ast::StructMember>("a", &i32, ast::StructMemberDecorationList{}));
 
   ast::StructMemberDecorationList b_deco;
-  b_deco.push_back(
-      std::make_unique<ast::StructMemberOffsetDecoration>(4, Source{}));
-  members.push_back(
-      std::make_unique<ast::StructMember>("b", &f32, std::move(b_deco)));
+  b_deco.push_back(create<ast::StructMemberOffsetDecoration>(4, Source{}));
+  members.push_back(create<ast::StructMember>("b", &f32, std::move(b_deco)));
 
-  auto str = std::make_unique<ast::Struct>();
+  auto str = create<ast::Struct>();
   str->set_members(std::move(members));
 
   ast::type::StructType s("S", std::move(str));
@@ -164,21 +172,19 @@ TEST_F(WgslGeneratorImplTest, EmitType_Struct) {
   EXPECT_EQ(g.result(), "S");
 }
 
-TEST_F(WgslGeneratorImplTest, EmitType_StructDecl) {
+TEST_F(WgslGeneratorImplTypeTest, StructDecl) {
   ast::type::I32Type i32;
   ast::type::F32Type f32;
 
   ast::StructMemberList members;
-  members.push_back(std::make_unique<ast::StructMember>(
-      "a", &i32, ast::StructMemberDecorationList{}));
+  members.push_back(
+      create<ast::StructMember>("a", &i32, ast::StructMemberDecorationList{}));
 
   ast::StructMemberDecorationList b_deco;
-  b_deco.push_back(
-      std::make_unique<ast::StructMemberOffsetDecoration>(4, Source{}));
-  members.push_back(
-      std::make_unique<ast::StructMember>("b", &f32, std::move(b_deco)));
+  b_deco.push_back(create<ast::StructMemberOffsetDecoration>(4, Source{}));
+  members.push_back(create<ast::StructMember>("b", &f32, std::move(b_deco)));
 
-  auto str = std::make_unique<ast::Struct>();
+  auto str = create<ast::Struct>();
   str->set_members(std::move(members));
 
   ast::type::StructType s("S", std::move(str));
@@ -193,25 +199,22 @@ TEST_F(WgslGeneratorImplTest, EmitType_StructDecl) {
 )");
 }
 
-TEST_F(WgslGeneratorImplTest, EmitType_Struct_WithDecoration) {
+TEST_F(WgslGeneratorImplTypeTest, Struct_WithDecoration) {
   ast::type::I32Type i32;
   ast::type::F32Type f32;
 
   ast::StructMemberList members;
-  members.push_back(std::make_unique<ast::StructMember>(
-      "a", &i32, ast::StructMemberDecorationList{}));
+  members.push_back(
+      create<ast::StructMember>("a", &i32, ast::StructMemberDecorationList{}));
 
   ast::StructMemberDecorationList b_deco;
-  b_deco.push_back(
-      std::make_unique<ast::StructMemberOffsetDecoration>(4, Source{}));
-  members.push_back(
-      std::make_unique<ast::StructMember>("b", &f32, std::move(b_deco)));
+  b_deco.push_back(create<ast::StructMemberOffsetDecoration>(4, Source{}));
+  members.push_back(create<ast::StructMember>("b", &f32, std::move(b_deco)));
 
   ast::StructDecorationList decos;
-  decos.push_back(std::make_unique<ast::StructBlockDecoration>(Source{}));
+  decos.push_back(create<ast::StructBlockDecoration>(Source{}));
 
-  auto str =
-      std::make_unique<ast::Struct>(std::move(decos), std::move(members));
+  auto str = create<ast::Struct>(std::move(decos), std::move(members));
 
   ast::type::StructType s("S", std::move(str));
 
@@ -226,7 +229,7 @@ struct S {
 )");
 }
 
-TEST_F(WgslGeneratorImplTest, EmitType_U32) {
+TEST_F(WgslGeneratorImplTypeTest, U32) {
   ast::type::U32Type u32;
 
   GeneratorImpl g;
@@ -234,7 +237,7 @@ TEST_F(WgslGeneratorImplTest, EmitType_U32) {
   EXPECT_EQ(g.result(), "u32");
 }
 
-TEST_F(WgslGeneratorImplTest, EmitType_Vector) {
+TEST_F(WgslGeneratorImplTypeTest, Vector) {
   ast::type::F32Type f32;
   ast::type::VectorType v(&f32, 3);
 
@@ -243,7 +246,7 @@ TEST_F(WgslGeneratorImplTest, EmitType_Vector) {
   EXPECT_EQ(g.result(), "vec3<f32>");
 }
 
-TEST_F(WgslGeneratorImplTest, EmitType_Void) {
+TEST_F(WgslGeneratorImplTypeTest, Void) {
   ast::type::VoidType v;
 
   GeneratorImpl g;
@@ -261,7 +264,7 @@ inline std::ostream& operator<<(std::ostream& out, TextureData data) {
 }
 using WgslGenerator_DepthTextureTest = testing::TestWithParam<TextureData>;
 
-TEST_P(WgslGenerator_DepthTextureTest, EmitType_DepthTexture) {
+TEST_P(WgslGenerator_DepthTextureTest, DepthTexture) {
   auto param = GetParam();
 
   ast::type::DepthTextureType d(param.dim);
@@ -271,7 +274,7 @@ TEST_P(WgslGenerator_DepthTextureTest, EmitType_DepthTexture) {
   EXPECT_EQ(g.result(), param.name);
 }
 INSTANTIATE_TEST_SUITE_P(
-    WgslGeneratorImplTest,
+    WgslGeneratorImplTypeTest,
     WgslGenerator_DepthTextureTest,
     testing::Values(
         TextureData{ast::type::TextureDimension::k2d, "texture_depth_2d"},
@@ -282,7 +285,7 @@ INSTANTIATE_TEST_SUITE_P(
                     "texture_depth_cube_array"}));
 
 using WgslGenerator_SampledTextureTest = testing::TestWithParam<TextureData>;
-TEST_P(WgslGenerator_SampledTextureTest, EmitType_SampledTexture_F32) {
+TEST_P(WgslGenerator_SampledTextureTest, SampledTexture_F32) {
   auto param = GetParam();
 
   ast::type::F32Type f32;
@@ -293,7 +296,7 @@ TEST_P(WgslGenerator_SampledTextureTest, EmitType_SampledTexture_F32) {
   EXPECT_EQ(g.result(), std::string(param.name) + "<f32>");
 }
 
-TEST_P(WgslGenerator_SampledTextureTest, EmitType_SampledTexture_I32) {
+TEST_P(WgslGenerator_SampledTextureTest, SampledTexture_I32) {
   auto param = GetParam();
 
   ast::type::I32Type i32;
@@ -304,7 +307,7 @@ TEST_P(WgslGenerator_SampledTextureTest, EmitType_SampledTexture_I32) {
   EXPECT_EQ(g.result(), std::string(param.name) + "<i32>");
 }
 
-TEST_P(WgslGenerator_SampledTextureTest, EmitType_SampledTexture_U32) {
+TEST_P(WgslGenerator_SampledTextureTest, SampledTexture_U32) {
   auto param = GetParam();
 
   ast::type::U32Type u32;
@@ -315,7 +318,7 @@ TEST_P(WgslGenerator_SampledTextureTest, EmitType_SampledTexture_U32) {
   EXPECT_EQ(g.result(), std::string(param.name) + "<u32>");
 }
 INSTANTIATE_TEST_SUITE_P(
-    WgslGeneratorImplTest,
+    WgslGeneratorImplTypeTest,
     WgslGenerator_SampledTextureTest,
     testing::Values(
         TextureData{ast::type::TextureDimension::k1d, "texture_1d"},
@@ -329,7 +332,7 @@ INSTANTIATE_TEST_SUITE_P(
 
 using WgslGenerator_MultiampledTextureTest =
     testing::TestWithParam<TextureData>;
-TEST_P(WgslGenerator_MultiampledTextureTest, EmitType_MultisampledTexture_F32) {
+TEST_P(WgslGenerator_MultiampledTextureTest, MultisampledTexture_F32) {
   auto param = GetParam();
 
   ast::type::F32Type f32;
@@ -340,7 +343,7 @@ TEST_P(WgslGenerator_MultiampledTextureTest, EmitType_MultisampledTexture_F32) {
   EXPECT_EQ(g.result(), std::string(param.name) + "<f32>");
 }
 
-TEST_P(WgslGenerator_MultiampledTextureTest, EmitType_MultisampledTexture_I32) {
+TEST_P(WgslGenerator_MultiampledTextureTest, MultisampledTexture_I32) {
   auto param = GetParam();
 
   ast::type::I32Type i32;
@@ -351,7 +354,7 @@ TEST_P(WgslGenerator_MultiampledTextureTest, EmitType_MultisampledTexture_I32) {
   EXPECT_EQ(g.result(), std::string(param.name) + "<i32>");
 }
 
-TEST_P(WgslGenerator_MultiampledTextureTest, EmitType_MultisampledTexture_U32) {
+TEST_P(WgslGenerator_MultiampledTextureTest, MultisampledTexture_U32) {
   auto param = GetParam();
 
   ast::type::U32Type u32;
@@ -361,7 +364,7 @@ TEST_P(WgslGenerator_MultiampledTextureTest, EmitType_MultisampledTexture_U32) {
   ASSERT_TRUE(g.EmitType(&t)) << g.error();
   EXPECT_EQ(g.result(), std::string(param.name) + "<u32>");
 }
-INSTANTIATE_TEST_SUITE_P(WgslGeneratorImplTest,
+INSTANTIATE_TEST_SUITE_P(WgslGeneratorImplTypeTest,
                          WgslGenerator_MultiampledTextureTest,
                          testing::Values(TextureData{
                              ast::type::TextureDimension::k2d,
@@ -379,7 +382,7 @@ inline std::ostream& operator<<(std::ostream& out, StorageTextureData data) {
 }
 using WgslGenerator_StorageTextureTest =
     testing::TestWithParam<StorageTextureData>;
-TEST_P(WgslGenerator_StorageTextureTest, EmitType_StorageTexture) {
+TEST_P(WgslGenerator_StorageTextureTest, StorageTexture) {
   auto param = GetParam();
 
   ast::type::StorageTextureType t(param.dim, param.access, param.fmt);
@@ -389,7 +392,7 @@ TEST_P(WgslGenerator_StorageTextureTest, EmitType_StorageTexture) {
   EXPECT_EQ(g.result(), param.name);
 }
 INSTANTIATE_TEST_SUITE_P(
-    WgslGeneratorImplTest,
+    WgslGeneratorImplTypeTest,
     WgslGenerator_StorageTextureTest,
     testing::Values(
         StorageTextureData{
@@ -436,7 +439,7 @@ inline std::ostream& operator<<(std::ostream& out, ImageFormatData data) {
   return out;
 }
 using WgslGenerator_ImageFormatTest = testing::TestWithParam<ImageFormatData>;
-TEST_P(WgslGenerator_ImageFormatTest, EmitType_StorageTexture_ImageFormat) {
+TEST_P(WgslGenerator_ImageFormatTest, StorageTexture_ImageFormat) {
   auto param = GetParam();
 
   GeneratorImpl g;
@@ -445,7 +448,7 @@ TEST_P(WgslGenerator_ImageFormatTest, EmitType_StorageTexture_ImageFormat) {
 }
 
 INSTANTIATE_TEST_SUITE_P(
-    WgslGeneratorImplTest,
+    WgslGeneratorImplTypeTest,
     WgslGenerator_ImageFormatTest,
     testing::Values(
         ImageFormatData{ast::type::ImageFormat::kR8Unorm, "r8unorm"},
@@ -486,7 +489,7 @@ INSTANTIATE_TEST_SUITE_P(
         ImageFormatData{ast::type::ImageFormat::kRgba32Sint, "rgba32sint"},
         ImageFormatData{ast::type::ImageFormat::kRgba32Float, "rgba32float"}));
 
-TEST_F(WgslGeneratorImplTest, EmitType_Sampler) {
+TEST_F(WgslGeneratorImplTypeTest, Sampler) {
   ast::type::SamplerType sampler(ast::type::SamplerKind::kSampler);
 
   GeneratorImpl g;
@@ -494,7 +497,7 @@ TEST_F(WgslGeneratorImplTest, EmitType_Sampler) {
   EXPECT_EQ(g.result(), "sampler");
 }
 
-TEST_F(WgslGeneratorImplTest, EmitType_SamplerComparison) {
+TEST_F(WgslGeneratorImplTypeTest, SamplerComparison) {
   ast::type::SamplerType sampler(ast::type::SamplerKind::kComparisonSampler);
 
   GeneratorImpl g;
