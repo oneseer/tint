@@ -20,9 +20,9 @@ namespace writer {
 namespace wgsl {
 namespace {
 
-using WgslGeneratorImplTest = testing::Test;
+using WgslGeneratorImplIdentifierTest = testing::Test;
 
-TEST_F(WgslGeneratorImplTest, EmitIdentifierExpression_Single) {
+TEST_F(WgslGeneratorImplIdentifierTest, EmitExpression_Single) {
   ast::IdentifierExpression i("glsl");
 
   GeneratorImpl g;

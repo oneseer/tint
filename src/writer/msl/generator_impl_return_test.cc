@@ -19,6 +19,7 @@
 #include "src/ast/identifier_expression.h"
 #include "src/ast/module.h"
 #include "src/ast/return_statement.h"
+#include "src/context.h"
 #include "src/writer/msl/generator_impl.h"
 
 namespace tint {
@@ -26,25 +27,31 @@ namespace writer {
 namespace msl {
 namespace {
 
-using MslGeneratorImplTest = testing::Test;
+class MslGeneratorImplReturnTest : public testing::Test {
+ protected:
+  template <typename T, typename... ARGS>
+  T* create(ARGS&&... args) {
+    return ast_.create<T>(std::forward<ARGS>(args)...);
+  }
 
-TEST_F(MslGeneratorImplTest, Emit_Return) {
+  ast::Context ast_;
+  ast::Module m;
+  GeneratorImpl g{&m};
+};
+
+TEST_F(MslGeneratorImplReturnTest, Emit) {
   ast::ReturnStatement r;
 
-  ast::Module m;
-  GeneratorImpl g(&m);
   g.increment_indent();
 
   ASSERT_TRUE(g.EmitStatement(&r)) << g.error();
   EXPECT_EQ(g.result(), "  return;\n");
 }
 
-TEST_F(MslGeneratorImplTest, Emit_ReturnWithValue) {
-  auto expr = std::make_unique<ast::IdentifierExpression>("expr");
+TEST_F(MslGeneratorImplReturnTest, EmitWithValue) {
+  auto expr = create<ast::IdentifierExpression>("expr");
   ast::ReturnStatement r(std::move(expr));
 
-  ast::Module m;
-  GeneratorImpl g(&m);
   g.increment_indent();
 
   ASSERT_TRUE(g.EmitStatement(&r)) << g.error();

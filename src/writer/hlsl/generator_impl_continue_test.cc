@@ -24,9 +24,9 @@ namespace writer {
 namespace hlsl {
 namespace {
 
-using HlslGeneratorImplTest_Continue = TestHelper;
+using HlslGeneratorImplContinueTest = TestHelper;
 
-TEST_F(HlslGeneratorImplTest_Continue, Emit_Continue) {
+TEST_F(HlslGeneratorImplContinueTest, Emit) {
   ast::ContinueStatement c;
 
   gen().increment_indent();

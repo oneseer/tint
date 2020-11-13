@@ -21,16 +21,15 @@ namespace writer {
 namespace hlsl {
 namespace {
 
-using HlslGeneratorImplTest_Identifier = TestHelper;
+using HlslGeneratorImplIdentifierTest = TestHelper;
 
-TEST_F(HlslGeneratorImplTest_Identifier, EmitIdentifierExpression) {
+TEST_F(HlslGeneratorImplIdentifierTest, EmitExpression) {
   ast::IdentifierExpression i("foo");
   ASSERT_TRUE(gen().EmitExpression(pre(), out(), &i)) << gen().error();
   EXPECT_EQ(result(), "foo");
 }
 
-TEST_F(HlslGeneratorImplTest_Identifier,
-       EmitIdentifierExpression_Single_WithCollision) {
+TEST_F(HlslGeneratorImplIdentifierTest, EmitExpression_Single_WithCollision) {
   ast::IdentifierExpression i("virtual");
   ASSERT_TRUE(gen().EmitExpression(pre(), out(), &i)) << gen().error();
   EXPECT_EQ(result(), "virtual_tint_0");

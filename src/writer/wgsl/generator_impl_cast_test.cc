@@ -15,6 +15,7 @@
 #include <memory>
 
 #include "gtest/gtest.h"
+#include "src/ast/context.h"
 #include "src/ast/identifier_expression.h"
 #include "src/ast/type/f32_type.h"
 #include "src/ast/type_constructor_expression.h"
@@ -25,17 +26,25 @@ namespace writer {
 namespace wgsl {
 namespace {
 
-using WgslGeneratorImplTest = testing::Test;
+class WgslGeneratorImplCastTest : public testing::Test {
+ protected:
+  template <typename T, typename... ARGS>
+  T* create(ARGS&&... args) {
+    return ast_.create<T>(std::forward<ARGS>(args)...);
+  }
 
-TEST_F(WgslGeneratorImplTest, EmitExpression_Cast) {
+  ast::Context ast_;
+  GeneratorImpl g;
+};
+
+TEST_F(WgslGeneratorImplCastTest, EmitExpression) {
   ast::type::F32Type f32;
 
   ast::ExpressionList params;
-  params.push_back(std::make_unique<ast::IdentifierExpression>("id"));
+  params.push_back(create<ast::IdentifierExpression>("id"));
 
   ast::TypeConstructorExpression cast(&f32, std::move(params));
 
-  GeneratorImpl g;
   ASSERT_TRUE(g.EmitExpression(&cast)) << g.error();
   EXPECT_EQ(g.result(), "f32(id)");
 }

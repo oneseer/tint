@@ -24,9 +24,9 @@ namespace writer {
 namespace hlsl {
 namespace {
 
-using HlslGeneratorImplTest_Break = TestHelper;
+using HlslGeneratorImplBreakTest = TestHelper;
 
-TEST_F(HlslGeneratorImplTest_Break, Emit_Break) {
+TEST_F(HlslGeneratorImplBreakTest, Emit) {
   ast::BreakStatement b;
 
   gen().increment_indent();

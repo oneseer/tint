@@ -24,9 +24,9 @@ namespace writer {
 namespace wgsl {
 namespace {
 
-using WgslGeneratorImplTest = testing::Test;
+using WgslGeneratorImplBreakTest = testing::Test;
 
-TEST_F(WgslGeneratorImplTest, Emit_Break) {
+TEST_F(WgslGeneratorImplBreakTest, Emit) {
   ast::BreakStatement b;
 
   GeneratorImpl g;
