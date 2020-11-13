@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5af24d45_a2b9bffb",
+        "filename": "src/ast/test_helper.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-13T21:36:09Z",
+      "side": 1,
+      "message": "Will this cause issue if we want to use the ast::Builder in the test files as they both have `create`? Would it be better to `public ast::Builder` into the test base?",
+      "revId": "07fac297a9ba7f0dd63cc87a2f54fd55de8698ba",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
