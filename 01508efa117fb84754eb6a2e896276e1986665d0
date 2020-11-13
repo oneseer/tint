@@ -18,6 +18,91 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "87e04dc6_c346f783",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-11-13T15:17:32Z",
+      "side": 1,
+      "message": "There\u0027s a couple of things I would have done differently, but nothing to be concerned about.\n\nI filed https://bugs.chromium.org/p/tint/issues/detail?id\u003d323 for followup.\n\nLGTM with nits for the spelling things that Ben found.",
+      "revId": "01508efa117fb84754eb6a2e896276e1986665d0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e51e9f1_44088b21",
+        "filename": "src/namer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-11-13T15:17:32Z",
+      "side": 1,
+      "message": "You could save space for the NoopNamer case by having it only use a set rather than map.\nBut we probably don\u0027t care that much. ??",
+      "revId": "01508efa117fb84754eb6a2e896276e1986665d0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e1145f2_9aabb151",
+        "filename": "src/writer/hlsl/generator_impl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-11-13T15:17:32Z",
+      "side": 1,
+      "message": "I presume the context has to be non-null.",
+      "revId": "01508efa117fb84754eb6a2e896276e1986665d0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab676759_d3d994f4",
+        "filename": "src/writer/hlsl/generator_impl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-11-13T15:17:32Z",
+      "side": 1,
+      "message": "The context has to be non-null, and it\u0027s never changing, so I would make it a reference, intialized at construction time.:\n\nContext\u0026 ctx;\n\n\nI filed https://bugs.chromium.org/p/tint/issues/detail?id\u003d323 to revisit this.",
+      "revId": "01508efa117fb84754eb6a2e896276e1986665d0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37c9d929_5c196107",
+        "filename": "src/writer/hlsl/test_helper.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-11-13T15:17:32Z",
+      "side": 1,
+      "message": "I probably would have made these protected.  But it makes no difference in the test code we have.",
+      "revId": "01508efa117fb84754eb6a2e896276e1986665d0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2512109d_e1cc963e",
@@ -37,6 +122,40 @@
         "endLine": 1106,
         "endChar": 31
       },
+      "revId": "01508efa117fb84754eb6a2e896276e1986665d0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c9af6c4_6f0ade03",
+        "filename": "src/writer/msl/test_helper.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-11-13T15:17:32Z",
+      "side": 1,
+      "message": "I\u0027d probably make these protected. But it makes no difference in the test code we have.",
+      "revId": "01508efa117fb84754eb6a2e896276e1986665d0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1f5b4fe_0c597360",
+        "filename": "src/writer/spirv/builder.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-11-13T15:17:32Z",
+      "side": 1,
+      "message": "I\u0027d probably make this a reference, initialized upon construction.\n\nContext\u0026 ctx_;",
       "revId": "01508efa117fb84754eb6a2e896276e1986665d0",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
