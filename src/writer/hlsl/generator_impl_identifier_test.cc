@@ -26,14 +26,7 @@ using HlslGeneratorImplTest_Identifier = TestHelper;
 TEST_F(HlslGeneratorImplTest_Identifier, EmitIdentifierExpression) {
   ast::IdentifierExpression i("foo");
   ASSERT_TRUE(gen.EmitExpression(pre, out, &i)) << gen.error();
-  EXPECT_EQ(result(), "foo");
-}
-
-TEST_F(HlslGeneratorImplTest_Identifier,
-       EmitIdentifierExpression_Single_WithCollision) {
-  ast::IdentifierExpression i("virtual");
-  ASSERT_TRUE(gen.EmitExpression(pre, out, &i)) << gen.error();
-  EXPECT_EQ(result(), "virtual_tint_0");
+  EXPECT_EQ(result(), "test_foo");
 }
 
 }  // namespace

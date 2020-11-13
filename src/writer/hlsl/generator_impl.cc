@@ -102,6 +102,18 @@ uint32_t convert_swizzle_to_index(const std::string& swizzle) {
   return 0;
 }
 
+bool is_swizzle(const std::string& name) {
+  for (size_t i = 0; i < name.size(); i++) {
+    char ch = name[i];
+    if (ch == 'r' || ch == 'g' || ch == 'b' || ch == 'a' || ch == 'x' ||
+        ch == 'y' || ch == 'z' || ch == 'w') {
+      continue;
+    }
+    return false;
+  }
+  return true;
+}
+
 }  // namespace
 
 GeneratorImpl::GeneratorImpl(Context* ctx, ast::Module* module)
@@ -177,14 +189,14 @@ void GeneratorImpl::register_global(ast::Variable* global) {
 std::string GeneratorImpl::generate_name(const std::string& prefix) {
   std::string name = prefix;
   uint32_t i = 0;
-  while (namer_.IsMapped(name) || namer_.IsRemapped(name)) {
+  while (ctx_->namer()->IsMapped(name)) {
     name = prefix + "_" + std::to_string(i);
     ++i;
   }
-  namer_.RegisterRemappedName(name);
-  return name;
+  return ctx_->namer()->NameFor(name);
 }
 
+// Note, the name returned from here has already been run through the namer.
 std::string GeneratorImpl::current_ep_var_name(VarType type) {
   std::string name = "";
   switch (type) {
@@ -196,9 +208,9 @@ std::string GeneratorImpl::current_ep_var_name(VarType type) {
       break;
     }
     case VarType::kOut: {
-      auto outit = ep_name_to_out_data_.find(current_ep_name_);
-      if (outit != ep_name_to_out_data_.end()) {
-        name = outit->second.var_name;
+      auto out_it = ep_name_to_out_data_.find(current_ep_name_);
+      if (out_it != ep_name_to_out_data_.end()) {
+        name = out_it->second.var_name;
       }
       break;
     }
@@ -224,7 +236,7 @@ bool GeneratorImpl::EmitConstructedType(std::ostream& out,
     if (!EmitType(out, alias->type(), "")) {
       return false;
     }
-    out << " " << namer_.NameFor(alias->name()) << ";" << std::endl;
+    out << " " << ctx_->namer()->NameFor(alias->name()) << ";" << std::endl;
   } else if (ty->IsStruct()) {
     auto* str = ty->AsStruct();
     if (!EmitStructType(out, str, str->name())) {
@@ -642,7 +654,7 @@ bool GeneratorImpl::EmitCall(std::ostream& pre,
   }
 
   auto name = ident->name();
-  auto it = ep_func_name_remapped_.find(current_ep_name_ + "_" + name);
+  auto it = ep_func_name_remapped_.find(name + "_" + current_ep_name_);
   if (it != ep_func_name_remapped_.end()) {
     name = it->second;
   }
@@ -653,7 +665,7 @@ bool GeneratorImpl::EmitCall(std::ostream& pre,
     return false;
   }
 
-  out << name << "(";
+  out << ctx_->namer()->NameFor(name) << "(";
 
   bool first = true;
   if (has_referenced_in_var_needing_struct(func)) {
@@ -921,9 +933,15 @@ bool GeneratorImpl::EmitIdentifier(std::ostream&,
         return false;
       }
       out << name << ".";
+
+      // Special case swizzles
+      if (var->type()->UnwrapAll()->IsVector() && is_swizzle(ident->name())) {
+        out << ident->name();
+        return true;
+      }
     }
   }
-  out << namer_.NameFor(ident->name());
+  out << ctx_->namer()->NameFor(ident->name());
 
   return true;
 }
@@ -1081,10 +1099,11 @@ bool GeneratorImpl::EmitFunctionInternal(std::ostream& out,
   out << " ";
 
   if (emit_duplicate_functions) {
-    name = generate_name(name + "_" + ep_name);
-    ep_func_name_remapped_[ep_name + "_" + func->name()] = name;
+    auto gen_name = func->name() + "_" + ep_name;
+    name = generate_name(gen_name);
+    ep_func_name_remapped_[gen_name] = gen_name;
   } else {
-    name = namer_.NameFor(name);
+    name = ctx_->namer()->NameFor(name);
   }
 
   out << name << "(";
@@ -1125,7 +1144,7 @@ bool GeneratorImpl::EmitFunctionInternal(std::ostream& out,
     }
     // Array name is output as part of the type
     if (!v->type()->IsArray()) {
-      out << " " << v->name();
+      out << " " << ctx_->namer()->NameFor(v->name());
     }
   }
 
@@ -1194,8 +1213,9 @@ bool GeneratorImpl::EmitEntryPointData(
     if (type->IsStruct()) {
       auto* strct = type->AsStruct();
 
-      out << "ConstantBuffer<" << strct->name() << "> " << var->name()
-          << " : register(b" << binding->value() << ");" << std::endl;
+      out << "ConstantBuffer<" << ctx_->namer()->NameFor(strct->name()) << "> "
+          << ctx_->namer()->NameFor(var->name()) << " : register(b"
+          << binding->value() << ");" << std::endl;
     } else {
       // TODO(dsinclair): There is outstanding spec work to require all uniform
       // buffers to be [[block]] decorated, which means structs. This is
@@ -1210,7 +1230,7 @@ bool GeneratorImpl::EmitEntryPointData(
       if (!EmitType(out, type, "")) {
         return false;
       }
-      out << " " << var->name() << ";" << std::endl;
+      out << " " << ctx_->namer()->NameFor(var->name()) << ";" << std::endl;
       decrement_indent();
       out << "};" << std::endl;
     }
@@ -1242,8 +1262,8 @@ bool GeneratorImpl::EmitEntryPointData(
     if (ac->IsReadWrite()) {
       out << "RW";
     }
-    out << "ByteAddressBuffer " << var->name() << " : register(u"
-        << binding->value() << ");" << std::endl;
+    out << "ByteAddressBuffer " << ctx_->namer()->NameFor(var->name())
+        << " : register(u" << binding->value() << ");" << std::endl;
     emitted_storagebuffer = true;
   }
   if (emitted_storagebuffer) {
@@ -1270,7 +1290,7 @@ bool GeneratorImpl::EmitEntryPointData(
         return false;
       }
 
-      out << " " << var->name() << " : ";
+      out << " " << ctx_->namer()->NameFor(var->name()) << " : ";
       if (deco->IsLocation()) {
         if (func->pipeline_stage() == ast::PipelineStage::kCompute) {
           error_ = "invalid location variable for pipeline stage";
@@ -1315,7 +1335,7 @@ bool GeneratorImpl::EmitEntryPointData(
         return false;
       }
 
-      out << " " << var->name() << " : ";
+      out << " " << ctx_->namer()->NameFor(var->name()) << " : ";
 
       if (deco->IsLocation()) {
         auto loc = deco->AsLocation()->value();
@@ -1397,7 +1417,7 @@ bool GeneratorImpl::EmitEntryPointFunction(std::ostream& out,
   } else {
     out << "void";
   }
-  out << " " << namer_.NameFor(current_ep_name_) << "(";
+  out << " " << ctx_->namer()->NameFor(current_ep_name_) << "(";
 
   auto in_data = ep_name_to_in_data_.find(current_ep_name_);
   if (in_data != ep_name_to_in_data_.end()) {
@@ -1486,8 +1506,8 @@ bool GeneratorImpl::EmitZeroValue(std::ostream& out, ast::type::Type* type) {
 bool GeneratorImpl::EmitLoop(std::ostream& out, ast::LoopStatement* stmt) {
   loop_emission_counter_++;
 
-  std::string guard = namer_.NameFor("tint_hlsl_is_first_" +
-                                     std::to_string(loop_emission_counter_));
+  std::string guard = ctx_->namer()->NameFor(
+      "tint_hlsl_is_first_" + std::to_string(loop_emission_counter_));
 
   if (stmt->has_continuing()) {
     make_indent(out);
@@ -1547,7 +1567,7 @@ bool GeneratorImpl::EmitLoop(std::ostream& out, ast::LoopStatement* stmt) {
       }
       out << pre.str();
 
-      out << var->name() << " = ";
+      out << ctx_->namer()->NameFor(var->name()) << " = ";
       if (var->constructor() != nullptr) {
         out << constructor_out.str();
       } else {
@@ -1703,6 +1723,7 @@ bool GeneratorImpl::EmitStorageBufferAccessor(std::ostream& pre,
     error_ = "error emitting storage buffer access";
     return false;
   }
+  buffer_name = ctx_->namer()->NameFor(buffer_name);
 
   auto idx = generate_storage_buffer_index_expression(pre, expr);
   if (idx.empty()) {
@@ -1834,6 +1855,18 @@ bool GeneratorImpl::EmitMemberAccessor(std::ostream& pre,
     return false;
   }
   out << ".";
+
+  // Handle swizzles separate. We don't want to run the swizzle through the
+  // namer, so catch it here and emit it.
+  if (expr->structure()->result_type()->UnwrapAll()->IsVector() &&
+      expr->member()->IsIdentifier()) {
+    auto* ident = expr->member()->AsIdentifier();
+    if (is_swizzle(ident->name())) {
+      out << ident->name();
+      return true;
+    }
+  }
+
   return EmitExpression(pre, out, expr->member());
 }
 
@@ -1945,7 +1978,7 @@ bool GeneratorImpl::EmitType(std::ostream& out,
                              const std::string& name) {
   if (type->IsAlias()) {
     auto* alias = type->AsAlias();
-    out << namer_.NameFor(alias->name());
+    out << ctx_->namer()->NameFor(alias->name());
   } else if (type->IsArray()) {
     auto* ary = type->AsArray();
 
@@ -1966,7 +1999,7 @@ bool GeneratorImpl::EmitType(std::ostream& out,
       return false;
     }
     if (!name.empty()) {
-      out << " " << namer_.NameFor(name);
+      out << " " << ctx_->namer()->NameFor(name);
     }
     for (uint32_t size : sizes) {
       out << "[" << size << "]";
@@ -1997,7 +2030,7 @@ bool GeneratorImpl::EmitType(std::ostream& out,
     }
     out << "State";
   } else if (type->IsStruct()) {
-    out << type->AsStruct()->name();
+    out << ctx_->namer()->NameFor(type->AsStruct()->name());
   } else if (type->IsTexture()) {
     auto* tex = type->AsTexture();
     if (tex->IsStorage()) {
@@ -2057,7 +2090,7 @@ bool GeneratorImpl::EmitStructType(std::ostream& out,
   // TODO(dsinclair): Block decoration?
   // if (str->impl()->decoration() != ast::StructDecoration::kNone) {
   // }
-  out << "struct " << name << " {" << std::endl;
+  out << "struct " << ctx_->namer()->NameFor(name) << " {" << std::endl;
 
   increment_indent();
   for (const auto& mem : str->impl()->members()) {
@@ -2070,7 +2103,7 @@ bool GeneratorImpl::EmitStructType(std::ostream& out,
     }
     // Array member name will be output with the type
     if (!mem->type()->IsArray()) {
-      out << " " << namer_.NameFor(mem->name());
+      out << " " << ctx_->namer()->NameFor(mem->name());
     }
     out << ";" << std::endl;
   }
@@ -2133,7 +2166,7 @@ bool GeneratorImpl::EmitVariable(std::ostream& out,
     return false;
   }
   if (!var->type()->IsArray()) {
-    out << " " << var->name();
+    out << " " << ctx_->namer()->NameFor(var->name());
   }
   out << constructor_out.str() << ";" << std::endl;
 
@@ -2179,8 +2212,8 @@ bool GeneratorImpl::EmitProgramConstVariable(std::ostream& out,
     if (!EmitType(out, var->type(), var->name())) {
       return false;
     }
-    out << " " << var->name() << " = WGSL_SPEC_CONSTANT_" << const_id << ";"
-        << std::endl;
+    out << " " << ctx_->namer()->NameFor(var->name())
+        << " = WGSL_SPEC_CONSTANT_" << const_id << ";" << std::endl;
     out << "#undef WGSL_SPEC_CONSTANT_" << const_id << std::endl;
   } else {
     out << "static const ";
@@ -2188,7 +2221,7 @@ bool GeneratorImpl::EmitProgramConstVariable(std::ostream& out,
       return false;
     }
     if (!var->type()->IsArray()) {
-      out << " " << var->name();
+      out << " " << ctx_->namer()->NameFor(var->name());
     }
 
     if (var->constructor() != nullptr) {

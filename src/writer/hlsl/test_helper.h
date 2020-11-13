@@ -15,12 +15,14 @@
 #ifndef SRC_WRITER_HLSL_TEST_HELPER_H_
 #define SRC_WRITER_HLSL_TEST_HELPER_H_
 
+#include <memory>
 #include <sstream>
 #include <string>
 
 #include "gtest/gtest.h"
 #include "src/ast/module.h"
 #include "src/context.h"
+#include "src/test_namer.h"
 #include "src/type_determiner.h"
 #include "src/writer/hlsl/generator_impl.h"
 
@@ -32,7 +34,11 @@ namespace hlsl {
 template <typename T>
 class TestHelperBase : public T {
  public:
-  TestHelperBase() : td(&ctx, &mod), gen(&ctx, &mod) {}
+  TestHelperBase()
+      : ctx(std::make_unique<test::TestNamer>()),
+        td(&ctx, &mod),
+        gen(&ctx, &mod) {}
+
   ~TestHelperBase() = default;
 
   /// @returns the result string
