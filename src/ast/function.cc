@@ -29,23 +29,23 @@ Function::Function() = default;
 Function::Function(const std::string& name,
                    VariableList params,
                    type::Type* return_type,
-                   std::unique_ptr<BlockStatement> body)
+                   BlockStatement* body)
     : Node(),
       name_(name),
       params_(std::move(params)),
       return_type_(return_type),
-      body_(std::move(body)) {}
+      body_(body) {}
 
 Function::Function(const Source& source,
                    const std::string& name,
                    VariableList params,
                    type::Type* return_type,
-                   std::unique_ptr<BlockStatement> body)
+                   BlockStatement* body)
     : Node(source),
       name_(name),
       params_(std::move(params)),
       return_type_(return_type),
-      body_(std::move(body)) {}
+      body_(body) {}
 
 Function::Function(Function&&) = default;
 
@@ -88,7 +88,7 @@ Function::referenced_location_variables() const {
     }
     for (auto& deco : var->AsDecorated()->decorations()) {
       if (deco->IsLocation()) {
-        ret.push_back({var, deco.get()->AsLocation()});
+        ret.push_back({var, deco->AsLocation()});
         break;
       }
     }
@@ -162,7 +162,7 @@ Function::referenced_builtin_variables() const {
     }
     for (auto& deco : var->AsDecorated()->decorations()) {
       if (deco->IsBuiltin()) {
-        ret.push_back({var, deco.get()->AsBuiltin()});
+        ret.push_back({var, deco->AsBuiltin()});
         break;
       }
     }

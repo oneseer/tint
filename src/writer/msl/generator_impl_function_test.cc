@@ -45,7 +45,6 @@
 #include "src/ast/type/void_type.h"
 #include "src/ast/variable.h"
 #include "src/ast/variable_decl_statement.h"
-#include "src/context.h"
 #include "src/type_determiner.h"
 #include "src/writer/msl/generator_impl.h"
 #include "src/writer/msl/test_helper.h"
@@ -62,10 +61,10 @@ TEST_F(MslGeneratorImplTest, Emit_Function) {
 
   auto body = create<ast::BlockStatement>();
   body->append(create<ast::ReturnStatement>());
-  auto func = create<ast::Function>("my_func", ast::VariableList{}, &void_type,
-                                    std::move(body));
+  auto func =
+      create<ast::Function>("my_func", ast::VariableList{}, &void_type, body);
 
-  mod.AddFunction(std::move(func));
+  mod.AddFunction(func);
   gen.increment_indent();
 
   ASSERT_TRUE(gen.Generate()) << gen.error();
@@ -83,10 +82,10 @@ TEST_F(MslGeneratorImplTest, Emit_Function_Name_Collision) {
 
   auto body = create<ast::BlockStatement>();
   body->append(create<ast::ReturnStatement>());
-  auto func = create<ast::Function>("main", ast::VariableList{}, &void_type,
-                                    std::move(body));
+  auto func =
+      create<ast::Function>("main", ast::VariableList{}, &void_type, body);
 
-  mod.AddFunction(std::move(func));
+  mod.AddFunction(func);
   gen.increment_indent();
 
   ASSERT_TRUE(gen.Generate()) << gen.error();
@@ -111,10 +110,10 @@ TEST_F(MslGeneratorImplTest, Emit_Function_WithParams) {
 
   auto body = create<ast::BlockStatement>();
   body->append(create<ast::ReturnStatement>());
-  auto func = create<ast::Function>("my_func", std::move(params), &void_type,
-                                    std::move(body));
+  auto func =
+      create<ast::Function>("my_func", std::move(params), &void_type, body);
 
-  mod.AddFunction(std::move(func));
+  mod.AddFunction(func);
   gen.increment_indent();
 
   ASSERT_TRUE(gen.Generate()) << gen.error();
@@ -143,8 +142,8 @@ TEST_F(MslGeneratorImplTest, Emit_FunctionDecoration_EntryPoint_WithInOutVars) {
   decos.push_back(create<ast::LocationDecoration>(1, Source{}));
   bar_var->set_decorations(std::move(decos));
 
-  td.RegisterVariableForTesting(foo_var.get());
-  td.RegisterVariableForTesting(bar_var.get());
+  td.RegisterVariableForTesting(foo_var);
+  td.RegisterVariableForTesting(bar_var);
 
   mod.AddGlobalVariable(std::move(foo_var));
   mod.AddGlobalVariable(std::move(bar_var));
@@ -155,13 +154,12 @@ TEST_F(MslGeneratorImplTest, Emit_FunctionDecoration_EntryPoint_WithInOutVars) {
       create<ast::IdentifierExpression>("bar"),
       create<ast::IdentifierExpression>("foo")));
   body->append(create<ast::ReturnStatement>());
-
-  auto func = create<ast::Function>("frag_main", std::move(params), &void_type,
-                                    std::move(body));
+  auto func =
+      create<ast::Function>("frag_main", std::move(params), &void_type, body);
   func->add_decoration(
       create<ast::StageDecoration>(ast::PipelineStage::kFragment, Source{}));
 
-  mod.AddFunction(std::move(func));
+  mod.AddFunction(func);
 
   ASSERT_TRUE(td.Determine()) << td.error();
 
@@ -205,8 +203,8 @@ TEST_F(MslGeneratorImplTest,
       create<ast::BuiltinDecoration>(ast::Builtin::kFragDepth, Source{}));
   depth_var->set_decorations(std::move(decos));
 
-  td.RegisterVariableForTesting(coord_var.get());
-  td.RegisterVariableForTesting(depth_var.get());
+  td.RegisterVariableForTesting(coord_var);
+  td.RegisterVariableForTesting(depth_var);
 
   mod.AddGlobalVariable(std::move(coord_var));
   mod.AddGlobalVariable(std::move(depth_var));
@@ -219,13 +217,12 @@ TEST_F(MslGeneratorImplTest,
           create<ast::IdentifierExpression>("coord"),
           create<ast::IdentifierExpression>("x"))));
   body->append(create<ast::ReturnStatement>());
-
-  auto func = create<ast::Function>("frag_main", std::move(params), &void_type,
-                                    std::move(body));
+  auto func =
+      create<ast::Function>("frag_main", std::move(params), &void_type, body);
   func->add_decoration(
       create<ast::StageDecoration>(ast::PipelineStage::kFragment, Source{}));
 
-  mod.AddFunction(std::move(func));
+  mod.AddFunction(func);
 
   ASSERT_TRUE(td.Determine()) << td.error();
 
@@ -258,7 +255,7 @@ TEST_F(MslGeneratorImplTest, Emit_FunctionDecoration_EntryPoint_With_Uniform) {
   decos.push_back(create<ast::SetDecoration>(1, Source{}));
   coord_var->set_decorations(std::move(decos));
 
-  td.RegisterVariableForTesting(coord_var.get());
+  td.RegisterVariableForTesting(coord_var);
 
   mod.AddGlobalVariable(std::move(coord_var));
 
@@ -269,15 +266,14 @@ TEST_F(MslGeneratorImplTest, Emit_FunctionDecoration_EntryPoint_With_Uniform) {
       create<ast::IdentifierExpression>("x")));
 
   auto body = create<ast::BlockStatement>();
-  body->append(create<ast::VariableDeclStatement>(std::move(var)));
+  body->append(create<ast::VariableDeclStatement>(var));
   body->append(create<ast::ReturnStatement>());
-
-  auto func = create<ast::Function>("frag_main", std::move(params), &void_type,
-                                    std::move(body));
+  auto func =
+      create<ast::Function>("frag_main", std::move(params), &void_type, body);
   func->add_decoration(
       create<ast::StageDecoration>(ast::PipelineStage::kFragment, Source{}));
 
-  mod.AddFunction(std::move(func));
+  mod.AddFunction(func);
 
   ASSERT_TRUE(td.Determine()) << td.error();
 
@@ -323,7 +319,7 @@ TEST_F(MslGeneratorImplTest,
   decos.push_back(create<ast::SetDecoration>(1, Source{}));
   coord_var->set_decorations(std::move(decos));
 
-  td.RegisterVariableForTesting(coord_var.get());
+  td.RegisterVariableForTesting(coord_var);
 
   mod.AddGlobalVariable(std::move(coord_var));
 
@@ -334,15 +330,14 @@ TEST_F(MslGeneratorImplTest,
       create<ast::IdentifierExpression>("b")));
 
   auto body = create<ast::BlockStatement>();
-  body->append(create<ast::VariableDeclStatement>(std::move(var)));
+  body->append(create<ast::VariableDeclStatement>(var));
   body->append(create<ast::ReturnStatement>());
-
-  auto func = create<ast::Function>("frag_main", std::move(params), &void_type,
-                                    std::move(body));
+  auto func =
+      create<ast::Function>("frag_main", std::move(params), &void_type, body);
   func->add_decoration(
       create<ast::StageDecoration>(ast::PipelineStage::kFragment, Source{}));
 
-  mod.AddFunction(std::move(func));
+  mod.AddFunction(func);
 
   ASSERT_TRUE(td.Determine()) << td.error();
   ASSERT_TRUE(gen.Generate()) << gen.error();
@@ -392,27 +387,25 @@ TEST_F(MslGeneratorImplTest,
   decos.push_back(create<ast::SetDecoration>(1, Source{}));
   coord_var->set_decorations(std::move(decos));
 
-  td.RegisterVariableForTesting(coord_var.get());
+  td.RegisterVariableForTesting(coord_var);
 
   mod.AddGlobalVariable(std::move(coord_var));
 
   ast::VariableList params;
-
   auto var = create<ast::Variable>("v", ast::StorageClass::kFunction, &f32);
   var->set_constructor(create<ast::MemberAccessorExpression>(
       create<ast::IdentifierExpression>("coord"),
       create<ast::IdentifierExpression>("b")));
 
   auto body = create<ast::BlockStatement>();
-  body->append(create<ast::VariableDeclStatement>(std::move(var)));
+  body->append(create<ast::VariableDeclStatement>(var));
   body->append(create<ast::ReturnStatement>());
-
-  auto func = create<ast::Function>("frag_main", std::move(params), &void_type,
-                                    std::move(body));
+  auto func =
+      create<ast::Function>("frag_main", std::move(params), &void_type, body);
   func->add_decoration(
       create<ast::StageDecoration>(ast::PipelineStage::kFragment, Source{}));
 
-  mod.AddFunction(std::move(func));
+  mod.AddFunction(func);
 
   ASSERT_TRUE(td.Determine()) << td.error();
 
@@ -455,13 +448,13 @@ TEST_F(
   decos.push_back(create<ast::LocationDecoration>(0, Source{}));
   val_var->set_decorations(std::move(decos));
 
-  td.RegisterVariableForTesting(foo_var.get());
-  td.RegisterVariableForTesting(bar_var.get());
-  td.RegisterVariableForTesting(val_var.get());
+  td.RegisterVariableForTesting(foo_var);
+  td.RegisterVariableForTesting(bar_var);
+  td.RegisterVariableForTesting(val_var);
 
-  mod.AddGlobalVariable(std::move(foo_var));
-  mod.AddGlobalVariable(std::move(bar_var));
-  mod.AddGlobalVariable(std::move(val_var));
+  mod.AddGlobalVariable(foo_var);
+  mod.AddGlobalVariable(bar_var);
+  mod.AddGlobalVariable(val_var);
 
   ast::VariableList params;
   params.push_back(
@@ -476,8 +469,8 @@ TEST_F(
       create<ast::IdentifierExpression>("param")));
   body->append(
       create<ast::ReturnStatement>(create<ast::IdentifierExpression>("foo")));
-  auto sub_func = create<ast::Function>("sub_func", std::move(params), &f32,
-                                        std::move(body));
+  auto sub_func =
+      create<ast::Function>("sub_func", std::move(params), &f32, body);
 
   mod.AddFunction(std::move(sub_func));
 
@@ -491,8 +484,8 @@ TEST_F(
       create<ast::CallExpression>(create<ast::IdentifierExpression>("sub_func"),
                                   std::move(expr))));
   body->append(create<ast::ReturnStatement>());
-  auto func_1 = create<ast::Function>("ep_1", std::move(params), &void_type,
-                                      std::move(body));
+  auto func_1 =
+      create<ast::Function>("ep_1", std::move(params), &void_type, body);
   func_1->add_decoration(
       create<ast::StageDecoration>(ast::PipelineStage::kFragment, Source{}));
 
@@ -541,19 +534,18 @@ TEST_F(MslGeneratorImplTest,
       create<ast::BuiltinDecoration>(ast::Builtin::kFragDepth, Source{}));
   depth_var->set_decorations(std::move(decos));
 
-  td.RegisterVariableForTesting(depth_var.get());
+  td.RegisterVariableForTesting(depth_var);
 
   mod.AddGlobalVariable(std::move(depth_var));
 
   ast::VariableList params;
   params.push_back(
       create<ast::Variable>("param", ast::StorageClass::kFunction, &f32));
-
   auto body = create<ast::BlockStatement>();
   body->append(
       create<ast::ReturnStatement>(create<ast::IdentifierExpression>("param")));
-  auto sub_func = create<ast::Function>("sub_func", std::move(params), &f32,
-                                        std::move(body));
+  auto sub_func =
+      create<ast::Function>("sub_func", std::move(params), &f32, body);
 
   mod.AddFunction(std::move(sub_func));
 
@@ -567,9 +559,8 @@ TEST_F(MslGeneratorImplTest,
       create<ast::CallExpression>(create<ast::IdentifierExpression>("sub_func"),
                                   std::move(expr))));
   body->append(create<ast::ReturnStatement>());
-
-  auto func_1 = create<ast::Function>("ep_1", std::move(params), &void_type,
-                                      std::move(body));
+  auto func_1 =
+      create<ast::Function>("ep_1", std::move(params), &void_type, body);
   func_1->add_decoration(
       create<ast::StageDecoration>(ast::PipelineStage::kFragment, Source{}));
 
@@ -618,8 +609,8 @@ TEST_F(
       create<ast::BuiltinDecoration>(ast::Builtin::kFragDepth, Source{}));
   depth_var->set_decorations(std::move(decos));
 
-  td.RegisterVariableForTesting(coord_var.get());
-  td.RegisterVariableForTesting(depth_var.get());
+  td.RegisterVariableForTesting(coord_var);
+  td.RegisterVariableForTesting(depth_var);
 
   mod.AddGlobalVariable(std::move(coord_var));
   mod.AddGlobalVariable(std::move(depth_var));
@@ -636,8 +627,8 @@ TEST_F(
           create<ast::IdentifierExpression>("x"))));
   body->append(
       create<ast::ReturnStatement>(create<ast::IdentifierExpression>("param")));
-  auto sub_func = create<ast::Function>("sub_func", std::move(params), &f32,
-                                        std::move(body));
+  auto sub_func =
+      create<ast::Function>("sub_func", std::move(params), &f32, body);
 
   mod.AddFunction(std::move(sub_func));
 
@@ -651,8 +642,8 @@ TEST_F(
       create<ast::CallExpression>(create<ast::IdentifierExpression>("sub_func"),
                                   std::move(expr))));
   body->append(create<ast::ReturnStatement>());
-  auto func_1 = create<ast::Function>("ep_1", std::move(params), &void_type,
-                                      std::move(body));
+  auto func_1 =
+      create<ast::Function>("ep_1", std::move(params), &void_type, body);
   func_1->add_decoration(
       create<ast::StageDecoration>(ast::PipelineStage::kFragment, Source{}));
 
@@ -694,7 +685,7 @@ TEST_F(MslGeneratorImplTest,
   decos.push_back(create<ast::SetDecoration>(1, Source{}));
   coord_var->set_decorations(std::move(decos));
 
-  td.RegisterVariableForTesting(coord_var.get());
+  td.RegisterVariableForTesting(coord_var);
 
   mod.AddGlobalVariable(std::move(coord_var));
 
@@ -707,8 +698,8 @@ TEST_F(MslGeneratorImplTest,
       create<ast::ReturnStatement>(create<ast::MemberAccessorExpression>(
           create<ast::IdentifierExpression>("coord"),
           create<ast::IdentifierExpression>("x"))));
-  auto sub_func = create<ast::Function>("sub_func", std::move(params), &f32,
-                                        std::move(body));
+  auto sub_func =
+      create<ast::Function>("sub_func", std::move(params), &f32, body);
 
   mod.AddFunction(std::move(sub_func));
 
@@ -721,15 +712,14 @@ TEST_F(MslGeneratorImplTest,
       create<ast::IdentifierExpression>("sub_func"), std::move(expr)));
 
   body = create<ast::BlockStatement>();
-  body->append(create<ast::VariableDeclStatement>(std::move(var)));
+  body->append(create<ast::VariableDeclStatement>(var));
   body->append(create<ast::ReturnStatement>());
-
-  auto func = create<ast::Function>("frag_main", std::move(params), &void_type,
-                                    std::move(body));
+  auto func =
+      create<ast::Function>("frag_main", std::move(params), &void_type, body);
   func->add_decoration(
       create<ast::StageDecoration>(ast::PipelineStage::kFragment, Source{}));
 
-  mod.AddFunction(std::move(func));
+  mod.AddFunction(func);
 
   ASSERT_TRUE(td.Determine()) << td.error();
   ASSERT_TRUE(gen.Generate()) << gen.error();
@@ -778,7 +768,7 @@ TEST_F(MslGeneratorImplTest,
   decos.push_back(create<ast::SetDecoration>(1, Source{}));
   coord_var->set_decorations(std::move(decos));
 
-  td.RegisterVariableForTesting(coord_var.get());
+  td.RegisterVariableForTesting(coord_var);
   mod.AddGlobalVariable(std::move(coord_var));
 
   ast::VariableList params;
@@ -790,8 +780,8 @@ TEST_F(MslGeneratorImplTest,
       create<ast::ReturnStatement>(create<ast::MemberAccessorExpression>(
           create<ast::IdentifierExpression>("coord"),
           create<ast::IdentifierExpression>("b"))));
-  auto sub_func = create<ast::Function>("sub_func", std::move(params), &f32,
-                                        std::move(body));
+  auto sub_func =
+      create<ast::Function>("sub_func", std::move(params), &f32, body);
 
   mod.AddFunction(std::move(sub_func));
 
@@ -804,15 +794,14 @@ TEST_F(MslGeneratorImplTest,
       create<ast::IdentifierExpression>("sub_func"), std::move(expr)));
 
   body = create<ast::BlockStatement>();
-  body->append(create<ast::VariableDeclStatement>(std::move(var)));
+  body->append(create<ast::VariableDeclStatement>(var));
   body->append(create<ast::ReturnStatement>());
-
-  auto func = create<ast::Function>("frag_main", std::move(params), &void_type,
-                                    std::move(body));
+  auto func =
+      create<ast::Function>("frag_main", std::move(params), &void_type, body);
   func->add_decoration(
       create<ast::StageDecoration>(ast::PipelineStage::kFragment, Source{}));
 
-  mod.AddFunction(std::move(func));
+  mod.AddFunction(func);
 
   ASSERT_TRUE(td.Determine()) << td.error();
 
@@ -867,7 +856,7 @@ TEST_F(MslGeneratorImplTest,
   decos.push_back(create<ast::SetDecoration>(1, Source{}));
   coord_var->set_decorations(std::move(decos));
 
-  td.RegisterVariableForTesting(coord_var.get());
+  td.RegisterVariableForTesting(coord_var);
   mod.AddGlobalVariable(std::move(coord_var));
 
   ast::VariableList params;
@@ -879,8 +868,8 @@ TEST_F(MslGeneratorImplTest,
       create<ast::ReturnStatement>(create<ast::MemberAccessorExpression>(
           create<ast::IdentifierExpression>("coord"),
           create<ast::IdentifierExpression>("b"))));
-  auto sub_func = create<ast::Function>("sub_func", std::move(params), &f32,
-                                        std::move(body));
+  auto sub_func =
+      create<ast::Function>("sub_func", std::move(params), &f32, body);
 
   mod.AddFunction(std::move(sub_func));
 
@@ -893,15 +882,14 @@ TEST_F(MslGeneratorImplTest,
       create<ast::IdentifierExpression>("sub_func"), std::move(expr)));
 
   body = create<ast::BlockStatement>();
-  body->append(create<ast::VariableDeclStatement>(std::move(var)));
+  body->append(create<ast::VariableDeclStatement>(var));
   body->append(create<ast::ReturnStatement>());
-
-  auto func = create<ast::Function>("frag_main", std::move(params), &void_type,
-                                    std::move(body));
+  auto func =
+      create<ast::Function>("frag_main", std::move(params), &void_type, body);
   func->add_decoration(
       create<ast::StageDecoration>(ast::PipelineStage::kFragment, Source{}));
 
-  mod.AddFunction(std::move(func));
+  mod.AddFunction(func);
 
   ASSERT_TRUE(td.Determine()) << td.error();
 
@@ -937,7 +925,7 @@ TEST_F(MslGeneratorImplTest,
   decos.push_back(create<ast::LocationDecoration>(1, Source{}));
   bar_var->set_decorations(std::move(decos));
 
-  td.RegisterVariableForTesting(bar_var.get());
+  td.RegisterVariableForTesting(bar_var);
   mod.AddGlobalVariable(std::move(bar_var));
 
   ast::VariableList params;
@@ -959,9 +947,8 @@ TEST_F(MslGeneratorImplTest,
       std::move(list)));
 
   body->append(create<ast::ReturnStatement>());
-
-  auto func_1 = create<ast::Function>("ep_1", std::move(params), &void_type,
-                                      std::move(body));
+  auto func_1 =
+      create<ast::Function>("ep_1", std::move(params), &void_type, body);
   func_1->add_decoration(
       create<ast::StageDecoration>(ast::PipelineStage::kFragment, Source{}));
 
@@ -996,7 +983,7 @@ TEST_F(MslGeneratorImplTest,
   func->add_decoration(
       create<ast::StageDecoration>(ast::PipelineStage::kCompute, Source{}));
 
-  mod.AddFunction(std::move(func));
+  mod.AddFunction(func);
 
   ASSERT_TRUE(gen.Generate()) << gen.error();
   EXPECT_EQ(gen.result(), R"(#include <metal_stdlib>
@@ -1018,10 +1005,10 @@ TEST_F(MslGeneratorImplTest, Emit_Function_WithArrayParams) {
 
   auto body = create<ast::BlockStatement>();
   body->append(create<ast::ReturnStatement>());
-  auto func = create<ast::Function>("my_func", std::move(params), &void_type,
-                                    std::move(body));
+  auto func =
+      create<ast::Function>("my_func", std::move(params), &void_type, body);
 
-  mod.AddFunction(std::move(func));
+  mod.AddFunction(func);
 
   gen.increment_indent();
 
@@ -1079,7 +1066,7 @@ TEST_F(MslGeneratorImplTest,
 
   mod.AddConstructedType(&s);
 
-  td.RegisterVariableForTesting(data_var.get());
+  td.RegisterVariableForTesting(data_var);
   mod.AddGlobalVariable(std::move(data_var));
 
   {
@@ -1090,15 +1077,13 @@ TEST_F(MslGeneratorImplTest,
         create<ast::IdentifierExpression>("d")));
 
     auto body = create<ast::BlockStatement>();
-    body->append(create<ast::VariableDeclStatement>(std::move(var)));
+    body->append(create<ast::VariableDeclStatement>(var));
     body->append(create<ast::ReturnStatement>());
-
-    auto func = create<ast::Function>("a", std::move(params), &void_type,
-                                      std::move(body));
+    auto func = create<ast::Function>("a", std::move(params), &void_type, body);
     func->add_decoration(
         create<ast::StageDecoration>(ast::PipelineStage::kCompute, Source{}));
 
-    mod.AddFunction(std::move(func));
+    mod.AddFunction(func);
   }
 
   {
@@ -1109,15 +1094,13 @@ TEST_F(MslGeneratorImplTest,
         create<ast::IdentifierExpression>("d")));
 
     auto body = create<ast::BlockStatement>();
-    body->append(create<ast::VariableDeclStatement>(std::move(var)));
+    body->append(create<ast::VariableDeclStatement>(var));
     body->append(create<ast::ReturnStatement>());
-
-    auto func = create<ast::Function>("b", std::move(params), &void_type,
-                                      std::move(body));
+    auto func = create<ast::Function>("b", std::move(params), &void_type, body);
     func->add_decoration(
         create<ast::StageDecoration>(ast::PipelineStage::kCompute, Source{}));
 
-    mod.AddFunction(std::move(func));
+    mod.AddFunction(func);
   }
 
   ASSERT_TRUE(td.Determine()) << td.error();

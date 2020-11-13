@@ -14,7 +14,7 @@
 
 #include "src/ast/type/pointer_type.h"
 
-#include "src/ast/test_helper.h"
+#include "gtest/gtest.h"
 #include "src/ast/type/i32_type.h"
 
 namespace tint {
@@ -22,7 +22,7 @@ namespace ast {
 namespace type {
 namespace {
 
-using PointerTypeTest = TestHelper;
+using PointerTypeTest = testing::Test;
 
 TEST_F(PointerTypeTest, Creation) {
   I32Type i32;

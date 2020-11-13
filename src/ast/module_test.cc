@@ -29,16 +29,16 @@ namespace tint {
 namespace ast {
 namespace {
 
-using ModuleTest = TestHelper;
+class ModuleTest : public TestHelper {
+ protected:
+  Module m;
+};
 
 TEST_F(ModuleTest, Creation) {
-  Module m;
-
   EXPECT_EQ(m.functions().size(), 0u);
 }
 
 TEST_F(ModuleTest, ToStrEmitsPreambleAndPostamble) {
-  Module m;
   const auto str = m.to_str();
   auto* const expected = "Module{\n}\n";
   EXPECT_EQ(str, expected);
@@ -46,22 +46,18 @@ TEST_F(ModuleTest, ToStrEmitsPreambleAndPostamble) {
 
 TEST_F(ModuleTest, LookupFunction) {
   type::F32Type f32;
-  Module m;
 
-  auto func = create<Function>("main", VariableList{}, &f32,
-                               create<ast::BlockStatement>());
-  auto* func_ptr = func.get();
-  m.AddFunction(std::move(func));
+  auto func = create<Function>("main", VariableList{}, &f32, nullptr);
+  auto* func_ptr = func;
+  m.AddFunction(func);
   EXPECT_EQ(func_ptr, m.FindFunctionByName("main"));
 }
 
 TEST_F(ModuleTest, LookupFunctionMissing) {
-  Module m;
   EXPECT_EQ(nullptr, m.FindFunctionByName("Missing"));
 }
 
 TEST_F(ModuleTest, IsValid_Empty) {
-  Module m;
   EXPECT_TRUE(m.IsValid());
 }
 
@@ -69,13 +65,11 @@ TEST_F(ModuleTest, IsValid_GlobalVariable) {
   type::F32Type f32;
   auto var = create<Variable>("var", StorageClass::kInput, &f32);
 
-  Module m;
-  m.AddGlobalVariable(std::move(var));
+  m.AddGlobalVariable(var);
   EXPECT_TRUE(m.IsValid());
 }
 
 TEST_F(ModuleTest, IsValid_Null_GlobalVariable) {
-  Module m;
   m.AddGlobalVariable(nullptr);
   EXPECT_FALSE(m.IsValid());
 }
@@ -83,8 +77,7 @@ TEST_F(ModuleTest, IsValid_Null_GlobalVariable) {
 TEST_F(ModuleTest, IsValid_Invalid_GlobalVariable) {
   auto var = create<Variable>("var", StorageClass::kInput, nullptr);
 
-  Module m;
-  m.AddGlobalVariable(std::move(var));
+  m.AddGlobalVariable(var);
   EXPECT_FALSE(m.IsValid());
 }
 
@@ -92,13 +85,11 @@ TEST_F(ModuleTest, IsValid_Alias) {
   type::F32Type f32;
   type::AliasType alias("alias", &f32);
 
-  Module m;
   m.AddConstructedType(&alias);
   EXPECT_TRUE(m.IsValid());
 }
 
 TEST_F(ModuleTest, IsValid_Null_Alias) {
-  Module m;
   m.AddConstructedType(nullptr);
   EXPECT_FALSE(m.IsValid());
 }
@@ -108,7 +99,6 @@ TEST_F(ModuleTest, IsValid_Struct) {
   type::StructType st("name", {});
   type::AliasType alias("name", &st);
 
-  Module m;
   m.AddConstructedType(&alias);
   EXPECT_TRUE(m.IsValid());
 }
@@ -118,7 +108,6 @@ TEST_F(ModuleTest, IsValid_Struct_EmptyName) {
   type::StructType st("", {});
   type::AliasType alias("name", &st);
 
-  Module m;
   m.AddConstructedType(&alias);
   EXPECT_FALSE(m.IsValid());
 }
@@ -128,13 +117,11 @@ TEST_F(ModuleTest, IsValid_Function) {
   auto func = create<Function>("main", VariableList(), &f32,
                                create<ast::BlockStatement>());
 
-  Module m;
-  m.AddFunction(std::move(func));
+  m.AddFunction(func);
   EXPECT_TRUE(m.IsValid());
 }
 
 TEST_F(ModuleTest, IsValid_Null_Function) {
-  Module m;
   m.AddFunction(nullptr);
   EXPECT_FALSE(m.IsValid());
 }
@@ -142,8 +129,7 @@ TEST_F(ModuleTest, IsValid_Null_Function) {
 TEST_F(ModuleTest, IsValid_Invalid_Function) {
   auto func = create<Function>();
 
-  Module m;
-  m.AddFunction(std::move(func));
+  m.AddFunction(func);
   EXPECT_FALSE(m.IsValid());
 }
 

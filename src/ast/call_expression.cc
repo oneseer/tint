@@ -19,14 +19,13 @@ namespace ast {
 
 CallExpression::CallExpression() : Expression() {}
 
-CallExpression::CallExpression(std::unique_ptr<Expression> func,
-                               ExpressionList params)
-    : Expression(), func_(std::move(func)), params_(std::move(params)) {}
+CallExpression::CallExpression(Expression* func, ExpressionList params)
+    : Expression(), func_(func), params_(params) {}
 
 CallExpression::CallExpression(const Source& source,
-                               std::unique_ptr<Expression> func,
+                               Expression* func,
                                ExpressionList params)
-    : Expression(source), func_(std::move(func)), params_(std::move(params)) {}
+    : Expression(source), func_(func), params_(params) {}
 
 CallExpression::CallExpression(CallExpression&&) = default;
 

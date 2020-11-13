@@ -44,7 +44,7 @@ Struct::~Struct() = default;
 StructMember* Struct::get_member(const std::string& name) const {
   for (auto& mem : members_) {
     if (mem->name() == name) {
-      return mem.get();
+      return mem;
     }
   }
   return nullptr;

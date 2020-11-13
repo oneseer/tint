@@ -31,8 +31,8 @@ namespace writer {
 namespace hlsl {
 
 /// Helper class for testing
-template <typename BODY>
-class TestHelperBase : public BODY {
+template <typename BASE>
+class TestHelperBase : public BASE {
  public:
   TestHelperBase() : td(&ctx, &mod), gen(&ctx, &mod) {}
   ~TestHelperBase() = default;
@@ -42,13 +42,6 @@ class TestHelperBase : public BODY {
 
   /// @returns the pre result string
   std::string pre_result() const { return pre.str(); }
-
-  /// @return a `std::unique_ptr` to a new `T` constructed with `args`
-  /// @param args the arguments to forward to the constructor for `T`
-  template <typename T, typename... ARGS>
-  std::unique_ptr<T> create(ARGS&&... args) {
-    return std::make_unique<T>(std::forward<ARGS>(args)...);
-  }
 
   /// The context
   Context ctx;
@@ -63,6 +56,11 @@ class TestHelperBase : public BODY {
   std::ostringstream out;
   /// The pre-output stream
   std::ostringstream pre;
+
+  template <typename T, typename... ARGS>
+  T* create(ARGS&&... args) {
+    return ctx.create<T>(std::forward<ARGS>(args)...);
+  }
 };
 using TestHelper = TestHelperBase<testing::Test>;
 

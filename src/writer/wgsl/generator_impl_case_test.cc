@@ -72,7 +72,7 @@ TEST_F(WgslGeneratorImplTest, Emit_Case_MultipleSelectors) {
 TEST_F(WgslGeneratorImplTest, Emit_Case_Default) {
   auto body = create<ast::BlockStatement>();
   body->append(create<ast::BreakStatement>());
-  ast::CaseStatement c(std::move(body));
+  ast::CaseStatement c(body);
 
   gen.increment_indent();
 
