@@ -39,6 +39,9 @@ class VariableDecoration : public Decoration {
 
   ~VariableDecoration() override;
 
+  /// @returns true if the node is valid
+  bool IsValid() const override { return true; }
+
   /// @returns true if this is a binding decoration
   virtual bool IsBinding() const;
   /// @returns true if this is a builtin decoration
@@ -60,10 +63,6 @@ class VariableDecoration : public Decoration {
   LocationDecoration* AsLocation();
   /// @returns the decoration as a set decoration
   SetDecoration* AsSet();
-
-  /// Outputs the variable decoration to the given stream
-  /// @param out the stream to output too
-  virtual void to_str(std::ostream& out) const = 0;
 
  protected:
   /// Constructor
