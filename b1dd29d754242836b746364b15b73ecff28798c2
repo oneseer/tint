@@ -16,6 +16,24 @@
       "message": "Why not `create`?",
       "revId": "b1dd29d754242836b746364b15b73ecff28798c2",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c24fb77b_f2a270a7",
+        "filename": "src/ast/case_statement_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-11-13T21:50:55Z",
+      "side": 1,
+      "message": "Good catch. Will fix",
+      "parentUuid": "9081449d_ca7ed799",
+      "revId": "b1dd29d754242836b746364b15b73ecff28798c2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
