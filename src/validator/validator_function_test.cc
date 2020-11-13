@@ -47,9 +47,8 @@ TEST_F(ValidateFunctionTest, VoidFunctionEndWithoutReturnStatement_Pass) {
   ast::type::VoidType void_type;
   auto body = create<ast::BlockStatement>();
   body->append(create<ast::VariableDeclStatement>(std::move(var)));
-  auto func =
-      create<ast::Function>(Source{Source::Location{12, 34}}, "func",
-                            std::move(params), &void_type, std::move(body));
+  auto func = create<ast::Function>(Source{Source::Location{12, 34}}, "func",
+                                    std::move(params), &void_type, body);
   func->add_decoration(
       create<ast::StageDecoration>(ast::PipelineStage::kVertex, Source{}));
   mod()->AddFunction(std::move(func));
@@ -88,7 +87,7 @@ TEST_F(ValidateFunctionTest, FunctionEndWithoutReturnStatement_Fail) {
   auto body = create<ast::BlockStatement>();
   body->append(create<ast::VariableDeclStatement>(std::move(var)));
   auto func = create<ast::Function>(Source{Source::Location{12, 34}}, "func",
-                                    std::move(params), &i32, std::move(body));
+                                    std::move(params), &i32, body);
   mod()->AddFunction(std::move(func));
 
   EXPECT_TRUE(td()->Determine()) << td()->error();
@@ -123,8 +122,8 @@ TEST_F(ValidateFunctionTest, FunctionTypeMustMatchReturnStatementType_Pass) {
 
   auto body = create<ast::BlockStatement>();
   body->append(create<ast::ReturnStatement>());
-  auto func = create<ast::Function>("func", std::move(params), &void_type,
-                                    std::move(body));
+  auto func =
+      create<ast::Function>("func", std::move(params), &void_type, body);
   func->add_decoration(
       create<ast::StageDecoration>(ast::PipelineStage::kVertex, Source{}));
   mod()->AddFunction(std::move(func));
@@ -144,8 +143,8 @@ TEST_F(ValidateFunctionTest, FunctionTypeMustMatchReturnStatementType_fail) {
 
   body->append(create<ast::ReturnStatement>(Source{Source::Location{12, 34}},
                                             std::move(return_expr)));
-  auto func = create<ast::Function>("func", std::move(params), &void_type,
-                                    std::move(body));
+  auto func =
+      create<ast::Function>("func", std::move(params), &void_type, body);
   mod()->AddFunction(std::move(func));
 
   EXPECT_TRUE(td()->Determine()) << td()->error();
@@ -167,8 +166,7 @@ TEST_F(ValidateFunctionTest, FunctionTypeMustMatchReturnStatementTypeF32_fail) {
 
   body->append(create<ast::ReturnStatement>(Source{Source::Location{12, 34}},
                                             std::move(return_expr)));
-  auto func =
-      create<ast::Function>("func", std::move(params), &f32, std::move(body));
+  auto func = create<ast::Function>("func", std::move(params), &f32, body);
   mod()->AddFunction(std::move(func));
 
   EXPECT_TRUE(td()->Determine()) << td()->error();
@@ -191,8 +189,7 @@ TEST_F(ValidateFunctionTest, FunctionNamesMustBeUnique_fail) {
       create<ast::SintLiteral>(&i32, 2));
 
   body->append(create<ast::ReturnStatement>(std::move(return_expr)));
-  auto func =
-      create<ast::Function>("func", std::move(params), &i32, std::move(body));
+  auto func = create<ast::Function>("func", std::move(params), &i32, body);
 
   ast::VariableList params_copy;
   auto body_copy = create<ast::BlockStatement>();
@@ -202,7 +199,7 @@ TEST_F(ValidateFunctionTest, FunctionNamesMustBeUnique_fail) {
   body_copy->append(create<ast::ReturnStatement>(std::move(return_expr_copy)));
   auto func_copy =
       create<ast::Function>(Source{Source::Location{12, 34}}, "func",
-                            std::move(params_copy), &i32, std::move(body_copy));
+                            std::move(params_copy), &i32, body_copy);
 
   mod()->AddFunction(std::move(func));
   mod()->AddFunction(std::move(func_copy));
@@ -225,8 +222,7 @@ TEST_F(ValidateFunctionTest, RecursionIsNotAllowed_Fail) {
   auto body0 = create<ast::BlockStatement>();
   body0->append(create<ast::CallStatement>(std::move(call_expr)));
   body0->append(create<ast::ReturnStatement>());
-  auto func0 =
-      create<ast::Function>("func", std::move(params0), &f32, std::move(body0));
+  auto func0 = create<ast::Function>("func", std::move(params0), &f32, body0);
   mod()->AddFunction(std::move(func0));
 
   EXPECT_TRUE(td()->Determine()) << td()->error();
@@ -250,8 +246,7 @@ TEST_F(ValidateFunctionTest, RecursionIsNotAllowedExpr_Fail) {
       create<ast::SintLiteral>(&i32, 2));
 
   body0->append(create<ast::ReturnStatement>(std::move(return_expr)));
-  auto func0 =
-      create<ast::Function>("func", std::move(params0), &i32, std::move(body0));
+  auto func0 = create<ast::Function>("func", std::move(params0), &i32, body0);
   mod()->AddFunction(std::move(func0));
 
   EXPECT_TRUE(td()->Determine()) << td()->error();
@@ -269,9 +264,8 @@ TEST_F(ValidateFunctionTest, Function_WithPipelineStage_NotVoid_Fail) {
 
   auto body = create<ast::BlockStatement>();
   body->append(create<ast::ReturnStatement>(std::move(return_expr)));
-  auto func =
-      create<ast::Function>(Source{Source::Location{12, 34}}, "vtx_main",
-                            std::move(params), &i32, std::move(body));
+  auto func = create<ast::Function>(Source{Source::Location{12, 34}},
+                                    "vtx_main", std::move(params), &i32, body);
   func->add_decoration(
       create<ast::StageDecoration>(ast::PipelineStage::kVertex, Source{}));
 
@@ -293,7 +287,7 @@ TEST_F(ValidateFunctionTest, Function_WithPipelineStage_WithParams_Fail) {
   body->append(create<ast::ReturnStatement>());
   auto func =
       create<ast::Function>(Source{Source::Location{12, 34}}, "vtx_func",
-                            std::move(params), &void_type, std::move(body));
+                            std::move(params), &void_type, body);
   func->add_decoration(
       create<ast::StageDecoration>(ast::PipelineStage::kVertex, Source{}));
 
@@ -313,9 +307,8 @@ TEST_F(ValidateFunctionTest, PipelineStage_MustBeUnique_Fail) {
   ast::VariableList params;
   auto body = create<ast::BlockStatement>();
   body->append(create<ast::ReturnStatement>());
-  auto func =
-      create<ast::Function>(Source{Source::Location{12, 34}}, "main",
-                            std::move(params), &void_type, std::move(body));
+  auto func = create<ast::Function>(Source{Source::Location{12, 34}}, "main",
+                                    std::move(params), &void_type, body);
   func->add_decoration(
       create<ast::StageDecoration>(ast::PipelineStage::kVertex, Source{}));
   func->add_decoration(
@@ -335,8 +328,8 @@ TEST_F(ValidateFunctionTest, OnePipelineStageFunctionMustBePresent_Pass) {
   ast::VariableList params;
   auto body = create<ast::BlockStatement>();
   body->append(create<ast::ReturnStatement>());
-  auto func = create<ast::Function>("vtx_func", std::move(params), &void_type,
-                                    std::move(body));
+  auto func =
+      create<ast::Function>("vtx_func", std::move(params), &void_type, body);
   func->add_decoration(
       create<ast::StageDecoration>(ast::PipelineStage::kVertex, Source{}));
   mod()->AddFunction(std::move(func));
@@ -351,8 +344,8 @@ TEST_F(ValidateFunctionTest, OnePipelineStageFunctionMustBePresent_Fail) {
   ast::VariableList params;
   auto body = create<ast::BlockStatement>();
   body->append(create<ast::ReturnStatement>());
-  auto func = create<ast::Function>("vtx_func", std::move(params), &void_type,
-                                    std::move(body));
+  auto func =
+      create<ast::Function>("vtx_func", std::move(params), &void_type, body);
   mod()->AddFunction(std::move(func));
 
   EXPECT_TRUE(td()->Determine()) << td()->error();

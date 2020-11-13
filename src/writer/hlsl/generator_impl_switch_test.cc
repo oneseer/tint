@@ -32,8 +32,8 @@ using HlslGeneratorImplTest_Switch = TestHelper;
 
 TEST_F(HlslGeneratorImplTest_Switch, Emit_Switch) {
   auto def_body = create<ast::BlockStatement>();
+  auto def = create<ast::CaseStatement>(def_body);
   def_body->append(create<ast::BreakStatement>());
-  auto def = create<ast::CaseStatement>(std::move(def_body));
 
   ast::type::I32Type i32;
   ast::CaseSelectorList case_val;

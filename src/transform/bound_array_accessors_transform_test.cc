@@ -52,15 +52,15 @@ class BoundArrayAccessorsTest : public testing::Test {
   BoundArrayAccessorsTest() : td_(&ctx_, &mod_), transform_(&ctx_, &mod_) {}
 
   ast::BlockStatement* SetupFunctionAndBody() {
-    auto block = create<ast::BlockStatement>();
-    body_ = block.get();
-    auto func = create<ast::Function>("func", ast::VariableList{}, &void_type_,
-                                      std::move(block));
+    body_ = create<ast::BlockStatement>();
+    auto func =
+        create<ast::Function>("func", ast::VariableList{}, &void_type_, body_);
+    func->set_body(std::move(body_));
     mod_.AddFunction(std::move(func));
     return body_;
   }
 
-  void DeclareVariable(std::unique_ptr<ast::Variable> var) {
+  void DeclareVariable(ast::Variable* var) {
     ASSERT_NE(body_, nullptr);
     body_->append(create<ast::VariableDeclStatement>(std::move(var)));
   }
@@ -69,11 +69,9 @@ class BoundArrayAccessorsTest : public testing::Test {
 
   BoundArrayAccessorsTransform* transform() { return &transform_; }
 
-  /// @return a `std::unique_ptr` to a new `T` constructed with `args`
-  /// @param args the arguments to forward to the constructor for `T`
   template <typename T, typename... ARGS>
-  std::unique_ptr<T> create(ARGS&&... args) {
-    return std::make_unique<T>(std::forward<ARGS>(args)...);
+  T* create(ARGS&&... args) {
+    return ctx_.create<T>(std::forward<ARGS>(args)...);
   }
 
  private:
@@ -106,11 +104,9 @@ TEST_F(BoundArrayAccessorsTest, Ptrs_Clamp) {
   DeclareVariable(std::move(c_var));
 
   auto access_idx = create<ast::IdentifierExpression>("c");
-  auto* access_ptr = access_idx.get();
 
   auto accessor = create<ast::ArrayAccessorExpression>(
       create<ast::IdentifierExpression>("a"), std::move(access_idx));
-  auto* ptr = accessor.get();
 
   auto b = create<ast::Variable>("b", ast::StorageClass::kFunction, &ptr_type);
   b->set_constructor(std::move(accessor));
@@ -120,10 +116,10 @@ TEST_F(BoundArrayAccessorsTest, Ptrs_Clamp) {
   ASSERT_TRUE(td()->Determine()) << td()->error();
 
   ASSERT_TRUE(transform()->Run());
-  ASSERT_TRUE(ptr->IsArrayAccessor());
-  ASSERT_TRUE(ptr->idx_expr()->IsCall());
+  ASSERT_TRUE(accessor->IsArrayAccessor());
+  ASSERT_TRUE(accessor->idx_expr()->IsCall());
 
-  auto* idx = ptr->idx_expr()->AsCall();
+  auto* idx = accessor->idx_expr()->AsCall();
   ASSERT_TRUE(idx->func()->IsIdentifier());
   EXPECT_EQ(idx->func()->AsIdentifier()->name(), "min");
 
@@ -134,7 +130,7 @@ TEST_F(BoundArrayAccessorsTest, Ptrs_Clamp) {
   auto* tc = idx->params()[0]->AsConstructor()->AsTypeConstructor();
   EXPECT_TRUE(tc->type()->IsU32());
   ASSERT_EQ(tc->values().size(), 1u);
-  ASSERT_EQ(tc->values()[0].get(), access_ptr);
+  ASSERT_EQ(tc->values()[0], access_idx);
 
   ASSERT_TRUE(idx->params()[1]->IsConstructor());
   ASSERT_TRUE(idx->params()[1]->AsConstructor()->IsScalarConstructor());
@@ -142,8 +138,8 @@ TEST_F(BoundArrayAccessorsTest, Ptrs_Clamp) {
   ASSERT_TRUE(scalar->literal()->IsUint());
   EXPECT_EQ(scalar->literal()->AsUint()->value(), 2u);
 
-  ASSERT_NE(ptr->idx_expr()->result_type(), nullptr);
-  ASSERT_TRUE(ptr->idx_expr()->result_type()->IsU32());
+  ASSERT_NE(accessor->idx_expr()->result_type(), nullptr);
+  ASSERT_TRUE(accessor->idx_expr()->result_type()->IsU32());
 }
 
 TEST_F(BoundArrayAccessorsTest, Array_Idx_Nested_Scalar) {
@@ -168,14 +164,12 @@ TEST_F(BoundArrayAccessorsTest, Array_Idx_Nested_Scalar) {
       create<ast::Variable>("i", ast::StorageClass::kFunction, &u32));
 
   auto b_access_idx = create<ast::IdentifierExpression>("i");
-  auto* b_access_ptr = b_access_idx.get();
 
   auto a_access_idx = create<ast::ArrayAccessorExpression>(
       create<ast::IdentifierExpression>("b"), std::move(b_access_idx));
 
   auto accessor = create<ast::ArrayAccessorExpression>(
       create<ast::IdentifierExpression>("a"), std::move(a_access_idx));
-  auto* ptr = accessor.get();
 
   auto b = create<ast::Variable>("c", ast::StorageClass::kFunction, &f32);
   b->set_constructor(std::move(accessor));
@@ -184,10 +178,10 @@ TEST_F(BoundArrayAccessorsTest, Array_Idx_Nested_Scalar) {
   ASSERT_TRUE(td()->Determine()) << td()->error();
 
   ASSERT_TRUE(transform()->Run());
-  ASSERT_TRUE(ptr->IsArrayAccessor());
-  ASSERT_TRUE(ptr->idx_expr()->IsCall());
+  ASSERT_TRUE(accessor->IsArrayAccessor());
+  ASSERT_TRUE(accessor->idx_expr()->IsCall());
 
-  auto* idx = ptr->idx_expr()->AsCall();
+  auto* idx = accessor->idx_expr()->AsCall();
   ASSERT_TRUE(idx->func()->IsIdentifier());
   EXPECT_EQ(idx->func()->AsIdentifier()->name(), "min");
 
@@ -199,7 +193,7 @@ TEST_F(BoundArrayAccessorsTest, Array_Idx_Nested_Scalar) {
   EXPECT_TRUE(tc->type()->IsU32());
   ASSERT_EQ(tc->values().size(), 1u);
 
-  auto* sub = tc->values()[0].get();
+  auto* sub = tc->values()[0];
   ASSERT_TRUE(sub->IsArrayAccessor());
   ASSERT_TRUE(sub->AsArrayAccessor()->idx_expr()->IsCall());
 
@@ -212,7 +206,7 @@ TEST_F(BoundArrayAccessorsTest, Array_Idx_Nested_Scalar) {
   tc = sub_idx->params()[0]->AsConstructor()->AsTypeConstructor();
   EXPECT_TRUE(tc->type()->IsU32());
   ASSERT_EQ(tc->values().size(), 1u);
-  ASSERT_EQ(tc->values()[0].get(), b_access_ptr);
+  ASSERT_EQ(tc->values()[0], b_access_idx);
 
   ASSERT_TRUE(sub_idx->params()[1]->IsConstructor());
   ASSERT_TRUE(sub_idx->params()[1]->AsConstructor()->IsScalarConstructor());
@@ -226,8 +220,8 @@ TEST_F(BoundArrayAccessorsTest, Array_Idx_Nested_Scalar) {
   ASSERT_TRUE(scalar->literal()->IsUint());
   EXPECT_EQ(scalar->literal()->AsUint()->value(), 2u);
 
-  ASSERT_NE(ptr->idx_expr()->result_type(), nullptr);
-  ASSERT_TRUE(ptr->idx_expr()->result_type()->IsU32());
+  ASSERT_NE(accessor->idx_expr()->result_type(), nullptr);
+  ASSERT_TRUE(accessor->idx_expr()->result_type()->IsU32());
 }
 
 TEST_F(BoundArrayAccessorsTest, Array_Idx_Scalar) {
@@ -248,7 +242,6 @@ TEST_F(BoundArrayAccessorsTest, Array_Idx_Scalar) {
       create<ast::IdentifierExpression>("a"),
       create<ast::ScalarConstructorExpression>(
           create<ast::UintLiteral>(&u32, 1u)));
-  auto* ptr = accessor.get();
 
   auto b = create<ast::Variable>("b", ast::StorageClass::kFunction, &f32);
   b->set_constructor(std::move(accessor));
@@ -257,16 +250,16 @@ TEST_F(BoundArrayAccessorsTest, Array_Idx_Scalar) {
   ASSERT_TRUE(td()->Determine()) << td()->error();
 
   ASSERT_TRUE(transform()->Run());
-  ASSERT_TRUE(ptr->IsArrayAccessor());
-  ASSERT_TRUE(ptr->idx_expr()->IsConstructor());
-  ASSERT_TRUE(ptr->idx_expr()->AsConstructor()->IsScalarConstructor());
+  ASSERT_TRUE(accessor->IsArrayAccessor());
+  ASSERT_TRUE(accessor->idx_expr()->IsConstructor());
+  ASSERT_TRUE(accessor->idx_expr()->AsConstructor()->IsScalarConstructor());
 
-  auto* scalar = ptr->idx_expr()->AsConstructor()->AsScalarConstructor();
+  auto* scalar = accessor->idx_expr()->AsConstructor()->AsScalarConstructor();
   ASSERT_TRUE(scalar->literal()->IsUint());
   EXPECT_EQ(scalar->literal()->AsUint()->value(), 1u);
 
-  ASSERT_NE(ptr->idx_expr()->result_type(), nullptr);
-  ASSERT_TRUE(ptr->idx_expr()->result_type()->IsU32());
+  ASSERT_NE(accessor->idx_expr()->result_type(), nullptr);
+  ASSERT_TRUE(accessor->idx_expr()->result_type()->IsU32());
 }
 
 TEST_F(BoundArrayAccessorsTest, Array_Idx_Expr) {
@@ -293,11 +286,9 @@ TEST_F(BoundArrayAccessorsTest, Array_Idx_Expr) {
                                         create<ast::UintLiteral>(&u32, 2)),
                                     create<ast::ScalarConstructorExpression>(
                                         create<ast::UintLiteral>(&u32, 3))));
-  auto* access_ptr = access_idx.get();
 
   auto accessor = create<ast::ArrayAccessorExpression>(
       create<ast::IdentifierExpression>("a"), std::move(access_idx));
-  auto* ptr = accessor.get();
 
   auto b = create<ast::Variable>("b", ast::StorageClass::kFunction, &f32);
   b->set_constructor(std::move(accessor));
@@ -306,10 +297,10 @@ TEST_F(BoundArrayAccessorsTest, Array_Idx_Expr) {
   ASSERT_TRUE(td()->Determine()) << td()->error();
 
   ASSERT_TRUE(transform()->Run());
-  ASSERT_TRUE(ptr->IsArrayAccessor());
-  ASSERT_TRUE(ptr->idx_expr()->IsCall());
+  ASSERT_TRUE(accessor->IsArrayAccessor());
+  ASSERT_TRUE(accessor->idx_expr()->IsCall());
 
-  auto* idx = ptr->idx_expr()->AsCall();
+  auto* idx = accessor->idx_expr()->AsCall();
   ASSERT_TRUE(idx->func()->IsIdentifier());
   EXPECT_EQ(idx->func()->AsIdentifier()->name(), "min");
 
@@ -320,7 +311,7 @@ TEST_F(BoundArrayAccessorsTest, Array_Idx_Expr) {
   auto* tc = idx->params()[0]->AsConstructor()->AsTypeConstructor();
   EXPECT_TRUE(tc->type()->IsU32());
   ASSERT_EQ(tc->values().size(), 1u);
-  ASSERT_EQ(tc->values()[0].get(), access_ptr);
+  ASSERT_EQ(tc->values()[0], access_idx);
 
   ASSERT_TRUE(idx->params()[1]->IsConstructor());
   ASSERT_TRUE(idx->params()[1]->AsConstructor()->IsScalarConstructor());
@@ -328,8 +319,8 @@ TEST_F(BoundArrayAccessorsTest, Array_Idx_Expr) {
   ASSERT_TRUE(scalar->literal()->IsUint());
   EXPECT_EQ(scalar->literal()->AsUint()->value(), 2u);
 
-  ASSERT_NE(ptr->idx_expr()->result_type(), nullptr);
-  ASSERT_TRUE(ptr->idx_expr()->result_type()->IsU32());
+  ASSERT_NE(accessor->idx_expr()->result_type(), nullptr);
+  ASSERT_TRUE(accessor->idx_expr()->result_type()->IsU32());
 }
 
 TEST_F(BoundArrayAccessorsTest, Array_Idx_Negative) {
@@ -350,7 +341,6 @@ TEST_F(BoundArrayAccessorsTest, Array_Idx_Negative) {
       create<ast::IdentifierExpression>("a"),
       create<ast::ScalarConstructorExpression>(
           create<ast::SintLiteral>(&i32, -1)));
-  auto* ptr = accessor.get();
 
   auto b = create<ast::Variable>("b", ast::StorageClass::kFunction, &f32);
   b->set_constructor(std::move(accessor));
@@ -359,16 +349,16 @@ TEST_F(BoundArrayAccessorsTest, Array_Idx_Negative) {
   ASSERT_TRUE(td()->Determine()) << td()->error();
 
   ASSERT_TRUE(transform()->Run());
-  ASSERT_TRUE(ptr->IsArrayAccessor());
-  ASSERT_TRUE(ptr->idx_expr()->IsConstructor());
-  ASSERT_TRUE(ptr->idx_expr()->AsConstructor()->IsScalarConstructor());
+  ASSERT_TRUE(accessor->IsArrayAccessor());
+  ASSERT_TRUE(accessor->idx_expr()->IsConstructor());
+  ASSERT_TRUE(accessor->idx_expr()->AsConstructor()->IsScalarConstructor());
 
-  auto* scalar = ptr->idx_expr()->AsConstructor()->AsScalarConstructor();
+  auto* scalar = accessor->idx_expr()->AsConstructor()->AsScalarConstructor();
   ASSERT_TRUE(scalar->literal()->IsSint());
   EXPECT_EQ(scalar->literal()->AsSint()->value(), 0);
 
-  ASSERT_NE(ptr->idx_expr()->result_type(), nullptr);
-  ASSERT_TRUE(ptr->idx_expr()->result_type()->IsI32());
+  ASSERT_NE(accessor->idx_expr()->result_type(), nullptr);
+  ASSERT_TRUE(accessor->idx_expr()->result_type()->IsI32());
 }
 
 TEST_F(BoundArrayAccessorsTest, Array_Idx_OutOfBounds) {
@@ -389,7 +379,6 @@ TEST_F(BoundArrayAccessorsTest, Array_Idx_OutOfBounds) {
       create<ast::IdentifierExpression>("a"),
       create<ast::ScalarConstructorExpression>(
           create<ast::UintLiteral>(&u32, 3u)));
-  auto* ptr = accessor.get();
 
   auto b = create<ast::Variable>("b", ast::StorageClass::kFunction, &f32);
   b->set_constructor(std::move(accessor));
@@ -398,16 +387,16 @@ TEST_F(BoundArrayAccessorsTest, Array_Idx_OutOfBounds) {
   ASSERT_TRUE(td()->Determine()) << td()->error();
 
   ASSERT_TRUE(transform()->Run());
-  ASSERT_TRUE(ptr->IsArrayAccessor());
-  ASSERT_TRUE(ptr->idx_expr()->IsConstructor());
-  ASSERT_TRUE(ptr->idx_expr()->AsConstructor()->IsScalarConstructor());
+  ASSERT_TRUE(accessor->IsArrayAccessor());
+  ASSERT_TRUE(accessor->idx_expr()->IsConstructor());
+  ASSERT_TRUE(accessor->idx_expr()->AsConstructor()->IsScalarConstructor());
 
-  auto* scalar = ptr->idx_expr()->AsConstructor()->AsScalarConstructor();
+  auto* scalar = accessor->idx_expr()->AsConstructor()->AsScalarConstructor();
   ASSERT_TRUE(scalar->literal()->IsUint());
   EXPECT_EQ(scalar->literal()->AsUint()->value(), 2u);
 
-  ASSERT_NE(ptr->idx_expr()->result_type(), nullptr);
-  ASSERT_TRUE(ptr->idx_expr()->result_type()->IsU32());
+  ASSERT_NE(accessor->idx_expr()->result_type(), nullptr);
+  ASSERT_TRUE(accessor->idx_expr()->result_type()->IsU32());
 }
 
 TEST_F(BoundArrayAccessorsTest, Vector_Idx_Scalar) {
@@ -428,7 +417,6 @@ TEST_F(BoundArrayAccessorsTest, Vector_Idx_Scalar) {
       create<ast::IdentifierExpression>("a"),
       create<ast::ScalarConstructorExpression>(
           create<ast::UintLiteral>(&u32, 1u)));
-  auto* ptr = accessor.get();
 
   auto b = create<ast::Variable>("b", ast::StorageClass::kFunction, &f32);
   b->set_constructor(std::move(accessor));
@@ -437,16 +425,16 @@ TEST_F(BoundArrayAccessorsTest, Vector_Idx_Scalar) {
   ASSERT_TRUE(td()->Determine()) << td()->error();
 
   ASSERT_TRUE(transform()->Run());
-  ASSERT_TRUE(ptr->IsArrayAccessor());
-  ASSERT_TRUE(ptr->idx_expr()->IsConstructor());
-  ASSERT_TRUE(ptr->idx_expr()->AsConstructor()->IsScalarConstructor());
+  ASSERT_TRUE(accessor->IsArrayAccessor());
+  ASSERT_TRUE(accessor->idx_expr()->IsConstructor());
+  ASSERT_TRUE(accessor->idx_expr()->AsConstructor()->IsScalarConstructor());
 
-  auto* scalar = ptr->idx_expr()->AsConstructor()->AsScalarConstructor();
+  auto* scalar = accessor->idx_expr()->AsConstructor()->AsScalarConstructor();
   ASSERT_TRUE(scalar->literal()->IsUint());
   EXPECT_EQ(scalar->literal()->AsUint()->value(), 1u);
 
-  ASSERT_NE(ptr->idx_expr()->result_type(), nullptr);
-  ASSERT_TRUE(ptr->idx_expr()->result_type()->IsU32());
+  ASSERT_NE(accessor->idx_expr()->result_type(), nullptr);
+  ASSERT_TRUE(accessor->idx_expr()->result_type()->IsU32());
 }
 
 TEST_F(BoundArrayAccessorsTest, Vector_Idx_Expr) {
@@ -473,11 +461,9 @@ TEST_F(BoundArrayAccessorsTest, Vector_Idx_Expr) {
                                         create<ast::UintLiteral>(&u32, 2)),
                                     create<ast::ScalarConstructorExpression>(
                                         create<ast::UintLiteral>(&u32, 3))));
-  auto* access_ptr = access_idx.get();
 
   auto accessor = create<ast::ArrayAccessorExpression>(
       create<ast::IdentifierExpression>("a"), std::move(access_idx));
-  auto* ptr = accessor.get();
 
   auto b = create<ast::Variable>("b", ast::StorageClass::kFunction, &f32);
   b->set_constructor(std::move(accessor));
@@ -486,10 +472,10 @@ TEST_F(BoundArrayAccessorsTest, Vector_Idx_Expr) {
   ASSERT_TRUE(td()->Determine()) << td()->error();
 
   ASSERT_TRUE(transform()->Run());
-  ASSERT_TRUE(ptr->IsArrayAccessor());
-  ASSERT_TRUE(ptr->idx_expr()->IsCall());
+  ASSERT_TRUE(accessor->IsArrayAccessor());
+  ASSERT_TRUE(accessor->idx_expr()->IsCall());
 
-  auto* idx = ptr->idx_expr()->AsCall();
+  auto* idx = accessor->idx_expr()->AsCall();
   ASSERT_TRUE(idx->func()->IsIdentifier());
   EXPECT_EQ(idx->func()->AsIdentifier()->name(), "min");
 
@@ -499,7 +485,7 @@ TEST_F(BoundArrayAccessorsTest, Vector_Idx_Expr) {
   auto* tc = idx->params()[0]->AsConstructor()->AsTypeConstructor();
   EXPECT_TRUE(tc->type()->IsU32());
   ASSERT_EQ(tc->values().size(), 1u);
-  ASSERT_EQ(tc->values()[0].get(), access_ptr);
+  ASSERT_EQ(tc->values()[0], access_idx);
 
   ASSERT_TRUE(idx->params()[1]->IsConstructor());
   ASSERT_TRUE(idx->params()[1]->AsConstructor()->IsScalarConstructor());
@@ -507,8 +493,8 @@ TEST_F(BoundArrayAccessorsTest, Vector_Idx_Expr) {
   ASSERT_TRUE(scalar->literal()->IsUint());
   EXPECT_EQ(scalar->literal()->AsUint()->value(), 2u);
 
-  ASSERT_NE(ptr->idx_expr()->result_type(), nullptr);
-  ASSERT_TRUE(ptr->idx_expr()->result_type()->IsU32());
+  ASSERT_NE(accessor->idx_expr()->result_type(), nullptr);
+  ASSERT_TRUE(accessor->idx_expr()->result_type()->IsU32());
 }
 
 TEST_F(BoundArrayAccessorsTest, Vector_Idx_Negative) {
@@ -529,7 +515,6 @@ TEST_F(BoundArrayAccessorsTest, Vector_Idx_Negative) {
       create<ast::IdentifierExpression>("a"),
       create<ast::ScalarConstructorExpression>(
           create<ast::SintLiteral>(&i32, -1)));
-  auto* ptr = accessor.get();
 
   auto b = create<ast::Variable>("b", ast::StorageClass::kFunction, &f32);
   b->set_constructor(std::move(accessor));
@@ -538,16 +523,16 @@ TEST_F(BoundArrayAccessorsTest, Vector_Idx_Negative) {
   ASSERT_TRUE(td()->Determine()) << td()->error();
 
   ASSERT_TRUE(transform()->Run());
-  ASSERT_TRUE(ptr->IsArrayAccessor());
-  ASSERT_TRUE(ptr->idx_expr()->IsConstructor());
-  ASSERT_TRUE(ptr->idx_expr()->AsConstructor()->IsScalarConstructor());
+  ASSERT_TRUE(accessor->IsArrayAccessor());
+  ASSERT_TRUE(accessor->idx_expr()->IsConstructor());
+  ASSERT_TRUE(accessor->idx_expr()->AsConstructor()->IsScalarConstructor());
 
-  auto* scalar = ptr->idx_expr()->AsConstructor()->AsScalarConstructor();
+  auto* scalar = accessor->idx_expr()->AsConstructor()->AsScalarConstructor();
   ASSERT_TRUE(scalar->literal()->IsSint());
   EXPECT_EQ(scalar->literal()->AsSint()->value(), 0);
 
-  ASSERT_NE(ptr->idx_expr()->result_type(), nullptr);
-  ASSERT_TRUE(ptr->idx_expr()->result_type()->IsI32());
+  ASSERT_NE(accessor->idx_expr()->result_type(), nullptr);
+  ASSERT_TRUE(accessor->idx_expr()->result_type()->IsI32());
 }
 
 TEST_F(BoundArrayAccessorsTest, Vector_Idx_OutOfBounds) {
@@ -568,7 +553,6 @@ TEST_F(BoundArrayAccessorsTest, Vector_Idx_OutOfBounds) {
       create<ast::IdentifierExpression>("a"),
       create<ast::ScalarConstructorExpression>(
           create<ast::UintLiteral>(&u32, 3u)));
-  auto* ptr = accessor.get();
 
   auto b = create<ast::Variable>("b", ast::StorageClass::kFunction, &f32);
   b->set_constructor(std::move(accessor));
@@ -577,16 +561,16 @@ TEST_F(BoundArrayAccessorsTest, Vector_Idx_OutOfBounds) {
   ASSERT_TRUE(td()->Determine()) << td()->error();
 
   ASSERT_TRUE(transform()->Run());
-  ASSERT_TRUE(ptr->IsArrayAccessor());
-  ASSERT_TRUE(ptr->idx_expr()->IsConstructor());
-  ASSERT_TRUE(ptr->idx_expr()->AsConstructor()->IsScalarConstructor());
+  ASSERT_TRUE(accessor->IsArrayAccessor());
+  ASSERT_TRUE(accessor->idx_expr()->IsConstructor());
+  ASSERT_TRUE(accessor->idx_expr()->AsConstructor()->IsScalarConstructor());
 
-  auto* scalar = ptr->idx_expr()->AsConstructor()->AsScalarConstructor();
+  auto* scalar = accessor->idx_expr()->AsConstructor()->AsScalarConstructor();
   ASSERT_TRUE(scalar->literal()->IsUint());
   EXPECT_EQ(scalar->literal()->AsUint()->value(), 2u);
 
-  ASSERT_NE(ptr->idx_expr()->result_type(), nullptr);
-  ASSERT_TRUE(ptr->idx_expr()->result_type()->IsU32());
+  ASSERT_NE(accessor->idx_expr()->result_type(), nullptr);
+  ASSERT_TRUE(accessor->idx_expr()->result_type()->IsU32());
 }
 
 TEST_F(BoundArrayAccessorsTest, Matrix_Idx_Scalar) {
@@ -610,7 +594,6 @@ TEST_F(BoundArrayAccessorsTest, Matrix_Idx_Scalar) {
               create<ast::UintLiteral>(&u32, 2u))),
       create<ast::ScalarConstructorExpression>(
           create<ast::UintLiteral>(&u32, 1u)));
-  auto* ptr = accessor.get();
 
   auto b = create<ast::Variable>("b", ast::StorageClass::kFunction, &f32);
   b->set_constructor(std::move(accessor));
@@ -619,10 +602,10 @@ TEST_F(BoundArrayAccessorsTest, Matrix_Idx_Scalar) {
   ASSERT_TRUE(td()->Determine()) << td()->error();
 
   ASSERT_TRUE(transform()->Run());
-  ASSERT_TRUE(ptr->IsArrayAccessor());
+  ASSERT_TRUE(accessor->IsArrayAccessor());
 
-  ASSERT_TRUE(ptr->array()->IsArrayAccessor());
-  auto* ary = ptr->array()->AsArrayAccessor();
+  ASSERT_TRUE(accessor->array()->IsArrayAccessor());
+  auto* ary = accessor->array()->AsArrayAccessor();
   ASSERT_TRUE(ary->idx_expr()->IsConstructor());
   ASSERT_TRUE(ary->idx_expr()->AsConstructor()->IsScalarConstructor());
 
@@ -633,15 +616,15 @@ TEST_F(BoundArrayAccessorsTest, Matrix_Idx_Scalar) {
   ASSERT_NE(ary->idx_expr()->result_type(), nullptr);
   ASSERT_TRUE(ary->idx_expr()->result_type()->IsU32());
 
-  ASSERT_TRUE(ptr->idx_expr()->IsConstructor());
-  ASSERT_TRUE(ptr->idx_expr()->AsConstructor()->IsScalarConstructor());
+  ASSERT_TRUE(accessor->idx_expr()->IsConstructor());
+  ASSERT_TRUE(accessor->idx_expr()->AsConstructor()->IsScalarConstructor());
 
-  scalar = ptr->idx_expr()->AsConstructor()->AsScalarConstructor();
+  scalar = accessor->idx_expr()->AsConstructor()->AsScalarConstructor();
   ASSERT_TRUE(scalar->literal()->IsUint());
   EXPECT_EQ(scalar->literal()->AsUint()->value(), 1u);
 
-  ASSERT_NE(ptr->idx_expr()->result_type(), nullptr);
-  ASSERT_TRUE(ptr->idx_expr()->result_type()->IsU32());
+  ASSERT_NE(accessor->idx_expr()->result_type(), nullptr);
+  ASSERT_TRUE(accessor->idx_expr()->result_type()->IsU32());
 }
 
 TEST_F(BoundArrayAccessorsTest, Matrix_Idx_Expr_Column) {
@@ -668,14 +651,12 @@ TEST_F(BoundArrayAccessorsTest, Matrix_Idx_Expr_Column) {
                                         create<ast::UintLiteral>(&u32, 2)),
                                     create<ast::ScalarConstructorExpression>(
                                         create<ast::UintLiteral>(&u32, 3))));
-  auto* access_ptr = access_idx.get();
 
   auto accessor = create<ast::ArrayAccessorExpression>(
       create<ast::ArrayAccessorExpression>(
           create<ast::IdentifierExpression>("a"), std::move(access_idx)),
       create<ast::ScalarConstructorExpression>(
           create<ast::UintLiteral>(&u32, 1u)));
-  auto* ptr = accessor.get();
 
   auto b = create<ast::Variable>("b", ast::StorageClass::kFunction, &f32);
   b->set_constructor(std::move(accessor));
@@ -684,10 +665,10 @@ TEST_F(BoundArrayAccessorsTest, Matrix_Idx_Expr_Column) {
   ASSERT_TRUE(td()->Determine()) << td()->error();
 
   ASSERT_TRUE(transform()->Run());
-  ASSERT_TRUE(ptr->IsArrayAccessor());
+  ASSERT_TRUE(accessor->IsArrayAccessor());
 
-  ASSERT_TRUE(ptr->array()->IsArrayAccessor());
-  auto* ary = ptr->array()->AsArrayAccessor();
+  ASSERT_TRUE(accessor->array()->IsArrayAccessor());
+  auto* ary = accessor->array()->AsArrayAccessor();
 
   ASSERT_TRUE(ary->idx_expr()->IsCall());
   auto* idx = ary->idx_expr()->AsCall();
@@ -701,7 +682,7 @@ TEST_F(BoundArrayAccessorsTest, Matrix_Idx_Expr_Column) {
   auto* tc = idx->params()[0]->AsConstructor()->AsTypeConstructor();
   EXPECT_TRUE(tc->type()->IsU32());
   ASSERT_EQ(tc->values().size(), 1u);
-  ASSERT_EQ(tc->values()[0].get(), access_ptr);
+  ASSERT_EQ(tc->values()[0], access_idx);
 
   ASSERT_TRUE(idx->params()[1]->IsConstructor());
   ASSERT_TRUE(idx->params()[1]->AsConstructor()->IsScalarConstructor());
@@ -712,15 +693,15 @@ TEST_F(BoundArrayAccessorsTest, Matrix_Idx_Expr_Column) {
   ASSERT_NE(ary->idx_expr()->result_type(), nullptr);
   ASSERT_TRUE(ary->idx_expr()->result_type()->IsU32());
 
-  ASSERT_TRUE(ptr->idx_expr()->IsConstructor());
-  ASSERT_TRUE(ptr->idx_expr()->AsConstructor()->IsScalarConstructor());
+  ASSERT_TRUE(accessor->idx_expr()->IsConstructor());
+  ASSERT_TRUE(accessor->idx_expr()->AsConstructor()->IsScalarConstructor());
 
-  scalar = ptr->idx_expr()->AsConstructor()->AsScalarConstructor();
+  scalar = accessor->idx_expr()->AsConstructor()->AsScalarConstructor();
   ASSERT_TRUE(scalar->literal()->IsUint());
   EXPECT_EQ(scalar->literal()->AsUint()->value(), 1u);
 
-  ASSERT_NE(ptr->idx_expr()->result_type(), nullptr);
-  ASSERT_TRUE(ptr->idx_expr()->result_type()->IsU32());
+  ASSERT_NE(accessor->idx_expr()->result_type(), nullptr);
+  ASSERT_TRUE(accessor->idx_expr()->result_type()->IsU32());
 }
 
 TEST_F(BoundArrayAccessorsTest, Matrix_Idx_Expr_Row) {
@@ -747,7 +728,6 @@ TEST_F(BoundArrayAccessorsTest, Matrix_Idx_Expr_Row) {
                                         create<ast::UintLiteral>(&u32, 2)),
                                     create<ast::ScalarConstructorExpression>(
                                         create<ast::UintLiteral>(&u32, 3))));
-  auto* access_ptr = access_idx.get();
 
   auto accessor = create<ast::ArrayAccessorExpression>(
       create<ast::ArrayAccessorExpression>(
@@ -755,7 +735,6 @@ TEST_F(BoundArrayAccessorsTest, Matrix_Idx_Expr_Row) {
           create<ast::ScalarConstructorExpression>(
               create<ast::UintLiteral>(&u32, 1u))),
       std::move(access_idx));
-  auto* ptr = accessor.get();
 
   auto b = create<ast::Variable>("b", ast::StorageClass::kFunction, &f32);
   b->set_constructor(std::move(accessor));
@@ -764,10 +743,10 @@ TEST_F(BoundArrayAccessorsTest, Matrix_Idx_Expr_Row) {
   ASSERT_TRUE(td()->Determine()) << td()->error();
 
   ASSERT_TRUE(transform()->Run());
-  ASSERT_TRUE(ptr->IsArrayAccessor());
+  ASSERT_TRUE(accessor->IsArrayAccessor());
 
-  ASSERT_TRUE(ptr->array()->IsArrayAccessor());
-  auto* ary = ptr->array()->AsArrayAccessor();
+  ASSERT_TRUE(accessor->array()->IsArrayAccessor());
+  auto* ary = accessor->array()->AsArrayAccessor();
 
   ASSERT_TRUE(ary->idx_expr()->IsConstructor());
   ASSERT_TRUE(ary->idx_expr()->AsConstructor()->IsScalarConstructor());
@@ -776,8 +755,8 @@ TEST_F(BoundArrayAccessorsTest, Matrix_Idx_Expr_Row) {
   ASSERT_TRUE(scalar->literal()->IsUint());
   EXPECT_EQ(scalar->literal()->AsUint()->value(), 1u);
 
-  ASSERT_TRUE(ptr->idx_expr()->IsCall());
-  auto* idx = ptr->idx_expr()->AsCall();
+  ASSERT_TRUE(accessor->idx_expr()->IsCall());
+  auto* idx = accessor->idx_expr()->AsCall();
   ASSERT_TRUE(idx->func()->IsIdentifier());
   EXPECT_EQ(idx->func()->AsIdentifier()->name(), "min");
 
@@ -788,7 +767,7 @@ TEST_F(BoundArrayAccessorsTest, Matrix_Idx_Expr_Row) {
   auto* tc = idx->params()[0]->AsConstructor()->AsTypeConstructor();
   EXPECT_TRUE(tc->type()->IsU32());
   ASSERT_EQ(tc->values().size(), 1u);
-  ASSERT_EQ(tc->values()[0].get(), access_ptr);
+  ASSERT_EQ(tc->values()[0], access_idx);
 
   ASSERT_TRUE(idx->params()[1]->IsConstructor());
   ASSERT_TRUE(idx->params()[1]->AsConstructor()->IsScalarConstructor());
@@ -799,8 +778,8 @@ TEST_F(BoundArrayAccessorsTest, Matrix_Idx_Expr_Row) {
   ASSERT_NE(ary->idx_expr()->result_type(), nullptr);
   ASSERT_TRUE(ary->idx_expr()->result_type()->IsU32());
 
-  ASSERT_NE(ptr->idx_expr()->result_type(), nullptr);
-  ASSERT_TRUE(ptr->idx_expr()->result_type()->IsU32());
+  ASSERT_NE(accessor->idx_expr()->result_type(), nullptr);
+  ASSERT_TRUE(accessor->idx_expr()->result_type()->IsU32());
 }
 
 TEST_F(BoundArrayAccessorsTest, Matrix_Idx_Negative_Column) {
@@ -823,7 +802,6 @@ TEST_F(BoundArrayAccessorsTest, Matrix_Idx_Negative_Column) {
               create<ast::SintLiteral>(&i32, -1))),
       create<ast::ScalarConstructorExpression>(
           create<ast::SintLiteral>(&i32, 1)));
-  auto* ptr = accessor.get();
 
   auto b = create<ast::Variable>("b", ast::StorageClass::kFunction, &f32);
   b->set_constructor(std::move(accessor));
@@ -832,10 +810,10 @@ TEST_F(BoundArrayAccessorsTest, Matrix_Idx_Negative_Column) {
   ASSERT_TRUE(td()->Determine()) << td()->error();
 
   ASSERT_TRUE(transform()->Run());
-  ASSERT_TRUE(ptr->IsArrayAccessor());
+  ASSERT_TRUE(accessor->IsArrayAccessor());
 
-  ASSERT_TRUE(ptr->array()->IsArrayAccessor());
-  auto* ary = ptr->array()->AsArrayAccessor();
+  ASSERT_TRUE(accessor->array()->IsArrayAccessor());
+  auto* ary = accessor->array()->AsArrayAccessor();
   ASSERT_TRUE(ary->idx_expr()->IsConstructor());
   ASSERT_TRUE(ary->idx_expr()->AsConstructor()->IsScalarConstructor());
 
@@ -846,15 +824,15 @@ TEST_F(BoundArrayAccessorsTest, Matrix_Idx_Negative_Column) {
   ASSERT_NE(ary->idx_expr()->result_type(), nullptr);
   ASSERT_TRUE(ary->idx_expr()->result_type()->IsI32());
 
-  ASSERT_TRUE(ptr->idx_expr()->IsConstructor());
-  ASSERT_TRUE(ptr->idx_expr()->AsConstructor()->IsScalarConstructor());
+  ASSERT_TRUE(accessor->idx_expr()->IsConstructor());
+  ASSERT_TRUE(accessor->idx_expr()->AsConstructor()->IsScalarConstructor());
 
-  scalar = ptr->idx_expr()->AsConstructor()->AsScalarConstructor();
+  scalar = accessor->idx_expr()->AsConstructor()->AsScalarConstructor();
   ASSERT_TRUE(scalar->literal()->IsSint());
   EXPECT_EQ(scalar->literal()->AsSint()->value(), 1);
 
-  ASSERT_NE(ptr->idx_expr()->result_type(), nullptr);
-  ASSERT_TRUE(ptr->idx_expr()->result_type()->IsI32());
+  ASSERT_NE(accessor->idx_expr()->result_type(), nullptr);
+  ASSERT_TRUE(accessor->idx_expr()->result_type()->IsI32());
 }
 
 TEST_F(BoundArrayAccessorsTest, Matrix_Idx_Negative_Row) {
@@ -877,7 +855,6 @@ TEST_F(BoundArrayAccessorsTest, Matrix_Idx_Negative_Row) {
               create<ast::SintLiteral>(&i32, 2))),
       create<ast::ScalarConstructorExpression>(
           create<ast::SintLiteral>(&i32, -1)));
-  auto* ptr = accessor.get();
 
   auto b = create<ast::Variable>("b", ast::StorageClass::kFunction, &f32);
   b->set_constructor(std::move(accessor));
@@ -886,10 +863,10 @@ TEST_F(BoundArrayAccessorsTest, Matrix_Idx_Negative_Row) {
   ASSERT_TRUE(td()->Determine()) << td()->error();
 
   ASSERT_TRUE(transform()->Run());
-  ASSERT_TRUE(ptr->IsArrayAccessor());
+  ASSERT_TRUE(accessor->IsArrayAccessor());
 
-  ASSERT_TRUE(ptr->array()->IsArrayAccessor());
-  auto* ary = ptr->array()->AsArrayAccessor();
+  ASSERT_TRUE(accessor->array()->IsArrayAccessor());
+  auto* ary = accessor->array()->AsArrayAccessor();
   ASSERT_TRUE(ary->idx_expr()->IsConstructor());
   ASSERT_TRUE(ary->idx_expr()->AsConstructor()->IsScalarConstructor());
 
@@ -900,15 +877,15 @@ TEST_F(BoundArrayAccessorsTest, Matrix_Idx_Negative_Row) {
   ASSERT_NE(ary->idx_expr()->result_type(), nullptr);
   ASSERT_TRUE(ary->idx_expr()->result_type()->IsI32());
 
-  ASSERT_TRUE(ptr->idx_expr()->IsConstructor());
-  ASSERT_TRUE(ptr->idx_expr()->AsConstructor()->IsScalarConstructor());
+  ASSERT_TRUE(accessor->idx_expr()->IsConstructor());
+  ASSERT_TRUE(accessor->idx_expr()->AsConstructor()->IsScalarConstructor());
 
-  scalar = ptr->idx_expr()->AsConstructor()->AsScalarConstructor();
+  scalar = accessor->idx_expr()->AsConstructor()->AsScalarConstructor();
   ASSERT_TRUE(scalar->literal()->IsSint());
   EXPECT_EQ(scalar->literal()->AsSint()->value(), 0);
 
-  ASSERT_NE(ptr->idx_expr()->result_type(), nullptr);
-  ASSERT_TRUE(ptr->idx_expr()->result_type()->IsI32());
+  ASSERT_NE(accessor->idx_expr()->result_type(), nullptr);
+  ASSERT_TRUE(accessor->idx_expr()->result_type()->IsI32());
 }
 
 TEST_F(BoundArrayAccessorsTest, Matrix_Idx_OutOfBounds_Column) {
@@ -932,7 +909,6 @@ TEST_F(BoundArrayAccessorsTest, Matrix_Idx_OutOfBounds_Column) {
               create<ast::UintLiteral>(&u32, 5u))),
       create<ast::ScalarConstructorExpression>(
           create<ast::UintLiteral>(&u32, 1u)));
-  auto* ptr = accessor.get();
 
   auto b = create<ast::Variable>("b", ast::StorageClass::kFunction, &f32);
   b->set_constructor(std::move(accessor));
@@ -941,10 +917,10 @@ TEST_F(BoundArrayAccessorsTest, Matrix_Idx_OutOfBounds_Column) {
   ASSERT_TRUE(td()->Determine()) << td()->error();
 
   ASSERT_TRUE(transform()->Run());
-  ASSERT_TRUE(ptr->IsArrayAccessor());
+  ASSERT_TRUE(accessor->IsArrayAccessor());
 
-  ASSERT_TRUE(ptr->array()->IsArrayAccessor());
-  auto* ary = ptr->array()->AsArrayAccessor();
+  ASSERT_TRUE(accessor->array()->IsArrayAccessor());
+  auto* ary = accessor->array()->AsArrayAccessor();
   ASSERT_TRUE(ary->idx_expr()->IsConstructor());
   ASSERT_TRUE(ary->idx_expr()->AsConstructor()->IsScalarConstructor());
 
@@ -955,15 +931,15 @@ TEST_F(BoundArrayAccessorsTest, Matrix_Idx_OutOfBounds_Column) {
   ASSERT_NE(ary->idx_expr()->result_type(), nullptr);
   ASSERT_TRUE(ary->idx_expr()->result_type()->IsU32());
 
-  ASSERT_TRUE(ptr->idx_expr()->IsConstructor());
-  ASSERT_TRUE(ptr->idx_expr()->AsConstructor()->IsScalarConstructor());
+  ASSERT_TRUE(accessor->idx_expr()->IsConstructor());
+  ASSERT_TRUE(accessor->idx_expr()->AsConstructor()->IsScalarConstructor());
 
-  scalar = ptr->idx_expr()->AsConstructor()->AsScalarConstructor();
+  scalar = accessor->idx_expr()->AsConstructor()->AsScalarConstructor();
   ASSERT_TRUE(scalar->literal()->IsUint());
   EXPECT_EQ(scalar->literal()->AsUint()->value(), 1u);
 
-  ASSERT_NE(ptr->idx_expr()->result_type(), nullptr);
-  ASSERT_TRUE(ptr->idx_expr()->result_type()->IsU32());
+  ASSERT_NE(accessor->idx_expr()->result_type(), nullptr);
+  ASSERT_TRUE(accessor->idx_expr()->result_type()->IsU32());
 }
 
 TEST_F(BoundArrayAccessorsTest, Matrix_Idx_OutOfBounds_Row) {
@@ -987,7 +963,6 @@ TEST_F(BoundArrayAccessorsTest, Matrix_Idx_OutOfBounds_Row) {
               create<ast::UintLiteral>(&u32, 2u))),
       create<ast::ScalarConstructorExpression>(
           create<ast::UintLiteral>(&u32, 5u)));
-  auto* ptr = accessor.get();
 
   auto b = create<ast::Variable>("b", ast::StorageClass::kFunction, &f32);
   b->set_constructor(std::move(accessor));
@@ -996,10 +971,10 @@ TEST_F(BoundArrayAccessorsTest, Matrix_Idx_OutOfBounds_Row) {
   ASSERT_TRUE(td()->Determine()) << td()->error();
 
   ASSERT_TRUE(transform()->Run());
-  ASSERT_TRUE(ptr->IsArrayAccessor());
+  ASSERT_TRUE(accessor->IsArrayAccessor());
 
-  ASSERT_TRUE(ptr->array()->IsArrayAccessor());
-  auto* ary = ptr->array()->AsArrayAccessor();
+  ASSERT_TRUE(accessor->array()->IsArrayAccessor());
+  auto* ary = accessor->array()->AsArrayAccessor();
   ASSERT_TRUE(ary->idx_expr()->IsConstructor());
   ASSERT_TRUE(ary->idx_expr()->AsConstructor()->IsScalarConstructor());
 
@@ -1010,15 +985,15 @@ TEST_F(BoundArrayAccessorsTest, Matrix_Idx_OutOfBounds_Row) {
   ASSERT_NE(ary->idx_expr()->result_type(), nullptr);
   ASSERT_TRUE(ary->idx_expr()->result_type()->IsU32());
 
-  ASSERT_TRUE(ptr->idx_expr()->IsConstructor());
-  ASSERT_TRUE(ptr->idx_expr()->AsConstructor()->IsScalarConstructor());
+  ASSERT_TRUE(accessor->idx_expr()->IsConstructor());
+  ASSERT_TRUE(accessor->idx_expr()->AsConstructor()->IsScalarConstructor());
 
-  scalar = ptr->idx_expr()->AsConstructor()->AsScalarConstructor();
+  scalar = accessor->idx_expr()->AsConstructor()->AsScalarConstructor();
   ASSERT_TRUE(scalar->literal()->IsUint());
   EXPECT_EQ(scalar->literal()->AsUint()->value(), 1u);
 
-  ASSERT_NE(ptr->idx_expr()->result_type(), nullptr);
-  ASSERT_TRUE(ptr->idx_expr()->result_type()->IsU32());
+  ASSERT_NE(accessor->idx_expr()->result_type(), nullptr);
+  ASSERT_TRUE(accessor->idx_expr()->result_type()->IsU32());
 }
 
 // TODO(dsinclair): Implement when constant_id exists

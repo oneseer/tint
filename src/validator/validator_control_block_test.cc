@@ -59,8 +59,8 @@ TEST_F(ValidateControlBlockTest, SwitchSelectorExpressionNoneIntegerType_Fail) {
   block->append(create<ast::VariableDeclStatement>(std::move(var)));
   block->append(create<ast::SwitchStatement>(std::move(cond), std::move(body)));
 
-  EXPECT_TRUE(td()->DetermineStatements(block.get())) << td()->error();
-  EXPECT_FALSE(v()->ValidateStatements(block.get()));
+  EXPECT_TRUE(td()->DetermineStatements(block)) << td()->error();
+  EXPECT_FALSE(v()->ValidateStatements(block));
   EXPECT_EQ(v()->error(),
             "12:34: v-0025: switch statement selector expression must be "
             "of a scalar integer type");
@@ -88,8 +88,8 @@ TEST_F(ValidateControlBlockTest, SwitchWithoutDefault_Fail) {
   block->append(create<ast::SwitchStatement>(Source{Source::Location{12, 34}},
                                              std::move(cond), std::move(body)));
 
-  EXPECT_TRUE(td()->DetermineStatements(block.get())) << td()->error();
-  EXPECT_FALSE(v()->ValidateStatements(block.get()));
+  EXPECT_TRUE(td()->DetermineStatements(block)) << td()->error();
+  EXPECT_FALSE(v()->ValidateStatements(block));
   EXPECT_EQ(v()->error(),
             "12:34: v-0008: switch statement must have exactly one default "
             "clause");
@@ -132,8 +132,8 @@ TEST_F(ValidateControlBlockTest, SwitchWithTwoDefault_Fail) {
                                              std::move(cond),
                                              std::move(switch_body)));
 
-  EXPECT_TRUE(td()->DetermineStatements(block.get())) << td()->error();
-  EXPECT_FALSE(v()->ValidateStatements(block.get()));
+  EXPECT_TRUE(td()->DetermineStatements(block)) << td()->error();
+  EXPECT_FALSE(v()->ValidateStatements(block));
   EXPECT_EQ(v()->error(),
             "12:34: v-0008: switch statement must have exactly one default "
             "clause");
@@ -171,8 +171,8 @@ TEST_F(ValidateControlBlockTest,
   block->append(
       create<ast::SwitchStatement>(std::move(cond), std::move(switch_body)));
 
-  EXPECT_TRUE(td()->DetermineStatements(block.get())) << td()->error();
-  EXPECT_FALSE(v()->ValidateStatements(block.get()));
+  EXPECT_TRUE(td()->DetermineStatements(block)) << td()->error();
+  EXPECT_FALSE(v()->ValidateStatements(block));
   EXPECT_EQ(v()->error(),
             "12:34: v-0026: the case selector values must have the same "
             "type as the selector expression.");
@@ -210,8 +210,8 @@ TEST_F(ValidateControlBlockTest,
   block->append(
       create<ast::SwitchStatement>(std::move(cond), std::move(switch_body)));
 
-  EXPECT_TRUE(td()->DetermineStatements(block.get())) << td()->error();
-  EXPECT_FALSE(v()->ValidateStatements(block.get()));
+  EXPECT_TRUE(td()->DetermineStatements(block)) << td()->error();
+  EXPECT_FALSE(v()->ValidateStatements(block));
   EXPECT_EQ(v()->error(),
             "12:34: v-0026: the case selector values must have the same "
             "type as the selector expression.");
@@ -254,8 +254,8 @@ TEST_F(ValidateControlBlockTest, NonUniqueCaseSelectorValueUint_Fail) {
   block->append(
       create<ast::SwitchStatement>(std::move(cond), std::move(switch_body)));
 
-  EXPECT_TRUE(td()->DetermineStatements(block.get())) << td()->error();
-  EXPECT_FALSE(v()->ValidateStatements(block.get()));
+  EXPECT_TRUE(td()->DetermineStatements(block)) << td()->error();
+  EXPECT_FALSE(v()->ValidateStatements(block));
   EXPECT_EQ(v()->error(),
             "12:34: v-0027: a literal value must not appear more than once "
             "in the case selectors for a switch statement: '2'");
@@ -300,8 +300,8 @@ TEST_F(ValidateControlBlockTest, NonUniqueCaseSelectorValueSint_Fail) {
   block->append(
       create<ast::SwitchStatement>(std::move(cond), std::move(switch_body)));
 
-  EXPECT_TRUE(td()->DetermineStatements(block.get())) << td()->error();
-  EXPECT_FALSE(v()->ValidateStatements(block.get()));
+  EXPECT_TRUE(td()->DetermineStatements(block)) << td()->error();
+  EXPECT_FALSE(v()->ValidateStatements(block));
   EXPECT_EQ(v()->error(),
             "12:34: v-0027: a literal value must not appear more than once in "
             "the case selectors for a switch statement: '10'");
@@ -330,8 +330,8 @@ TEST_F(ValidateControlBlockTest, LastClauseLastStatementIsFallthrough_Fail) {
   block->append(create<ast::VariableDeclStatement>(std::move(var)));
   block->append(create<ast::SwitchStatement>(std::move(cond), std::move(body)));
 
-  EXPECT_TRUE(td()->DetermineStatements(block.get())) << td()->error();
-  EXPECT_FALSE(v()->ValidateStatements(block.get()));
+  EXPECT_TRUE(td()->DetermineStatements(block)) << td()->error();
+  EXPECT_FALSE(v()->ValidateStatements(block));
   EXPECT_EQ(v()->error(),
             "12:34: v-0028: a fallthrough statement must not appear as the "
             "last statement in last clause of a switch");
@@ -365,8 +365,8 @@ TEST_F(ValidateControlBlockTest, SwitchCase_Pass) {
   block->append(create<ast::VariableDeclStatement>(std::move(var)));
   block->append(create<ast::SwitchStatement>(std::move(cond), std::move(body)));
 
-  EXPECT_TRUE(td()->DetermineStatements(block.get())) << td()->error();
-  EXPECT_TRUE(v()->ValidateStatements(block.get())) << v()->error();
+  EXPECT_TRUE(td()->DetermineStatements(block)) << td()->error();
+  EXPECT_TRUE(v()->ValidateStatements(block)) << v()->error();
 }
 
 TEST_F(ValidateControlBlockTest, SwitchCaseAlias_Pass) {
@@ -397,8 +397,8 @@ TEST_F(ValidateControlBlockTest, SwitchCaseAlias_Pass) {
 
   mod()->AddConstructedType(&my_int);
 
-  EXPECT_TRUE(td()->DetermineStatements(block.get())) << td()->error();
-  EXPECT_TRUE(v()->ValidateStatements(block.get())) << v()->error();
+  EXPECT_TRUE(td()->DetermineStatements(block)) << td()->error();
+  EXPECT_TRUE(v()->ValidateStatements(block)) << v()->error();
 }
 
 }  // namespace

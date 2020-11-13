@@ -19,16 +19,13 @@
 namespace tint {
 namespace ast {
 
-IfStatement::IfStatement(std::unique_ptr<Expression> condition,
-                         std::unique_ptr<BlockStatement> body)
-    : Statement(), condition_(std::move(condition)), body_(std::move(body)) {}
+IfStatement::IfStatement(Expression* condition, BlockStatement* body)
+    : Statement(), condition_(condition), body_(body) {}
 
 IfStatement::IfStatement(const Source& source,
-                         std::unique_ptr<Expression> condition,
-                         std::unique_ptr<BlockStatement> body)
-    : Statement(source),
-      condition_(std::move(condition)),
-      body_(std::move(body)) {}
+                         Expression* condition,
+                         BlockStatement* body)
+    : Statement(source), condition_(condition), body_(body) {}
 
 IfStatement::IfStatement(IfStatement&&) = default;
 
