@@ -27,9 +27,9 @@ namespace writer {
 namespace spirv {
 namespace {
 
-using BuilderTest = testing::Test;
+using SpirvBuilderTest = testing::Test;
 
-TEST_F(BuilderTest, InsertsPreamble) {
+TEST_F(SpirvBuilderTest, InsertsPreamble) {
   ast::Module m;
   Builder b(&m);
   ASSERT_TRUE(b.Build());
@@ -38,7 +38,7 @@ OpMemoryModel Logical GLSL450
 )");
 }
 
-TEST_F(BuilderTest, TracksIdBounds) {
+TEST_F(SpirvBuilderTest, TracksIdBounds) {
   ast::Module mod;
   Builder b(&mod);
 

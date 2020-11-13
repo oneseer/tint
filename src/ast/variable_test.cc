@@ -15,6 +15,7 @@
 #include "src/ast/variable.h"
 
 #include "gtest/gtest.h"
+#include "src/ast/context.h"
 #include "src/ast/identifier_expression.h"
 #include "src/ast/type/f32_type.h"
 #include "src/ast/type/i32_type.h"
@@ -23,7 +24,10 @@ namespace tint {
 namespace ast {
 namespace {
 
-using VariableTest = testing::Test;
+class VariableTest : public testing::Test {
+ public:
+  ast::Context ctx;
+};
 
 TEST_F(VariableTest, Creation) {
   type::I32Type t;
@@ -80,7 +84,7 @@ TEST_F(VariableTest, IsValid) {
 TEST_F(VariableTest, IsValid_WithConstructor) {
   type::I32Type t;
   Variable v{"my_var", StorageClass::kNone, &t};
-  v.set_constructor(std::make_unique<IdentifierExpression>("ident"));
+  v.set_constructor(ctx.create<IdentifierExpression>("ident"));
   EXPECT_TRUE(v.IsValid());
 }
 
@@ -103,7 +107,7 @@ TEST_F(VariableTest, IsValid_MissingBoth) {
 TEST_F(VariableTest, IsValid_InvalidConstructor) {
   type::I32Type t;
   Variable v{"my_var", StorageClass::kNone, &t};
-  v.set_constructor(std::make_unique<IdentifierExpression>(""));
+  v.set_constructor(ctx.create<IdentifierExpression>(""));
   EXPECT_FALSE(v.IsValid());
 }
 

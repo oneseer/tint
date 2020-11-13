@@ -17,6 +17,7 @@
 #include "gtest/gtest.h"
 #include "src/ast/block_statement.h"
 #include "src/ast/discard_statement.h"
+#include "src/context.h"
 #include "src/writer/msl/generator_impl.h"
 
 namespace tint {
@@ -24,14 +25,22 @@ namespace writer {
 namespace msl {
 namespace {
 
-using MslGeneratorImplTest = testing::Test;
+class MslGeneratorImplBlockTest : public testing::Test {
+ protected:
+  template <typename T, typename... ARGS>
+  T* create(ARGS&&... args) {
+    return ctx.create<T>(std::forward<ARGS>(args)...);
+  }
 
-TEST_F(MslGeneratorImplTest, Emit_Block) {
+  Context ctx;
+  ast::Module mod;
+  GeneratorImpl g{&mod};
+};
+
+TEST_F(MslGeneratorImplBlockTest, Emit) {
   ast::BlockStatement b;
-  b.append(std::make_unique<ast::DiscardStatement>());
+  b.append(create<ast::DiscardStatement>());
 
-  ast::Module m;
-  GeneratorImpl g(&m);
   g.increment_indent();
 
   ASSERT_TRUE(g.EmitStatement(&b)) << g.error();
@@ -41,12 +50,10 @@ TEST_F(MslGeneratorImplTest, Emit_Block) {
 )");
 }
 
-TEST_F(MslGeneratorImplTest, Emit_Block_WithoutNewline) {
+TEST_F(MslGeneratorImplBlockTest, Emit_WithoutNewline) {
   ast::BlockStatement b;
-  b.append(std::make_unique<ast::DiscardStatement>());
+  b.append(create<ast::DiscardStatement>());
 
-  ast::Module m;
-  GeneratorImpl g(&m);
   g.increment_indent();
 
   ASSERT_TRUE(g.EmitBlock(&b)) << g.error();

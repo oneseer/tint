@@ -30,9 +30,9 @@ namespace tint {
 namespace writer {
 namespace spirv {
 
-using BuilderTest = testing::Test;
+using SpirvBuilderLiteralTest = testing::Test;
 
-TEST_F(BuilderTest, Literal_Bool_True) {
+TEST_F(SpirvBuilderLiteralTest, Bool_True) {
   ast::type::BoolType bool_type;
   ast::BoolLiteral b_true(&bool_type, true);
 
@@ -47,7 +47,7 @@ TEST_F(BuilderTest, Literal_Bool_True) {
 )");
 }
 
-TEST_F(BuilderTest, Literal_Bool_False) {
+TEST_F(SpirvBuilderLiteralTest, Bool_False) {
   ast::type::BoolType bool_type;
   ast::BoolLiteral b_false(&bool_type, false);
 
@@ -62,7 +62,7 @@ TEST_F(BuilderTest, Literal_Bool_False) {
 )");
 }
 
-TEST_F(BuilderTest, Literal_Bool_Dedup) {
+TEST_F(SpirvBuilderLiteralTest, Bool_Dedup) {
   ast::type::BoolType bool_type;
   ast::BoolLiteral b_true(&bool_type, true);
   ast::BoolLiteral b_false(&bool_type, false);
@@ -82,7 +82,7 @@ TEST_F(BuilderTest, Literal_Bool_Dedup) {
 )");
 }
 
-TEST_F(BuilderTest, Literal_I32) {
+TEST_F(SpirvBuilderLiteralTest, I32) {
   ast::type::I32Type i32;
   ast::SintLiteral i(&i32, -23);
 
@@ -97,7 +97,7 @@ TEST_F(BuilderTest, Literal_I32) {
 )");
 }
 
-TEST_F(BuilderTest, Literal_I32_Dedup) {
+TEST_F(SpirvBuilderLiteralTest, I32_Dedup) {
   ast::type::I32Type i32;
   ast::SintLiteral i1(&i32, -23);
   ast::SintLiteral i2(&i32, -23);
@@ -113,7 +113,7 @@ TEST_F(BuilderTest, Literal_I32_Dedup) {
 )");
 }
 
-TEST_F(BuilderTest, Literal_U32) {
+TEST_F(SpirvBuilderLiteralTest, U32) {
   ast::type::U32Type u32;
   ast::UintLiteral i(&u32, 23);
 
@@ -128,7 +128,7 @@ TEST_F(BuilderTest, Literal_U32) {
 )");
 }
 
-TEST_F(BuilderTest, Literal_U32_Dedup) {
+TEST_F(SpirvBuilderLiteralTest, U32_Dedup) {
   ast::type::U32Type u32;
   ast::UintLiteral i1(&u32, 23);
   ast::UintLiteral i2(&u32, 23);
@@ -144,7 +144,7 @@ TEST_F(BuilderTest, Literal_U32_Dedup) {
 )");
 }
 
-TEST_F(BuilderTest, Literal_F32) {
+TEST_F(SpirvBuilderLiteralTest, F32) {
   ast::type::F32Type f32;
   ast::FloatLiteral i(&f32, 23.245f);
 
@@ -159,7 +159,7 @@ TEST_F(BuilderTest, Literal_F32) {
 )");
 }
 
-TEST_F(BuilderTest, Literal_F32_Dedup) {
+TEST_F(SpirvBuilderLiteralTest, F32_Dedup) {
   ast::type::F32Type f32;
   ast::FloatLiteral i1(&f32, 23.245f);
   ast::FloatLiteral i2(&f32, 23.245f);

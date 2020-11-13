@@ -116,7 +116,7 @@ void GeneratorImpl::make_indent(std::ostream& out) {
 
 bool GeneratorImpl::Generate(std::ostream& out) {
   for (const auto& global : module_->global_variables()) {
-    register_global(global.get());
+    register_global(global);
   }
 
   for (auto* const ty : module_->constructed_types()) {
@@ -132,7 +132,7 @@ bool GeneratorImpl::Generate(std::ostream& out) {
     if (!var->is_const()) {
       continue;
     }
-    if (!EmitProgramConstVariable(out, var.get())) {
+    if (!EmitProgramConstVariable(out, var)) {
       return false;
     }
   }
@@ -144,13 +144,13 @@ bool GeneratorImpl::Generate(std::ostream& out) {
       continue;
     }
 
-    if (!EmitEntryPointData(out, func.get(), emitted_globals)) {
+    if (!EmitEntryPointData(out, func, emitted_globals)) {
       return false;
     }
   }
 
   for (const auto& func : module_->functions()) {
-    if (!EmitFunction(out, func.get())) {
+    if (!EmitFunction(out, func)) {
       return false;
     }
   }
@@ -159,7 +159,7 @@ bool GeneratorImpl::Generate(std::ostream& out) {
     if (!func->IsEntryPoint()) {
       continue;
     }
-    if (!EmitEntryPointFunction(out, func.get())) {
+    if (!EmitEntryPointFunction(out, func)) {
       return false;
     }
     out << std::endl;
@@ -448,7 +448,7 @@ bool GeneratorImpl::EmitBlock(std::ostream& out,
   increment_indent();
 
   for (const auto& s : *stmt) {
-    if (!EmitStatement(out, s.get())) {
+    if (!EmitStatement(out, s)) {
       return false;
     }
   }
@@ -569,10 +569,10 @@ bool GeneratorImpl::EmitCall(std::ostream& pre,
 
       // // We create variables to hold the two parameters in case they're
       // // function calls with side effects.
-      // auto* param0 = param[0].get();
+      // auto* param0 = param[0];
       // auto* name0 = generate_name("outer_product_expr_0");
 
-      // auto* param1 = param[1].get();
+      // auto* param1 = param[1];
       // auto* name1 = generate_name("outer_product_expr_1");
 
       // make_indent(out);
@@ -593,12 +593,12 @@ bool GeneratorImpl::EmitCall(std::ostream& pre,
       //     out << ", ";
       //   }
 
-      //   if (!EmitExpression(pre, out, params[0].get())) {
+      //   if (!EmitExpression(pre, out, params[0])) {
       //     return false;
       //   }
       //   out << " * ";
 
-      //   if (!EmitExpression(pre, out, params[1].get())) {
+      //   if (!EmitExpression(pre, out, params[1])) {
       //     return false;
       //   }
       //   out << "[" << i << "]";
@@ -628,7 +628,7 @@ bool GeneratorImpl::EmitCall(std::ostream& pre,
         }
         first = false;
 
-        if (!EmitExpression(pre, out, param.get())) {
+        if (!EmitExpression(pre, out, param)) {
           return false;
         }
       }
@@ -678,7 +678,7 @@ bool GeneratorImpl::EmitCall(std::ostream& pre,
     }
     first = false;
 
-    if (!EmitExpression(pre, out, param.get())) {
+    if (!EmitExpression(pre, out, param)) {
       return false;
     }
   }
@@ -763,7 +763,7 @@ bool GeneratorImpl::EmitCase(std::ostream& out, ast::CaseStatement* stmt) {
       first = false;
 
       out << "case ";
-      if (!EmitLiteral(out, selector.get())) {
+      if (!EmitLiteral(out, selector)) {
         return false;
       }
       out << ":";
@@ -775,7 +775,7 @@ bool GeneratorImpl::EmitCase(std::ostream& out, ast::CaseStatement* stmt) {
   increment_indent();
 
   for (const auto& s : *(stmt->body())) {
-    if (!EmitStatement(out, s.get())) {
+    if (!EmitStatement(out, s)) {
       return false;
     }
   }
@@ -834,7 +834,7 @@ bool GeneratorImpl::EmitTypeConstructor(std::ostream& pre,
       }
       first = false;
 
-      if (!EmitExpression(pre, out, e.get())) {
+      if (!EmitExpression(pre, out, e)) {
         return false;
       }
     }
@@ -1412,7 +1412,7 @@ bool GeneratorImpl::EmitEntryPointFunction(std::ostream& out,
 
   generating_entry_point_ = true;
   for (const auto& s : *(func->body())) {
-    if (!EmitStatement(out, s.get())) {
+    if (!EmitStatement(out, s)) {
       return false;
     }
   }
@@ -1556,7 +1556,7 @@ bool GeneratorImpl::EmitLoop(std::ostream& out, ast::LoopStatement* stmt) {
       continue;
     }
 
-    if (!EmitStatement(out, s.get())) {
+    if (!EmitStatement(out, s)) {
       return false;
     }
   }
@@ -1925,7 +1925,7 @@ bool GeneratorImpl::EmitSwitch(std::ostream& out, ast::SwitchStatement* stmt) {
   increment_indent();
 
   for (const auto& s : stmt->body()) {
-    if (!EmitCase(out, s.get())) {
+    if (!EmitCase(out, s)) {
       return false;
     }
   }

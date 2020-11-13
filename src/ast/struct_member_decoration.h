@@ -40,18 +40,14 @@ class StructMemberDecoration : public Decoration {
   /// @returns the decoration as an offset decoration
   StructMemberOffsetDecoration* AsOffset();
 
-  /// @returns the decoration as a string
-  virtual std::string to_str() const = 0;
-
  protected:
   /// Constructor
   /// @param source the source of this decoration
   explicit StructMemberDecoration(const Source& source);
 };
 
-/// A list of unique struct member decorations
-using StructMemberDecorationList =
-    std::vector<std::unique_ptr<StructMemberDecoration>>;
+/// A list of struct member decorations
+using StructMemberDecorationList = std::vector<StructMemberDecoration*>;
 
 }  // namespace ast
 }  // namespace tint

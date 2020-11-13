@@ -251,6 +251,8 @@ source_set("libtint_core_src") {
     "src/ast/constant_id_decoration.h",
     "src/ast/constructor_expression.cc",
     "src/ast/constructor_expression.h",
+    "src/ast/context.cc",
+    "src/ast/context.h",
     "src/ast/continue_statement.cc",
     "src/ast/continue_statement.h",
     "src/ast/decorated_variable.cc",

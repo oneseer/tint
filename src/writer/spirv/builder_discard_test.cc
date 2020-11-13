@@ -24,9 +24,9 @@ namespace writer {
 namespace spirv {
 namespace {
 
-using BuilderTest = testing::Test;
+using SpirvBuilderDiscardTest = testing::Test;
 
-TEST_F(BuilderTest, Discard) {
+TEST_F(SpirvBuilderDiscardTest, Emit) {
   ast::DiscardStatement expr;
 
   ast::Module mod;

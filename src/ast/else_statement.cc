@@ -17,26 +17,18 @@
 namespace tint {
 namespace ast {
 
-ElseStatement::ElseStatement()
-    : Statement(), body_(std::make_unique<ast::BlockStatement>()) {}
+ElseStatement::ElseStatement(BlockStatement* body) : Statement(), body_(body) {}
 
-ElseStatement::ElseStatement(std::unique_ptr<BlockStatement> body)
-    : Statement(), body_(std::move(body)) {}
+ElseStatement::ElseStatement(Expression* condition, BlockStatement* body)
+    : Statement(), condition_(condition), body_(body) {}
 
-ElseStatement::ElseStatement(std::unique_ptr<Expression> condition,
-                             std::unique_ptr<BlockStatement> body)
-    : Statement(), condition_(std::move(condition)), body_(std::move(body)) {}
+ElseStatement::ElseStatement(const Source& source, BlockStatement* body)
+    : Statement(source), body_(body) {}
 
 ElseStatement::ElseStatement(const Source& source,
-                             std::unique_ptr<BlockStatement> body)
-    : Statement(source), body_(std::move(body)) {}
-
-ElseStatement::ElseStatement(const Source& source,
-                             std::unique_ptr<Expression> condition,
-                             std::unique_ptr<BlockStatement> body)
-    : Statement(source),
-      condition_(std::move(condition)),
-      body_(std::move(body)) {}
+                             Expression* condition,
+                             BlockStatement* body)
+    : Statement(source), condition_(condition), body_(body) {}
 
 ElseStatement::ElseStatement(ElseStatement&&) = default;
 
