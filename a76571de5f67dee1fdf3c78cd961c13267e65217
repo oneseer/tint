@@ -16,6 +16,24 @@
       "message": "Same question, will this cause issue if we want to use the ast::Builder in the type determiner tests?\n\nShould we define this `create` in it\u0027s own file and just include that where needed?",
       "revId": "a76571de5f67dee1fdf3c78cd961c13267e65217",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d59ecf0e_4b4fbfda",
+        "filename": "src/type_determiner_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-11-13T21:44:50Z",
+      "side": 1,
+      "message": "See my comment on the grandparent change.\nI\u0027m happy to move these around later.",
+      "parentUuid": "0c01a071_e120bf56",
+      "revId": "a76571de5f67dee1fdf3c78cd961c13267e65217",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
