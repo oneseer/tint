@@ -40,17 +40,14 @@ class ArrayDecoration : public Decoration {
   /// @returns the decoration as a stride decoration
   StrideDecoration* AsStride();
 
-  /// @returns the decoration as a string
-  virtual std::string to_str() const = 0;
-
  protected:
   /// Constructor
   /// @param source the source of this decoration
   explicit ArrayDecoration(const Source& source);
 };
 
-/// A list of unique array decorations
-using ArrayDecorationList = std::vector<std::unique_ptr<ArrayDecoration>>;
+/// A list of array decorations
+using ArrayDecorationList = std::vector<ArrayDecoration*>;
 
 }  // namespace ast
 }  // namespace tint

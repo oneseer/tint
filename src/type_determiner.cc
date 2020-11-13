@@ -96,7 +96,7 @@ bool TypeDeterminer::Determine() {
   }
 
   for (const auto& var : mod_->global_variables()) {
-    variable_stack_.set_global(var->name(), var.get());
+    variable_stack_.set_global(var->name(), var);
 
     if (var->has_constructor()) {
       if (!DetermineResultType(var->constructor())) {
@@ -134,7 +134,7 @@ void TypeDeterminer::set_entry_points(const std::string& fn_name,
 
 bool TypeDeterminer::DetermineFunctions(const ast::FunctionList& funcs) {
   for (const auto& func : funcs) {
-    if (!DetermineFunction(func.get())) {
+    if (!DetermineFunction(func)) {
       return false;
     }
   }
@@ -148,7 +148,7 @@ bool TypeDeterminer::DetermineFunction(ast::Function* func) {
 
   variable_stack_.push_scope();
   for (const auto& param : func->params()) {
-    variable_stack_.set(param->name(), param.get());
+    variable_stack_.set(param->name(), param);
   }
 
   if (!DetermineStatements(func->body())) {
@@ -163,11 +163,11 @@ bool TypeDeterminer::DetermineFunction(ast::Function* func) {
 
 bool TypeDeterminer::DetermineStatements(const ast::BlockStatement* stmts) {
   for (const auto& stmt : *stmts) {
-    if (!DetermineVariableStorageClass(stmt.get())) {
+    if (!DetermineVariableStorageClass(stmt)) {
       return false;
     }
 
-    if (!DetermineResultType(stmt.get())) {
+    if (!DetermineResultType(stmt)) {
       return false;
     }
   }
@@ -239,7 +239,7 @@ bool TypeDeterminer::DetermineResultType(ast::Statement* stmt) {
     }
 
     for (const auto& else_stmt : i->else_statements()) {
-      if (!DetermineResultType(else_stmt.get())) {
+      if (!DetermineResultType(else_stmt)) {
         return false;
       }
     }
@@ -260,7 +260,7 @@ bool TypeDeterminer::DetermineResultType(ast::Statement* stmt) {
       return false;
     }
     for (const auto& case_stmt : s->body()) {
-      if (!DetermineResultType(case_stmt.get())) {
+      if (!DetermineResultType(case_stmt)) {
         return false;
       }
     }
@@ -279,7 +279,7 @@ bool TypeDeterminer::DetermineResultType(ast::Statement* stmt) {
 
 bool TypeDeterminer::DetermineResultType(const ast::ExpressionList& list) {
   for (const auto& expr : list) {
-    if (!DetermineResultType(expr.get())) {
+    if (!DetermineResultType(expr)) {
       return false;
     }
   }
@@ -749,7 +749,7 @@ bool TypeDeterminer::DetermineConstructor(ast::ConstructorExpression* expr) {
   if (expr->IsTypeConstructor()) {
     auto* ty = expr->AsTypeConstructor();
     for (const auto& value : ty->values()) {
-      if (!DetermineResultType(value.get())) {
+      if (!DetermineResultType(value)) {
         return false;
       }
     }

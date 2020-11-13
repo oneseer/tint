@@ -20,6 +20,7 @@
 #include "src/ast/scalar_constructor_expression.h"
 #include "src/ast/sint_literal.h"
 #include "src/ast/type/i32_type.h"
+#include "src/context.h"
 #include "src/writer/wgsl/generator_impl.h"
 
 namespace tint {
@@ -27,13 +28,22 @@ namespace writer {
 namespace wgsl {
 namespace {
 
-using WgslGeneratorImplTest = testing::Test;
+class WgslGeneratorImplTest : public testing::Test {
+ protected:
+  template <typename T, typename... ARGS>
+  T* create(ARGS&&... args) {
+    return ast_.create<T>(std::forward<ARGS>(args)...);
+  }
+
+  ast::Context ast_;
+  GeneratorImpl g;
+};
 
 TEST_F(WgslGeneratorImplTest, EmitExpression_ArrayAccessor) {
   ast::type::I32Type i32;
-  auto lit = std::make_unique<ast::SintLiteral>(&i32, 5);
-  auto idx = std::make_unique<ast::ScalarConstructorExpression>(std::move(lit));
-  auto ary = std::make_unique<ast::IdentifierExpression>("ary");
+  auto lit = create<ast::SintLiteral>(&i32, 5);
+  auto idx = create<ast::ScalarConstructorExpression>(std::move(lit));
+  auto ary = create<ast::IdentifierExpression>("ary");
 
   ast::ArrayAccessorExpression expr(std::move(ary), std::move(idx));
 
@@ -43,8 +53,8 @@ TEST_F(WgslGeneratorImplTest, EmitExpression_ArrayAccessor) {
 }
 
 TEST_F(WgslGeneratorImplTest, EmitArrayAccessor) {
-  auto ary = std::make_unique<ast::IdentifierExpression>("ary");
-  auto idx = std::make_unique<ast::IdentifierExpression>("idx");
+  auto ary = create<ast::IdentifierExpression>("ary");
+  auto idx = create<ast::IdentifierExpression>("idx");
 
   ast::ArrayAccessorExpression expr(std::move(ary), std::move(idx));
 

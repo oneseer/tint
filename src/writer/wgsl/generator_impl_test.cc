@@ -32,8 +32,9 @@ TEST_F(WgslGeneratorImplTest, Generate) {
   ast::type::VoidType void_type;
 
   ast::Module m;
-  m.AddFunction(std::make_unique<ast::Function>("my_func", ast::VariableList{},
-                                                &void_type));
+  ast::BlockStatement body;
+  ast::Function f("my_func", ast::VariableList{}, &void_type, &body);
+  m.AddFunction(&f);
 
   GeneratorImpl g;
 

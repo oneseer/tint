@@ -44,14 +44,27 @@ namespace writer {
 namespace msl {
 namespace {
 
-using MslGeneratorImplTest = testing::Test;
+class MslGeneratorImplTest : public testing::Test {
+ protected:
+  template <typename T, typename... ARGS>
+  T* create(ARGS&&... args) {
+    return ctx.create<T>(std::forward<ARGS>(args)...);
+  }
+
+  Context ctx;
+  ast::Module m;
+  GeneratorImpl g{&m};
+  TypeDeterminer td{&ctx, &m};
+};
+
+template <typename T>
+class MslGeneratorImplTestWithParam : public MslGeneratorImplTest,
+                                      public testing::WithParamInterface<T> {};
 
 TEST_F(MslGeneratorImplTest, EmitType_Alias) {
   ast::type::F32Type f32;
   ast::type::AliasType alias("alias", &f32);
 
-  ast::Module m;
-  GeneratorImpl g(&m);
   ASSERT_TRUE(g.EmitType(&alias, "")) << g.error();
   EXPECT_EQ(g.result(), "alias");
 }
@@ -60,8 +73,6 @@ TEST_F(MslGeneratorImplTest, EmitType_Alias_NameCollision) {
   ast::type::F32Type f32;
   ast::type::AliasType alias("bool", &f32);
 
-  ast::Module m;
-  GeneratorImpl g(&m);
   ASSERT_TRUE(g.EmitType(&alias, "")) << g.error();
   EXPECT_EQ(g.result(), "bool_tint_0");
 }
@@ -70,8 +81,6 @@ TEST_F(MslGeneratorImplTest, EmitType_Array) {
   ast::type::BoolType b;
   ast::type::ArrayType a(&b, 4);
 
-  ast::Module m;
-  GeneratorImpl g(&m);
   ASSERT_TRUE(g.EmitType(&a, "ary")) << g.error();
   EXPECT_EQ(g.result(), "bool ary[4]");
 }
@@ -81,8 +90,6 @@ TEST_F(MslGeneratorImplTest, EmitType_ArrayOfArray) {
   ast::type::ArrayType a(&b, 4);
   ast::type::ArrayType c(&a, 5);
 
-  ast::Module m;
-  GeneratorImpl g(&m);
   ASSERT_TRUE(g.EmitType(&c, "ary")) << g.error();
   EXPECT_EQ(g.result(), "bool ary[5][4]");
 }
@@ -94,8 +101,6 @@ TEST_F(MslGeneratorImplTest, DISABLED_EmitType_ArrayOfArrayOfRuntimeArray) {
   ast::type::ArrayType c(&a, 5);
   ast::type::ArrayType d(&c);
 
-  ast::Module m;
-  GeneratorImpl g(&m);
   ASSERT_TRUE(g.EmitType(&c, "ary")) << g.error();
   EXPECT_EQ(g.result(), "bool ary[5][4][1]");
 }
@@ -106,8 +111,6 @@ TEST_F(MslGeneratorImplTest, EmitType_ArrayOfArrayOfArray) {
   ast::type::ArrayType c(&a, 5);
   ast::type::ArrayType d(&c, 6);
 
-  ast::Module m;
-  GeneratorImpl g(&m);
   ASSERT_TRUE(g.EmitType(&d, "ary")) << g.error();
   EXPECT_EQ(g.result(), "bool ary[6][5][4]");
 }
@@ -116,8 +119,6 @@ TEST_F(MslGeneratorImplTest, EmitType_Array_NameCollision) {
   ast::type::BoolType b;
   ast::type::ArrayType a(&b, 4);
 
-  ast::Module m;
-  GeneratorImpl g(&m);
   ASSERT_TRUE(g.EmitType(&a, "bool")) << g.error();
   EXPECT_EQ(g.result(), "bool bool_tint_0[4]");
 }
@@ -126,8 +127,6 @@ TEST_F(MslGeneratorImplTest, EmitType_Array_WithoutName) {
   ast::type::BoolType b;
   ast::type::ArrayType a(&b, 4);
 
-  ast::Module m;
-  GeneratorImpl g(&m);
   ASSERT_TRUE(g.EmitType(&a, "")) << g.error();
   EXPECT_EQ(g.result(), "bool[4]");
 }
@@ -136,8 +135,6 @@ TEST_F(MslGeneratorImplTest, EmitType_RuntimeArray) {
   ast::type::BoolType b;
   ast::type::ArrayType a(&b);
 
-  ast::Module m;
-  GeneratorImpl g(&m);
   ASSERT_TRUE(g.EmitType(&a, "ary")) << g.error();
   EXPECT_EQ(g.result(), "bool ary[1]");
 }
@@ -146,8 +143,6 @@ TEST_F(MslGeneratorImplTest, EmitType_RuntimeArray_NameCollision) {
   ast::type::BoolType b;
   ast::type::ArrayType a(&b);
 
-  ast::Module m;
-  GeneratorImpl g(&m);
   ASSERT_TRUE(g.EmitType(&a, "discard_fragment")) << g.error();
   EXPECT_EQ(g.result(), "bool discard_fragment_tint_0[1]");
 }
@@ -155,8 +150,6 @@ TEST_F(MslGeneratorImplTest, EmitType_RuntimeArray_NameCollision) {
 TEST_F(MslGeneratorImplTest, EmitType_Bool) {
   ast::type::BoolType b;
 
-  ast::Module m;
-  GeneratorImpl g(&m);
   ASSERT_TRUE(g.EmitType(&b, "")) << g.error();
   EXPECT_EQ(g.result(), "bool");
 }
@@ -164,8 +157,6 @@ TEST_F(MslGeneratorImplTest, EmitType_Bool) {
 TEST_F(MslGeneratorImplTest, EmitType_F32) {
   ast::type::F32Type f32;
 
-  ast::Module m;
-  GeneratorImpl g(&m);
   ASSERT_TRUE(g.EmitType(&f32, "")) << g.error();
   EXPECT_EQ(g.result(), "float");
 }
@@ -173,8 +164,6 @@ TEST_F(MslGeneratorImplTest, EmitType_F32) {
 TEST_F(MslGeneratorImplTest, EmitType_I32) {
   ast::type::I32Type i32;
 
-  ast::Module m;
-  GeneratorImpl g(&m);
   ASSERT_TRUE(g.EmitType(&i32, "")) << g.error();
   EXPECT_EQ(g.result(), "int");
 }
@@ -194,8 +183,6 @@ TEST_F(MslGeneratorImplTest, DISABLED_EmitType_Pointer) {
   ast::type::F32Type f32;
   ast::type::PointerType p(&f32, ast::StorageClass::kWorkgroup);
 
-  ast::Module m;
-  GeneratorImpl g(&m);
   ASSERT_TRUE(g.EmitType(&p, "")) << g.error();
   EXPECT_EQ(g.result(), "float*");
 }
@@ -205,22 +192,18 @@ TEST_F(MslGeneratorImplTest, EmitType_Struct) {
   ast::type::F32Type f32;
 
   ast::StructMemberList members;
-  members.push_back(std::make_unique<ast::StructMember>(
-      "a", &i32, ast::StructMemberDecorationList{}));
+  members.push_back(
+      create<ast::StructMember>("a", &i32, ast::StructMemberDecorationList{}));
 
   ast::StructMemberDecorationList b_deco;
-  b_deco.push_back(
-      std::make_unique<ast::StructMemberOffsetDecoration>(4, Source{}));
-  members.push_back(
-      std::make_unique<ast::StructMember>("b", &f32, std::move(b_deco)));
+  b_deco.push_back(create<ast::StructMemberOffsetDecoration>(4, Source{}));
+  members.push_back(create<ast::StructMember>("b", &f32, std::move(b_deco)));
 
-  auto str = std::make_unique<ast::Struct>();
+  auto str = create<ast::Struct>();
   str->set_members(std::move(members));
 
   ast::type::StructType s("S", std::move(str));
 
-  ast::Module m;
-  GeneratorImpl g(&m);
   ASSERT_TRUE(g.EmitType(&s, "")) << g.error();
   EXPECT_EQ(g.result(), "S");
 }
@@ -230,22 +213,18 @@ TEST_F(MslGeneratorImplTest, EmitType_StructDecl) {
   ast::type::F32Type f32;
 
   ast::StructMemberList members;
-  members.push_back(std::make_unique<ast::StructMember>(
-      "a", &i32, ast::StructMemberDecorationList{}));
+  members.push_back(
+      create<ast::StructMember>("a", &i32, ast::StructMemberDecorationList{}));
 
   ast::StructMemberDecorationList b_deco;
-  b_deco.push_back(
-      std::make_unique<ast::StructMemberOffsetDecoration>(4, Source{}));
-  members.push_back(
-      std::make_unique<ast::StructMember>("b", &f32, std::move(b_deco)));
+  b_deco.push_back(create<ast::StructMemberOffsetDecoration>(4, Source{}));
+  members.push_back(create<ast::StructMember>("b", &f32, std::move(b_deco)));
 
-  auto str = std::make_unique<ast::Struct>();
+  auto str = create<ast::Struct>();
   str->set_members(std::move(members));
 
   ast::type::StructType s("S", std::move(str));
 
-  ast::Module m;
-  GeneratorImpl g(&m);
   ASSERT_TRUE(g.EmitStructType(&s)) << g.error();
   EXPECT_EQ(g.result(), R"(struct S {
   int a;
@@ -259,30 +238,22 @@ TEST_F(MslGeneratorImplTest, EmitType_Struct_InjectPadding) {
   ast::type::F32Type f32;
 
   ast::StructMemberDecorationList decos;
-  decos.push_back(
-      std::make_unique<ast::StructMemberOffsetDecoration>(4, Source{}));
+  decos.push_back(create<ast::StructMemberOffsetDecoration>(4, Source{}));
 
   ast::StructMemberList members;
-  members.push_back(
-      std::make_unique<ast::StructMember>("a", &i32, std::move(decos)));
+  members.push_back(create<ast::StructMember>("a", &i32, std::move(decos)));
 
-  decos.push_back(
-      std::make_unique<ast::StructMemberOffsetDecoration>(32, Source{}));
-  members.push_back(
-      std::make_unique<ast::StructMember>("b", &f32, std::move(decos)));
+  decos.push_back(create<ast::StructMemberOffsetDecoration>(32, Source{}));
+  members.push_back(create<ast::StructMember>("b", &f32, std::move(decos)));
 
-  decos.push_back(
-      std::make_unique<ast::StructMemberOffsetDecoration>(128, Source{}));
-  members.push_back(
-      std::make_unique<ast::StructMember>("c", &f32, std::move(decos)));
+  decos.push_back(create<ast::StructMemberOffsetDecoration>(128, Source{}));
+  members.push_back(create<ast::StructMember>("c", &f32, std::move(decos)));
 
-  auto str = std::make_unique<ast::Struct>();
+  auto str = create<ast::Struct>();
   str->set_members(std::move(members));
 
   ast::type::StructType s("S", std::move(str));
 
-  ast::Module m;
-  GeneratorImpl g(&m);
   ASSERT_TRUE(g.EmitStructType(&s)) << g.error();
   EXPECT_EQ(g.result(), R"(struct S {
   int8_t pad_0[4];
@@ -300,20 +271,18 @@ TEST_F(MslGeneratorImplTest, EmitType_Struct_NameCollision) {
   ast::type::F32Type f32;
 
   ast::StructMemberList members;
-  members.push_back(std::make_unique<ast::StructMember>(
+  members.push_back(create<ast::StructMember>(
       "main", &i32, ast::StructMemberDecorationList{}));
 
   ast::StructMemberDecorationList b_deco;
   members.push_back(
-      std::make_unique<ast::StructMember>("float", &f32, std::move(b_deco)));
+      create<ast::StructMember>("float", &f32, std::move(b_deco)));
 
-  auto str = std::make_unique<ast::Struct>();
+  auto str = create<ast::Struct>();
   str->set_members(std::move(members));
 
   ast::type::StructType s("S", std::move(str));
 
-  ast::Module m;
-  GeneratorImpl g(&m);
   ASSERT_TRUE(g.EmitStructType(&s)) << g.error();
   EXPECT_EQ(g.result(), R"(struct S {
   int main_tint_0;
@@ -328,24 +297,19 @@ TEST_F(MslGeneratorImplTest, DISABLED_EmitType_Struct_WithDecoration) {
   ast::type::F32Type f32;
 
   ast::StructMemberList members;
-  members.push_back(std::make_unique<ast::StructMember>(
-      "a", &i32, ast::StructMemberDecorationList{}));
+  members.push_back(
+      create<ast::StructMember>("a", &i32, ast::StructMemberDecorationList{}));
 
   ast::StructMemberDecorationList b_deco;
-  b_deco.push_back(
-      std::make_unique<ast::StructMemberOffsetDecoration>(4, Source{}));
-  members.push_back(
-      std::make_unique<ast::StructMember>("b", &f32, std::move(b_deco)));
+  b_deco.push_back(create<ast::StructMemberOffsetDecoration>(4, Source{}));
+  members.push_back(create<ast::StructMember>("b", &f32, std::move(b_deco)));
 
   ast::StructDecorationList decos;
-  decos.push_back(std::make_unique<ast::StructBlockDecoration>(Source{}));
-  auto str =
-      std::make_unique<ast::Struct>(std::move(decos), std::move(members));
+  decos.push_back(create<ast::StructBlockDecoration>(Source{}));
+  auto str = create<ast::Struct>(std::move(decos), std::move(members));
 
   ast::type::StructType s("S", std::move(str));
 
-  ast::Module m;
-  GeneratorImpl g(&m);
   ASSERT_TRUE(g.EmitType(&s, "")) << g.error();
   EXPECT_EQ(g.result(), R"(struct {
   int a;
@@ -356,8 +320,6 @@ TEST_F(MslGeneratorImplTest, DISABLED_EmitType_Struct_WithDecoration) {
 TEST_F(MslGeneratorImplTest, EmitType_U32) {
   ast::type::U32Type u32;
 
-  ast::Module m;
-  GeneratorImpl g(&m);
   ASSERT_TRUE(g.EmitType(&u32, "")) << g.error();
   EXPECT_EQ(g.result(), "uint");
 }
@@ -366,8 +328,6 @@ TEST_F(MslGeneratorImplTest, EmitType_Vector) {
   ast::type::F32Type f32;
   ast::type::VectorType v(&f32, 3);
 
-  ast::Module m;
-  GeneratorImpl g(&m);
   ASSERT_TRUE(g.EmitType(&v, "")) << g.error();
   EXPECT_EQ(g.result(), "float3");
 }
@@ -375,8 +335,6 @@ TEST_F(MslGeneratorImplTest, EmitType_Vector) {
 TEST_F(MslGeneratorImplTest, EmitType_Void) {
   ast::type::VoidType v;
 
-  ast::Module m;
-  GeneratorImpl g(&m);
   ASSERT_TRUE(g.EmitType(&v, "")) << g.error();
   EXPECT_EQ(g.result(), "void");
 }
@@ -384,8 +342,6 @@ TEST_F(MslGeneratorImplTest, EmitType_Void) {
 TEST_F(MslGeneratorImplTest, EmitType_Sampler) {
   ast::type::SamplerType sampler(ast::type::SamplerKind::kSampler);
 
-  ast::Module m;
-  GeneratorImpl g(&m);
   ASSERT_TRUE(g.EmitType(&sampler, "")) << g.error();
   EXPECT_EQ(g.result(), "sampler");
 }
@@ -393,8 +349,6 @@ TEST_F(MslGeneratorImplTest, EmitType_Sampler) {
 TEST_F(MslGeneratorImplTest, EmitType_SamplerComparison) {
   ast::type::SamplerType sampler(ast::type::SamplerKind::kComparisonSampler);
 
-  ast::Module m;
-  GeneratorImpl g(&m);
   ASSERT_TRUE(g.EmitType(&sampler, "")) << g.error();
   EXPECT_EQ(g.result(), "sampler");
 }
@@ -407,14 +361,12 @@ inline std::ostream& operator<<(std::ostream& out, MslDepthTextureData data) {
   out << data.dim;
   return out;
 }
-using MslDepthTexturesTest = testing::TestWithParam<MslDepthTextureData>;
+using MslDepthTexturesTest = MslGeneratorImplTestWithParam<MslDepthTextureData>;
 TEST_P(MslDepthTexturesTest, Emit) {
   auto params = GetParam();
 
   ast::type::DepthTextureType s(params.dim);
 
-  ast::Module m;
-  GeneratorImpl g(&m);
   ASSERT_TRUE(g.EmitType(&s, "")) << g.error();
   EXPECT_EQ(g.result(), params.result);
 }
@@ -439,15 +391,13 @@ inline std::ostream& operator<<(std::ostream& out, MslTextureData data) {
   out << data.dim;
   return out;
 }
-using MslSampledtexturesTest = testing::TestWithParam<MslTextureData>;
+using MslSampledtexturesTest = MslGeneratorImplTestWithParam<MslTextureData>;
 TEST_P(MslSampledtexturesTest, Emit) {
   auto params = GetParam();
 
   ast::type::F32Type f32;
   ast::type::SampledTextureType s(params.dim, &f32);
 
-  ast::Module m;
-  GeneratorImpl g(&m);
   ASSERT_TRUE(g.EmitType(&s, "")) << g.error();
   EXPECT_EQ(g.result(), params.result);
 }
@@ -474,8 +424,6 @@ TEST_F(MslGeneratorImplTest, Emit_TypeMultisampledTexture) {
   ast::type::U32Type u32;
   ast::type::MultisampledTextureType s(ast::type::TextureDimension::k2d, &u32);
 
-  ast::Module m;
-  GeneratorImpl g(&m);
   ASSERT_TRUE(g.EmitType(&s, "")) << g.error();
   EXPECT_EQ(g.result(), "texture2d_ms<uint, access::sample>");
 }
@@ -489,7 +437,8 @@ inline std::ostream& operator<<(std::ostream& out, MslStorageTextureData data) {
   out << data.dim << (data.ro ? "ReadOnly" : "WriteOnly");
   return out;
 }
-using MslStorageTexturesTest = testing::TestWithParam<MslStorageTextureData>;
+using MslStorageTexturesTest =
+    MslGeneratorImplTestWithParam<MslStorageTextureData>;
 TEST_P(MslStorageTexturesTest, Emit) {
   auto params = GetParam();
 
@@ -498,10 +447,6 @@ TEST_P(MslStorageTexturesTest, Emit) {
                                             : ast::AccessControl::kWriteOnly,
                                   ast::type::ImageFormat::kR16Float);
 
-  Context ctx;
-  ast::Module m;
-  TypeDeterminer td(&ctx, &m);
-  GeneratorImpl g(&m);
   ASSERT_TRUE(td.DetermineStorageTextureSubtype(&s)) << td.error();
   ASSERT_TRUE(g.EmitType(&s, "")) << g.error();
   EXPECT_EQ(g.result(), params.result);

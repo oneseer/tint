@@ -17,20 +17,23 @@
 #include <sstream>
 
 #include "gtest/gtest.h"
+#include "src/ast/context.h"
 #include "src/ast/identifier_expression.h"
 
 namespace tint {
 namespace ast {
 namespace {
 
-using ReturnStatementTest = testing::Test;
+class ReturnStatementTest : public testing::Test {
+ public:
+  ast::Context ctx;
+};
 
 TEST_F(ReturnStatementTest, Creation) {
-  auto expr = std::make_unique<IdentifierExpression>("expr");
-  auto* expr_ptr = expr.get();
+  auto expr = ctx.create<IdentifierExpression>("expr");
 
-  ReturnStatement r(std::move(expr));
-  EXPECT_EQ(r.value(), expr_ptr);
+  ReturnStatement r(expr);
+  EXPECT_EQ(r.value(), expr);
 }
 
 TEST_F(ReturnStatementTest, Creation_WithSource) {
@@ -51,8 +54,8 @@ TEST_F(ReturnStatementTest, HasValue_WithoutValue) {
 }
 
 TEST_F(ReturnStatementTest, HasValue_WithValue) {
-  auto expr = std::make_unique<IdentifierExpression>("expr");
-  ReturnStatement r(std::move(expr));
+  auto expr = ctx.create<IdentifierExpression>("expr");
+  ReturnStatement r(expr);
   EXPECT_TRUE(r.has_value());
 }
 
@@ -62,20 +65,20 @@ TEST_F(ReturnStatementTest, IsValid_WithoutValue) {
 }
 
 TEST_F(ReturnStatementTest, IsValid_WithValue) {
-  auto expr = std::make_unique<IdentifierExpression>("expr");
-  ReturnStatement r(std::move(expr));
+  auto expr = ctx.create<IdentifierExpression>("expr");
+  ReturnStatement r(expr);
   EXPECT_TRUE(r.IsValid());
 }
 
 TEST_F(ReturnStatementTest, IsValid_InvalidValue) {
-  auto expr = std::make_unique<IdentifierExpression>("");
-  ReturnStatement r(std::move(expr));
+  auto expr = ctx.create<IdentifierExpression>("");
+  ReturnStatement r(expr);
   EXPECT_FALSE(r.IsValid());
 }
 
 TEST_F(ReturnStatementTest, ToStr_WithValue) {
-  auto expr = std::make_unique<IdentifierExpression>("expr");
-  ReturnStatement r(std::move(expr));
+  auto expr = ctx.create<IdentifierExpression>("expr");
+  ReturnStatement r(expr);
   std::ostringstream out;
   r.to_str(out, 2);
   EXPECT_EQ(out.str(), R"(  Return{

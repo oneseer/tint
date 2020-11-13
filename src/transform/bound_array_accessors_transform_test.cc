@@ -52,23 +52,27 @@ class BoundArrayAccessorsTest : public testing::Test {
   BoundArrayAccessorsTest() : td_(&ctx_, &mod_), transform_(&ctx_, &mod_) {}
 
   ast::BlockStatement* SetupFunctionAndBody() {
-    auto func = std::make_unique<ast::Function>("func", ast::VariableList{},
-                                                &void_type_);
-    auto block = std::make_unique<ast::BlockStatement>();
-    body_ = block.get();
-    func->set_body(std::move(block));
+    body_ = create<ast::BlockStatement>();
+    auto func =
+        create<ast::Function>("func", ast::VariableList{}, &void_type_, body_);
+    func->set_body(std::move(body_));
     mod_.AddFunction(std::move(func));
     return body_;
   }
 
-  void DeclareVariable(std::unique_ptr<ast::Variable> var) {
+  void DeclareVariable(ast::Variable* var) {
     ASSERT_NE(body_, nullptr);
-    body_->append(std::make_unique<ast::VariableDeclStatement>(std::move(var)));
+    body_->append(create<ast::VariableDeclStatement>(std::move(var)));
   }
 
   TypeDeterminer* td() { return &td_; }
 
   BoundArrayAccessorsTransform* transform() { return &transform_; }
+
+  template <typename T, typename... ARGS>
+  T* create(ARGS&&... args) {
+    return ctx_.create<T>(std::forward<ARGS>(args)...);
+  }
 
  private:
   Context ctx_;
@@ -93,22 +97,18 @@ TEST_F(BoundArrayAccessorsTest, Ptrs_Clamp) {
 
   SetupFunctionAndBody();
   DeclareVariable(
-      std::make_unique<ast::Variable>("a", ast::StorageClass::kFunction, &ary));
+      create<ast::Variable>("a", ast::StorageClass::kFunction, &ary));
 
-  auto c_var =
-      std::make_unique<ast::Variable>("c", ast::StorageClass::kFunction, &u32);
+  auto c_var = create<ast::Variable>("c", ast::StorageClass::kFunction, &u32);
   c_var->set_is_const(true);
   DeclareVariable(std::move(c_var));
 
-  auto access_idx = std::make_unique<ast::IdentifierExpression>("c");
-  auto* access_ptr = access_idx.get();
+  auto access_idx = create<ast::IdentifierExpression>("c");
 
-  auto accessor = std::make_unique<ast::ArrayAccessorExpression>(
-      std::make_unique<ast::IdentifierExpression>("a"), std::move(access_idx));
-  auto* ptr = accessor.get();
+  auto accessor = create<ast::ArrayAccessorExpression>(
+      create<ast::IdentifierExpression>("a"), std::move(access_idx));
 
-  auto b = std::make_unique<ast::Variable>("b", ast::StorageClass::kFunction,
-                                           &ptr_type);
+  auto b = create<ast::Variable>("b", ast::StorageClass::kFunction, &ptr_type);
   b->set_constructor(std::move(accessor));
   b->set_is_const(true);
   DeclareVariable(std::move(b));
@@ -116,10 +116,10 @@ TEST_F(BoundArrayAccessorsTest, Ptrs_Clamp) {
   ASSERT_TRUE(td()->Determine()) << td()->error();
 
   ASSERT_TRUE(transform()->Run());
-  ASSERT_TRUE(ptr->IsArrayAccessor());
-  ASSERT_TRUE(ptr->idx_expr()->IsCall());
+  ASSERT_TRUE(accessor->IsArrayAccessor());
+  ASSERT_TRUE(accessor->idx_expr()->IsCall());
 
-  auto* idx = ptr->idx_expr()->AsCall();
+  auto* idx = accessor->idx_expr()->AsCall();
   ASSERT_TRUE(idx->func()->IsIdentifier());
   EXPECT_EQ(idx->func()->AsIdentifier()->name(), "min");
 
@@ -130,7 +130,7 @@ TEST_F(BoundArrayAccessorsTest, Ptrs_Clamp) {
   auto* tc = idx->params()[0]->AsConstructor()->AsTypeConstructor();
   EXPECT_TRUE(tc->type()->IsU32());
   ASSERT_EQ(tc->values().size(), 1u);
-  ASSERT_EQ(tc->values()[0].get(), access_ptr);
+  ASSERT_EQ(tc->values()[0], access_idx);
 
   ASSERT_TRUE(idx->params()[1]->IsConstructor());
   ASSERT_TRUE(idx->params()[1]->AsConstructor()->IsScalarConstructor());
@@ -138,8 +138,8 @@ TEST_F(BoundArrayAccessorsTest, Ptrs_Clamp) {
   ASSERT_TRUE(scalar->literal()->IsUint());
   EXPECT_EQ(scalar->literal()->AsUint()->value(), 2u);
 
-  ASSERT_NE(ptr->idx_expr()->result_type(), nullptr);
-  ASSERT_TRUE(ptr->idx_expr()->result_type()->IsU32());
+  ASSERT_NE(accessor->idx_expr()->result_type(), nullptr);
+  ASSERT_TRUE(accessor->idx_expr()->result_type()->IsU32());
 }
 
 TEST_F(BoundArrayAccessorsTest, Array_Idx_Nested_Scalar) {
@@ -156,37 +156,32 @@ TEST_F(BoundArrayAccessorsTest, Array_Idx_Nested_Scalar) {
   ast::type::ArrayType ary5(&f32, 5);
 
   SetupFunctionAndBody();
-  DeclareVariable(std::make_unique<ast::Variable>(
-      "a", ast::StorageClass::kFunction, &ary3));
-  DeclareVariable(std::make_unique<ast::Variable>(
-      "b", ast::StorageClass::kFunction, &ary5));
   DeclareVariable(
-      std::make_unique<ast::Variable>("i", ast::StorageClass::kFunction, &u32));
+      create<ast::Variable>("a", ast::StorageClass::kFunction, &ary3));
+  DeclareVariable(
+      create<ast::Variable>("b", ast::StorageClass::kFunction, &ary5));
+  DeclareVariable(
+      create<ast::Variable>("i", ast::StorageClass::kFunction, &u32));
 
-  auto b_access_idx = std::make_unique<ast::IdentifierExpression>("i");
-  auto* b_access_ptr = b_access_idx.get();
+  auto b_access_idx = create<ast::IdentifierExpression>("i");
 
-  auto a_access_idx = std::make_unique<ast::ArrayAccessorExpression>(
-      std::make_unique<ast::IdentifierExpression>("b"),
-      std::move(b_access_idx));
+  auto a_access_idx = create<ast::ArrayAccessorExpression>(
+      create<ast::IdentifierExpression>("b"), std::move(b_access_idx));
 
-  auto accessor = std::make_unique<ast::ArrayAccessorExpression>(
-      std::make_unique<ast::IdentifierExpression>("a"),
-      std::move(a_access_idx));
-  auto* ptr = accessor.get();
+  auto accessor = create<ast::ArrayAccessorExpression>(
+      create<ast::IdentifierExpression>("a"), std::move(a_access_idx));
 
-  auto b =
-      std::make_unique<ast::Variable>("c", ast::StorageClass::kFunction, &f32);
+  auto b = create<ast::Variable>("c", ast::StorageClass::kFunction, &f32);
   b->set_constructor(std::move(accessor));
   DeclareVariable(std::move(b));
 
   ASSERT_TRUE(td()->Determine()) << td()->error();
 
   ASSERT_TRUE(transform()->Run());
-  ASSERT_TRUE(ptr->IsArrayAccessor());
-  ASSERT_TRUE(ptr->idx_expr()->IsCall());
+  ASSERT_TRUE(accessor->IsArrayAccessor());
+  ASSERT_TRUE(accessor->idx_expr()->IsCall());
 
-  auto* idx = ptr->idx_expr()->AsCall();
+  auto* idx = accessor->idx_expr()->AsCall();
   ASSERT_TRUE(idx->func()->IsIdentifier());
   EXPECT_EQ(idx->func()->AsIdentifier()->name(), "min");
 
@@ -198,7 +193,7 @@ TEST_F(BoundArrayAccessorsTest, Array_Idx_Nested_Scalar) {
   EXPECT_TRUE(tc->type()->IsU32());
   ASSERT_EQ(tc->values().size(), 1u);
 
-  auto* sub = tc->values()[0].get();
+  auto* sub = tc->values()[0];
   ASSERT_TRUE(sub->IsArrayAccessor());
   ASSERT_TRUE(sub->AsArrayAccessor()->idx_expr()->IsCall());
 
@@ -211,7 +206,7 @@ TEST_F(BoundArrayAccessorsTest, Array_Idx_Nested_Scalar) {
   tc = sub_idx->params()[0]->AsConstructor()->AsTypeConstructor();
   EXPECT_TRUE(tc->type()->IsU32());
   ASSERT_EQ(tc->values().size(), 1u);
-  ASSERT_EQ(tc->values()[0].get(), b_access_ptr);
+  ASSERT_EQ(tc->values()[0], b_access_idx);
 
   ASSERT_TRUE(sub_idx->params()[1]->IsConstructor());
   ASSERT_TRUE(sub_idx->params()[1]->AsConstructor()->IsScalarConstructor());
@@ -225,8 +220,8 @@ TEST_F(BoundArrayAccessorsTest, Array_Idx_Nested_Scalar) {
   ASSERT_TRUE(scalar->literal()->IsUint());
   EXPECT_EQ(scalar->literal()->AsUint()->value(), 2u);
 
-  ASSERT_NE(ptr->idx_expr()->result_type(), nullptr);
-  ASSERT_TRUE(ptr->idx_expr()->result_type()->IsU32());
+  ASSERT_NE(accessor->idx_expr()->result_type(), nullptr);
+  ASSERT_TRUE(accessor->idx_expr()->result_type()->IsU32());
 }
 
 TEST_F(BoundArrayAccessorsTest, Array_Idx_Scalar) {
@@ -241,32 +236,30 @@ TEST_F(BoundArrayAccessorsTest, Array_Idx_Scalar) {
 
   SetupFunctionAndBody();
   DeclareVariable(
-      std::make_unique<ast::Variable>("a", ast::StorageClass::kFunction, &ary));
+      create<ast::Variable>("a", ast::StorageClass::kFunction, &ary));
 
-  auto accessor = std::make_unique<ast::ArrayAccessorExpression>(
-      std::make_unique<ast::IdentifierExpression>("a"),
-      std::make_unique<ast::ScalarConstructorExpression>(
-          std::make_unique<ast::UintLiteral>(&u32, 1u)));
-  auto* ptr = accessor.get();
+  auto accessor = create<ast::ArrayAccessorExpression>(
+      create<ast::IdentifierExpression>("a"),
+      create<ast::ScalarConstructorExpression>(
+          create<ast::UintLiteral>(&u32, 1u)));
 
-  auto b =
-      std::make_unique<ast::Variable>("b", ast::StorageClass::kFunction, &f32);
+  auto b = create<ast::Variable>("b", ast::StorageClass::kFunction, &f32);
   b->set_constructor(std::move(accessor));
   DeclareVariable(std::move(b));
 
   ASSERT_TRUE(td()->Determine()) << td()->error();
 
   ASSERT_TRUE(transform()->Run());
-  ASSERT_TRUE(ptr->IsArrayAccessor());
-  ASSERT_TRUE(ptr->idx_expr()->IsConstructor());
-  ASSERT_TRUE(ptr->idx_expr()->AsConstructor()->IsScalarConstructor());
+  ASSERT_TRUE(accessor->IsArrayAccessor());
+  ASSERT_TRUE(accessor->idx_expr()->IsConstructor());
+  ASSERT_TRUE(accessor->idx_expr()->AsConstructor()->IsScalarConstructor());
 
-  auto* scalar = ptr->idx_expr()->AsConstructor()->AsScalarConstructor();
+  auto* scalar = accessor->idx_expr()->AsConstructor()->AsScalarConstructor();
   ASSERT_TRUE(scalar->literal()->IsUint());
   EXPECT_EQ(scalar->literal()->AsUint()->value(), 1u);
 
-  ASSERT_NE(ptr->idx_expr()->result_type(), nullptr);
-  ASSERT_TRUE(ptr->idx_expr()->result_type()->IsU32());
+  ASSERT_NE(accessor->idx_expr()->result_type(), nullptr);
+  ASSERT_TRUE(accessor->idx_expr()->result_type()->IsU32());
 }
 
 TEST_F(BoundArrayAccessorsTest, Array_Idx_Expr) {
@@ -282,36 +275,32 @@ TEST_F(BoundArrayAccessorsTest, Array_Idx_Expr) {
 
   SetupFunctionAndBody();
   DeclareVariable(
-      std::make_unique<ast::Variable>("a", ast::StorageClass::kFunction, &ary));
+      create<ast::Variable>("a", ast::StorageClass::kFunction, &ary));
   DeclareVariable(
-      std::make_unique<ast::Variable>("c", ast::StorageClass::kFunction, &u32));
+      create<ast::Variable>("c", ast::StorageClass::kFunction, &u32));
 
-  auto access_idx = std::make_unique<ast::BinaryExpression>(
-      ast::BinaryOp::kAdd, std::make_unique<ast::IdentifierExpression>("c"),
-      std::make_unique<ast::BinaryExpression>(
-          ast::BinaryOp::kSubtract,
-          std::make_unique<ast::ScalarConstructorExpression>(
-              std::make_unique<ast::UintLiteral>(&u32, 2)),
-          std::make_unique<ast::ScalarConstructorExpression>(
-              std::make_unique<ast::UintLiteral>(&u32, 3))));
-  auto* access_ptr = access_idx.get();
+  auto access_idx = create<ast::BinaryExpression>(
+      ast::BinaryOp::kAdd, create<ast::IdentifierExpression>("c"),
+      create<ast::BinaryExpression>(ast::BinaryOp::kSubtract,
+                                    create<ast::ScalarConstructorExpression>(
+                                        create<ast::UintLiteral>(&u32, 2)),
+                                    create<ast::ScalarConstructorExpression>(
+                                        create<ast::UintLiteral>(&u32, 3))));
 
-  auto accessor = std::make_unique<ast::ArrayAccessorExpression>(
-      std::make_unique<ast::IdentifierExpression>("a"), std::move(access_idx));
-  auto* ptr = accessor.get();
+  auto accessor = create<ast::ArrayAccessorExpression>(
+      create<ast::IdentifierExpression>("a"), std::move(access_idx));
 
-  auto b =
-      std::make_unique<ast::Variable>("b", ast::StorageClass::kFunction, &f32);
+  auto b = create<ast::Variable>("b", ast::StorageClass::kFunction, &f32);
   b->set_constructor(std::move(accessor));
   DeclareVariable(std::move(b));
 
   ASSERT_TRUE(td()->Determine()) << td()->error();
 
   ASSERT_TRUE(transform()->Run());
-  ASSERT_TRUE(ptr->IsArrayAccessor());
-  ASSERT_TRUE(ptr->idx_expr()->IsCall());
+  ASSERT_TRUE(accessor->IsArrayAccessor());
+  ASSERT_TRUE(accessor->idx_expr()->IsCall());
 
-  auto* idx = ptr->idx_expr()->AsCall();
+  auto* idx = accessor->idx_expr()->AsCall();
   ASSERT_TRUE(idx->func()->IsIdentifier());
   EXPECT_EQ(idx->func()->AsIdentifier()->name(), "min");
 
@@ -322,7 +311,7 @@ TEST_F(BoundArrayAccessorsTest, Array_Idx_Expr) {
   auto* tc = idx->params()[0]->AsConstructor()->AsTypeConstructor();
   EXPECT_TRUE(tc->type()->IsU32());
   ASSERT_EQ(tc->values().size(), 1u);
-  ASSERT_EQ(tc->values()[0].get(), access_ptr);
+  ASSERT_EQ(tc->values()[0], access_idx);
 
   ASSERT_TRUE(idx->params()[1]->IsConstructor());
   ASSERT_TRUE(idx->params()[1]->AsConstructor()->IsScalarConstructor());
@@ -330,8 +319,8 @@ TEST_F(BoundArrayAccessorsTest, Array_Idx_Expr) {
   ASSERT_TRUE(scalar->literal()->IsUint());
   EXPECT_EQ(scalar->literal()->AsUint()->value(), 2u);
 
-  ASSERT_NE(ptr->idx_expr()->result_type(), nullptr);
-  ASSERT_TRUE(ptr->idx_expr()->result_type()->IsU32());
+  ASSERT_NE(accessor->idx_expr()->result_type(), nullptr);
+  ASSERT_TRUE(accessor->idx_expr()->result_type()->IsU32());
 }
 
 TEST_F(BoundArrayAccessorsTest, Array_Idx_Negative) {
@@ -346,32 +335,30 @@ TEST_F(BoundArrayAccessorsTest, Array_Idx_Negative) {
 
   SetupFunctionAndBody();
   DeclareVariable(
-      std::make_unique<ast::Variable>("a", ast::StorageClass::kFunction, &ary));
+      create<ast::Variable>("a", ast::StorageClass::kFunction, &ary));
 
-  auto accessor = std::make_unique<ast::ArrayAccessorExpression>(
-      std::make_unique<ast::IdentifierExpression>("a"),
-      std::make_unique<ast::ScalarConstructorExpression>(
-          std::make_unique<ast::SintLiteral>(&i32, -1)));
-  auto* ptr = accessor.get();
+  auto accessor = create<ast::ArrayAccessorExpression>(
+      create<ast::IdentifierExpression>("a"),
+      create<ast::ScalarConstructorExpression>(
+          create<ast::SintLiteral>(&i32, -1)));
 
-  auto b =
-      std::make_unique<ast::Variable>("b", ast::StorageClass::kFunction, &f32);
+  auto b = create<ast::Variable>("b", ast::StorageClass::kFunction, &f32);
   b->set_constructor(std::move(accessor));
   DeclareVariable(std::move(b));
 
   ASSERT_TRUE(td()->Determine()) << td()->error();
 
   ASSERT_TRUE(transform()->Run());
-  ASSERT_TRUE(ptr->IsArrayAccessor());
-  ASSERT_TRUE(ptr->idx_expr()->IsConstructor());
-  ASSERT_TRUE(ptr->idx_expr()->AsConstructor()->IsScalarConstructor());
+  ASSERT_TRUE(accessor->IsArrayAccessor());
+  ASSERT_TRUE(accessor->idx_expr()->IsConstructor());
+  ASSERT_TRUE(accessor->idx_expr()->AsConstructor()->IsScalarConstructor());
 
-  auto* scalar = ptr->idx_expr()->AsConstructor()->AsScalarConstructor();
+  auto* scalar = accessor->idx_expr()->AsConstructor()->AsScalarConstructor();
   ASSERT_TRUE(scalar->literal()->IsSint());
   EXPECT_EQ(scalar->literal()->AsSint()->value(), 0);
 
-  ASSERT_NE(ptr->idx_expr()->result_type(), nullptr);
-  ASSERT_TRUE(ptr->idx_expr()->result_type()->IsI32());
+  ASSERT_NE(accessor->idx_expr()->result_type(), nullptr);
+  ASSERT_TRUE(accessor->idx_expr()->result_type()->IsI32());
 }
 
 TEST_F(BoundArrayAccessorsTest, Array_Idx_OutOfBounds) {
@@ -386,32 +373,30 @@ TEST_F(BoundArrayAccessorsTest, Array_Idx_OutOfBounds) {
 
   SetupFunctionAndBody();
   DeclareVariable(
-      std::make_unique<ast::Variable>("a", ast::StorageClass::kFunction, &ary));
+      create<ast::Variable>("a", ast::StorageClass::kFunction, &ary));
 
-  auto accessor = std::make_unique<ast::ArrayAccessorExpression>(
-      std::make_unique<ast::IdentifierExpression>("a"),
-      std::make_unique<ast::ScalarConstructorExpression>(
-          std::make_unique<ast::UintLiteral>(&u32, 3u)));
-  auto* ptr = accessor.get();
+  auto accessor = create<ast::ArrayAccessorExpression>(
+      create<ast::IdentifierExpression>("a"),
+      create<ast::ScalarConstructorExpression>(
+          create<ast::UintLiteral>(&u32, 3u)));
 
-  auto b =
-      std::make_unique<ast::Variable>("b", ast::StorageClass::kFunction, &f32);
+  auto b = create<ast::Variable>("b", ast::StorageClass::kFunction, &f32);
   b->set_constructor(std::move(accessor));
   DeclareVariable(std::move(b));
 
   ASSERT_TRUE(td()->Determine()) << td()->error();
 
   ASSERT_TRUE(transform()->Run());
-  ASSERT_TRUE(ptr->IsArrayAccessor());
-  ASSERT_TRUE(ptr->idx_expr()->IsConstructor());
-  ASSERT_TRUE(ptr->idx_expr()->AsConstructor()->IsScalarConstructor());
+  ASSERT_TRUE(accessor->IsArrayAccessor());
+  ASSERT_TRUE(accessor->idx_expr()->IsConstructor());
+  ASSERT_TRUE(accessor->idx_expr()->AsConstructor()->IsScalarConstructor());
 
-  auto* scalar = ptr->idx_expr()->AsConstructor()->AsScalarConstructor();
+  auto* scalar = accessor->idx_expr()->AsConstructor()->AsScalarConstructor();
   ASSERT_TRUE(scalar->literal()->IsUint());
   EXPECT_EQ(scalar->literal()->AsUint()->value(), 2u);
 
-  ASSERT_NE(ptr->idx_expr()->result_type(), nullptr);
-  ASSERT_TRUE(ptr->idx_expr()->result_type()->IsU32());
+  ASSERT_NE(accessor->idx_expr()->result_type(), nullptr);
+  ASSERT_TRUE(accessor->idx_expr()->result_type()->IsU32());
 }
 
 TEST_F(BoundArrayAccessorsTest, Vector_Idx_Scalar) {
@@ -426,32 +411,30 @@ TEST_F(BoundArrayAccessorsTest, Vector_Idx_Scalar) {
 
   SetupFunctionAndBody();
   DeclareVariable(
-      std::make_unique<ast::Variable>("a", ast::StorageClass::kFunction, &vec));
+      create<ast::Variable>("a", ast::StorageClass::kFunction, &vec));
 
-  auto accessor = std::make_unique<ast::ArrayAccessorExpression>(
-      std::make_unique<ast::IdentifierExpression>("a"),
-      std::make_unique<ast::ScalarConstructorExpression>(
-          std::make_unique<ast::UintLiteral>(&u32, 1u)));
-  auto* ptr = accessor.get();
+  auto accessor = create<ast::ArrayAccessorExpression>(
+      create<ast::IdentifierExpression>("a"),
+      create<ast::ScalarConstructorExpression>(
+          create<ast::UintLiteral>(&u32, 1u)));
 
-  auto b =
-      std::make_unique<ast::Variable>("b", ast::StorageClass::kFunction, &f32);
+  auto b = create<ast::Variable>("b", ast::StorageClass::kFunction, &f32);
   b->set_constructor(std::move(accessor));
   DeclareVariable(std::move(b));
 
   ASSERT_TRUE(td()->Determine()) << td()->error();
 
   ASSERT_TRUE(transform()->Run());
-  ASSERT_TRUE(ptr->IsArrayAccessor());
-  ASSERT_TRUE(ptr->idx_expr()->IsConstructor());
-  ASSERT_TRUE(ptr->idx_expr()->AsConstructor()->IsScalarConstructor());
+  ASSERT_TRUE(accessor->IsArrayAccessor());
+  ASSERT_TRUE(accessor->idx_expr()->IsConstructor());
+  ASSERT_TRUE(accessor->idx_expr()->AsConstructor()->IsScalarConstructor());
 
-  auto* scalar = ptr->idx_expr()->AsConstructor()->AsScalarConstructor();
+  auto* scalar = accessor->idx_expr()->AsConstructor()->AsScalarConstructor();
   ASSERT_TRUE(scalar->literal()->IsUint());
   EXPECT_EQ(scalar->literal()->AsUint()->value(), 1u);
 
-  ASSERT_NE(ptr->idx_expr()->result_type(), nullptr);
-  ASSERT_TRUE(ptr->idx_expr()->result_type()->IsU32());
+  ASSERT_NE(accessor->idx_expr()->result_type(), nullptr);
+  ASSERT_TRUE(accessor->idx_expr()->result_type()->IsU32());
 }
 
 TEST_F(BoundArrayAccessorsTest, Vector_Idx_Expr) {
@@ -467,36 +450,32 @@ TEST_F(BoundArrayAccessorsTest, Vector_Idx_Expr) {
 
   SetupFunctionAndBody();
   DeclareVariable(
-      std::make_unique<ast::Variable>("a", ast::StorageClass::kFunction, &vec));
+      create<ast::Variable>("a", ast::StorageClass::kFunction, &vec));
   DeclareVariable(
-      std::make_unique<ast::Variable>("c", ast::StorageClass::kFunction, &u32));
+      create<ast::Variable>("c", ast::StorageClass::kFunction, &u32));
 
-  auto access_idx = std::make_unique<ast::BinaryExpression>(
-      ast::BinaryOp::kAdd, std::make_unique<ast::IdentifierExpression>("c"),
-      std::make_unique<ast::BinaryExpression>(
-          ast::BinaryOp::kSubtract,
-          std::make_unique<ast::ScalarConstructorExpression>(
-              std::make_unique<ast::UintLiteral>(&u32, 2)),
-          std::make_unique<ast::ScalarConstructorExpression>(
-              std::make_unique<ast::UintLiteral>(&u32, 3))));
-  auto* access_ptr = access_idx.get();
+  auto access_idx = create<ast::BinaryExpression>(
+      ast::BinaryOp::kAdd, create<ast::IdentifierExpression>("c"),
+      create<ast::BinaryExpression>(ast::BinaryOp::kSubtract,
+                                    create<ast::ScalarConstructorExpression>(
+                                        create<ast::UintLiteral>(&u32, 2)),
+                                    create<ast::ScalarConstructorExpression>(
+                                        create<ast::UintLiteral>(&u32, 3))));
 
-  auto accessor = std::make_unique<ast::ArrayAccessorExpression>(
-      std::make_unique<ast::IdentifierExpression>("a"), std::move(access_idx));
-  auto* ptr = accessor.get();
+  auto accessor = create<ast::ArrayAccessorExpression>(
+      create<ast::IdentifierExpression>("a"), std::move(access_idx));
 
-  auto b =
-      std::make_unique<ast::Variable>("b", ast::StorageClass::kFunction, &f32);
+  auto b = create<ast::Variable>("b", ast::StorageClass::kFunction, &f32);
   b->set_constructor(std::move(accessor));
   DeclareVariable(std::move(b));
 
   ASSERT_TRUE(td()->Determine()) << td()->error();
 
   ASSERT_TRUE(transform()->Run());
-  ASSERT_TRUE(ptr->IsArrayAccessor());
-  ASSERT_TRUE(ptr->idx_expr()->IsCall());
+  ASSERT_TRUE(accessor->IsArrayAccessor());
+  ASSERT_TRUE(accessor->idx_expr()->IsCall());
 
-  auto* idx = ptr->idx_expr()->AsCall();
+  auto* idx = accessor->idx_expr()->AsCall();
   ASSERT_TRUE(idx->func()->IsIdentifier());
   EXPECT_EQ(idx->func()->AsIdentifier()->name(), "min");
 
@@ -506,7 +485,7 @@ TEST_F(BoundArrayAccessorsTest, Vector_Idx_Expr) {
   auto* tc = idx->params()[0]->AsConstructor()->AsTypeConstructor();
   EXPECT_TRUE(tc->type()->IsU32());
   ASSERT_EQ(tc->values().size(), 1u);
-  ASSERT_EQ(tc->values()[0].get(), access_ptr);
+  ASSERT_EQ(tc->values()[0], access_idx);
 
   ASSERT_TRUE(idx->params()[1]->IsConstructor());
   ASSERT_TRUE(idx->params()[1]->AsConstructor()->IsScalarConstructor());
@@ -514,8 +493,8 @@ TEST_F(BoundArrayAccessorsTest, Vector_Idx_Expr) {
   ASSERT_TRUE(scalar->literal()->IsUint());
   EXPECT_EQ(scalar->literal()->AsUint()->value(), 2u);
 
-  ASSERT_NE(ptr->idx_expr()->result_type(), nullptr);
-  ASSERT_TRUE(ptr->idx_expr()->result_type()->IsU32());
+  ASSERT_NE(accessor->idx_expr()->result_type(), nullptr);
+  ASSERT_TRUE(accessor->idx_expr()->result_type()->IsU32());
 }
 
 TEST_F(BoundArrayAccessorsTest, Vector_Idx_Negative) {
@@ -530,32 +509,30 @@ TEST_F(BoundArrayAccessorsTest, Vector_Idx_Negative) {
 
   SetupFunctionAndBody();
   DeclareVariable(
-      std::make_unique<ast::Variable>("a", ast::StorageClass::kFunction, &vec));
+      create<ast::Variable>("a", ast::StorageClass::kFunction, &vec));
 
-  auto accessor = std::make_unique<ast::ArrayAccessorExpression>(
-      std::make_unique<ast::IdentifierExpression>("a"),
-      std::make_unique<ast::ScalarConstructorExpression>(
-          std::make_unique<ast::SintLiteral>(&i32, -1)));
-  auto* ptr = accessor.get();
+  auto accessor = create<ast::ArrayAccessorExpression>(
+      create<ast::IdentifierExpression>("a"),
+      create<ast::ScalarConstructorExpression>(
+          create<ast::SintLiteral>(&i32, -1)));
 
-  auto b =
-      std::make_unique<ast::Variable>("b", ast::StorageClass::kFunction, &f32);
+  auto b = create<ast::Variable>("b", ast::StorageClass::kFunction, &f32);
   b->set_constructor(std::move(accessor));
   DeclareVariable(std::move(b));
 
   ASSERT_TRUE(td()->Determine()) << td()->error();
 
   ASSERT_TRUE(transform()->Run());
-  ASSERT_TRUE(ptr->IsArrayAccessor());
-  ASSERT_TRUE(ptr->idx_expr()->IsConstructor());
-  ASSERT_TRUE(ptr->idx_expr()->AsConstructor()->IsScalarConstructor());
+  ASSERT_TRUE(accessor->IsArrayAccessor());
+  ASSERT_TRUE(accessor->idx_expr()->IsConstructor());
+  ASSERT_TRUE(accessor->idx_expr()->AsConstructor()->IsScalarConstructor());
 
-  auto* scalar = ptr->idx_expr()->AsConstructor()->AsScalarConstructor();
+  auto* scalar = accessor->idx_expr()->AsConstructor()->AsScalarConstructor();
   ASSERT_TRUE(scalar->literal()->IsSint());
   EXPECT_EQ(scalar->literal()->AsSint()->value(), 0);
 
-  ASSERT_NE(ptr->idx_expr()->result_type(), nullptr);
-  ASSERT_TRUE(ptr->idx_expr()->result_type()->IsI32());
+  ASSERT_NE(accessor->idx_expr()->result_type(), nullptr);
+  ASSERT_TRUE(accessor->idx_expr()->result_type()->IsI32());
 }
 
 TEST_F(BoundArrayAccessorsTest, Vector_Idx_OutOfBounds) {
@@ -570,32 +547,30 @@ TEST_F(BoundArrayAccessorsTest, Vector_Idx_OutOfBounds) {
 
   SetupFunctionAndBody();
   DeclareVariable(
-      std::make_unique<ast::Variable>("a", ast::StorageClass::kFunction, &vec));
+      create<ast::Variable>("a", ast::StorageClass::kFunction, &vec));
 
-  auto accessor = std::make_unique<ast::ArrayAccessorExpression>(
-      std::make_unique<ast::IdentifierExpression>("a"),
-      std::make_unique<ast::ScalarConstructorExpression>(
-          std::make_unique<ast::UintLiteral>(&u32, 3u)));
-  auto* ptr = accessor.get();
+  auto accessor = create<ast::ArrayAccessorExpression>(
+      create<ast::IdentifierExpression>("a"),
+      create<ast::ScalarConstructorExpression>(
+          create<ast::UintLiteral>(&u32, 3u)));
 
-  auto b =
-      std::make_unique<ast::Variable>("b", ast::StorageClass::kFunction, &f32);
+  auto b = create<ast::Variable>("b", ast::StorageClass::kFunction, &f32);
   b->set_constructor(std::move(accessor));
   DeclareVariable(std::move(b));
 
   ASSERT_TRUE(td()->Determine()) << td()->error();
 
   ASSERT_TRUE(transform()->Run());
-  ASSERT_TRUE(ptr->IsArrayAccessor());
-  ASSERT_TRUE(ptr->idx_expr()->IsConstructor());
-  ASSERT_TRUE(ptr->idx_expr()->AsConstructor()->IsScalarConstructor());
+  ASSERT_TRUE(accessor->IsArrayAccessor());
+  ASSERT_TRUE(accessor->idx_expr()->IsConstructor());
+  ASSERT_TRUE(accessor->idx_expr()->AsConstructor()->IsScalarConstructor());
 
-  auto* scalar = ptr->idx_expr()->AsConstructor()->AsScalarConstructor();
+  auto* scalar = accessor->idx_expr()->AsConstructor()->AsScalarConstructor();
   ASSERT_TRUE(scalar->literal()->IsUint());
   EXPECT_EQ(scalar->literal()->AsUint()->value(), 2u);
 
-  ASSERT_NE(ptr->idx_expr()->result_type(), nullptr);
-  ASSERT_TRUE(ptr->idx_expr()->result_type()->IsU32());
+  ASSERT_NE(accessor->idx_expr()->result_type(), nullptr);
+  ASSERT_TRUE(accessor->idx_expr()->result_type()->IsU32());
 }
 
 TEST_F(BoundArrayAccessorsTest, Matrix_Idx_Scalar) {
@@ -610,29 +585,27 @@ TEST_F(BoundArrayAccessorsTest, Matrix_Idx_Scalar) {
 
   SetupFunctionAndBody();
   DeclareVariable(
-      std::make_unique<ast::Variable>("a", ast::StorageClass::kFunction, &mat));
+      create<ast::Variable>("a", ast::StorageClass::kFunction, &mat));
 
-  auto accessor = std::make_unique<ast::ArrayAccessorExpression>(
-      std::make_unique<ast::ArrayAccessorExpression>(
-          std::make_unique<ast::IdentifierExpression>("a"),
-          std::make_unique<ast::ScalarConstructorExpression>(
-              std::make_unique<ast::UintLiteral>(&u32, 2u))),
-      std::make_unique<ast::ScalarConstructorExpression>(
-          std::make_unique<ast::UintLiteral>(&u32, 1u)));
-  auto* ptr = accessor.get();
+  auto accessor = create<ast::ArrayAccessorExpression>(
+      create<ast::ArrayAccessorExpression>(
+          create<ast::IdentifierExpression>("a"),
+          create<ast::ScalarConstructorExpression>(
+              create<ast::UintLiteral>(&u32, 2u))),
+      create<ast::ScalarConstructorExpression>(
+          create<ast::UintLiteral>(&u32, 1u)));
 
-  auto b =
-      std::make_unique<ast::Variable>("b", ast::StorageClass::kFunction, &f32);
+  auto b = create<ast::Variable>("b", ast::StorageClass::kFunction, &f32);
   b->set_constructor(std::move(accessor));
   DeclareVariable(std::move(b));
 
   ASSERT_TRUE(td()->Determine()) << td()->error();
 
   ASSERT_TRUE(transform()->Run());
-  ASSERT_TRUE(ptr->IsArrayAccessor());
+  ASSERT_TRUE(accessor->IsArrayAccessor());
 
-  ASSERT_TRUE(ptr->array()->IsArrayAccessor());
-  auto* ary = ptr->array()->AsArrayAccessor();
+  ASSERT_TRUE(accessor->array()->IsArrayAccessor());
+  auto* ary = accessor->array()->AsArrayAccessor();
   ASSERT_TRUE(ary->idx_expr()->IsConstructor());
   ASSERT_TRUE(ary->idx_expr()->AsConstructor()->IsScalarConstructor());
 
@@ -643,15 +616,15 @@ TEST_F(BoundArrayAccessorsTest, Matrix_Idx_Scalar) {
   ASSERT_NE(ary->idx_expr()->result_type(), nullptr);
   ASSERT_TRUE(ary->idx_expr()->result_type()->IsU32());
 
-  ASSERT_TRUE(ptr->idx_expr()->IsConstructor());
-  ASSERT_TRUE(ptr->idx_expr()->AsConstructor()->IsScalarConstructor());
+  ASSERT_TRUE(accessor->idx_expr()->IsConstructor());
+  ASSERT_TRUE(accessor->idx_expr()->AsConstructor()->IsScalarConstructor());
 
-  scalar = ptr->idx_expr()->AsConstructor()->AsScalarConstructor();
+  scalar = accessor->idx_expr()->AsConstructor()->AsScalarConstructor();
   ASSERT_TRUE(scalar->literal()->IsUint());
   EXPECT_EQ(scalar->literal()->AsUint()->value(), 1u);
 
-  ASSERT_NE(ptr->idx_expr()->result_type(), nullptr);
-  ASSERT_TRUE(ptr->idx_expr()->result_type()->IsU32());
+  ASSERT_NE(accessor->idx_expr()->result_type(), nullptr);
+  ASSERT_TRUE(accessor->idx_expr()->result_type()->IsU32());
 }
 
 TEST_F(BoundArrayAccessorsTest, Matrix_Idx_Expr_Column) {
@@ -667,40 +640,35 @@ TEST_F(BoundArrayAccessorsTest, Matrix_Idx_Expr_Column) {
 
   SetupFunctionAndBody();
   DeclareVariable(
-      std::make_unique<ast::Variable>("a", ast::StorageClass::kFunction, &mat));
+      create<ast::Variable>("a", ast::StorageClass::kFunction, &mat));
   DeclareVariable(
-      std::make_unique<ast::Variable>("c", ast::StorageClass::kFunction, &u32));
+      create<ast::Variable>("c", ast::StorageClass::kFunction, &u32));
 
-  auto access_idx = std::make_unique<ast::BinaryExpression>(
-      ast::BinaryOp::kAdd, std::make_unique<ast::IdentifierExpression>("c"),
-      std::make_unique<ast::BinaryExpression>(
-          ast::BinaryOp::kSubtract,
-          std::make_unique<ast::ScalarConstructorExpression>(
-              std::make_unique<ast::UintLiteral>(&u32, 2)),
-          std::make_unique<ast::ScalarConstructorExpression>(
-              std::make_unique<ast::UintLiteral>(&u32, 3))));
-  auto* access_ptr = access_idx.get();
+  auto access_idx = create<ast::BinaryExpression>(
+      ast::BinaryOp::kAdd, create<ast::IdentifierExpression>("c"),
+      create<ast::BinaryExpression>(ast::BinaryOp::kSubtract,
+                                    create<ast::ScalarConstructorExpression>(
+                                        create<ast::UintLiteral>(&u32, 2)),
+                                    create<ast::ScalarConstructorExpression>(
+                                        create<ast::UintLiteral>(&u32, 3))));
 
-  auto accessor = std::make_unique<ast::ArrayAccessorExpression>(
-      std::make_unique<ast::ArrayAccessorExpression>(
-          std::make_unique<ast::IdentifierExpression>("a"),
-          std::move(access_idx)),
-      std::make_unique<ast::ScalarConstructorExpression>(
-          std::make_unique<ast::UintLiteral>(&u32, 1u)));
-  auto* ptr = accessor.get();
+  auto accessor = create<ast::ArrayAccessorExpression>(
+      create<ast::ArrayAccessorExpression>(
+          create<ast::IdentifierExpression>("a"), std::move(access_idx)),
+      create<ast::ScalarConstructorExpression>(
+          create<ast::UintLiteral>(&u32, 1u)));
 
-  auto b =
-      std::make_unique<ast::Variable>("b", ast::StorageClass::kFunction, &f32);
+  auto b = create<ast::Variable>("b", ast::StorageClass::kFunction, &f32);
   b->set_constructor(std::move(accessor));
   DeclareVariable(std::move(b));
 
   ASSERT_TRUE(td()->Determine()) << td()->error();
 
   ASSERT_TRUE(transform()->Run());
-  ASSERT_TRUE(ptr->IsArrayAccessor());
+  ASSERT_TRUE(accessor->IsArrayAccessor());
 
-  ASSERT_TRUE(ptr->array()->IsArrayAccessor());
-  auto* ary = ptr->array()->AsArrayAccessor();
+  ASSERT_TRUE(accessor->array()->IsArrayAccessor());
+  auto* ary = accessor->array()->AsArrayAccessor();
 
   ASSERT_TRUE(ary->idx_expr()->IsCall());
   auto* idx = ary->idx_expr()->AsCall();
@@ -714,7 +682,7 @@ TEST_F(BoundArrayAccessorsTest, Matrix_Idx_Expr_Column) {
   auto* tc = idx->params()[0]->AsConstructor()->AsTypeConstructor();
   EXPECT_TRUE(tc->type()->IsU32());
   ASSERT_EQ(tc->values().size(), 1u);
-  ASSERT_EQ(tc->values()[0].get(), access_ptr);
+  ASSERT_EQ(tc->values()[0], access_idx);
 
   ASSERT_TRUE(idx->params()[1]->IsConstructor());
   ASSERT_TRUE(idx->params()[1]->AsConstructor()->IsScalarConstructor());
@@ -725,15 +693,15 @@ TEST_F(BoundArrayAccessorsTest, Matrix_Idx_Expr_Column) {
   ASSERT_NE(ary->idx_expr()->result_type(), nullptr);
   ASSERT_TRUE(ary->idx_expr()->result_type()->IsU32());
 
-  ASSERT_TRUE(ptr->idx_expr()->IsConstructor());
-  ASSERT_TRUE(ptr->idx_expr()->AsConstructor()->IsScalarConstructor());
+  ASSERT_TRUE(accessor->idx_expr()->IsConstructor());
+  ASSERT_TRUE(accessor->idx_expr()->AsConstructor()->IsScalarConstructor());
 
-  scalar = ptr->idx_expr()->AsConstructor()->AsScalarConstructor();
+  scalar = accessor->idx_expr()->AsConstructor()->AsScalarConstructor();
   ASSERT_TRUE(scalar->literal()->IsUint());
   EXPECT_EQ(scalar->literal()->AsUint()->value(), 1u);
 
-  ASSERT_NE(ptr->idx_expr()->result_type(), nullptr);
-  ASSERT_TRUE(ptr->idx_expr()->result_type()->IsU32());
+  ASSERT_NE(accessor->idx_expr()->result_type(), nullptr);
+  ASSERT_TRUE(accessor->idx_expr()->result_type()->IsU32());
 }
 
 TEST_F(BoundArrayAccessorsTest, Matrix_Idx_Expr_Row) {
@@ -749,40 +717,36 @@ TEST_F(BoundArrayAccessorsTest, Matrix_Idx_Expr_Row) {
 
   SetupFunctionAndBody();
   DeclareVariable(
-      std::make_unique<ast::Variable>("a", ast::StorageClass::kFunction, &mat));
+      create<ast::Variable>("a", ast::StorageClass::kFunction, &mat));
   DeclareVariable(
-      std::make_unique<ast::Variable>("c", ast::StorageClass::kFunction, &u32));
+      create<ast::Variable>("c", ast::StorageClass::kFunction, &u32));
 
-  auto access_idx = std::make_unique<ast::BinaryExpression>(
-      ast::BinaryOp::kAdd, std::make_unique<ast::IdentifierExpression>("c"),
-      std::make_unique<ast::BinaryExpression>(
-          ast::BinaryOp::kSubtract,
-          std::make_unique<ast::ScalarConstructorExpression>(
-              std::make_unique<ast::UintLiteral>(&u32, 2)),
-          std::make_unique<ast::ScalarConstructorExpression>(
-              std::make_unique<ast::UintLiteral>(&u32, 3))));
-  auto* access_ptr = access_idx.get();
+  auto access_idx = create<ast::BinaryExpression>(
+      ast::BinaryOp::kAdd, create<ast::IdentifierExpression>("c"),
+      create<ast::BinaryExpression>(ast::BinaryOp::kSubtract,
+                                    create<ast::ScalarConstructorExpression>(
+                                        create<ast::UintLiteral>(&u32, 2)),
+                                    create<ast::ScalarConstructorExpression>(
+                                        create<ast::UintLiteral>(&u32, 3))));
 
-  auto accessor = std::make_unique<ast::ArrayAccessorExpression>(
-      std::make_unique<ast::ArrayAccessorExpression>(
-          std::make_unique<ast::IdentifierExpression>("a"),
-          std::make_unique<ast::ScalarConstructorExpression>(
-              std::make_unique<ast::UintLiteral>(&u32, 1u))),
+  auto accessor = create<ast::ArrayAccessorExpression>(
+      create<ast::ArrayAccessorExpression>(
+          create<ast::IdentifierExpression>("a"),
+          create<ast::ScalarConstructorExpression>(
+              create<ast::UintLiteral>(&u32, 1u))),
       std::move(access_idx));
-  auto* ptr = accessor.get();
 
-  auto b =
-      std::make_unique<ast::Variable>("b", ast::StorageClass::kFunction, &f32);
+  auto b = create<ast::Variable>("b", ast::StorageClass::kFunction, &f32);
   b->set_constructor(std::move(accessor));
   DeclareVariable(std::move(b));
 
   ASSERT_TRUE(td()->Determine()) << td()->error();
 
   ASSERT_TRUE(transform()->Run());
-  ASSERT_TRUE(ptr->IsArrayAccessor());
+  ASSERT_TRUE(accessor->IsArrayAccessor());
 
-  ASSERT_TRUE(ptr->array()->IsArrayAccessor());
-  auto* ary = ptr->array()->AsArrayAccessor();
+  ASSERT_TRUE(accessor->array()->IsArrayAccessor());
+  auto* ary = accessor->array()->AsArrayAccessor();
 
   ASSERT_TRUE(ary->idx_expr()->IsConstructor());
   ASSERT_TRUE(ary->idx_expr()->AsConstructor()->IsScalarConstructor());
@@ -791,8 +755,8 @@ TEST_F(BoundArrayAccessorsTest, Matrix_Idx_Expr_Row) {
   ASSERT_TRUE(scalar->literal()->IsUint());
   EXPECT_EQ(scalar->literal()->AsUint()->value(), 1u);
 
-  ASSERT_TRUE(ptr->idx_expr()->IsCall());
-  auto* idx = ptr->idx_expr()->AsCall();
+  ASSERT_TRUE(accessor->idx_expr()->IsCall());
+  auto* idx = accessor->idx_expr()->AsCall();
   ASSERT_TRUE(idx->func()->IsIdentifier());
   EXPECT_EQ(idx->func()->AsIdentifier()->name(), "min");
 
@@ -803,7 +767,7 @@ TEST_F(BoundArrayAccessorsTest, Matrix_Idx_Expr_Row) {
   auto* tc = idx->params()[0]->AsConstructor()->AsTypeConstructor();
   EXPECT_TRUE(tc->type()->IsU32());
   ASSERT_EQ(tc->values().size(), 1u);
-  ASSERT_EQ(tc->values()[0].get(), access_ptr);
+  ASSERT_EQ(tc->values()[0], access_idx);
 
   ASSERT_TRUE(idx->params()[1]->IsConstructor());
   ASSERT_TRUE(idx->params()[1]->AsConstructor()->IsScalarConstructor());
@@ -814,8 +778,8 @@ TEST_F(BoundArrayAccessorsTest, Matrix_Idx_Expr_Row) {
   ASSERT_NE(ary->idx_expr()->result_type(), nullptr);
   ASSERT_TRUE(ary->idx_expr()->result_type()->IsU32());
 
-  ASSERT_NE(ptr->idx_expr()->result_type(), nullptr);
-  ASSERT_TRUE(ptr->idx_expr()->result_type()->IsU32());
+  ASSERT_NE(accessor->idx_expr()->result_type(), nullptr);
+  ASSERT_TRUE(accessor->idx_expr()->result_type()->IsU32());
 }
 
 TEST_F(BoundArrayAccessorsTest, Matrix_Idx_Negative_Column) {
@@ -829,29 +793,27 @@ TEST_F(BoundArrayAccessorsTest, Matrix_Idx_Negative_Column) {
 
   SetupFunctionAndBody();
   DeclareVariable(
-      std::make_unique<ast::Variable>("a", ast::StorageClass::kFunction, &mat));
+      create<ast::Variable>("a", ast::StorageClass::kFunction, &mat));
 
-  auto accessor = std::make_unique<ast::ArrayAccessorExpression>(
-      std::make_unique<ast::ArrayAccessorExpression>(
-          std::make_unique<ast::IdentifierExpression>("a"),
-          std::make_unique<ast::ScalarConstructorExpression>(
-              std::make_unique<ast::SintLiteral>(&i32, -1))),
-      std::make_unique<ast::ScalarConstructorExpression>(
-          std::make_unique<ast::SintLiteral>(&i32, 1)));
-  auto* ptr = accessor.get();
+  auto accessor = create<ast::ArrayAccessorExpression>(
+      create<ast::ArrayAccessorExpression>(
+          create<ast::IdentifierExpression>("a"),
+          create<ast::ScalarConstructorExpression>(
+              create<ast::SintLiteral>(&i32, -1))),
+      create<ast::ScalarConstructorExpression>(
+          create<ast::SintLiteral>(&i32, 1)));
 
-  auto b =
-      std::make_unique<ast::Variable>("b", ast::StorageClass::kFunction, &f32);
+  auto b = create<ast::Variable>("b", ast::StorageClass::kFunction, &f32);
   b->set_constructor(std::move(accessor));
   DeclareVariable(std::move(b));
 
   ASSERT_TRUE(td()->Determine()) << td()->error();
 
   ASSERT_TRUE(transform()->Run());
-  ASSERT_TRUE(ptr->IsArrayAccessor());
+  ASSERT_TRUE(accessor->IsArrayAccessor());
 
-  ASSERT_TRUE(ptr->array()->IsArrayAccessor());
-  auto* ary = ptr->array()->AsArrayAccessor();
+  ASSERT_TRUE(accessor->array()->IsArrayAccessor());
+  auto* ary = accessor->array()->AsArrayAccessor();
   ASSERT_TRUE(ary->idx_expr()->IsConstructor());
   ASSERT_TRUE(ary->idx_expr()->AsConstructor()->IsScalarConstructor());
 
@@ -862,15 +824,15 @@ TEST_F(BoundArrayAccessorsTest, Matrix_Idx_Negative_Column) {
   ASSERT_NE(ary->idx_expr()->result_type(), nullptr);
   ASSERT_TRUE(ary->idx_expr()->result_type()->IsI32());
 
-  ASSERT_TRUE(ptr->idx_expr()->IsConstructor());
-  ASSERT_TRUE(ptr->idx_expr()->AsConstructor()->IsScalarConstructor());
+  ASSERT_TRUE(accessor->idx_expr()->IsConstructor());
+  ASSERT_TRUE(accessor->idx_expr()->AsConstructor()->IsScalarConstructor());
 
-  scalar = ptr->idx_expr()->AsConstructor()->AsScalarConstructor();
+  scalar = accessor->idx_expr()->AsConstructor()->AsScalarConstructor();
   ASSERT_TRUE(scalar->literal()->IsSint());
   EXPECT_EQ(scalar->literal()->AsSint()->value(), 1);
 
-  ASSERT_NE(ptr->idx_expr()->result_type(), nullptr);
-  ASSERT_TRUE(ptr->idx_expr()->result_type()->IsI32());
+  ASSERT_NE(accessor->idx_expr()->result_type(), nullptr);
+  ASSERT_TRUE(accessor->idx_expr()->result_type()->IsI32());
 }
 
 TEST_F(BoundArrayAccessorsTest, Matrix_Idx_Negative_Row) {
@@ -884,29 +846,27 @@ TEST_F(BoundArrayAccessorsTest, Matrix_Idx_Negative_Row) {
 
   SetupFunctionAndBody();
   DeclareVariable(
-      std::make_unique<ast::Variable>("a", ast::StorageClass::kFunction, &mat));
+      create<ast::Variable>("a", ast::StorageClass::kFunction, &mat));
 
-  auto accessor = std::make_unique<ast::ArrayAccessorExpression>(
-      std::make_unique<ast::ArrayAccessorExpression>(
-          std::make_unique<ast::IdentifierExpression>("a"),
-          std::make_unique<ast::ScalarConstructorExpression>(
-              std::make_unique<ast::SintLiteral>(&i32, 2))),
-      std::make_unique<ast::ScalarConstructorExpression>(
-          std::make_unique<ast::SintLiteral>(&i32, -1)));
-  auto* ptr = accessor.get();
+  auto accessor = create<ast::ArrayAccessorExpression>(
+      create<ast::ArrayAccessorExpression>(
+          create<ast::IdentifierExpression>("a"),
+          create<ast::ScalarConstructorExpression>(
+              create<ast::SintLiteral>(&i32, 2))),
+      create<ast::ScalarConstructorExpression>(
+          create<ast::SintLiteral>(&i32, -1)));
 
-  auto b =
-      std::make_unique<ast::Variable>("b", ast::StorageClass::kFunction, &f32);
+  auto b = create<ast::Variable>("b", ast::StorageClass::kFunction, &f32);
   b->set_constructor(std::move(accessor));
   DeclareVariable(std::move(b));
 
   ASSERT_TRUE(td()->Determine()) << td()->error();
 
   ASSERT_TRUE(transform()->Run());
-  ASSERT_TRUE(ptr->IsArrayAccessor());
+  ASSERT_TRUE(accessor->IsArrayAccessor());
 
-  ASSERT_TRUE(ptr->array()->IsArrayAccessor());
-  auto* ary = ptr->array()->AsArrayAccessor();
+  ASSERT_TRUE(accessor->array()->IsArrayAccessor());
+  auto* ary = accessor->array()->AsArrayAccessor();
   ASSERT_TRUE(ary->idx_expr()->IsConstructor());
   ASSERT_TRUE(ary->idx_expr()->AsConstructor()->IsScalarConstructor());
 
@@ -917,15 +877,15 @@ TEST_F(BoundArrayAccessorsTest, Matrix_Idx_Negative_Row) {
   ASSERT_NE(ary->idx_expr()->result_type(), nullptr);
   ASSERT_TRUE(ary->idx_expr()->result_type()->IsI32());
 
-  ASSERT_TRUE(ptr->idx_expr()->IsConstructor());
-  ASSERT_TRUE(ptr->idx_expr()->AsConstructor()->IsScalarConstructor());
+  ASSERT_TRUE(accessor->idx_expr()->IsConstructor());
+  ASSERT_TRUE(accessor->idx_expr()->AsConstructor()->IsScalarConstructor());
 
-  scalar = ptr->idx_expr()->AsConstructor()->AsScalarConstructor();
+  scalar = accessor->idx_expr()->AsConstructor()->AsScalarConstructor();
   ASSERT_TRUE(scalar->literal()->IsSint());
   EXPECT_EQ(scalar->literal()->AsSint()->value(), 0);
 
-  ASSERT_NE(ptr->idx_expr()->result_type(), nullptr);
-  ASSERT_TRUE(ptr->idx_expr()->result_type()->IsI32());
+  ASSERT_NE(accessor->idx_expr()->result_type(), nullptr);
+  ASSERT_TRUE(accessor->idx_expr()->result_type()->IsI32());
 }
 
 TEST_F(BoundArrayAccessorsTest, Matrix_Idx_OutOfBounds_Column) {
@@ -940,29 +900,27 @@ TEST_F(BoundArrayAccessorsTest, Matrix_Idx_OutOfBounds_Column) {
 
   SetupFunctionAndBody();
   DeclareVariable(
-      std::make_unique<ast::Variable>("a", ast::StorageClass::kFunction, &mat));
+      create<ast::Variable>("a", ast::StorageClass::kFunction, &mat));
 
-  auto accessor = std::make_unique<ast::ArrayAccessorExpression>(
-      std::make_unique<ast::ArrayAccessorExpression>(
-          std::make_unique<ast::IdentifierExpression>("a"),
-          std::make_unique<ast::ScalarConstructorExpression>(
-              std::make_unique<ast::UintLiteral>(&u32, 5u))),
-      std::make_unique<ast::ScalarConstructorExpression>(
-          std::make_unique<ast::UintLiteral>(&u32, 1u)));
-  auto* ptr = accessor.get();
+  auto accessor = create<ast::ArrayAccessorExpression>(
+      create<ast::ArrayAccessorExpression>(
+          create<ast::IdentifierExpression>("a"),
+          create<ast::ScalarConstructorExpression>(
+              create<ast::UintLiteral>(&u32, 5u))),
+      create<ast::ScalarConstructorExpression>(
+          create<ast::UintLiteral>(&u32, 1u)));
 
-  auto b =
-      std::make_unique<ast::Variable>("b", ast::StorageClass::kFunction, &f32);
+  auto b = create<ast::Variable>("b", ast::StorageClass::kFunction, &f32);
   b->set_constructor(std::move(accessor));
   DeclareVariable(std::move(b));
 
   ASSERT_TRUE(td()->Determine()) << td()->error();
 
   ASSERT_TRUE(transform()->Run());
-  ASSERT_TRUE(ptr->IsArrayAccessor());
+  ASSERT_TRUE(accessor->IsArrayAccessor());
 
-  ASSERT_TRUE(ptr->array()->IsArrayAccessor());
-  auto* ary = ptr->array()->AsArrayAccessor();
+  ASSERT_TRUE(accessor->array()->IsArrayAccessor());
+  auto* ary = accessor->array()->AsArrayAccessor();
   ASSERT_TRUE(ary->idx_expr()->IsConstructor());
   ASSERT_TRUE(ary->idx_expr()->AsConstructor()->IsScalarConstructor());
 
@@ -973,15 +931,15 @@ TEST_F(BoundArrayAccessorsTest, Matrix_Idx_OutOfBounds_Column) {
   ASSERT_NE(ary->idx_expr()->result_type(), nullptr);
   ASSERT_TRUE(ary->idx_expr()->result_type()->IsU32());
 
-  ASSERT_TRUE(ptr->idx_expr()->IsConstructor());
-  ASSERT_TRUE(ptr->idx_expr()->AsConstructor()->IsScalarConstructor());
+  ASSERT_TRUE(accessor->idx_expr()->IsConstructor());
+  ASSERT_TRUE(accessor->idx_expr()->AsConstructor()->IsScalarConstructor());
 
-  scalar = ptr->idx_expr()->AsConstructor()->AsScalarConstructor();
+  scalar = accessor->idx_expr()->AsConstructor()->AsScalarConstructor();
   ASSERT_TRUE(scalar->literal()->IsUint());
   EXPECT_EQ(scalar->literal()->AsUint()->value(), 1u);
 
-  ASSERT_NE(ptr->idx_expr()->result_type(), nullptr);
-  ASSERT_TRUE(ptr->idx_expr()->result_type()->IsU32());
+  ASSERT_NE(accessor->idx_expr()->result_type(), nullptr);
+  ASSERT_TRUE(accessor->idx_expr()->result_type()->IsU32());
 }
 
 TEST_F(BoundArrayAccessorsTest, Matrix_Idx_OutOfBounds_Row) {
@@ -996,29 +954,27 @@ TEST_F(BoundArrayAccessorsTest, Matrix_Idx_OutOfBounds_Row) {
 
   SetupFunctionAndBody();
   DeclareVariable(
-      std::make_unique<ast::Variable>("a", ast::StorageClass::kFunction, &mat));
+      create<ast::Variable>("a", ast::StorageClass::kFunction, &mat));
 
-  auto accessor = std::make_unique<ast::ArrayAccessorExpression>(
-      std::make_unique<ast::ArrayAccessorExpression>(
-          std::make_unique<ast::IdentifierExpression>("a"),
-          std::make_unique<ast::ScalarConstructorExpression>(
-              std::make_unique<ast::UintLiteral>(&u32, 2u))),
-      std::make_unique<ast::ScalarConstructorExpression>(
-          std::make_unique<ast::UintLiteral>(&u32, 5u)));
-  auto* ptr = accessor.get();
+  auto accessor = create<ast::ArrayAccessorExpression>(
+      create<ast::ArrayAccessorExpression>(
+          create<ast::IdentifierExpression>("a"),
+          create<ast::ScalarConstructorExpression>(
+              create<ast::UintLiteral>(&u32, 2u))),
+      create<ast::ScalarConstructorExpression>(
+          create<ast::UintLiteral>(&u32, 5u)));
 
-  auto b =
-      std::make_unique<ast::Variable>("b", ast::StorageClass::kFunction, &f32);
+  auto b = create<ast::Variable>("b", ast::StorageClass::kFunction, &f32);
   b->set_constructor(std::move(accessor));
   DeclareVariable(std::move(b));
 
   ASSERT_TRUE(td()->Determine()) << td()->error();
 
   ASSERT_TRUE(transform()->Run());
-  ASSERT_TRUE(ptr->IsArrayAccessor());
+  ASSERT_TRUE(accessor->IsArrayAccessor());
 
-  ASSERT_TRUE(ptr->array()->IsArrayAccessor());
-  auto* ary = ptr->array()->AsArrayAccessor();
+  ASSERT_TRUE(accessor->array()->IsArrayAccessor());
+  auto* ary = accessor->array()->AsArrayAccessor();
   ASSERT_TRUE(ary->idx_expr()->IsConstructor());
   ASSERT_TRUE(ary->idx_expr()->AsConstructor()->IsScalarConstructor());
 
@@ -1029,15 +985,15 @@ TEST_F(BoundArrayAccessorsTest, Matrix_Idx_OutOfBounds_Row) {
   ASSERT_NE(ary->idx_expr()->result_type(), nullptr);
   ASSERT_TRUE(ary->idx_expr()->result_type()->IsU32());
 
-  ASSERT_TRUE(ptr->idx_expr()->IsConstructor());
-  ASSERT_TRUE(ptr->idx_expr()->AsConstructor()->IsScalarConstructor());
+  ASSERT_TRUE(accessor->idx_expr()->IsConstructor());
+  ASSERT_TRUE(accessor->idx_expr()->AsConstructor()->IsScalarConstructor());
 
-  scalar = ptr->idx_expr()->AsConstructor()->AsScalarConstructor();
+  scalar = accessor->idx_expr()->AsConstructor()->AsScalarConstructor();
   ASSERT_TRUE(scalar->literal()->IsUint());
   EXPECT_EQ(scalar->literal()->AsUint()->value(), 1u);
 
-  ASSERT_NE(ptr->idx_expr()->result_type(), nullptr);
-  ASSERT_TRUE(ptr->idx_expr()->result_type()->IsU32());
+  ASSERT_NE(accessor->idx_expr()->result_type(), nullptr);
+  ASSERT_TRUE(accessor->idx_expr()->result_type()->IsU32());
 }
 
 // TODO(dsinclair): Implement when constant_id exists

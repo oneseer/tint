@@ -16,21 +16,24 @@
 
 #include "gtest/gtest.h"
 #include "src/ast/call_expression.h"
+#include "src/ast/context.h"
 #include "src/ast/identifier_expression.h"
 
 namespace tint {
 namespace ast {
 namespace {
 
-using CallStatementTest = testing::Test;
+class CallStatementTest : public testing::Test {
+ protected:
+  ast::Context ctx;
+};
 
 TEST_F(CallStatementTest, Creation) {
-  auto expr = std::make_unique<ast::CallExpression>(
-      std::make_unique<ast::IdentifierExpression>("func"), ExpressionList{});
-  auto* expr_ptr = expr.get();
+  auto expr = ctx.create<ast::CallExpression>(
+      ctx.create<ast::IdentifierExpression>("func"), ExpressionList{});
 
-  CallStatement c(std::move(expr));
-  EXPECT_EQ(c.expr(), expr_ptr);
+  CallStatement c(expr);
+  EXPECT_EQ(c.expr(), expr);
 }
 
 TEST_F(CallStatementTest, IsCall) {
@@ -39,8 +42,8 @@ TEST_F(CallStatementTest, IsCall) {
 }
 
 TEST_F(CallStatementTest, IsValid) {
-  CallStatement c(std::make_unique<ast::CallExpression>(
-      std::make_unique<ast::IdentifierExpression>("func"), ExpressionList{}));
+  CallStatement c(ctx.create<ast::CallExpression>(
+      ctx.create<ast::IdentifierExpression>("func"), ExpressionList{}));
   EXPECT_TRUE(c.IsValid());
 }
 
@@ -50,13 +53,13 @@ TEST_F(CallStatementTest, IsValid_MissingExpr) {
 }
 
 TEST_F(CallStatementTest, IsValid_InvalidExpr) {
-  CallStatement c(std::make_unique<ast::CallExpression>());
+  CallStatement c(ctx.create<ast::CallExpression>());
   EXPECT_FALSE(c.IsValid());
 }
 
 TEST_F(CallStatementTest, ToStr) {
-  CallStatement c(std::make_unique<ast::CallExpression>(
-      std::make_unique<ast::IdentifierExpression>("func"), ExpressionList{}));
+  CallStatement c(ctx.create<ast::CallExpression>(
+      ctx.create<ast::IdentifierExpression>("func"), ExpressionList{}));
 
   std::ostringstream out;
   c.to_str(out, 2);

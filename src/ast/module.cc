@@ -30,7 +30,7 @@ Module::~Module() = default;
 Function* Module::FindFunctionByName(const std::string& name) const {
   for (const auto& func : functions_) {
     if (func->name() == name) {
-      return func.get();
+      return func;
     }
   }
   return nullptr;
@@ -40,7 +40,7 @@ Function* Module::FindFunctionByNameAndStage(const std::string& name,
                                              ast::PipelineStage stage) const {
   for (const auto& func : functions_) {
     if (func->name() == name && func->pipeline_stage() == stage) {
-      return func.get();
+      return func;
     }
   }
   return nullptr;

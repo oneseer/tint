@@ -16,6 +16,7 @@
 
 #include "gtest/gtest.h"
 #include "src/ast/block_statement.h"
+#include "src/ast/context.h"
 #include "src/ast/discard_statement.h"
 #include "src/writer/wgsl/generator_impl.h"
 
@@ -24,11 +25,20 @@ namespace writer {
 namespace wgsl {
 namespace {
 
-using WgslGeneratorImplTest = testing::Test;
+class WgslGeneratorImplTest : public testing::Test {
+ protected:
+  template <typename T, typename... ARGS>
+  T* create(ARGS&&... args) {
+    return ast_.create<T>(std::forward<ARGS>(args)...);
+  }
+
+  ast::Context ast_;
+  GeneratorImpl g;
+};
 
 TEST_F(WgslGeneratorImplTest, Emit_Block) {
   ast::BlockStatement b;
-  b.append(std::make_unique<ast::DiscardStatement>());
+  b.append(create<ast::DiscardStatement>());
 
   GeneratorImpl g;
   g.increment_indent();
@@ -42,7 +52,7 @@ TEST_F(WgslGeneratorImplTest, Emit_Block) {
 
 TEST_F(WgslGeneratorImplTest, Emit_Block_WithoutNewline) {
   ast::BlockStatement b;
-  b.append(std::make_unique<ast::DiscardStatement>());
+  b.append(create<ast::DiscardStatement>());
 
   GeneratorImpl g;
   g.increment_indent();
