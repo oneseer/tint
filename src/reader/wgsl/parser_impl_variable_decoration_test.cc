@@ -239,7 +239,7 @@ TEST_F(ParserImplTest, VariableDecoration_set) {
   ASSERT_NE(deco.value, nullptr);
   auto var_deco = ast::As<ast::VariableDecoration>(std::move(deco.value));
   ASSERT_FALSE(p->has_error());
-  ASSERT_NE(var_deco.get(), nullptr);
+  ASSERT_NE(var_deco, nullptr);
   ASSERT_TRUE(var_deco->IsSet());
 
   auto* set = var_deco->AsSet();

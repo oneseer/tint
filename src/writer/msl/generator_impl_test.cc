@@ -50,7 +50,8 @@ using MslGeneratorImplTest = TestHelper;
 TEST_F(MslGeneratorImplTest, Generate) {
   ast::type::VoidType void_type;
 
-  auto func = create<ast::Function>("my_func", ast::VariableList{}, &void_type);
+  auto func = create<ast::Function>("my_func", ast::VariableList{}, &void_type,
+                                    create<ast::BlockStatement>());
   func->add_decoration(
       create<ast::StageDecoration>(ast::PipelineStage::kCompute, Source{}));
   mod.AddFunction(std::move(func));
@@ -69,7 +70,10 @@ TEST_F(MslGeneratorImplTest, InputStructName) {
 }
 
 TEST_F(MslGeneratorImplTest, InputStructName_ConflictWithExisting) {
-  gen.namer_for_testing()->NameFor("func_main_out");
+  // Register the struct name as existing.
+  auto* namer = gen.namer_for_testing();
+  namer->NameFor("func_main_out");
+
   ASSERT_EQ(gen.generate_name("func_main_out"), "func_main_out_0");
 }
 

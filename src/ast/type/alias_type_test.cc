@@ -17,6 +17,7 @@
 #include <memory>
 #include <utility>
 
+#include "gtest/gtest.h"
 #include "src/ast/storage_class.h"
 #include "src/ast/stride_decoration.h"
 #include "src/ast/struct_member.h"
@@ -165,8 +166,8 @@ TEST_F(AliasTypeTest, MinBufferBindingSizeArray) {
   U32Type u32;
   ArrayType array(&u32, 4);
   ArrayDecorationList decos;
-  decos.push_back(std::make_unique<StrideDecoration>(4, Source{}));
-  array.set_decorations(std::move(decos));
+  decos.push_back(create<StrideDecoration>(4, Source{}));
+  array.set_decorations(decos);
   AliasType alias{"alias", &array};
   EXPECT_EQ(16u, alias.MinBufferBindingSize(MemoryLayout::kUniformBuffer));
 }
@@ -175,8 +176,8 @@ TEST_F(AliasTypeTest, MinBufferBindingSizeRuntimeArray) {
   U32Type u32;
   ArrayType array(&u32);
   ArrayDecorationList decos;
-  decos.push_back(std::make_unique<StrideDecoration>(4, Source{}));
-  array.set_decorations(std::move(decos));
+  decos.push_back(create<StrideDecoration>(4, Source{}));
+  array.set_decorations(decos);
   AliasType alias{"alias", &array};
   EXPECT_EQ(4u, alias.MinBufferBindingSize(MemoryLayout::kUniformBuffer));
 }
@@ -187,20 +188,18 @@ TEST_F(AliasTypeTest, MinBufferBindingSizeStruct) {
 
   {
     StructMemberDecorationList deco;
-    deco.push_back(std::make_unique<StructMemberOffsetDecoration>(0, Source{}));
-    members.push_back(
-        std::make_unique<StructMember>("foo", &u32, std::move(deco)));
+    deco.push_back(create<StructMemberOffsetDecoration>(0, Source{}));
+    members.push_back(create<StructMember>("foo", &u32, deco));
   }
   {
     StructMemberDecorationList deco;
-    deco.push_back(std::make_unique<StructMemberOffsetDecoration>(4, Source{}));
-    members.push_back(
-        std::make_unique<StructMember>("bar", &u32, std::move(deco)));
+    deco.push_back(create<StructMemberOffsetDecoration>(4, Source{}));
+    members.push_back(create<StructMember>("bar", &u32, deco));
   }
   ast::StructDecorationList decos;
 
-  auto str = create<ast::Struct>(std::move(decos), std::move(members));
-  StructType struct_type("struct_type", std::move(str));
+  auto str = create<ast::Struct>(decos, members);
+  StructType struct_type("struct_type", str);
   AliasType alias{"alias", &struct_type};
   EXPECT_EQ(16u, alias.MinBufferBindingSize(MemoryLayout::kUniformBuffer));
   EXPECT_EQ(8u, alias.MinBufferBindingSize(MemoryLayout::kStorageBuffer));
@@ -216,8 +215,8 @@ TEST_F(AliasTypeTest, BaseAlignmentArray) {
   U32Type u32;
   ArrayType array(&u32, 4);
   ArrayDecorationList decos;
-  decos.push_back(std::make_unique<StrideDecoration>(4, Source{}));
-  array.set_decorations(std::move(decos));
+  decos.push_back(create<StrideDecoration>(4, Source{}));
+  array.set_decorations(decos);
   AliasType alias{"alias", &array};
   EXPECT_EQ(16u, alias.BaseAlignment(MemoryLayout::kUniformBuffer));
 }
@@ -226,8 +225,8 @@ TEST_F(AliasTypeTest, BaseAlignmentRuntimeArray) {
   U32Type u32;
   ArrayType array(&u32);
   ArrayDecorationList decos;
-  decos.push_back(std::make_unique<StrideDecoration>(4, Source{}));
-  array.set_decorations(std::move(decos));
+  decos.push_back(create<StrideDecoration>(4, Source{}));
+  array.set_decorations(decos);
   AliasType alias{"alias", &array};
   EXPECT_EQ(16u, alias.BaseAlignment(MemoryLayout::kUniformBuffer));
 }
@@ -238,20 +237,18 @@ TEST_F(AliasTypeTest, BaseAlignmentStruct) {
 
   {
     StructMemberDecorationList deco;
-    deco.push_back(std::make_unique<StructMemberOffsetDecoration>(0, Source{}));
-    members.push_back(
-        std::make_unique<StructMember>("foo", &u32, std::move(deco)));
+    deco.push_back(create<StructMemberOffsetDecoration>(0, Source{}));
+    members.push_back(create<StructMember>("foo", &u32, deco));
   }
   {
     StructMemberDecorationList deco;
-    deco.push_back(std::make_unique<StructMemberOffsetDecoration>(4, Source{}));
-    members.push_back(
-        std::make_unique<StructMember>("bar", &u32, std::move(deco)));
+    deco.push_back(create<StructMemberOffsetDecoration>(4, Source{}));
+    members.push_back(create<StructMember>("bar", &u32, deco));
   }
   ast::StructDecorationList decos;
 
-  auto str = create<ast::Struct>(std::move(decos), std::move(members));
-  StructType struct_type("struct_type", std::move(str));
+  auto str = create<ast::Struct>(decos, members);
+  StructType struct_type("struct_type", str);
   AliasType alias{"alias", &struct_type};
   EXPECT_EQ(16u, alias.BaseAlignment(MemoryLayout::kUniformBuffer));
   EXPECT_EQ(4u, alias.BaseAlignment(MemoryLayout::kStorageBuffer));

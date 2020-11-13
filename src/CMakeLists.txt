@@ -74,6 +74,8 @@ set(TINT_LIB_SRCS
   ast/constant_id_decoration.h
   ast/constructor_expression.cc
   ast/constructor_expression.h
+  ast/context.cc
+  ast/context.h
   ast/continue_statement.cc
   ast/continue_statement.h
   ast/decorated_variable.cc
