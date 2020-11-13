@@ -36,8 +36,8 @@ TEST_F(HlslGeneratorImplTest_Cast, EmitExpression_Cast_Scalar) {
 
   ast::TypeConstructorExpression cast(&f32, std::move(params));
 
-  ASSERT_TRUE(gen().EmitExpression(pre(), out(), &cast)) << gen().error();
-  EXPECT_EQ(result(), "float(id)");
+  ASSERT_TRUE(gen.EmitExpression(pre, out, &cast)) << gen.error();
+  EXPECT_EQ(result(), "float(test_id)");
 }
 
 TEST_F(HlslGeneratorImplTest_Cast, EmitExpression_Cast_Vector) {
@@ -49,8 +49,8 @@ TEST_F(HlslGeneratorImplTest_Cast, EmitExpression_Cast_Vector) {
 
   ast::TypeConstructorExpression cast(&vec3, std::move(params));
 
-  ASSERT_TRUE(gen().EmitExpression(pre(), out(), &cast)) << gen().error();
-  EXPECT_EQ(result(), "vector<float, 3>(id)");
+  ASSERT_TRUE(gen.EmitExpression(pre, out, &cast)) << gen.error();
+  EXPECT_EQ(result(), "vector<float, 3>(test_id)");
 }
 
 }  // namespace

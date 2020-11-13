@@ -32,10 +32,10 @@ TEST_F(HlslGeneratorImplTest_If, Emit_If) {
   body->append(std::make_unique<ast::ReturnStatement>());
 
   ast::IfStatement i(std::move(cond), std::move(body));
-  gen().increment_indent();
+  gen.increment_indent();
 
-  ASSERT_TRUE(gen().EmitStatement(out(), &i)) << gen().error();
-  EXPECT_EQ(result(), R"(  if (cond) {
+  ASSERT_TRUE(gen.EmitStatement(out, &i)) << gen.error();
+  EXPECT_EQ(result(), R"(  if (test_cond) {
     return;
   }
 )");
@@ -57,13 +57,13 @@ TEST_F(HlslGeneratorImplTest_If, Emit_IfWithElseIf) {
   ast::IfStatement i(std::move(cond), std::move(body));
   i.set_else_statements(std::move(elses));
 
-  gen().increment_indent();
+  gen.increment_indent();
 
-  ASSERT_TRUE(gen().EmitStatement(out(), &i)) << gen().error();
-  EXPECT_EQ(result(), R"(  if (cond) {
+  ASSERT_TRUE(gen.EmitStatement(out, &i)) << gen.error();
+  EXPECT_EQ(result(), R"(  if (test_cond) {
     return;
   } else {
-    if (else_cond) {
+    if (test_else_cond) {
       return;
     }
   }
@@ -84,10 +84,10 @@ TEST_F(HlslGeneratorImplTest_If, Emit_IfWithElse) {
   ast::IfStatement i(std::move(cond), std::move(body));
   i.set_else_statements(std::move(elses));
 
-  gen().increment_indent();
+  gen.increment_indent();
 
-  ASSERT_TRUE(gen().EmitStatement(out(), &i)) << gen().error();
-  EXPECT_EQ(result(), R"(  if (cond) {
+  ASSERT_TRUE(gen.EmitStatement(out, &i)) << gen.error();
+  EXPECT_EQ(result(), R"(  if (test_cond) {
     return;
   } else {
     return;
@@ -116,13 +116,13 @@ TEST_F(HlslGeneratorImplTest_If, Emit_IfWithMultiple) {
   ast::IfStatement i(std::move(cond), std::move(body));
   i.set_else_statements(std::move(elses));
 
-  gen().increment_indent();
+  gen.increment_indent();
 
-  ASSERT_TRUE(gen().EmitStatement(out(), &i)) << gen().error();
-  EXPECT_EQ(result(), R"(  if (cond) {
+  ASSERT_TRUE(gen.EmitStatement(out, &i)) << gen.error();
+  EXPECT_EQ(result(), R"(  if (test_cond) {
     return;
   } else {
-    if (else_cond) {
+    if (test_else_cond) {
       return;
     } else {
       return;
