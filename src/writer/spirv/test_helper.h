@@ -18,6 +18,7 @@
 #include "gtest/gtest.h"
 #include "src/ast/module.h"
 #include "src/context.h"
+#include "src/test_namer.h"
 #include "src/type_determiner.h"
 #include "src/writer/wgsl/generator_impl.h"
 
@@ -29,7 +30,11 @@ namespace spirv {
 template <typename T>
 class TestHelperBase : public T {
  public:
-  TestHelperBase() : td(&ctx, &mod), b(&ctx, &mod) {}
+  TestHelperBase()
+      : ctx(std::make_unique<test::TestNamer>()),
+        td(&ctx, &mod),
+        b(&ctx, &mod) {}
+
   ~TestHelperBase() = default;
 
   /// The context
