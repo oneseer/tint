@@ -38,7 +38,7 @@ TEST_F(HlslGeneratorImplTest_Expression, EmitExpression_ArrayAccessor) {
   ast::ArrayAccessorExpression expr(ary, idx);
 
   ASSERT_TRUE(gen.EmitExpression(pre, out, &expr)) << gen.error();
-  EXPECT_EQ(result(), "ary[5]");
+  EXPECT_EQ(result(), "test_ary[5]");
 }
 
 TEST_F(HlslGeneratorImplTest_Expression, EmitArrayAccessor) {
@@ -48,7 +48,7 @@ TEST_F(HlslGeneratorImplTest_Expression, EmitArrayAccessor) {
   ast::ArrayAccessorExpression expr(ary, idx);
 
   ASSERT_TRUE(gen.EmitExpression(pre, out, &expr)) << gen.error();
-  EXPECT_EQ(result(), "ary[idx]");
+  EXPECT_EQ(result(), "test_ary[test_idx]");
 }
 
 }  // namespace

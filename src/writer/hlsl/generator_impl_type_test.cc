@@ -48,7 +48,7 @@ TEST_F(HlslGeneratorImplTest_Type, EmitType_Alias) {
   ast::type::AliasType alias("alias", &f32);
 
   ASSERT_TRUE(gen.EmitType(out, &alias, "")) << gen.error();
-  EXPECT_EQ(result(), "alias");
+  EXPECT_EQ(result(), "test_alias");
 }
 
 TEST_F(HlslGeneratorImplTest_Type, EmitType_Alias_NameCollision) {
@@ -56,7 +56,7 @@ TEST_F(HlslGeneratorImplTest_Type, EmitType_Alias_NameCollision) {
   ast::type::AliasType alias("bool", &f32);
 
   ASSERT_TRUE(gen.EmitType(out, &alias, "")) << gen.error();
-  EXPECT_EQ(result(), "bool_tint_0");
+  EXPECT_EQ(result(), "test_bool");
 }
 
 TEST_F(HlslGeneratorImplTest_Type, EmitType_Array) {
@@ -64,7 +64,7 @@ TEST_F(HlslGeneratorImplTest_Type, EmitType_Array) {
   ast::type::ArrayType a(&b, 4);
 
   ASSERT_TRUE(gen.EmitType(out, &a, "ary")) << gen.error();
-  EXPECT_EQ(result(), "bool ary[4]");
+  EXPECT_EQ(result(), "bool test_ary[4]");
 }
 
 TEST_F(HlslGeneratorImplTest_Type, EmitType_ArrayOfArray) {
@@ -73,7 +73,7 @@ TEST_F(HlslGeneratorImplTest_Type, EmitType_ArrayOfArray) {
   ast::type::ArrayType c(&a, 5);
 
   ASSERT_TRUE(gen.EmitType(out, &c, "ary")) << gen.error();
-  EXPECT_EQ(result(), "bool ary[5][4]");
+  EXPECT_EQ(result(), "bool test_ary[5][4]");
 }
 
 // TODO(dsinclair): Is this possible? What order should it output in?
@@ -85,7 +85,7 @@ TEST_F(HlslGeneratorImplTest_Type,
   ast::type::ArrayType d(&c);
 
   ASSERT_TRUE(gen.EmitType(out, &c, "ary")) << gen.error();
-  EXPECT_EQ(result(), "bool ary[5][4][1]");
+  EXPECT_EQ(result(), "bool test_ary[5][4][1]");
 }
 
 TEST_F(HlslGeneratorImplTest_Type, EmitType_ArrayOfArrayOfArray) {
@@ -95,7 +95,7 @@ TEST_F(HlslGeneratorImplTest_Type, EmitType_ArrayOfArrayOfArray) {
   ast::type::ArrayType d(&c, 6);
 
   ASSERT_TRUE(gen.EmitType(out, &d, "ary")) << gen.error();
-  EXPECT_EQ(result(), "bool ary[6][5][4]");
+  EXPECT_EQ(result(), "bool test_ary[6][5][4]");
 }
 
 TEST_F(HlslGeneratorImplTest_Type, EmitType_Array_NameCollision) {
@@ -103,7 +103,7 @@ TEST_F(HlslGeneratorImplTest_Type, EmitType_Array_NameCollision) {
   ast::type::ArrayType a(&b, 4);
 
   ASSERT_TRUE(gen.EmitType(out, &a, "bool")) << gen.error();
-  EXPECT_EQ(result(), "bool bool_tint_0[4]");
+  EXPECT_EQ(result(), "bool test_bool[4]");
 }
 
 TEST_F(HlslGeneratorImplTest_Type, EmitType_Array_WithoutName) {
@@ -119,7 +119,7 @@ TEST_F(HlslGeneratorImplTest_Type, DISABLED_EmitType_RuntimeArray) {
   ast::type::ArrayType a(&b);
 
   ASSERT_TRUE(gen.EmitType(out, &a, "ary")) << gen.error();
-  EXPECT_EQ(result(), "bool ary[]");
+  EXPECT_EQ(result(), "bool test_ary[]");
 }
 
 TEST_F(HlslGeneratorImplTest_Type,
@@ -128,7 +128,7 @@ TEST_F(HlslGeneratorImplTest_Type,
   ast::type::ArrayType a(&b);
 
   ASSERT_TRUE(gen.EmitType(out, &a, "double")) << gen.error();
-  EXPECT_EQ(result(), "bool double_tint_0[]");
+  EXPECT_EQ(result(), "bool test_double[]");
 }
 
 TEST_F(HlslGeneratorImplTest_Type, EmitType_Bool) {
@@ -187,9 +187,9 @@ TEST_F(HlslGeneratorImplTest_Type, EmitType_StructDecl) {
   ast::type::StructType s("S", str);
 
   ASSERT_TRUE(gen.EmitStructType(out, &s, "S")) << gen.error();
-  EXPECT_EQ(result(), R"(struct S {
-  int a;
-  float b;
+  EXPECT_EQ(result(), R"(struct test_S {
+  int test_a;
+  float test_b;
 };
 )");
 }
@@ -212,7 +212,7 @@ TEST_F(HlslGeneratorImplTest_Type, EmitType_Struct) {
   ast::type::StructType s("S", str);
 
   ASSERT_TRUE(gen.EmitType(out, &s, "")) << gen.error();
-  EXPECT_EQ(result(), "S");
+  EXPECT_EQ(result(), "test_S");
 }
 
 TEST_F(HlslGeneratorImplTest_Type, DISABLED_EmitType_Struct_InjectPadding) {
@@ -239,36 +239,12 @@ TEST_F(HlslGeneratorImplTest_Type, DISABLED_EmitType_Struct_InjectPadding) {
   ASSERT_TRUE(gen.EmitType(out, &s, "")) << gen.error();
   EXPECT_EQ(result(), R"(struct {
   int8_t pad_0[4];
-  int a;
+  int test_a;
   int8_t pad_1[24];
-  float b;
+  float test_b;
   int8_t pad_2[92];
-  float c;
+  float test_c;
 })");
-}
-
-TEST_F(HlslGeneratorImplTest_Type, EmitType_Struct_NameCollision) {
-  ast::type::I32Type i32;
-  ast::type::F32Type f32;
-
-  ast::StructMemberList members;
-  members.push_back(create<ast::StructMember>(
-      "double", &i32, ast::StructMemberDecorationList{}));
-
-  ast::StructMemberDecorationList b_deco;
-  members.push_back(create<ast::StructMember>("float", &f32, b_deco));
-
-  auto* str = create<ast::Struct>();
-  str->set_members(members);
-
-  ast::type::StructType s("S", str);
-
-  ASSERT_TRUE(gen.EmitStructType(out, &s, "S")) << gen.error();
-  EXPECT_EQ(result(), R"(struct S {
-  int double_tint_0;
-  float float_tint_0;
-};
-)");
 }
 
 // TODO(dsinclair): How to translate [[block]]
@@ -292,9 +268,9 @@ TEST_F(HlslGeneratorImplTest_Type, DISABLED_EmitType_Struct_WithDecoration) {
   ast::type::StructType s("S", str);
 
   ASSERT_TRUE(gen.EmitStructType(out, &s, "B")) << gen.error();
-  EXPECT_EQ(result(), R"(struct B {
-  int a;
-  float b;
+  EXPECT_EQ(result(), R"(struct test_B {
+  int test_a;
+  float test_b;
 })");
 }
 

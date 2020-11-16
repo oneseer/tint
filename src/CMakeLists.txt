@@ -333,8 +333,6 @@ if(${TINT_BUILD_HLSL_WRITER})
     writer/hlsl/generator.h
     writer/hlsl/generator_impl.cc
     writer/hlsl/generator_impl.h
-    writer/hlsl/namer.cc
-    writer/hlsl/namer.h
   )
 endif()
 
@@ -407,6 +405,8 @@ set(TINT_TEST_SRCS
   inspector/inspector_test.cc
   namer_test.cc
   scope_stack_test.cc
+  test_namer.cc
+  test_namer.h
   transform/bound_array_accessors_transform_test.cc
   transform/vertex_pulling_transform_test.cc
   type_determiner_test.cc
@@ -670,7 +670,6 @@ if (${TINT_BUILD_HLSL_WRITER})
     writer/hlsl/generator_impl_type_test.cc
     writer/hlsl/generator_impl_unary_op_test.cc
     writer/hlsl/generator_impl_variable_decl_statement_test.cc
-    writer/hlsl/namer_test.cc
     writer/hlsl/test_helper.h
   )
 endif()

@@ -23,6 +23,7 @@
 #include "gtest/gtest.h"
 #include "src/ast/module.h"
 #include "src/context.h"
+#include "src/test_namer.h"
 #include "src/type_determiner.h"
 #include "src/writer/hlsl/generator_impl.h"
 
@@ -34,7 +35,11 @@ namespace hlsl {
 template <typename BODY>
 class TestHelperBase : public BODY {
  public:
-  TestHelperBase() : td(&ctx, &mod), gen(&ctx, &mod) {}
+  TestHelperBase()
+      : ctx(std::make_unique<test::TestNamer>()),
+        td(&ctx, &mod),
+        gen(&ctx, &mod) {}
+
   ~TestHelperBase() = default;
 
   /// @returns the result string
