@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1854886_392f10a4",
+        "filename": "src/reader/spirv/parser_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1504,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-16T23:49:09Z",
+      "side": 1,
+      "message": "Remove?",
+      "revId": "6fce8f7b215a2a699dcc00f8321576e6a15bc10c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "934913aa_0c690882",
+        "filename": "src/reader/spirv/parser_impl_handle_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-16T23:49:09Z",
+      "side": 1,
+      "message": "nit: sampler",
+      "revId": "6fce8f7b215a2a699dcc00f8321576e6a15bc10c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c164ebcc_be4885eb",
+        "filename": "src/reader/spirv/parser_impl_handle_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-16T23:49:09Z",
+      "side": 1,
+      "message": "nit: sampled",
+      "revId": "6fce8f7b215a2a699dcc00f8321576e6a15bc10c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
