@@ -35,6 +35,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3921f44_9c4f0020",
+        "filename": "src/test_namer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-16T20:51:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "60da74d4_3cd93461",
+      "revId": "beb7210aa7348f12572e3531845c75b3085aeca6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ef72c184_e1f6b7e8",
@@ -52,6 +70,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ddd8081_a7921bd3",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-16T20:51:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef72c184_e1f6b7e8",
+      "revId": "beb7210aa7348f12572e3531845c75b3085aeca6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fd30b649_e2c7c111",
@@ -65,6 +101,24 @@
       "writtenOn": "2020-11-13T15:32:38Z",
       "side": 1,
       "message": "This comment belongs on the declaration in the header. It\u0027s part of the method contract.",
+      "revId": "beb7210aa7348f12572e3531845c75b3085aeca6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7dc0974_9e5fc7c4",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-16T20:51:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd30b649_e2c7c111",
       "revId": "beb7210aa7348f12572e3531845c75b3085aeca6",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }

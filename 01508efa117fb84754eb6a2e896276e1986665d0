@@ -16,6 +16,24 @@
       "message": "The generic namer now doesn\u0027t know to avoid collisions, which can occur accidentally.\nI filed https://bugs.chromium.org/p/tint/issues/detail?id\u003d325 for followup.",
       "revId": "01508efa117fb84754eb6a2e896276e1986665d0",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "737502e3_49beff1e",
+        "filename": "src/writer/hlsl/namer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 640,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-16T20:51:27Z",
+      "side": 0,
+      "message": "The names must be unique in WGSL, so those are unique. In the general case we\u0027d use the HashingNamer, so the names will be prefixed with `tint_` so they can\u0027t conflict with downstream names.",
+      "parentUuid": "eec74bbb_6e8d373a",
+      "revId": "01508efa117fb84754eb6a2e896276e1986665d0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
