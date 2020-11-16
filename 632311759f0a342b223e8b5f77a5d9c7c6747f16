@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0c033279_bfbff21f",
+        "filename": "src/ast/builder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-16T20:17:34Z",
+      "side": 1,
+      "message": "I\u0027m not sure what you mean? In WGSL i32 is int32_t, u32 is uint32_t so, doesn\u0027t that better match WGSL?",
+      "parentUuid": "2bd1f7b5_d0c505e7",
+      "range": {
+        "startLine": 47,
+        "startChar": 14,
+        "endLine": 47,
+        "endChar": 18
+      },
+      "revId": "632311759f0a342b223e8b5f77a5d9c7c6747f16",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a6b8d7a8_fffe27ad",
         "filename": "src/ast/builder.h",
         "patchSetId": 2
