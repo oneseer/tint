@@ -16,6 +16,24 @@
       "message": "\u003d nullptr? (and two below)",
       "revId": "5b2375943e467f5b47d8425908c2991476d1a90a",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9681a6c9_95d8f561",
+        "filename": "src/reader/wgsl/parser_impl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-11-16T15:23:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "539cac2d_7ded5db1",
+      "revId": "5b2375943e467f5b47d8425908c2991476d1a90a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
