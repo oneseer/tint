@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cb998ee_8604bdd5",
+        "filename": "src/ast/builder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-16T20:08:42Z",
+      "side": 1,
+      "message": "nit: int32_t",
+      "revId": "632311759f0a342b223e8b5f77a5d9c7c6747f16",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6b8d7a8_fffe27ad",
+        "filename": "src/ast/builder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-16T20:08:42Z",
+      "side": 1,
+      "message": "nit: uint32_T",
+      "revId": "632311759f0a342b223e8b5f77a5d9c7c6747f16",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf780b48_764c0040",
+        "filename": "src/ast/builder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-16T20:08:42Z",
+      "side": 1,
+      "message": "So, what are these using lines for?",
+      "revId": "632311759f0a342b223e8b5f77a5d9c7c6747f16",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1bb5ca8c_eda2fdd5",
+        "filename": "src/ast/builder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-16T20:08:42Z",
+      "side": 1,
+      "message": "The using line doesn\u0027t conflict with creating a variable of the same name?",
+      "revId": "632311759f0a342b223e8b5f77a5d9c7c6747f16",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9478bac3_c4f8d24d",
+        "filename": "src/ast/builder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-16T20:08:42Z",
+      "side": 1,
+      "message": "nit: int32_t",
+      "revId": "632311759f0a342b223e8b5f77a5d9c7c6747f16",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6564d36c_c6fb2dfb",
+        "filename": "src/ast/builder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-16T20:08:42Z",
+      "side": 1,
+      "message": "nit: uint32_t",
+      "revId": "632311759f0a342b223e8b5f77a5d9c7c6747f16",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
