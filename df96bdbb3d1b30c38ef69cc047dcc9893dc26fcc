@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a60e31d_9f44d60e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-16T03:53:16Z",
+      "side": 1,
+      "message": "PTAL. Copied from the Chrome Git Admin Cheat Sheet (https://docs.google.com/document/d/1zJyQHJDK9lHATGOIMP3afRHXaQ4bnTYhhsyDnZsYW3k/edit#)",
+      "revId": "df96bdbb3d1b30c38ef69cc047dcc9893dc26fcc",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
