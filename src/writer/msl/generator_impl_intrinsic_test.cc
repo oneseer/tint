@@ -78,7 +78,7 @@ TEST_F(MslGeneratorImplTest, DISABLED_Intrinsic_OuterProduct) {
   params.push_back(create<ast::IdentifierExpression>("a"));
   params.push_back(create<ast::IdentifierExpression>("b"));
 
-  ast::CallExpression call(create<ast::IdentifierExpression>("outer_product"),
+  ast::CallExpression call(create<ast::IdentifierExpression>("outerProduct"),
                            params);
 
   td.RegisterVariableForTesting(a);
@@ -92,7 +92,9 @@ TEST_F(MslGeneratorImplTest, DISABLED_Intrinsic_OuterProduct) {
 
   gen.increment_indent();
   ASSERT_TRUE(gen.EmitExpression(&call)) << gen.error();
-  EXPECT_EQ(gen.result(), "  float3x2(a * b[0], a * b[1], a * b[2])");
+  EXPECT_EQ(
+      gen.result(),
+      "  float3x2(test_a * test_b[0], test_a * test_b[1], test_a * test_b[2])");
 }
 
 TEST_F(MslGeneratorImplTest, Intrinsic_Bad_Name) {
@@ -119,7 +121,7 @@ TEST_F(MslGeneratorImplTest, Intrinsic_Call) {
 
   gen.increment_indent();
   ASSERT_TRUE(gen.EmitExpression(&call)) << gen.error();
-  EXPECT_EQ(gen.result(), "  dot(param1, param2)");
+  EXPECT_EQ(gen.result(), "  dot(test_param1, test_param2)");
 }
 
 }  // namespace

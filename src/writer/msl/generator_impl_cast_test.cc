@@ -39,7 +39,7 @@ TEST_F(MslGeneratorImplTest, EmitExpression_Cast_Scalar) {
   ast::TypeConstructorExpression cast(&f32, params);
 
   ASSERT_TRUE(gen.EmitExpression(&cast)) << gen.error();
-  EXPECT_EQ(gen.result(), "float(id)");
+  EXPECT_EQ(gen.result(), "float(test_id)");
 }
 
 TEST_F(MslGeneratorImplTest, EmitExpression_Cast_Vector) {
@@ -52,7 +52,7 @@ TEST_F(MslGeneratorImplTest, EmitExpression_Cast_Vector) {
   ast::TypeConstructorExpression cast(&vec3, params);
 
   ASSERT_TRUE(gen.EmitExpression(&cast)) << gen.error();
-  EXPECT_EQ(gen.result(), "float3(id)");
+  EXPECT_EQ(gen.result(), "float3(test_id)");
 }
 
 }  // namespace

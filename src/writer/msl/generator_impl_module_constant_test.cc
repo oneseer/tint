@@ -52,9 +52,9 @@ TEST_F(MslGeneratorImplTest, Emit_ModuleConstant) {
   var->set_constructor(create<ast::TypeConstructorExpression>(&ary, exprs));
 
   ASSERT_TRUE(gen.EmitProgramConstVariable(var)) << gen.error();
-  EXPECT_EQ(
-      gen.result(),
-      "constant float pos[3] = {1.00000000f, 2.00000000f, 3.00000000f};\n");
+  EXPECT_EQ(gen.result(),
+            "constant float test_pos[3] = {1.00000000f, 2.00000000f, "
+            "3.00000000f};\n");
 }
 
 TEST_F(MslGeneratorImplTest, Emit_SpecConstant) {
@@ -71,7 +71,8 @@ TEST_F(MslGeneratorImplTest, Emit_SpecConstant) {
       create<ast::FloatLiteral>(&f32, 3.0f)));
 
   ASSERT_TRUE(gen.EmitProgramConstVariable(var)) << gen.error();
-  EXPECT_EQ(gen.result(), "constant float pos [[function_constant(23)]];\n");
+  EXPECT_EQ(gen.result(),
+            "constant float test_pos [[function_constant(23)]];\n");
 }
 
 }  // namespace

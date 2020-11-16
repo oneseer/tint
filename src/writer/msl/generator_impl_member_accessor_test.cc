@@ -15,9 +15,16 @@
 #include <memory>
 
 #include "gtest/gtest.h"
+#include "src/ast/decorated_variable.h"
 #include "src/ast/identifier_expression.h"
 #include "src/ast/member_accessor_expression.h"
 #include "src/ast/module.h"
+#include "src/ast/struct.h"
+#include "src/ast/struct_member.h"
+#include "src/ast/struct_member_offset_decoration.h"
+#include "src/ast/type/f32_type.h"
+#include "src/context.h"
+#include "src/type_determiner.h"
 #include "src/writer/msl/generator_impl.h"
 #include "src/writer/msl/test_helper.h"
 
@@ -29,13 +36,31 @@ namespace {
 using MslGeneratorImplTest = TestHelper;
 
 TEST_F(MslGeneratorImplTest, EmitExpression_MemberAccessor) {
+  ast::type::F32Type f32;
+
+  ast::StructMemberList members;
+  members.push_back(create<ast::StructMember>(
+      "mem", &f32,
+      ast::StructMemberDecorationList{
+          create<ast::StructMemberOffsetDecoration>(0, Source{})}));
+
+  auto* strct = create<ast::Struct>(members);
+
+  ast::type::StructType s("Str", strct);
+
+  auto* str_var = create<ast::DecoratedVariable>(
+      create<ast::Variable>("str", ast::StorageClass::kPrivate, &s));
+
+  td.RegisterVariableForTesting(str_var);
+
   auto* str = create<ast::IdentifierExpression>("str");
   auto* mem = create<ast::IdentifierExpression>("mem");
-
   ast::MemberAccessorExpression expr(str, mem);
 
+  ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
+
   ASSERT_TRUE(gen.EmitExpression(&expr)) << gen.error();
-  EXPECT_EQ(gen.result(), "str.mem");
+  EXPECT_EQ(gen.result(), "test_str.test_mem");
 }
 
 }  // namespace

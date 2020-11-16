@@ -21,6 +21,7 @@
 #include "gtest/gtest.h"
 #include "src/ast/module.h"
 #include "src/context.h"
+#include "src/test_namer.h"
 #include "src/type_determiner.h"
 #include "src/writer/msl/generator_impl.h"
 
@@ -32,7 +33,11 @@ namespace msl {
 template <typename BASE>
 class TestHelperBase : public BASE {
  public:
-  TestHelperBase() : td(&ctx, &mod), gen(&ctx, &mod) {}
+  TestHelperBase()
+      : ctx(std::make_unique<test::TestNamer>()),
+        td(&ctx, &mod),
+        gen(&ctx, &mod) {}
+
   ~TestHelperBase() = default;
 
   /// Creates a new `ast::Node` owned by the Context. When the Context is

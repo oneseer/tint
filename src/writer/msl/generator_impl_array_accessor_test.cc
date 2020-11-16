@@ -40,7 +40,7 @@ TEST_F(MslGeneratorImplTest, EmitExpression_ArrayAccessor) {
   ast::ArrayAccessorExpression expr(ary, idx);
 
   ASSERT_TRUE(gen.EmitExpression(&expr)) << gen.error();
-  EXPECT_EQ(gen.result(), "ary[5]");
+  EXPECT_EQ(gen.result(), "test_ary[5]");
 }
 
 TEST_F(MslGeneratorImplTest, EmitArrayAccessor) {
@@ -50,7 +50,7 @@ TEST_F(MslGeneratorImplTest, EmitArrayAccessor) {
   ast::ArrayAccessorExpression expr(ary, idx);
 
   ASSERT_TRUE(gen.EmitArrayAccessor(&expr)) << gen.error();
-  EXPECT_EQ(gen.result(), "ary[idx]");
+  EXPECT_EQ(gen.result(), "test_ary[test_idx]");
 }
 
 }  // namespace
