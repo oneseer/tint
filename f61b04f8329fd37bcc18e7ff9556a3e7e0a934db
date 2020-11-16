@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ec338c2_31d0f78a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2020-11-16T15:04:35Z",
+      "side": 1,
+      "message": "Does this need to be reworked to support the new namer in context pattern, or should it be reviewable now?",
+      "revId": "f61b04f8329fd37bcc18e7ff9556a3e7e0a934db",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
