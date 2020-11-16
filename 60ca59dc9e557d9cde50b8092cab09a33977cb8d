@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbec0098_d6919cf9",
+        "filename": "src/writer/spirv/builder_intrinsic_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-16T21:15:30Z",
+      "side": 1,
+      "message": "bclayton@ Ran into the duplicate `create` method when trying to have this use the `TestHelper` class as they both define it.",
+      "revId": "60ca59dc9e557d9cde50b8092cab09a33977cb8d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
