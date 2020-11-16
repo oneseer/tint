@@ -139,6 +139,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bd4ff228_670ae8ea",
+        "filename": "src/ast/builder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-11-16T20:50:09Z",
+      "side": 1,
+      "message": "Sure thing. I have an idea that might be able to clean this up, and will also work if/when wgsl gets other integer width types. I\u0027ll do as you\u0027ve suggested here, and follow up with another change.",
+      "parentUuid": "eb385fb8_cdbbf06e",
+      "range": {
+        "startLine": 47,
+        "startChar": 14,
+        "endLine": 47,
+        "endChar": 18
+      },
+      "revId": "632311759f0a342b223e8b5f77a5d9c7c6747f16",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a6b8d7a8_fffe27ad",
         "filename": "src/ast/builder.h",
         "patchSetId": 2
