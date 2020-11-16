@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dad5b70a_60f6ca6b",
+        "filename": "src/ast/builder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-11-16T20:09:29Z",
+      "side": 1,
+      "message": "Should this be int32_t,\nu32 should be uint32_t",
+      "range": {
+        "startLine": 47,
+        "startChar": 14,
+        "endLine": 47,
+        "endChar": 18
+      },
+      "revId": "632311759f0a342b223e8b5f77a5d9c7c6747f16",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a6b8d7a8_fffe27ad",
         "filename": "src/ast/builder.h",
         "patchSetId": 2
@@ -99,6 +122,23 @@
       "writtenOn": "2020-11-16T20:08:42Z",
       "side": 1,
       "message": "nit: uint32_t",
+      "revId": "632311759f0a342b223e8b5f77a5d9c7c6747f16",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99538955_23ad0446",
+        "filename": "src/ast/builder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-11-16T20:09:29Z",
+      "side": 1,
+      "message": "At first I was concerned about not protecting these behind accessors.\nBut then I saw they are unchangeable.  So ok.",
       "revId": "632311759f0a342b223e8b5f77a5d9c7c6747f16",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
