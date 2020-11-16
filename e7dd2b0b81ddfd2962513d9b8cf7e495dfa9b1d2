@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d6f3cb6_73ca1f09",
+        "filename": "src/reader/spirv/usage.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-16T23:57:42Z",
+      "side": 1,
+      "message": "Why sometimes use the `Is` method and sometimes the member?",
+      "revId": "e7dd2b0b81ddfd2962513d9b8cf7e495dfa9b1d2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcf4418f_2e2e80ad",
+        "filename": "src/reader/spirv/usage.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-16T23:57:42Z",
+      "side": 1,
+      "message": "...",
+      "revId": "e7dd2b0b81ddfd2962513d9b8cf7e495dfa9b1d2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5094042_4ce656b9",
+        "filename": "src/reader/spirv/usage.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-16T23:57:42Z",
+      "side": 1,
+      "message": "I don\u0027t think the copy constructor needs explicit?",
+      "revId": "e7dd2b0b81ddfd2962513d9b8cf7e495dfa9b1d2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c30c51af_6c31177b",
+        "filename": "src/reader/spirv/usage.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-16T23:57:42Z",
+      "side": 1,
+      "message": "nit: a comparison sampler",
+      "revId": "e7dd2b0b81ddfd2962513d9b8cf7e495dfa9b1d2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
