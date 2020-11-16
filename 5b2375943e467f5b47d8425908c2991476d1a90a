@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "539cac2d_7ded5db1",
+        "filename": "src/reader/wgsl/parser_impl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-16T15:21:25Z",
+      "side": 1,
+      "message": "\u003d nullptr? (and two below)",
+      "revId": "5b2375943e467f5b47d8425908c2991476d1a90a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
