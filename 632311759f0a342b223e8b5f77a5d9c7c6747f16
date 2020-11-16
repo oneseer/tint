@@ -112,6 +112,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b61a0a74_fa0f3015",
+        "filename": "src/ast/builder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-16T20:11:16Z",
+      "side": 1,
+      "message": "The shadowing is confusing.",
+      "parentUuid": "6786a22c_3a5a76cd",
+      "revId": "632311759f0a342b223e8b5f77a5d9c7c6747f16",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9478bac3_c4f8d24d",
         "filename": "src/ast/builder.h",
         "patchSetId": 2
