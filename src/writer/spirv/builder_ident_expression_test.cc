@@ -52,7 +52,7 @@ TEST_F(BuilderTest, IdentifierExpression_GlobalConst) {
 
   auto init = create<ast::TypeConstructorExpression>(&vec, std::move(vals));
 
-  EXPECT_TRUE(td.DetermineResultType(init.get())) << td.error();
+  EXPECT_TRUE(td.DetermineResultType(init)) << td.error();
 
   ast::Variable v("var", ast::StorageClass::kOutput, &f32);
   v.set_constructor(std::move(init));
@@ -111,7 +111,7 @@ TEST_F(BuilderTest, IdentifierExpression_FunctionConst) {
 
   auto init = create<ast::TypeConstructorExpression>(&vec, std::move(vals));
 
-  EXPECT_TRUE(td.DetermineResultType(init.get())) << td.error();
+  EXPECT_TRUE(td.DetermineResultType(init)) << td.error();
 
   ast::Variable v("var", ast::StorageClass::kOutput, &f32);
   v.set_constructor(std::move(init));

@@ -27,7 +27,7 @@ using ReturnStatementTest = TestHelper;
 
 TEST_F(ReturnStatementTest, Creation) {
   auto expr = create<IdentifierExpression>("expr");
-  auto* expr_ptr = expr.get();
+  auto* expr_ptr = expr;
 
   ReturnStatement r(std::move(expr));
   EXPECT_EQ(r.value(), expr_ptr);

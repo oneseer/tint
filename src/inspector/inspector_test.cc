@@ -78,7 +78,7 @@ class InspectorHelper {
   /// Generates an empty function
   /// @param name name of the function created
   /// @returns a function object
-  std::unique_ptr<ast::Function> MakeEmptyBodyFunction(std::string name) {
+  ast::Function* MakeEmptyBodyFunction(std::string name) {
     auto body = create<ast::BlockStatement>();
     body->append(create<ast::ReturnStatement>());
     return create<ast::Function>(name, ast::VariableList(), void_type(),
@@ -89,8 +89,8 @@ class InspectorHelper {
   /// @param caller name of the function created
   /// @param callee name of the function to be called
   /// @returns a function object
-  std::unique_ptr<ast::Function> MakeCallerBodyFunction(std::string caller,
-                                                        std::string callee) {
+  ast::Function* MakeCallerBodyFunction(std::string caller,
+                                        std::string callee) {
     auto body = create<ast::BlockStatement>();
     auto ident_expr = create<ast::IdentifierExpression>(callee);
     auto call_expr = create<ast::CallExpression>(std::move(ident_expr),
@@ -123,7 +123,7 @@ class InspectorHelper {
   /// @param inout_vars tuples of {in, out} that will be converted into out = in
   ///                   calls in the function body
   /// @returns a function object
-  std::unique_ptr<ast::Function> MakeInOutVariableBodyFunction(
+  ast::Function* MakeInOutVariableBodyFunction(
       std::string name,
       std::vector<std::tuple<std::string, std::string>> inout_vars) {
     auto body = create<ast::BlockStatement>();
@@ -146,7 +146,7 @@ class InspectorHelper {
   /// @param inout_vars tuples of {in, out} that will be converted into out = in
   ///                   calls in the function body
   /// @returns a function object
-  std::unique_ptr<ast::Function> MakeInOutVariableCallerBodyFunction(
+  ast::Function* MakeInOutVariableCallerBodyFunction(
       std::string caller,
       std::string callee,
       std::vector<std::tuple<std::string, std::string>> inout_vars) {
@@ -194,30 +194,28 @@ class InspectorHelper {
   /// @param type AST type of the literal, must resolve to BoolLiteral
   /// @param val scalar value for the literal to contain
   /// @returns a Literal of the expected type and value
-  std::unique_ptr<ast::Literal> MakeLiteral(ast::type::Type* type, bool* val) {
+  ast::Literal* MakeLiteral(ast::type::Type* type, bool* val) {
     return create<ast::BoolLiteral>(type, *val);
   }
 
   /// @param type AST type of the literal, must resolve to UIntLiteral
   /// @param val scalar value for the literal to contain
   /// @returns a Literal of the expected type and value
-  std::unique_ptr<ast::Literal> MakeLiteral(ast::type::Type* type,
-                                            uint32_t* val) {
+  ast::Literal* MakeLiteral(ast::type::Type* type, uint32_t* val) {
     return create<ast::UintLiteral>(type, *val);
   }
 
   /// @param type AST type of the literal, must resolve to IntLiteral
   /// @param val scalar value for the literal to contain
   /// @returns a Literal of the expected type and value
-  std::unique_ptr<ast::Literal> MakeLiteral(ast::type::Type* type,
-                                            int32_t* val) {
+  ast::Literal* MakeLiteral(ast::type::Type* type, int32_t* val) {
     return create<ast::SintLiteral>(type, *val);
   }
 
   /// @param type AST type of the literal, must resolve to FloattLiteral
   /// @param val scalar value for the literal to contain
   /// @returns a Literal of the expected type and value
-  std::unique_ptr<ast::Literal> MakeLiteral(ast::type::Type* type, float* val) {
+  ast::Literal* MakeLiteral(ast::type::Type* type, float* val) {
     return create<ast::FloatLiteral>(type, *val);
   }
 
@@ -381,7 +379,7 @@ class InspectorHelper {
   /// @param struct_name name of the struct variabler to be accessed
   /// @param members list of members to access, by index and type
   /// @returns a function that references all of the members specified
-  std::unique_ptr<ast::Function> MakeStructVariableReferenceBodyFunction(
+  ast::Function* MakeStructVariableReferenceBodyFunction(
       std::string func_name,
       std::string struct_name,
       std::vector<std::tuple<size_t, ast::type::Type*>> members) {
@@ -504,7 +502,7 @@ class InspectorHelper {
   /// @param sampler_name name of the sampler to use
   /// @param coords_name name of the coords variable to use
   /// @returns a function that references all of the values specified
-  std::unique_ptr<ast::Function> MakeSamplerReferenceBodyFunction(
+  ast::Function* MakeSamplerReferenceBodyFunction(
       const std::string& func_name,
       const std::string& texture_name,
       const std::string& sampler_name,
@@ -543,7 +541,7 @@ class InspectorHelper {
   /// @param coords_name name of the coords variable to use
   /// @param depth_name name of the depth reference to use
   /// @returns a function that references all of the values specified
-  std::unique_ptr<ast::Function> MakeComparisonSamplerReferenceBodyFunction(
+  ast::Function* MakeComparisonSamplerReferenceBodyFunction(
       const std::string& func_name,
       const std::string& texture_name,
       const std::string& sampler_name,
@@ -643,11 +641,13 @@ class InspectorHelper {
     return &comparison_sampler_type_;
   }
 
-  /// @return a `std::unique_ptr` to a new `T` constructed with `args`
-  /// @param args the arguments to forward to the constructor for `T`
+  /// Creates a new `ast::Node` owned by the Context. When the Context is
+  /// destructed, the `ast::Node` will also be destructed.
+  /// @param args the arguments to pass to the type constructor
+  /// @returns the node pointer
   template <typename T, typename... ARGS>
-  std::unique_ptr<T> create(ARGS&&... args) {
-    return std::make_unique<T>(std::forward<ARGS>(args)...);
+  T* create(ARGS&&... args) {
+    return ctx_.create<T>(std::forward<ARGS>(args)...);
   }
 
  private:
@@ -1328,13 +1328,13 @@ TEST_F(InspectorGetUniformBufferResourceBindingsTest, MultipleUniformBuffers) {
   };
   auto body = create<ast::BlockStatement>();
 
-  AddFuncCall(body.get(), "ub_foo_func");
-  AddFuncCall(body.get(), "ub_bar_func");
-  AddFuncCall(body.get(), "ub_baz_func");
+  AddFuncCall(body, "ub_foo_func");
+  AddFuncCall(body, "ub_bar_func");
+  AddFuncCall(body, "ub_baz_func");
 
   body->append(create<ast::ReturnStatement>());
-  std::unique_ptr<ast::Function> func = create<ast::Function>(
-      "ep_func", ast::VariableList(), void_type(), std::move(body));
+  ast::Function* func = create<ast::Function>("ep_func", ast::VariableList(),
+                                              void_type(), std::move(body));
 
   func->add_decoration(
       create<ast::StageDecoration>(ast::PipelineStage::kVertex, Source{}));
@@ -1468,13 +1468,13 @@ TEST_F(InspectorGetStorageBufferResourceBindingsTest, MultipleStorageBuffers) {
   };
   auto body = create<ast::BlockStatement>();
 
-  AddFuncCall(body.get(), "sb_foo_func");
-  AddFuncCall(body.get(), "sb_bar_func");
-  AddFuncCall(body.get(), "sb_baz_func");
+  AddFuncCall(body, "sb_foo_func");
+  AddFuncCall(body, "sb_bar_func");
+  AddFuncCall(body, "sb_baz_func");
 
   body->append(create<ast::ReturnStatement>());
-  std::unique_ptr<ast::Function> func = create<ast::Function>(
-      "ep_func", ast::VariableList(), void_type(), std::move(body));
+  ast::Function* func = create<ast::Function>("ep_func", ast::VariableList(),
+                                              void_type(), std::move(body));
 
   func->add_decoration(
       create<ast::StageDecoration>(ast::PipelineStage::kVertex, Source{}));
@@ -1633,13 +1633,13 @@ TEST_F(InspectorGetReadOnlyStorageBufferResourceBindingsTest,
   };
   auto body = create<ast::BlockStatement>();
 
-  AddFuncCall(body.get(), "sb_foo_func");
-  AddFuncCall(body.get(), "sb_bar_func");
-  AddFuncCall(body.get(), "sb_baz_func");
+  AddFuncCall(body, "sb_foo_func");
+  AddFuncCall(body, "sb_bar_func");
+  AddFuncCall(body, "sb_baz_func");
 
   body->append(create<ast::ReturnStatement>());
-  std::unique_ptr<ast::Function> func = create<ast::Function>(
-      "ep_func", ast::VariableList(), void_type(), std::move(body));
+  ast::Function* func = create<ast::Function>("ep_func", ast::VariableList(),
+                                              void_type(), std::move(body));
 
   func->add_decoration(
       create<ast::StageDecoration>(ast::PipelineStage::kVertex, Source{}));

@@ -29,17 +29,17 @@ TEST_F(CallExpressionTest, Creation) {
   params.push_back(create<IdentifierExpression>("param1"));
   params.push_back(create<IdentifierExpression>("param2"));
 
-  auto* func_ptr = func.get();
-  auto* param1_ptr = params[0].get();
-  auto* param2_ptr = params[1].get();
+  auto* func_ptr = func;
+  auto* param1_ptr = params[0];
+  auto* param2_ptr = params[1];
 
   CallExpression stmt(std::move(func), std::move(params));
   EXPECT_EQ(stmt.func(), func_ptr);
 
   const auto& vec = stmt.params();
   ASSERT_EQ(vec.size(), 2u);
-  EXPECT_EQ(vec[0].get(), param1_ptr);
-  EXPECT_EQ(vec[1].get(), param2_ptr);
+  EXPECT_EQ(vec[0], param1_ptr);
+  EXPECT_EQ(vec[1], param2_ptr);
 }
 
 TEST_F(CallExpressionTest, Creation_WithSource) {

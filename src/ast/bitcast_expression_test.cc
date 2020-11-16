@@ -28,7 +28,7 @@ TEST_F(BitcastExpressionTest, Create) {
   type::F32Type f32;
   auto expr = create<IdentifierExpression>("expr");
 
-  auto* expr_ptr = expr.get();
+  auto* expr_ptr = expr;
 
   BitcastExpression exp(&f32, std::move(expr));
   ASSERT_EQ(exp.type(), &f32);

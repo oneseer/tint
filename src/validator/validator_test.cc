@@ -87,7 +87,7 @@ TEST_F(ValidatorTest, UsingUndefinedVariable_Fail) {
   auto assign = create<ast::AssignmentStatement>(
       Source{Source::Location{12, 34}}, std::move(lhs), std::move(rhs));
 
-  EXPECT_FALSE(td()->DetermineResultType(assign.get()));
+  EXPECT_FALSE(td()->DetermineResultType(assign));
   EXPECT_EQ(td()->error(),
             "12:34: v-0006: identifier must be declared before use: b");
 }
@@ -107,7 +107,7 @@ TEST_F(ValidatorTest, UsingUndefinedVariableInBlockStatement_Fail) {
   body->append(create<ast::AssignmentStatement>(
       Source{Source::Location{12, 34}}, std::move(lhs), std::move(rhs)));
 
-  EXPECT_FALSE(td()->DetermineStatements(body.get()));
+  EXPECT_FALSE(td()->DetermineStatements(body));
   EXPECT_EQ(td()->error(),
             "12:34: v-0006: identifier must be declared before use: b");
 }
@@ -121,14 +121,14 @@ TEST_F(ValidatorTest, AssignCompatibleTypes_Pass) {
       create<ast::SintLiteral>(&i32, 2)));
 
   auto lhs = create<ast::IdentifierExpression>("a");
-  auto* lhs_ptr = lhs.get();
+  auto* lhs_ptr = lhs;
   auto rhs = create<ast::ScalarConstructorExpression>(
       create<ast::SintLiteral>(&i32, 2));
-  auto* rhs_ptr = rhs.get();
+  auto* rhs_ptr = rhs;
 
   ast::AssignmentStatement assign(Source{Source::Location{12, 34}},
                                   std::move(lhs), std::move(rhs));
-  td()->RegisterVariableForTesting(var.get());
+  td()->RegisterVariableForTesting(var);
   EXPECT_TRUE(td()->DetermineResultType(&assign)) << td()->error();
   ASSERT_NE(lhs_ptr->result_type(), nullptr);
   ASSERT_NE(rhs_ptr->result_type(), nullptr);
@@ -147,14 +147,14 @@ TEST_F(ValidatorTest, AssignIncompatibleTypes_Fail) {
   var->set_constructor(create<ast::ScalarConstructorExpression>(
       create<ast::SintLiteral>(&i32, 2)));
   auto lhs = create<ast::IdentifierExpression>("a");
-  auto* lhs_ptr = lhs.get();
+  auto* lhs_ptr = lhs;
   auto rhs = create<ast::ScalarConstructorExpression>(
       create<ast::FloatLiteral>(&f32, 2.3f));
-  auto* rhs_ptr = rhs.get();
+  auto* rhs_ptr = rhs;
 
   ast::AssignmentStatement assign(Source{Source::Location{12, 34}},
                                   std::move(lhs), std::move(rhs));
-  td()->RegisterVariableForTesting(var.get());
+  td()->RegisterVariableForTesting(var);
   EXPECT_TRUE(td()->DetermineResultType(&assign)) << td()->error();
   ASSERT_NE(lhs_ptr->result_type(), nullptr);
   ASSERT_NE(rhs_ptr->result_type(), nullptr);
@@ -177,21 +177,21 @@ TEST_F(ValidatorTest, AssignCompatibleTypesInBlockStatement_Pass) {
       create<ast::SintLiteral>(&i32, 2)));
 
   auto lhs = create<ast::IdentifierExpression>("a");
-  auto* lhs_ptr = lhs.get();
+  auto* lhs_ptr = lhs;
   auto rhs = create<ast::ScalarConstructorExpression>(
       create<ast::SintLiteral>(&i32, 2));
-  auto* rhs_ptr = rhs.get();
+  auto* rhs_ptr = rhs;
 
   auto body = create<ast::BlockStatement>();
   body->append(create<ast::VariableDeclStatement>(std::move(var)));
   body->append(create<ast::AssignmentStatement>(
       Source{Source::Location{12, 34}}, std::move(lhs), std::move(rhs)));
 
-  EXPECT_TRUE(td()->DetermineStatements(body.get())) << td()->error();
+  EXPECT_TRUE(td()->DetermineStatements(body)) << td()->error();
   ASSERT_NE(lhs_ptr->result_type(), nullptr);
   ASSERT_NE(rhs_ptr->result_type(), nullptr);
 
-  EXPECT_TRUE(v()->ValidateStatements(body.get())) << v()->error();
+  EXPECT_TRUE(v()->ValidateStatements(body)) << v()->error();
 }
 
 TEST_F(ValidatorTest, AssignIncompatibleTypesInBlockStatement_Fail) {
@@ -206,10 +206,10 @@ TEST_F(ValidatorTest, AssignIncompatibleTypesInBlockStatement_Fail) {
   var->set_constructor(create<ast::ScalarConstructorExpression>(
       create<ast::SintLiteral>(&i32, 2)));
   auto lhs = create<ast::IdentifierExpression>("a");
-  auto* lhs_ptr = lhs.get();
+  auto* lhs_ptr = lhs;
   auto rhs = create<ast::ScalarConstructorExpression>(
       create<ast::FloatLiteral>(&f32, 2.3f));
-  auto* rhs_ptr = rhs.get();
+  auto* rhs_ptr = rhs;
 
   ast::BlockStatement block;
   block.append(create<ast::VariableDeclStatement>(std::move(var)));
@@ -362,10 +362,10 @@ TEST_F(ValidatorTest, UsingUndefinedVariableInnerScope_Fail) {
 
   auto lhs =
       create<ast::IdentifierExpression>(Source{Source::Location{12, 34}}, "a");
-  auto* lhs_ptr = lhs.get();
+  auto* lhs_ptr = lhs;
   auto rhs = create<ast::ScalarConstructorExpression>(
       create<ast::FloatLiteral>(&f32, 3.14f));
-  auto* rhs_ptr = rhs.get();
+  auto* rhs_ptr = rhs;
 
   auto outer_body = create<ast::BlockStatement>();
   outer_body->append(
@@ -373,10 +373,10 @@ TEST_F(ValidatorTest, UsingUndefinedVariableInnerScope_Fail) {
   outer_body->append(create<ast::AssignmentStatement>(
       Source{Source::Location{12, 34}}, std::move(lhs), std::move(rhs)));
 
-  EXPECT_TRUE(td()->DetermineStatements(outer_body.get())) << td()->error();
+  EXPECT_TRUE(td()->DetermineStatements(outer_body)) << td()->error();
   ASSERT_NE(lhs_ptr->result_type(), nullptr);
   ASSERT_NE(rhs_ptr->result_type(), nullptr);
-  EXPECT_FALSE(v()->ValidateStatements(outer_body.get()));
+  EXPECT_FALSE(v()->ValidateStatements(outer_body));
   EXPECT_EQ(v()->error(), "12:34: v-0006: 'a' is not declared");
 }
 
@@ -392,10 +392,10 @@ TEST_F(ValidatorTest, UsingUndefinedVariableOuterScope_Pass) {
 
   auto lhs =
       create<ast::IdentifierExpression>(Source{Source::Location{12, 34}}, "a");
-  auto* lhs_ptr = lhs.get();
+  auto* lhs_ptr = lhs;
   auto rhs = create<ast::ScalarConstructorExpression>(
       create<ast::FloatLiteral>(&f32, 3.14f));
-  auto* rhs_ptr = rhs.get();
+  auto* rhs_ptr = rhs;
   ast::type::BoolType bool_type;
   auto cond = create<ast::ScalarConstructorExpression>(
       create<ast::BoolLiteral>(&bool_type, true));
@@ -407,10 +407,10 @@ TEST_F(ValidatorTest, UsingUndefinedVariableOuterScope_Pass) {
   outer_body->append(create<ast::VariableDeclStatement>(std::move(var)));
   outer_body->append(
       create<ast::IfStatement>(std::move(cond), std::move(body)));
-  EXPECT_TRUE(td()->DetermineStatements(outer_body.get())) << td()->error();
+  EXPECT_TRUE(td()->DetermineStatements(outer_body)) << td()->error();
   ASSERT_NE(lhs_ptr->result_type(), nullptr);
   ASSERT_NE(rhs_ptr->result_type(), nullptr);
-  EXPECT_TRUE(v()->ValidateStatements(outer_body.get())) << v()->error();
+  EXPECT_TRUE(v()->ValidateStatements(outer_body)) << v()->error();
 }
 
 TEST_F(ValidatorTest, GlobalVariableUnique_Pass) {
@@ -470,21 +470,21 @@ TEST_F(ValidatorTest, AssignToConstant_Fail) {
   var->set_is_const(true);
 
   auto lhs = create<ast::IdentifierExpression>("a");
-  auto* lhs_ptr = lhs.get();
+  auto* lhs_ptr = lhs;
   auto rhs = create<ast::ScalarConstructorExpression>(
       create<ast::SintLiteral>(&i32, 2));
-  auto* rhs_ptr = rhs.get();
+  auto* rhs_ptr = rhs;
 
   auto body = create<ast::BlockStatement>();
   body->append(create<ast::VariableDeclStatement>(std::move(var)));
   body->append(create<ast::AssignmentStatement>(
       Source{Source::Location{12, 34}}, std::move(lhs), std::move(rhs)));
 
-  EXPECT_TRUE(td()->DetermineStatements(body.get())) << td()->error();
+  EXPECT_TRUE(td()->DetermineStatements(body)) << td()->error();
   ASSERT_NE(lhs_ptr->result_type(), nullptr);
   ASSERT_NE(rhs_ptr->result_type(), nullptr);
 
-  EXPECT_FALSE(v()->ValidateStatements(body.get()));
+  EXPECT_FALSE(v()->ValidateStatements(body));
   EXPECT_EQ(v()->error(), "12:34: v-0021: cannot re-assign a constant: 'a'");
 }
 
@@ -512,7 +512,7 @@ TEST_F(ValidatorTest, GlobalVariableFunctionVariableNotUnique_Fail) {
       Source{Source::Location{12, 34}}, std::move(var)));
   auto func = create<ast::Function>("my_func", std::move(params), &void_type,
                                     std::move(body));
-  auto* func_ptr = func.get();
+  auto* func_ptr = func;
   mod()->AddFunction(std::move(func));
 
   EXPECT_TRUE(td()->Determine()) << td()->error();
@@ -544,7 +544,7 @@ TEST_F(ValidatorTest, RedeclaredIndentifier_Fail) {
       Source{Source::Location{12, 34}}, std::move(var_a_float)));
   auto func = create<ast::Function>("my_func", std::move(params), &void_type,
                                     std::move(body));
-  auto* func_ptr = func.get();
+  auto* func_ptr = func;
   mod()->AddFunction(std::move(func));
 
   EXPECT_TRUE(td()->Determine()) << td()->error();
@@ -579,8 +579,8 @@ TEST_F(ValidatorTest, RedeclaredIdentifierInnerScope_Pass) {
   outer_body->append(create<ast::VariableDeclStatement>(
       Source{Source::Location{12, 34}}, std::move(var_a_float)));
 
-  EXPECT_TRUE(td()->DetermineStatements(outer_body.get())) << td()->error();
-  EXPECT_TRUE(v()->ValidateStatements(outer_body.get())) << v()->error();
+  EXPECT_TRUE(td()->DetermineStatements(outer_body)) << td()->error();
+  EXPECT_TRUE(v()->ValidateStatements(outer_body)) << v()->error();
 }
 
 TEST_F(ValidatorTest, DISABLED_RedeclaredIdentifierInnerScope_False) {
@@ -612,8 +612,8 @@ TEST_F(ValidatorTest, DISABLED_RedeclaredIdentifierInnerScope_False) {
   outer_body->append(
       create<ast::IfStatement>(std::move(cond), std::move(body)));
 
-  EXPECT_TRUE(td()->DetermineStatements(outer_body.get())) << td()->error();
-  EXPECT_FALSE(v()->ValidateStatements(outer_body.get()));
+  EXPECT_TRUE(td()->DetermineStatements(outer_body)) << td()->error();
+  EXPECT_FALSE(v()->ValidateStatements(outer_body));
   EXPECT_EQ(v()->error(), "12:34: v-0014: redeclared identifier 'a'");
 }
 
@@ -663,22 +663,22 @@ TEST_F(ValidatorTest, VariableDeclNoConstructor_Pass) {
   ast::type::I32Type i32;
   auto var = create<ast::Variable>("a", ast::StorageClass::kNone, &i32);
 
-  td()->RegisterVariableForTesting(var.get());
+  td()->RegisterVariableForTesting(var);
   auto lhs = create<ast::IdentifierExpression>("a");
-  auto* lhs_ptr = lhs.get();
+  auto* lhs_ptr = lhs;
   auto rhs = create<ast::ScalarConstructorExpression>(
       create<ast::SintLiteral>(&i32, 2));
-  auto* rhs_ptr = rhs.get();
+  auto* rhs_ptr = rhs;
 
   auto body = create<ast::BlockStatement>();
   body->append(create<ast::VariableDeclStatement>(std::move(var)));
   body->append(create<ast::AssignmentStatement>(
       Source{Source::Location{12, 34}}, std::move(lhs), std::move(rhs)));
 
-  EXPECT_TRUE(td()->DetermineStatements(body.get())) << td()->error();
+  EXPECT_TRUE(td()->DetermineStatements(body)) << td()->error();
   ASSERT_NE(lhs_ptr->result_type(), nullptr);
   ASSERT_NE(rhs_ptr->result_type(), nullptr);
-  EXPECT_TRUE(v()->ValidateStatements(body.get())) << v()->error();
+  EXPECT_TRUE(v()->ValidateStatements(body)) << v()->error();
 }
 
 }  // namespace

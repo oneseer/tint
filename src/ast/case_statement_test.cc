@@ -37,12 +37,12 @@ TEST_F(CaseStatementTest, Creation_i32) {
   auto body = create<BlockStatement>();
   body->append(create<DiscardStatement>());
 
-  auto* int_ptr = b.back().get();
+  auto* int_ptr = b.back();
   auto* discard_ptr = body->get(0);
 
   CaseStatement c(std::move(b), std::move(body));
   ASSERT_EQ(c.selectors().size(), 1u);
-  EXPECT_EQ(c.selectors()[0].get(), int_ptr);
+  EXPECT_EQ(c.selectors()[0], int_ptr);
   ASSERT_EQ(c.body()->size(), 1u);
   EXPECT_EQ(c.body()->get(0), discard_ptr);
 }
@@ -56,12 +56,12 @@ TEST_F(CaseStatementTest, Creation_u32) {
   auto body = create<BlockStatement>();
   body->append(create<DiscardStatement>());
 
-  auto* int_ptr = b.back().get();
+  auto* int_ptr = b.back();
   auto* discard_ptr = body->get(0);
 
   CaseStatement c(std::move(b), std::move(body));
   ASSERT_EQ(c.selectors().size(), 1u);
-  EXPECT_EQ(c.selectors()[0].get(), int_ptr);
+  EXPECT_EQ(c.selectors()[0], int_ptr);
   ASSERT_EQ(c.body()->size(), 1u);
   EXPECT_EQ(c.body()->get(0), discard_ptr);
 }

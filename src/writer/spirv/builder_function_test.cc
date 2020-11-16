@@ -81,8 +81,8 @@ TEST_F(BuilderTest, Function_WithParams) {
       create<ast::ReturnStatement>(create<ast::IdentifierExpression>("a")));
   ast::Function func("a_func", std::move(params), &f32, std::move(body));
 
-  td.RegisterVariableForTesting(func.params()[0].get());
-  td.RegisterVariableForTesting(func.params()[1].get());
+  td.RegisterVariableForTesting(func.params()[0]);
+  td.RegisterVariableForTesting(func.params()[1]);
   EXPECT_TRUE(td.DetermineFunction(&func));
 
   ASSERT_TRUE(b.GenerateFunction(&func));
@@ -185,7 +185,7 @@ TEST_F(BuilderTest, Emit_Multiple_EntryPoint_With_Same_ModuleVar) {
 
   mod.AddConstructedType(&s);
 
-  td.RegisterVariableForTesting(data_var.get());
+  td.RegisterVariableForTesting(data_var);
   mod.AddGlobalVariable(std::move(data_var));
 
   {

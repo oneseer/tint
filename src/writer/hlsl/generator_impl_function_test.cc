@@ -135,8 +135,8 @@ TEST_F(HlslGeneratorImplTest_Function,
   decos.push_back(create<ast::LocationDecoration>(1, Source{}));
   bar_var->set_decorations(std::move(decos));
 
-  td.RegisterVariableForTesting(foo_var.get());
-  td.RegisterVariableForTesting(bar_var.get());
+  td.RegisterVariableForTesting(foo_var);
+  td.RegisterVariableForTesting(bar_var);
 
   mod.AddGlobalVariable(std::move(foo_var));
   mod.AddGlobalVariable(std::move(bar_var));
@@ -193,8 +193,8 @@ TEST_F(HlslGeneratorImplTest_Function,
       create<ast::BuiltinDecoration>(ast::Builtin::kFragDepth, Source{}));
   depth_var->set_decorations(std::move(decos));
 
-  td.RegisterVariableForTesting(coord_var.get());
-  td.RegisterVariableForTesting(depth_var.get());
+  td.RegisterVariableForTesting(coord_var);
+  td.RegisterVariableForTesting(depth_var);
 
   mod.AddGlobalVariable(std::move(coord_var));
   mod.AddGlobalVariable(std::move(depth_var));
@@ -247,7 +247,7 @@ TEST_F(HlslGeneratorImplTest_Function,
   decos.push_back(create<ast::SetDecoration>(1, Source{}));
   coord_var->set_decorations(std::move(decos));
 
-  td.RegisterVariableForTesting(coord_var.get());
+  td.RegisterVariableForTesting(coord_var);
   mod.AddGlobalVariable(std::move(coord_var));
 
   ast::VariableList params;
@@ -305,7 +305,7 @@ TEST_F(HlslGeneratorImplTest_Function,
   decos.push_back(create<ast::SetDecoration>(1, Source{}));
   coord_var->set_decorations(std::move(decos));
 
-  td.RegisterVariableForTesting(coord_var.get());
+  td.RegisterVariableForTesting(coord_var);
   mod.AddGlobalVariable(std::move(coord_var));
 
   ast::VariableList params;
@@ -371,7 +371,7 @@ TEST_F(HlslGeneratorImplTest_Function,
   decos.push_back(create<ast::SetDecoration>(1, Source{}));
   coord_var->set_decorations(std::move(decos));
 
-  td.RegisterVariableForTesting(coord_var.get());
+  td.RegisterVariableForTesting(coord_var);
   mod.AddGlobalVariable(std::move(coord_var));
 
   ast::VariableList params;
@@ -431,7 +431,7 @@ TEST_F(HlslGeneratorImplTest_Function,
   decos.push_back(create<ast::SetDecoration>(1, Source{}));
   coord_var->set_decorations(std::move(decos));
 
-  td.RegisterVariableForTesting(coord_var.get());
+  td.RegisterVariableForTesting(coord_var);
   mod.AddGlobalVariable(std::move(coord_var));
 
   ast::VariableList params;
@@ -491,7 +491,7 @@ TEST_F(HlslGeneratorImplTest_Function,
   decos.push_back(create<ast::SetDecoration>(1, Source{}));
   coord_var->set_decorations(std::move(decos));
 
-  td.RegisterVariableForTesting(coord_var.get());
+  td.RegisterVariableForTesting(coord_var);
 
   mod.AddGlobalVariable(std::move(coord_var));
 
@@ -548,9 +548,9 @@ TEST_F(
   decos.push_back(create<ast::LocationDecoration>(0, Source{}));
   val_var->set_decorations(std::move(decos));
 
-  td.RegisterVariableForTesting(foo_var.get());
-  td.RegisterVariableForTesting(bar_var.get());
-  td.RegisterVariableForTesting(val_var.get());
+  td.RegisterVariableForTesting(foo_var);
+  td.RegisterVariableForTesting(bar_var);
+  td.RegisterVariableForTesting(val_var);
 
   mod.AddGlobalVariable(std::move(foo_var));
   mod.AddGlobalVariable(std::move(bar_var));
@@ -631,7 +631,7 @@ TEST_F(HlslGeneratorImplTest_Function,
       create<ast::BuiltinDecoration>(ast::Builtin::kFragDepth, Source{}));
   depth_var->set_decorations(std::move(decos));
 
-  td.RegisterVariableForTesting(depth_var.get());
+  td.RegisterVariableForTesting(depth_var);
 
   mod.AddGlobalVariable(std::move(depth_var));
 
@@ -704,8 +704,8 @@ TEST_F(
       create<ast::BuiltinDecoration>(ast::Builtin::kFragDepth, Source{}));
   depth_var->set_decorations(std::move(decos));
 
-  td.RegisterVariableForTesting(coord_var.get());
-  td.RegisterVariableForTesting(depth_var.get());
+  td.RegisterVariableForTesting(coord_var);
+  td.RegisterVariableForTesting(depth_var);
 
   mod.AddGlobalVariable(std::move(coord_var));
   mod.AddGlobalVariable(std::move(depth_var));
@@ -782,7 +782,7 @@ TEST_F(HlslGeneratorImplTest_Function,
   decos.push_back(create<ast::SetDecoration>(1, Source{}));
   coord_var->set_decorations(std::move(decos));
 
-  td.RegisterVariableForTesting(coord_var.get());
+  td.RegisterVariableForTesting(coord_var);
 
   mod.AddGlobalVariable(std::move(coord_var));
 
@@ -850,7 +850,7 @@ TEST_F(HlslGeneratorImplTest_Function,
   decos.push_back(create<ast::SetDecoration>(1, Source{}));
   coord_var->set_decorations(std::move(decos));
 
-  td.RegisterVariableForTesting(coord_var.get());
+  td.RegisterVariableForTesting(coord_var);
 
   mod.AddGlobalVariable(std::move(coord_var));
 
@@ -914,7 +914,7 @@ TEST_F(HlslGeneratorImplTest_Function,
   decos.push_back(create<ast::LocationDecoration>(1, Source{}));
   bar_var->set_decorations(std::move(decos));
 
-  td.RegisterVariableForTesting(bar_var.get());
+  td.RegisterVariableForTesting(bar_var);
   mod.AddGlobalVariable(std::move(bar_var));
 
   ast::VariableList params;
@@ -1096,7 +1096,7 @@ TEST_F(HlslGeneratorImplTest_Function,
   data_var->set_decorations(std::move(decos));
 
   mod.AddConstructedType(&s);
-  td.RegisterVariableForTesting(data_var.get());
+  td.RegisterVariableForTesting(data_var);
   mod.AddGlobalVariable(std::move(data_var));
 
   {

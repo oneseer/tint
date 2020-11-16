@@ -208,7 +208,7 @@ void VertexPullingTransform::ConvertVertexInputVariablesToPrivate() {
       // in the AST.
       v = create<ast::Variable>(v->name(), ast::StorageClass::kPrivate,
                                 v->type());
-      location_to_var_[location] = v.get();
+      location_to_var_[location] = v;
       break;
     }
   }
@@ -217,7 +217,7 @@ void VertexPullingTransform::ConvertVertexInputVariablesToPrivate() {
 void VertexPullingTransform::AddVertexStorageBuffers() {
   // TODO(idanr): Make this readonly https://github.com/gpuweb/gpuweb/issues/935
   // The array inside the struct definition
-  auto internal_array = create<ast::type::ArrayType>(GetU32Type());
+  auto internal_array = std::make_unique<ast::type::ArrayType>(GetU32Type());
   ast::ArrayDecorationList ary_decos;
   ary_decos.push_back(create<ast::StrideDecoration>(4u, Source{}));
   internal_array->set_decorations(std::move(ary_decos));
@@ -235,8 +235,10 @@ void VertexPullingTransform::AddVertexStorageBuffers() {
   ast::StructDecorationList decos;
   decos.push_back(create<ast::StructBlockDecoration>(Source{}));
 
-  auto* struct_type = ctx_->type_mgr().Get(create<ast::type::StructType>(
-      kStructName, create<ast::Struct>(std::move(decos), std::move(members))));
+  auto* struct_type =
+      ctx_->type_mgr().Get(std::make_unique<ast::type::StructType>(
+          kStructName,
+          create<ast::Struct>(std::move(decos), std::move(members))));
 
   for (uint32_t i = 0; i < vertex_state_->vertex_buffers.size(); ++i) {
     // The decorated variable with struct type
@@ -313,20 +315,17 @@ void VertexPullingTransform::AddVertexPullingPreamble(
   vertex_func->body()->insert(0, std::move(block));
 }
 
-std::unique_ptr<ast::Expression> VertexPullingTransform::GenUint(
-    uint32_t value) {
+ast::Expression* VertexPullingTransform::GenUint(uint32_t value) {
   return create<ast::ScalarConstructorExpression>(
       create<ast::UintLiteral>(GetU32Type(), value));
 }
 
-std::unique_ptr<ast::Expression>
-VertexPullingTransform::CreatePullingPositionIdent() {
+ast::Expression* VertexPullingTransform::CreatePullingPositionIdent() {
   return create<ast::IdentifierExpression>(kPullingPosVarName);
 }
 
-std::unique_ptr<ast::Expression> VertexPullingTransform::AccessByFormat(
-    uint32_t buffer,
-    VertexFormat format) {
+ast::Expression* VertexPullingTransform::AccessByFormat(uint32_t buffer,
+                                                        VertexFormat format) {
   // TODO(idanr): this doesn't account for the format of the attribute in the
   // shader. ex: vec<u32> in shader, and attribute claims VertexFormat::Float4
   // right now, we would try to assign a vec4<f32> to this attribute, but we
@@ -352,9 +351,8 @@ std::unique_ptr<ast::Expression> VertexPullingTransform::AccessByFormat(
   }
 }
 
-std::unique_ptr<ast::Expression> VertexPullingTransform::AccessU32(
-    uint32_t buffer,
-    std::unique_ptr<ast::Expression> pos) {
+ast::Expression* VertexPullingTransform::AccessU32(uint32_t buffer,
+                                                   ast::Expression* pos) {
   // Here we divide by 4, since the buffer is uint32 not uint8. The input buffer
   // has byte offsets for each attribute, and we will convert it to u32 indexes
   // by dividing. Then, that element is going to be read, and if needed,
@@ -368,26 +366,23 @@ std::unique_ptr<ast::Expression> VertexPullingTransform::AccessU32(
                                     GenUint(4)));
 }
 
-std::unique_ptr<ast::Expression> VertexPullingTransform::AccessI32(
-    uint32_t buffer,
-    std::unique_ptr<ast::Expression> pos) {
+ast::Expression* VertexPullingTransform::AccessI32(uint32_t buffer,
+                                                   ast::Expression* pos) {
   // as<T> reinterprets bits
   return create<ast::BitcastExpression>(GetI32Type(),
                                         AccessU32(buffer, std::move(pos)));
 }
 
-std::unique_ptr<ast::Expression> VertexPullingTransform::AccessF32(
-    uint32_t buffer,
-    std::unique_ptr<ast::Expression> pos) {
+ast::Expression* VertexPullingTransform::AccessF32(uint32_t buffer,
+                                                   ast::Expression* pos) {
   // as<T> reinterprets bits
   return create<ast::BitcastExpression>(GetF32Type(),
                                         AccessU32(buffer, std::move(pos)));
 }
 
-std::unique_ptr<ast::Expression> VertexPullingTransform::AccessPrimitive(
-    uint32_t buffer,
-    std::unique_ptr<ast::Expression> pos,
-    VertexFormat format) {
+ast::Expression* VertexPullingTransform::AccessPrimitive(uint32_t buffer,
+                                                         ast::Expression* pos,
+                                                         VertexFormat format) {
   // This function uses a position expression to read, rather than using the
   // position variable. This allows us to read from offset positions relative to
   // |kPullingPosVarName|. We can't call AccessByFormat because it reads only
@@ -404,12 +399,11 @@ std::unique_ptr<ast::Expression> VertexPullingTransform::AccessPrimitive(
   }
 }
 
-std::unique_ptr<ast::Expression> VertexPullingTransform::AccessVec(
-    uint32_t buffer,
-    uint32_t element_stride,
-    ast::type::Type* base_type,
-    VertexFormat base_format,
-    uint32_t count) {
+ast::Expression* VertexPullingTransform::AccessVec(uint32_t buffer,
+                                                   uint32_t element_stride,
+                                                   ast::type::Type* base_type,
+                                                   VertexFormat base_format,
+                                                   uint32_t count) {
   ast::ExpressionList expr_list;
   for (uint32_t i = 0; i < count; ++i) {
     // Offset read position by element_stride for each component
@@ -421,20 +415,21 @@ std::unique_ptr<ast::Expression> VertexPullingTransform::AccessVec(
   }
 
   return create<ast::TypeConstructorExpression>(
-      ctx_->type_mgr().Get(create<ast::type::VectorType>(base_type, count)),
+      ctx_->type_mgr().Get(
+          std::make_unique<ast::type::VectorType>(base_type, count)),
       std::move(expr_list));
 }
 
 ast::type::Type* VertexPullingTransform::GetU32Type() {
-  return ctx_->type_mgr().Get(create<ast::type::U32Type>());
+  return ctx_->type_mgr().Get(std::make_unique<ast::type::U32Type>());
 }
 
 ast::type::Type* VertexPullingTransform::GetI32Type() {
-  return ctx_->type_mgr().Get(create<ast::type::I32Type>());
+  return ctx_->type_mgr().Get(std::make_unique<ast::type::I32Type>());
 }
 
 ast::type::Type* VertexPullingTransform::GetF32Type() {
-  return ctx_->type_mgr().Get(create<ast::type::F32Type>());
+  return ctx_->type_mgr().Get(std::make_unique<ast::type::F32Type>());
 }
 
 VertexBufferLayoutDescriptor::VertexBufferLayoutDescriptor() = default;

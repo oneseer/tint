@@ -187,22 +187,6 @@ bool AssumesResultSignednessMatchesBinaryFirstOperand(SpvOp opcode) {
 
 }  // namespace
 
-TypedExpression::TypedExpression() : type(nullptr), expr(nullptr) {}
-
-TypedExpression::TypedExpression(ast::type::Type* t,
-                                 std::unique_ptr<ast::Expression> e)
-    : type(t), expr(std::move(e)) {}
-
-TypedExpression::TypedExpression(TypedExpression&& other)
-    : type(other.type), expr(std::move(other.expr)) {}
-
-TypedExpression::~TypedExpression() {}
-
-void TypedExpression::reset(TypedExpression&& other) {
-  type = other.type;
-  expr = std::move(other.expr);
-}
-
 ParserImpl::ParserImpl(Context* ctx, const std::vector<uint32_t>& spv_binary)
     : Reader(ctx),
       spv_binary_(spv_binary),
@@ -375,10 +359,10 @@ std::string ParserImpl::ShowType(uint32_t type_id) {
   return "SPIR-V type " + std::to_string(type_id);
 }
 
-std::unique_ptr<ast::StructMemberDecoration>
-ParserImpl::ConvertMemberDecoration(uint32_t struct_type_id,
-                                    uint32_t member_index,
-                                    const Decoration& decoration) {
+ast::StructMemberDecoration* ParserImpl::ConvertMemberDecoration(
+    uint32_t struct_type_id,
+    uint32_t member_index,
+    const Decoration& decoration) {
   if (decoration.empty()) {
     Fail() << "malformed SPIR-V decoration: it's empty";
     return nullptr;
@@ -963,7 +947,7 @@ bool ParserImpl::EmitScalarSpecConstants() {
   for (auto& inst : module_->types_values()) {
     // These will be populated for a valid scalar spec constant.
     ast::type::Type* ast_type = nullptr;
-    std::unique_ptr<ast::ScalarConstructorExpression> ast_expr;
+    ast::ScalarConstructorExpression* ast_expr = nullptr;
 
     switch (inst.opcode()) {
       case SpvOpSpecConstantTrue:
@@ -1150,9 +1134,9 @@ bool ParserImpl::EmitModuleScopeVariables() {
   return success_;
 }
 
-std::unique_ptr<ast::Variable> ParserImpl::MakeVariable(uint32_t id,
-                                                        ast::StorageClass sc,
-                                                        ast::type::Type* type) {
+ast::Variable* ParserImpl::MakeVariable(uint32_t id,
+                                        ast::StorageClass sc,
+                                        ast::type::Type* type) {
   if (type == nullptr) {
     Fail() << "internal error: can't make ast::Variable for null type";
     return nullptr;
@@ -1315,8 +1299,7 @@ TypedExpression ParserImpl::MakeConstantExpression(uint32_t id) {
   return {};
 }
 
-std::unique_ptr<ast::Expression> ParserImpl::MakeNullValue(
-    ast::type::Type* type) {
+ast::Expression* ParserImpl::MakeNullValue(ast::type::Type* type) {
   // TODO(dneto): Use the no-operands constructor syntax when it becomes
   // available in Tint.
   // https://github.com/gpuweb/gpuweb/issues/685

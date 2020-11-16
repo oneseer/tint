@@ -29,7 +29,7 @@ TEST_F(IfStatementTest, Creation) {
   auto body = create<BlockStatement>();
   body->append(create<DiscardStatement>());
 
-  auto* cond_ptr = cond.get();
+  auto* cond_ptr = cond;
   auto* stmt_ptr = body->get(0);
 
   IfStatement stmt(std::move(cond), std::move(body));

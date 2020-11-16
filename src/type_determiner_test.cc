@@ -88,11 +88,13 @@ class TypeDeterminerHelper {
   ast::Module* mod() { return &mod_; }
   Context* ctx() { return &ctx_; }
 
-  /// @return a `std::unique_ptr` to a new `T` constructed with `args`
-  /// @param args the arguments to forward to the constructor for `T`
+  /// Creates a new `ast::Node` owned by the Context. When the Context is
+  /// destructed, the `ast::Node` will also be destructed.
+  /// @param args the arguments to pass to the type constructor
+  /// @returns the node pointer
   template <typename T, typename... ARGS>
-  std::unique_ptr<T> create(ARGS&&... args) {
-    return std::make_unique<T>(std::forward<ARGS>(args)...);
+  T* create(ARGS&&... args) {
+    return ctx_.create<T>(std::forward<ARGS>(args)...);
   }
 
  private:
@@ -131,11 +133,11 @@ TEST_F(TypeDeterminerTest, Stmt_Assign) {
 
   auto lhs = create<ast::ScalarConstructorExpression>(
       create<ast::SintLiteral>(&i32, 2));
-  auto* lhs_ptr = lhs.get();
+  auto* lhs_ptr = lhs;
 
   auto rhs = create<ast::ScalarConstructorExpression>(
       create<ast::FloatLiteral>(&f32, 2.3f));
-  auto* rhs_ptr = rhs.get();
+  auto* rhs_ptr = rhs;
 
   ast::AssignmentStatement assign(std::move(lhs), std::move(rhs));
 
@@ -153,11 +155,11 @@ TEST_F(TypeDeterminerTest, Stmt_Case) {
 
   auto lhs = create<ast::ScalarConstructorExpression>(
       create<ast::SintLiteral>(&i32, 2));
-  auto* lhs_ptr = lhs.get();
+  auto* lhs_ptr = lhs;
 
   auto rhs = create<ast::ScalarConstructorExpression>(
       create<ast::FloatLiteral>(&f32, 2.3f));
-  auto* rhs_ptr = rhs.get();
+  auto* rhs_ptr = rhs;
 
   auto body = create<ast::BlockStatement>();
   body->append(
@@ -180,11 +182,11 @@ TEST_F(TypeDeterminerTest, Stmt_Block) {
 
   auto lhs = create<ast::ScalarConstructorExpression>(
       create<ast::SintLiteral>(&i32, 2));
-  auto* lhs_ptr = lhs.get();
+  auto* lhs_ptr = lhs;
 
   auto rhs = create<ast::ScalarConstructorExpression>(
       create<ast::FloatLiteral>(&f32, 2.3f));
-  auto* rhs_ptr = rhs.get();
+  auto* rhs_ptr = rhs;
 
   ast::BlockStatement block;
   block.append(
@@ -203,11 +205,11 @@ TEST_F(TypeDeterminerTest, Stmt_Else) {
 
   auto lhs = create<ast::ScalarConstructorExpression>(
       create<ast::SintLiteral>(&i32, 2));
-  auto* lhs_ptr = lhs.get();
+  auto* lhs_ptr = lhs;
 
   auto rhs = create<ast::ScalarConstructorExpression>(
       create<ast::FloatLiteral>(&f32, 2.3f));
-  auto* rhs_ptr = rhs.get();
+  auto* rhs_ptr = rhs;
 
   auto body = create<ast::BlockStatement>();
   body->append(
@@ -232,11 +234,11 @@ TEST_F(TypeDeterminerTest, Stmt_If) {
 
   auto else_lhs = create<ast::ScalarConstructorExpression>(
       create<ast::SintLiteral>(&i32, 2));
-  auto* else_lhs_ptr = else_lhs.get();
+  auto* else_lhs_ptr = else_lhs;
 
   auto else_rhs = create<ast::ScalarConstructorExpression>(
       create<ast::FloatLiteral>(&f32, 2.3f));
-  auto* else_rhs_ptr = else_rhs.get();
+  auto* else_rhs_ptr = else_rhs;
 
   auto else_body = create<ast::BlockStatement>();
   else_body->append(create<ast::AssignmentStatement>(std::move(else_lhs),
@@ -252,11 +254,11 @@ TEST_F(TypeDeterminerTest, Stmt_If) {
 
   auto lhs = create<ast::ScalarConstructorExpression>(
       create<ast::SintLiteral>(&i32, 2));
-  auto* lhs_ptr = lhs.get();
+  auto* lhs_ptr = lhs;
 
   auto rhs = create<ast::ScalarConstructorExpression>(
       create<ast::FloatLiteral>(&f32, 2.3f));
-  auto* rhs_ptr = rhs.get();
+  auto* rhs_ptr = rhs;
 
   auto body = create<ast::BlockStatement>();
   body->append(
@@ -286,11 +288,11 @@ TEST_F(TypeDeterminerTest, Stmt_Loop) {
 
   auto body_lhs = create<ast::ScalarConstructorExpression>(
       create<ast::SintLiteral>(&i32, 2));
-  auto* body_lhs_ptr = body_lhs.get();
+  auto* body_lhs_ptr = body_lhs;
 
   auto body_rhs = create<ast::ScalarConstructorExpression>(
       create<ast::FloatLiteral>(&f32, 2.3f));
-  auto* body_rhs_ptr = body_rhs.get();
+  auto* body_rhs_ptr = body_rhs;
 
   auto body = create<ast::BlockStatement>();
   body->append(create<ast::AssignmentStatement>(std::move(body_lhs),
@@ -298,11 +300,11 @@ TEST_F(TypeDeterminerTest, Stmt_Loop) {
 
   auto continuing_lhs = create<ast::ScalarConstructorExpression>(
       create<ast::SintLiteral>(&i32, 2));
-  auto* continuing_lhs_ptr = continuing_lhs.get();
+  auto* continuing_lhs_ptr = continuing_lhs;
 
   auto continuing_rhs = create<ast::ScalarConstructorExpression>(
       create<ast::FloatLiteral>(&f32, 2.3f));
-  auto* continuing_rhs_ptr = continuing_rhs.get();
+  auto* continuing_rhs_ptr = continuing_rhs;
 
   auto continuing = create<ast::BlockStatement>();
   continuing->append(create<ast::AssignmentStatement>(
@@ -326,7 +328,7 @@ TEST_F(TypeDeterminerTest, Stmt_Return) {
 
   auto cond = create<ast::ScalarConstructorExpression>(
       create<ast::SintLiteral>(&i32, 2));
-  auto* cond_ptr = cond.get();
+  auto* cond_ptr = cond;
 
   ast::ReturnStatement ret(std::move(cond));
 
@@ -347,11 +349,11 @@ TEST_F(TypeDeterminerTest, Stmt_Switch) {
 
   auto lhs = create<ast::ScalarConstructorExpression>(
       create<ast::SintLiteral>(&i32, 2));
-  auto* lhs_ptr = lhs.get();
+  auto* lhs_ptr = lhs;
 
   auto rhs = create<ast::ScalarConstructorExpression>(
       create<ast::FloatLiteral>(&f32, 2.3f));
-  auto* rhs_ptr = rhs.get();
+  auto* rhs_ptr = rhs;
 
   auto body = create<ast::BlockStatement>();
   body->append(
@@ -391,7 +393,7 @@ TEST_F(TypeDeterminerTest, Stmt_Call) {
   ast::ExpressionList call_params;
   auto expr = create<ast::CallExpression>(
       create<ast::IdentifierExpression>("my_func"), std::move(call_params));
-  auto* expr_ptr = expr.get();
+  auto* expr_ptr = expr;
 
   ast::CallStatement call(std::move(expr));
   EXPECT_TRUE(td()->DetermineResultType(&call));
@@ -656,7 +658,7 @@ TEST_F(TypeDeterminerTest, Expr_Call_WithParams) {
   call_params.push_back(create<ast::ScalarConstructorExpression>(
       create<ast::FloatLiteral>(&f32, 2.4)));
 
-  auto* param_ptr = call_params.back().get();
+  auto* param_ptr = call_params.back();
 
   ast::CallExpression call(create<ast::IdentifierExpression>("my_func"),
                            std::move(call_params));
@@ -762,7 +764,7 @@ TEST_F(TypeDeterminerTest, Expr_Identifier_FunctionVariable_Const) {
   ast::type::F32Type f32;
 
   auto my_var = create<ast::IdentifierExpression>("my_var");
-  auto* my_var_ptr = my_var.get();
+  auto* my_var_ptr = my_var;
 
   auto var = create<ast::Variable>("my_var", ast::StorageClass::kNone, &f32);
   var->set_is_const(true);
@@ -784,7 +786,7 @@ TEST_F(TypeDeterminerTest, Expr_Identifier_FunctionVariable) {
   ast::type::F32Type f32;
 
   auto my_var = create<ast::IdentifierExpression>("my_var");
-  auto* my_var_ptr = my_var.get();
+  auto* my_var_ptr = my_var;
 
   auto body = create<ast::BlockStatement>();
   body->append(create<ast::VariableDeclStatement>(
@@ -807,7 +809,7 @@ TEST_F(TypeDeterminerTest, Expr_Identifier_Function_Ptr) {
   ast::type::PointerType ptr(&f32, ast::StorageClass::kFunction);
 
   auto my_var = create<ast::IdentifierExpression>("my_var");
-  auto* my_var_ptr = my_var.get();
+  auto* my_var_ptr = my_var;
 
   auto body = create<ast::BlockStatement>();
   body->append(create<ast::VariableDeclStatement>(
@@ -861,11 +863,11 @@ TEST_F(TypeDeterminerTest, Function_RegisterInputOutputVariables) {
   auto priv_var =
       create<ast::Variable>("priv_var", ast::StorageClass::kPrivate, &f32);
 
-  auto* in_ptr = in_var.get();
-  auto* out_ptr = out_var.get();
-  auto* sb_ptr = sb_var.get();
-  auto* wg_ptr = wg_var.get();
-  auto* priv_ptr = priv_var.get();
+  auto* in_ptr = in_var;
+  auto* out_ptr = out_var;
+  auto* sb_ptr = sb_var;
+  auto* wg_ptr = wg_var;
+  auto* priv_ptr = priv_var;
 
   mod()->AddGlobalVariable(std::move(in_var));
   mod()->AddGlobalVariable(std::move(out_var));
@@ -889,7 +891,7 @@ TEST_F(TypeDeterminerTest, Function_RegisterInputOutputVariables) {
       create<ast::IdentifierExpression>("priv_var")));
   auto func = create<ast::Function>("my_func", std::move(params), &f32,
                                     std::move(body));
-  auto* func_ptr = func.get();
+  auto* func_ptr = func;
 
   mod()->AddFunction(std::move(func));
 
@@ -919,11 +921,11 @@ TEST_F(TypeDeterminerTest, Function_RegisterInputOutputVariables_SubFunction) {
   auto priv_var =
       create<ast::Variable>("priv_var", ast::StorageClass::kPrivate, &f32);
 
-  auto* in_ptr = in_var.get();
-  auto* out_ptr = out_var.get();
-  auto* sb_ptr = sb_var.get();
-  auto* wg_ptr = wg_var.get();
-  auto* priv_ptr = priv_var.get();
+  auto* in_ptr = in_var;
+  auto* out_ptr = out_var;
+  auto* sb_ptr = sb_var;
+  auto* wg_ptr = wg_var;
+  auto* priv_ptr = priv_var;
 
   mod()->AddGlobalVariable(std::move(in_var));
   mod()->AddGlobalVariable(std::move(out_var));
@@ -957,7 +959,7 @@ TEST_F(TypeDeterminerTest, Function_RegisterInputOutputVariables_SubFunction) {
                                   ast::ExpressionList{})));
   auto func2 =
       create<ast::Function>("func", std::move(params), &f32, std::move(body));
-  auto* func2_ptr = func2.get();
+  auto* func2_ptr = func2;
 
   mod()->AddFunction(std::move(func2));
 
@@ -989,7 +991,7 @@ TEST_F(TypeDeterminerTest, Function_NotRegisterFunctionVariable) {
   ast::VariableList params;
   auto func = create<ast::Function>("my_func", std::move(params), &f32,
                                     std::move(body));
-  auto* func_ptr = func.get();
+  auto* func_ptr = func;
 
   mod()->AddFunction(std::move(func));
 
@@ -2334,7 +2336,7 @@ TEST_F(TypeDeterminerTest, StorageClass_SetsIfMissing) {
   ast::type::I32Type i32;
 
   auto var = create<ast::Variable>("var", ast::StorageClass::kNone, &i32);
-  auto* var_ptr = var.get();
+  auto* var_ptr = var;
   auto stmt = create<ast::VariableDeclStatement>(std::move(var));
 
   auto body = create<ast::BlockStatement>();
@@ -2353,7 +2355,7 @@ TEST_F(TypeDeterminerTest, StorageClass_DoesNotSetOnConst) {
 
   auto var = create<ast::Variable>("var", ast::StorageClass::kNone, &i32);
   var->set_is_const(true);
-  auto* var_ptr = var.get();
+  auto* var_ptr = var;
   auto stmt = create<ast::VariableDeclStatement>(std::move(var));
 
   auto body = create<ast::BlockStatement>();
@@ -2494,7 +2496,7 @@ TEST_P(ImportData_SingleParamTest, Scalar) {
       create<ast::FloatLiteral>(&f32, 1.f)));
 
   auto ident = create<ast::IdentifierExpression>(param.name);
-  auto* ident_ptr = ident.get();
+  auto* ident_ptr = ident;
   ast::CallExpression call(std::move(ident), std::move(params));
 
   EXPECT_TRUE(td()->DetermineResultType(&call)) << td()->error();
@@ -2521,7 +2523,7 @@ TEST_P(ImportData_SingleParamTest, Vector) {
       create<ast::TypeConstructorExpression>(&vec, std::move(vals)));
 
   auto ident = create<ast::IdentifierExpression>(param.name);
-  auto* ident_ptr = ident.get();
+  auto* ident_ptr = ident;
   ast::CallExpression call(std::move(ident), std::move(params));
 
   EXPECT_TRUE(td()->DetermineResultType(&call)) << td()->error();
@@ -2619,7 +2621,7 @@ TEST_P(ImportData_SingleParam_FloatOrInt_Test, Float_Scalar) {
       create<ast::FloatLiteral>(&f32, 1.f)));
 
   auto ident = create<ast::IdentifierExpression>(param.name);
-  auto* ident_ptr = ident.get();
+  auto* ident_ptr = ident;
   ast::CallExpression call(std::move(ident), std::move(params));
 
   EXPECT_TRUE(td()->DetermineResultType(&call)) << td()->error();
@@ -2646,7 +2648,7 @@ TEST_P(ImportData_SingleParam_FloatOrInt_Test, Float_Vector) {
       create<ast::TypeConstructorExpression>(&vec, std::move(vals)));
 
   auto ident = create<ast::IdentifierExpression>(param.name);
-  auto* ident_ptr = ident.get();
+  auto* ident_ptr = ident;
   ast::CallExpression call(std::move(ident), std::move(params));
 
   EXPECT_TRUE(td()->DetermineResultType(&call)) << td()->error();
@@ -2665,7 +2667,7 @@ TEST_P(ImportData_SingleParam_FloatOrInt_Test, Sint_Scalar) {
       create<ast::SintLiteral>(&i32, -11)));
 
   auto ident = create<ast::IdentifierExpression>(param.name);
-  auto* ident_ptr = ident.get();
+  auto* ident_ptr = ident;
   ast::CallExpression call(std::move(ident), std::move(params));
 
   EXPECT_TRUE(td()->DetermineResultType(&call)) << td()->error();
@@ -2692,7 +2694,7 @@ TEST_P(ImportData_SingleParam_FloatOrInt_Test, Sint_Vector) {
       create<ast::TypeConstructorExpression>(&vec, std::move(vals)));
 
   auto ident = create<ast::IdentifierExpression>(param.name);
-  auto* ident_ptr = ident.get();
+  auto* ident_ptr = ident;
   ast::CallExpression call(std::move(ident), std::move(params));
 
   EXPECT_TRUE(td()->DetermineResultType(&call)) << td()->error();
@@ -2711,7 +2713,7 @@ TEST_P(ImportData_SingleParam_FloatOrInt_Test, Uint_Scalar) {
       create<ast::UintLiteral>(&u32, 1)));
 
   auto ident = create<ast::IdentifierExpression>(param.name);
-  auto* ident_ptr = ident.get();
+  auto* ident_ptr = ident;
   ast::CallExpression call(std::move(ident), std::move(params));
 
   EXPECT_TRUE(td()->DetermineResultType(&call)) << td()->error();
@@ -2738,7 +2740,7 @@ TEST_P(ImportData_SingleParam_FloatOrInt_Test, Uint_Vector) {
       create<ast::TypeConstructorExpression>(&vec, std::move(vals)));
 
   auto ident = create<ast::IdentifierExpression>(param.name);
-  auto* ident_ptr = ident.get();
+  auto* ident_ptr = ident;
   ast::CallExpression call(std::move(ident), std::move(params));
 
   EXPECT_TRUE(td()->DetermineResultType(&call)) << td()->error();
@@ -2813,7 +2815,7 @@ TEST_F(TypeDeterminerTest, ImportData_Length_Scalar) {
   ASSERT_TRUE(td()->DetermineResultType(params)) << td()->error();
 
   auto ident = create<ast::IdentifierExpression>("length");
-  auto* ident_ptr = ident.get();
+  auto* ident_ptr = ident;
   ast::CallExpression call(std::move(ident), std::move(params));
 
   EXPECT_TRUE(td()->DetermineResultType(&call)) << td()->error();
@@ -2838,7 +2840,7 @@ TEST_F(TypeDeterminerTest, ImportData_Length_FloatVector) {
       create<ast::TypeConstructorExpression>(&vec, std::move(vals)));
 
   auto ident = create<ast::IdentifierExpression>("length");
-  auto* ident_ptr = ident.get();
+  auto* ident_ptr = ident;
   ast::CallExpression call(std::move(ident), std::move(params));
 
   EXPECT_TRUE(td()->DetermineResultType(&call)) << td()->error();
@@ -2904,7 +2906,7 @@ TEST_P(ImportData_TwoParamTest, Scalar) {
       create<ast::FloatLiteral>(&f32, 1.f)));
 
   auto ident = create<ast::IdentifierExpression>(param.name);
-  auto* ident_ptr = ident.get();
+  auto* ident_ptr = ident;
   ast::CallExpression call(std::move(ident), std::move(params));
 
   EXPECT_TRUE(td()->DetermineResultType(&call)) << td()->error();
@@ -2941,7 +2943,7 @@ TEST_P(ImportData_TwoParamTest, Vector) {
       create<ast::TypeConstructorExpression>(&vec, std::move(vals_2)));
 
   auto ident = create<ast::IdentifierExpression>(param.name);
-  auto* ident_ptr = ident.get();
+  auto* ident_ptr = ident;
   ast::CallExpression call(std::move(ident), std::move(params));
 
   EXPECT_TRUE(td()->DetermineResultType(&call)) << td()->error();
@@ -3100,7 +3102,7 @@ TEST_F(TypeDeterminerTest, ImportData_Distance_Scalar) {
       create<ast::FloatLiteral>(&f32, 1.f)));
 
   auto ident = create<ast::IdentifierExpression>("distance");
-  auto* ident_ptr = ident.get();
+  auto* ident_ptr = ident;
   ast::CallExpression call(std::move(ident), std::move(params));
 
   EXPECT_TRUE(td()->DetermineResultType(&call)) << td()->error();
@@ -3135,7 +3137,7 @@ TEST_F(TypeDeterminerTest, ImportData_Distance_Vector) {
       create<ast::TypeConstructorExpression>(&vec, std::move(vals_2)));
 
   auto ident = create<ast::IdentifierExpression>("distance");
-  auto* ident_ptr = ident.get();
+  auto* ident_ptr = ident;
   ast::CallExpression call(std::move(ident), std::move(params));
 
   EXPECT_TRUE(td()->DetermineResultType(&call)) << td()->error();
@@ -3288,7 +3290,7 @@ TEST_F(TypeDeterminerTest, ImportData_Cross) {
       create<ast::TypeConstructorExpression>(&vec, std::move(vals_2)));
 
   auto ident = create<ast::IdentifierExpression>("cross");
-  auto* ident_ptr = ident.get();
+  auto* ident_ptr = ident;
   ast::CallExpression call(std::move(ident), std::move(params));
 
   EXPECT_TRUE(td()->DetermineResultType(&call)) << td()->error();
@@ -3441,7 +3443,7 @@ TEST_P(ImportData_ThreeParamTest, Scalar) {
       create<ast::FloatLiteral>(&f32, 1.f)));
 
   auto ident = create<ast::IdentifierExpression>(param.name);
-  auto* ident_ptr = ident.get();
+  auto* ident_ptr = ident;
   ast::CallExpression call(std::move(ident), std::move(params));
 
   EXPECT_TRUE(td()->DetermineResultType(&call)) << td()->error();
@@ -3488,7 +3490,7 @@ TEST_P(ImportData_ThreeParamTest, Vector) {
       create<ast::TypeConstructorExpression>(&vec, std::move(vals_3)));
 
   auto ident = create<ast::IdentifierExpression>(param.name);
-  auto* ident_ptr = ident.get();
+  auto* ident_ptr = ident;
   ast::CallExpression call(std::move(ident), std::move(params));
 
   EXPECT_TRUE(td()->DetermineResultType(&call)) << td()->error();
@@ -3688,7 +3690,7 @@ TEST_P(ImportData_ThreeParam_FloatOrInt_Test, Float_Scalar) {
       create<ast::FloatLiteral>(&f32, 1.f)));
 
   auto ident = create<ast::IdentifierExpression>(param.name);
-  auto* ident_ptr = ident.get();
+  auto* ident_ptr = ident;
   ast::CallExpression call(std::move(ident), std::move(params));
 
   EXPECT_TRUE(td()->DetermineResultType(&call)) << td()->error();
@@ -3735,7 +3737,7 @@ TEST_P(ImportData_ThreeParam_FloatOrInt_Test, Float_Vector) {
       create<ast::TypeConstructorExpression>(&vec, std::move(vals_3)));
 
   auto ident = create<ast::IdentifierExpression>(param.name);
-  auto* ident_ptr = ident.get();
+  auto* ident_ptr = ident;
   ast::CallExpression call(std::move(ident), std::move(params));
 
   EXPECT_TRUE(td()->DetermineResultType(&call)) << td()->error();
@@ -3758,7 +3760,7 @@ TEST_P(ImportData_ThreeParam_FloatOrInt_Test, Sint_Scalar) {
       create<ast::SintLiteral>(&i32, 1)));
 
   auto ident = create<ast::IdentifierExpression>(param.name);
-  auto* ident_ptr = ident.get();
+  auto* ident_ptr = ident;
   ast::CallExpression call(std::move(ident), std::move(params));
 
   EXPECT_TRUE(td()->DetermineResultType(&call)) << td()->error();
@@ -3805,7 +3807,7 @@ TEST_P(ImportData_ThreeParam_FloatOrInt_Test, Sint_Vector) {
       create<ast::TypeConstructorExpression>(&vec, std::move(vals_3)));
 
   auto ident = create<ast::IdentifierExpression>(param.name);
-  auto* ident_ptr = ident.get();
+  auto* ident_ptr = ident;
   ast::CallExpression call(std::move(ident), std::move(params));
 
   EXPECT_TRUE(td()->DetermineResultType(&call)) << td()->error();
@@ -3828,7 +3830,7 @@ TEST_P(ImportData_ThreeParam_FloatOrInt_Test, Uint_Scalar) {
       create<ast::UintLiteral>(&u32, 1)));
 
   auto ident = create<ast::IdentifierExpression>(param.name);
-  auto* ident_ptr = ident.get();
+  auto* ident_ptr = ident;
   ast::CallExpression call(std::move(ident), std::move(params));
 
   EXPECT_TRUE(td()->DetermineResultType(&call)) << td()->error();
@@ -3875,7 +3877,7 @@ TEST_P(ImportData_ThreeParam_FloatOrInt_Test, Uint_Vector) {
       create<ast::TypeConstructorExpression>(&vec, std::move(vals_3)));
 
   auto ident = create<ast::IdentifierExpression>(param.name);
-  auto* ident_ptr = ident.get();
+  auto* ident_ptr = ident;
   ast::CallExpression call(std::move(ident), std::move(params));
 
   EXPECT_TRUE(td()->DetermineResultType(&call)) << td()->error();
@@ -4067,7 +4069,7 @@ TEST_P(ImportData_Int_SingleParamTest, Scalar) {
       create<ast::SintLiteral>(&i32, 1)));
 
   auto ident = create<ast::IdentifierExpression>(param.name);
-  auto* ident_ptr = ident.get();
+  auto* ident_ptr = ident;
   ast::CallExpression call(std::move(ident), std::move(params));
 
   EXPECT_TRUE(td()->DetermineResultType(&call)) << td()->error();
@@ -4094,7 +4096,7 @@ TEST_P(ImportData_Int_SingleParamTest, Vector) {
       create<ast::TypeConstructorExpression>(&vec, std::move(vals)));
 
   auto ident = create<ast::IdentifierExpression>(param.name);
-  auto* ident_ptr = ident.get();
+  auto* ident_ptr = ident;
   ast::CallExpression call(std::move(ident), std::move(params));
 
   EXPECT_TRUE(td()->DetermineResultType(&call)) << td()->error();
@@ -4175,7 +4177,7 @@ TEST_P(ImportData_FloatOrInt_TwoParamTest, Scalar_Signed) {
       create<ast::SintLiteral>(&i32, 1)));
 
   auto ident = create<ast::IdentifierExpression>(param.name);
-  auto* ident_ptr = ident.get();
+  auto* ident_ptr = ident;
   ast::CallExpression call(std::move(ident), std::move(params));
 
   EXPECT_TRUE(td()->DetermineResultType(&call)) << td()->error();
@@ -4195,7 +4197,7 @@ TEST_P(ImportData_FloatOrInt_TwoParamTest, Scalar_Unsigned) {
       create<ast::UintLiteral>(&u32, 1)));
 
   auto ident = create<ast::IdentifierExpression>(param.name);
-  auto* ident_ptr = ident.get();
+  auto* ident_ptr = ident;
   ast::CallExpression call(std::move(ident), std::move(params));
 
   EXPECT_TRUE(td()->DetermineResultType(&call)) << td()->error();
@@ -4215,7 +4217,7 @@ TEST_P(ImportData_FloatOrInt_TwoParamTest, Scalar_Float) {
       create<ast::FloatLiteral>(&f32, 1)));
 
   auto ident = create<ast::IdentifierExpression>(param.name);
-  auto* ident_ptr = ident.get();
+  auto* ident_ptr = ident;
   ast::CallExpression call(std::move(ident), std::move(params));
 
   EXPECT_TRUE(td()->DetermineResultType(&call)) << td()->error();
@@ -4252,7 +4254,7 @@ TEST_P(ImportData_FloatOrInt_TwoParamTest, Vector_Signed) {
       create<ast::TypeConstructorExpression>(&vec, std::move(vals_2)));
 
   auto ident = create<ast::IdentifierExpression>(param.name);
-  auto* ident_ptr = ident.get();
+  auto* ident_ptr = ident;
   ast::CallExpression call(std::move(ident), std::move(params));
 
   EXPECT_TRUE(td()->DetermineResultType(&call)) << td()->error();
@@ -4290,7 +4292,7 @@ TEST_P(ImportData_FloatOrInt_TwoParamTest, Vector_Unsigned) {
       create<ast::TypeConstructorExpression>(&vec, std::move(vals_2)));
 
   auto ident = create<ast::IdentifierExpression>(param.name);
-  auto* ident_ptr = ident.get();
+  auto* ident_ptr = ident;
   ast::CallExpression call(std::move(ident), std::move(params));
 
   EXPECT_TRUE(td()->DetermineResultType(&call)) << td()->error();
@@ -4328,7 +4330,7 @@ TEST_P(ImportData_FloatOrInt_TwoParamTest, Vector_Float) {
       create<ast::TypeConstructorExpression>(&vec, std::move(vals_2)));
 
   auto ident = create<ast::IdentifierExpression>(param.name);
-  auto* ident_ptr = ident.get();
+  auto* ident_ptr = ident;
   ast::CallExpression call(std::move(ident), std::move(params));
 
   EXPECT_TRUE(td()->DetermineResultType(&call)) << td()->error();
@@ -4489,7 +4491,7 @@ TEST_F(TypeDeterminerTest, ImportData_GLSL_Determinant) {
   params.push_back(create<ast::IdentifierExpression>("var"));
 
   auto ident = create<ast::IdentifierExpression>("determinant");
-  auto* ident_ptr = ident.get();
+  auto* ident_ptr = ident;
   ast::CallExpression call(std::move(ident), std::move(params));
 
   EXPECT_TRUE(td()->DetermineResultType(&call)) << td()->error();
@@ -4581,7 +4583,7 @@ TEST_F(TypeDeterminerTest, Function_EntryPoints_StageDecoration) {
   auto body = create<ast::BlockStatement>();
   auto func_b =
       create<ast::Function>("b", std::move(params), &f32, std::move(body));
-  auto* func_b_ptr = func_b.get();
+  auto* func_b_ptr = func_b;
 
   body = create<ast::BlockStatement>();
   body->append(create<ast::AssignmentStatement>(
@@ -4590,7 +4592,7 @@ TEST_F(TypeDeterminerTest, Function_EntryPoints_StageDecoration) {
                                   ast::ExpressionList{})));
   auto func_c =
       create<ast::Function>("c", std::move(params), &f32, std::move(body));
-  auto* func_c_ptr = func_c.get();
+  auto* func_c_ptr = func_c;
 
   body = create<ast::BlockStatement>();
   body->append(create<ast::AssignmentStatement>(
@@ -4599,7 +4601,7 @@ TEST_F(TypeDeterminerTest, Function_EntryPoints_StageDecoration) {
                                   ast::ExpressionList{})));
   auto func_a =
       create<ast::Function>("a", std::move(params), &f32, std::move(body));
-  auto* func_a_ptr = func_a.get();
+  auto* func_a_ptr = func_a;
 
   body = create<ast::BlockStatement>();
   body->append(create<ast::AssignmentStatement>(
@@ -4614,7 +4616,7 @@ TEST_F(TypeDeterminerTest, Function_EntryPoints_StageDecoration) {
       create<ast::Function>("ep_1", std::move(params), &f32, std::move(body));
   ep_1->add_decoration(
       create<ast::StageDecoration>(ast::PipelineStage::kVertex, Source{}));
-  auto* ep_1_ptr = ep_1.get();
+  auto* ep_1_ptr = ep_1;
 
   body = create<ast::BlockStatement>();
   body->append(create<ast::AssignmentStatement>(
@@ -4625,7 +4627,7 @@ TEST_F(TypeDeterminerTest, Function_EntryPoints_StageDecoration) {
       create<ast::Function>("ep_2", std::move(params), &f32, std::move(body));
   ep_2->add_decoration(
       create<ast::StageDecoration>(ast::PipelineStage::kVertex, Source{}));
-  auto* ep_2_ptr = ep_2.get();
+  auto* ep_2_ptr = ep_2;
 
   mod()->AddFunction(std::move(func_b));
   mod()->AddFunction(std::move(func_c));

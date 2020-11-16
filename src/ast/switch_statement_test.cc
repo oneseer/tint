@@ -39,13 +39,13 @@ TEST_F(SwitchStatementTest, Creation) {
   body.push_back(
       create<CaseStatement>(std::move(lit), create<ast::BlockStatement>()));
 
-  auto* ident_ptr = ident.get();
-  auto* case_ptr = body[0].get();
+  auto* ident_ptr = ident;
+  auto* case_ptr = body[0];
 
   SwitchStatement stmt(std::move(ident), std::move(body));
   EXPECT_EQ(stmt.condition(), ident_ptr);
   ASSERT_EQ(stmt.body().size(), 1u);
-  EXPECT_EQ(stmt.body()[0].get(), case_ptr);
+  EXPECT_EQ(stmt.body()[0], case_ptr);
 }
 
 TEST_F(SwitchStatementTest, Creation_WithSource) {

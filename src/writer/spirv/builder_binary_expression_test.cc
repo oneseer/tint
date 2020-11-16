@@ -622,7 +622,7 @@ TEST_F(BuilderTest, Binary_Multiply_MatrixScalar) {
   auto rhs = create<ast::ScalarConstructorExpression>(
       create<ast::FloatLiteral>(&f32, 1.f));
 
-  td.RegisterVariableForTesting(var.get());
+  td.RegisterVariableForTesting(var);
 
   ast::BinaryExpression expr(ast::BinaryOp::kMultiply, std::move(lhs),
                              std::move(rhs));
@@ -630,7 +630,7 @@ TEST_F(BuilderTest, Binary_Multiply_MatrixScalar) {
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
 
   b.push_function(Function{});
-  ASSERT_TRUE(b.GenerateGlobalVariable(var.get())) << b.error();
+  ASSERT_TRUE(b.GenerateGlobalVariable(var)) << b.error();
 
   EXPECT_EQ(b.GenerateBinaryExpression(&expr), 8u) << b.error();
   EXPECT_EQ(DumpInstructions(b.types()), R"(%5 = OpTypeFloat 32
@@ -655,7 +655,7 @@ TEST_F(BuilderTest, Binary_Multiply_ScalarMatrix) {
       create<ast::FloatLiteral>(&f32, 1.f));
   auto rhs = create<ast::IdentifierExpression>("mat");
 
-  td.RegisterVariableForTesting(var.get());
+  td.RegisterVariableForTesting(var);
 
   ast::BinaryExpression expr(ast::BinaryOp::kMultiply, std::move(lhs),
                              std::move(rhs));
@@ -663,7 +663,7 @@ TEST_F(BuilderTest, Binary_Multiply_ScalarMatrix) {
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
 
   b.push_function(Function{});
-  ASSERT_TRUE(b.GenerateGlobalVariable(var.get())) << b.error();
+  ASSERT_TRUE(b.GenerateGlobalVariable(var)) << b.error();
 
   EXPECT_EQ(b.GenerateBinaryExpression(&expr), 8u) << b.error();
   EXPECT_EQ(DumpInstructions(b.types()), R"(%5 = OpTypeFloat 32
@@ -696,7 +696,7 @@ TEST_F(BuilderTest, Binary_Multiply_MatrixVector) {
       create<ast::FloatLiteral>(&f32, 1.f)));
   auto rhs = create<ast::TypeConstructorExpression>(&vec3, std::move(vals));
 
-  td.RegisterVariableForTesting(var.get());
+  td.RegisterVariableForTesting(var);
 
   ast::BinaryExpression expr(ast::BinaryOp::kMultiply, std::move(lhs),
                              std::move(rhs));
@@ -704,7 +704,7 @@ TEST_F(BuilderTest, Binary_Multiply_MatrixVector) {
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
 
   b.push_function(Function{});
-  ASSERT_TRUE(b.GenerateGlobalVariable(var.get())) << b.error();
+  ASSERT_TRUE(b.GenerateGlobalVariable(var)) << b.error();
 
   EXPECT_EQ(b.GenerateBinaryExpression(&expr), 9u) << b.error();
   EXPECT_EQ(DumpInstructions(b.types()), R"(%5 = OpTypeFloat 32
@@ -739,7 +739,7 @@ TEST_F(BuilderTest, Binary_Multiply_VectorMatrix) {
 
   auto rhs = create<ast::IdentifierExpression>("mat");
 
-  td.RegisterVariableForTesting(var.get());
+  td.RegisterVariableForTesting(var);
 
   ast::BinaryExpression expr(ast::BinaryOp::kMultiply, std::move(lhs),
                              std::move(rhs));
@@ -747,7 +747,7 @@ TEST_F(BuilderTest, Binary_Multiply_VectorMatrix) {
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
 
   b.push_function(Function{});
-  ASSERT_TRUE(b.GenerateGlobalVariable(var.get())) << b.error();
+  ASSERT_TRUE(b.GenerateGlobalVariable(var)) << b.error();
 
   EXPECT_EQ(b.GenerateBinaryExpression(&expr), 9u) << b.error();
   EXPECT_EQ(DumpInstructions(b.types()), R"(%5 = OpTypeFloat 32
@@ -773,7 +773,7 @@ TEST_F(BuilderTest, Binary_Multiply_MatrixMatrix) {
   auto lhs = create<ast::IdentifierExpression>("mat");
   auto rhs = create<ast::IdentifierExpression>("mat");
 
-  td.RegisterVariableForTesting(var.get());
+  td.RegisterVariableForTesting(var);
 
   ast::BinaryExpression expr(ast::BinaryOp::kMultiply, std::move(lhs),
                              std::move(rhs));
@@ -781,7 +781,7 @@ TEST_F(BuilderTest, Binary_Multiply_MatrixMatrix) {
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
 
   b.push_function(Function{});
-  ASSERT_TRUE(b.GenerateGlobalVariable(var.get())) << b.error();
+  ASSERT_TRUE(b.GenerateGlobalVariable(var)) << b.error();
 
   EXPECT_EQ(b.GenerateBinaryExpression(&expr), 8u) << b.error();
   EXPECT_EQ(DumpInstructions(b.types()), R"(%5 = OpTypeFloat 32
@@ -858,8 +858,8 @@ TEST_F(BuilderTest, Binary_LogicalAnd_WithLoads) {
   auto lhs = create<ast::IdentifierExpression>("a");
   auto rhs = create<ast::IdentifierExpression>("b");
 
-  td.RegisterVariableForTesting(a_var.get());
-  td.RegisterVariableForTesting(b_var.get());
+  td.RegisterVariableForTesting(a_var);
+  td.RegisterVariableForTesting(b_var);
 
   ast::BinaryExpression expr(ast::BinaryOp::kLogicalAnd, std::move(lhs),
                              std::move(rhs));
@@ -869,8 +869,8 @@ TEST_F(BuilderTest, Binary_LogicalAnd_WithLoads) {
   b.push_function(Function{});
   b.GenerateLabel(b.next_id());
 
-  ASSERT_TRUE(b.GenerateGlobalVariable(a_var.get())) << b.error();
-  ASSERT_TRUE(b.GenerateGlobalVariable(b_var.get())) << b.error();
+  ASSERT_TRUE(b.GenerateGlobalVariable(a_var)) << b.error();
+  ASSERT_TRUE(b.GenerateGlobalVariable(b_var)) << b.error();
 
   EXPECT_EQ(b.GenerateBinaryExpression(&expr), 12u) << b.error();
   EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeBool
@@ -954,8 +954,8 @@ TEST_F(BuilderTest, Binary_LogicalOr_WithLoads) {
   auto lhs = create<ast::IdentifierExpression>("a");
   auto rhs = create<ast::IdentifierExpression>("b");
 
-  td.RegisterVariableForTesting(a_var.get());
-  td.RegisterVariableForTesting(b_var.get());
+  td.RegisterVariableForTesting(a_var);
+  td.RegisterVariableForTesting(b_var);
 
   ast::BinaryExpression expr(ast::BinaryOp::kLogicalOr, std::move(lhs),
                              std::move(rhs));
@@ -965,8 +965,8 @@ TEST_F(BuilderTest, Binary_LogicalOr_WithLoads) {
   b.push_function(Function{});
   b.GenerateLabel(b.next_id());
 
-  ASSERT_TRUE(b.GenerateGlobalVariable(a_var.get())) << b.error();
-  ASSERT_TRUE(b.GenerateGlobalVariable(b_var.get())) << b.error();
+  ASSERT_TRUE(b.GenerateGlobalVariable(a_var)) << b.error();
+  ASSERT_TRUE(b.GenerateGlobalVariable(b_var)) << b.error();
 
   EXPECT_EQ(b.GenerateBinaryExpression(&expr), 12u) << b.error();
   EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeBool

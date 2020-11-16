@@ -27,8 +27,8 @@ TEST_F(AssignmentStatementTest, Creation) {
   auto lhs = create<ast::IdentifierExpression>("lhs");
   auto rhs = create<ast::IdentifierExpression>("rhs");
 
-  auto* lhs_ptr = lhs.get();
-  auto* rhs_ptr = rhs.get();
+  auto* lhs_ptr = lhs;
+  auto* rhs_ptr = rhs;
 
   AssignmentStatement stmt(std::move(lhs), std::move(rhs));
   EXPECT_EQ(stmt.lhs(), lhs_ptr);

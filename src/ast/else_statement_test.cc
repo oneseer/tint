@@ -34,7 +34,7 @@ TEST_F(ElseStatementTest, Creation) {
   auto body = create<BlockStatement>();
   body->append(create<DiscardStatement>());
 
-  auto* cond_ptr = cond.get();
+  auto* cond_ptr = cond;
   auto* discard_ptr = body->get(0);
 
   ElseStatement e(std::move(cond), std::move(body));

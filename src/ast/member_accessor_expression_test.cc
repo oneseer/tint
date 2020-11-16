@@ -29,8 +29,8 @@ TEST_F(MemberAccessorExpressionTest, Creation) {
   auto str = create<IdentifierExpression>("structure");
   auto mem = create<IdentifierExpression>("member");
 
-  auto* str_ptr = str.get();
-  auto* mem_ptr = mem.get();
+  auto* str_ptr = str;
+  auto* mem_ptr = mem;
 
   MemberAccessorExpression stmt(std::move(str), std::move(mem));
   EXPECT_EQ(stmt.structure(), str_ptr);

@@ -29,8 +29,8 @@ TEST_F(BinaryExpressionTest, Creation) {
   auto lhs = create<IdentifierExpression>("lhs");
   auto rhs = create<IdentifierExpression>("rhs");
 
-  auto* lhs_ptr = lhs.get();
-  auto* rhs_ptr = rhs.get();
+  auto* lhs_ptr = lhs;
+  auto* rhs_ptr = rhs;
 
   BinaryExpression r(BinaryOp::kEqual, std::move(lhs), std::move(rhs));
   EXPECT_EQ(r.lhs(), lhs_ptr);

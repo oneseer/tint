@@ -50,7 +50,7 @@ TEST_F(ModuleTest, LookupFunction) {
 
   auto func = create<Function>("main", VariableList{}, &f32,
                                create<ast::BlockStatement>());
-  auto* func_ptr = func.get();
+  auto* func_ptr = func;
   m.AddFunction(std::move(func));
   EXPECT_EQ(func_ptr, m.FindFunctionByName("main"));
 }

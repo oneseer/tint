@@ -67,8 +67,8 @@ TEST_F(HlslGeneratorImplTest_MemberAccessor, EmitExpression_MemberAccessor) {
 
   ast::MemberAccessorExpression expr(std::move(str), std::move(mem));
 
-  td.RegisterVariableForTesting(str_var.get());
-  gen.register_global(str_var.get());
+  td.RegisterVariableForTesting(str_var);
+  gen.register_global(str_var);
   mod.AddGlobalVariable(std::move(str_var));
 
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
@@ -109,8 +109,8 @@ TEST_F(HlslGeneratorImplTest_MemberAccessor,
   ast::MemberAccessorExpression expr(create<ast::IdentifierExpression>("data"),
                                      create<ast::IdentifierExpression>("b"));
 
-  td.RegisterVariableForTesting(coord_var.get());
-  gen.register_global(coord_var.get());
+  td.RegisterVariableForTesting(coord_var);
+  gen.register_global(coord_var);
   mod.AddGlobalVariable(std::move(coord_var));
 
   ASSERT_TRUE(td.Determine()) << td.error();
@@ -153,8 +153,8 @@ TEST_F(HlslGeneratorImplTest_MemberAccessor,
   ast::MemberAccessorExpression expr(create<ast::IdentifierExpression>("data"),
                                      create<ast::IdentifierExpression>("a"));
 
-  td.RegisterVariableForTesting(coord_var.get());
-  gen.register_global(coord_var.get());
+  td.RegisterVariableForTesting(coord_var);
+  gen.register_global(coord_var);
   mod.AddGlobalVariable(std::move(coord_var));
 
   ASSERT_TRUE(td.Determine()) << td.error();
@@ -206,10 +206,10 @@ TEST_F(HlslGeneratorImplTest_MemberAccessor,
 
   ast::AssignmentStatement assign(std::move(lhs), std::move(rhs));
 
-  td.RegisterVariableForTesting(coord_var.get());
-  td.RegisterVariableForTesting(b_var.get());
-  gen.register_global(coord_var.get());
-  gen.register_global(b_var.get());
+  td.RegisterVariableForTesting(coord_var);
+  td.RegisterVariableForTesting(b_var);
+  gen.register_global(coord_var);
+  gen.register_global(b_var);
   mod.AddGlobalVariable(std::move(coord_var));
   mod.AddGlobalVariable(std::move(b_var));
 
@@ -265,8 +265,8 @@ TEST_F(HlslGeneratorImplTest_MemberAccessor,
 
   ast::AssignmentStatement assign(std::move(lhs), std::move(rhs));
 
-  td.RegisterVariableForTesting(coord_var.get());
-  gen.register_global(coord_var.get());
+  td.RegisterVariableForTesting(coord_var);
+  gen.register_global(coord_var);
   mod.AddGlobalVariable(std::move(coord_var));
 
   ASSERT_TRUE(td.Determine()) << td.error();
@@ -316,8 +316,8 @@ TEST_F(HlslGeneratorImplTest_MemberAccessor,
   ast::MemberAccessorExpression expr(create<ast::IdentifierExpression>("data"),
                                      create<ast::IdentifierExpression>("a"));
 
-  td.RegisterVariableForTesting(coord_var.get());
-  gen.register_global(coord_var.get());
+  td.RegisterVariableForTesting(coord_var);
+  gen.register_global(coord_var);
   mod.AddGlobalVariable(std::move(coord_var));
 
   ASSERT_TRUE(td.Determine()) << td.error();
@@ -367,8 +367,8 @@ TEST_F(HlslGeneratorImplTest_MemberAccessor,
   ast::MemberAccessorExpression expr(create<ast::IdentifierExpression>("data"),
                                      create<ast::IdentifierExpression>("a"));
 
-  td.RegisterVariableForTesting(coord_var.get());
-  gen.register_global(coord_var.get());
+  td.RegisterVariableForTesting(coord_var);
+  gen.register_global(coord_var);
   mod.AddGlobalVariable(std::move(coord_var));
 
   ASSERT_TRUE(td.Determine()) << td.error();
@@ -411,8 +411,8 @@ TEST_F(
   ast::MemberAccessorExpression expr(create<ast::IdentifierExpression>("data"),
                                      create<ast::IdentifierExpression>("a"));
 
-  td.RegisterVariableForTesting(coord_var.get());
-  gen.register_global(coord_var.get());
+  td.RegisterVariableForTesting(coord_var);
+  gen.register_global(coord_var);
   mod.AddGlobalVariable(std::move(coord_var));
 
   ASSERT_TRUE(td.Determine()) << td.error();
@@ -465,8 +465,8 @@ TEST_F(HlslGeneratorImplTest_MemberAccessor,
       create<ast::ScalarConstructorExpression>(
           create<ast::SintLiteral>(&i32, 1)));
 
-  td.RegisterVariableForTesting(coord_var.get());
-  gen.register_global(coord_var.get());
+  td.RegisterVariableForTesting(coord_var);
+  gen.register_global(coord_var);
   mod.AddGlobalVariable(std::move(coord_var));
 
   ASSERT_TRUE(td.Determine()) << td.error();
@@ -512,8 +512,8 @@ TEST_F(HlslGeneratorImplTest_MemberAccessor,
       create<ast::ScalarConstructorExpression>(
           create<ast::SintLiteral>(&i32, 2)));
 
-  td.RegisterVariableForTesting(coord_var.get());
-  gen.register_global(coord_var.get());
+  td.RegisterVariableForTesting(coord_var);
+  gen.register_global(coord_var);
   mod.AddGlobalVariable(std::move(coord_var));
 
   ASSERT_TRUE(td.Determine()) << td.error();
@@ -567,8 +567,8 @@ TEST_F(HlslGeneratorImplTest_MemberAccessor,
           create<ast::ScalarConstructorExpression>(
               create<ast::SintLiteral>(&i32, 3))));
 
-  td.RegisterVariableForTesting(coord_var.get());
-  gen.register_global(coord_var.get());
+  td.RegisterVariableForTesting(coord_var);
+  gen.register_global(coord_var);
   mod.AddGlobalVariable(std::move(coord_var));
 
   ASSERT_TRUE(td.Determine()) << td.error();
@@ -609,8 +609,8 @@ TEST_F(HlslGeneratorImplTest_MemberAccessor,
   auto coord_var = create<ast::DecoratedVariable>(
       create<ast::Variable>("data", ast::StorageClass::kStorageBuffer, &s));
 
-  td.RegisterVariableForTesting(coord_var.get());
-  gen.register_global(coord_var.get());
+  td.RegisterVariableForTesting(coord_var);
+  gen.register_global(coord_var);
   mod.AddGlobalVariable(std::move(coord_var));
 
   ASSERT_TRUE(td.Determine()) << td.error();
@@ -658,8 +658,8 @@ TEST_F(HlslGeneratorImplTest_MemberAccessor,
   auto coord_var = create<ast::DecoratedVariable>(
       create<ast::Variable>("data", ast::StorageClass::kStorageBuffer, &s));
 
-  td.RegisterVariableForTesting(coord_var.get());
-  gen.register_global(coord_var.get());
+  td.RegisterVariableForTesting(coord_var);
+  gen.register_global(coord_var);
   mod.AddGlobalVariable(std::move(coord_var));
 
   ASSERT_TRUE(td.Determine()) << td.error();
@@ -711,8 +711,8 @@ TEST_F(HlslGeneratorImplTest_MemberAccessor,
   auto coord_var = create<ast::DecoratedVariable>(
       create<ast::Variable>("data", ast::StorageClass::kStorageBuffer, &s));
 
-  td.RegisterVariableForTesting(coord_var.get());
-  gen.register_global(coord_var.get());
+  td.RegisterVariableForTesting(coord_var);
+  gen.register_global(coord_var);
   mod.AddGlobalVariable(std::move(coord_var));
 
   ASSERT_TRUE(td.Determine()) << td.error();
@@ -763,8 +763,8 @@ TEST_F(HlslGeneratorImplTest_MemberAccessor,
   auto coord_var = create<ast::DecoratedVariable>(
       create<ast::Variable>("data", ast::StorageClass::kStorageBuffer, &s));
 
-  td.RegisterVariableForTesting(coord_var.get());
-  gen.register_global(coord_var.get());
+  td.RegisterVariableForTesting(coord_var);
+  gen.register_global(coord_var);
   mod.AddGlobalVariable(std::move(coord_var));
 
   ASSERT_TRUE(td.Determine()) << td.error();
@@ -810,8 +810,8 @@ TEST_F(HlslGeneratorImplTest_MemberAccessor,
   auto coord_var = create<ast::DecoratedVariable>(
       create<ast::Variable>("data", ast::StorageClass::kStorageBuffer, &s));
 
-  td.RegisterVariableForTesting(coord_var.get());
-  gen.register_global(coord_var.get());
+  td.RegisterVariableForTesting(coord_var);
+  gen.register_global(coord_var);
   mod.AddGlobalVariable(std::move(coord_var));
 
   ASSERT_TRUE(td.Determine()) << td.error();
@@ -888,8 +888,8 @@ TEST_F(HlslGeneratorImplTest_MemberAccessor,
   auto coord_var = create<ast::DecoratedVariable>(create<ast::Variable>(
       "data", ast::StorageClass::kStorageBuffer, &pre_struct));
 
-  td.RegisterVariableForTesting(coord_var.get());
-  gen.register_global(coord_var.get());
+  td.RegisterVariableForTesting(coord_var);
+  gen.register_global(coord_var);
   mod.AddGlobalVariable(std::move(coord_var));
 
   ASSERT_TRUE(td.Determine()) << td.error();
@@ -957,8 +957,8 @@ TEST_F(HlslGeneratorImplTest_MemberAccessor,
   auto coord_var = create<ast::DecoratedVariable>(create<ast::Variable>(
       "data", ast::StorageClass::kStorageBuffer, &pre_struct));
 
-  td.RegisterVariableForTesting(coord_var.get());
-  gen.register_global(coord_var.get());
+  td.RegisterVariableForTesting(coord_var);
+  gen.register_global(coord_var);
   mod.AddGlobalVariable(std::move(coord_var));
 
   ASSERT_TRUE(td.Determine()) << td.error();
@@ -1029,8 +1029,8 @@ TEST_F(
   auto coord_var = create<ast::DecoratedVariable>(create<ast::Variable>(
       "data", ast::StorageClass::kStorageBuffer, &pre_struct));
 
-  td.RegisterVariableForTesting(coord_var.get());
-  gen.register_global(coord_var.get());
+  td.RegisterVariableForTesting(coord_var);
+  gen.register_global(coord_var);
   mod.AddGlobalVariable(std::move(coord_var));
 
   ASSERT_TRUE(td.Determine()) << td.error();
@@ -1100,8 +1100,8 @@ TEST_F(HlslGeneratorImplTest_MemberAccessor,
   auto coord_var = create<ast::DecoratedVariable>(create<ast::Variable>(
       "data", ast::StorageClass::kStorageBuffer, &pre_struct));
 
-  td.RegisterVariableForTesting(coord_var.get());
-  gen.register_global(coord_var.get());
+  td.RegisterVariableForTesting(coord_var);
+  gen.register_global(coord_var);
   mod.AddGlobalVariable(std::move(coord_var));
 
   ASSERT_TRUE(td.Determine()) << td.error();
@@ -1172,8 +1172,8 @@ TEST_F(HlslGeneratorImplTest_MemberAccessor,
   auto coord_var = create<ast::DecoratedVariable>(create<ast::Variable>(
       "data", ast::StorageClass::kStorageBuffer, &pre_struct));
 
-  td.RegisterVariableForTesting(coord_var.get());
-  gen.register_global(coord_var.get());
+  td.RegisterVariableForTesting(coord_var);
+  gen.register_global(coord_var);
   mod.AddGlobalVariable(std::move(coord_var));
 
   ASSERT_TRUE(td.Determine()) << td.error();
@@ -1256,8 +1256,8 @@ TEST_F(HlslGeneratorImplTest_MemberAccessor,
   auto coord_var = create<ast::DecoratedVariable>(create<ast::Variable>(
       "data", ast::StorageClass::kStorageBuffer, &pre_struct));
 
-  td.RegisterVariableForTesting(coord_var.get());
-  gen.register_global(coord_var.get());
+  td.RegisterVariableForTesting(coord_var);
+  gen.register_global(coord_var);
   mod.AddGlobalVariable(std::move(coord_var));
 
   ASSERT_TRUE(td.Determine()) << td.error();

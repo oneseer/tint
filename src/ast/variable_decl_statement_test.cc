@@ -27,7 +27,7 @@ using VariableDeclStatementTest = TestHelper;
 TEST_F(VariableDeclStatementTest, Creation) {
   type::F32Type f32;
   auto var = create<Variable>("a", StorageClass::kNone, &f32);
-  auto* var_ptr = var.get();
+  auto* var_ptr = var;
 
   VariableDeclStatement stmt(std::move(var));
   EXPECT_EQ(stmt.variable(), var_ptr);

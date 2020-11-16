@@ -27,7 +27,7 @@ using ScalarConstructorExpressionTest = TestHelper;
 TEST_F(ScalarConstructorExpressionTest, Creation) {
   ast::type::BoolType bool_type;
   auto b = create<BoolLiteral>(&bool_type, true);
-  auto* b_ptr = b.get();
+  auto* b_ptr = b;
   ScalarConstructorExpression c(std::move(b));
   EXPECT_EQ(c.literal(), b_ptr);
 }

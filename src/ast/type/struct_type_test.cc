@@ -35,7 +35,7 @@ using StructTypeTest = TestHelper;
 
 TEST_F(StructTypeTest, Creation) {
   auto impl = create<Struct>();
-  auto* ptr = impl.get();
+  auto* ptr = impl;
   StructType s{"S", std::move(impl)};
   EXPECT_EQ(s.impl(), ptr);
 }

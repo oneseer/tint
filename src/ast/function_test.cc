@@ -38,14 +38,14 @@ TEST_F(FunctionTest, Creation) {
 
   VariableList params;
   params.push_back(create<Variable>("var", StorageClass::kNone, &i32));
-  auto* var_ptr = params[0].get();
+  auto* var_ptr = params[0];
 
   Function f("func", std::move(params), &void_type,
              create<ast::BlockStatement>());
   EXPECT_EQ(f.name(), "func");
   ASSERT_EQ(f.params().size(), 1u);
   EXPECT_EQ(f.return_type(), &void_type);
-  EXPECT_EQ(f.params()[0].get(), var_ptr);
+  EXPECT_EQ(f.params()[0], var_ptr);
 }
 
 TEST_F(FunctionTest, Creation_WithSource) {
@@ -375,7 +375,7 @@ TEST_F(FunctionTest, GetLastStatement) {
   VariableList params;
   auto body = create<ast::BlockStatement>();
   auto stmt = create<DiscardStatement>();
-  auto* stmt_ptr = stmt.get();
+  auto* stmt_ptr = stmt;
   body->append(std::move(stmt));
   Function f("func", std::move(params), &void_type,
              create<ast::BlockStatement>());

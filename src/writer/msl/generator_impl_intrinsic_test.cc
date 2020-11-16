@@ -81,8 +81,8 @@ TEST_F(MslGeneratorImplTest, DISABLED_Intrinsic_OuterProduct) {
   ast::CallExpression call(create<ast::IdentifierExpression>("outer_product"),
                            std::move(params));
 
-  td.RegisterVariableForTesting(a.get());
-  td.RegisterVariableForTesting(b.get());
+  td.RegisterVariableForTesting(a);
+  td.RegisterVariableForTesting(b);
 
   mod.AddGlobalVariable(std::move(a));
   mod.AddGlobalVariable(std::move(b));

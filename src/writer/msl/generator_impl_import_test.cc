@@ -59,7 +59,7 @@ TEST_P(MslImportData_SingleParamTest, FloatScalar) {
       create<ast::FloatLiteral>(&f32, 1.f)));
 
   auto ident = create<ast::IdentifierExpression>(param.name);
-  auto* ident_ptr = ident.get();
+  auto* ident_ptr = ident;
 
   ast::CallExpression call(std::move(ident), std::move(params));
 

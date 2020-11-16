@@ -27,8 +27,8 @@ TEST_F(ArrayAccessorExpressionTest, Create) {
   auto ary = create<IdentifierExpression>("ary");
   auto idx = create<IdentifierExpression>("idx");
 
-  auto* ary_ptr = ary.get();
-  auto* idx_ptr = idx.get();
+  auto* ary_ptr = ary;
+  auto* idx_ptr = idx;
 
   ArrayAccessorExpression exp(std::move(ary), std::move(idx));
   ASSERT_EQ(exp.array(), ary_ptr);

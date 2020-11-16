@@ -27,7 +27,7 @@ using UnaryOpExpressionTest = TestHelper;
 
 TEST_F(UnaryOpExpressionTest, Creation) {
   auto ident = create<IdentifierExpression>("ident");
-  auto* ident_ptr = ident.get();
+  auto* ident_ptr = ident;
 
   UnaryOpExpression u(UnaryOp::kNot, std::move(ident));
   EXPECT_EQ(u.op(), UnaryOp::kNot);
