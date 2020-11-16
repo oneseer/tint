@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f19b053_7991fe00",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-16T13:54:33Z",
+      "side": 1,
+      "message": "LGTM, let\u0027s land the spec change before submitting this though.",
+      "revId": "7d5e059b961c3f90a5a382a21dc7402c61c6f3cd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
