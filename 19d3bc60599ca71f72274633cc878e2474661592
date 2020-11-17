@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5f9b8a1_a7710592",
+        "filename": "src/type_determiner.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 960,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2020-11-17T19:21:43Z",
+      "side": 1,
+      "message": "https://bugs.chromium.org/p/tint/issues/detail?id\u003d333",
+      "revId": "19d3bc60599ca71f72274633cc878e2474661592",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}

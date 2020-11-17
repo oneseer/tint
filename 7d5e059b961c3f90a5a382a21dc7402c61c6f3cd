@@ -16,6 +16,24 @@
       "message": "LGTM, let\u0027s land the spec change before submitting this though.",
       "revId": "7d5e059b961c3f90a5a382a21dc7402c61c6f3cd",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87ffa1c6_6c039e94",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2020-11-17T19:21:43Z",
+      "side": 1,
+      "message": "https://github.com/gpuweb/gpuweb/pull/1227",
+      "parentUuid": "2f19b053_7991fe00",
+      "revId": "7d5e059b961c3f90a5a382a21dc7402c61c6f3cd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
