@@ -16,6 +16,24 @@
       "message": "Out of curiosity, why is this needed? Adding it doesn\u0027t seem to do anything in Dawn (we still need to set use_system_xcode\u003dtrue).",
       "revId": "2733c2693bb2a32d52140ddeaf9e26998d4f540a",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb85cf63_db9f5b3e",
+        "filename": "DEPS",
+        "patchSetId": 4
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1000139
+      },
+      "writtenOn": "2020-11-17T14:41:16Z",
+      "side": 1,
+      "message": "I don\u0027t know why or if this is needed, but I\u0027d recommend trying to move to using hermetic xcode if you can. It\u0027s orders of magnitudes faster to download on bots, and it makes the build more predictable.",
+      "parentUuid": "105a8a69_640a4526",
+      "revId": "2733c2693bb2a32d52140ddeaf9e26998d4f540a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
