@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "efc0ddd5_d289e660",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000139
+      },
+      "writtenOn": "2020-11-17T16:30:52Z",
+      "side": 1,
+      "message": "Maybe you have custom_vars that set this in your local .gclient? If so, update your local .gclient file instead.",
+      "revId": "3bccc7fa338b72348125e982358d75a6a80900c8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
