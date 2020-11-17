@@ -34,6 +34,24 @@
       "parentUuid": "105a8a69_640a4526",
       "revId": "2733c2693bb2a32d52140ddeaf9e26998d4f540a",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b24200cb_c19443e6",
+        "filename": "DEPS",
+        "patchSetId": 4
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1000139
+      },
+      "writtenOn": "2020-11-17T14:41:55Z",
+      "side": 1,
+      "message": "(...because your toolchain is then versioned in your source control instead of being controlled independent of your main repo via bot configs.)",
+      "parentUuid": "cb85cf63_db9f5b3e",
+      "revId": "2733c2693bb2a32d52140ddeaf9e26998d4f540a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
