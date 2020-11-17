@@ -70,6 +70,24 @@
       "parentUuid": "cb85cf63_db9f5b3e",
       "revId": "2733c2693bb2a32d52140ddeaf9e26998d4f540a",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c7cc15e_43790a4e",
+        "filename": "DEPS",
+        "patchSetId": 4
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-17T14:47:24Z",
+      "side": 1,
+      "message": "Fixing the occasional 40 minute XCode step would be awesome.",
+      "parentUuid": "d8eecad5_ebdf85c4",
+      "revId": "2733c2693bb2a32d52140ddeaf9e26998d4f540a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
