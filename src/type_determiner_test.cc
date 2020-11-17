@@ -14,6 +14,7 @@
 
 #include "src/type_determiner.h"
 
+#include <algorithm>
 #include <memory>
 #include <utility>
 #include <vector>
@@ -26,6 +27,7 @@
 #include "src/ast/block_statement.h"
 #include "src/ast/bool_literal.h"
 #include "src/ast/break_statement.h"
+#include "src/ast/builder.h"
 #include "src/ast/call_expression.h"
 #include "src/ast/call_statement.h"
 #include "src/ast/case_statement.h"
@@ -79,26 +81,18 @@ class FakeExpr : public ast::Expression {
   void to_str(std::ostream&, size_t) const override {}
 };
 
-class TypeDeterminerHelper {
+class TypeDeterminerHelper : public ast::BuilderWithContext {
  public:
-  TypeDeterminerHelper()
-      : td_(std::make_unique<TypeDeterminer>(&ctx_, &mod_)) {}
+  TypeDeterminerHelper() : td_(std::make_unique<TypeDeterminer>(ctx, &mod_)) {}
 
   TypeDeterminer* td() const { return td_.get(); }
   ast::Module* mod() { return &mod_; }
-  Context* ctx() { return &ctx_; }
-
-  /// Creates a new `ast::Node` owned by the Context. When the Context is
-  /// destructed, the `ast::Node` will also be destructed.
-  /// @param args the arguments to pass to the type constructor
-  /// @returns the node pointer
-  template <typename T, typename... ARGS>
-  T* create(ARGS&&... args) {
-    return ctx_.create<T>(std::forward<ARGS>(args)...);
-  }
 
  private:
-  Context ctx_;
+  void OnVariableBuilt(ast::Variable* var) override {
+    td_->RegisterVariableForTesting(var);
+  }
+
   ast::Module mod_;
   std::unique_ptr<TypeDeterminer> td_;
 };
@@ -1794,7 +1788,7 @@ TEST_P(Intrinsic_StorageTextureOperation, TextureLoadRo) {
   auto coords_type = get_coords_type(dim, &i32);
 
   ast::type::Type* texture_type =
-      ctx()->type_mgr().Get(std::make_unique<ast::type::StorageTextureType>(
+      ctx->type_mgr().Get(std::make_unique<ast::type::StorageTextureType>(
           dim, ast::AccessControl::kReadOnly, format));
 
   ast::ExpressionList call_params;
@@ -1890,190 +1884,6 @@ TEST_P(Intrinsic_SampledTextureOperation, TextureLoadSampled) {
   }
   EXPECT_EQ(expr.result_type()->AsVector()->size(), 4u);
 }
-
-TEST_P(Intrinsic_SampledTextureOperation, TextureSample) {
-  auto dim = GetParam().dim;
-  auto type = GetParam().type;
-
-  auto s = subtype(type);
-  ast::type::F32Type f32;
-  auto sampler_type = std::make_unique<ast::type::SamplerType>(
-      ast::type::SamplerKind::kSampler);
-  auto coords_type = get_coords_type(dim, &f32);
-  auto texture_type =
-      std::make_unique<ast::type::SampledTextureType>(dim, s.get());
-
-  ast::ExpressionList call_params;
-
-  add_call_param("texture", texture_type.get(), &call_params);
-  add_call_param("sampler", sampler_type.get(), &call_params);
-  add_call_param("coords", coords_type.get(), &call_params);
-
-  ast::CallExpression expr(create<ast::IdentifierExpression>("textureSample"),
-                           call_params);
-
-  EXPECT_TRUE(td()->Determine());
-  EXPECT_TRUE(td()->DetermineResultType(&expr));
-
-  ASSERT_NE(expr.result_type(), nullptr);
-  ASSERT_TRUE(expr.result_type()->IsVector());
-  if (type == TextureType::kF32) {
-    EXPECT_TRUE(expr.result_type()->AsVector()->type()->IsF32());
-  } else if (type == TextureType::kI32) {
-    EXPECT_TRUE(expr.result_type()->AsVector()->type()->IsI32());
-  } else {
-    EXPECT_TRUE(expr.result_type()->AsVector()->type()->IsU32());
-  }
-  EXPECT_EQ(expr.result_type()->AsVector()->size(), 4u);
-}
-
-TEST_P(Intrinsic_SampledTextureOperation, TextureSampleLevel) {
-  auto dim = GetParam().dim;
-  auto type = GetParam().type;
-
-  ast::type::F32Type f32;
-  auto s = subtype(type);
-  auto sampler_type = std::make_unique<ast::type::SamplerType>(
-      ast::type::SamplerKind::kSampler);
-  auto coords_type = get_coords_type(dim, &f32);
-  auto texture_type =
-      std::make_unique<ast::type::SampledTextureType>(dim, s.get());
-
-  ast::ExpressionList call_params;
-
-  add_call_param("texture", texture_type.get(), &call_params);
-  add_call_param("sampler", sampler_type.get(), &call_params);
-  add_call_param("coords", coords_type.get(), &call_params);
-  add_call_param("lod", &f32, &call_params);
-
-  ast::CallExpression expr(
-      create<ast::IdentifierExpression>("textureSampleLevel"), call_params);
-
-  EXPECT_TRUE(td()->Determine());
-  EXPECT_TRUE(td()->DetermineResultType(&expr));
-
-  ASSERT_NE(expr.result_type(), nullptr);
-  ASSERT_TRUE(expr.result_type()->IsVector());
-  if (type == TextureType::kF32) {
-    EXPECT_TRUE(expr.result_type()->AsVector()->type()->IsF32());
-  } else if (type == TextureType::kI32) {
-    EXPECT_TRUE(expr.result_type()->AsVector()->type()->IsI32());
-  } else {
-    EXPECT_TRUE(expr.result_type()->AsVector()->type()->IsU32());
-  }
-  EXPECT_EQ(expr.result_type()->AsVector()->size(), 4u);
-}
-
-TEST_P(Intrinsic_SampledTextureOperation, TextureSampleBias) {
-  auto dim = GetParam().dim;
-  auto type = GetParam().type;
-
-  ast::type::F32Type f32;
-  auto s = subtype(type);
-  auto sampler_type = std::make_unique<ast::type::SamplerType>(
-      ast::type::SamplerKind::kSampler);
-  auto coords_type = get_coords_type(dim, &f32);
-  auto texture_type =
-      std::make_unique<ast::type::SampledTextureType>(dim, s.get());
-
-  ast::ExpressionList call_params;
-
-  add_call_param("texture", texture_type.get(), &call_params);
-  add_call_param("sampler", sampler_type.get(), &call_params);
-  add_call_param("coords", coords_type.get(), &call_params);
-  add_call_param("bias", &f32, &call_params);
-
-  ast::CallExpression expr(
-      create<ast::IdentifierExpression>("textureSampleBias"), call_params);
-
-  EXPECT_TRUE(td()->Determine());
-  EXPECT_TRUE(td()->DetermineResultType(&expr));
-
-  ASSERT_NE(expr.result_type(), nullptr);
-  ASSERT_TRUE(expr.result_type()->IsVector());
-  if (type == TextureType::kF32) {
-    EXPECT_TRUE(expr.result_type()->AsVector()->type()->IsF32());
-  } else if (type == TextureType::kI32) {
-    EXPECT_TRUE(expr.result_type()->AsVector()->type()->IsI32());
-  } else {
-    EXPECT_TRUE(expr.result_type()->AsVector()->type()->IsU32());
-  }
-  EXPECT_EQ(expr.result_type()->AsVector()->size(), 4u);
-}
-
-INSTANTIATE_TEST_SUITE_P(
-    TypeDeterminerTest,
-    Intrinsic_SampledTextureOperation,
-    testing::Values(
-        TextureTestParams{ast::type::TextureDimension::k1d, TextureType::kF32},
-        TextureTestParams{ast::type::TextureDimension::k1d, TextureType::kI32},
-        TextureTestParams{ast::type::TextureDimension::k1d, TextureType::kU32},
-        TextureTestParams{ast::type::TextureDimension::k1dArray,
-                          TextureType::kF32},
-        TextureTestParams{ast::type::TextureDimension::k1dArray,
-                          TextureType::kI32},
-        TextureTestParams{ast::type::TextureDimension::k1dArray,
-                          TextureType::kU32},
-        TextureTestParams{ast::type::TextureDimension::k2d, TextureType::kF32},
-        TextureTestParams{ast::type::TextureDimension::k2d, TextureType::kI32},
-        TextureTestParams{ast::type::TextureDimension::k2d, TextureType::kU32},
-        TextureTestParams{ast::type::TextureDimension::k2dArray,
-                          TextureType::kF32},
-        TextureTestParams{ast::type::TextureDimension::k2dArray,
-                          TextureType::kI32},
-        TextureTestParams{ast::type::TextureDimension::k2dArray,
-                          TextureType::kU32},
-        TextureTestParams{ast::type::TextureDimension::k3d, TextureType::kF32},
-        TextureTestParams{ast::type::TextureDimension::k3d, TextureType::kI32},
-        TextureTestParams{ast::type::TextureDimension::k3d, TextureType::kU32},
-        TextureTestParams{ast::type::TextureDimension::kCube,
-                          TextureType::kF32},
-        TextureTestParams{ast::type::TextureDimension::kCube,
-                          TextureType::kI32},
-        TextureTestParams{ast::type::TextureDimension::kCube,
-                          TextureType::kU32},
-        TextureTestParams{ast::type::TextureDimension::kCubeArray,
-                          TextureType::kF32},
-        TextureTestParams{ast::type::TextureDimension::kCubeArray,
-                          TextureType::kI32},
-        TextureTestParams{ast::type::TextureDimension::kCubeArray,
-                          TextureType::kU32}));
-
-using Intrinsic_DepthTextureOperation = Intrinsic_TextureOperation;
-TEST_P(Intrinsic_DepthTextureOperation, TextureSampleCompare) {
-  auto dim = GetParam().dim;
-
-  ast::type::F32Type f32;
-  auto sampler_type = std::make_unique<ast::type::SamplerType>(
-      ast::type::SamplerKind::kComparisonSampler);
-  auto coords_type = get_coords_type(dim, &f32);
-  auto texture_type = std::make_unique<ast::type::DepthTextureType>(dim);
-
-  ast::ExpressionList call_params;
-
-  add_call_param("texture", texture_type.get(), &call_params);
-  add_call_param("sampler_comparison", sampler_type.get(), &call_params);
-  add_call_param("coords", coords_type.get(), &call_params);
-  add_call_param("depth_reference", &f32, &call_params);
-
-  ast::CallExpression expr(
-      create<ast::IdentifierExpression>("textureSampleCompare"), call_params);
-
-  EXPECT_TRUE(td()->Determine());
-  EXPECT_TRUE(td()->DetermineResultType(&expr));
-
-  ASSERT_NE(expr.result_type(), nullptr);
-  EXPECT_TRUE(expr.result_type()->IsF32());
-}
-
-INSTANTIATE_TEST_SUITE_P(
-    TypeDeterminerTest,
-    Intrinsic_DepthTextureOperation,
-    testing::Values(TextureTestParams{ast::type::TextureDimension::k2d},
-                    TextureTestParams{ast::type::TextureDimension::k2dArray},
-                    TextureTestParams{ast::type::TextureDimension::kCube},
-                    TextureTestParams{
-                        ast::type::TextureDimension::kCubeArray}));
 
 TEST_F(TypeDeterminerTest, Intrinsic_Dot) {
   ast::type::F32Type f32;
@@ -2403,6 +2213,7 @@ INSTANTIATE_TEST_SUITE_P(
         IntrinsicData{"textureSampleBias", ast::Intrinsic::kTextureSampleBias},
         IntrinsicData{"textureSampleCompare",
                       ast::Intrinsic::kTextureSampleCompare},
+        IntrinsicData{"textureSampleGrad", ast::Intrinsic::kTextureSampleGrad},
         IntrinsicData{"textureSampleLevel",
                       ast::Intrinsic::kTextureSampleLevel},
         IntrinsicData{"trunc", ast::Intrinsic::kTrunc}));
@@ -4531,6 +4342,1142 @@ TEST_F(TypeDeterminerTest, Function_EntryPoints_StageDecoration) {
 
   EXPECT_TRUE(ep_1->ancestor_entry_points().empty());
   EXPECT_TRUE(ep_2->ancestor_entry_points().empty());
+}
+
+enum class TextureKind { kRegular, kDepth };
+
+inline std::ostream& operator<<(std::ostream& out, const TextureKind& kind) {
+  switch (kind) {
+    case TextureKind::kRegular:
+      out << "regular";
+      break;
+    case TextureKind::kDepth:
+      out << "depth";
+      break;
+  }
+  return out;
+}
+
+enum class TextureDataType { kF32, kU32, kI32 };
+
+inline std::ostream& operator<<(std::ostream& out, const TextureDataType& ty) {
+  switch (ty) {
+    case TextureDataType::kF32:
+      out << "f32";
+      break;
+    case TextureDataType::kU32:
+      out << "u32";
+      break;
+    case TextureDataType::kI32:
+      out << "i32";
+      break;
+  }
+  return out;
+}
+
+struct IntrinsicTextureData {
+  std::string function;
+  TextureKind texture_kind;
+  ast::type::SamplerKind sampler;
+  ast::type::TextureDimension texture_dimension;
+  TextureDataType texture_data_type;
+  std::function<ast::ExpressionList(ast::Builder*)> args;
+  const char* file;
+  int line;
+  std::string expected;
+};
+
+#define FILE_AND_LINE() __FILE__, __LINE__
+
+inline std::ostream& operator<<(std::ostream& out,
+                                const IntrinsicTextureData& data) {
+  ast::BuilderWithContext b;
+  auto args = data.args(&b);
+
+  out << data.function << "() " << data.texture_kind << " " << data.sampler
+      << " " << data.texture_dimension << " " << data.texture_data_type << "\n"
+      << data.file << ":" << data.line;
+  return out;
+}
+
+using TypeDeterminerTextureIntrinsicTest =
+    TypeDeterminerTestWithParam<IntrinsicTextureData>;
+
+INSTANTIATE_TEST_SUITE_P(
+    TypeDeterminerTest,
+    TypeDeterminerTextureIntrinsicTest,
+    testing::
+        Values(
+            // textureSample(t : texture_1d<f32>,
+            //               s : sampler,
+            //               coords : f32) -> vec4<f32>
+            IntrinsicTextureData{
+                "textureSample", TextureKind::kRegular,
+                ast::type::SamplerKind::kSampler,
+                ast::type::TextureDimension::k1d, TextureDataType::kF32,
+                [](ast::Builder* b) {
+                  return b->ExprList("texture",  // t
+                                     "sampler",  // s
+                                     1.0f);      // coords
+                },
+                FILE_AND_LINE(), "textureSample(texture, sampler, coords)"},
+            // textureSample(t : texture_1d_array<f32>,
+            //               s : sampler,
+            //               coords : f32,
+            //               array_index : u32) -> vec4<f32>
+            IntrinsicTextureData{
+                "textureSample", TextureKind::kRegular,
+                ast::type::SamplerKind::kSampler,
+                ast::type::TextureDimension::k1dArray, TextureDataType::kF32,
+                [](ast::Builder* b) {
+                  return b->ExprList("texture",  // t
+                                     "sampler",  // s
+                                     1.0f,       // coords
+                                     2u);        // array_index
+                },
+                FILE_AND_LINE(),
+                "textureSample(texture, sampler, coords, array_index)"},
+            // textureSample(t : texture_2d<f32>,
+            //               s : sampler,
+            //               coords : vec2<f32>) -> vec4<f32>
+            IntrinsicTextureData{
+                "textureSample", TextureKind::kRegular,
+                ast::type::SamplerKind::kSampler,
+                ast::type::TextureDimension::k2d, TextureDataType::kF32,
+                [](ast::Builder* b) {
+                  using f32 = ast::Builder::f32;
+                  return b->ExprList("texture",                // t
+                                     "sampler",                // s
+                                     b->vec2<f32>(1.f, 2.f));  // coords
+                },
+                FILE_AND_LINE(), "textureSample(texture, sampler, coords)"},
+            // textureSample(t : texture_2d<f32>,
+            //               s : sampler,
+            //               coords : vec2<f32>
+            //               offset : vec2<i32>) -> vec4<f32>
+            IntrinsicTextureData{
+                "textureSample", TextureKind::kRegular,
+                ast::type::SamplerKind::kSampler,
+                ast::type::TextureDimension::k2d, TextureDataType::kF32,
+                [](ast::Builder* b) {
+                  using f32 = ast::Builder::f32;
+                  using i32 = ast::Builder::i32;
+                  return b->ExprList("texture",               // t
+                                     "sampler",               // s
+                                     b->vec2<f32>(1.f, 2.f),  // coords
+                                     b->vec2<i32>(3, 4));     // offset
+                },
+                FILE_AND_LINE(),
+                "textureSample(texture, sampler, coords, offset)"},
+            // textureSample(t : texture_2d_array<f32>,
+            //               s : sampler,
+            //               coords : vec2<f32>,
+            //               array_index : u32) -> vec4<f32>
+            IntrinsicTextureData{
+                "textureSample", TextureKind::kRegular,
+                ast::type::SamplerKind::kSampler,
+                ast::type::TextureDimension::k2dArray, TextureDataType::kF32,
+                [](ast::Builder* b) {
+                  using f32 = ast::Builder::f32;
+                  return b->ExprList("texture",               // t
+                                     "sampler",               // s
+                                     b->vec2<f32>(1.f, 2.f),  // coords
+                                     3u);                     // array_index
+                },
+                FILE_AND_LINE(),
+                "textureSample(texture, sampler, coords, array_index)"},
+            // textureSample(t : texture_2d_array<f32>,
+            //               s : sampler,
+            //               coords : vec2<f32>,
+            //               array_index : u32
+            //               offset : vec2<i32>) -> vec4<f32>
+            IntrinsicTextureData{
+                "textureSample", TextureKind::kRegular,
+                ast::type::SamplerKind::kSampler,
+                ast::type::TextureDimension::k2dArray, TextureDataType::kF32,
+                [](ast::Builder* b) {
+                  using f32 = ast::Builder::f32;
+                  using i32 = ast::Builder::i32;
+                  return b->ExprList("texture",               // t
+                                     "sampler",               // s
+                                     b->vec2<f32>(1.f, 2.f),  // coords
+                                     3u,                      // array_index
+                                     b->vec2<i32>(4, 5));     // offset
+                },
+                FILE_AND_LINE(),
+                "textureSample(texture, sampler, coords, array_index, offset)"},
+            // textureSample(t : texture_3d<f32>,
+            //               s : sampler,
+            //               coords : vec3<f32>) -> vec4<f32>
+            IntrinsicTextureData{
+                "textureSample", TextureKind::kRegular,
+                ast::type::SamplerKind::kSampler,
+                ast::type::TextureDimension::k3d, TextureDataType::kF32,
+                [](ast::Builder* b) {
+                  using f32 = ast::Builder::f32;
+                  return b->ExprList("texture",                     // t
+                                     "sampler",                     // s
+                                     b->vec3<f32>(1.f, 2.f, 3.f));  // coords
+                },
+                FILE_AND_LINE(), "textureSample(texture, sampler, coords)"},
+            // textureSample(t : texture_3d<f32>,
+            //               s : sampler,
+            //               coords : vec3<f32>
+            //               offset : vec3<i32>) -> vec4<f32>
+            IntrinsicTextureData{
+                "textureSample", TextureKind::kRegular,
+                ast::type::SamplerKind::kSampler,
+                ast::type::TextureDimension::k3d, TextureDataType::kF32,
+                [](ast::Builder* b) {
+                  using f32 = ast::Builder::f32;
+                  using i32 = ast::Builder::i32;
+                  return b->ExprList("texture",                    // t
+                                     "sampler",                    // s
+                                     b->vec3<f32>(1.f, 2.f, 3.f),  // coords
+                                     b->vec3<i32>(4, 5, 6));       // offset
+                },
+                FILE_AND_LINE(),
+                "textureSample(texture, sampler, coords, offset)"},
+            // textureSample(t : texture_cube<f32>,
+            //               s : sampler,
+            //               coords : vec3<f32>) -> vec4<f32>
+            IntrinsicTextureData{
+                "textureSample", TextureKind::kRegular,
+                ast::type::SamplerKind::kSampler,
+                ast::type::TextureDimension::kCube, TextureDataType::kF32,
+                [](ast::Builder* b) {
+                  using f32 = ast::Builder::f32;
+                  return b->ExprList("texture",                     // t
+                                     "sampler",                     // s
+                                     b->vec3<f32>(1.f, 2.f, 3.f));  // coords
+                },
+                FILE_AND_LINE(), "textureSample(texture, sampler, coords)"},
+            // textureSample(t : texture_cube_array<f32>,
+            //               s : sampler,
+            //               coords : vec3<f32>,
+            //               array_index : u32) -> vec4<f32>
+            IntrinsicTextureData{
+                "textureSample", TextureKind::kRegular,
+                ast::type::SamplerKind::kSampler,
+                ast::type::TextureDimension::kCubeArray, TextureDataType::kF32,
+                [](ast::Builder* b) {
+                  using f32 = ast::Builder::f32;
+                  return b->ExprList("texture",                    // t
+                                     "sampler",                    // s
+                                     b->vec3<f32>(1.f, 2.f, 3.f),  // coords
+                                     4u);  // array_index
+                },
+                FILE_AND_LINE(),
+                "textureSample(texture, sampler, coords, array_index)"},
+            // textureSample(t : texture_depth_2d,
+            //               s : sampler,
+            //               coords : vec2<f32>) -> f32
+            IntrinsicTextureData{
+                "textureSample", TextureKind::kDepth,
+                ast::type::SamplerKind::kSampler,
+                ast::type::TextureDimension::k2d, TextureDataType::kF32,
+                [](ast::Builder* b) {
+                  using f32 = ast::Builder::f32;
+                  return b->ExprList("texture",                // t
+                                     "sampler",                // s
+                                     b->vec2<f32>(1.f, 2.f));  // coords
+                },
+                FILE_AND_LINE(), "textureSample(texture, sampler, coords)"},
+            // textureSample(t : texture_depth_2d,
+            //               s : sampler,
+            //               coords : vec2<f32>
+            //               offset : vec2<i32>) -> f32
+            IntrinsicTextureData{
+                "textureSample", TextureKind::kDepth,
+                ast::type::SamplerKind::kSampler,
+                ast::type::TextureDimension::k2d, TextureDataType::kF32,
+                [](ast::Builder* b) {
+                  using f32 = ast::Builder::f32;
+                  using i32 = ast::Builder::i32;
+                  return b->ExprList("texture",               // t
+                                     "sampler",               // s
+                                     b->vec2<f32>(1.f, 2.f),  // coords
+                                     b->vec2<i32>(3, 4));     // offset
+                },
+                FILE_AND_LINE(),
+                "textureSample(texture, sampler, coords, offset)"},
+            // textureSample(t : texture_depth_2d_array,
+            //               s : sampler,
+            //               coords : vec2<f32>,
+            //               array_index : u32) -> f32
+            IntrinsicTextureData{
+                "textureSample", TextureKind::kDepth,
+                ast::type::SamplerKind::kSampler,
+                ast::type::TextureDimension::k2dArray, TextureDataType::kF32,
+                [](ast::Builder* b) {
+                  using f32 = ast::Builder::f32;
+                  return b->ExprList("texture",               // t
+                                     "sampler",               // s
+                                     b->vec2<f32>(1.f, 2.f),  // coords
+                                     3u);                     // array_index
+                },
+                FILE_AND_LINE(),
+                "textureSample(texture, sampler, coords, array_index)"},
+            // textureSample(t : texture_depth_2d_array,
+            //               s : sampler,
+            //               coords : vec2<f32>,
+            //               array_index : u32
+            //               offset : vec2<i32>) -> f32
+            IntrinsicTextureData{
+                "textureSample", TextureKind::kDepth,
+                ast::type::SamplerKind::kSampler,
+                ast::type::TextureDimension::k2dArray, TextureDataType::kF32,
+                [](ast::Builder* b) {
+                  using f32 = ast::Builder::f32;
+                  using i32 = ast::Builder::i32;
+                  return b->ExprList("texture",               // t
+                                     "sampler",               // s
+                                     b->vec2<f32>(1.f, 2.f),  // coords
+                                     3u,                      // array_index
+                                     b->vec2<i32>(4, 5));     // offset
+                },
+                FILE_AND_LINE(),
+                "textureSample(texture, sampler, coords, array_index, offset)"},
+            // textureSample(t : texture_depth_cube,
+            //               s : sampler,
+            //               coords : vec3<f32>) -> f32
+            IntrinsicTextureData{
+                "textureSample", TextureKind::kDepth,
+                ast::type::SamplerKind::kSampler,
+                ast::type::TextureDimension::kCube, TextureDataType::kF32,
+                [](ast::Builder* b) {
+                  using f32 = ast::Builder::f32;
+                  return b->ExprList("texture",                     // t
+                                     "sampler",                     // s
+                                     b->vec2<f32>(1.f, 2.f, 3.f));  // coords
+                },
+                FILE_AND_LINE(), "textureSample(texture, sampler, coords)"},
+            // textureSample(t : texture_depth_cube_array,
+            //               s : sampler,
+            //               coords : vec3<f32>,
+            //               array_index : u32) -> f32
+            IntrinsicTextureData{
+                "textureSample", TextureKind::kDepth,
+                ast::type::SamplerKind::kSampler,
+                ast::type::TextureDimension::kCubeArray, TextureDataType::kF32,
+                [](ast::Builder* b) {
+                  using f32 = ast::Builder::f32;
+                  return b->ExprList("texture",                    // t
+                                     "sampler",                    // s
+                                     b->vec2<f32>(1.f, 2.f, 3.f),  // coords
+                                     4u);  // array_index
+                },
+                FILE_AND_LINE(),
+                "textureSample(texture, sampler, coords, array_index)"},
+            // textureSampleBias(t : texture_2d<f32>,
+            //                   s : sampler,
+            //                   coords : vec2<f32>,
+            //                   bias : f32) -> vec4<f32>
+            IntrinsicTextureData{
+                "textureSampleBias", TextureKind::kRegular,
+                ast::type::SamplerKind::kSampler,
+                ast::type::TextureDimension::k2d, TextureDataType::kF32,
+                [](ast::Builder* b) {
+                  using f32 = ast::Builder::f32;
+                  return b->ExprList("texture",               // t
+                                     "sampler",               // s
+                                     b->vec2<f32>(1.f, 2.f),  // coords
+                                     3.f);                    // bias
+                },
+                FILE_AND_LINE(),
+                "textureSampleBias(texture, sampler, coords, bias)"},
+            // textureSampleBias(t : texture_2d<f32>,
+            //                   s : sampler,
+            //                   coords : vec2<f32>,
+            //                   bias : f32,
+            //                   offset : vec2<i32>) -> vec4<f32>
+            IntrinsicTextureData{
+                "textureSampleBias", TextureKind::kRegular,
+                ast::type::SamplerKind::kSampler,
+                ast::type::TextureDimension::k2d, TextureDataType::kF32,
+                [](ast::Builder* b) {
+                  using f32 = ast::Builder::f32;
+                  using i32 = ast::Builder::i32;
+                  return b->ExprList("texture",               // t
+                                     "sampler",               // s
+                                     b->vec2<f32>(1.f, 2.f),  // coords
+                                     3.f,                     // bias
+                                     b->vec2<i32>(4, 5));     // offset
+                },
+                FILE_AND_LINE(),
+                "textureSampleBias(texture, sampler, coords, bias, offset)"},
+            // textureSampleBias(t : texture_2d_array<f32>,
+            //                   s : sampler,
+            //                   coords : vec2<f32>,
+            //                   array_index : u32,
+            //                   bias : f32) -> vec4<f32>
+            IntrinsicTextureData{
+                "textureSampleBias", TextureKind::kRegular,
+                ast::type::SamplerKind::kSampler,
+                ast::type::TextureDimension::k2dArray, TextureDataType::kF32,
+                [](ast::Builder* b) {
+                  using f32 = ast::Builder::f32;
+                  return b->ExprList("texture",               // t
+                                     "sampler",               // s
+                                     b->vec2<f32>(1.f, 2.f),  // coords
+                                     4u,                      // array_index
+                                     3.f);                    // bias
+                },
+                FILE_AND_LINE(),
+                "textureSampleBias(texture, sampler, coords, array_index, "
+                "bias)"},
+            // textureSampleBias(t : texture_2d_array<f32>,
+            //                   s : sampler,
+            //                   coords : vec2<f32>,
+            //                   array_index : u32,
+            //                   bias : f32,
+            //                   offset : vec2<i32>) -> vec4<f32>
+            IntrinsicTextureData{
+                "textureSampleBias", TextureKind::kRegular,
+                ast::type::SamplerKind::kSampler,
+                ast::type::TextureDimension::k2dArray, TextureDataType::kF32,
+                [](ast::Builder* b) {
+                  using f32 = ast::Builder::f32;
+                  using i32 = ast::Builder::i32;
+                  return b->ExprList("texture",               // t
+                                     "sampler",               // s
+                                     b->vec2<f32>(1.f, 2.f),  // coords
+                                     3u,                      // array_index
+                                     4.f,                     // bias
+                                     b->vec2<i32>(5, 6));     // offset
+                },
+                FILE_AND_LINE(),
+                "textureSampleBias(texture, sampler, coords, array_index, "
+                "bias, offset)"},
+            // textureSampleBias(t : texture_3d<f32>,
+            //                   s : sampler,
+            //                   coords : vec3<f32>,
+            //                   bias : f32) -> vec4<f32>
+            IntrinsicTextureData{
+                "textureSampleBias", TextureKind::kRegular,
+                ast::type::SamplerKind::kSampler,
+                ast::type::TextureDimension::k3d, TextureDataType::kF32,
+                [](ast::Builder* b) {
+                  using f32 = ast::Builder::f32;
+                  return b->ExprList("texture",                    // t
+                                     "sampler",                    // s
+                                     b->vec3<f32>(1.f, 2.f, 3.f),  // coords
+                                     4.f);                         // bias
+                },
+                FILE_AND_LINE(),
+                "textureSampleBias(texture, sampler, coords, bias)"},
+            // textureSampleBias(t : texture_3d<f32>,
+            //                   s : sampler,
+            //                   coords : vec3<f32>,
+            //                   bias : f32,
+            //                   offset : vec3<i32>) -> vec4<f32>
+            IntrinsicTextureData{
+                "textureSampleBias", TextureKind::kRegular,
+                ast::type::SamplerKind::kSampler,
+                ast::type::TextureDimension::k3d, TextureDataType::kF32,
+                [](ast::Builder* b) {
+                  using f32 = ast::Builder::f32;
+                  using i32 = ast::Builder::i32;
+                  return b->ExprList("texture",                    // t
+                                     "sampler",                    // s
+                                     b->vec3<f32>(1.f, 2.f, 3.f),  // coords
+                                     4.f,                          // bias
+                                     b->vec3<i32>(5, 6, 7));       // offset
+                },
+                FILE_AND_LINE(),
+                "textureSampleBias(texture, sampler, coords, bias, offset)"},
+            // textureSampleBias(t : texture_cube<f32>,
+            //                   s : sampler,
+            //                   coords : vec3<f32>,
+            //                   bias : f32) -> vec4<f32>
+            IntrinsicTextureData{
+                "textureSampleBias", TextureKind::kRegular,
+                ast::type::SamplerKind::kSampler,
+                ast::type::TextureDimension::kCube, TextureDataType::kF32,
+                [](ast::Builder* b) {
+                  using f32 = ast::Builder::f32;
+                  return b->ExprList("texture",                    // t
+                                     "sampler",                    // s
+                                     b->vec3<f32>(1.f, 2.f, 3.f),  // coords
+                                     4.f);                         // bias
+                },
+                FILE_AND_LINE(),
+                "textureSampleBias(texture, sampler, coords, bias)"},
+            // textureSampleBias(t : texture_cube_array<f32>,
+            //                   s : sampler,
+            //                   coords : vec3<f32>,
+            //                   array_index : u32,
+            //                   bias : f32) -> vec4<f32>
+            IntrinsicTextureData{
+                "textureSampleBias", TextureKind::kRegular,
+                ast::type::SamplerKind::kSampler,
+                ast::type::TextureDimension::kCubeArray, TextureDataType::kF32,
+                [](ast::Builder* b) {
+                  using f32 = ast::Builder::f32;
+                  return b->ExprList("texture",                    // t
+                                     "sampler",                    // s
+                                     b->vec3<f32>(1.f, 2.f, 3.f),  // coords
+                                     3u,    // array_index
+                                     4.f);  // bias
+                },
+                FILE_AND_LINE(),
+                "textureSampleBias(texture, sampler, coords, array_index, "
+                "bias)"},
+            // textureSampleLevel(t : texture_2d<f32>,
+            //                    s : sampler,
+            //                    coords : vec2<f32>,
+            //                    level : f32) -> vec4<f32>
+            IntrinsicTextureData{
+                "textureSampleLevel", TextureKind::kRegular,
+                ast::type::SamplerKind::kSampler,
+                ast::type::TextureDimension::k2d, TextureDataType::kF32,
+                [](ast::Builder* b) {
+                  using f32 = ast::Builder::f32;
+                  return b->ExprList("texture",               // t
+                                     "sampler",               // s
+                                     b->vec2<f32>(1.f, 2.f),  // coords
+                                     3.f);                    // level
+                },
+                FILE_AND_LINE(),
+                "textureSampleLevel(texture, sampler, coords, level)"},
+            // textureSampleLevel(t : texture_2d<f32>,
+            //                    s : sampler,
+            //                    coords : vec2<f32>,
+            //                    level : f32,
+            //                    offset : vec2<i32>) -> vec4<f32>
+            IntrinsicTextureData{
+                "textureSampleLevel", TextureKind::kRegular,
+                ast::type::SamplerKind::kSampler,
+                ast::type::TextureDimension::k2d, TextureDataType::kF32,
+                [](ast::Builder* b) {
+                  using f32 = ast::Builder::f32;
+                  using i32 = ast::Builder::i32;
+                  return b->ExprList("texture",               // t
+                                     "sampler",               // s
+                                     b->vec2<f32>(1.f, 2.f),  // coords
+                                     3.f,                     // level
+                                     b->vec2<i32>(4, 5));     // offset
+                },
+                FILE_AND_LINE(),
+                "textureSampleLevel(texture, sampler, coords, level, offset)"},
+            // textureSampleLevel(t : texture_2d_array<f32>,
+            //                    s : sampler,
+            //                    coords : vec2<f32>,
+            //                    array_index : u32,
+            //                    level : f32) -> vec4<f32>
+            IntrinsicTextureData{
+                "textureSampleLevel", TextureKind::kRegular,
+                ast::type::SamplerKind::kSampler,
+                ast::type::TextureDimension::k2dArray, TextureDataType::kF32,
+                [](ast::Builder* b) {
+                  using f32 = ast::Builder::f32;
+                  return b->ExprList("texture",               // t
+                                     "sampler",               // s
+                                     b->vec2<f32>(1.f, 2.f),  // coords
+                                     3u,                      // array_index
+                                     4.f);                    // level
+                },
+                FILE_AND_LINE(),
+                "textureSampleLevel(texture, sampler, coords, array_index, "
+                "level)"},
+            // textureSampleLevel(t : texture_2d_array<f32>,
+            //                    s : sampler,
+            //                    coords : vec2<f32>,
+            //                    array_index : u32,
+            //                    level : f32,
+            //                    offset : vec2<i32>) -> vec4<f32>
+            IntrinsicTextureData{
+                "textureSampleLevel", TextureKind::kRegular,
+                ast::type::SamplerKind::kSampler,
+                ast::type::TextureDimension::k2dArray, TextureDataType::kF32,
+                [](ast::Builder* b) {
+                  using f32 = ast::Builder::f32;
+                  using i32 = ast::Builder::i32;
+                  return b->ExprList("texture",               // t
+                                     "sampler",               // s
+                                     b->vec2<f32>(1.f, 2.f),  // coords
+                                     3u,                      // array_index
+                                     4.f,                     // level
+                                     b->vec2<i32>(5, 6));     // offset
+                },
+                FILE_AND_LINE(),
+                "textureSampleLevel(texture, sampler, coords, array_index, "
+                "level, offset)"},
+            // textureSampleLevel(t : texture_3d<f32>,
+            //                    s : sampler,
+            //                    coords : vec3<f32>,
+            //                    level : f32) -> vec4<f32>
+            IntrinsicTextureData{
+                "textureSampleLevel", TextureKind::kRegular,
+                ast::type::SamplerKind::kSampler,
+                ast::type::TextureDimension::k3d, TextureDataType::kF32,
+                [](ast::Builder* b) {
+                  using f32 = ast::Builder::f32;
+                  return b->ExprList("texture",                    // t
+                                     "sampler",                    // s
+                                     b->vec3<f32>(1.f, 2.f, 3.f),  // coords
+                                     4.f);                         // level
+                },
+                FILE_AND_LINE(),
+                "textureSampleLevel(texture, sampler, coords, level)"},
+            // textureSampleLevel(t : texture_3d<f32>,
+            //                    s : sampler,
+            //                    coords : vec3<f32>,
+            //                    level : f32,
+            //                    offset : vec3<i32>) -> vec4<f32>
+            IntrinsicTextureData{
+                "textureSampleLevel", TextureKind::kRegular,
+                ast::type::SamplerKind::kSampler,
+                ast::type::TextureDimension::k3d, TextureDataType::kF32,
+                [](ast::Builder* b) {
+                  using f32 = ast::Builder::f32;
+                  using i32 = ast::Builder::i32;
+                  return b->ExprList("texture",                    // t
+                                     "sampler",                    // s
+                                     b->vec3<f32>(1.f, 2.f, 3.f),  // coords
+                                     4.f,                          // level
+                                     b->vec3<i32>(5, 6, 7));       // offset
+                },
+                FILE_AND_LINE(),
+                "textureSampleLevel(texture, sampler, coords, level, offset)"},
+            // textureSampleLevel(t : texture_cube<f32>,
+            //                    s : sampler,
+            //                    coords : vec3<f32>,
+            //                    level : f32) -> vec4<f32>
+            IntrinsicTextureData{
+                "textureSampleLevel", TextureKind::kRegular,
+                ast::type::SamplerKind::kSampler,
+                ast::type::TextureDimension::kCube, TextureDataType::kF32,
+                [](ast::Builder* b) {
+                  using f32 = ast::Builder::f32;
+                  return b->ExprList("texture",                    // t
+                                     "sampler",                    // s
+                                     b->vec3<f32>(1.f, 2.f, 3.f),  // coords
+                                     4.f);                         // level
+                },
+                FILE_AND_LINE(),
+                "textureSampleLevel(texture, sampler, coords, level)"},
+            // textureSampleLevel(t : texture_cube_array<f32>,
+            //                    s : sampler,
+            //                    coords : vec3<f32>,
+            //                    array_index : u32,
+            //                    level : f32) -> vec4<f32>
+            IntrinsicTextureData{
+                "textureSampleLevel", TextureKind::kRegular,
+                ast::type::SamplerKind::kSampler,
+                ast::type::TextureDimension::kCubeArray, TextureDataType::kF32,
+                [](ast::Builder* b) {
+                  using f32 = ast::Builder::f32;
+                  return b->ExprList("texture",                    // t
+                                     "sampler",                    // s
+                                     b->vec3<f32>(1.f, 2.f, 3.f),  // coords
+                                     4u,    // array_index
+                                     5.f);  // level
+                },
+                FILE_AND_LINE(),
+                "textureSampleLevel(texture, sampler, coords, array_index, "
+                "level)"},
+            // textureSampleLevel(t : texture_depth_2d,
+            //                    s : sampler,
+            //                    coords : vec2<f32>,
+            //                    level : u32) -> f32
+            IntrinsicTextureData{
+                "textureSampleLevel", TextureKind::kDepth,
+                ast::type::SamplerKind::kSampler,
+                ast::type::TextureDimension::k2d, TextureDataType::kF32,
+                [](ast::Builder* b) {
+                  using f32 = ast::Builder::f32;
+                  return b->ExprList("texture",               // t
+                                     "sampler",               // s
+                                     b->vec2<f32>(1.f, 2.f),  // coords
+                                     3u);                     // level
+                },
+                FILE_AND_LINE(),
+                "textureSampleLevel(texture, sampler, coords, level)"},
+            // textureSampleLevel(t : texture_depth_2d,
+            //                    s : sampler,
+            //                    coords : vec2<f32>,
+            //                    level : u32,
+            //                    offset : vec2<i32>) -> f32
+            IntrinsicTextureData{
+                "textureSampleLevel", TextureKind::kDepth,
+                ast::type::SamplerKind::kSampler,
+                ast::type::TextureDimension::k2d, TextureDataType::kF32,
+                [](ast::Builder* b) {
+                  using f32 = ast::Builder::f32;
+                  using i32 = ast::Builder::i32;
+                  return b->ExprList("texture",               // t
+                                     "sampler",               // s
+                                     b->vec2<f32>(1.f, 2.f),  // coords
+                                     3u,                      // level
+                                     b->vec2<i32>(4, 5));     // offset
+                },
+                FILE_AND_LINE(),
+                "textureSampleLevel(texture, sampler, coords, level, offset)"},
+            // textureSampleLevel(t : texture_depth_2d_array,
+            //                    s : sampler,
+            //                    coords : vec2<f32>,
+            //                    array_index : u32,
+            //                    level : u32) -> f32
+            IntrinsicTextureData{
+                "textureSampleLevel", TextureKind::kDepth,
+                ast::type::SamplerKind::kSampler,
+                ast::type::TextureDimension::k2dArray, TextureDataType::kF32,
+                [](ast::Builder* b) {
+                  using f32 = ast::Builder::f32;
+                  return b->ExprList("texture",               // t
+                                     "sampler",               // s
+                                     b->vec2<f32>(1.f, 2.f),  // coords
+                                     3u,                      // array_index
+                                     4u);                     // level
+                },
+                FILE_AND_LINE(),
+                "textureSampleLevel(texture, sampler, coords, array_index, "
+                "level)"},
+            // textureSampleLevel(t : texture_depth_2d_array,
+            //                    s : sampler,
+            //                    coords : vec2<f32>,
+            //                    array_index : u32,
+            //                    level : u32,
+            //                    offset : vec2<i32>) -> f32
+            IntrinsicTextureData{
+                "textureSampleLevel", TextureKind::kDepth,
+                ast::type::SamplerKind::kSampler,
+                ast::type::TextureDimension::k2dArray, TextureDataType::kF32,
+                [](ast::Builder* b) {
+                  using f32 = ast::Builder::f32;
+                  using i32 = ast::Builder::i32;
+                  return b->ExprList("texture",               // t
+                                     "sampler",               // s
+                                     b->vec2<f32>(1.f, 2.f),  // coords
+                                     3u,                      // array_index
+                                     4u,                      // level
+                                     b->vec2<i32>(5, 6));     // offset
+                },
+                FILE_AND_LINE(),
+                "textureSampleLevel(texture, sampler, coords, array_index, "
+                "level, offset)"},
+            // textureSampleLevel(t : texture_depth_cube,
+            //                    s : sampler,
+            //                    coords : vec3<f32>,
+            //                    level : u32) -> f32
+            IntrinsicTextureData{
+                "textureSampleLevel", TextureKind::kDepth,
+                ast::type::SamplerKind::kSampler,
+                ast::type::TextureDimension::kCube, TextureDataType::kF32,
+                [](ast::Builder* b) {
+                  using f32 = ast::Builder::f32;
+                  return b->ExprList("texture",                    // t
+                                     "sampler",                    // s
+                                     b->vec3<f32>(1.f, 2.f, 3.f),  // coords
+                                     4u);                          // level
+                },
+                FILE_AND_LINE(),
+                "textureSampleLevel(texture, sampler, coords, level)"},
+            // textureSampleLevel(t : texture_depth_cube_array,
+            //                    s : sampler,
+            //                    coords : vec3<f32>,
+            //                    array_index : u32,
+            //                    level : u32) -> f32
+            IntrinsicTextureData{
+                "textureSampleLevel", TextureKind::kDepth,
+                ast::type::SamplerKind::kSampler,
+                ast::type::TextureDimension::kCubeArray, TextureDataType::kF32,
+                [](ast::Builder* b) {
+                  using f32 = ast::Builder::f32;
+                  return b->ExprList("texture",                    // t
+                                     "sampler",                    // s
+                                     b->vec3<f32>(1.f, 2.f, 3.f),  // coords
+                                     4u,   // array_index
+                                     5u);  // level
+                },
+                FILE_AND_LINE(),
+                "textureSampleLevel(texture, sampler, coords, array_index, "
+                "level)"},
+            // textureSampleGrad(t : texture_2d<f32>,
+            //                   s : sampler,
+            //                   coords : vec2<f32>
+            //                   ddx : vec2<f32>,
+            //                   ddy : vec2<f32>) -> vec4<f32>
+            IntrinsicTextureData{
+                "textureSampleGrad", TextureKind::kRegular,
+                ast::type::SamplerKind::kSampler,
+                ast::type::TextureDimension::k2d, TextureDataType::kF32,
+                [](ast::Builder* b) {
+                  using f32 = ast::Builder::f32;
+                  return b->ExprList("texture",                  // t
+                                     "sampler",                  // s
+                                     b->vec2<f32>(1.0f, 2.0f),   // coords
+                                     b->vec2<f32>(3.0f, 4.0f),   // ddx
+                                     b->vec2<f32>(5.0f, 6.0f));  // ddy
+                },
+                FILE_AND_LINE(),
+                "textureSampleGrad(texture, sampler, coords, ddx, ddy)"},
+            // textureSampleGrad(t : texture_2d<f32>,
+            //                   s : sampler,
+            //                   coords : vec2<f32>,
+            //                   ddx : vec2<f32>,
+            //                   ddy : vec2<f32>,
+            //                   offset : vec2<i32>) -> vec4<f32>
+            IntrinsicTextureData{
+                "textureSampleGrad", TextureKind::kRegular,
+                ast::type::SamplerKind::kSampler,
+                ast::type::TextureDimension::k2d, TextureDataType::kF32,
+                [](ast::Builder* b) {
+                  using f32 = ast::Builder::f32;
+                  using i32 = ast::Builder::i32;
+                  return b->ExprList("texture",               // t
+                                     "sampler",               // s
+                                     b->vec2<f32>(1.f, 2.f),  // coords
+                                     b->vec2<f32>(3.f, 4.f),  // ddx
+                                     b->vec2<f32>(5.f, 6.f),  // ddy
+                                     b->vec2<i32>(7, 8));     // offset
+                },
+                FILE_AND_LINE(),
+                "textureSampleGrad(texture, sampler, coords, ddx, ddy, "
+                "offset)"},
+            // textureSampleGrad(t : texture_2d_array<f32>,
+            //                   s : sampler,
+            //                   coords : vec2<f32>,
+            //                   array_index : u32,
+            //                   ddx : vec2<f32>,
+            //                   ddy : vec2<f32>) -> vec4<f32>
+            IntrinsicTextureData{
+                "textureSampleGrad", TextureKind::kRegular,
+                ast::type::SamplerKind::kSampler,
+                ast::type::TextureDimension::k2dArray, TextureDataType::kF32,
+                [](ast::Builder* b) {
+                  using f32 = ast::Builder::f32;
+                  return b->ExprList("texture",                // t
+                                     "sampler",                // s
+                                     b->vec2<f32>(1.f, 2.f),   // coords
+                                     3u,                       // array_index
+                                     b->vec2<f32>(4.f, 5.f),   // ddx
+                                     b->vec2<f32>(6.f, 7.f));  // ddy
+                },
+                FILE_AND_LINE(),
+                "textureSampleGrad(texture, sampler, coords, array_index, ddx, "
+                "ddy)"},
+            // textureSampleGrad(t : texture_2d_array<f32>,
+            //                   s : sampler,
+            //                   coords : vec2<f32>,
+            //                   array_index : u32,
+            //                   ddx : vec2<f32>,
+            //                   ddy : vec2<f32>,
+            //                   offset : vec2<i32>) -> vec4<f32>
+            IntrinsicTextureData{
+                "textureSampleGrad", TextureKind::kRegular,
+                ast::type::SamplerKind::kSampler,
+                ast::type::TextureDimension::k2dArray, TextureDataType::kF32,
+                [](ast::Builder* b) {
+                  using f32 = ast::Builder::f32;
+                  using i32 = ast::Builder::i32;
+                  return b->ExprList("texture",               // t
+                                     "sampler",               // s
+                                     b->vec2<f32>(1.f, 2.f),  // coords
+                                     3u,                      // array_index
+                                     b->vec2<f32>(4.f, 5.f),  // ddx
+                                     b->vec2<f32>(6.f, 7.f),  // ddy
+                                     b->vec2<i32>(8, 9));     // offset
+                },
+                FILE_AND_LINE(),
+                "textureSampleGrad(texture, sampler, coords, array_index, ddx, "
+                "ddy, offset)"},
+            // textureSampleGrad(t : texture_3d<f32>,
+            //                   s : sampler,
+            //                   coords : vec3<f32>,
+            //                   ddx : vec3<f32>,
+            //                   ddy : vec3<f32>) -> vec4<f32>
+            IntrinsicTextureData{
+                "textureSampleGrad", TextureKind::kRegular,
+                ast::type::SamplerKind::kSampler,
+                ast::type::TextureDimension::k3d, TextureDataType::kF32,
+                [](ast::Builder* b) {
+                  using f32 = ast::Builder::f32;
+                  return b->ExprList("texture",                     // t
+                                     "sampler",                     // s
+                                     b->vec3<f32>(1.f, 2.f, 3.f),   // coords
+                                     b->vec3<f32>(4.f, 5.f, 6.f),   // ddx
+                                     b->vec3<f32>(7.f, 8.f, 9.f));  // ddy
+                },
+                FILE_AND_LINE(),
+                "textureSampleGrad(texture, sampler, coords, ddx, ddy)"},
+            // textureSampleGrad(t : texture_3d<f32>,
+            //                   s : sampler,
+            //                   coords : vec3<f32>,
+            //                   ddx : vec3<f32>,
+            //                   ddy : vec3<f32>,
+            //                   offset : vec3<i32>) -> vec4<f32>
+            IntrinsicTextureData{
+                "textureSampleGrad", TextureKind::kRegular,
+                ast::type::SamplerKind::kSampler,
+                ast::type::TextureDimension::k3d, TextureDataType::kF32,
+                [](ast::Builder* b) {
+                  using f32 = ast::Builder::f32;
+                  using i32 = ast::Builder::i32;
+                  return b->ExprList("texture",                    // t
+                                     "sampler",                    // s
+                                     b->vec3<f32>(1.f, 2.f, 3.f),  // coords
+                                     b->vec3<f32>(4.f, 5.f, 6.f),  // ddx
+                                     b->vec3<f32>(7.f, 8.f, 9.f),  // ddy
+                                     b->vec3<i32>(10, 11, 12));    // offset
+                },
+                FILE_AND_LINE(),
+                "textureSampleGrad(texture, sampler, coords, ddx, ddy, "
+                "offset)"},
+            // textureSampleGrad(t : texture_cube<f32>,
+            //                   s : sampler,
+            //                   coords : vec3<f32>,
+            //                   ddx : vec3<f32>,
+            //                   ddy : vec3<f32>) -> vec4<f32>
+            IntrinsicTextureData{
+                "textureSampleGrad", TextureKind::kRegular,
+                ast::type::SamplerKind::kSampler,
+                ast::type::TextureDimension::kCube, TextureDataType::kF32,
+                [](ast::Builder* b) {
+                  using f32 = ast::Builder::f32;
+                  return b->ExprList("texture",                     // t
+                                     "sampler",                     // s
+                                     b->vec3<f32>(1.f, 2.f, 3.f),   // coords
+                                     b->vec3<f32>(4.f, 5.f, 6.f),   // ddx
+                                     b->vec3<f32>(7.f, 8.f, 9.f));  // ddy
+                },
+                FILE_AND_LINE(),
+                "textureSampleGrad(texture, sampler, coords, ddx, ddy)"},
+            // textureSampleGrad(t : texture_cube_array<f32>,
+            //                   s : sampler,
+            //                   coords : vec3<f32>,
+            //                   array_index : u32,
+            //                   ddx : vec3<f32>,
+            //                   ddy : vec3<f32>) -> vec4<f32>
+            IntrinsicTextureData{
+                "textureSampleGrad", TextureKind::kRegular,
+                ast::type::SamplerKind::kSampler,
+                ast::type::TextureDimension::kCubeArray, TextureDataType::kF32,
+                [](ast::Builder* b) {
+                  using f32 = ast::Builder::f32;
+                  return b->ExprList("texture",                    // t
+                                     "sampler",                    // s
+                                     b->vec3<f32>(1.f, 2.f, 3.f),  // coords
+                                     4u,  // array_index
+                                     b->vec3<f32>(5.f, 6.f, 7.f),    // ddx
+                                     b->vec3<f32>(8.f, 9.f, 10.f));  // ddy
+                },
+                FILE_AND_LINE(),
+                "textureSampleGrad(texture, sampler, coords, array_index, ddx, "
+                "ddy)"},
+            // textureSampleCompare(t : texture_depth_2d,
+            //                      s : sampler_comparison,
+            //                      coords : vec2<f32>,
+            //                      depth_ref : f32) -> f32
+            IntrinsicTextureData{
+                "textureSampleCompare", TextureKind::kDepth,
+                ast::type::SamplerKind::kComparisonSampler,
+                ast::type::TextureDimension::k2d, TextureDataType::kF32,
+                [](ast::Builder* b) {
+                  using f32 = ast::Builder::f32;
+                  return b->ExprList("texture",               // t
+                                     "sampler",               // s
+                                     b->vec2<f32>(1.f, 2.f),  // coords
+                                     3.f);                    // depth_ref
+                },
+                FILE_AND_LINE(),
+                "textureSampleCompare(texture, sampler, coords, depth_ref)"},
+            // textureSampleCompare(t : texture_depth_2d,
+            //                      s : sampler_comparison,
+            //                      coords : vec2<f32>,
+            //                      depth_ref : f32,
+            //                      offset : vec2<i32>) -> f32
+            IntrinsicTextureData{
+                "textureSampleCompare", TextureKind::kDepth,
+                ast::type::SamplerKind::kComparisonSampler,
+                ast::type::TextureDimension::k2d, TextureDataType::kF32,
+                [](ast::Builder* b) {
+                  using f32 = ast::Builder::f32;
+                  using i32 = ast::Builder::i32;
+                  return b->ExprList("texture",               // t
+                                     "sampler",               // s
+                                     b->vec2<f32>(1.f, 2.f),  // coords
+                                     3.f,                     // depth_ref
+                                     b->vec2<i32>(4, 5));     // offset
+                },
+                FILE_AND_LINE(),
+                "textureSampleCompare(texture, sampler, coords, depth_ref, "
+                "offset)"},
+            // textureSampleCompare(t : texture_depth_2d_array,
+            //                      s : sampler_comparison,
+            //                      coords : vec2<f32>,
+            //                      array_index : u32,
+            //                      depth_ref : f32) -> f32
+            IntrinsicTextureData{
+                "textureSampleCompare", TextureKind::kDepth,
+                ast::type::SamplerKind::kComparisonSampler,
+                ast::type::TextureDimension::k2dArray, TextureDataType::kF32,
+                [](ast::Builder* b) {
+                  using f32 = ast::Builder::f32;
+                  return b->ExprList("texture",               // t
+                                     "sampler",               // s
+                                     b->vec2<f32>(1.f, 2.f),  // coords
+                                     4u,                      // array_index
+                                     3.f);                    // depth_ref
+                },
+                FILE_AND_LINE(),
+                "textureSampleCompare(texture, sampler, coords, array_index, "
+                "depth_ref)"},
+            // textureSampleCompare(t : texture_depth_2d_array,
+            //                      s : sampler_comparison,
+            //                      coords : vec2<f32>,
+            //                      array_index : u32,
+            //                      depth_ref : f32,
+            //                      offset : vec2<i32>) -> f32
+            IntrinsicTextureData{
+                "textureSampleCompare", TextureKind::kDepth,
+                ast::type::SamplerKind::kComparisonSampler,
+                ast::type::TextureDimension::k2dArray, TextureDataType::kF32,
+                [](ast::Builder* b) {
+                  using f32 = ast::Builder::f32;
+                  using i32 = ast::Builder::i32;
+                  return b->ExprList("texture",               // t
+                                     "sampler",               // s
+                                     b->vec2<f32>(1.f, 2.f),  // coords
+                                     4u,                      // array_index
+                                     3.f,                     // depth_ref
+                                     b->vec2<i32>(5, 6));     // offset
+                },
+                FILE_AND_LINE(),
+                "textureSampleCompare(texture, sampler, coords, array_index, "
+                "depth_ref, offset)"},
+            // textureSampleCompare(t : texture_depth_cube,
+            //                      s : sampler_comparison,
+            //                      coords : vec3<f32>,
+            //                      depth_ref : f32) -> f32
+            IntrinsicTextureData{
+                "textureSampleCompare", TextureKind::kDepth,
+                ast::type::SamplerKind::kComparisonSampler,
+                ast::type::TextureDimension::kCube, TextureDataType::kF32,
+                [](ast::Builder* b) {
+                  using f32 = ast::Builder::f32;
+                  return b->ExprList("texture",                    // t
+                                     "sampler",                    // s
+                                     b->vec3<f32>(1.f, 2.f, 3.f),  // coords
+                                     4.f);                         // depth_ref
+                },
+                FILE_AND_LINE(),
+                "textureSampleCompare(texture, sampler, coords, depth_ref)"},
+            // textureSampleCompare(t : texture_depth_cube_array,
+            //                      s : sampler_comparison,
+            //                      coords : vec3<f32>,
+            //                      array_index : u32,
+            //                      depth_ref : f32) -> f32
+            IntrinsicTextureData{
+                "textureSampleCompare", TextureKind::kDepth,
+                ast::type::SamplerKind::kComparisonSampler,
+                ast::type::TextureDimension::kCubeArray, TextureDataType::kF32,
+                [](ast::Builder* b) {
+                  using f32 = ast::Builder::f32;
+                  return b->ExprList("texture",                    // t
+                                     "sampler",                    // s
+                                     b->vec3<f32>(1.f, 2.f, 3.f),  // coords
+                                     4u,    // array_index
+                                     5.f);  // depth_ref
+                },
+                FILE_AND_LINE(),
+                "textureSampleCompare(texture, sampler, coords, array_index, "
+                "depth_ref)"}));
+
+std::string to_str(const std::string& function,
+                   const ast::intrinsic::TextureSignature* sig) {
+  struct Parameter {
+    size_t idx;
+    std::string name;
+  };
+  std::vector<Parameter> params;
+  auto maybe_add_param = [&params](size_t idx, const char* name) {
+    if (idx != ast::intrinsic::TextureSignature::Parameters::kNotUsed) {
+      params.emplace_back(Parameter{idx, name});
+    }
+  };
+  maybe_add_param(sig->params.idx.array_index, "array_index");
+  maybe_add_param(sig->params.idx.bias, "bias");
+  maybe_add_param(sig->params.idx.coords, "coords");
+  maybe_add_param(sig->params.idx.depth_ref, "depth_ref");
+  maybe_add_param(sig->params.idx.ddx, "ddx");
+  maybe_add_param(sig->params.idx.ddy, "ddy");
+  maybe_add_param(sig->params.idx.level, "level");
+  maybe_add_param(sig->params.idx.offset, "offset");
+  maybe_add_param(sig->params.idx.sampler, "sampler");
+  maybe_add_param(sig->params.idx.texture, "texture");
+  std::sort(
+      params.begin(), params.end(),
+      [](const Parameter& a, const Parameter& b) { return a.idx < b.idx; });
+
+  std::stringstream out;
+  out << function << "(";
+  bool first = true;
+  for (auto& param : params) {
+    if (!first) {
+      out << ", ";
+    }
+    out << param.name;
+    first = false;
+  }
+  out << ")";
+  return out.str();
+}
+
+TEST_P(TypeDeterminerTextureIntrinsicTest, Call) {
+  auto param = GetParam();
+
+  ast::type::Type* datatype = nullptr;
+  switch (param.texture_data_type) {
+    case TextureDataType::kF32:
+      datatype = ty.f32;
+      break;
+    case TextureDataType::kU32:
+      datatype = ty.u32;
+      break;
+    case TextureDataType::kI32:
+      datatype = ty.i32;
+      break;
+  }
+
+  ast::type::SamplerType sampler_type{param.sampler};
+  switch (param.texture_kind) {
+    case TextureKind::kRegular:
+      Var("texture", ast::StorageClass::kNone,
+          ctx->type_mgr().Get<ast::type::SampledTextureType>(
+              param.texture_dimension, datatype));
+      break;
+
+    case TextureKind::kDepth:
+      Var("texture", ast::StorageClass::kNone,
+          ctx->type_mgr().Get<ast::type::DepthTextureType>(
+              param.texture_dimension));
+      break;
+  }
+
+  Var("sampler", ast::StorageClass::kNone, &sampler_type);
+
+  auto* ident = Expr(param.function);
+  ast::CallExpression call{ident, param.args(this)};
+
+  EXPECT_TRUE(td()->DetermineResultType(&call)) << td()->error();
+
+  switch (param.texture_kind) {
+    case TextureKind::kRegular:
+      ASSERT_TRUE(call.result_type()->IsVector());
+      EXPECT_EQ(call.result_type()->AsVector()->type(), datatype);
+      break;
+
+    case TextureKind::kDepth:
+      EXPECT_EQ(call.result_type(), ty.f32);
+      break;
+  }
+
+  auto* sig = static_cast<const ast::intrinsic::TextureSignature*>(
+      ident->intrinsic_signature());
+
+  EXPECT_EQ(to_str(param.function, sig), param.expected);
 }
 
 }  // namespace
