@@ -14,6 +14,7 @@
 
 #include "src/type_determiner.h"
 
+#include <algorithm>
 #include <memory>
 #include <utility>
 #include <vector>
@@ -26,6 +27,7 @@
 #include "src/ast/block_statement.h"
 #include "src/ast/bool_literal.h"
 #include "src/ast/break_statement.h"
+#include "src/ast/builder.h"
 #include "src/ast/call_expression.h"
 #include "src/ast/call_statement.h"
 #include "src/ast/case_statement.h"
@@ -34,6 +36,7 @@
 #include "src/ast/float_literal.h"
 #include "src/ast/identifier_expression.h"
 #include "src/ast/if_statement.h"
+#include "src/ast/intrinsic_texture_helper_test.h"
 #include "src/ast/loop_statement.h"
 #include "src/ast/member_accessor_expression.h"
 #include "src/ast/pipeline_stage.h"
@@ -79,26 +82,18 @@ class FakeExpr : public ast::Expression {
   void to_str(std::ostream&, size_t) const override {}
 };
 
-class TypeDeterminerHelper {
+class TypeDeterminerHelper : public ast::BuilderWithContext {
  public:
-  TypeDeterminerHelper()
-      : td_(std::make_unique<TypeDeterminer>(&ctx_, &mod_)) {}
+  TypeDeterminerHelper() : td_(std::make_unique<TypeDeterminer>(ctx, &mod_)) {}
 
   TypeDeterminer* td() const { return td_.get(); }
   ast::Module* mod() { return &mod_; }
-  Context* ctx() { return &ctx_; }
-
-  /// Creates a new `ast::Node` owned by the Context. When the Context is
-  /// destructed, the `ast::Node` will also be destructed.
-  /// @param args the arguments to pass to the type constructor
-  /// @returns the node pointer
-  template <typename T, typename... ARGS>
-  T* create(ARGS&&... args) {
-    return ctx_.create<T>(std::forward<ARGS>(args)...);
-  }
 
  private:
-  Context ctx_;
+  void OnVariableBuilt(ast::Variable* var) override {
+    td_->RegisterVariableForTesting(var);
+  }
+
   ast::Module mod_;
   std::unique_ptr<TypeDeterminer> td_;
 };
@@ -1794,7 +1789,7 @@ TEST_P(Intrinsic_StorageTextureOperation, TextureLoadRo) {
   auto coords_type = get_coords_type(dim, &i32);
 
   ast::type::Type* texture_type =
-      ctx()->type_mgr().Get(std::make_unique<ast::type::StorageTextureType>(
+      ctx->type_mgr().Get(std::make_unique<ast::type::StorageTextureType>(
           dim, ast::AccessControl::kReadOnly, format));
 
   ast::ExpressionList call_params;
@@ -1891,184 +1886,9 @@ TEST_P(Intrinsic_SampledTextureOperation, TextureLoadSampled) {
   EXPECT_EQ(expr.result_type()->AsVector()->size(), 4u);
 }
 
-TEST_P(Intrinsic_SampledTextureOperation, TextureSample) {
-  auto dim = GetParam().dim;
-  auto type = GetParam().type;
-
-  auto s = subtype(type);
-  ast::type::F32Type f32;
-  auto sampler_type = std::make_unique<ast::type::SamplerType>(
-      ast::type::SamplerKind::kSampler);
-  auto coords_type = get_coords_type(dim, &f32);
-  auto texture_type =
-      std::make_unique<ast::type::SampledTextureType>(dim, s.get());
-
-  ast::ExpressionList call_params;
-
-  add_call_param("texture", texture_type.get(), &call_params);
-  add_call_param("sampler", sampler_type.get(), &call_params);
-  add_call_param("coords", coords_type.get(), &call_params);
-
-  ast::CallExpression expr(create<ast::IdentifierExpression>("textureSample"),
-                           call_params);
-
-  EXPECT_TRUE(td()->Determine());
-  EXPECT_TRUE(td()->DetermineResultType(&expr));
-
-  ASSERT_NE(expr.result_type(), nullptr);
-  ASSERT_TRUE(expr.result_type()->IsVector());
-  if (type == TextureType::kF32) {
-    EXPECT_TRUE(expr.result_type()->AsVector()->type()->IsF32());
-  } else if (type == TextureType::kI32) {
-    EXPECT_TRUE(expr.result_type()->AsVector()->type()->IsI32());
-  } else {
-    EXPECT_TRUE(expr.result_type()->AsVector()->type()->IsU32());
-  }
-  EXPECT_EQ(expr.result_type()->AsVector()->size(), 4u);
-}
-
-TEST_P(Intrinsic_SampledTextureOperation, TextureSampleLevel) {
-  auto dim = GetParam().dim;
-  auto type = GetParam().type;
-
-  ast::type::F32Type f32;
-  auto s = subtype(type);
-  auto sampler_type = std::make_unique<ast::type::SamplerType>(
-      ast::type::SamplerKind::kSampler);
-  auto coords_type = get_coords_type(dim, &f32);
-  auto texture_type =
-      std::make_unique<ast::type::SampledTextureType>(dim, s.get());
-
-  ast::ExpressionList call_params;
-
-  add_call_param("texture", texture_type.get(), &call_params);
-  add_call_param("sampler", sampler_type.get(), &call_params);
-  add_call_param("coords", coords_type.get(), &call_params);
-  add_call_param("lod", &f32, &call_params);
-
-  ast::CallExpression expr(
-      create<ast::IdentifierExpression>("textureSampleLevel"), call_params);
-
-  EXPECT_TRUE(td()->Determine());
-  EXPECT_TRUE(td()->DetermineResultType(&expr));
-
-  ASSERT_NE(expr.result_type(), nullptr);
-  ASSERT_TRUE(expr.result_type()->IsVector());
-  if (type == TextureType::kF32) {
-    EXPECT_TRUE(expr.result_type()->AsVector()->type()->IsF32());
-  } else if (type == TextureType::kI32) {
-    EXPECT_TRUE(expr.result_type()->AsVector()->type()->IsI32());
-  } else {
-    EXPECT_TRUE(expr.result_type()->AsVector()->type()->IsU32());
-  }
-  EXPECT_EQ(expr.result_type()->AsVector()->size(), 4u);
-}
-
-TEST_P(Intrinsic_SampledTextureOperation, TextureSampleBias) {
-  auto dim = GetParam().dim;
-  auto type = GetParam().type;
-
-  ast::type::F32Type f32;
-  auto s = subtype(type);
-  auto sampler_type = std::make_unique<ast::type::SamplerType>(
-      ast::type::SamplerKind::kSampler);
-  auto coords_type = get_coords_type(dim, &f32);
-  auto texture_type =
-      std::make_unique<ast::type::SampledTextureType>(dim, s.get());
-
-  ast::ExpressionList call_params;
-
-  add_call_param("texture", texture_type.get(), &call_params);
-  add_call_param("sampler", sampler_type.get(), &call_params);
-  add_call_param("coords", coords_type.get(), &call_params);
-  add_call_param("bias", &f32, &call_params);
-
-  ast::CallExpression expr(
-      create<ast::IdentifierExpression>("textureSampleBias"), call_params);
-
-  EXPECT_TRUE(td()->Determine());
-  EXPECT_TRUE(td()->DetermineResultType(&expr));
-
-  ASSERT_NE(expr.result_type(), nullptr);
-  ASSERT_TRUE(expr.result_type()->IsVector());
-  if (type == TextureType::kF32) {
-    EXPECT_TRUE(expr.result_type()->AsVector()->type()->IsF32());
-  } else if (type == TextureType::kI32) {
-    EXPECT_TRUE(expr.result_type()->AsVector()->type()->IsI32());
-  } else {
-    EXPECT_TRUE(expr.result_type()->AsVector()->type()->IsU32());
-  }
-  EXPECT_EQ(expr.result_type()->AsVector()->size(), 4u);
-}
-
 INSTANTIATE_TEST_SUITE_P(
     TypeDeterminerTest,
     Intrinsic_SampledTextureOperation,
-    testing::Values(
-        TextureTestParams{ast::type::TextureDimension::k1d, TextureType::kF32},
-        TextureTestParams{ast::type::TextureDimension::k1d, TextureType::kI32},
-        TextureTestParams{ast::type::TextureDimension::k1d, TextureType::kU32},
-        TextureTestParams{ast::type::TextureDimension::k1dArray,
-                          TextureType::kF32},
-        TextureTestParams{ast::type::TextureDimension::k1dArray,
-                          TextureType::kI32},
-        TextureTestParams{ast::type::TextureDimension::k1dArray,
-                          TextureType::kU32},
-        TextureTestParams{ast::type::TextureDimension::k2d, TextureType::kF32},
-        TextureTestParams{ast::type::TextureDimension::k2d, TextureType::kI32},
-        TextureTestParams{ast::type::TextureDimension::k2d, TextureType::kU32},
-        TextureTestParams{ast::type::TextureDimension::k2dArray,
-                          TextureType::kF32},
-        TextureTestParams{ast::type::TextureDimension::k2dArray,
-                          TextureType::kI32},
-        TextureTestParams{ast::type::TextureDimension::k2dArray,
-                          TextureType::kU32},
-        TextureTestParams{ast::type::TextureDimension::k3d, TextureType::kF32},
-        TextureTestParams{ast::type::TextureDimension::k3d, TextureType::kI32},
-        TextureTestParams{ast::type::TextureDimension::k3d, TextureType::kU32},
-        TextureTestParams{ast::type::TextureDimension::kCube,
-                          TextureType::kF32},
-        TextureTestParams{ast::type::TextureDimension::kCube,
-                          TextureType::kI32},
-        TextureTestParams{ast::type::TextureDimension::kCube,
-                          TextureType::kU32},
-        TextureTestParams{ast::type::TextureDimension::kCubeArray,
-                          TextureType::kF32},
-        TextureTestParams{ast::type::TextureDimension::kCubeArray,
-                          TextureType::kI32},
-        TextureTestParams{ast::type::TextureDimension::kCubeArray,
-                          TextureType::kU32}));
-
-using Intrinsic_DepthTextureOperation = Intrinsic_TextureOperation;
-TEST_P(Intrinsic_DepthTextureOperation, TextureSampleCompare) {
-  auto dim = GetParam().dim;
-
-  ast::type::F32Type f32;
-  auto sampler_type = std::make_unique<ast::type::SamplerType>(
-      ast::type::SamplerKind::kComparisonSampler);
-  auto coords_type = get_coords_type(dim, &f32);
-  auto texture_type = std::make_unique<ast::type::DepthTextureType>(dim);
-
-  ast::ExpressionList call_params;
-
-  add_call_param("texture", texture_type.get(), &call_params);
-  add_call_param("sampler_comparison", sampler_type.get(), &call_params);
-  add_call_param("coords", coords_type.get(), &call_params);
-  add_call_param("depth_reference", &f32, &call_params);
-
-  ast::CallExpression expr(
-      create<ast::IdentifierExpression>("textureSampleCompare"), call_params);
-
-  EXPECT_TRUE(td()->Determine());
-  EXPECT_TRUE(td()->DetermineResultType(&expr));
-
-  ASSERT_NE(expr.result_type(), nullptr);
-  EXPECT_TRUE(expr.result_type()->IsF32());
-}
-
-INSTANTIATE_TEST_SUITE_P(
-    TypeDeterminerTest,
-    Intrinsic_DepthTextureOperation,
     testing::Values(TextureTestParams{ast::type::TextureDimension::k2d},
                     TextureTestParams{ast::type::TextureDimension::k2dArray},
                     TextureTestParams{ast::type::TextureDimension::kCube},
@@ -2403,6 +2223,7 @@ INSTANTIATE_TEST_SUITE_P(
         IntrinsicData{"textureSampleBias", ast::Intrinsic::kTextureSampleBias},
         IntrinsicData{"textureSampleCompare",
                       ast::Intrinsic::kTextureSampleCompare},
+        IntrinsicData{"textureSampleGrad", ast::Intrinsic::kTextureSampleGrad},
         IntrinsicData{"textureSampleLevel",
                       ast::Intrinsic::kTextureSampleLevel},
         IntrinsicData{"trunc", ast::Intrinsic::kTrunc}));
@@ -4531,6 +4352,239 @@ TEST_F(TypeDeterminerTest, Function_EntryPoints_StageDecoration) {
 
   EXPECT_TRUE(ep_1->ancestor_entry_points().empty());
   EXPECT_TRUE(ep_2->ancestor_entry_points().empty());
+}
+
+using TypeDeterminerTextureIntrinsicTest =
+    TypeDeterminerTestWithParam<ast::intrinsic::test::TextureOverloadCase>;
+
+INSTANTIATE_TEST_SUITE_P(
+    TypeDeterminerTest,
+    TypeDeterminerTextureIntrinsicTest,
+    testing::ValuesIn(ast::intrinsic::test::TextureOverloadCase::ValidCases()));
+
+std::string to_str(const std::string& function,
+                   const ast::intrinsic::TextureSignature* sig) {
+  struct Parameter {
+    size_t idx;
+    std::string name;
+  };
+  std::vector<Parameter> params;
+  auto maybe_add_param = [&params](size_t idx, const char* name) {
+    if (idx != ast::intrinsic::TextureSignature::Parameters::kNotUsed) {
+      params.emplace_back(Parameter{idx, name});
+    }
+  };
+  maybe_add_param(sig->params.idx.array_index, "array_index");
+  maybe_add_param(sig->params.idx.bias, "bias");
+  maybe_add_param(sig->params.idx.coords, "coords");
+  maybe_add_param(sig->params.idx.depth_ref, "depth_ref");
+  maybe_add_param(sig->params.idx.ddx, "ddx");
+  maybe_add_param(sig->params.idx.ddy, "ddy");
+  maybe_add_param(sig->params.idx.level, "level");
+  maybe_add_param(sig->params.idx.offset, "offset");
+  maybe_add_param(sig->params.idx.sampler, "sampler");
+  maybe_add_param(sig->params.idx.texture, "texture");
+  std::sort(
+      params.begin(), params.end(),
+      [](const Parameter& a, const Parameter& b) { return a.idx < b.idx; });
+
+  std::stringstream out;
+  out << function << "(";
+  bool first = true;
+  for (auto& param : params) {
+    if (!first) {
+      out << ", ";
+    }
+    out << param.name;
+    first = false;
+  }
+  out << ")";
+  return out.str();
+}
+
+const char* expected_texture_overload(
+    ast::intrinsic::test::ValidTextureOverload overload) {
+  using ValidTextureOverload = ast::intrinsic::test::ValidTextureOverload;
+  switch (overload) {
+    case ValidTextureOverload::kSample1dF32:
+      return "textureSample(texture, sampler, coords)";
+    case ValidTextureOverload::kSample1dArrayF32:
+      return "textureSample(texture, sampler, coords, array_index)";
+    case ValidTextureOverload::kSample2dF32:
+      return "textureSample(texture, sampler, coords)";
+    case ValidTextureOverload::kSample2dOffsetF32:
+      return "textureSample(texture, sampler, coords, offset)";
+    case ValidTextureOverload::kSample2dArrayF32:
+      return "textureSample(texture, sampler, coords, array_index)";
+    case ValidTextureOverload::kSample2dArrayOffsetF32:
+      return "textureSample(texture, sampler, coords, array_index, offset)";
+    case ValidTextureOverload::kSample3dF32:
+      return "textureSample(texture, sampler, coords)";
+    case ValidTextureOverload::kSample3dOffsetF32:
+      return "textureSample(texture, sampler, coords, offset)";
+    case ValidTextureOverload::kSampleCubeF32:
+      return "textureSample(texture, sampler, coords)";
+    case ValidTextureOverload::kSampleCubeArrayF32:
+      return "textureSample(texture, sampler, coords, array_index)";
+    case ValidTextureOverload::kSampleDepth2dF32:
+      return "textureSample(texture, sampler, coords)";
+    case ValidTextureOverload::kSampleDepth2dOffsetF32:
+      return "textureSample(texture, sampler, coords, offset)";
+    case ValidTextureOverload::kSampleDepth2dArrayF32:
+      return "textureSample(texture, sampler, coords, array_index)";
+    case ValidTextureOverload::kSampleDepth2dArrayOffsetF32:
+      return "textureSample(texture, sampler, coords, array_index, offset)";
+    case ValidTextureOverload::kSampleDepthCubeF32:
+      return "textureSample(texture, sampler, coords)";
+    case ValidTextureOverload::kSampleDepthCubeArrayF32:
+      return "textureSample(texture, sampler, coords, array_index)";
+    case ValidTextureOverload::kSampleBias2dF32:
+      return "textureSampleBias(texture, sampler, coords, bias)";
+    case ValidTextureOverload::kSampleBias2dOffsetF32:
+      return "textureSampleBias(texture, sampler, coords, bias, offset)";
+    case ValidTextureOverload::kSampleBias2dArrayF32:
+      return "textureSampleBias(texture, sampler, coords, array_index, "
+             "bias)";
+    case ValidTextureOverload::kSampleBias2dArrayOffsetF32:
+      return "textureSampleBias(texture, sampler, coords, array_index, "
+             "bias, offset)";
+    case ValidTextureOverload::kSampleBias3dF32:
+      return "textureSampleBias(texture, sampler, coords, bias)";
+    case ValidTextureOverload::kSampleBias3dOffsetF32:
+      return "textureSampleBias(texture, sampler, coords, bias, offset)";
+    case ValidTextureOverload::kSampleBiasCubeF32:
+      return "textureSampleBias(texture, sampler, coords, bias)";
+    case ValidTextureOverload::kSampleBiasCubeArrayF32:
+      return "textureSampleBias(texture, sampler, coords, array_index, "
+             "bias)";
+    case ValidTextureOverload::kSampleLevel2dF32:
+      return "textureSampleLevel(texture, sampler, coords, level)";
+    case ValidTextureOverload::kSampleLevel2dOffsetF32:
+      return "textureSampleLevel(texture, sampler, coords, level, offset)";
+    case ValidTextureOverload::kSampleLevel2dArrayF32:
+      return "textureSampleLevel(texture, sampler, coords, array_index, "
+             "level)";
+    case ValidTextureOverload::kSampleLevel2dArrayOffsetF32:
+      return "textureSampleLevel(texture, sampler, coords, array_index, "
+             "level, offset)";
+    case ValidTextureOverload::kSampleLevel3dF32:
+      return "textureSampleLevel(texture, sampler, coords, level)";
+    case ValidTextureOverload::kSampleLevel3dOffsetF32:
+      return "textureSampleLevel(texture, sampler, coords, level, offset)";
+    case ValidTextureOverload::kSampleLevelCubeF32:
+      return "textureSampleLevel(texture, sampler, coords, level)";
+    case ValidTextureOverload::kSampleLevelCubeArrayF32:
+      return "textureSampleLevel(texture, sampler, coords, array_index, "
+             "level)";
+    case ValidTextureOverload::kSampleLevelDepth2dF32:
+      return "textureSampleLevel(texture, sampler, coords, level)";
+    case ValidTextureOverload::kSampleLevelDepth2dOffsetF32:
+      return "textureSampleLevel(texture, sampler, coords, level, offset)";
+    case ValidTextureOverload::kSampleLevelDepth2dArrayF32:
+      return "textureSampleLevel(texture, sampler, coords, array_index, level)";
+    case ValidTextureOverload::kSampleLevelDepth2dArrayOffsetF32:
+      return "textureSampleLevel(texture, sampler, coords, array_index, level, "
+             "offset)";
+    case ValidTextureOverload::kSampleLevelDepthCubeF32:
+      return "textureSampleLevel(texture, sampler, coords, level)";
+    case ValidTextureOverload::kSampleLevelDepthCubeArrayF32:
+      return "textureSampleLevel(texture, sampler, coords, array_index, "
+             "level)";
+    case ValidTextureOverload::kSampleGrad2dF32:
+      return "textureSampleGrad(texture, sampler, coords, ddx, ddy)";
+    case ValidTextureOverload::kSampleGrad2dOffsetF32:
+      return "textureSampleGrad(texture, sampler, coords, ddx, ddy, "
+             "offset)";
+    case ValidTextureOverload::kSampleGrad2dArrayF32:
+      return "textureSampleGrad(texture, sampler, coords, array_index, ddx, "
+             "ddy)";
+    case ValidTextureOverload::kSampleGrad2dArrayOffsetF32:
+      return "textureSampleGrad(texture, sampler, coords, array_index, ddx, "
+             "ddy, offset)";
+    case ValidTextureOverload::kSampleGrad3dF32:
+      return "textureSampleGrad(texture, sampler, coords, ddx, ddy)";
+    case ValidTextureOverload::kSampleGrad3dOffsetF32:
+      return "textureSampleGrad(texture, sampler, coords, ddx, ddy, "
+             "offset)";
+    case ValidTextureOverload::kSampleGradCubeF32:
+      return "textureSampleGrad(texture, sampler, coords, ddx, ddy)";
+    case ValidTextureOverload::kSampleGradCubeArrayF32:
+      return "textureSampleGrad(texture, sampler, coords, array_index, ddx, "
+             "ddy)";
+    case ValidTextureOverload::kSampleGradDepth2dF32:
+      return "textureSampleCompare(texture, sampler, coords, depth_ref)";
+    case ValidTextureOverload::kSampleGradDepth2dOffsetF32:
+      return "textureSampleCompare(texture, sampler, coords, depth_ref, "
+             "offset)";
+    case ValidTextureOverload::kSampleGradDepth2dArrayF32:
+      return "textureSampleCompare(texture, sampler, coords, array_index, "
+             "depth_ref)";
+    case ValidTextureOverload::kSampleGradDepth2dArrayOffsetF32:
+      return "textureSampleCompare(texture, sampler, coords, array_index, "
+             "depth_ref, offset)";
+    case ValidTextureOverload::kSampleGradDepthCubeF32:
+      return "textureSampleCompare(texture, sampler, coords, depth_ref)";
+    case ValidTextureOverload::kSampleGradDepthCubeArrayF32:
+      return "textureSampleCompare(texture, sampler, coords, array_index, "
+             "depth_ref)";
+  }
+  return "<unmatched texture overload>";
+}
+
+TEST_P(TypeDeterminerTextureIntrinsicTest, Call) {
+  auto param = GetParam();
+
+  ast::type::Type* datatype = nullptr;
+  switch (param.texture_data_type) {
+    case ast::intrinsic::test::TextureDataType::kF32:
+      datatype = ty.f32;
+      break;
+    case ast::intrinsic::test::TextureDataType::kU32:
+      datatype = ty.u32;
+      break;
+    case ast::intrinsic::test::TextureDataType::kI32:
+      datatype = ty.i32;
+      break;
+  }
+
+  ast::type::SamplerType sampler_type{param.sampler_kind};
+  switch (param.texture_kind) {
+    case ast::intrinsic::test::TextureKind::kRegular:
+      Var("texture", ast::StorageClass::kNone,
+          ctx->type_mgr().Get<ast::type::SampledTextureType>(
+              param.texture_dimension, datatype));
+      break;
+
+    case ast::intrinsic::test::TextureKind::kDepth:
+      Var("texture", ast::StorageClass::kNone,
+          ctx->type_mgr().Get<ast::type::DepthTextureType>(
+              param.texture_dimension));
+      break;
+  }
+
+  Var("sampler", ast::StorageClass::kNone, &sampler_type);
+
+  auto* ident = Expr(param.function);
+  ast::CallExpression call{ident, param.args(this)};
+
+  EXPECT_TRUE(td()->DetermineResultType(&call)) << td()->error();
+
+  switch (param.texture_kind) {
+    case ast::intrinsic::test::TextureKind::kRegular:
+      ASSERT_TRUE(call.result_type()->IsVector());
+      EXPECT_EQ(call.result_type()->AsVector()->type(), datatype);
+      break;
+
+    case ast::intrinsic::test::TextureKind::kDepth:
+      EXPECT_EQ(call.result_type(), ty.f32);
+      break;
+  }
+
+  auto* sig = static_cast<const ast::intrinsic::TextureSignature*>(
+      ident->intrinsic_signature());
+
+  auto* expected = expected_texture_overload(param.overload);
+  EXPECT_EQ(to_str(param.function, sig), expected);
 }
 
 }  // namespace
