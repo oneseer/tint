@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a05dacc0_830ba086",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-17T14:08:22Z",
+      "side": 1,
+      "message": "Both of those examples are invalid WGSL and should be added to the validator. See https://gpuweb.github.io/gpuweb/wgsl#type-constructor-expr for the set of allowed conversions",
+      "revId": "39fab5fe646666c81a6bf7a7574d42aeeb7e332e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
