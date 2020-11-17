@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a355a916_687cec30",
+        "filename": "src/ast/builder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-17T14:29:12Z",
+      "side": 1,
+      "message": "Sigh, I really screwed up the matrix constructor given it ended up being backwards to WGSL.",
+      "revId": "f3d80ee9d6fd7abc9d571bdfb5013d377e86b5f9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
