@@ -161,6 +161,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cf184b1_30984cf4",
+        "filename": "src/ast/builder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-11-17T09:27:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd4ff228_670ae8ea",
+      "range": {
+        "startLine": 47,
+        "startChar": 14,
+        "endLine": 47,
+        "endChar": 18
+      },
+      "revId": "632311759f0a342b223e8b5f77a5d9c7c6747f16",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a6b8d7a8_fffe27ad",
@@ -227,6 +251,24 @@
       "side": 1,
       "message": "Can you add a comment before these to mention that that is what they\u0027re for?",
       "parentUuid": "5c8e2a31_2099b9e5",
+      "revId": "632311759f0a342b223e8b5f77a5d9c7c6747f16",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e62a59f_17619de3",
+        "filename": "src/ast/builder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-11-17T09:27:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5522b25c_114088f8",
       "revId": "632311759f0a342b223e8b5f77a5d9c7c6747f16",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
