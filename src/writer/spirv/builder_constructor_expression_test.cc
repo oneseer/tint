@@ -1264,6 +1264,31 @@ TEST_F(SpvBuilderConstructorTest, Type_Convert_Vectors_U32_to_F32) {
 )");
 }
 
+TEST_F(SpvBuilderConstructorTest, Type_Convert_Vec2f32_u32_To_Vec3f32) {
+  auto* cast = vec3<f32>(vec2<f32>(1.f, 2.f), 3u);
+
+  ASSERT_TRUE(td.DetermineResultType(cast)) << td.error();
+
+  b.push_function(Function{});
+  EXPECT_EQ(b.GenerateExpression(cast), 12u) << b.error();
+
+  EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeFloat 32
+%1 = OpTypeVector %2 3
+%3 = OpTypeVector %2 2
+%4 = OpConstant %2 1
+%5 = OpConstant %2 2
+%6 = OpConstantComposite %3 %4 %5
+%9 = OpTypeInt 32 0
+%10 = OpConstant %9 3
+)");
+  EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()),
+            R"(%7 = OpCompositeExtract %2 %6 0
+%8 = OpCompositeExtract %2 %6 1
+%11 = OpConvertUToF %2 %10
+%12 = OpCompositeConstruct %1 %7 %8 %11
+)");
+}
+
 TEST_F(SpvBuilderConstructorTest,
        IsConstructorConst_GlobalVectorWithAllConstConstructors) {
   // vec3<f32>(1.0, 2.0, 3.0)  -> true
