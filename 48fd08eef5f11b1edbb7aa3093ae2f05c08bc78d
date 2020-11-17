@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e9b3061_40f8e185",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-11-17T17:33:42Z",
+      "side": 1,
+      "message": "Fixed the SPIR-V assembly in tests to fix the bots.\nKeeping the +2. \n",
+      "revId": "48fd08eef5f11b1edbb7aa3093ae2f05c08bc78d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
