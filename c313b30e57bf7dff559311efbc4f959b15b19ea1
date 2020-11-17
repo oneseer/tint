@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4021326_ef8f1475",
+        "filename": "src/ast/builder.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-17T14:10:42Z",
+      "side": 1,
+      "message": "Ah, much nicer using the typedef here.",
+      "revId": "c313b30e57bf7dff559311efbc4f959b15b19ea1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
