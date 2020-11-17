@@ -957,7 +957,7 @@ bool TypeDeterminer::DetermineMemberAccessor(
     }
 
     if (ret == nullptr) {
-      set_error(expr->source(), "struct member " + name + " not found");
+      set_error(expr->source(), "v-0007: struct member " + name + " not found");
       return false;
     }
 

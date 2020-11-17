@@ -9,4 +9,3 @@ runtime-array-not-last.fail.wgsl
 self-recursion-v2.fail.wgsl
 self-recursion.fail.wgsl
 struct-member-def-before-use-v3.fail.wgsl
-struct-use-before-def.fail.wgsl
