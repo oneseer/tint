@@ -88,6 +88,24 @@
       "parentUuid": "d8eecad5_ebdf85c4",
       "revId": "2733c2693bb2a32d52140ddeaf9e26998d4f540a",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8d972b0_ae468924",
+        "filename": "DEPS",
+        "patchSetId": 4
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1000139
+      },
+      "writtenOn": "2020-11-17T14:50:05Z",
+      "side": 1,
+      "message": "If you hold it right, it\u0027s (likely) possible that googlers don\u0027t need system xcode. Chromium/mac uses hermetic xcode for googlers automatically. It means you can\u0027t use nib files, but if you don\u0027t do that it should be reasonably easy to set up. If you\u0027re interested in that, you can file a bug for it, cc me, and we can try to figure it out together. I know the chromium/mac setup for it very well (and the bot side decently well).",
+      "parentUuid": "0c7cc15e_43790a4e",
+      "revId": "2733c2693bb2a32d52140ddeaf9e26998d4f540a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
