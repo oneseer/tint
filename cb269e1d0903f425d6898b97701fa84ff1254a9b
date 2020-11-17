@@ -16,6 +16,29 @@
       "message": "Rebased, ready for review.",
       "revId": "cb269e1d0903f425d6898b97701fa84ff1254a9b",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9aff99f3_8d591103",
+        "filename": "src/writer/msl/generator_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-11-17T14:12:39Z",
+      "side": 1,
+      "message": "dneto\u0027s comment applies here too:\nhttps://dawn-review.googlesource.com/c/tint/+/32420/comment/66d9f40b_061b8ab9/",
+      "range": {
+        "startLine": 93,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 42
+      },
+      "revId": "cb269e1d0903f425d6898b97701fa84ff1254a9b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
