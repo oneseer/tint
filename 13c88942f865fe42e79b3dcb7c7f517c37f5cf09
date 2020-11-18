@@ -16,6 +16,57 @@
       "message": "Note - this is \u0027just\u0027 the f32 texture types.\nI\u0027ll add some basic coverage for i32 and u32 once this has landed.",
       "revId": "13c88942f865fe42e79b3dcb7c7f517c37f5cf09",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ee53fa5_e176c05c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-18T19:06:00Z",
+      "side": 1,
+      "message": "lgtm w/ nits.",
+      "revId": "13c88942f865fe42e79b3dcb7c7f517c37f5cf09",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5287054_b2f077f8",
+        "filename": "src/ast/intrinsic.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-18T19:06:00Z",
+      "side": 1,
+      "message": "nit: \u0027for the ...\u0027",
+      "revId": "13c88942f865fe42e79b3dcb7c7f517c37f5cf09",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8b9e2dd_9e4ec5a2",
+        "filename": "src/inspector/inspector_test.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 559,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-18T19:06:00Z",
+      "side": 1,
+      "message": "Isn\u0027t this:\n\n```\nauto* call_expr \u003d Call(\"textureSample\", texture_name, sampler_name, coords_name, array_index);\n```",
+      "revId": "13c88942f865fe42e79b3dcb7c7f517c37f5cf09",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
