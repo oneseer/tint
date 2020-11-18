@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cda76d4f_d9f78f2a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-18T18:20:15Z",
+      "side": 1,
+      "message": "nit: \u0027last in a struct\u0027\n\nMaybe add something along the lines that this CL adds disabled tests to validate v-0015.",
+      "revId": "4e31225ff835b4d3d1d8136833dc1681acec0523",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1251f554_9738f432",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-18T18:20:15Z",
+      "side": 1,
+      "message": "lgtm w/ nit.",
+      "revId": "4e31225ff835b4d3d1d8136833dc1681acec0523",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
