@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6c812c9_f9123619",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-11-18T22:17:20Z",
+      "side": 1,
+      "message": "This doesn\u0027t have independent tests. It will be tested starting with the next descendant PR that tests declaration of the sampler and texture variables.",
+      "revId": "7f9c0694d75f0ebbf406ac7fe6e3cfed21ed455c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
