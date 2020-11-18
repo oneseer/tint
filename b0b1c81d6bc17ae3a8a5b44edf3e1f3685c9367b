@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d061fcdb_f67ec268",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-11-18T19:30:53Z",
+      "side": 1,
+      "message": "What an awesome change! It\u0027s exactly how I\u0027d write this!",
+      "revId": "b0b1c81d6bc17ae3a8a5b44edf3e1f3685c9367b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
