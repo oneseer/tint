@@ -86,6 +86,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "70c0b4d4_c6761718",
+        "filename": "src/ast/intrinsic.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-11-18T20:24:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d5287054_b2f077f8",
+      "revId": "13c88942f865fe42e79b3dcb7c7f517c37f5cf09",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d2b6a473_3a703b70",
@@ -99,6 +117,24 @@
       "writtenOn": "2020-11-18T19:33:59Z",
       "side": 1,
       "message": "you can also sample i32 and u32?\n\nI\u0027d like to see at least one example each of those.\nAnd then \"ValidTextureOverload\" should be \"ValidTextureOverloadExamples\".\n(I\u0027d normally say \"sample\" but that\u0027s overloaded here!)",
+      "revId": "13c88942f865fe42e79b3dcb7c7f517c37f5cf09",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5293684c_375fbfaf",
+        "filename": "src/ast/intrinsic_texture_helper_test.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-11-18T20:24:53Z",
+      "side": 1,
+      "message": "Yes - see my earlier comment: https://dawn-review.googlesource.com/c/tint/+/32985/10#message-6e2d9f2bf91f5ff229c41fb36b1c0819a0624770.",
+      "parentUuid": "d2b6a473_3a703b70",
       "revId": "13c88942f865fe42e79b3dcb7c7f517c37f5cf09",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -120,6 +156,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "da0c27d2_b6b51654",
+        "filename": "src/inspector/inspector_test.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 559,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-11-18T20:24:53Z",
+      "side": 1,
+      "message": "It is, but this code isn\u0027t using the new ast::Builder yet.",
+      "parentUuid": "d8b9e2dd_9e4ec5a2",
+      "revId": "13c88942f865fe42e79b3dcb7c7f517c37f5cf09",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1c6dc888_6fab1c0d",
@@ -133,6 +187,24 @@
       "writtenOn": "2020-11-18T19:33:59Z",
       "side": 1,
       "message": "Instead of a comment unreachable, please set an error and return false.",
+      "revId": "13c88942f865fe42e79b3dcb7c7f517c37f5cf09",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1e91948_4553c35b",
+        "filename": "src/type_determiner.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 651,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-11-18T20:24:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c6dc888_6fab1c0d",
       "revId": "13c88942f865fe42e79b3dcb7c7f517c37f5cf09",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -154,6 +226,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d717cdfd_d506b6e7",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1907,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-11-18T20:24:53Z",
+      "side": 1,
+      "message": "Ack. Will change once we get to implementing that.",
+      "parentUuid": "f7795193_adab0137",
+      "revId": "13c88942f865fe42e79b3dcb7c7f517c37f5cf09",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "026633f6_e5f738ca",
@@ -171,6 +261,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b49119b_35c935d2",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1932,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-11-18T20:24:53Z",
+      "side": 1,
+      "message": "Ack. Will change once we get to implementing that.",
+      "parentUuid": "026633f6_e5f738ca",
+      "revId": "13c88942f865fe42e79b3dcb7c7f517c37f5cf09",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "626abed4_9910fff2",
@@ -184,6 +292,24 @@
       "writtenOn": "2020-11-18T19:33:59Z",
       "side": 1,
       "message": "Texture sampling in WGSL only uses floating point coordinates. So this could be simplified.",
+      "revId": "13c88942f865fe42e79b3dcb7c7f517c37f5cf09",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1baa3ea7_e5949252",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1948,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-11-18T20:24:53Z",
+      "side": 1,
+      "message": "I know. Trouble is, acquiring a f32 type isn\u0027t really that simple - it involves a call to the type manager, constructing a temporary that\u0027ll likely get thrown away again, and worse still, possibly mutating the list of types in a writer, which might need to become thread safe.\n\nThis (at least to me) is just as, if not more readable, and bonus points - its future proof if we later support integer coordinates / half floats.",
+      "parentUuid": "626abed4_9910fff2",
       "revId": "13c88942f865fe42e79b3dcb7c7f517c37f5cf09",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
