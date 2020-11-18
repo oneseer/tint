@@ -142,6 +142,12 @@ class Variable : public Node {
   /// @returns the expression as a decorated variable
   const DecoratedVariable* AsDecorated() const;
 
+  /// Clones this node and all transitive child nodes using the `CloneContext`
+  /// `ctx`.
+  /// @param ctx the clone context
+  /// @return the newly cloned node
+  Variable* Clone(CloneContext* ctx) const override;
+
   /// @returns true if the name and path are both present
   bool IsValid() const override;
 

@@ -14,6 +14,9 @@
 
 #include "src/ast/type/void_type.h"
 
+#include "src/ast/clone_context.h"
+#include "src/ast/module.h"
+
 namespace tint {
 namespace ast {
 namespace type {
@@ -30,6 +33,10 @@ bool VoidType::IsVoid() const {
 
 std::string VoidType::type_name() const {
   return "__void";
+}
+
+VoidType* VoidType::Clone(CloneContext* ctx) const {
+  return ctx->mod->create<VoidType>();
 }
 
 }  // namespace type
