@@ -43,6 +43,12 @@ class SampledTextureType : public TextureType {
   /// @returns the name for this type
   std::string type_name() const override;
 
+  /// Clones this type and all transitive type nodes using the `CloneContext`
+  /// `ctx`.
+  /// @param ctx the clone context
+  /// @return the newly cloned type
+  SampledTextureType* Clone(CloneContext* ctx) const override;
+
  private:
   Type* type_ = nullptr;
 };

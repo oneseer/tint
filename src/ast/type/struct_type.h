@@ -61,6 +61,12 @@ class StructType : public Type {
   ///          0 for non-host shareable types.
   uint64_t BaseAlignment(MemoryLayout mem_layout) const override;
 
+  /// Clones this type and all transitive type nodes using the `CloneContext`
+  /// `ctx`.
+  /// @param ctx the clone context
+  /// @return the newly cloned type
+  StructType* Clone(CloneContext* ctx) const override;
+
  private:
   std::string name_;
   Struct* struct_ = nullptr;

@@ -14,6 +14,9 @@
 
 #include "src/ast/type/pointer_type.h"
 
+#include "src/ast/clone_context.h"
+#include "src/ast/module.h"
+
 namespace tint {
 namespace ast {
 namespace type {
@@ -32,6 +35,10 @@ std::string PointerType::type_name() const {
 }
 
 PointerType::~PointerType() = default;
+
+PointerType* PointerType::Clone(CloneContext* ctx) const {
+  return ctx->mod->create<PointerType>(ctx->Clone(subtype_), storage_class_);
+}
 
 }  // namespace type
 }  // namespace ast
