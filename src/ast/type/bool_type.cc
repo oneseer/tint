@@ -14,6 +14,9 @@
 
 #include "src/ast/type/bool_type.h"
 
+#include "src/ast/clone_context.h"
+#include "src/ast/module.h"
+
 namespace tint {
 namespace ast {
 namespace type {
@@ -28,6 +31,10 @@ bool BoolType::IsBool() const {
 
 std::string BoolType::type_name() const {
   return "__bool";
+}
+
+BoolType* BoolType::Clone(CloneContext* ctx) const {
+  return ctx->mod->create<BoolType>();
 }
 
 }  // namespace type

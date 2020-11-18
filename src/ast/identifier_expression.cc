@@ -14,6 +14,9 @@
 
 #include "src/ast/identifier_expression.h"
 
+#include "src/ast/clone_context.h"
+#include "src/ast/module.h"
+
 namespace tint {
 namespace ast {
 
@@ -30,6 +33,10 @@ IdentifierExpression::~IdentifierExpression() = default;
 
 bool IdentifierExpression::IsIdentifier() const {
   return true;
+}
+
+IdentifierExpression* IdentifierExpression::Clone(CloneContext* ctx) const {
+  return ctx->mod->create<IdentifierExpression>(ctx->Clone(source()), name_);
 }
 
 bool IdentifierExpression::IsValid() const {

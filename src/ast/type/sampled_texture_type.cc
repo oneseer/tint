@@ -17,6 +17,9 @@
 #include <cassert>
 #include <sstream>
 
+#include "src/ast/clone_context.h"
+#include "src/ast/module.h"
+
 namespace tint {
 namespace ast {
 namespace type {
@@ -38,6 +41,10 @@ std::string SampledTextureType::type_name() const {
   std::ostringstream out;
   out << "__sampled_texture_" << dim() << type_->type_name();
   return out.str();
+}
+
+SampledTextureType* SampledTextureType::Clone(CloneContext* ctx) const {
+  return ctx->mod->create<SampledTextureType>(dim(), ctx->Clone(type_));
 }
 
 }  // namespace type

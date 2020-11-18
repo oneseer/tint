@@ -14,6 +14,9 @@
 
 #include "src/ast/access_decoration.h"
 
+#include "src/ast/clone_context.h"
+#include "src/ast/module.h"
+
 namespace tint {
 namespace ast {
 
@@ -35,6 +38,14 @@ bool AccessDecoration::IsAccess() const {
 void AccessDecoration::to_str(std::ostream& out, size_t indent) const {
   make_indent(out, indent);
   out << "AccessDecoration{" << value_ << "}" << std::endl;
+}
+
+/// Clones this node and all transitive child nodes using the `CloneContext`
+/// `ctx`.
+/// @param ctx the clone context
+/// @return the newly cloned node
+AccessDecoration* AccessDecoration::Clone(CloneContext* ctx) const {
+  return ctx->mod->create<AccessDecoration>(value_, ctx->Clone(source()));
 }
 
 }  // namespace ast
