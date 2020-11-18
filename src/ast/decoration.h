@@ -31,6 +31,7 @@ enum class DecorationKind {
   kFunction,
   kStruct,
   kStructMember,
+  kType,
   kVariable
 };
 

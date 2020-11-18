@@ -29,6 +29,8 @@ std::ostream& operator<<(std::ostream& out, DecorationKind data) {
       return out << "struct";
     case DecorationKind::kStructMember:
       return out << "struct member";
+    case DecorationKind::kType:
+      return out << "type";
     case DecorationKind::kVariable:
       return out << "variable";
   }
