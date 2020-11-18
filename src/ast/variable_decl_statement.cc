@@ -14,6 +14,9 @@
 
 #include "src/ast/variable_decl_statement.h"
 
+#include "src/ast/clone_context.h"
+#include "src/ast/module.h"
+
 namespace tint {
 namespace ast {
 
@@ -32,6 +35,11 @@ VariableDeclStatement::~VariableDeclStatement() = default;
 
 bool VariableDeclStatement::IsVariableDecl() const {
   return true;
+}
+
+VariableDeclStatement* VariableDeclStatement::Clone(CloneContext* ctx) const {
+  return ctx->mod->create<VariableDeclStatement>(ctx->Clone(source()),
+                                                 ctx->Clone(variable_));
 }
 
 bool VariableDeclStatement::IsValid() const {

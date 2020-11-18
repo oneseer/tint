@@ -14,6 +14,9 @@
 
 #include "src/ast/type/sampler_type.h"
 
+#include "src/ast/clone_context.h"
+#include "src/ast/module.h"
+
 namespace tint {
 namespace ast {
 namespace type {
@@ -43,6 +46,10 @@ bool SamplerType::IsSampler() const {
 std::string SamplerType::type_name() const {
   return std::string("__sampler_") +
          (kind_ == SamplerKind::kSampler ? "sampler" : "comparison");
+}
+
+SamplerType* SamplerType::Clone(CloneContext* ctx) const {
+  return ctx->mod->create<SamplerType>(kind_);
 }
 
 }  // namespace type

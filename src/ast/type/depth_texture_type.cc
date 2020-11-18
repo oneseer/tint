@@ -17,6 +17,9 @@
 #include <cassert>
 #include <sstream>
 
+#include "src/ast/clone_context.h"
+#include "src/ast/module.h"
+
 namespace tint {
 namespace ast {
 namespace type {
@@ -49,6 +52,10 @@ std::string DepthTextureType::type_name() const {
   std::ostringstream out;
   out << "__depth_texture_" << dim();
   return out.str();
+}
+
+DepthTextureType* DepthTextureType::Clone(CloneContext* ctx) const {
+  return ctx->mod->create<DepthTextureType>(dim());
 }
 
 }  // namespace type
