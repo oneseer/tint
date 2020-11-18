@@ -51,11 +51,11 @@ TEST_F(ValidatorTypeTest, RuntimeArrayIsLast_Pass) {
   auto* st = create<ast::Struct>(decos, members);
   ast::type::StructType struct_type("Foo", st);
 
-  // mod()->AddConstructedType(&struct_type);
-  // EXPECT_TRUE(v()->ValidateConstructedTypes(mod()->constructed_types()));
+  mod()->AddConstructedType(&struct_type);
+  EXPECT_TRUE(v()->ValidateConstructedTypes(mod()->constructed_types()));
 }
 
-TEST_F(ValidatorTypeTest, DISABLED_RuntimeArrayIsNotLast_Fail) {
+TEST_F(ValidatorTypeTest, RuntimeArrayIsNotLast_Fail) {
   // struct Foo {
   //   rt: array<f32>;
   //   vf: f32;
@@ -78,10 +78,10 @@ TEST_F(ValidatorTypeTest, DISABLED_RuntimeArrayIsNotLast_Fail) {
   ast::type::StructType struct_type("Foo", st);
 
   mod()->AddConstructedType(&struct_type);
-  // EXPECT_FALSE(v()->ValidateConstructedTypes(mod()->constructed_types()));
-  // EXPECT_EQ(v()->error(),
-  //           "12:34: v-0015: runtime arrays may only appear as the last member
-  //           " "of a struct: 'rt'");
+  EXPECT_FALSE(v()->ValidateConstructedTypes(mod()->constructed_types()));
+  EXPECT_EQ(v()->error(),
+            "12:34: v-0015: runtime arrays may only appear as the last member "
+            "of a struct: 'rt'");
 }
 }  // namespace
 }  // namespace tint
