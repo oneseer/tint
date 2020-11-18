@@ -17,6 +17,7 @@
 #include <assert.h>
 
 #include "src/ast/decorated_variable.h"
+#include "src/ast/module.h"
 
 namespace tint {
 namespace ast {
@@ -48,6 +49,11 @@ const DecoratedVariable* Variable::AsDecorated() const {
 
 bool Variable::IsDecorated() const {
   return false;
+}
+
+Variable* Variable::Clone(Module* mod) const {
+  return mod->create<Variable>(Node::Clone(mod, source()), name_,
+                               storage_class_, Node::Clone(mod, type_));
 }
 
 bool Variable::IsValid() const {

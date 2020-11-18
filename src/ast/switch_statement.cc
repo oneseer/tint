@@ -15,6 +15,7 @@
 #include "src/ast/switch_statement.h"
 
 #include "src/ast/case_statement.h"
+#include "src/ast/module.h"
 
 namespace tint {
 namespace ast {
@@ -36,6 +37,12 @@ bool SwitchStatement::IsSwitch() const {
 SwitchStatement::SwitchStatement(SwitchStatement&&) = default;
 
 SwitchStatement::~SwitchStatement() = default;
+
+SwitchStatement* SwitchStatement::Clone(Module* mod) const {
+  return mod->create<SwitchStatement>(Node::Clone(mod, source()),
+                                      Node::Clone(mod, condition_),
+                                      Node::Clone(mod, body_));
+}
 
 bool SwitchStatement::IsValid() const {
   if (condition_ == nullptr || !condition_->IsValid()) {

@@ -192,6 +192,11 @@ class Function : public Node {
   /// @returns the function body
   BlockStatement* body() { return body_; }
 
+  /// Clones this node and all transitive child nodes into the module |mod|.
+  /// @param mod the module to clone this node and children into
+  /// @return the newly cloned node
+  Function* Clone(Module* mod) const override;
+
   /// @returns true if the name and type are both present
   bool IsValid() const override;
 

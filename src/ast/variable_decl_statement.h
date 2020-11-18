@@ -50,6 +50,11 @@ class VariableDeclStatement : public Statement {
   /// @returns true if this is an variable statement
   bool IsVariableDecl() const override;
 
+  /// Clones this node and all transitive child nodes into the module |mod|.
+  /// @param mod the module to clone this node and children into
+  /// @return the newly cloned node
+  VariableDeclStatement* Clone(Module* mod) const override;
+
   /// @returns true if the node is valid
   bool IsValid() const override;
 

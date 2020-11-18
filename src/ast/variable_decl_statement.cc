@@ -14,6 +14,8 @@
 
 #include "src/ast/variable_decl_statement.h"
 
+#include "src/ast/module.h"
+
 namespace tint {
 namespace ast {
 
@@ -32,6 +34,11 @@ VariableDeclStatement::~VariableDeclStatement() = default;
 
 bool VariableDeclStatement::IsVariableDecl() const {
   return true;
+}
+
+VariableDeclStatement* VariableDeclStatement::Clone(Module* mod) const {
+  return mod->create<VariableDeclStatement>(Node::Clone(mod, source()),
+                                            variable_);
 }
 
 bool VariableDeclStatement::IsValid() const {

@@ -14,6 +14,8 @@
 
 #include "src/ast/case_statement.h"
 
+#include "src/ast/module.h"
+
 namespace tint {
 namespace ast {
 
@@ -33,6 +35,12 @@ CaseStatement::~CaseStatement() = default;
 
 bool CaseStatement::IsCase() const {
   return true;
+}
+
+CaseStatement* CaseStatement::Clone(Module* mod) const {
+  return mod->create<CaseStatement>(Node::Clone(mod, source()),
+                                    Node::Clone(mod, selectors_),
+                                    Node::Clone(mod, body_));
 }
 
 bool CaseStatement::IsValid() const {

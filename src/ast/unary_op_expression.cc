@@ -14,6 +14,8 @@
 
 #include "src/ast/unary_op_expression.h"
 
+#include "src/ast/module.h"
+
 namespace tint {
 namespace ast {
 
@@ -33,6 +35,11 @@ UnaryOpExpression::~UnaryOpExpression() = default;
 
 bool UnaryOpExpression::IsUnaryOp() const {
   return true;
+}
+
+UnaryOpExpression* UnaryOpExpression::Clone(Module* mod) const {
+  return mod->create<UnaryOpExpression>(Node::Clone(mod, source()), op_,
+                                        Node::Clone(mod, expr_));
 }
 
 bool UnaryOpExpression::IsValid() const {

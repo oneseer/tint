@@ -14,6 +14,8 @@
 
 #include "src/ast/else_statement.h"
 
+#include "src/ast/module.h"
+
 namespace tint {
 namespace ast {
 
@@ -36,6 +38,12 @@ ElseStatement::~ElseStatement() = default;
 
 bool ElseStatement::IsElse() const {
   return true;
+}
+
+ElseStatement* ElseStatement::Clone(Module* mod) const {
+  return mod->create<ElseStatement>(Node::Clone(mod, source()),
+                                    Node::Clone(mod, condition_),
+                                    Node::Clone(mod, body_));
 }
 
 bool ElseStatement::IsValid() const {

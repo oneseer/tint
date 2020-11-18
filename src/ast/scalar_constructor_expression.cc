@@ -14,6 +14,8 @@
 
 #include "src/ast/scalar_constructor_expression.h"
 
+#include "src/ast/module.h"
+
 namespace tint {
 namespace ast {
 
@@ -34,6 +36,12 @@ ScalarConstructorExpression::~ScalarConstructorExpression() = default;
 
 bool ScalarConstructorExpression::IsScalarConstructor() const {
   return true;
+}
+
+ScalarConstructorExpression* ScalarConstructorExpression::Clone(
+    Module* mod) const {
+  return mod->create<ScalarConstructorExpression>(Node::Clone(mod, source()),
+                                                  Node::Clone(mod, literal_));
 }
 
 bool ScalarConstructorExpression::IsValid() const {

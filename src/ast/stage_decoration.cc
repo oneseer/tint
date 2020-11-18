@@ -14,6 +14,8 @@
 
 #include "src/ast/stage_decoration.h"
 
+#include "src/ast/module.h"
+
 namespace tint {
 namespace ast {
 
@@ -35,6 +37,10 @@ bool StageDecoration::IsStage() const {
 void StageDecoration::to_str(std::ostream& out, size_t indent) const {
   make_indent(out, indent);
   out << "StageDecoration{" << stage_ << "}" << std::endl;
+}
+
+StageDecoration* StageDecoration::Clone(Module* mod) const {
+  return mod->create<StageDecoration>(stage_, Node::Clone(mod, source()));
 }
 
 }  // namespace ast

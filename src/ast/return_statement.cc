@@ -14,6 +14,8 @@
 
 #include "src/ast/return_statement.h"
 
+#include "src/ast/module.h"
+
 namespace tint {
 namespace ast {
 
@@ -33,6 +35,11 @@ ReturnStatement::~ReturnStatement() = default;
 
 bool ReturnStatement::IsReturn() const {
   return true;
+}
+
+ReturnStatement* ReturnStatement::Clone(Module* mod) const {
+  return mod->create<ReturnStatement>(Node::Clone(mod, source()),
+                                      Node::Clone(mod, value_));
 }
 
 bool ReturnStatement::IsValid() const {
