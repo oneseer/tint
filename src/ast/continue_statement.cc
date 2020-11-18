@@ -14,6 +14,8 @@
 
 #include "src/ast/continue_statement.h"
 
+#include "src/ast/module.h"
+
 namespace tint {
 namespace ast {
 
@@ -28,6 +30,10 @@ ContinueStatement::~ContinueStatement() = default;
 
 bool ContinueStatement::IsContinue() const {
   return true;
+}
+
+ContinueStatement* ContinueStatement::Clone(Module* mod) const {
+  return mod->create<ContinueStatement>(Node::Clone(mod, source()));
 }
 
 bool ContinueStatement::IsValid() const {

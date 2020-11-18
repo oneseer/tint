@@ -14,6 +14,8 @@
 
 #include "src/ast/loop_statement.h"
 
+#include "src/ast/module.h"
+
 namespace tint {
 namespace ast {
 
@@ -31,6 +33,12 @@ LoopStatement::~LoopStatement() = default;
 
 bool LoopStatement::IsLoop() const {
   return true;
+}
+
+LoopStatement* LoopStatement::Clone(Module* mod) const {
+  return mod->create<LoopStatement>(Node::Clone(mod, source()),
+                                    Node::Clone(mod, body_),
+                                    Node::Clone(mod, continuing_));
 }
 
 bool LoopStatement::IsValid() const {

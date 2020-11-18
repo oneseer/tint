@@ -14,6 +14,8 @@
 
 #include "src/ast/discard_statement.h"
 
+#include "src/ast/module.h"
+
 namespace tint {
 namespace ast {
 
@@ -25,6 +27,10 @@ DiscardStatement::~DiscardStatement() = default;
 
 bool DiscardStatement::IsDiscard() const {
   return true;
+}
+
+DiscardStatement* DiscardStatement::Clone(Module* mod) const {
+  return mod->create<DiscardStatement>(Node::Clone(mod, source()));
 }
 
 bool DiscardStatement::IsValid() const {

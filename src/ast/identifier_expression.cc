@@ -14,6 +14,8 @@
 
 #include "src/ast/identifier_expression.h"
 
+#include "src/ast/module.h"
+
 namespace tint {
 namespace ast {
 
@@ -30,6 +32,10 @@ IdentifierExpression::~IdentifierExpression() = default;
 
 bool IdentifierExpression::IsIdentifier() const {
   return true;
+}
+
+IdentifierExpression* IdentifierExpression::Clone(Module* mod) const {
+  return mod->create<IdentifierExpression>(Node::Clone(mod, source()), name_);
 }
 
 bool IdentifierExpression::IsValid() const {

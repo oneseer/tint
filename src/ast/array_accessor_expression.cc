@@ -14,6 +14,8 @@
 
 #include "src/ast/array_accessor_expression.h"
 
+#include "src/ast/module.h"
+
 namespace tint {
 namespace ast {
 
@@ -35,6 +37,11 @@ ArrayAccessorExpression::~ArrayAccessorExpression() = default;
 
 bool ArrayAccessorExpression::IsArrayAccessor() const {
   return true;
+}
+
+ArrayAccessorExpression* ArrayAccessorExpression::Clone(Module* mod) const {
+  return mod->create<ArrayAccessorExpression>(Node::Clone(mod, array_),
+                                              Node::Clone(mod, idx_expr_));
 }
 
 bool ArrayAccessorExpression::IsValid() const {

@@ -59,6 +59,11 @@ class DecoratedVariable : public Variable {
   /// @returns true if this is a decorated variable
   bool IsDecorated() const override;
 
+  /// Clones this node and all transitive child nodes into the module |mod|.
+  /// @param mod the module to clone this node and children into
+  /// @return the newly cloned node
+  DecoratedVariable* Clone(Module* mod) const override;
+
   /// @returns true if the name and path are both present
   bool IsValid() const override;
 

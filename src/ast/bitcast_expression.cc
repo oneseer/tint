@@ -14,6 +14,8 @@
 
 #include "src/ast/bitcast_expression.h"
 
+#include "src/ast/module.h"
+
 namespace tint {
 namespace ast {
 
@@ -32,6 +34,12 @@ BitcastExpression::~BitcastExpression() = default;
 
 bool BitcastExpression::IsBitcast() const {
   return true;
+}
+
+BitcastExpression* BitcastExpression::Clone(Module* mod) const {
+  return mod->create<BitcastExpression>(Node::Clone(mod, source()),
+                                        Node::Clone(mod, type_),
+                                        Node::Clone(mod, expr_));
 }
 
 bool BitcastExpression::IsValid() const {

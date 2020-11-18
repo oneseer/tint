@@ -14,6 +14,7 @@
 
 #include "src/ast/struct_member.h"
 
+#include "src/ast/module.h"
 #include "src/ast/struct_member_offset_decoration.h"
 
 namespace tint {
@@ -55,6 +56,12 @@ uint32_t StructMember::offset() const {
     }
   }
   return 0;
+}
+
+StructMember* StructMember::Clone(Module* mod) const {
+  return mod->create<StructMember>(Node::Clone(mod, source()), name_,
+                                   Node::Clone(mod, type_),
+                                   Node::Clone(mod, decorations_));
 }
 
 bool StructMember::IsValid() const {

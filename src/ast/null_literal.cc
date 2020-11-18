@@ -14,6 +14,8 @@
 
 #include "src/ast/null_literal.h"
 
+#include "src/ast/module.h"
+
 namespace tint {
 namespace ast {
 
@@ -31,6 +33,10 @@ std::string NullLiteral::to_str() const {
 
 std::string NullLiteral::name() const {
   return "__null" + type()->type_name();
+}
+
+NullLiteral* NullLiteral::Clone(Module* mod) const {
+  return mod->create<NullLiteral>(Node::Clone(mod, type()));
 }
 
 }  // namespace ast

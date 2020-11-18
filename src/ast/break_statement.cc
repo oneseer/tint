@@ -14,6 +14,8 @@
 
 #include "src/ast/break_statement.h"
 
+#include "src/ast/module.h"
+
 namespace tint {
 namespace ast {
 
@@ -27,6 +29,10 @@ BreakStatement::~BreakStatement() = default;
 
 bool BreakStatement::IsBreak() const {
   return true;
+}
+
+BreakStatement* BreakStatement::Clone(Module* mod) const {
+  return mod->create<BreakStatement>(Node::Clone(mod, source()));
 }
 
 bool BreakStatement::IsValid() const {

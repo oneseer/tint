@@ -54,6 +54,11 @@ class CallExpression : public Expression {
   /// @returns the parameters
   const ExpressionList& params() const { return params_; }
 
+  /// Clones this node and all transitive child nodes into the module |mod|.
+  /// @param mod the module to clone this node and children into
+  /// @return the newly cloned node
+  CallExpression* Clone(Module* mod) const override;
+
   /// @returns true if this is a call expression
   bool IsCall() const override;
 

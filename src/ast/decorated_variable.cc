@@ -17,6 +17,7 @@
 #include <cassert>
 
 #include "src/ast/constant_id_decoration.h"
+#include "src/ast/module.h"
 
 namespace tint {
 namespace ast {
@@ -69,6 +70,17 @@ uint32_t DecoratedVariable::constant_id() const {
 
 bool DecoratedVariable::IsDecorated() const {
   return true;
+}
+
+DecoratedVariable* DecoratedVariable::Clone(Module* mod) const {
+  auto* cloned = mod->create<DecoratedVariable>();
+  cloned->set_source(Node::Clone(mod, source()));
+  cloned->set_name(name());
+  cloned->set_storage_class(storage_class());
+  cloned->set_type(Node::Clone(mod, type()));
+  cloned->set_constructor(Node::Clone(mod, constructor()));
+  cloned->set_is_const(is_const());
+  return cloned;
 }
 
 bool DecoratedVariable::IsValid() const {

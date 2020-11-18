@@ -14,6 +14,8 @@
 
 #include "src/ast/type_constructor_expression.h"
 
+#include "src/ast/module.h"
+
 namespace tint {
 namespace ast {
 
@@ -36,6 +38,12 @@ TypeConstructorExpression::~TypeConstructorExpression() = default;
 
 bool TypeConstructorExpression::IsTypeConstructor() const {
   return true;
+}
+
+TypeConstructorExpression* TypeConstructorExpression::Clone(Module* mod) const {
+  return mod->create<TypeConstructorExpression>(Node::Clone(mod, source()),
+                                                Node::Clone(mod, type_),
+                                                Node::Clone(mod, values_));
 }
 
 bool TypeConstructorExpression::IsValid() const {

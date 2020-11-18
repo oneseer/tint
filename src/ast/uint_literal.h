@@ -46,6 +46,11 @@ class UintLiteral : public IntLiteral {
   /// @returns the literal as a string
   std::string to_str() const override;
 
+  /// Clones this node and all transitive child nodes into the module |mod|.
+  /// @param mod the module to clone this node and children into
+  /// @return the newly cloned node
+  UintLiteral* Clone(Module* mod) const override;
+
  private:
   uint32_t value_;
 };

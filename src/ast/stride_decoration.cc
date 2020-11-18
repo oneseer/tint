@@ -14,6 +14,8 @@
 
 #include "src/ast/stride_decoration.h"
 
+#include "src/ast/module.h"
+
 namespace tint {
 namespace ast {
 
@@ -35,6 +37,10 @@ StrideDecoration::~StrideDecoration() = default;
 void StrideDecoration::to_str(std::ostream& out, size_t indent) const {
   make_indent(out, indent);
   out << "stride " << stride_;
+}
+
+StrideDecoration* StrideDecoration::Clone(Module* mod) const {
+  return mod->create<StrideDecoration>(stride_, Node::Clone(mod, source()));
 }
 
 }  // namespace ast

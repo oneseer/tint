@@ -14,6 +14,8 @@
 
 #include "src/ast/bool_literal.h"
 
+#include "src/ast/module.h"
+
 namespace tint {
 namespace ast {
 
@@ -32,6 +34,10 @@ std::string BoolLiteral::to_str() const {
 
 std::string BoolLiteral::name() const {
   return value_ ? "__bool_true" : "__bool_false";
+}
+
+BoolLiteral* BoolLiteral::Clone(Module* mod) const {
+  return mod->create<BoolLiteral>(Node::Clone(mod, type()), value_);
 }
 
 }  // namespace ast
