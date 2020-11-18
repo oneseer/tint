@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8270112_c8360aba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-11-18T15:58:18Z",
+      "side": 1,
+      "message": "Note - this is \u0027just\u0027 the f32 texture types.\nI\u0027ll add some basic coverage for i32 and u32 once this has landed.",
+      "revId": "13c88942f865fe42e79b3dcb7c7f517c37f5cf09",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
