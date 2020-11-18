@@ -312,6 +312,24 @@
       "parentUuid": "626abed4_9910fff2",
       "revId": "13c88942f865fe42e79b3dcb7c7f517c37f5cf09",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d67caaa6_a47e5216",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1948,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-11-18T20:26:19Z",
+      "side": 1,
+      "message": "Oh, I forgot - I added a comment.",
+      "parentUuid": "1baa3ea7_e5949252",
+      "revId": "13c88942f865fe42e79b3dcb7c7f517c37f5cf09",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
