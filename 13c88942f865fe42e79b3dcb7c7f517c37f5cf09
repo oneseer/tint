@@ -35,6 +35,40 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "20b5a76d_040a2871",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-11-18T19:33:59Z",
+      "side": 1,
+      "message": "Looking good.  Some things to fix or simplify.",
+      "revId": "13c88942f865fe42e79b3dcb7c7f517c37f5cf09",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fbe29da_4d0bb5d6",
+        "filename": "src/ast/intrinsic.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-11-18T19:33:59Z",
+      "side": 1,
+      "message": "This is a little oddly structured.  Wasn\u0027t what I expected, but I haven\u0027t seen the uses.\nSeems ok.",
+      "revId": "13c88942f865fe42e79b3dcb7c7f517c37f5cf09",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d5287054_b2f077f8",
@@ -54,6 +88,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d2b6a473_3a703b70",
+        "filename": "src/ast/intrinsic_texture_helper_test.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-11-18T19:33:59Z",
+      "side": 1,
+      "message": "you can also sample i32 and u32?\n\nI\u0027d like to see at least one example each of those.\nAnd then \"ValidTextureOverload\" should be \"ValidTextureOverloadExamples\".\n(I\u0027d normally say \"sample\" but that\u0027s overloaded here!)",
+      "revId": "13c88942f865fe42e79b3dcb7c7f517c37f5cf09",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d8b9e2dd_9e4ec5a2",
         "filename": "src/inspector/inspector_test.cc",
         "patchSetId": 10
@@ -65,6 +116,74 @@
       "writtenOn": "2020-11-18T19:06:00Z",
       "side": 1,
       "message": "Isn\u0027t this:\n\n```\nauto* call_expr \u003d Call(\"textureSample\", texture_name, sampler_name, coords_name, array_index);\n```",
+      "revId": "13c88942f865fe42e79b3dcb7c7f517c37f5cf09",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c6dc888_6fab1c0d",
+        "filename": "src/type_determiner.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 651,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-11-18T19:33:59Z",
+      "side": 1,
+      "message": "Instead of a comment unreachable, please set an error and return false.",
+      "revId": "13c88942f865fe42e79b3dcb7c7f517c37f5cf09",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7795193_adab0137",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1907,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-11-18T19:33:59Z",
+      "side": 1,
+      "message": "OpImageWrite won\u0027t have a result id or type ID. But that comes later.",
+      "revId": "13c88942f865fe42e79b3dcb7c7f517c37f5cf09",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "026633f6_e5f738ca",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1932,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-11-18T19:33:59Z",
+      "side": 1,
+      "message": "OpImageWrite won\u0027t fall into this bucket. That\u0027s future.",
+      "revId": "13c88942f865fe42e79b3dcb7c7f517c37f5cf09",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "626abed4_9910fff2",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1948,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-11-18T19:33:59Z",
+      "side": 1,
+      "message": "Texture sampling in WGSL only uses floating point coordinates. So this could be simplified.",
       "revId": "13c88942f865fe42e79b3dcb7c7f517c37f5cf09",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
