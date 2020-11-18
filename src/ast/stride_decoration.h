@@ -44,6 +44,11 @@ class StrideDecoration : public ArrayDecoration {
   /// @param indent number of spaces to indent the node when writing
   void to_str(std::ostream& out, size_t indent) const override;
 
+  /// Clones this node and all transitive child nodes into the module |mod|.
+  /// @param mod the module to clone this node and children into
+  /// @return the newly cloned node
+  StrideDecoration* Clone(Module* mod) const override;
+
  private:
   uint32_t stride_;
 };

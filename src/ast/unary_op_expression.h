@@ -58,6 +58,11 @@ class UnaryOpExpression : public Expression {
   /// @returns true if this is an as expression
   bool IsUnaryOp() const override;
 
+  /// Clones this node and all transitive child nodes into the module |mod|.
+  /// @param mod the module to clone this node and children into
+  /// @return the newly cloned node
+  UnaryOpExpression* Clone(Module* mod) const override;
+
   /// @returns true if the node is valid
   bool IsValid() const override;
 

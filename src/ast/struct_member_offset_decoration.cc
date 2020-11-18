@@ -14,6 +14,8 @@
 
 #include "src/ast/struct_member_offset_decoration.h"
 
+#include "src/ast/module.h"
+
 namespace tint {
 namespace ast {
 
@@ -31,6 +33,12 @@ void StructMemberOffsetDecoration::to_str(std::ostream& out,
                                           size_t indent) const {
   make_indent(out, indent);
   out << "offset " << std::to_string(offset_);
+}
+
+StructMemberOffsetDecoration* StructMemberOffsetDecoration::Clone(
+    Module* mod) const {
+  return mod->create<StructMemberOffsetDecoration>(offset_,
+                                                   Node::Clone(mod, source()));
 }
 
 }  // namespace ast

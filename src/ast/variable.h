@@ -142,6 +142,11 @@ class Variable : public Node {
   /// @returns the expression as a decorated variable
   const DecoratedVariable* AsDecorated() const;
 
+  /// Clones this node and all transitive child nodes into the module |mod|.
+  /// @param mod the module to clone this node and children into
+  /// @return the newly cloned node
+  Variable* Clone(Module* mod) const override;
+
   /// @returns true if the name and path are both present
   bool IsValid() const override;
 

@@ -14,6 +14,8 @@
 
 #include "src/ast/member_accessor_expression.h"
 
+#include "src/ast/module.h"
+
 namespace tint {
 namespace ast {
 
@@ -35,6 +37,12 @@ MemberAccessorExpression::~MemberAccessorExpression() = default;
 
 bool MemberAccessorExpression::IsMemberAccessor() const {
   return true;
+}
+
+MemberAccessorExpression* MemberAccessorExpression::Clone(Module* mod) const {
+  return mod->create<MemberAccessorExpression>(Node::Clone(mod, source()),
+                                               Node::Clone(mod, struct_),
+                                               Node::Clone(mod, member_));
 }
 
 bool MemberAccessorExpression::IsValid() const {

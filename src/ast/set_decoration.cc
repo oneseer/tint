@@ -14,6 +14,8 @@
 
 #include "src/ast/set_decoration.h"
 
+#include "src/ast/module.h"
+
 namespace tint {
 namespace ast {
 
@@ -29,6 +31,10 @@ bool SetDecoration::IsSet() const {
 void SetDecoration::to_str(std::ostream& out, size_t indent) const {
   make_indent(out, indent);
   out << "SetDecoration{" << value_ << "}" << std::endl;
+}
+
+SetDecoration* SetDecoration::Clone(Module* mod) const {
+  return mod->create<SetDecoration>(value_, Node::Clone(mod, source()));
 }
 
 }  // namespace ast

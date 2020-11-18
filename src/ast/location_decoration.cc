@@ -14,6 +14,8 @@
 
 #include "src/ast/location_decoration.h"
 
+#include "src/ast/module.h"
+
 namespace tint {
 namespace ast {
 
@@ -29,6 +31,10 @@ bool LocationDecoration::IsLocation() const {
 void LocationDecoration::to_str(std::ostream& out, size_t indent) const {
   make_indent(out, indent);
   out << "LocationDecoration{" << value_ << "}" << std::endl;
+}
+
+LocationDecoration* LocationDecoration::Clone(Module* mod) const {
+  return mod->create<LocationDecoration>(value_, Node::Clone(mod, source()));
 }
 
 }  // namespace ast

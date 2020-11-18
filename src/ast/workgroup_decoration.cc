@@ -14,6 +14,8 @@
 
 #include "src/ast/workgroup_decoration.h"
 
+#include "src/ast/module.h"
+
 namespace tint {
 namespace ast {
 
@@ -41,6 +43,11 @@ void WorkgroupDecoration::to_str(std::ostream& out, size_t indent) const {
   make_indent(out, indent);
   out << "WorkgroupDecoration{" << x_ << " " << y_ << " " << z_ << "}"
       << std::endl;
+}
+
+WorkgroupDecoration* WorkgroupDecoration::Clone(Module* mod) const {
+  return mod->create<WorkgroupDecoration>(x_, y_, z_,
+                                          Node::Clone(mod, source()));
 }
 
 }  // namespace ast

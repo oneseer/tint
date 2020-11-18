@@ -15,6 +15,7 @@
 #include "src/ast/if_statement.h"
 
 #include "src/ast/else_statement.h"
+#include "src/ast/module.h"
 
 namespace tint {
 namespace ast {
@@ -33,6 +34,14 @@ IfStatement::~IfStatement() = default;
 
 bool IfStatement::IsIf() const {
   return true;
+}
+
+IfStatement* IfStatement::Clone(Module* mod) const {
+  auto* cloned = mod->create<IfStatement>(Node::Clone(mod, source()),
+                                          Node::Clone(mod, condition_),
+                                          Node::Clone(mod, body_));
+  cloned->else_statements_ = Node::Clone(mod, else_statements_);
+  return cloned;
 }
 
 bool IfStatement::IsValid() const {

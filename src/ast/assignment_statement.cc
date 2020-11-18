@@ -14,6 +14,8 @@
 
 #include "src/ast/assignment_statement.h"
 
+#include "src/ast/module.h"
+
 namespace tint {
 namespace ast {
 
@@ -33,6 +35,12 @@ AssignmentStatement::~AssignmentStatement() = default;
 
 bool AssignmentStatement::IsAssign() const {
   return true;
+}
+
+AssignmentStatement* AssignmentStatement::Clone(Module* mod) const {
+  return mod->create<AssignmentStatement>(Node::Clone(mod, source()),
+                                          Node::Clone(mod, lhs_),
+                                          Node::Clone(mod, rhs_));
 }
 
 bool AssignmentStatement::IsValid() const {

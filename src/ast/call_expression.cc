@@ -14,6 +14,8 @@
 
 #include "src/ast/call_expression.h"
 
+#include "src/ast/module.h"
+
 namespace tint {
 namespace ast {
 
@@ -33,6 +35,12 @@ CallExpression::~CallExpression() = default;
 
 bool CallExpression::IsCall() const {
   return true;
+}
+
+CallExpression* CallExpression::Clone(Module* mod) const {
+  return mod->create<CallExpression>(Node::Clone(mod, source()),
+                                     Node::Clone(mod, func_),
+                                     Node::Clone(mod, params_));
 }
 
 bool CallExpression::IsValid() const {

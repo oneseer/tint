@@ -14,6 +14,8 @@
 
 #include "src/ast/block_statement.h"
 
+#include "src/ast/module.h"
+
 namespace tint {
 namespace ast {
 
@@ -27,6 +29,12 @@ BlockStatement::~BlockStatement() = default;
 
 bool BlockStatement::IsBlock() const {
   return true;
+}
+
+BlockStatement* BlockStatement::Clone(Module* mod) const {
+  auto* cloned = mod->create<BlockStatement>(Node::Clone(mod, source()));
+  cloned->statements_ = Node::Clone(mod, statements_);
+  return cloned;
 }
 
 bool BlockStatement::IsValid() const {

@@ -14,6 +14,8 @@
 
 #include "src/ast/binding_decoration.h"
 
+#include "src/ast/module.h"
+
 namespace tint {
 namespace ast {
 
@@ -29,6 +31,10 @@ bool BindingDecoration::IsBinding() const {
 void BindingDecoration::to_str(std::ostream& out, size_t indent) const {
   make_indent(out, indent);
   out << "BindingDecoration{" << value_ << "}" << std::endl;
+}
+
+BindingDecoration* BindingDecoration::Clone(Module* mod) const {
+  return mod->create<BindingDecoration>(value_, Node::Clone(mod, source()));
 }
 
 }  // namespace ast

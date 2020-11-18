@@ -17,6 +17,7 @@
 #include <sstream>
 
 #include "src/ast/decorated_variable.h"
+#include "src/ast/module.h"
 #include "src/ast/stage_decoration.h"
 #include "src/ast/type/texture_type.h"
 #include "src/ast/workgroup_decoration.h"
@@ -210,6 +211,12 @@ bool Function::HasAncestorEntryPoint(const std::string& name) const {
 
 const Statement* Function::get_last_statement() const {
   return body_->last();
+}
+
+Function* Function::Clone(Module* mod) const {
+  return mod->create<Function>(
+      Node::Clone(mod, source()), name_, Node::Clone(mod, params_),
+      Node::Clone(mod, return_type_), Node::Clone(mod, body_));
 }
 
 bool Function::IsValid() const {

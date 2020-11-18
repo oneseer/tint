@@ -14,6 +14,8 @@
 
 #include "src/ast/struct.h"
 
+#include "src/ast/module.h"
+
 namespace tint {
 namespace ast {
 
@@ -57,6 +59,12 @@ bool Struct::IsBlockDecorated() const {
     }
   }
   return false;
+}
+
+Struct* Struct::Clone(Module* mod) const {
+  return mod->create<Struct>(Node::Clone(mod, source()),
+                             Node::Clone(mod, decorations_),
+                             Node::Clone(mod, members_));
 }
 
 bool Struct::IsValid() const {

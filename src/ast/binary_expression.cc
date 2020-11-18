@@ -14,6 +14,8 @@
 
 #include "src/ast/binary_expression.h"
 
+#include "src/ast/module.h"
+
 namespace tint {
 namespace ast {
 
@@ -36,6 +38,12 @@ BinaryExpression::~BinaryExpression() = default;
 
 bool BinaryExpression::IsBinary() const {
   return true;
+}
+
+BinaryExpression* BinaryExpression::Clone(Module* mod) const {
+  return mod->create<BinaryExpression>(Node::Clone(mod, source()), op_,
+                                       Node::Clone(mod, lhs_),
+                                       Node::Clone(mod, rhs_));
 }
 
 bool BinaryExpression::IsValid() const {

@@ -14,6 +14,8 @@
 
 #include "src/ast/struct_block_decoration.h"
 
+#include "src/ast/module.h"
+
 namespace tint {
 namespace ast {
 
@@ -29,6 +31,10 @@ bool StructBlockDecoration::IsBlock() const {
 void StructBlockDecoration::to_str(std::ostream& out, size_t indent) const {
   make_indent(out, indent);
   out << "block";
+}
+
+StructBlockDecoration* StructBlockDecoration::Clone(Module* mod) const {
+  return mod->create<StructBlockDecoration>(Node::Clone(mod, source()));
 }
 
 }  // namespace ast

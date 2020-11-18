@@ -14,6 +14,8 @@
 
 #include "src/ast/builtin_decoration.h"
 
+#include "src/ast/module.h"
+
 namespace tint {
 namespace ast {
 
@@ -29,6 +31,10 @@ bool BuiltinDecoration::IsBuiltin() const {
 void BuiltinDecoration::to_str(std::ostream& out, size_t indent) const {
   make_indent(out, indent);
   out << "BuiltinDecoration{" << builtin_ << "}" << std::endl;
+}
+
+BuiltinDecoration* BuiltinDecoration::Clone(Module* mod) const {
+  return mod->create<BuiltinDecoration>(builtin_, Node::Clone(mod, source()));
 }
 
 }  // namespace ast
