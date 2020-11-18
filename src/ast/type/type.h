@@ -19,6 +19,10 @@
 
 namespace tint {
 namespace ast {
+
+class Module;
+class CloneContext;
+
 namespace type {
 
 class AccessControlType;
@@ -45,6 +49,11 @@ class Type {
   /// Move constructor
   Type(Type&&) = default;
   virtual ~Type();
+
+  /// Clones this type and all transitive types using the `CloneContext` `ctx`.
+  /// @param ctx the clone context
+  /// @return the newly cloned type
+  virtual Type* Clone(CloneContext* ctx) const = 0;
 
   /// @returns true if the type is an access control type
   virtual bool IsAccessControl() const;
@@ -189,6 +198,16 @@ class Type {
 
  protected:
   Type();
+
+  /// A helper method for cloning the `Type` `t` if it is not null.
+  /// If `t` is null, then `Clone()` returns null.
+  /// @param m the module to clone `n` into
+  /// @param t the `Type` to clone (if not null)
+  /// @return the cloned type
+  template <typename T>
+  static T* Clone(Module* m, const T* t) {
+    return (t != nullptr) ? static_cast<T*>(t->Clone(m)) : nullptr;
+  }
 };
 
 }  // namespace type

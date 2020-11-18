@@ -16,6 +16,9 @@
 
 #include <assert.h>
 
+#include "src/ast/clone_context.h"
+#include "src/ast/module.h"
+
 namespace tint {
 namespace ast {
 namespace type {
@@ -55,6 +58,10 @@ uint64_t AccessControlType::MinBufferBindingSize(
 
 uint64_t AccessControlType::BaseAlignment(MemoryLayout mem_layout) const {
   return subtype_->BaseAlignment(mem_layout);
+}
+
+AccessControlType* AccessControlType::Clone(CloneContext* ctx) const {
+  return ctx->mod->create<AccessControlType>(access_, ctx->Clone(subtype_));
 }
 
 }  // namespace type
