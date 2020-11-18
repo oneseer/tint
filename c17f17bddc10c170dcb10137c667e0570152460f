@@ -86,6 +86,24 @@
       "parentUuid": "9e16dc19_fc71f509",
       "revId": "c17f17bddc10c170dcb10137c667e0570152460f",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2f6bd87_8000fb3d",
+        "filename": "src/writer/spirv/function.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-11-18T18:22:52Z",
+      "side": 1,
+      "message": "ah. got it.",
+      "parentUuid": "07d2c3df_8b30b685",
+      "revId": "c17f17bddc10c170dcb10137c667e0570152460f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
