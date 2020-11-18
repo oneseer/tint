@@ -106,6 +106,24 @@
       "parentUuid": "0c7cc15e_43790a4e",
       "revId": "2733c2693bb2a32d52140ddeaf9e26998d4f540a",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "337fb7a1_a3f683b4",
+        "filename": "DEPS",
+        "patchSetId": 4
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2020-11-18T21:08:24Z",
+      "side": 1,
+      "message": "I think having a hermetic build on Mac would be worth the effort for us, since issues with devs mac setups have been a low-key continuous source of problems. Even right now my local Mac build isn\u0027t happy even though the bots are. Thankfully I am primarily working on Linux at the moment.\n\nI have filed https://bugs.chromium.org/p/tint/issues/detail?id\u003d347 to track this.",
+      "parentUuid": "a8d972b0_ae468924",
+      "revId": "2733c2693bb2a32d52140ddeaf9e26998d4f540a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
