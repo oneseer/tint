@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f32f5066_1526a6f3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-18T18:19:04Z",
+      "side": 1,
+      "message": "nit: \u0027array may only\u0027\n\nCan you add a bit more description here something along the lines of \u0027This CL adds checks into the \u003cblah\u003e to verify that runtime arrays only appear as the last element of a \u003cblah\u003e\u0027 or whatever makes sense?",
+      "revId": "ecf74f5da3df7e87dad7f4c6f6152728e87cb4a0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7026c29d_0547899b",
+        "filename": "src/validator/validator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-18T18:19:04Z",
+      "side": 1,
+      "message": "I think you\u0027ll want to do something like:\n\n```\nauto* ty \u003d member-\u003etype()-\u003eUnwrapAll();\n```\n\nTo unwrap any aliases. Then add a test where you have WGSL like:\n\n```\ntype RTArr \u003d array\u003cf32\u003e;\nstruct S {\n  a : f32;\n  b : RTArr;\n};\n```",
+      "revId": "ecf74f5da3df7e87dad7f4c6f6152728e87cb4a0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
