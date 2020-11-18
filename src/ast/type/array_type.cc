@@ -16,6 +16,8 @@
 
 #include <cmath>
 
+#include "src/ast/clone_context.h"
+#include "src/ast/module.h"
 #include "src/ast/stride_decoration.h"
 #include "src/ast/type/vector_type.h"
 
@@ -95,6 +97,12 @@ std::string ArrayType::type_name() const {
     type_name += "_stride_" + std::to_string(array_stride());
 
   return type_name;
+}
+
+ArrayType* ArrayType::Clone(CloneContext* ctx) const {
+  auto* cloned = ctx->mod->create<ArrayType>(ctx->Clone(subtype_), size_);
+  cloned->set_decorations(ctx->Clone(decorations()));
+  return cloned;
 }
 
 }  // namespace type

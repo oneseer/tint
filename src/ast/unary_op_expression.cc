@@ -14,6 +14,9 @@
 
 #include "src/ast/unary_op_expression.h"
 
+#include "src/ast/clone_context.h"
+#include "src/ast/module.h"
+
 namespace tint {
 namespace ast {
 
@@ -33,6 +36,11 @@ UnaryOpExpression::~UnaryOpExpression() = default;
 
 bool UnaryOpExpression::IsUnaryOp() const {
   return true;
+}
+
+UnaryOpExpression* UnaryOpExpression::Clone(CloneContext* ctx) const {
+  return ctx->mod->create<UnaryOpExpression>(ctx->Clone(source()), op_,
+                                        ctx->Clone(expr_));
 }
 
 bool UnaryOpExpression::IsValid() const {

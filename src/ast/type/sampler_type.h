@@ -55,6 +55,12 @@ class SamplerType : public Type {
   /// @returns the name for this type
   std::string type_name() const override;
 
+  /// Clones this type and all transitive type nodes using the `CloneContext`
+  /// `ctx`.
+  /// @param ctx the clone context
+  /// @return the newly cloned type
+  SamplerType* Clone(CloneContext* ctx) const override;
+
  private:
   SamplerKind kind_ = SamplerKind::kSampler;
 };

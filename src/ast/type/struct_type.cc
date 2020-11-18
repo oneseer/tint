@@ -17,6 +17,8 @@
 #include <cmath>
 #include <utility>
 
+#include "src/ast/clone_context.h"
+#include "src/ast/module.h"
 #include "src/ast/type/alias_type.h"
 #include "src/ast/type/array_type.h"
 #include "src/ast/type/matrix_type.h"
@@ -81,6 +83,10 @@ uint64_t StructType::BaseAlignment(MemoryLayout mem_layout) const {
     return max;
   }
   return 0;
+}
+
+StructType* StructType::Clone(CloneContext* ctx) const {
+  return ctx->mod->create<StructType>(name_, ctx->Clone(struct_));
 }
 
 }  // namespace type

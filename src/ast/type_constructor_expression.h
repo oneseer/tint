@@ -58,6 +58,12 @@ class TypeConstructorExpression : public ConstructorExpression {
   /// @returns the values
   const ExpressionList& values() const { return values_; }
 
+  /// Clones this node and all transitive child nodes using the `CloneContext`
+  /// `ctx`.
+  /// @param ctx the clone context
+  /// @return the newly cloned node
+  TypeConstructorExpression* Clone(CloneContext* ctx) const override;
+
   /// @returns true if the node is valid
   bool IsValid() const override;
 

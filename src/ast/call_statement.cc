@@ -15,6 +15,8 @@
 #include "src/ast/call_statement.h"
 
 #include "src/ast/call_expression.h"
+#include "src/ast/clone_context.h"
+#include "src/ast/module.h"
 
 namespace tint {
 namespace ast {
@@ -29,6 +31,10 @@ CallStatement::~CallStatement() = default;
 
 bool CallStatement::IsCall() const {
   return true;
+}
+
+CallStatement* CallStatement::Clone(CloneContext* ctx) const {
+  return ctx->mod->create<CallStatement>(ctx->Clone(call_));
 }
 
 bool CallStatement::IsValid() const {

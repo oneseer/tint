@@ -58,6 +58,12 @@ class AssignmentStatement : public Statement {
   /// @returns true if this is an assignment statement
   bool IsAssign() const override;
 
+  /// Clones this node and all transitive child nodes using the `CloneContext`
+  /// `ctx`.
+  /// @param ctx the clone context
+  /// @return the newly cloned node
+  AssignmentStatement* Clone(CloneContext* ctx) const override;
+
   /// @returns true if the node is valid
   bool IsValid() const override;
 
