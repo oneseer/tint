@@ -26,11 +26,19 @@ namespace ast {
 /// An access decoration
 class AccessDecoration : public TypeDecoration {
  public:
+  /// The kind of decoration that this type represents
+  static constexpr const DecorationKind Kind = DecorationKind::kAccess;
+
   /// constructor
   /// @param value the access value
   /// @param source the source of this decoration
   explicit AccessDecoration(AccessControl value, const Source& source);
   ~AccessDecoration() override;
+
+  /// @param kind the decoration kind
+  /// @return true if this Decoration is of the (or derives from) the given
+  /// kind.
+  bool IsKind(DecorationKind kind) const override;
 
   /// @returns true if this is an access decoration
   bool IsAccess() const override;

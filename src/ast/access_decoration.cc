@@ -17,10 +17,16 @@
 namespace tint {
 namespace ast {
 
+constexpr const DecorationKind AccessDecoration::Kind;
+
 AccessDecoration::AccessDecoration(AccessControl val, const Source& source)
-    : TypeDecoration(source), value_(val) {}
+    : TypeDecoration(Kind, source), value_(val) {}
 
 AccessDecoration::~AccessDecoration() = default;
+
+bool AccessDecoration::IsKind(DecorationKind kind) const {
+  return kind == Kind || TypeDecoration::IsKind(kind);
+}
 
 bool AccessDecoration::IsAccess() const {
   return true;

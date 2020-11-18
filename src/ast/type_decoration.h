@@ -31,9 +31,14 @@ class AccessDecoration;
 class TypeDecoration : public Decoration {
  public:
   /// The kind of decoration that this type represents
-  static constexpr DecorationKind Kind = DecorationKind::kType;
+  static constexpr const DecorationKind Kind = DecorationKind::kType;
 
   ~TypeDecoration() override;
+
+  /// @param kind the decoration kind
+  /// @return true if this Decoration is of the (or derives from) the given
+  /// kind.
+  bool IsKind(DecorationKind kind) const override;
 
   /// @returns true if this is an access decoration
   virtual bool IsAccess() const;
@@ -43,8 +48,9 @@ class TypeDecoration : public Decoration {
 
  protected:
   /// Constructor
+  /// @param kind the decoration kind
   /// @param source the source of this decoration
-  explicit TypeDecoration(const Source& source);
+  explicit TypeDecoration(DecorationKind kind, const Source& source);
 };
 
 /// A list of type decorations
