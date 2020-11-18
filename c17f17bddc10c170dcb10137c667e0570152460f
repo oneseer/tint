@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ec06e5e_2af54227",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-11-18T17:18:20Z",
+      "side": 1,
+      "message": "Sometimes you have to return a value.",
+      "revId": "c17f17bddc10c170dcb10137c667e0570152460f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5f5afba_071fa435",
+        "filename": "src/writer/spirv/function.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-11-18T17:18:20Z",
+      "side": 1,
+      "message": "Alternately:\n\n  needs_terminator \u003d !OpIsFunctionTerminator(last.opcode());",
+      "revId": "c17f17bddc10c170dcb10137c667e0570152460f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e16dc19_fc71f509",
+        "filename": "src/writer/spirv/function.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-11-18T17:18:20Z",
+      "side": 1,
+      "message": "If the function returns non-void then this should be OpReturnValue (e.g. of a null value)",
+      "revId": "c17f17bddc10c170dcb10137c667e0570152460f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
