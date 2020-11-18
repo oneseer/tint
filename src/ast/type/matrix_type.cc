@@ -16,6 +16,8 @@
 
 #include <assert.h>
 
+#include "src/ast/clone_context.h"
+#include "src/ast/module.h"
 #include "src/ast/type/array_type.h"
 #include "src/ast/type/vector_type.h"
 
@@ -52,6 +54,10 @@ uint64_t MatrixType::BaseAlignment(MemoryLayout mem_layout) const {
   VectorType vec(subtype_, rows_);
   ArrayType arr(&vec, columns_);
   return arr.BaseAlignment(mem_layout);
+}
+
+MatrixType* MatrixType::Clone(CloneContext* ctx) const {
+  return ctx->mod->create<MatrixType>(ctx->Clone(subtype_), rows_, columns_);
 }
 
 }  // namespace type
