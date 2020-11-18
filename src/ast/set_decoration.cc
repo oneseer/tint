@@ -14,6 +14,9 @@
 
 #include "src/ast/set_decoration.h"
 
+#include "src/ast/clone_context.h"
+#include "src/ast/module.h"
+
 namespace tint {
 namespace ast {
 
@@ -25,6 +28,10 @@ SetDecoration::~SetDecoration() = default;
 void SetDecoration::to_str(std::ostream& out, size_t indent) const {
   make_indent(out, indent);
   out << "SetDecoration{" << value_ << "}" << std::endl;
+}
+
+SetDecoration* SetDecoration::Clone(CloneContext* ctx) const {
+  return ctx->mod->create<SetDecoration>(value_, ctx->Clone(source()));
 }
 
 }  // namespace ast
