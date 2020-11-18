@@ -35,6 +35,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "77a89176_4bb869a7",
+        "filename": "src/writer/spirv/function.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-18T17:48:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5f5afba_071fa435",
+      "revId": "c17f17bddc10c170dcb10137c667e0570152460f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9e16dc19_fc71f509",
@@ -48,6 +66,24 @@
       "writtenOn": "2020-11-18T17:18:20Z",
       "side": 1,
       "message": "If the function returns non-void then this should be OpReturnValue (e.g. of a null value)",
+      "revId": "c17f17bddc10c170dcb10137c667e0570152460f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07d2c3df_8b30b685",
+        "filename": "src/writer/spirv/function.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-18T17:48:15Z",
+      "side": 1,
+      "message": "`If the return type of the function is the void type, then the return statement is optional.`",
+      "parentUuid": "9e16dc19_fc71f509",
       "revId": "c17f17bddc10c170dcb10137c667e0570152460f",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
