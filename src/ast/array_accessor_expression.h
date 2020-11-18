@@ -59,6 +59,12 @@ class ArrayAccessorExpression : public Expression {
   /// @returns true if this is an array accessor expression
   bool IsArrayAccessor() const override;
 
+  /// Clones this node and all transitive child nodes using the `CloneContext`
+  /// `ctx`.
+  /// @param ctx the clone context
+  /// @return the newly cloned node
+  ArrayAccessorExpression* Clone(CloneContext* ctx) const override;
+
   /// @returns true if the node is valid
   bool IsValid() const override;
 

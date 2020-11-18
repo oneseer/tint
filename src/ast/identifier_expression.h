@@ -64,6 +64,12 @@ class IdentifierExpression : public Expression {
   /// @returns true if this is an identifier expression
   bool IsIdentifier() const override;
 
+  /// Clones this node and all transitive child nodes using the `CloneContext`
+  /// `ctx`.
+  /// @param ctx the clone context
+  /// @return the newly cloned node
+  IdentifierExpression* Clone(CloneContext* ctx) const override;
+
   /// @returns true if the node is valid
   bool IsValid() const override;
 

@@ -98,6 +98,11 @@ class StorageTextureType : public TextureType {
   /// @returns the name for this type
   std::string type_name() const override;
 
+  /// Clones this type and all transitive types using the `CloneContext` `ctx`.
+  /// @param ctx the clone context
+  /// @return the newly cloned type
+  StorageTextureType* Clone(CloneContext* ctx) const override;
+
  private:
   Type* type_ = nullptr;
   AccessControl access_ = AccessControl::kReadOnly;

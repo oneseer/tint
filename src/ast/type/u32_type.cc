@@ -14,6 +14,9 @@
 
 #include "src/ast/type/u32_type.h"
 
+#include "src/ast/clone_context.h"
+#include "src/ast/module.h"
+
 namespace tint {
 namespace ast {
 namespace type {
@@ -38,6 +41,10 @@ uint64_t U32Type::MinBufferBindingSize(MemoryLayout) const {
 
 uint64_t U32Type::BaseAlignment(MemoryLayout) const {
   return 4;
+}
+
+U32Type* U32Type::Clone(CloneContext* ctx) const {
+  return ctx->mod->create<U32Type>();
 }
 
 }  // namespace type

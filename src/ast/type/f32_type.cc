@@ -14,6 +14,9 @@
 
 #include "src/ast/type/f32_type.h"
 
+#include "src/ast/module.h"
+#include "src/ast/clone_context.h"
+
 namespace tint {
 namespace ast {
 namespace type {
@@ -36,6 +39,10 @@ uint64_t F32Type::MinBufferBindingSize(MemoryLayout) const {
 
 uint64_t F32Type::BaseAlignment(MemoryLayout) const {
   return 4;
+}
+
+F32Type* F32Type::Clone(CloneContext* ctx) const {
+  return ctx->mod->create<F32Type>();
 }
 
 }  // namespace type

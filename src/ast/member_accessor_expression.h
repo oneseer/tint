@@ -61,6 +61,12 @@ class MemberAccessorExpression : public Expression {
   /// @returns true if this is a member accessor expression
   bool IsMemberAccessor() const override;
 
+  /// Clones this node and all transitive child nodes using the `CloneContext`
+  /// `ctx`.
+  /// @param ctx the clone context
+  /// @return the newly cloned node
+  MemberAccessorExpression* Clone(CloneContext* ctx) const override;
+
   /// @returns true if the node is valid
   bool IsValid() const override;
 
