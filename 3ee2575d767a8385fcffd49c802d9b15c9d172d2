@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84d38f2b_fe03902f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-19T14:14:16Z",
+      "side": 1,
+      "message": "Readability isn\u0027t a goal of the generated source. There is a downstream HLSL compiler which will handle the folding away of extra constructors for us so we\u0027re emitting what we get in the AST.",
+      "revId": "3ee2575d767a8385fcffd49c802d9b15c9d172d2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae9ed3af_0e597b48",
+        "filename": "src/writer/hlsl/generator_impl_intrinsic_texture_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-19T14:14:16Z",
+      "side": 1,
+      "message": "nit: We usually put this after the TEST_P functions it refers too.",
+      "revId": "3ee2575d767a8385fcffd49c802d9b15c9d172d2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
