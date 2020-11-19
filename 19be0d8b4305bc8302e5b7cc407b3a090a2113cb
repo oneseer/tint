@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20e47adc_44b1c6ce",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1438,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-19T14:09:32Z",
+      "side": 1,
+      "message": "I grabbed this from SPIRV-Tools disassembler, do we need to make the same change over there? What is the difference when using `::fixed`?",
+      "revId": "19be0d8b4305bc8302e5b7cc407b3a090a2113cb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3064206d_170823ac",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1441,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-19T14:09:32Z",
+      "side": 1,
+      "message": "Can we make this same change in the other backends so they\u0027re consistent. I believe all 4 of them output in this fashion.",
+      "revId": "19be0d8b4305bc8302e5b7cc407b3a090a2113cb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0443d8e1_a13f1946",
+        "filename": "src/writer/hlsl/generator_impl_cast_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-19T14:09:32Z",
+      "side": 1,
+      "message": "This was originally done as it pretty much matched WGSL, but then we changed WGSL.",
+      "revId": "19be0d8b4305bc8302e5b7cc407b3a090a2113cb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
