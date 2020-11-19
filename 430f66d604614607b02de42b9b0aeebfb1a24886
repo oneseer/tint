@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c74be5ef_f9f5089b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-19T16:31:17Z",
+      "side": 1,
+      "message": "Would like dneto@ to take a look.",
+      "revId": "430f66d604614607b02de42b9b0aeebfb1a24886",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69cede63_c52246f8",
+        "filename": "src/CMakeLists.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-19T16:31:17Z",
+      "side": 1,
+      "message": "nit: remove indenting",
+      "revId": "430f66d604614607b02de42b9b0aeebfb1a24886",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
