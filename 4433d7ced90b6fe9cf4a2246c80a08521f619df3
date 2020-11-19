@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8742ca2_415265fe",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-19T15:51:08Z",
+      "side": 1,
+      "message": "nit: must be of `storage` storage-class",
+      "revId": "4433d7ced90b6fe9cf4a2246c80a08521f619df3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "597c50f8_2a3a2ebb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-19T15:51:08Z",
+      "side": 1,
+      "message": "Can you add a bit of description for the cl, something about adding the tests and code to support v-0031 or something?",
+      "revId": "4433d7ced90b6fe9cf4a2246c80a08521f619df3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5698318_5112f119",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-19T15:51:08Z",
+      "side": 1,
+      "message": "lgtm w/ nits.",
+      "revId": "4433d7ced90b6fe9cf4a2246c80a08521f619df3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ac0145e_fa3619db",
+        "filename": "src/validator/validator_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-19T15:51:08Z",
+      "side": 1,
+      "message": "nit: \u0027must be in the `storage` storage-class\u0027\n\nor something similar",
+      "revId": "4433d7ced90b6fe9cf4a2246c80a08521f619df3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
