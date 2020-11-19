@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4296207e_6d5fa628",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3676,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-11-19T10:46:30Z",
+      "side": 1,
+      "message": "nit: unroll",
+      "range": {
+        "startLine": 3676,
+        "startChar": 15,
+        "endLine": 3676,
+        "endChar": 20
+      },
+      "revId": "7bc909dcecbeea2f3c2e43709df0d13ab007a47d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
