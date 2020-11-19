@@ -18,6 +18,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f095fc3_70befc70",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-11-19T16:27:17Z",
+      "side": 1,
+      "message": "I\u0027ve adjusted the array index packing to flatten the vector-constructor-in-vector-constructor.\nThis is backend-specificness that would probably bloat if you were to convert to and from wgsl.",
+      "parentUuid": "84d38f2b_fe03902f",
+      "revId": "3ee2575d767a8385fcffd49c802d9b15c9d172d2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ae9ed3af_0e597b48",
@@ -31,6 +49,24 @@
       "writtenOn": "2020-11-19T14:14:16Z",
       "side": 1,
       "message": "nit: We usually put this after the TEST_P functions it refers too.",
+      "revId": "3ee2575d767a8385fcffd49c802d9b15c9d172d2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "190a346f_dd01c1fa",
+        "filename": "src/writer/hlsl/generator_impl_intrinsic_texture_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-11-19T16:27:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae9ed3af_0e597b48",
       "revId": "3ee2575d767a8385fcffd49c802d9b15c9d172d2",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
