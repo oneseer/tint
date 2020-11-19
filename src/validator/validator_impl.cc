@@ -73,12 +73,20 @@ bool ValidatorImpl::ValidateConstructedTypes(
       for (auto* member : st->impl()->members()) {
         if (member->type()->UnwrapAll()->IsArray()) {
           auto* r = member->type()->UnwrapAll()->AsArray();
-          if (r->IsRuntimeArray() && member != st->impl()->members().back()) {
-            set_error(member->source(),
-                      "v-0015: runtime arrays may only appear as the last "
-                      "member of a struct: '" +
-                          member->name() + "'");
-            return false;
+          if (r->IsRuntimeArray()) {
+            if (member != st->impl()->members().back()) {
+              set_error(member->source(),
+                        "v-0015: runtime arrays may only appear as the last "
+                        "member of a struct: '" +
+                            member->name() + "'");
+              return false;
+            }
+            if (!st->IsBlockDecorated()) {
+              set_error(member->source(),
+                        "v-0031: the storage type of a struct containing a "
+                        "runtime-sized array must be a of storage class.");
+              return false;
+            }
           }
         }
       }
@@ -240,15 +248,6 @@ bool ValidatorImpl::ValidateDeclStatement(
     return false;
   }
   variable_stack_.set(name, decl->variable());
-  if (decl->variable()->type()->UnwrapAll()->IsArray()) {
-    if (decl->variable()->type()->UnwrapAll()->AsArray()->IsRuntimeArray()) {
-      set_error(decl->source(),
-                "v-0015: runtime arrays may only appear as the last "
-                "member of a struct: '" +
-                    decl->variable()->name() + "'");
-      return false;
-    }
-  }
   return true;
 }
 
