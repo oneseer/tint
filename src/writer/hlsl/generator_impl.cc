@@ -1434,16 +1434,16 @@ bool GeneratorImpl::EmitLiteral(std::ostream& out, ast::Literal* lit) {
   if (lit->IsBool()) {
     out << (lit->AsBool()->IsTrue() ? "true" : "false");
   } else if (lit->IsFloat()) {
-    auto flags = out.flags();
-    auto precision = out.precision();
+    std::stringstream ss;
+    ss.flags(ss.flags() | std::ios_base::showpoint | std::ios_base::fixed);
+    ss.precision(std::numeric_limits<float>::max_digits10);
+    ss << lit->AsFloat()->value();
+    auto str = ss.str();
+    while (str.length() > 0 && str.back() == '0') {
+      str.pop_back();
+    }
 
-    out.flags(flags | std::ios_base::showpoint);
-    out.precision(std::numeric_limits<float>::max_digits10);
-
-    out << lit->AsFloat()->value() << "f";
-
-    out.precision(precision);
-    out.flags(flags);
+    out << str << "f";
   } else if (lit->IsSint()) {
     out << lit->AsSint()->value();
   } else if (lit->IsUint()) {
@@ -2036,11 +2036,20 @@ bool GeneratorImpl::EmitType(std::ostream& out,
     out << "uint";
   } else if (type->IsVector()) {
     auto* vec = type->AsVector();
+    auto size = vec->size();
+    if (vec->type()->IsF32() && size >= 1 && size <= 4) {
+      out << "float" << size;
+    } else if (vec->type()->IsI32() && size >= 1 && size <= 4) {
+      out << "int" << size;
+    } else if (vec->type()->IsU32() && size >= 1 && size <= 4) {
+      out << "uint" << size;
+    } else {
     out << "vector<";
     if (!EmitType(out, vec->type(), "")) {
       return false;
     }
-    out << ", " << vec->size() << ">";
+      out << ", " << size << ">";
+    }
   } else if (type->IsVoid()) {
     out << "void";
   } else {

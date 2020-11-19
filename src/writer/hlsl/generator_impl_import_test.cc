@@ -62,7 +62,7 @@ TEST_P(HlslImportData_SingleParamTest, FloatScalar) {
 
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
   ASSERT_TRUE(gen.EmitCall(pre, out, &expr)) << gen.error();
-  EXPECT_EQ(result(), std::string(param.hlsl_name) + "(1.00000000f)");
+  EXPECT_EQ(result(), std::string(param.hlsl_name) + "(1.f)");
 }
 INSTANTIATE_TEST_SUITE_P(HlslGeneratorImplTest_Import,
                          HlslImportData_SingleParamTest,
@@ -130,8 +130,7 @@ TEST_P(HlslImportData_DualParamTest, FloatScalar) {
 
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
   ASSERT_TRUE(gen.EmitCall(pre, out, &expr)) << gen.error();
-  EXPECT_EQ(result(),
-            std::string(param.hlsl_name) + "(1.00000000f, 2.00000000f)");
+  EXPECT_EQ(result(), std::string(param.hlsl_name) + "(1.f, 2.f)");
 }
 INSTANTIATE_TEST_SUITE_P(HlslGeneratorImplTest_Import,
                          HlslImportData_DualParamTest,
@@ -176,10 +175,8 @@ TEST_P(HlslImportData_DualParam_VectorTest, FloatVector) {
 
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
   ASSERT_TRUE(gen.EmitCall(pre, out, &expr)) << gen.error();
-  EXPECT_EQ(result(),
-            std::string(param.hlsl_name) +
-                "(vector<float, 3>(1.00000000f, 2.00000000f, 3.00000000f), "
-                "vector<float, 3>(4.00000000f, 5.00000000f, 6.00000000f))");
+  EXPECT_EQ(result(), std::string(param.hlsl_name) +
+                          "(float3(1.f, 2.f, 3.f), float3(4.f, 5.f, 6.f))");
 }
 INSTANTIATE_TEST_SUITE_P(HlslGeneratorImplTest_Import,
                          HlslImportData_DualParam_VectorTest,
@@ -228,8 +225,7 @@ TEST_P(HlslImportData_TripleParamTest, FloatScalar) {
 
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
   ASSERT_TRUE(gen.EmitCall(pre, out, &expr)) << gen.error();
-  EXPECT_EQ(result(), std::string(param.hlsl_name) +
-                          "(1.00000000f, 2.00000000f, 3.00000000f)");
+  EXPECT_EQ(result(), std::string(param.hlsl_name) + "(1.f, 2.f, 3.f)");
 }
 INSTANTIATE_TEST_SUITE_P(
     HlslGeneratorImplTest_Import,
