@@ -16,6 +16,40 @@
       "message": "This doesn\u0027t have independent tests. It will be tested starting with the next descendant PR that tests declaration of the sampler and texture variables.",
       "revId": "7f9c0694d75f0ebbf406ac7fe6e3cfed21ed455c",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35886326_5d7cf73b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-19T14:25:42Z",
+      "side": 1,
+      "message": "lgtm w/ nit.",
+      "revId": "7f9c0694d75f0ebbf406ac7fe6e3cfed21ed455c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b157d78_9b295327",
+        "filename": "src/reader/spirv/parser_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1683,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-19T14:25:42Z",
+      "side": 1,
+      "message": "nit: \u0027attention to the\u0027",
+      "revId": "7f9c0694d75f0ebbf406ac7fe6e3cfed21ed455c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
