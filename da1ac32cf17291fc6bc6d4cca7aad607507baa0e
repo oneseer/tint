@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "360a0efc_0f29f414",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 808,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-11-19T10:40:05Z",
+      "side": 1,
+      "message": "nit:\n\n  if (access_decos.size() \u003e 1)\n\n?",
+      "range": {
+        "startLine": 808,
+        "startChar": 6,
+        "endLine": 808,
+        "endChar": 50
+      },
+      "revId": "da1ac32cf17291fc6bc6d4cca7aad607507baa0e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb164938_b01866dd",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2742,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-11-19T10:40:05Z",
+      "side": 1,
+      "message": "So `access` isn\u0027t a token because of tint:343?",
+      "range": {
+        "startLine": 2742,
+        "startChar": 2,
+        "endLine": 2742,
+        "endChar": 51
+      },
+      "revId": "da1ac32cf17291fc6bc6d4cca7aad607507baa0e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
