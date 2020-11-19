@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ec9c31d_4df73eda",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-19T16:26:52Z",
+      "side": 1,
+      "message": "lgtm w/ followup",
+      "revId": "6f1a04685b69fcb22eff9b3d4fa0b4e99619f53f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01c264b2_49870f30",
+        "filename": "src/writer/hlsl/generator_impl_constructor_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-19T16:26:52Z",
+      "side": 1,
+      "message": "We should do matrix as well so they\u0027re consistent",
+      "revId": "6f1a04685b69fcb22eff9b3d4fa0b4e99619f53f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
