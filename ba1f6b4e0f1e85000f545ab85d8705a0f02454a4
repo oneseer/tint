@@ -39,6 +39,30 @@
       },
       "revId": "ba1f6b4e0f1e85000f545ab85d8705a0f02454a4",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "beb7b13d_2575589c",
+        "filename": "src/writer/hlsl/generator_impl_binary_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-19T18:33:45Z",
+      "side": 1,
+      "message": "Should be fixed in the latest patchset. Thanks.",
+      "parentUuid": "c3024ca3_36f40b86",
+      "range": {
+        "startLine": 194,
+        "startChar": 28,
+        "endLine": 194,
+        "endChar": 43
+      },
+      "revId": "ba1f6b4e0f1e85000f545ab85d8705a0f02454a4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
