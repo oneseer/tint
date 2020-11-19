@@ -33,6 +33,24 @@
       "message": "nit: remove indenting",
       "revId": "430f66d604614607b02de42b9b0aeebfb1a24886",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f2eef2f_1c96ed85",
+        "filename": "src/CMakeLists.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-11-19T16:33:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "69cede63_c52246f8",
+      "revId": "430f66d604614607b02de42b9b0aeebfb1a24886",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
