@@ -3,6 +3,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "67074b49_8bae66b0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-19T14:34:19Z",
+      "side": 1,
+      "message": "nit: s|Tint issue 348|crbug.com/tint/348\n\nand below",
+      "revId": "7bc909dcecbeea2f3c2e43709df0d13ab007a47d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61e69460_98a98bbb",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-19T14:34:19Z",
+      "side": 1,
+      "message": "Maybe move this down into the default section? I thought it was a comment on the cases above, not on what default is handling.",
+      "revId": "7bc909dcecbeea2f3c2e43709df0d13ab007a47d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4296207e_6d5fa628",
         "filename": "src/reader/spirv/function.cc",
         "patchSetId": 2
@@ -20,6 +54,40 @@
         "endLine": 3676,
         "endChar": 20
       },
+      "revId": "7bc909dcecbeea2f3c2e43709df0d13ab007a47d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8425424b_0dc05915",
+        "filename": "src/reader/spirv/function.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-19T14:34:19Z",
+      "side": 1,
+      "message": "nit: object only for ?",
+      "revId": "7bc909dcecbeea2f3c2e43709df0d13ab007a47d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6e95a51_b1ac33f5",
+        "filename": "src/reader/spirv/parser_impl_handle_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1111,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-19T14:34:19Z",
+      "side": 1,
+      "message": "nit: TEXTURE",
       "revId": "7bc909dcecbeea2f3c2e43709df0d13ab007a47d",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
