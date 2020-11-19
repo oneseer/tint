@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bce8dfd8_80dadf50",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1438,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-11-19T16:32:02Z",
+      "side": 1,
+      "message": "I don\u0027t think we need to change the SPIRV-Tools disassembler.\n::fixed formats as fixed point (as opposed to scientific).",
+      "parentUuid": "20e47adc_44b1c6ce",
+      "revId": "19be0d8b4305bc8302e5b7cc407b3a090a2113cb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3064206d_170823ac",
         "filename": "src/writer/hlsl/generator_impl.cc",
         "patchSetId": 1
@@ -31,6 +49,24 @@
       "writtenOn": "2020-11-19T14:09:32Z",
       "side": 1,
       "message": "Can we make this same change in the other backends so they\u0027re consistent. I believe all 4 of them output in this fashion.",
+      "revId": "19be0d8b4305bc8302e5b7cc407b3a090a2113cb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b766041c_2dd3ea2c",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1441,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-11-19T16:32:02Z",
+      "side": 1,
+      "message": "Updated hlsl, msl and wgsl. The spirv backend emits spirv binary.",
+      "parentUuid": "3064206d_170823ac",
       "revId": "19be0d8b4305bc8302e5b7cc407b3a090a2113cb",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -48,6 +84,24 @@
       "writtenOn": "2020-11-19T14:09:32Z",
       "side": 1,
       "message": "This was originally done as it pretty much matched WGSL, but then we changed WGSL.",
+      "revId": "19be0d8b4305bc8302e5b7cc407b3a090a2113cb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28ce9cad_b3ce4f73",
+        "filename": "src/writer/hlsl/generator_impl_cast_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-11-19T16:32:02Z",
+      "side": 1,
+      "message": "Ack - moved to parent change.",
+      "parentUuid": "0443d8e1_a13f1946",
       "revId": "19be0d8b4305bc8302e5b7cc407b3a090a2113cb",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
