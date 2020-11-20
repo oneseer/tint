@@ -1516,6 +1516,7 @@ uint32_t Builder::GenerateShortCircuitBinaryExpression(
   }
   rhs_id = GenerateLoadIfNeeded(expr->rhs()->result_type(), rhs_id);
 
+  auto rhs_block_id = current_label_id_;
   push_function_inst(spv::Op::OpBranch, {Operand::Int(merge_block_id)});
 
   // Output the merge block
@@ -1527,7 +1528,7 @@ uint32_t Builder::GenerateShortCircuitBinaryExpression(
   push_function_inst(spv::Op::OpPhi,
                      {Operand::Int(type_id), result, Operand::Int(lhs_id),
                       Operand::Int(original_label_id), Operand::Int(rhs_id),
-                      Operand::Int(block_id)});
+                      Operand::Int(rhs_block_id)});
 
   return result_id;
 }
