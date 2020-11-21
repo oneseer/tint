@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c8d6587_133a8a9c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-21T00:16:52Z",
+      "side": 1,
+      "message": "lgtm w/ nit",
+      "revId": "a2417e57605b48829650a8f31700c72c31e67e99",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26bf85bd_125f5452",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1519,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-21T00:16:52Z",
+      "side": 1,
+      "message": "Can you add a comment here that this block is being set to the label of the last generated block in the rhs? Something along those lines.",
+      "revId": "a2417e57605b48829650a8f31700c72c31e67e99",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
