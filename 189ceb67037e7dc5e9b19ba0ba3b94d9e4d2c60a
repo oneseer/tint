@@ -34,6 +34,24 @@
       "parentUuid": "51d4e4f2_abbcb387",
       "revId": "189ceb67037e7dc5e9b19ba0ba3b94d9e4d2c60a",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a629d8b_bf29d153",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1392,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-21T03:46:19Z",
+      "side": 0,
+      "message": "Merged.",
+      "parentUuid": "b849498a_d5749032",
+      "revId": "189ceb67037e7dc5e9b19ba0ba3b94d9e4d2c60a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }

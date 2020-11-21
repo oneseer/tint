@@ -35,6 +35,23 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3dcda75a_3fbfeaca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-21T03:46:19Z",
+      "side": 1,
+      "message": "lgtm w/ suggest to remove comment.",
+      "revId": "79a17b8c222e9886a32d515ef50c3049c5898e62",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "387b00ea_4fbef5b8",
@@ -66,6 +83,24 @@
       "side": 1,
       "message": "Yes.\nRight, it\u0027s ok to have holes in the ID space. It\u0027s only \"wasteful\" in a theoretical sense, not a practical one.\nI added this after I was surprised by the test differences.\n\nIs it better to remove",
       "parentUuid": "387b00ea_4fbef5b8",
+      "revId": "79a17b8c222e9886a32d515ef50c3049c5898e62",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29f90a5e_2f2381ed",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1395,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-21T03:46:19Z",
+      "side": 1,
+      "message": "I\u0027d just remove it, there isn\u0027t anything wrong here even if it\u0027s a bit strange.",
+      "parentUuid": "72bca3d5_d345f2c3",
       "revId": "79a17b8c222e9886a32d515ef50c3049c5898e62",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
