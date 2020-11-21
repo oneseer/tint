@@ -18,6 +18,23 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1472fb22_79e842aa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-11-21T02:36:14Z",
+      "side": 1,
+      "message": "I posted https://github.com/gpuweb/gpuweb/issues/1247 for the removal of OpCopyObject in the spec.",
+      "revId": "79a17b8c222e9886a32d515ef50c3049c5898e62",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "387b00ea_4fbef5b8",
