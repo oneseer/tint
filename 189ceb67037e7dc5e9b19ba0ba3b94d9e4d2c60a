@@ -16,6 +16,24 @@
       "message": "Note the spec says these do an `OpCopyObject` we should update the spec and say they\u0027re identity if we change this.",
       "revId": "189ceb67037e7dc5e9b19ba0ba3b94d9e4d2c60a",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b849498a_d5749032",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1392,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-11-21T02:29:51Z",
+      "side": 0,
+      "message": "Right.\nI went for this option because  OpCopyObject is not usable at module scope (i.e. outside a function).\n\nI filed https://github.com/gpuweb/gpuweb/issues/1247 to update the spec",
+      "parentUuid": "51d4e4f2_abbcb387",
+      "revId": "189ceb67037e7dc5e9b19ba0ba3b94d9e4d2c60a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
