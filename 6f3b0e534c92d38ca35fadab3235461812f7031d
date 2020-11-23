@@ -18,6 +18,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0eefdb2b_4cb0d7ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-11-23T23:17:34Z",
+      "side": 1,
+      "message": "Added test for reaching max number of errors",
+      "parentUuid": "fb1eef48_1331bed7",
+      "revId": "6f3b0e534c92d38ca35fadab3235461812f7031d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d897fe94_b0a3b14e",
@@ -31,6 +49,24 @@
       "writtenOn": "2020-11-23T21:12:46Z",
       "side": 1,
       "message": "This should say \"Parsing stopped after exceeding the maximum number of errors.\" or similar.",
+      "revId": "6f3b0e534c92d38ca35fadab3235461812f7031d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "859b232e_a191eaa2",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-11-23T23:17:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d897fe94_b0a3b14e",
       "revId": "6f3b0e534c92d38ca35fadab3235461812f7031d",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
