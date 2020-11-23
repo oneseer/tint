@@ -16,6 +16,24 @@
       "message": "Should there be changes to BUILD.gn too?",
       "revId": "eb1f5a9c7aa5e515a7bd83ad9ea4e184f33c56ad",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "deb569a7_8eb506ff",
+        "filename": "src/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-11-23T23:21:42Z",
+      "side": 1,
+      "message": "No, GN uses a completely different set of rules to do fuzzing. I\u0027m assuming that GN has this right.",
+      "parentUuid": "92a24170_a6cad875",
+      "revId": "eb1f5a9c7aa5e515a7bd83ad9ea4e184f33c56ad",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }

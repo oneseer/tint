@@ -59,6 +59,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "18fdd38d_97acd05c",
+        "filename": "fuzzers/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-11-23T23:21:42Z",
+      "side": 0,
+      "message": "No can do. The TINT_ENABLE_ASAN flags affect all targets and only these actually declare a LLVMFuzzerTestOneInput function. If we put these flags in every target we end up with duplicate main() definitions.",
+      "parentUuid": "79e7161b_9fdb6db5",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 38
+      },
+      "revId": "3e67c5dba6b67ec37ef49b36d86bf80fb697be56",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6b272810_f2afb9d6",
@@ -72,6 +96,30 @@
       "writtenOn": "2020-11-23T21:05:53Z",
       "side": 0,
       "message": "These should be retained, and copied up to the top level CMakeLists file?",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 6
+      },
+      "revId": "3e67c5dba6b67ec37ef49b36d86bf80fb697be56",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a740068f_5df0b69e",
+        "filename": "fuzzers/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-11-23T23:21:42Z",
+      "side": 0,
+      "message": "I don\u0027t know why they were there in the first place.\nOptimization level \u0026 debug generation is orthogonal to fuzzing.",
+      "parentUuid": "6b272810_f2afb9d6",
       "range": {
         "startLine": 23,
         "startChar": 0,
