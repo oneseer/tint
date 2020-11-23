@@ -16,6 +16,24 @@
       "message": "Why drop ASAN and UBSAN?",
       "revId": "3e67c5dba6b67ec37ef49b36d86bf80fb697be56",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0220b74c_c55ed867",
+        "filename": "fuzzers/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-11-23T19:46:36Z",
+      "side": 0,
+      "message": "Because they can be specified with the existing TINT_ENABLE_[A,M,UB]SAN flags. Sometimes you just want to go fast.",
+      "parentUuid": "19f5a70a_8b58e090",
+      "revId": "3e67c5dba6b67ec37ef49b36d86bf80fb697be56",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
