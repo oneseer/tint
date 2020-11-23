@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b058fa1d_d5a57509",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-11-23T21:14:32Z",
+      "side": 1,
+      "message": "LGTM on the principle this is better than the current alternative.",
+      "revId": "27aaab1861c20116cbe0373bc9a2cf5339096399",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e69b1195_a83f688c",
+        "filename": "src/writer/spirv/builder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-11-23T21:14:32Z",
+      "side": 1,
+      "message": "Yes. this is the underlying failure for crbug.com/368\n\nIIRC Dan doesn\u0027t like asserts in Chromium code.  But this is better than a segfault.",
+      "revId": "27aaab1861c20116cbe0373bc9a2cf5339096399",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
