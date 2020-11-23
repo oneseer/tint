@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aad5db65_ed7c4fb4",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2628,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-11-23T16:58:31Z",
+      "side": 1,
+      "message": "Indeed, that\u0027s what the current spec implies.",
+      "revId": "a0f185e5bfad3b187152b895942ef4964378d4c8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
