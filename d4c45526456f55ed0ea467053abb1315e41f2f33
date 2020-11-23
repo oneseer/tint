@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e9ab8f0_f4e9c002",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-11-23T21:10:32Z",
+      "side": 1,
+      "message": "If there\u0027s ever a blessed tool for extracting the grammar from the WGSL spec, then we can semi-automate the generation of this file.\nBut not yet.",
+      "revId": "d4c45526456f55ed0ea467053abb1315e41f2f33",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
