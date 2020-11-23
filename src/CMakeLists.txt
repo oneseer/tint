@@ -435,6 +435,12 @@ if (${COMPILER_IS_LIKE_GNU})
   target_compile_options(libtint PRIVATE -fvisibility=hidden)
 endif()
 
+if (${TINT_BUILD_FUZZERS})
+  # If building the fuzzers, add fuzzer instrumentation to the libtint target.
+  target_compile_options(libtint PRIVATE -fsanitize=fuzzer -fsanitize-coverage=trace-cmp)
+  target_link_options(libtint PRIVATE -fsanitize=fuzzer -fsanitize-coverage=trace-cmp)
+endif()
+
 set_target_properties(libtint PROPERTIES OUTPUT_NAME "tint")
 
 if(${TINT_BUILD_SPV_READER} OR ${TINT_BUILD_SPV_WRITER})
