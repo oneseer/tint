@@ -34,6 +34,52 @@
       "parentUuid": "19f5a70a_8b58e090",
       "revId": "3e67c5dba6b67ec37ef49b36d86bf80fb697be56",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79e7161b_9fdb6db5",
+        "filename": "fuzzers/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-11-23T21:05:53Z",
+      "side": 0,
+      "message": "This should ported up to the TINT_ENABLE_ASAN",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 38
+      },
+      "revId": "3e67c5dba6b67ec37ef49b36d86bf80fb697be56",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b272810_f2afb9d6",
+        "filename": "fuzzers/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-11-23T21:05:53Z",
+      "side": 0,
+      "message": "These should be retained, and copied up to the top level CMakeLists file?",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 6
+      },
+      "revId": "3e67c5dba6b67ec37ef49b36d86bf80fb697be56",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
