@@ -103,6 +103,29 @@
       "parentUuid": "72bca3d5_d345f2c3",
       "revId": "79a17b8c222e9886a32d515ef50c3049c5898e62",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17189fcb_5e1a332d",
+        "filename": "src/writer/spirv/builder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-11-23T13:41:01Z",
+      "side": 1,
+      "message": "it?",
+      "range": {
+        "startLine": 354,
+        "startChar": 50,
+        "endLine": 354,
+        "endChar": 52
+      },
+      "revId": "79a17b8c222e9886a32d515ef50c3049c5898e62",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
