@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a741142_09248e10",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-11-23T23:02:25Z",
+      "side": 1,
+      "message": "pick up spirv-tool and spirv-headers that has Vulkan raytracing support",
+      "revId": "321ea239376fa15177d0823027ad89ca5a5e34b6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
