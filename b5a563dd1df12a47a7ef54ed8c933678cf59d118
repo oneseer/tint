@@ -16,6 +16,24 @@
       "message": "So, use this one if at creation time all the type\u0027s info is complete.\n\nUse the unique_type one if you mutate the type before unique\u0027ing it.\n\nI saw that from usage.  Optional to add the comment here.",
       "revId": "b5a563dd1df12a47a7ef54ed8c933678cf59d118",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1925a98_685e0e5a",
+        "filename": "src/ast/module.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-11-23T19:34:56Z",
+      "side": 1,
+      "message": "Ack. Will add as a followup.",
+      "parentUuid": "596a4420_6d2dbe7d",
+      "revId": "b5a563dd1df12a47a7ef54ed8c933678cf59d118",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
