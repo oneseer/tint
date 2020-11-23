@@ -239,7 +239,17 @@ bool ParserImpl::Parse() {
 // translation_unit
 //  : global_decl* EOF
 void ParserImpl::translation_unit() {
-  while (!peek().IsEof() && synchronized_) {
+  // Number of diagnostics raised before we abort parsing.
+  const constexpr size_t kMaxDiagnostics = 25;
+
+  while (synchronized_) {
+    auto p = peek();
+    if (p.IsEof() || p.IsError()) {
+      break;
+    }
+    if (diags_.count() >= kMaxDiagnostics) {
+      break;
+    }
     expect_global_decl();
   }
 
