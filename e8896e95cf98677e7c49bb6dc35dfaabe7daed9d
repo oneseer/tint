@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1570c236_b8dcbaf4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-11-24T13:37:13Z",
+      "side": 1,
+      "message": "Followup as promised: https://dawn-review.googlesource.com/c/tint/+/33667/1/src/ast/module.h#108",
+      "revId": "e8896e95cf98677e7c49bb6dc35dfaabe7daed9d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
