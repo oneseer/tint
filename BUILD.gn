@@ -885,7 +885,6 @@ source_set("tint_unittests_spv_reader_src") {
   deps = [
     ":gmock_and_gtest",
     ":libtint_spv_reader_src",
-    ":tint_unittests_core_src",
   ]
 }
 
