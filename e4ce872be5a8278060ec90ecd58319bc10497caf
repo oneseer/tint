@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b75b186c_992104e5",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3663,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-11-24T15:10:44Z",
+      "side": 1,
+      "message": "Shouldn\u0027t these be textureSampleCompare?",
+      "range": {
+        "startLine": 3662,
+        "startChar": 0,
+        "endLine": 3663,
+        "endChar": 41
+      },
+      "revId": "e4ce872be5a8278060ec90ecd58319bc10497caf",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1006c2b_72d93b8c",
+        "filename": "src/reader/spirv/function.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 709,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-11-24T15:10:44Z",
+      "side": 1,
+      "message": "Doesn\u0027t look like it does",
+      "range": {
+        "startLine": 709,
+        "startChar": 15,
+        "endLine": 709,
+        "endChar": 28
+      },
+      "revId": "e4ce872be5a8278060ec90ecd58319bc10497caf",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
