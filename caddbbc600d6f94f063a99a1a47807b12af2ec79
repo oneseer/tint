@@ -16,6 +16,23 @@
       "message": "Removed the test for Token::Type::kError - I thought this was making the parser get stuck, but I now think this was just the fuzzer being built without instrumentation.",
       "revId": "caddbbc600d6f94f063a99a1a47807b12af2ec79",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02ad9b7d_d15bd0b1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-11-24T15:14:01Z",
+      "side": 1,
+      "message": "Nicer!",
+      "revId": "caddbbc600d6f94f063a99a1a47807b12af2ec79",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
