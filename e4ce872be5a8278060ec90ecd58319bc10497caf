@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3492927b_8caa4203",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2654,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-11-24T19:07:28Z",
+      "side": 1,
+      "message": "success is a read accessor of an existing member.\nFail does a bunch of stuff, mutating the state. \n\nFrom https://google.github.io/styleguide/cppguide.html#Function_Names \n\n\"Accessors and mutators (get and set functions) may be named like variables. These often correspond to actual member variables, but this is not required. For example, int count() and void set_count(int count).\"",
+      "parentUuid": "47d1f081_c3c75904",
+      "range": {
+        "startLine": 2654,
+        "startChar": 13,
+        "endLine": 2654,
+        "endChar": 22
+      },
+      "revId": "e4ce872be5a8278060ec90ecd58319bc10497caf",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b75b186c_992104e5",
         "filename": "src/reader/spirv/function.cc",
         "patchSetId": 5
@@ -37,6 +61,30 @@
       "writtenOn": "2020-11-24T15:10:44Z",
       "side": 1,
       "message": "Shouldn\u0027t these be textureSampleCompare?",
+      "range": {
+        "startLine": 3662,
+        "startChar": 0,
+        "endLine": 3663,
+        "endChar": 41
+      },
+      "revId": "e4ce872be5a8278060ec90ecd58319bc10497caf",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da08a7fc_8efbea13",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3663,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-11-24T19:07:28Z",
+      "side": 1,
+      "message": "Yes.  I haven\u0027t written the tests for them yet. Well, they\u0027re stubbed out as DISABLED.\nI think it will fall into this codepath.  I will remove for this CL.",
+      "parentUuid": "b75b186c_992104e5",
       "range": {
         "startLine": 3662,
         "startChar": 0,
@@ -72,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "def009ff_9f5c8a97",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3709,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-11-24T19:07:28Z",
+      "side": 1,
+      "message": "Will do.\nThe other option I thought of, and which I would find idiomatic, is to post-increment at each use. Example:\n\n    params.push_back(MakeOperand(inst, arg_index++).expr);\n\nBut I think Dan would have complained.",
+      "parentUuid": "7a5010bc_cce13aa6",
+      "range": {
+        "startLine": 3679,
+        "startChar": 0,
+        "endLine": 3709,
+        "endChar": 3
+      },
+      "revId": "e4ce872be5a8278060ec90ecd58319bc10497caf",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8e1838b6_693d94ba",
         "filename": "src/reader/spirv/function.h",
         "patchSetId": 5
@@ -83,6 +155,30 @@
       "writtenOn": "2020-11-24T15:17:06Z",
       "side": 1,
       "message": "go/avoidwe",
+      "range": {
+        "startLine": 263,
+        "startChar": 0,
+        "endLine": 270,
+        "endChar": 74
+      },
+      "revId": "e4ce872be5a8278060ec90ecd58319bc10497caf",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c9c42d3_91fbfb83",
+        "filename": "src/reader/spirv/function.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-11-24T19:07:28Z",
+      "side": 1,
+      "message": "Ooof.  I use the royal we a lot.  Heck I use it in the WGSL spec a bunch too, I\u0027m finding.\n\nI\u0027ll reword.\n\nAfter rewriting it I find it is now it is much more passive voice.\n\nE.g.\n\n  /// Should this instruction be skipped when generating code?\n  /// This will be true for any intermediate value which is an sampler,\n  /// image, or sampled image, or any pointer to such object. That\u0027s because\n  /// code is generated for those objects only when emitting the image\n  /// instructions that access the image (read, write, sample, gather, fetch,\n  /// or query). For example, when encountering an OpImageSampleExplicitLod,\n  /// emit the textureSampleLevel builtin and directly reference\n  /// the underlying texture and sampler (variable or function parameter).\n\nI find the \"is generated\" phrasing disturbingly passive voice.  Eek.",
+      "parentUuid": "8e1838b6_693d94ba",
       "range": {
         "startLine": 263,
         "startChar": 0,
