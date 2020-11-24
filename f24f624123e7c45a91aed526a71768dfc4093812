@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f1c3d7d_59515f4a",
+        "filename": "src/writer/pack_coord_arrayidx.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-11-24T16:31:41Z",
+      "side": 1,
+      "message": "This depends on type determination having been performed?",
+      "revId": "f24f624123e7c45a91aed526a71768dfc4093812",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "449a6e71_efaafcd1",
+        "filename": "src/writer/pack_coord_arrayidx.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-11-24T16:31:41Z",
+      "side": 1,
+      "message": "Suggest something like:\n \n   if (!packed_el_ty) { return false; } // missing type info",
+      "revId": "f24f624123e7c45a91aed526a71768dfc4093812",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9399975_9aeb2884",
+        "filename": "src/writer/pack_coord_arrayidx.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-11-24T16:31:41Z",
+      "side": 1,
+      "message": "Also assumes types have been determined.",
+      "revId": "f24f624123e7c45a91aed526a71768dfc4093812",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
