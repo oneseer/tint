@@ -56,7 +56,7 @@ class Decoration : public Node {
   /// kind.
   virtual bool IsKind(DecorationKind kind) const = 0;
 
-  /// @return true if this decoration is of (or derives from) type |TO|
+  /// @return true if this decoration is of (or derives from) type @p TO
   template <typename TO>
   bool Is() const {
     return IsKind(TO::Kind);
@@ -79,8 +79,8 @@ class Decoration : public Node {
   DecorationKind const kind_;
 };
 
-/// As dynamically casts |deco| to the target type |TO|.
-/// @return the cast decoration, or nullptr if |deco| is not of the type |TO|.
+/// As dynamically casts @p deco to the target type @p TO
+/// @return the cast decoration, or nullptr if @p deco is not of the type @p TO
 template <typename TO>
 TO* As(Decoration* deco) {
   if (deco == nullptr) {
