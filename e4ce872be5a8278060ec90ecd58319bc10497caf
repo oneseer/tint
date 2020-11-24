@@ -190,6 +190,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d7a27d7_ffcc7bd0",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3709,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-11-24T21:09:33Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "551f5eac_78f6fabd",
+      "range": {
+        "startLine": 3679,
+        "startChar": 0,
+        "endLine": 3709,
+        "endChar": 3
+      },
+      "revId": "e4ce872be5a8278060ec90ecd58319bc10497caf",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8e1838b6_693d94ba",
@@ -251,6 +275,30 @@
       "side": 1,
       "message": "Passive vs active voice preference is suggestive of academice background. CS tends to favour active voice in its writting, whereas areas like physics, and some other disciplines, prefer passive. Depending on which tradition you come from for technical writing will likely influence your preference :-)\n\nRemoving we isn\u0027t neccessarily about switching active -\u003e passive (though sometimes it does), but more about removing pronouns, since programmers often confound we to mean the programmer, the user of the code, or the code itself. The low road solution is anytime you write we, unwrap the alias and put in the underlying type :-)\n\nI would probably rewrite what you have as something like this:\n\n/// Should this instruction be skipped when generating code?\n/// This is true for any intermediate value which is an sampler,\n/// image, or sampled image, or any pointer to such object. This is because\n/// code generation occurs for those objects only when emitting the image\n/// instructions that access the image (read, write, sample, gather, fetch,\n/// or query). For example, when encountering an OpImageSampleExplicitLod,\n/// the textureSampleLevel builtin will be emitted followed by directly\n/// referencing the underlying texture and sampler (variable or function\n/// parameter).",
       "parentUuid": "5c9c42d3_91fbfb83",
+      "range": {
+        "startLine": 263,
+        "startChar": 0,
+        "endLine": 270,
+        "endChar": 74
+      },
+      "revId": "e4ce872be5a8278060ec90ecd58319bc10497caf",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1940a59_cd4b03ba",
+        "filename": "src/reader/spirv/function.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-11-24T21:09:33Z",
+      "side": 1,
+      "message": "Ack.\n\nI came from CS.  One of my PhD examiners had one piece of feedback on my thesis.  \"Avoid passive voice\".  Literally that was it.  :-) \n(I think he was just busy...)",
+      "parentUuid": "84adb410_e1d6df2a",
       "range": {
         "startLine": 263,
         "startChar": 0,
