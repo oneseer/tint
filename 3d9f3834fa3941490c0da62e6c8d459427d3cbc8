@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "d560c413_81bc62da",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-24T17:37:21Z",
+      "side": 1,
+      "message": "I think we should go the other way, do a followup to clone the result_type. I\u0027d be surprised if I created a module, did type determination and validation on it and then cloned it to do vertex pulling and had all the type information disappear on me.\n\nSeems like we\u0027re just causing duplicate work since at this point, the determination will be identical. (Also, what about intrinsic information is that cloned? I think it should be)\n\nThat said, doing it as a follow up to add the type determination information into the clone is fine to keep the patch size down.",
+      "parentUuid": "7389f9ea_6473adaa",
+      "revId": "3d9f3834fa3941490c0da62e6c8d459427d3cbc8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "46d6906d_435a7548",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 9
