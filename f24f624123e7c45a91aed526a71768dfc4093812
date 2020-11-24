@@ -18,6 +18,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0228d5c7_de09d8f0",
+        "filename": "src/writer/pack_coord_arrayidx.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1001736
+      },
+      "writtenOn": "2020-11-24T23:23:39Z",
+      "side": 1,
+      "message": "It does. I know I\u0027m being a broken record, but this would be entirely unambiguous if this function took a semantic info parameter.",
+      "parentUuid": "8f1c3d7d_59515f4a",
+      "revId": "f24f624123e7c45a91aed526a71768dfc4093812",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "449a6e71_efaafcd1",
@@ -35,6 +53,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "55614b49_3a206fe3",
+        "filename": "src/writer/pack_coord_arrayidx.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1001736
+      },
+      "writtenOn": "2020-11-24T23:23:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "449a6e71_efaafcd1",
+      "revId": "f24f624123e7c45a91aed526a71768dfc4093812",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a9399975_9aeb2884",
@@ -48,6 +84,24 @@
       "writtenOn": "2020-11-24T16:31:41Z",
       "side": 1,
       "message": "Also assumes types have been determined.",
+      "revId": "f24f624123e7c45a91aed526a71768dfc4093812",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1336c150_a1cee96b",
+        "filename": "src/writer/pack_coord_arrayidx.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1001736
+      },
+      "writtenOn": "2020-11-24T23:23:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9399975_9aeb2884",
       "revId": "f24f624123e7c45a91aed526a71768dfc4093812",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
