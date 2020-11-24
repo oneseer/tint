@@ -1,0 +1,153 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d122e25_6c31e027",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-11-24T17:43:36Z",
+      "side": 1,
+      "message": "I\u0027m confused that this isn\u0027t applied consistently",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 48
+      },
+      "revId": "611a2faefc5a2a98a36f34e7e7367959d8125898",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea75f896_c3e34979",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-11-24T17:43:36Z",
+      "side": 1,
+      "message": "Well Things I\u0027m Learning!",
+      "revId": "611a2faefc5a2a98a36f34e7e7367959d8125898",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b60b442_1a35783d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-11-24T17:43:36Z",
+      "side": 1,
+      "message": "Some consistency questions.",
+      "revId": "611a2faefc5a2a98a36f34e7e7367959d8125898",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7eb4ca2b_33799a75",
+        "filename": "samples/main.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-11-24T17:43:36Z",
+      "side": 1,
+      "message": "Why isn\u0027t this @p input_file to @p buffer ?",
+      "range": {
+        "startLine": 251,
+        "startChar": 43,
+        "endLine": 251,
+        "endChar": 44
+      },
+      "revId": "611a2faefc5a2a98a36f34e7e7367959d8125898",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "263cdd85_f16a6d50",
+        "filename": "src/diagnostic/diagnostic.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-11-24T17:43:36Z",
+      "side": 1,
+      "message": "Sad, because I find this less readable.",
+      "range": {
+        "startLine": 31,
+        "startChar": 21,
+        "endLine": 31,
+        "endChar": 26
+      },
+      "revId": "611a2faefc5a2a98a36f34e7e7367959d8125898",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "296322e1_334b63b8",
+        "filename": "src/reader/spirv/namer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-11-24T17:43:36Z",
+      "side": 1,
+      "message": "Why isn\u0027t this #name_to_id_  ?",
+      "range": {
+        "startLine": 93,
+        "startChar": 28,
+        "endLine": 93,
+        "endChar": 42
+      },
+      "revId": "611a2faefc5a2a98a36f34e7e7367959d8125898",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b21881d5_44c80a33",
+        "filename": "src/writer/spirv/binary_writer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-11-24T17:43:36Z",
+      "side": 1,
+      "message": "Bravo fix",
+      "range": {
+        "startLine": 38,
+        "startChar": 28,
+        "endLine": 38,
+        "endChar": 38
+      },
+      "revId": "611a2faefc5a2a98a36f34e7e7367959d8125898",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
