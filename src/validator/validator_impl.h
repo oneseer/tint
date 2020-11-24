@@ -95,7 +95,7 @@ class ValidatorImpl {
   bool ValidateConstant(const ast::AssignmentStatement* assign);
   /// Validates declaration name uniquness
   /// @param decl is the new declartion to be added
-  /// @returns true if no previous decleration with the |decl|'s name
+  /// @returns true if no previous decleration with the @p decl 's name
   /// exist in the variable stack
   bool ValidateDeclStatement(const ast::VariableDeclStatement* decl);
   /// Validates return statement
