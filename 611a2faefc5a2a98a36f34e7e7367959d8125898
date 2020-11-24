@@ -81,6 +81,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2ffd8e9_49fbe31c",
+        "filename": "samples/main.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1001736
+      },
+      "writtenOn": "2020-11-24T23:34:03Z",
+      "side": 1,
+      "message": "Because I only discovered the correct way to annotate parameters one file in, and then forgot to fix this up.\nFixed.",
+      "parentUuid": "7eb4ca2b_33799a75",
+      "range": {
+        "startLine": 251,
+        "startChar": 43,
+        "endLine": 251,
+        "endChar": 44
+      },
+      "revId": "611a2faefc5a2a98a36f34e7e7367959d8125898",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "263cdd85_f16a6d50",
@@ -106,6 +130,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8783d1d0_78e1cbac",
+        "filename": "src/diagnostic/diagnostic.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1001736
+      },
+      "writtenOn": "2020-11-24T23:34:03Z",
+      "side": 1,
+      "message": "I guess there\u0027s a question of what\u0027s more important - the rendered doxygen, or reading the comments in the code. If we care more about the latter, then maybe we should reconsider the use of doxygen (do we or others actually read it)?\n\nThat said - @p is the official doxygen way to annotate parameters. AFAICT, it appears almost identical to `using backticks`, and both forms do not link. I could replace all uses of @p blah with `blah` if we think readability is a real issue?",
+      "parentUuid": "263cdd85_f16a6d50",
+      "range": {
+        "startLine": 31,
+        "startChar": 21,
+        "endLine": 31,
+        "endChar": 26
+      },
+      "revId": "611a2faefc5a2a98a36f34e7e7367959d8125898",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "296322e1_334b63b8",
         "filename": "src/reader/spirv/namer.h",
         "patchSetId": 1
@@ -117,6 +165,30 @@
       "writtenOn": "2020-11-24T17:43:36Z",
       "side": 1,
       "message": "Why isn\u0027t this #name_to_id_  ?",
+      "range": {
+        "startLine": 93,
+        "startChar": 28,
+        "endLine": 93,
+        "endChar": 42
+      },
+      "revId": "611a2faefc5a2a98a36f34e7e7367959d8125898",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7918caea_6a1473be",
+        "filename": "src/reader/spirv/namer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1001736
+      },
+      "writtenOn": "2020-11-24T23:34:03Z",
+      "side": 1,
+      "message": "Because it is private, and so does not exist in the doxygen output. Annoyingly in this case #name_to_id_ renders as exactly that - hash and all.",
+      "parentUuid": "296322e1_334b63b8",
       "range": {
         "startLine": 93,
         "startChar": 28,
