@@ -16,6 +16,57 @@
       "message": "Thanks for puttin in the work.\nWill continue to review this way of doing it.\n\n-1 for missing array_decoration.h?",
       "revId": "442eef8bcb0af1d42580226ee3276a7e4531771e",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c10d02b3_c402fe3b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-11-25T15:52:13Z",
+      "side": 1,
+      "message": "Never mind about the missing array_decoration.h\nI learned the pattern:  Some classes are never instantiated directly, and so they don\u0027t need the modification.  It would be nice to delete their constructors.  But you need them in order to make vectors of them.\n\nLGTM with nits about indicating that some of the members are not cloned.  Particularly for ast::Function.",
+      "revId": "442eef8bcb0af1d42580226ee3276a7e4531771e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68d9d17b_abf1a570",
+        "filename": "src/ast/function.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-11-25T15:52:13Z",
+      "side": 1,
+      "message": "Strongly recommend rearranging  the derived info into its own list. and say they are not cloned:\n\n\nreturn_type_\nreferenced_module_vars_\nancestor_entry_points_\n\nAt the very least, indicate they are not cloned.",
+      "revId": "442eef8bcb0af1d42580226ee3276a7e4531771e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53d92d5d_11da94bd",
+        "filename": "src/ast/identifier_expression.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-11-25T15:52:13Z",
+      "side": 1,
+      "message": "Indicate that intrinsic_sig_ is derived info and therefore not cloned.",
+      "revId": "442eef8bcb0af1d42580226ee3276a7e4531771e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
