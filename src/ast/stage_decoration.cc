@@ -22,13 +22,13 @@ namespace ast {
 
 constexpr const DecorationKind StageDecoration::Kind;
 
-StageDecoration::StageDecoration(ast::PipelineStage stage, const Source& source)
-    : FunctionDecoration(Kind, source), stage_(stage) {}
+StageDecoration::StageDecoration(PipelineStage stage, const Source& source)
+    : Base(Kind, source), stage_(stage) {}
 
 StageDecoration::~StageDecoration() = default;
 
 bool StageDecoration::IsKind(DecorationKind kind) const {
-  return kind == Kind || FunctionDecoration::IsKind(kind);
+  return kind == Kind || Base::IsKind(kind);
 }
 
 bool StageDecoration::IsStage() const {
@@ -41,7 +41,15 @@ void StageDecoration::to_str(std::ostream& out, size_t indent) const {
 }
 
 StageDecoration* StageDecoration::Clone(CloneContext* ctx) const {
-  return ctx->mod->create<StageDecoration>(stage_, ctx->Clone(source()));
+  auto* cloned =
+      ctx->mod->create<StageDecoration>(PipelineStage::kNone, Source{});
+  CloneInto(ctx, cloned);
+  return cloned;
+}
+
+void StageDecoration::CloneInto(CloneContext* ctx, StageDecoration* n) const {
+  n->stage_ = stage_;
+  Base::CloneInto(ctx, n);
 }
 
 }  // namespace ast

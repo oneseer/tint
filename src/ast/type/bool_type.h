@@ -25,6 +25,8 @@ namespace type {
 
 /// A boolean type
 class BoolType : public Type {
+  using Base = Type;
+
  public:
   /// Constructor
   BoolType();
@@ -42,6 +44,12 @@ class BoolType : public Type {
   /// @param ctx the clone context
   /// @return the newly cloned type
   BoolType* Clone(CloneContext* ctx) const override;
+
+ protected:
+  /// Copies all state of this BoolType into @p n.
+  /// @param ctx the clone context
+  /// @param n the BoolType to copy state into
+  void CloneInto(CloneContext* ctx, BoolType* n) const;
 };
 
 }  // namespace type

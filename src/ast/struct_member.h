@@ -30,6 +30,8 @@ namespace ast {
 
 /// A struct member statement.
 class StructMember : public Node {
+  using Base = Node;
+
  public:
   /// Create a new empty struct member statement
   StructMember();
@@ -92,6 +94,12 @@ class StructMember : public Node {
   /// @param out the stream to write to
   /// @param indent number of spaces to indent the node when writing
   void to_str(std::ostream& out, size_t indent) const override;
+
+ protected:
+  /// Copies all state of this StructMember into @p n.
+  /// @param ctx the clone context
+  /// @param n the StructMember to copy state into
+  void CloneInto(CloneContext* ctx, StructMember* n) const;
 
  private:
   StructMember(const StructMember&) = delete;

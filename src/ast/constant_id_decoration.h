@@ -23,6 +23,8 @@ namespace ast {
 
 /// A constant id decoration
 class ConstantIdDecoration : public VariableDecoration {
+  using Base = VariableDecoration;
+
  public:
   /// The kind of decoration that this type represents
   static constexpr const DecorationKind Kind = DecorationKind::kConstantId;
@@ -56,6 +58,12 @@ class ConstantIdDecoration : public VariableDecoration {
   /// @param ctx the clone context
   /// @return the newly cloned node
   ConstantIdDecoration* Clone(CloneContext* ctx) const override;
+
+ protected:
+  /// Copies all state of this ConstantIdDecoration into @p n.
+  /// @param ctx the clone context
+  /// @param n the ConstantIdDecoration to copy state into
+  void CloneInto(CloneContext* ctx, ConstantIdDecoration* n) const;
 
  private:
   uint32_t value_ = 0;

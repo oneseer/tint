@@ -27,6 +27,8 @@ namespace ast {
 
 /// An identifier expression
 class IdentifierExpression : public Expression {
+  using Base = Expression;
+
  public:
   /// Constructor
   /// @param name the name
@@ -79,6 +81,12 @@ class IdentifierExpression : public Expression {
   /// @param out the stream to write to
   /// @param indent number of spaces to indent the node when writing
   void to_str(std::ostream& out, size_t indent) const override;
+
+ protected:
+  /// Copies all state of this IdentifierExpression into @p n.
+  /// @param ctx the clone context
+  /// @param n the IdentifierExpression to copy state into
+  void CloneInto(CloneContext* ctx, IdentifierExpression* n) const;
 
  private:
   IdentifierExpression(const IdentifierExpression&) = delete;

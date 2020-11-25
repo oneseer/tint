@@ -26,13 +26,13 @@ StructMember::StructMember() = default;
 StructMember::StructMember(const std::string& name,
                            type::Type* type,
                            StructMemberDecorationList decorations)
-    : Node(), name_(name), type_(type), decorations_(std::move(decorations)) {}
+    : Base(), name_(name), type_(type), decorations_(std::move(decorations)) {}
 
 StructMember::StructMember(const Source& source,
                            const std::string& name,
                            type::Type* type,
                            StructMemberDecorationList decorations)
-    : Node(source),
+    : Base(source),
       name_(name),
       type_(type),
       decorations_(std::move(decorations)) {}
@@ -60,8 +60,16 @@ uint32_t StructMember::offset() const {
 }
 
 StructMember* StructMember::Clone(CloneContext* ctx) const {
-  return ctx->mod->create<StructMember>(
-      ctx->Clone(source()), name_, ctx->Clone(type_), ctx->Clone(decorations_));
+  auto* cloned = ctx->mod->create<StructMember>();
+  CloneInto(ctx, cloned);
+  return cloned;
+}
+
+void StructMember::CloneInto(CloneContext* ctx, StructMember* n) const {
+  n->name_ = name_;
+  n->type_ = ctx->Clone(type_);
+  n->decorations_ = ctx->Clone(decorations_);
+  Base::CloneInto(ctx, n);
 }
 
 bool StructMember::IsValid() const {

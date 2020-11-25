@@ -25,6 +25,8 @@ class TypeConstructorExpression;
 
 /// Base class for constructor style expressions
 class ConstructorExpression : public Expression {
+  using Base = Expression;
+
  public:
   ~ConstructorExpression() override;
 
@@ -49,6 +51,11 @@ class ConstructorExpression : public Expression {
   explicit ConstructorExpression(const Source& source);
   /// Move constructor
   ConstructorExpression(ConstructorExpression&&) = default;
+
+  /// Copies all state of this ConstructorExpression into @p n.
+  /// @param ctx the clone context
+  /// @param n the ConstructorExpression to copy state into
+  void CloneInto(CloneContext* ctx, ConstructorExpression* n) const;
 
  private:
   ConstructorExpression(const ConstructorExpression&) = delete;

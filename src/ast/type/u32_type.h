@@ -25,6 +25,8 @@ namespace type {
 
 /// A unsigned int 32 type.
 class U32Type : public Type {
+  using Base = Type;
+
  public:
   /// Constructor
   U32Type();
@@ -52,6 +54,12 @@ class U32Type : public Type {
   /// @param ctx the clone context
   /// @return the newly cloned type
   U32Type* Clone(CloneContext* ctx) const override;
+
+ protected:
+  /// Copies all state of this U32Type into @p n.
+  /// @param ctx the clone context
+  /// @param n the U32Type to copy state into
+  void CloneInto(CloneContext* ctx, U32Type* n) const;
 };
 
 }  // namespace type

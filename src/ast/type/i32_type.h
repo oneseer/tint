@@ -25,6 +25,8 @@ namespace type {
 
 /// A signed int 32 type.
 class I32Type : public Type {
+  using Base = Type;
+
  public:
   /// Constructor
   I32Type();
@@ -52,6 +54,12 @@ class I32Type : public Type {
   /// @param ctx the clone context
   /// @return the newly cloned type
   I32Type* Clone(CloneContext* ctx) const override;
+
+ protected:
+  /// Copies all state of this I32Type into @p n.
+  /// @param ctx the clone context
+  /// @param n the I32Type to copy state into
+  void CloneInto(CloneContext* ctx, I32Type* n) const;
 };
 
 }  // namespace type

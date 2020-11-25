@@ -15,6 +15,8 @@
 #include "src/ast/type/alias_type.h"
 
 #include <assert.h>
+#include <memory>
+#include <utility>
 
 #include "src/ast/clone_context.h"
 #include "src/ast/module.h"
@@ -24,9 +26,7 @@ namespace ast {
 namespace type {
 
 AliasType::AliasType(const std::string& name, Type* subtype)
-    : name_(name), subtype_(subtype) {
-  assert(subtype_);
-}
+    : name_(name), subtype_(subtype) {}
 
 AliasType::~AliasType() = default;
 
@@ -47,7 +47,15 @@ uint64_t AliasType::BaseAlignment(MemoryLayout mem_layout) const {
 }
 
 AliasType* AliasType::Clone(CloneContext* ctx) const {
-  return ctx->mod->create<AliasType>(name_, ctx->Clone(subtype_));
+  auto cloned = std::make_unique<AliasType>("", nullptr);
+  CloneInto(ctx, cloned.get());
+  return ctx->mod->unique_type(std::move(cloned));
+}
+
+void AliasType::CloneInto(CloneContext* ctx, AliasType* n) const {
+  n->name_ = name_;
+  n->subtype_ = ctx->Clone(subtype_);
+  Base::CloneInto(ctx, n);
 }
 
 }  // namespace type

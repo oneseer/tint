@@ -25,6 +25,8 @@ namespace type {
 
 /// A vector type.
 class VectorType : public Type {
+  using Base = Type;
+
  public:
   /// Constructor
   /// @param subtype the vector element type
@@ -59,6 +61,12 @@ class VectorType : public Type {
   /// @param ctx the clone context
   /// @return the newly cloned type
   VectorType* Clone(CloneContext* ctx) const override;
+
+ protected:
+  /// Copies all state of this VectorType into @p n.
+  /// @param ctx the clone context
+  /// @param n the VectorType to copy state into
+  void CloneInto(CloneContext* ctx, VectorType* n) const;
 
  private:
   Type* subtype_ = nullptr;

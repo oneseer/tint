@@ -76,6 +76,11 @@ class Node {
   /// @param indent the number of spaces to write
   void make_indent(std::ostream& out, size_t indent) const;
 
+  /// Copies all state of this Node into @p n.
+  /// @param ctx the clone context
+  /// @param n the Node to copy state into
+  void CloneInto(CloneContext* ctx, Node* n) const;
+
  private:
   Node(const Node&) = delete;
 

@@ -199,15 +199,10 @@ class Type {
  protected:
   Type();
 
-  /// A helper method for cloning the `Type` `t` if it is not null.
-  /// If `t` is null, then `Clone()` returns null.
-  /// @param m the module to clone `n` into
-  /// @param t the `Type` to clone (if not null)
-  /// @return the cloned type
-  template <typename T>
-  static T* Clone(Module* m, const T* t) {
-    return (t != nullptr) ? static_cast<T*>(t->Clone(m)) : nullptr;
-  }
+  /// Copies all state of this Type into @p n.
+  /// @param ctx the clone context
+  /// @param n the Type to copy state into
+  void CloneInto(CloneContext* ctx, Type* n) const;
 };
 
 }  // namespace type

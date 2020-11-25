@@ -24,6 +24,8 @@ namespace ast {
 
 /// A null literal
 class NullLiteral : public Literal {
+  using Base = Literal;
+
  public:
   /// Constructor
   /// @param type the type
@@ -46,6 +48,12 @@ class NullLiteral : public Literal {
   /// @param ctx the clone context
   /// @return the newly cloned node
   NullLiteral* Clone(CloneContext* ctx) const override;
+
+ protected:
+  /// Copies all state of this NullLiteral into @p n.
+  /// @param ctx the clone context
+  /// @param n the NullLiteral to copy state into
+  void CloneInto(CloneContext* ctx, NullLiteral* n) const;
 };
 
 }  // namespace ast

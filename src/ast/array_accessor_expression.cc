@@ -24,12 +24,12 @@ ArrayAccessorExpression::ArrayAccessorExpression() : Expression() {}
 
 ArrayAccessorExpression::ArrayAccessorExpression(Expression* array,
                                                  Expression* idx_expr)
-    : Expression(), array_(array), idx_expr_(idx_expr) {}
+    : Base(), array_(array), idx_expr_(idx_expr) {}
 
 ArrayAccessorExpression::ArrayAccessorExpression(const Source& source,
                                                  Expression* array,
                                                  Expression* idx_expr)
-    : Expression(source), array_(array), idx_expr_(idx_expr) {}
+    : Base(source), array_(array), idx_expr_(idx_expr) {}
 
 ArrayAccessorExpression::ArrayAccessorExpression(ArrayAccessorExpression&&) =
     default;
@@ -42,8 +42,16 @@ bool ArrayAccessorExpression::IsArrayAccessor() const {
 
 ArrayAccessorExpression* ArrayAccessorExpression::Clone(
     CloneContext* ctx) const {
-  return ctx->mod->create<ArrayAccessorExpression>(ctx->Clone(array_),
-                                                   ctx->Clone(idx_expr_));
+  auto* cloned = ctx->mod->create<ArrayAccessorExpression>();
+  CloneInto(ctx, cloned);
+  return cloned;
+}
+
+void ArrayAccessorExpression::CloneInto(CloneContext* ctx,
+                                        ArrayAccessorExpression* n) const {
+  n->array_ = ctx->Clone(array_);
+  n->idx_expr_ = ctx->Clone(idx_expr_);
+  Base::CloneInto(ctx, n);
 }
 
 bool ArrayAccessorExpression::IsValid() const {

@@ -24,6 +24,8 @@ namespace ast {
 
 /// A signed int literal
 class SintLiteral : public IntLiteral {
+  using Base = IntLiteral;
+
  public:
   /// Constructor
   /// @param type the type
@@ -53,6 +55,12 @@ class SintLiteral : public IntLiteral {
   /// @param ctx the clone context
   /// @return the newly cloned node
   SintLiteral* Clone(CloneContext* ctx) const override;
+
+ protected:
+  /// Copies all state of this SintLiteral into @p n.
+  /// @param ctx the clone context
+  /// @param n the SintLiteral to copy state into
+  void CloneInto(CloneContext* ctx, SintLiteral* n) const;
 
  private:
   int32_t value_;

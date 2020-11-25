@@ -35,6 +35,8 @@ std::ostream& operator<<(std::ostream& out, SamplerKind kind);
 
 /// A sampler type.
 class SamplerType : public Type {
+  using Base = Type;
+
  public:
   /// Constructor
   /// @param kind the kind of sampler
@@ -59,6 +61,12 @@ class SamplerType : public Type {
   /// @param ctx the clone context
   /// @return the newly cloned type
   SamplerType* Clone(CloneContext* ctx) const override;
+
+ protected:
+  /// Copies all state of this SamplerType into @p n.
+  /// @param ctx the clone context
+  /// @param n the SamplerType to copy state into
+  void CloneInto(CloneContext* ctx, SamplerType* n) const;
 
  private:
   SamplerKind kind_ = SamplerKind::kSampler;

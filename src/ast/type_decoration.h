@@ -29,6 +29,8 @@ class AccessDecoration;
 
 /// A decoration attached to a type
 class TypeDecoration : public Decoration {
+  using Base = Decoration;
+
  public:
   /// The kind of decoration that this type represents
   static constexpr const DecorationKind Kind = DecorationKind::kType;
@@ -51,6 +53,11 @@ class TypeDecoration : public Decoration {
   /// @param kind the decoration kind
   /// @param source the source of this decoration
   explicit TypeDecoration(DecorationKind kind, const Source& source);
+
+  /// Copies all state of this TypeDecoration into @p n.
+  /// @param ctx the clone context
+  /// @param n the TypeDecoration to copy state into
+  void CloneInto(CloneContext* ctx, TypeDecoration* n) const;
 };
 
 /// A list of type decorations

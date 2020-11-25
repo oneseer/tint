@@ -118,6 +118,11 @@ StorageTextureType* TextureType::AsStorage() {
   return static_cast<StorageTextureType*>(this);
 }
 
+void TextureType::CloneInto(CloneContext* ctx, TextureType* n) const {
+  n->dim_ = dim_;
+  Base::CloneInto(ctx, n);
+}
+
 }  // namespace type
 }  // namespace ast
 }  // namespace tint

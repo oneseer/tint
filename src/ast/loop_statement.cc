@@ -21,12 +21,12 @@ namespace tint {
 namespace ast {
 
 LoopStatement::LoopStatement(BlockStatement* body, BlockStatement* continuing)
-    : Statement(), body_(body), continuing_(continuing) {}
+    : Base(), body_(body), continuing_(continuing) {}
 
 LoopStatement::LoopStatement(const Source& source,
                              BlockStatement* body,
                              BlockStatement* continuing)
-    : Statement(source), body_(body), continuing_(continuing) {}
+    : Base(source), body_(body), continuing_(continuing) {}
 
 LoopStatement::LoopStatement(LoopStatement&&) = default;
 
@@ -37,8 +37,15 @@ bool LoopStatement::IsLoop() const {
 }
 
 LoopStatement* LoopStatement::Clone(CloneContext* ctx) const {
-  return ctx->mod->create<LoopStatement>(
-      ctx->Clone(source()), ctx->Clone(body_), ctx->Clone(continuing_));
+  auto* cloned = ctx->mod->create<LoopStatement>(nullptr, nullptr);
+  CloneInto(ctx, cloned);
+  return cloned;
+}
+
+void LoopStatement::CloneInto(CloneContext* ctx, LoopStatement* n) const {
+  n->body_ = ctx->Clone(body_);
+  n->continuing_ = ctx->Clone(continuing_);
+  Base::CloneInto(ctx, n);
 }
 
 bool LoopStatement::IsValid() const {

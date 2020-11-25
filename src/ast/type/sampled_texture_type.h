@@ -25,6 +25,8 @@ namespace type {
 
 /// A sampled texture type.
 class SampledTextureType : public TextureType {
+  using Base = TextureType;
+
  public:
   /// Constructor
   /// @param dim the dimensionality of the texture
@@ -47,6 +49,12 @@ class SampledTextureType : public TextureType {
   /// @param ctx the clone context
   /// @return the newly cloned type
   SampledTextureType* Clone(CloneContext* ctx) const override;
+
+ protected:
+  /// Copies all state of this SampledTextureType into @p n.
+  /// @param ctx the clone context
+  /// @param n the SampledTextureType to copy state into
+  void CloneInto(CloneContext* ctx, SampledTextureType* n) const;
 
  private:
   Type* type_ = nullptr;

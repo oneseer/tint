@@ -20,10 +20,9 @@
 namespace tint {
 namespace ast {
 
-ContinueStatement::ContinueStatement() : Statement() {}
+ContinueStatement::ContinueStatement() : Base() {}
 
-ContinueStatement::ContinueStatement(const Source& source)
-    : Statement(source) {}
+ContinueStatement::ContinueStatement(const Source& source) : Base(source) {}
 
 ContinueStatement::ContinueStatement(ContinueStatement&&) = default;
 
@@ -34,7 +33,14 @@ bool ContinueStatement::IsContinue() const {
 }
 
 ContinueStatement* ContinueStatement::Clone(CloneContext* ctx) const {
-  return ctx->mod->create<ContinueStatement>(ctx->Clone(source()));
+  auto* cloned = ctx->mod->create<ContinueStatement>();
+  CloneInto(ctx, cloned);
+  return cloned;
+}
+
+void ContinueStatement::CloneInto(CloneContext* ctx,
+                                  ContinueStatement* n) const {
+  Base::CloneInto(ctx, n);
 }
 
 bool ContinueStatement::IsValid() const {

@@ -26,6 +26,8 @@ namespace ast {
 
 /// A block statement
 class BlockStatement : public Statement {
+  using Base = Statement;
+
  public:
   /// Constructor
   BlockStatement();
@@ -105,6 +107,12 @@ class BlockStatement : public Statement {
   /// @param out the stream to write to
   /// @param indent number of spaces to indent the node when writing
   void to_str(std::ostream& out, size_t indent) const override;
+
+ protected:
+  /// Copies all state of this BlockStatement into @p n.
+  /// @param ctx the clone context
+  /// @param n the BlockStatement to copy state into
+  void CloneInto(CloneContext* ctx, BlockStatement* n) const;
 
  private:
   BlockStatement(const BlockStatement&) = delete;

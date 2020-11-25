@@ -17,12 +17,16 @@
 namespace tint {
 namespace ast {
 
-IntLiteral::IntLiteral(ast::type::Type* type) : Literal(type) {}
+IntLiteral::IntLiteral(ast::type::Type* type) : Base(type) {}
 
 IntLiteral::~IntLiteral() = default;
 
 bool IntLiteral::IsInt() const {
   return true;
+}
+
+void IntLiteral::CloneInto(CloneContext* ctx, IntLiteral* n) const {
+  Base::CloneInto(ctx, n);
 }
 
 }  // namespace ast

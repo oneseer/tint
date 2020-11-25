@@ -26,6 +26,8 @@ namespace ast {
 
 /// A struct member offset decoration
 class StructMemberOffsetDecoration : public StructMemberDecoration {
+  using Base = StructMemberDecoration;
+
  public:
   /// The kind of decoration that this type represents
   static constexpr const DecorationKind Kind =
@@ -60,6 +62,12 @@ class StructMemberOffsetDecoration : public StructMemberDecoration {
   /// @param ctx the clone context
   /// @return the newly cloned node
   StructMemberOffsetDecoration* Clone(CloneContext* ctx) const override;
+
+ protected:
+  /// Copies all state of this StructMemberOffsetDecoration into @p n.
+  /// @param ctx the clone context
+  /// @param n the StructMemberOffsetDecoration to copy state into
+  void CloneInto(CloneContext* ctx, StructMemberOffsetDecoration* n) const;
 
  private:
   uint32_t offset_;

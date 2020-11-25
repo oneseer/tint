@@ -15,7 +15,9 @@
 #include "src/ast/type/storage_texture_type.h"
 
 #include <cassert>
+#include <memory>
 #include <sstream>
+#include <utility>
 
 #include "src/ast/clone_context.h"
 #include "src/ast/module.h"
@@ -184,9 +186,18 @@ std::string StorageTextureType::type_name() const {
 }
 
 StorageTextureType* StorageTextureType::Clone(CloneContext* ctx) const {
-  return ctx->mod->create<StorageTextureType>(dim(), access_, image_format_);
+  auto cloned = std::make_unique<StorageTextureType>(
+      TextureDimension::k2d, AccessControl::kReadOnly, ImageFormat::kNone);
+  CloneInto(ctx, cloned.get());
+  return ctx->mod->unique_type(std::move(cloned));
 }
 
+void StorageTextureType::CloneInto(CloneContext* ctx,
+                                   StorageTextureType* n) const {
+  n->access_ = access_;
+  n->image_format_ = image_format_;
+  Base::CloneInto(ctx, n);
+}
 }  // namespace type
 }  // namespace ast
 }  // namespace tint

@@ -28,6 +28,8 @@ namespace ast {
 
 /// A member accessor expression
 class MemberAccessorExpression : public Expression {
+  using Base = Expression;
+
  public:
   /// Constructor
   MemberAccessorExpression();
@@ -76,6 +78,12 @@ class MemberAccessorExpression : public Expression {
   /// @param out the stream to write to
   /// @param indent number of spaces to indent the node when writing
   void to_str(std::ostream& out, size_t indent) const override;
+
+ protected:
+  /// Copies all state of this MemberAccessorExpression into @p n.
+  /// @param ctx the clone context
+  /// @param n the MemberAccessorExpression to copy state into
+  void CloneInto(CloneContext* ctx, MemberAccessorExpression* n) const;
 
  private:
   MemberAccessorExpression(const MemberAccessorExpression&) = delete;

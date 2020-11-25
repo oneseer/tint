@@ -20,15 +20,15 @@
 namespace tint {
 namespace ast {
 
-CaseStatement::CaseStatement(BlockStatement* body) : Statement(), body_(body) {}
+CaseStatement::CaseStatement(BlockStatement* body) : Base(), body_(body) {}
 
 CaseStatement::CaseStatement(CaseSelectorList selectors, BlockStatement* body)
-    : Statement(), selectors_(selectors), body_(body) {}
+    : Base(), selectors_(selectors), body_(body) {}
 
 CaseStatement::CaseStatement(const Source& source,
                              CaseSelectorList selectors,
                              BlockStatement* body)
-    : Statement(source), selectors_(selectors), body_(body) {}
+    : Base(source), selectors_(selectors), body_(body) {}
 
 CaseStatement::CaseStatement(CaseStatement&&) = default;
 
@@ -39,8 +39,15 @@ bool CaseStatement::IsCase() const {
 }
 
 CaseStatement* CaseStatement::Clone(CloneContext* ctx) const {
-  return ctx->mod->create<CaseStatement>(
-      ctx->Clone(source()), ctx->Clone(selectors_), ctx->Clone(body_));
+  auto* cloned = ctx->mod->create<CaseStatement>(nullptr);
+  CloneInto(ctx, cloned);
+  return cloned;
+}
+
+void CaseStatement::CloneInto(CloneContext* ctx, CaseStatement* n) const {
+  n->selectors_ = ctx->Clone(selectors_);
+  n->body_ = ctx->Clone(body_);
+  Base::CloneInto(ctx, n);
 }
 
 bool CaseStatement::IsValid() const {

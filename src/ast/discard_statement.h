@@ -22,6 +22,8 @@ namespace ast {
 
 /// A discard statement
 class DiscardStatement : public Statement {
+  using Base = Statement;
+
  public:
   /// Constructor
   DiscardStatement();
@@ -50,6 +52,12 @@ class DiscardStatement : public Statement {
   /// @param out the stream to write to
   /// @param indent number of spaces to indent the node when writing
   void to_str(std::ostream& out, size_t indent) const override;
+
+ protected:
+  /// Copies all state of this DiscardStatement into @p n.
+  /// @param ctx the clone context
+  /// @param n the DiscardStatement to copy state into
+  void CloneInto(CloneContext* ctx, DiscardStatement* n) const;
 
  private:
   DiscardStatement(const DiscardStatement&) = delete;

@@ -29,6 +29,8 @@ class WorkgroupDecoration;
 
 /// A decoration attached to a function
 class FunctionDecoration : public Decoration {
+  using Base = Decoration;
+
  public:
   /// The kind of decoration that this type represents
   static constexpr const DecorationKind Kind = DecorationKind::kFunction;
@@ -49,6 +51,12 @@ class FunctionDecoration : public Decoration {
   const StageDecoration* AsStage() const;
   /// @returns the decoration as a workgroup decoration
   const WorkgroupDecoration* AsWorkgroup() const;
+
+ protected:
+  /// Copies all state of this FunctionDecoration into @p n.
+  /// @param ctx the clone context
+  /// @param n the FunctionDecoration to copy state into
+  void CloneInto(CloneContext* ctx, FunctionDecoration* n) const;
 
  protected:
   /// Constructor

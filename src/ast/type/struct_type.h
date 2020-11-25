@@ -27,6 +27,8 @@ namespace type {
 
 /// A structure type
 class StructType : public Type {
+  using Base = Type;
+
  public:
   /// Constructor
   /// @param name the name of the struct
@@ -65,6 +67,12 @@ class StructType : public Type {
   /// @param ctx the clone context
   /// @return the newly cloned type
   StructType* Clone(CloneContext* ctx) const override;
+
+ protected:
+  /// Copies all state of this StructType into @p n.
+  /// @param ctx the clone context
+  /// @param n the StructType to copy state into
+  void CloneInto(CloneContext* ctx, StructType* n) const;
 
  private:
   std::string name_;

@@ -23,6 +23,8 @@ namespace ast {
 
 /// A builtin decoration
 class BuiltinDecoration : public VariableDecoration {
+  using Base = VariableDecoration;
+
  public:
   /// The kind of decoration that this type represents
   static constexpr const DecorationKind Kind = DecorationKind::kBuiltin;
@@ -56,6 +58,12 @@ class BuiltinDecoration : public VariableDecoration {
   /// @param ctx the clone context
   /// @return the newly cloned node
   BuiltinDecoration* Clone(CloneContext* ctx) const override;
+
+ protected:
+  /// Copies all state of this BuiltinDecoration into @p n.
+  /// @param ctx the clone context
+  /// @param n the BuiltinDecoration to copy state into
+  void CloneInto(CloneContext* ctx, BuiltinDecoration* n) const;
 
  private:
   Builtin builtin_ = Builtin::kNone;

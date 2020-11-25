@@ -15,7 +15,9 @@
 #include "src/ast/type/sampled_texture_type.h"
 
 #include <cassert>
+#include <memory>
 #include <sstream>
+#include <utility>
 
 #include "src/ast/clone_context.h"
 #include "src/ast/module.h"
@@ -25,9 +27,7 @@ namespace ast {
 namespace type {
 
 SampledTextureType::SampledTextureType(TextureDimension dim, Type* type)
-    : TextureType(dim), type_(type) {
-  assert(type_);
-}
+    : TextureType(dim), type_(type) {}
 
 SampledTextureType::SampledTextureType(SampledTextureType&&) = default;
 
@@ -44,7 +44,16 @@ std::string SampledTextureType::type_name() const {
 }
 
 SampledTextureType* SampledTextureType::Clone(CloneContext* ctx) const {
-  return ctx->mod->create<SampledTextureType>(dim(), ctx->Clone(type_));
+  auto cloned =
+      std::make_unique<SampledTextureType>(TextureDimension::k2d, nullptr);
+  CloneInto(ctx, cloned.get());
+  return ctx->mod->unique_type(std::move(cloned));
+}
+
+void SampledTextureType::CloneInto(CloneContext* ctx,
+                                   SampledTextureType* n) const {
+  n->type_ = ctx->Clone(type_);
+  Base::CloneInto(ctx, n);
 }
 
 }  // namespace type

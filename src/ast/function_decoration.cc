@@ -26,7 +26,7 @@ constexpr const DecorationKind FunctionDecoration::Kind;
 
 FunctionDecoration::FunctionDecoration(DecorationKind kind,
                                        const Source& source)
-    : Decoration(kind, source) {}
+    : Base(kind, source) {}
 
 FunctionDecoration::~FunctionDecoration() = default;
 
@@ -50,6 +50,11 @@ const StageDecoration* FunctionDecoration::AsStage() const {
 const WorkgroupDecoration* FunctionDecoration::AsWorkgroup() const {
   assert(IsWorkgroup());
   return static_cast<const WorkgroupDecoration*>(this);
+}
+
+void FunctionDecoration::CloneInto(CloneContext* ctx,
+                                   FunctionDecoration* n) const {
+  Base::CloneInto(ctx, n);
 }
 
 }  // namespace ast

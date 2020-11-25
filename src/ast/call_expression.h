@@ -26,6 +26,8 @@ namespace ast {
 
 /// A call expression
 class CallExpression : public Expression {
+  using Base = Expression;
+
  public:
   /// Constructor
   CallExpression();
@@ -72,6 +74,12 @@ class CallExpression : public Expression {
   /// @param out the stream to write to
   /// @param indent number of spaces to indent the node when writing
   void to_str(std::ostream& out, size_t indent) const override;
+
+ protected:
+  /// Copies all state of this CallExpression into @p n.
+  /// @param ctx the clone context
+  /// @param n the CallExpression to copy state into
+  void CloneInto(CloneContext* ctx, CallExpression* n) const;
 
  private:
   CallExpression(const CallExpression&) = delete;

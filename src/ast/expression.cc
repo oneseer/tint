@@ -31,7 +31,7 @@ namespace ast {
 
 Expression::Expression() = default;
 
-Expression::Expression(const Source& source) : Node(source) {}
+Expression::Expression(const Source& source) : Base(source) {}
 
 Expression::~Expression() = default;
 
@@ -149,6 +149,10 @@ MemberAccessorExpression* Expression::AsMemberAccessor() {
 UnaryOpExpression* Expression::AsUnaryOp() {
   assert(IsUnaryOp());
   return static_cast<UnaryOpExpression*>(this);
+}
+
+void Expression::CloneInto(CloneContext* ctx, Expression* n) const {
+  Base::CloneInto(ctx, n);
 }
 
 }  // namespace ast

@@ -39,8 +39,16 @@ bool AssignmentStatement::IsAssign() const {
 }
 
 AssignmentStatement* AssignmentStatement::Clone(CloneContext* ctx) const {
-  return ctx->mod->create<AssignmentStatement>(
-      ctx->Clone(source()), ctx->Clone(lhs_), ctx->Clone(rhs_));
+  auto* cloned = ctx->mod->create<AssignmentStatement>();
+  CloneInto(ctx, cloned);
+  return cloned;
+}
+
+void AssignmentStatement::CloneInto(CloneContext* ctx,
+                                    AssignmentStatement* n) const {
+  n->lhs_ = ctx->Clone(lhs_);
+  n->rhs_ = ctx->Clone(rhs_);
+  Base::CloneInto(ctx, n);
 }
 
 bool AssignmentStatement::IsValid() const {

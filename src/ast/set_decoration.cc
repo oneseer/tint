@@ -21,7 +21,7 @@ namespace tint {
 namespace ast {
 
 SetDecoration::SetDecoration(uint32_t val, const Source& source)
-    : VariableDecoration(Kind, source), value_(val) {}
+    : Base(Kind, source), value_(val) {}
 
 SetDecoration::~SetDecoration() = default;
 
@@ -35,7 +35,14 @@ void SetDecoration::to_str(std::ostream& out, size_t indent) const {
 }
 
 SetDecoration* SetDecoration::Clone(CloneContext* ctx) const {
-  return ctx->mod->create<SetDecoration>(value_, ctx->Clone(source()));
+  auto* cloned = ctx->mod->create<SetDecoration>(0, Source{});
+  CloneInto(ctx, cloned);
+  return cloned;
+}
+
+void SetDecoration::CloneInto(CloneContext* ctx, SetDecoration* n) const {
+  n->value_ = value_;
+  Base::CloneInto(ctx, n);
 }
 
 }  // namespace ast

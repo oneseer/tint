@@ -27,6 +27,8 @@ namespace ast {
 
 /// An assignment statement
 class AssignmentStatement : public Statement {
+  using Base = Statement;
+
  public:
   /// Constructor
   AssignmentStatement();
@@ -73,6 +75,12 @@ class AssignmentStatement : public Statement {
   /// @param out the stream to write to
   /// @param indent number of spaces to indent the node when writing
   void to_str(std::ostream& out, size_t indent) const override;
+
+ protected:
+  /// Copies all state of this AssignmentStatement into @p n.
+  /// @param ctx the clone context
+  /// @param n the AssignmentStatement to copy state into
+  void CloneInto(CloneContext* ctx, AssignmentStatement* n) const;
 
  private:
   AssignmentStatement(const AssignmentStatement&) = delete;

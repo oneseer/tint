@@ -24,6 +24,8 @@ namespace ast {
 
 /// A set decoration
 class SetDecoration : public VariableDecoration {
+  using Base = VariableDecoration;
+
  public:
   /// constructor
   /// @param value the set value
@@ -49,6 +51,12 @@ class SetDecoration : public VariableDecoration {
   /// @param ctx the clone context
   /// @return the newly cloned node
   SetDecoration* Clone(CloneContext* ctx) const override;
+
+ protected:
+  /// Copies all state of this SetDecoration into @p n.
+  /// @param ctx the clone context
+  /// @param n the SetDecoration to copy state into
+  void CloneInto(CloneContext* ctx, SetDecoration* n) const;
 
  private:
   uint32_t value_;

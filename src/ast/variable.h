@@ -79,6 +79,8 @@ class DecoratedVariable;
 /// The storage class for a "const" is always StorageClass::kNone.
 /// The storage class for a formal parameter is always StorageClass::kNone.
 class Variable : public Node {
+  using Base = Node;
+
  public:
   /// Create a new empty variable statement
   Variable();
@@ -167,6 +169,11 @@ class Variable : public Node {
   /// @param out the stream to write to
   /// @param indent number of spaces to indent the node when writing
   void constructor_to_str(std::ostream& out, size_t indent) const;
+
+  /// Copies all state of this Variable into @p n.
+  /// @param ctx the clone context
+  /// @param n the Variable to copy state into
+  void CloneInto(CloneContext* ctx, Variable* n) const;
 
  private:
   Variable(const Variable&) = delete;

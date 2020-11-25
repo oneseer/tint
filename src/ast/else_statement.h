@@ -28,6 +28,8 @@ namespace ast {
 
 /// An else statement
 class ElseStatement : public Statement {
+  using Base = Statement;
+
  public:
   /// Constructor
   /// @param body the else body
@@ -85,6 +87,12 @@ class ElseStatement : public Statement {
   /// @param out the stream to write to
   /// @param indent number of spaces to indent the node when writing
   void to_str(std::ostream& out, size_t indent) const override;
+
+ protected:
+  /// Copies all state of this ElseStatement into @p n.
+  /// @param ctx the clone context
+  /// @param n the ElseStatement to copy state into
+  void CloneInto(CloneContext* ctx, ElseStatement* n) const;
 
  private:
   ElseStatement(const ElseStatement&) = delete;

@@ -20,9 +20,9 @@
 namespace tint {
 namespace ast {
 
-BlockStatement::BlockStatement() : Statement() {}
+BlockStatement::BlockStatement() : Base() {}
 
-BlockStatement::BlockStatement(const Source& source) : Statement(source) {}
+BlockStatement::BlockStatement(const Source& source) : Base(source) {}
 
 BlockStatement::BlockStatement(BlockStatement&&) = default;
 
@@ -34,8 +34,13 @@ bool BlockStatement::IsBlock() const {
 
 BlockStatement* BlockStatement::Clone(CloneContext* ctx) const {
   auto* cloned = ctx->mod->create<BlockStatement>(ctx->Clone(source()));
-  cloned->statements_ = ctx->Clone(statements_);
+  CloneInto(ctx, cloned);
   return cloned;
+}
+
+void BlockStatement::CloneInto(CloneContext* ctx, BlockStatement* n) const {
+  n->statements_ = ctx->Clone(statements_);
+  Base::CloneInto(ctx, n);
 }
 
 bool BlockStatement::IsValid() const {

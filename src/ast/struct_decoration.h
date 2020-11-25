@@ -26,6 +26,8 @@ namespace ast {
 
 /// The struct decorations
 class StructDecoration : public Decoration {
+  using Base = Decoration;
+
  public:
   /// The kind of decoration that this type represents
   static constexpr const DecorationKind Kind = DecorationKind::kStruct;
@@ -45,6 +47,11 @@ class StructDecoration : public Decoration {
   /// @param kind the decoration kind
   /// @param source the source of this decoration
   explicit StructDecoration(DecorationKind kind, const Source& source);
+
+  /// Copies all state of this StructDecoration into @p n.
+  /// @param ctx the clone context
+  /// @param n the StructDecoration to copy state into
+  void CloneInto(CloneContext* ctx, StructDecoration* n) const;
 };
 
 /// List of struct decorations

@@ -26,6 +26,8 @@ namespace ast {
 
 /// A loop statement
 class LoopStatement : public Statement {
+  using Base = Statement;
+
  public:
   /// Constructor
   /// @param body the body statements
@@ -80,6 +82,12 @@ class LoopStatement : public Statement {
   /// @param out the stream to write to
   /// @param indent number of spaces to indent the node when writing
   void to_str(std::ostream& out, size_t indent) const override;
+
+ protected:
+  /// Copies all state of this LoopStatement into @p n.
+  /// @param ctx the clone context
+  /// @param n the LoopStatement to copy state into
+  void CloneInto(CloneContext* ctx, LoopStatement* n) const;
 
  private:
   LoopStatement(const LoopStatement&) = delete;

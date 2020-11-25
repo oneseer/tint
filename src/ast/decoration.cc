@@ -59,5 +59,9 @@ bool Decoration::IsValid() const {
   return true;
 }
 
+void Decoration::CloneInto(CloneContext* ctx, Decoration* n) const {
+  Base::CloneInto(ctx, n);
+}
+
 }  // namespace ast
 }  // namespace tint

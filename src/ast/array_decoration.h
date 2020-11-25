@@ -28,6 +28,8 @@ class StrideDecoration;
 
 /// A decoration attached to an array
 class ArrayDecoration : public Decoration {
+  using Base = Decoration;
+
  public:
   /// The kind of decoration that this type represents
   static constexpr const DecorationKind Kind = DecorationKind::kArray;
@@ -50,6 +52,11 @@ class ArrayDecoration : public Decoration {
   /// @param kind the decoration kind
   /// @param source the source of this decoration
   ArrayDecoration(DecorationKind kind, const Source& source);
+
+  /// Copies all state of this ArrayDecoration into @p n.
+  /// @param ctx the clone context
+  /// @param n the ArrayDecoration to copy state into
+  void CloneInto(CloneContext* ctx, ArrayDecoration* n) const;
 };
 
 /// A list of array decorations

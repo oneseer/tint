@@ -22,6 +22,8 @@ namespace ast {
 
 /// An fallthrough statement
 class FallthroughStatement : public Statement {
+  using Base = Statement;
+
  public:
   /// Constructor
   FallthroughStatement();
@@ -50,6 +52,12 @@ class FallthroughStatement : public Statement {
   /// @param out the stream to write to
   /// @param indent number of spaces to indent the node when writing
   void to_str(std::ostream& out, size_t indent) const override;
+
+ protected:
+  /// Copies all state of this FallthroughStatement into @p n.
+  /// @param ctx the clone context
+  /// @param n the FallthroughStatement to copy state into
+  void CloneInto(CloneContext* ctx, FallthroughStatement* n) const;
 
  private:
   FallthroughStatement(const FallthroughStatement&) = delete;

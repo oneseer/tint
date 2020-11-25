@@ -15,6 +15,8 @@
 #include "src/ast/type/matrix_type.h"
 
 #include <assert.h>
+#include <memory>
+#include <utility>
 
 #include "src/ast/clone_context.h"
 #include "src/ast/module.h"
@@ -57,7 +59,16 @@ uint64_t MatrixType::BaseAlignment(MemoryLayout mem_layout) const {
 }
 
 MatrixType* MatrixType::Clone(CloneContext* ctx) const {
-  return ctx->mod->create<MatrixType>(ctx->Clone(subtype_), rows_, columns_);
+  auto cloned = std::make_unique<MatrixType>(nullptr, 0, 0);
+  CloneInto(ctx, cloned.get());
+  return ctx->mod->unique_type(std::move(cloned));
+}
+
+void MatrixType::CloneInto(CloneContext* ctx, MatrixType* n) const {
+  n->subtype_ = ctx->Clone(subtype_);
+  n->rows_ = rows_;
+  n->columns_ = columns_;
+  Base::CloneInto(ctx, n);
 }
 
 }  // namespace type

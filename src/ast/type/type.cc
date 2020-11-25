@@ -50,9 +50,9 @@ Type* Type::UnwrapIfNeeded() {
   auto* where = this;
   while (true) {
     if (where->IsAlias()) {
-          where = where->AsAlias()->type();
+      where = where->AsAlias()->type();
     } else if (where->IsAccessControl()) {
-          where = where->AsAccessControl()->type();
+      where = where->AsAccessControl()->type();
     } else {
       break;
     }
@@ -311,6 +311,8 @@ VoidType* Type::AsVoid() {
   assert(IsVoid());
   return static_cast<VoidType*>(this);
 }
+
+void Type::CloneInto(CloneContext*, Type*) const {}
 
 }  // namespace type
 }  // namespace ast

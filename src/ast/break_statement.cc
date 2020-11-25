@@ -20,9 +20,9 @@
 namespace tint {
 namespace ast {
 
-BreakStatement::BreakStatement() : Statement() {}
+BreakStatement::BreakStatement() : Base() {}
 
-BreakStatement::BreakStatement(const Source& source) : Statement(source) {}
+BreakStatement::BreakStatement(const Source& source) : Base(source) {}
 
 BreakStatement::BreakStatement(BreakStatement&&) = default;
 
@@ -33,7 +33,13 @@ bool BreakStatement::IsBreak() const {
 }
 
 BreakStatement* BreakStatement::Clone(CloneContext* ctx) const {
-  return ctx->mod->create<BreakStatement>(ctx->Clone(source()));
+  auto* cloned = ctx->mod->create<BreakStatement>();
+  CloneInto(ctx, cloned);
+  return cloned;
+}
+
+void BreakStatement::CloneInto(CloneContext* ctx, BreakStatement* n) const {
+  Base::CloneInto(ctx, n);
 }
 
 bool BreakStatement::IsValid() const {

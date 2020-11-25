@@ -21,7 +21,7 @@ namespace tint {
 namespace ast {
 
 SintLiteral::SintLiteral(ast::type::Type* type, int32_t value)
-    : IntLiteral(type), value_(value) {}
+    : Base(type), value_(value) {}
 
 SintLiteral::~SintLiteral() = default;
 
@@ -38,7 +38,14 @@ std::string SintLiteral::name() const {
 }
 
 SintLiteral* SintLiteral::Clone(CloneContext* ctx) const {
-  return ctx->mod->create<SintLiteral>(ctx->Clone(type()), value_);
+  auto* cloned = ctx->mod->create<SintLiteral>(nullptr, 0);
+  CloneInto(ctx, cloned);
+  return cloned;
+}
+
+void SintLiteral::CloneInto(CloneContext* ctx, SintLiteral* n) const {
+  n->value_ = value_;
+  Base::CloneInto(ctx, n);
 }
 
 }  // namespace ast

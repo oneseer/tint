@@ -25,13 +25,13 @@ BinaryExpression::BinaryExpression() : Expression() {}
 BinaryExpression::BinaryExpression(BinaryOp op,
                                    Expression* lhs,
                                    Expression* rhs)
-    : Expression(), op_(op), lhs_(lhs), rhs_(rhs) {}
+    : Base(), op_(op), lhs_(lhs), rhs_(rhs) {}
 
 BinaryExpression::BinaryExpression(const Source& source,
                                    BinaryOp op,
                                    Expression* lhs,
                                    Expression* rhs)
-    : Expression(source), op_(op), lhs_(lhs), rhs_(rhs) {}
+    : Base(source), op_(op), lhs_(lhs), rhs_(rhs) {}
 
 BinaryExpression::BinaryExpression(BinaryExpression&&) = default;
 
@@ -42,8 +42,16 @@ bool BinaryExpression::IsBinary() const {
 }
 
 BinaryExpression* BinaryExpression::Clone(CloneContext* ctx) const {
-  return ctx->mod->create<BinaryExpression>(ctx->Clone(source()), op_,
-                                            ctx->Clone(lhs_), ctx->Clone(rhs_));
+  auto* cloned = ctx->mod->create<BinaryExpression>();
+  CloneInto(ctx, cloned);
+  return cloned;
+}
+
+void BinaryExpression::CloneInto(CloneContext* ctx, BinaryExpression* n) const {
+  n->op_ = op_;
+  n->lhs_ = ctx->Clone(lhs_);
+  n->rhs_ = ctx->Clone(rhs_);
+  Base::CloneInto(ctx, n);
 }
 
 bool BinaryExpression::IsValid() const {

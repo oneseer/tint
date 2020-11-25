@@ -20,18 +20,18 @@
 namespace tint {
 namespace ast {
 
-ElseStatement::ElseStatement(BlockStatement* body) : Statement(), body_(body) {}
+ElseStatement::ElseStatement(BlockStatement* body) : Base(), body_(body) {}
 
 ElseStatement::ElseStatement(Expression* condition, BlockStatement* body)
-    : Statement(), condition_(condition), body_(body) {}
+    : Base(), condition_(condition), body_(body) {}
 
 ElseStatement::ElseStatement(const Source& source, BlockStatement* body)
-    : Statement(source), body_(body) {}
+    : Base(source), body_(body) {}
 
 ElseStatement::ElseStatement(const Source& source,
                              Expression* condition,
                              BlockStatement* body)
-    : Statement(source), condition_(condition), body_(body) {}
+    : Base(source), condition_(condition), body_(body) {}
 
 ElseStatement::ElseStatement(ElseStatement&&) = default;
 
@@ -42,8 +42,15 @@ bool ElseStatement::IsElse() const {
 }
 
 ElseStatement* ElseStatement::Clone(CloneContext* ctx) const {
-  return ctx->mod->create<ElseStatement>(
-      ctx->Clone(source()), ctx->Clone(condition_), ctx->Clone(body_));
+  auto* cloned = ctx->mod->create<ElseStatement>(nullptr);
+  CloneInto(ctx, cloned);
+  return cloned;
+}
+
+void ElseStatement::CloneInto(CloneContext* ctx, ElseStatement* n) const {
+  n->condition_ = ctx->Clone(condition_);
+  n->body_ = ctx->Clone(body_);
+  Base::CloneInto(ctx, n);
 }
 
 bool ElseStatement::IsValid() const {

@@ -20,12 +20,16 @@ namespace ast {
 constexpr const DecorationKind StructDecoration::Kind;
 
 StructDecoration::StructDecoration(DecorationKind kind, const Source& source)
-    : Decoration(kind, source) {}
+    : Base(kind, source) {}
 
 StructDecoration::~StructDecoration() = default;
 
 bool StructDecoration::IsKind(DecorationKind kind) const {
   return kind == Kind;
+}
+
+void StructDecoration::CloneInto(CloneContext* ctx, StructDecoration* n) const {
+  Base::CloneInto(ctx, n);
 }
 
 }  // namespace ast

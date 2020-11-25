@@ -26,6 +26,8 @@ namespace ast {
 
 /// The struct decorations
 class StructBlockDecoration : public StructDecoration {
+  using Base = StructDecoration;
+
  public:
   /// constructor
   /// @param source the source of this decoration
@@ -47,6 +49,12 @@ class StructBlockDecoration : public StructDecoration {
   /// @param ctx the clone context
   /// @return the newly cloned node
   StructBlockDecoration* Clone(CloneContext* ctx) const override;
+
+ protected:
+  /// Copies all state of this StructBlockDecoration into @p n.
+  /// @param ctx the clone context
+  /// @param n the StructBlockDecoration to copy state into
+  void CloneInto(CloneContext* ctx, StructBlockDecoration* n) const;
 };
 
 /// List of struct decorations

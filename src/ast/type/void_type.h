@@ -25,6 +25,8 @@ namespace type {
 
 /// A void type
 class VoidType : public Type {
+  using Base = Type;
+
  public:
   /// Constructor
   VoidType();
@@ -42,6 +44,12 @@ class VoidType : public Type {
   /// @param ctx the clone context
   /// @return the newly cloned type
   VoidType* Clone(CloneContext* ctx) const override;
+
+ protected:
+  /// Copies all state of this VoidType into @p n.
+  /// @param ctx the clone context
+  /// @param n the VoidType to copy state into
+  void CloneInto(CloneContext* ctx, VoidType* n) const;
 };
 
 }  // namespace type

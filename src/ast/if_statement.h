@@ -28,6 +28,8 @@ namespace ast {
 
 /// An if statement
 class IfStatement : public Statement {
+  using Base = Statement;
+
  public:
   /// Constructor
   /// @param condition the if condition
@@ -89,6 +91,12 @@ class IfStatement : public Statement {
   /// @param out the stream to write to
   /// @param indent number of spaces to indent the node when writing
   void to_str(std::ostream& out, size_t indent) const override;
+
+ protected:
+  /// Copies all state of this IfStatement into @p n.
+  /// @param ctx the clone context
+  /// @param n the IfStatement to copy state into
+  void CloneInto(CloneContext* ctx, IfStatement* n) const;
 
  private:
   IfStatement(const IfStatement&) = delete;

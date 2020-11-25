@@ -26,6 +26,8 @@ namespace ast {
 
 /// A call expression
 class CallStatement : public Statement {
+  using Base = Statement;
+
  public:
   /// Constructor
   CallStatement();
@@ -60,6 +62,12 @@ class CallStatement : public Statement {
   /// @param out the stream to write to
   /// @param indent number of spaces to indent the node when writing
   void to_str(std::ostream& out, size_t indent) const override;
+
+ protected:
+  /// Copies all state of this CallStatement into @p n.
+  /// @param ctx the clone context
+  /// @param n the CallStatement to copy state into
+  void CloneInto(CloneContext* ctx, CallStatement* n) const;
 
  private:
   CallStatement(const CallStatement&) = delete;

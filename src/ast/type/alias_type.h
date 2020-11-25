@@ -25,6 +25,8 @@ namespace type {
 
 /// A type alias type. Holds a name and pointer to another type.
 class AliasType : public Type {
+  using Base = Type;
+
  public:
   /// Constructor
   /// @param name the alias name
@@ -59,6 +61,12 @@ class AliasType : public Type {
   /// @param ctx the clone context
   /// @return the newly cloned type
   AliasType* Clone(CloneContext* ctx) const override;
+
+ protected:
+  /// Copies all state of this AliasType into @p n.
+  /// @param ctx the clone context
+  /// @param n the AliasType to copy state into
+  void CloneInto(CloneContext* ctx, AliasType* n) const;
 
  private:
   std::string name_;

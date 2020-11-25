@@ -33,6 +33,8 @@ class SetDecoration;
 
 /// A decoration attached to a variable
 class VariableDecoration : public Decoration {
+  using Base = Decoration;
+
  public:
   /// The kind of decoration that this type represents
   static constexpr const DecorationKind Kind = DecorationKind::kVariable;
@@ -71,6 +73,11 @@ class VariableDecoration : public Decoration {
   /// @param kind the decoration kind
   /// @param source the source of this decoration
   VariableDecoration(DecorationKind kind, const Source& source);
+
+  /// Copies all state of this VariableDecoration into @p n.
+  /// @param ctx the clone context
+  /// @param n the VariableDecoration to copy state into
+  void CloneInto(CloneContext* ctx, VariableDecoration* n) const;
 };
 
 /// A list of variable decorations

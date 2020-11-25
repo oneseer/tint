@@ -25,6 +25,8 @@ namespace type {
 
 /// A depth texture type.
 class DepthTextureType : public TextureType {
+  using Base = TextureType;
+
  public:
   /// Constructor
   /// @param dim the dimensionality of the texture
@@ -43,6 +45,12 @@ class DepthTextureType : public TextureType {
   /// @param ctx the clone context
   /// @return the newly cloned type
   DepthTextureType* Clone(CloneContext* ctx) const override;
+
+ protected:
+  /// Copies all state of this DepthTextureType into @p n.
+  /// @param ctx the clone context
+  /// @param n the DepthTextureType to copy state into
+  void CloneInto(CloneContext* ctx, DepthTextureType* n) const;
 };
 
 }  // namespace type

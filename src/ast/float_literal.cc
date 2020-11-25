@@ -24,7 +24,7 @@ namespace tint {
 namespace ast {
 
 FloatLiteral::FloatLiteral(ast::type::Type* type, float value)
-    : Literal(type), value_(value) {}
+    : Base(type), value_(value) {}
 
 FloatLiteral::~FloatLiteral() = default;
 
@@ -45,7 +45,14 @@ std::string FloatLiteral::name() const {
 }
 
 FloatLiteral* FloatLiteral::Clone(CloneContext* ctx) const {
-  return ctx->mod->create<FloatLiteral>(ctx->Clone(type()), value_);
+  auto* cloned = ctx->mod->create<FloatLiteral>(nullptr, 0.0f);
+  CloneInto(ctx, cloned);
+  return cloned;
+}
+
+void FloatLiteral::CloneInto(CloneContext* ctx, FloatLiteral* n) const {
+  n->value_ = value_;
+  Base::CloneInto(ctx, n);
 }
 
 }  // namespace ast

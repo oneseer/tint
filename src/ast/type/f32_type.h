@@ -25,6 +25,8 @@ namespace type {
 
 /// A float 32 type
 class F32Type : public Type {
+  using Base = Type;
+
  public:
   /// Constructor
   F32Type();
@@ -52,6 +54,12 @@ class F32Type : public Type {
   /// @param ctx the clone context
   /// @return the newly cloned type
   F32Type* Clone(CloneContext* ctx) const override;
+
+ protected:
+  /// Copies all state of this F32Type into @p n.
+  /// @param ctx the clone context
+  /// @param n the F32Type to copy state into
+  void CloneInto(CloneContext* ctx, F32Type* n) const;
 };
 
 }  // namespace type

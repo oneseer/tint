@@ -20,15 +20,14 @@
 namespace tint {
 namespace ast {
 
-ScalarConstructorExpression::ScalarConstructorExpression()
-    : ConstructorExpression() {}
+ScalarConstructorExpression::ScalarConstructorExpression() : Base() {}
 
 ScalarConstructorExpression::ScalarConstructorExpression(Literal* literal)
     : literal_(literal) {}
 
 ScalarConstructorExpression::ScalarConstructorExpression(const Source& source,
                                                          Literal* litearl)
-    : ConstructorExpression(source), literal_(litearl) {}
+    : Base(source), literal_(litearl) {}
 
 ScalarConstructorExpression::ScalarConstructorExpression(
     ScalarConstructorExpression&&) = default;
@@ -41,8 +40,16 @@ bool ScalarConstructorExpression::IsScalarConstructor() const {
 
 ScalarConstructorExpression* ScalarConstructorExpression::Clone(
     CloneContext* ctx) const {
-  return ctx->mod->create<ScalarConstructorExpression>(ctx->Clone(source()),
-                                                       ctx->Clone(literal_));
+  auto* cloned = ctx->mod->create<ScalarConstructorExpression>();
+  CloneInto(ctx, cloned);
+  return cloned;
+}
+
+void ScalarConstructorExpression::CloneInto(
+    CloneContext* ctx,
+    ScalarConstructorExpression* n) const {
+  n->literal_ = ctx->Clone(literal_);
+  Base::CloneInto(ctx, n);
 }
 
 bool ScalarConstructorExpression::IsValid() const {

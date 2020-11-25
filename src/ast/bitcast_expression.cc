@@ -23,12 +23,12 @@ namespace ast {
 BitcastExpression::BitcastExpression() : Expression() {}
 
 BitcastExpression::BitcastExpression(type::Type* type, Expression* expr)
-    : Expression(), type_(type), expr_(expr) {}
+    : Base(), type_(type), expr_(expr) {}
 
 BitcastExpression::BitcastExpression(const Source& source,
                                      type::Type* type,
                                      Expression* expr)
-    : Expression(source), type_(type), expr_(expr) {}
+    : Base(source), type_(type), expr_(expr) {}
 
 BitcastExpression::BitcastExpression(BitcastExpression&&) = default;
 BitcastExpression::~BitcastExpression() = default;
@@ -38,8 +38,16 @@ bool BitcastExpression::IsBitcast() const {
 }
 
 BitcastExpression* BitcastExpression::Clone(CloneContext* ctx) const {
-  return ctx->mod->create<BitcastExpression>(
-      ctx->Clone(source()), ctx->Clone(type_), ctx->Clone(expr_));
+  auto* cloned = ctx->mod->create<BitcastExpression>();
+  CloneInto(ctx, cloned);
+  return cloned;
+}
+
+void BitcastExpression::CloneInto(CloneContext* ctx,
+                                  BitcastExpression* n) const {
+  n->type_ = ctx->Clone(type_);
+  n->expr_ = ctx->Clone(expr_);
+  Base::CloneInto(ctx, n);
 }
 
 bool BitcastExpression::IsValid() const {

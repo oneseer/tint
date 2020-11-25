@@ -23,12 +23,12 @@ namespace ast {
 constexpr const DecorationKind LocationDecoration::Kind;
 
 LocationDecoration::LocationDecoration(uint32_t val, const Source& source)
-    : VariableDecoration(Kind, source), value_(val) {}
+    : Base(Kind, source), value_(val) {}
 
 LocationDecoration::~LocationDecoration() = default;
 
 bool LocationDecoration::IsKind(DecorationKind kind) const {
-  return kind == Kind || VariableDecoration::IsKind(kind);
+  return kind == Kind || Base::IsKind(kind);
 }
 
 bool LocationDecoration::IsLocation() const {
@@ -41,7 +41,15 @@ void LocationDecoration::to_str(std::ostream& out, size_t indent) const {
 }
 
 LocationDecoration* LocationDecoration::Clone(CloneContext* ctx) const {
-  return ctx->mod->create<LocationDecoration>(value_, ctx->Clone(source()));
+  auto* cloned = ctx->mod->create<LocationDecoration>(0, Source{});
+  CloneInto(ctx, cloned);
+  return cloned;
+}
+
+void LocationDecoration::CloneInto(CloneContext* ctx,
+                                   LocationDecoration* n) const {
+  n->value_ = value_;
+  Base::CloneInto(ctx, n);
 }
 
 }  // namespace ast

@@ -20,9 +20,9 @@
 namespace tint {
 namespace ast {
 
-DiscardStatement::DiscardStatement() : Statement() {}
+DiscardStatement::DiscardStatement() : Base() {}
 
-DiscardStatement::DiscardStatement(const Source& source) : Statement(source) {}
+DiscardStatement::DiscardStatement(const Source& source) : Base(source) {}
 
 DiscardStatement::~DiscardStatement() = default;
 
@@ -31,7 +31,13 @@ bool DiscardStatement::IsDiscard() const {
 }
 
 DiscardStatement* DiscardStatement::Clone(CloneContext* ctx) const {
-  return ctx->mod->create<DiscardStatement>(ctx->Clone(source()));
+  auto* cloned = ctx->mod->create<DiscardStatement>();
+  CloneInto(ctx, cloned);
+  return cloned;
+}
+
+void DiscardStatement::CloneInto(CloneContext* ctx, DiscardStatement* n) const {
+  Base::CloneInto(ctx, n);
 }
 
 bool DiscardStatement::IsValid() const {

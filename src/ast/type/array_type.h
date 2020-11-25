@@ -29,6 +29,8 @@ namespace type {
 
 /// An array type. If size is zero then it is a runtime array.
 class ArrayType : public Type {
+  using Base = Type;
+
  public:
   /// Constructor for runtime array
   /// @param subtype the type of the array elements
@@ -82,6 +84,12 @@ class ArrayType : public Type {
   /// @param ctx the clone context
   /// @return the newly cloned type
   ArrayType* Clone(CloneContext* ctx) const override;
+
+ protected:
+  /// Copies all state of this ArrayType into @p n.
+  /// @param ctx the clone context
+  /// @param n the ArrayType to copy state into
+  void CloneInto(CloneContext* ctx, ArrayType* n) const;
 
  private:
   Type* subtype_ = nullptr;

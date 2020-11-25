@@ -25,6 +25,8 @@ namespace type {
 
 /// A matrix type
 class MatrixType : public Type {
+  using Base = Type;
+
  public:
   /// Constructor
   /// @param subtype type matrix type
@@ -62,6 +64,12 @@ class MatrixType : public Type {
   /// @param ctx the clone context
   /// @return the newly cloned type
   MatrixType* Clone(CloneContext* ctx) const override;
+
+ protected:
+  /// Copies all state of this MatrixType into @p n.
+  /// @param ctx the clone context
+  /// @param n the MatrixType to copy state into
+  void CloneInto(CloneContext* ctx, MatrixType* n) const;
 
  private:
   Type* subtype_ = nullptr;
