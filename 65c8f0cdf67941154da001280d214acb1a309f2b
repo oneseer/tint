@@ -105,6 +105,24 @@
       "parentUuid": "d67d005b_8abeaff8",
       "revId": "65c8f0cdf67941154da001280d214acb1a309f2b",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53c06b98_34bd0454",
+        "filename": "src/writer/spirv/builder_type_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 729,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2020-11-25T16:55:24Z",
+      "side": 1,
+      "message": "Sounds good, thank you for taking care of this in the follow up David!",
+      "parentUuid": "ccebca86_511821df",
+      "revId": "65c8f0cdf67941154da001280d214acb1a309f2b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
