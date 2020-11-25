@@ -1617,8 +1617,8 @@ ast::type::Type* ParserImpl::GetTypeForHandleVar(
     // it.  In that case look at the underlying OpTypeSampler or OpTypeImage; in
     // the OpTypeImage see if it has a format.  Sampled images alway have
     // Unknown format.  For WGSL, storage images always have a format.  And then
-    // check for NonWritable or NonReadabl
-    Fail() << "Unsupported: Incomplete usage on samper or texture usage for "
+    // check for NonWritable or NonReadable.
+    Fail() << "Unsupported: Incomplete usage on sampler or texture usage for "
               "variable "
            << var.PrettyPrint() << "\n"
            << usage;
