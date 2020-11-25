@@ -256,6 +256,24 @@
       "parentUuid": "deaf4d33_a267c3b8",
       "revId": "3d9f3834fa3941490c0da62e6c8d459427d3cbc8",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "018792a5_c55f1517",
+        "filename": "src/ast/decorated_variable.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-11-25T15:20:10Z",
+      "side": 1,
+      "message": "Thanks for putting the work in.\nI still like it better. But I can see it\u0027s a judgement call.  I propose we try to land this PR, and have Dan make the final call whether to go ahead with the other way of doing it.",
+      "parentUuid": "f3d9541d_57ee4e80",
+      "revId": "3d9f3834fa3941490c0da62e6c8d459427d3cbc8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
