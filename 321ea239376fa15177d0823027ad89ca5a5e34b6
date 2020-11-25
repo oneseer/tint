@@ -33,6 +33,41 @@
       "message": "OpLine counting broke somehow.\n\nThis is the culprit\n2020-10-29 jaebaek Propagate OpLine to all applied instructions in spirv-opt (#3951) \n\nhttps://github.com/KhronosGroup/SPIRV-Tools/pull/3951 \n\n",
       "revId": "321ea239376fa15177d0823027ad89ca5a5e34b6",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "394da00e_b2bc7a6c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-11-25T20:50:32Z",
+      "side": 1,
+      "message": "I filed https://github.com/KhronosGroup/SPIRV-Tools/issues/4029 to SPIRV-Tools for this issue. I consider it a bug.",
+      "parentUuid": "290e462c_ab10ad60",
+      "revId": "321ea239376fa15177d0823027ad89ca5a5e34b6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c7fb92d_14ba1b27",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-11-25T20:50:32Z",
+      "side": 1,
+      "message": "Abandoning",
+      "revId": "321ea239376fa15177d0823027ad89ca5a5e34b6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
