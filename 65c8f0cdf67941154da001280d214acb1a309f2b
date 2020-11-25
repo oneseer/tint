@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "91456e98_1de432c3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-11-25T16:54:22Z",
+      "side": 1,
+      "message": "Suggest we land this and deal with de-duplicating later.",
+      "revId": "65c8f0cdf67941154da001280d214acb1a309f2b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "27320f13_9a3bf905",
@@ -68,6 +85,24 @@
       "side": 1,
       "message": "Do capabilities have an ordering? The easiest is to just store both the set and the vector. Push the capabilities onto the vector if they aren\u0027t in the set, then the bake step isn\u0027t needed at all.",
       "parentUuid": "c3fd729b_b431561b",
+      "revId": "65c8f0cdf67941154da001280d214acb1a309f2b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ccebca86_511821df",
+        "filename": "src/writer/spirv/builder_type_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 729,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-11-25T16:54:22Z",
+      "side": 1,
+      "message": "No, capabilities aren\u0027t ordered.  \nGood idea on the uniquing.\n\nI suggest we land this then I can patch up the multiplicity.  It looks like all the existing image-format-extended capabilities have the same duplication issue anyway, so we\u0027re not making the larger point worse.",
+      "parentUuid": "d67d005b_8abeaff8",
       "revId": "65c8f0cdf67941154da001280d214acb1a309f2b",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
