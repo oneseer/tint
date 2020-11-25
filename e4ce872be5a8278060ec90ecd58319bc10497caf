@@ -309,6 +309,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2677ed1a_4ebd3369",
+        "filename": "src/reader/spirv/function.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2020-11-25T18:53:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1940a59_cd4b03ba",
+      "range": {
+        "startLine": 263,
+        "startChar": 0,
+        "endLine": 270,
+        "endChar": 74
+      },
+      "revId": "e4ce872be5a8278060ec90ecd58319bc10497caf",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e1006c2b_72d93b8c",
