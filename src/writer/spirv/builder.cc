@@ -357,8 +357,11 @@ void Builder::iterate(std::function<void(const Instruction&)> cb) const {
 }
 
 void Builder::push_capability(uint32_t cap) {
-  capabilities_.push_back(
-      Instruction{spv::Op::OpCapability, {Operand::Int(cap)}});
+  if (capability_set_.count(cap) == 0) {
+    capability_set_.insert(cap);
+    capabilities_.push_back(
+        Instruction{spv::Op::OpCapability, {Operand::Int(cap)}});
+  }
 }
 
 void Builder::GenerateLabel(uint32_t id) {
@@ -2476,7 +2479,7 @@ uint32_t Builder::GenerateTypeIfNeeded(ast::type::Type* type) {
 bool Builder::GenerateTextureType(ast::type::TextureType* texture,
                                   const Operand& result) {
   uint32_t array_literal = 0u;
-  auto dim = texture->dim();
+  const auto dim = texture->dim();
   if (dim == ast::type::TextureDimension::k1dArray ||
       dim == ast::type::TextureDimension::k2dArray ||
       dim == ast::type::TextureDimension::kCubeArray) {
@@ -2509,6 +2512,12 @@ bool Builder::GenerateTextureType(ast::type::TextureType* texture,
   uint32_t sampled_literal = 2u;
   if (texture->IsMultisampled() || texture->IsSampled() || texture->IsDepth()) {
     sampled_literal = 1u;
+  }
+
+  if (dim == ast::type::TextureDimension::kCubeArray) {
+    if (texture->IsSampled() || texture->IsDepth()) {
+      push_capability(SpvCapabilitySampledCubeArray);
+    }
   }
 
   uint32_t type_id = 0u;
