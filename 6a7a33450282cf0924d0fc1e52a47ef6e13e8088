@@ -16,6 +16,24 @@
       "message": "This is a new API entry point that I just added to SPIRV-Tools.  So it has to be pulled in together with the roll of SPIRV-Tools.\n\nThe alternative is to change a test result, for the instruction line counting test in the spirv-reader.",
       "revId": "6a7a33450282cf0924d0fc1e52a47ef6e13e8088",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d334ea7c_4c7304a1",
+        "filename": "src/reader/spirv/parser_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2020-11-25T20:40:06Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "65616af5_c07a8f85",
+      "revId": "6a7a33450282cf0924d0fc1e52a47ef6e13e8088",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
