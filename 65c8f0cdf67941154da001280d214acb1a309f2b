@@ -52,6 +52,24 @@
       "parentUuid": "eb89d048_96a1a15d",
       "revId": "65c8f0cdf67941154da001280d214acb1a309f2b",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d67d005b_8abeaff8",
+        "filename": "src/writer/spirv/builder_type_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 729,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-25T16:52:20Z",
+      "side": 1,
+      "message": "Do capabilities have an ordering? The easiest is to just store both the set and the vector. Push the capabilities onto the vector if they aren\u0027t in the set, then the bake step isn\u0027t needed at all.",
+      "parentUuid": "c3fd729b_b431561b",
+      "revId": "65c8f0cdf67941154da001280d214acb1a309f2b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
