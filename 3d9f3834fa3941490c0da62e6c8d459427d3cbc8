@@ -238,6 +238,24 @@
       "parentUuid": "cd1222fe_e000b9cf",
       "revId": "3d9f3834fa3941490c0da62e6c8d459427d3cbc8",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3d9541d_57ee4e80",
+        "filename": "src/ast/decorated_variable.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1001736
+      },
+      "writtenOn": "2020-11-25T01:57:36Z",
+      "side": 1,
+      "message": "Mostly done in: https://dawn-review.googlesource.com/c/tint/+/33824\n\nTake a look, let me know your thoughts.",
+      "parentUuid": "deaf4d33_a267c3b8",
+      "revId": "3d9f3834fa3941490c0da62e6c8d459427d3cbc8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
