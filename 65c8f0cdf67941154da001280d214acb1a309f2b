@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27320f13_9a3bf905",
+        "filename": "src/writer/spirv/builder_type_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 729,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-25T13:12:55Z",
+      "side": 1,
+      "message": "If you add a test where you GenerateType for two different textures this capability will get added multiple time I believe. We may want to add a `std::set` of added capabilities so we only add once.",
+      "revId": "65c8f0cdf67941154da001280d214acb1a309f2b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
