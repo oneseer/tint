@@ -16,6 +16,24 @@
       "message": "If you add a test where you GenerateType for two different textures this capability will get added multiple time I believe. We may want to add a `std::set` of added capabilities so we only add once.",
       "revId": "65c8f0cdf67941154da001280d214acb1a309f2b",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb89d048_96a1a15d",
+        "filename": "src/writer/spirv/builder_type_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 729,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2020-11-25T13:50:13Z",
+      "side": 1,
+      "message": "Good catch. Do we see a \"bake\" step happening between the time we\u0027re push_capability and calls to total_size() / iterate()? Without it it\u0027s hard to know when to flatten the set to instructions and the best approach is probably to keep an std::set in addition to the InstructionList. WDYT?",
+      "parentUuid": "27320f13_9a3bf905",
+      "revId": "65c8f0cdf67941154da001280d214acb1a309f2b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
