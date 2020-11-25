@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "032c06de_c34f54c5",
+        "filename": "src/ast/function.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-25T16:05:21Z",
+      "side": 1,
+      "message": "I still think these should be cloned. If we\u0027re cloning, we should do a full clone.",
+      "parentUuid": "68d9d17b_abf1a570",
+      "revId": "442eef8bcb0af1d42580226ee3276a7e4531771e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "53d92d5d_11da94bd",
         "filename": "src/ast/identifier_expression.h",
         "patchSetId": 11
@@ -65,6 +83,24 @@
       "writtenOn": "2020-11-25T15:52:13Z",
       "side": 1,
       "message": "Indicate that intrinsic_sig_ is derived info and therefore not cloned.",
+      "revId": "442eef8bcb0af1d42580226ee3276a7e4531771e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "698d18ed_6f7be05a",
+        "filename": "src/ast/identifier_expression.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-25T16:05:21Z",
+      "side": 1,
+      "message": "Ditto. It would be surprising if this information disappeared after the clone.",
+      "parentUuid": "53d92d5d_11da94bd",
       "revId": "442eef8bcb0af1d42580226ee3276a7e4531771e",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
