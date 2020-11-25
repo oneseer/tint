@@ -29,7 +29,17 @@ ContinueStatement::ContinueStatement(ContinueStatement&&) = default;
 ContinueStatement::~ContinueStatement() = default;
 
 ContinueStatement* ContinueStatement::Clone(CloneContext* ctx) const {
-  return ctx->mod->create<ContinueStatement>(ctx->Clone(source()));
+  auto* cloned = ctx->mod->create<ContinueStatement>();
+  CloneInto(ctx, cloned);
+  return cloned;
+}
+
+ContinueStatement::ContinueStatement(ConstructForClone)
+    : Base(kConstructForClone) {}
+
+void ContinueStatement::CloneInto(CloneContext* ctx,
+                                  ContinueStatement* n) const {
+  Base::CloneInto(ctx, n);
 }
 
 bool ContinueStatement::IsValid() const {

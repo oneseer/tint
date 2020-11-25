@@ -27,11 +27,16 @@ namespace ast {
 /// A stride decoration
 class StrideDecoration : public Castable<StrideDecoration, ArrayDecoration> {
  public:
-  /// constructor
+  ~StrideDecoration() override;
+
+  /// Constructor
   /// @param stride the stride value
   /// @param source the source of this decoration
   StrideDecoration(uint32_t stride, const Source& source);
-  ~StrideDecoration() override;
+
+  /// Constructor that does not initialize any fields.
+  /// Used by Clone() before calling CloneInto().
+  explicit StrideDecoration(ConstructForClone);
 
   /// @returns the stride value
   uint32_t stride() const { return stride_; }
@@ -48,6 +53,12 @@ class StrideDecoration : public Castable<StrideDecoration, ArrayDecoration> {
   /// @param ctx the clone context
   /// @return the newly cloned node
   StrideDecoration* Clone(CloneContext* ctx) const override;
+
+ protected:
+  /// Copies all state of this StrideDecoration into @p n.
+  /// @param ctx the clone context
+  /// @param n the StrideDecoration to copy state into
+  void CloneInto(CloneContext* ctx, StrideDecoration* n) const;
 
  private:
   uint32_t stride_;

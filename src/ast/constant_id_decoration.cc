@@ -31,7 +31,18 @@ void ConstantIdDecoration::to_str(std::ostream& out, size_t indent) const {
 }
 
 ConstantIdDecoration* ConstantIdDecoration::Clone(CloneContext* ctx) const {
-  return ctx->mod->create<ConstantIdDecoration>(value_, ctx->Clone(source()));
+  auto* cloned = ctx->mod->create<ConstantIdDecoration>(0, Source{});
+  CloneInto(ctx, cloned);
+  return cloned;
+}
+
+ConstantIdDecoration::ConstantIdDecoration(ConstructForClone)
+    : Base(kConstructForClone) {}
+
+void ConstantIdDecoration::CloneInto(CloneContext* ctx,
+                                     ConstantIdDecoration* n) const {
+  n->value_ = value_;
+  Base::CloneInto(ctx, n);
 }
 
 }  // namespace ast

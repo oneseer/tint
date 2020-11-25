@@ -29,5 +29,13 @@ DecorationKind VariableDecoration::GetKind() const {
   return Kind;
 }
 
+VariableDecoration::VariableDecoration(ConstructForClone)
+    : Base(kConstructForClone) {}
+
+void VariableDecoration::CloneInto(CloneContext* ctx,
+                                   VariableDecoration* n) const {
+  Base::CloneInto(ctx, n);
+}
+
 }  // namespace ast
 }  // namespace tint

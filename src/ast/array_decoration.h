@@ -41,6 +41,15 @@ class ArrayDecoration : public Castable<ArrayDecoration, Decoration> {
   /// Constructor
   /// @param source the source of this decoration
   explicit ArrayDecoration(const Source& source);
+
+  /// Constructor that does not initialize any fields.
+  /// Used by Clone() before calling CloneInto().
+  explicit ArrayDecoration(ConstructForClone);
+
+  /// Copies all state of this ArrayDecoration into @p n.
+  /// @param ctx the clone context
+  /// @param n the ArrayDecoration to copy state into
+  void CloneInto(CloneContext* ctx, ArrayDecoration* n) const;
 };
 
 /// A list of array decorations

@@ -38,8 +38,19 @@ BinaryExpression::BinaryExpression(BinaryExpression&&) = default;
 BinaryExpression::~BinaryExpression() = default;
 
 BinaryExpression* BinaryExpression::Clone(CloneContext* ctx) const {
-  return ctx->mod->create<BinaryExpression>(ctx->Clone(source()), op_,
-                                            ctx->Clone(lhs_), ctx->Clone(rhs_));
+  auto* cloned = ctx->mod->create<BinaryExpression>();
+  CloneInto(ctx, cloned);
+  return cloned;
+}
+
+BinaryExpression::BinaryExpression(ConstructForClone)
+    : Base(kConstructForClone) {}
+
+void BinaryExpression::CloneInto(CloneContext* ctx, BinaryExpression* n) const {
+  n->op_ = op_;
+  n->lhs_ = ctx->Clone(lhs_);
+  n->rhs_ = ctx->Clone(rhs_);
+  Base::CloneInto(ctx, n);
 }
 
 bool BinaryExpression::IsValid() const {

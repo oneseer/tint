@@ -40,6 +40,15 @@ class VariableDecoration : public Castable<VariableDecoration, Decoration> {
   /// Constructor
   /// @param source the source of this decoration
   explicit VariableDecoration(const Source& source);
+
+  /// Constructor that does not initialize any fields.
+  /// Used by Clone() before calling CloneInto().
+  explicit VariableDecoration(ConstructForClone);
+
+  /// Copies all state of this VariableDecoration into @p n.
+  /// @param ctx the clone context
+  /// @param n the VariableDecoration to copy state into
+  void CloneInto(CloneContext* ctx, VariableDecoration* n) const;
 };
 
 /// A list of variable decorations

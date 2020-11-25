@@ -31,7 +31,16 @@ void SetDecoration::to_str(std::ostream& out, size_t indent) const {
 }
 
 SetDecoration* SetDecoration::Clone(CloneContext* ctx) const {
-  return ctx->mod->create<SetDecoration>(value_, ctx->Clone(source()));
+  auto* cloned = ctx->mod->create<SetDecoration>(kConstructForClone);
+  CloneInto(ctx, cloned);
+  return cloned;
+}
+
+SetDecoration::SetDecoration(ConstructForClone) : Base(kConstructForClone) {}
+
+void SetDecoration::CloneInto(CloneContext* ctx, SetDecoration* n) const {
+  n->value_ = value_;
+  Base::CloneInto(ctx, n);
 }
 
 }  // namespace ast

@@ -40,6 +40,15 @@ class StructMemberDecoration
   /// Constructor
   /// @param source the source of this decoration
   explicit StructMemberDecoration(const Source& source);
+
+  /// Constructor that does not initialize any fields.
+  /// Used by Clone() before calling CloneInto().
+  explicit StructMemberDecoration(ConstructForClone);
+
+  /// Copies all state of this StructMemberDecoration into @p n.
+  /// @param ctx the clone context
+  /// @param n the StructMemberDecoration to copy state into
+  void CloneInto(CloneContext* ctx, StructMemberDecoration* n) const;
 };
 
 /// A list of struct member decorations

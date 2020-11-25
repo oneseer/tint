@@ -36,12 +36,18 @@ std::ostream& operator<<(std::ostream& out, SamplerKind kind);
 /// A sampler type.
 class Sampler : public Castable<Sampler, Type> {
  public:
+  ~Sampler() override;
+
   /// Constructor
   /// @param kind the kind of sampler
   explicit Sampler(SamplerKind kind);
+
+  /// Constructor that does not initialize any fields.
+  /// Used by Clone() before calling CloneInto().
+  explicit Sampler(ConstructForClone);
+
   /// Move constructor
   Sampler(Sampler&&);
-  ~Sampler() override;
 
   /// @returns the sampler type
   SamplerKind kind() const { return kind_; }
@@ -56,6 +62,12 @@ class Sampler : public Castable<Sampler, Type> {
   /// @param ctx the clone context
   /// @return the newly cloned type
   Sampler* Clone(CloneContext* ctx) const override;
+
+ protected:
+  /// Copies all state of this Sampler into @p n.
+  /// @param ctx the clone context
+  /// @param n the Sampler to copy state into
+  void CloneInto(CloneContext* ctx, Sampler* n) const;
 
  private:
   SamplerKind kind_ = SamplerKind::kSampler;

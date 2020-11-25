@@ -15,7 +15,9 @@
 #include "src/ast/type/depth_texture_type.h"
 
 #include <cassert>
+#include <memory>
 #include <sstream>
+#include <utility>
 
 #include "src/ast/clone_context.h"
 #include "src/ast/module.h"
@@ -51,7 +53,15 @@ std::string DepthTexture::type_name() const {
 }
 
 DepthTexture* DepthTexture::Clone(CloneContext* ctx) const {
-  return ctx->mod->create<DepthTexture>(dim());
+  auto cloned = std::make_unique<DepthTexture>(kConstructForClone);
+  CloneInto(ctx, cloned.get());
+  return ctx->mod->unique_type(std::move(cloned));
+}
+
+DepthTexture::DepthTexture(ConstructForClone) : Base(kConstructForClone) {}
+
+void DepthTexture::CloneInto(CloneContext* ctx, DepthTexture* n) const {
+  Base::CloneInto(ctx, n);
 }
 
 }  // namespace type

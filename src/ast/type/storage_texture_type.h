@@ -68,6 +68,8 @@ std::ostream& operator<<(std::ostream& out, ImageFormat dim);
 /// A storage texture type.
 class StorageTexture : public Castable<StorageTexture, Texture> {
  public:
+  ~StorageTexture() override;
+
   /// Constructor
   /// @param dim the dimensionality of the texture
   /// @param access the access type for the texture
@@ -76,9 +78,12 @@ class StorageTexture : public Castable<StorageTexture, Texture> {
                  ast::AccessControl access,
                  ImageFormat format);
 
+  /// Constructor that does not initialize any fields.
+  /// Used by Clone() before calling CloneInto().
+  explicit StorageTexture(ConstructForClone);
+
   /// Move constructor
   StorageTexture(StorageTexture&&);
-  ~StorageTexture() override;
 
   /// @param type the subtype of the storage texture
   void set_type(Type* const type);
@@ -99,6 +104,12 @@ class StorageTexture : public Castable<StorageTexture, Texture> {
   /// @param ctx the clone context
   /// @return the newly cloned type
   StorageTexture* Clone(CloneContext* ctx) const override;
+
+ protected:
+  /// Copies all state of this StorageTexture into @p n.
+  /// @param ctx the clone context
+  /// @param n the StorageTexture to copy state into
+  void CloneInto(CloneContext* ctx, StorageTexture* n) const;
 
  private:
   Type* type_ = nullptr;

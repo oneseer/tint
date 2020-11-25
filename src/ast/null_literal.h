@@ -30,6 +30,10 @@ class NullLiteral : public Castable<NullLiteral, Literal> {
   explicit NullLiteral(type::Type* type);
   ~NullLiteral() override;
 
+  /// Constructor that does not initialize any fields.
+  /// Used by Clone() before calling CloneInto().
+  explicit NullLiteral(ConstructForClone);
+
   /// @returns the name for this literal. This name is unique to this value.
   std::string name() const override;
 
@@ -43,6 +47,12 @@ class NullLiteral : public Castable<NullLiteral, Literal> {
   /// @param ctx the clone context
   /// @return the newly cloned node
   NullLiteral* Clone(CloneContext* ctx) const override;
+
+ protected:
+  /// Copies all state of this NullLiteral into @p n.
+  /// @param ctx the clone context
+  /// @param n the NullLiteral to copy state into
+  void CloneInto(CloneContext* ctx, NullLiteral* n) const;
 };
 
 }  // namespace ast

@@ -29,7 +29,15 @@ BreakStatement::BreakStatement(BreakStatement&&) = default;
 BreakStatement::~BreakStatement() = default;
 
 BreakStatement* BreakStatement::Clone(CloneContext* ctx) const {
-  return ctx->mod->create<BreakStatement>(ctx->Clone(source()));
+  auto* cloned = ctx->mod->create<BreakStatement>();
+  CloneInto(ctx, cloned);
+  return cloned;
+}
+
+BreakStatement::BreakStatement(ConstructForClone) : Base(kConstructForClone) {}
+
+void BreakStatement::CloneInto(CloneContext* ctx, BreakStatement* n) const {
+  Base::CloneInto(ctx, n);
 }
 
 bool BreakStatement::IsValid() const {

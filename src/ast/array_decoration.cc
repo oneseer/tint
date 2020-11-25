@@ -31,5 +31,12 @@ DecorationKind ArrayDecoration::GetKind() const {
   return Kind;
 }
 
+ArrayDecoration::ArrayDecoration(ConstructForClone)
+    : Base(kConstructForClone) {}
+
+void ArrayDecoration::CloneInto(CloneContext* ctx, ArrayDecoration* n) const {
+  Base::CloneInto(ctx, n);
+}
+
 }  // namespace ast
 }  // namespace tint

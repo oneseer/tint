@@ -38,8 +38,19 @@ MemberAccessorExpression::~MemberAccessorExpression() = default;
 
 MemberAccessorExpression* MemberAccessorExpression::Clone(
     CloneContext* ctx) const {
-  return ctx->mod->create<MemberAccessorExpression>(
-      ctx->Clone(source()), ctx->Clone(struct_), ctx->Clone(member_));
+  auto* cloned = ctx->mod->create<MemberAccessorExpression>(kConstructForClone);
+  CloneInto(ctx, cloned);
+  return cloned;
+}
+
+MemberAccessorExpression::MemberAccessorExpression(ConstructForClone)
+    : Base(kConstructForClone) {}
+
+void MemberAccessorExpression::CloneInto(CloneContext* ctx,
+                                         MemberAccessorExpression* n) const {
+  n->struct_ = ctx->Clone(struct_);
+  n->member_ = ctx->Clone(member_);
+  Base::CloneInto(ctx, n);
 }
 
 bool MemberAccessorExpression::IsValid() const {

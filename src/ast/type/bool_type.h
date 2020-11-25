@@ -26,11 +26,17 @@ namespace type {
 /// A boolean type
 class Bool : public Castable<Bool, Type> {
  public:
+  ~Bool() override;
+
   /// Constructor
   Bool();
+
+  /// Constructor that does not initialize any fields.
+  /// Used by Clone() before calling CloneInto().
+  explicit Bool(ConstructForClone);
+
   /// Move constructor
   Bool(Bool&&);
-  ~Bool() override;
 
   /// @returns the name for this type
   std::string type_name() const override;
@@ -39,6 +45,12 @@ class Bool : public Castable<Bool, Type> {
   /// @param ctx the clone context
   /// @return the newly cloned type
   Bool* Clone(CloneContext* ctx) const override;
+
+ protected:
+  /// Copies all state of this Bool into @p n.
+  /// @param ctx the clone context
+  /// @param n the Bool to copy state into
+  void CloneInto(CloneContext* ctx, Bool* n) const;
 };
 
 }  // namespace type

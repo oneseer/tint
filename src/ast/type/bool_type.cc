@@ -14,6 +14,9 @@
 
 #include "src/ast/type/bool_type.h"
 
+#include <memory>
+#include <utility>
+
 #include "src/ast/clone_context.h"
 #include "src/ast/module.h"
 
@@ -32,7 +35,15 @@ std::string Bool::type_name() const {
 }
 
 Bool* Bool::Clone(CloneContext* ctx) const {
-  return ctx->mod->create<Bool>();
+  auto cloned = std::make_unique<Bool>(kConstructForClone);
+  CloneInto(ctx, cloned.get());
+  return ctx->mod->unique_type(std::move(cloned));
+}
+
+Bool::Bool(ConstructForClone) : Base(kConstructForClone) {}
+
+void Bool::CloneInto(CloneContext* ctx, Bool* n) const {
+  Base::CloneInto(ctx, n);
 }
 
 }  // namespace type

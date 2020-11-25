@@ -26,13 +26,19 @@ namespace type {
 /// A type alias type. Holds a name and pointer to another type.
 class Alias : public Castable<Alias, Type> {
  public:
+  ~Alias() override;
+
   /// Constructor
   /// @param name the alias name
   /// @param subtype the alias'd type
   Alias(const std::string& name, Type* subtype);
+
+  /// Constructor that does not initialize any fields.
+  /// Used by Clone() before calling CloneInto().
+  explicit Alias(ConstructForClone);
+
   /// Move constructor
   Alias(Alias&&);
-  ~Alias() override;
 
   /// @returns the alias name
   const std::string& name() const { return name_; }
@@ -56,6 +62,12 @@ class Alias : public Castable<Alias, Type> {
   /// @param ctx the clone context
   /// @return the newly cloned type
   Alias* Clone(CloneContext* ctx) const override;
+
+ protected:
+  /// Copies all state of this Alias into @p n.
+  /// @param ctx the clone context
+  /// @param n the Alias to copy state into
+  void CloneInto(CloneContext* ctx, Alias* n) const;
 
  private:
   std::string name_;

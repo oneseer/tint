@@ -31,7 +31,18 @@ void BindingDecoration::to_str(std::ostream& out, size_t indent) const {
 }
 
 BindingDecoration* BindingDecoration::Clone(CloneContext* ctx) const {
-  return ctx->mod->create<BindingDecoration>(value_, ctx->Clone(source()));
+  auto* cloned = ctx->mod->create<BindingDecoration>(0, Source{});
+  CloneInto(ctx, cloned);
+  return cloned;
+}
+
+BindingDecoration::BindingDecoration(ConstructForClone)
+    : Base(kConstructForClone) {}
+
+void BindingDecoration::CloneInto(CloneContext* ctx,
+                                  BindingDecoration* n) const {
+  n->value_ = value_;
+  Base::CloneInto(ctx, n);
 }
 
 }  // namespace ast

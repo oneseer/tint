@@ -30,16 +30,23 @@ namespace type {
 /// An array type. If size is zero then it is a runtime array.
 class Array : public Castable<Array, Type> {
  public:
+  ~Array() override;
+
   /// Constructor for runtime array
   /// @param subtype the type of the array elements
   explicit Array(Type* subtype);
+
   /// Constructor
   /// @param subtype the type of the array elements
   /// @param size the number of elements in the array
   Array(Type* subtype, uint32_t size);
+
   /// Move constructor
   Array(Array&&);
-  ~Array() override;
+
+  /// Constructor that does not initialize any fields.
+  /// Used by Clone() before calling CloneInto().
+  explicit Array(ConstructForClone);
 
   /// @returns true if this is a runtime array.
   /// i.e. the size is determined at runtime
@@ -78,6 +85,12 @@ class Array : public Castable<Array, Type> {
   /// @param ctx the clone context
   /// @return the newly cloned type
   Array* Clone(CloneContext* ctx) const override;
+
+ protected:
+  /// Copies all state of this Array into @p n.
+  /// @param ctx the clone context
+  /// @param n the Array to copy state into
+  void CloneInto(CloneContext* ctx, Array* n) const;
 
  private:
   Type* subtype_ = nullptr;

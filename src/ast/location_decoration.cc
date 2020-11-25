@@ -31,7 +31,18 @@ void LocationDecoration::to_str(std::ostream& out, size_t indent) const {
 }
 
 LocationDecoration* LocationDecoration::Clone(CloneContext* ctx) const {
-  return ctx->mod->create<LocationDecoration>(value_, ctx->Clone(source()));
+  auto* cloned = ctx->mod->create<LocationDecoration>(kConstructForClone);
+  CloneInto(ctx, cloned);
+  return cloned;
+}
+
+LocationDecoration::LocationDecoration(ConstructForClone)
+    : Base(kConstructForClone) {}
+
+void LocationDecoration::CloneInto(CloneContext* ctx,
+                                   LocationDecoration* n) const {
+  n->value_ = value_;
+  Base::CloneInto(ctx, n);
 }
 
 }  // namespace ast

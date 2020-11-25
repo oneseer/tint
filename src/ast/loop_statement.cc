@@ -33,8 +33,17 @@ LoopStatement::LoopStatement(LoopStatement&&) = default;
 LoopStatement::~LoopStatement() = default;
 
 LoopStatement* LoopStatement::Clone(CloneContext* ctx) const {
-  return ctx->mod->create<LoopStatement>(
-      ctx->Clone(source()), ctx->Clone(body_), ctx->Clone(continuing_));
+  auto* cloned = ctx->mod->create<LoopStatement>(kConstructForClone);
+  CloneInto(ctx, cloned);
+  return cloned;
+}
+
+LoopStatement::LoopStatement(ConstructForClone) : Base(kConstructForClone) {}
+
+void LoopStatement::CloneInto(CloneContext* ctx, LoopStatement* n) const {
+  n->body_ = ctx->Clone(body_);
+  n->continuing_ = ctx->Clone(continuing_);
+  Base::CloneInto(ctx, n);
 }
 
 bool LoopStatement::IsValid() const {

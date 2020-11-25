@@ -27,14 +27,21 @@ namespace ast {
 /// A call expression
 class CallStatement : public Castable<CallStatement, Statement> {
  public:
+  ~CallStatement() override;
+
   /// Constructor
   CallStatement();
+
   /// Constructor
   /// @param call the function
   explicit CallStatement(CallExpression* call);
+
+  /// Constructor that does not initialize any fields.
+  /// Used by Clone() before calling CloneInto().
+  explicit CallStatement(ConstructForClone);
+
   /// Move constructor
   CallStatement(CallStatement&&);
-  ~CallStatement() override;
 
   /// Sets the call expression
   /// @param call the call
@@ -57,6 +64,12 @@ class CallStatement : public Castable<CallStatement, Statement> {
   /// @param out the stream to write to
   /// @param indent number of spaces to indent the node when writing
   void to_str(std::ostream& out, size_t indent) const override;
+
+ protected:
+  /// Copies all state of this CallStatement into @p n.
+  /// @param ctx the clone context
+  /// @param n the CallStatement to copy state into
+  void CloneInto(CloneContext* ctx, CallStatement* n) const;
 
  private:
   CallStatement(const CallStatement&) = delete;

@@ -96,9 +96,18 @@ std::string Array::type_name() const {
 }
 
 Array* Array::Clone(CloneContext* ctx) const {
-  auto cloned = std::make_unique<Array>(ctx->Clone(subtype_), size_);
-  cloned->set_decorations(ctx->Clone(decorations()));
+  auto cloned = std::make_unique<Array>(kConstructForClone);
+  CloneInto(ctx, cloned.get());
   return ctx->mod->unique_type(std::move(cloned));
+}
+
+Array::Array(ConstructForClone) : Base(kConstructForClone) {}
+
+void Array::CloneInto(CloneContext* ctx, Array* n) const {
+  n->size_ = size_;
+  n->subtype_ = ctx->Clone(subtype_);
+  n->decos_ = ctx->Clone(decos_);
+  Base::CloneInto(ctx, n);
 }
 
 }  // namespace type

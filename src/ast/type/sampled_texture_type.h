@@ -26,13 +26,19 @@ namespace type {
 /// A sampled texture type.
 class SampledTexture : public Castable<SampledTexture, Texture> {
  public:
+  ~SampledTexture() override;
+
   /// Constructor
   /// @param dim the dimensionality of the texture
   /// @param type the data type of the sampled texture
   SampledTexture(TextureDimension dim, Type* type);
+
+  /// Constructor that does not initialize any fields.
+  /// Used by Clone() before calling CloneInto().
+  explicit SampledTexture(ConstructForClone);
+
   /// Move constructor
   SampledTexture(SampledTexture&&);
-  ~SampledTexture() override;
 
   /// @returns the subtype of the sampled texture
   Type* type() const { return type_; }
@@ -44,6 +50,12 @@ class SampledTexture : public Castable<SampledTexture, Texture> {
   /// @param ctx the clone context
   /// @return the newly cloned type
   SampledTexture* Clone(CloneContext* ctx) const override;
+
+ protected:
+  /// Copies all state of this SampledTexture into @p n.
+  /// @param ctx the clone context
+  /// @param n the SampledTexture to copy state into
+  void CloneInto(CloneContext* ctx, SampledTexture* n) const;
 
  private:
   Type* type_ = nullptr;

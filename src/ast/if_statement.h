@@ -29,10 +29,13 @@ namespace ast {
 /// An if statement
 class IfStatement : public Castable<IfStatement, Statement> {
  public:
+  ~IfStatement() override;
+
   /// Constructor
   /// @param condition the if condition
   /// @param body the if body
   IfStatement(Expression* condition, BlockStatement* body);
+
   /// Constructor
   /// @param source the source information
   /// @param condition the if condition
@@ -40,9 +43,13 @@ class IfStatement : public Castable<IfStatement, Statement> {
   IfStatement(const Source& source,
               Expression* condition,
               BlockStatement* body);
+
+  /// Constructor that does not initialize any fields.
+  /// Used by Clone() before calling CloneInto().
+  explicit IfStatement(ConstructForClone);
+
   /// Move constructor
   IfStatement(IfStatement&&);
-  ~IfStatement() override;
 
   /// Sets the condition for the if statement
   /// @param condition the condition to set
@@ -86,6 +93,12 @@ class IfStatement : public Castable<IfStatement, Statement> {
   /// @param out the stream to write to
   /// @param indent number of spaces to indent the node when writing
   void to_str(std::ostream& out, size_t indent) const override;
+
+ protected:
+  /// Copies all state of this IfStatement into @p n.
+  /// @param ctx the clone context
+  /// @param n the IfStatement to copy state into
+  void CloneInto(CloneContext* ctx, IfStatement* n) const;
 
  private:
   IfStatement(const IfStatement&) = delete;

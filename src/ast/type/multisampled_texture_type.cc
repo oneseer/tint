@@ -15,7 +15,9 @@
 #include "src/ast/type/multisampled_texture_type.h"
 
 #include <cassert>
+#include <memory>
 #include <sstream>
+#include <utility>
 
 #include "src/ast/clone_context.h"
 #include "src/ast/module.h"
@@ -40,7 +42,18 @@ std::string MultisampledTexture::type_name() const {
 }
 
 MultisampledTexture* MultisampledTexture::Clone(CloneContext* ctx) const {
-  return ctx->mod->create<MultisampledTexture>(dim(), ctx->Clone(type_));
+  auto cloned = std::make_unique<MultisampledTexture>(kConstructForClone);
+  CloneInto(ctx, cloned.get());
+  return ctx->mod->unique_type(std::move(cloned));
+}
+
+MultisampledTexture::MultisampledTexture(ConstructForClone)
+    : Base(kConstructForClone) {}
+
+void MultisampledTexture::CloneInto(CloneContext* ctx,
+                                    MultisampledTexture* n) const {
+  n->type_ = ctx->Clone(type_);
+  Base::CloneInto(ctx, n);
 }
 
 }  // namespace type

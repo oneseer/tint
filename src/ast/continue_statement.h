@@ -26,14 +26,21 @@ namespace ast {
 /// An continue statement
 class ContinueStatement : public Castable<ContinueStatement, Statement> {
  public:
+  ~ContinueStatement() override;
+
   /// Constructor
   ContinueStatement();
+
   /// Constructor
   /// @param source the continue statement source
   explicit ContinueStatement(const Source& source);
+
+  /// Constructor that does not initialize any fields.
+  /// Used by Clone() before calling CloneInto().
+  explicit ContinueStatement(ConstructForClone);
+
   /// Move constructor
   ContinueStatement(ContinueStatement&&);
-  ~ContinueStatement() override;
 
   /// Clones this node and all transitive child nodes using the `CloneContext`
   /// `ctx`.
@@ -50,6 +57,12 @@ class ContinueStatement : public Castable<ContinueStatement, Statement> {
   /// @param out the stream to write to
   /// @param indent number of spaces to indent the node when writing
   void to_str(std::ostream& out, size_t indent) const override;
+
+ protected:
+  /// Copies all state of this ContinueStatement into @p n.
+  /// @param ctx the clone context
+  /// @param n the ContinueStatement to copy state into
+  void CloneInto(CloneContext* ctx, ContinueStatement* n) const;
 
  private:
   ContinueStatement(const ContinueStatement&) = delete;

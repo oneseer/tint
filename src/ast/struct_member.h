@@ -31,8 +31,11 @@ namespace ast {
 /// A struct member statement.
 class StructMember : public Castable<StructMember, Node> {
  public:
+  ~StructMember() override;
+
   /// Create a new empty struct member statement
   StructMember();
+
   /// Create a new struct member statement
   /// @param name The struct member name
   /// @param type The struct member type
@@ -40,6 +43,7 @@ class StructMember : public Castable<StructMember, Node> {
   StructMember(const std::string& name,
                type::Type* type,
                StructMemberDecorationList decorations);
+
   /// Create a new struct member statement
   /// @param source The input source for the struct member statement
   /// @param name The struct member name
@@ -49,10 +53,13 @@ class StructMember : public Castable<StructMember, Node> {
                const std::string& name,
                type::Type* type,
                StructMemberDecorationList decorations);
+
+  /// Constructor that does not initialize any fields.
+  /// Used by Clone() before calling CloneInto().
+  explicit StructMember(ConstructForClone);
+
   /// Move constructor
   StructMember(StructMember&&);
-
-  ~StructMember() override;
 
   /// Sets the name
   /// @param name the name to set
@@ -92,6 +99,12 @@ class StructMember : public Castable<StructMember, Node> {
   /// @param out the stream to write to
   /// @param indent number of spaces to indent the node when writing
   void to_str(std::ostream& out, size_t indent) const override;
+
+ protected:
+  /// Copies all state of this StructMember into @p n.
+  /// @param ctx the clone context
+  /// @param n the StructMember to copy state into
+  void CloneInto(CloneContext* ctx, StructMember* n) const;
 
  private:
   StructMember(const StructMember&) = delete;

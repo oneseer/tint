@@ -25,11 +25,16 @@ namespace ast {
 class ConstantIdDecoration
     : public Castable<ConstantIdDecoration, VariableDecoration> {
  public:
-  /// constructor
+  ~ConstantIdDecoration() override;
+
+  /// Constructor
   /// @param val the constant_id value
   /// @param source the source of this decoration
   ConstantIdDecoration(uint32_t val, const Source& source);
-  ~ConstantIdDecoration() override;
+
+  /// Constructor that does not initialize any fields.
+  /// Used by Clone() before calling CloneInto().
+  explicit ConstantIdDecoration(ConstructForClone);
 
   /// @returns the constant id value
   uint32_t value() const { return value_; }
@@ -46,6 +51,12 @@ class ConstantIdDecoration
   /// @param ctx the clone context
   /// @return the newly cloned node
   ConstantIdDecoration* Clone(CloneContext* ctx) const override;
+
+ protected:
+  /// Copies all state of this ConstantIdDecoration into @p n.
+  /// @param ctx the clone context
+  /// @param n the ConstantIdDecoration to copy state into
+  void CloneInto(CloneContext* ctx, ConstantIdDecoration* n) const;
 
  private:
   uint32_t value_ = 0;

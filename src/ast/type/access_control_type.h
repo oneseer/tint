@@ -27,13 +27,19 @@ namespace type {
 /// An access control type. Holds an access setting and pointer to another type.
 class AccessControl : public Castable<AccessControl, Type> {
  public:
+  ~AccessControl() override;
+
   /// Constructor
   /// @param access the access control setting
   /// @param subtype the access controlled type
   AccessControl(ast::AccessControl access, Type* subtype);
+
+  /// Constructor that does not initialize any fields.
+  /// Used by Clone() before calling CloneInto().
+  explicit AccessControl(ConstructForClone);
+
   /// Move constructor
   AccessControl(AccessControl&&);
-  ~AccessControl() override;
 
   /// @returns true if the access control is read only
   bool IsReadOnly() const { return access_ == ast::AccessControl::kReadOnly; }
@@ -64,6 +70,12 @@ class AccessControl : public Castable<AccessControl, Type> {
   /// @param ctx the clone context
   /// @return the newly cloned type
   AccessControl* Clone(CloneContext* ctx) const override;
+
+ protected:
+  /// Copies all state of this AccessControl into @p n.
+  /// @param ctx the clone context
+  /// @param n the AccessControl to copy state into
+  void CloneInto(CloneContext* ctx, AccessControl* n) const;
 
  private:
   ast::AccessControl access_ = ast::AccessControl::kReadOnly;

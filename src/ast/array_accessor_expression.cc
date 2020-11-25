@@ -38,8 +38,19 @@ ArrayAccessorExpression::~ArrayAccessorExpression() = default;
 
 ArrayAccessorExpression* ArrayAccessorExpression::Clone(
     CloneContext* ctx) const {
-  return ctx->mod->create<ArrayAccessorExpression>(ctx->Clone(array_),
-                                                   ctx->Clone(idx_expr_));
+  auto* cloned = ctx->mod->create<ArrayAccessorExpression>();
+  CloneInto(ctx, cloned);
+  return cloned;
+}
+
+ArrayAccessorExpression::ArrayAccessorExpression(ConstructForClone)
+    : Base(kConstructForClone) {}
+
+void ArrayAccessorExpression::CloneInto(CloneContext* ctx,
+                                        ArrayAccessorExpression* n) const {
+  n->array_ = ctx->Clone(array_);
+  n->idx_expr_ = ctx->Clone(idx_expr_);
+  Base::CloneInto(ctx, n);
 }
 
 bool ArrayAccessorExpression::IsValid() const {

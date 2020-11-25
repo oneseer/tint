@@ -14,6 +14,9 @@
 
 #include "src/ast/type/i32_type.h"
 
+#include <memory>
+#include <utility>
+
 #include "src/ast/clone_context.h"
 #include "src/ast/module.h"
 
@@ -40,7 +43,15 @@ uint64_t I32::BaseAlignment(MemoryLayout) const {
 }
 
 I32* I32::Clone(CloneContext* ctx) const {
-  return ctx->mod->create<I32>();
+  auto cloned = std::make_unique<I32>(kConstructForClone);
+  CloneInto(ctx, cloned.get());
+  return ctx->mod->unique_type(std::move(cloned));
+}
+
+I32::I32(ConstructForClone) : Base(kConstructForClone) {}
+
+void I32::CloneInto(CloneContext* ctx, I32* n) const {
+  Base::CloneInto(ctx, n);
 }
 
 }  // namespace type

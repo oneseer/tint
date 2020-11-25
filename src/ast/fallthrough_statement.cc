@@ -30,7 +30,17 @@ FallthroughStatement::FallthroughStatement(FallthroughStatement&&) = default;
 FallthroughStatement::~FallthroughStatement() = default;
 
 FallthroughStatement* FallthroughStatement::Clone(CloneContext* ctx) const {
-  return ctx->mod->create<FallthroughStatement>(ctx->Clone(source()));
+  auto* cloned = ctx->mod->create<FallthroughStatement>();
+  CloneInto(ctx, cloned);
+  return cloned;
+}
+
+FallthroughStatement::FallthroughStatement(ConstructForClone)
+    : Base(kConstructForClone) {}
+
+void FallthroughStatement::CloneInto(CloneContext* ctx,
+                                     FallthroughStatement* n) const {
+  Base::CloneInto(ctx, n);
 }
 
 bool FallthroughStatement::IsValid() const {

@@ -78,13 +78,17 @@ namespace ast {
 /// The storage class for a formal parameter is always StorageClass::kNone.
 class Variable : public Castable<Variable, Node> {
  public:
+  ~Variable() override;
+
   /// Create a new empty variable statement
   Variable();
+
   /// Create a variable
   /// @param name the variables name
   /// @param sc the variable storage class
   /// @param type the value type
   Variable(const std::string& name, StorageClass sc, type::Type* type);
+
   /// Create a variable
   /// @param source the variable source
   /// @param name the variables name
@@ -94,10 +98,13 @@ class Variable : public Castable<Variable, Node> {
            const std::string& name,
            StorageClass sc,
            type::Type* type);
+
+  /// Constructor that does not initialize any fields.
+  /// Used by Clone() before calling CloneInto().
+  explicit Variable(ConstructForClone);
+
   /// Move constructor
   Variable(Variable&&);
-
-  ~Variable() override;
 
   /// Sets the variable name
   /// @param name the name to set
@@ -157,6 +164,11 @@ class Variable : public Castable<Variable, Node> {
   /// @param out the stream to write to
   /// @param indent number of spaces to indent the node when writing
   void constructor_to_str(std::ostream& out, size_t indent) const;
+
+  /// Copies all state of this Variable into @p n.
+  /// @param ctx the clone context
+  /// @param n the Variable to copy state into
+  void CloneInto(CloneContext* ctx, Variable* n) const;
 
  private:
   Variable(const Variable&) = delete;

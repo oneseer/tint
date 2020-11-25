@@ -31,5 +31,11 @@ DecorationKind TypeDecoration::GetKind() const {
   return Kind;
 }
 
+TypeDecoration::TypeDecoration(ConstructForClone) : Base(kConstructForClone) {}
+
+void TypeDecoration::CloneInto(CloneContext* ctx, TypeDecoration* n) const {
+  Base::CloneInto(ctx, n);
+}
+
 }  // namespace ast
 }  // namespace tint

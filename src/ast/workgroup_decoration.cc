@@ -43,8 +43,20 @@ void WorkgroupDecoration::to_str(std::ostream& out, size_t indent) const {
 }
 
 WorkgroupDecoration* WorkgroupDecoration::Clone(CloneContext* ctx) const {
-  return ctx->mod->create<WorkgroupDecoration>(x_, y_, z_,
-                                               ctx->Clone(source()));
+  auto* cloned = ctx->mod->create<WorkgroupDecoration>(kConstructForClone);
+  CloneInto(ctx, cloned);
+  return cloned;
+}
+
+WorkgroupDecoration::WorkgroupDecoration(ConstructForClone)
+    : Base(kConstructForClone) {}
+
+void WorkgroupDecoration::CloneInto(CloneContext* ctx,
+                                    WorkgroupDecoration* n) const {
+  n->x_ = x_;
+  n->y_ = y_;
+  n->z_ = z_;
+  Base::CloneInto(ctx, n);
 }
 
 }  // namespace ast

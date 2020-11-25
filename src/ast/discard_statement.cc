@@ -29,7 +29,16 @@ DiscardStatement::DiscardStatement(DiscardStatement&&) = default;
 DiscardStatement::~DiscardStatement() = default;
 
 DiscardStatement* DiscardStatement::Clone(CloneContext* ctx) const {
-  return ctx->mod->create<DiscardStatement>(ctx->Clone(source()));
+  auto* cloned = ctx->mod->create<DiscardStatement>();
+  CloneInto(ctx, cloned);
+  return cloned;
+}
+
+DiscardStatement::DiscardStatement(ConstructForClone)
+    : Base(kConstructForClone) {}
+
+void DiscardStatement::CloneInto(CloneContext* ctx, DiscardStatement* n) const {
+  Base::CloneInto(ctx, n);
 }
 
 bool DiscardStatement::IsValid() const {

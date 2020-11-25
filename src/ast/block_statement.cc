@@ -30,8 +30,15 @@ BlockStatement::~BlockStatement() = default;
 
 BlockStatement* BlockStatement::Clone(CloneContext* ctx) const {
   auto* cloned = ctx->mod->create<BlockStatement>(ctx->Clone(source()));
-  cloned->statements_ = ctx->Clone(statements_);
+  CloneInto(ctx, cloned);
   return cloned;
+}
+
+BlockStatement::BlockStatement(ConstructForClone) : Base(kConstructForClone) {}
+
+void BlockStatement::CloneInto(CloneContext* ctx, BlockStatement* n) const {
+  n->statements_ = ctx->Clone(statements_);
+  Base::CloneInto(ctx, n);
 }
 
 bool BlockStatement::IsValid() const {

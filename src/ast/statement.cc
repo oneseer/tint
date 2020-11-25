@@ -88,5 +88,11 @@ const char* Statement::Name() const {
   return "statement";
 }
 
+Statement::Statement(ConstructForClone) : Base(kConstructForClone) {}
+
+void Statement::CloneInto(CloneContext* ctx, Statement* n) const {
+  Base::CloneInto(ctx, n);
+}
+
 }  // namespace ast
 }  // namespace tint

@@ -28,11 +28,16 @@ namespace ast {
 class StructMemberOffsetDecoration
     : public Castable<StructMemberOffsetDecoration, StructMemberDecoration> {
  public:
-  /// constructor
+  ~StructMemberOffsetDecoration() override;
+
+  /// Constructor
   /// @param offset the offset value
   /// @param source the source of this decoration
   StructMemberOffsetDecoration(uint32_t offset, const Source& source);
-  ~StructMemberOffsetDecoration() override;
+
+  /// Constructor that does not initialize any fields.
+  /// Used by Clone() before calling CloneInto().
+  explicit StructMemberOffsetDecoration(ConstructForClone);
 
   /// @returns the offset value
   uint32_t offset() const { return offset_; }
@@ -49,6 +54,12 @@ class StructMemberOffsetDecoration
   /// @param ctx the clone context
   /// @return the newly cloned node
   StructMemberOffsetDecoration* Clone(CloneContext* ctx) const override;
+
+ protected:
+  /// Copies all state of this StructMemberOffsetDecoration into @p n.
+  /// @param ctx the clone context
+  /// @param n the StructMemberOffsetDecoration to copy state into
+  void CloneInto(CloneContext* ctx, StructMemberOffsetDecoration* n) const;
 
  private:
   uint32_t offset_;

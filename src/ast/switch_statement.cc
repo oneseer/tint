@@ -36,8 +36,18 @@ SwitchStatement::SwitchStatement(SwitchStatement&&) = default;
 SwitchStatement::~SwitchStatement() = default;
 
 SwitchStatement* SwitchStatement::Clone(CloneContext* ctx) const {
-  return ctx->mod->create<SwitchStatement>(
-      ctx->Clone(source()), ctx->Clone(condition_), ctx->Clone(body_));
+  auto* cloned = ctx->mod->create<SwitchStatement>(kConstructForClone);
+  CloneInto(ctx, cloned);
+  return cloned;
+}
+
+SwitchStatement::SwitchStatement(ConstructForClone)
+    : Base(kConstructForClone) {}
+
+void SwitchStatement::CloneInto(CloneContext* ctx, SwitchStatement* n) const {
+  n->condition_ = ctx->Clone(condition_);
+  n->body_ = ctx->Clone(body_);
+  Base::CloneInto(ctx, n);
 }
 
 bool SwitchStatement::IsValid() const {

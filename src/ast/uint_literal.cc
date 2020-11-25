@@ -34,7 +34,16 @@ std::string UintLiteral::name() const {
 }
 
 UintLiteral* UintLiteral::Clone(CloneContext* ctx) const {
-  return ctx->mod->create<UintLiteral>(ctx->Clone(type()), value_);
+  auto* cloned = ctx->mod->create<UintLiteral>(kConstructForClone);
+  CloneInto(ctx, cloned);
+  return cloned;
+}
+
+UintLiteral::UintLiteral(ConstructForClone) : Base(kConstructForClone) {}
+
+void UintLiteral::CloneInto(CloneContext* ctx, UintLiteral* n) const {
+  n->value_ = value_;
+  Base::CloneInto(ctx, n);
 }
 
 }  // namespace ast

@@ -30,5 +30,11 @@ void Expression::set_result_type(type::Type* type) {
   result_type_ = type->UnwrapIfNeeded();
 }
 
+Expression::Expression(ConstructForClone) : Base(kConstructForClone) {}
+
+void Expression::CloneInto(CloneContext* ctx, Expression* n) const {
+  Base::CloneInto(ctx, n);
+}
+
 }  // namespace ast
 }  // namespace tint

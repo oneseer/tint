@@ -39,6 +39,15 @@ class FunctionDecoration : public Castable<FunctionDecoration, Decoration> {
   /// Constructor
   /// @param source the source of this decoration
   explicit FunctionDecoration(const Source& source);
+
+  /// Constructor that does not initialize any fields.
+  /// Used by Clone() before calling CloneInto().
+  explicit FunctionDecoration(ConstructForClone);
+
+  /// Copies all state of this FunctionDecoration into @p n.
+  /// @param ctx the clone context
+  /// @param n the FunctionDecoration to copy state into
+  void CloneInto(CloneContext* ctx, FunctionDecoration* n) const;
 };
 
 /// A list of function decorations

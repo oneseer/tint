@@ -24,11 +24,16 @@ namespace ast {
 /// A workgroup decoration
 class StageDecoration : public Castable<StageDecoration, FunctionDecoration> {
  public:
-  /// constructor
+  ~StageDecoration() override;
+
+  /// Constructor
   /// @param stage the pipeline stage
   /// @param source the source of this decoration
   StageDecoration(PipelineStage stage, const Source& source);
-  ~StageDecoration() override;
+
+  /// Constructor that does not initialize any fields.
+  /// Used by Clone() before calling CloneInto().
+  explicit StageDecoration(ConstructForClone);
 
   /// @returns the stage
   PipelineStage value() const { return stage_; }
@@ -45,6 +50,12 @@ class StageDecoration : public Castable<StageDecoration, FunctionDecoration> {
   /// @param ctx the clone context
   /// @return the newly cloned node
   StageDecoration* Clone(CloneContext* ctx) const override;
+
+ protected:
+  /// Copies all state of this StageDecoration into @p n.
+  /// @param ctx the clone context
+  /// @param n the StageDecoration to copy state into
+  void CloneInto(CloneContext* ctx, StageDecoration* n) const;
 
  private:
   PipelineStage stage_ = PipelineStage::kNone;

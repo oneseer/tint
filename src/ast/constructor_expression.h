@@ -29,11 +29,22 @@ class ConstructorExpression
  protected:
   /// Constructor
   ConstructorExpression();
+
   /// Constructor
   /// @param source the constructor source
   explicit ConstructorExpression(const Source& source);
+
+  /// Constructor that does not initialize any fields.
+  /// Used by Clone() before calling CloneInto().
+  explicit ConstructorExpression(ConstructForClone);
+
   /// Move constructor
   ConstructorExpression(ConstructorExpression&&);
+
+  /// Copies all state of this ConstructorExpression into @p n.
+  /// @param ctx the clone context
+  /// @param n the ConstructorExpression to copy state into
+  void CloneInto(CloneContext* ctx, ConstructorExpression* n) const;
 
  private:
   ConstructorExpression(const ConstructorExpression&) = delete;

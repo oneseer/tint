@@ -26,11 +26,16 @@ namespace ast {
 class LocationDecoration
     : public Castable<LocationDecoration, VariableDecoration> {
  public:
-  /// constructor
+  ~LocationDecoration() override;
+
+  /// Constructor
   /// @param value the location value
   /// @param source the source of this decoration
-  explicit LocationDecoration(uint32_t value, const Source& source);
-  ~LocationDecoration() override;
+  LocationDecoration(uint32_t value, const Source& source);
+
+  /// Constructor that does not initialize any fields.
+  /// Used by Clone() before calling CloneInto().
+  explicit LocationDecoration(ConstructForClone);
 
   /// @returns the location value
   uint32_t value() const { return value_; }
@@ -47,6 +52,12 @@ class LocationDecoration
   /// @param ctx the clone context
   /// @return the newly cloned node
   LocationDecoration* Clone(CloneContext* ctx) const override;
+
+ protected:
+  /// Copies all state of this LocationDecoration into @p n.
+  /// @param ctx the clone context
+  /// @param n the LocationDecoration to copy state into
+  void CloneInto(CloneContext* ctx, LocationDecoration* n) const;
 
  private:
   uint32_t value_;

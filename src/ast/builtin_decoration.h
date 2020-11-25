@@ -25,11 +25,16 @@ namespace ast {
 class BuiltinDecoration
     : public Castable<BuiltinDecoration, VariableDecoration> {
  public:
-  /// constructor
+  ~BuiltinDecoration() override;
+
+  /// Constructor
   /// @param builtin the builtin value
   /// @param source the source of this decoration
   BuiltinDecoration(Builtin builtin, const Source& source);
-  ~BuiltinDecoration() override;
+
+  /// Constructor that does not initialize any fields.
+  /// Used by Clone() before calling CloneInto().
+  explicit BuiltinDecoration(ConstructForClone);
 
   /// @returns the builtin value
   Builtin value() const { return builtin_; }
@@ -46,6 +51,12 @@ class BuiltinDecoration
   /// @param ctx the clone context
   /// @return the newly cloned node
   BuiltinDecoration* Clone(CloneContext* ctx) const override;
+
+ protected:
+  /// Copies all state of this BuiltinDecoration into @p n.
+  /// @param ctx the clone context
+  /// @param n the BuiltinDecoration to copy state into
+  void CloneInto(CloneContext* ctx, BuiltinDecoration* n) const;
 
  private:
   Builtin builtin_ = Builtin::kNone;

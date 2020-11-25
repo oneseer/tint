@@ -28,22 +28,29 @@ namespace ast {
 class WorkgroupDecoration
     : public Castable<WorkgroupDecoration, FunctionDecoration> {
  public:
-  /// constructor
+  ~WorkgroupDecoration() override;
+
+  /// Constructor
   /// @param x the workgroup x dimension size
   /// @param source the source of this decoration
   WorkgroupDecoration(uint32_t x, const Source& source);
-  /// constructor
+
+  /// Constructor
   /// @param x the workgroup x dimension size
   /// @param y the workgroup x dimension size
   /// @param source the source of this decoration
   WorkgroupDecoration(uint32_t x, uint32_t y, const Source& source);
-  /// constructor
+
+  /// Constructor
   /// @param x the workgroup x dimension size
   /// @param y the workgroup x dimension size
   /// @param z the workgroup x dimension size
   /// @param source the source of this decoration
   WorkgroupDecoration(uint32_t x, uint32_t y, uint32_t z, const Source& source);
-  ~WorkgroupDecoration() override;
+
+  /// Constructor that does not initialize any fields.
+  /// Used by Clone() before calling CloneInto().
+  explicit WorkgroupDecoration(ConstructForClone);
 
   /// @returns the workgroup dimensions
   std::tuple<uint32_t, uint32_t, uint32_t> values() const {
@@ -62,6 +69,12 @@ class WorkgroupDecoration
   /// @param ctx the clone context
   /// @return the newly cloned node
   WorkgroupDecoration* Clone(CloneContext* ctx) const override;
+
+ protected:
+  /// Copies all state of this WorkgroupDecoration into @p n.
+  /// @param ctx the clone context
+  /// @param n the WorkgroupDecoration to copy state into
+  void CloneInto(CloneContext* ctx, WorkgroupDecoration* n) const;
 
  private:
   uint32_t x_ = 1;

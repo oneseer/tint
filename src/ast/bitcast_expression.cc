@@ -34,8 +34,19 @@ BitcastExpression::BitcastExpression(BitcastExpression&&) = default;
 BitcastExpression::~BitcastExpression() = default;
 
 BitcastExpression* BitcastExpression::Clone(CloneContext* ctx) const {
-  return ctx->mod->create<BitcastExpression>(
-      ctx->Clone(source()), ctx->Clone(type_), ctx->Clone(expr_));
+  auto* cloned = ctx->mod->create<BitcastExpression>();
+  CloneInto(ctx, cloned);
+  return cloned;
+}
+
+BitcastExpression::BitcastExpression(ConstructForClone)
+    : Base(kConstructForClone) {}
+
+void BitcastExpression::CloneInto(CloneContext* ctx,
+                                  BitcastExpression* n) const {
+  n->type_ = ctx->Clone(type_);
+  n->expr_ = ctx->Clone(expr_);
+  Base::CloneInto(ctx, n);
 }
 
 bool BitcastExpression::IsValid() const {

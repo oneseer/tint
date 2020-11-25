@@ -51,6 +51,15 @@ class Expression : public Castable<Expression, Node> {
   /// Move constructor
   Expression(Expression&&);
 
+  /// Constructor that does not initialize any fields.
+  /// Used by Clone() before calling CloneInto().
+  explicit Expression(ConstructForClone);
+
+  /// Copies all state of this Expression into @p n.
+  /// @param ctx the clone context
+  /// @param n the Expression to copy state into
+  void CloneInto(CloneContext* ctx, Expression* n) const;
+
  private:
   Expression(const Expression&) = delete;
 

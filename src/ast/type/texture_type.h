@@ -48,15 +48,27 @@ std::ostream& operator<<(std::ostream& out, TextureDimension dim);
 /// A texture type.
 class Texture : public Castable<Texture, Type> {
  public:
+  ~Texture() override;
+
   /// Constructor
   /// @param dim the dimensionality of the texture
   explicit Texture(TextureDimension dim);
+
+  /// Constructor that does not initialize any fields.
+  /// Used by Clone() before calling CloneInto().
+  explicit Texture(ConstructForClone);
+
   /// Move constructor
   Texture(Texture&&);
-  ~Texture() override;
 
   /// @returns the texture dimension
   TextureDimension dim() const { return dim_; }
+
+ protected:
+  /// Copies all state of this Texture into @p n.
+  /// @param ctx the clone context
+  /// @param n the Texture to copy state into
+  void CloneInto(CloneContext* ctx, Texture* n) const;
 
  private:
   TextureDimension dim_ = TextureDimension::k1d;

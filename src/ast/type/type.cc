@@ -118,6 +118,10 @@ bool Type::is_integer_scalar_or_vector() {
   return is_unsigned_scalar_or_vector() || is_signed_scalar_or_vector();
 }
 
+Type::Type(ConstructForClone) {}
+
+void Type::CloneInto(CloneContext*, Type*) const {}
+
 }  // namespace type
 }  // namespace ast
 }  // namespace tint

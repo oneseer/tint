@@ -34,7 +34,16 @@ std::string BoolLiteral::name() const {
 }
 
 BoolLiteral* BoolLiteral::Clone(CloneContext* ctx) const {
-  return ctx->mod->create<BoolLiteral>(ctx->Clone(type()), value_);
+  auto* cloned = ctx->mod->create<BoolLiteral>(nullptr, false);
+  CloneInto(ctx, cloned);
+  return cloned;
+}
+
+BoolLiteral::BoolLiteral(ConstructForClone) : Base(kConstructForClone) {}
+
+void BoolLiteral::CloneInto(CloneContext* ctx, BoolLiteral* n) const {
+  n->value_ = value_;
+  Base::CloneInto(ctx, n);
 }
 
 }  // namespace ast

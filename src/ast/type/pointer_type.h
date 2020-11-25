@@ -28,13 +28,19 @@ namespace type {
 /// A pointer type.
 class Pointer : public Castable<Pointer, Type> {
  public:
-  /// Construtor
+  ~Pointer() override;
+
+  /// Constructor
   /// @param subtype the pointee type
   /// @param storage_class the storage class of the pointer
   explicit Pointer(Type* subtype, StorageClass storage_class);
+
+  /// Constructor that does not initialize any fields.
+  /// Used by Clone() before calling CloneInto().
+  explicit Pointer(ConstructForClone);
+
   /// Move constructor
   Pointer(Pointer&&);
-  ~Pointer() override;
 
   /// @returns the pointee type
   Type* type() const { return subtype_; }
@@ -48,6 +54,12 @@ class Pointer : public Castable<Pointer, Type> {
   /// @param ctx the clone context
   /// @return the newly cloned type
   Pointer* Clone(CloneContext* ctx) const override;
+
+ protected:
+  /// Copies all state of this Pointer into @p n.
+  /// @param ctx the clone context
+  /// @param n the Pointer to copy state into
+  void CloneInto(CloneContext* ctx, Pointer* n) const;
 
  private:
   Type* subtype_;

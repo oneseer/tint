@@ -52,6 +52,15 @@ class Decoration : public Castable<Decoration, Node> {
   /// Constructor
   /// @param source the source of this decoration
   explicit Decoration(const Source& source) : Base(source) {}
+
+  /// Constructor that does not initialize any fields.
+  /// Used by Clone() before calling CloneInto().
+  explicit Decoration(ConstructForClone);
+
+  /// Copies all state of this Decoration into @p n.
+  /// @param ctx the clone context
+  /// @param n the Decoration to copy state into
+  void CloneInto(CloneContext* ctx, Decoration* n) const;
 };
 
 /// A list of decorations

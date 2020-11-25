@@ -50,13 +50,17 @@ enum class BinaryOp {
 /// An binary expression
 class BinaryExpression : public Castable<BinaryExpression, Expression> {
  public:
+  ~BinaryExpression() override;
+
   /// Constructor
   BinaryExpression();
+
   /// Constructor
   /// @param op the operation type
   /// @param lhs the left side of the expression
   /// @param rhs the right side of the expression
   BinaryExpression(BinaryOp op, Expression* lhs, Expression* rhs);
+
   /// Constructor
   /// @param source the binary expression source
   /// @param op the operation type
@@ -66,9 +70,13 @@ class BinaryExpression : public Castable<BinaryExpression, Expression> {
                    BinaryOp op,
                    Expression* lhs,
                    Expression* rhs);
+
+  /// Constructor that does not initialize any fields.
+  /// Used by Clone() before calling CloneInto().
+  explicit BinaryExpression(ConstructForClone);
+
   /// Move constructor
   BinaryExpression(BinaryExpression&&);
-  ~BinaryExpression() override;
 
   /// Sets the binary op type
   /// @param op the binary op type
@@ -140,6 +148,12 @@ class BinaryExpression : public Castable<BinaryExpression, Expression> {
   /// @param out the stream to write to
   /// @param indent number of spaces to indent the node when writing
   void to_str(std::ostream& out, size_t indent) const override;
+
+ protected:
+  /// Copies all state of this BinaryExpression into @p n.
+  /// @param ctx the clone context
+  /// @param n the BinaryExpression to copy state into
+  void CloneInto(CloneContext* ctx, BinaryExpression* n) const;
 
  private:
   BinaryExpression(const BinaryExpression&) = delete;

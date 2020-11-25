@@ -28,20 +28,28 @@ namespace ast {
 /// A bitcast expression
 class BitcastExpression : public Castable<BitcastExpression, Expression> {
  public:
+  ~BitcastExpression() override;
+
   /// Constructor
   BitcastExpression();
+
   /// Constructor
   /// @param type the type
   /// @param expr the expr
   BitcastExpression(type::Type* type, Expression* expr);
+
   /// Constructor
   /// @param source the bitcast expression source
   /// @param type the type
   /// @param expr the expr
   BitcastExpression(const Source& source, type::Type* type, Expression* expr);
+
+  /// Constructor that does not initialize any fields.
+  /// Used by Clone() before calling CloneInto().
+  explicit BitcastExpression(ConstructForClone);
+
   /// Move constructor
   BitcastExpression(BitcastExpression&&);
-  ~BitcastExpression() override;
 
   /// Sets the type
   /// @param type the type
@@ -70,6 +78,12 @@ class BitcastExpression : public Castable<BitcastExpression, Expression> {
   /// @param out the stream to write to
   /// @param indent number of spaces to indent the node when writing
   void to_str(std::ostream& out, size_t indent) const override;
+
+ protected:
+  /// Copies all state of this BitcastExpression into @p n.
+  /// @param ctx the clone context
+  /// @param n the BitcastExpression to copy state into
+  void CloneInto(CloneContext* ctx, BitcastExpression* n) const;
 
  private:
   BitcastExpression(const BitcastExpression&) = delete;

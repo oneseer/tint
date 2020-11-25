@@ -28,18 +28,26 @@ namespace ast {
 class ScalarConstructorExpression
     : public Castable<ScalarConstructorExpression, ConstructorExpression> {
  public:
+  ~ScalarConstructorExpression() override;
+
   /// Constructor
   ScalarConstructorExpression();
+
   /// Constructor
   /// @param literal the const literal
   explicit ScalarConstructorExpression(Literal* literal);
+
   /// Constructor
   /// @param source the constructor source
   /// @param literal the const literal
   ScalarConstructorExpression(const Source& source, Literal* literal);
+
+  /// Constructor that does not initialize any fields.
+  /// Used by Clone() before calling CloneInto().
+  explicit ScalarConstructorExpression(ConstructForClone);
+
   /// Move constructor
   ScalarConstructorExpression(ScalarConstructorExpression&&);
-  ~ScalarConstructorExpression() override;
 
   /// Set the literal value
   /// @param literal the literal
@@ -62,6 +70,12 @@ class ScalarConstructorExpression
   /// @param out the stream to write to
   /// @param indent number of spaces to indent the node when writing
   void to_str(std::ostream& out, size_t indent) const override;
+
+ protected:
+  /// Copies all state of this ScalarConstructorExpression into @p n.
+  /// @param ctx the clone context
+  /// @param n the ScalarConstructorExpression to copy state into
+  void CloneInto(CloneContext* ctx, ScalarConstructorExpression* n) const;
 
  private:
   ScalarConstructorExpression(const ScalarConstructorExpression&) = delete;

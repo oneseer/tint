@@ -28,12 +28,16 @@ namespace ast {
 class ArrayAccessorExpression
     : public Castable<ArrayAccessorExpression, Expression> {
  public:
+  ~ArrayAccessorExpression() override;
+
   /// Constructor
   ArrayAccessorExpression();
+
   /// Constructor
   /// @param array the array
   /// @param idx_expr the index expression
   ArrayAccessorExpression(Expression* array, Expression* idx_expr);
+
   /// Constructor
   /// @param source the array accessor source
   /// @param array the array
@@ -41,9 +45,13 @@ class ArrayAccessorExpression
   ArrayAccessorExpression(const Source& source,
                           Expression* array,
                           Expression* idx_expr);
+
+  /// Constructor that does not initialize any fields.
+  /// Used by Clone() before calling CloneInto().
+  explicit ArrayAccessorExpression(ConstructForClone);
+
   /// Move constructor
   ArrayAccessorExpression(ArrayAccessorExpression&&);
-  ~ArrayAccessorExpression() override;
 
   /// Sets the array
   /// @param array the array
@@ -75,6 +83,11 @@ class ArrayAccessorExpression
 
  private:
   ArrayAccessorExpression(const ArrayAccessorExpression&) = delete;
+
+  /// Copies all state of this ArrayAccessorExpression into @p n.
+  /// @param ctx the clone context
+  /// @param n the ArrayAccessorExpression to copy state into
+  void CloneInto(CloneContext* ctx, ArrayAccessorExpression* n) const;
 
   Expression* array_ = nullptr;
   Expression* idx_expr_ = nullptr;

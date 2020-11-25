@@ -26,11 +26,17 @@ namespace type {
 /// A float 32 type
 class F32 : public Castable<F32, Type> {
  public:
+  ~F32() override;
+
   /// Constructor
   F32();
+
+  /// Constructor that does not initialize any fields.
+  /// Used by Clone() before calling CloneInto().
+  explicit F32(ConstructForClone);
+
   /// Move constructor
   F32(F32&&);
-  ~F32() override;
 
   /// @returns the name for this type
   std::string type_name() const override;
@@ -49,6 +55,12 @@ class F32 : public Castable<F32, Type> {
   /// @param ctx the clone context
   /// @return the newly cloned type
   F32* Clone(CloneContext* ctx) const override;
+
+ protected:
+  /// Copies all state of this F32 into @p n.
+  /// @param ctx the clone context
+  /// @param n the F32 to copy state into
+  void CloneInto(CloneContext* ctx, F32* n) const;
 };
 
 }  // namespace type

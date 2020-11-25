@@ -26,13 +26,19 @@ namespace type {
 /// A vector type.
 class Vector : public Castable<Vector, Type> {
  public:
+  ~Vector() override;
+
   /// Constructor
   /// @param subtype the vector element type
   /// @param size the number of elements in the vector
   Vector(Type* subtype, uint32_t size);
+
+  /// Constructor that does not initialize any fields.
+  /// Used by Clone() before calling CloneInto().
+  explicit Vector(ConstructForClone);
+
   /// Move constructor
   Vector(Vector&&);
-  ~Vector() override;
 
   /// @returns the type of the vector elements
   Type* type() const { return subtype_; }
@@ -56,6 +62,12 @@ class Vector : public Castable<Vector, Type> {
   /// @param ctx the clone context
   /// @return the newly cloned type
   Vector* Clone(CloneContext* ctx) const override;
+
+ protected:
+  /// Copies all state of this Vector into @p n.
+  /// @param ctx the clone context
+  /// @param n the Vector to copy state into
+  void CloneInto(CloneContext* ctx, Vector* n) const;
 
  private:
   Type* subtype_ = nullptr;
