@@ -40,6 +40,8 @@ class VariableDeclStatement;
 
 /// Base statement class
 class Statement : public Node {
+  using Base = Node;
+
  public:
   ~Statement() override;
 
@@ -141,6 +143,15 @@ class Statement : public Node {
   explicit Statement(const Source& source);
   /// Move constructor
   Statement(Statement&&);
+
+  /// Constructor that does not initialize any fields.
+  /// Used by Clone() before calling CloneInto().
+  explicit Statement(ConstructForClone);
+
+  /// Copies all state of this Statement into @p n.
+  /// @param ctx the clone context
+  /// @param n the Statement to copy state into
+  void CloneInto(CloneContext* ctx, Statement* n) const;
 
  private:
   Statement(const Statement&) = delete;

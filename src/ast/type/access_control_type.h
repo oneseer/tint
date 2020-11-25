@@ -26,6 +26,8 @@ namespace type {
 
 /// An access control type. Holds an access setting and pointer to another type.
 class AccessControlType : public Type {
+  using Base = Type;
+
  public:
   /// Constructor
   /// @param access the access control setting
@@ -34,6 +36,10 @@ class AccessControlType : public Type {
   /// Move constructor
   AccessControlType(AccessControlType&&) = default;
   ~AccessControlType() override;
+
+  /// Constructor that does not initialize any fields.
+  /// Used by Clone() before calling CloneInto().
+  explicit AccessControlType(ConstructForClone);
 
   /// @returns true if the type is an access control type
   bool IsAccessControl() const override;
@@ -67,6 +73,12 @@ class AccessControlType : public Type {
   /// @param ctx the clone context
   /// @return the newly cloned type
   AccessControlType* Clone(CloneContext* ctx) const override;
+
+ protected:
+  /// Copies all state of this AccessControlType into @p n.
+  /// @param ctx the clone context
+  /// @param n the AccessControlType to copy state into
+  void CloneInto(CloneContext* ctx, AccessControlType* n) const;
 
  private:
   AccessControl access_ = AccessControl::kReadOnly;

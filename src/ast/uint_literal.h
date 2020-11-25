@@ -24,12 +24,18 @@ namespace ast {
 
 /// A uint literal
 class UintLiteral : public IntLiteral {
+  using Base = IntLiteral;
+
  public:
   /// Constructor
   /// @param type the type of the literal
   /// @param value the uint literals value
   UintLiteral(ast::type::Type* type, uint32_t value);
   ~UintLiteral() override;
+
+  /// Constructor that does not initialize any fields.
+  /// Used by Clone() before calling CloneInto().
+  explicit UintLiteral(ConstructForClone);
 
   /// @returns true if this is a uint literal
   bool IsUint() const override;
@@ -53,6 +59,12 @@ class UintLiteral : public IntLiteral {
   /// @param ctx the clone context
   /// @return the newly cloned node
   UintLiteral* Clone(CloneContext* ctx) const override;
+
+ protected:
+  /// Copies all state of this UintLiteral into @p n.
+  /// @param ctx the clone context
+  /// @param n the UintLiteral to copy state into
+  void CloneInto(CloneContext* ctx, UintLiteral* n) const;
 
  private:
   uint32_t value_;

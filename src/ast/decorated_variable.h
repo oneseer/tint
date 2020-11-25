@@ -26,12 +26,19 @@ namespace ast {
 
 /// A Decorated Variable statement.
 class DecoratedVariable : public Variable {
+  using Base = Variable;
+
  public:
   /// Create a new empty decorated variable statement
   DecoratedVariable();
   /// Create a decorated variable from an existing variable
   /// @param var the variable to initialize from
   explicit DecoratedVariable(Variable* var);
+
+  /// Constructor that does not initialize any fields.
+  /// Used by Clone() before calling CloneInto().
+  explicit DecoratedVariable(ConstructForClone);
+
   /// Move constructor
   DecoratedVariable(DecoratedVariable&&);
 
@@ -73,6 +80,12 @@ class DecoratedVariable : public Variable {
   /// @param out the stream to write to
   /// @param indent number of spaces to indent the node when writing
   void to_str(std::ostream& out, size_t indent) const override;
+
+ protected:
+  /// Copies all state of this DecoratedVariable into @p n.
+  /// @param ctx the clone context
+  /// @param n the DecoratedVariable to copy state into
+  void CloneInto(CloneContext* ctx, DecoratedVariable* n) const;
 
  private:
   DecoratedVariable(const DecoratedVariable&) = delete;

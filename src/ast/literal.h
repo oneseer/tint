@@ -32,6 +32,8 @@ class UintLiteral;
 
 /// Base class for a literal value
 class Literal : public Node {
+  using Base = Node;
+
  public:
   ~Literal() override;
 
@@ -82,6 +84,15 @@ class Literal : public Node {
   /// Constructor
   /// @param type the type of the literal
   explicit Literal(ast::type::Type* type);
+
+  /// Constructor that does not initialize any fields.
+  /// Used by Clone() before calling CloneInto().
+  explicit Literal(ConstructForClone);
+
+  /// Copies all state of this Literal into @p n.
+  /// @param ctx the clone context
+  /// @param n the Literal to copy state into
+  void CloneInto(CloneContext* ctx, Literal* n) const;
 
  private:
   ast::type::Type* type_ = nullptr;

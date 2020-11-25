@@ -27,6 +27,8 @@ namespace ast {
 
 /// A variable declaration statement
 class VariableDeclStatement : public Statement {
+  using Base = Statement;
+
  public:
   /// Constructor
   VariableDeclStatement();
@@ -37,6 +39,11 @@ class VariableDeclStatement : public Statement {
   /// @param source the variable statement source
   /// @param variable the variable
   VariableDeclStatement(const Source& source, Variable* variable);
+
+  /// Constructor that does not initialize any fields.
+  /// Used by Clone() before calling CloneInto().
+  explicit VariableDeclStatement(ConstructForClone);
+
   /// Move constructor
   VariableDeclStatement(VariableDeclStatement&&);
   ~VariableDeclStatement() override;
@@ -65,6 +72,12 @@ class VariableDeclStatement : public Statement {
   /// @param out the stream to write to
   /// @param indent number of spaces to indent the node when writing
   void to_str(std::ostream& out, size_t indent) const override;
+
+ protected:
+  /// Copies all state of this VariableDeclStatement into @p n.
+  /// @param ctx the clone context
+  /// @param n the VariableDeclStatement to copy state into
+  void CloneInto(CloneContext* ctx, VariableDeclStatement* n) const;
 
  private:
   VariableDeclStatement(const VariableDeclStatement&) = delete;

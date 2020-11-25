@@ -23,10 +23,10 @@ namespace ast {
 constexpr const DecorationKind StrideDecoration::Kind;
 
 StrideDecoration::StrideDecoration(uint32_t stride, const Source& source)
-    : ArrayDecoration(Kind, source), stride_(stride) {}
+    : Base(Kind, source), stride_(stride) {}
 
 bool StrideDecoration::IsKind(DecorationKind kind) const {
-  return kind == Kind || ArrayDecoration::IsKind(kind);
+  return kind == Kind || Base::IsKind(kind);
 }
 
 bool StrideDecoration::IsStride() const {
@@ -41,7 +41,17 @@ void StrideDecoration::to_str(std::ostream& out, size_t indent) const {
 }
 
 StrideDecoration* StrideDecoration::Clone(CloneContext* ctx) const {
-  return ctx->mod->create<StrideDecoration>(stride_, ctx->Clone(source()));
+  auto* cloned = ctx->mod->create<StrideDecoration>(kConstructForClone);
+  CloneInto(ctx, cloned);
+  return cloned;
+}
+
+StrideDecoration::StrideDecoration(ConstructForClone)
+    : Base(kConstructForClone) {}
+
+void StrideDecoration::CloneInto(CloneContext* ctx, StrideDecoration* n) const {
+  n->stride_ = stride_;
+  Base::CloneInto(ctx, n);
 }
 
 }  // namespace ast

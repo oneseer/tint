@@ -24,12 +24,18 @@ namespace ast {
 
 /// A signed int literal
 class SintLiteral : public IntLiteral {
+  using Base = IntLiteral;
+
  public:
   /// Constructor
   /// @param type the type
   /// @param value the signed int literals value
   SintLiteral(ast::type::Type* type, int32_t value);
   ~SintLiteral() override;
+
+  /// Constructor that does not initialize any fields.
+  /// Used by Clone() before calling CloneInto().
+  explicit SintLiteral(ConstructForClone);
 
   /// @returns true if this is a signed int literal
   bool IsSint() const override;
@@ -53,6 +59,12 @@ class SintLiteral : public IntLiteral {
   /// @param ctx the clone context
   /// @return the newly cloned node
   SintLiteral* Clone(CloneContext* ctx) const override;
+
+ protected:
+  /// Copies all state of this SintLiteral into @p n.
+  /// @param ctx the clone context
+  /// @param n the SintLiteral to copy state into
+  void CloneInto(CloneContext* ctx, SintLiteral* n) const;
 
  private:
   int32_t value_;

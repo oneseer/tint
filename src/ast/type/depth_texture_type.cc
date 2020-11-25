@@ -15,7 +15,9 @@
 #include "src/ast/type/depth_texture_type.h"
 
 #include <cassert>
+#include <memory>
 #include <sstream>
+#include <utility>
 
 #include "src/ast/clone_context.h"
 #include "src/ast/module.h"
@@ -36,7 +38,7 @@ bool IsValidDepthDimension(TextureDimension dim) {
 
 }  // namespace
 
-DepthTextureType::DepthTextureType(TextureDimension dim) : TextureType(dim) {
+DepthTextureType::DepthTextureType(TextureDimension dim) : Base(dim) {
   assert(IsValidDepthDimension(dim));
 }
 
@@ -55,7 +57,16 @@ std::string DepthTextureType::type_name() const {
 }
 
 DepthTextureType* DepthTextureType::Clone(CloneContext* ctx) const {
-  return ctx->mod->create<DepthTextureType>(dim());
+  auto cloned = std::make_unique<DepthTextureType>(kConstructForClone);
+  CloneInto(ctx, cloned.get());
+  return ctx->mod->unique_type(std::move(cloned));
+}
+
+DepthTextureType::DepthTextureType(ConstructForClone)
+    : Base(kConstructForClone) {}
+
+void DepthTextureType::CloneInto(CloneContext* ctx, DepthTextureType* n) const {
+  Base::CloneInto(ctx, n);
 }
 
 }  // namespace type

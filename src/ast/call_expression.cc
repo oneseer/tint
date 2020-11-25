@@ -23,12 +23,12 @@ namespace ast {
 CallExpression::CallExpression() : Expression() {}
 
 CallExpression::CallExpression(Expression* func, ExpressionList params)
-    : Expression(), func_(func), params_(params) {}
+    : Base(), func_(func), params_(params) {}
 
 CallExpression::CallExpression(const Source& source,
                                Expression* func,
                                ExpressionList params)
-    : Expression(source), func_(func), params_(params) {}
+    : Base(source), func_(func), params_(params) {}
 
 CallExpression::CallExpression(CallExpression&&) = default;
 
@@ -39,8 +39,17 @@ bool CallExpression::IsCall() const {
 }
 
 CallExpression* CallExpression::Clone(CloneContext* ctx) const {
-  return ctx->mod->create<CallExpression>(
-      ctx->Clone(source()), ctx->Clone(func_), ctx->Clone(params_));
+  auto* cloned = ctx->mod->create<CallExpression>();
+  CloneInto(ctx, cloned);
+  return cloned;
+}
+
+CallExpression::CallExpression(ConstructForClone) : Base(kConstructForClone) {}
+
+void CallExpression::CloneInto(CloneContext* ctx, CallExpression* n) const {
+  n->func_ = ctx->Clone(func_);
+  n->params_ = ctx->Clone(params_);
+  Base::CloneInto(ctx, n);
 }
 
 bool CallExpression::IsValid() const {

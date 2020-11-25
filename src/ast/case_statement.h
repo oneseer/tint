@@ -32,6 +32,8 @@ using CaseSelectorList = std::vector<IntLiteral*>;
 
 /// A case statement
 class CaseStatement : public Statement {
+  using Base = Statement;
+
  public:
   /// Constructor
   /// Creates a default case statement
@@ -48,6 +50,11 @@ class CaseStatement : public Statement {
   CaseStatement(const Source& source,
                 CaseSelectorList selectors,
                 BlockStatement* body);
+
+  /// Constructor that does not initialize any fields.
+  /// Used by Clone() before calling CloneInto().
+  explicit CaseStatement(ConstructForClone);
+
   /// Move constructor
   CaseStatement(CaseStatement&&);
   ~CaseStatement() override;
@@ -88,6 +95,12 @@ class CaseStatement : public Statement {
   /// @param out the stream to write to
   /// @param indent number of spaces to indent the node when writing
   void to_str(std::ostream& out, size_t indent) const override;
+
+ protected:
+  /// Copies all state of this CaseStatement into @p n.
+  /// @param ctx the clone context
+  /// @param n the CaseStatement to copy state into
+  void CloneInto(CloneContext* ctx, CaseStatement* n) const;
 
  private:
   CaseStatement(const CaseStatement&) = delete;

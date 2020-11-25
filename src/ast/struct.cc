@@ -23,20 +23,20 @@ namespace ast {
 Struct::Struct() : Node() {}
 
 Struct::Struct(StructMemberList members)
-    : Node(), members_(std::move(members)) {}
+    : Base(), members_(std::move(members)) {}
 
 Struct::Struct(StructDecorationList decorations, StructMemberList members)
-    : Node(),
+    : Base(),
       decorations_(std::move(decorations)),
       members_(std::move(members)) {}
 
 Struct::Struct(const Source& source, StructMemberList members)
-    : Node(source), members_(std::move(members)) {}
+    : Base(source), members_(std::move(members)) {}
 
 Struct::Struct(const Source& source,
                StructDecorationList decorations,
                StructMemberList members)
-    : Node(source),
+    : Base(source),
       decorations_(std::move(decorations)),
       members_(std::move(members)) {}
 
@@ -63,8 +63,17 @@ bool Struct::IsBlockDecorated() const {
 }
 
 Struct* Struct::Clone(CloneContext* ctx) const {
-  return ctx->mod->create<Struct>(
-      ctx->Clone(source()), ctx->Clone(decorations_), ctx->Clone(members_));
+  auto* cloned = ctx->mod->create<Struct>(kConstructForClone);
+  CloneInto(ctx, cloned);
+  return cloned;
+}
+
+Struct::Struct(ConstructForClone) : Base(kConstructForClone) {}
+
+void Struct::CloneInto(CloneContext* ctx, Struct* n) const {
+  n->decorations_ = ctx->Clone(decorations_);
+  n->members_ = ctx->Clone(members_);
+  Base::CloneInto(ctx, n);
 }
 
 bool Struct::IsValid() const {

@@ -63,6 +63,10 @@ class Node {
   std::string str() const;
 
  protected:
+  /// A token used for type constructors that do not initialize their fields as
+  /// they will be assigned by CloneInto().
+  enum ConstructForClone { kConstructForClone };
+
   /// Create a new node
   Node();
   /// Create a new node
@@ -75,6 +79,15 @@ class Node {
   /// @param out the stream to write to
   /// @param indent the number of spaces to write
   void make_indent(std::ostream& out, size_t indent) const;
+
+  /// Constructor that does not initialize any fields.
+  /// Used by Clone() before calling CloneInto().
+  explicit Node(ConstructForClone);
+
+  /// Copies all state of this Node into @p n.
+  /// @param ctx the clone context
+  /// @param n the Node to copy state into
+  void CloneInto(CloneContext* ctx, Node* n) const;
 
  private:
   Node(const Node&) = delete;

@@ -29,7 +29,7 @@ constexpr const DecorationKind VariableDecoration::Kind;
 
 VariableDecoration::VariableDecoration(DecorationKind kind,
                                        const Source& source)
-    : Decoration(kind, source) {}
+    : Base(kind, source) {}
 
 VariableDecoration::~VariableDecoration() = default;
 
@@ -80,6 +80,14 @@ LocationDecoration* VariableDecoration::AsLocation() {
 SetDecoration* VariableDecoration::AsSet() {
   assert(IsSet());
   return static_cast<SetDecoration*>(this);
+}
+
+VariableDecoration::VariableDecoration(ConstructForClone)
+    : Base(kConstructForClone) {}
+
+void VariableDecoration::CloneInto(CloneContext* ctx,
+                                   VariableDecoration* n) const {
+  Base::CloneInto(ctx, n);
 }
 
 }  // namespace ast

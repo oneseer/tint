@@ -24,12 +24,18 @@ namespace ast {
 
 /// A boolean literal
 class BoolLiteral : public Literal {
+  using Base = Literal;
+
  public:
   /// Constructor
   /// @param type the type of the literal
   /// @param value the bool literals value
   BoolLiteral(ast::type::Type* type, bool value);
   ~BoolLiteral() override;
+
+  /// Constructor that does not initialize any fields.
+  /// Used by Clone() before calling CloneInto().
+  explicit BoolLiteral(ConstructForClone);
 
   /// @returns true if this is a bool literal
   bool IsBool() const override;
@@ -52,6 +58,12 @@ class BoolLiteral : public Literal {
   /// @param ctx the clone context
   /// @return the newly cloned node
   BoolLiteral* Clone(CloneContext* ctx) const override;
+
+ protected:
+  /// Copies all state of this BoolLiteral into @p n.
+  /// @param ctx the clone context
+  /// @param n the BoolLiteral to copy state into
+  void CloneInto(CloneContext* ctx, BoolLiteral* n) const;
 
  private:
   bool value_;

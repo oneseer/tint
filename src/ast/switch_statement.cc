@@ -21,7 +21,7 @@
 namespace tint {
 namespace ast {
 
-SwitchStatement::SwitchStatement() : Statement() {}
+SwitchStatement::SwitchStatement() : Base() {}
 
 SwitchStatement::SwitchStatement(Expression* condition, CaseStatementList body)
     : condition_(condition), body_(body) {}
@@ -29,7 +29,7 @@ SwitchStatement::SwitchStatement(Expression* condition, CaseStatementList body)
 SwitchStatement::SwitchStatement(const Source& source,
                                  Expression* condition,
                                  CaseStatementList body)
-    : Statement(source), condition_(condition), body_(body) {}
+    : Base(source), condition_(condition), body_(body) {}
 
 bool SwitchStatement::IsSwitch() const {
   return true;
@@ -40,8 +40,18 @@ SwitchStatement::SwitchStatement(SwitchStatement&&) = default;
 SwitchStatement::~SwitchStatement() = default;
 
 SwitchStatement* SwitchStatement::Clone(CloneContext* ctx) const {
-  return ctx->mod->create<SwitchStatement>(
-      ctx->Clone(source()), ctx->Clone(condition_), ctx->Clone(body_));
+  auto* cloned = ctx->mod->create<SwitchStatement>(kConstructForClone);
+  CloneInto(ctx, cloned);
+  return cloned;
+}
+
+SwitchStatement::SwitchStatement(ConstructForClone)
+    : Base(kConstructForClone) {}
+
+void SwitchStatement::CloneInto(CloneContext* ctx, SwitchStatement* n) const {
+  n->condition_ = ctx->Clone(condition_);
+  n->body_ = ctx->Clone(body_);
+  Base::CloneInto(ctx, n);
 }
 
 bool SwitchStatement::IsValid() const {

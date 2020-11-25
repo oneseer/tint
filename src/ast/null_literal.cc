@@ -20,7 +20,7 @@
 namespace tint {
 namespace ast {
 
-NullLiteral::NullLiteral(ast::type::Type* type) : Literal(type) {}
+NullLiteral::NullLiteral(ast::type::Type* type) : Base(type) {}
 
 NullLiteral::~NullLiteral() = default;
 
@@ -37,7 +37,15 @@ std::string NullLiteral::name() const {
 }
 
 NullLiteral* NullLiteral::Clone(CloneContext* ctx) const {
-  return ctx->mod->create<NullLiteral>(ctx->Clone(type()));
+  auto* cloned = ctx->mod->create<NullLiteral>(kConstructForClone);
+  CloneInto(ctx, cloned);
+  return cloned;
+}
+
+NullLiteral::NullLiteral(ConstructForClone) : Base(kConstructForClone) {}
+
+void NullLiteral::CloneInto(CloneContext* ctx, NullLiteral* n) const {
+  Base::CloneInto(ctx, n);
 }
 
 }  // namespace ast

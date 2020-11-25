@@ -24,12 +24,18 @@ namespace ast {
 
 /// A float literal
 class FloatLiteral : public Literal {
+  using Base = Literal;
+
  public:
   /// Constructor
   /// @param type the type of the literal
   /// @param value the float literals value
   FloatLiteral(ast::type::Type* type, float value);
   ~FloatLiteral() override;
+
+  /// Constructor that does not initialize any fields.
+  /// Used by Clone() before calling CloneInto().
+  explicit FloatLiteral(ConstructForClone);
 
   /// @returns true if this is a float literal
   bool IsFloat() const override;
@@ -50,6 +56,12 @@ class FloatLiteral : public Literal {
   /// @param ctx the clone context
   /// @return the newly cloned node
   FloatLiteral* Clone(CloneContext* ctx) const override;
+
+ protected:
+  /// Copies all state of this FloatLiteral into @p n.
+  /// @param ctx the clone context
+  /// @param n the FloatLiteral to copy state into
+  void CloneInto(CloneContext* ctx, FloatLiteral* n) const;
 
  private:
   float value_;

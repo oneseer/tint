@@ -284,5 +284,11 @@ VariableDeclStatement* Statement::AsVariableDecl() {
   return static_cast<VariableDeclStatement*>(this);
 }
 
+Statement::Statement(ConstructForClone) : Base(kConstructForClone) {}
+
+void Statement::CloneInto(CloneContext* ctx, Statement* n) const {
+  Base::CloneInto(ctx, n);
+}
+
 }  // namespace ast
 }  // namespace tint

@@ -26,6 +26,8 @@ namespace ast {
 
 /// A return statement
 class ReturnStatement : public Statement {
+  using Base = Statement;
+
  public:
   /// Constructor
   ReturnStatement();
@@ -39,6 +41,11 @@ class ReturnStatement : public Statement {
   /// @param source the return statement source
   /// @param value the return value
   ReturnStatement(const Source& source, Expression* value);
+
+  /// Constructor that does not initialize any fields.
+  /// Used by Clone() before calling CloneInto().
+  explicit ReturnStatement(ConstructForClone);
+
   /// Move constructor
   ReturnStatement(ReturnStatement&&);
   ~ReturnStatement() override;
@@ -69,6 +76,12 @@ class ReturnStatement : public Statement {
   /// @param out the stream to write to
   /// @param indent number of spaces to indent the node when writing
   void to_str(std::ostream& out, size_t indent) const override;
+
+ protected:
+  /// Copies all state of this ReturnStatement into @p n.
+  /// @param ctx the clone context
+  /// @param n the ReturnStatement to copy state into
+  void CloneInto(CloneContext* ctx, ReturnStatement* n) const;
 
  private:
   ReturnStatement(const ReturnStatement&) = delete;

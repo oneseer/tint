@@ -26,6 +26,8 @@ namespace ast {
 
 /// A workgroup decoration
 class WorkgroupDecoration : public FunctionDecoration {
+  using Base = FunctionDecoration;
+
  public:
   /// The kind of decoration that this type represents
   static constexpr const DecorationKind Kind = DecorationKind::kWorkgroup;
@@ -46,6 +48,10 @@ class WorkgroupDecoration : public FunctionDecoration {
   /// @param source the source of this decoration
   WorkgroupDecoration(uint32_t x, uint32_t y, uint32_t z, const Source& source);
   ~WorkgroupDecoration() override;
+
+  /// Constructor that does not initialize any fields.
+  /// Used by Clone() before calling CloneInto().
+  explicit WorkgroupDecoration(ConstructForClone);
 
   /// @param kind the decoration kind
   /// @return true if this Decoration is of the (or derives from) the given
@@ -72,6 +78,12 @@ class WorkgroupDecoration : public FunctionDecoration {
   /// @param ctx the clone context
   /// @return the newly cloned node
   WorkgroupDecoration* Clone(CloneContext* ctx) const override;
+
+ protected:
+  /// Copies all state of this WorkgroupDecoration into @p n.
+  /// @param ctx the clone context
+  /// @param n the WorkgroupDecoration to copy state into
+  void CloneInto(CloneContext* ctx, WorkgroupDecoration* n) const;
 
  private:
   uint32_t x_ = 1;

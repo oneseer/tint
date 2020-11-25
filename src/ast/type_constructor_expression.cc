@@ -20,17 +20,16 @@
 namespace tint {
 namespace ast {
 
-TypeConstructorExpression::TypeConstructorExpression()
-    : ConstructorExpression() {}
+TypeConstructorExpression::TypeConstructorExpression() : Base() {}
 
 TypeConstructorExpression::TypeConstructorExpression(type::Type* type,
                                                      ExpressionList values)
-    : ConstructorExpression(), type_(type), values_(std::move(values)) {}
+    : Base(), type_(type), values_(std::move(values)) {}
 
 TypeConstructorExpression::TypeConstructorExpression(const Source& source,
                                                      type::Type* type,
                                                      ExpressionList values)
-    : ConstructorExpression(source), type_(type), values_(std::move(values)) {}
+    : Base(source), type_(type), values_(std::move(values)) {}
 
 TypeConstructorExpression::TypeConstructorExpression(
     TypeConstructorExpression&&) = default;
@@ -43,8 +42,20 @@ bool TypeConstructorExpression::IsTypeConstructor() const {
 
 TypeConstructorExpression* TypeConstructorExpression::Clone(
     CloneContext* ctx) const {
-  return ctx->mod->create<TypeConstructorExpression>(
-      ctx->Clone(source()), ctx->Clone(type_), ctx->Clone(values_));
+  auto* cloned =
+      ctx->mod->create<TypeConstructorExpression>(kConstructForClone);
+  CloneInto(ctx, cloned);
+  return cloned;
+}
+
+TypeConstructorExpression::TypeConstructorExpression(ConstructForClone)
+    : Base(kConstructForClone) {}
+
+void TypeConstructorExpression::CloneInto(CloneContext* ctx,
+                                          TypeConstructorExpression* n) const {
+  n->type_ = ctx->Clone(type_);
+  n->values_ = ctx->Clone(values_);
+  Base::CloneInto(ctx, n);
 }
 
 bool TypeConstructorExpression::IsValid() const {

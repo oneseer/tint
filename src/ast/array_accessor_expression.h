@@ -26,6 +26,8 @@ namespace ast {
 
 /// An array accessor expression
 class ArrayAccessorExpression : public Expression {
+  using Base = Expression;
+
  public:
   /// Constructor
   ArrayAccessorExpression();
@@ -40,6 +42,11 @@ class ArrayAccessorExpression : public Expression {
   ArrayAccessorExpression(const Source& source,
                           Expression* array,
                           Expression* idx_expr);
+
+  /// Constructor that does not initialize any fields.
+  /// Used by Clone() before calling CloneInto().
+  explicit ArrayAccessorExpression(ConstructForClone);
+
   /// Move constructor
   ArrayAccessorExpression(ArrayAccessorExpression&&);
   ~ArrayAccessorExpression() override;
@@ -77,6 +84,11 @@ class ArrayAccessorExpression : public Expression {
 
  private:
   ArrayAccessorExpression(const ArrayAccessorExpression&) = delete;
+
+  /// Copies all state of this ArrayAccessorExpression into @p n.
+  /// @param ctx the clone context
+  /// @param n the ArrayAccessorExpression to copy state into
+  void CloneInto(CloneContext* ctx, ArrayAccessorExpression* n) const;
 
   Expression* array_ = nullptr;
   Expression* idx_expr_ = nullptr;

@@ -23,12 +23,12 @@ namespace ast {
 constexpr const DecorationKind BindingDecoration::Kind;
 
 BindingDecoration::BindingDecoration(uint32_t val, const Source& source)
-    : VariableDecoration(Kind, source), value_(val) {}
+    : Base(Kind, source), value_(val) {}
 
 BindingDecoration::~BindingDecoration() = default;
 
 bool BindingDecoration::IsKind(DecorationKind kind) const {
-  return kind == Kind || VariableDecoration::IsKind(kind);
+  return kind == Kind || Base::IsKind(kind);
 }
 
 bool BindingDecoration::IsBinding() const {
@@ -41,7 +41,18 @@ void BindingDecoration::to_str(std::ostream& out, size_t indent) const {
 }
 
 BindingDecoration* BindingDecoration::Clone(CloneContext* ctx) const {
-  return ctx->mod->create<BindingDecoration>(value_, ctx->Clone(source()));
+  auto* cloned = ctx->mod->create<BindingDecoration>(0, Source{});
+  CloneInto(ctx, cloned);
+  return cloned;
+}
+
+BindingDecoration::BindingDecoration(ConstructForClone)
+    : Base(kConstructForClone) {}
+
+void BindingDecoration::CloneInto(CloneContext* ctx,
+                                  BindingDecoration* n) const {
+  n->value_ = value_;
+  Base::CloneInto(ctx, n);
 }
 
 }  // namespace ast

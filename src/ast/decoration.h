@@ -48,6 +48,8 @@ std::ostream& operator<<(std::ostream& out, DecorationKind data);
 
 /// The base class for all decorations
 class Decoration : public Node {
+  using Base = Node;
+
  public:
   ~Decoration() override;
 
@@ -75,8 +77,17 @@ class Decoration : public Node {
   Decoration(DecorationKind kind, const Source& source)
       : Node(source), kind_(kind) {}
 
+  /// Constructor that does not initialize any fields.
+  /// Used by Clone() before calling CloneInto().
+  explicit Decoration(ConstructForClone);
+
+  /// Copies all state of this Decoration into @p n.
+  /// @param ctx the clone context
+  /// @param n the Decoration to copy state into
+  void CloneInto(CloneContext* ctx, Decoration* n) const;
+
  private:
-  DecorationKind const kind_;
+  DecorationKind kind_;
 };
 
 /// As dynamically casts |deco| to the target type |TO|.

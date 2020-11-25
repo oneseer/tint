@@ -24,6 +24,8 @@ namespace ast {
 
 /// A location decoration
 class LocationDecoration : public VariableDecoration {
+  using Base = VariableDecoration;
+
  public:
   /// The kind of decoration that this type represents
   static constexpr const DecorationKind Kind = DecorationKind::kLocation;
@@ -33,6 +35,10 @@ class LocationDecoration : public VariableDecoration {
   /// @param source the source of this decoration
   explicit LocationDecoration(uint32_t value, const Source& source);
   ~LocationDecoration() override;
+
+  /// Constructor that does not initialize any fields.
+  /// Used by Clone() before calling CloneInto().
+  explicit LocationDecoration(ConstructForClone);
 
   /// @param kind the decoration kind
   /// @return true if this Decoration is of the (or derives from) the given
@@ -57,6 +63,12 @@ class LocationDecoration : public VariableDecoration {
   /// @param ctx the clone context
   /// @return the newly cloned node
   LocationDecoration* Clone(CloneContext* ctx) const override;
+
+ protected:
+  /// Copies all state of this LocationDecoration into @p n.
+  /// @param ctx the clone context
+  /// @param n the LocationDecoration to copy state into
+  void CloneInto(CloneContext* ctx, LocationDecoration* n) const;
 
  private:
   uint32_t value_;

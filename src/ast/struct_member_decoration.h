@@ -28,6 +28,8 @@ class StructMemberOffsetDecoration;
 
 /// A decoration attached to a struct member
 class StructMemberDecoration : public Decoration {
+  using Base = Decoration;
+
  public:
   /// The kind of decoration that this type represents
   static constexpr const DecorationKind Kind = DecorationKind::kStructMember;
@@ -50,6 +52,15 @@ class StructMemberDecoration : public Decoration {
   /// @param kind the decoration kind
   /// @param source the source of this decoration
   explicit StructMemberDecoration(DecorationKind kind, const Source& source);
+
+  /// Constructor that does not initialize any fields.
+  /// Used by Clone() before calling CloneInto().
+  explicit StructMemberDecoration(ConstructForClone);
+
+  /// Copies all state of this StructMemberDecoration into @p n.
+  /// @param ctx the clone context
+  /// @param n the StructMemberDecoration to copy state into
+  void CloneInto(CloneContext* ctx, StructMemberDecoration* n) const;
 };
 
 /// A list of struct member decorations

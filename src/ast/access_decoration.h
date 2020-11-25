@@ -25,6 +25,8 @@ namespace ast {
 
 /// An access decoration
 class AccessDecoration : public TypeDecoration {
+  using Base = TypeDecoration;
+
  public:
   /// The kind of decoration that this type represents
   static constexpr const DecorationKind Kind = DecorationKind::kAccess;
@@ -34,6 +36,10 @@ class AccessDecoration : public TypeDecoration {
   /// @param source the source of this decoration
   explicit AccessDecoration(AccessControl value, const Source& source);
   ~AccessDecoration() override;
+
+  /// Constructor that does not initialize any fields.
+  /// Used by Clone() before calling CloneInto().
+  explicit AccessDecoration(ConstructForClone);
 
   /// @param kind the decoration kind
   /// @return true if this Decoration is of the (or derives from) the given
@@ -58,6 +64,12 @@ class AccessDecoration : public TypeDecoration {
   /// @param ctx the clone context
   /// @return the newly cloned node
   AccessDecoration* Clone(CloneContext* ctx) const override;
+
+ protected:
+  /// Copies all state of this AccessDecoration into @p n.
+  /// @param ctx the clone context
+  /// @param n the AccessDecoration to copy state into
+  void CloneInto(CloneContext* ctx, AccessDecoration* n) const;
 
  private:
   AccessControl value_ = AccessControl::kReadWrite;

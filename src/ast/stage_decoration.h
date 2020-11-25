@@ -23,6 +23,8 @@ namespace ast {
 
 /// A workgroup decoration
 class StageDecoration : public FunctionDecoration {
+  using Base = FunctionDecoration;
+
  public:
   /// The kind of decoration that this type represents
   static constexpr const DecorationKind Kind = DecorationKind::kStage;
@@ -32,6 +34,10 @@ class StageDecoration : public FunctionDecoration {
   /// @param source the source of this decoration
   StageDecoration(ast::PipelineStage stage, const Source& source);
   ~StageDecoration() override;
+
+  /// Constructor that does not initialize any fields.
+  /// Used by Clone() before calling CloneInto().
+  explicit StageDecoration(ConstructForClone);
 
   /// @param kind the decoration kind
   /// @return true if this Decoration is of the (or derives from) the given
@@ -56,6 +62,12 @@ class StageDecoration : public FunctionDecoration {
   /// @param ctx the clone context
   /// @return the newly cloned node
   StageDecoration* Clone(CloneContext* ctx) const override;
+
+ protected:
+  /// Copies all state of this StageDecoration into @p n.
+  /// @param ctx the clone context
+  /// @param n the StageDecoration to copy state into
+  void CloneInto(CloneContext* ctx, StageDecoration* n) const;
 
  private:
   ast::PipelineStage stage_ = ast::PipelineStage::kNone;

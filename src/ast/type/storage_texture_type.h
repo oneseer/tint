@@ -67,6 +67,8 @@ std::ostream& operator<<(std::ostream& out, ImageFormat dim);
 
 /// A storage texture type.
 class StorageTextureType : public TextureType {
+  using Base = TextureType;
+
  public:
   /// Constructor
   /// @param dim the dimensionality of the texture
@@ -75,6 +77,10 @@ class StorageTextureType : public TextureType {
   StorageTextureType(TextureDimension dim,
                      AccessControl access,
                      ImageFormat format);
+
+  /// Constructor that does not initialize any fields.
+  /// Used by Clone() before calling CloneInto().
+  explicit StorageTextureType(ConstructForClone);
 
   /// Move constructor
   StorageTextureType(StorageTextureType&&);
@@ -102,6 +108,12 @@ class StorageTextureType : public TextureType {
   /// @param ctx the clone context
   /// @return the newly cloned type
   StorageTextureType* Clone(CloneContext* ctx) const override;
+
+ protected:
+  /// Copies all state of this StorageTextureType into @p n.
+  /// @param ctx the clone context
+  /// @param n the StorageTextureType to copy state into
+  void CloneInto(CloneContext* ctx, StorageTextureType* n) const;
 
  private:
   Type* type_ = nullptr;

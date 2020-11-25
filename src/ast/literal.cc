@@ -17,6 +17,7 @@
 #include <assert.h>
 
 #include "src/ast/bool_literal.h"
+#include "src/ast/clone_context.h"
 #include "src/ast/float_literal.h"
 #include "src/ast/int_literal.h"
 #include "src/ast/null_literal.h"
@@ -91,6 +92,13 @@ bool Literal::IsValid() const {
 void Literal::to_str(std::ostream& out, size_t indent) const {
   make_indent(out, indent);
   out << to_str();
+}
+
+Literal::Literal(ConstructForClone) : Base(kConstructForClone) {}
+
+void Literal::CloneInto(CloneContext* ctx, Literal* n) const {
+  n->type_ = ctx->Clone(type_);
+  Base::CloneInto(ctx, n);
 }
 
 }  // namespace ast

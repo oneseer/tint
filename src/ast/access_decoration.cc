@@ -23,12 +23,12 @@ namespace ast {
 constexpr const DecorationKind AccessDecoration::Kind;
 
 AccessDecoration::AccessDecoration(AccessControl val, const Source& source)
-    : TypeDecoration(Kind, source), value_(val) {}
+    : Base(Kind, source), value_(val) {}
 
 AccessDecoration::~AccessDecoration() = default;
 
 bool AccessDecoration::IsKind(DecorationKind kind) const {
-  return kind == Kind || TypeDecoration::IsKind(kind);
+  return kind == Kind || Base::IsKind(kind);
 }
 
 bool AccessDecoration::IsAccess() const {
@@ -41,7 +41,17 @@ void AccessDecoration::to_str(std::ostream& out, size_t indent) const {
 }
 
 AccessDecoration* AccessDecoration::Clone(CloneContext* ctx) const {
-  return ctx->mod->create<AccessDecoration>(value_, ctx->Clone(source()));
+  auto* cloned = ctx->mod->create<AccessDecoration>(value_, Source{});
+  CloneInto(ctx, cloned);
+  return cloned;
+}
+
+AccessDecoration::AccessDecoration(ConstructForClone)
+    : Base(kConstructForClone) {}
+
+void AccessDecoration::CloneInto(CloneContext* ctx, AccessDecoration* n) const {
+  n->value_ = value_;
+  Base::CloneInto(ctx, n);
 }
 
 }  // namespace ast

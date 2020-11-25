@@ -23,12 +23,12 @@ namespace ast {
 constexpr const DecorationKind ConstantIdDecoration::Kind;
 
 ConstantIdDecoration::ConstantIdDecoration(uint32_t val, const Source& source)
-    : VariableDecoration(Kind, source), value_(val) {}
+    : Base(Kind, source), value_(val) {}
 
 ConstantIdDecoration::~ConstantIdDecoration() = default;
 
 bool ConstantIdDecoration::IsKind(DecorationKind kind) const {
-  return kind == Kind || VariableDecoration::IsKind(kind);
+  return kind == Kind || Base::IsKind(kind);
 }
 
 bool ConstantIdDecoration::IsConstantId() const {
@@ -41,7 +41,18 @@ void ConstantIdDecoration::to_str(std::ostream& out, size_t indent) const {
 }
 
 ConstantIdDecoration* ConstantIdDecoration::Clone(CloneContext* ctx) const {
-  return ctx->mod->create<ConstantIdDecoration>(value_, ctx->Clone(source()));
+  auto* cloned = ctx->mod->create<ConstantIdDecoration>(0, Source{});
+  CloneInto(ctx, cloned);
+  return cloned;
+}
+
+ConstantIdDecoration::ConstantIdDecoration(ConstructForClone)
+    : Base(kConstructForClone) {}
+
+void ConstantIdDecoration::CloneInto(CloneContext* ctx,
+                                     ConstantIdDecoration* n) const {
+  n->value_ = value_;
+  Base::CloneInto(ctx, n);
 }
 
 }  // namespace ast

@@ -25,11 +25,18 @@ namespace type {
 
 /// A vector type.
 class VectorType : public Type {
+  using Base = Type;
+
  public:
   /// Constructor
   /// @param subtype the vector element type
   /// @param size the number of elements in the vector
   VectorType(Type* subtype, uint32_t size);
+
+  /// Constructor that does not initialize any fields.
+  /// Used by Clone() before calling CloneInto().
+  explicit VectorType(ConstructForClone);
+
   /// Move constructor
   VectorType(VectorType&&);
   ~VectorType() override;
@@ -59,6 +66,12 @@ class VectorType : public Type {
   /// @param ctx the clone context
   /// @return the newly cloned type
   VectorType* Clone(CloneContext* ctx) const override;
+
+ protected:
+  /// Copies all state of this VectorType into @p n.
+  /// @param ctx the clone context
+  /// @param n the VectorType to copy state into
+  void CloneInto(CloneContext* ctx, VectorType* n) const;
 
  private:
   Type* subtype_ = nullptr;

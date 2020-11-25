@@ -20,15 +20,14 @@
 namespace tint {
 namespace ast {
 
-ReturnStatement::ReturnStatement() : Statement() {}
+ReturnStatement::ReturnStatement() : Base() {}
 
-ReturnStatement::ReturnStatement(const Source& source) : Statement(source) {}
+ReturnStatement::ReturnStatement(const Source& source) : Base(source) {}
 
-ReturnStatement::ReturnStatement(Expression* value)
-    : Statement(), value_(value) {}
+ReturnStatement::ReturnStatement(Expression* value) : Base(), value_(value) {}
 
 ReturnStatement::ReturnStatement(const Source& source, Expression* value)
-    : Statement(source), value_(value) {}
+    : Base(source), value_(value) {}
 
 ReturnStatement::ReturnStatement(ReturnStatement&&) = default;
 
@@ -39,8 +38,17 @@ bool ReturnStatement::IsReturn() const {
 }
 
 ReturnStatement* ReturnStatement::Clone(CloneContext* ctx) const {
-  return ctx->mod->create<ReturnStatement>(ctx->Clone(source()),
-                                           ctx->Clone(value_));
+  auto* cloned = ctx->mod->create<ReturnStatement>(kConstructForClone);
+  CloneInto(ctx, cloned);
+  return cloned;
+}
+
+ReturnStatement::ReturnStatement(ConstructForClone)
+    : Base(kConstructForClone) {}
+
+void ReturnStatement::CloneInto(CloneContext* ctx, ReturnStatement* n) const {
+  n->value_ = ctx->Clone(value_);
+  Base::CloneInto(ctx, n);
 }
 
 bool ReturnStatement::IsValid() const {

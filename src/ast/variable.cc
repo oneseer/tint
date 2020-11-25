@@ -26,13 +26,13 @@ namespace ast {
 Variable::Variable() = default;
 
 Variable::Variable(const std::string& name, StorageClass sc, type::Type* type)
-    : Node(), name_(name), storage_class_(sc), type_(type) {}
+    : Base(), name_(name), storage_class_(sc), type_(type) {}
 
 Variable::Variable(const Source& source,
                    const std::string& name,
                    StorageClass sc,
                    type::Type* type)
-    : Node(source), name_(name), storage_class_(sc), type_(type) {}
+    : Base(source), name_(name), storage_class_(sc), type_(type) {}
 
 Variable::Variable(Variable&&) = default;
 
@@ -53,14 +53,20 @@ bool Variable::IsDecorated() const {
 }
 
 Variable* Variable::Clone(CloneContext* ctx) const {
-  auto* cloned = ctx->mod->create<Variable>();
-  cloned->set_source(ctx->Clone(source()));
-  cloned->set_name(name());
-  cloned->set_storage_class(storage_class());
-  cloned->set_type(ctx->Clone(type()));
-  cloned->set_constructor(ctx->Clone(constructor()));
-  cloned->set_is_const(is_const());
+  auto* cloned = ctx->mod->create<Variable>(kConstructForClone);
+  CloneInto(ctx, cloned);
   return cloned;
+}
+
+Variable::Variable(ConstructForClone) : Base(kConstructForClone) {}
+
+void Variable::CloneInto(CloneContext* ctx, Variable* n) const {
+  n->set_name(name());
+  n->set_storage_class(storage_class());
+  n->set_type(ctx->Clone(type()));
+  n->set_constructor(ctx->Clone(constructor()));
+  n->set_is_const(is_const());
+  Base::CloneInto(ctx, n);
 }
 
 bool Variable::IsValid() const {
