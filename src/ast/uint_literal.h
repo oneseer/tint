@@ -25,11 +25,16 @@ namespace ast {
 /// A uint literal
 class UintLiteral : public Castable<UintLiteral, IntLiteral> {
  public:
+  ~UintLiteral() override;
+
   /// Constructor
   /// @param type the type of the literal
   /// @param value the uint literals value
   UintLiteral(type::Type* type, uint32_t value);
-  ~UintLiteral() override;
+
+  /// Constructor that does not initialize any fields.
+  /// Used by Clone() before calling CloneInto().
+  explicit UintLiteral(ConstructForClone);
 
   /// Updates the literals value
   /// @param val the value to set
@@ -50,6 +55,12 @@ class UintLiteral : public Castable<UintLiteral, IntLiteral> {
   /// @param ctx the clone context
   /// @return the newly cloned node
   UintLiteral* Clone(CloneContext* ctx) const override;
+
+ protected:
+  /// Copies all state of this UintLiteral into @p n.
+  /// @param ctx the clone context
+  /// @param n the UintLiteral to copy state into
+  void CloneInto(CloneContext* ctx, UintLiteral* n) const;
 
  private:
   uint32_t value_;

@@ -26,11 +26,17 @@ namespace type {
 /// A void type
 class Void : public Castable<Void, Type> {
  public:
+  ~Void() override;
+
   /// Constructor
   Void();
+
+  /// Constructor that does not initialize any fields.
+  /// Used by Clone() before calling CloneInto().
+  explicit Void(ConstructForClone);
+
   /// Move constructor
   Void(Void&&);
-  ~Void() override;
 
   /// @returns the name for this type
   std::string type_name() const override;
@@ -39,6 +45,12 @@ class Void : public Castable<Void, Type> {
   /// @param ctx the clone context
   /// @return the newly cloned type
   Void* Clone(CloneContext* ctx) const override;
+
+ protected:
+  /// Copies all state of this Void into @p n.
+  /// @param ctx the clone context
+  /// @param n the Void to copy state into
+  void CloneInto(CloneContext* ctx, Void* n) const;
 };
 
 }  // namespace type

@@ -23,14 +23,21 @@ namespace ast {
 /// A discard statement
 class DiscardStatement : public Castable<DiscardStatement, Statement> {
  public:
+  ~DiscardStatement() override;
+
   /// Constructor
   DiscardStatement();
+
   /// Constructor
   /// @param source the discard statement source
   explicit DiscardStatement(const Source& source);
+
+  /// Constructor that does not initialize any fields.
+  /// Used by Clone() before calling CloneInto().
+  explicit DiscardStatement(ConstructForClone);
+
   /// Move constructor
   DiscardStatement(DiscardStatement&&);
-  ~DiscardStatement() override;
 
   /// Clones this node and all transitive child nodes using the `CloneContext`
   /// `ctx`.
@@ -47,6 +54,12 @@ class DiscardStatement : public Castable<DiscardStatement, Statement> {
   /// @param out the stream to write to
   /// @param indent number of spaces to indent the node when writing
   void to_str(std::ostream& out, size_t indent) const override;
+
+ protected:
+  /// Copies all state of this DiscardStatement into @p n.
+  /// @param ctx the clone context
+  /// @param n the DiscardStatement to copy state into
+  void CloneInto(CloneContext* ctx, DiscardStatement* n) const;
 
  private:
   DiscardStatement(const DiscardStatement&) = delete;

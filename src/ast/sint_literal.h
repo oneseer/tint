@@ -25,11 +25,16 @@ namespace ast {
 /// A signed int literal
 class SintLiteral : public Castable<SintLiteral, IntLiteral> {
  public:
+  ~SintLiteral() override;
+
   /// Constructor
   /// @param type the type
   /// @param value the signed int literals value
   SintLiteral(type::Type* type, int32_t value);
-  ~SintLiteral() override;
+
+  /// Constructor that does not initialize any fields.
+  /// Used by Clone() before calling CloneInto().
+  explicit SintLiteral(ConstructForClone);
 
   /// Updates the literals value
   /// @param val the value to set
@@ -50,6 +55,12 @@ class SintLiteral : public Castable<SintLiteral, IntLiteral> {
   /// @param ctx the clone context
   /// @return the newly cloned node
   SintLiteral* Clone(CloneContext* ctx) const override;
+
+ protected:
+  /// Copies all state of this SintLiteral into @p n.
+  /// @param ctx the clone context
+  /// @param n the SintLiteral to copy state into
+  void CloneInto(CloneContext* ctx, SintLiteral* n) const;
 
  private:
   int32_t value_;

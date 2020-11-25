@@ -31,7 +31,17 @@ void StructBlockDecoration::to_str(std::ostream& out, size_t indent) const {
 }
 
 StructBlockDecoration* StructBlockDecoration::Clone(CloneContext* ctx) const {
-  return ctx->mod->create<StructBlockDecoration>(ctx->Clone(source()));
+  auto* cloned = ctx->mod->create<StructBlockDecoration>(kConstructForClone);
+  CloneInto(ctx, cloned);
+  return cloned;
+}
+
+StructBlockDecoration::StructBlockDecoration(ConstructForClone)
+    : Base(kConstructForClone) {}
+
+void StructBlockDecoration::CloneInto(CloneContext* ctx,
+                                      StructBlockDecoration* n) const {
+  Base::CloneInto(ctx, n);
 }
 
 }  // namespace ast

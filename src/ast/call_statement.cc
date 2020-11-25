@@ -30,7 +30,16 @@ CallStatement::CallStatement(CallStatement&&) = default;
 CallStatement::~CallStatement() = default;
 
 CallStatement* CallStatement::Clone(CloneContext* ctx) const {
-  return ctx->mod->create<CallStatement>(ctx->Clone(call_));
+  auto* cloned = ctx->mod->create<CallStatement>();
+  CloneInto(ctx, cloned);
+  return cloned;
+}
+
+CallStatement::CallStatement(ConstructForClone) : Base(kConstructForClone) {}
+
+void CallStatement::CloneInto(CloneContext* ctx, CallStatement* n) const {
+  n->call_ = ctx->Clone(call_);
+  Base::CloneInto(ctx, n);
 }
 
 bool CallStatement::IsValid() const {

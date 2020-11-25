@@ -82,7 +82,17 @@ uint64_t Struct::BaseAlignment(MemoryLayout mem_layout) const {
 }
 
 Struct* Struct::Clone(CloneContext* ctx) const {
-  return ctx->mod->create<Struct>(name_, ctx->Clone(struct_));
+  auto cloned = std::make_unique<Struct>(kConstructForClone);
+  CloneInto(ctx, cloned.get());
+  return ctx->mod->unique_type(std::move(cloned));
+}
+
+Struct::Struct(ConstructForClone) : Base(kConstructForClone) {}
+
+void Struct::CloneInto(CloneContext* ctx, Struct* n) const {
+  n->name_ = name_;
+  n->struct_ = ctx->Clone(struct_);
+  Base::CloneInto(ctx, n);
 }
 
 }  // namespace type

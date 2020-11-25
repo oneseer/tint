@@ -15,6 +15,8 @@
 #include "src/ast/type/alias_type.h"
 
 #include <assert.h>
+#include <memory>
+#include <utility>
 
 #include "src/ast/clone_context.h"
 #include "src/ast/module.h"
@@ -45,7 +47,17 @@ uint64_t Alias::BaseAlignment(MemoryLayout mem_layout) const {
 }
 
 Alias* Alias::Clone(CloneContext* ctx) const {
-  return ctx->mod->create<Alias>(name_, ctx->Clone(subtype_));
+  auto cloned = std::make_unique<Alias>(kConstructForClone);
+  CloneInto(ctx, cloned.get());
+  return ctx->mod->unique_type(std::move(cloned));
+}
+
+Alias::Alias(ConstructForClone) : Base(kConstructForClone) {}
+
+void Alias::CloneInto(CloneContext* ctx, Alias* n) const {
+  n->name_ = name_;
+  n->subtype_ = ctx->Clone(subtype_);
+  Base::CloneInto(ctx, n);
 }
 
 }  // namespace type

@@ -36,8 +36,20 @@ ScalarConstructorExpression::~ScalarConstructorExpression() = default;
 
 ScalarConstructorExpression* ScalarConstructorExpression::Clone(
     CloneContext* ctx) const {
-  return ctx->mod->create<ScalarConstructorExpression>(ctx->Clone(source()),
-                                                       ctx->Clone(literal_));
+  auto* cloned =
+      ctx->mod->create<ScalarConstructorExpression>(kConstructForClone);
+  CloneInto(ctx, cloned);
+  return cloned;
+}
+
+ScalarConstructorExpression::ScalarConstructorExpression(ConstructForClone)
+    : Base(kConstructForClone) {}
+
+void ScalarConstructorExpression::CloneInto(
+    CloneContext* ctx,
+    ScalarConstructorExpression* n) const {
+  n->literal_ = ctx->Clone(literal_);
+  Base::CloneInto(ctx, n);
 }
 
 bool ScalarConstructorExpression::IsValid() const {

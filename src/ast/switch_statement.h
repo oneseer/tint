@@ -29,12 +29,16 @@ namespace ast {
 /// A switch statement
 class SwitchStatement : public Castable<SwitchStatement, Statement> {
  public:
+  ~SwitchStatement() override;
+
   /// Constructor
   SwitchStatement();
+
   /// Constructor
   /// @param condition the switch condition
   /// @param body the switch body
   SwitchStatement(Expression* condition, CaseStatementList body);
+
   /// Constructor
   /// @param source the source information
   /// @param condition the switch condition
@@ -42,9 +46,13 @@ class SwitchStatement : public Castable<SwitchStatement, Statement> {
   SwitchStatement(const Source& source,
                   Expression* condition,
                   CaseStatementList body);
+
+  /// Constructor that does not initialize any fields.
+  /// Used by Clone() before calling CloneInto().
+  explicit SwitchStatement(ConstructForClone);
+
   /// Move constructor
   SwitchStatement(SwitchStatement&&);
-  ~SwitchStatement() override;
 
   /// Sets the condition for the switch statement
   /// @param condition the condition to set
@@ -75,6 +83,12 @@ class SwitchStatement : public Castable<SwitchStatement, Statement> {
   /// @param out the stream to write to
   /// @param indent number of spaces to indent the node when writing
   void to_str(std::ostream& out, size_t indent) const override;
+
+ protected:
+  /// Copies all state of this SwitchStatement into @p n.
+  /// @param ctx the clone context
+  /// @param n the SwitchStatement to copy state into
+  void CloneInto(CloneContext* ctx, SwitchStatement* n) const;
 
  private:
   SwitchStatement(const SwitchStatement&) = delete;

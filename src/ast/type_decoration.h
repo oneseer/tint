@@ -42,6 +42,15 @@ class TypeDecoration : public Castable<TypeDecoration, Decoration> {
   /// Constructor
   /// @param source the source of this decoration
   explicit TypeDecoration(const Source& source);
+
+  /// Constructor that does not initialize any fields.
+  /// Used by Clone() before calling CloneInto().
+  explicit TypeDecoration(ConstructForClone);
+
+  /// Copies all state of this TypeDecoration into @p n.
+  /// @param ctx the clone context
+  /// @param n the TypeDecoration to copy state into
+  void CloneInto(CloneContext* ctx, TypeDecoration* n) const;
 };
 
 /// A list of type decorations

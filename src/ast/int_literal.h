@@ -31,6 +31,15 @@ class IntLiteral : public Castable<IntLiteral, Literal> {
   /// Constructor
   /// @param type the type of the literal
   explicit IntLiteral(type::Type* type);
+
+  /// Constructor that does not initialize any fields.
+  /// Used by Clone() before calling CloneInto().
+  explicit IntLiteral(ConstructForClone);
+
+  /// Copies all state of this IntLiteral into @p n.
+  /// @param ctx the clone context
+  /// @param n the IntLiteral to copy state into
+  void CloneInto(CloneContext* ctx, IntLiteral* n) const;
 };
 
 }  // namespace ast

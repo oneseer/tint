@@ -34,8 +34,17 @@ ReturnStatement::ReturnStatement(ReturnStatement&&) = default;
 ReturnStatement::~ReturnStatement() = default;
 
 ReturnStatement* ReturnStatement::Clone(CloneContext* ctx) const {
-  return ctx->mod->create<ReturnStatement>(ctx->Clone(source()),
-                                           ctx->Clone(value_));
+  auto* cloned = ctx->mod->create<ReturnStatement>(kConstructForClone);
+  CloneInto(ctx, cloned);
+  return cloned;
+}
+
+ReturnStatement::ReturnStatement(ConstructForClone)
+    : Base(kConstructForClone) {}
+
+void ReturnStatement::CloneInto(CloneContext* ctx, ReturnStatement* n) const {
+  n->value_ = ctx->Clone(value_);
+  Base::CloneInto(ctx, n);
 }
 
 bool ReturnStatement::IsValid() const {

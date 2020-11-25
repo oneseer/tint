@@ -26,13 +26,19 @@ namespace type {
 /// A multisampled texture type.
 class MultisampledTexture : public Castable<MultisampledTexture, Texture> {
  public:
+  ~MultisampledTexture() override;
+
   /// Constructor
   /// @param dim the dimensionality of the texture
   /// @param type the data type of the multisampled texture
   MultisampledTexture(TextureDimension dim, Type* type);
+
+  /// Constructor that does not initialize any fields.
+  /// Used by Clone() before calling CloneInto().
+  explicit MultisampledTexture(ConstructForClone);
+
   /// Move constructor
   MultisampledTexture(MultisampledTexture&&);
-  ~MultisampledTexture() override;
 
   /// @returns the subtype of the sampled texture
   Type* type() const { return type_; }
@@ -44,6 +50,12 @@ class MultisampledTexture : public Castable<MultisampledTexture, Texture> {
   /// @param ctx the clone context
   /// @return the newly cloned type
   MultisampledTexture* Clone(CloneContext* ctx) const override;
+
+ protected:
+  /// Copies all state of this MultisampledTexture into @p n.
+  /// @param ctx the clone context
+  /// @param n the MultisampledTexture to copy state into
+  void CloneInto(CloneContext* ctx, MultisampledTexture* n) const;
 
  private:
   Type* type_ = nullptr;

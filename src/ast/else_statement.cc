@@ -38,8 +38,17 @@ ElseStatement::ElseStatement(ElseStatement&&) = default;
 ElseStatement::~ElseStatement() = default;
 
 ElseStatement* ElseStatement::Clone(CloneContext* ctx) const {
-  return ctx->mod->create<ElseStatement>(
-      ctx->Clone(source()), ctx->Clone(condition_), ctx->Clone(body_));
+  auto* cloned = ctx->mod->create<ElseStatement>(nullptr);
+  CloneInto(ctx, cloned);
+  return cloned;
+}
+
+ElseStatement::ElseStatement(ConstructForClone) : Base(kConstructForClone) {}
+
+void ElseStatement::CloneInto(CloneContext* ctx, ElseStatement* n) const {
+  n->condition_ = ctx->Clone(condition_);
+  n->body_ = ctx->Clone(body_);
+  Base::CloneInto(ctx, n);
 }
 
 bool ElseStatement::IsValid() const {

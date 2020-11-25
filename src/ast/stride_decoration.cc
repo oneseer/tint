@@ -31,7 +31,17 @@ void StrideDecoration::to_str(std::ostream& out, size_t indent) const {
 }
 
 StrideDecoration* StrideDecoration::Clone(CloneContext* ctx) const {
-  return ctx->mod->create<StrideDecoration>(stride_, ctx->Clone(source()));
+  auto* cloned = ctx->mod->create<StrideDecoration>(kConstructForClone);
+  CloneInto(ctx, cloned);
+  return cloned;
+}
+
+StrideDecoration::StrideDecoration(ConstructForClone)
+    : Base(kConstructForClone) {}
+
+void StrideDecoration::CloneInto(CloneContext* ctx, StrideDecoration* n) const {
+  n->stride_ = stride_;
+  Base::CloneInto(ctx, n);
 }
 
 }  // namespace ast

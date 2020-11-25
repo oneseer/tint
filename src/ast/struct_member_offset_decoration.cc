@@ -32,10 +32,22 @@ void StructMemberOffsetDecoration::to_str(std::ostream& out,
   out << "offset " << std::to_string(offset_);
 }
 
+StructMemberOffsetDecoration::StructMemberOffsetDecoration(ConstructForClone)
+    : Base(kConstructForClone) {}
+
 StructMemberOffsetDecoration* StructMemberOffsetDecoration::Clone(
     CloneContext* ctx) const {
-  return ctx->mod->create<StructMemberOffsetDecoration>(offset_,
-                                                        ctx->Clone(source()));
+  auto* cloned =
+      ctx->mod->create<StructMemberOffsetDecoration>(kConstructForClone);
+  CloneInto(ctx, cloned);
+  return cloned;
+}
+
+void StructMemberOffsetDecoration::CloneInto(
+    CloneContext* ctx,
+    StructMemberOffsetDecoration* n) const {
+  n->offset_ = offset_;
+  Base::CloneInto(ctx, n);
 }
 
 }  // namespace ast

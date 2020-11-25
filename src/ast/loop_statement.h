@@ -27,10 +27,13 @@ namespace ast {
 /// A loop statement
 class LoopStatement : public Castable<LoopStatement, Statement> {
  public:
+  ~LoopStatement() override;
+
   /// Constructor
   /// @param body the body statements
   /// @param continuing the continuing statements
   LoopStatement(BlockStatement* body, BlockStatement* continuing);
+
   /// Constructor
   /// @param source the loop statement source
   /// @param body the body statements
@@ -38,9 +41,13 @@ class LoopStatement : public Castable<LoopStatement, Statement> {
   LoopStatement(const Source& source,
                 BlockStatement* body,
                 BlockStatement* continuing);
+
+  /// Constructor that does not initialize any fields.
+  /// Used by Clone() before calling CloneInto().
+  explicit LoopStatement(ConstructForClone);
+
   /// Move constructor
   LoopStatement(LoopStatement&&);
-  ~LoopStatement() override;
 
   /// Sets the body statements
   /// @param body the body statements
@@ -77,6 +84,12 @@ class LoopStatement : public Castable<LoopStatement, Statement> {
   /// @param out the stream to write to
   /// @param indent number of spaces to indent the node when writing
   void to_str(std::ostream& out, size_t indent) const override;
+
+ protected:
+  /// Copies all state of this LoopStatement into @p n.
+  /// @param ctx the clone context
+  /// @param n the LoopStatement to copy state into
+  void CloneInto(CloneContext* ctx, LoopStatement* n) const;
 
  private:
   LoopStatement(const LoopStatement&) = delete;

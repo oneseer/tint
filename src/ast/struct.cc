@@ -64,8 +64,17 @@ bool Struct::IsBlockDecorated() const {
 }
 
 Struct* Struct::Clone(CloneContext* ctx) const {
-  return ctx->mod->create<Struct>(
-      ctx->Clone(source()), ctx->Clone(decorations_), ctx->Clone(members_));
+  auto* cloned = ctx->mod->create<Struct>(kConstructForClone);
+  CloneInto(ctx, cloned);
+  return cloned;
+}
+
+Struct::Struct(ConstructForClone) : Base(kConstructForClone) {}
+
+void Struct::CloneInto(CloneContext* ctx, Struct* n) const {
+  n->decorations_ = ctx->Clone(decorations_);
+  n->members_ = ctx->Clone(members_);
+  Base::CloneInto(ctx, n);
 }
 
 bool Struct::IsValid() const {

@@ -14,6 +14,9 @@
 
 #include "src/ast/type/void_type.h"
 
+#include <memory>
+#include <utility>
+
 #include "src/ast/clone_context.h"
 #include "src/ast/module.h"
 
@@ -32,7 +35,15 @@ std::string Void::type_name() const {
 }
 
 Void* Void::Clone(CloneContext* ctx) const {
-  return ctx->mod->create<Void>();
+  auto cloned = std::make_unique<Void>(kConstructForClone);
+  CloneInto(ctx, cloned.get());
+  return ctx->mod->unique_type(std::move(cloned));
+}
+
+Void::Void(ConstructForClone) : Base(kConstructForClone) {}
+
+void Void::CloneInto(CloneContext* ctx, Void* n) const {
+  Base::CloneInto(ctx, n);
 }
 
 }  // namespace type

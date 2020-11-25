@@ -216,11 +216,20 @@ const Statement* Function::get_last_statement() const {
 }
 
 Function* Function::Clone(CloneContext* ctx) const {
-  auto* cloned = ctx->mod->create<Function>(
-      ctx->Clone(source()), name_, ctx->Clone(params_),
-      ctx->Clone(return_type_), ctx->Clone(body_));
-  cloned->set_decorations(ctx->Clone(decorations_));
+  auto* cloned = ctx->mod->create<Function>(kConstructForClone);
+  CloneInto(ctx, cloned);
   return cloned;
+}
+
+Function::Function(ConstructForClone) : Base(kConstructForClone) {}
+
+void Function::CloneInto(CloneContext* ctx, Function* n) const {
+  n->name_ = name_;
+  n->params_ = ctx->Clone(params_);
+  n->return_type_ = ctx->Clone(return_type_);
+  n->body_ = ctx->Clone(body_);
+  n->decorations_ = ctx->Clone(decorations_);
+  Base::CloneInto(ctx, n);
 }
 
 bool Function::IsValid() const {

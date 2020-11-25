@@ -27,20 +27,28 @@ namespace ast {
 /// A call expression
 class CallExpression : public Castable<CallExpression, Expression> {
  public:
+  ~CallExpression() override;
+
   /// Constructor
   CallExpression();
+
   /// Constructor
   /// @param func the function
   /// @param params the parameters
   CallExpression(Expression* func, ExpressionList params);
+
   /// Constructor
   /// @param source the call expression source
   /// @param func the function
   /// @param params the parameters
   CallExpression(const Source& source, Expression* func, ExpressionList params);
+
+  /// Constructor that does not initialize any fields.
+  /// Used by Clone() before calling CloneInto().
+  explicit CallExpression(ConstructForClone);
+
   /// Move constructor
   CallExpression(CallExpression&&);
-  ~CallExpression() override;
 
   /// Sets the func
   /// @param func the func
@@ -69,6 +77,12 @@ class CallExpression : public Castable<CallExpression, Expression> {
   /// @param out the stream to write to
   /// @param indent number of spaces to indent the node when writing
   void to_str(std::ostream& out, size_t indent) const override;
+
+ protected:
+  /// Copies all state of this CallExpression into @p n.
+  /// @param ctx the clone context
+  /// @param n the CallExpression to copy state into
+  void CloneInto(CloneContext* ctx, CallExpression* n) const;
 
  private:
   CallExpression(const CallExpression&) = delete;

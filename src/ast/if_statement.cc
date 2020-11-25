@@ -34,10 +34,18 @@ IfStatement::IfStatement(IfStatement&&) = default;
 IfStatement::~IfStatement() = default;
 
 IfStatement* IfStatement::Clone(CloneContext* ctx) const {
-  auto* cloned = ctx->mod->create<IfStatement>(
-      ctx->Clone(source()), ctx->Clone(condition_), ctx->Clone(body_));
-  cloned->else_statements_ = ctx->Clone(else_statements_);
+  auto* cloned = ctx->mod->create<IfStatement>(kConstructForClone);
+  CloneInto(ctx, cloned);
   return cloned;
+}
+
+IfStatement::IfStatement(ConstructForClone) : Base(kConstructForClone) {}
+
+void IfStatement::CloneInto(CloneContext* ctx, IfStatement* n) const {
+  n->condition_ = ctx->Clone(condition_);
+  n->body_ = ctx->Clone(body_);
+  n->else_statements_ = ctx->Clone(else_statements_);
+  Base::CloneInto(ctx, n);
 }
 
 bool IfStatement::IsValid() const {

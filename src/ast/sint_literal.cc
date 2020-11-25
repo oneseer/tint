@@ -34,7 +34,16 @@ std::string SintLiteral::name() const {
 }
 
 SintLiteral* SintLiteral::Clone(CloneContext* ctx) const {
-  return ctx->mod->create<SintLiteral>(ctx->Clone(type()), value_);
+  auto* cloned = ctx->mod->create<SintLiteral>(kConstructForClone);
+  CloneInto(ctx, cloned);
+  return cloned;
+}
+
+SintLiteral::SintLiteral(ConstructForClone) : Base(kConstructForClone) {}
+
+void SintLiteral::CloneInto(CloneContext* ctx, SintLiteral* n) const {
+  n->value_ = value_;
+  Base::CloneInto(ctx, n);
 }
 
 }  // namespace ast

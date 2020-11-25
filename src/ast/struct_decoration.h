@@ -39,6 +39,15 @@ class StructDecoration : public Castable<StructDecoration, Decoration> {
   /// Constructor
   /// @param source the source of this decoration
   explicit StructDecoration(const Source& source);
+
+  /// Constructor that does not initialize any fields.
+  /// Used by Clone() before calling CloneInto().
+  explicit StructDecoration(ConstructForClone);
+
+  /// Copies all state of this StructDecoration into @p n.
+  /// @param ctx the clone context
+  /// @param n the StructDecoration to copy state into
+  void CloneInto(CloneContext* ctx, StructDecoration* n) const;
 };
 
 /// List of struct decorations

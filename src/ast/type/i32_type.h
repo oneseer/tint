@@ -26,12 +26,17 @@ namespace type {
 /// A signed int 32 type.
 class I32 : public Castable<I32, Type> {
  public:
-  /// Constructor
-  I32();
-  /// Move constructor
-  I32(I32&&);
   ~I32() override;
 
+  /// Constructor
+  I32();
+
+  /// Constructor that does not initialize any fields.
+  /// Used by Clone() before calling CloneInto().
+  explicit I32(ConstructForClone);
+
+  /// Move constructor
+  I32(I32&&);
   /// @returns the name for this type
   std::string type_name() const override;
 
@@ -49,6 +54,12 @@ class I32 : public Castable<I32, Type> {
   /// @param ctx the clone context
   /// @return the newly cloned type
   I32* Clone(CloneContext* ctx) const override;
+
+ protected:
+  /// Copies all state of this I32 into @p n.
+  /// @param ctx the clone context
+  /// @param n the I32 to copy state into
+  void CloneInto(CloneContext* ctx, I32* n) const;
 };
 
 }  // namespace type

@@ -14,6 +14,9 @@
 
 #include "src/ast/type/pointer_type.h"
 
+#include <memory>
+#include <utility>
+
 #include "src/ast/clone_context.h"
 #include "src/ast/module.h"
 
@@ -35,7 +38,17 @@ Pointer::Pointer(Pointer&&) = default;
 Pointer::~Pointer() = default;
 
 Pointer* Pointer::Clone(CloneContext* ctx) const {
-  return ctx->mod->create<Pointer>(ctx->Clone(subtype_), storage_class_);
+  auto cloned = std::make_unique<Pointer>(kConstructForClone);
+  CloneInto(ctx, cloned.get());
+  return ctx->mod->unique_type(std::move(cloned));
+}
+
+Pointer::Pointer(ConstructForClone) : Base(kConstructForClone) {}
+
+void Pointer::CloneInto(CloneContext* ctx, Pointer* n) const {
+  n->subtype_ = ctx->Clone(subtype_);
+  n->storage_class_ = storage_class_;
+  Base::CloneInto(ctx, n);
 }
 
 }  // namespace type

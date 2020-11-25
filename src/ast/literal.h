@@ -50,6 +50,15 @@ class Literal : public Castable<Literal, Node> {
   /// @param type the type of the literal
   explicit Literal(type::Type* type);
 
+  /// Constructor that does not initialize any fields.
+  /// Used by Clone() before calling CloneInto().
+  explicit Literal(ConstructForClone);
+
+  /// Copies all state of this Literal into @p n.
+  /// @param ctx the clone context
+  /// @param n the Literal to copy state into
+  void CloneInto(CloneContext* ctx, Literal* n) const;
+
  private:
   type::Type* type_ = nullptr;
 };

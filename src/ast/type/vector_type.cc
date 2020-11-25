@@ -16,6 +16,8 @@
 
 #include <assert.h>
 #include <cmath>
+#include <memory>
+#include <utility>
 
 #include "src/ast/clone_context.h"
 #include "src/ast/module.h"
@@ -52,7 +54,17 @@ uint64_t Vector::BaseAlignment(MemoryLayout mem_layout) const {
 }
 
 Vector* Vector::Clone(CloneContext* ctx) const {
-  return ctx->mod->create<Vector>(ctx->Clone(subtype_), size_);
+  auto cloned = std::make_unique<Vector>(kConstructForClone);
+  CloneInto(ctx, cloned.get());
+  return ctx->mod->unique_type(std::move(cloned));
+}
+
+Vector::Vector(ConstructForClone) : Base(kConstructForClone) {}
+
+void Vector::CloneInto(CloneContext* ctx, Vector* n) const {
+  n->subtype_ = ctx->Clone(subtype_);
+  n->size_ = size_;
+  Base::CloneInto(ctx, n);
 }
 
 }  // namespace type

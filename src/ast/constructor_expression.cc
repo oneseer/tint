@@ -28,5 +28,13 @@ ConstructorExpression::ConstructorExpression(ConstructorExpression&&) = default;
 ConstructorExpression::ConstructorExpression(const Source& source)
     : Base(source) {}
 
+ConstructorExpression::ConstructorExpression(ConstructForClone)
+    : Base(kConstructForClone) {}
+
+void ConstructorExpression::CloneInto(CloneContext* ctx,
+                                      ConstructorExpression* n) const {
+  Base::CloneInto(ctx, n);
+}
+
 }  // namespace ast
 }  // namespace tint

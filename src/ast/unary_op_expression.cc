@@ -35,8 +35,19 @@ UnaryOpExpression::UnaryOpExpression(UnaryOpExpression&&) = default;
 UnaryOpExpression::~UnaryOpExpression() = default;
 
 UnaryOpExpression* UnaryOpExpression::Clone(CloneContext* ctx) const {
-  return ctx->mod->create<UnaryOpExpression>(ctx->Clone(source()), op_,
-                                             ctx->Clone(expr_));
+  auto* cloned = ctx->mod->create<UnaryOpExpression>(kConstructForClone);
+  CloneInto(ctx, cloned);
+  return cloned;
+}
+
+UnaryOpExpression::UnaryOpExpression(ConstructForClone)
+    : Base(kConstructForClone) {}
+
+void UnaryOpExpression::CloneInto(CloneContext* ctx,
+                                  UnaryOpExpression* n) const {
+  n->op_ = op_;
+  n->expr_ = ctx->Clone(expr_);
+  Base::CloneInto(ctx, n);
 }
 
 bool UnaryOpExpression::IsValid() const {

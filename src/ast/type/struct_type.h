@@ -28,13 +28,19 @@ namespace type {
 /// A structure type
 class Struct : public Castable<Struct, Type> {
  public:
+  ~Struct() override;
+
   /// Constructor
   /// @param name the name of the struct
   /// @param impl the struct data
   Struct(const std::string& name, ast::Struct* impl);
+
+  /// Constructor that does not initialize any fields.
+  /// Used by Clone() before calling CloneInto().
+  explicit Struct(ConstructForClone);
+
   /// Move constructor
   Struct(Struct&&);
-  ~Struct() override;
 
   /// @returns the struct name
   const std::string& name() const { return name_; }
@@ -62,6 +68,12 @@ class Struct : public Castable<Struct, Type> {
   /// @param ctx the clone context
   /// @return the newly cloned type
   Struct* Clone(CloneContext* ctx) const override;
+
+ protected:
+  /// Copies all state of this Struct into @p n.
+  /// @param ctx the clone context
+  /// @param n the Struct to copy state into
+  void CloneInto(CloneContext* ctx, Struct* n) const;
 
  private:
   std::string name_;

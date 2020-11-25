@@ -31,7 +31,17 @@ void AccessDecoration::to_str(std::ostream& out, size_t indent) const {
 }
 
 AccessDecoration* AccessDecoration::Clone(CloneContext* ctx) const {
-  return ctx->mod->create<AccessDecoration>(value_, ctx->Clone(source()));
+  auto* cloned = ctx->mod->create<AccessDecoration>(value_, Source{});
+  CloneInto(ctx, cloned);
+  return cloned;
+}
+
+AccessDecoration::AccessDecoration(ConstructForClone)
+    : Base(kConstructForClone) {}
+
+void AccessDecoration::CloneInto(CloneContext* ctx, AccessDecoration* n) const {
+  n->value_ = value_;
+  Base::CloneInto(ctx, n);
 }
 
 }  // namespace ast

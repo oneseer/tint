@@ -59,6 +59,13 @@ Texture::Texture(Texture&&) = default;
 
 Texture::~Texture() = default;
 
+Texture::Texture(ConstructForClone) : Base(kConstructForClone) {}
+
+void Texture::CloneInto(CloneContext* ctx, Texture* n) const {
+  n->dim_ = dim_;
+  Base::CloneInto(ctx, n);
+}
+
 }  // namespace type
 }  // namespace ast
 }  // namespace tint

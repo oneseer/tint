@@ -14,6 +14,9 @@
 
 #include "src/ast/type/f32_type.h"
 
+#include <memory>
+#include <utility>
+
 #include "src/ast/clone_context.h"
 #include "src/ast/module.h"
 
@@ -40,7 +43,15 @@ uint64_t F32::BaseAlignment(MemoryLayout) const {
 }
 
 F32* F32::Clone(CloneContext* ctx) const {
-  return ctx->mod->create<F32>();
+  auto cloned = std::make_unique<F32>(kConstructForClone);
+  CloneInto(ctx, cloned.get());
+  return ctx->mod->unique_type(std::move(cloned));
+}
+
+F32::F32(ConstructForClone) : Base(kConstructForClone) {}
+
+void F32::CloneInto(CloneContext* ctx, F32* n) const {
+  Base::CloneInto(ctx, n);
 }
 
 }  // namespace type

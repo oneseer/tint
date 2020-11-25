@@ -26,11 +26,16 @@ namespace ast {
 class BindingDecoration
     : public Castable<BindingDecoration, VariableDecoration> {
  public:
-  /// constructor
+  ~BindingDecoration() override;
+
+  /// Constructor
   /// @param value the binding value
   /// @param source the source of this decoration
   BindingDecoration(uint32_t value, const Source& source);
-  ~BindingDecoration() override;
+
+  /// Constructor that does not initialize any fields.
+  /// Used by Clone() before calling CloneInto().
+  explicit BindingDecoration(ConstructForClone);
 
   /// @returns the binding value
   uint32_t value() const { return value_; }
@@ -47,6 +52,12 @@ class BindingDecoration
   /// @param ctx the clone context
   /// @return the newly cloned node
   BindingDecoration* Clone(CloneContext* ctx) const override;
+
+ protected:
+  /// Copies all state of this BindingDecoration into @p n.
+  /// @param ctx the clone context
+  /// @param n the BindingDecoration to copy state into
+  void CloneInto(CloneContext* ctx, BindingDecoration* n) const;
 
  private:
   uint32_t value_;

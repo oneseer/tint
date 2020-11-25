@@ -35,8 +35,17 @@ CaseStatement::CaseStatement(CaseStatement&&) = default;
 CaseStatement::~CaseStatement() = default;
 
 CaseStatement* CaseStatement::Clone(CloneContext* ctx) const {
-  return ctx->mod->create<CaseStatement>(
-      ctx->Clone(source()), ctx->Clone(selectors_), ctx->Clone(body_));
+  auto* cloned = ctx->mod->create<CaseStatement>(nullptr);
+  CloneInto(ctx, cloned);
+  return cloned;
+}
+
+CaseStatement::CaseStatement(ConstructForClone) : Base(kConstructForClone) {}
+
+void CaseStatement::CloneInto(CloneContext* ctx, CaseStatement* n) const {
+  n->selectors_ = ctx->Clone(selectors_);
+  n->body_ = ctx->Clone(body_);
+  Base::CloneInto(ctx, n);
 }
 
 bool CaseStatement::IsValid() const {

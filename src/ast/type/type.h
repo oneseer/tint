@@ -33,9 +33,10 @@ enum class MemoryLayout { kUniformBuffer, kStorageBuffer };
 /// Base class for a type in the system
 class Type : public Castable<Type> {
  public:
+  ~Type() override;
+
   /// Move constructor
   Type(Type&&);
-  ~Type() override;
 
   /// Clones this type and all transitive types using the `CloneContext` `ctx`.
   /// @param ctx the clone context
@@ -97,17 +98,20 @@ class Type : public Castable<Type> {
   bool is_integer_scalar_or_vector();
 
  protected:
+  /// A token used for type constructors that do not initialize their fields as
+  /// they will be assigned by CloneInto().
+  enum ConstructForClone { kConstructForClone };
+
   Type();
 
-  /// A helper method for cloning the `Type` `t` if it is not null.
-  /// If `t` is null, then `Clone()` returns null.
-  /// @param m the module to clone `n` into
-  /// @param t the `Type` to clone (if not null)
-  /// @return the cloned type
-  template <typename T>
-  static T* Clone(Module* m, const T* t) {
-    return (t != nullptr) ? static_cast<T*>(t->Clone(m)) : nullptr;
-  }
+  /// Constructor that does not initialize any fields.
+  /// Used by Clone() before calling CloneInto().
+  explicit Type(ConstructForClone);
+
+  /// Copies all state of this Type into @p n.
+  /// @param ctx the clone context
+  /// @param n the Type to copy state into
+  void CloneInto(CloneContext* ctx, Type* n) const;
 };
 
 }  // namespace type

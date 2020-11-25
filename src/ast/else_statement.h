@@ -29,17 +29,22 @@ namespace ast {
 /// An else statement
 class ElseStatement : public Castable<ElseStatement, Statement> {
  public:
+  ~ElseStatement() override;
+
   /// Constructor
   /// @param body the else body
   explicit ElseStatement(BlockStatement* body);
+
   /// Constructor
   /// @param condition the else condition
   /// @param body the else body
   ElseStatement(Expression* condition, BlockStatement* body);
+
   /// Constructor
   /// @param source the source information
   /// @param body the else body
   ElseStatement(const Source& source, BlockStatement* body);
+
   /// Constructor
   /// @param source the source information
   /// @param condition the else condition
@@ -47,9 +52,13 @@ class ElseStatement : public Castable<ElseStatement, Statement> {
   ElseStatement(const Source& source,
                 Expression* condition,
                 BlockStatement* body);
+
+  /// Constructor that does not initialize any fields.
+  /// Used by Clone() before calling CloneInto().
+  explicit ElseStatement(ConstructForClone);
+
   /// Move constructor
   ElseStatement(ElseStatement&&);
-  ~ElseStatement() override;
 
   /// Sets the condition for the else statement
   /// @param condition the condition to set
@@ -82,6 +91,12 @@ class ElseStatement : public Castable<ElseStatement, Statement> {
   /// @param out the stream to write to
   /// @param indent number of spaces to indent the node when writing
   void to_str(std::ostream& out, size_t indent) const override;
+
+ protected:
+  /// Copies all state of this ElseStatement into @p n.
+  /// @param ctx the clone context
+  /// @param n the ElseStatement to copy state into
+  void CloneInto(CloneContext* ctx, ElseStatement* n) const;
 
  private:
   ElseStatement(const ElseStatement&) = delete;

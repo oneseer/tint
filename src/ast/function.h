@@ -51,7 +51,10 @@ class Function : public Castable<Function, Node> {
   };
 
   /// Create a new empty function statement
-  Function();  /// Create a function
+  Function();
+  ~Function() override;
+
+  /// Create a function
   /// @param name the function name
   /// @param params the function parameters
   /// @param return_type the return type
@@ -60,6 +63,7 @@ class Function : public Castable<Function, Node> {
            VariableList params,
            type::Type* return_type,
            BlockStatement* body);
+
   /// Create a function
   /// @param source the variable source
   /// @param name the function name
@@ -71,10 +75,13 @@ class Function : public Castable<Function, Node> {
            VariableList params,
            type::Type* return_type,
            BlockStatement* body);
+
+  /// Constructor that does not initialize any fields.
+  /// Used by Clone() before calling CloneInto().
+  explicit Function(ConstructForClone);
+
   /// Move constructor
   Function(Function&&);
-
-  ~Function() override;
 
   /// Sets the function name
   /// @param name the name to set
@@ -208,6 +215,12 @@ class Function : public Castable<Function, Node> {
 
   /// @returns the type name for this function
   std::string type_name() const;
+
+ protected:
+  /// Copies all state of this Function into @p n.
+  /// @param ctx the clone context
+  /// @param n the Function to copy state into
+  void CloneInto(CloneContext* ctx, Function* n) const;
 
  private:
   Function(const Function&) = delete;

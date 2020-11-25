@@ -41,7 +41,16 @@ std::string FloatLiteral::name() const {
 }
 
 FloatLiteral* FloatLiteral::Clone(CloneContext* ctx) const {
-  return ctx->mod->create<FloatLiteral>(ctx->Clone(type()), value_);
+  auto* cloned = ctx->mod->create<FloatLiteral>(kConstructForClone);
+  CloneInto(ctx, cloned);
+  return cloned;
+}
+
+FloatLiteral::FloatLiteral(ConstructForClone) : Base(kConstructForClone) {}
+
+void FloatLiteral::CloneInto(CloneContext* ctx, FloatLiteral* n) const {
+  n->value_ = value_;
+  Base::CloneInto(ctx, n);
 }
 
 }  // namespace ast

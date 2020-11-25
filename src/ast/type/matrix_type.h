@@ -26,14 +26,20 @@ namespace type {
 /// A matrix type
 class Matrix : public Castable<Matrix, Type> {
  public:
+  ~Matrix() override;
+
   /// Constructor
   /// @param subtype type matrix type
   /// @param rows the number of rows in the matrix
   /// @param columns the number of columns in the matrix
   Matrix(Type* subtype, uint32_t rows, uint32_t columns);
+
   /// Move constructor
   Matrix(Matrix&&);
-  ~Matrix() override;
+
+  /// Constructor that does not initialize any fields.
+  /// Used by Clone() before calling CloneInto().
+  explicit Matrix(ConstructForClone);
 
   /// @returns the type of the matrix
   Type* type() const { return subtype_; }
@@ -59,6 +65,12 @@ class Matrix : public Castable<Matrix, Type> {
   /// @param ctx the clone context
   /// @return the newly cloned type
   Matrix* Clone(CloneContext* ctx) const override;
+
+ protected:
+  /// Copies all state of this Matrix into @p n.
+  /// @param ctx the clone context
+  /// @param n the Matrix to copy state into
+  void CloneInto(CloneContext* ctx, Matrix* n) const;
 
  private:
   Type* subtype_ = nullptr;

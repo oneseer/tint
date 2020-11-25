@@ -26,12 +26,18 @@ namespace type {
 /// A depth texture type.
 class DepthTexture : public Castable<DepthTexture, Texture> {
  public:
+  ~DepthTexture() override;
+
   /// Constructor
   /// @param dim the dimensionality of the texture
   explicit DepthTexture(TextureDimension dim);
+
+  /// Constructor that does not initialize any fields.
+  /// Used by Clone() before calling CloneInto().
+  explicit DepthTexture(ConstructForClone);
+
   /// Move constructor
   DepthTexture(DepthTexture&&);
-  ~DepthTexture() override;
 
   /// @returns the name for this type
   std::string type_name() const override;
@@ -40,6 +46,12 @@ class DepthTexture : public Castable<DepthTexture, Texture> {
   /// @param ctx the clone context
   /// @return the newly cloned type
   DepthTexture* Clone(CloneContext* ctx) const override;
+
+ protected:
+  /// Copies all state of this DepthTexture into @p n.
+  /// @param ctx the clone context
+  /// @param n the DepthTexture to copy state into
+  void CloneInto(CloneContext* ctx, DepthTexture* n) const;
 };
 
 }  // namespace type

@@ -21,5 +21,11 @@ IntLiteral::IntLiteral(type::Type* type) : Base(type) {}
 
 IntLiteral::~IntLiteral() = default;
 
+IntLiteral::IntLiteral(ConstructForClone) : Base(kConstructForClone) {}
+
+void IntLiteral::CloneInto(CloneContext* ctx, IntLiteral* n) const {
+  Base::CloneInto(ctx, n);
+}
+
 }  // namespace ast
 }  // namespace tint

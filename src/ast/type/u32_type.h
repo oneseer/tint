@@ -26,11 +26,17 @@ namespace type {
 /// A unsigned int 32 type.
 class U32 : public Castable<U32, Type> {
  public:
+  ~U32() override;
+
   /// Constructor
   U32();
+
+  /// Constructor that does not initialize any fields.
+  /// Used by Clone() before calling CloneInto().
+  explicit U32(ConstructForClone);
+
   /// Move constructor
   U32(U32&&);
-  ~U32() override;
 
   /// @returns the name for th type
   std::string type_name() const override;
@@ -49,6 +55,12 @@ class U32 : public Castable<U32, Type> {
   /// @param ctx the clone context
   /// @return the newly cloned type
   U32* Clone(CloneContext* ctx) const override;
+
+ protected:
+  /// Copies all state of this U32 into @p n.
+  /// @param ctx the clone context
+  /// @param n the U32 to copy state into
+  void CloneInto(CloneContext* ctx, U32* n) const;
 };
 
 }  // namespace type

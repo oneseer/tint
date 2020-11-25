@@ -28,10 +28,15 @@ namespace ast {
 class StructBlockDecoration
     : public Castable<StructBlockDecoration, StructDecoration> {
  public:
-  /// constructor
+  ~StructBlockDecoration() override;
+
+  /// Constructor
   /// @param source the source of this decoration
   explicit StructBlockDecoration(const Source& source);
-  ~StructBlockDecoration() override;
+
+  /// Constructor that does not initialize any fields.
+  /// Used by Clone() before calling CloneInto().
+  explicit StructBlockDecoration(ConstructForClone);
 
   /// Outputs the decoration to the given stream
   /// @param out the stream to write to
@@ -45,6 +50,12 @@ class StructBlockDecoration
   /// @param ctx the clone context
   /// @return the newly cloned node
   StructBlockDecoration* Clone(CloneContext* ctx) const override;
+
+ protected:
+  /// Copies all state of this StructBlockDecoration into @p n.
+  /// @param ctx the clone context
+  /// @param n the StructBlockDecoration to copy state into
+  void CloneInto(CloneContext* ctx, StructBlockDecoration* n) const;
 };
 
 /// List of struct decorations

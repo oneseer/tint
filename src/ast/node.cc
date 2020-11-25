@@ -16,6 +16,8 @@
 
 #include <sstream>
 
+#include "src/ast/clone_context.h"
+
 namespace tint {
 namespace ast {
 
@@ -36,6 +38,12 @@ std::string Node::str() const {
   std::ostringstream out;
   to_str(out, 0);
   return out.str();
+}
+
+Node::Node(ConstructForClone) {}
+
+void Node::CloneInto(CloneContext* ctx, Node* n) const {
+  n->set_source(ctx->Clone(source()));
 }
 
 }  // namespace ast

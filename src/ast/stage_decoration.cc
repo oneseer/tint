@@ -31,7 +31,18 @@ void StageDecoration::to_str(std::ostream& out, size_t indent) const {
 }
 
 StageDecoration* StageDecoration::Clone(CloneContext* ctx) const {
-  return ctx->mod->create<StageDecoration>(stage_, ctx->Clone(source()));
+  auto* cloned =
+      ctx->mod->create<StageDecoration>(PipelineStage::kNone, Source{});
+  CloneInto(ctx, cloned);
+  return cloned;
+}
+
+StageDecoration::StageDecoration(ConstructForClone)
+    : Base(kConstructForClone) {}
+
+void StageDecoration::CloneInto(CloneContext* ctx, StageDecoration* n) const {
+  n->stage_ = stage_;
+  Base::CloneInto(ctx, n);
 }
 
 }  // namespace ast

@@ -31,7 +31,18 @@ void BuiltinDecoration::to_str(std::ostream& out, size_t indent) const {
 }
 
 BuiltinDecoration* BuiltinDecoration::Clone(CloneContext* ctx) const {
-  return ctx->mod->create<BuiltinDecoration>(builtin_, ctx->Clone(source()));
+  auto* cloned = ctx->mod->create<BuiltinDecoration>(Builtin::kNone, Source{});
+  CloneInto(ctx, cloned);
+  return cloned;
+}
+
+BuiltinDecoration::BuiltinDecoration(ConstructForClone)
+    : Base(kConstructForClone) {}
+
+void BuiltinDecoration::CloneInto(CloneContext* ctx,
+                                  BuiltinDecoration* n) const {
+  n->builtin_ = builtin_;
+  Base::CloneInto(ctx, n);
 }
 
 }  // namespace ast
