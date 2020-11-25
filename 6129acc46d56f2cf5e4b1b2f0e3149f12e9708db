@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ddd853b_4a0774e5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-11-25T19:34:53Z",
+      "side": 1,
+      "message": "After reviewing the parent, the main beneficiaries are Variable and DecoratedVariable.\nEverything else was straightforward to review.",
+      "revId": "6129acc46d56f2cf5e4b1b2f0e3149f12e9708db",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f1e498f_4d488d3f",
+        "filename": "src/ast/decorated_variable.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-11-25T19:34:53Z",
+      "side": 1,
+      "message": "Clear maintainability benefit here.",
+      "revId": "6129acc46d56f2cf5e4b1b2f0e3149f12e9708db",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
