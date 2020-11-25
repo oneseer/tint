@@ -51,6 +51,24 @@
       "parentUuid": "37c424fc_acce5fea",
       "revId": "bf2af206051a031200810c5cff1f0fdba049d5a6",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8f946cf_f939c297",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 728,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-11-25T13:57:27Z",
+      "side": 1,
+      "message": "I think this is fine.",
+      "parentUuid": "66b53417_ea513b2a",
+      "revId": "bf2af206051a031200810c5cff1f0fdba049d5a6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
