@@ -70,6 +70,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f294fcee_399aecf4",
+        "filename": "fuzzers/tint_ast_clone_fuzzer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1001736
+      },
+      "writtenOn": "2020-11-25T00:11:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2c6656b_b0c54628",
+      "revId": "3d9f3834fa3941490c0da62e6c8d459427d3cbc8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1195f2c2_bfd7c6d0",
@@ -87,6 +105,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "07087d63_5de3f952",
+        "filename": "fuzzers/tint_ast_clone_fuzzer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1001736
+      },
+      "writtenOn": "2020-11-25T00:11:42Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1195f2c2_bfd7c6d0",
+      "revId": "3d9f3834fa3941490c0da62e6c8d459427d3cbc8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6cab88e3_4b913b50",
@@ -100,6 +136,24 @@
       "writtenOn": "2020-11-24T15:54:27Z",
       "side": 1,
       "message": "Please state that the derived type information is not cloned.\n\nI think that\u0027s the rule we want:  Clone exactly the information which can\u0027t be derived from the other information already in the node.",
+      "revId": "3d9f3834fa3941490c0da62e6c8d459427d3cbc8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6bc77dba_65b94e74",
+        "filename": "src/ast/clone_context.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1001736
+      },
+      "writtenOn": "2020-11-25T00:11:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6cab88e3_4b913b50",
       "revId": "3d9f3834fa3941490c0da62e6c8d459427d3cbc8",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -127,6 +181,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc8cd97e_66e78e99",
+        "filename": "src/ast/clone_context.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1001736
+      },
+      "writtenOn": "2020-11-25T00:11:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "554607b3_391fce5b",
+      "range": {
+        "startLine": 61,
+        "startChar": 7,
+        "endLine": 61,
+        "endChar": 13
+      },
+      "revId": "3d9f3834fa3941490c0da62e6c8d459427d3cbc8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cd1222fe_e000b9cf",
@@ -140,6 +218,24 @@
       "writtenOn": "2020-11-24T15:54:27Z",
       "side": 1,
       "message": "This seems fragile.\nThese are mutators taken from successively higher things in the inheritance hierarchy.\nIt would be better to split cloning into two parts:  one is an allocation, and the other is cloning attributes.\n\nSo, this code should read:\n\n\nauto* cloned \u003d ctx-\u003emode-\u003ecreate\u003cDecoratedVariable\u003e();\ncloned-\u003eCloneAttributes(this)\n\nAnd  \n\nvoid DecoratedVariable::CloneAttributes(DecoratedVariable* src) {\n   cloned-\u003eVariable::CloneAttributes(this);\n   cloned-\u003eset_decorations(ctx-\u003eClone(decorations());\n}\n\n\nThis way, if/when super classes change their members, you only implement the cloning once.",
+      "revId": "3d9f3834fa3941490c0da62e6c8d459427d3cbc8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "deaf4d33_a267c3b8",
+        "filename": "src/ast/decorated_variable.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1001736
+      },
+      "writtenOn": "2020-11-25T00:11:42Z",
+      "side": 1,
+      "message": "I\u0027ve started on this, but be aware that this has quite considerable code bloat, is less efficient at runtime and results in some pretty funky constructor calls as we don\u0027t always have a no-arg constructor and have to feed it something. Feeding it the correct thing will often result in duplicated calls to CloneContext::Clone(), hitting the maps twice for no good reason.\n\nI\u0027ll continue as I want to get this landed, but I\u0027m really not liking the end result.",
+      "parentUuid": "cd1222fe_e000b9cf",
       "revId": "3d9f3834fa3941490c0da62e6c8d459427d3cbc8",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
