@@ -25,7 +25,7 @@ constexpr const DecorationKind StructMemberDecoration::Kind;
 
 StructMemberDecoration::StructMemberDecoration(DecorationKind kind,
                                                const Source& source)
-    : Decoration(kind, source) {}
+    : Base(kind, source) {}
 
 StructMemberDecoration::~StructMemberDecoration() = default;
 
@@ -40,6 +40,14 @@ bool StructMemberDecoration::IsOffset() const {
 StructMemberOffsetDecoration* StructMemberDecoration::AsOffset() {
   assert(IsOffset());
   return static_cast<StructMemberOffsetDecoration*>(this);
+}
+
+StructMemberDecoration::StructMemberDecoration(ConstructForClone)
+    : Base(kConstructForClone) {}
+
+void StructMemberDecoration::CloneInto(CloneContext* ctx,
+                                       StructMemberDecoration* n) const {
+  Base::CloneInto(ctx, n);
 }
 
 }  // namespace ast

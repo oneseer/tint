@@ -21,9 +21,9 @@
 namespace tint {
 namespace ast {
 
-CallStatement::CallStatement() : Statement() {}
+CallStatement::CallStatement() : Base() {}
 
-CallStatement::CallStatement(CallExpression* call) : Statement(), call_(call) {}
+CallStatement::CallStatement(CallExpression* call) : Base(), call_(call) {}
 
 CallStatement::CallStatement(CallStatement&&) = default;
 
@@ -34,7 +34,16 @@ bool CallStatement::IsCall() const {
 }
 
 CallStatement* CallStatement::Clone(CloneContext* ctx) const {
-  return ctx->mod->create<CallStatement>(ctx->Clone(call_));
+  auto* cloned = ctx->mod->create<CallStatement>();
+  CloneInto(ctx, cloned);
+  return cloned;
+}
+
+CallStatement::CallStatement(ConstructForClone) : Base(kConstructForClone) {}
+
+void CallStatement::CloneInto(CloneContext* ctx, CallStatement* n) const {
+  n->call_ = ctx->Clone(call_);
+  Base::CloneInto(ctx, n);
 }
 
 bool CallStatement::IsValid() const {

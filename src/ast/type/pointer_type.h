@@ -27,11 +27,18 @@ namespace type {
 
 /// A pointer type.
 class PointerType : public Type {
+  using Base = Type;
+
  public:
   /// Construtor
   /// @param subtype the pointee type
   /// @param storage_class the storage class of the pointer
   explicit PointerType(Type* subtype, StorageClass storage_class);
+
+  /// Constructor that does not initialize any fields.
+  /// Used by Clone() before calling CloneInto().
+  PointerType(ConstructForClone);
+
   /// Move constructor
   PointerType(PointerType&&) = default;
   ~PointerType() override;
@@ -51,6 +58,12 @@ class PointerType : public Type {
   /// @param ctx the clone context
   /// @return the newly cloned type
   PointerType* Clone(CloneContext* ctx) const override;
+
+ protected:
+  /// Copies all state of this PointerType into @p n.
+  /// @param ctx the clone context
+  /// @param n the PointerType to copy state into
+  void CloneInto(CloneContext* ctx, PointerType* n) const;
 
  private:
   Type* subtype_;

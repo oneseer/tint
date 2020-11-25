@@ -21,11 +21,11 @@ namespace tint {
 namespace ast {
 
 IdentifierExpression::IdentifierExpression(const std::string& name)
-    : Expression(), name_(name) {}
+    : Base(), name_(name) {}
 
 IdentifierExpression::IdentifierExpression(const Source& source,
                                            const std::string& name)
-    : Expression(source), name_(name) {}
+    : Base(source), name_(name) {}
 
 IdentifierExpression::IdentifierExpression(IdentifierExpression&&) = default;
 
@@ -36,7 +36,18 @@ bool IdentifierExpression::IsIdentifier() const {
 }
 
 IdentifierExpression* IdentifierExpression::Clone(CloneContext* ctx) const {
-  return ctx->mod->create<IdentifierExpression>(ctx->Clone(source()), name_);
+  auto* cloned = ctx->mod->create<IdentifierExpression>(kConstructForClone);
+  CloneInto(ctx, cloned);
+  return cloned;
+}
+
+IdentifierExpression::IdentifierExpression(ConstructForClone)
+    : Base(kConstructForClone) {}
+
+void IdentifierExpression::CloneInto(CloneContext* ctx,
+                                     IdentifierExpression* n) const {
+  n->name_ = name_;
+  Base::CloneInto(ctx, n);
 }
 
 bool IdentifierExpression::IsValid() const {

@@ -24,7 +24,7 @@ namespace ast {
 constexpr const DecorationKind ArrayDecoration::Kind;
 
 ArrayDecoration::ArrayDecoration(DecorationKind kind, const Source& source)
-    : Decoration(kind, source) {}
+    : Base(kind, source) {}
 
 ArrayDecoration::~ArrayDecoration() = default;
 
@@ -39,6 +39,13 @@ bool ArrayDecoration::IsStride() const {
 StrideDecoration* ArrayDecoration::AsStride() {
   assert(IsStride());
   return static_cast<StrideDecoration*>(this);
+}
+
+ArrayDecoration::ArrayDecoration(ConstructForClone)
+    : Base(kConstructForClone) {}
+
+void ArrayDecoration::CloneInto(CloneContext* ctx, ArrayDecoration* n) const {
+  Base::CloneInto(ctx, n);
 }
 
 }  // namespace ast

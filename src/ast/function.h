@@ -41,6 +41,8 @@ namespace ast {
 
 /// A Function statement.
 class Function : public Node {
+  using Base = Node;
+
  public:
   /// Information about a binding
   struct BindingInfo {
@@ -71,6 +73,11 @@ class Function : public Node {
            VariableList params,
            type::Type* return_type,
            BlockStatement* body);
+
+  /// Constructor that does not initialize any fields.
+  /// Used by Clone() before calling CloneInto().
+  Function(ConstructForClone);
+
   /// Move constructor
   Function(Function&&);
 
@@ -210,6 +217,12 @@ class Function : public Node {
 
   /// @returns the type name for this function
   std::string type_name() const;
+
+ protected:
+  /// Copies all state of this Function into @p n.
+  /// @param ctx the clone context
+  /// @param n the Function to copy state into
+  void CloneInto(CloneContext* ctx, Function* n) const;
 
  private:
   Function(const Function&) = delete;

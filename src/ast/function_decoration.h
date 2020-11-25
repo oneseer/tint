@@ -29,6 +29,8 @@ class WorkgroupDecoration;
 
 /// A decoration attached to a function
 class FunctionDecoration : public Decoration {
+  using Base = Decoration;
+
  public:
   /// The kind of decoration that this type represents
   static constexpr const DecorationKind Kind = DecorationKind::kFunction;
@@ -55,6 +57,15 @@ class FunctionDecoration : public Decoration {
   /// @param kind the decoration kind
   /// @param source the source of this decoration
   FunctionDecoration(DecorationKind kind, const Source& source);
+
+  /// Constructor that does not initialize any fields.
+  /// Used by Clone() before calling CloneInto().
+  FunctionDecoration(ConstructForClone);
+
+  /// Copies all state of this FunctionDecoration into @p n.
+  /// @param ctx the clone context
+  /// @param n the FunctionDecoration to copy state into
+  void CloneInto(CloneContext* ctx, FunctionDecoration* n) const;
 };
 
 /// A list of function decorations

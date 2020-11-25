@@ -26,7 +26,7 @@ namespace ast {
 DecoratedVariable::DecoratedVariable() = default;
 
 DecoratedVariable::DecoratedVariable(Variable* var)
-    : Variable(var->source(), var->name(), var->storage_class(), var->type()) {}
+    : Base(var->source(), var->name(), var->storage_class(), var->type()) {}
 
 DecoratedVariable::DecoratedVariable(DecoratedVariable&&) = default;
 
@@ -75,14 +75,17 @@ bool DecoratedVariable::IsDecorated() const {
 
 DecoratedVariable* DecoratedVariable::Clone(CloneContext* ctx) const {
   auto* cloned = ctx->mod->create<DecoratedVariable>();
-  cloned->set_source(ctx->Clone(source()));
-  cloned->set_name(name());
-  cloned->set_storage_class(storage_class());
-  cloned->set_type(ctx->Clone(type()));
-  cloned->set_constructor(ctx->Clone(constructor()));
-  cloned->set_is_const(is_const());
-  cloned->set_decorations(ctx->Clone(decorations()));
+  CloneInto(ctx, cloned);
   return cloned;
+}
+
+DecoratedVariable::DecoratedVariable(ConstructForClone)
+    : Base(kConstructForClone) {}
+
+void DecoratedVariable::CloneInto(CloneContext* ctx,
+                                  DecoratedVariable* n) const {
+  n->set_decorations(ctx->Clone(decorations()));
+  Base::CloneInto(ctx, n);
 }
 
 bool DecoratedVariable::IsValid() const {

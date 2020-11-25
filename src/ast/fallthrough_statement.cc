@@ -20,10 +20,10 @@
 namespace tint {
 namespace ast {
 
-FallthroughStatement::FallthroughStatement() : Statement() {}
+FallthroughStatement::FallthroughStatement() : Base() {}
 
 FallthroughStatement::FallthroughStatement(const Source& source)
-    : Statement(source) {}
+    : Base(source) {}
 
 FallthroughStatement::~FallthroughStatement() = default;
 
@@ -32,7 +32,17 @@ bool FallthroughStatement::IsFallthrough() const {
 }
 
 FallthroughStatement* FallthroughStatement::Clone(CloneContext* ctx) const {
-  return ctx->mod->create<FallthroughStatement>(ctx->Clone(source()));
+  auto* cloned = ctx->mod->create<FallthroughStatement>();
+  CloneInto(ctx, cloned);
+  return cloned;
+}
+
+FallthroughStatement::FallthroughStatement(ConstructForClone)
+    : Base(kConstructForClone) {}
+
+void FallthroughStatement::CloneInto(CloneContext* ctx,
+                                     FallthroughStatement* n) const {
+  Base::CloneInto(ctx, n);
 }
 
 bool FallthroughStatement::IsValid() const {

@@ -20,14 +20,14 @@
 namespace tint {
 namespace ast {
 
-VariableDeclStatement::VariableDeclStatement() : Statement() {}
+VariableDeclStatement::VariableDeclStatement() : Base() {}
 
 VariableDeclStatement::VariableDeclStatement(Variable* variable)
-    : Statement(), variable_(variable) {}
+    : Base(), variable_(variable) {}
 
 VariableDeclStatement::VariableDeclStatement(const Source& source,
                                              Variable* variable)
-    : Statement(source), variable_(variable) {}
+    : Base(source), variable_(variable) {}
 
 VariableDeclStatement::VariableDeclStatement(VariableDeclStatement&&) = default;
 
@@ -38,8 +38,18 @@ bool VariableDeclStatement::IsVariableDecl() const {
 }
 
 VariableDeclStatement* VariableDeclStatement::Clone(CloneContext* ctx) const {
-  return ctx->mod->create<VariableDeclStatement>(ctx->Clone(source()),
-                                                 ctx->Clone(variable_));
+  auto* cloned = ctx->mod->create<VariableDeclStatement>(kConstructForClone);
+  CloneInto(ctx, cloned);
+  return cloned;
+}
+
+VariableDeclStatement::VariableDeclStatement(ConstructForClone)
+    : Base(kConstructForClone) {}
+
+void VariableDeclStatement::CloneInto(CloneContext* ctx,
+                                      VariableDeclStatement* n) const {
+  n->variable_ = ctx->Clone(variable_);
+  Base::CloneInto(ctx, n);
 }
 
 bool VariableDeclStatement::IsValid() const {

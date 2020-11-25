@@ -24,7 +24,7 @@ namespace ast {
 constexpr const DecorationKind TypeDecoration::Kind;
 
 TypeDecoration::TypeDecoration(DecorationKind kind, const Source& source)
-    : Decoration(kind, source) {}
+    : Base(kind, source) {}
 
 TypeDecoration::~TypeDecoration() = default;
 
@@ -39,6 +39,12 @@ bool TypeDecoration::IsAccess() const {
 AccessDecoration* TypeDecoration::AsAccess() {
   assert(IsAccess());
   return static_cast<AccessDecoration*>(this);
+}
+
+TypeDecoration::TypeDecoration(ConstructForClone) : Base(kConstructForClone) {}
+
+void TypeDecoration::CloneInto(CloneContext* ctx, TypeDecoration* n) const {
+  Base::CloneInto(ctx, n);
 }
 
 }  // namespace ast

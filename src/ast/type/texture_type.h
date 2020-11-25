@@ -52,10 +52,17 @@ std::ostream& operator<<(std::ostream& out, TextureDimension dim);
 
 /// A texture type.
 class TextureType : public Type {
+  using Base = Type;
+
  public:
   /// Constructor
   /// @param dim the dimensionality of the texture
   explicit TextureType(TextureDimension dim);
+
+  /// Constructor that does not initialize any fields.
+  /// Used by Clone() before calling CloneInto().
+  TextureType(ConstructForClone);
+
   /// Move constructor
   TextureType(TextureType&&);
   ~TextureType() override;
@@ -92,6 +99,12 @@ class TextureType : public Type {
   SampledTextureType* AsSampled();
   /// @returns the texture as a storage texture
   StorageTextureType* AsStorage();
+
+ protected:
+  /// Copies all state of this TextureType into @p n.
+  /// @param ctx the clone context
+  /// @param n the TextureType to copy state into
+  void CloneInto(CloneContext* ctx, TextureType* n) const;
 
  private:
   TextureDimension dim_ = TextureDimension::k1d;

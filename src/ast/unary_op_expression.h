@@ -27,6 +27,8 @@ namespace ast {
 
 /// A unary op expression
 class UnaryOpExpression : public Expression {
+  using Base = Expression;
+
  public:
   /// Constructor
   UnaryOpExpression();
@@ -39,6 +41,11 @@ class UnaryOpExpression : public Expression {
   /// @param op the op
   /// @param expr the expr
   UnaryOpExpression(const Source& source, UnaryOp op, Expression* expr);
+
+  /// Constructor that does not initialize any fields.
+  /// Used by Clone() before calling CloneInto().
+  UnaryOpExpression(ConstructForClone);
+
   /// Move constructor
   UnaryOpExpression(UnaryOpExpression&&);
   ~UnaryOpExpression() override;
@@ -73,6 +80,12 @@ class UnaryOpExpression : public Expression {
   /// @param out the stream to write to
   /// @param indent number of spaces to indent the node when writing
   void to_str(std::ostream& out, size_t indent) const override;
+
+ protected:
+  /// Copies all state of this UnaryOpExpression into @p n.
+  /// @param ctx the clone context
+  /// @param n the UnaryOpExpression to copy state into
+  void CloneInto(CloneContext* ctx, UnaryOpExpression* n) const;
 
  private:
   UnaryOpExpression(const UnaryOpExpression&) = delete;

@@ -26,6 +26,8 @@ namespace ast {
 
 /// A type specific constructor
 class TypeConstructorExpression : public ConstructorExpression {
+  using Base = ConstructorExpression;
+
  public:
   TypeConstructorExpression();
   /// Constructor
@@ -39,6 +41,11 @@ class TypeConstructorExpression : public ConstructorExpression {
   TypeConstructorExpression(const Source& source,
                             type::Type* type,
                             ExpressionList values);
+
+  /// Constructor that does not initialize any fields.
+  /// Used by Clone() before calling CloneInto().
+  TypeConstructorExpression(ConstructForClone);
+
   /// Move constructor
   TypeConstructorExpression(TypeConstructorExpression&&);
   ~TypeConstructorExpression() override;
@@ -73,6 +80,12 @@ class TypeConstructorExpression : public ConstructorExpression {
   /// @param out the stream to write to
   /// @param indent number of spaces to indent the node when writing
   void to_str(std::ostream& out, size_t indent) const override;
+
+ protected:
+  /// Copies all state of this TypeConstructorExpression into @p n.
+  /// @param ctx the clone context
+  /// @param n the TypeConstructorExpression to copy state into
+  void CloneInto(CloneContext* ctx, TypeConstructorExpression* n) const;
 
  private:
   TypeConstructorExpression(const TypeConstructorExpression&) = delete;

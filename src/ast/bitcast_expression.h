@@ -27,6 +27,8 @@ namespace ast {
 
 /// A bitcast expression
 class BitcastExpression : public Expression {
+  using Base = Expression;
+
  public:
   /// Constructor
   BitcastExpression();
@@ -39,6 +41,11 @@ class BitcastExpression : public Expression {
   /// @param type the type
   /// @param expr the expr
   BitcastExpression(const Source& source, type::Type* type, Expression* expr);
+
+  /// Constructor that does not initialize any fields.
+  /// Used by Clone() before calling CloneInto().
+  BitcastExpression(ConstructForClone);
+
   /// Move constructor
   BitcastExpression(BitcastExpression&&);
   ~BitcastExpression() override;
@@ -73,6 +80,12 @@ class BitcastExpression : public Expression {
   /// @param out the stream to write to
   /// @param indent number of spaces to indent the node when writing
   void to_str(std::ostream& out, size_t indent) const override;
+
+ protected:
+  /// Copies all state of this BitcastExpression into @p n.
+  /// @param ctx the clone context
+  /// @param n the BitcastExpression to copy state into
+  void CloneInto(CloneContext* ctx, BitcastExpression* n) const;
 
  private:
   BitcastExpression(const BitcastExpression&) = delete;

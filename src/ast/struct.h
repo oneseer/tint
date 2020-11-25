@@ -28,6 +28,8 @@ namespace ast {
 
 /// A struct statement.
 class Struct : public Node {
+  using Base = Node;
+
  public:
   /// Create a new empty struct statement
   Struct();
@@ -49,6 +51,11 @@ class Struct : public Node {
   Struct(const Source& source,
          StructDecorationList decorations,
          StructMemberList members);
+
+  /// Constructor that does not initialize any fields.
+  /// Used by Clone() before calling CloneInto().
+  Struct(ConstructForClone);
+
   /// Move constructor
   Struct(Struct&&);
 
@@ -91,6 +98,12 @@ class Struct : public Node {
   /// @param out the stream to write to
   /// @param indent number of spaces to indent the node when writing
   void to_str(std::ostream& out, size_t indent) const override;
+
+ protected:
+  /// Copies all state of this Struct into @p n.
+  /// @param ctx the clone context
+  /// @param n the Struct to copy state into
+  void CloneInto(CloneContext* ctx, Struct* n) const;
 
  private:
   Struct(const Struct&) = delete;

@@ -25,11 +25,18 @@ namespace type {
 
 /// A multisampled texture type.
 class MultisampledTextureType : public TextureType {
+  using Base = TextureType;
+
  public:
   /// Constructor
   /// @param dim the dimensionality of the texture
   /// @param type the data type of the multisampled texture
   MultisampledTextureType(TextureDimension dim, Type* type);
+
+  /// Constructor that does not initialize any fields.
+  /// Used by Clone() before calling CloneInto().
+  MultisampledTextureType(ConstructForClone);
+
   /// Move constructor
   MultisampledTextureType(MultisampledTextureType&&);
   ~MultisampledTextureType() override;
@@ -47,6 +54,12 @@ class MultisampledTextureType : public TextureType {
   /// @param ctx the clone context
   /// @return the newly cloned type
   MultisampledTextureType* Clone(CloneContext* ctx) const override;
+
+ protected:
+  /// Copies all state of this MultisampledTextureType into @p n.
+  /// @param ctx the clone context
+  /// @param n the MultisampledTextureType to copy state into
+  void CloneInto(CloneContext* ctx, MultisampledTextureType* n) const;
 
  private:
   Type* type_ = nullptr;

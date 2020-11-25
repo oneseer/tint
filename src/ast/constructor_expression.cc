@@ -27,7 +27,7 @@ ConstructorExpression::ConstructorExpression() = default;
 ConstructorExpression::~ConstructorExpression() = default;
 
 ConstructorExpression::ConstructorExpression(const Source& source)
-    : Expression(source) {}
+    : Base(source) {}
 
 bool ConstructorExpression::IsConstructor() const {
   return true;
@@ -49,6 +49,14 @@ ScalarConstructorExpression* ConstructorExpression::AsScalarConstructor() {
 TypeConstructorExpression* ConstructorExpression::AsTypeConstructor() {
   assert(IsTypeConstructor());
   return static_cast<TypeConstructorExpression*>(this);
+}
+
+ConstructorExpression::ConstructorExpression(ConstructForClone)
+    : Base(kConstructForClone) {}
+
+void ConstructorExpression::CloneInto(CloneContext* ctx,
+                                      ConstructorExpression* n) const {
+  Base::CloneInto(ctx, n);
 }
 
 }  // namespace ast

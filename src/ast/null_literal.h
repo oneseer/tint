@@ -24,11 +24,17 @@ namespace ast {
 
 /// A null literal
 class NullLiteral : public Literal {
+  using Base = Literal;
+
  public:
   /// Constructor
   /// @param type the type
   explicit NullLiteral(ast::type::Type* type);
   ~NullLiteral() override;
+
+  /// Constructor that does not initialize any fields.
+  /// Used by Clone() before calling CloneInto().
+  NullLiteral(ConstructForClone);
 
   /// @returns true if this is a null literal
   bool IsNull() const override;
@@ -46,6 +52,12 @@ class NullLiteral : public Literal {
   /// @param ctx the clone context
   /// @return the newly cloned node
   NullLiteral* Clone(CloneContext* ctx) const override;
+
+ protected:
+  /// Copies all state of this NullLiteral into @p n.
+  /// @param ctx the clone context
+  /// @param n the NullLiteral to copy state into
+  void CloneInto(CloneContext* ctx, NullLiteral* n) const;
 };
 
 }  // namespace ast

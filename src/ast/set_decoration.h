@@ -24,12 +24,18 @@ namespace ast {
 
 /// A set decoration
 class SetDecoration : public VariableDecoration {
+  using Base = VariableDecoration;
+
  public:
   /// constructor
   /// @param value the set value
   /// @param source the source of this decoration
   SetDecoration(uint32_t value, const Source& source);
   ~SetDecoration() override;
+
+  /// Constructor that does not initialize any fields.
+  /// Used by Clone() before calling CloneInto().
+  SetDecoration(ConstructForClone);
 
   /// @returns true if this is a set decoration
   bool IsSet() const override;
@@ -49,6 +55,12 @@ class SetDecoration : public VariableDecoration {
   /// @param ctx the clone context
   /// @return the newly cloned node
   SetDecoration* Clone(CloneContext* ctx) const override;
+
+ protected:
+  /// Copies all state of this SetDecoration into @p n.
+  /// @param ctx the clone context
+  /// @param n the SetDecoration to copy state into
+  void CloneInto(CloneContext* ctx, SetDecoration* n) const;
 
  private:
   uint32_t value_;

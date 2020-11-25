@@ -22,6 +22,8 @@ namespace ast {
 
 /// An break statement
 class BreakStatement : public Statement {
+  using Base = Statement;
+
  public:
   /// Constructor
   BreakStatement();
@@ -31,6 +33,10 @@ class BreakStatement : public Statement {
   /// Move constructor
   BreakStatement(BreakStatement&&);
   ~BreakStatement() override;
+
+  /// Constructor that does not initialize any fields.
+  /// Used by Clone() before calling CloneInto().
+  BreakStatement(ConstructForClone);
 
   /// @returns true if this is an break statement
   bool IsBreak() const override;
@@ -50,6 +56,12 @@ class BreakStatement : public Statement {
   /// @param out the stream to write to
   /// @param indent number of spaces to indent the node when writing
   void to_str(std::ostream& out, size_t indent) const override;
+
+ protected:
+  /// Copies all state of this BreakStatement into @p n.
+  /// @param ctx the clone context
+  /// @param n the BreakStatement to copy state into
+  void CloneInto(CloneContext* ctx, BreakStatement* n) const;
 
  private:
   BreakStatement(const BreakStatement&) = delete;

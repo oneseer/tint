@@ -14,6 +14,9 @@
 
 #include "src/ast/type/sampler_type.h"
 
+#include <memory>
+#include <utility>
+
 #include "src/ast/clone_context.h"
 #include "src/ast/module.h"
 
@@ -49,7 +52,16 @@ std::string SamplerType::type_name() const {
 }
 
 SamplerType* SamplerType::Clone(CloneContext* ctx) const {
-  return ctx->mod->create<SamplerType>(kind_);
+  auto cloned = std::make_unique<SamplerType>(kConstructForClone);
+  CloneInto(ctx, cloned.get());
+  return ctx->mod->unique_type(std::move(cloned));
+}
+
+SamplerType::SamplerType(ConstructForClone) : Base(kConstructForClone) {}
+
+void SamplerType::CloneInto(CloneContext* ctx, SamplerType* n) const {
+  n->kind_ = kind_;
+  Base::CloneInto(ctx, n);
 }
 
 }  // namespace type

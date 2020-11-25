@@ -36,6 +36,8 @@ class UnaryOpExpression;
 
 /// Base expression class
 class Expression : public Node {
+  using Base = Node;
+
  public:
   ~Expression() override;
 
@@ -110,6 +112,15 @@ class Expression : public Node {
   explicit Expression(const Source& source);
   /// Move constructor
   Expression(Expression&&) = default;
+
+  /// Constructor that does not initialize any fields.
+  /// Used by Clone() before calling CloneInto().
+  Expression(ConstructForClone);
+
+  /// Copies all state of this Expression into @p n.
+  /// @param ctx the clone context
+  /// @param n the Expression to copy state into
+  void CloneInto(CloneContext* ctx, Expression* n) const;
 
  private:
   Expression(const Expression&) = delete;

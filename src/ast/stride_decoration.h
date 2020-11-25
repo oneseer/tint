@@ -26,6 +26,8 @@ namespace ast {
 
 /// A stride decoration
 class StrideDecoration : public ArrayDecoration {
+  using Base = ArrayDecoration;
+
  public:
   /// The kind of decoration that this type represents
   static constexpr const DecorationKind Kind = DecorationKind::kStride;
@@ -35,6 +37,10 @@ class StrideDecoration : public ArrayDecoration {
   /// @param source the source of this decoration
   StrideDecoration(uint32_t stride, const Source& source);
   ~StrideDecoration() override;
+
+  /// Constructor that does not initialize any fields.
+  /// Used by Clone() before calling CloneInto().
+  StrideDecoration(ConstructForClone);
 
   /// @param kind the decoration kind
   /// @return true if this Decoration is of the (or derives from) the given
@@ -59,6 +65,12 @@ class StrideDecoration : public ArrayDecoration {
   /// @param ctx the clone context
   /// @return the newly cloned node
   StrideDecoration* Clone(CloneContext* ctx) const override;
+
+ protected:
+  /// Copies all state of this StrideDecoration into @p n.
+  /// @param ctx the clone context
+  /// @param n the StrideDecoration to copy state into
+  void CloneInto(CloneContext* ctx, StrideDecoration* n) const;
 
  private:
   uint32_t stride_;

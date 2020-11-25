@@ -15,6 +15,8 @@
 #include "src/ast/type/access_control_type.h"
 
 #include <assert.h>
+#include <memory>
+#include <utility>
 
 #include "src/ast/clone_context.h"
 #include "src/ast/module.h"
@@ -61,7 +63,20 @@ uint64_t AccessControlType::BaseAlignment(MemoryLayout mem_layout) const {
 }
 
 AccessControlType* AccessControlType::Clone(CloneContext* ctx) const {
-  return ctx->mod->create<AccessControlType>(access_, ctx->Clone(subtype_));
+  auto cloned =
+      std::make_unique<AccessControlType>(AccessControl::kReadOnly, nullptr);
+  CloneInto(ctx, cloned.get());
+  return ctx->mod->unique_type(std::move(cloned));
+}
+
+AccessControlType::AccessControlType(ConstructForClone)
+    : Base(kConstructForClone) {}
+
+void AccessControlType::CloneInto(CloneContext* ctx,
+                                  AccessControlType* n) const {
+  n->access_ = access_;
+  n->subtype_ = ctx->Clone(subtype_);
+  Base::CloneInto(ctx, n);
 }
 
 }  // namespace type
