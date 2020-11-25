@@ -33,6 +33,24 @@
       "message": "This should set an error and return false. There should be no way to get a `ReadWrite` storage texture from WGSL.",
       "revId": "bf2af206051a031200810c5cff1f0fdba049d5a6",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66b53417_ea513b2a",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 728,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2020-11-25T13:44:03Z",
+      "side": 1,
+      "message": "It should never happen, by construction of StorageTexture so maybe an UNREACHABLE() would be better? Also we\u0027re soon going to have storage_texture\u003cformat\u003e that\u0027s read-write.",
+      "parentUuid": "37c424fc_acce5fea",
+      "revId": "bf2af206051a031200810c5cff1f0fdba049d5a6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
