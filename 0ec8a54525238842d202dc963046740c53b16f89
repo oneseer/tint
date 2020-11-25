@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db321487_3b38295f",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3671,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-11-25T19:30:01Z",
+      "side": 1,
+      "message": "This would be rejected by the SPIR-V binary parser anyway.\nBut I\u0027m being defensive here.",
+      "revId": "0ec8a54525238842d202dc963046740c53b16f89",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
