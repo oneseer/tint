@@ -182,6 +182,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "a92ba2d0_0cced51d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-11-26T20:33:43Z",
+      "side": 1,
+      "message": "https://dawn.googlesource.com/tint/+/refs/changes/00/33300/12/src/ast/clone_context.h#54\n\nI\u0027m suggesting in instead of always calling:\n\n a-\u003eClone(this)\n\nWe have an optional transform method that can be called. The node it returns is placed into the cloned_ map. All references to the old node will point to the replacement node in the new AST.",
+      "parentUuid": "0921f58a_6c08ca4b",
+      "revId": "3d9f3834fa3941490c0da62e6c8d459427d3cbc8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "46d6906d_435a7548",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 9
