@@ -74,6 +74,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "2f69d5d6_7792b85e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1001736
+      },
+      "writtenOn": "2020-11-26T17:40:36Z",
+      "side": 1,
+      "message": "If I understand you correctly, you\u0027re suggesting that you\u0027d need to:\n\n* Build original AST (A)\n* Run the TypeDeterminer on A\n* Clone the AST to B\n* Run the TypeDeterminer on B\n* Make edits to B\n* Run the TypeDeterminer again on B\n\nWhat I\u0027m suggesting is:\n\n* Build original immutable AST (A)\n* Perform resolving (type determination and/or validation) to produce immutable semantic info X\n* Transform(A, X) -\u003e B, Y\n\nWhere:\n* B is the new immutable AST\n* Y is either X or new semantic info.\n\nThis can be done by adding visitor-like hooks into the CloneContext to either pure-clone or mutate each AST node. The Transform also decides whether the semantic info X can just be reused, or needs to be rebuilt.",
+      "parentUuid": "99834185_54f9e650",
+      "revId": "3d9f3834fa3941490c0da62e6c8d459427d3cbc8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "46d6906d_435a7548",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 9
