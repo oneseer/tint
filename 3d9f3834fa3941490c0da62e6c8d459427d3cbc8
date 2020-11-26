@@ -56,6 +56,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "99834185_54f9e650",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-26T17:29:30Z",
+      "side": 1,
+      "message": "Sure, you may insert nodes. But, in a lot of cases you need the type info to determine that you need to add nodes. So, you\u0027ll have to run type determination, insert nodes and run type determination. If you copy the info, you skip that first run of type determination as it\u0027s already done.",
+      "parentUuid": "89d498d0_577bf569",
+      "revId": "3d9f3834fa3941490c0da62e6c8d459427d3cbc8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "46d6906d_435a7548",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 9
