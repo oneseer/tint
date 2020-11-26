@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3c14c20_84fa1a02",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2995,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-11-26T17:18:05Z",
+      "side": 1,
+      "message": "I\u0027m surprised the linter isn\u0027t moaning about the c-style cast here.",
+      "range": {
+        "startLine": 2995,
+        "startChar": 14,
+        "endLine": 2995,
+        "endChar": 22
+      },
+      "revId": "4c527e950c665840d441f4d386670d1792d5cca1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb5c8748_8d51b73f",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3000,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-11-26T17:18:05Z",
+      "side": 1,
+      "message": "and here",
+      "range": {
+        "startLine": 3000,
+        "startChar": 41,
+        "endLine": 3000,
+        "endChar": 49
+      },
+      "revId": "4c527e950c665840d441f4d386670d1792d5cca1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
