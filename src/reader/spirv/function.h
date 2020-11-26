@@ -710,6 +710,20 @@ class FunctionEmitter {
   /// @returns an expression
   bool EmitSampledImageAccess(const spvtools::opt::Instruction& inst);
 
+  /// Converts SPIR-V image coordinates from an image access instruction
+  /// (e.g. OpImageSampledImplicitLod) into WGSL form and appends it to the
+  /// @p params list. When the type is an arrayed texture, we have to split
+  /// off the last coordinate into its own integral scalar.  Issues an
+  /// error and returns false on error.
+  /// @param image_access the image access instruction
+  /// @param var_decl the SPIR-V OpVariable for the texture
+  /// @param params the parameter list to which we append operands
+  /// @returns true on success
+  bool MakeCoordinateOperandsForImageAccess(
+      const spvtools::opt::Instruction& image_access,
+      const spvtools::opt::Instruction& var_decl,
+      ast::ExpressionList* params);
+
   /// Returns an expression for an OpSelect, if its operands are scalars
   /// or vectors. These translate directly to WGSL select.  Otherwise, return
   /// an expression with a null owned expression

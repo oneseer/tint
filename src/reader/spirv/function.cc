@@ -16,6 +16,7 @@
 
 #include <algorithm>
 #include <array>
+#include <cassert>
 #include <sstream>
 #include <unordered_map>
 #include <unordered_set>
@@ -53,6 +54,7 @@
 #include "src/ast/switch_statement.h"
 #include "src/ast/type/bool_type.h"
 #include "src/ast/type/pointer_type.h"
+#include "src/ast/type/texture_type.h"
 #include "src/ast/type/type.h"
 #include "src/ast/type/u32_type.h"
 #include "src/ast/type/vector_type.h"
@@ -3648,12 +3650,16 @@ bool FunctionEmitter::EmitSampledImageAccess(
   params.push_back(
       create<ast::IdentifierExpression>(namer_.Name(sampler->result_id())));
 
-  // Push the coordinates operand.
+  // Push the coordinates operands.
   // TODO(dneto): For explicit-Lod variations, we may have to convert from
   // integral coordinates to floating point coordinates.
-  // TODO(dneto): For arrayed access, split off the array layer.
-  params.push_back(MakeOperand(inst, 1).expr);
-  uint32_t arg_index = 2;
+  // In WGSL, integer (unnormalized) coordinates are only used for texture
+  // fetch (textureLoad on sampled image) or textureLoad or textureStore
+  // on storage images.
+  if (!MakeCoordinateOperandsForImageAccess(inst, *image, &params)) {
+    return false;
+  }
+  uint32_t arg_index = 2;  // Skip over texture and coordinate params
   const auto num_args = inst.NumInOperands();
 
   std::string builtin_name;
@@ -3725,6 +3731,126 @@ bool FunctionEmitter::EmitSampledImageAccess(
   auto* ident = create<ast::IdentifierExpression>(builtin_name);
   auto* call_expr = create<ast::CallExpression>(ident, std::move(params));
   return EmitConstDefOrWriteToHoistedVar(inst, {result_type, call_expr});
+}
+
+bool FunctionEmitter::MakeCoordinateOperandsForImageAccess(
+    const spvtools::opt::Instruction& inst,
+    const spvtools::opt::Instruction& var_decl,
+    ast::ExpressionList* params) {
+  if (failed()) {
+    return false;
+  }
+  // The coordinates parameter is always in position 1.
+  TypedExpression raw_coords(MakeOperand(inst, 1));
+  if (!raw_coords.type) {
+    return false;
+  }
+  ast::type::PointerType* type = parser_impl_.GetTypeForHandleVar(var_decl);
+  if (!type || !type->type()->IsTexture()) {
+    return Fail() << "invalid texture type for " << var_decl.PrettyPrint();
+  }
+  ast::type::TextureDimension dim = type->type()->AsTexture()->dim();
+  // Number of regular coordinates.
+  uint32_t num_axes = 0;
+  bool is_arrayed = false;
+  switch (dim) {
+    case ast::type::TextureDimension::k1d:
+      num_axes = 1;
+      break;
+    case ast::type::TextureDimension::k1dArray:
+      num_axes = 1;
+      is_arrayed = true;
+      break;
+    case ast::type::TextureDimension::k2d:
+      num_axes = 2;
+      break;
+    case ast::type::TextureDimension::k2dArray:
+      num_axes = 2;
+      is_arrayed = true;
+      break;
+    case ast::type::TextureDimension::k3d:
+      num_axes = 3;
+      break;
+    case ast::type::TextureDimension::kCube:
+      // For cubes, 3 coordinates form a direction vector.
+      num_axes = 3;
+      break;
+    case ast::type::TextureDimension::kCubeArray:
+      // For cubes, 3 coordinates form a direction vector.
+      num_axes = 3;
+      is_arrayed = true;
+      break;
+    default:
+      return Fail() << "unsupported image dimensionality for "
+                    << type->type_name() << " prompted by "
+                    << inst.PrettyPrint();
+  }
+  assert(num_axes <= 3);
+  const auto num_coords_required = num_axes + (is_arrayed ? 1 : 0);
+  uint32_t num_coords_supplied = 0;
+  if (raw_coords.type->IsF32()) {
+    num_coords_supplied = 1;
+  } else if (raw_coords.type->IsVector()) {
+    num_coords_supplied = raw_coords.type->AsVector()->size();
+  }
+  if (num_coords_supplied == 0) {
+    return Fail() << "bad or unsupported coordinate type for image access: "
+                  << inst.PrettyPrint();
+  }
+  if (num_coords_required > num_coords_supplied) {
+    return Fail() << "image access required " << num_coords_required
+                  << " coordinate components, but only " << num_coords_supplied
+                  << " provided, in: " << inst.PrettyPrint();
+  }
+
+  auto swizzle = [this](uint32_t i) {
+    const char* names[] = {"x", "y", "z", "w"};
+    return ast_module_.create<ast::IdentifierExpression>(names[i & 3]);
+  };
+  // TODO(dneto): Convert component type if needed.
+  if (is_arrayed) {
+    // The source must be a vector, because it has enough components and has an
+    // array component.  Construct a new vector picking out the right components
+    // for the coordinate.
+    ast::ExpressionList components;
+    for (uint32_t i = 0; i < num_axes; ++i) {
+      components.push_back(ast_module_.create<ast::MemberAccessorExpression>(
+          raw_coords.expr, swizzle(i)));
+    }
+    ast::type::Type* component_type = raw_coords.type->AsVector()->type();
+    auto* vec_type =
+        ast_module_.create<ast::type::VectorType>(component_type, num_axes);
+    params->push_back(ast_module_.create<ast::TypeConstructorExpression>(
+        vec_type, components));
+    // Now get the array index.
+    ast::Expression* array_index =
+        ast_module_.create<ast::MemberAccessorExpression>(raw_coords.expr,
+                                                          swizzle(num_axes));
+    // Convert it to an unsigned integer type.
+    ast::ExpressionList conversion_operand;
+    conversion_operand.push_back(array_index);
+    params->push_back(ast_module_.create<ast::TypeConstructorExpression>(
+        ast_module_.create<ast::type::U32Type>(), conversion_operand));
+  } else {
+    if (num_coords_supplied == num_coords_required) {
+      // Pass the value through.
+      params->push_back(std::move(raw_coords.expr));
+    } else {
+      // There are more coordinates supplied than needed. So the source type is
+      // a vector. Construct a new vector picking out the right components.
+      ast::ExpressionList components;
+      for (uint32_t i = 0; i < num_axes; ++i) {
+        components.push_back(ast_module_.create<ast::MemberAccessorExpression>(
+            raw_coords.expr, swizzle(i)));
+      }
+      ast::type::Type* component_type = raw_coords.type->AsVector()->type();
+      auto* vec_type =
+          ast_module_.create<ast::type::VectorType>(component_type, num_axes);
+      params->push_back(ast_module_.create<ast::TypeConstructorExpression>(
+          vec_type, components));
+    }
+  }
+  return true;
 }
 
 }  // namespace spirv

@@ -411,7 +411,8 @@ class ParserImpl : Reader {
   /// @param var the OpVariable instruction
   /// @returns the Tint AST type for the poiner-to-{sampler|texture} or null on
   /// error
-  ast::type::Type* GetTypeForHandleVar(const spvtools::opt::Instruction& var);
+  ast::type::PointerType* GetTypeForHandleVar(
+      const spvtools::opt::Instruction& var);
 
  private:
   /// Converts a specific SPIR-V type to a Tint type. Integer case
@@ -563,6 +564,9 @@ class ParserImpl : Reader {
   // Maps a memory-object-declaration instruction to any sampler or texture
   // usages implied by usages of the memory-object-declaration.
   std::unordered_map<const spvtools::opt::Instruction*, Usage> handle_usage_;
+  // The inferred pointer type for the given handle variable.
+  std::unordered_map<const spvtools::opt::Instruction*, ast::type::PointerType*>
+      handle_type_;
 };
 
 }  // namespace spirv

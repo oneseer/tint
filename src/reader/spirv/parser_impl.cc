@@ -1602,8 +1602,13 @@ ParserImpl::GetMemoryObjectDeclarationForHandle(uint32_t id,
   }
 }
 
-ast::type::Type* ParserImpl::GetTypeForHandleVar(
+ast::type::PointerType* ParserImpl::GetTypeForHandleVar(
     const spvtools::opt::Instruction& var) {
+  auto where = handle_type_.find(&var);
+  if (where != handle_type_.end()) {
+    return where->second;
+  }
+
   // The WGSL handle type is determined by looking at information from
   // several sources:
   //    - the usage of the handle by image access instructions
@@ -1768,8 +1773,11 @@ ast::type::Type* ParserImpl::GetTypeForHandleVar(
   }
 
   // Form the pointer type.
-  return ast_module_.create<ast::type::PointerType>(
+  auto* result = ast_module_.create<ast::type::PointerType>(
       ast_store_type, ast::StorageClass::kUniformConstant);
+  // Remember it for later.
+  handle_type_[&var] = result;
+  return result;
 }
 
 bool ParserImpl::RegisterHandleUsage() {
