@@ -38,6 +38,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "89d498d0_577bf569",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1001736
+      },
+      "writtenOn": "2020-11-26T17:23:37Z",
+      "side": 1,
+      "message": "The argument against cloning the semantic information is that as soon as you\u0027ve made edits to the AST, you may have broken the semantic information or now have gaps where you\u0027ve inserted new nodes.\n\nIf the semantic information were separate from the AST, then you could decide in the transform whether it is safe to reuse the existing semantic info or whether to rebuild it.",
+      "parentUuid": "d560c413_81bc62da",
+      "revId": "3d9f3834fa3941490c0da62e6c8d459427d3cbc8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "46d6906d_435a7548",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 9
@@ -272,6 +290,24 @@
       "side": 1,
       "message": "Thanks for putting the work in.\nI still like it better. But I can see it\u0027s a judgement call.  I propose we try to land this PR, and have Dan make the final call whether to go ahead with the other way of doing it.",
       "parentUuid": "f3d9541d_57ee4e80",
+      "revId": "3d9f3834fa3941490c0da62e6c8d459427d3cbc8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1179cf41_78478b91",
+        "filename": "src/ast/decorated_variable.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1001736
+      },
+      "writtenOn": "2020-11-26T17:23:37Z",
+      "side": 1,
+      "message": "I\u0027ve addressed most of my own complaints regarding:\n\n\u003e \"results in some pretty funky constructor calls as we don\u0027t always have a no-arg constructor and have to feed it something. Feeding it the correct thing will often result in duplicated calls to CloneContext::Clone(), hitting the maps twice for no good reason.\"\n\nIn 33824 I\u0027ve now added another constructor to all nodes and types that constructs the object with no initialization.\n\nI\u0027d still really like to move to an immutable world, but this works for me, for now.",
+      "parentUuid": "018792a5_c55f1517",
       "revId": "3d9f3834fa3941490c0da62e6c8d459427d3cbc8",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
