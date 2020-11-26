@@ -218,6 +218,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "7f86e45e_6817fa37",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-11-26T21:06:36Z",
+      "side": 1,
+      "message": "It\u0027s part of a solution to clone an immutable AST.\nKeeping the semantic info in the AST nodes involves late assignment to the nodes, so is not immutable.\n\nThere are a few different can of worms I\u0027m trying to avoid with this design:\n\n* Immutability. This greatly reduces the chances of state leakage between clones, catches bugs where fields are not assigned, massively simplifies multithreading.\n\n* Keeping semantic information out of the AST. One because it simply doesn\u0027t belong there, but more importantly greatly helps with analysis and code editor tooling. Language Server examples: given a semantic variable - find me all the Identifier AST nodes so I can rename them all, jump to definition, autocomplete, etc.\nI also have a sneaking suspicion that there\u0027s a whole lot of duplicated effort going into the TypeDeterminer and the Validator / Inspector (admittedly, I haven\u0027t had the time to verify this). My mental model is to resolve the AST into a semantic tree, raising any obvious semantic errors there, then pass that semantic info to further analysis code.\n\n* Reducing the number of short lived nodes (i.e. don\u0027t clone then replace). I don\u0027t have a strategy in place for deleting nodes, and I\u0027d rather we just never created them.\n\n---\n\nWith that said, don\u0027t get me wrong - I\u0027m not asking to build an entire new semantic set of nodes that encapsulate the AST. Maybe we can incrementally increase the semantic info over time, but I\u0027m currently imagining starting with something like this:\n\n* Each AST expression gets assigned a monotonic ID.\n* The module contains a field to a ModuleSemanticInfo struct:\n\n  struct ModuleSemanticInfo {\n    std::vector\u003cExprSemanticInfo*\u003e expr_info_; // keyed by the expression id\n  }\n  struct ExprSemanticInfo {\n    ast::type::Type* result_types_;\n    ast::intrinsic ...\n  }\n\n* Getting the semantic info for a given AST node is a method on the Module. Most utility functions could just be passed the ast::Expression* and ExprSemanticInfo* though.",
+      "parentUuid": "92b6e4fa_6866e853",
+      "revId": "3d9f3834fa3941490c0da62e6c8d459427d3cbc8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "46d6906d_435a7548",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 9
