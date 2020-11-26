@@ -236,6 +236,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "56c69caf_41d98026",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-26T22:14:55Z",
+      "side": 1,
+      "message": "Immutability simplifies multithreading, but the only part we wish to multithread is the backend generation, and those do not alter the AST. So, immutability doesn\u0027t really buy us much on that front.\n\nThere is some duplicate tracking of state through the ScopeStack, but that\u0027s all I can think of at this point.\n\nThe short lived nodes, that doesn\u0027t seem like it\u0027s related to the immutability or the location of the semantic information vs how the clone works, and it can do the same thing either way, no?\n\nI\u0027m not seeing the benefit of adding a parallel set of nodes with accessors and tracking, which contain information like `intrinsic` which is only relevant to a single expression, vs having that information in the AST. Maybe it\u0027s that I can\u0027t see the path from what you want to add to what would be needed for something like the language server and if that added information is more weight then walking the AST to determine what you want.",
+      "parentUuid": "7f86e45e_6817fa37",
+      "revId": "3d9f3834fa3941490c0da62e6c8d459427d3cbc8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "46d6906d_435a7548",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 9
