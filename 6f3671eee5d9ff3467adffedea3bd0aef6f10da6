@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a59325ed_c6ba6bbb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-11-26T12:14:25Z",
+      "side": 1,
+      "message": "LGTM, but you need to fix the cpp linter:\n\n src/writer/spirv/builder.cc:367:  You don\u0027t need a ; after a }  [readability/braces] [4]\n src/writer/spirv/builder.cc:970:  You don\u0027t need a ; after a }  [readability/braces] [4]",
+      "revId": "6f3671eee5d9ff3467adffedea3bd0aef6f10da6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
