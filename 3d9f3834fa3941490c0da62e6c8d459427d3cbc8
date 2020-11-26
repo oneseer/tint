@@ -200,6 +200,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "92b6e4fa_6866e853",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-26T20:35:35Z",
+      "side": 1,
+      "message": "Ok, that works with both semantic information in the AST and separate though, no?",
+      "parentUuid": "a92ba2d0_0cced51d",
+      "revId": "3d9f3834fa3941490c0da62e6c8d459427d3cbc8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "46d6906d_435a7548",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 9
