@@ -43,6 +43,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "e9a2387e_ea3b12bc",
+        "filename": "src/reader/spirv/parser_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1634,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-11-26T15:12:12Z",
+      "side": 1,
+      "message": "For WGSL, it\u0027s only images and samplers.\nI\u0027ll add a broader explanatory note at the top of parser_impl.cc and a reminder here.",
+      "parentUuid": "d7b8fdb0_013bbab6",
+      "range": {
+        "startLine": 1634,
+        "startChar": 24,
+        "endLine": 1634,
+        "endChar": 45
+      },
+      "revId": "fb5ad21cb0888a0a280140a9e047d777a8772981",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "1786c9e0_81b02505",
         "filename": "src/reader/spirv/parser_impl.cc",
         "patchSetId": 2
@@ -87,6 +111,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "af979f92_8c015aa7",
+        "filename": "src/reader/spirv/parser_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1662,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-11-26T15:12:12Z",
+      "side": 1,
+      "message": "Whoops.  Incomplete thought is now covered later.",
+      "parentUuid": "b9119064_2bcc277d",
+      "range": {
+        "startLine": 1662,
+        "startChar": 23,
+        "endLine": 1662,
+        "endChar": 24
+      },
+      "revId": "fb5ad21cb0888a0a280140a9e047d777a8772981",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6a3d56a7_96fd74e8",
@@ -100,6 +148,30 @@
       "writtenOn": "2020-11-26T12:57:49Z",
       "side": 1,
       "message": "Do we need some operand limit checks before calling this?",
+      "range": {
+        "startLine": 1663,
+        "startChar": 50,
+        "endLine": 1663,
+        "endChar": 75
+      },
+      "revId": "fb5ad21cb0888a0a280140a9e047d777a8772981",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8f12fd2_0809c474",
+        "filename": "src/reader/spirv/parser_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1663,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-11-26T15:12:12Z",
+      "side": 1,
+      "message": "The SPIR-V reader assumes that the module has passed SPIR-V validation.  So well-formedness is assumed.  But when convenient I have sprinkled extra checks as a matter of defensiveness.  I can do the same here.",
+      "parentUuid": "6a3d56a7_96fd74e8",
       "range": {
         "startLine": 1663,
         "startChar": 50,
