@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2539e6e_54e88f38",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-11-26T16:55:44Z",
+      "side": 1,
+      "message": "LGTM with nit about \"to_str\"",
+      "revId": "701b8f82cb2bcc5e4519f84d3c73645782ff69b3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da939d52_692129ee",
+        "filename": "src/diagnostic/diagnostic.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-11-26T16:55:44Z",
+      "side": 1,
+      "message": "Is it a little dangerous to have a bare pointer?\nIt might be too easy to misuse and have it dangle.",
+      "revId": "701b8f82cb2bcc5e4519f84d3c73645782ff69b3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f830768_8f125508",
+        "filename": "src/diagnostic/formatter.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-11-26T16:55:44Z",
+      "side": 1,
+      "message": "nit: we\u0027ve used to_str in other parts of this codebase.",
+      "revId": "701b8f82cb2bcc5e4519f84d3c73645782ff69b3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14e3476d_5697db88",
+        "filename": "src/diagnostic/formatter.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-11-26T16:55:44Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "701b8f82cb2bcc5e4519f84d3c73645782ff69b3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cace3a04_b8e984d9",
+        "filename": "src/diagnostic/formatter.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-11-26T16:55:44Z",
+      "side": 1,
+      "message": "This method lacks tests.  \nBut I guess the goodness is in the eye of the beholder.\nThe code is defensive enough, so it\u0027s fine with me.",
+      "revId": "701b8f82cb2bcc5e4519f84d3c73645782ff69b3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
