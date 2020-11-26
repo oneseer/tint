@@ -164,6 +164,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "0921f58a_6c08ca4b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-26T20:25:26Z",
+      "side": 1,
+      "message": "I don\u0027t understand how \u0027all old references are fixed up\u0027. You have raw pointers, they\u0027re still going to point to the old nodes and need to be updated. You\u0027re still going to have to walk everything to figure out what semantic information has changed through the tree.",
+      "parentUuid": "3b8bde82_fd34cc5d",
+      "revId": "3d9f3834fa3941490c0da62e6c8d459427d3cbc8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "46d6906d_435a7548",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 9
