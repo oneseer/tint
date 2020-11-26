@@ -146,6 +146,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "3b8bde82_fd34cc5d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-11-26T20:19:17Z",
+      "side": 1,
+      "message": "\u003e If the transform whats type information rebuilt it can remove the `result_type` from the node.\n\nIt\u0027s very rarely sufficient to nullify a single node\u0027s result_type though, right? You\u0027d need to nullify that node\u0027s semantic info and all transitive dependencies\u0027. By the time you\u0027ve determined all that, you\u0027ve done a significant portion of the type determiner\u0027s logic. Get it slightly wrong and you\u0027re bug hunting for hours.\n\nThere\u0027s also the complexity involved in your proposal for the \u0027Transform B\u0027 step. Say you want to replace a node with another AST class. Even if we kept the AST mutable, you now need to swap out a node, fixing up all pointer references. So with your proposal, I\u0027m imagining this step has the following substeps:\n\n* Construct a replacement for the given node.\n* Use a visitor to find all references to the old node, and re-point them to the new node.\n* Invalidate the semantic info for all the nodes you just touched, including all transitive dependencies.\n* Ensure there\u0027s no remaining references to the old node external to the module.\n\nThe CloneContext already does pointer remapping, all in a single pass of the AST. So you\u0027d just register a transform hook on the CloneContext, have that hook create your replacement node(s), and all old references to that node are automatically fixed up. No dangling old nodes in the new context either.",
+      "parentUuid": "5c0947b4_dcc5e40e",
+      "revId": "3d9f3834fa3941490c0da62e6c8d459427d3cbc8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "46d6906d_435a7548",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 9
