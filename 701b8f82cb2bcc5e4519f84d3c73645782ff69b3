@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "153ce24d_826ce762",
+        "filename": "src/diagnostic/diagnostic.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1001736
+      },
+      "writtenOn": "2020-11-26T17:29:22Z",
+      "side": 1,
+      "message": "I figured that these codes aren\u0027t going to come from some crazy string concatenation. If anything we might want to switch to an enum / table. Especially if we want this lot localized.",
+      "parentUuid": "da939d52_692129ee",
+      "revId": "701b8f82cb2bcc5e4519f84d3c73645782ff69b3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4f830768_8f125508",
         "filename": "src/diagnostic/formatter.cc",
         "patchSetId": 3
@@ -48,6 +66,24 @@
       "writtenOn": "2020-11-26T16:55:44Z",
       "side": 1,
       "message": "nit: we\u0027ve used to_str in other parts of this codebase.",
+      "revId": "701b8f82cb2bcc5e4519f84d3c73645782ff69b3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4c1c2dc_ddd4c821",
+        "filename": "src/diagnostic/formatter.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1001736
+      },
+      "writtenOn": "2020-11-26T17:29:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f830768_8f125508",
       "revId": "701b8f82cb2bcc5e4519f84d3c73645782ff69b3",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -69,6 +105,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ebd91ff_5a63a61d",
+        "filename": "src/diagnostic/formatter.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1001736
+      },
+      "writtenOn": "2020-11-26T17:29:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14e3476d_5697db88",
+      "revId": "701b8f82cb2bcc5e4519f84d3c73645782ff69b3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cace3a04_b8e984d9",
@@ -82,6 +136,24 @@
       "writtenOn": "2020-11-26T16:55:44Z",
       "side": 1,
       "message": "This method lacks tests.  \nBut I guess the goodness is in the eye of the beholder.\nThe code is defensive enough, so it\u0027s fine with me.",
+      "revId": "701b8f82cb2bcc5e4519f84d3c73645782ff69b3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d75c1265_b39db3ef",
+        "filename": "src/diagnostic/formatter.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1001736
+      },
+      "writtenOn": "2020-11-26T17:29:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cace3a04_b8e984d9",
       "revId": "701b8f82cb2bcc5e4519f84d3c73645782ff69b3",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
