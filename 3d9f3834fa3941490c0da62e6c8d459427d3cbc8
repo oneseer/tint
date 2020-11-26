@@ -92,6 +92,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "5c0947b4_dcc5e40e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-26T17:56:50Z",
+      "side": 1,
+      "message": "I\u0027m saying I think we should do:\n\n * Build A\n * Type determine A\n * Validate A\n * Clone A -\u003e B\n * Transform B\n * Type determine B\n\nThe type determine of B can re-use all the type determination information from the original run and fill in the new blanks. If the transform whats type information rebuilt it can remove the `result_type` from the node.",
+      "parentUuid": "2f69d5d6_7792b85e",
+      "revId": "3d9f3834fa3941490c0da62e6c8d459427d3cbc8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "46d6906d_435a7548",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 9
