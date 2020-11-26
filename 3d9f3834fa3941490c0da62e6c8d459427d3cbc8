@@ -110,6 +110,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "1ca12d2e_0954e3fb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-11-26T20:14:22Z",
+      "side": 1,
+      "message": "Dan, your plan carries risks.\nEg. an identifier might change type and then that should affect many far away nodes.",
+      "parentUuid": "5c0947b4_dcc5e40e",
+      "revId": "3d9f3834fa3941490c0da62e6c8d459427d3cbc8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "46d6906d_435a7548",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 9
