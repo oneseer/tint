@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7b0f8f23_2a5b0076",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2995,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-11-26T17:27:58Z",
+      "side": 1,
+      "message": "That\u0027s not a c-style cast.  That\u0027s construction of a type.\nC-style cast would be   (uint64_t)foo       ??",
+      "parentUuid": "b3c14c20_84fa1a02",
+      "range": {
+        "startLine": 2995,
+        "startChar": 14,
+        "endLine": 2995,
+        "endChar": 22
+      },
+      "revId": "4c527e950c665840d441f4d386670d1792d5cca1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "eb5c8748_8d51b73f",
         "filename": "src/reader/spirv/function.cc",
         "patchSetId": 1
@@ -37,6 +61,30 @@
       "writtenOn": "2020-11-26T17:18:05Z",
       "side": 1,
       "message": "and here",
+      "range": {
+        "startLine": 3000,
+        "startChar": 41,
+        "endLine": 3000,
+        "endChar": 49
+      },
+      "revId": "4c527e950c665840d441f4d386670d1792d5cca1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8173287c_75cf6b0c",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3000,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-11-26T17:27:58Z",
+      "side": 1,
+      "message": "Same",
+      "parentUuid": "eb5c8748_8d51b73f",
       "range": {
         "startLine": 3000,
         "startChar": 41,
