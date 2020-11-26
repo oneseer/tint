@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "663427b2_c19b68ba",
+        "filename": "src/ast/binary_expression.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-26T18:10:06Z",
+      "side": 1,
+      "message": "I find the use of `Base` here obscures the fact that it\u0027s an `Expression`. What\u0027s the benefit of using `Base` that is just defined to `Expression` instead of `Expression` directly?",
+      "revId": "2486507b84477e8e1813af0dc966aa3d4cc65971",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
