@@ -24,6 +24,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d69e243f_bba49c2a",
+        "filename": "src/reader/spirv/2",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-11-27T16:17:10Z",
+      "side": 1,
+      "message": "Heck yes it is.",
+      "parentUuid": "18be4692_55066843",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 35
+      },
+      "revId": "79e9f201adf725f32c4057ba2409f924d1c7e124",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6c55903d_d9b54ca3",
