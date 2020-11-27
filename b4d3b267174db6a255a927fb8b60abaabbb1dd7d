@@ -180,6 +180,30 @@
       },
       "revId": "b4d3b267174db6a255a927fb8b60abaabbb1dd7d",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55d3d2b8_0e1d2b04",
+        "filename": "src/reader/spirv/parser_impl_handle_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1883,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-11-27T16:42:17Z",
+      "side": 1,
+      "message": "Addressing this in https://dawn-review.googlesource.com/c/tint/+/34200",
+      "parentUuid": "87f86625_c9600433",
+      "range": {
+        "startLine": 1880,
+        "startChar": 0,
+        "endLine": 1883,
+        "endChar": 42
+      },
+      "revId": "b4d3b267174db6a255a927fb8b60abaabbb1dd7d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
