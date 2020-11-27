@@ -36,9 +36,9 @@ TEST_F(ParserImplTest, TypeDecl_ParsesType) {
   EXPECT_FALSE(t.errored);
   EXPECT_TRUE(t.matched);
   ASSERT_NE(t.value, nullptr);
-  ASSERT_TRUE(t->IsAlias());
-  auto* alias = t->AsAlias();
-  ASSERT_TRUE(alias->type()->IsI32());
+  ASSERT_TRUE(t->Is<ast::type::AliasType>());
+  auto* alias = t->As<ast::type::AliasType>();
+  ASSERT_TRUE(alias->type()->Is<ast::type::I32Type>());
   ASSERT_EQ(alias->type(), i32);
 }
 
@@ -53,12 +53,12 @@ TEST_F(ParserImplTest, TypeDecl_ParsesStruct_Ident) {
   EXPECT_FALSE(t.errored);
   EXPECT_TRUE(t.matched);
   ASSERT_NE(t.value, nullptr);
-  ASSERT_TRUE(t->IsAlias());
-  auto* alias = t->AsAlias();
+  ASSERT_TRUE(t->Is<ast::type::AliasType>());
+  auto* alias = t->As<ast::type::AliasType>();
   EXPECT_EQ(alias->name(), "a");
-  ASSERT_TRUE(alias->type()->IsStruct());
+  ASSERT_TRUE(alias->type()->Is<ast::type::StructType>());
 
-  auto* s = alias->type()->AsStruct();
+  auto* s = alias->type()->As<ast::type::StructType>();
   EXPECT_EQ(s->name(), "B");
 }
 

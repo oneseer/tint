@@ -32,10 +32,6 @@ LoopStatement::LoopStatement(LoopStatement&&) = default;
 
 LoopStatement::~LoopStatement() = default;
 
-bool LoopStatement::IsLoop() const {
-  return true;
-}
-
 LoopStatement* LoopStatement::Clone(CloneContext* ctx) const {
   auto* cloned = ctx->mod->create<LoopStatement>(kConstructForClone);
   CloneInto(ctx, cloned);

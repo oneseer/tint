@@ -22,13 +22,9 @@ namespace tint {
 namespace ast {
 
 /// A builtin decoration
-class BuiltinDecoration : public VariableDecoration {
-  using Base = VariableDecoration;
-
+class BuiltinDecoration
+    : public Castable<BuiltinDecoration, VariableDecoration> {
  public:
-  /// The kind of decoration that this type represents
-  static constexpr const DecorationKind Kind = DecorationKind::kBuiltin;
-
   /// constructor
   /// @param builtin the builtin value
   /// @param source the source of this decoration
@@ -38,14 +34,6 @@ class BuiltinDecoration : public VariableDecoration {
   /// Constructor that does not initialize any fields.
   /// Used by Clone() before calling CloneInto().
   explicit BuiltinDecoration(ConstructForClone);
-
-  /// @param kind the decoration kind
-  /// @return true if this Decoration is of the (or derives from) the given
-  /// kind.
-  bool IsKind(DecorationKind kind) const override;
-
-  /// @returns true if this is a builtin decoration
-  bool IsBuiltin() const override;
 
   /// @returns the builtin value
   Builtin value() const { return builtin_; }

@@ -61,63 +61,6 @@ TextureType::TextureType(TextureType&&) = default;
 
 TextureType::~TextureType() = default;
 
-bool TextureType::IsTexture() const {
-  return true;
-}
-
-bool TextureType::IsDepth() const {
-  return false;
-}
-bool TextureType::IsMultisampled() const {
-  return false;
-}
-bool TextureType::IsStorage() const {
-  return false;
-}
-bool TextureType::IsSampled() const {
-  return false;
-}
-
-const DepthTextureType* TextureType::AsDepth() const {
-  assert(IsDepth());
-  return static_cast<const DepthTextureType*>(this);
-}
-
-const MultisampledTextureType* TextureType::AsMultisampled() const {
-  assert(IsMultisampled());
-  return static_cast<const MultisampledTextureType*>(this);
-}
-
-const SampledTextureType* TextureType::AsSampled() const {
-  assert(IsSampled());
-  return static_cast<const SampledTextureType*>(this);
-}
-
-const StorageTextureType* TextureType::AsStorage() const {
-  assert(IsStorage());
-  return static_cast<const StorageTextureType*>(this);
-}
-
-DepthTextureType* TextureType::AsDepth() {
-  assert(IsDepth());
-  return static_cast<DepthTextureType*>(this);
-}
-
-MultisampledTextureType* TextureType::AsMultisampled() {
-  assert(IsMultisampled());
-  return static_cast<MultisampledTextureType*>(this);
-}
-
-SampledTextureType* TextureType::AsSampled() {
-  assert(IsSampled());
-  return static_cast<SampledTextureType*>(this);
-}
-
-StorageTextureType* TextureType::AsStorage() {
-  assert(IsStorage());
-  return static_cast<StorageTextureType*>(this);
-}
-
 TextureType::TextureType(ConstructForClone) : Base(kConstructForClone) {}
 
 void TextureType::CloneInto(CloneContext* ctx, TextureType* n) const {

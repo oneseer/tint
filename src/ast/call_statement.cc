@@ -29,10 +29,6 @@ CallStatement::CallStatement(CallStatement&&) = default;
 
 CallStatement::~CallStatement() = default;
 
-bool CallStatement::IsCall() const {
-  return true;
-}
-
 CallStatement* CallStatement::Clone(CloneContext* ctx) const {
   auto* cloned = ctx->mod->create<CallStatement>();
   CloneInto(ctx, cloned);

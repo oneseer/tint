@@ -27,9 +27,7 @@ namespace tint {
 namespace ast {
 
 /// A switch statement
-class SwitchStatement : public Statement {
-  using Base = Statement;
-
+class SwitchStatement : public Castable<SwitchStatement, Statement> {
  public:
   /// Constructor
   SwitchStatement();
@@ -66,9 +64,6 @@ class SwitchStatement : public Statement {
   void set_body(CaseStatementList body) { body_ = std::move(body); }
   /// @returns the Switch body
   const CaseStatementList& body() const { return body_; }
-
-  /// @returns true if this is a switch statement
-  bool IsSwitch() const override;
 
   /// Clones this node and all transitive child nodes using the `CloneContext`
   /// `ctx`.

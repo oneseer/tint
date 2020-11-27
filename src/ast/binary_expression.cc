@@ -20,7 +20,7 @@
 namespace tint {
 namespace ast {
 
-BinaryExpression::BinaryExpression() : Expression() {}
+BinaryExpression::BinaryExpression() : Base() {}
 
 BinaryExpression::BinaryExpression(BinaryOp op,
                                    Expression* lhs,
@@ -36,10 +36,6 @@ BinaryExpression::BinaryExpression(const Source& source,
 BinaryExpression::BinaryExpression(BinaryExpression&&) = default;
 
 BinaryExpression::~BinaryExpression() = default;
-
-bool BinaryExpression::IsBinary() const {
-  return true;
-}
 
 BinaryExpression* BinaryExpression::Clone(CloneContext* ctx) const {
   auto* cloned = ctx->mod->create<BinaryExpression>();

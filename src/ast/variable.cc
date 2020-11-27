@@ -38,20 +38,6 @@ Variable::Variable(Variable&&) = default;
 
 Variable::~Variable() = default;
 
-DecoratedVariable* Variable::AsDecorated() {
-  assert(IsDecorated());
-  return static_cast<DecoratedVariable*>(this);
-}
-
-const DecoratedVariable* Variable::AsDecorated() const {
-  assert(IsDecorated());
-  return static_cast<const DecoratedVariable*>(this);
-}
-
-bool Variable::IsDecorated() const {
-  return false;
-}
-
 Variable* Variable::Clone(CloneContext* ctx) const {
   auto* cloned = ctx->mod->create<Variable>(kConstructForClone);
   CloneInto(ctx, cloned);

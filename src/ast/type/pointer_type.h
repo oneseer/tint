@@ -26,9 +26,7 @@ namespace ast {
 namespace type {
 
 /// A pointer type.
-class PointerType : public Type {
-  using Base = Type;
-
+class PointerType : public Castable<PointerType, Type> {
  public:
   /// Construtor
   /// @param subtype the pointee type
@@ -40,11 +38,8 @@ class PointerType : public Type {
   explicit PointerType(ConstructForClone);
 
   /// Move constructor
-  PointerType(PointerType&&) = default;
+  PointerType(PointerType&&);
   ~PointerType() override;
-
-  /// @returns true if the type is a pointer type
-  bool IsPointer() const override;
 
   /// @returns the pointee type
   Type* type() const { return subtype_; }

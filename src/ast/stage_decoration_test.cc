@@ -17,6 +17,7 @@
 #include <sstream>
 
 #include "src/ast/test_helper.h"
+#include "src/ast/workgroup_decoration.h"
 
 namespace tint {
 namespace ast {
@@ -30,9 +31,10 @@ TEST_F(StageDecorationTest, Creation_1param) {
 }
 
 TEST_F(StageDecorationTest, Is) {
-  StageDecoration d{ast::PipelineStage::kFragment, Source{}};
-  EXPECT_FALSE(d.IsWorkgroup());
-  EXPECT_TRUE(d.IsStage());
+  StageDecoration stage{ast::PipelineStage::kFragment, Source{}};
+  Decoration*d = &stage;
+  EXPECT_FALSE(d->Is<ast::WorkgroupDecoration>());
+  EXPECT_TRUE(d->Is<ast::StageDecoration>());
 }
 
 TEST_F(StageDecorationTest, ToStr) {

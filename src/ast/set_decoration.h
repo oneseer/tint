@@ -23,9 +23,7 @@ namespace tint {
 namespace ast {
 
 /// A set decoration
-class SetDecoration : public VariableDecoration {
-  using Base = VariableDecoration;
-
+class SetDecoration : public Castable<SetDecoration, VariableDecoration> {
  public:
   /// constructor
   /// @param value the set value
@@ -36,9 +34,6 @@ class SetDecoration : public VariableDecoration {
   /// Constructor that does not initialize any fields.
   /// Used by Clone() before calling CloneInto().
   explicit SetDecoration(ConstructForClone);
-
-  /// @returns true if this is a set decoration
-  bool IsSet() const override;
 
   /// @returns the set value
   uint32_t value() const { return value_; }

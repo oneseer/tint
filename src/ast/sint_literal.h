@@ -23,9 +23,7 @@ namespace tint {
 namespace ast {
 
 /// A signed int literal
-class SintLiteral : public IntLiteral {
-  using Base = IntLiteral;
-
+class SintLiteral : public Castable<SintLiteral, IntLiteral> {
  public:
   /// Constructor
   /// @param type the type
@@ -36,9 +34,6 @@ class SintLiteral : public IntLiteral {
   /// Constructor that does not initialize any fields.
   /// Used by Clone() before calling CloneInto().
   explicit SintLiteral(ConstructForClone);
-
-  /// @returns true if this is a signed int literal
-  bool IsSint() const override;
 
   /// Updates the literals value
   /// @param val the value to set

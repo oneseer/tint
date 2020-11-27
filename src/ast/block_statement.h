@@ -25,9 +25,7 @@ namespace tint {
 namespace ast {
 
 /// A block statement
-class BlockStatement : public Statement {
-  using Base = Statement;
-
+class BlockStatement : public Castable<BlockStatement, Statement> {
  public:
   /// Constructor
   BlockStatement();
@@ -93,9 +91,6 @@ class BlockStatement : public Statement {
   std::vector<ast::Statement*>::const_iterator end() const {
     return statements_.end();
   }
-
-  /// @returns true if this is a block statement
-  bool IsBlock() const override;
 
   /// Clones this node and all transitive child nodes using the `CloneContext`
   /// `ctx`.

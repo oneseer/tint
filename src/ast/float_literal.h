@@ -23,9 +23,7 @@ namespace tint {
 namespace ast {
 
 /// A float literal
-class FloatLiteral : public Literal {
-  using Base = Literal;
-
+class FloatLiteral : public Castable<FloatLiteral, Literal> {
  public:
   /// Constructor
   /// @param type the type of the literal
@@ -36,9 +34,6 @@ class FloatLiteral : public Literal {
   /// Constructor that does not initialize any fields.
   /// Used by Clone() before calling CloneInto().
   explicit FloatLiteral(ConstructForClone);
-
-  /// @returns true if this is a float literal
-  bool IsFloat() const override;
 
   /// @returns the float literal value
   float value() const { return value_; }

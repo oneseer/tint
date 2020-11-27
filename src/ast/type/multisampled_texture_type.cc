@@ -28,7 +28,7 @@ namespace type {
 
 MultisampledTextureType::MultisampledTextureType(TextureDimension dim,
                                                  Type* type)
-    : TextureType(dim), type_(type) {
+    : Base(dim), type_(type) {
   assert(type_);
 }
 
@@ -36,10 +36,6 @@ MultisampledTextureType::MultisampledTextureType(MultisampledTextureType&&) =
     default;
 
 MultisampledTextureType::~MultisampledTextureType() = default;
-
-bool MultisampledTextureType::IsMultisampled() const {
-  return true;
-}
 
 std::string MultisampledTextureType::type_name() const {
   std::ostringstream out;

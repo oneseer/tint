@@ -26,11 +26,9 @@ namespace type {
 
 BoolType::BoolType() = default;
 
-BoolType::~BoolType() = default;
+BoolType::BoolType(BoolType&&) = default;
 
-bool BoolType::IsBool() const {
-  return true;
-}
+BoolType::~BoolType() = default;
 
 std::string BoolType::type_name() const {
   return "__bool";

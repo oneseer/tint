@@ -31,10 +31,6 @@ IdentifierExpression::IdentifierExpression(IdentifierExpression&&) = default;
 
 IdentifierExpression::~IdentifierExpression() = default;
 
-bool IdentifierExpression::IsIdentifier() const {
-  return true;
-}
-
 IdentifierExpression* IdentifierExpression::Clone(CloneContext* ctx) const {
   auto* cloned = ctx->mod->create<IdentifierExpression>(kConstructForClone);
   CloneInto(ctx, cloned);

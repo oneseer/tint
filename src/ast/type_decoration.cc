@@ -21,24 +21,16 @@
 namespace tint {
 namespace ast {
 
-constexpr const DecorationKind TypeDecoration::Kind;
-
-TypeDecoration::TypeDecoration(DecorationKind kind, const Source& source)
-    : Base(kind, source) {}
+TypeDecoration::TypeDecoration(const Source& source) : Base(source) {}
 
 TypeDecoration::~TypeDecoration() = default;
 
-bool TypeDecoration::IsKind(DecorationKind kind) const {
-  return kind == Kind;
+DecorationKind TypeDecoration::GetKind() {
+  return Kind();
 }
 
-bool TypeDecoration::IsAccess() const {
-  return false;
-}
-
-AccessDecoration* TypeDecoration::AsAccess() {
-  assert(IsAccess());
-  return static_cast<AccessDecoration*>(this);
+DecorationKind TypeDecoration::Kind() {
+  return DecorationKind::kType;
 }
 
 TypeDecoration::TypeDecoration(ConstructForClone) : Base(kConstructForClone) {}

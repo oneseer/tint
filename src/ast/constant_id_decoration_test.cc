@@ -28,12 +28,13 @@ TEST_F(ConstantIdDecorationTest, Creation) {
 }
 
 TEST_F(ConstantIdDecorationTest, Is) {
-  ConstantIdDecoration d{27, Source{}};
-  EXPECT_FALSE(d.IsBinding());
-  EXPECT_FALSE(d.IsBuiltin());
-  EXPECT_TRUE(d.IsConstantId());
-  EXPECT_FALSE(d.IsLocation());
-  EXPECT_FALSE(d.IsSet());
+  ConstantIdDecoration constdec{27, Source{}};
+  Decoration* d = &constdec;
+  EXPECT_FALSE(d->Is<ast::BindingDecoration>());
+  EXPECT_FALSE(d->Is<ast::BuiltinDecoration>());
+  EXPECT_TRUE(d->Is<ast::ConstantIdDecoration>());
+  EXPECT_FALSE(d->Is<ast::LocationDecoration>());
+  EXPECT_FALSE(d->Is<ast::SetDecoration>());
 }
 
 TEST_F(ConstantIdDecorationTest, ToStr) {

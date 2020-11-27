@@ -27,7 +27,9 @@
 #include "src/ast/call_statement.h"
 #include "src/ast/case_statement.h"
 #include "src/ast/continue_statement.h"
+#include "src/ast/discard_statement.h"
 #include "src/ast/else_statement.h"
+#include "src/ast/fallthrough_statement.h"
 #include "src/ast/identifier_expression.h"
 #include "src/ast/if_statement.h"
 #include "src/ast/intrinsic.h"
@@ -38,6 +40,7 @@
 #include "src/ast/switch_statement.h"
 #include "src/ast/type/array_type.h"
 #include "src/ast/type/bool_type.h"
+#include "src/ast/type/depth_texture_type.h"
 #include "src/ast/type/f32_type.h"
 #include "src/ast/type/i32_type.h"
 #include "src/ast/type/matrix_type.h"
@@ -85,13 +88,14 @@ void TypeDeterminer::set_referenced_from_function_if_needed(
 bool TypeDeterminer::Determine() {
   for (auto& iter : mod_->types()) {
     auto& type = iter.second;
-    if (!type->IsTexture() || !type->AsTexture()->IsStorage()) {
-      continue;
-    }
-    if (!DetermineStorageTextureSubtype(type->AsTexture()->AsStorage())) {
-      set_error(Source{}, "unable to determine storage texture subtype for: " +
-                              type->type_name());
-      return false;
+    if (auto* tex = type->As<ast::type::TextureType>()) {
+      if (!DetermineStorageTextureSubtype(
+              tex->As<ast::type::StorageTextureType>())) {
+        set_error(Source{},
+                  "unable to determine storage texture subtype for: " +
+                      type->type_name());
+        return false;
+      }
     }
   }
 
@@ -175,11 +179,12 @@ bool TypeDeterminer::DetermineStatements(const ast::BlockStatement* stmts) {
 }
 
 bool TypeDeterminer::DetermineVariableStorageClass(ast::Statement* stmt) {
-  if (!stmt->IsVariableDecl()) {
+  auto* var_decl = stmt->As<ast::VariableDeclStatement>();
+  if (var_decl == nullptr) {
     return true;
   }
 
-  auto* var = stmt->AsVariableDecl()->variable();
+  auto* var = var_decl->variable();
   // Nothing to do for const
   if (var->is_const()) {
     return true;
@@ -200,39 +205,35 @@ bool TypeDeterminer::DetermineVariableStorageClass(ast::Statement* stmt) {
 }
 
 bool TypeDeterminer::DetermineResultType(ast::Statement* stmt) {
-  if (stmt->IsAssign()) {
-    auto* a = stmt->AsAssign();
+  if (auto* a = stmt->As<ast::AssignmentStatement>()) {
     return DetermineResultType(a->lhs()) && DetermineResultType(a->rhs());
   }
-  if (stmt->IsBlock()) {
-    return DetermineStatements(stmt->AsBlock());
+  if (auto* b = stmt->As<ast::BlockStatement>()) {
+    return DetermineStatements(b);
   }
-  if (stmt->IsBreak()) {
+  if (stmt->Is<ast::BreakStatement>()) {
     return true;
   }
-  if (stmt->IsCall()) {
-    return DetermineResultType(stmt->AsCall()->expr());
+  if (auto* c = stmt->As<ast::CallStatement>()) {
+    return DetermineResultType(c->expr());
   }
-  if (stmt->IsCase()) {
-    auto* c = stmt->AsCase();
+  if (auto* c = stmt->As<ast::CaseStatement>()) {
     return DetermineStatements(c->body());
   }
-  if (stmt->IsContinue()) {
+  if (stmt->Is<ast::ContinueStatement>()) {
     return true;
   }
-  if (stmt->IsDiscard()) {
+  if (stmt->Is<ast::DiscardStatement>()) {
     return true;
   }
-  if (stmt->IsElse()) {
-    auto* e = stmt->AsElse();
+  if (auto* e = stmt->As<ast::ElseStatement>()) {
     return DetermineResultType(e->condition()) &&
            DetermineStatements(e->body());
   }
-  if (stmt->IsFallthrough()) {
+  if (stmt->Is<ast::FallthroughStatement>()) {
     return true;
   }
-  if (stmt->IsIf()) {
-    auto* i = stmt->AsIf();
+  if (auto* i = stmt->As<ast::IfStatement>()) {
     if (!DetermineResultType(i->condition()) ||
         !DetermineStatements(i->body())) {
       return false;
@@ -245,17 +246,14 @@ bool TypeDeterminer::DetermineResultType(ast::Statement* stmt) {
     }
     return true;
   }
-  if (stmt->IsLoop()) {
-    auto* l = stmt->AsLoop();
+  if (auto* l = stmt->As<ast::LoopStatement>()) {
     return DetermineStatements(l->body()) &&
            DetermineStatements(l->continuing());
   }
-  if (stmt->IsReturn()) {
-    auto* r = stmt->AsReturn();
+  if (auto* r = stmt->As<ast::ReturnStatement>()) {
     return DetermineResultType(r->value());
   }
-  if (stmt->IsSwitch()) {
-    auto* s = stmt->AsSwitch();
+  if (auto* s = stmt->As<ast::SwitchStatement>()) {
     if (!DetermineResultType(s->condition())) {
       return false;
     }
@@ -266,8 +264,7 @@ bool TypeDeterminer::DetermineResultType(ast::Statement* stmt) {
     }
     return true;
   }
-  if (stmt->IsVariableDecl()) {
-    auto* v = stmt->AsVariableDecl();
+  if (auto* v = stmt->As<ast::VariableDeclStatement>()) {
     variable_stack_.set(v->variable()->name(), v->variable());
     return DetermineResultType(v->variable()->constructor());
   }
@@ -292,29 +289,29 @@ bool TypeDeterminer::DetermineResultType(ast::Expression* expr) {
     return true;
   }
 
-  if (expr->IsArrayAccessor()) {
-    return DetermineArrayAccessor(expr->AsArrayAccessor());
+  if (auto* e = expr->As<ast::ArrayAccessorExpression>()) {
+    return DetermineArrayAccessor(e);
   }
-  if (expr->IsBinary()) {
-    return DetermineBinary(expr->AsBinary());
+  if (auto* e = expr->As<ast::BinaryExpression>()) {
+    return DetermineBinary(e);
   }
-  if (expr->IsBitcast()) {
-    return DetermineBitcast(expr->AsBitcast());
+  if (auto* e = expr->As<ast::BitcastExpression>()) {
+    return DetermineBitcast(e);
   }
-  if (expr->IsCall()) {
-    return DetermineCall(expr->AsCall());
+  if (auto* e = expr->As<ast::CallExpression>()) {
+    return DetermineCall(e);
   }
-  if (expr->IsConstructor()) {
-    return DetermineConstructor(expr->AsConstructor());
+  if (auto* e = expr->As<ast::ConstructorExpression>()) {
+    return DetermineConstructor(e);
   }
-  if (expr->IsIdentifier()) {
-    return DetermineIdentifier(expr->AsIdentifier());
+  if (auto* e = expr->As<ast::IdentifierExpression>()) {
+    return DetermineIdentifier(e);
   }
-  if (expr->IsMemberAccessor()) {
-    return DetermineMemberAccessor(expr->AsMemberAccessor());
+  if (auto* e = expr->As<ast::MemberAccessorExpression>()) {
+    return DetermineMemberAccessor(e);
   }
-  if (expr->IsUnaryOp()) {
-    return DetermineUnaryOp(expr->AsUnaryOp());
+  if (auto* e = expr->As<ast::UnaryOpExpression>()) {
+    return DetermineUnaryOp(e);
   }
 
   set_error(expr->source(), "unknown expression for type determination");
@@ -333,12 +330,11 @@ bool TypeDeterminer::DetermineArrayAccessor(
   auto* res = expr->array()->result_type();
   auto* parent_type = res->UnwrapAll();
   ast::type::Type* ret = nullptr;
-  if (parent_type->IsArray()) {
-    ret = parent_type->AsArray()->type();
-  } else if (parent_type->IsVector()) {
-    ret = parent_type->AsVector()->type();
-  } else if (parent_type->IsMatrix()) {
-    auto* m = parent_type->AsMatrix();
+  if (auto* a = parent_type->As<ast::type::ArrayType>()) {
+    ret = a->type();
+  } else if (auto* v = parent_type->As<ast::type::VectorType>()) {
+    ret = v->type();
+  } else if (auto* m = parent_type->As<ast::type::MatrixType>()) {
     ret = mod_->create<ast::type::VectorType>(m->type(), m->rows());
   } else {
     set_error(expr->source(), "invalid parent type (" +
@@ -348,16 +344,16 @@ bool TypeDeterminer::DetermineArrayAccessor(
   }
 
   // If we're extracting from a pointer, we return a pointer.
-  if (res->IsPointer()) {
-    ret = mod_->create<ast::type::PointerType>(
-        ret, res->AsPointer()->storage_class());
-  } else if (parent_type->IsArray() &&
-             !parent_type->AsArray()->type()->is_scalar()) {
-    // If we extract a non-scalar from an array then we also get a pointer. We
-    // will generate a Function storage class variable to store this
-    // into.
-    ret =
-        mod_->create<ast::type::PointerType>(ret, ast::StorageClass::kFunction);
+  if (auto* p = res->As<ast::type::PointerType>()) {
+    ret = mod_->create<ast::type::PointerType>(ret, p->storage_class());
+  } else if (auto* a = parent_type->As<ast::type::ArrayType>()) {
+    if (!a->type()->is_scalar()) {
+      // If we extract a non-scalar from an array then we also get a pointer. We
+      // will generate a Function storage class variable to store this
+      // into.
+      ret = mod_->create<ast::type::PointerType>(ret,
+                                                 ast::StorageClass::kFunction);
+    }
   }
   expr->set_result_type(ret);
 
@@ -383,9 +379,7 @@ bool TypeDeterminer::DetermineCall(ast::CallExpression* expr) {
   // The expression has to be an identifier as you can't store function pointers
   // but, if it isn't we'll just use the normal result determination to be on
   // the safe side.
-  if (expr->func()->IsIdentifier()) {
-    auto* ident = expr->func()->AsIdentifier();
-
+  if (auto* ident = expr->func()->As<ast::IdentifierExpression>()) {
     if (ident->IsIntrinsic()) {
       if (!DetermineIntrinsic(ident, expr)) {
         return false;
@@ -420,7 +414,7 @@ bool TypeDeterminer::DetermineCall(ast::CallExpression* expr) {
   }
 
   if (!expr->func()->result_type()) {
-    auto func_name = expr->func()->AsIdentifier()->name();
+    auto func_name = expr->func()->As<ast::IdentifierExpression>()->name();
     set_error(
         expr->source(),
         "v-0005: function must be declared before use: '" + func_name + "'");
@@ -538,9 +532,9 @@ bool TypeDeterminer::DetermineIntrinsic(ast::IdentifierExpression* ident,
     auto* bool_type = mod_->create<ast::type::BoolType>();
 
     auto* param_type = expr->params()[0]->result_type()->UnwrapPtrIfNeeded();
-    if (param_type->IsVector()) {
-      expr->func()->set_result_type(mod_->create<ast::type::VectorType>(
-          bool_type, param_type->AsVector()->size()));
+    if (auto* vec = param_type->As<ast::type::VectorType>()) {
+      expr->func()->set_result_type(
+          mod_->create<ast::type::VectorType>(bool_type, vec->size()));
     } else {
       expr->func()->set_result_type(bool_type);
     }
@@ -550,12 +544,15 @@ bool TypeDeterminer::DetermineIntrinsic(ast::IdentifierExpression* ident,
     ast::intrinsic::TextureSignature::Parameters param;
 
     auto* texture_param = expr->params()[0];
-    if (!texture_param->result_type()->UnwrapPtrIfNeeded()->IsTexture()) {
+    if (!texture_param->result_type()
+             ->UnwrapPtrIfNeeded()
+             ->Is<ast::type::TextureType>()) {
       set_error(expr->source(), "invalid first argument for " + ident->name());
       return false;
     }
-    ast::type::TextureType* texture =
-        texture_param->result_type()->UnwrapPtrIfNeeded()->AsTexture();
+    ast::type::TextureType* texture = texture_param->result_type()
+                                          ->UnwrapPtrIfNeeded()
+                                          ->As<ast::type::TextureType>();
 
     bool is_array = false;
     switch (texture->dim()) {
@@ -660,24 +657,19 @@ bool TypeDeterminer::DetermineIntrinsic(ast::IdentifierExpression* ident,
     ident->set_intrinsic_signature(
         std::make_unique<ast::intrinsic::TextureSignature>(param));
 
-    if (texture->IsDepth()) {
+    if (texture->Is<ast::type::DepthTextureType>()) {
       expr->func()->set_result_type(mod_->create<ast::type::F32Type>());
       return true;
     }
 
-    if (!texture->IsStorage() &&
-        !(texture->IsSampled() || texture->IsMultisampled())) {
-      set_error(expr->source(), "invalid texture for " + ident->name());
-      return false;
-    }
-
     ast::type::Type* type = nullptr;
-    if (texture->IsStorage()) {
-      type = texture->AsStorage()->type();
-    } else if (texture->IsSampled()) {
-      type = texture->AsSampled()->type();
-    } else if (texture->IsMultisampled()) {
-      type = texture->AsMultisampled()->type();
+    if (auto* storage = texture->As<ast::type::StorageTextureType>()) {
+      type = storage->type();
+    } else if (auto* sampled = texture->As<ast::type::SampledTextureType>()) {
+      type = sampled->type();
+    } else if (auto* multisampled =
+                   texture->As<ast::type::MultisampledTextureType>()) {
+      type = multisampled->type();
     } else {
       set_error(expr->source(), "unknown texture type for texture sampling");
       return false;
@@ -698,14 +690,16 @@ bool TypeDeterminer::DetermineIntrinsic(ast::IdentifierExpression* ident,
 
     auto* param0_type = expr->params()[0]->result_type()->UnwrapPtrIfNeeded();
     auto* param1_type = expr->params()[1]->result_type()->UnwrapPtrIfNeeded();
-    if (!param0_type->IsVector() || !param1_type->IsVector()) {
+    if (!param0_type->Is<ast::type::VectorType>() ||
+        !param1_type->Is<ast::type::VectorType>()) {
       set_error(expr->source(), "invalid parameter type for " + ident->name());
       return false;
     }
 
     expr->func()->set_result_type(mod_->create<ast::type::MatrixType>(
-        mod_->create<ast::type::F32Type>(), param0_type->AsVector()->size(),
-        param1_type->AsVector()->size()));
+        mod_->create<ast::type::F32Type>(),
+        param0_type->As<ast::type::VectorType>()->size(),
+        param1_type->As<ast::type::VectorType>()->size()));
     return true;
   }
   if (ident->intrinsic() == ast::Intrinsic::kSelect) {
@@ -781,7 +775,8 @@ bool TypeDeterminer::DetermineIntrinsic(ast::IdentifierExpression* ident,
           return false;
         }
         if (data->vector_size > 0 &&
-            result_types.back()->AsVector()->size() != data->vector_size) {
+            result_types.back()->As<ast::type::VectorType>()->size() !=
+                data->vector_size) {
           set_error(expr->source(), "incorrect vector size for " +
                                         ident->name() + ". " + "Requires " +
                                         std::to_string(data->vector_size) +
@@ -790,7 +785,7 @@ bool TypeDeterminer::DetermineIntrinsic(ast::IdentifierExpression* ident,
         }
         break;
       case IntrinsicDataType::kMatrix:
-        if (!result_types.back()->IsMatrix()) {
+        if (!result_types.back()->Is<ast::type::MatrixType>()) {
           set_error(expr->source(), "incorrect type for " + ident->name() +
                                         ". Requires matrix value");
           return false;
@@ -812,14 +807,16 @@ bool TypeDeterminer::DetermineIntrinsic(ast::IdentifierExpression* ident,
   // provided.
   if (ident->intrinsic() == ast::Intrinsic::kLength ||
       ident->intrinsic() == ast::Intrinsic::kDistance) {
-    expr->func()->set_result_type(result_types[0]->is_float_scalar()
-                                      ? result_types[0]
-                                      : result_types[0]->AsVector()->type());
+    expr->func()->set_result_type(
+        result_types[0]->is_float_scalar()
+            ? result_types[0]
+            : result_types[0]->As<ast::type::VectorType>()->type());
     return true;
   }
   // The determinant returns the component type of the columns
   if (ident->intrinsic() == ast::Intrinsic::kDeterminant) {
-    expr->func()->set_result_type(result_types[0]->AsMatrix()->type());
+    expr->func()->set_result_type(
+        result_types[0]->As<ast::type::MatrixType>()->type());
     return true;
   }
   expr->func()->set_result_type(result_types[0]);
@@ -827,8 +824,7 @@ bool TypeDeterminer::DetermineIntrinsic(ast::IdentifierExpression* ident,
 }
 
 bool TypeDeterminer::DetermineConstructor(ast::ConstructorExpression* expr) {
-  if (expr->IsTypeConstructor()) {
-    auto* ty = expr->AsTypeConstructor();
+  if (auto* ty = expr->As<ast::TypeConstructorExpression>()) {
     for (auto* value : ty->values()) {
       if (!DetermineResultType(value)) {
         return false;
@@ -836,7 +832,8 @@ bool TypeDeterminer::DetermineConstructor(ast::ConstructorExpression* expr) {
     }
     expr->set_result_type(ty->type());
   } else {
-    expr->set_result_type(expr->AsScalarConstructor()->literal()->type());
+    expr->set_result_type(
+        expr->As<ast::ScalarConstructorExpression>()->literal()->type());
   }
   return true;
 }
@@ -849,7 +846,7 @@ bool TypeDeterminer::DetermineIdentifier(ast::IdentifierExpression* expr) {
     // the pointer around the variable type.
     if (var->is_const()) {
       expr->set_result_type(var->type());
-    } else if (var->type()->IsPointer()) {
+    } else if (var->type()->Is<ast::type::PointerType>()) {
       expr->set_result_type(var->type());
     } else {
       expr->set_result_type(mod_->create<ast::type::PointerType>(
@@ -1027,8 +1024,8 @@ bool TypeDeterminer::DetermineMemberAccessor(
   auto* data_type = res->UnwrapPtrIfNeeded()->UnwrapIfNeeded();
 
   ast::type::Type* ret = nullptr;
-  if (data_type->IsStruct()) {
-    auto* strct = data_type->AsStruct()->impl();
+  if (auto* strct_ty = data_type->As<ast::type::StructType>()) {
+    auto* strct = strct_ty->impl();
     auto name = expr->member()->name();
 
     for (auto* member : strct->members()) {
@@ -1044,21 +1041,17 @@ bool TypeDeterminer::DetermineMemberAccessor(
     }
 
     // If we're extracting from a pointer, we return a pointer.
-    if (res->IsPointer()) {
-      ret = mod_->create<ast::type::PointerType>(
-          ret, res->AsPointer()->storage_class());
+    if (auto* ptr = res->As<ast::type::PointerType>()) {
+      ret = mod_->create<ast::type::PointerType>(ret, ptr->storage_class());
     }
-  } else if (data_type->IsVector()) {
-    auto* vec = data_type->AsVector();
-
+  } else if (auto* vec = data_type->As<ast::type::VectorType>()) {
     auto size = expr->member()->name().size();
     if (size == 1) {
       // A single element swizzle is just the type of the vector.
       ret = vec->type();
       // If we're extracting from a pointer, we return a pointer.
-      if (res->IsPointer()) {
-        ret = mod_->create<ast::type::PointerType>(
-            ret, res->AsPointer()->storage_class());
+      if (auto* ptr = res->As<ast::type::PointerType>()) {
+        ret = mod_->create<ast::type::PointerType>(ret, ptr->storage_class());
       }
     } else {
       // The vector will have a number of components equal to the length of the
@@ -1097,9 +1090,9 @@ bool TypeDeterminer::DetermineBinary(ast::BinaryExpression* expr) {
       expr->IsLessThanEqual() || expr->IsGreaterThanEqual()) {
     auto* bool_type = mod_->create<ast::type::BoolType>();
     auto* param_type = expr->lhs()->result_type()->UnwrapPtrIfNeeded();
-    if (param_type->IsVector()) {
-      expr->set_result_type(mod_->create<ast::type::VectorType>(
-          bool_type, param_type->AsVector()->size()));
+    if (auto* vec = param_type->As<ast::type::VectorType>()) {
+      expr->set_result_type(
+          mod_->create<ast::type::VectorType>(bool_type, vec->size()));
     } else {
       expr->set_result_type(bool_type);
     }
@@ -1111,31 +1104,36 @@ bool TypeDeterminer::DetermineBinary(ast::BinaryExpression* expr) {
 
     // Note, the ordering here matters. The later checks depend on the prior
     // checks having been done.
-    if (lhs_type->IsMatrix() && rhs_type->IsMatrix()) {
+    if (lhs_type->Is<ast::type::MatrixType>() &&
+        rhs_type->Is<ast::type::MatrixType>()) {
       expr->set_result_type(mod_->create<ast::type::MatrixType>(
-          lhs_type->AsMatrix()->type(), lhs_type->AsMatrix()->rows(),
-          rhs_type->AsMatrix()->columns()));
+          lhs_type->As<ast::type::MatrixType>()->type(),
+          lhs_type->As<ast::type::MatrixType>()->rows(),
+          rhs_type->As<ast::type::MatrixType>()->columns()));
 
-    } else if (lhs_type->IsMatrix() && rhs_type->IsVector()) {
-      auto* mat = lhs_type->AsMatrix();
+    } else if (lhs_type->Is<ast::type::MatrixType>() &&
+               rhs_type->Is<ast::type::VectorType>()) {
+      auto* mat = lhs_type->As<ast::type::MatrixType>();
       expr->set_result_type(
           mod_->create<ast::type::VectorType>(mat->type(), mat->rows()));
-    } else if (lhs_type->IsVector() && rhs_type->IsMatrix()) {
-      auto* mat = rhs_type->AsMatrix();
+    } else if (lhs_type->Is<ast::type::VectorType>() &&
+               rhs_type->Is<ast::type::MatrixType>()) {
+      auto* mat = rhs_type->As<ast::type::MatrixType>();
       expr->set_result_type(
           mod_->create<ast::type::VectorType>(mat->type(), mat->columns()));
-    } else if (lhs_type->IsMatrix()) {
+    } else if (lhs_type->Is<ast::type::MatrixType>()) {
       // matrix * scalar
       expr->set_result_type(lhs_type);
-    } else if (rhs_type->IsMatrix()) {
+    } else if (rhs_type->Is<ast::type::MatrixType>()) {
       // scalar * matrix
       expr->set_result_type(rhs_type);
-    } else if (lhs_type->IsVector() && rhs_type->IsVector()) {
+    } else if (lhs_type->Is<ast::type::VectorType>() &&
+               rhs_type->Is<ast::type::VectorType>()) {
       expr->set_result_type(lhs_type);
-    } else if (lhs_type->IsVector()) {
+    } else if (lhs_type->Is<ast::type::VectorType>()) {
       // Vector * scalar
       expr->set_result_type(lhs_type);
-    } else if (rhs_type->IsVector()) {
+    } else if (rhs_type->Is<ast::type::VectorType>()) {
       // Scalar * vector
       expr->set_result_type(rhs_type);
     } else {

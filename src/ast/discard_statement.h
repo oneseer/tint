@@ -21,9 +21,7 @@ namespace tint {
 namespace ast {
 
 /// A discard statement
-class DiscardStatement : public Statement {
-  using Base = Statement;
-
+class DiscardStatement : public Castable<DiscardStatement, Statement> {
  public:
   /// Constructor
   DiscardStatement();
@@ -36,11 +34,8 @@ class DiscardStatement : public Statement {
   explicit DiscardStatement(ConstructForClone);
 
   /// Move constructor
-  DiscardStatement(DiscardStatement&&) = default;
+  DiscardStatement(DiscardStatement&&);
   ~DiscardStatement() override;
-
-  /// @returns true if this is a discard statement
-  bool IsDiscard() const override;
 
   /// Clones this node and all transitive child nodes using the `CloneContext`
   /// `ctx`.

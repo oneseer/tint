@@ -19,6 +19,7 @@
 #include <string>
 #include <vector>
 
+#include "src/castable.h"
 #include "src/source.h"
 
 namespace tint {
@@ -32,9 +33,9 @@ class Type;
 }
 
 /// AST base class node
-class Node {
+class Node : public Castable<Node> {
  public:
-  virtual ~Node();
+  ~Node() override;
 
   /// Clones this node and all transitive child nodes using the `CloneContext`
   /// `ctx`.
@@ -73,7 +74,7 @@ class Node {
   /// @param source The input source for the node
   explicit Node(const Source& source);
   /// Move constructor
-  Node(Node&&) = default;
+  Node(Node&&);
 
   /// Writes indent into stream
   /// @param out the stream to write to

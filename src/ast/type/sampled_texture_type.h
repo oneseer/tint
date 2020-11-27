@@ -24,9 +24,7 @@ namespace ast {
 namespace type {
 
 /// A sampled texture type.
-class SampledTextureType : public TextureType {
-  using Base = TextureType;
-
+class SampledTextureType : public Castable<SampledTextureType, TextureType> {
  public:
   /// Constructor
   /// @param dim the dimensionality of the texture
@@ -40,9 +38,6 @@ class SampledTextureType : public TextureType {
   /// Move constructor
   SampledTextureType(SampledTextureType&&);
   ~SampledTextureType() override;
-
-  /// @returns true if the type is a sampled texture type
-  bool IsSampled() const override;
 
   /// @returns the subtype of the sampled texture
   Type* type() const { return type_; }

@@ -27,9 +27,7 @@ namespace tint {
 namespace ast {
 
 /// An if statement
-class IfStatement : public Statement {
-  using Base = Statement;
-
+class IfStatement : public Castable<IfStatement, Statement> {
  public:
   /// Constructor
   /// @param condition the if condition
@@ -77,9 +75,6 @@ class IfStatement : public Statement {
 
   /// @returns true if there are else statements
   bool has_else_statements() const { return !else_statements_.empty(); }
-
-  /// @returns true if this is a if statement
-  bool IsIf() const override;
 
   /// Clones this node and all transitive child nodes using the `CloneContext`
   /// `ctx`.

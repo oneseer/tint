@@ -27,9 +27,8 @@ namespace tint {
 namespace ast {
 
 /// A member accessor expression
-class MemberAccessorExpression : public Expression {
-  using Base = Expression;
-
+class MemberAccessorExpression
+    : public Castable<MemberAccessorExpression, Expression> {
  public:
   /// Constructor
   MemberAccessorExpression();
@@ -64,9 +63,6 @@ class MemberAccessorExpression : public Expression {
   void set_member(IdentifierExpression* member) { member_ = member; }
   /// @returns the member expression
   IdentifierExpression* member() const { return member_; }
-
-  /// @returns true if this is a member accessor expression
-  bool IsMemberAccessor() const override;
 
   /// Clones this node and all transitive child nodes using the `CloneContext`
   /// `ctx`.

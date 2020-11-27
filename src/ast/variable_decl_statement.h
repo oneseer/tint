@@ -26,9 +26,8 @@ namespace tint {
 namespace ast {
 
 /// A variable declaration statement
-class VariableDeclStatement : public Statement {
-  using Base = Statement;
-
+class VariableDeclStatement
+    : public Castable<VariableDeclStatement, Statement> {
  public:
   /// Constructor
   VariableDeclStatement();
@@ -53,9 +52,6 @@ class VariableDeclStatement : public Statement {
   void set_variable(Variable* variable) { variable_ = variable; }
   /// @returns the variable
   Variable* variable() const { return variable_; }
-
-  /// @returns true if this is an variable statement
-  bool IsVariableDecl() const override;
 
   /// Clones this node and all transitive child nodes using the `CloneContext`
   /// `ctx`.

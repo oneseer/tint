@@ -25,28 +25,20 @@ namespace tint {
 namespace ast {
 
 /// The struct decorations
-class StructDecoration : public Decoration {
-  using Base = Decoration;
-
+class StructDecoration : public Castable<StructDecoration, Decoration> {
  public:
-  /// The kind of decoration that this type represents
-  static constexpr const DecorationKind Kind = DecorationKind::kStruct;
-
   ~StructDecoration() override;
 
-  /// @param kind the decoration kind
-  /// @return true if this Decoration is of the (or derives from) the given
-  /// kind.
-  bool IsKind(DecorationKind kind) const override;
+  /// @return the decoration kind
+  DecorationKind GetKind() override;
 
-  /// @returns true if this is a block struct
-  virtual bool IsBlock() const = 0;
+  /// @return the decoration kind
+  static DecorationKind Kind();
 
  protected:
   /// Constructor
-  /// @param kind the decoration kind
   /// @param source the source of this decoration
-  explicit StructDecoration(DecorationKind kind, const Source& source);
+  explicit StructDecoration(const Source& source);
 
   /// Constructor that does not initialize any fields.
   /// Used by Clone() before calling CloneInto().

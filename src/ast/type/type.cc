@@ -37,11 +37,13 @@ namespace type {
 
 Type::Type() = default;
 
+Type::Type(Type&&) = default;
+
 Type::~Type() = default;
 
 Type* Type::UnwrapPtrIfNeeded() {
-  if (IsPointer()) {
-    return AsPointer()->type();
+  if (auto* ptr = As<ast::type::PointerType>()) {
+    return ptr->type();
   }
   return this;
 }
@@ -49,10 +51,10 @@ Type* Type::UnwrapPtrIfNeeded() {
 Type* Type::UnwrapIfNeeded() {
   auto* where = this;
   while (true) {
-    if (where->IsAlias()) {
-      where = where->AsAlias()->type();
-    } else if (where->IsAccessControl()) {
-      where = where->AsAccessControl()->type();
+    if (auto* alias = where->As<ast::type::AliasType>()) {
+      where = alias->type();
+    } else if (auto* access = where->As<ast::type::AccessControlType>()) {
+      where = access->type();
     } else {
       break;
     }
@@ -64,62 +66,6 @@ Type* Type::UnwrapAll() {
   return UnwrapIfNeeded()->UnwrapPtrIfNeeded()->UnwrapIfNeeded();
 }
 
-bool Type::IsAccessControl() const {
-  return false;
-}
-
-bool Type::IsAlias() const {
-  return false;
-}
-
-bool Type::IsArray() const {
-  return false;
-}
-
-bool Type::IsBool() const {
-  return false;
-}
-
-bool Type::IsF32() const {
-  return false;
-}
-
-bool Type::IsI32() const {
-  return false;
-}
-
-bool Type::IsMatrix() const {
-  return false;
-}
-
-bool Type::IsPointer() const {
-  return false;
-}
-
-bool Type::IsSampler() const {
-  return false;
-}
-
-bool Type::IsStruct() const {
-  return false;
-}
-
-bool Type::IsTexture() const {
-  return false;
-}
-
-bool Type::IsU32() const {
-  return false;
-}
-
-bool Type::IsVector() const {
-  return false;
-}
-
-bool Type::IsVoid() const {
-  return false;
-}
-
 uint64_t Type::MinBufferBindingSize(MemoryLayout) const {
   return 0;
 }
@@ -129,19 +75,25 @@ uint64_t Type::BaseAlignment(MemoryLayout) const {
 }
 
 bool Type::is_scalar() {
-  return is_float_scalar() || is_integer_scalar() || IsBool();
+  return is_float_scalar() || is_integer_scalar() || Is<ast::type::BoolType>();
 }
 
 bool Type::is_float_scalar() {
-  return IsF32();
+  return Is<ast::type::F32Type>();
 }
 
 bool Type::is_float_matrix() {
-  return IsMatrix() && AsMatrix()->type()->is_float_scalar();
+  if (auto* t = As<ast::type::MatrixType>()) {
+    return t->type()->is_float_scalar();
+  }
+  return false;
 }
 
 bool Type::is_float_vector() {
-  return IsVector() && AsVector()->type()->is_float_scalar();
+  if (auto* t = As<ast::type::VectorType>()) {
+    return t->type()->is_float_scalar();
+  }
+  return false;
 }
 
 bool Type::is_float_scalar_or_vector() {
@@ -149,167 +101,37 @@ bool Type::is_float_scalar_or_vector() {
 }
 
 bool Type::is_integer_scalar() {
-  return IsU32() || IsI32();
+  return Is<ast::type::U32Type>() || Is<ast::type::I32Type>();
 }
 
 bool Type::is_unsigned_integer_vector() {
-  return IsVector() && AsVector()->type()->IsU32();
+  if (auto* t = As<ast::type::VectorType>()) {
+    return t->type()->Is<ast::type::U32Type>();
+  }
+  return false;
 }
 
 bool Type::is_signed_integer_vector() {
-  return IsVector() && AsVector()->type()->IsI32();
+  if (auto* t = As<ast::type::VectorType>()) {
+    return t->type()->Is<ast::type::I32Type>();
+  }
+  return false;
 }
 
 bool Type::is_unsigned_scalar_or_vector() {
-  return IsU32() || (IsVector() && AsVector()->type()->IsU32());
+  return Is<ast::type::U32Type>() ||
+         (Is<ast::type::VectorType>() &&
+          As<ast::type::VectorType>()->type()->Is<ast::type::U32Type>());
 }
 
 bool Type::is_signed_scalar_or_vector() {
-  return IsI32() || (IsVector() && AsVector()->type()->IsI32());
+  return Is<ast::type::I32Type>() ||
+         (Is<ast::type::VectorType>() &&
+          As<ast::type::VectorType>()->type()->Is<ast::type::I32Type>());
 }
 
 bool Type::is_integer_scalar_or_vector() {
   return is_unsigned_scalar_or_vector() || is_signed_scalar_or_vector();
-}
-
-const AccessControlType* Type::AsAccessControl() const {
-  assert(IsAccessControl());
-  return static_cast<const AccessControlType*>(this);
-}
-
-const AliasType* Type::AsAlias() const {
-  assert(IsAlias());
-  return static_cast<const AliasType*>(this);
-}
-
-const ArrayType* Type::AsArray() const {
-  assert(IsArray());
-  return static_cast<const ArrayType*>(this);
-}
-
-const BoolType* Type::AsBool() const {
-  assert(IsBool());
-  return static_cast<const BoolType*>(this);
-}
-
-const F32Type* Type::AsF32() const {
-  assert(IsF32());
-  return static_cast<const F32Type*>(this);
-}
-
-const I32Type* Type::AsI32() const {
-  assert(IsI32());
-  return static_cast<const I32Type*>(this);
-}
-
-const MatrixType* Type::AsMatrix() const {
-  assert(IsMatrix());
-  return static_cast<const MatrixType*>(this);
-}
-
-const PointerType* Type::AsPointer() const {
-  assert(IsPointer());
-  return static_cast<const PointerType*>(this);
-}
-
-const SamplerType* Type::AsSampler() const {
-  assert(IsSampler());
-  return static_cast<const SamplerType*>(this);
-}
-
-const StructType* Type::AsStruct() const {
-  assert(IsStruct());
-  return static_cast<const StructType*>(this);
-}
-
-const TextureType* Type::AsTexture() const {
-  assert(IsTexture());
-  return static_cast<const TextureType*>(this);
-}
-
-const U32Type* Type::AsU32() const {
-  assert(IsU32());
-  return static_cast<const U32Type*>(this);
-}
-
-const VectorType* Type::AsVector() const {
-  assert(IsVector());
-  return static_cast<const VectorType*>(this);
-}
-
-const VoidType* Type::AsVoid() const {
-  assert(IsVoid());
-  return static_cast<const VoidType*>(this);
-}
-
-AccessControlType* Type::AsAccessControl() {
-  assert(IsAccessControl());
-  return static_cast<AccessControlType*>(this);
-}
-
-AliasType* Type::AsAlias() {
-  assert(IsAlias());
-  return static_cast<AliasType*>(this);
-}
-
-ArrayType* Type::AsArray() {
-  assert(IsArray());
-  return static_cast<ArrayType*>(this);
-}
-
-BoolType* Type::AsBool() {
-  assert(IsBool());
-  return static_cast<BoolType*>(this);
-}
-
-F32Type* Type::AsF32() {
-  assert(IsF32());
-  return static_cast<F32Type*>(this);
-}
-
-I32Type* Type::AsI32() {
-  assert(IsI32());
-  return static_cast<I32Type*>(this);
-}
-
-MatrixType* Type::AsMatrix() {
-  assert(IsMatrix());
-  return static_cast<MatrixType*>(this);
-}
-
-PointerType* Type::AsPointer() {
-  assert(IsPointer());
-  return static_cast<PointerType*>(this);
-}
-
-SamplerType* Type::AsSampler() {
-  assert(IsSampler());
-  return static_cast<SamplerType*>(this);
-}
-
-StructType* Type::AsStruct() {
-  assert(IsStruct());
-  return static_cast<StructType*>(this);
-}
-
-TextureType* Type::AsTexture() {
-  assert(IsTexture());
-  return static_cast<TextureType*>(this);
-}
-
-U32Type* Type::AsU32() {
-  assert(IsU32());
-  return static_cast<U32Type*>(this);
-}
-
-VectorType* Type::AsVector() {
-  assert(IsVector());
-  return static_cast<VectorType*>(this);
-}
-
-VoidType* Type::AsVoid() {
-  assert(IsVoid());
-  return static_cast<VoidType*>(this);
 }
 
 Type::Type(ConstructForClone) {}

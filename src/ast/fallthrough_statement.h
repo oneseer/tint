@@ -21,9 +21,7 @@ namespace tint {
 namespace ast {
 
 /// An fallthrough statement
-class FallthroughStatement : public Statement {
-  using Base = Statement;
-
+class FallthroughStatement : public Castable<FallthroughStatement, Statement> {
  public:
   /// Constructor
   FallthroughStatement();
@@ -36,11 +34,8 @@ class FallthroughStatement : public Statement {
   explicit FallthroughStatement(ConstructForClone);
 
   /// Move constructor
-  FallthroughStatement(FallthroughStatement&&) = default;
+  FallthroughStatement(FallthroughStatement&&);
   ~FallthroughStatement() override;
-
-  /// @returns true if this is an fallthrough statement
-  bool IsFallthrough() const override;
 
   /// Clones this node and all transitive child nodes using the `CloneContext`
   /// `ctx`.

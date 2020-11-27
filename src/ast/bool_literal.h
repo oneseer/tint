@@ -23,9 +23,7 @@ namespace tint {
 namespace ast {
 
 /// A boolean literal
-class BoolLiteral : public Literal {
-  using Base = Literal;
-
+class BoolLiteral : public Castable<BoolLiteral, Literal> {
  public:
   /// Constructor
   /// @param type the type of the literal
@@ -36,9 +34,6 @@ class BoolLiteral : public Literal {
   /// Constructor that does not initialize any fields.
   /// Used by Clone() before calling CloneInto().
   explicit BoolLiteral(ConstructForClone);
-
-  /// @returns true if this is a bool literal
-  bool IsBool() const override;
 
   /// @returns true if the bool literal is true
   bool IsTrue() const { return value_; }

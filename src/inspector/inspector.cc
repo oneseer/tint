@@ -33,6 +33,9 @@
 #include "src/ast/type/sampled_texture_type.h"
 #include "src/ast/type/struct_type.h"
 #include "src/ast/type/texture_type.h"
+#include "src/ast/type/f32_type.h"
+#include "src/ast/type/u32_type.h"
+#include "src/ast/type/i32_type.h"
 #include "src/ast/type/type.h"
 #include "src/ast/type/vector_type.h"
 #include "src/ast/uint_literal.h"
@@ -97,11 +100,11 @@ std::string Inspector::GetRemappedNameForEntryPoint(
 std::map<uint32_t, Scalar> Inspector::GetConstantIDs() {
   std::map<uint32_t, Scalar> result;
   for (auto* var : module_.global_variables()) {
-    if (!var->IsDecorated()) {
+    auto* decorated = var->As<ast::DecoratedVariable>();
+    if (decorated == nullptr) {
       continue;
     }
 
-    auto* decorated = var->AsDecorated();
     if (!decorated->HasConstantIdDecoration()) {
       continue;
     }
@@ -121,43 +124,45 @@ std::map<uint32_t, Scalar> Inspector::GetConstantIDs() {
     }
 
     auto* expression = var->constructor();
-    if (!expression->IsConstructor()) {
+    auto* constructor = expression->As<ast::ConstructorExpression>();
+    if (constructor == nullptr) {
       // This is invalid WGSL, but handling gracefully.
       result[constant_id] = Scalar();
       continue;
     }
 
-    auto* constructor = expression->AsConstructor();
-    if (!constructor->IsScalarConstructor()) {
+    auto* scalar_constructor =
+        constructor->As<ast::ScalarConstructorExpression>();
+    if (scalar_constructor == nullptr) {
       // This is invalid WGSL, but handling gracefully.
       result[constant_id] = Scalar();
       continue;
     }
 
-    auto* literal = constructor->AsScalarConstructor()->literal();
+    auto* literal = scalar_constructor->literal();
     if (!literal) {
       // This is invalid WGSL, but handling gracefully.
       result[constant_id] = Scalar();
       continue;
     }
 
-    if (literal->IsBool()) {
-      result[constant_id] = Scalar(literal->AsBool()->IsTrue());
+    if (auto* l = literal->As<ast::BoolLiteral>()) {
+      result[constant_id] = Scalar(l->IsTrue());
       continue;
     }
 
-    if (literal->IsUint()) {
-      result[constant_id] = Scalar(literal->AsUint()->value());
+    if (auto* l = literal->As<ast::UintLiteral>()) {
+      result[constant_id] = Scalar(l->value());
       continue;
     }
 
-    if (literal->IsSint()) {
-      result[constant_id] = Scalar(literal->AsSint()->value());
+    if (auto* l = literal->As<ast::SintLiteral>()) {
+      result[constant_id] = Scalar(l->value());
       continue;
     }
 
-    if (literal->IsFloat()) {
-      result[constant_id] = Scalar(literal->AsFloat()->value());
+    if (auto* l = literal->As<ast::FloatLiteral>()) {
+      result[constant_id] = Scalar(l->value());
       continue;
     }
 
@@ -181,16 +186,17 @@ std::vector<ResourceBinding> Inspector::GetUniformBufferResourceBindings(
     ast::Variable* var = nullptr;
     ast::Function::BindingInfo binding_info;
     std::tie(var, binding_info) = ruv;
-    if (!var->type()->IsAccessControl()) {
+    if (!var->type()->Is<ast::type::AccessControlType>()) {
       continue;
     }
     auto* unwrapped_type = var->type()->UnwrapIfNeeded();
 
-    if (!unwrapped_type->IsStruct()) {
+    auto* str = unwrapped_type->As<ast::type::StructType>();
+    if (str == nullptr) {
       continue;
     }
 
-    if (!unwrapped_type->AsStruct()->IsBlockDecorated()) {
+    if (!str->IsBlockDecorated()) {
       continue;
     }
 
@@ -303,16 +309,17 @@ std::vector<ResourceBinding> Inspector::GetStorageBufferResourceBindingsImpl(
     ast::Variable* var = nullptr;
     ast::Function::BindingInfo binding_info;
     std::tie(var, binding_info) = rsv;
-    if (!var->type()->IsAccessControl()) {
+
+    auto* ac_type = var->type()->As<ast::type::AccessControlType>();
+    if (ac_type == nullptr) {
       continue;
     }
 
-    auto* ac_type = var->type()->AsAccessControl();
     if (read_only != ac_type->IsReadOnly()) {
       continue;
     }
 
-    if (!var->type()->UnwrapIfNeeded()->IsStruct()) {
+    if (!var->type()->UnwrapIfNeeded()->Is<ast::type::StructType>()) {
       continue;
     }
 
@@ -348,7 +355,8 @@ std::vector<ResourceBinding> Inspector::GetSampledTextureResourceBindingsImpl(
     entry.bind_group = binding_info.set->value();
     entry.binding = binding_info.binding->value();
 
-    auto* texture_type = var->type()->UnwrapIfNeeded()->AsTexture();
+    auto* texture_type =
+        var->type()->UnwrapIfNeeded()->As<ast::type::TextureType>();
     switch (texture_type->dim()) {
       case ast::type::TextureDimension::k1d:
         entry.dim = ResourceBinding::TextureDimension::k1d;
@@ -378,24 +386,28 @@ std::vector<ResourceBinding> Inspector::GetSampledTextureResourceBindingsImpl(
 
     ast::type::Type* base_type = nullptr;
     if (multisampled_only) {
-      base_type = texture_type->AsMultisampled()->type()->UnwrapIfNeeded();
+      base_type = texture_type->As<ast::type::MultisampledTextureType>()
+                      ->type()
+                      ->UnwrapIfNeeded();
     } else {
-      base_type = texture_type->AsSampled()->type()->UnwrapIfNeeded();
+      base_type = texture_type->As<ast::type::SampledTextureType>()
+                      ->type()
+                      ->UnwrapIfNeeded();
     }
 
-    if (base_type->IsArray()) {
-      base_type = base_type->AsArray()->type();
-    } else if (base_type->IsMatrix()) {
-      base_type = base_type->AsMatrix()->type();
-    } else if (base_type->IsVector()) {
-      base_type = base_type->AsVector()->type();
+    if (auto* at = base_type->As<ast::type::ArrayType>()) {
+      base_type = at->type();
+    } else if (auto* mt = base_type->As<ast::type::MatrixType>()) {
+      base_type = mt->type();
+    } else if (auto* vt = base_type->As<ast::type::VectorType>()) {
+      base_type = vt->type();
     }
 
-    if (base_type->IsF32()) {
+    if (base_type->Is<ast::type::F32Type>()) {
       entry.sampled_kind = ResourceBinding::SampledKind::kFloat;
-    } else if (base_type->IsU32()) {
+    } else if (base_type->Is<ast::type::U32Type>()) {
       entry.sampled_kind = ResourceBinding::SampledKind::kUInt;
-    } else if (base_type->IsI32()) {
+    } else if (base_type->Is<ast::type::I32Type>()) {
       entry.sampled_kind = ResourceBinding::SampledKind::kSInt;
     } else {
       entry.sampled_kind = ResourceBinding::SampledKind::kUnknown;

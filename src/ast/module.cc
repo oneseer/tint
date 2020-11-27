@@ -74,17 +74,16 @@ bool Module::IsValid() const {
     if (ty == nullptr) {
       return false;
     }
-    if (ty->IsAlias()) {
-      auto* alias = ty->AsAlias();
+    if (auto* alias = ty->As<ast::type::AliasType>()) {
       if (alias->type() == nullptr) {
         return false;
       }
-      if (alias->type()->IsStruct() &&
-          alias->type()->AsStruct()->name().empty()) {
-        return false;
+      if (auto* str = alias->type()->As<ast::type::StructType>()) {
+        if (str->name().empty()) {
+          return false;
+        }
       }
-    } else if (ty->IsStruct()) {
-      auto* str = ty->AsStruct();
+    } else if (auto* str = ty->As<ast::type::StructType>()) {
       if (str->name().empty()) {
         return false;
       }
@@ -109,14 +108,12 @@ std::string Module::to_str() const {
     for (size_t i = 0; i < indent; ++i) {
       out << " ";
     }
-    if (ty->IsAlias()) {
-      auto* alias = ty->AsAlias();
+    if (auto* alias = ty->As<ast::type::AliasType>()) {
       out << alias->name() << " -> " << alias->type()->type_name() << std::endl;
-      if (alias->type()->IsStruct()) {
-        alias->type()->AsStruct()->impl()->to_str(out, indent);
+      if (auto* str = alias->type()->As<ast::type::StructType>()) {
+        str->impl()->to_str(out, indent);
       }
-    } else if (ty->IsStruct()) {
-      auto* str = ty->AsStruct();
+    } else if (auto* str = ty->As<ast::type::StructType>()) {
       out << str->name() << " ";
       str->impl()->to_str(out, indent);
     }
