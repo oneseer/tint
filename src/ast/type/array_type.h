@@ -28,9 +28,7 @@ namespace ast {
 namespace type {
 
 /// An array type. If size is zero then it is a runtime array.
-class ArrayType : public Type {
-  using Base = Type;
-
+class ArrayType : public Derive<ArrayType, Type> {
  public:
   /// Constructor for runtime array
   /// @param subtype the type of the array elements
@@ -47,8 +45,6 @@ class ArrayType : public Type {
   /// Used by Clone() before calling CloneInto().
   explicit ArrayType(ConstructForClone);
 
-  /// @returns true if the type is an array type
-  bool IsArray() const override;
   /// @returns true if this is a runtime array.
   /// i.e. the size is determined at runtime
   bool IsRuntimeArray() const { return size_ == 0; }

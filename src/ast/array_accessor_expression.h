@@ -25,9 +25,8 @@ namespace tint {
 namespace ast {
 
 /// An array accessor expression
-class ArrayAccessorExpression : public Expression {
-  using Base = Expression;
-
+class ArrayAccessorExpression
+    : public Derive<ArrayAccessorExpression, Expression> {
  public:
   /// Constructor
   ArrayAccessorExpression();
@@ -62,9 +61,6 @@ class ArrayAccessorExpression : public Expression {
   void set_idx_expr(Expression* idx_expr) { idx_expr_ = idx_expr; }
   /// @returns the index expression
   Expression* idx_expr() const { return idx_expr_; }
-
-  /// @returns true if this is an array accessor expression
-  bool IsArrayAccessor() const override;
 
   /// Clones this node and all transitive child nodes using the `CloneContext`
   /// `ctx`.

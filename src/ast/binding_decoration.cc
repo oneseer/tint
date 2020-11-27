@@ -20,20 +20,10 @@
 namespace tint {
 namespace ast {
 
-constexpr const DecorationKind BindingDecoration::Kind;
-
 BindingDecoration::BindingDecoration(uint32_t val, const Source& source)
-    : Base(Kind, source), value_(val) {}
+    : Base(source), value_(val) {}
 
 BindingDecoration::~BindingDecoration() = default;
-
-bool BindingDecoration::IsKind(DecorationKind kind) const {
-  return kind == Kind || Base::IsKind(kind);
-}
-
-bool BindingDecoration::IsBinding() const {
-  return true;
-}
 
 void BindingDecoration::to_str(std::ostream& out, size_t indent) const {
   make_indent(out, indent);

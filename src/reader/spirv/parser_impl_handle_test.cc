@@ -1625,9 +1625,7 @@ INSTANTIATE_TEST_SUITE_P(
                 ScalarConstructor[not set]{4}
               }
             )
-          })"}
-
-        ));
+          })"}));
 
 INSTANTIATE_TEST_SUITE_P(
     ImageSampleExplicitLod,

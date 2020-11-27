@@ -15,6 +15,21 @@
 #include "src/ast/type/depth_texture_type.h"
 
 #include "src/ast/test_helper.h"
+#include "src/ast/type/access_control_type.h"
+#include "src/ast/type/alias_type.h"
+#include "src/ast/type/array_type.h"
+#include "src/ast/type/bool_type.h"
+#include "src/ast/type/f32_type.h"
+#include "src/ast/type/i32_type.h"
+#include "src/ast/type/matrix_type.h"
+#include "src/ast/type/pointer_type.h"
+#include "src/ast/type/sampled_texture_type.h"
+#include "src/ast/type/sampler_type.h"
+#include "src/ast/type/storage_texture_type.h"
+#include "src/ast/type/struct_type.h"
+#include "src/ast/type/texture_type.h"
+#include "src/ast/type/u32_type.h"
+#include "src/ast/type/vector_type.h"
 
 namespace tint {
 namespace ast {
@@ -25,26 +40,28 @@ using DepthTextureTypeTest = TestHelper;
 
 TEST_F(DepthTextureTypeTest, Is) {
   DepthTextureType d(TextureDimension::kCube);
-  EXPECT_FALSE(d.IsAccessControl());
-  EXPECT_FALSE(d.IsAlias());
-  EXPECT_FALSE(d.IsArray());
-  EXPECT_FALSE(d.IsBool());
-  EXPECT_FALSE(d.IsF32());
-  EXPECT_FALSE(d.IsI32());
-  EXPECT_FALSE(d.IsMatrix());
-  EXPECT_FALSE(d.IsPointer());
-  EXPECT_FALSE(d.IsSampler());
-  EXPECT_FALSE(d.IsStruct());
-  EXPECT_TRUE(d.IsTexture());
-  EXPECT_FALSE(d.IsU32());
-  EXPECT_FALSE(d.IsVector());
+  Type* ty = &d;
+  EXPECT_FALSE(ty->Is<ast::type::AccessControlType>());
+  EXPECT_FALSE(ty->Is<ast::type::AliasType>());
+  EXPECT_FALSE(ty->Is<ast::type::ArrayType>());
+  EXPECT_FALSE(ty->Is<ast::type::BoolType>());
+  EXPECT_FALSE(ty->Is<ast::type::F32Type>());
+  EXPECT_FALSE(ty->Is<ast::type::I32Type>());
+  EXPECT_FALSE(ty->Is<ast::type::MatrixType>());
+  EXPECT_FALSE(ty->Is<ast::type::PointerType>());
+  EXPECT_FALSE(ty->Is<ast::type::SamplerType>());
+  EXPECT_FALSE(ty->Is<ast::type::StructType>());
+  EXPECT_TRUE(ty->Is<ast::type::TextureType>());
+  EXPECT_FALSE(ty->Is<ast::type::U32Type>());
+  EXPECT_FALSE(ty->Is<ast::type::VectorType>());
 }
 
 TEST_F(DepthTextureTypeTest, IsTextureType) {
   DepthTextureType d(TextureDimension::kCube);
-  EXPECT_TRUE(d.IsDepth());
-  EXPECT_FALSE(d.IsSampled());
-  EXPECT_FALSE(d.IsStorage());
+  Type* ty = &d;
+  EXPECT_TRUE(ty->Is<ast::type::DepthTextureType>());
+  EXPECT_FALSE(ty->Is<ast::type::SampledTextureType>());
+  EXPECT_FALSE(ty->Is<ast::type::StorageTextureType>());
 }
 
 TEST_F(DepthTextureTypeTest, Dim) {

@@ -318,7 +318,7 @@ Expect<bool> ParserImpl::expect_global_decl() {
         return Failure::kErrored;
 
       auto* type = module_.unique_type(std::move(str.value));
-      register_constructed(type->AsStruct()->name(), type);
+      register_constructed(type->As<ast::type::StructType>()->name(), type);
       module_.AddConstructedType(type);
       return true;
     }
@@ -840,8 +840,8 @@ Expect<ParserImpl::TypedIdentifier> ParserImpl::expect_variable_ident_decl(
   for (auto* deco : access_decos) {
     // If we have an access control decoration then we take it and wrap our
     // type up with that decoration
-    ty = module_.create<ast::type::AccessControlType>(deco->AsAccess()->value(),
-                                                      ty);
+    ty = module_.create<ast::type::AccessControlType>(
+        deco->As<ast::AccessDecoration>()->value(), ty);
   }
 
   return TypedIdentifier{ty, ident.value, ident.source};
@@ -903,7 +903,7 @@ Maybe<ast::type::Type*> ParserImpl::type_alias() {
   auto* alias = module_.create<ast::type::AliasType>(name.value, type.value);
   register_constructed(name.value, alias);
 
-  return alias->AsAlias();
+  return alias->As<ast::type::AliasType>();
 }
 
 // type_decl
@@ -1753,10 +1753,10 @@ Expect<ast::CaseSelectorList> ParserImpl::expect_case_selectors() {
       return Failure::kErrored;
     if (!cond.matched)
       break;
-    if (!cond->IsInt())
+    if (!cond->Is<ast::IntLiteral>())
       return add_error(t, "invalid case selector must be an integer value");
 
-    selectors.push_back(cond.value->AsInt());
+    selectors.push_back(cond.value->As<ast::IntLiteral>());
   }
 
   if (selectors.empty())
@@ -2895,7 +2895,7 @@ std::vector<T*> ParserImpl::take_decorations(ast::DecorationList& in) {
   out.reserve(in.size());
   for (auto* deco : in) {
     if (deco->Is<T>()) {
-      out.emplace_back(ast::As<T>(deco));
+      out.emplace_back(deco->As<T>());
     } else {
       remaining.emplace_back(deco);
     }
@@ -2913,7 +2913,8 @@ Expect<std::vector<T*>> ParserImpl::cast_decorations(ast::DecorationList& in) {
 
   for (auto* deco : in) {
     std::stringstream msg;
-    msg << deco->GetKind() << " decoration type cannot be used for " << T::Kind;
+    msg << deco->GetKind() << " decoration type cannot be used for "
+        << T::Kind();
     add_error(deco->source(), msg.str());
     ok = false;
   }

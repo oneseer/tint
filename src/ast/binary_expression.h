@@ -48,9 +48,7 @@ enum class BinaryOp {
 };
 
 /// An binary expression
-class BinaryExpression : public Expression {
-  using Base = Expression;
-
+class BinaryExpression : public Derive<BinaryExpression, Expression> {
  public:
   /// Constructor
   BinaryExpression();
@@ -131,9 +129,6 @@ class BinaryExpression : public Expression {
   void set_rhs(Expression* rhs) { rhs_ = rhs; }
   /// @returns the right side expression
   Expression* rhs() const { return rhs_; }
-
-  /// @returns true if this is a op expression
-  bool IsBinary() const override;
 
   /// Clones this node and all transitive child nodes using the `CloneContext`
   /// `ctx`.

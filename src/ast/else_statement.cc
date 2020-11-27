@@ -37,10 +37,6 @@ ElseStatement::ElseStatement(ElseStatement&&) = default;
 
 ElseStatement::~ElseStatement() = default;
 
-bool ElseStatement::IsElse() const {
-  return true;
-}
-
 ElseStatement* ElseStatement::Clone(CloneContext* ctx) const {
   auto* cloned = ctx->mod->create<ElseStatement>(nullptr);
   CloneInto(ctx, cloned);

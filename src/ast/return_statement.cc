@@ -33,10 +33,6 @@ ReturnStatement::ReturnStatement(ReturnStatement&&) = default;
 
 ReturnStatement::~ReturnStatement() = default;
 
-bool ReturnStatement::IsReturn() const {
-  return true;
-}
-
 ReturnStatement* ReturnStatement::Clone(CloneContext* ctx) const {
   auto* cloned = ctx->mod->create<ReturnStatement>(kConstructForClone);
   CloneInto(ctx, cloned);

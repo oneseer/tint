@@ -21,13 +21,9 @@ namespace tint {
 namespace ast {
 
 StructBlockDecoration::StructBlockDecoration(const Source& source)
-    : StructDecoration(Kind, source) {}
+    : Base(source) {}
 
 StructBlockDecoration::~StructBlockDecoration() = default;
-
-bool StructBlockDecoration::IsBlock() const {
-  return true;
-}
 
 void StructBlockDecoration::to_str(std::ostream& out, size_t indent) const {
   make_indent(out, indent);

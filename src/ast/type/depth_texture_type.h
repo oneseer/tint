@@ -24,9 +24,7 @@ namespace ast {
 namespace type {
 
 /// A depth texture type.
-class DepthTextureType : public TextureType {
-  using Base = TextureType;
-
+class DepthTextureType : public Derive<DepthTextureType, TextureType> {
  public:
   /// Constructor
   /// @param dim the dimensionality of the texture
@@ -39,8 +37,6 @@ class DepthTextureType : public TextureType {
   /// Used by Clone() before calling CloneInto().
   explicit DepthTextureType(ConstructForClone);
 
-  /// @returns true if the type is a depth texture type
-  bool IsDepth() const override;
 
   /// @returns the name for this type
   std::string type_name() const override;

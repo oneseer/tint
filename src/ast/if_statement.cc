@@ -33,10 +33,6 @@ IfStatement::IfStatement(IfStatement&&) = default;
 
 IfStatement::~IfStatement() = default;
 
-bool IfStatement::IsIf() const {
-  return true;
-}
-
 IfStatement* IfStatement::Clone(CloneContext* ctx) const {
   auto* cloned = ctx->mod->create<IfStatement>(kConstructForClone);
   CloneInto(ctx, cloned);

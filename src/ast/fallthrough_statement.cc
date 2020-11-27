@@ -25,11 +25,9 @@ FallthroughStatement::FallthroughStatement() : Base() {}
 FallthroughStatement::FallthroughStatement(const Source& source)
     : Base(source) {}
 
-FallthroughStatement::~FallthroughStatement() = default;
+FallthroughStatement::FallthroughStatement(FallthroughStatement&&) = default;
 
-bool FallthroughStatement::IsFallthrough() const {
-  return true;
-}
+FallthroughStatement::~FallthroughStatement() = default;
 
 FallthroughStatement* FallthroughStatement::Clone(CloneContext* ctx) const {
   auto* cloned = ctx->mod->create<FallthroughStatement>();

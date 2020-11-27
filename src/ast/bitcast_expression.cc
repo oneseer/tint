@@ -20,7 +20,7 @@
 namespace tint {
 namespace ast {
 
-BitcastExpression::BitcastExpression() : Expression() {}
+BitcastExpression::BitcastExpression() : Base() {}
 
 BitcastExpression::BitcastExpression(type::Type* type, Expression* expr)
     : Base(), type_(type), expr_(expr) {}
@@ -32,10 +32,6 @@ BitcastExpression::BitcastExpression(const Source& source,
 
 BitcastExpression::BitcastExpression(BitcastExpression&&) = default;
 BitcastExpression::~BitcastExpression() = default;
-
-bool BitcastExpression::IsBitcast() const {
-  return true;
-}
 
 BitcastExpression* BitcastExpression::Clone(CloneContext* ctx) const {
   auto* cloned = ctx->mod->create<BitcastExpression>();

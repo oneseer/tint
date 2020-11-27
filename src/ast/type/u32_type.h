@@ -24,9 +24,7 @@ namespace ast {
 namespace type {
 
 /// A unsigned int 32 type.
-class U32Type : public Type {
-  using Base = Type;
-
+class U32Type : public Derive<U32Type, Type> {
  public:
   /// Constructor
   U32Type();
@@ -39,8 +37,6 @@ class U32Type : public Type {
   U32Type(U32Type&&);
   ~U32Type() override;
 
-  /// @returns true if the type is a u32 type
-  bool IsU32() const override;
 
   /// @returns the name for th type
   std::string type_name() const override;

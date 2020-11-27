@@ -28,35 +28,20 @@ class StageDecoration;
 class WorkgroupDecoration;
 
 /// A decoration attached to a function
-class FunctionDecoration : public Decoration {
-  using Base = Decoration;
-
+class FunctionDecoration : public Derive<FunctionDecoration, Decoration> {
  public:
-  /// The kind of decoration that this type represents
-  static constexpr const DecorationKind Kind = DecorationKind::kFunction;
-
   ~FunctionDecoration() override;
 
-  /// @param kind the decoration kind
-  /// @return true if this Decoration is of the (or derives from) the given
-  /// kind.
-  bool IsKind(DecorationKind kind) const override;
+  /// @return the decoration kind
+  DecorationKind GetKind() override;
 
-  /// @returns true if this is a stage decoration
-  virtual bool IsStage() const;
-  /// @returns true if this is a workgroup decoration
-  virtual bool IsWorkgroup() const;
-
-  /// @returns the decoration as a stage decoration
-  const StageDecoration* AsStage() const;
-  /// @returns the decoration as a workgroup decoration
-  const WorkgroupDecoration* AsWorkgroup() const;
+  /// @return the decoration kind
+  static DecorationKind Kind();
 
  protected:
   /// Constructor
-  /// @param kind the decoration kind
   /// @param source the source of this decoration
-  FunctionDecoration(DecorationKind kind, const Source& source);
+  explicit FunctionDecoration(const Source& source);
 
   /// Constructor that does not initialize any fields.
   /// Used by Clone() before calling CloneInto().

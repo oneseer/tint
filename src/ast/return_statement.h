@@ -25,9 +25,7 @@ namespace tint {
 namespace ast {
 
 /// A return statement
-class ReturnStatement : public Statement {
-  using Base = Statement;
-
+class ReturnStatement : public Derive<ReturnStatement, Statement> {
  public:
   /// Constructor
   ReturnStatement();
@@ -57,9 +55,6 @@ class ReturnStatement : public Statement {
   Expression* value() const { return value_; }
   /// @returns true if the return has a value
   bool has_value() const { return value_ != nullptr; }
-
-  /// @returns true if this is a return statement
-  bool IsReturn() const override;
 
   /// Clones this node and all transitive child nodes using the `CloneContext`
   /// `ctx`.

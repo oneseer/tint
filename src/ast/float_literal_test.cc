@@ -14,8 +14,13 @@
 
 #include "src/ast/float_literal.h"
 
+#include "src/ast/bool_literal.h"
+#include "src/ast/int_literal.h"
+#include "src/ast/null_literal.h"
+#include "src/ast/sint_literal.h"
 #include "src/ast/test_helper.h"
 #include "src/ast/type/f32_type.h"
+#include "src/ast/uint_literal.h"
 
 namespace tint {
 namespace ast {
@@ -26,19 +31,20 @@ using FloatLiteralTest = TestHelper;
 TEST_F(FloatLiteralTest, Value) {
   ast::type::F32Type f32;
   FloatLiteral f{&f32, 47.2f};
-  ASSERT_TRUE(f.IsFloat());
+  ASSERT_TRUE(f.Is<ast::FloatLiteral>());
   EXPECT_EQ(f.value(), 47.2f);
 }
 
 TEST_F(FloatLiteralTest, Is) {
   ast::type::F32Type f32;
-  FloatLiteral f{&f32, 42.f};
-  EXPECT_FALSE(f.IsBool());
-  EXPECT_FALSE(f.IsSint());
-  EXPECT_FALSE(f.IsInt());
-  EXPECT_TRUE(f.IsFloat());
-  EXPECT_FALSE(f.IsUint());
-  EXPECT_FALSE(f.IsNull());
+  FloatLiteral literal{&f32, 42.f};
+  Literal* f = &literal;
+  EXPECT_FALSE(f->Is<ast::BoolLiteral>());
+  EXPECT_FALSE(f->Is<ast::SintLiteral>());
+  EXPECT_FALSE(f->Is<ast::IntLiteral>());
+  EXPECT_TRUE(f->Is<ast::FloatLiteral>());
+  EXPECT_FALSE(f->Is<ast::UintLiteral>());
+  EXPECT_FALSE(f->Is<ast::NullLiteral>());
 }
 
 TEST_F(FloatLiteralTest, ToStr) {

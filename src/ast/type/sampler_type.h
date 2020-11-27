@@ -34,9 +34,7 @@ enum class SamplerKind {
 std::ostream& operator<<(std::ostream& out, SamplerKind kind);
 
 /// A sampler type.
-class SamplerType : public Type {
-  using Base = Type;
-
+class SamplerType : public Derive<SamplerType, Type> {
  public:
   /// Constructor
   /// @param kind the kind of sampler
@@ -50,8 +48,6 @@ class SamplerType : public Type {
   SamplerType(SamplerType&&);
   ~SamplerType() override;
 
-  /// @returns true if the type is a sampler type
-  bool IsSampler() const override;
 
   /// @returns the sampler type
   SamplerKind kind() const { return kind_; }

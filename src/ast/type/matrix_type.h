@@ -24,9 +24,7 @@ namespace ast {
 namespace type {
 
 /// A matrix type
-class MatrixType : public Type {
-  using Base = Type;
-
+class MatrixType : public Derive<MatrixType, Type> {
  public:
   /// Constructor
   /// @param subtype type matrix type
@@ -39,11 +37,8 @@ class MatrixType : public Type {
   explicit MatrixType(ConstructForClone);
 
   /// Move constructor
-  MatrixType(MatrixType&&) = default;
+  MatrixType(MatrixType&&);
   ~MatrixType() override;
-
-  /// @returns true if the type is a matrix type
-  bool IsMatrix() const override;
 
   /// @returns the type of the matrix
   Type* type() const { return subtype_; }

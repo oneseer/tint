@@ -24,9 +24,8 @@ namespace ast {
 namespace type {
 
 /// A multisampled texture type.
-class MultisampledTextureType : public TextureType {
-  using Base = TextureType;
-
+class MultisampledTextureType
+    : public Derive<MultisampledTextureType, TextureType> {
  public:
   /// Constructor
   /// @param dim the dimensionality of the texture
@@ -41,8 +40,6 @@ class MultisampledTextureType : public TextureType {
   MultisampledTextureType(MultisampledTextureType&&);
   ~MultisampledTextureType() override;
 
-  /// @returns true if the type is a sampled texture type
-  bool IsMultisampled() const override;
 
   /// @returns the subtype of the sampled texture
   Type* type() const { return type_; }

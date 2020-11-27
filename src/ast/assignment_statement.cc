@@ -20,23 +20,19 @@
 namespace tint {
 namespace ast {
 
-AssignmentStatement::AssignmentStatement() : Statement() {}
+AssignmentStatement::AssignmentStatement() : Base() {}
 
 AssignmentStatement::AssignmentStatement(Expression* lhs, Expression* rhs)
-    : Statement(), lhs_(lhs), rhs_(rhs) {}
+    : Base(), lhs_(lhs), rhs_(rhs) {}
 
 AssignmentStatement::AssignmentStatement(const Source& source,
                                          Expression* lhs,
                                          Expression* rhs)
-    : Statement(source), lhs_(lhs), rhs_(rhs) {}
+    : Base(source), lhs_(lhs), rhs_(rhs) {}
 
 AssignmentStatement::AssignmentStatement(AssignmentStatement&&) = default;
 
 AssignmentStatement::~AssignmentStatement() = default;
-
-bool AssignmentStatement::IsAssign() const {
-  return true;
-}
 
 AssignmentStatement* AssignmentStatement::Clone(CloneContext* ctx) const {
   auto* cloned = ctx->mod->create<AssignmentStatement>();

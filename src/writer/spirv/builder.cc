@@ -27,13 +27,18 @@
 #include "src/ast/bitcast_expression.h"
 #include "src/ast/block_statement.h"
 #include "src/ast/bool_literal.h"
+#include "src/ast/break_statement.h"
 #include "src/ast/builtin_decoration.h"
 #include "src/ast/call_expression.h"
 #include "src/ast/call_statement.h"
 #include "src/ast/case_statement.h"
+#include "src/ast/constant_id_decoration.h"
 #include "src/ast/constructor_expression.h"
+#include "src/ast/continue_statement.h"
 #include "src/ast/decorated_variable.h"
+#include "src/ast/discard_statement.h"
 #include "src/ast/else_statement.h"
+#include "src/ast/fallthrough_statement.h"
 #include "src/ast/float_literal.h"
 #include "src/ast/identifier_expression.h"
 #include "src/ast/if_statement.h"
@@ -52,6 +57,7 @@
 #include "src/ast/switch_statement.h"
 #include "src/ast/type/access_control_type.h"
 #include "src/ast/type/array_type.h"
+#include "src/ast/type/bool_type.h"
 #include "src/ast/type/depth_texture_type.h"
 #include "src/ast/type/f32_type.h"
 #include "src/ast/type/i32_type.h"
@@ -107,7 +113,7 @@ uint32_t pipeline_stage_to_execution_model(ast::PipelineStage stage) {
 }
 
 bool LastIsFallthrough(const ast::BlockStatement* stmts) {
-  return !stmts->empty() && stmts->last()->IsFallthrough();
+  return !stmts->empty() && stmts->last()->Is<ast::FallthroughStatement>();
 }
 
 // A terminator is anything which will case a SPIR-V terminator to be emitted.
@@ -119,8 +125,11 @@ bool LastIsTerminator(const ast::BlockStatement* stmts) {
   }
 
   auto* last = stmts->last();
-  return last->IsBreak() || last->IsContinue() || last->IsDiscard() ||
-         last->IsReturn() || last->IsFallthrough();
+  return last->Is<ast::BreakStatement>() ||
+         last->Is<ast::ContinueStatement>() ||
+         last->Is<ast::DiscardStatement>() ||
+         last->Is<ast::ReturnStatement>() ||
+         last->Is<ast::FallthroughStatement>();
 }
 
 uint32_t IndexFromName(char name) {
@@ -146,10 +155,10 @@ uint32_t IndexFromName(char name) {
 /// @param type the given type, which must not be null
 /// @returns the nested matrix type, or nullptr if none
 ast::type::MatrixType* GetNestedMatrixType(ast::type::Type* type) {
-  while (type->IsArray()) {
-    type = type->AsArray()->type();
+  while (auto* arr = type->As<ast::type::ArrayType>()) {
+    type = arr->type();
   }
-  return type->IsMatrix() ? type->AsMatrix() : nullptr;
+  return type->As<ast::type::MatrixType>();
 }
 
 uint32_t intrinsic_to_glsl_method(ast::type::Type* type,
@@ -477,29 +486,30 @@ bool Builder::GenerateExecutionModes(ast::Function* func, uint32_t id) {
 }
 
 uint32_t Builder::GenerateExpression(ast::Expression* expr) {
-  if (expr->IsArrayAccessor()) {
-    return GenerateAccessorExpression(expr->AsArrayAccessor());
+  if (auto* e = expr->As<ast::ArrayAccessorExpression>()) {
+    return GenerateAccessorExpression(e);
   }
-  if (expr->IsBinary()) {
-    return GenerateBinaryExpression(expr->AsBinary());
+  if (auto* e = expr->As<ast::BinaryExpression>()) {
+    return GenerateBinaryExpression(e);
   }
-  if (expr->IsBitcast()) {
-    return GenerateBitcastExpression(expr->AsBitcast());
+  if (auto* e = expr->As<ast::BitcastExpression>()) {
+    return GenerateBitcastExpression(e);
   }
-  if (expr->IsCall()) {
-    return GenerateCallExpression(expr->AsCall());
+  if (auto* e = expr->As<ast::CallExpression>()) {
+    return GenerateCallExpression(e);
   }
-  if (expr->IsConstructor()) {
-    return GenerateConstructorExpression(nullptr, expr->AsConstructor(), false);
+  if (auto* e = expr->As<ast::ConstructorExpression>()) {
+    return GenerateConstructorExpression(nullptr, e, false);
   }
-  if (expr->IsIdentifier()) {
-    return GenerateIdentifierExpression(expr->AsIdentifier());
+  if (auto* e = expr->As<ast::IdentifierExpression>()) {
+    return GenerateIdentifierExpression(e);
   }
-  if (expr->IsMemberAccessor()) {
-    return GenerateAccessorExpression(expr->AsMemberAccessor());
+  if (auto* e = expr->As<ast::MemberAccessorExpression>()) {
+    return GenerateAccessorExpression(
+        expr->As<ast::MemberAccessorExpression>());
   }
-  if (expr->IsUnaryOp()) {
-    return GenerateUnaryOpExpression(expr->AsUnaryOp());
+  if (auto* e = expr->As<ast::UnaryOpExpression>()) {
+    return GenerateUnaryOpExpression(e);
   }
 
   error_ = "unknown expression type: " + expr->str();
@@ -665,13 +675,13 @@ void Builder::GenerateStore(uint32_t to, uint32_t from) {
 bool Builder::GenerateGlobalVariable(ast::Variable* var) {
   uint32_t init_id = 0;
   if (var->has_constructor()) {
-    if (!var->constructor()->IsConstructor()) {
+    if (!var->constructor()->Is<ast::ConstructorExpression>()) {
       error_ = "scalar constructor expected";
       return false;
     }
 
     init_id = GenerateConstructorExpression(
-        var, var->constructor()->AsConstructor(), true);
+        var, var->constructor()->As<ast::ConstructorExpression>(), true);
     if (init_id == 0) {
       return false;
     }
@@ -714,10 +724,10 @@ bool Builder::GenerateGlobalVariable(ast::Variable* var) {
                      Operand::Int(ConvertStorageClass(sc))};
   if (var->has_constructor()) {
     ops.push_back(Operand::Int(init_id));
-  } else if (type->IsTexture()) {
+  } else if (auto* tex = type->As<ast::type::TextureType>()) {
     // Decorate storage texture variables with NonRead/Writeable if needed.
-    if (type->AsTexture()->IsStorage()) {
-      switch (type->AsTexture()->AsStorage()->access()) {
+    if (auto* storage = tex->As<ast::type::StorageTextureType>()) {
+      switch (storage->access()) {
         case ast::AccessControl::kWriteOnly:
           push_annot(
               spv::Op::OpDecorate,
@@ -732,7 +742,7 @@ bool Builder::GenerateGlobalVariable(ast::Variable* var) {
           break;
       }
     }
-  } else if (!type->IsSampler()) {
+  } else if (!type->Is<ast::type::SamplerType>()) {
     // Certain cases require us to generate a constructor value.
     //
     // 1- ConstantId's must be attached to the OpConstant, if we have a
@@ -740,17 +750,18 @@ bool Builder::GenerateGlobalVariable(ast::Variable* var) {
     //    one
     // 2- If we don't have a constructor and we're an Output or Private variable
     //    then WGSL requires an initializer.
-    if (var->IsDecorated() && var->AsDecorated()->HasConstantIdDecoration()) {
-      if (type->IsF32()) {
+    if (var->Is<ast::DecoratedVariable>() &&
+        var->As<ast::DecoratedVariable>()->HasConstantIdDecoration()) {
+      if (type->Is<ast::type::F32Type>()) {
         ast::FloatLiteral l(type, 0.0f);
         init_id = GenerateLiteralIfNeeded(var, &l);
-      } else if (type->IsU32()) {
+      } else if (type->Is<ast::type::U32Type>()) {
         ast::UintLiteral l(type, 0);
         init_id = GenerateLiteralIfNeeded(var, &l);
-      } else if (type->IsI32()) {
+      } else if (type->Is<ast::type::I32Type>()) {
         ast::SintLiteral l(type, 0);
         init_id = GenerateLiteralIfNeeded(var, &l);
-      } else if (type->IsBool()) {
+      } else if (type->Is<ast::type::BoolType>()) {
         ast::BoolLiteral l(type, false);
         init_id = GenerateLiteralIfNeeded(var, &l);
       } else {
@@ -775,26 +786,26 @@ bool Builder::GenerateGlobalVariable(ast::Variable* var) {
 
   push_type(spv::Op::OpVariable, std::move(ops));
 
-  if (var->IsDecorated()) {
-    for (auto* deco : var->AsDecorated()->decorations()) {
-      if (deco->IsBuiltin()) {
+  if (auto* decorated = var->As<ast::DecoratedVariable>()) {
+    for (auto* deco : decorated->decorations()) {
+      if (auto* builtin = deco->As<ast::BuiltinDecoration>()) {
         push_annot(spv::Op::OpDecorate,
                    {Operand::Int(var_id), Operand::Int(SpvDecorationBuiltIn),
-                    Operand::Int(ConvertBuiltin(deco->AsBuiltin()->value()))});
-      } else if (deco->IsLocation()) {
+                    Operand::Int(ConvertBuiltin(builtin->value()))});
+      } else if (auto* location = deco->As<ast::LocationDecoration>()) {
         push_annot(spv::Op::OpDecorate,
                    {Operand::Int(var_id), Operand::Int(SpvDecorationLocation),
-                    Operand::Int(deco->AsLocation()->value())});
-      } else if (deco->IsBinding()) {
+                    Operand::Int(location->value())});
+      } else if (auto* binding = deco->As<ast::BindingDecoration>()) {
         push_annot(spv::Op::OpDecorate,
                    {Operand::Int(var_id), Operand::Int(SpvDecorationBinding),
-                    Operand::Int(deco->AsBinding()->value())});
-      } else if (deco->IsSet()) {
+                    Operand::Int(binding->value())});
+      } else if (auto* set = deco->As<ast::SetDecoration>()) {
         push_annot(
             spv::Op::OpDecorate,
             {Operand::Int(var_id), Operand::Int(SpvDecorationDescriptorSet),
-             Operand::Int(deco->AsSet()->value())});
-      } else if (deco->IsConstantId()) {
+             Operand::Int(set->value())});
+      } else if (deco->Is<ast::ConstantIdDecoration>()) {
         // Spec constants are handled elsewhere
       } else {
         error_ = "unknown decoration";
@@ -817,9 +828,9 @@ bool Builder::GenerateArrayAccessor(ast::ArrayAccessorExpression* expr,
 
   // If the source is a pointer we access chain into it. We also access chain
   // into an array of non-scalar types.
-  if (info->source_type->IsPointer() ||
-      (info->source_type->IsArray() &&
-       !info->source_type->AsArray()->type()->is_scalar())) {
+  if (info->source_type->Is<ast::type::PointerType>() ||
+      (info->source_type->Is<ast::type::ArrayType>() &&
+       !info->source_type->As<ast::type::ArrayType>()->type()->is_scalar())) {
     info->access_chain_indices.push_back(idx_id);
     info->source_type = expr->result_type();
     return true;
@@ -851,15 +862,15 @@ bool Builder::GenerateMemberAccessor(ast::MemberAccessorExpression* expr,
 
   // If the data_type is a structure we're accessing a member, if it's a
   // vector we're accessing a swizzle.
-  if (data_type->IsStruct()) {
-    if (!info->source_type->IsPointer()) {
+  if (data_type->Is<ast::type::StructType>()) {
+    if (!info->source_type->Is<ast::type::PointerType>()) {
       error_ =
           "Attempting to access a struct member on a non-pointer. Something is "
           "wrong";
       return false;
     }
 
-    auto* strct = data_type->AsStruct()->impl();
+    auto* strct = data_type->As<ast::type::StructType>()->impl();
     auto name = expr->member()->name();
 
     uint32_t i = 0;
@@ -879,7 +890,7 @@ bool Builder::GenerateMemberAccessor(ast::MemberAccessorExpression* expr,
     return true;
   }
 
-  if (!data_type->IsVector()) {
+  if (!data_type->Is<ast::type::VectorType>()) {
     error_ = "Member accessor without a struct or vector. Something is wrong";
     return false;
   }
@@ -893,7 +904,7 @@ bool Builder::GenerateMemberAccessor(ast::MemberAccessorExpression* expr,
       return false;
     }
 
-    if (info->source_type->IsPointer()) {
+    if (info->source_type->Is<ast::type::PointerType>()) {
       auto idx_id = GenerateU32Literal(val);
       if (idx_id == 0) {
         return 0;
@@ -974,7 +985,8 @@ bool Builder::GenerateMemberAccessor(ast::MemberAccessorExpression* expr,
 }
 
 uint32_t Builder::GenerateAccessorExpression(ast::Expression* expr) {
-  assert(expr->IsArrayAccessor() || expr->IsMemberAccessor());
+  assert(expr->Is<ast::ArrayAccessorExpression>() ||
+         expr->Is<ast::MemberAccessorExpression>());
 
   // Gather a list of all the member and array accessors that are in this chain.
   // The list is built in reverse order as that's the order we need to access
@@ -982,12 +994,12 @@ uint32_t Builder::GenerateAccessorExpression(ast::Expression* expr) {
   std::vector<ast::Expression*> accessors;
   ast::Expression* source = expr;
   while (true) {
-    if (source->IsArrayAccessor()) {
+    if (auto* array = source->As<ast::ArrayAccessorExpression>()) {
       accessors.insert(accessors.begin(), source);
-      source = source->AsArrayAccessor()->array();
-    } else if (source->IsMemberAccessor()) {
+      source = array->array();
+    } else if (auto* member = source->As<ast::MemberAccessorExpression>()) {
       accessors.insert(accessors.begin(), source);
-      source = source->AsMemberAccessor()->structure();
+      source = member->structure();
     } else {
       break;
     }
@@ -1003,13 +1015,12 @@ uint32_t Builder::GenerateAccessorExpression(ast::Expression* expr) {
   // If our initial access is into an array of non-scalar types, and that array
   // is not a pointer, then we need to load that array into a variable in order
   // to access chain into the array.
-  if (accessors[0]->IsArrayAccessor()) {
-    auto* ary_res_type =
-        accessors[0]->AsArrayAccessor()->array()->result_type();
+  if (auto* accessor = accessors[0]->As<ast::ArrayAccessorExpression>()) {
+    auto* ary_res_type = accessor->array()->result_type();
 
-    if (!ary_res_type->IsPointer() &&
-        (ary_res_type->IsArray() &&
-         !ary_res_type->AsArray()->type()->is_scalar())) {
+    if (!ary_res_type->Is<ast::type::PointerType>() &&
+        (ary_res_type->Is<ast::type::ArrayType>() &&
+         !ary_res_type->As<ast::type::ArrayType>()->type()->is_scalar())) {
       ast::type::PointerType ptr(ary_res_type, ast::StorageClass::kFunction);
       auto result_type_id = GenerateTypeIfNeeded(&ptr);
       if (result_type_id == 0) {
@@ -1036,12 +1047,12 @@ uint32_t Builder::GenerateAccessorExpression(ast::Expression* expr) {
 
   std::vector<uint32_t> access_chain_indices;
   for (auto* accessor : accessors) {
-    if (accessor->IsArrayAccessor()) {
-      if (!GenerateArrayAccessor(accessor->AsArrayAccessor(), &info)) {
+    if (auto* array = accessor->As<ast::ArrayAccessorExpression>()) {
+      if (!GenerateArrayAccessor(array, &info)) {
         return 0;
       }
-    } else if (accessor->IsMemberAccessor()) {
-      if (!GenerateMemberAccessor(accessor->AsMemberAccessor(), &info)) {
+    } else if (auto* member = accessor->As<ast::MemberAccessorExpression>()) {
+      if (!GenerateMemberAccessor(member, &info)) {
         return 0;
       }
 
@@ -1085,7 +1096,7 @@ uint32_t Builder::GenerateIdentifierExpression(
 }
 
 uint32_t Builder::GenerateLoadIfNeeded(ast::type::Type* type, uint32_t id) {
-  if (!type->IsPointer()) {
+  if (!type->Is<ast::type::PointerType>()) {
     return id;
   }
 
@@ -1150,12 +1161,11 @@ uint32_t Builder::GenerateConstructorExpression(
     ast::Variable* var,
     ast::ConstructorExpression* expr,
     bool is_global_init) {
-  if (expr->IsScalarConstructor()) {
-    return GenerateLiteralIfNeeded(var, expr->AsScalarConstructor()->literal());
+  if (auto* c = expr->As<ast::ScalarConstructorExpression>()) {
+    return GenerateLiteralIfNeeded(var, c->literal());
   }
-  if (expr->IsTypeConstructor()) {
-    return GenerateTypeConstructorExpression(expr->AsTypeConstructor(),
-                                             is_global_init);
+  if (auto* c = expr->As<ast::TypeConstructorExpression>()) {
+    return GenerateTypeConstructorExpression(c, is_global_init);
   }
 
   error_ = "unknown constructor expression";
@@ -1163,19 +1173,20 @@ uint32_t Builder::GenerateConstructorExpression(
 }
 
 bool Builder::is_constructor_const(ast::Expression* expr, bool is_global_init) {
-  if (!expr->IsConstructor()) {
+  auto* constructor = expr->As<ast::ConstructorExpression>();
+  if (constructor == nullptr) {
     return false;
   }
-  if (expr->AsConstructor()->IsScalarConstructor()) {
+  if (constructor->Is<ast::ScalarConstructorExpression>()) {
     return true;
   }
 
-  auto* tc = expr->AsConstructor()->AsTypeConstructor();
+  auto* tc = constructor->As<ast::TypeConstructorExpression>();
   auto* result_type = tc->type()->UnwrapAll();
   for (size_t i = 0; i < tc->values().size(); ++i) {
     auto* e = tc->values()[i];
 
-    if (!e->IsConstructor()) {
+    if (!e->Is<ast::ConstructorExpression>()) {
       if (is_global_init) {
         error_ = "constructor must be a constant expression";
         return false;
@@ -1189,25 +1200,25 @@ bool Builder::is_constructor_const(ast::Expression* expr, bool is_global_init) {
       return false;
     }
 
-    if (result_type->IsVector() && !e->AsConstructor()->IsScalarConstructor()) {
+    auto* sc = e->As<ast::ScalarConstructorExpression>();
+    if (result_type->Is<ast::type::VectorType>() && sc == nullptr) {
       return false;
     }
 
     // This should all be handled by |is_constructor_const| call above
-    if (!e->AsConstructor()->IsScalarConstructor()) {
+    if (sc == nullptr) {
       continue;
     }
 
-    auto* sc = e->AsConstructor()->AsScalarConstructor();
     ast::type::Type* subtype = result_type->UnwrapAll();
-    if (subtype->IsVector()) {
-      subtype = subtype->AsVector()->type()->UnwrapAll();
-    } else if (subtype->IsMatrix()) {
-      subtype = subtype->AsMatrix()->type()->UnwrapAll();
-    } else if (subtype->IsArray()) {
-      subtype = subtype->AsArray()->type()->UnwrapAll();
-    } else if (subtype->IsStruct()) {
-      subtype = subtype->AsStruct()->impl()->members()[i]->type()->UnwrapAll();
+    if (auto* vec = subtype->As<ast::type::VectorType>()) {
+      subtype = vec->type()->UnwrapAll();
+    } else if (auto* mat = subtype->As<ast::type::MatrixType>()) {
+      subtype = mat->type()->UnwrapAll();
+    } else if (auto* arr = subtype->As<ast::type::ArrayType>()) {
+      subtype = arr->type()->UnwrapAll();
+    } else if (auto* str = subtype->As<ast::type::StructType>()) {
+      subtype = str->impl()->members()[i]->type()->UnwrapAll();
     }
     if (subtype != sc->result_type()->UnwrapAll()) {
       return false;
@@ -1238,12 +1249,14 @@ uint32_t Builder::GenerateTypeConstructorExpression(
 
   bool can_cast_or_copy = result_type->is_scalar();
 
-  if (result_type->IsVector() && result_type->AsVector()->type()->is_scalar()) {
+  if (result_type->Is<ast::type::VectorType>() &&
+      result_type->As<ast::type::VectorType>()->type()->is_scalar()) {
     auto* value_type = values[0]->result_type()->UnwrapAll();
     can_cast_or_copy =
-        (value_type->IsVector() &&
-         value_type->AsVector()->type()->is_scalar() &&
-         result_type->AsVector()->size() == value_type->AsVector()->size());
+        (value_type->Is<ast::type::VectorType>() &&
+         value_type->As<ast::type::VectorType>()->type()->is_scalar() &&
+         result_type->As<ast::type::VectorType>()->size() ==
+             value_type->As<ast::type::VectorType>()->size());
   }
   if (can_cast_or_copy) {
     return GenerateCastOrCopyOrPassthrough(result_type, values[0]);
@@ -1257,16 +1270,16 @@ uint32_t Builder::GenerateTypeConstructorExpression(
   bool result_is_constant_composite = constructor_is_const;
   bool result_is_spec_composite = false;
 
-  if (result_type->IsVector()) {
-    result_type = result_type->AsVector()->type();
+  if (auto* vec = result_type->As<ast::type::VectorType>()) {
+    result_type = vec->type();
   }
 
   OperandList ops;
   for (auto* e : values) {
     uint32_t id = 0;
     if (constructor_is_const) {
-      id = GenerateConstructorExpression(nullptr, e->AsConstructor(),
-                                         is_global_init);
+      id = GenerateConstructorExpression(
+          nullptr, e->As<ast::ConstructorExpression>(), is_global_init);
     } else {
       id = GenerateExpression(e);
       id = GenerateLoadIfNeeded(e->result_type(), id);
@@ -1279,8 +1292,9 @@ uint32_t Builder::GenerateTypeConstructorExpression(
     // If the result and value types are the same we can just use the object.
     // If the result is not a vector then we should have validated that the
     // value type is a correctly sized vector so we can just use it directly.
-    if (result_type == value_type || result_type->IsMatrix() ||
-        result_type->IsArray() || result_type->IsStruct()) {
+    if (result_type == value_type || result_type->Is<ast::type::MatrixType>() ||
+        result_type->Is<ast::type::ArrayType>() ||
+        result_type->Is<ast::type::StructType>()) {
       out << "_" << id;
 
       ops.push_back(Operand::Int(id));
@@ -1305,8 +1319,7 @@ uint32_t Builder::GenerateTypeConstructorExpression(
     //
     // For cases 1 and 2, if the type is different we also may need to insert
     // a type cast.
-    if (value_type->IsVector()) {
-      auto* vec = value_type->AsVector();
+    if (auto* vec = value_type->As<ast::type::VectorType>()) {
       auto* vec_type = vec->type();
 
       auto value_type_id = GenerateTypeIfNeeded(vec_type);
@@ -1392,29 +1405,40 @@ uint32_t Builder::GenerateCastOrCopyOrPassthrough(ast::type::Type* to_type,
   auto* from_type = from_expr->result_type()->UnwrapPtrIfNeeded();
 
   spv::Op op = spv::Op::OpNop;
-  if ((from_type->IsI32() && to_type->IsF32()) ||
+  if ((from_type->Is<ast::type::I32Type>() &&
+       to_type->Is<ast::type::F32Type>()) ||
       (from_type->is_signed_integer_vector() && to_type->is_float_vector())) {
     op = spv::Op::OpConvertSToF;
-  } else if ((from_type->IsU32() && to_type->IsF32()) ||
+  } else if ((from_type->Is<ast::type::U32Type>() &&
+              to_type->Is<ast::type::F32Type>()) ||
              (from_type->is_unsigned_integer_vector() &&
               to_type->is_float_vector())) {
     op = spv::Op::OpConvertUToF;
-  } else if ((from_type->IsF32() && to_type->IsI32()) ||
+  } else if ((from_type->Is<ast::type::F32Type>() &&
+              to_type->Is<ast::type::I32Type>()) ||
              (from_type->is_float_vector() &&
               to_type->is_signed_integer_vector())) {
     op = spv::Op::OpConvertFToS;
-  } else if ((from_type->IsF32() && to_type->IsU32()) ||
+  } else if ((from_type->Is<ast::type::F32Type>() &&
+              to_type->Is<ast::type::U32Type>()) ||
              (from_type->is_float_vector() &&
               to_type->is_unsigned_integer_vector())) {
     op = spv::Op::OpConvertFToU;
-  } else if ((from_type->IsBool() && to_type->IsBool()) ||
-             (from_type->IsU32() && to_type->IsU32()) ||
-             (from_type->IsI32() && to_type->IsI32()) ||
-             (from_type->IsF32() && to_type->IsF32()) ||
-             (from_type->IsVector() && (from_type == to_type))) {
+  } else if ((from_type->Is<ast::type::BoolType>() &&
+              to_type->Is<ast::type::BoolType>()) ||
+             (from_type->Is<ast::type::U32Type>() &&
+              to_type->Is<ast::type::U32Type>()) ||
+             (from_type->Is<ast::type::I32Type>() &&
+              to_type->Is<ast::type::I32Type>()) ||
+             (from_type->Is<ast::type::F32Type>() &&
+              to_type->Is<ast::type::F32Type>()) ||
+             (from_type->Is<ast::type::VectorType>() &&
+              (from_type == to_type))) {
     return val_id;
-  } else if ((from_type->IsI32() && to_type->IsU32()) ||
-             (from_type->IsU32() && to_type->IsI32()) ||
+  } else if ((from_type->Is<ast::type::I32Type>() &&
+              to_type->Is<ast::type::U32Type>()) ||
+             (from_type->Is<ast::type::U32Type>() &&
+              to_type->Is<ast::type::I32Type>()) ||
              (from_type->is_signed_integer_vector() &&
               to_type->is_unsigned_integer_vector()) ||
              (from_type->is_unsigned_integer_vector() &&
@@ -1442,8 +1466,8 @@ uint32_t Builder::GenerateLiteralIfNeeded(ast::Variable* var,
 
   auto name = lit->name();
   bool is_spec_constant = false;
-  if (var && var->IsDecorated() &&
-      var->AsDecorated()->HasConstantIdDecoration()) {
+  if (var && var->Is<ast::DecoratedVariable>() &&
+      var->As<ast::DecoratedVariable>()->HasConstantIdDecoration()) {
     name = "__spec" + name;
     is_spec_constant = true;
   }
@@ -1457,13 +1481,14 @@ uint32_t Builder::GenerateLiteralIfNeeded(ast::Variable* var,
   auto result_id = result.to_i();
 
   if (is_spec_constant) {
-    push_annot(spv::Op::OpDecorate,
-               {Operand::Int(result_id), Operand::Int(SpvDecorationSpecId),
-                Operand::Int(var->AsDecorated()->constant_id())});
+    push_annot(
+        spv::Op::OpDecorate,
+        {Operand::Int(result_id), Operand::Int(SpvDecorationSpecId),
+         Operand::Int(var->As<ast::DecoratedVariable>()->constant_id())});
   }
 
-  if (lit->IsBool()) {
-    if (lit->AsBool()->IsTrue()) {
+  if (auto* l = lit->As<ast::BoolLiteral>()) {
+    if (l->IsTrue()) {
       push_type(is_spec_constant ? spv::Op::OpSpecConstantTrue
                                  : spv::Op::OpConstantTrue,
                 {Operand::Int(type_id), result});
@@ -1472,19 +1497,16 @@ uint32_t Builder::GenerateLiteralIfNeeded(ast::Variable* var,
                                  : spv::Op::OpConstantFalse,
                 {Operand::Int(type_id), result});
     }
-  } else if (lit->IsSint()) {
-    push_type(
-        is_spec_constant ? spv::Op::OpSpecConstant : spv::Op::OpConstant,
-        {Operand::Int(type_id), result, Operand::Int(lit->AsSint()->value())});
-  } else if (lit->IsUint()) {
-    push_type(
-        is_spec_constant ? spv::Op::OpSpecConstant : spv::Op::OpConstant,
-        {Operand::Int(type_id), result, Operand::Int(lit->AsUint()->value())});
-  } else if (lit->IsFloat()) {
+  } else if (auto* sl = lit->As<ast::SintLiteral>()) {
     push_type(is_spec_constant ? spv::Op::OpSpecConstant : spv::Op::OpConstant,
-              {Operand::Int(type_id), result,
-               Operand::Float(lit->AsFloat()->value())});
-  } else if (lit->IsNull()) {
+              {Operand::Int(type_id), result, Operand::Int(sl->value())});
+  } else if (auto* ul = lit->As<ast::UintLiteral>()) {
+    push_type(is_spec_constant ? spv::Op::OpSpecConstant : spv::Op::OpConstant,
+              {Operand::Int(type_id), result, Operand::Int(ul->value())});
+  } else if (auto* fl = lit->As<ast::FloatLiteral>()) {
+    push_type(is_spec_constant ? spv::Op::OpSpecConstant : spv::Op::OpConstant,
+              {Operand::Int(type_id), result, Operand::Float(fl->value())});
+  } else if (lit->Is<ast::NullLiteral>()) {
     push_type(spv::Op::OpConstantNull, {Operand::Int(type_id), result});
   } else {
     error_ = "unknown literal type";
@@ -1725,12 +1747,12 @@ bool Builder::GenerateBlockStatement(const ast::BlockStatement* stmt) {
 }
 
 uint32_t Builder::GenerateCallExpression(ast::CallExpression* expr) {
-  if (!expr->func()->IsIdentifier()) {
+  auto* ident = expr->func()->As<ast::IdentifierExpression>();
+
+  if (ident == nullptr) {
     error_ = "invalid function name";
     return 0;
   }
-
-  auto* ident = expr->func()->AsIdentifier();
 
   if (ident->IsIntrinsic()) {
     return GenerateIntrinsic(ident, expr);
@@ -1800,15 +1822,15 @@ uint32_t Builder::GenerateIntrinsic(ast::IdentifierExpression* ident,
     if (call->params().empty()) {
       error_ = "missing param for runtime array length";
       return 0;
-    } else if (!call->params()[0]->IsMemberAccessor()) {
-      if (call->params()[0]->result_type()->IsPointer()) {
+    } else if (!call->params()[0]->Is<ast::MemberAccessorExpression>()) {
+      if (call->params()[0]->result_type()->Is<ast::type::PointerType>()) {
         error_ = "pointer accessors not supported yet";
       } else {
         error_ = "invalid accessor for runtime array length";
       }
       return 0;
     }
-    auto* accessor = call->params()[0]->AsMemberAccessor();
+    auto* accessor = call->params()[0]->As<ast::MemberAccessorExpression>();
     auto struct_id = GenerateExpression(accessor->structure());
     if (struct_id == 0) {
       return 0;
@@ -1816,14 +1838,14 @@ uint32_t Builder::GenerateIntrinsic(ast::IdentifierExpression* ident,
     params.push_back(Operand::Int(struct_id));
 
     auto* type = accessor->structure()->result_type()->UnwrapAll();
-    if (!type->IsStruct()) {
+    if (!type->Is<ast::type::StructType>()) {
       error_ =
           "invalid type (" + type->type_name() + ") for runtime array length";
       return 0;
     }
     // Runtime array must be the last member in the structure
-    params.push_back(
-        Operand::Int(uint32_t(type->AsStruct()->impl()->members().size() - 1)));
+    params.push_back(Operand::Int(uint32_t(
+        type->As<ast::type::StructType>()->impl()->members().size() - 1)));
 
     push_function_inst(spv::Op::OpArrayLength, params);
     return result_id;
@@ -1905,8 +1927,10 @@ void Builder::GenerateTextureIntrinsic(ast::IdentifierExpression* ident,
                                        ast::CallExpression* call,
                                        spirv::Operand result_type,
                                        spirv::Operand result_id) {
-  auto* texture_type =
-      call->params()[0]->result_type()->UnwrapAll()->AsTexture();
+  auto* texture_type = call->params()[0]
+                           ->result_type()
+                           ->UnwrapAll()
+                           ->As<ast::type::TextureType>();
 
   auto* sig = static_cast<const ast::intrinsic::TextureSignature*>(
       ident->intrinsic_signature());
@@ -1941,15 +1965,16 @@ void Builder::GenerateTextureIntrinsic(ast::IdentifierExpression* ident,
   spirv_operands.reserve(4);  // Enough to fit most parameter lists
 
   if (ident->intrinsic() == ast::Intrinsic::kTextureLoad) {
-    op = texture_type->IsStorage() ? spv::Op::OpImageRead
-                                   : spv::Op::OpImageFetch;
+    op = texture_type->Is<ast::type::StorageTextureType>()
+             ? spv::Op::OpImageRead
+             : spv::Op::OpImageFetch;
     spirv_params.emplace_back(gen_param(pidx.texture));
     spirv_params.emplace_back(gen_param(pidx.coords));
 
     // TODO(dsinclair): Remove the LOD param from textureLoad on storage
     // textures when https://github.com/gpuweb/gpuweb/pull/1032 gets merged.
     if (pidx.level != kNotUsed) {
-      if (texture_type->IsMultisampled()) {
+      if (texture_type->Is<ast::type::MultisampledTextureType>()) {
         spirv_operand_mask |= SpvImageOperandsSampleMask;
       } else {
         spirv_operand_mask |= SpvImageOperandsLodMask;
@@ -2216,12 +2241,12 @@ bool Builder::GenerateSwitchStatement(ast::SwitchStatement* stmt) {
 
     case_ids.push_back(block_id);
     for (auto* selector : item->selectors()) {
-      if (!selector->IsSint()) {
+      if (!selector->Is<ast::SintLiteral>()) {
         error_ = "expected integer literal for switch case label";
         return false;
       }
 
-      params.push_back(Operand::Int(selector->AsSint()->value()));
+      params.push_back(Operand::Int(selector->As<ast::SintLiteral>()->value()));
       params.push_back(Operand::Int(block_id));
     }
   }
@@ -2334,42 +2359,42 @@ bool Builder::GenerateLoopStatement(ast::LoopStatement* stmt) {
 }
 
 bool Builder::GenerateStatement(ast::Statement* stmt) {
-  if (stmt->IsAssign()) {
-    return GenerateAssignStatement(stmt->AsAssign());
+  if (auto* s = stmt->As<ast::AssignmentStatement>()) {
+    return GenerateAssignStatement(s);
   }
-  if (stmt->IsBlock()) {
-    return GenerateBlockStatement(stmt->AsBlock());
+  if (auto* s = stmt->As<ast::BlockStatement>()) {
+    return GenerateBlockStatement(s);
   }
-  if (stmt->IsBreak()) {
-    return GenerateBreakStatement(stmt->AsBreak());
+  if (auto* s = stmt->As<ast::BreakStatement>()) {
+    return GenerateBreakStatement(s);
   }
-  if (stmt->IsCall()) {
-    return GenerateCallExpression(stmt->AsCall()->expr()) != 0;
+  if (auto* s = stmt->As<ast::CallStatement>()) {
+    return GenerateCallExpression(s->expr()) != 0;
   }
-  if (stmt->IsContinue()) {
-    return GenerateContinueStatement(stmt->AsContinue());
+  if (auto* s = stmt->As<ast::ContinueStatement>()) {
+    return GenerateContinueStatement(s);
   }
-  if (stmt->IsDiscard()) {
-    return GenerateDiscardStatement(stmt->AsDiscard());
+  if (auto* s = stmt->As<ast::DiscardStatement>()) {
+    return GenerateDiscardStatement(s);
   }
-  if (stmt->IsFallthrough()) {
+  if (stmt->Is<ast::FallthroughStatement>()) {
     // Do nothing here, the fallthrough gets handled by the switch code.
     return true;
   }
-  if (stmt->IsIf()) {
-    return GenerateIfStatement(stmt->AsIf());
+  if (auto* s = stmt->As<ast::IfStatement>()) {
+    return GenerateIfStatement(s);
   }
-  if (stmt->IsLoop()) {
-    return GenerateLoopStatement(stmt->AsLoop());
+  if (auto* s = stmt->As<ast::LoopStatement>()) {
+    return GenerateLoopStatement(s);
   }
-  if (stmt->IsReturn()) {
-    return GenerateReturnStatement(stmt->AsReturn());
+  if (auto* s = stmt->As<ast::ReturnStatement>()) {
+    return GenerateReturnStatement(s);
   }
-  if (stmt->IsSwitch()) {
-    return GenerateSwitchStatement(stmt->AsSwitch());
+  if (auto* s = stmt->As<ast::SwitchStatement>()) {
+    return GenerateSwitchStatement(s);
   }
-  if (stmt->IsVariableDecl()) {
-    return GenerateVariableDeclStatement(stmt->AsVariableDecl());
+  if (auto* s = stmt->As<ast::VariableDeclStatement>()) {
+    return GenerateVariableDeclStatement(s);
   }
 
   error_ = "Unknown statement: " + stmt->str();
@@ -2387,8 +2412,8 @@ uint32_t Builder::GenerateTypeIfNeeded(ast::type::Type* type) {
   }
 
   // The alias is a wrapper around the subtype, so emit the subtype
-  if (type->IsAlias()) {
-    return GenerateTypeIfNeeded(type->AsAlias()->type());
+  if (auto* alias = type->As<ast::type::AliasType>()) {
+    return GenerateTypeIfNeeded(alias->type());
   }
 
   auto val = type_name_to_id_.find(type->type_name());
@@ -2399,53 +2424,51 @@ uint32_t Builder::GenerateTypeIfNeeded(ast::type::Type* type) {
   auto result = result_op();
   auto id = result.to_i();
 
-  if (type->IsAccessControl()) {
-    auto* ac = type->AsAccessControl();
+  if (auto* ac = type->As<ast::type::AccessControlType>()) {
     auto* subtype = ac->type()->UnwrapIfNeeded();
-    if (!subtype->IsStruct()) {
+    if (!subtype->Is<ast::type::StructType>()) {
       error_ = "Access control attached to non-struct type.";
       return 0;
     }
-    if (!GenerateStructType(subtype->AsStruct(), ac->access_control(),
-                            result)) {
+    if (!GenerateStructType(subtype->As<ast::type::StructType>(),
+                            ac->access_control(), result)) {
       return 0;
     }
-  } else if (type->IsArray()) {
-    if (!GenerateArrayType(type->AsArray(), result)) {
+  } else if (auto* arr = type->As<ast::type::ArrayType>()) {
+    if (!GenerateArrayType(arr, result)) {
       return 0;
     }
-  } else if (type->IsBool()) {
+  } else if (type->Is<ast::type::BoolType>()) {
     push_type(spv::Op::OpTypeBool, {result});
-  } else if (type->IsF32()) {
+  } else if (type->Is<ast::type::F32Type>()) {
     push_type(spv::Op::OpTypeFloat, {result, Operand::Int(32)});
-  } else if (type->IsI32()) {
+  } else if (type->Is<ast::type::I32Type>()) {
     push_type(spv::Op::OpTypeInt, {result, Operand::Int(32), Operand::Int(1)});
-  } else if (type->IsMatrix()) {
-    if (!GenerateMatrixType(type->AsMatrix(), result)) {
+  } else if (auto* mat = type->As<ast::type::MatrixType>()) {
+    if (!GenerateMatrixType(mat, result)) {
       return 0;
     }
-  } else if (type->IsPointer()) {
-    if (!GeneratePointerType(type->AsPointer(), result)) {
+  } else if (auto* ptr = type->As<ast::type::PointerType>()) {
+    if (!GeneratePointerType(ptr, result)) {
       return 0;
     }
-  } else if (type->IsStruct()) {
-    if (!GenerateStructType(type->AsStruct(), ast::AccessControl::kReadWrite,
-                            result)) {
+  } else if (auto* str = type->As<ast::type::StructType>()) {
+    if (!GenerateStructType(str, ast::AccessControl::kReadWrite, result)) {
       return 0;
     }
-  } else if (type->IsU32()) {
+  } else if (type->Is<ast::type::U32Type>()) {
     push_type(spv::Op::OpTypeInt, {result, Operand::Int(32), Operand::Int(0)});
-  } else if (type->IsVector()) {
-    if (!GenerateVectorType(type->AsVector(), result)) {
+  } else if (auto* vec = type->As<ast::type::VectorType>()) {
+    if (!GenerateVectorType(vec, result)) {
       return 0;
     }
-  } else if (type->IsVoid()) {
+  } else if (type->Is<ast::type::VoidType>()) {
     push_type(spv::Op::OpTypeVoid, {result});
-  } else if (type->IsTexture()) {
-    if (!GenerateTextureType(type->AsTexture(), result)) {
+  } else if (auto* tex = type->As<ast::type::TextureType>()) {
+    if (!GenerateTextureType(tex, result)) {
       return 0;
     }
-  } else if (type->IsSampler()) {
+  } else if (type->Is<ast::type::SamplerType>()) {
     push_type(spv::Op::OpTypeSampler, {result});
 
     // Register both of the sampler type names. In SPIR-V they're the same
@@ -2477,10 +2500,10 @@ bool Builder::GenerateTextureType(ast::type::TextureType* texture,
   if (dim == ast::type::TextureDimension::k1dArray ||
       dim == ast::type::TextureDimension::k1d) {
     dim_literal = SpvDim1D;
-    if (texture->IsSampled()) {
+    if (texture->Is<ast::type::SampledTextureType>()) {
       push_capability(SpvCapabilitySampled1D);
     } else {
-      assert(texture->IsStorage());
+      assert(texture->Is<ast::type::StorageTextureType>());
       push_capability(SpvCapabilityImage1D);
     }
   }
@@ -2493,40 +2516,43 @@ bool Builder::GenerateTextureType(ast::type::TextureType* texture,
   }
 
   uint32_t ms_literal = 0u;
-  if (texture->IsMultisampled()) {
+  if (texture->Is<ast::type::MultisampledTextureType>()) {
     ms_literal = 1u;
   }
 
   uint32_t depth_literal = 0u;
-  if (texture->IsDepth()) {
+  if (texture->Is<ast::type::DepthTextureType>()) {
     depth_literal = 1u;
   }
 
   uint32_t sampled_literal = 2u;
-  if (texture->IsMultisampled() || texture->IsSampled() || texture->IsDepth()) {
+  if (texture->Is<ast::type::MultisampledTextureType>() ||
+      texture->Is<ast::type::SampledTextureType>() ||
+      texture->Is<ast::type::DepthTextureType>()) {
     sampled_literal = 1u;
   }
 
   if (dim == ast::type::TextureDimension::kCubeArray) {
-    if (texture->IsSampled() || texture->IsDepth()) {
+    if (texture->Is<ast::type::SampledTextureType>() ||
+        texture->Is<ast::type::DepthTextureType>()) {
       push_capability(SpvCapabilitySampledCubeArray);
     }
   }
 
   uint32_t type_id = 0u;
-  if (texture->IsDepth()) {
+  if (texture->Is<ast::type::DepthTextureType>()) {
     ast::type::F32Type f32;
     type_id = GenerateTypeIfNeeded(&f32);
-  } else if (texture->IsSampled()) {
-    type_id = GenerateTypeIfNeeded(texture->AsSampled()->type());
-  } else if (texture->IsMultisampled()) {
-    type_id = GenerateTypeIfNeeded(texture->AsMultisampled()->type());
-  } else if (texture->IsStorage()) {
-    if (texture->AsStorage()->access() == ast::AccessControl::kWriteOnly) {
+  } else if (auto* s = texture->As<ast::type::SampledTextureType>()) {
+    type_id = GenerateTypeIfNeeded(s->type());
+  } else if (auto* ms = texture->As<ast::type::MultisampledTextureType>()) {
+    type_id = GenerateTypeIfNeeded(ms->type());
+  } else if (auto* st = texture->As<ast::type::StorageTextureType>()) {
+    if (st->access() == ast::AccessControl::kWriteOnly) {
       ast::type::VoidType void_type;
       type_id = GenerateTypeIfNeeded(&void_type);
     } else {
-      type_id = GenerateTypeIfNeeded(texture->AsStorage()->type());
+      type_id = GenerateTypeIfNeeded(st->type());
     }
   }
   if (type_id == 0u) {
@@ -2534,9 +2560,8 @@ bool Builder::GenerateTextureType(ast::type::TextureType* texture,
   }
 
   uint32_t format_literal = SpvImageFormat_::SpvImageFormatUnknown;
-  if (texture->IsStorage()) {
-    format_literal =
-        convert_image_format_to_spv(texture->AsStorage()->image_format());
+  if (auto* t = texture->As<ast::type::StorageTextureType>()) {
+    format_literal = convert_image_format_to_spv(t->image_format());
   }
 
   push_type(spv::Op::OpTypeImage,
@@ -2664,11 +2689,11 @@ uint32_t Builder::GenerateStructMember(uint32_t struct_id,
 
   bool has_layout = false;
   for (auto* deco : member->decorations()) {
-    if (deco->IsOffset()) {
-      push_annot(spv::Op::OpMemberDecorate,
-                 {Operand::Int(struct_id), Operand::Int(idx),
-                  Operand::Int(SpvDecorationOffset),
-                  Operand::Int(deco->AsOffset()->offset())});
+    if (auto* offset = deco->As<ast::StructMemberOffsetDecoration>()) {
+      push_annot(
+          spv::Op::OpMemberDecorate,
+          {Operand::Int(struct_id), Operand::Int(idx),
+           Operand::Int(SpvDecorationOffset), Operand::Int(offset->offset())});
       has_layout = true;
     } else {
       error_ = "unknown struct member decoration";
@@ -2683,7 +2708,7 @@ uint32_t Builder::GenerateStructMember(uint32_t struct_id,
       push_annot(spv::Op::OpMemberDecorate,
                  {Operand::Int(struct_id), Operand::Int(idx),
                   Operand::Int(SpvDecorationColMajor)});
-      if (!matrix_type->type()->IsF32()) {
+      if (!matrix_type->type()->Is<ast::type::F32Type>()) {
         error_ = "matrix scalar element type must be f32";
         return 0;
       }

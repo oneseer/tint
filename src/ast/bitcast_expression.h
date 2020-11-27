@@ -26,9 +26,7 @@ namespace tint {
 namespace ast {
 
 /// A bitcast expression
-class BitcastExpression : public Expression {
-  using Base = Expression;
-
+class BitcastExpression : public Derive<BitcastExpression, Expression> {
  public:
   /// Constructor
   BitcastExpression();
@@ -61,9 +59,6 @@ class BitcastExpression : public Expression {
   void set_expr(Expression* expr) { expr_ = expr; }
   /// @returns the expression
   Expression* expr() const { return expr_; }
-
-  /// @returns true if this is a bitcast expression
-  bool IsBitcast() const override;
 
   /// Clones this node and all transitive child nodes using the `CloneContext`
   /// `ctx`.

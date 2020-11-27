@@ -21,25 +21,17 @@
 namespace tint {
 namespace ast {
 
-constexpr const DecorationKind StructMemberDecoration::Kind;
-
-StructMemberDecoration::StructMemberDecoration(DecorationKind kind,
-                                               const Source& source)
-    : Base(kind, source) {}
+StructMemberDecoration::StructMemberDecoration(const Source& source)
+    : Base(source) {}
 
 StructMemberDecoration::~StructMemberDecoration() = default;
 
-bool StructMemberDecoration::IsKind(DecorationKind kind) const {
-  return kind == Kind;
+DecorationKind StructMemberDecoration::GetKind() {
+  return Kind();
 }
 
-bool StructMemberDecoration::IsOffset() const {
-  return false;
-}
-
-StructMemberOffsetDecoration* StructMemberDecoration::AsOffset() {
-  assert(IsOffset());
-  return static_cast<StructMemberOffsetDecoration*>(this);
+DecorationKind StructMemberDecoration::Kind() {
+  return DecorationKind::kStructMember;
 }
 
 StructMemberDecoration::StructMemberDecoration(ConstructForClone)
