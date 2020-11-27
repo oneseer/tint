@@ -15,6 +15,18 @@
 #include "src/ast/type/sampler_type.h"
 
 #include "src/ast/test_helper.h"
+#include "src/ast/type/access_control_type.h"
+#include "src/ast/type/alias_type.h"
+#include "src/ast/type/array_type.h"
+#include "src/ast/type/bool_type.h"
+#include "src/ast/type/f32_type.h"
+#include "src/ast/type/i32_type.h"
+#include "src/ast/type/matrix_type.h"
+#include "src/ast/type/pointer_type.h"
+#include "src/ast/type/struct_type.h"
+#include "src/ast/type/texture_type.h"
+#include "src/ast/type/u32_type.h"
+#include "src/ast/type/vector_type.h"
 
 namespace tint {
 namespace ast {
@@ -35,20 +47,21 @@ TEST_F(SamplerTypeTest, Creation_ComparisonSampler) {
 }
 
 TEST_F(SamplerTypeTest, Is) {
-  SamplerType s{SamplerKind::kSampler};
-  EXPECT_FALSE(s.IsAccessControl());
-  EXPECT_FALSE(s.IsAlias());
-  EXPECT_FALSE(s.IsArray());
-  EXPECT_FALSE(s.IsBool());
-  EXPECT_FALSE(s.IsF32());
-  EXPECT_FALSE(s.IsI32());
-  EXPECT_FALSE(s.IsMatrix());
-  EXPECT_FALSE(s.IsPointer());
-  EXPECT_TRUE(s.IsSampler());
-  EXPECT_FALSE(s.IsStruct());
-  EXPECT_FALSE(s.IsTexture());
-  EXPECT_FALSE(s.IsU32());
-  EXPECT_FALSE(s.IsVector());
+  SamplerType sampler{SamplerKind::kSampler};
+  Type* ty = &sampler;
+  EXPECT_FALSE(ty->Is<ast::type::AccessControlType>());
+  EXPECT_FALSE(ty->Is<ast::type::AliasType>());
+  EXPECT_FALSE(ty->Is<ast::type::ArrayType>());
+  EXPECT_FALSE(ty->Is<ast::type::BoolType>());
+  EXPECT_FALSE(ty->Is<ast::type::F32Type>());
+  EXPECT_FALSE(ty->Is<ast::type::I32Type>());
+  EXPECT_FALSE(ty->Is<ast::type::MatrixType>());
+  EXPECT_FALSE(ty->Is<ast::type::PointerType>());
+  EXPECT_TRUE(ty->Is<ast::type::SamplerType>());
+  EXPECT_FALSE(ty->Is<ast::type::StructType>());
+  EXPECT_FALSE(ty->Is<ast::type::TextureType>());
+  EXPECT_FALSE(ty->Is<ast::type::U32Type>());
+  EXPECT_FALSE(ty->Is<ast::type::VectorType>());
 }
 
 TEST_F(SamplerTypeTest, TypeName_Sampler) {

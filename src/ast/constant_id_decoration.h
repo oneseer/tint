@@ -22,13 +22,9 @@ namespace tint {
 namespace ast {
 
 /// A constant id decoration
-class ConstantIdDecoration : public VariableDecoration {
-  using Base = VariableDecoration;
-
+class ConstantIdDecoration
+    : public Castable<ConstantIdDecoration, VariableDecoration> {
  public:
-  /// The kind of decoration that this type represents
-  static constexpr const DecorationKind Kind = DecorationKind::kConstantId;
-
   /// constructor
   /// @param val the constant_id value
   /// @param source the source of this decoration
@@ -38,14 +34,6 @@ class ConstantIdDecoration : public VariableDecoration {
   /// Constructor that does not initialize any fields.
   /// Used by Clone() before calling CloneInto().
   explicit ConstantIdDecoration(ConstructForClone);
-
-  /// @param kind the decoration kind
-  /// @return true if this Decoration is of the (or derives from) the given
-  /// kind.
-  bool IsKind(DecorationKind kind) const override;
-
-  /// @returns true if this is a constant_id decoration
-  bool IsConstantId() const override;
 
   /// @returns the constant id value
   uint32_t value() const { return value_; }

@@ -23,13 +23,9 @@ namespace tint {
 namespace ast {
 
 /// A binding decoration
-class BindingDecoration : public VariableDecoration {
-  using Base = VariableDecoration;
-
+class BindingDecoration
+    : public Castable<BindingDecoration, VariableDecoration> {
  public:
-  /// The kind of decoration that this type represents
-  static constexpr const DecorationKind Kind = DecorationKind::kBinding;
-
   /// constructor
   /// @param value the binding value
   /// @param source the source of this decoration
@@ -39,14 +35,6 @@ class BindingDecoration : public VariableDecoration {
   /// Constructor that does not initialize any fields.
   /// Used by Clone() before calling CloneInto().
   explicit BindingDecoration(ConstructForClone);
-
-  /// @param kind the decoration kind
-  /// @return true if this Decoration is of the (or derives from) the given
-  /// kind.
-  bool IsKind(DecorationKind kind) const override;
-
-  /// @returns true if this is a binding decoration
-  bool IsBinding() const override;
 
   /// @returns the binding value
   uint32_t value() const { return value_; }

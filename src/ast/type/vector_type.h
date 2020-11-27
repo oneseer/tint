@@ -24,9 +24,7 @@ namespace ast {
 namespace type {
 
 /// A vector type.
-class VectorType : public Type {
-  using Base = Type;
-
+class VectorType : public Castable<VectorType, Type> {
  public:
   /// Constructor
   /// @param subtype the vector element type
@@ -40,9 +38,6 @@ class VectorType : public Type {
   /// Move constructor
   VectorType(VectorType&&);
   ~VectorType() override;
-
-  /// @returns true if the type is a vector type
-  bool IsVector() const override;
 
   /// @returns the type of the vector elements
   Type* type() const { return subtype_; }

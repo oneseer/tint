@@ -20,19 +20,9 @@
 namespace tint {
 namespace ast {
 
-constexpr const DecorationKind StructMemberOffsetDecoration::Kind;
-
 StructMemberOffsetDecoration::StructMemberOffsetDecoration(uint32_t offset,
                                                            const Source& source)
-    : Base(Kind, source), offset_(offset) {}
-
-bool StructMemberOffsetDecoration::IsKind(DecorationKind kind) const {
-  return kind == Kind || Base::IsKind(kind);
-}
-
-bool StructMemberOffsetDecoration::IsOffset() const {
-  return true;
-}
+    : Base(source), offset_(offset) {}
 
 StructMemberOffsetDecoration::~StructMemberOffsetDecoration() = default;
 

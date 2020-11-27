@@ -23,13 +23,9 @@ namespace tint {
 namespace ast {
 
 /// A location decoration
-class LocationDecoration : public VariableDecoration {
-  using Base = VariableDecoration;
-
+class LocationDecoration
+    : public Castable<LocationDecoration, VariableDecoration> {
  public:
-  /// The kind of decoration that this type represents
-  static constexpr const DecorationKind Kind = DecorationKind::kLocation;
-
   /// constructor
   /// @param value the location value
   /// @param source the source of this decoration
@@ -39,14 +35,6 @@ class LocationDecoration : public VariableDecoration {
   /// Constructor that does not initialize any fields.
   /// Used by Clone() before calling CloneInto().
   explicit LocationDecoration(ConstructForClone);
-
-  /// @param kind the decoration kind
-  /// @return true if this Decoration is of the (or derives from) the given
-  /// kind.
-  bool IsKind(DecorationKind kind) const override;
-
-  /// @returns true if this is a location decoration
-  bool IsLocation() const override;
 
   /// @returns the location value
   uint32_t value() const { return value_; }

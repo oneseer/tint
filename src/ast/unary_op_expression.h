@@ -26,9 +26,7 @@ namespace tint {
 namespace ast {
 
 /// A unary op expression
-class UnaryOpExpression : public Expression {
-  using Base = Expression;
-
+class UnaryOpExpression : public Castable<UnaryOpExpression, Expression> {
  public:
   /// Constructor
   UnaryOpExpression();
@@ -61,9 +59,6 @@ class UnaryOpExpression : public Expression {
   void set_expr(Expression* expr) { expr_ = expr; }
   /// @returns the expression
   Expression* expr() const { return expr_; }
-
-  /// @returns true if this is an as expression
-  bool IsUnaryOp() const override;
 
   /// Clones this node and all transitive child nodes using the `CloneContext`
   /// `ctx`.

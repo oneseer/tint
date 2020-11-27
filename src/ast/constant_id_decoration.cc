@@ -20,20 +20,10 @@
 namespace tint {
 namespace ast {
 
-constexpr const DecorationKind ConstantIdDecoration::Kind;
-
 ConstantIdDecoration::ConstantIdDecoration(uint32_t val, const Source& source)
-    : Base(Kind, source), value_(val) {}
+    : Base(source), value_(val) {}
 
 ConstantIdDecoration::~ConstantIdDecoration() = default;
-
-bool ConstantIdDecoration::IsKind(DecorationKind kind) const {
-  return kind == Kind || Base::IsKind(kind);
-}
-
-bool ConstantIdDecoration::IsConstantId() const {
-  return true;
-}
 
 void ConstantIdDecoration::to_str(std::ostream& out, size_t indent) const {
   make_indent(out, indent);

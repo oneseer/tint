@@ -25,9 +25,7 @@ namespace tint {
 namespace ast {
 
 /// A Decorated Variable statement.
-class DecoratedVariable : public Variable {
-  using Base = Variable;
-
+class DecoratedVariable : public Castable<DecoratedVariable, Variable> {
  public:
   /// Create a new empty decorated variable statement
   DecoratedVariable();
@@ -62,9 +60,6 @@ class DecoratedVariable : public Variable {
   /// @returns the constant_id value for the variable. Assumes that
   /// |HasConstantIdDecoration| has been called first.
   uint32_t constant_id() const;
-
-  /// @returns true if this is a decorated variable
-  bool IsDecorated() const override;
 
   /// Clones this node and all transitive child nodes using the `CloneContext`
   /// `ctx`.

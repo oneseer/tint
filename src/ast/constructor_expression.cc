@@ -24,32 +24,12 @@ namespace ast {
 
 ConstructorExpression::ConstructorExpression() = default;
 
+ConstructorExpression::ConstructorExpression(ConstructorExpression&&) = default;
+
 ConstructorExpression::~ConstructorExpression() = default;
 
 ConstructorExpression::ConstructorExpression(const Source& source)
     : Base(source) {}
-
-bool ConstructorExpression::IsConstructor() const {
-  return true;
-}
-
-bool ConstructorExpression::IsScalarConstructor() const {
-  return false;
-}
-
-bool ConstructorExpression::IsTypeConstructor() const {
-  return false;
-}
-
-ScalarConstructorExpression* ConstructorExpression::AsScalarConstructor() {
-  assert(IsScalarConstructor());
-  return static_cast<ScalarConstructorExpression*>(this);
-}
-
-TypeConstructorExpression* ConstructorExpression::AsTypeConstructor() {
-  assert(IsTypeConstructor());
-  return static_cast<TypeConstructorExpression*>(this);
-}
 
 ConstructorExpression::ConstructorExpression(ConstructForClone)
     : Base(kConstructForClone) {}

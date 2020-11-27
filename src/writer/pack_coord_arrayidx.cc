@@ -26,17 +26,12 @@ namespace writer {
 namespace {
 
 ast::TypeConstructorExpression* AsVectorConstructor(ast::Expression* expr) {
-  if (!expr->IsConstructor())
-    return nullptr;
-  auto* constructor = expr->AsConstructor();
-  if (!constructor->IsTypeConstructor()) {
-    return nullptr;
+  if (auto* constructor = expr->As<ast::TypeConstructorExpression>()) {
+    if (constructor->type()->Is<ast::type::VectorType>()) {
+      return constructor;
+    }
   }
-  auto* type_constructor = constructor->AsTypeConstructor();
-  if (!type_constructor->type()->IsVector()) {
-    return nullptr;
-  }
-  return type_constructor;
+  return nullptr;
 }
 
 }  // namespace
@@ -47,8 +42,7 @@ bool PackCoordAndArrayIndex(
     std::function<bool(ast::TypeConstructorExpression*)> callback) {
   uint32_t packed_size;
   ast::type::Type* packed_el_ty;  // Currenly must be f32.
-  if (coords->result_type()->IsVector()) {
-    auto* vec = coords->result_type()->AsVector();
+  if (auto* vec = coords->result_type()->As<ast::type::VectorType>()) {
     packed_size = vec->size() + 1;
     packed_el_ty = vec->type();
   } else {

@@ -24,13 +24,8 @@ namespace tint {
 namespace ast {
 
 /// An access decoration
-class AccessDecoration : public TypeDecoration {
-  using Base = TypeDecoration;
-
+class AccessDecoration : public Castable<AccessDecoration, TypeDecoration> {
  public:
-  /// The kind of decoration that this type represents
-  static constexpr const DecorationKind Kind = DecorationKind::kAccess;
-
   /// constructor
   /// @param value the access value
   /// @param source the source of this decoration
@@ -40,14 +35,6 @@ class AccessDecoration : public TypeDecoration {
   /// Constructor that does not initialize any fields.
   /// Used by Clone() before calling CloneInto().
   explicit AccessDecoration(ConstructForClone);
-
-  /// @param kind the decoration kind
-  /// @return true if this Decoration is of the (or derives from) the given
-  /// kind.
-  bool IsKind(DecorationKind kind) const override;
-
-  /// @returns true if this is an access decoration
-  bool IsAccess() const override;
 
   /// @returns the access control value
   AccessControl value() const { return value_; }

@@ -27,9 +27,7 @@ namespace tint {
 namespace ast {
 
 /// An else statement
-class ElseStatement : public Statement {
-  using Base = Statement;
-
+class ElseStatement : public Castable<ElseStatement, Statement> {
  public:
   /// Constructor
   /// @param body the else body
@@ -73,9 +71,6 @@ class ElseStatement : public Statement {
   const BlockStatement* body() const { return body_; }
   /// @returns the else body
   BlockStatement* body() { return body_; }
-
-  /// @returns true if this is a else statement
-  bool IsElse() const override;
 
   /// Clones this node and all transitive child nodes using the `CloneContext`
   /// `ctx`.

@@ -27,31 +27,20 @@ namespace ast {
 class StrideDecoration;
 
 /// A decoration attached to an array
-class ArrayDecoration : public Decoration {
-  using Base = Decoration;
-
+class ArrayDecoration : public Castable<ArrayDecoration, Decoration> {
  public:
-  /// The kind of decoration that this type represents
-  static constexpr const DecorationKind Kind = DecorationKind::kArray;
-
   ~ArrayDecoration() override;
 
-  /// @param kind the decoration kind
-  /// @return true if this Decoration is of the (or derives from) the given
-  /// kind.
-  bool IsKind(DecorationKind kind) const override;
+  /// @return the decoration kind
+  DecorationKind GetKind() override;
 
-  /// @returns true if this is a stride decoration
-  virtual bool IsStride() const;
-
-  /// @returns the decoration as a stride decoration
-  StrideDecoration* AsStride();
+  /// @return the decoration kind
+  static DecorationKind Kind();
 
  protected:
   /// Constructor
-  /// @param kind the decoration kind
   /// @param source the source of this decoration
-  ArrayDecoration(DecorationKind kind, const Source& source);
+  explicit ArrayDecoration(const Source& source);
 
   /// Constructor that does not initialize any fields.
   /// Used by Clone() before calling CloneInto().

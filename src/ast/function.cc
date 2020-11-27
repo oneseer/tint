@@ -20,7 +20,8 @@
 #include "src/ast/decorated_variable.h"
 #include "src/ast/module.h"
 #include "src/ast/stage_decoration.h"
-#include "src/ast/type/texture_type.h"
+#include "src/ast/type/multisampled_texture_type.h"
+#include "src/ast/type/sampled_texture_type.h"
 #include "src/ast/workgroup_decoration.h"
 
 namespace tint {
@@ -55,8 +56,8 @@ Function::~Function() = default;
 
 std::tuple<uint32_t, uint32_t, uint32_t> Function::workgroup_size() const {
   for (auto* deco : decorations_) {
-    if (deco->IsWorkgroup()) {
-      return deco->AsWorkgroup()->values();
+    if (auto* w = deco->As<ast::WorkgroupDecoration>()) {
+      return w->values();
     }
   }
   return {1, 1, 1};
@@ -64,8 +65,8 @@ std::tuple<uint32_t, uint32_t, uint32_t> Function::workgroup_size() const {
 
 ast::PipelineStage Function::pipeline_stage() const {
   for (auto* deco : decorations_) {
-    if (deco->IsStage()) {
-      return deco->AsStage()->value();
+    if (auto* s = deco->As<ast::StageDecoration>()) {
+      return s->value();
     }
   }
   return ast::PipelineStage::kNone;
@@ -85,13 +86,12 @@ Function::referenced_location_variables() const {
   std::vector<std::pair<Variable*, LocationDecoration*>> ret;
 
   for (auto* var : referenced_module_variables()) {
-    if (!var->IsDecorated()) {
-      continue;
-    }
-    for (auto* deco : var->AsDecorated()->decorations()) {
-      if (deco->IsLocation()) {
-        ret.push_back({var, deco->AsLocation()});
-        break;
+    if (auto* decorated = var->As<ast::DecoratedVariable>()) {
+      for (auto* deco : decorated->decorations()) {
+        if (auto* loc = deco->As<ast::LocationDecoration>()) {
+          ret.push_back({var, loc});
+          break;
+        }
       }
     }
   }
@@ -103,25 +103,27 @@ Function::referenced_uniform_variables() const {
   std::vector<std::pair<Variable*, Function::BindingInfo>> ret;
 
   for (auto* var : referenced_module_variables()) {
-    if (!var->IsDecorated() ||
-        var->storage_class() != ast::StorageClass::kUniform) {
+    if (var->storage_class() != ast::StorageClass::kUniform) {
       continue;
     }
 
-    BindingDecoration* binding = nullptr;
-    SetDecoration* set = nullptr;
-    for (auto* deco : var->AsDecorated()->decorations()) {
-      if (deco->IsBinding()) {
-        binding = deco->AsBinding();
-      } else if (deco->IsSet()) {
-        set = deco->AsSet();
+    if (auto* decorated = var->As<ast::DecoratedVariable>()) {
+      BindingDecoration* binding = nullptr;
+      SetDecoration* set = nullptr;
+      for (auto* deco : decorated->decorations()) {
+        if (binding == nullptr) {
+          binding = deco->As<ast::BindingDecoration>();
+        }
+        if (set == nullptr) {
+          set = deco->As<ast::SetDecoration>();
+        }
       }
-    }
-    if (binding == nullptr || set == nullptr) {
-      continue;
-    }
+      if (binding == nullptr || set == nullptr) {
+        continue;
+      }
 
-    ret.push_back({var, BindingInfo{binding, set}});
+      ret.push_back({var, BindingInfo{binding, set}});
+    }
   }
   return ret;
 }
@@ -131,25 +133,27 @@ Function::referenced_storagebuffer_variables() const {
   std::vector<std::pair<Variable*, Function::BindingInfo>> ret;
 
   for (auto* var : referenced_module_variables()) {
-    if (!var->IsDecorated() ||
-        var->storage_class() != ast::StorageClass::kStorageBuffer) {
+    if (var->storage_class() != ast::StorageClass::kStorageBuffer) {
       continue;
     }
 
-    BindingDecoration* binding = nullptr;
-    SetDecoration* set = nullptr;
-    for (auto* deco : var->AsDecorated()->decorations()) {
-      if (deco->IsBinding()) {
-        binding = deco->AsBinding();
-      } else if (deco->IsSet()) {
-        set = deco->AsSet();
+    if (auto* decorated = var->As<ast::DecoratedVariable>()) {
+      BindingDecoration* binding = nullptr;
+      SetDecoration* set = nullptr;
+      for (auto* deco : decorated->decorations()) {
+        if (binding == nullptr) {
+          binding = deco->As<ast::BindingDecoration>();
+        }
+        if (set == nullptr) {
+          set = deco->As<ast::SetDecoration>();
+        }
       }
-    }
-    if (binding == nullptr || set == nullptr) {
-      continue;
-    }
+      if (binding == nullptr || set == nullptr) {
+        continue;
+      }
 
-    ret.push_back({var, BindingInfo{binding, set}});
+      ret.push_back({var, BindingInfo{binding, set}});
+    }
   }
   return ret;
 }
@@ -159,13 +163,12 @@ Function::referenced_builtin_variables() const {
   std::vector<std::pair<Variable*, BuiltinDecoration*>> ret;
 
   for (auto* var : referenced_module_variables()) {
-    if (!var->IsDecorated()) {
-      continue;
-    }
-    for (auto* deco : var->AsDecorated()->decorations()) {
-      if (deco->IsBuiltin()) {
-        ret.push_back({var, deco->AsBuiltin()});
-        break;
+    if (auto* decorated = var->As<ast::DecoratedVariable>()) {
+      for (auto* deco : decorated->decorations()) {
+        if (auto* builtin = deco->As<ast::BuiltinDecoration>()) {
+          ret.push_back({var, builtin});
+          break;
+        }
       }
     }
   }
@@ -300,25 +303,28 @@ Function::ReferencedSamplerVariablesImpl(type::SamplerKind kind) const {
 
   for (auto* var : referenced_module_variables()) {
     auto* unwrapped_type = var->type()->UnwrapIfNeeded();
-    if (!var->IsDecorated() || !unwrapped_type->IsSampler() ||
-        unwrapped_type->AsSampler()->kind() != kind) {
+    auto* sampler = unwrapped_type->As<ast::type::SamplerType>();
+    if (sampler == nullptr || sampler->kind() != kind) {
       continue;
     }
 
-    BindingDecoration* binding = nullptr;
-    SetDecoration* set = nullptr;
-    for (auto* deco : var->AsDecorated()->decorations()) {
-      if (deco->IsBinding()) {
-        binding = deco->AsBinding();
-      } else if (deco->IsSet()) {
-        set = deco->AsSet();
+    if (auto* decorated = var->As<ast::DecoratedVariable>()) {
+      BindingDecoration* binding = nullptr;
+      SetDecoration* set = nullptr;
+      for (auto* deco : decorated->decorations()) {
+        if (binding == nullptr) {
+          binding = deco->As<ast::BindingDecoration>();
+        }
+        if (set == nullptr) {
+          set = deco->As<ast::SetDecoration>();
+        }
       }
-    }
-    if (binding == nullptr || set == nullptr) {
-      continue;
-    }
+      if (binding == nullptr || set == nullptr) {
+        continue;
+      }
 
-    ret.push_back({var, BindingInfo{binding, set}});
+      ret.push_back({var, BindingInfo{binding, set}});
+    }
   }
   return ret;
 }
@@ -329,29 +335,35 @@ Function::ReferencedSampledTextureVariablesImpl(bool multisampled) const {
 
   for (auto* var : referenced_module_variables()) {
     auto* unwrapped_type = var->type()->UnwrapIfNeeded();
-    if (!var->IsDecorated() || !unwrapped_type->IsTexture()) {
+    auto* texture = unwrapped_type->As<ast::type::TextureType>();
+    if (texture == nullptr) {
       continue;
     }
 
-    if ((multisampled && !unwrapped_type->AsTexture()->IsMultisampled()) ||
-        (!multisampled && !unwrapped_type->AsTexture()->IsSampled())) {
+    auto is_multisampled = texture->Is<ast::type::MultisampledTextureType>();
+    auto is_sampled = texture->Is<ast::type::SampledTextureType>();
+
+    if ((multisampled && !is_multisampled) || (!multisampled && !is_sampled)) {
       continue;
     }
 
-    BindingDecoration* binding = nullptr;
-    SetDecoration* set = nullptr;
-    for (auto* deco : var->AsDecorated()->decorations()) {
-      if (deco->IsBinding()) {
-        binding = deco->AsBinding();
-      } else if (deco->IsSet()) {
-        set = deco->AsSet();
+    if (auto* decorated = var->As<ast::DecoratedVariable>()) {
+      BindingDecoration* binding = nullptr;
+      SetDecoration* set = nullptr;
+      for (auto* deco : decorated->decorations()) {
+        if (binding == nullptr) {
+          binding = deco->As<ast::BindingDecoration>();
+        }
+        if (set == nullptr) {
+          set = deco->As<ast::SetDecoration>();
+        }
       }
-    }
-    if (binding == nullptr || set == nullptr) {
-      continue;
-    }
+      if (binding == nullptr || set == nullptr) {
+        continue;
+      }
 
-    ret.push_back({var, BindingInfo{binding, set}});
+      ret.push_back({var, BindingInfo{binding, set}});
+    }
   }
 
   return ret;

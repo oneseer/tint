@@ -19,10 +19,12 @@
 #include <utility>
 
 #include "src/ast/call_statement.h"
+#include "src/ast/fallthrough_statement.h"
 #include "src/ast/function.h"
 #include "src/ast/int_literal.h"
 #include "src/ast/intrinsic.h"
 #include "src/ast/sint_literal.h"
+#include "src/ast/stage_decoration.h"
 #include "src/ast/struct.h"
 #include "src/ast/switch_statement.h"
 #include "src/ast/type/array_type.h"
@@ -72,11 +74,9 @@ bool ValidatorImpl::Validate(const ast::Module* module) {
 bool ValidatorImpl::ValidateConstructedTypes(
     const std::vector<ast::type::Type*>& constructed_types) {
   for (auto* const ct : constructed_types) {
-    if (ct->IsStruct()) {
-      auto* st = ct->AsStruct();
+    if (auto* st = ct->As<ast::type::StructType>()) {
       for (auto* member : st->impl()->members()) {
-        if (member->type()->UnwrapAll()->IsArray()) {
-          auto* r = member->type()->UnwrapAll()->AsArray();
+        if (auto* r = member->type()->UnwrapAll()->As<ast::type::ArrayType>()) {
           if (r->IsRuntimeArray()) {
             if (member != st->impl()->members().back()) {
               add_error(member->source(),
@@ -155,7 +155,7 @@ bool ValidatorImpl::ValidateEntryPoint(const ast::FunctionList& funcs) {
         return false;
       }
 
-      if (!func->return_type()->IsVoid()) {
+      if (!func->return_type()->Is<ast::type::VoidType>()) {
         add_error(func->source(),
                   "v-0024: Entry point function must return void: '" +
                       func->name() + "'");
@@ -163,7 +163,7 @@ bool ValidatorImpl::ValidateEntryPoint(const ast::FunctionList& funcs) {
       }
       auto stage_deco_count = 0;
       for (auto* deco : func->decorations()) {
-        if (deco->IsStage()) {
+        if (deco->Is<ast::StageDecoration>()) {
           stage_deco_count++;
         }
       }
@@ -195,9 +195,9 @@ bool ValidatorImpl::ValidateFunction(const ast::Function* func) {
   }
   variable_stack_.pop_scope();
 
-  if (!current_function_->return_type()->IsVoid()) {
+  if (!current_function_->return_type()->Is<ast::type::VoidType>()) {
     if (!func->get_last_statement() ||
-        !func->get_last_statement()->IsReturn()) {
+        !func->get_last_statement()->Is<ast::ReturnStatement>()) {
       add_error(func->source(),
                 "v-0002: non-void function must end with a return statement");
       return false;
@@ -253,8 +253,9 @@ bool ValidatorImpl::ValidateDeclStatement(
     return false;
   }
   variable_stack_.set(name, decl->variable());
-  if (decl->variable()->type()->UnwrapAll()->IsArray()) {
-    if (decl->variable()->type()->UnwrapAll()->AsArray()->IsRuntimeArray()) {
+  if (auto* arr =
+          decl->variable()->type()->UnwrapAll()->As<ast::type::ArrayType>()) {
+    if (arr->IsRuntimeArray()) {
       add_error(decl->source(),
                 "v-0015: runtime arrays may only appear as the last "
                 "member of a struct: '" +
@@ -269,29 +270,28 @@ bool ValidatorImpl::ValidateStatement(const ast::Statement* stmt) {
   if (!stmt) {
     return false;
   }
-  if (stmt->IsVariableDecl()) {
-    auto* v = stmt->AsVariableDecl();
+  if (auto* v = stmt->As<ast::VariableDeclStatement>()) {
     bool constructor_valid =
         v->variable()->has_constructor()
             ? ValidateExpression(v->variable()->constructor())
             : true;
 
-    return constructor_valid && ValidateDeclStatement(stmt->AsVariableDecl());
+    return constructor_valid && ValidateDeclStatement(v);
   }
-  if (stmt->IsAssign()) {
-    return ValidateAssign(stmt->AsAssign());
+  if (auto* s = stmt->As<ast::AssignmentStatement>()) {
+    return ValidateAssign(s);
   }
-  if (stmt->IsReturn()) {
-    return ValidateReturnStatement(stmt->AsReturn());
+  if (auto* s = stmt->As<ast::ReturnStatement>()) {
+    return ValidateReturnStatement(s);
   }
-  if (stmt->IsCall()) {
-    return ValidateCallExpr(stmt->AsCall()->expr());
+  if (auto* s = stmt->As<ast::CallStatement>()) {
+    return ValidateCallExpr(s->expr());
   }
-  if (stmt->IsSwitch()) {
-    return ValidateSwitch(stmt->AsSwitch());
+  if (auto* s = stmt->As<ast::SwitchStatement>()) {
+    return ValidateSwitch(s);
   }
-  if (stmt->IsCase()) {
-    return ValidateCase(stmt->AsCase());
+  if (auto* s = stmt->As<ast::CaseStatement>()) {
+    return ValidateCase(s);
   }
   return true;
 }
@@ -302,7 +302,7 @@ bool ValidatorImpl::ValidateSwitch(const ast::SwitchStatement* s) {
   }
 
   auto* cond_type = s->condition()->result_type()->UnwrapAll();
-  if (!(cond_type->IsI32() || cond_type->IsU32())) {
+  if (!(cond_type->is_integer_scalar())) {
     add_error(s->condition()->source(),
               "v-0025: switch statement selector expression must be of a "
               "scalar integer type");
@@ -328,12 +328,14 @@ bool ValidatorImpl::ValidateSwitch(const ast::SwitchStatement* s) {
         return false;
       }
 
-      auto v = static_cast<int32_t>(selector->type()->IsU32()
-                                        ? selector->AsUint()->value()
-                                        : selector->AsSint()->value());
+      auto v =
+          static_cast<int32_t>(selector->type()->Is<ast::type::U32Type>()
+                                   ? selector->As<ast::UintLiteral>()->value()
+                                   : selector->As<ast::SintLiteral>()->value());
       if (selector_set.count(v)) {
-        auto v_str = selector->type()->IsU32() ? selector->AsUint()->to_str()
-                                               : selector->AsSint()->to_str();
+        auto v_str = selector->type()->Is<ast::type::U32Type>()
+                         ? selector->As<ast::UintLiteral>()->to_str()
+                         : selector->As<ast::SintLiteral>()->to_str();
         add_error(case_stmt->source(),
                   "v-0027: a literal value must not appear more than once in "
                   "the case selectors for a switch statement: '" +
@@ -351,8 +353,10 @@ bool ValidatorImpl::ValidateSwitch(const ast::SwitchStatement* s) {
   }
 
   auto* last_clause = s->body().back();
-  auto* last_stmt_of_last_clause = last_clause->AsCase()->body()->last();
-  if (last_stmt_of_last_clause && last_stmt_of_last_clause->IsFallthrough()) {
+  auto* last_stmt_of_last_clause =
+      last_clause->As<ast::CaseStatement>()->body()->last();
+  if (last_stmt_of_last_clause &&
+      last_stmt_of_last_clause->Is<ast::FallthroughStatement>()) {
     add_error(last_stmt_of_last_clause->source(),
               "v-0028: a fallthrough statement must not appear as "
               "the last statement in last clause of a switch");
@@ -375,8 +379,7 @@ bool ValidatorImpl::ValidateCallExpr(const ast::CallExpression* expr) {
     return false;
   }
 
-  if (expr->func()->IsIdentifier()) {
-    auto* ident = expr->func()->AsIdentifier();
+  if (auto* ident = expr->func()->As<ast::IdentifierExpression>()) {
     auto func_name = ident->name();
     if (ident->IsIntrinsic()) {
       // TODO(sarahM0): validate intrinsics - tied with type-determiner
@@ -423,9 +426,8 @@ bool ValidatorImpl::ValidateConstant(const ast::AssignmentStatement* assign) {
     return false;
   }
 
-  if (assign->lhs()->IsIdentifier()) {
+  if (auto* ident = assign->lhs()->As<ast::IdentifierExpression>()) {
     ast::Variable* var;
-    auto* ident = assign->lhs()->AsIdentifier();
     if (variable_stack_.get(ident->name(), &var)) {
       if (var->is_const()) {
         add_error(assign->source(), "v-0021: cannot re-assign a constant: '" +
@@ -459,12 +461,12 @@ bool ValidatorImpl::ValidateExpression(const ast::Expression* expr) {
   if (!expr) {
     return false;
   }
-  if (expr->IsIdentifier()) {
-    return ValidateIdentifier(expr->AsIdentifier());
+  if (auto* i = expr->As<ast::IdentifierExpression>()) {
+    return ValidateIdentifier(i);
   }
 
-  if (expr->IsCall()) {
-    return ValidateCallExpr(expr->AsCall());
+  if (auto* c = expr->As<ast::CallExpression>()) {
+    return ValidateCallExpr(c);
   }
   return true;
 }

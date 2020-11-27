@@ -16,11 +16,12 @@
 
 #include "src/ast/clone_context.h"
 #include "src/ast/module.h"
+#include "src/ast/struct_block_decoration.h"
 
 namespace tint {
 namespace ast {
 
-Struct::Struct() : Node() {}
+Struct::Struct() : Base() {}
 
 Struct::Struct(StructMemberList members)
     : Base(), members_(std::move(members)) {}
@@ -55,7 +56,7 @@ StructMember* Struct::get_member(const std::string& name) const {
 
 bool Struct::IsBlockDecorated() const {
   for (auto* deco : decorations_) {
-    if (deco->IsBlock()) {
+    if (deco->Is<ast::StructBlockDecoration>()) {
       return true;
     }
   }

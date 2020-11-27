@@ -28,10 +28,6 @@ BlockStatement::BlockStatement(BlockStatement&&) = default;
 
 BlockStatement::~BlockStatement() = default;
 
-bool BlockStatement::IsBlock() const {
-  return true;
-}
-
 BlockStatement* BlockStatement::Clone(CloneContext* ctx) const {
   auto* cloned = ctx->mod->create<BlockStatement>(ctx->Clone(source()));
   CloneInto(ctx, cloned);

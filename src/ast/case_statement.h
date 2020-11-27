@@ -31,9 +31,7 @@ namespace ast {
 using CaseSelectorList = std::vector<IntLiteral*>;
 
 /// A case statement
-class CaseStatement : public Statement {
-  using Base = Statement;
-
+class CaseStatement : public Castable<CaseStatement, Statement> {
  public:
   /// Constructor
   /// Creates a default case statement
@@ -76,9 +74,6 @@ class CaseStatement : public Statement {
   const BlockStatement* body() const { return body_; }
   /// @returns the case body
   BlockStatement* body() { return body_; }
-
-  /// @returns true if this is a case statement
-  bool IsCase() const override;
 
   /// Clones this node and all transitive child nodes using the `CloneContext`
   /// `ctx`.

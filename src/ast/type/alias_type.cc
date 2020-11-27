@@ -30,11 +30,9 @@ AliasType::AliasType(const std::string& name, Type* subtype)
   assert(subtype_);
 }
 
-AliasType::~AliasType() = default;
+AliasType::AliasType(AliasType&&) = default;
 
-bool AliasType::IsAlias() const {
-  return true;
-}
+AliasType::~AliasType() = default;
 
 std::string AliasType::type_name() const {
   return "__alias_" + name_ + subtype_->type_name();

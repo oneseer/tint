@@ -21,10 +21,6 @@ IntLiteral::IntLiteral(ast::type::Type* type) : Base(type) {}
 
 IntLiteral::~IntLiteral() = default;
 
-bool IntLiteral::IsInt() const {
-  return true;
-}
-
 IntLiteral::IntLiteral(ConstructForClone) : Base(kConstructForClone) {}
 
 void IntLiteral::CloneInto(CloneContext* ctx, IntLiteral* n) const {

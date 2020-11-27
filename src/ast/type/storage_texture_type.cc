@@ -158,7 +158,7 @@ std::ostream& operator<<(std::ostream& out, ImageFormat format) {
 StorageTextureType::StorageTextureType(TextureDimension dim,
                                        AccessControl access,
                                        ImageFormat format)
-    : TextureType(dim), access_(access), image_format_(format) {
+    : Base(dim), access_(access), image_format_(format) {
   assert(IsValidStorageDimension(dim));
 }
 
@@ -173,10 +173,6 @@ Type* StorageTextureType::type() const {
 StorageTextureType::StorageTextureType(StorageTextureType&&) = default;
 
 StorageTextureType::~StorageTextureType() = default;
-
-bool StorageTextureType::IsStorage() const {
-  return true;
-}
 
 std::string StorageTextureType::type_name() const {
   std::ostringstream out;

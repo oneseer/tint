@@ -24,11 +24,9 @@ DiscardStatement::DiscardStatement() : Base() {}
 
 DiscardStatement::DiscardStatement(const Source& source) : Base(source) {}
 
-DiscardStatement::~DiscardStatement() = default;
+DiscardStatement::DiscardStatement(DiscardStatement&&) = default;
 
-bool DiscardStatement::IsDiscard() const {
-  return true;
-}
+DiscardStatement::~DiscardStatement() = default;
 
 DiscardStatement* DiscardStatement::Clone(CloneContext* ctx) const {
   auto* cloned = ctx->mod->create<DiscardStatement>();

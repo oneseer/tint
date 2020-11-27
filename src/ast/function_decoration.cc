@@ -22,34 +22,16 @@
 namespace tint {
 namespace ast {
 
-constexpr const DecorationKind FunctionDecoration::Kind;
-
-FunctionDecoration::FunctionDecoration(DecorationKind kind,
-                                       const Source& source)
-    : Base(kind, source) {}
+FunctionDecoration::FunctionDecoration(const Source& source) : Base(source) {}
 
 FunctionDecoration::~FunctionDecoration() = default;
 
-bool FunctionDecoration::IsKind(DecorationKind kind) const {
-  return kind == Kind;
+DecorationKind FunctionDecoration::GetKind() {
+  return Kind();
 }
 
-bool FunctionDecoration::IsStage() const {
-  return false;
-}
-
-bool FunctionDecoration::IsWorkgroup() const {
-  return false;
-}
-
-const StageDecoration* FunctionDecoration::AsStage() const {
-  assert(IsStage());
-  return static_cast<const StageDecoration*>(this);
-}
-
-const WorkgroupDecoration* FunctionDecoration::AsWorkgroup() const {
-  assert(IsWorkgroup());
-  return static_cast<const WorkgroupDecoration*>(this);
+DecorationKind FunctionDecoration::Kind() {
+  return DecorationKind::kFunction;
 }
 
 FunctionDecoration::FunctionDecoration(ConstructForClone)

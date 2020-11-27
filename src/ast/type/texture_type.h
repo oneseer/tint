@@ -51,9 +51,7 @@ enum class TextureDimension {
 std::ostream& operator<<(std::ostream& out, TextureDimension dim);
 
 /// A texture type.
-class TextureType : public Type {
-  using Base = Type;
-
+class TextureType : public Castable<TextureType, Type> {
  public:
   /// Constructor
   /// @param dim the dimensionality of the texture
@@ -67,38 +65,8 @@ class TextureType : public Type {
   TextureType(TextureType&&);
   ~TextureType() override;
 
-  /// @returns true if the type is a texture type
-  bool IsTexture() const override;
-
   /// @returns the texture dimension
   TextureDimension dim() const { return dim_; }
-
-  /// @returns true if this is a depth texture
-  virtual bool IsDepth() const;
-  /// @returns ture if this is a multisampled texture
-  virtual bool IsMultisampled() const;
-  /// @returns true if this is a storage texture
-  virtual bool IsStorage() const;
-  /// @returns true if this is a sampled texture
-  virtual bool IsSampled() const;
-
-  /// @returns the texture as a depth texture
-  const DepthTextureType* AsDepth() const;
-  /// @returns the texture as a multisampled texture
-  const MultisampledTextureType* AsMultisampled() const;
-  /// @returns the texture as a sampled texture
-  const SampledTextureType* AsSampled() const;
-  /// @returns the texture as a storage texture
-  const StorageTextureType* AsStorage() const;
-
-  /// @returns the texture as a depth texture
-  DepthTextureType* AsDepth();
-  /// @returns the texture as a multisampled texture
-  MultisampledTextureType* AsMultisampled();
-  /// @returns the texture as a sampled texture
-  SampledTextureType* AsSampled();
-  /// @returns the texture as a storage texture
-  StorageTextureType* AsStorage();
 
  protected:
   /// Copies all state of this TextureType into @p n.

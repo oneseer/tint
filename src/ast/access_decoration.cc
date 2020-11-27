@@ -20,20 +20,10 @@
 namespace tint {
 namespace ast {
 
-constexpr const DecorationKind AccessDecoration::Kind;
-
 AccessDecoration::AccessDecoration(AccessControl val, const Source& source)
-    : Base(Kind, source), value_(val) {}
+    : Base(source), value_(val) {}
 
 AccessDecoration::~AccessDecoration() = default;
-
-bool AccessDecoration::IsKind(DecorationKind kind) const {
-  return kind == Kind || Base::IsKind(kind);
-}
-
-bool AccessDecoration::IsAccess() const {
-  return true;
-}
 
 void AccessDecoration::to_str(std::ostream& out, size_t indent) const {
   make_indent(out, indent);

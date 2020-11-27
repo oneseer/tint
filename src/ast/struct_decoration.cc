@@ -17,22 +17,23 @@
 namespace tint {
 namespace ast {
 
-constexpr const DecorationKind StructDecoration::Kind;
-
-StructDecoration::StructDecoration(DecorationKind kind, const Source& source)
-    : Base(kind, source) {}
+StructDecoration::StructDecoration(const Source& source) : Base(source) {}
 
 StructDecoration::~StructDecoration() = default;
-
-bool StructDecoration::IsKind(DecorationKind kind) const {
-  return kind == Kind;
-}
 
 StructDecoration::StructDecoration(ConstructForClone)
     : Base(kConstructForClone) {}
 
 void StructDecoration::CloneInto(CloneContext* ctx, StructDecoration* n) const {
   Base::CloneInto(ctx, n);
+}
+
+DecorationKind StructDecoration::GetKind() {
+  return Kind();
+}
+
+DecorationKind StructDecoration::Kind() {
+  return DecorationKind::kStruct;
 }
 
 }  // namespace ast

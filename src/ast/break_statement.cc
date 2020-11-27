@@ -28,10 +28,6 @@ BreakStatement::BreakStatement(BreakStatement&&) = default;
 
 BreakStatement::~BreakStatement() = default;
 
-bool BreakStatement::IsBreak() const {
-  return true;
-}
-
 BreakStatement* BreakStatement::Clone(CloneContext* ctx) const {
   auto* cloned = ctx->mod->create<BreakStatement>();
   CloneInto(ctx, cloned);

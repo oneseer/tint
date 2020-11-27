@@ -21,10 +21,14 @@
 #include "src/ast/binary_expression.h"
 #include "src/ast/bitcast_expression.h"
 #include "src/ast/block_statement.h"
+#include "src/ast/break_statement.h"
 #include "src/ast/call_expression.h"
 #include "src/ast/call_statement.h"
 #include "src/ast/case_statement.h"
+#include "src/ast/continue_statement.h"
+#include "src/ast/discard_statement.h"
 #include "src/ast/else_statement.h"
+#include "src/ast/fallthrough_statement.h"
 #include "src/ast/if_statement.h"
 #include "src/ast/loop_statement.h"
 #include "src/ast/member_accessor_expression.h"
@@ -67,52 +71,47 @@ bool BoundArrayAccessorsTransform::Run() {
 }
 
 bool BoundArrayAccessorsTransform::ProcessStatement(ast::Statement* stmt) {
-  if (stmt->IsAssign()) {
-    auto* as = stmt->AsAssign();
+  if (auto* as = stmt->As<ast::AssignmentStatement>()) {
     return ProcessExpression(as->lhs()) && ProcessExpression(as->rhs());
-  } else if (stmt->IsBlock()) {
-    for (auto* s : *(stmt->AsBlock())) {
+  } else if (auto* block = stmt->As<ast::BlockStatement>()) {
+    for (auto* s : *block) {
       if (!ProcessStatement(s)) {
         return false;
       }
     }
-  } else if (stmt->IsBreak()) {
+  } else if (stmt->Is<ast::BreakStatement>()) {
     /* nop */
-  } else if (stmt->IsCall()) {
-    return ProcessExpression(stmt->AsCall()->expr());
-  } else if (stmt->IsCase()) {
-    return ProcessStatement(stmt->AsCase()->body());
-  } else if (stmt->IsContinue()) {
+  } else if (auto* call = stmt->As<ast::CallStatement>()) {
+    return ProcessExpression(call->expr());
+  } else if (auto* kase = stmt->As<ast::CaseStatement>()) {
+    return ProcessStatement(kase->body());
+  } else if (stmt->Is<ast::ContinueStatement>()) {
     /* nop */
-  } else if (stmt->IsDiscard()) {
+  } else if (stmt->Is<ast::DiscardStatement>()) {
     /* nop */
-  } else if (stmt->IsElse()) {
-    auto* e = stmt->AsElse();
-    return ProcessExpression(e->condition()) && ProcessStatement(e->body());
-  } else if (stmt->IsFallthrough()) {
+  } else if (auto* els = stmt->As<ast::ElseStatement>()) {
+    return ProcessExpression(els->condition()) && ProcessStatement(els->body());
+  } else if (stmt->Is<ast::FallthroughStatement>()) {
     /* nop */
-  } else if (stmt->IsIf()) {
-    auto* e = stmt->AsIf();
-    if (!ProcessExpression(e->condition()) || !ProcessStatement(e->body())) {
+  } else if (auto* i = stmt->As<ast::IfStatement>()) {
+    if (!ProcessExpression(i->condition()) || !ProcessStatement(i->body())) {
       return false;
     }
-    for (auto* s : e->else_statements()) {
+    for (auto* s : i->else_statements()) {
       if (!ProcessStatement(s)) {
         return false;
       }
     }
-  } else if (stmt->IsLoop()) {
-    auto* l = stmt->AsLoop();
+  } else if (auto* l = stmt->As<ast::LoopStatement>()) {
     if (l->has_continuing() && !ProcessStatement(l->continuing())) {
       return false;
     }
     return ProcessStatement(l->body());
-  } else if (stmt->IsReturn()) {
-    if (stmt->AsReturn()->has_value()) {
-      return ProcessExpression(stmt->AsReturn()->value());
+  } else if (auto* r = stmt->As<ast::ReturnStatement>()) {
+    if (r->has_value()) {
+      return ProcessExpression(r->value());
     }
-  } else if (stmt->IsSwitch()) {
-    auto* s = stmt->AsSwitch();
+  } else if (auto* s = stmt->As<ast::SwitchStatement>()) {
     if (!ProcessExpression(s->condition())) {
       return false;
     }
@@ -122,8 +121,8 @@ bool BoundArrayAccessorsTransform::ProcessStatement(ast::Statement* stmt) {
         return false;
       }
     }
-  } else if (stmt->IsVariableDecl()) {
-    auto* v = stmt->AsVariableDecl()->variable();
+  } else if (auto* d = stmt->As<ast::VariableDeclStatement>()) {
+    auto* v = d->variable();
     if (v->has_constructor() && !ProcessExpression(v->constructor())) {
       return false;
     }
@@ -136,39 +135,36 @@ bool BoundArrayAccessorsTransform::ProcessStatement(ast::Statement* stmt) {
 }
 
 bool BoundArrayAccessorsTransform::ProcessExpression(ast::Expression* expr) {
-  if (expr->IsArrayAccessor()) {
-    return ProcessArrayAccessor(expr->AsArrayAccessor());
-  } else if (expr->IsBitcast()) {
-    return ProcessExpression(expr->AsBitcast()->expr());
-  } else if (expr->IsCall()) {
-    auto* c = expr->AsCall();
-    if (!ProcessExpression(c->func())) {
+  if (auto* arr = expr->As<ast::ArrayAccessorExpression>()) {
+    return ProcessArrayAccessor(arr);
+  } else if (auto* bitcast = expr->As<ast::BitcastExpression>()) {
+    return ProcessExpression(bitcast->expr());
+  } else if (auto* call = expr->As<ast::CallExpression>()) {
+    if (!ProcessExpression(call->func())) {
       return false;
     }
-    for (auto* e : c->params()) {
+    for (auto* e : call->params()) {
       if (!ProcessExpression(e)) {
         return false;
       }
     }
-  } else if (expr->IsIdentifier()) {
+  } else if (expr->Is<ast::IdentifierExpression>()) {
     /* nop */
-  } else if (expr->IsConstructor()) {
-    auto* c = expr->AsConstructor();
-    if (c->IsTypeConstructor()) {
-      for (auto* e : c->AsTypeConstructor()->values()) {
+  } else if (expr->Is<ast::ConstructorExpression>()) {
+    if (auto* constructor = expr->As<ast::TypeConstructorExpression>()) {
+      for (auto* e : constructor->values()) {
         if (!ProcessExpression(e)) {
           return false;
         }
       }
     }
-  } else if (expr->IsMemberAccessor()) {
-    auto* m = expr->AsMemberAccessor();
-    return ProcessExpression(m->structure()) && ProcessExpression(m->member());
-  } else if (expr->IsBinary()) {
-    auto* b = expr->AsBinary();
-    return ProcessExpression(b->lhs()) && ProcessExpression(b->rhs());
-  } else if (expr->IsUnaryOp()) {
-    return ProcessExpression(expr->AsUnaryOp()->expr());
+  } else if (auto* member = expr->As<ast::MemberAccessorExpression>()) {
+    return ProcessExpression(member->structure()) &&
+           ProcessExpression(member->member());
+  } else if (auto* binary = expr->As<ast::BinaryExpression>()) {
+    return ProcessExpression(binary->lhs()) && ProcessExpression(binary->rhs());
+  } else if (auto* unary = expr->As<ast::UnaryOpExpression>()) {
+    return ProcessExpression(unary->expr());
   } else {
     error_ = "unknown statement in bound array accessors transform";
     return false;
@@ -184,13 +180,17 @@ bool BoundArrayAccessorsTransform::ProcessArrayAccessor(
   }
 
   auto* ret_type = expr->array()->result_type()->UnwrapAll();
-  if (!ret_type->IsArray() && !ret_type->IsMatrix() && !ret_type->IsVector()) {
+  if (!ret_type->Is<ast::type::ArrayType>() &&
+      !ret_type->Is<ast::type::MatrixType>() &&
+      !ret_type->Is<ast::type::VectorType>()) {
     return true;
   }
 
-  if (ret_type->IsVector() || ret_type->IsArray()) {
-    uint32_t size = ret_type->IsVector() ? ret_type->AsVector()->size()
-                                         : ret_type->AsArray()->size();
+  if (ret_type->Is<ast::type::VectorType>() ||
+      ret_type->Is<ast::type::ArrayType>()) {
+    uint32_t size = ret_type->Is<ast::type::VectorType>()
+                        ? ret_type->As<ast::type::VectorType>()->size()
+                        : ret_type->As<ast::type::ArrayType>()->size();
     if (size == 0) {
       error_ = "invalid 0 size for array or vector";
       return false;
@@ -202,7 +202,7 @@ bool BoundArrayAccessorsTransform::ProcessArrayAccessor(
   } else {
     // The row accessor would have been an embedded array accessor and already
     // handled, so we just need to do columns here.
-    uint32_t size = ret_type->AsMatrix()->columns();
+    uint32_t size = ret_type->As<ast::type::MatrixType>()->columns();
     if (!ProcessAccessExpression(expr, size)) {
       return false;
     }
@@ -214,24 +214,24 @@ bool BoundArrayAccessorsTransform::ProcessAccessExpression(
     ast::ArrayAccessorExpression* expr,
     uint32_t size) {
   // Scalar constructor we can re-write the value to be within bounds.
-  if (expr->idx_expr()->IsConstructor() &&
-      expr->idx_expr()->AsConstructor()->IsScalarConstructor()) {
-    auto* lit =
-        expr->idx_expr()->AsConstructor()->AsScalarConstructor()->literal();
-    if (lit->IsSint()) {
-      int32_t val = lit->AsSint()->value();
+  auto* constructor = expr->idx_expr()->As<ast::ConstructorExpression>();
+  if (constructor != nullptr &&
+      constructor->Is<ast::ScalarConstructorExpression>()) {
+    auto* lit = constructor->As<ast::ScalarConstructorExpression>()->literal();
+    if (auto* sint = lit->As<ast::SintLiteral>()) {
+      int32_t val = sint->value();
       if (val < 0) {
         val = 0;
       } else if (val >= int32_t(size)) {
         val = int32_t(size) - 1;
       }
-      lit->AsSint()->set_value(val);
-    } else if (lit->IsUint()) {
-      uint32_t val = lit->AsUint()->value();
+      sint->set_value(val);
+    } else if (auto* uint = lit->As<ast::UintLiteral>()) {
+      uint32_t val = uint->value();
       if (val >= size - 1) {
         val = size - 1;
       }
-      lit->AsUint()->set_value(val);
+      uint->set_value(val);
     } else {
       error_ = "unknown scalar constructor type for accessor";
       return false;

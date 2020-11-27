@@ -26,9 +26,7 @@ namespace tint {
 namespace ast {
 
 /// An identifier expression
-class IdentifierExpression : public Expression {
-  using Base = Expression;
-
+class IdentifierExpression : public Castable<IdentifierExpression, Expression> {
  public:
   /// Constructor
   /// @param name the name
@@ -67,9 +65,6 @@ class IdentifierExpression : public Expression {
 
   /// @returns true if this identifier is for an intrinsic
   bool IsIntrinsic() const { return intrinsic_ != Intrinsic::kNone; }
-
-  /// @returns true if this is an identifier expression
-  bool IsIdentifier() const override;
 
   /// Clones this node and all transitive child nodes using the `CloneContext`
   /// `ctx`.

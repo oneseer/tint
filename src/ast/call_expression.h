@@ -25,9 +25,7 @@ namespace tint {
 namespace ast {
 
 /// A call expression
-class CallExpression : public Expression {
-  using Base = Expression;
-
+class CallExpression : public Castable<CallExpression, Expression> {
  public:
   /// Constructor
   CallExpression();
@@ -68,9 +66,6 @@ class CallExpression : public Expression {
   /// @param ctx the clone context
   /// @return the newly cloned node
   CallExpression* Clone(CloneContext* ctx) const override;
-
-  /// @returns true if this is a call expression
-  bool IsCall() const override;
 
   /// @returns true if the node is valid
   bool IsValid() const override;

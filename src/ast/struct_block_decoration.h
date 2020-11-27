@@ -25,9 +25,8 @@ namespace tint {
 namespace ast {
 
 /// The struct decorations
-class StructBlockDecoration : public StructDecoration {
-  using Base = StructDecoration;
-
+class StructBlockDecoration
+    : public Castable<StructBlockDecoration, StructDecoration> {
  public:
   /// constructor
   /// @param source the source of this decoration
@@ -37,9 +36,6 @@ class StructBlockDecoration : public StructDecoration {
   /// Constructor that does not initialize any fields.
   /// Used by Clone() before calling CloneInto().
   explicit StructBlockDecoration(ConstructForClone);
-
-  /// @returns true if this is a block struct
-  bool IsBlock() const override;
 
   /// Outputs the decoration to the given stream
   /// @param out the stream to write to

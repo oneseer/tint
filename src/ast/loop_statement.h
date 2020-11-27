@@ -25,9 +25,7 @@ namespace tint {
 namespace ast {
 
 /// A loop statement
-class LoopStatement : public Statement {
-  using Base = Statement;
-
+class LoopStatement : public Castable<LoopStatement, Statement> {
  public:
   /// Constructor
   /// @param body the body statements
@@ -68,9 +66,6 @@ class LoopStatement : public Statement {
   bool has_continuing() const {
     return continuing_ != nullptr && !continuing_->empty();
   }
-
-  /// @returns true if this is a loop statement
-  bool IsLoop() const override;
 
   /// Clones this node and all transitive child nodes using the `CloneContext`
   /// `ctx`.

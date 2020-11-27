@@ -25,9 +25,7 @@ namespace tint {
 namespace ast {
 
 /// A call expression
-class CallStatement : public Statement {
-  using Base = Statement;
-
+class CallStatement : public Castable<CallStatement, Statement> {
  public:
   /// Constructor
   CallStatement();
@@ -48,9 +46,6 @@ class CallStatement : public Statement {
   void set_expr(CallExpression* call) { call_ = call; }
   /// @returns the call expression
   CallExpression* expr() const { return call_; }
-
-  /// @returns true if this is a call statement
-  bool IsCall() const override;
 
   /// Clones this node and all transitive child nodes using the `CloneContext`
   /// `ctx`.

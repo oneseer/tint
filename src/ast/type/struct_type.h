@@ -26,9 +26,7 @@ namespace ast {
 namespace type {
 
 /// A structure type
-class StructType : public Type {
-  using Base = Type;
-
+class StructType : public Castable<StructType, Type> {
  public:
   /// Constructor
   /// @param name the name of the struct
@@ -48,9 +46,6 @@ class StructType : public Type {
 
   /// @returns true if the struct has a block decoration
   bool IsBlockDecorated() const { return struct_->IsBlockDecorated(); }
-
-  /// @returns true if the type is a struct type
-  bool IsStruct() const override;
 
   /// @returns the struct name
   Struct* impl() const { return struct_; }
