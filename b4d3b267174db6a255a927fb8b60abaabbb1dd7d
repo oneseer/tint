@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "554199e9_10d455d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-11-27T09:30:04Z",
+      "side": 1,
+      "message": "Looks good. Just a few nits. Ignorable.",
+      "revId": "b4d3b267174db6a255a927fb8b60abaabbb1dd7d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4acf5190_aeeca048",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3744,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-11-27T09:30:04Z",
+      "side": 1,
+      "message": "Random thoughts, not requesting changes:\nWe should take a look at porting the Expect and Maybe wrappers from the wgsl reader to here, along with diagnostics.",
+      "range": {
+        "startLine": 3742,
+        "startChar": 4,
+        "endLine": 3744,
+        "endChar": 14
+      },
+      "revId": "b4d3b267174db6a255a927fb8b60abaabbb1dd7d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "384c44ab_9389a65d",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3803,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-11-27T09:30:04Z",
+      "side": 1,
+      "message": "Random thoughts, not requesting changes:\nWe have similar code in the TypeDeterminer, we should probably move this to be a helper in the ast.",
+      "range": {
+        "startLine": 3777,
+        "startChar": 2,
+        "endLine": 3803,
+        "endChar": 12
+      },
+      "revId": "b4d3b267174db6a255a927fb8b60abaabbb1dd7d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "485aa846_6db99fd3",
+        "filename": "src/reader/spirv/parser_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1605,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-11-27T09:30:04Z",
+      "side": 1,
+      "message": "nit: This function is getting a bit unwieldy.",
+      "range": {
+        "startLine": 1605,
+        "startChar": 36,
+        "endLine": 1605,
+        "endChar": 55
+      },
+      "revId": "b4d3b267174db6a255a927fb8b60abaabbb1dd7d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e68fb12f_6f77570a",
+        "filename": "src/reader/spirv/parser_impl_handle_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1883,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-11-27T09:30:04Z",
+      "side": 1,
+      "message": "nit: Maybe we could call these %f1, %v12, %v123, %v1234? or something?\nI saw %12 and wondering what unnamed value 12 was, despite just looking at this.",
+      "range": {
+        "startLine": 1880,
+        "startChar": 0,
+        "endLine": 1883,
+        "endChar": 42
+      },
+      "revId": "b4d3b267174db6a255a927fb8b60abaabbb1dd7d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
