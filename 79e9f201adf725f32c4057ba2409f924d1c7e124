@@ -69,6 +69,30 @@
       },
       "revId": "79e9f201adf725f32c4057ba2409f924d1c7e124",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa08e6fa_ad896fe0",
+        "filename": "src/reader/spirv/parser_impl_handle_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1236,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-11-27T16:41:38Z",
+      "side": 1,
+      "message": "No, I use these either now or in a later test.\n(The debug build of the optimizer def-use-manager throws an internal error for ID without def.  It blows up if I remove these.)",
+      "parentUuid": "6c55903d_d9b54ca3",
+      "range": {
+        "startLine": 1233,
+        "startChar": 0,
+        "endLine": 1236,
+        "endChar": 42
+      },
+      "revId": "79e9f201adf725f32c4057ba2409f924d1c7e124",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
