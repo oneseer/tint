@@ -43,6 +43,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "9387d5b0_8422420b",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3744,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-11-27T16:14:39Z",
+      "side": 1,
+      "message": "The two strategies have advanced along different paths.\n\nThe FailStream strategy gives me a stream to tack onto, which is super useful.\nNormally it\u0027s used in places where pass/fail is indicated by a bool, and the Fail object automatically coerces into a false value.  So that failure idiom is normally very trim.  \nIt\u0027s slightly ugly in this case where you\u0027re trying to get a value out that isn\u0027t a bool.  That\u0027s where Expect shines.   Just a few days ago I was thinking of making FailStream templated so that it could be made to return a given sentinel value as the ultimate return value rather than always bool.\nBut Expect shows how to do it better.\n\nAlso, calling Fail updates the pass/fail state in FailStream, which then is held by the main implementation object.\n\nBefore moving to Expect, it would have to gain the streaming ability.\nAnd even after that I\u0027m still not convinced...",
+      "parentUuid": "4acf5190_aeeca048",
+      "range": {
+        "startLine": 3742,
+        "startChar": 4,
+        "endLine": 3744,
+        "endChar": 14
+      },
+      "revId": "b4d3b267174db6a255a927fb8b60abaabbb1dd7d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "384c44ab_9389a65d",
         "filename": "src/reader/spirv/function.cc",
         "patchSetId": 4
@@ -89,6 +113,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "6c57c1b5_cd988222",
+        "filename": "src/reader/spirv/parser_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1605,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-11-27T16:14:39Z",
+      "side": 1,
+      "message": "I filed crbug.com/tint/380 for this",
+      "parentUuid": "485aa846_6db99fd3",
+      "range": {
+        "startLine": 1605,
+        "startChar": 36,
+        "endLine": 1605,
+        "endChar": 55
+      },
+      "revId": "b4d3b267174db6a255a927fb8b60abaabbb1dd7d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "e68fb12f_6f77570a",
         "filename": "src/reader/spirv/parser_impl_handle_test.cc",
         "patchSetId": 4
@@ -100,6 +148,30 @@
       "writtenOn": "2020-11-27T09:30:04Z",
       "side": 1,
       "message": "nit: Maybe we could call these %f1, %v12, %v123, %v1234? or something?\nI saw %12 and wondering what unnamed value 12 was, despite just looking at this.",
+      "range": {
+        "startLine": 1880,
+        "startChar": 0,
+        "endLine": 1883,
+        "endChar": 42
+      },
+      "revId": "b4d3b267174db6a255a927fb8b60abaabbb1dd7d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87f86625_c9600433",
+        "filename": "src/reader/spirv/parser_impl_handle_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1883,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-11-27T16:14:39Z",
+      "side": 1,
+      "message": "Yeah.  I\u0027d have to add OpName decorations for them.\nI\u0027m too much of an insider, knowing that they\u0027d convert to x_1 etc.\nWill do on a followup",
+      "parentUuid": "e68fb12f_6f77570a",
       "range": {
         "startLine": 1880,
         "startChar": 0,
