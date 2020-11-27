@@ -29,9 +29,7 @@ namespace tint {
 namespace ast {
 
 /// A struct member statement.
-class StructMember : public Node {
-  using Base = Node;
-
+class StructMember : public Derive<StructMember, Node> {
  public:
   /// Create a new empty struct member statement
   StructMember();

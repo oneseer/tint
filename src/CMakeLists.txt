@@ -229,6 +229,8 @@ set(TINT_LIB_SRCS
   reader/reader.cc
   reader/reader.h
   scope_stack.h
+  rtti.cc
+  rtti.h
   source.cc
   source.h
   transform/bound_array_accessors_transform.cc

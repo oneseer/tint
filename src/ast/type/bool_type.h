@@ -24,22 +24,17 @@ namespace ast {
 namespace type {
 
 /// A boolean type
-class BoolType : public Type {
-  using Base = Type;
-
+class BoolType : public Derive<BoolType, Type> {
  public:
   /// Constructor
   BoolType();
   /// Move constructor
-  BoolType(BoolType&&) = default;
+  BoolType(BoolType&&);
   ~BoolType() override;
 
   /// Constructor that does not initialize any fields.
   /// Used by Clone() before calling CloneInto().
   explicit BoolType(ConstructForClone);
-
-  /// @returns true if the type is a bool type
-  bool IsBool() const override;
 
   /// @returns the name for this type
   std::string type_name() const override;

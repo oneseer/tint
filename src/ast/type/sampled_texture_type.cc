@@ -27,17 +27,13 @@ namespace ast {
 namespace type {
 
 SampledTextureType::SampledTextureType(TextureDimension dim, Type* type)
-    : TextureType(dim), type_(type) {
+    : Base(dim), type_(type) {
   assert(type_);
 }
 
 SampledTextureType::SampledTextureType(SampledTextureType&&) = default;
 
 SampledTextureType::~SampledTextureType() = default;
-
-bool SampledTextureType::IsSampled() const {
-  return true;
-}
 
 std::string SampledTextureType::type_name() const {
   std::ostringstream out;

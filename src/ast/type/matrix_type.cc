@@ -35,11 +35,9 @@ MatrixType::MatrixType(Type* subtype, uint32_t rows, uint32_t columns)
   assert(columns < 5);
 }
 
-MatrixType::~MatrixType() = default;
+MatrixType::MatrixType(MatrixType&&) = default;
 
-bool MatrixType::IsMatrix() const {
-  return true;
-}
+MatrixType::~MatrixType() = default;
 
 std::string MatrixType::type_name() const {
   return "__mat_" + std::to_string(rows_) + "_" + std::to_string(columns_) +

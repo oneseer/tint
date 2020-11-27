@@ -35,10 +35,6 @@ ArrayType::ArrayType(ArrayType&&) = default;
 
 ArrayType::~ArrayType() = default;
 
-bool ArrayType::IsArray() const {
-  return true;
-}
-
 uint64_t ArrayType::MinBufferBindingSize(MemoryLayout mem_layout) const {
   if (!has_array_stride()) {
     // Arrays in buffers are required to have a stride.
@@ -72,8 +68,8 @@ uint64_t ArrayType::BaseAlignment(MemoryLayout mem_layout) const {
 
 uint32_t ArrayType::array_stride() const {
   for (auto* deco : decos_) {
-    if (deco->IsStride()) {
-      return deco->AsStride()->stride();
+    if (auto* stride = deco->As<ast::StrideDecoration>()) {
+      return stride->stride();
     }
   }
   return 0;
@@ -81,7 +77,7 @@ uint32_t ArrayType::array_stride() const {
 
 bool ArrayType::has_array_stride() const {
   for (auto* deco : decos_) {
-    if (deco->IsStride()) {
+    if (deco->Is<ast::StrideDecoration>()) {
       return true;
     }
   }

@@ -25,9 +25,8 @@ namespace tint {
 namespace ast {
 
 /// A type specific constructor
-class TypeConstructorExpression : public ConstructorExpression {
-  using Base = ConstructorExpression;
-
+class TypeConstructorExpression
+    : public Derive<TypeConstructorExpression, ConstructorExpression> {
  public:
   TypeConstructorExpression();
   /// Constructor
@@ -49,9 +48,6 @@ class TypeConstructorExpression : public ConstructorExpression {
   /// Move constructor
   TypeConstructorExpression(TypeConstructorExpression&&);
   ~TypeConstructorExpression() override;
-
-  /// @returns true if this is a type constructor
-  bool IsTypeConstructor() const override;
 
   /// Set the type
   /// @param type the type

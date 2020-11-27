@@ -27,9 +27,7 @@ namespace type {
 PointerType::PointerType(Type* subtype, StorageClass storage_class)
     : subtype_(subtype), storage_class_(storage_class) {}
 
-bool PointerType::IsPointer() const {
-  return true;
-}
+PointerType::PointerType(PointerType&&) = default;
 
 std::string PointerType::type_name() const {
   std::ostringstream out;

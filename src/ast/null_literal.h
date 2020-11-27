@@ -23,9 +23,7 @@ namespace tint {
 namespace ast {
 
 /// A null literal
-class NullLiteral : public Literal {
-  using Base = Literal;
-
+class NullLiteral : public Derive<NullLiteral, Literal> {
  public:
   /// Constructor
   /// @param type the type
@@ -35,9 +33,6 @@ class NullLiteral : public Literal {
   /// Constructor that does not initialize any fields.
   /// Used by Clone() before calling CloneInto().
   explicit NullLiteral(ConstructForClone);
-
-  /// @returns true if this is a null literal
-  bool IsNull() const override;
 
   /// @returns the name for this literal. This name is unique to this value.
   std::string name() const override;

@@ -24,9 +24,7 @@ namespace tint {
 namespace ast {
 
 /// An continue statement
-class ContinueStatement : public Statement {
-  using Base = Statement;
-
+class ContinueStatement : public Derive<ContinueStatement, Statement> {
  public:
   /// Constructor
   ContinueStatement();
@@ -41,9 +39,6 @@ class ContinueStatement : public Statement {
   /// Move constructor
   ContinueStatement(ContinueStatement&&);
   ~ContinueStatement() override;
-
-  /// @returns true if this is an continue statement
-  bool IsContinue() const override;
 
   /// Clones this node and all transitive child nodes using the `CloneContext`
   /// `ctx`.

@@ -66,9 +66,7 @@ enum class ImageFormat {
 std::ostream& operator<<(std::ostream& out, ImageFormat dim);
 
 /// A storage texture type.
-class StorageTextureType : public TextureType {
-  using Base = TextureType;
-
+class StorageTextureType : public Derive<StorageTextureType, TextureType> {
  public:
   /// Constructor
   /// @param dim the dimensionality of the texture
@@ -86,8 +84,6 @@ class StorageTextureType : public TextureType {
   StorageTextureType(StorageTextureType&&);
   ~StorageTextureType() override;
 
-  /// @returns true if the type is a storage texture type
-  bool IsStorage() const override;
 
   /// @param type the subtype of the storage texture
   void set_type(Type* const type);

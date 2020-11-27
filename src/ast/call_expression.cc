@@ -20,7 +20,7 @@
 namespace tint {
 namespace ast {
 
-CallExpression::CallExpression() : Expression() {}
+CallExpression::CallExpression() : Base() {}
 
 CallExpression::CallExpression(Expression* func, ExpressionList params)
     : Base(), func_(func), params_(params) {}
@@ -33,10 +33,6 @@ CallExpression::CallExpression(const Source& source,
 CallExpression::CallExpression(CallExpression&&) = default;
 
 CallExpression::~CallExpression() = default;
-
-bool CallExpression::IsCall() const {
-  return true;
-}
 
 CallExpression* CallExpression::Clone(CloneContext* ctx) const {
   auto* cloned = ctx->mod->create<CallExpression>();

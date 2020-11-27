@@ -21,9 +21,7 @@ namespace tint {
 namespace ast {
 
 /// An break statement
-class BreakStatement : public Statement {
-  using Base = Statement;
-
+class BreakStatement : public Derive<BreakStatement, Statement> {
  public:
   /// Constructor
   BreakStatement();
@@ -37,9 +35,6 @@ class BreakStatement : public Statement {
   /// Constructor that does not initialize any fields.
   /// Used by Clone() before calling CloneInto().
   explicit BreakStatement(ConstructForClone);
-
-  /// @returns true if this is an break statement
-  bool IsBreak() const override;
 
   /// Clones this node and all transitive child nodes using the `CloneContext`
   /// `ctx`.

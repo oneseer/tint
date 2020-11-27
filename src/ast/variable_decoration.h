@@ -32,47 +32,20 @@ class LocationDecoration;
 class SetDecoration;
 
 /// A decoration attached to a variable
-class VariableDecoration : public Decoration {
-  using Base = Decoration;
-
+class VariableDecoration : public Derive<VariableDecoration, Decoration> {
  public:
-  /// The kind of decoration that this type represents
-  static constexpr const DecorationKind Kind = DecorationKind::kVariable;
-
   ~VariableDecoration() override;
 
-  /// @param kind the decoration kind
-  /// @return true if this Decoration is of the (or derives from) the given
-  /// kind.
-  bool IsKind(DecorationKind kind) const override;
+  /// @return the decoration kind
+  DecorationKind GetKind() override;
 
-  /// @returns true if this is a binding decoration
-  virtual bool IsBinding() const;
-  /// @returns true if this is a builtin decoration
-  virtual bool IsBuiltin() const;
-  /// @returns true if this is a constant id decoration
-  virtual bool IsConstantId() const;
-  /// @returns true if this is a location decoration
-  virtual bool IsLocation() const;
-  /// @returns true if this is a set decoration
-  virtual bool IsSet() const;
-
-  /// @returns the decoration as a binding decoration
-  BindingDecoration* AsBinding();
-  /// @returns the decoration as a builtin decoration
-  BuiltinDecoration* AsBuiltin();
-  /// @returns the decoration as a constant id decoration
-  ConstantIdDecoration* AsConstantId();
-  /// @returns the decoration as a location decoration
-  LocationDecoration* AsLocation();
-  /// @returns the decoration as a set decoration
-  SetDecoration* AsSet();
+  /// @return the decoration kind
+  static DecorationKind Kind();
 
  protected:
   /// Constructor
-  /// @param kind the decoration kind
   /// @param source the source of this decoration
-  VariableDecoration(DecorationKind kind, const Source& source);
+  explicit VariableDecoration(const Source& source);
 
   /// Constructor that does not initialize any fields.
   /// Used by Clone() before calling CloneInto().

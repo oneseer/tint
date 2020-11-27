@@ -28,10 +28,6 @@ ContinueStatement::ContinueStatement(ContinueStatement&&) = default;
 
 ContinueStatement::~ContinueStatement() = default;
 
-bool ContinueStatement::IsContinue() const {
-  return true;
-}
-
 ContinueStatement* ContinueStatement::Clone(CloneContext* ctx) const {
   auto* cloned = ctx->mod->create<ContinueStatement>();
   CloneInto(ctx, cloned);

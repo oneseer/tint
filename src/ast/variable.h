@@ -78,9 +78,7 @@ class DecoratedVariable;
 /// defaulting syntax for a "var" declared inside a function.
 /// The storage class for a "const" is always StorageClass::kNone.
 /// The storage class for a formal parameter is always StorageClass::kNone.
-class Variable : public Node {
-  using Base = Node;
-
+class Variable : public Derive<Variable, Node> {
  public:
   /// Create a new empty variable statement
   Variable();
@@ -140,14 +138,6 @@ class Variable : public Node {
   void set_is_const(bool val) { is_const_ = val; }
   /// @returns true if this is a constant, false otherwise
   bool is_const() const { return is_const_; }
-
-  /// @returns true if this is a decorated variable
-  virtual bool IsDecorated() const;
-
-  /// @returns the expression as a decorated variable
-  DecoratedVariable* AsDecorated();
-  /// @returns the expression as a decorated variable
-  const DecoratedVariable* AsDecorated() const;
 
   /// Clones this node and all transitive child nodes using the `CloneContext`
   /// `ctx`.

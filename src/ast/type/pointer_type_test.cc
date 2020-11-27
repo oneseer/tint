@@ -15,7 +15,18 @@
 #include "src/ast/type/pointer_type.h"
 
 #include "src/ast/test_helper.h"
+#include "src/ast/type/access_control_type.h"
+#include "src/ast/type/alias_type.h"
+#include "src/ast/type/array_type.h"
+#include "src/ast/type/bool_type.h"
+#include "src/ast/type/f32_type.h"
 #include "src/ast/type/i32_type.h"
+#include "src/ast/type/matrix_type.h"
+#include "src/ast/type/sampler_type.h"
+#include "src/ast/type/struct_type.h"
+#include "src/ast/type/texture_type.h"
+#include "src/ast/type/u32_type.h"
+#include "src/ast/type/vector_type.h"
 
 namespace tint {
 namespace ast {
@@ -33,20 +44,21 @@ TEST_F(PointerTypeTest, Creation) {
 
 TEST_F(PointerTypeTest, Is) {
   I32Type i32;
-  PointerType p{&i32, StorageClass::kFunction};
-  EXPECT_FALSE(p.IsAccessControl());
-  EXPECT_FALSE(p.IsAlias());
-  EXPECT_FALSE(p.IsArray());
-  EXPECT_FALSE(p.IsBool());
-  EXPECT_FALSE(p.IsF32());
-  EXPECT_FALSE(p.IsI32());
-  EXPECT_FALSE(p.IsMatrix());
-  EXPECT_TRUE(p.IsPointer());
-  EXPECT_FALSE(p.IsSampler());
-  EXPECT_FALSE(p.IsStruct());
-  EXPECT_FALSE(p.IsTexture());
-  EXPECT_FALSE(p.IsU32());
-  EXPECT_FALSE(p.IsVector());
+  PointerType ptr{&i32, StorageClass::kFunction};
+  Type* ty = &ptr;
+  EXPECT_FALSE(ty->Is<ast::type::AccessControlType>());
+  EXPECT_FALSE(ty->Is<ast::type::AliasType>());
+  EXPECT_FALSE(ty->Is<ast::type::ArrayType>());
+  EXPECT_FALSE(ty->Is<ast::type::BoolType>());
+  EXPECT_FALSE(ty->Is<ast::type::F32Type>());
+  EXPECT_FALSE(ty->Is<ast::type::I32Type>());
+  EXPECT_FALSE(ty->Is<ast::type::MatrixType>());
+  EXPECT_TRUE(ty->Is<ast::type::PointerType>());
+  EXPECT_FALSE(ty->Is<ast::type::SamplerType>());
+  EXPECT_FALSE(ty->Is<ast::type::StructType>());
+  EXPECT_FALSE(ty->Is<ast::type::TextureType>());
+  EXPECT_FALSE(ty->Is<ast::type::U32Type>());
+  EXPECT_FALSE(ty->Is<ast::type::VectorType>());
 }
 
 TEST_F(PointerTypeTest, TypeName) {

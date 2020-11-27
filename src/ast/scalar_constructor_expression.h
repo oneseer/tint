@@ -25,9 +25,8 @@ namespace tint {
 namespace ast {
 
 /// A scalar constructor
-class ScalarConstructorExpression : public ConstructorExpression {
-  using Base = ConstructorExpression;
-
+class ScalarConstructorExpression
+    : public Derive<ScalarConstructorExpression, ConstructorExpression> {
  public:
   /// Constructor
   ScalarConstructorExpression();
@@ -46,9 +45,6 @@ class ScalarConstructorExpression : public ConstructorExpression {
   /// Move constructor
   ScalarConstructorExpression(ScalarConstructorExpression&&);
   ~ScalarConstructorExpression() override;
-
-  /// @returns true if this is a scalar constructor
-  bool IsScalarConstructor() const override;
 
   /// Set the literal value
   /// @param literal the literal

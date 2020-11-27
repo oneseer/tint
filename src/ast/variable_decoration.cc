@@ -25,61 +25,16 @@
 namespace tint {
 namespace ast {
 
-constexpr const DecorationKind VariableDecoration::Kind;
-
-VariableDecoration::VariableDecoration(DecorationKind kind,
-                                       const Source& source)
-    : Base(kind, source) {}
+VariableDecoration::VariableDecoration(const Source& source) : Base(source) {}
 
 VariableDecoration::~VariableDecoration() = default;
 
-bool VariableDecoration::IsKind(DecorationKind kind) const {
-  return kind == Kind;
+DecorationKind VariableDecoration::GetKind() {
+  return Kind();
 }
 
-bool VariableDecoration::IsBinding() const {
-  return false;
-}
-
-bool VariableDecoration::IsBuiltin() const {
-  return false;
-}
-
-bool VariableDecoration::IsLocation() const {
-  return false;
-}
-
-bool VariableDecoration::IsConstantId() const {
-  return false;
-}
-
-bool VariableDecoration::IsSet() const {
-  return false;
-}
-
-BindingDecoration* VariableDecoration::AsBinding() {
-  assert(IsBinding());
-  return static_cast<BindingDecoration*>(this);
-}
-
-BuiltinDecoration* VariableDecoration::AsBuiltin() {
-  assert(IsBuiltin());
-  return static_cast<BuiltinDecoration*>(this);
-}
-
-ConstantIdDecoration* VariableDecoration::AsConstantId() {
-  assert(IsConstantId());
-  return static_cast<ConstantIdDecoration*>(this);
-}
-
-LocationDecoration* VariableDecoration::AsLocation() {
-  assert(IsLocation());
-  return static_cast<LocationDecoration*>(this);
-}
-
-SetDecoration* VariableDecoration::AsSet() {
-  assert(IsSet());
-  return static_cast<SetDecoration*>(this);
+DecorationKind VariableDecoration::Kind() {
+  return DecorationKind::kVariable;
 }
 
 VariableDecoration::VariableDecoration(ConstructForClone)

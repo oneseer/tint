@@ -25,13 +25,8 @@ namespace tint {
 namespace ast {
 
 /// A stride decoration
-class StrideDecoration : public ArrayDecoration {
-  using Base = ArrayDecoration;
-
+class StrideDecoration : public Derive<StrideDecoration, ArrayDecoration> {
  public:
-  /// The kind of decoration that this type represents
-  static constexpr const DecorationKind Kind = DecorationKind::kStride;
-
   /// constructor
   /// @param stride the stride value
   /// @param source the source of this decoration
@@ -41,14 +36,6 @@ class StrideDecoration : public ArrayDecoration {
   /// Constructor that does not initialize any fields.
   /// Used by Clone() before calling CloneInto().
   explicit StrideDecoration(ConstructForClone);
-
-  /// @param kind the decoration kind
-  /// @return true if this Decoration is of the (or derives from) the given
-  /// kind.
-  bool IsKind(DecorationKind kind) const override;
-
-  /// @returns true if this is a stride decoration
-  bool IsStride() const override;
 
   /// @returns the stride value
   uint32_t stride() const { return stride_; }

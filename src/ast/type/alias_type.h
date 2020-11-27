@@ -24,24 +24,19 @@ namespace ast {
 namespace type {
 
 /// A type alias type. Holds a name and pointer to another type.
-class AliasType : public Type {
-  using Base = Type;
-
+class AliasType : public Derive<AliasType, Type> {
  public:
   /// Constructor
   /// @param name the alias name
   /// @param subtype the alias'd type
   AliasType(const std::string& name, Type* subtype);
   /// Move constructor
-  AliasType(AliasType&&) = default;
+  AliasType(AliasType&&);
   ~AliasType() override;
 
   /// Constructor that does not initialize any fields.
   /// Used by Clone() before calling CloneInto().
   explicit AliasType(ConstructForClone);
-
-  /// @returns true if the type is an alias type
-  bool IsAlias() const override;
 
   /// @returns the alias name
   const std::string& name() const { return name_; }

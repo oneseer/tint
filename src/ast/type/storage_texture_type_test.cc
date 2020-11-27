@@ -18,6 +18,21 @@
 
 #include "src/ast/identifier_expression.h"
 #include "src/ast/test_helper.h"
+#include "src/ast/type/access_control_type.h"
+#include "src/ast/type/alias_type.h"
+#include "src/ast/type/array_type.h"
+#include "src/ast/type/bool_type.h"
+#include "src/ast/type/depth_texture_type.h"
+#include "src/ast/type/f32_type.h"
+#include "src/ast/type/i32_type.h"
+#include "src/ast/type/matrix_type.h"
+#include "src/ast/type/pointer_type.h"
+#include "src/ast/type/sampled_texture_type.h"
+#include "src/ast/type/sampler_type.h"
+#include "src/ast/type/struct_type.h"
+#include "src/ast/type/texture_type.h"
+#include "src/ast/type/u32_type.h"
+#include "src/ast/type/vector_type.h"
 #include "src/type_determiner.h"
 
 namespace tint {
@@ -30,27 +45,29 @@ using StorageTextureTypeTest = TestHelper;
 TEST_F(StorageTextureTypeTest, Is) {
   StorageTextureType s(TextureDimension::k2dArray, AccessControl::kReadOnly,
                        ImageFormat::kRgba32Float);
-  EXPECT_FALSE(s.IsAccessControl());
-  EXPECT_FALSE(s.IsAlias());
-  EXPECT_FALSE(s.IsArray());
-  EXPECT_FALSE(s.IsBool());
-  EXPECT_FALSE(s.IsF32());
-  EXPECT_FALSE(s.IsI32());
-  EXPECT_FALSE(s.IsMatrix());
-  EXPECT_FALSE(s.IsPointer());
-  EXPECT_FALSE(s.IsSampler());
-  EXPECT_FALSE(s.IsStruct());
-  EXPECT_TRUE(s.IsTexture());
-  EXPECT_FALSE(s.IsU32());
-  EXPECT_FALSE(s.IsVector());
+  Type* ty = &s;
+  EXPECT_FALSE(ty->Is<ast::type::AccessControlType>());
+  EXPECT_FALSE(ty->Is<ast::type::AliasType>());
+  EXPECT_FALSE(ty->Is<ast::type::ArrayType>());
+  EXPECT_FALSE(ty->Is<ast::type::BoolType>());
+  EXPECT_FALSE(ty->Is<ast::type::F32Type>());
+  EXPECT_FALSE(ty->Is<ast::type::I32Type>());
+  EXPECT_FALSE(ty->Is<ast::type::MatrixType>());
+  EXPECT_FALSE(ty->Is<ast::type::PointerType>());
+  EXPECT_FALSE(ty->Is<ast::type::SamplerType>());
+  EXPECT_FALSE(ty->Is<ast::type::StructType>());
+  EXPECT_TRUE(ty->Is<ast::type::TextureType>());
+  EXPECT_FALSE(ty->Is<ast::type::U32Type>());
+  EXPECT_FALSE(ty->Is<ast::type::VectorType>());
 }
 
 TEST_F(StorageTextureTypeTest, IsTextureType) {
   StorageTextureType s(TextureDimension::k2dArray, AccessControl::kReadOnly,
                        ImageFormat::kRgba32Float);
-  EXPECT_FALSE(s.IsDepth());
-  EXPECT_FALSE(s.IsSampled());
-  EXPECT_TRUE(s.IsStorage());
+  Type* ty = &s;
+  EXPECT_FALSE(ty->Is<ast::type::DepthTextureType>());
+  EXPECT_FALSE(ty->Is<ast::type::SampledTextureType>());
+  EXPECT_TRUE(ty->Is<ast::type::StorageTextureType>());
 }
 
 TEST_F(StorageTextureTypeTest, Dim) {
@@ -86,9 +103,10 @@ TEST_F(StorageTextureTypeTest, F32Type) {
   TypeDeterminer td(&ctx, &mod);
 
   ASSERT_TRUE(td.Determine()) << td.error();
-  ASSERT_TRUE(s->IsTexture());
-  ASSERT_TRUE(s->AsTexture()->IsStorage());
-  EXPECT_TRUE(s->AsTexture()->AsStorage()->type()->IsF32());
+  ASSERT_TRUE(s->Is<ast::type::TextureType>());
+  ASSERT_TRUE(s->Is<ast::type::StorageTextureType>());
+  EXPECT_TRUE(
+      s->As<ast::type::StorageTextureType>()->type()->Is<ast::type::F32Type>());
 }
 
 TEST_F(StorageTextureTypeTest, U32Type) {
@@ -100,9 +118,10 @@ TEST_F(StorageTextureTypeTest, U32Type) {
   TypeDeterminer td(&ctx, &mod);
 
   ASSERT_TRUE(td.Determine()) << td.error();
-  ASSERT_TRUE(s->IsTexture());
-  ASSERT_TRUE(s->AsTexture()->IsStorage());
-  EXPECT_TRUE(s->AsTexture()->AsStorage()->type()->IsU32());
+  ASSERT_TRUE(s->Is<ast::type::TextureType>());
+  ASSERT_TRUE(s->Is<ast::type::StorageTextureType>());
+  EXPECT_TRUE(
+      s->As<ast::type::StorageTextureType>()->type()->Is<ast::type::U32Type>());
 }
 
 TEST_F(StorageTextureTypeTest, I32Type) {
@@ -114,9 +133,10 @@ TEST_F(StorageTextureTypeTest, I32Type) {
   TypeDeterminer td(&ctx, &mod);
 
   ASSERT_TRUE(td.Determine()) << td.error();
-  ASSERT_TRUE(s->IsTexture());
-  ASSERT_TRUE(s->AsTexture()->IsStorage());
-  EXPECT_TRUE(s->AsTexture()->AsStorage()->type()->IsI32());
+  ASSERT_TRUE(s->Is<ast::type::TextureType>());
+  ASSERT_TRUE(s->Is<ast::type::StorageTextureType>());
+  EXPECT_TRUE(
+      s->As<ast::type::StorageTextureType>()->type()->Is<ast::type::I32Type>());
 }
 
 TEST_F(StorageTextureTypeTest, MinBufferBindingSize) {

@@ -22,13 +22,8 @@ namespace tint {
 namespace ast {
 
 /// A workgroup decoration
-class StageDecoration : public FunctionDecoration {
-  using Base = FunctionDecoration;
-
+class StageDecoration : public Derive<StageDecoration, FunctionDecoration> {
  public:
-  /// The kind of decoration that this type represents
-  static constexpr const DecorationKind Kind = DecorationKind::kStage;
-
   /// constructor
   /// @param stage the pipeline stage
   /// @param source the source of this decoration
@@ -38,14 +33,6 @@ class StageDecoration : public FunctionDecoration {
   /// Constructor that does not initialize any fields.
   /// Used by Clone() before calling CloneInto().
   explicit StageDecoration(ConstructForClone);
-
-  /// @param kind the decoration kind
-  /// @return true if this Decoration is of the (or derives from) the given
-  /// kind.
-  bool IsKind(DecorationKind kind) const override;
-
-  /// @returns true if this is a stage decoration
-  bool IsStage() const override;
 
   /// @returns the stage
   ast::PipelineStage value() const { return stage_; }

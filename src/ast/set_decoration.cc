@@ -21,13 +21,9 @@ namespace tint {
 namespace ast {
 
 SetDecoration::SetDecoration(uint32_t val, const Source& source)
-    : Base(Kind, source), value_(val) {}
+    : Base(source), value_(val) {}
 
 SetDecoration::~SetDecoration() = default;
-
-bool SetDecoration::IsSet() const {
-  return true;
-}
 
 void SetDecoration::to_str(std::ostream& out, size_t indent) const {
   make_indent(out, indent);

@@ -36,10 +36,6 @@ MemberAccessorExpression::MemberAccessorExpression(MemberAccessorExpression&&) =
 
 MemberAccessorExpression::~MemberAccessorExpression() = default;
 
-bool MemberAccessorExpression::IsMemberAccessor() const {
-  return true;
-}
-
 MemberAccessorExpression* MemberAccessorExpression::Clone(
     CloneContext* ctx) const {
   auto* cloned = ctx->mod->create<MemberAccessorExpression>(kConstructForClone);

@@ -36,10 +36,6 @@ TypeConstructorExpression::TypeConstructorExpression(
 
 TypeConstructorExpression::~TypeConstructorExpression() = default;
 
-bool TypeConstructorExpression::IsTypeConstructor() const {
-  return true;
-}
-
 TypeConstructorExpression* TypeConstructorExpression::Clone(
     CloneContext* ctx) const {
   auto* cloned =

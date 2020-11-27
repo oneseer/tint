@@ -24,22 +24,17 @@ namespace ast {
 namespace type {
 
 /// A float 32 type
-class F32Type : public Type {
-  using Base = Type;
-
+class F32Type : public Derive<F32Type, Type> {
  public:
   /// Constructor
   F32Type();
   /// Move constructor
-  F32Type(F32Type&&) = default;
+  F32Type(F32Type&&);
   ~F32Type() override;
 
   /// Constructor that does not initialize any fields.
   /// Used by Clone() before calling CloneInto().
   explicit F32Type(ConstructForClone);
-
-  /// @returns true if the type is an f32 type
-  bool IsF32() const override;
 
   /// @returns the name for this type
   std::string type_name() const override;

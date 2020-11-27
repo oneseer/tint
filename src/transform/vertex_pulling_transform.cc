@@ -122,15 +122,17 @@ void VertexPullingTransform::FindOrInsertVertexIndexIfUsed() {
 
   // Look for an existing vertex index builtin
   for (auto* v : mod_->global_variables()) {
-    if (!v->IsDecorated() || v->storage_class() != ast::StorageClass::kInput) {
+    if (!v->Is<ast::DecoratedVariable>() ||
+        v->storage_class() != ast::StorageClass::kInput) {
       continue;
     }
 
-    for (auto* d : v->AsDecorated()->decorations()) {
-      if (d->IsBuiltin() &&
-          d->AsBuiltin()->value() == ast::Builtin::kVertexIdx) {
-        vertex_index_name_ = v->name();
-        return;
+    for (auto* d : v->As<ast::DecoratedVariable>()->decorations()) {
+      if (auto* builtin = d->As<ast::BuiltinDecoration>()) {
+        if (builtin->value() == ast::Builtin::kVertexIdx) {
+          vertex_index_name_ = v->name();
+          return;
+        }
       }
     }
   }
@@ -164,15 +166,17 @@ void VertexPullingTransform::FindOrInsertInstanceIndexIfUsed() {
 
   // Look for an existing instance index builtin
   for (auto* v : mod_->global_variables()) {
-    if (!v->IsDecorated() || v->storage_class() != ast::StorageClass::kInput) {
+    if (!v->Is<ast::DecoratedVariable>() ||
+        v->storage_class() != ast::StorageClass::kInput) {
       continue;
     }
 
-    for (auto* d : v->AsDecorated()->decorations()) {
-      if (d->IsBuiltin() &&
-          d->AsBuiltin()->value() == ast::Builtin::kInstanceIdx) {
-        instance_index_name_ = v->name();
-        return;
+    for (auto* d : v->As<ast::DecoratedVariable>()->decorations()) {
+      if (auto* builtin = d->As<ast::BuiltinDecoration>()) {
+        if (builtin->value() == ast::Builtin::kInstanceIdx) {
+          instance_index_name_ = v->name();
+          return;
+        }
       }
     }
   }
@@ -193,23 +197,22 @@ void VertexPullingTransform::FindOrInsertInstanceIndexIfUsed() {
 
 void VertexPullingTransform::ConvertVertexInputVariablesToPrivate() {
   for (auto*& v : mod_->global_variables()) {
-    if (!v->IsDecorated() || v->storage_class() != ast::StorageClass::kInput) {
+    if (!v->Is<ast::DecoratedVariable>() ||
+        v->storage_class() != ast::StorageClass::kInput) {
       continue;
     }
 
-    for (auto* d : v->AsDecorated()->decorations()) {
-      if (!d->IsLocation()) {
-        continue;
+    for (auto* d : v->As<ast::DecoratedVariable>()->decorations()) {
+      if (auto* deco = d->As<ast::LocationDecoration>()) {
+        uint32_t location = deco->value();
+        // This is where the replacement happens. Expressions use identifier
+        // strings instead of pointers, so we don't need to update any other
+        // place in the AST.
+        v = create<ast::Variable>(v->name(), ast::StorageClass::kPrivate,
+                                  v->type());
+        location_to_var_[location] = v;
+        break;
       }
-
-      uint32_t location = d->AsLocation()->value();
-      // This is where the replacement happens. Expressions use identifier
-      // strings instead of pointers, so we don't need to update any other place
-      // in the AST.
-      v = create<ast::Variable>(v->name(), ast::StorageClass::kPrivate,
-                                v->type());
-      location_to_var_[location] = v;
-      break;
     }
   }
 }

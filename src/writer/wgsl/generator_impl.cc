@@ -33,7 +33,9 @@
 #include "src/ast/constructor_expression.h"
 #include "src/ast/continue_statement.h"
 #include "src/ast/decorated_variable.h"
+#include "src/ast/discard_statement.h"
 #include "src/ast/else_statement.h"
+#include "src/ast/fallthrough_statement.h"
 #include "src/ast/float_literal.h"
 #include "src/ast/identifier_expression.h"
 #include "src/ast/if_statement.h"
@@ -53,7 +55,10 @@
 #include "src/ast/switch_statement.h"
 #include "src/ast/type/access_control_type.h"
 #include "src/ast/type/array_type.h"
+#include "src/ast/type/bool_type.h"
 #include "src/ast/type/depth_texture_type.h"
+#include "src/ast/type/f32_type.h"
+#include "src/ast/type/i32_type.h"
 #include "src/ast/type/matrix_type.h"
 #include "src/ast/type/multisampled_texture_type.h"
 #include "src/ast/type/pointer_type.h"
@@ -61,7 +66,9 @@
 #include "src/ast/type/sampler_type.h"
 #include "src/ast/type/storage_texture_type.h"
 #include "src/ast/type/struct_type.h"
+#include "src/ast/type/u32_type.h"
 #include "src/ast/type/vector_type.h"
+#include "src/ast/type/void_type.h"
 #include "src/ast/type_constructor_expression.h"
 #include "src/ast/uint_literal.h"
 #include "src/ast/unary_op_expression.h"
@@ -168,15 +175,14 @@ bool GeneratorImpl::GenerateEntryPoint(const ast::Module& module,
 
 bool GeneratorImpl::EmitConstructedType(const ast::type::Type* ty) {
   make_indent();
-  if (ty->IsAlias()) {
-    auto* alias = ty->AsAlias();
+  if (auto* alias = ty->As<ast::type::AliasType>()) {
     out_ << "type " << alias->name() << " = ";
     if (!EmitType(alias->type())) {
       return false;
     }
     out_ << ";" << std::endl;
-  } else if (ty->IsStruct()) {
-    if (!EmitStructType(ty->AsStruct())) {
+  } else if (auto* str = ty->As<ast::type::StructType>()) {
+    if (!EmitStructType(str)) {
       return false;
     }
   } else {
@@ -188,29 +194,29 @@ bool GeneratorImpl::EmitConstructedType(const ast::type::Type* ty) {
 }
 
 bool GeneratorImpl::EmitExpression(ast::Expression* expr) {
-  if (expr->IsArrayAccessor()) {
-    return EmitArrayAccessor(expr->AsArrayAccessor());
+  if (auto* e = expr->As<ast::ArrayAccessorExpression>()) {
+    return EmitArrayAccessor(e);
   }
-  if (expr->IsBinary()) {
-    return EmitBinary(expr->AsBinary());
+  if (auto* e = expr->As<ast::BinaryExpression>()) {
+    return EmitBinary(e);
   }
-  if (expr->IsBitcast()) {
-    return EmitBitcast(expr->AsBitcast());
+  if (auto* e = expr->As<ast::BitcastExpression>()) {
+    return EmitBitcast(e);
   }
-  if (expr->IsCall()) {
-    return EmitCall(expr->AsCall());
+  if (auto* e = expr->As<ast::CallExpression>()) {
+    return EmitCall(e);
   }
-  if (expr->IsIdentifier()) {
-    return EmitIdentifier(expr->AsIdentifier());
+  if (auto* e = expr->As<ast::IdentifierExpression>()) {
+    return EmitIdentifier(e);
   }
-  if (expr->IsConstructor()) {
-    return EmitConstructor(expr->AsConstructor());
+  if (auto* e = expr->As<ast::ConstructorExpression>()) {
+    return EmitConstructor(e);
   }
-  if (expr->IsMemberAccessor()) {
-    return EmitMemberAccessor(expr->AsMemberAccessor());
+  if (auto* e = expr->As<ast::MemberAccessorExpression>()) {
+    return EmitMemberAccessor(e);
   }
-  if (expr->IsUnaryOp()) {
-    return EmitUnaryOp(expr->AsUnaryOp());
+  if (auto* e = expr->As<ast::UnaryOpExpression>()) {
+    return EmitUnaryOp(e);
   }
 
   error_ = "unknown expression type";
@@ -281,10 +287,10 @@ bool GeneratorImpl::EmitCall(ast::CallExpression* expr) {
 }
 
 bool GeneratorImpl::EmitConstructor(ast::ConstructorExpression* expr) {
-  if (expr->IsScalarConstructor()) {
-    return EmitScalarConstructor(expr->AsScalarConstructor());
+  if (auto* scalar = expr->As<ast::ScalarConstructorExpression>()) {
+    return EmitScalarConstructor(scalar);
   }
-  return EmitTypeConstructor(expr->AsTypeConstructor());
+  return EmitTypeConstructor(expr->As<ast::TypeConstructorExpression>());
 }
 
 bool GeneratorImpl::EmitTypeConstructor(ast::TypeConstructorExpression* expr) {
@@ -316,14 +322,14 @@ bool GeneratorImpl::EmitScalarConstructor(
 }
 
 bool GeneratorImpl::EmitLiteral(ast::Literal* lit) {
-  if (lit->IsBool()) {
-    out_ << (lit->AsBool()->IsTrue() ? "true" : "false");
-  } else if (lit->IsFloat()) {
-    out_ << FloatToString(lit->AsFloat()->value());
-  } else if (lit->IsSint()) {
-    out_ << lit->AsSint()->value();
-  } else if (lit->IsUint()) {
-    out_ << lit->AsUint()->value() << "u";
+  if (auto* bl = lit->As<ast::BoolLiteral>()) {
+    out_ << (bl->IsTrue() ? "true" : "false");
+  } else if (auto* fl = lit->As<ast::FloatLiteral>()) {
+    out_ << FloatToString(fl->value());
+  } else if (auto* sl = lit->As<ast::SintLiteral>()) {
+    out_ << sl->value();
+  } else if (auto* ul = lit->As<ast::UintLiteral>()) {
+    out_ << ul->value() << "u";
   } else {
     error_ = "unknown literal type";
     return false;
@@ -332,7 +338,7 @@ bool GeneratorImpl::EmitLiteral(ast::Literal* lit) {
 }
 
 bool GeneratorImpl::EmitIdentifier(ast::IdentifierExpression* expr) {
-  auto* ident = expr->AsIdentifier();
+  auto* ident = expr->As<ast::IdentifierExpression>();
   out_ << ident->name();
   return true;
 }
@@ -341,16 +347,16 @@ bool GeneratorImpl::EmitFunction(ast::Function* func) {
   for (auto* deco : func->decorations()) {
     make_indent();
     out_ << "[[";
-    if (deco->IsWorkgroup()) {
+    if (auto* w = deco->As<ast::WorkgroupDecoration>()) {
       uint32_t x = 0;
       uint32_t y = 0;
       uint32_t z = 0;
-      std::tie(x, y, z) = deco->AsWorkgroup()->values();
+      std::tie(x, y, z) = w->values();
       out_ << "workgroup_size(" << std::to_string(x) << ", "
            << std::to_string(y) << ", " << std::to_string(z) << ")";
     }
-    if (deco->IsStage()) {
-      out_ << "stage(" << deco->AsStage()->value() << ")";
+    if (auto* s = deco->As<ast::StageDecoration>()) {
+      out_ << "stage(" << s->value() << ")";
     }
     out_ << "]]" << std::endl;
   }
@@ -394,9 +400,7 @@ bool GeneratorImpl::EmitImageFormat(const ast::type::ImageFormat fmt) {
 }
 
 bool GeneratorImpl::EmitType(ast::type::Type* type) {
-  if (type->IsAccessControl()) {
-    auto* ac = type->AsAccessControl();
-
+  if (auto* ac = type->As<ast::type::AccessControlType>()) {
     out_ << "[[access(";
     if (ac->IsReadOnly()) {
       out_ << "read";
@@ -410,14 +414,12 @@ bool GeneratorImpl::EmitType(ast::type::Type* type) {
     if (!EmitType(ac->type())) {
       return false;
     }
-  } else if (type->IsAlias()) {
-    out_ << type->AsAlias()->name();
-  } else if (type->IsArray()) {
-    auto* ary = type->AsArray();
-
+  } else if (auto* alias = type->As<ast::type::AliasType>()) {
+    out_ << alias->name();
+  } else if (auto* ary = type->As<ast::type::ArrayType>()) {
     for (auto* deco : ary->decorations()) {
-      if (deco->IsStride()) {
-        out_ << "[[stride(" << deco->AsStride()->stride() << ")]] ";
+      if (auto* stride = deco->As<ast::StrideDecoration>()) {
+        out_ << "[[stride(" << stride->stride() << ")]] ";
       }
     }
 
@@ -430,51 +432,44 @@ bool GeneratorImpl::EmitType(ast::type::Type* type) {
       out_ << ", " << ary->size();
 
     out_ << ">";
-  } else if (type->IsBool()) {
+  } else if (type->Is<ast::type::BoolType>()) {
     out_ << "bool";
-  } else if (type->IsF32()) {
+  } else if (type->Is<ast::type::F32Type>()) {
     out_ << "f32";
-  } else if (type->IsI32()) {
+  } else if (type->Is<ast::type::I32Type>()) {
     out_ << "i32";
-  } else if (type->IsMatrix()) {
-    auto* mat = type->AsMatrix();
+  } else if (auto* mat = type->As<ast::type::MatrixType>()) {
     out_ << "mat" << mat->columns() << "x" << mat->rows() << "<";
     if (!EmitType(mat->type())) {
       return false;
     }
     out_ << ">";
-  } else if (type->IsPointer()) {
-    auto* ptr = type->AsPointer();
+  } else if (auto* ptr = type->As<ast::type::PointerType>()) {
     out_ << "ptr<" << ptr->storage_class() << ", ";
     if (!EmitType(ptr->type())) {
       return false;
     }
     out_ << ">";
-  } else if (type->IsSampler()) {
-    auto* sampler = type->AsSampler();
+  } else if (auto* sampler = type->As<ast::type::SamplerType>()) {
     out_ << "sampler";
 
     if (sampler->IsComparison()) {
       out_ << "_comparison";
     }
-  } else if (type->IsStruct()) {
+  } else if (auto* str = type->As<ast::type::StructType>()) {
     // The struct, as a type, is just the name. We should have already emitted
     // the declaration through a call to |EmitStructType| earlier.
-    out_ << type->AsStruct()->name();
-  } else if (type->IsTexture()) {
-    auto* texture = type->AsTexture();
-
+    out_ << str->name();
+  } else if (auto* texture = type->As<ast::type::TextureType>()) {
     out_ << "texture_";
-    if (texture->IsDepth()) {
+    if (texture->Is<ast::type::DepthTextureType>()) {
       out_ << "depth_";
-    } else if (texture->IsSampled()) {
+    } else if (texture->Is<ast::type::SampledTextureType>()) {
       /* nothing to emit */
-    } else if (texture->IsMultisampled()) {
+    } else if (texture->Is<ast::type::MultisampledTextureType>()) {
       out_ << "multisampled_";
-    } else if (texture->IsStorage()) {
+    } else if (auto* storage = texture->As<ast::type::StorageTextureType>()) {
       out_ << "storage_";
-
-      auto* storage = texture->AsStorage();
       if (storage->access() == ast::AccessControl::kReadOnly) {
         out_ << "ro_";
       } else if (storage->access() == ast::AccessControl::kWriteOnly) {
@@ -515,25 +510,19 @@ bool GeneratorImpl::EmitType(ast::type::Type* type) {
         return false;
     }
 
-    if (texture->IsSampled()) {
-      auto* sampled = texture->AsSampled();
-
+    if (auto* sampled = texture->As<ast::type::SampledTextureType>()) {
       out_ << "<";
       if (!EmitType(sampled->type())) {
         return false;
       }
       out_ << ">";
-    } else if (texture->IsMultisampled()) {
-      auto* sampled = texture->AsMultisampled();
-
+    } else if (auto* ms = texture->As<ast::type::MultisampledTextureType>()) {
       out_ << "<";
-      if (!EmitType(sampled->type())) {
+      if (!EmitType(ms->type())) {
         return false;
       }
       out_ << ">";
-    } else if (texture->IsStorage()) {
-      auto* storage = texture->AsStorage();
-
+    } else if (auto* storage = texture->As<ast::type::StorageTextureType>()) {
       out_ << "<";
       if (!EmitImageFormat(storage->image_format())) {
         return false;
@@ -541,16 +530,15 @@ bool GeneratorImpl::EmitType(ast::type::Type* type) {
       out_ << ">";
     }
 
-  } else if (type->IsU32()) {
+  } else if (type->Is<ast::type::U32Type>()) {
     out_ << "u32";
-  } else if (type->IsVector()) {
-    auto* vec = type->AsVector();
+  } else if (auto* vec = type->As<ast::type::VectorType>()) {
     out_ << "vec" << vec->size() << "<";
     if (!EmitType(vec->type())) {
       return false;
     }
     out_ << ">";
-  } else if (type->IsVoid()) {
+  } else if (type->Is<ast::type::VoidType>()) {
     out_ << "void";
   } else {
     error_ = "unknown type in EmitType: " + type->type_name();
@@ -575,8 +563,9 @@ bool GeneratorImpl::EmitStructType(const ast::type::StructType* str) {
       make_indent();
 
       // TODO(dsinclair): Split this out when we have more then one
-      assert(deco->IsOffset());
-      out_ << "[[offset(" << deco->AsOffset()->offset() << ")]]" << std::endl;
+      auto* offset = deco->As<ast::StructMemberOffsetDecoration>();
+      assert(offset != nullptr);
+      out_ << "[[offset(" << offset->offset() << ")]]" << std::endl;
     }
     make_indent();
     out_ << mem->name() << " : ";
@@ -595,8 +584,8 @@ bool GeneratorImpl::EmitStructType(const ast::type::StructType* str) {
 bool GeneratorImpl::EmitVariable(ast::Variable* var) {
   make_indent();
 
-  if (var->IsDecorated()) {
-    if (!EmitVariableDecorations(var->AsDecorated())) {
+  if (auto* decorated = var->As<ast::DecoratedVariable>()) {
+    if (!EmitVariableDecorations(decorated)) {
       return false;
     }
   }
@@ -636,16 +625,16 @@ bool GeneratorImpl::EmitVariableDecorations(ast::DecoratedVariable* var) {
     }
     first = false;
 
-    if (deco->IsBinding()) {
-      out_ << "binding(" << deco->AsBinding()->value() << ")";
-    } else if (deco->IsSet()) {
-      out_ << "set(" << deco->AsSet()->value() << ")";
-    } else if (deco->IsLocation()) {
-      out_ << "location(" << deco->AsLocation()->value() << ")";
-    } else if (deco->IsBuiltin()) {
-      out_ << "builtin(" << deco->AsBuiltin()->value() << ")";
-    } else if (deco->IsConstantId()) {
-      out_ << "constant_id(" << deco->AsConstantId()->value() << ")";
+    if (auto* binding = deco->As<ast::BindingDecoration>()) {
+      out_ << "binding(" << binding->value() << ")";
+    } else if (auto* set = deco->As<ast::SetDecoration>()) {
+      out_ << "set(" << set->value() << ")";
+    } else if (auto* location = deco->As<ast::LocationDecoration>()) {
+      out_ << "location(" << location->value() << ")";
+    } else if (auto* builtin = deco->As<ast::BuiltinDecoration>()) {
+      out_ << "builtin(" << builtin->value() << ")";
+    } else if (auto* constant = deco->As<ast::ConstantIdDecoration>()) {
+      out_ << "constant_id(" << constant->value() << ")";
     } else {
       error_ = "unknown variable decoration";
       return false;
@@ -789,46 +778,46 @@ bool GeneratorImpl::EmitBlockAndNewline(const ast::BlockStatement* stmt) {
 }
 
 bool GeneratorImpl::EmitStatement(ast::Statement* stmt) {
-  if (stmt->IsAssign()) {
-    return EmitAssign(stmt->AsAssign());
+  if (auto* s = stmt->As<ast::AssignmentStatement>()) {
+    return EmitAssign(s);
   }
-  if (stmt->IsBlock()) {
-    return EmitIndentedBlockAndNewline(stmt->AsBlock());
+  if (auto* s = stmt->As<ast::BlockStatement>()) {
+    return EmitIndentedBlockAndNewline(s);
   }
-  if (stmt->IsBreak()) {
-    return EmitBreak(stmt->AsBreak());
+  if (auto* s = stmt->As<ast::BreakStatement>()) {
+    return EmitBreak(s);
   }
-  if (stmt->IsCall()) {
+  if (auto* s = stmt->As<ast::CallStatement>()) {
     make_indent();
-    if (!EmitCall(stmt->AsCall()->expr())) {
+    if (!EmitCall(s->expr())) {
       return false;
     }
     out_ << ";" << std::endl;
     return true;
   }
-  if (stmt->IsContinue()) {
-    return EmitContinue(stmt->AsContinue());
+  if (auto* s = stmt->As<ast::ContinueStatement>()) {
+    return EmitContinue(s);
   }
-  if (stmt->IsDiscard()) {
-    return EmitDiscard(stmt->AsDiscard());
+  if (auto* s = stmt->As<ast::DiscardStatement>()) {
+    return EmitDiscard(s);
   }
-  if (stmt->IsFallthrough()) {
-    return EmitFallthrough(stmt->AsFallthrough());
+  if (auto* s = stmt->As<ast::FallthroughStatement>()) {
+    return EmitFallthrough(s);
   }
-  if (stmt->IsIf()) {
-    return EmitIf(stmt->AsIf());
+  if (auto* s = stmt->As<ast::IfStatement>()) {
+    return EmitIf(s);
   }
-  if (stmt->IsLoop()) {
-    return EmitLoop(stmt->AsLoop());
+  if (auto* s = stmt->As<ast::LoopStatement>()) {
+    return EmitLoop(s);
   }
-  if (stmt->IsReturn()) {
-    return EmitReturn(stmt->AsReturn());
+  if (auto* s = stmt->As<ast::ReturnStatement>()) {
+    return EmitReturn(s);
   }
-  if (stmt->IsSwitch()) {
-    return EmitSwitch(stmt->AsSwitch());
+  if (auto* s = stmt->As<ast::SwitchStatement>()) {
+    return EmitSwitch(s);
   }
-  if (stmt->IsVariableDecl()) {
-    return EmitVariable(stmt->AsVariableDecl()->variable());
+  if (auto* s = stmt->As<ast::VariableDeclStatement>()) {
+    return EmitVariable(s->variable());
   }
 
   error_ = "unknown statement type: " + stmt->str();

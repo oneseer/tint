@@ -23,14 +23,9 @@ namespace tint {
 namespace ast {
 
 /// An integer literal. This could be either signed or unsigned.
-class IntLiteral : public Literal {
-  using Base = Literal;
-
+class IntLiteral : public Derive<IntLiteral, Literal> {
  public:
   ~IntLiteral() override;
-
-  /// @returns true if this is a signed or unsigned integer.
-  bool IsInt() const override;
 
  protected:
   /// Constructor

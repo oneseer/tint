@@ -24,24 +24,9 @@ class ScalarConstructorExpression;
 class TypeConstructorExpression;
 
 /// Base class for constructor style expressions
-class ConstructorExpression : public Expression {
-  using Base = Expression;
-
+class ConstructorExpression : public Derive<ConstructorExpression, Expression> {
  public:
   ~ConstructorExpression() override;
-
-  /// @returns true if this is an constructor expression
-  bool IsConstructor() const override;
-
-  /// @returns true if this is a scalar constructor
-  virtual bool IsScalarConstructor() const;
-  /// @returns true if this is a type constructor
-  virtual bool IsTypeConstructor() const;
-
-  /// @returns this as a scalar constructor expression
-  ScalarConstructorExpression* AsScalarConstructor();
-  /// @returns this as a type constructor expression
-  TypeConstructorExpression* AsTypeConstructor();
 
  protected:
   /// Constructor
@@ -50,7 +35,7 @@ class ConstructorExpression : public Expression {
   /// @param source the constructor source
   explicit ConstructorExpression(const Source& source);
   /// Move constructor
-  ConstructorExpression(ConstructorExpression&&) = default;
+  ConstructorExpression(ConstructorExpression&&);
 
   /// Constructor that does not initialize any fields.
   /// Used by Clone() before calling CloneInto().

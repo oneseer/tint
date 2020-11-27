@@ -26,9 +26,7 @@ namespace tint {
 namespace ast {
 
 /// An assignment statement
-class AssignmentStatement : public Statement {
-  using Base = Statement;
-
+class AssignmentStatement : public Derive<AssignmentStatement, Statement> {
  public:
   /// Constructor
   AssignmentStatement();
@@ -61,9 +59,6 @@ class AssignmentStatement : public Statement {
   void set_rhs(Expression* rhs) { rhs_ = rhs; }
   /// @returns the right side expression
   Expression* rhs() const { return rhs_; }
-
-  /// @returns true if this is an assignment statement
-  bool IsAssign() const override;
 
   /// Clones this node and all transitive child nodes using the `CloneContext`
   /// `ctx`.

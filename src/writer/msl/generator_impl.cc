@@ -31,7 +31,9 @@
 #include "src/ast/case_statement.h"
 #include "src/ast/continue_statement.h"
 #include "src/ast/decorated_variable.h"
+#include "src/ast/discard_statement.h"
 #include "src/ast/else_statement.h"
+#include "src/ast/fallthrough_statement.h"
 #include "src/ast/float_literal.h"
 #include "src/ast/function.h"
 #include "src/ast/identifier_expression.h"
@@ -80,7 +82,8 @@ bool last_is_break_or_fallthrough(const ast::BlockStatement* stmts) {
     return false;
   }
 
-  return stmts->last()->IsBreak() || stmts->last()->IsFallthrough();
+  return stmts->last()->Is<ast::BreakStatement>() ||
+         stmts->last()->Is<ast::FallthroughStatement>();
 }
 
 uint32_t adjust_for_alignment(uint32_t count, uint32_t alignment) {
@@ -166,71 +169,69 @@ bool GeneratorImpl::Generate() {
 
 uint32_t GeneratorImpl::calculate_largest_alignment(
     ast::type::StructType* type) {
-  auto* stct = type->AsStruct()->impl();
+  auto* stct = type->As<ast::type::StructType>()->impl();
   uint32_t largest_alignment = 0;
   for (auto* mem : stct->members()) {
     auto align = calculate_alignment_size(mem->type());
     if (align == 0) {
       return 0;
     }
-    if (!mem->type()->IsStruct()) {
+    if (!mem->type()->Is<ast::type::StructType>()) {
       largest_alignment = std::max(largest_alignment, align);
     } else {
-      largest_alignment =
-          std::max(largest_alignment,
-                   calculate_largest_alignment(mem->type()->AsStruct()));
+      largest_alignment = std::max(
+          largest_alignment, calculate_largest_alignment(
+                                 mem->type()->As<ast::type::StructType>()));
     }
   }
   return largest_alignment;
 }
 
 uint32_t GeneratorImpl::calculate_alignment_size(ast::type::Type* type) {
-  if (type->IsAlias()) {
-    return calculate_alignment_size(type->AsAlias()->type());
+  if (auto* alias = type->As<ast::type::AliasType>()) {
+    return calculate_alignment_size(alias->type());
   }
-  if (type->IsArray()) {
-    auto* ary = type->AsArray();
+  if (auto* ary = type->As<ast::type::ArrayType>()) {
     // TODO(dsinclair): Handle array stride and adjust for alignment.
     uint32_t type_size = calculate_alignment_size(ary->type());
     return ary->size() * type_size;
   }
-  if (type->IsBool()) {
+  if (type->Is<ast::type::BoolType>()) {
     return 1;
   }
-  if (type->IsPointer()) {
+  if (type->Is<ast::type::PointerType>()) {
     return 0;
   }
-  if (type->IsF32() || type->IsI32() || type->IsU32()) {
+  if (type->Is<ast::type::F32Type>() || type->Is<ast::type::I32Type>() ||
+      type->Is<ast::type::U32Type>()) {
     return 4;
   }
-  if (type->IsMatrix()) {
-    auto* mat = type->AsMatrix();
+  if (auto* mat = type->As<ast::type::MatrixType>()) {
     // TODO(dsinclair): Handle MatrixStride
     // https://github.com/gpuweb/gpuweb/issues/773
     uint32_t type_size = calculate_alignment_size(mat->type());
     return mat->rows() * mat->columns() * type_size;
   }
-  if (type->IsStruct()) {
-    auto* stct = type->AsStruct()->impl();
+  if (auto* stct_ty = type->As<ast::type::StructType>()) {
+    auto* stct = stct_ty->impl();
     uint32_t count = 0;
     uint32_t largest_alignment = 0;
     // Offset decorations in WGSL must be in increasing order.
     for (auto* mem : stct->members()) {
       for (auto* deco : mem->decorations()) {
-        if (deco->IsOffset()) {
-          count = deco->AsOffset()->offset();
+        if (auto* offset = deco->As<ast::StructMemberOffsetDecoration>()) {
+          count = offset->offset();
         }
       }
       auto align = calculate_alignment_size(mem->type());
       if (align == 0) {
         return 0;
       }
-      if (!mem->type()->IsStruct()) {
-        largest_alignment = std::max(largest_alignment, align);
-      } else {
+      if (auto* str = mem->type()->As<ast::type::StructType>()) {
         largest_alignment =
-            std::max(largest_alignment,
-                     calculate_largest_alignment(mem->type()->AsStruct()));
+            std::max(largest_alignment, calculate_largest_alignment(str));
+      } else {
+        largest_alignment = std::max(largest_alignment, align);
       }
 
       // Round up to the alignment size
@@ -241,8 +242,7 @@ uint32_t GeneratorImpl::calculate_alignment_size(ast::type::Type* type) {
     count = adjust_for_alignment(count, largest_alignment);
     return count;
   }
-  if (type->IsVector()) {
-    auto* vec = type->AsVector();
+  if (auto* vec = type->As<ast::type::VectorType>()) {
     uint32_t type_size = calculate_alignment_size(vec->type());
     if (vec->size() == 2) {
       return 2 * type_size;
@@ -255,16 +255,14 @@ uint32_t GeneratorImpl::calculate_alignment_size(ast::type::Type* type) {
 bool GeneratorImpl::EmitConstructedType(const ast::type::Type* ty) {
   make_indent();
 
-  if (ty->IsAlias()) {
-    auto* alias = ty->AsAlias();
-
+  if (auto* alias = ty->As<ast::type::AliasType>()) {
     out_ << "typedef ";
     if (!EmitType(alias->type(), "")) {
       return false;
     }
     out_ << " " << namer_.NameFor(alias->name()) << ";" << std::endl;
-  } else if (ty->IsStruct()) {
-    if (!EmitStructType(ty->AsStruct())) {
+  } else if (auto* str = ty->As<ast::type::StructType>()) {
+    if (!EmitStructType(str)) {
       return false;
     }
   } else {
@@ -481,12 +479,13 @@ std::string GeneratorImpl::generate_intrinsic_name(ast::Intrinsic intrinsic) {
 }
 
 bool GeneratorImpl::EmitCall(ast::CallExpression* expr) {
-  if (!expr->func()->IsIdentifier()) {
+  auto* ident = expr->func()->As<ast::IdentifierExpression>();
+
+  if (ident == nullptr) {
     error_ = "invalid function name";
     return 0;
   }
 
-  auto* ident = expr->func()->AsIdentifier();
   if (ident->IsIntrinsic()) {
     const auto& params = expr->params();
     if (ident->intrinsic() == ast::Intrinsic::kOuterProduct) {
@@ -524,7 +523,8 @@ bool GeneratorImpl::EmitCall(ast::CallExpression* expr) {
       //   return false;
       // }
 
-      // for (uint32_t i = 0; i < param1_type->AsVector()->size(); ++i) {
+      // for (uint32_t i = 0; i <
+      // param1_type->As<ast::type::VectorType>()->size(); ++i) {
       //   if (i > 0) {
       //     out_ << ", ";
       //   }
@@ -654,7 +654,7 @@ bool GeneratorImpl::EmitCall(ast::CallExpression* expr) {
 }
 
 bool GeneratorImpl::EmitTextureCall(ast::CallExpression* expr) {
-  auto* ident = expr->func()->AsIdentifier();
+  auto* ident = expr->func()->As<ast::IdentifierExpression>();
 
   auto params = expr->params();
   auto* signature = static_cast<const ast::intrinsic::TextureSignature*>(
@@ -711,7 +711,7 @@ bool GeneratorImpl::EmitTextureCall(ast::CallExpression* expr) {
     auto dim = params[pidx.texture]
                    ->result_type()
                    ->UnwrapPtrIfNeeded()
-                   ->AsTexture()
+                   ->As<ast::type::TextureType>()
                    ->dim();
     switch (dim) {
       case ast::type::TextureDimension::k2d:
@@ -793,26 +793,26 @@ std::string GeneratorImpl::generate_builtin_name(
       out += ident->name();
       break;
     case ast::Intrinsic::kAbs:
-      if (ident->result_type()->IsF32()) {
+      if (ident->result_type()->Is<ast::type::F32Type>()) {
         out += "fabs";
-      } else if (ident->result_type()->IsU32() ||
-                 ident->result_type()->IsI32()) {
+      } else if (ident->result_type()->Is<ast::type::U32Type>() ||
+                 ident->result_type()->Is<ast::type::I32Type>()) {
         out += "abs";
       }
       break;
     case ast::Intrinsic::kMax:
-      if (ident->result_type()->IsF32()) {
+      if (ident->result_type()->Is<ast::type::F32Type>()) {
         out += "fmax";
-      } else if (ident->result_type()->IsU32() ||
-                 ident->result_type()->IsI32()) {
+      } else if (ident->result_type()->Is<ast::type::U32Type>() ||
+                 ident->result_type()->Is<ast::type::I32Type>()) {
         out += "max";
       }
       break;
     case ast::Intrinsic::kMin:
-      if (ident->result_type()->IsF32()) {
+      if (ident->result_type()->Is<ast::type::F32Type>()) {
         out += "fmin";
-      } else if (ident->result_type()->IsU32() ||
-                 ident->result_type()->IsI32()) {
+      } else if (ident->result_type()->Is<ast::type::U32Type>() ||
+                 ident->result_type()->Is<ast::type::I32Type>()) {
         out += "min";
       }
       break;
@@ -877,10 +877,10 @@ bool GeneratorImpl::EmitCase(ast::CaseStatement* stmt) {
 }
 
 bool GeneratorImpl::EmitConstructor(ast::ConstructorExpression* expr) {
-  if (expr->IsScalarConstructor()) {
-    return EmitScalarConstructor(expr->AsScalarConstructor());
+  if (auto* scalar = expr->As<ast::ScalarConstructorExpression>()) {
+    return EmitScalarConstructor(scalar);
   }
-  return EmitTypeConstructor(expr->AsTypeConstructor());
+  return EmitTypeConstructor(expr->As<ast::TypeConstructorExpression>());
 }
 
 bool GeneratorImpl::EmitContinue(ast::ContinueStatement*) {
@@ -890,7 +890,7 @@ bool GeneratorImpl::EmitContinue(ast::ContinueStatement*) {
 }
 
 bool GeneratorImpl::EmitTypeConstructor(ast::TypeConstructorExpression* expr) {
-  if (expr->type()->IsArray()) {
+  if (expr->type()->Is<ast::type::ArrayType>()) {
     out_ << "{";
   } else {
     if (!EmitType(expr->type(), "")) {
@@ -919,7 +919,7 @@ bool GeneratorImpl::EmitTypeConstructor(ast::TypeConstructorExpression* expr) {
     }
   }
 
-  if (expr->type()->IsArray()) {
+  if (expr->type()->Is<ast::type::ArrayType>()) {
     out_ << "}";
   } else {
     out_ << ")";
@@ -928,25 +928,25 @@ bool GeneratorImpl::EmitTypeConstructor(ast::TypeConstructorExpression* expr) {
 }
 
 bool GeneratorImpl::EmitZeroValue(ast::type::Type* type) {
-  if (type->IsBool()) {
+  if (type->Is<ast::type::BoolType>()) {
     out_ << "false";
-  } else if (type->IsF32()) {
+  } else if (type->Is<ast::type::F32Type>()) {
     out_ << "0.0f";
-  } else if (type->IsI32()) {
+  } else if (type->Is<ast::type::I32Type>()) {
     out_ << "0";
-  } else if (type->IsU32()) {
+  } else if (type->Is<ast::type::U32Type>()) {
     out_ << "0u";
-  } else if (type->IsVector()) {
-    return EmitZeroValue(type->AsVector()->type());
-  } else if (type->IsMatrix()) {
-    return EmitZeroValue(type->AsMatrix()->type());
-  } else if (type->IsArray()) {
+  } else if (auto* vec = type->As<ast::type::VectorType>()) {
+    return EmitZeroValue(vec->type());
+  } else if (auto* mat = type->As<ast::type::MatrixType>()) {
+    return EmitZeroValue(mat->type());
+  } else if (auto* arr = type->As<ast::type::ArrayType>()) {
     out_ << "{";
-    if (!EmitZeroValue(type->AsArray()->type())) {
+    if (!EmitZeroValue(arr->type())) {
       return false;
     }
     out_ << "}";
-  } else if (type->IsStruct()) {
+  } else if (type->As<ast::type::StructType>()) {
     out_ << "{}";
   } else {
     error_ = "Invalid type for zero emission: " + type->type_name();
@@ -961,14 +961,14 @@ bool GeneratorImpl::EmitScalarConstructor(
 }
 
 bool GeneratorImpl::EmitLiteral(ast::Literal* lit) {
-  if (lit->IsBool()) {
-    out_ << (lit->AsBool()->IsTrue() ? "true" : "false");
-  } else if (lit->IsFloat()) {
-    out_ << FloatToString(lit->AsFloat()->value()) << "f";
-  } else if (lit->IsSint()) {
-    out_ << lit->AsSint()->value();
-  } else if (lit->IsUint()) {
-    out_ << lit->AsUint()->value() << "u";
+  if (auto* l = lit->As<ast::BoolLiteral>()) {
+    out_ << (l->IsTrue() ? "true" : "false");
+  } else if (auto* fl = lit->As<ast::FloatLiteral>()) {
+    out_ << FloatToString(fl->value()) << "f";
+  } else if (auto* sl = lit->As<ast::SintLiteral>()) {
+    out_ << sl->value();
+  } else if (auto* ul = lit->As<ast::UintLiteral>()) {
+    out_ << ul->value() << "u";
   } else {
     error_ = "unknown literal type";
     return false;
@@ -1058,8 +1058,8 @@ bool GeneratorImpl::EmitEntryPointData(ast::Function* func) {
 
       out_ << " " << var->name() << " [[";
 
-      if (deco->IsLocation()) {
-        auto loc = deco->AsLocation()->value();
+      if (auto* location = deco->As<ast::LocationDecoration>()) {
+        auto loc = location->value();
         if (func->pipeline_stage() == ast::PipelineStage::kVertex) {
           out_ << "user(locn" << loc << ")";
         } else if (func->pipeline_stage() == ast::PipelineStage::kFragment) {
@@ -1068,8 +1068,8 @@ bool GeneratorImpl::EmitEntryPointData(ast::Function* func) {
           error_ = "invalid location variable for pipeline stage";
           return false;
         }
-      } else if (deco->IsBuiltin()) {
-        auto attr = builtin_to_attribute(deco->AsBuiltin()->value());
+      } else if (auto* builtin = deco->As<ast::BuiltinDecoration>()) {
+        auto attr = builtin_to_attribute(builtin->value());
         if (attr.empty()) {
           error_ = "unsupported builtin";
           return false;
@@ -1090,29 +1090,29 @@ bool GeneratorImpl::EmitEntryPointData(ast::Function* func) {
 }
 
 bool GeneratorImpl::EmitExpression(ast::Expression* expr) {
-  if (expr->IsArrayAccessor()) {
-    return EmitArrayAccessor(expr->AsArrayAccessor());
+  if (auto* e = expr->As<ast::ArrayAccessorExpression>()) {
+    return EmitArrayAccessor(e);
   }
-  if (expr->IsBinary()) {
-    return EmitBinary(expr->AsBinary());
+  if (auto* e = expr->As<ast::BinaryExpression>()) {
+    return EmitBinary(e);
   }
-  if (expr->IsBitcast()) {
-    return EmitBitcast(expr->AsBitcast());
+  if (auto* e = expr->As<ast::BitcastExpression>()) {
+    return EmitBitcast(e);
   }
-  if (expr->IsCall()) {
-    return EmitCall(expr->AsCall());
+  if (auto* e = expr->As<ast::CallExpression>()) {
+    return EmitCall(e);
   }
-  if (expr->IsConstructor()) {
-    return EmitConstructor(expr->AsConstructor());
+  if (auto* e = expr->As<ast::ConstructorExpression>()) {
+    return EmitConstructor(e);
   }
-  if (expr->IsIdentifier()) {
-    return EmitIdentifier(expr->AsIdentifier());
+  if (auto* e = expr->As<ast::IdentifierExpression>()) {
+    return EmitIdentifier(e);
   }
-  if (expr->IsMemberAccessor()) {
-    return EmitMemberAccessor(expr->AsMemberAccessor());
+  if (auto* e = expr->As<ast::MemberAccessorExpression>()) {
+    return EmitMemberAccessor(e);
   }
-  if (expr->IsUnaryOp()) {
-    return EmitUnaryOp(expr->AsUnaryOp());
+  if (auto* e = expr->As<ast::UnaryOpExpression>()) {
+    return EmitUnaryOp(e);
   }
 
   error_ = "unknown expression type: " + expr->str();
@@ -1282,11 +1282,11 @@ bool GeneratorImpl::EmitFunctionInternal(ast::Function* func,
     }
     first = false;
 
-    if (!var->type()->IsAccessControl()) {
+    auto* ac = var->type()->As<ast::type::AccessControlType>();
+    if (ac == nullptr) {
       error_ = "invalid type for storage buffer, expected access control";
       return false;
     }
-    auto* ac = var->type()->AsAccessControl();
     if (ac->IsReadOnly()) {
       out_ << "const ";
     }
@@ -1308,7 +1308,7 @@ bool GeneratorImpl::EmitFunctionInternal(ast::Function* func,
       return false;
     }
     // Array name is output as part of the type
-    if (!v->type()->IsArray()) {
+    if (!v->type()->Is<ast::type::ArrayType>()) {
       out_ << " " << v->name();
     }
   }
@@ -1443,11 +1443,11 @@ bool GeneratorImpl::EmitEntryPointFunction(ast::Function* func) {
     auto* binding = data.second.binding;
     // auto* set = data.second.set;
 
-    if (!var->type()->IsAccessControl()) {
+    auto* ac = var->type()->As<ast::type::AccessControlType>();
+    if (ac == nullptr) {
       error_ = "invalid type for storage buffer, expected access control";
       return false;
     }
-    auto* ac = var->type()->AsAccessControl();
     if (ac->IsReadOnly()) {
       out_ << "const ";
     }
@@ -1487,17 +1487,19 @@ bool GeneratorImpl::EmitEntryPointFunction(ast::Function* func) {
 
 bool GeneratorImpl::global_is_in_struct(ast::Variable* var) const {
   bool in_or_out_struct_has_location =
-      var->IsDecorated() && var->AsDecorated()->HasLocationDecoration() &&
+      var->Is<ast::DecoratedVariable>() &&
+      var->As<ast::DecoratedVariable>()->HasLocationDecoration() &&
       (var->storage_class() == ast::StorageClass::kInput ||
        var->storage_class() == ast::StorageClass::kOutput);
   bool in_struct_has_builtin =
-      var->IsDecorated() && var->AsDecorated()->HasBuiltinDecoration() &&
+      var->Is<ast::DecoratedVariable>() &&
+      var->As<ast::DecoratedVariable>()->HasBuiltinDecoration() &&
       var->storage_class() == ast::StorageClass::kOutput;
   return in_or_out_struct_has_location || in_struct_has_builtin;
 }
 
 bool GeneratorImpl::EmitIdentifier(ast::IdentifierExpression* expr) {
-  auto* ident = expr->AsIdentifier();
+  auto* ident = expr->As<ast::IdentifierExpression>();
   ast::Variable* var = nullptr;
   if (global_variables_.get(ident->name(), &var)) {
     if (global_is_in_struct(var)) {
@@ -1538,11 +1540,10 @@ bool GeneratorImpl::EmitLoop(ast::LoopStatement* stmt) {
     // the for loop into the continuing scope. Then, the variable declarations
     // will be turned into assignments.
     for (auto* s : *(stmt->body())) {
-      if (!s->IsVariableDecl()) {
-        continue;
-      }
-      if (!EmitVariable(s->AsVariableDecl()->variable(), true)) {
-        return false;
+      if (auto* decl = s->As<ast::VariableDeclStatement>()) {
+        if (!EmitVariable(decl->variable(), true)) {
+          return false;
+        }
       }
     }
   }
@@ -1567,10 +1568,10 @@ bool GeneratorImpl::EmitLoop(ast::LoopStatement* stmt) {
   for (auto* s : *(stmt->body())) {
     // If we have a continuing block we've already emitted the variable
     // declaration before the loop, so treat it as an assignment.
-    if (s->IsVariableDecl() && stmt->has_continuing()) {
+    if (s->Is<ast::VariableDeclStatement>() && stmt->has_continuing()) {
       make_indent();
 
-      auto* var = s->AsVariableDecl()->variable();
+      auto* var = s->As<ast::VariableDeclStatement>()->variable();
       out_ << var->name() << " = ";
       if (var->constructor() != nullptr) {
         if (!EmitExpression(var->constructor())) {
@@ -1714,48 +1715,48 @@ bool GeneratorImpl::EmitIndentedBlockAndNewline(ast::BlockStatement* stmt) {
 }
 
 bool GeneratorImpl::EmitStatement(ast::Statement* stmt) {
-  if (stmt->IsAssign()) {
-    return EmitAssign(stmt->AsAssign());
+  if (auto* s = stmt->As<ast::AssignmentStatement>()) {
+    return EmitAssign(s);
   }
-  if (stmt->IsBlock()) {
-    return EmitIndentedBlockAndNewline(stmt->AsBlock());
+  if (auto* s = stmt->As<ast::BlockStatement>()) {
+    return EmitIndentedBlockAndNewline(s);
   }
-  if (stmt->IsBreak()) {
-    return EmitBreak(stmt->AsBreak());
+  if (auto* s = stmt->As<ast::BreakStatement>()) {
+    return EmitBreak(s);
   }
-  if (stmt->IsCall()) {
+  if (auto* s = stmt->As<ast::CallStatement>()) {
     make_indent();
-    if (!EmitCall(stmt->AsCall()->expr())) {
+    if (!EmitCall(s->expr())) {
       return false;
     }
     out_ << ";" << std::endl;
     return true;
   }
-  if (stmt->IsContinue()) {
-    return EmitContinue(stmt->AsContinue());
+  if (auto* s = stmt->As<ast::ContinueStatement>()) {
+    return EmitContinue(s);
   }
-  if (stmt->IsDiscard()) {
-    return EmitDiscard(stmt->AsDiscard());
+  if (auto* s = stmt->As<ast::DiscardStatement>()) {
+    return EmitDiscard(s);
   }
-  if (stmt->IsFallthrough()) {
+  if (auto* s = stmt->As<ast::FallthroughStatement>()) {
     make_indent();
     out_ << "/* fallthrough */" << std::endl;
     return true;
   }
-  if (stmt->IsIf()) {
-    return EmitIf(stmt->AsIf());
+  if (auto* s = stmt->As<ast::IfStatement>()) {
+    return EmitIf(s);
   }
-  if (stmt->IsLoop()) {
-    return EmitLoop(stmt->AsLoop());
+  if (auto* s = stmt->As<ast::LoopStatement>()) {
+    return EmitLoop(s);
   }
-  if (stmt->IsReturn()) {
-    return EmitReturn(stmt->AsReturn());
+  if (auto* s = stmt->As<ast::ReturnStatement>()) {
+    return EmitReturn(s);
   }
-  if (stmt->IsSwitch()) {
-    return EmitSwitch(stmt->AsSwitch());
+  if (auto* s = stmt->As<ast::SwitchStatement>()) {
+    return EmitSwitch(s);
   }
-  if (stmt->IsVariableDecl()) {
-    return EmitVariable(stmt->AsVariableDecl()->variable(), false);
+  if (auto* s = stmt->As<ast::VariableDeclStatement>()) {
+    return EmitVariable(s->variable(), false);
   }
 
   error_ = "unknown statement type: " + stmt->str();
@@ -1787,21 +1788,18 @@ bool GeneratorImpl::EmitSwitch(ast::SwitchStatement* stmt) {
 }
 
 bool GeneratorImpl::EmitType(ast::type::Type* type, const std::string& name) {
-  if (type->IsAlias()) {
-    auto* alias = type->AsAlias();
+  if (auto* alias = type->As<ast::type::AliasType>()) {
     out_ << namer_.NameFor(alias->name());
-  } else if (type->IsArray()) {
-    auto* ary = type->AsArray();
-
+  } else if (auto* ary = type->As<ast::type::ArrayType>()) {
     ast::type::Type* base_type = ary;
     std::vector<uint32_t> sizes;
-    while (base_type->IsArray()) {
-      if (base_type->AsArray()->IsRuntimeArray()) {
+    while (auto* arr = base_type->As<ast::type::ArrayType>()) {
+      if (arr->IsRuntimeArray()) {
         sizes.push_back(1);
       } else {
-        sizes.push_back(base_type->AsArray()->size());
+        sizes.push_back(arr->size());
       }
-      base_type = base_type->AsArray()->type();
+      base_type = arr->type();
     }
     if (!EmitType(base_type, "")) {
       return false;
@@ -1812,35 +1810,31 @@ bool GeneratorImpl::EmitType(ast::type::Type* type, const std::string& name) {
     for (uint32_t size : sizes) {
       out_ << "[" << size << "]";
     }
-  } else if (type->IsBool()) {
+  } else if (type->Is<ast::type::BoolType>()) {
     out_ << "bool";
-  } else if (type->IsF32()) {
+  } else if (type->Is<ast::type::F32Type>()) {
     out_ << "float";
-  } else if (type->IsI32()) {
+  } else if (type->Is<ast::type::I32Type>()) {
     out_ << "int";
-  } else if (type->IsMatrix()) {
-    auto* mat = type->AsMatrix();
+  } else if (auto* mat = type->As<ast::type::MatrixType>()) {
     if (!EmitType(mat->type(), "")) {
       return false;
     }
     out_ << mat->columns() << "x" << mat->rows();
-  } else if (type->IsPointer()) {
-    auto* ptr = type->AsPointer();
+  } else if (auto* ptr = type->As<ast::type::PointerType>()) {
     // TODO(dsinclair): Storage class?
     if (!EmitType(ptr->type(), "")) {
       return false;
     }
     out_ << "*";
-  } else if (type->IsSampler()) {
+  } else if (type->Is<ast::type::SamplerType>()) {
     out_ << "sampler";
-  } else if (type->IsStruct()) {
+  } else if (auto* str = type->As<ast::type::StructType>()) {
     // The struct type emits as just the name. The declaration would be emitted
     // as part of emitting the constructed types.
-    out_ << type->AsStruct()->name();
-  } else if (type->IsTexture()) {
-    auto* tex = type->AsTexture();
-
-    if (tex->IsDepth()) {
+    out_ << str->name();
+  } else if (auto* tex = type->As<ast::type::TextureType>()) {
+    if (tex->Is<ast::type::DepthTextureType>()) {
       out_ << "depth";
     } else {
       out_ << "texture";
@@ -1872,14 +1866,13 @@ bool GeneratorImpl::EmitType(ast::type::Type* type, const std::string& name) {
         error_ = "Invalid texture dimensions";
         return false;
     }
-    if (tex->IsMultisampled()) {
+    if (tex->Is<ast::type::MultisampledTextureType>()) {
       out_ << "_ms";
     }
     out_ << "<";
-    if (tex->IsDepth()) {
+    if (tex->Is<ast::type::DepthTextureType>()) {
       out_ << "float, access::sample";
-    } else if (tex->IsStorage()) {
-      auto* storage = tex->AsStorage();
+    } else if (auto* storage = tex->As<ast::type::StorageTextureType>()) {
       if (!EmitType(storage->type(), "")) {
         return false;
       }
@@ -1892,13 +1885,13 @@ bool GeneratorImpl::EmitType(ast::type::Type* type, const std::string& name) {
         error_ = "Invalid access control for storage texture";
         return false;
       }
-    } else if (tex->IsMultisampled()) {
-      if (!EmitType(tex->AsMultisampled()->type(), "")) {
+    } else if (auto* ms = tex->As<ast::type::MultisampledTextureType>()) {
+      if (!EmitType(ms->type(), "")) {
         return false;
       }
       out_ << ", access::sample";
-    } else if (tex->IsSampled()) {
-      if (!EmitType(tex->AsSampled()->type(), "")) {
+    } else if (auto* sampled = tex->As<ast::type::SampledTextureType>()) {
+      if (!EmitType(sampled->type(), "")) {
         return false;
       }
       out_ << ", access::sample";
@@ -1908,15 +1901,14 @@ bool GeneratorImpl::EmitType(ast::type::Type* type, const std::string& name) {
     }
     out_ << ">";
 
-  } else if (type->IsU32()) {
+  } else if (type->Is<ast::type::U32Type>()) {
     out_ << "uint";
-  } else if (type->IsVector()) {
-    auto* vec = type->AsVector();
+  } else if (auto* vec = type->As<ast::type::VectorType>()) {
     if (!EmitType(vec->type(), "")) {
       return false;
     }
     out_ << vec->size();
-  } else if (type->IsVoid()) {
+  } else if (type->Is<ast::type::VoidType>()) {
     out_ << "void";
   } else {
     error_ = "unknown type in EmitType: " + type->type_name();
@@ -1938,8 +1930,9 @@ bool GeneratorImpl::EmitStructType(const ast::type::StructType* str) {
   for (auto* mem : str->impl()->members()) {
     make_indent();
     for (auto* deco : mem->decorations()) {
-      if (deco->IsOffset()) {
-        uint32_t offset = deco->AsOffset()->offset();
+      if (deco->Is<ast::StructMemberOffsetDecoration>()) {
+        uint32_t offset =
+            deco->As<ast::StructMemberOffsetDecoration>()->offset();
         if (offset != current_offset) {
           out_ << "int8_t pad_" << pad_count << "[" << (offset - current_offset)
                << "];" << std::endl;
@@ -1964,7 +1957,7 @@ bool GeneratorImpl::EmitStructType(const ast::type::StructType* str) {
     current_offset += size;
 
     // Array member name will be output with the type
-    if (!mem->type()->IsArray()) {
+    if (!mem->type()->Is<ast::type::ArrayType>()) {
       out_ << " " << namer_.NameFor(mem->name());
     }
     out_ << ";" << std::endl;
@@ -2000,7 +1993,7 @@ bool GeneratorImpl::EmitVariable(ast::Variable* var, bool skip_constructor) {
   make_indent();
 
   // TODO(dsinclair): Handle variable decorations
-  if (var->IsDecorated()) {
+  if (var->Is<ast::DecoratedVariable>()) {
     error_ = "Variable decorations are not handled yet";
     return false;
   }
@@ -2011,7 +2004,7 @@ bool GeneratorImpl::EmitVariable(ast::Variable* var, bool skip_constructor) {
   if (!EmitType(var->type(), var->name())) {
     return false;
   }
-  if (!var->type()->IsArray()) {
+  if (!var->type()->Is<ast::type::ArrayType>()) {
     out_ << " " << var->name();
   }
 
@@ -2038,7 +2031,8 @@ bool GeneratorImpl::EmitVariable(ast::Variable* var, bool skip_constructor) {
 bool GeneratorImpl::EmitProgramConstVariable(const ast::Variable* var) {
   make_indent();
 
-  if (var->IsDecorated() && !var->AsDecorated()->HasConstantIdDecoration()) {
+  if (var->Is<ast::DecoratedVariable>() &&
+      !var->As<ast::DecoratedVariable>()->HasConstantIdDecoration()) {
     error_ = "Decorated const values not valid";
     return false;
   }
@@ -2051,13 +2045,14 @@ bool GeneratorImpl::EmitProgramConstVariable(const ast::Variable* var) {
   if (!EmitType(var->type(), var->name())) {
     return false;
   }
-  if (!var->type()->IsArray()) {
+  if (!var->type()->Is<ast::type::ArrayType>()) {
     out_ << " " << var->name();
   }
 
-  if (var->IsDecorated() && var->AsDecorated()->HasConstantIdDecoration()) {
-    out_ << " [[function_constant(" << var->AsDecorated()->constant_id()
-         << ")]]";
+  if (var->Is<ast::DecoratedVariable>() &&
+      var->As<ast::DecoratedVariable>()->HasConstantIdDecoration()) {
+    out_ << " [[function_constant("
+         << var->As<ast::DecoratedVariable>()->constant_id() << ")]]";
   } else if (var->constructor() != nullptr) {
     out_ << " = ";
     if (!EmitExpression(var->constructor())) {

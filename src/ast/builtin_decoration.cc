@@ -20,20 +20,10 @@
 namespace tint {
 namespace ast {
 
-constexpr const DecorationKind BuiltinDecoration::Kind;
-
 BuiltinDecoration::BuiltinDecoration(Builtin builtin, const Source& source)
-    : Base(Kind, source), builtin_(builtin) {}
+    : Base(source), builtin_(builtin) {}
 
 BuiltinDecoration::~BuiltinDecoration() = default;
-
-bool BuiltinDecoration::IsKind(DecorationKind kind) const {
-  return kind == Kind || Base::IsKind(kind);
-}
-
-bool BuiltinDecoration::IsBuiltin() const {
-  return true;
-}
 
 void BuiltinDecoration::to_str(std::ostream& out, size_t indent) const {
   make_indent(out, indent);

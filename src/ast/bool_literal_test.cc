@@ -14,8 +14,13 @@
 
 #include "src/ast/bool_literal.h"
 
+#include "src/ast/float_literal.h"
+#include "src/ast/int_literal.h"
+#include "src/ast/null_literal.h"
+#include "src/ast/sint_literal.h"
 #include "src/ast/test_helper.h"
 #include "src/ast/type/bool_type.h"
+#include "src/ast/uint_literal.h"
 
 namespace tint {
 namespace ast {
@@ -26,7 +31,7 @@ using BoolLiteralTest = TestHelper;
 TEST_F(BoolLiteralTest, True) {
   ast::type::BoolType bool_type;
   BoolLiteral b{&bool_type, true};
-  ASSERT_TRUE(b.IsBool());
+  ASSERT_TRUE(b.Is<ast::BoolLiteral>());
   ASSERT_TRUE(b.IsTrue());
   ASSERT_FALSE(b.IsFalse());
 }
@@ -34,20 +39,21 @@ TEST_F(BoolLiteralTest, True) {
 TEST_F(BoolLiteralTest, False) {
   ast::type::BoolType bool_type;
   BoolLiteral b{&bool_type, false};
-  ASSERT_TRUE(b.IsBool());
+  ASSERT_TRUE(b.Is<ast::BoolLiteral>());
   ASSERT_FALSE(b.IsTrue());
   ASSERT_TRUE(b.IsFalse());
 }
 
 TEST_F(BoolLiteralTest, Is) {
   ast::type::BoolType bool_type;
-  BoolLiteral b{&bool_type, false};
-  EXPECT_TRUE(b.IsBool());
-  EXPECT_FALSE(b.IsSint());
-  EXPECT_FALSE(b.IsFloat());
-  EXPECT_FALSE(b.IsUint());
-  EXPECT_FALSE(b.IsInt());
-  EXPECT_FALSE(b.IsNull());
+  BoolLiteral lit{&bool_type, false};
+  Literal* b = &lit;
+  EXPECT_TRUE(b->Is<ast::BoolLiteral>());
+  EXPECT_FALSE(b->Is<ast::SintLiteral>());
+  EXPECT_FALSE(b->Is<ast::FloatLiteral>());
+  EXPECT_FALSE(b->Is<ast::UintLiteral>());
+  EXPECT_FALSE(b->Is<ast::IntLiteral>());
+  EXPECT_FALSE(b->Is<ast::NullLiteral>());
 }
 
 TEST_F(BoolLiteralTest, ToStr) {
