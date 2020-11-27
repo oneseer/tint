@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18be4692_55066843",
+        "filename": "src/reader/spirv/2",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-11-27T09:32:19Z",
+      "side": 1,
+      "message": "I assume \u0027src/reader/spirv/2\u0027 is an accidental commit?",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 35
+      },
+      "revId": "79e9f201adf725f32c4057ba2409f924d1c7e124",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c55903d_d9b54ca3",
+        "filename": "src/reader/spirv/parser_impl_handle_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1236,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-11-27T09:32:19Z",
+      "side": 1,
+      "message": "Can we remove these?",
+      "range": {
+        "startLine": 1233,
+        "startChar": 0,
+        "endLine": 1236,
+        "endChar": 42
+      },
+      "revId": "79e9f201adf725f32c4057ba2409f924d1c7e124",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
