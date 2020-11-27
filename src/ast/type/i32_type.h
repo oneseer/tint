@@ -24,22 +24,17 @@ namespace ast {
 namespace type {
 
 /// A signed int 32 type.
-class I32Type : public Type {
-  using Base = Type;
-
+class I32Type : public Derive<I32Type, Type> {
  public:
   /// Constructor
   I32Type();
   /// Move constructor
-  I32Type(I32Type&&) = default;
+  I32Type(I32Type&&);
   ~I32Type() override;
 
   /// Constructor that does not initialize any fields.
   /// Used by Clone() before calling CloneInto().
   explicit I32Type(ConstructForClone);
-
-  /// @returns true if the type is an i32 type
-  bool IsI32() const override;
 
   /// @returns the name for this type
   std::string type_name() const override;

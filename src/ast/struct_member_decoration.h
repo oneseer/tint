@@ -27,31 +27,21 @@ namespace ast {
 class StructMemberOffsetDecoration;
 
 /// A decoration attached to a struct member
-class StructMemberDecoration : public Decoration {
-  using Base = Decoration;
-
+class StructMemberDecoration
+    : public Derive<StructMemberDecoration, Decoration> {
  public:
-  /// The kind of decoration that this type represents
-  static constexpr const DecorationKind Kind = DecorationKind::kStructMember;
-
   ~StructMemberDecoration() override;
 
-  /// @param kind the decoration kind
-  /// @return true if this Decoration is of the (or derives from) the given
-  /// kind.
-  bool IsKind(DecorationKind kind) const override;
+  /// @return the decoration kind
+  DecorationKind GetKind() override;
 
-  /// @returns true if this is an offset decoration
-  virtual bool IsOffset() const;
-
-  /// @returns the decoration as an offset decoration
-  StructMemberOffsetDecoration* AsOffset();
+  /// @return the decoration kind
+  static DecorationKind Kind();
 
  protected:
   /// Constructor
-  /// @param kind the decoration kind
   /// @param source the source of this decoration
-  explicit StructMemberDecoration(DecorationKind kind, const Source& source);
+  explicit StructMemberDecoration(const Source& source);
 
   /// Constructor that does not initialize any fields.
   /// Used by Clone() before calling CloneInto().

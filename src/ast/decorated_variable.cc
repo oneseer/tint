@@ -34,7 +34,7 @@ DecoratedVariable::~DecoratedVariable() = default;
 
 bool DecoratedVariable::HasLocationDecoration() const {
   for (auto* deco : decorations_) {
-    if (deco->IsLocation()) {
+    if (deco->Is<LocationDecoration>()) {
       return true;
     }
   }
@@ -43,7 +43,7 @@ bool DecoratedVariable::HasLocationDecoration() const {
 
 bool DecoratedVariable::HasBuiltinDecoration() const {
   for (auto* deco : decorations_) {
-    if (deco->IsBuiltin()) {
+    if (deco->Is<BuiltinDecoration>()) {
       return true;
     }
   }
@@ -52,7 +52,7 @@ bool DecoratedVariable::HasBuiltinDecoration() const {
 
 bool DecoratedVariable::HasConstantIdDecoration() const {
   for (auto* deco : decorations_) {
-    if (deco->IsConstantId()) {
+    if (deco->Is<ConstantIdDecoration>()) {
       return true;
     }
   }
@@ -62,15 +62,11 @@ bool DecoratedVariable::HasConstantIdDecoration() const {
 uint32_t DecoratedVariable::constant_id() const {
   assert(HasConstantIdDecoration());
   for (auto* deco : decorations_) {
-    if (deco->IsConstantId()) {
-      return deco->AsConstantId()->value();
+    if (auto* c = deco->As<ConstantIdDecoration>()) {
+      return c->value();
     }
   }
   return 0;
-}
-
-bool DecoratedVariable::IsDecorated() const {
-  return true;
 }
 
 DecoratedVariable* DecoratedVariable::Clone(CloneContext* ctx) const {

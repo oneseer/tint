@@ -21,24 +21,16 @@
 namespace tint {
 namespace ast {
 
-constexpr const DecorationKind ArrayDecoration::Kind;
-
-ArrayDecoration::ArrayDecoration(DecorationKind kind, const Source& source)
-    : Base(kind, source) {}
+ArrayDecoration::ArrayDecoration(const Source& source) : Base(source) {}
 
 ArrayDecoration::~ArrayDecoration() = default;
 
-bool ArrayDecoration::IsKind(DecorationKind kind) const {
-  return kind == Kind;
+DecorationKind ArrayDecoration::GetKind() {
+  return Kind();
 }
 
-bool ArrayDecoration::IsStride() const {
-  return false;
-}
-
-StrideDecoration* ArrayDecoration::AsStride() {
-  assert(IsStride());
-  return static_cast<StrideDecoration*>(this);
+DecorationKind ArrayDecoration::Kind() {
+  return DecorationKind::kArray;
 }
 
 ArrayDecoration::ArrayDecoration(ConstructForClone)

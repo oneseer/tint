@@ -58,134 +58,30 @@ TEST_F(DecorationTest, AsIncorrectType) {
 
 TEST_F(DecorationTest, Is) {
   auto* decoration = create<ConstantIdDecoration>(1, Source{});
-  EXPECT_TRUE(decoration->Is<VariableDecoration>());
-  EXPECT_FALSE(decoration->Is<ArrayDecoration>());
+  auto* upcast = static_cast<Decoration*>(decoration);
+  EXPECT_TRUE(upcast->Is<VariableDecoration>());
+  EXPECT_FALSE(upcast->Is<ArrayDecoration>());
 }
-
+/*
 TEST_F(DecorationTest, Kinds) {
-  EXPECT_EQ(ArrayDecoration::Kind, DecorationKind::kArray);
-  EXPECT_EQ(StrideDecoration::Kind, DecorationKind::kStride);
-  EXPECT_EQ(FunctionDecoration::Kind, DecorationKind::kFunction);
-  EXPECT_EQ(StageDecoration::Kind, DecorationKind::kStage);
-  EXPECT_EQ(WorkgroupDecoration::Kind, DecorationKind::kWorkgroup);
-  EXPECT_EQ(StructDecoration::Kind, DecorationKind::kStruct);
-  EXPECT_EQ(StructMemberDecoration::Kind, DecorationKind::kStructMember);
-  EXPECT_EQ(StructMemberOffsetDecoration::Kind,
-            DecorationKind::kStructMemberOffset);
-  EXPECT_EQ(TypeDecoration::Kind, DecorationKind::kType);
-  EXPECT_EQ(AccessDecoration::Kind, DecorationKind::kAccess);
-  EXPECT_EQ(VariableDecoration::Kind, DecorationKind::kVariable);
-  EXPECT_EQ(BindingDecoration::Kind, DecorationKind::kBinding);
-  EXPECT_EQ(BuiltinDecoration::Kind, DecorationKind::kBuiltin);
-  EXPECT_EQ(ConstantIdDecoration::Kind, DecorationKind::kConstantId);
-  EXPECT_EQ(LocationDecoration::Kind, DecorationKind::kLocation);
+  EXPECT_EQ(ArrayDecoration::GetKind(), DecorationKind::kArray);
+  EXPECT_EQ(StrideDecoration::GetKind(), DecorationKind::kArray);
+  EXPECT_EQ(FunctionDecoration::GetKind(), DecorationKind::kFunction);
+  EXPECT_EQ(StageDecoration::GetKind(), DecorationKind::kFunction);
+  EXPECT_EQ(WorkgroupDecoration::GetKind(), DecorationKind::kFunction);
+  EXPECT_EQ(StructDecoration::GetKind(), DecorationKind::kStruct);
+  EXPECT_EQ(StructMemberDecoration::GetKind(), DecorationKind::kStructMember);
+  EXPECT_EQ(StructMemberOffsetDecoration::GetKind(),
+            DecorationKind::kStructMember);
+  EXPECT_EQ(TypeDecoration::GetKind(), DecorationKind::kType);
+  EXPECT_EQ(AccessDecoration::GetKind(), DecorationKind::kType);
+  EXPECT_EQ(VariableDecoration::GetKind(), DecorationKind::kVariable);
+  EXPECT_EQ(BindingDecoration::GetKind(), DecorationKind::kVariable);
+  EXPECT_EQ(BuiltinDecoration::GetKind(), DecorationKind::kVariable);
+  EXPECT_EQ(ConstantIdDecoration::GetKind(), DecorationKind::kVariable);
+  EXPECT_EQ(LocationDecoration::GetKind(), DecorationKind::kVariable);
 }
-
-TEST_F(DecorationTest, IsKind) {
-  std::vector<DecorationKind> all_kinds{
-      DecorationKind::kArray,        DecorationKind::kStride,
-      DecorationKind::kFunction,     DecorationKind::kStage,
-      DecorationKind::kWorkgroup,    DecorationKind::kStruct,
-      DecorationKind::kStructMember, DecorationKind::kStructMemberOffset,
-      DecorationKind::kType,         DecorationKind::kAccess,
-      DecorationKind::kVariable,     DecorationKind::kBinding,
-      DecorationKind::kBuiltin,      DecorationKind::kConstantId,
-      DecorationKind::kLocation,
-  };
-
-  struct ExpectedKinds {
-    DecorationKind kind;
-    std::unordered_set<DecorationKind> expect_true;
-  };
-
-  //  kArray
-  //   | kStride
-  //  kFunction
-  //   | kStage
-  //   | kWorkgroup
-  //  kStruct
-  //  kStructMember
-  //   | kStructMemberOffset
-  //  kType
-  //   | kAccess
-  //  kVariable
-  //   | kBinding
-  //   | kBuiltin
-  //   | kConstantId
-  //   | kLocation
-  std::unordered_map<DecorationKind, std::unordered_set<DecorationKind>>
-      kind_is{
-          {
-              DecorationKind::kStride,
-              {DecorationKind::kArray, DecorationKind::kStride},
-          },
-          {
-              DecorationKind::kStage,
-              {DecorationKind::kFunction, DecorationKind::kStage},
-          },
-          {
-              DecorationKind::kWorkgroup,
-              {DecorationKind::kFunction, DecorationKind::kWorkgroup},
-          },
-          {
-              DecorationKind::kStruct,
-              {DecorationKind::kStruct},
-          },
-          {
-              DecorationKind::kStructMemberOffset,
-              {DecorationKind::kStructMember,
-               DecorationKind::kStructMemberOffset},
-          },
-          {
-              DecorationKind::kAccess,
-              {DecorationKind::kType, DecorationKind::kAccess},
-          },
-          {
-              DecorationKind::kBinding,
-              {DecorationKind::kVariable, DecorationKind::kBinding},
-          },
-          {
-              DecorationKind::kBuiltin,
-              {DecorationKind::kVariable, DecorationKind::kBuiltin},
-          },
-          {
-              DecorationKind::kConstantId,
-              {DecorationKind::kVariable, DecorationKind::kConstantId},
-          },
-          {
-              DecorationKind::kLocation,
-              {DecorationKind::kVariable, DecorationKind::kLocation},
-          },
-      };
-
-  auto check = [&](Decoration* d) {
-    auto& is_set = kind_is[d->GetKind()];
-    for (auto test : all_kinds) {
-      bool is_kind = is_set.find(test) != is_set.end();
-      EXPECT_EQ(d->IsKind(test), is_kind)
-          << "decoration: " << d->GetKind() << " IsKind(" << test << ")";
-    }
-  };
-  StrideDecoration stride(0, {});
-  StageDecoration stage(PipelineStage::kNone, {});
-  WorkgroupDecoration workgroup(0, {});
-  StructMemberOffsetDecoration struct_member_offset(0, {});
-  AccessDecoration access(AccessControl::kReadOnly, {});
-  BindingDecoration binding(0, {});
-  BuiltinDecoration builtin(Builtin::kNone, {});
-  ConstantIdDecoration constant_id(0, {});
-  LocationDecoration location(0, {});
-
-  check(&stride);
-  check(&stage);
-  check(&workgroup);
-  check(&struct_member_offset);
-  check(&access);
-  check(&binding);
-  check(&builtin);
-  check(&constant_id);
-  check(&location);
-}
+*/
 
 }  // namespace
 }  // namespace ast

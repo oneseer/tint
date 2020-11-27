@@ -14,6 +14,10 @@
 
 #include "src/ast/builtin_decoration.h"
 
+#include "src/ast/binding_decoration.h"
+#include "src/ast/constant_id_decoration.h"
+#include "src/ast/location_decoration.h"
+#include "src/ast/set_decoration.h"
 #include "src/ast/test_helper.h"
 
 namespace tint {
@@ -28,12 +32,13 @@ TEST_F(BuiltinDecorationTest, Creation) {
 }
 
 TEST_F(BuiltinDecorationTest, Is) {
-  BuiltinDecoration d{Builtin::kFragDepth, Source{}};
-  EXPECT_FALSE(d.IsBinding());
-  EXPECT_TRUE(d.IsBuiltin());
-  EXPECT_FALSE(d.IsConstantId());
-  EXPECT_FALSE(d.IsLocation());
-  EXPECT_FALSE(d.IsSet());
+  BuiltinDecoration builtin{Builtin::kFragDepth, Source{}};
+  Decoration* d = &builtin;
+  EXPECT_FALSE(d->Is<ast::BindingDecoration>());
+  EXPECT_TRUE(d->Is<ast::BuiltinDecoration>());
+  EXPECT_FALSE(d->Is<ast::ConstantIdDecoration>());
+  EXPECT_FALSE(d->Is<ast::LocationDecoration>());
+  EXPECT_FALSE(d->Is<ast::SetDecoration>());
 }
 
 TEST_F(BuiltinDecorationTest, ToStr) {

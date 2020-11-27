@@ -20,31 +20,21 @@
 namespace tint {
 namespace ast {
 
-constexpr const DecorationKind WorkgroupDecoration::Kind;
-
 WorkgroupDecoration::WorkgroupDecoration(uint32_t x, const Source& source)
-    : Base(Kind, source), x_(x) {}
+    : Base(source), x_(x) {}
 
 WorkgroupDecoration::WorkgroupDecoration(uint32_t x,
                                          uint32_t y,
                                          const Source& source)
-    : Base(Kind, source), x_(x), y_(y) {}
+    : Base(source), x_(x), y_(y) {}
 
 WorkgroupDecoration::WorkgroupDecoration(uint32_t x,
                                          uint32_t y,
                                          uint32_t z,
                                          const Source& source)
-    : Base(Kind, source), x_(x), y_(y), z_(z) {}
+    : Base(source), x_(x), y_(y), z_(z) {}
 
 WorkgroupDecoration::~WorkgroupDecoration() = default;
-
-bool WorkgroupDecoration::IsKind(DecorationKind kind) const {
-  return kind == Kind || Base::IsKind(kind);
-}
-
-bool WorkgroupDecoration::IsWorkgroup() const {
-  return true;
-}
 
 void WorkgroupDecoration::to_str(std::ostream& out, size_t indent) const {
   make_indent(out, indent);

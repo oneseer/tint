@@ -23,9 +23,7 @@ namespace tint {
 namespace ast {
 
 /// A uint literal
-class UintLiteral : public IntLiteral {
-  using Base = IntLiteral;
-
+class UintLiteral : public Derive<UintLiteral, IntLiteral> {
  public:
   /// Constructor
   /// @param type the type of the literal
@@ -36,9 +34,6 @@ class UintLiteral : public IntLiteral {
   /// Constructor that does not initialize any fields.
   /// Used by Clone() before calling CloneInto().
   explicit UintLiteral(ConstructForClone);
-
-  /// @returns true if this is a uint literal
-  bool IsUint() const override;
 
   /// Updates the literals value
   /// @param val the value to set

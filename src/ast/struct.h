@@ -27,9 +27,7 @@ namespace tint {
 namespace ast {
 
 /// A struct statement.
-class Struct : public Node {
-  using Base = Node;
-
+class Struct : public Derive<Struct, Node> {
  public:
   /// Create a new empty struct statement
   Struct();

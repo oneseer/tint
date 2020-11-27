@@ -34,10 +34,6 @@ CaseStatement::CaseStatement(CaseStatement&&) = default;
 
 CaseStatement::~CaseStatement() = default;
 
-bool CaseStatement::IsCase() const {
-  return true;
-}
-
 CaseStatement* CaseStatement::Clone(CloneContext* ctx) const {
   auto* cloned = ctx->mod->create<CaseStatement>(nullptr);
   CloneInto(ctx, cloned);

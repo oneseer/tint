@@ -20,6 +20,7 @@
 #include <vector>
 
 #include "src/ast/node.h"
+#include "src/rtti.h"
 #include "src/source.h"
 
 namespace tint {
@@ -28,54 +29,30 @@ namespace ast {
 /// The decoration kind enumerator
 enum class DecorationKind {
   kArray,
-  /*|*/ kStride,
   kFunction,
-  /*|*/ kStage,
-  /*|*/ kWorkgroup,
   kStruct,
   kStructMember,
-  /*|*/ kStructMemberOffset,
   kType,
-  /*|*/ kAccess,
   kVariable,
-  /*|*/ kBinding,
-  /*|*/ kBuiltin,
-  /*|*/ kConstantId,
-  /*|*/ kLocation,
 };
 
 std::ostream& operator<<(std::ostream& out, DecorationKind data);
 
 /// The base class for all decorations
-class Decoration : public Node {
-  using Base = Node;
-
+class Decoration : public Derive<Decoration, Node> {
  public:
   ~Decoration() override;
 
-  /// @param kind the decoration kind
-  /// @return true if this Decoration is of the (or derives from) the given
-  /// kind.
-  virtual bool IsKind(DecorationKind kind) const = 0;
-
-  /// @return true if this decoration is of (or derives from) type |TO|
-  template <typename TO>
-  bool Is() const {
-    return IsKind(TO::Kind);
-  }
-
   /// @return the decoration kind
-  DecorationKind GetKind() const { return kind_; }
+  virtual DecorationKind GetKind() = 0;
 
   /// @returns true if the node is valid
   bool IsValid() const override;
 
  protected:
   /// Constructor
-  /// @param kind represents the derived type
   /// @param source the source of this decoration
-  Decoration(DecorationKind kind, const Source& source)
-      : Node(source), kind_(kind) {}
+  explicit Decoration(const Source& source) : Base(source) {}
 
   /// Constructor that does not initialize any fields.
   /// Used by Clone() before calling CloneInto().
@@ -85,23 +62,7 @@ class Decoration : public Node {
   /// @param ctx the clone context
   /// @param n the Decoration to copy state into
   void CloneInto(CloneContext* ctx, Decoration* n) const;
-
- private:
-  DecorationKind kind_;
 };
-
-/// As dynamically casts |deco| to the target type |TO|.
-/// @return the cast decoration, or nullptr if |deco| is not of the type |TO|.
-template <typename TO>
-TO* As(Decoration* deco) {
-  if (deco == nullptr) {
-    return nullptr;
-  }
-  if (deco->Is<TO>()) {
-    return static_cast<TO*>(deco);
-  }
-  return nullptr;
-}
 
 /// A list of decorations
 using DecorationList = std::vector<Decoration*>;

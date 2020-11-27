@@ -33,10 +33,6 @@ VariableDeclStatement::VariableDeclStatement(VariableDeclStatement&&) = default;
 
 VariableDeclStatement::~VariableDeclStatement() = default;
 
-bool VariableDeclStatement::IsVariableDecl() const {
-  return true;
-}
-
 VariableDeclStatement* VariableDeclStatement::Clone(CloneContext* ctx) const {
   auto* cloned = ctx->mod->create<VariableDeclStatement>(kConstructForClone);
   CloneInto(ctx, cloned);

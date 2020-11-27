@@ -43,7 +43,7 @@ StructMember::~StructMember() = default;
 
 bool StructMember::has_offset_decoration() const {
   for (auto* deco : decorations_) {
-    if (deco->IsOffset()) {
+    if (deco->Is<ast::StructMemberOffsetDecoration>()) {
       return true;
     }
   }
@@ -52,8 +52,8 @@ bool StructMember::has_offset_decoration() const {
 
 uint32_t StructMember::offset() const {
   for (auto* deco : decorations_) {
-    if (deco->IsOffset()) {
-      return deco->AsOffset()->offset();
+    if (auto* o = deco->As<ast::StructMemberOffsetDecoration>()) {
+      return o->offset();
     }
   }
   return 0;

@@ -24,9 +24,7 @@ namespace ast {
 namespace type {
 
 /// A void type
-class VoidType : public Type {
-  using Base = Type;
-
+class VoidType : public Derive<VoidType, Type> {
  public:
   /// Constructor
   VoidType();
@@ -39,8 +37,6 @@ class VoidType : public Type {
   VoidType(VoidType&&);
   ~VoidType() override;
 
-  /// @returns true if the type is a void type
-  bool IsVoid() const override;
 
   /// @returns the name for this type
   std::string type_name() const override;

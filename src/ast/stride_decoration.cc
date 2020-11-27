@@ -20,18 +20,8 @@
 namespace tint {
 namespace ast {
 
-constexpr const DecorationKind StrideDecoration::Kind;
-
 StrideDecoration::StrideDecoration(uint32_t stride, const Source& source)
-    : Base(Kind, source), stride_(stride) {}
-
-bool StrideDecoration::IsKind(DecorationKind kind) const {
-  return kind == Kind || Base::IsKind(kind);
-}
-
-bool StrideDecoration::IsStride() const {
-  return true;
-}
+    : Base(source), stride_(stride) {}
 
 StrideDecoration::~StrideDecoration() = default;
 

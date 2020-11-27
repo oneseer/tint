@@ -15,6 +15,18 @@
 #include "src/ast/type/bool_type.h"
 
 #include "src/ast/test_helper.h"
+#include "src/ast/type/access_control_type.h"
+#include "src/ast/type/alias_type.h"
+#include "src/ast/type/array_type.h"
+#include "src/ast/type/f32_type.h"
+#include "src/ast/type/i32_type.h"
+#include "src/ast/type/matrix_type.h"
+#include "src/ast/type/pointer_type.h"
+#include "src/ast/type/sampler_type.h"
+#include "src/ast/type/struct_type.h"
+#include "src/ast/type/texture_type.h"
+#include "src/ast/type/u32_type.h"
+#include "src/ast/type/vector_type.h"
 
 namespace tint {
 namespace ast {
@@ -25,19 +37,20 @@ using BoolTypeTest = TestHelper;
 
 TEST_F(BoolTypeTest, Is) {
   BoolType b;
-  EXPECT_FALSE(b.IsAccessControl());
-  EXPECT_FALSE(b.IsAlias());
-  EXPECT_FALSE(b.IsArray());
-  EXPECT_TRUE(b.IsBool());
-  EXPECT_FALSE(b.IsF32());
-  EXPECT_FALSE(b.IsI32());
-  EXPECT_FALSE(b.IsMatrix());
-  EXPECT_FALSE(b.IsPointer());
-  EXPECT_FALSE(b.IsSampler());
-  EXPECT_FALSE(b.IsStruct());
-  EXPECT_FALSE(b.IsTexture());
-  EXPECT_FALSE(b.IsU32());
-  EXPECT_FALSE(b.IsVector());
+  Type* ty = &b;
+  EXPECT_FALSE(ty->Is<ast::type::AccessControlType>());
+  EXPECT_FALSE(ty->Is<ast::type::AliasType>());
+  EXPECT_FALSE(ty->Is<ast::type::ArrayType>());
+  EXPECT_TRUE(ty->Is<ast::type::BoolType>());
+  EXPECT_FALSE(ty->Is<ast::type::F32Type>());
+  EXPECT_FALSE(ty->Is<ast::type::I32Type>());
+  EXPECT_FALSE(ty->Is<ast::type::MatrixType>());
+  EXPECT_FALSE(ty->Is<ast::type::PointerType>());
+  EXPECT_FALSE(ty->Is<ast::type::SamplerType>());
+  EXPECT_FALSE(ty->Is<ast::type::StructType>());
+  EXPECT_FALSE(ty->Is<ast::type::TextureType>());
+  EXPECT_FALSE(ty->Is<ast::type::U32Type>());
+  EXPECT_FALSE(ty->Is<ast::type::VectorType>());
 }
 
 TEST_F(BoolTypeTest, TypeName) {

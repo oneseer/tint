@@ -20,20 +20,10 @@
 namespace tint {
 namespace ast {
 
-constexpr const DecorationKind StageDecoration::Kind;
-
 StageDecoration::StageDecoration(PipelineStage stage, const Source& source)
-    : Base(Kind, source), stage_(stage) {}
+    : Base(source), stage_(stage) {}
 
 StageDecoration::~StageDecoration() = default;
-
-bool StageDecoration::IsKind(DecorationKind kind) const {
-  return kind == Kind || Base::IsKind(kind);
-}
-
-bool StageDecoration::IsStage() const {
-  return true;
-}
 
 void StageDecoration::to_str(std::ostream& out, size_t indent) const {
   make_indent(out, indent);

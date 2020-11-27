@@ -20,20 +20,10 @@
 namespace tint {
 namespace ast {
 
-constexpr const DecorationKind LocationDecoration::Kind;
-
 LocationDecoration::LocationDecoration(uint32_t val, const Source& source)
-    : Base(Kind, source), value_(val) {}
+    : Base(source), value_(val) {}
 
 LocationDecoration::~LocationDecoration() = default;
-
-bool LocationDecoration::IsKind(DecorationKind kind) const {
-  return kind == Kind || Base::IsKind(kind);
-}
-
-bool LocationDecoration::IsLocation() const {
-  return true;
-}
 
 void LocationDecoration::to_str(std::ostream& out, size_t indent) const {
   make_indent(out, indent);

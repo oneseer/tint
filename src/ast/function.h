@@ -40,9 +40,7 @@ namespace tint {
 namespace ast {
 
 /// A Function statement.
-class Function : public Node {
-  using Base = Node;
-
+class Function : public Derive<Function, Node> {
  public:
   /// Information about a binding
   struct BindingInfo {
