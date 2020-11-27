@@ -254,6 +254,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "077e9575_f68c590a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-11-27T00:09:59Z",
+      "side": 1,
+      "message": "\u003e Immutability simplifies multithreading, but the only part we wish to multithread is the backend generation, and those do not alter the AST. So, immutability doesn\u0027t really buy us much on that front.\n\nBut they use the AST, the AST is mutable, and anything (unintentionally) can modify any field on any thread, leading to non-deterministic bugs to track down.\nI still think transforms like BoundArrayAccessorsTransform only need to be applied for backends that don\u0027t guarantee robustness, so backends may end up adjusting the AST differently.\n\n\u003e There is some duplicate tracking of state through the ScopeStack, but that\u0027s all I can think of at this point.\n\nWe\u0027ve recently discussed constexpr propagation,  which is more semantic information that will likely need to be stored somewhere. If we allow constexpr arithmetic, then we definitely will want to calculate this once and use it in multiple places.\nAlso - I now see ScopeStack is also being used in the transforms.\n\n\u003e The short lived nodes, that doesn\u0027t seem like it\u0027s related to the immutability or the location of the semantic information vs how the clone works, and it can do the same thing either way, no?\n\nIn today\u0027s world, most of the semantic data are ast::type::Type pointers, and aren\u0027t likely to exclusively held by the semantic fields. In the future, I can imagine things like constexpr data to be uniquely held as semantic info that would be pointless to clone into the module then immediately discard on another resolve.\nThere is the IntrinsicSignature that\u0027s semantic info which might be cloned then rebuilt, but admittedly it\u0027s currently not a node.\n\n\u003e I\u0027m not seeing the benefit of adding a parallel set of nodes with accessors and tracking, which contain information like `intrinsic` which is only relevant to a single expression, vs having that information in the AST.\n\nI\u0027ve only proposed one or two new semantic nodes to contain the data that is populated at TypeDeterminer time. Maybe I\u0027m underestimating the number of places that access this semantic data that would need changing?\n\n\u003e Maybe it\u0027s that I can\u0027t see the path from what you want to add to what would be needed for something like the language server and if that added information is more weight then walking the AST to determine what you want.\n\nI\u0027m honestly surprised you don\u0027t think deduplicating the variable resolving logic is worthwhile enough. Maybe I should hack together a change so we can see just how much impact such a change would be.\n\nAnyway, we seem to be at a bit of an impasse with immutability and separation of semantic info, so let\u0027s put that to one side.\n\nI can clone the semantic info in a follow-up change. I\u0027ll append it to the stack.\n\nIt sounds like you\u0027re more receptive to the transform hooks being added to CloneContext. However without separation of the semantic info, I\u0027m not sure if this technique will work (due to the transforms seemingly needing to traverse the AST themselves for the ScopeStack). I\u0027ll have to rethink about how this would work and whether it\u0027s worthwhile.",
+      "parentUuid": "56c69caf_41d98026",
+      "revId": "3d9f3834fa3941490c0da62e6c8d459427d3cbc8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "46d6906d_435a7548",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 9
