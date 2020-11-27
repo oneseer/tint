@@ -16,6 +16,23 @@
       "message": "PTAL!",
       "revId": "683ff4204b76c28c88b5016fa1ff3e6511ee81c1",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43c74a58_c1dff447",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-11-27T15:34:09Z",
+      "side": 1,
+      "message": "I filed crbug.com/379 to reapply the fix this is removing.",
+      "revId": "683ff4204b76c28c88b5016fa1ff3e6511ee81c1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
