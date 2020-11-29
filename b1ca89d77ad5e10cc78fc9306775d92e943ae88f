@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "101a4dc5_15976983",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-11-29T22:23:55Z",
+      "side": 1,
+      "message": "Some more context to why I\u0027m doing this:\n\nI\u0027m hoping to add logic to the CloneContext and/or Module to transform AST nodes.\n\nFor the Module case, we could now have a method such as:\n\n  /// Call the function @p f for each node in the module that is of, or derives from the type T.\n  /// T* is the type of the single argument of the function F.\n  /// F must be a function with the signature: void(T*)\n  template\u003ctypename F\u003e\n  void ForeachNode(F\u0026\u0026 f);\n\nIf we decide to go with mutable ASTs, then this could be used to transform a module in-place.\n\nFor the CloneContext, we could now have a method such as:\n\n  /// Register the Node transform @p transform that replaces every node that is of, or derives from the type T.\n  /// T* is the return type and first argument of the function F.\n  /// F must be a function with the signature: T*(T*, CloneContext*)\n  template\u003ctypename F\u003e\n  void AddTransform(T\u0026\u0026 transform);\n\nThis would allow the CloneContext to perform transformations in-place, without needing to copy-then-edit. \n  ",
+      "revId": "b1ca89d77ad5e10cc78fc9306775d92e943ae88f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
