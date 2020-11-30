@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cca5e548_7fd01f8c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001556
+      },
+      "writtenOn": "2020-11-30T22:28:30Z",
+      "side": 1,
+      "message": "Hi! Sorry I didn\u0027t comment on this before this was landed.\n\nTricium is moving to support only recipe-based analyzers, and dropping support for triggering analyzer jobs on swarming directly (crbug.com/1146109), which means that this way of specifying tricium analyzers will not work for much longer than one or two months.\n\nInstead, you\u0027ll need to add a recipe and a builder to run analyzers:\n\nSpecifically the changes that must be made are:\n - Add a recipe, example https://crrev.com/c/2477246. This recipe gets a checkout, commit message (optional), and affected files and calls api.tricium.run_legacy\n - Add a builder, example https://crrev.com/c/2521848.\n - Update the tricium-prod.cfg file, example https://crrev.com/c/2522171.",
+      "revId": "eac3c5bf5197d9b98f44e17b54e68ca701f807fe",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
