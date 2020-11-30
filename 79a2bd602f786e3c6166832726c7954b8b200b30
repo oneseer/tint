@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e8b42f8_b7d0edbf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-30T16:32:12Z",
+      "side": 1,
+      "message": "lgtm w/ question about renaming files as well as class names.",
+      "revId": "79a2bd602f786e3c6166832726c7954b8b200b30",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "63da8106_c4685a0e",
