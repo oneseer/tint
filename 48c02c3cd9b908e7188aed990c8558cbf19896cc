@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6caf1296_66f2696a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-30T15:56:16Z",
+      "side": 1,
+      "message": "We chatted about this offline. We\u0027re going to move forward with this CL and evaluate the need for out of tree semantic information. Tint isn\u0027t a full compiler, we\u0027re attempting to be a thin wrapper around the transformation so that changes what we need to do. But, that said, keeping and updating this information in the AST maybe difficult as time goes on and splitting makes sense.",
+      "revId": "48c02c3cd9b908e7188aed990c8558cbf19896cc",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
