@@ -18,6 +18,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a8c7988_059af1aa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-11-30T22:45:11Z",
+      "side": 1,
+      "message": "Not easily (we\u0027d have to add them to forward on to these methods).\nWhile they would probably inline away, they still pollute the symbol table. This may not be an issue if Chrome strips before shipping, but I\u0027d prefer to see if we can make the As\u003cT\u003e / Is\u003cT\u003e call sites easier to read by reducing the verbosity of T than reintroducing the helpers (like removing the Type suffix from all types).\nIf we can\u0027t do that, then I\u0027d be happy to add some helpers back again to reduce the verbosity.",
+      "parentUuid": "cfb0dcac_050fc5c5",
+      "revId": "b1ca89d77ad5e10cc78fc9306775d92e943ae88f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0f692833_3db9e97b",
@@ -31,6 +49,24 @@
       "writtenOn": "2020-11-30T15:06:23Z",
       "side": 1,
       "message": "I\u0027m not a huge fan of declaring variables inside the `if` and using it as a `nullptr` check.  I\u0027d prefer to see it as two lines, although, I think we should keep the `assert` in the `As` checks as something has gone very wrong if we\u0027re casting to the wrong types. Which means, `As` doesn\u0027t need to return `nullptr`.",
+      "revId": "b1ca89d77ad5e10cc78fc9306775d92e943ae88f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d05f7ab_1ee92a64",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-11-30T22:45:11Z",
+      "side": 1,
+      "message": "The reduction in code by folding away the Is\u003c\u003e calls is significant (I\u0027ll be putting change up for review tomorrow that transforms a bunch of:\n\n  if(Is\u003cT\u003e) {\n    auto* p \u003d As\u003cT\u003e();\n  }\n\ninto:\n\n  if(auto* p \u003d As\u003cT\u003e){\n  }\n\nI think once you see it, you\u0027ll agree its more readable, but we can discuss there before landing.",
+      "parentUuid": "0f692833_3db9e97b",
       "revId": "b1ca89d77ad5e10cc78fc9306775d92e943ae88f",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -69,6 +105,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4ef7802_8bd7a23a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-11-30T22:45:11Z",
+      "side": 1,
+      "message": "I\u0027ve replied to your comments with my arguments in our offline chat.\nHappy to see how this goes and make any alterations as we see fit.",
+      "parentUuid": "421971cc_ff73fdf3",
+      "revId": "b1ca89d77ad5e10cc78fc9306775d92e943ae88f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1790d242_72e16e23",
@@ -86,6 +140,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f76150ba_cb428f87",
+        "filename": "src/castable.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-11-30T22:45:11Z",
+      "side": 1,
+      "message": "It\u0027s a dummy variable, I couldn\u0027t think of a good name. It\u0027s also 1 character long as this is generated for each and every Castable type, and the unstripped binary size is a multiple of the fully-qualified name length.\nI\u0027ll add a comment in a change at the end of this stack.",
+      "parentUuid": "1790d242_72e16e23",
+      "revId": "b1ca89d77ad5e10cc78fc9306775d92e943ae88f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8211c8dd_4090e628",
@@ -99,6 +171,24 @@
       "writtenOn": "2020-11-30T15:06:23Z",
       "side": 1,
       "message": "I\u0027d prefer this to `assert` instead of returning `nullptr`. Something has gone very wrong if we\u0027re casting the wrong types.",
+      "revId": "b1ca89d77ad5e10cc78fc9306775d92e943ae88f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65d93d32_c635d4d4",
+        "filename": "src/castable.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-11-30T22:45:11Z",
+      "side": 1,
+      "message": "Only if you insist on using Is() before As(). The\n\n  if(auto* p \u003d o.As\u003cT\u003e())\n\npattern acts as both. If you end up attempting to use the returned pointer from As\u003cT\u003e() and it isn\u0027t the right type, you\u0027ll get a nullptr exception. This is consistent behaviour in release and debug builds, so is actually a bit safer.",
+      "parentUuid": "8211c8dd_4090e628",
       "revId": "b1ca89d77ad5e10cc78fc9306775d92e943ae88f",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
