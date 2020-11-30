@@ -33,6 +33,24 @@
       "message": "I think `Base` would be better as `Castable` or something. Just seeing `Base` here is confusing as it isn\u0027t listed in the headers interfaces.",
       "revId": "851cb8d6c4fe51789e2f25f9ba50ac10775afb2c",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28290e29_3aaa966e",
+        "filename": "src/ast/bitcast_expression.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-11-30T23:23:45Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4fdcdb6f_8633501b",
+      "revId": "851cb8d6c4fe51789e2f25f9ba50ac10775afb2c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
