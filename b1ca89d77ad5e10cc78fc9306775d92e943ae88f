@@ -1,6 +1,40 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfb0dcac_050fc5c5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-30T15:06:23Z",
+      "side": 1,
+      "message": "Adding the templated version is fine, but can we please keep the `AsBlah` and `IsBlah` forms which are just wrappers around the template methods, or some kind of `using` construct.",
+      "revId": "b1ca89d77ad5e10cc78fc9306775d92e943ae88f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f692833_3db9e97b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-30T15:06:23Z",
+      "side": 1,
+      "message": "I\u0027m not a huge fan of declaring variables inside the `if` and using it as a `nullptr` check.  I\u0027d prefer to see it as two lines, although, I think we should keep the `assert` in the `As` checks as something has gone very wrong if we\u0027re casting to the wrong types. Which means, `As` doesn\u0027t need to return `nullptr`.",
+      "revId": "b1ca89d77ad5e10cc78fc9306775d92e943ae88f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "101a4dc5_15976983",
@@ -14,6 +48,40 @@
       "writtenOn": "2020-11-29T22:23:55Z",
       "side": 1,
       "message": "Some more context to why I\u0027m doing this:\n\nI\u0027m hoping to add logic to the CloneContext and/or Module to transform AST nodes.\n\nFor the Module case, we could now have a method such as:\n\n  /// Call the function @p f for each node in the module that is of, or derives from the type T.\n  /// T* is the type of the single argument of the function F.\n  /// F must be a function with the signature: void(T*)\n  template\u003ctypename F\u003e\n  void ForeachNode(F\u0026\u0026 f);\n\nIf we decide to go with mutable ASTs, then this could be used to transform a module in-place.\n\nFor the CloneContext, we could now have a method such as:\n\n  /// Register the Node transform @p transform that replaces every node that is of, or derives from the type T.\n  /// T* is the return type and first argument of the function F.\n  /// F must be a function with the signature: T*(T*, CloneContext*)\n  template\u003ctypename F\u003e\n  void AddTransform(T\u0026\u0026 transform);\n\nThis would allow the CloneContext to perform transformations in-place, without needing to copy-then-edit. \n  ",
+      "revId": "b1ca89d77ad5e10cc78fc9306775d92e943ae88f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1790d242_72e16e23",
+        "filename": "src/castable.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-30T15:06:23Z",
+      "side": 1,
+      "message": "What does _ mean here? Can we give this a real name?",
+      "revId": "b1ca89d77ad5e10cc78fc9306775d92e943ae88f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8211c8dd_4090e628",
+        "filename": "src/castable.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-30T15:06:23Z",
+      "side": 1,
+      "message": "I\u0027d prefer this to `assert` instead of returning `nullptr`. Something has gone very wrong if we\u0027re casting the wrong types.",
       "revId": "b1ca89d77ad5e10cc78fc9306775d92e943ae88f",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
