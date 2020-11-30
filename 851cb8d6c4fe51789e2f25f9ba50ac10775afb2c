@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b1a0ce0_c811a156",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-30T16:00:50Z",
+      "side": 1,
+      "message": "lgtm. We can figure out the `Base` naming in a followup if we find something better.",
+      "revId": "851cb8d6c4fe51789e2f25f9ba50ac10775afb2c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4fdcdb6f_8633501b",
