@@ -50,6 +50,24 @@
       "message": "Can we rename the files along with the types so they continue to match?",
       "revId": "79a2bd602f786e3c6166832726c7954b8b200b30",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d260058_04549592",
+        "filename": "src/ast/type/alias_type.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-11-30T23:22:22Z",
+      "side": 1,
+      "message": "Yes (for most). We have to be careful of cc files with the same name - these might collide on some build systems.\nI\u0027ll add it to my followup list.",
+      "parentUuid": "6cd7634a_f60417d6",
+      "revId": "79a2bd602f786e3c6166832726c7954b8b200b30",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
