@@ -52,6 +52,23 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "421971cc_ff73fdf3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-30T15:57:21Z",
+      "side": 1,
+      "message": "lgtm. We discussed offline, Ben will fixup the comments which are still relevant. ",
+      "revId": "b1ca89d77ad5e10cc78fc9306775d92e943ae88f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1790d242_72e16e23",
