@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63da8106_c4685a0e",
+        "filename": "src/ast/access_control.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-30T15:15:27Z",
+      "side": 1,
+      "message": "`ast::` shouldn\u0027t be needed here? (seems like there are a few `ast::`\u0027s add to this cl which shouldn\u0027t be needed?",
+      "revId": "79a2bd602f786e3c6166832726c7954b8b200b30",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cd7634a_f60417d6",
+        "filename": "src/ast/type/alias_type.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-30T15:15:27Z",
+      "side": 1,
+      "message": "Can we rename the files along with the types so they continue to match?",
+      "revId": "79a2bd602f786e3c6166832726c7954b8b200b30",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
