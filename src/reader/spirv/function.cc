@@ -3714,6 +3714,9 @@ bool FunctionEmitter::EmitImageAccess(const spvtools::opt::Instruction& inst) {
       return Fail() << " image gather is not yet supported";
     case SpvOpImageQueryLod:
       return Fail() << " image query Lod is not yet supported";
+    case SpvOpImageRead:
+      builtin_name = "textureLoad";
+      break;
     case SpvOpImageWrite:
       builtin_name = "textureStore";
       if (arg_index < num_args) {
