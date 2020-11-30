@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b682064c_51e8a65b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-11-30T22:56:31Z",
+      "side": 1,
+      "message": "This is going to collide with my 45-tall stack of changes. Are you wanting to land the textureStore() / textureLoad() changes before you go on leave tonight?\n\nIf there\u0027s no immediate urgency, would you be happy for me to take these over, so I can rebase them and fix them up after the mega-merge?",
+      "revId": "9c552794f639867877a91f542311e76d1e4cdd11",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
