@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c3d3a1a_5cb73e87",
+        "filename": "src/ast/access_decoration.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-11-30T15:09:48Z",
+      "side": 1,
+      "message": "Can we remove this const now and just return `DecorationKind::kAccess` in the `GetKind` method?",
+      "revId": "3954da682b039eecf36149e3ca25db38c4676e0f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
