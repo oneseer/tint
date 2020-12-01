@@ -52,6 +52,24 @@
       "parentUuid": "a5922b2b_5644a75d",
       "revId": "eac3c5bf5197d9b98f44e17b54e68ca701f807fe",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6c6246b_3b8d3947",
+        "filename": "src/ast/type/storage_texture_type.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2020-12-01T16:11:17Z",
+      "side": 0,
+      "message": "Filed https://bugs.chromium.org/p/tint/issues/detail?id\u003d384 and https://bugs.chromium.org/p/tint/issues/detail?id\u003d385",
+      "parentUuid": "d7397fda_34c0f748",
+      "revId": "eac3c5bf5197d9b98f44e17b54e68ca701f807fe",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
