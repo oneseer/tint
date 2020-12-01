@@ -123,6 +123,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f3fcc70_abfcd1d0",
+        "filename": "src/ast/module.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-12-01T20:08:44Z",
+      "side": 1,
+      "message": "Oh, I misread the indenting. I read the above as:\n\n```\nif (auto* str \u003d alias...) {\n} else if (auto* str \u003d ty-\u003e...) {\n```\n\nI see there is an extra `}` in there I missed.",
+      "parentUuid": "25a87874_25348c0d",
+      "revId": "7a896d395e885e8d6470fd8dd50d7d9f6d33ec91",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3c2e2db5_4e95f8ec",
@@ -154,6 +172,24 @@
       "side": 1,
       "message": "We could just drop the `!\u003d nullptr` and let it implicitly cast to bool?",
       "parentUuid": "3c2e2db5_4e95f8ec",
+      "revId": "7a896d395e885e8d6470fd8dd50d7d9f6d33ec91",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "418ac0d3_cd9f2ef9",
+        "filename": "src/type_determiner.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1107,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-12-01T20:08:44Z",
+      "side": 1,
+      "message": "I\u0027m not a huge fan of the implicit conversion to bool, but i guess either would be fine here.",
+      "parentUuid": "dfe8fe4c_5ffe541f",
       "revId": "7a896d395e885e8d6470fd8dd50d7d9f6d33ec91",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
