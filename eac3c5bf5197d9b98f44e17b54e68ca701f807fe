@@ -16,6 +16,24 @@
       "message": "Hm, I not sure if this is the right fix. We shouldn\u0027t be trying to create the storage texture at all if the type is wrong. What was the input that triggered this and why didn\u0027t we catch it in the parser itself?",
       "revId": "eac3c5bf5197d9b98f44e17b54e68ca701f807fe",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5922b2b_5644a75d",
+        "filename": "src/ast/type/storage_texture_type.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2020-12-01T16:00:04Z",
+      "side": 0,
+      "message": "I believe this is the shader that is causing the issue in the dawn test. The test is checking that unsupported dimensions are handled.\n; SPIR-V\n; Version: 1.0\n; Generator: Google Shaderc over Glslang; 10\n; Bound: 10\n; Schema: 0\n               OpCapability Shader\n          %1 \u003d OpExtInstImport \"GLSL.std.450\"\n               OpMemoryModel Logical GLSL450\n               OpEntryPoint GLCompute %main \"main\"\n               OpExecutionMode %main LocalSize 1 1 1\n               OpSource GLSL 450\n               OpSourceExtension \"GL_GOOGLE_cpp_style_line_directive\"\n               OpSourceExtension \"GL_GOOGLE_include_directive\"\n               OpName %main \"main\"\n               OpName %image0 \"image0\"\n               OpDecorate %image0 DescriptorSet 0\n               OpDecorate %image0 Binding 0\n               OpDecorate %image0 NonWritable\n       %void \u003d OpTypeVoid\n          %3 \u003d OpTypeFunction %void\n      %float \u003d OpTypeFloat 32\n          %7 \u003d OpTypeImage %float Cube 0 0 0 2 R32f\n%_ptr_UniformConstant_7 \u003d OpTypePointer UniformConstant %7\n     %image0 \u003d OpVariable %_ptr_UniformConstant_7 UniformConstant\n       %main \u003d OpFunction %void None %3\n          %5 \u003d OpLabel\n               OpReturn\n               OpFunctionEnd",
+      "parentUuid": "77d44d5f_b139d71d",
+      "revId": "eac3c5bf5197d9b98f44e17b54e68ca701f807fe",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
