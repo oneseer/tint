@@ -194,6 +194,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "97c88278_edc23aae",
+        "filename": "src/type_determiner.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1107,
+      "author": {
+        "id": 1001736
+      },
+      "writtenOn": "2020-12-01T20:35:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "418ac0d3_cd9f2ef9",
+      "revId": "7a896d395e885e8d6470fd8dd50d7d9f6d33ec91",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ca75453d_36add861",
