@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "111e6968_3f9359a2",
+        "filename": "src/ast/access_decoration.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-12-01T18:58:40Z",
+      "side": 1,
+      "message": "Why is the source not cloned? Or is it overwritten in the base `CloneInto` method?\n\nWhy doesn\u0027t this use the clone constructor? It\u0027s weird we set some values and then reset them?",
+      "revId": "c6879c0e80a001efb7dec7df087f6fda0c3b2f0d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7207bfb9_97ba23f0",
+        "filename": "src/ast/access_decoration.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-12-01T18:58:40Z",
+      "side": 1,
+      "message": "This feels weird to me. Would going the immutable AST route make this simpler?",
+      "revId": "c6879c0e80a001efb7dec7df087f6fda0c3b2f0d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84bfe73d_794e935e",
+        "filename": "src/ast/access_decoration.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-12-01T18:58:40Z",
+      "side": 1,
+      "message": "nit: Can we leave the destructors after the constructors",
+      "revId": "c6879c0e80a001efb7dec7df087f6fda0c3b2f0d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "311a1f55_0a2c2730",
+        "filename": "src/ast/access_decoration.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-12-01T18:58:40Z",
+      "side": 1,
+      "message": "I don\u0027t understand this, what is `ConstructForClone`. Why not just `AccessDecoration()` ?",
+      "revId": "c6879c0e80a001efb7dec7df087f6fda0c3b2f0d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
