@@ -39,6 +39,30 @@
       },
       "revId": "d2acf2e52d1b54f3093adf0e256e01be40b655f4",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "352ff64f_a5f45876",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1372,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-12-01T20:09:31Z",
+      "side": 1,
+      "message": "Go for it.",
+      "parentUuid": "9eca99df_721f9b54",
+      "range": {
+        "startLine": 1371,
+        "startChar": 0,
+        "endLine": 1372,
+        "endChar": 32
+      },
+      "revId": "d2acf2e52d1b54f3093adf0e256e01be40b655f4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
