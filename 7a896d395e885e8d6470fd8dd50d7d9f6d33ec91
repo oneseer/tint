@@ -1,0 +1,130 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5bc2d7e_692e305c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-12-01T18:33:11Z",
+      "side": 1,
+      "message": "lgtm w/ nits",
+      "revId": "7a896d395e885e8d6470fd8dd50d7d9f6d33ec91",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "088d1743_776b3cd9",
+        "filename": "src/ast/function.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-12-01T18:33:11Z",
+      "side": 1,
+      "message": "nit: var-\u003eAs\u003cDecoratedVariable\u003e() -\u003e decorated",
+      "revId": "7a896d395e885e8d6470fd8dd50d7d9f6d33ec91",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a5c46e9_8a1a71f8",
+        "filename": "src/ast/function.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-12-01T18:33:11Z",
+      "side": 1,
+      "message": "nit: var-\u003eAs\u003cDecoratedVariable\u003e -\u003e decorated",
+      "revId": "7a896d395e885e8d6470fd8dd50d7d9f6d33ec91",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0927242_4117d5ef",
+        "filename": "src/ast/module.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-12-01T18:33:11Z",
+      "side": 1,
+      "message": "Scoping for `if` is confusing, is this a different scope from the above `str`?",
+      "revId": "7a896d395e885e8d6470fd8dd50d7d9f6d33ec91",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c2e2db5_4e95f8ec",
+        "filename": "src/type_determiner.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1107,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-12-01T18:33:11Z",
+      "side": 1,
+      "message": "nit: can we add `is_lhs_mat`, `is_rhs_mat`, `is_lhs_vec` and `is_rhs_vec` so we can get rid of all the `!\u003d nullptr` below?",
+      "revId": "7a896d395e885e8d6470fd8dd50d7d9f6d33ec91",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca75453d_36add861",
+        "filename": "src/validator/validator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-12-01T18:33:11Z",
+      "side": 1,
+      "message": "nit: extra ()\u0027s",
+      "revId": "7a896d395e885e8d6470fd8dd50d7d9f6d33ec91",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "810f3b6e_99267335",
+        "filename": "src/writer/pack_coord_arrayidx.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-12-01T18:33:11Z",
+      "side": 1,
+      "message": "\u003e \"Currenly\" is a possible misspelling of \"Currently\".\n\nPlease fix.\n\n\nWhee, tricium works. (Also, I realize you fixed in a followup so you can ignore this for now)",
+      "parentUuid": "f99cc3d3_e6affcd7",
+      "range": {
+        "startLine": 44,
+        "startChar": 37,
+        "endLine": 44,
+        "endChar": 45
+      },
+      "revId": "7a896d395e885e8d6470fd8dd50d7d9f6d33ec91",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
