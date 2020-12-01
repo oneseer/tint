@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "207cb12b_4884d6e0",
+        "filename": "src/ast/access_decoration.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-12-01T19:15:01Z",
+      "side": 1,
+      "message": "I moved them above the constructors as they were randomly after n-arg constructors or move constructors. As they don\u0027t have doxygen comments, and newline padding was rarely used, it looked like it was grouped together with the constructor above.\nThey also caused merge fun when rebasing them, so I just wanted them out the way. I can shuffle them all below the last constructor if that\u0027s preferable to you. I still find the lack of doxygen between the function above and the destructor weird to my eyes, but that could be fixed with a `/// Destructor` comment.",
+      "parentUuid": "84bfe73d_794e935e",
+      "revId": "c6879c0e80a001efb7dec7df087f6fda0c3b2f0d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "311a1f55_0a2c2730",
         "filename": "src/ast/access_decoration.h",
         "patchSetId": 4
@@ -65,6 +83,24 @@
       "writtenOn": "2020-12-01T18:58:40Z",
       "side": 1,
       "message": "I don\u0027t understand this, what is `ConstructForClone`. Why not just `AccessDecoration()` ?",
+      "revId": "c6879c0e80a001efb7dec7df087f6fda0c3b2f0d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9f0c47e_9f5d5745",
+        "filename": "src/ast/access_decoration.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-12-01T19:15:01Z",
+      "side": 1,
+      "message": "Because these constructors intentionally do not initialize any fields, as doing so would be wasted work as they\u0027re immediately going to be overwritten with the call to CloneTo(). Uninitialized fields are obviously not something we want to expose to the rest of the codebase.\n\nConstructForClone is a protected enum in the ast::Node base class, so it is impossible for external code to call this constructor, and accidentally leave fields uninitialized. This is risk mitigation.",
+      "parentUuid": "311a1f55_0a2c2730",
       "revId": "c6879c0e80a001efb7dec7df087f6fda0c3b2f0d",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
