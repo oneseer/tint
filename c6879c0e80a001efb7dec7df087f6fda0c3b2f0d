@@ -72,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1c847bb4_f0d3c712",
+        "filename": "src/ast/access_decoration.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-12-01T20:37:12Z",
+      "side": 1,
+      "message": "I\u0027d be find with adding the `/// Destructor` comment. I left them out because doxygen didn\u0027t require them.",
+      "parentUuid": "207cb12b_4884d6e0",
+      "revId": "c6879c0e80a001efb7dec7df087f6fda0c3b2f0d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "311a1f55_0a2c2730",
         "filename": "src/ast/access_decoration.h",
         "patchSetId": 4
