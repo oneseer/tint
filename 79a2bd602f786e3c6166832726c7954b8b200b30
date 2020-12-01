@@ -68,6 +68,24 @@
       "parentUuid": "6cd7634a_f60417d6",
       "revId": "79a2bd602f786e3c6166832726c7954b8b200b30",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23ba49a5_9ae5f35a",
+        "filename": "src/ast/type/alias_type.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1001736
+      },
+      "writtenOn": "2020-12-01T12:08:40Z",
+      "side": 1,
+      "message": "Yes, as I suspected, GN cannot cope with .cc files with the same name (directory stripped) in the same target. Not sure how you want to tackle this?",
+      "parentUuid": "1d260058_04549592",
+      "revId": "79a2bd602f786e3c6166832726c7954b8b200b30",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
