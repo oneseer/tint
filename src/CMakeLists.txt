@@ -235,6 +235,8 @@ set(TINT_LIB_SRCS
   source.h
   transform/bound_array_accessors_transform.cc
   transform/bound_array_accessors_transform.h
+  transform/first_index_offset_transform.cc
+  transform/first_index_offset_transform.h
   transform/manager.cc
   transform/manager.h
   transform/transformer.cc
@@ -427,6 +429,7 @@ set(TINT_TEST_SRCS
   namer_test.cc
   scope_stack_test.cc
   transform/bound_array_accessors_transform_test.cc
+  transform/first_index_offset_transform_test.cc
   transform/vertex_pulling_transform_test.cc
   type_determiner_test.cc
   validator/validator_control_block_test.cc

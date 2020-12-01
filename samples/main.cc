@@ -74,6 +74,7 @@ const char kUsage[] = R"(Usage: tint [options] <input-file>
   --transform <name list>   -- Runs transformers, name list is comma separated
                                Available transforms:
                                 bound_array_accessors
+                                first_index_offset
   --parse-only              -- Stop after parsing the input
   --dump-ast                -- Dump the generated AST to stdout
   --dawn-validation         -- SPIRV outputs are validated with the same flags
@@ -519,6 +520,10 @@ int main(int argc, const char** argv) {
       transform_manager.append(
           std::make_unique<tint::transform::BoundArrayAccessorsTransform>(
               &ctx, &mod));
+    } else if (name == "first_index_offset") {
+      transform_manager.append(
+          std::make_unique<tint::transform::FirstIndexOffsetTransform>(
+              &ctx, &mod, 0, 0));
     } else {
       std::cerr << "Unknown transform name: " << name << std::endl;
       return 1;
