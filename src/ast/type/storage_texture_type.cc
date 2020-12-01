@@ -20,19 +20,6 @@
 namespace tint {
 namespace ast {
 namespace type {
-namespace {
-
-#ifndef NDEBUG
-
-bool IsValidStorageDimension(TextureDimension dim) {
-  return dim == TextureDimension::k1d || dim == TextureDimension::k1dArray ||
-         dim == TextureDimension::k2d || dim == TextureDimension::k2dArray ||
-         dim == TextureDimension::k3d;
-}
-
-#endif  // NDEBUG
-
-}  // namespace
 
 // Note, these names match the names in the WGSL spec. This behaviour is used
 // in the WGSL writer to emit the texture format names.
@@ -153,9 +140,7 @@ std::ostream& operator<<(std::ostream& out, ImageFormat format) {
 StorageTextureType::StorageTextureType(TextureDimension dim,
                                        AccessControl access,
                                        ImageFormat format)
-    : TextureType(dim), access_(access), image_format_(format) {
-  assert(IsValidStorageDimension(dim));
-}
+    : TextureType(dim), access_(access), image_format_(format) {}
 
 void StorageTextureType::set_type(Type* const type) {
   type_ = type;
