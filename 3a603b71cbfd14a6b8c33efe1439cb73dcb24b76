@@ -16,6 +16,24 @@
       "message": "nit: several includes seem unnecessary?",
       "revId": "3a603b71cbfd14a6b8c33efe1439cb73dcb24b76",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f56cf24_213f54e1",
+        "filename": "src/transform/emit_vertex_point_size_transform.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-12-02T11:14:26Z",
+      "side": 1,
+      "message": "Good catch. Copypasta smell removed.",
+      "parentUuid": "d03d6af7_f16679d0",
+      "revId": "3a603b71cbfd14a6b8c33efe1439cb73dcb24b76",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
