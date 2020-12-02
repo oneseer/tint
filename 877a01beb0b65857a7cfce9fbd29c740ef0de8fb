@@ -76,6 +76,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "a51e0d4b_817f991b",
+        "filename": "src/transform/manager.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-12-02T21:16:04Z",
+      "side": 1,
+      "message": "Discussed offline, this is a step to the API in the new CL, so moving forward with this change is fine.",
+      "parentUuid": "86f05f9a_0b7c38fa",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 32
+      },
+      "revId": "877a01beb0b65857a7cfce9fbd29c740ef0de8fb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "80152f19_814d0b82",
