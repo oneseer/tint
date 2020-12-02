@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8a6af91_6ac36db2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2020-12-02T20:56:48Z",
+      "side": 1,
+      "message": "Could you mention that this CL also appears to change/remove the remapped name behaviour?",
+      "revId": "877a01beb0b65857a7cfce9fbd29c740ef0de8fb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "b4132e5c_f45dd8e1",
