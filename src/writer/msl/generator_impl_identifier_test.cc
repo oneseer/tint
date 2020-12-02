@@ -32,13 +32,6 @@ TEST_F(MslGeneratorImplTest, EmitIdentifierExpression) {
   EXPECT_EQ(gen.result(), "foo");
 }
 
-TEST_F(MslGeneratorImplTest, EmitIdentifierExpression_Single_WithCollision) {
-  ast::IdentifierExpression i("virtual");
-
-  ASSERT_TRUE(gen.EmitExpression(&i)) << gen.error();
-  EXPECT_EQ(gen.result(), "virtual_tint_0");
-}
-
 }  // namespace
 }  // namespace msl
 }  // namespace writer

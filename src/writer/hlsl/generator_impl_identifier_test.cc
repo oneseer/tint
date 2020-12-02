@@ -29,13 +29,6 @@ TEST_F(HlslGeneratorImplTest_Identifier, EmitIdentifierExpression) {
   EXPECT_EQ(result(), "foo");
 }
 
-TEST_F(HlslGeneratorImplTest_Identifier,
-       EmitIdentifierExpression_Single_WithCollision) {
-  ast::IdentifierExpression i("virtual");
-  ASSERT_TRUE(gen.EmitExpression(pre, out, &i)) << gen.error();
-  EXPECT_EQ(result(), "virtual_tint_0");
-}
-
 }  // namespace
 }  // namespace hlsl
 }  // namespace writer

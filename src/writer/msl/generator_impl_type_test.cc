@@ -55,14 +55,6 @@ TEST_F(MslGeneratorImplTest, EmitType_Alias) {
   EXPECT_EQ(gen.result(), "alias");
 }
 
-TEST_F(MslGeneratorImplTest, EmitType_Alias_NameCollision) {
-  ast::type::F32 f32;
-  ast::type::Alias alias("bool", &f32);
-
-  ASSERT_TRUE(gen.EmitType(&alias, "")) << gen.error();
-  EXPECT_EQ(gen.result(), "bool_tint_0");
-}
-
 TEST_F(MslGeneratorImplTest, EmitType_Array) {
   ast::type::Bool b;
   ast::type::Array a(&b, 4);
@@ -101,14 +93,6 @@ TEST_F(MslGeneratorImplTest, EmitType_ArrayOfArrayOfArray) {
   EXPECT_EQ(gen.result(), "bool ary[6][5][4]");
 }
 
-TEST_F(MslGeneratorImplTest, EmitType_Array_NameCollision) {
-  ast::type::Bool b;
-  ast::type::Array a(&b, 4);
-
-  ASSERT_TRUE(gen.EmitType(&a, "bool")) << gen.error();
-  EXPECT_EQ(gen.result(), "bool bool_tint_0[4]");
-}
-
 TEST_F(MslGeneratorImplTest, EmitType_Array_WithoutName) {
   ast::type::Bool b;
   ast::type::Array a(&b, 4);
@@ -123,14 +107,6 @@ TEST_F(MslGeneratorImplTest, EmitType_RuntimeArray) {
 
   ASSERT_TRUE(gen.EmitType(&a, "ary")) << gen.error();
   EXPECT_EQ(gen.result(), "bool ary[1]");
-}
-
-TEST_F(MslGeneratorImplTest, EmitType_RuntimeArray_NameCollision) {
-  ast::type::Bool b;
-  ast::type::Array a(&b);
-
-  ASSERT_TRUE(gen.EmitType(&a, "discard_fragment")) << gen.error();
-  EXPECT_EQ(gen.result(), "bool discard_fragment_tint_0[1]");
 }
 
 TEST_F(MslGeneratorImplTest, EmitType_Bool) {
@@ -244,29 +220,6 @@ TEST_F(MslGeneratorImplTest, EmitType_Struct_InjectPadding) {
   float b;
   int8_t pad_2[92];
   float c;
-};
-)");
-}
-
-TEST_F(MslGeneratorImplTest, EmitType_Struct_NameCollision) {
-  ast::type::I32 i32;
-  ast::type::F32 f32;
-
-  ast::StructMemberList members;
-  members.push_back(create<ast::StructMember>(
-      "main", &i32, ast::StructMemberDecorationList{}));
-
-  ast::StructMemberDecorationList b_deco;
-  members.push_back(create<ast::StructMember>("float", &f32, b_deco));
-
-  auto* str = create<ast::Struct>(members);
-
-  ast::type::Struct s("S", str);
-
-  ASSERT_TRUE(gen.EmitStructType(&s)) << gen.error();
-  EXPECT_EQ(gen.result(), R"(struct S {
-  int main_tint_0;
-  float float_tint_0;
 };
 )");
 }

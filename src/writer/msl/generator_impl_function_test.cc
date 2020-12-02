@@ -78,27 +78,6 @@ TEST_F(MslGeneratorImplTest, Emit_Function) {
 )");
 }
 
-TEST_F(MslGeneratorImplTest, Emit_Function_Name_Collision) {
-  ast::type::Void void_type;
-
-  auto* body = create<ast::BlockStatement>();
-  body->append(create<ast::ReturnStatement>());
-  auto* func =
-      create<ast::Function>("main", ast::VariableList{}, &void_type, body);
-
-  mod.AddFunction(func);
-  gen.increment_indent();
-
-  ASSERT_TRUE(gen.Generate()) << gen.error();
-  EXPECT_EQ(gen.result(), R"(#include <metal_stdlib>
-
-  void main_tint_0() {
-    return;
-  }
-
-)");
-}
-
 TEST_F(MslGeneratorImplTest, Emit_Function_WithParams) {
   ast::type::F32 f32;
   ast::type::I32 i32;
@@ -942,26 +921,6 @@ fragment ep_1_out ep_1() {
     return tint_out;
   }
   return tint_out;
-}
-
-)");
-}
-
-TEST_F(MslGeneratorImplTest,
-       Emit_FunctionDecoration_EntryPoint_WithNameCollision) {
-  ast::type::Void void_type;
-
-  auto* func = create<ast::Function>("main", ast::VariableList{}, &void_type,
-                                     create<ast::BlockStatement>());
-  func->add_decoration(
-      create<ast::StageDecoration>(ast::PipelineStage::kCompute, Source{}));
-
-  mod.AddFunction(func);
-
-  ASSERT_TRUE(gen.Generate()) << gen.error();
-  EXPECT_EQ(gen.result(), R"(#include <metal_stdlib>
-
-kernel void main_tint_0() {
 }
 
 )");

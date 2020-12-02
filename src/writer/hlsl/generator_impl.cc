@@ -67,9 +67,9 @@ namespace {
 
 const char kInStructNameSuffix[] = "in";
 const char kOutStructNameSuffix[] = "out";
-const char kTintStructInVarPrefix[] = "tint_in";
-const char kTintStructOutVarPrefix[] = "tint_out";
-const char kTempNamePrefix[] = "_tint_tmp";
+const char kTintStructInVarPrefix[] = "tint_hlsl_in";
+const char kTintStructOutVarPrefix[] = "tint_hlsl_out";
+const char kTempNamePrefix[] = "tint_hlsl_";
 
 bool last_is_break_or_fallthrough(const ast::BlockStatement* stmts) {
   if (stmts->empty()) {
@@ -180,17 +180,6 @@ void GeneratorImpl::register_global(ast::Variable* global) {
   global_variables_.set(global->name(), global);
 }
 
-std::string GeneratorImpl::generate_name(const std::string& prefix) {
-  std::string name = prefix;
-  uint32_t i = 0;
-  while (namer_.IsMapped(name) || namer_.IsRemapped(name)) {
-    name = prefix + "_" + std::to_string(i);
-    ++i;
-  }
-  namer_.RegisterRemappedName(name);
-  return name;
-}
-
 std::string GeneratorImpl::current_ep_var_name(VarType type) {
   std::string name = "";
   switch (type) {
@@ -229,7 +218,7 @@ bool GeneratorImpl::EmitConstructedType(std::ostream& out,
     if (!EmitType(out, alias->type(), "")) {
       return false;
     }
-    out << " " << namer_.NameFor(alias->name()) << ";" << std::endl;
+    out << " " << alias->name() << ";" << std::endl;
   } else if (auto* str = ty->As<ast::type::Struct>()) {
     if (!EmitStructType(out, str, str->name())) {
       return false;
@@ -338,7 +327,7 @@ bool GeneratorImpl::EmitBinary(std::ostream& pre,
       return false;
     }
 
-    auto name = generate_name(kTempNamePrefix);
+    auto name = namer_.GenerateName(kTempNamePrefix);
     make_indent(pre);
     pre << "bool " << name << " = " << lhs_out.str() << ";" << std::endl;
 
@@ -598,10 +587,10 @@ bool GeneratorImpl::EmitCall(std::ostream& pre,
       // // We create variables to hold the two parameters in case they're
       // // function calls with side effects.
       // auto* param0 = param[0].get();
-      // auto* name0 = generate_name("outer_product_expr_0");
+      // auto* name0 = namer_.GenerateName("tint_hlsl_outer_product_expr_0");
 
       // auto* param1 = param[1].get();
-      // auto* name1 = generate_name("outer_product_expr_1");
+      // auto* name1 = name_.GenerateName("tint_hlsl_outer_product_expr_1");
 
       // make_indent(out);
       // if (!EmitType(out, expr->result_type(), "")) {
@@ -1025,7 +1014,7 @@ bool GeneratorImpl::EmitIdentifier(std::ostream&,
       out << name << ".";
     }
   }
-  out << namer_.NameFor(ident->name());
+  out << ident->name();
 
   return true;
 }
@@ -1175,7 +1164,6 @@ bool GeneratorImpl::EmitFunctionInternal(std::ostream& out,
                                          bool emit_duplicate_functions,
                                          const std::string& ep_name) {
   auto name = func->name();
-
   if (!EmitType(out, func->return_type(), "")) {
     return false;
   }
@@ -1183,10 +1171,8 @@ bool GeneratorImpl::EmitFunctionInternal(std::ostream& out,
   out << " ";
 
   if (emit_duplicate_functions) {
-    name = generate_name(name + "_" + ep_name);
+    name = namer_.GenerateName(name + "_" + ep_name);
     ep_func_name_remapped_[ep_name + "_" + func->name()] = name;
-  } else {
-    name = namer_.NameFor(name);
   }
 
   out << name << "(";
@@ -1352,8 +1338,8 @@ bool GeneratorImpl::EmitEntryPointData(
 
   if (!in_variables.empty()) {
     auto in_struct_name =
-        generate_name(func->name() + "_" + kInStructNameSuffix);
-    auto in_var_name = generate_name(kTintStructInVarPrefix);
+        namer_.GenerateName(func->name() + "_" + kInStructNameSuffix);
+    auto in_var_name = namer_.GenerateName(kTintStructInVarPrefix);
     ep_name_to_in_data_[func->name()] = {in_struct_name, in_var_name};
 
     make_indent(out);
@@ -1398,8 +1384,8 @@ bool GeneratorImpl::EmitEntryPointData(
 
   if (!outvariables.empty()) {
     auto outstruct_name =
-        generate_name(func->name() + "_" + kOutStructNameSuffix);
-    auto outvar_name = generate_name(kTintStructOutVarPrefix);
+        namer_.GenerateName(func->name() + "_" + kOutStructNameSuffix);
+    auto outvar_name = namer_.GenerateName(kTintStructOutVarPrefix);
     ep_name_to_out_data_[func->name()] = {outstruct_name, outvar_name};
 
     make_indent(out);
@@ -1497,7 +1483,7 @@ bool GeneratorImpl::EmitEntryPointFunction(std::ostream& out,
   } else {
     out << "void";
   }
-  out << " " << namer_.NameFor(current_ep_name_) << "(";
+  out << " " << current_ep_name_ << "(";
 
   auto in_data = ep_name_to_in_data_.find(current_ep_name_);
   if (in_data != ep_name_to_in_data_.end()) {
@@ -1576,8 +1562,8 @@ bool GeneratorImpl::EmitZeroValue(std::ostream& out, ast::type::Type* type) {
 bool GeneratorImpl::EmitLoop(std::ostream& out, ast::LoopStatement* stmt) {
   loop_emission_counter_++;
 
-  std::string guard = namer_.NameFor("tint_hlsl_is_first_" +
-                                     std::to_string(loop_emission_counter_));
+  std::string guard =
+      "tint_hlsl_is_first_" + std::to_string(loop_emission_counter_);
 
   if (stmt->has_continuing()) {
     make_indent(out);
@@ -1808,7 +1794,7 @@ bool GeneratorImpl::EmitStorageBufferAccessor(std::ostream& pre,
         return false;
       }
 
-      auto name = generate_name(kTempNamePrefix);
+      auto name = namer_.GenerateName(kTempNamePrefix);
       out << " " << name << " = ";
       if (!EmitExpression(pre, out, rhs)) {
         return false;
@@ -2030,7 +2016,7 @@ bool GeneratorImpl::EmitType(std::ostream& out,
                              ast::type::Type* type,
                              const std::string& name) {
   if (auto* alias = type->As<ast::type::Alias>()) {
-    out << namer_.NameFor(alias->name());
+    out << alias->name();
   } else if (auto* ary = type->As<ast::type::Array>()) {
     ast::type::Type* base_type = ary;
     std::vector<uint32_t> sizes;
@@ -2049,7 +2035,7 @@ bool GeneratorImpl::EmitType(std::ostream& out,
       return false;
     }
     if (!name.empty()) {
-      out << " " << namer_.NameFor(name);
+      out << " " << name;
     }
     for (uint32_t size : sizes) {
       out << "[" << size << "]";
@@ -2157,7 +2143,7 @@ bool GeneratorImpl::EmitStructType(std::ostream& out,
     }
     // Array member name will be output with the type
     if (!mem->type()->Is<ast::type::Array>()) {
-      out << " " << namer_.NameFor(mem->name());
+      out << " " << mem->name();
     }
     out << ";" << std::endl;
   }

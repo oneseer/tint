@@ -170,9 +170,9 @@ TEST_F(HlslGeneratorImplTest_MemberAccessor,
   // mat2x3<f32> b;
   // data.a = b;
   //
-  // -> float3x2 _tint_tmp = b;
-  //    data.Store3(4 + 0, asuint(_tint_tmp[0]));
-  //    data.Store3(4 + 16, asuint(_tint_tmp[1]));
+  // -> float3x2 tint_hlsl_ = b;
+  //    data.Store3(4 + 0, asuint(tint_hlsl_[0]));
+  //    data.Store3(4 + 16, asuint(tint_hlsl_[1]));
   ast::type::F32 f32;
   ast::type::I32 i32;
   ast::type::Matrix mat(&f32, 3, 2);
@@ -213,9 +213,9 @@ TEST_F(HlslGeneratorImplTest_MemberAccessor,
   ASSERT_TRUE(td.DetermineResultType(&assign));
 
   ASSERT_TRUE(gen.EmitStatement(out, &assign)) << gen.error();
-  EXPECT_EQ(result(), R"(float3x2 _tint_tmp = b;
-data.Store3(4 + 0, asuint(_tint_tmp[0]));
-data.Store3(4 + 16, asuint(_tint_tmp[1]));
+  EXPECT_EQ(result(), R"(float3x2 tint_hlsl_ = b;
+data.Store3(4 + 0, asuint(tint_hlsl_[0]));
+data.Store3(4 + 16, asuint(tint_hlsl_[1]));
 )");
 }
 
@@ -228,10 +228,10 @@ TEST_F(HlslGeneratorImplTest_MemberAccessor,
   // var<storage_buffer> data : Data;
   // data.a = mat2x3<f32>();
   //
-  // -> float3x2 _tint_tmp = float3x2(0.0f, 0.0f, 0.0f,
+  // -> float3x2 tint_hlsl_ = float3x2(0.0f, 0.0f, 0.0f,
   // 0.0f, 0.0f, 0.0f);
-  //    data.Store3(4 + 0, asuint(_tint_tmp[0]);
-  //    data.Store3(4 + 16, asuint(_tint_tmp[1]));
+  //    data.Store3(4 + 0, asuint(tint_hlsl_[0]);
+  //    data.Store3(4 + 16, asuint(tint_hlsl_[1]));
   ast::type::F32 f32;
   ast::type::I32 i32;
   ast::type::Matrix mat(&f32, 3, 2);
@@ -270,9 +270,9 @@ TEST_F(HlslGeneratorImplTest_MemberAccessor,
   ASSERT_TRUE(gen.EmitStatement(out, &assign)) << gen.error();
   EXPECT_EQ(
       result(),
-      R"(float3x2 _tint_tmp = float3x2(0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f);
-data.Store3(4 + 0, asuint(_tint_tmp[0]));
-data.Store3(4 + 16, asuint(_tint_tmp[1]));
+      R"(float3x2 tint_hlsl_ = float3x2(0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f);
+data.Store3(4 + 0, asuint(tint_hlsl_[0]));
+data.Store3(4 + 16, asuint(tint_hlsl_[1]));
 )");
 }
 

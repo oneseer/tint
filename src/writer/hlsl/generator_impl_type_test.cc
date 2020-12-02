@@ -51,14 +51,6 @@ TEST_F(HlslGeneratorImplTest_Type, EmitType_Alias) {
   EXPECT_EQ(result(), "alias");
 }
 
-TEST_F(HlslGeneratorImplTest_Type, EmitType_Alias_NameCollision) {
-  ast::type::F32 f32;
-  ast::type::Alias alias("bool", &f32);
-
-  ASSERT_TRUE(gen.EmitType(out, &alias, "")) << gen.error();
-  EXPECT_EQ(result(), "bool_tint_0");
-}
-
 TEST_F(HlslGeneratorImplTest_Type, EmitType_Array) {
   ast::type::Bool b;
   ast::type::Array a(&b, 4);
@@ -98,14 +90,6 @@ TEST_F(HlslGeneratorImplTest_Type, EmitType_ArrayOfArrayOfArray) {
   EXPECT_EQ(result(), "bool ary[6][5][4]");
 }
 
-TEST_F(HlslGeneratorImplTest_Type, EmitType_Array_NameCollision) {
-  ast::type::Bool b;
-  ast::type::Array a(&b, 4);
-
-  ASSERT_TRUE(gen.EmitType(out, &a, "bool")) << gen.error();
-  EXPECT_EQ(result(), "bool bool_tint_0[4]");
-}
-
 TEST_F(HlslGeneratorImplTest_Type, EmitType_Array_WithoutName) {
   ast::type::Bool b;
   ast::type::Array a(&b, 4);
@@ -120,15 +104,6 @@ TEST_F(HlslGeneratorImplTest_Type, DISABLED_EmitType_RuntimeArray) {
 
   ASSERT_TRUE(gen.EmitType(out, &a, "ary")) << gen.error();
   EXPECT_EQ(result(), "bool ary[]");
-}
-
-TEST_F(HlslGeneratorImplTest_Type,
-       DISABLED_EmitType_RuntimeArray_NameCollision) {
-  ast::type::Bool b;
-  ast::type::Array a(&b);
-
-  ASSERT_TRUE(gen.EmitType(out, &a, "double")) << gen.error();
-  EXPECT_EQ(result(), "bool double_tint_0[]");
 }
 
 TEST_F(HlslGeneratorImplTest_Type, EmitType_Bool) {
@@ -242,29 +217,6 @@ TEST_F(HlslGeneratorImplTest_Type, DISABLED_EmitType_Struct_InjectPadding) {
   int8_t pad_2[92];
   float c;
 })");
-}
-
-TEST_F(HlslGeneratorImplTest_Type, EmitType_Struct_NameCollision) {
-  ast::type::I32 i32;
-  ast::type::F32 f32;
-
-  ast::StructMemberList members;
-  members.push_back(create<ast::StructMember>(
-      "double", &i32, ast::StructMemberDecorationList{}));
-
-  ast::StructMemberDecorationList b_deco;
-  members.push_back(create<ast::StructMember>("float", &f32, b_deco));
-
-  auto* str = create<ast::Struct>(members);
-
-  ast::type::Struct s("S", str);
-
-  ASSERT_TRUE(gen.EmitStructType(out, &s, "S")) << gen.error();
-  EXPECT_EQ(result(), R"(struct S {
-  int double_tint_0;
-  float float_tint_0;
-};
-)");
 }
 
 // TODO(dsinclair): How to translate [[block]]

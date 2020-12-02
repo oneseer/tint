@@ -251,6 +251,8 @@ set(TINT_LIB_SRCS
   validator/validator_test_helper.h
   writer/float_to_string.cc
   writer/float_to_string.h
+  writer/namer.cc
+  writer/namer.h
   writer/pack_coord_arrayidx.cc
   writer/pack_coord_arrayidx.h
   writer/text.cc
@@ -336,8 +338,6 @@ if(${TINT_BUILD_MSL_WRITER})
     writer/msl/generator.h
     writer/msl/generator_impl.cc
     writer/msl/generator_impl.h
-    writer/msl/namer.cc
-    writer/msl/namer.h
   )
 endif()
 
@@ -347,8 +347,6 @@ if(${TINT_BUILD_HLSL_WRITER})
     writer/hlsl/generator.h
     writer/hlsl/generator_impl.cc
     writer/hlsl/generator_impl.h
-    writer/hlsl/namer.cc
-    writer/hlsl/namer.h
   )
 endif()
 
@@ -434,6 +432,7 @@ set(TINT_TEST_SRCS
   validator/validator_test.cc
   validator/validator_type_test.cc
   writer/float_to_string_test.cc
+  writer/namer_test.cc
 )
 
 ## Tint library
@@ -673,7 +672,7 @@ if(${TINT_BUILD_MSL_WRITER})
     writer/msl/generator_impl_type_test.cc
     writer/msl/generator_impl_unary_op_test.cc
     writer/msl/generator_impl_variable_decl_statement_test.cc
-    writer/msl/namer_test.cc
+
     writer/msl/test_helper.h
   )
 endif()
@@ -709,7 +708,6 @@ if (${TINT_BUILD_HLSL_WRITER})
     writer/hlsl/generator_impl_type_test.cc
     writer/hlsl/generator_impl_unary_op_test.cc
     writer/hlsl/generator_impl_variable_decl_statement_test.cc
-    writer/hlsl/namer_test.cc
     writer/hlsl/test_helper.h
   )
 endif()

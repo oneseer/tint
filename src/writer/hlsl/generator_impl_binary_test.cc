@@ -309,10 +309,10 @@ TEST_F(HlslGeneratorImplTest_Binary, Logical_And) {
   ast::BinaryExpression expr(ast::BinaryOp::kLogicalAnd, left, right);
 
   ASSERT_TRUE(gen.EmitExpression(pre, out, &expr)) << gen.error();
-  EXPECT_EQ(result(), "(_tint_tmp)");
-  EXPECT_EQ(pre_result(), R"(bool _tint_tmp = left;
-if (_tint_tmp) {
-  _tint_tmp = right;
+  EXPECT_EQ(result(), "(tint_hlsl_)");
+  EXPECT_EQ(pre_result(), R"(bool tint_hlsl_ = left;
+if (tint_hlsl_) {
+  tint_hlsl_ = right;
 }
 )");
 }
@@ -330,18 +330,18 @@ TEST_F(HlslGeneratorImplTest_Binary, Logical_Multi) {
       create<ast::BinaryExpression>(ast::BinaryOp::kLogicalOr, c, d));
 
   ASSERT_TRUE(gen.EmitExpression(pre, out, &expr)) << gen.error();
-  EXPECT_EQ(result(), "(_tint_tmp_0)");
-  EXPECT_EQ(pre_result(), R"(bool _tint_tmp = a;
-if (_tint_tmp) {
-  _tint_tmp = b;
+  EXPECT_EQ(result(), "(tint_hlsl__0)");
+  EXPECT_EQ(pre_result(), R"(bool tint_hlsl_ = a;
+if (tint_hlsl_) {
+  tint_hlsl_ = b;
 }
-bool _tint_tmp_0 = (_tint_tmp);
-if (!_tint_tmp_0) {
-  bool _tint_tmp_1 = c;
-  if (!_tint_tmp_1) {
-    _tint_tmp_1 = d;
+bool tint_hlsl__0 = (tint_hlsl_);
+if (!tint_hlsl__0) {
+  bool tint_hlsl__1 = c;
+  if (!tint_hlsl__1) {
+    tint_hlsl__1 = d;
   }
-  _tint_tmp_0 = (_tint_tmp_1);
+  tint_hlsl__0 = (tint_hlsl__1);
 }
 )");
 }
@@ -353,10 +353,10 @@ TEST_F(HlslGeneratorImplTest_Binary, Logical_Or) {
   ast::BinaryExpression expr(ast::BinaryOp::kLogicalOr, left, right);
 
   ASSERT_TRUE(gen.EmitExpression(pre, out, &expr)) << gen.error();
-  EXPECT_EQ(result(), "(_tint_tmp)");
-  EXPECT_EQ(pre_result(), R"(bool _tint_tmp = left;
-if (!_tint_tmp) {
-  _tint_tmp = right;
+  EXPECT_EQ(result(), "(tint_hlsl_)");
+  EXPECT_EQ(pre_result(), R"(bool tint_hlsl_ = left;
+if (!tint_hlsl_) {
+  tint_hlsl_ = right;
 }
 )");
 }
@@ -405,18 +405,18 @@ TEST_F(HlslGeneratorImplTest_Binary, If_WithLogical) {
   expr.set_else_statements(else_stmts);
 
   ASSERT_TRUE(gen.EmitStatement(out, &expr)) << gen.error();
-  EXPECT_EQ(result(), R"(bool _tint_tmp = a;
-if (_tint_tmp) {
-  _tint_tmp = b;
+  EXPECT_EQ(result(), R"(bool tint_hlsl_ = a;
+if (tint_hlsl_) {
+  tint_hlsl_ = b;
 }
-if ((_tint_tmp)) {
+if ((tint_hlsl_)) {
   return 1;
 } else {
-  bool _tint_tmp_0 = b;
-  if (!_tint_tmp_0) {
-    _tint_tmp_0 = c;
+  bool tint_hlsl__0 = b;
+  if (!tint_hlsl__0) {
+    tint_hlsl__0 = c;
   }
-  if ((_tint_tmp_0)) {
+  if ((tint_hlsl__0)) {
     return 2;
   } else {
     return 3;
@@ -436,15 +436,15 @@ TEST_F(HlslGeneratorImplTest_Binary, Return_WithLogical) {
       create<ast::BinaryExpression>(ast::BinaryOp::kLogicalAnd, a, b), c));
 
   ASSERT_TRUE(gen.EmitStatement(out, &expr)) << gen.error();
-  EXPECT_EQ(result(), R"(bool _tint_tmp = a;
-if (_tint_tmp) {
-  _tint_tmp = b;
+  EXPECT_EQ(result(), R"(bool tint_hlsl_ = a;
+if (tint_hlsl_) {
+  tint_hlsl_ = b;
 }
-bool _tint_tmp_0 = (_tint_tmp);
-if (!_tint_tmp_0) {
-  _tint_tmp_0 = c;
+bool tint_hlsl__0 = (tint_hlsl_);
+if (!tint_hlsl__0) {
+  tint_hlsl__0 = c;
 }
-return (_tint_tmp_0);
+return (tint_hlsl__0);
 )");
 }
 
@@ -462,15 +462,15 @@ TEST_F(HlslGeneratorImplTest_Binary, Assign_WithLogical) {
           create<ast::BinaryExpression>(ast::BinaryOp::kLogicalOr, b, c), d));
 
   ASSERT_TRUE(gen.EmitStatement(out, &expr)) << gen.error();
-  EXPECT_EQ(result(), R"(bool _tint_tmp = b;
-if (!_tint_tmp) {
-  _tint_tmp = c;
+  EXPECT_EQ(result(), R"(bool tint_hlsl_ = b;
+if (!tint_hlsl_) {
+  tint_hlsl_ = c;
 }
-bool _tint_tmp_0 = (_tint_tmp);
-if (_tint_tmp_0) {
-  _tint_tmp_0 = d;
+bool tint_hlsl__0 = (tint_hlsl_);
+if (tint_hlsl__0) {
+  tint_hlsl__0 = d;
 }
-a = (_tint_tmp_0);
+a = (tint_hlsl__0);
 )");
 }
 
@@ -491,15 +491,15 @@ TEST_F(HlslGeneratorImplTest_Binary, Decl_WithLogical) {
   ast::VariableDeclStatement expr(var);
 
   ASSERT_TRUE(gen.EmitStatement(out, &expr)) << gen.error();
-  EXPECT_EQ(result(), R"(bool _tint_tmp = b;
-if (_tint_tmp) {
-  _tint_tmp = c;
+  EXPECT_EQ(result(), R"(bool tint_hlsl_ = b;
+if (tint_hlsl_) {
+  tint_hlsl_ = c;
 }
-bool _tint_tmp_0 = (_tint_tmp);
-if (!_tint_tmp_0) {
-  _tint_tmp_0 = d;
+bool tint_hlsl__0 = (tint_hlsl_);
+if (!tint_hlsl__0) {
+  tint_hlsl__0 = d;
 }
-bool a = (_tint_tmp_0);
+bool a = (tint_hlsl__0);
 )");
 }
 
@@ -517,16 +517,16 @@ TEST_F(HlslGeneratorImplTest_Binary, Bitcast_WithLogical) {
                                             ast::BinaryOp::kLogicalOr, b, c)));
 
   ASSERT_TRUE(gen.EmitExpression(pre, out, &expr)) << gen.error();
-  EXPECT_EQ(pre_result(), R"(bool _tint_tmp = a;
-if (_tint_tmp) {
-  bool _tint_tmp_0 = b;
-  if (!_tint_tmp_0) {
-    _tint_tmp_0 = c;
+  EXPECT_EQ(pre_result(), R"(bool tint_hlsl_ = a;
+if (tint_hlsl_) {
+  bool tint_hlsl__0 = b;
+  if (!tint_hlsl__0) {
+    tint_hlsl__0 = c;
   }
-  _tint_tmp = (_tint_tmp_0);
+  tint_hlsl_ = (tint_hlsl__0);
 }
 )");
-  EXPECT_EQ(result(), R"(asint((_tint_tmp)))");
+  EXPECT_EQ(result(), R"(asint((tint_hlsl_)))");
 }
 
 TEST_F(HlslGeneratorImplTest_Binary, Call_WithLogical) {
@@ -558,27 +558,27 @@ TEST_F(HlslGeneratorImplTest_Binary, Call_WithLogical) {
       create<ast::IdentifierExpression>("foo"), params));
 
   ASSERT_TRUE(gen.EmitStatement(out, &expr)) << gen.error();
-  EXPECT_EQ(result(), R"(bool _tint_tmp = a;
-if (_tint_tmp) {
-  _tint_tmp = b;
+  EXPECT_EQ(result(), R"(bool tint_hlsl_ = a;
+if (tint_hlsl_) {
+  tint_hlsl_ = b;
 }
-bool _tint_tmp_0 = c;
-if (!_tint_tmp_0) {
-  _tint_tmp_0 = d;
+bool tint_hlsl__0 = c;
+if (!tint_hlsl__0) {
+  tint_hlsl__0 = d;
 }
-bool _tint_tmp_1 = a;
-if (!_tint_tmp_1) {
-  _tint_tmp_1 = c;
+bool tint_hlsl__1 = a;
+if (!tint_hlsl__1) {
+  tint_hlsl__1 = c;
 }
-bool _tint_tmp_2 = (_tint_tmp_1);
-if (_tint_tmp_2) {
-  bool _tint_tmp_3 = b;
-  if (!_tint_tmp_3) {
-    _tint_tmp_3 = d;
+bool tint_hlsl__2 = (tint_hlsl__1);
+if (tint_hlsl__2) {
+  bool tint_hlsl__3 = b;
+  if (!tint_hlsl__3) {
+    tint_hlsl__3 = d;
   }
-  _tint_tmp_2 = (_tint_tmp_3);
+  tint_hlsl__2 = (tint_hlsl__3);
 }
-foo((_tint_tmp), (_tint_tmp_0), (_tint_tmp_2));
+foo((tint_hlsl_), (tint_hlsl__0), (tint_hlsl__2));
 )");
 }
 

@@ -37,15 +37,6 @@ TEST_F(HlslGeneratorImplTest_Alias, EmitAlias_F32) {
 )");
 }
 
-TEST_F(HlslGeneratorImplTest_Alias, EmitAlias_NameCollision) {
-  ast::type::F32 f32;
-  ast::type::Alias alias("float", &f32);
-
-  ASSERT_TRUE(gen.EmitConstructedType(out, &alias)) << gen.error();
-  EXPECT_EQ(result(), R"(typedef float float_tint_0;
-)");
-}
-
 TEST_F(HlslGeneratorImplTest_Alias, EmitAlias_Struct) {
   ast::type::I32 i32;
   ast::type::F32 f32;

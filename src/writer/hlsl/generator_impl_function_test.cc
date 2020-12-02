@@ -73,25 +73,6 @@ TEST_F(HlslGeneratorImplTest_Function, Emit_Function) {
 )");
 }
 
-TEST_F(HlslGeneratorImplTest_Function, Emit_Function_Name_Collision) {
-  ast::type::Void void_type;
-
-  auto* body = create<ast::BlockStatement>();
-  body->append(create<ast::ReturnStatement>());
-  auto* func = create<ast::Function>("GeometryShader", ast::VariableList{},
-                                     &void_type, body);
-
-  mod.AddFunction(func);
-  gen.increment_indent();
-
-  ASSERT_TRUE(gen.Generate(out)) << gen.error();
-  EXPECT_EQ(result(), R"(  void GeometryShader_tint_0() {
-    return;
-  }
-
-)");
-}
-
 TEST_F(HlslGeneratorImplTest_Function, Emit_Function_WithParams) {
   ast::type::F32 f32;
   ast::type::I32 i32;
@@ -158,10 +139,10 @@ struct frag_main_out {
   float bar : SV_Target1;
 };
 
-frag_main_out frag_main(frag_main_in tint_in) {
-  frag_main_out tint_out;
-  tint_out.bar = tint_in.foo;
-  return tint_out;
+frag_main_out frag_main(frag_main_in tint_hlsl_in) {
+  frag_main_out tint_hlsl_out;
+  tint_hlsl_out.bar = tint_hlsl_in.foo;
+  return tint_hlsl_out;
 }
 
 )");
@@ -214,10 +195,10 @@ struct frag_main_out {
   float depth : SV_Depth;
 };
 
-frag_main_out frag_main(frag_main_in tint_in) {
-  frag_main_out tint_out;
-  tint_out.depth = tint_in.coord.x;
-  return tint_out;
+frag_main_out frag_main(frag_main_in tint_hlsl_in) {
+  frag_main_out tint_hlsl_out;
+  tint_hlsl_out.depth = tint_hlsl_in.coord.x;
+  return tint_hlsl_out;
 }
 
 )");
@@ -576,16 +557,16 @@ struct ep_1_out {
   float val : SV_Target0;
 };
 
-float sub_func_ep_1(in ep_1_in tint_in, out ep_1_out tint_out, float param) {
-  tint_out.bar = tint_in.foo;
-  tint_out.val = param;
-  return tint_in.foo;
+float sub_func_ep_1(in ep_1_in tint_hlsl_in, out ep_1_out tint_hlsl_out, float param) {
+  tint_hlsl_out.bar = tint_hlsl_in.foo;
+  tint_hlsl_out.val = param;
+  return tint_hlsl_in.foo;
 }
 
-ep_1_out ep_1(ep_1_in tint_in) {
-  ep_1_out tint_out;
-  tint_out.bar = sub_func_ep_1(tint_in, tint_out, 1.0f);
-  return tint_out;
+ep_1_out ep_1(ep_1_in tint_hlsl_in) {
+  ep_1_out tint_hlsl_out;
+  tint_hlsl_out.bar = sub_func_ep_1(tint_hlsl_in, tint_hlsl_out, 1.0f);
+  return tint_hlsl_out;
 }
 
 )");
@@ -647,9 +628,9 @@ float sub_func(float param) {
 }
 
 ep_1_out ep_1() {
-  ep_1_out tint_out;
-  tint_out.depth = sub_func(1.0f);
-  return tint_out;
+  ep_1_out tint_hlsl_out;
+  tint_hlsl_out.depth = sub_func(1.0f);
+  return tint_hlsl_out;
 }
 
 )");
@@ -720,15 +701,15 @@ struct ep_1_out {
   float depth : SV_Depth;
 };
 
-float sub_func_ep_1(in ep_1_in tint_in, out ep_1_out tint_out, float param) {
-  tint_out.depth = tint_in.coord.x;
+float sub_func_ep_1(in ep_1_in tint_hlsl_in, out ep_1_out tint_hlsl_out, float param) {
+  tint_hlsl_out.depth = tint_hlsl_in.coord.x;
   return param;
 }
 
-ep_1_out ep_1(ep_1_in tint_in) {
-  ep_1_out tint_out;
-  tint_out.depth = sub_func_ep_1(tint_in, tint_out, 1.0f);
-  return tint_out;
+ep_1_out ep_1(ep_1_in tint_hlsl_in) {
+  ep_1_out tint_hlsl_out;
+  tint_hlsl_out.depth = sub_func_ep_1(tint_hlsl_in, tint_hlsl_out, 1.0f);
+  return tint_hlsl_out;
 }
 
 )");
@@ -911,30 +892,12 @@ TEST_F(HlslGeneratorImplTest_Function,
 };
 
 ep_1_out ep_1() {
-  ep_1_out tint_out;
-  tint_out.bar = 1.0f;
+  ep_1_out tint_hlsl_out;
+  tint_hlsl_out.bar = 1.0f;
   if ((1 == 1)) {
-    return tint_out;
+    return tint_hlsl_out;
   }
-  return tint_out;
-}
-
-)");
-}
-
-TEST_F(HlslGeneratorImplTest_Function,
-       Emit_FunctionDecoration_EntryPoint_WithNameCollision) {
-  ast::type::Void void_type;
-
-  auto* func = create<ast::Function>("GeometryShader", ast::VariableList{},
-                                     &void_type, create<ast::BlockStatement>());
-  func->add_decoration(
-      create<ast::StageDecoration>(ast::PipelineStage::kFragment, Source{}));
-
-  mod.AddFunction(func);
-
-  ASSERT_TRUE(gen.Generate(out)) << gen.error();
-  EXPECT_EQ(result(), R"(void GeometryShader_tint_0() {
+  return tint_hlsl_out;
 }
 
 )");
@@ -970,7 +933,7 @@ TEST_F(HlslGeneratorImplTest_Function,
   ast::VariableList params;
   auto* body = create<ast::BlockStatement>();
   body->append(create<ast::ReturnStatement>());
-  auto* func = create<ast::Function>("main", params, &void_type, body);
+  auto* func = create<ast::Function>("func", params, &void_type, body);
   func->add_decoration(
       create<ast::StageDecoration>(ast::PipelineStage::kCompute, Source{}));
   func->add_decoration(create<ast::WorkgroupDecoration>(2u, 4u, 6u, Source{}));
@@ -980,7 +943,7 @@ TEST_F(HlslGeneratorImplTest_Function,
   ASSERT_TRUE(td.Determine()) << td.error();
   ASSERT_TRUE(gen.Generate(out)) << gen.error();
   EXPECT_EQ(result(), R"([numthreads(2, 4, 6)]
-void main() {
+void func() {
   return;
 }
 

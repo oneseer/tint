@@ -40,15 +40,6 @@ TEST_F(MslGeneratorImplTest, EmitConstructedType_F32) {
 )");
 }
 
-TEST_F(MslGeneratorImplTest, EmitConstructedType_NameCollision) {
-  ast::type::F32 f32;
-  ast::type::Alias alias("float", &f32);
-
-  ASSERT_TRUE(gen.EmitConstructedType(&alias)) << gen.error();
-  EXPECT_EQ(gen.result(), R"(typedef float float_tint_0;
-)");
-}
-
 TEST_F(MslGeneratorImplTest, EmitConstructedType_Struct) {
   ast::type::I32 i32;
   ast::type::F32 f32;
