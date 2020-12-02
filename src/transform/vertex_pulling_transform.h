@@ -146,10 +146,7 @@ struct VertexStateDescriptor {
 /// shader to use.
 class VertexPullingTransform : public Transformer {
  public:
-  /// Constructor
-  /// @param ctx the tint context
-  /// @param mod the module to convert to vertex pulling
-  VertexPullingTransform(Context* ctx, ast::Module* mod);
+  /// Destructor
   ~VertexPullingTransform() override;
 
   /// Sets the vertex state descriptor, containing info about attributes
@@ -165,11 +162,8 @@ class VertexPullingTransform : public Transformer {
   /// @param number the set number we will use
   void SetPullingBufferBindingSet(uint32_t number);
 
-  /// Users of Tint should register the transform with transform manager and
-  /// invoke its Run(), instead of directly calling the transform's Run().
-  /// Calling Run() directly does not perform module state cleanup operations.
-  /// @returns true if the transformation was successful
-  bool Run() override;
+  /// @returns the transformation result
+  Output Run(Context* ctx, ast::Module* mod) override;
 
  private:
   /// Generate the vertex buffer binding name
