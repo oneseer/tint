@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d03d6af7_f16679d0",
+        "filename": "src/transform/emit_vertex_point_size_transform.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2020-12-02T11:03:07Z",
+      "side": 1,
+      "message": "nit: several includes seem unnecessary?",
+      "revId": "3a603b71cbfd14a6b8c33efe1439cb73dcb24b76",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
