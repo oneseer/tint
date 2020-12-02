@@ -21,9 +21,19 @@
 
 namespace tint {
 
+#define TINT_INSTANTIATE_CLASS_ID(CLASS) \
+  template <>                            \
+  const char tint::ClassID::Unique<CLASS>::token = 0;
+
 /// ClassID represents a unique, comparable identifier for a C++ type.
 class ClassID {
+ private:
  public:
+  template <typename T>
+  struct Unique {
+    static const char token;
+  };
+
   /// @returns the unique ClassID for the type T.
   template <typename T>
   static ClassID Of() {
@@ -33,8 +43,7 @@ class ClassID {
     // castable class, and so we'll have a fully qualified name in the
     // executable symbol table for every castable type. A shorter name produces
     // a smaller executable when unstripped.
-    static char s;
-    return ClassID{reinterpret_cast<uintptr_t>(&s)};
+    return ClassID{reinterpret_cast<uintptr_t>(&Unique<T>::token)};
   }
 
   /// Equality operator
