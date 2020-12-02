@@ -16,6 +16,29 @@
       "message": "PTAL.",
       "revId": "5167cb699f8178e9d9211a9b0eb7a58009c1766e",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a0ad8ac_b85bd0d6",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2139,
+      "author": {
+        "id": 1001736
+      },
+      "writtenOn": "2020-12-02T13:29:04Z",
+      "side": 1,
+      "message": "Is this still true?",
+      "range": {
+        "startLine": 2138,
+        "startChar": 1,
+        "endLine": 2139,
+        "endChar": 68
+      },
+      "revId": "5167cb699f8178e9d9211a9b0eb7a58009c1766e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
