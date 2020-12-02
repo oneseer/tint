@@ -51,6 +51,52 @@
       "message": "PTAL.",
       "revId": "877a01beb0b65857a7cfce9fbd29c740ef0de8fb",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86f05f9a_0b7c38fa",
+        "filename": "src/transform/manager.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-12-02T21:05:36Z",
+      "side": 1,
+      "message": "I\u0027d probably hold off making this change just yet.\nSee https://dawn-review.googlesource.com/c/tint/+/34565/1/src/transform/transformer.h for my current WIP signature.",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 32
+      },
+      "revId": "877a01beb0b65857a7cfce9fbd29c740ef0de8fb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80152f19_814d0b82",
+        "filename": "src/writer/wgsl/generator.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-12-02T21:05:36Z",
+      "side": 1,
+      "message": "😊",
+      "range": {
+        "startLine": 30,
+        "startChar": 8,
+        "endLine": 36,
+        "endChar": 20
+      },
+      "revId": "877a01beb0b65857a7cfce9fbd29c740ef0de8fb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
