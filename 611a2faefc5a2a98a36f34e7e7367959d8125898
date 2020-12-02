@@ -200,6 +200,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f40138c3_2f7e7f86",
+        "filename": "src/diagnostic/diagnostic.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-12-02T14:10:32Z",
+      "side": 1,
+      "message": "\u003e For this specific issue, I\u0027d prefer the `foo` to \u0027@p foo\u0027 as it\u0027s shorter and doesn\u0027t clutter up the documentation.\n\nDone",
+      "parentUuid": "e25c2a37_10fff0bd",
+      "range": {
+        "startLine": 31,
+        "startChar": 21,
+        "endLine": 31,
+        "endChar": 26
+      },
+      "revId": "611a2faefc5a2a98a36f34e7e7367959d8125898",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "296322e1_334b63b8",
