@@ -12,6 +12,8 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#if 0
+
 #include "src/transform/vertex_pulling_transform.h"
 
 #include <utility>
@@ -1046,3 +1048,5 @@ TEST_F(VertexPullingTransformTest, FloatVectorAttributes) {
 }  // namespace
 }  // namespace transform
 }  // namespace tint
+
+#endif

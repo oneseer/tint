@@ -20,6 +20,7 @@
 #include <utility>
 #include <vector>
 
+#include "src/diagnostic/diagnostic.h"
 #include "src/transform/transformer.h"
 
 namespace tint {
@@ -28,12 +29,10 @@ namespace transform {
 /// Manager for the provided passes. The passes will be execute in the
 /// appended order. If any pass fails the manager will return immediately and
 /// the error can be retrieved with the error() method.
-class Manager {
+class Manager : public Transformer {
  public:
   /// Constructor
-  /// @param context the tint context
-  /// @param module the module to transform
-  Manager(Context* context, ast::Module* module);
+  Manager();
   ~Manager();
 
   /// Add pass to the manager
@@ -43,18 +42,11 @@ class Manager {
   }
 
   /// Runs the transforms
-  /// @returns true on success; false otherwise
-  bool Run();
-
-  /// @returns the error, or blank if none set
-  std::string error() const { return error_; }
+  /// @returns the transformed module and diagnostics
+  Output Run(Context* context, ast::Module* module);
 
  private:
-  Context* context_;
-  ast::Module* module_;
   std::vector<std::unique_ptr<Transformer>> transforms_;
-
-  std::string error_;
 };
 
 }  // namespace transform
