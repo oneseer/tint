@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1c8b7331_976a908d",
+        "filename": "src/transform/first_index_offset_transform.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-12-02T10:07:44Z",
+      "side": 1,
+      "message": "It is being worked on. I\u0027m likely to have to do large refactorings, including these transforms, so I\u0027m happy to rework this as part of that work. It would be especially helpful to know that the tests are extremely thorougher to ensure I don\u0027t break anything.",
+      "parentUuid": "3c69fb55_c16c128d",
+      "revId": "b366e4ddfce23bceba6edd84a1e7f68a4ae01bf0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "36ec5b12_afde52f4",
         "filename": "src/transform/first_index_offset_transform.cc",
         "patchSetId": 1
@@ -48,6 +66,24 @@
       "writtenOn": "2020-12-02T09:58:28Z",
       "side": 1,
       "message": "I\u0027m not sure but I seem to recall we wanted to make the nodes immutable?",
+      "revId": "b366e4ddfce23bceba6edd84a1e7f68a4ae01bf0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6fffba4_6d20b37f",
+        "filename": "src/transform/first_index_offset_transform.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-12-02T10:07:44Z",
+      "side": 1,
+      "message": "This is something I think we\u0027re in agreement we want, but we\u0027re currently a long way from that.\nAgain, this is something I\u0027m looking at, but needs to be done globally. I wouldn\u0027t block this change for it.",
+      "parentUuid": "36ec5b12_afde52f4",
       "revId": "b366e4ddfce23bceba6edd84a1e7f68a4ae01bf0",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
