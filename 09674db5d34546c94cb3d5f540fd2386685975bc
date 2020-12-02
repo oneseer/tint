@@ -16,6 +16,46 @@
       "message": "PTAL.",
       "revId": "09674db5d34546c94cb3d5f540fd2386685975bc",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c228ecf_5219e327",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-12-02T10:50:14Z",
+      "side": 1,
+      "message": "Nice!",
+      "revId": "09674db5d34546c94cb3d5f540fd2386685975bc",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af908656_f4483681",
+        "filename": "src/ast/array_accessor_expression_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-12-02T10:50:14Z",
+      "side": 1,
+      "message": "I\u0027m hoping with the move to immutability we can kill the whole \u0027IsValid\u0027 and just assert that the constructor args are all provided.",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 1
+      },
+      "revId": "09674db5d34546c94cb3d5f540fd2386685975bc",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
