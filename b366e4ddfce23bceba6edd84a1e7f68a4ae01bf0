@@ -1,0 +1,198 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "674834f1_7e8c7b1d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2020-12-02T09:58:28Z",
+      "side": 1,
+      "message": "Approach looks good, but since this is the first transform it raises a bunch of questions as to what the machinery in Tint should be.",
+      "revId": "b366e4ddfce23bceba6edd84a1e7f68a4ae01bf0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c69fb55_c16c128d",
+        "filename": "src/transform/first_index_offset_transform.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2020-12-02T09:58:28Z",
+      "side": 1,
+      "message": "Dan, Ben: do we have a visitor pattern helper or something to help with transforms? Also in ANGLE IIRC we found that we shouldn\u0027t use recursive decent because complex shaders would cause stack overflows (and crashes).",
+      "revId": "b366e4ddfce23bceba6edd84a1e7f68a4ae01bf0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36ec5b12_afde52f4",
+        "filename": "src/transform/first_index_offset_transform.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2020-12-02T09:58:28Z",
+      "side": 1,
+      "message": "I\u0027m not sure but I seem to recall we wanted to make the nodes immutable?",
+      "revId": "b366e4ddfce23bceba6edd84a1e7f68a4ae01bf0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3c4bc7b_fce1f1e6",
+        "filename": "src/transform/first_index_offset_transform.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2020-12-02T09:58:28Z",
+      "side": 1,
+      "message": "It seems we need to do more than check for shadowing by arguments, Tint owners how should we handle this?",
+      "range": {
+        "startLine": 339,
+        "startChar": 37,
+        "endLine": 339,
+        "endChar": 54
+      },
+      "revId": "b366e4ddfce23bceba6edd84a1e7f68a4ae01bf0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a346611_4b7861d0",
+        "filename": "src/transform/first_index_offset_transform.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2020-12-02T09:58:28Z",
+      "side": 1,
+      "message": "nit: instance, and they were just renamed to vertex_index and instance_index in the spec. This first line should probably mention that we\u0027re injecting root constant that contain BaseVertex and BaseInstance",
+      "range": {
+        "startLine": 27,
+        "startChar": 20,
+        "endLine": 27,
+        "endChar": 32
+      },
+      "revId": "b366e4ddfce23bceba6edd84a1e7f68a4ae01bf0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15eb2a11_2b008c38",
+        "filename": "src/transform/first_index_offset_transform.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2020-12-02T09:58:28Z",
+      "side": 1,
+      "message": "nit: constant",
+      "range": {
+        "startLine": 32,
+        "startChar": 30,
+        "endLine": 32,
+        "endChar": 39
+      },
+      "revId": "b366e4ddfce23bceba6edd84a1e7f68a4ae01bf0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6b3d2c5_53139955",
+        "filename": "src/transform/first_index_offset_transform.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2020-12-02T09:58:28Z",
+      "side": 1,
+      "message": "nit: vertex_index and ditto in a bunch of other places",
+      "range": {
+        "startLine": 39,
+        "startChar": 16,
+        "endLine": 39,
+        "endChar": 26
+      },
+      "revId": "b366e4ddfce23bceba6edd84a1e7f68a4ae01bf0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "192f4e54_c5c91b26",
+        "filename": "src/transform/first_index_offset_transform.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2020-12-02T09:58:28Z",
+      "side": 1,
+      "message": "nit: Use N and M as the binding and set are provided as arguments.",
+      "revId": "b366e4ddfce23bceba6edd84a1e7f68a4ae01bf0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88704e6e_2cb707d4",
+        "filename": "src/transform/first_index_offset_transform.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2020-12-02T09:58:28Z",
+      "side": 1,
+      "message": "The transform should somehow tell us if it added the root constants, and which of the two it added (or both). If only vertex_index is used it would be better to use a single root constant.",
+      "revId": "b366e4ddfce23bceba6edd84a1e7f68a4ae01bf0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e96cb49_be4d397e",
+        "filename": "src/transform/first_index_offset_transform.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2020-12-02T09:58:28Z",
+      "side": 1,
+      "message": "I think that\u0027s probably enough, but can you confirm that in the HLSL output this will give register(c\u003cbinding\u003e) space(\u003cset\u003e) and then we can map that to a root constant in Dawn via the root signature definition?\n\nDan, any concerns with transforms making WGSL that\u0027s technically invalid with respect to limits?",
+      "revId": "b366e4ddfce23bceba6edd84a1e7f68a4ae01bf0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
