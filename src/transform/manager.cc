@@ -19,30 +19,30 @@
 namespace tint {
 namespace transform {
 
-Manager::Manager(Context* context, ast::Module* module)
-    : context_(context), module_(module) {}
-
+Manager::Manager() = default;
 Manager::~Manager() = default;
 
-bool Manager::Run() {
+Transformer::Output Manager::Run(Context* context, ast::Module* module) {
+  Output out;
   for (auto& transform : transforms_) {
-    if (!transform->Run()) {
-      error_ = transform->error();
-      return false;
+    auto res = transform->Run(context, module);
+    out.module = std::move(res.module);
+    out.diagnostics.add(std::move(res.diagnostics));
+    if (out.diagnostics.contains_errors()) {
+      return out;
     }
+    module = &out.module;
   }
 
-  if (context_ != nullptr && module_ != nullptr) {
-    // The transformed have potentially inserted nodes into the AST, so the type
-    // determinater needs to be run.
-    TypeDeterminer td(context_, module_);
-    if (!td.Determine()) {
-      error_ = td.error();
-      return false;
-    }
+  TypeDeterminer td(context, module);
+  if (!td.Determine()) {
+    diag::Diagnostic err;
+    err.severity = diag::Severity::Error;
+    err.message = td.error();
+    out.diagnostics.add(std::move(err));
   }
 
-  return true;
+  return out;
 }
 
 }  // namespace transform

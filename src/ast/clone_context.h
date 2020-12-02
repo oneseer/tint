@@ -15,13 +15,35 @@
 #ifndef SRC_AST_CLONE_CONTEXT_H_
 #define SRC_AST_CLONE_CONTEXT_H_
 
+#include <functional>
 #include <unordered_map>
 #include <vector>
 
+#include "src/castable.h"
 #include "src/source.h"
 
 namespace tint {
 namespace ast {
+
+// internal functionality
+namespace detail {
+// ArgTy<F>::type resolves to the first argument type of the function F.
+// F can be a function, static member function, or lambda.
+template <typename F>
+struct ArgTy {
+  using type = typename ArgTy<decltype(&F::operator())>::type;
+};
+
+template <typename R, typename Arg>
+struct ArgTy<R (*)(Arg)> {
+  using type = typename std::decay<Arg>::type;
+};
+
+template <typename R, typename C, typename Arg>
+struct ArgTy<R (C::*)(Arg) const> {
+  using type = typename std::decay<Arg>::type;
+};
+}  // namespace detail
 
 class Module;
 
@@ -31,6 +53,7 @@ class CloneContext {
   /// Constructor
   /// @param m the target module to clone into
   explicit CloneContext(Module* m);
+
   /// Destructor
   ~CloneContext();
 
@@ -45,6 +68,14 @@ class CloneContext {
   T* Clone(T* a) {
     if (a == nullptr) {
       return nullptr;
+    }
+
+    if (!transforms_.empty()) {
+      for (auto& f : transforms_) {
+        if (auto* transformed = f(a)) {
+          return static_cast<T*>(transformed);
+        }
+      }
     }
 
     auto it = cloned_.find(a);
@@ -77,11 +108,24 @@ class CloneContext {
     return out;
   }
 
+  template <typename F>
+  void AddTransform(F f) {
+    using TPtr = typename detail::ArgTy<F>::type;
+    using T = typename std::remove_pointer<TPtr>::type;
+    transforms_.emplace_back([=](CastableBase* in) {
+      auto* t = in->As<T>();
+      return t != nullptr ? f(t) : nullptr;
+    });
+  }
+
   /// The target module to clone into.
   Module* const mod;
 
  private:
-  std::unordered_map<void*, void*> cloned_;
+  using Transform = std::function<CastableBase*(CastableBase*)>;
+
+  std::unordered_map<CastableBase*, CastableBase*> cloned_;
+  std::vector<Transform> transforms_;
 };
 
 }  // namespace ast

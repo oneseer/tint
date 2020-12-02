@@ -48,9 +48,13 @@ class Module {
   /// @return a deep copy of this module
   Module Clone();
 
+  /// Clone this module into `ctx->mod`.
+  void Clone(CloneContext* ctx);
+
   /// Add a global variable to the module
   /// @param var the variable to add
   void AddGlobalVariable(Variable* var) { global_variables_.push_back(var); }
+  Variable* FindGlobalVariableByName(std::string name);
   /// @returns the global variables for the module
   const VariableList& global_variables() const { return global_variables_; }
 

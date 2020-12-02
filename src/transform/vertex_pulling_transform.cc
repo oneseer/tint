@@ -11,6 +11,7 @@
 // WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 // See the License for the specific language governing permissions and
 // limitations under the License.
+#if 0
 
 #include "src/transform/vertex_pulling_transform.h"
 
@@ -52,9 +53,6 @@ static const char kDefaultInstanceIndexName[] = "_tint_pulling_instance_index";
 
 }  // namespace
 
-VertexPullingTransform::VertexPullingTransform(Context* ctx, ast::Module* mod)
-    : Transformer(ctx, mod) {}
-
 VertexPullingTransform::~VertexPullingTransform() = default;
 
 void VertexPullingTransform::SetVertexState(
@@ -70,23 +68,32 @@ void VertexPullingTransform::SetPullingBufferBindingSet(uint32_t number) {
   pulling_set_ = number;
 }
 
-bool VertexPullingTransform::Run() {
+Transformer::Output VertexPullingTransform::Run(Context* ctx,
+                                                ast::Module* mod) {
+  Output out;
+
   // Check SetVertexState was called
   if (vertex_state_ == nullptr) {
-    error_ = "SetVertexState not called";
-    return false;
+    diag::Diagnostic err;
+    err.severity = diag::Severity::Error;
+    err.message = "SetVertexState not called";
+    out.diagnostics.add(std::move(err));
+    return out;
   }
 
   // Find entry point
-  auto* func = mod_->FindFunctionByNameAndStage(entry_point_name_,
-                                                ast::PipelineStage::kVertex);
+  auto* func = mod->FindFunctionByNameAndStage(entry_point_name_,
+                                               ast::PipelineStage::kVertex);
   if (func == nullptr) {
-    error_ = "Vertex stage entry point not found";
-    return false;
+    diag::Diagnostic err;
+    err.severity = diag::Severity::Error;
+    err.message = "Vertex stage entry point not found";
+    out.diagnostics.add(std::move(err));
+    return out;
   }
 
   // Save the vertex function
-  auto* vertex_func = mod_->FindFunctionByName(func->name());
+  auto* vertex_func = mod->FindFunctionByName(func->name());
 
   // TODO(idanr): Need to check shader locations in descriptor cover all
   // attributes
@@ -100,7 +107,7 @@ bool VertexPullingTransform::Run() {
   AddVertexStorageBuffers();
   AddVertexPullingPreamble(vertex_func);
 
-  return true;
+  return out;
 }
 
 std::string VertexPullingTransform::GetVertexBufferName(uint32_t index) {
@@ -458,3 +465,4 @@ VertexStateDescriptor::~VertexStateDescriptor() = default;
 
 }  // namespace transform
 }  // namespace tint
+#endif
