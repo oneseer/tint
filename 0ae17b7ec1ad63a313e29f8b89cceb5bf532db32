@@ -25,6 +25,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3028e5d_8e483cd3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1001736
+      },
+      "writtenOn": "2020-12-03T16:25:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "765419f3_7627f76d",
+      "range": {
+        "startLine": 9,
+        "startChar": 46,
+        "endLine": 9,
+        "endChar": 54
+      },
+      "revId": "0ae17b7ec1ad63a313e29f8b89cceb5bf532db32",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "35585c70_15791b5a",
@@ -38,6 +62,24 @@
       "writtenOn": "2020-12-03T16:12:26Z",
       "side": 1,
       "message": "The .h file should be added to the BUILD.gn and CMakeFiles along with the test file.",
+      "revId": "0ae17b7ec1ad63a313e29f8b89cceb5bf532db32",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2bae8281_d6ed5bc5",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 808,
+      "author": {
+        "id": 1001736
+      },
+      "writtenOn": "2020-12-03T16:25:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35585c70_15791b5a",
       "revId": "0ae17b7ec1ad63a313e29f8b89cceb5bf532db32",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
