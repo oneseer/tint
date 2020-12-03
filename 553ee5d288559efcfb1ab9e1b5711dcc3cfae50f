@@ -34,6 +34,24 @@
       "parentUuid": "233540ef_457b6ae2",
       "revId": "553ee5d288559efcfb1ab9e1b5711dcc3cfae50f",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1344f18_7d06b14f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000032
+      },
+      "writtenOn": "2020-12-03T18:47:56Z",
+      "side": 1,
+      "message": "I think you\u0027ll need to roll Tint into Chromium too, skipping CI because it will break Dawn\u0027s CI until you update it in Dawn.\n\nCan\u0027t you have the transforms have both versions of the constructor and both versions of Run - with/without args?",
+      "parentUuid": "edb6f0c1_a8a2c4cc",
+      "revId": "553ee5d288559efcfb1ab9e1b5711dcc3cfae50f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
