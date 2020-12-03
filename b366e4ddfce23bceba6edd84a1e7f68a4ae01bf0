@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "befe79ac_41a5f01f",
+        "filename": "src/transform/first_index_offset_transform.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-12-03T02:50:29Z",
+      "side": 1,
+      "message": "Let\u0027s drop the leading `_`",
+      "revId": "b366e4ddfce23bceba6edd84a1e7f68a4ae01bf0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3c69fb55_c16c128d",
         "filename": "src/transform/first_index_offset_transform.cc",
         "patchSetId": 1
@@ -49,6 +66,23 @@
       "side": 1,
       "message": "It is being worked on. I\u0027m likely to have to do large refactorings, including these transforms, so I\u0027m happy to rework this as part of that work. It would be especially helpful to know that the tests are extremely thorougher to ensure I don\u0027t break anything.",
       "parentUuid": "3c69fb55_c16c128d",
+      "revId": "b366e4ddfce23bceba6edd84a1e7f68a4ae01bf0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bc59da8_6e0521f0",
+        "filename": "src/transform/first_index_offset_transform.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-12-03T02:50:29Z",
+      "side": 1,
+      "message": "WGSL disallows shadow names, so I think we can remove this as it would have been a validation error in the first place.",
       "revId": "b366e4ddfce23bceba6edd84a1e7f68a4ae01bf0",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -131,6 +165,132 @@
         "endLine": 339,
         "endChar": 54
       },
+      "revId": "b366e4ddfce23bceba6edd84a1e7f68a4ae01bf0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53287501_60b076f7",
+        "filename": "src/transform/first_index_offset_transform.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-12-03T02:50:29Z",
+      "side": 1,
+      "message": "I don\u0027t think we need to do this. We should assume that this transform will be run with the NamerTransform when it exists. We\u0027ll end up with an ordering of the transforms, the Namer has to run before the FirstIndexOffsetTransform (we may want to encode that somehow?). But by the time we get here all the names will be tint_001, tint_002. So, this will never conflict with those names.\n\nIf you\u0027re running this without the namer, then all bests are off and I think that\u0027s fine. We should just add a comment in the .h file that this assumes the Name transform has been run prior to this transform.",
+      "parentUuid": "cf1888b5_047ba015",
+      "range": {
+        "startLine": 339,
+        "startChar": 37,
+        "endLine": 339,
+        "endChar": 54
+      },
+      "revId": "b366e4ddfce23bceba6edd84a1e7f68a4ae01bf0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28729a24_22b4cd89",
+        "filename": "src/transform/first_index_offset_transform.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-12-03T02:50:29Z",
+      "side": 1,
+      "message": "Offset support should work in HLSL, it just doesn\u0027t handle having to inject padding which we don\u0027t seem to need below. I think this comment can be removed.",
+      "revId": "b366e4ddfce23bceba6edd84a1e7f68a4ae01bf0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57af084a_7657d562",
+        "filename": "src/transform/first_index_offset_transform.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-12-03T02:50:29Z",
+      "side": 1,
+      "message": "Would this become simpler if we added a `referenced_local_builtin_variables` to `Function`? We could update the `type_determiner::set_referenced_from_function_if_needed` to take a bool which is `local`. The `DetermineIdentifier` call would set it to true, and the call where we backfill the callee variables to false. Then update `set_referenced_from_function_if_needed` to also call `current_function_-\u003eadd_local_referenced_module_variable(var)` if the option is `true`.\n\nThen add the needed function to get the local builtins?",
+      "revId": "b366e4ddfce23bceba6edd84a1e7f68a4ae01bf0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18613bfd_a93dd9fe",
+        "filename": "src/transform/first_index_offset_transform.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-12-03T02:50:29Z",
+      "side": 1,
+      "message": "This isn\u0027t needed. The transform manager will run TypeDetermination when all transforms are run so this should get populated automatically at that point.",
+      "revId": "b366e4ddfce23bceba6edd84a1e7f68a4ae01bf0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abcd45a9_27d59e91",
+        "filename": "src/transform/first_index_offset_transform.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-12-03T02:50:29Z",
+      "side": 1,
+      "message": "Should the std::move(buffer) just be `buffer`?",
+      "revId": "b366e4ddfce23bceba6edd84a1e7f68a4ae01bf0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb6a1f99_d8d699fc",
+        "filename": "src/transform/first_index_offset_transform.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-12-03T02:50:29Z",
+      "side": 1,
+      "message": "I don\u0027t think this is needed as type determination will run at the end of the transforms.",
+      "revId": "b366e4ddfce23bceba6edd84a1e7f68a4ae01bf0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a622cdca_958301d5",
+        "filename": "src/transform/first_index_offset_transform.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-12-03T02:50:29Z",
+      "side": 1,
+      "message": "I\u0027d probably just call the `create\u003cast::type::U32\u003e()` inline and remove the function. Doesn\u0027t save much to have it.",
       "revId": "b366e4ddfce23bceba6edd84a1e7f68a4ae01bf0",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
