@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c79aefb_86bf89e7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-12-03T17:57:38Z",
+      "side": 1,
+      "message": "-1 review from me until I have the Dawn changes ready. Still good for review.",
+      "revId": "6060d07f84921d6ec5fe69c9eef1ea9edd3426e9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
