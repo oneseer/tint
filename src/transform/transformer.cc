@@ -17,8 +17,7 @@
 namespace tint {
 namespace transform {
 
-Transformer::Transformer(ast::Module* mod) : mod_(mod) {}
-
+Transformer::Transformer() = default;
 Transformer::~Transformer() = default;
 
 }  // namespace transform

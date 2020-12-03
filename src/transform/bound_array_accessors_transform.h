@@ -35,29 +35,19 @@ namespace transform {
 class BoundArrayAccessorsTransform : public Transformer {
  public:
   /// Constructor
-  /// @param mod the module transform
-  explicit BoundArrayAccessorsTransform(ast::Module* mod);
-  /// Constructor
-  /// DEPRECATED
-  /// @param ctx the Tint context object
-  /// @param mod the module transform
-  BoundArrayAccessorsTransform(Context* ctx, ast::Module* mod);
+  BoundArrayAccessorsTransform();
+  /// Destructor
   ~BoundArrayAccessorsTransform() override;
 
-  /// Users of Tint should register the transform with transform manager and
-  /// invoke its Run(), instead of directly calling the transform's Run().
-  /// Calling Run() directly does not perform module state cleanup operations.
-  /// @returns true if the transformation was successful
-  bool Run() override;
+  /// Runs the transforms on `module`, returning the transformation result.
+  /// @param module the source module to transform
+  /// @returns the transformation result
+  Output Run(ast::Module* module) override;
 
  private:
-  bool ProcessStatement(ast::Statement* stmt);
-  bool ProcessExpression(ast::Expression* expr);
-  bool ProcessArrayAccessor(ast::ArrayAccessorExpression* expr);
-  bool ProcessAccessExpression(ast::ArrayAccessorExpression* expr,
-                               uint32_t size);
-
-  ScopeStack<ast::Variable*> scope_stack_;
+  ast::ArrayAccessorExpression* Transform(ast::ArrayAccessorExpression* expr,
+                                          ast::CloneContext* ctx,
+                                          diag::List* diags);
 };
 
 }  // namespace transform

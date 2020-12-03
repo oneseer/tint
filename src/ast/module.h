@@ -37,20 +37,34 @@ class Module {
       typename std::enable_if<std::is_base_of<BASE, T>::value, T>::type;
 
  public:
+  /// Constructor
   Module();
+
   /// Move constructor
   Module(Module&&);
-  /// Move assignment
+
+  /// Move assignment operator
   /// @param rhs the Module to move
+  /// @return this Module
   Module& operator=(Module&& rhs);
+
+  /// Destructor
   ~Module();
 
   /// @return a deep copy of this module
   Module Clone();
 
+  /// Clone this module into `ctx->mod` using the provided CloneContext
+  /// @param ctx the clone context
+  void Clone(CloneContext* ctx);
+
   /// Add a global variable to the module
   /// @param var the variable to add
   void AddGlobalVariable(Variable* var) { global_variables_.push_back(var); }
+  /// Returns the global variable with the given name
+  /// @param name the name to search for
+  /// @returns the associated global variable or nullptr if none exists
+  Variable* FindGlobalVariableByName(std::string name);
   /// @returns the global variables for the module
   const VariableList& global_variables() const { return global_variables_; }
 

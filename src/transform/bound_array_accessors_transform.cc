@@ -25,6 +25,7 @@
 #include "src/ast/call_expression.h"
 #include "src/ast/call_statement.h"
 #include "src/ast/case_statement.h"
+#include "src/ast/clone_context.h"
 #include "src/ast/continue_statement.h"
 #include "src/ast/discard_statement.h"
 #include "src/ast/else_statement.h"
@@ -49,170 +50,51 @@
 namespace tint {
 namespace transform {
 
-BoundArrayAccessorsTransform::BoundArrayAccessorsTransform(ast::Module* mod)
-    : Transformer(mod) {}
-
-BoundArrayAccessorsTransform::BoundArrayAccessorsTransform(Context*,
-                                                           ast::Module* mod)
-    : BoundArrayAccessorsTransform(mod) {}
-
+BoundArrayAccessorsTransform::BoundArrayAccessorsTransform() = default;
 BoundArrayAccessorsTransform::~BoundArrayAccessorsTransform() = default;
 
-bool BoundArrayAccessorsTransform::Run() {
-  // We skip over global variables as the constructor for a global must be a
-  // constant expression. There can't be any array accessors as per the current
-  // grammar.
-
-  for (auto* func : mod_->functions()) {
-    scope_stack_.push_scope();
-    if (!ProcessStatement(func->body())) {
-      return false;
-    }
-    scope_stack_.pop_scope();
-  }
-  return true;
+Transformer::Output BoundArrayAccessorsTransform::Run(ast::Module* mod) {
+  Output out;
+  ast::CloneContext ctx(&out.module);
+  ctx.ReplaceAll([&](ast::ArrayAccessorExpression* expr) {
+    return Transform(expr, &ctx, &out.diagnostics);
+  });
+  mod->Clone(&ctx);
+  return out;
 }
 
-bool BoundArrayAccessorsTransform::ProcessStatement(ast::Statement* stmt) {
-  if (auto* as = stmt->As<ast::AssignmentStatement>()) {
-    return ProcessExpression(as->lhs()) && ProcessExpression(as->rhs());
-  } else if (auto* block = stmt->As<ast::BlockStatement>()) {
-    for (auto* s : *block) {
-      if (!ProcessStatement(s)) {
-        return false;
-      }
-    }
-  } else if (stmt->Is<ast::BreakStatement>()) {
-    /* nop */
-  } else if (auto* call = stmt->As<ast::CallStatement>()) {
-    return ProcessExpression(call->expr());
-  } else if (auto* kase = stmt->As<ast::CaseStatement>()) {
-    return ProcessStatement(kase->body());
-  } else if (stmt->Is<ast::ContinueStatement>()) {
-    /* nop */
-  } else if (stmt->Is<ast::DiscardStatement>()) {
-    /* nop */
-  } else if (auto* e = stmt->As<ast::ElseStatement>()) {
-    return ProcessExpression(e->condition()) && ProcessStatement(e->body());
-  } else if (stmt->Is<ast::FallthroughStatement>()) {
-    /* nop */
-  } else if (auto* i = stmt->As<ast::IfStatement>()) {
-    if (!ProcessExpression(i->condition()) || !ProcessStatement(i->body())) {
-      return false;
-    }
-    for (auto* s : i->else_statements()) {
-      if (!ProcessStatement(s)) {
-        return false;
-      }
-    }
-  } else if (auto* l = stmt->As<ast::LoopStatement>()) {
-    if (l->has_continuing() && !ProcessStatement(l->continuing())) {
-      return false;
-    }
-    return ProcessStatement(l->body());
-  } else if (auto* r = stmt->As<ast::ReturnStatement>()) {
-    if (r->has_value()) {
-      return ProcessExpression(r->value());
-    }
-  } else if (auto* s = stmt->As<ast::SwitchStatement>()) {
-    if (!ProcessExpression(s->condition())) {
-      return false;
-    }
-
-    for (auto* c : s->body()) {
-      if (!ProcessStatement(c)) {
-        return false;
-      }
-    }
-  } else if (auto* vd = stmt->As<ast::VariableDeclStatement>()) {
-    auto* v = vd->variable();
-    if (v->has_constructor() && !ProcessExpression(v->constructor())) {
-      return false;
-    }
-    scope_stack_.set(v->name(), v);
-  } else {
-    error_ = "unknown statement in bound array accessors transform";
-    return false;
-  }
-  return true;
-}
-
-bool BoundArrayAccessorsTransform::ProcessExpression(ast::Expression* expr) {
-  if (auto* array = expr->As<ast::ArrayAccessorExpression>()) {
-    return ProcessArrayAccessor(array);
-  } else if (auto* bitcast = expr->As<ast::BitcastExpression>()) {
-    return ProcessExpression(bitcast->expr());
-  } else if (auto* call = expr->As<ast::CallExpression>()) {
-    if (!ProcessExpression(call->func())) {
-      return false;
-    }
-    for (auto* e : call->params()) {
-      if (!ProcessExpression(e)) {
-        return false;
-      }
-    }
-  } else if (expr->Is<ast::IdentifierExpression>()) {
-    /* nop */
-  } else if (expr->Is<ast::ConstructorExpression>()) {
-    if (auto* c = expr->As<ast::TypeConstructorExpression>()) {
-      for (auto* e : c->values()) {
-        if (!ProcessExpression(e)) {
-          return false;
-        }
-      }
-    }
-  } else if (auto* m = expr->As<ast::MemberAccessorExpression>()) {
-    return ProcessExpression(m->structure()) && ProcessExpression(m->member());
-  } else if (auto* b = expr->As<ast::BinaryExpression>()) {
-    return ProcessExpression(b->lhs()) && ProcessExpression(b->rhs());
-  } else if (auto* u = expr->As<ast::UnaryOpExpression>()) {
-    return ProcessExpression(u->expr());
-  } else {
-    error_ = "unknown statement in bound array accessors transform";
-    return false;
-  }
-  return true;
-}
-
-bool BoundArrayAccessorsTransform::ProcessArrayAccessor(
-    ast::ArrayAccessorExpression* expr) {
-  if (!ProcessExpression(expr->array()) ||
-      !ProcessExpression(expr->idx_expr())) {
-    return false;
-  }
-
+ast::ArrayAccessorExpression* BoundArrayAccessorsTransform::Transform(
+    ast::ArrayAccessorExpression* expr,
+    ast::CloneContext* ctx,
+    diag::List* diags) {
   auto* ret_type = expr->array()->result_type()->UnwrapAll();
   if (!ret_type->Is<ast::type::Array>() && !ret_type->Is<ast::type::Matrix>() &&
       !ret_type->Is<ast::type::Vector>()) {
-    return true;
+    return nullptr;
   }
 
+  uint32_t size = 0;
   if (ret_type->Is<ast::type::Vector>() || ret_type->Is<ast::type::Array>()) {
-    uint32_t size = ret_type->Is<ast::type::Vector>()
-                        ? ret_type->As<ast::type::Vector>()->size()
-                        : ret_type->As<ast::type::Array>()->size();
+    size = ret_type->Is<ast::type::Vector>()
+               ? ret_type->As<ast::type::Vector>()->size()
+               : ret_type->As<ast::type::Array>()->size();
     if (size == 0) {
-      error_ = "invalid 0 size for array or vector";
-      return false;
+      diag::Diagnostic err;
+      err.severity = diag::Severity::Error;
+      err.message = "invalid 0 size for array or vector";
+      err.source = expr->source();
+      diags->add(std::move(err));
+      return nullptr;
     }
 
-    if (!ProcessAccessExpression(expr, size)) {
-      return false;
-    }
   } else {
     // The row accessor would have been an embedded array accessor and already
     // handled, so we just need to do columns here.
-    uint32_t size = ret_type->As<ast::type::Matrix>()->columns();
-    if (!ProcessAccessExpression(expr, size)) {
-      return false;
-    }
+    size = ret_type->As<ast::type::Matrix>()->columns();
   }
-  return true;
-}
 
-bool BoundArrayAccessorsTransform::ProcessAccessExpression(
-    ast::ArrayAccessorExpression* expr,
-    uint32_t size) {
+  ast::Expression* idx_expr = nullptr;
+
   // Scalar constructor we can re-write the value to be within bounds.
   if (auto* c = expr->idx_expr()->As<ast::ScalarConstructorExpression>()) {
     auto* lit = c->literal();
@@ -223,35 +105,44 @@ bool BoundArrayAccessorsTransform::ProcessAccessExpression(
       } else if (val >= int32_t(size)) {
         val = int32_t(size) - 1;
       }
-      sint->set_value(val);
+      lit = ctx->mod->create<ast::SintLiteral>(ctx->Clone(sint->type()), val);
     } else if (auto* uint = lit->As<ast::UintLiteral>()) {
       uint32_t val = uint->value();
       if (val >= size - 1) {
         val = size - 1;
       }
-      uint->set_value(val);
+      lit = ctx->mod->create<ast::UintLiteral>(ctx->Clone(uint->type()), val);
     } else {
-      error_ = "unknown scalar constructor type for accessor";
-      return false;
+      diag::Diagnostic err;
+      err.severity = diag::Severity::Error;
+      err.message = "unknown scalar constructor type for accessor";
+      err.source = expr->source();
+      diags->add(std::move(err));
+      return nullptr;
     }
+    idx_expr =
+        ctx->mod->create<ast::ScalarConstructorExpression>(c->source(), lit);
   } else {
-    auto* u32 = mod_->create<ast::type::U32>();
+    auto* u32 = ctx->mod->create<ast::type::U32>();
 
     ast::ExpressionList cast_expr;
-    cast_expr.push_back(expr->idx_expr());
+    cast_expr.push_back(ctx->Clone(expr->idx_expr()));
 
     ast::ExpressionList params;
-    params.push_back(create<ast::TypeConstructorExpression>(u32, cast_expr));
-    params.push_back(create<ast::ScalarConstructorExpression>(
-        create<ast::UintLiteral>(u32, size - 1)));
+    params.push_back(
+        ctx->mod->create<ast::TypeConstructorExpression>(u32, cast_expr));
+    params.push_back(ctx->mod->create<ast::ScalarConstructorExpression>(
+        ctx->mod->create<ast::UintLiteral>(u32, size - 1)));
 
-    auto* call_expr = create<ast::CallExpression>(
-        create<ast::IdentifierExpression>("min"), std::move(params));
+    auto* call_expr = ctx->mod->create<ast::CallExpression>(
+        ctx->mod->create<ast::IdentifierExpression>("min"), std::move(params));
     call_expr->set_result_type(u32);
 
-    expr->set_idx_expr(call_expr);
+    idx_expr = call_expr;
   }
-  return true;
+
+  auto* arr = ctx->Clone(expr->array());
+  return ctx->mod->create<ast::ArrayAccessorExpression>(arr, idx_expr);
 }
 
 }  // namespace transform

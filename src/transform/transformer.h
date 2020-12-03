@@ -21,6 +21,7 @@
 
 #include "src/ast/module.h"
 #include "src/context.h"
+#include "src/diagnostic/diagnostic.h"
 
 namespace tint {
 namespace transform {
@@ -29,33 +30,25 @@ namespace transform {
 class Transformer {
  public:
   /// Constructor
-  /// @param mod the module to transform
-  explicit Transformer(ast::Module* mod);
+  Transformer();
+  /// Destructor
   virtual ~Transformer();
 
-  /// Users of Tint should register the transform with transform manager and
-  /// invoke its Run(), instead of directly calling the transform's Run().
+  /// The return type of Run()
+  struct Output {
+    /// The transformed module. May be empty on error.
+    ast::Module module;
+    /// Diagnostics raised while running the Transformer.
+    diag::List diagnostics;
+  };
+
+  /// Runs the transform on `module`, returning the transformation result.
+  /// @note Users of Tint should register the transform with transform manager
+  /// and invoke its Run(), instead of directly calling the transform's Run().
   /// Calling Run() directly does not perform module state cleanup operations.
+  /// @param module the source module to transform
   /// @returns true if the transformation was successful
-  virtual bool Run() = 0;
-
-  /// @returns error messages
-  const std::string& error() { return error_; }
-
- protected:
-  /// Creates a new `ast::Node` owned by the Module. When the Module is
-  /// destructed, the `ast::Node` will also be destructed.
-  /// @param args the arguments to pass to the type constructor
-  /// @returns the node pointer
-  template <typename T, typename... ARGS>
-  T* create(ARGS&&... args) {
-    return mod_->create<T>(std::forward<ARGS>(args)...);
-  }
-
-  /// The module
-  ast::Module* mod_ = nullptr;
-  /// Any error messages, or blank if no error
-  std::string error_;
+  virtual Output Run(ast::Module* module) = 0;
 };
 
 }  // namespace transform

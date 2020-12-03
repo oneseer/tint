@@ -364,6 +364,7 @@ set(TINT_TEST_SRCS
   ast/call_expression_test.cc
   ast/call_statement_test.cc
   ast/case_statement_test.cc
+  ast/clone_context_test.cc
   ast/constant_id_decoration_test.cc
   ast/continue_statement_test.cc
   ast/discard_statement_test.cc
@@ -413,6 +414,7 @@ set(TINT_TEST_SRCS
   ast/type/struct_type_test.cc
   ast/type/u32_type_test.cc
   ast/type/vector_type_test.cc
+  ast/traits_test.cc
   ast/type_constructor_expression_test.cc
   ast/type_manager_test.cc
   ast/uint_literal_test.cc
