@@ -514,17 +514,20 @@ int main(int argc, const char** argv) {
 
     if (name == "bound_array_accessors") {
       transform_manager.append(
-          std::make_unique<tint::transform::BoundArrayAccessorsTransform>(
-              &mod));
+          std::make_unique<tint::transform::BoundArrayAccessorsTransform>());
     } else {
       std::cerr << "Unknown transform name: " << name << std::endl;
       return 1;
     }
   }
-  if (!transform_manager.Run(&mod)) {
-    std::cerr << "Transformer: " << transform_manager.error() << std::endl;
+
+  auto out = transform_manager.Run(&mod);
+  if (out.diagnostics.contains_errors()) {
+    diag_formatter.format(out.diagnostics, diag_printer.get());
     return 1;
   }
+
+  mod = std::move(out.module);
 
   std::unique_ptr<tint::writer::Writer> writer;
 
