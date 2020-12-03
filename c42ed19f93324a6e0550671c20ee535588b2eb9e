@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7e3f42d_48799c73",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-12-03T02:21:06Z",
+      "side": 1,
+      "message": "Can we update samples/main.cc to have this as an available transform to run from the command line?",
+      "revId": "c42ed19f93324a6e0550671c20ee535588b2eb9e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5dccb5a7_57996367",
