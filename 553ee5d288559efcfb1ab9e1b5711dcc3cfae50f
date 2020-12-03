@@ -106,6 +106,24 @@
       "parentUuid": "6e19270a_0c268097",
       "revId": "553ee5d288559efcfb1ab9e1b5711dcc3cfae50f",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9cafb98e_74ea91de",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1001736
+      },
+      "writtenOn": "2020-12-03T20:04:23Z",
+      "side": 1,
+      "message": "The easiest solution here is to land a dual-codepath change into Dawn that looks for a #define in tint:\n\nhttps://dawn-review.googlesource.com/c/dawn/+/34880",
+      "parentUuid": "acd4fa92_7873208b",
+      "revId": "553ee5d288559efcfb1ab9e1b5711dcc3cfae50f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
