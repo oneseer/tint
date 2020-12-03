@@ -240,8 +240,8 @@ set(TINT_LIB_SRCS
   transform/bound_array_accessors_transform.h
   transform/manager.cc
   transform/manager.h
-  transform/transformer.cc
-  transform/transformer.h
+  transform/transform.cc
+  transform/transform.h
   transform/vertex_pulling_transform.cc
   transform/vertex_pulling_transform.h
   type_determiner.cc

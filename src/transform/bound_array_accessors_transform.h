@@ -23,41 +23,34 @@
 #include "src/ast/statement.h"
 #include "src/context.h"
 #include "src/scope_stack.h"
-#include "src/transform/transformer.h"
+#include "src/transform/transform.h"
 
 namespace tint {
 namespace transform {
 
-/// This transformer is responsible for clamping all array accesses to be within
+/// This transform is responsible for clamping all array accesses to be within
 /// the bounds of the array. Any access before the start of the array will clamp
 /// to zero and any access past the end of the array will clamp to
 /// (array length - 1).
-class BoundArrayAccessorsTransform : public Transformer {
+class BoundArrayAccessorsTransform : public Transform {
  public:
   /// Constructor
-  /// @param mod the module transform
-  explicit BoundArrayAccessorsTransform(ast::Module* mod);
-  /// Constructor
-  /// DEPRECATED
-  /// @param ctx the Tint context object
-  /// @param mod the module transform
-  BoundArrayAccessorsTransform(Context* ctx, ast::Module* mod);
+  BoundArrayAccessorsTransform();
+  /// Destructor
   ~BoundArrayAccessorsTransform() override;
 
-  /// Users of Tint should register the transform with transform manager and
-  /// invoke its Run(), instead of directly calling the transform's Run().
+  /// Runs the transform on `module`, returning the transformation result.
+  /// @note Users of Tint should register the transform with transform manager
+  /// and invoke its Run(), instead of directly calling the transform's Run().
   /// Calling Run() directly does not perform module state cleanup operations.
-  /// @returns true if the transformation was successful
-  bool Run() override;
+  /// @param module the source module to transform
+  /// @returns the transformation result
+  Output Run(ast::Module* module) override;
 
  private:
-  bool ProcessStatement(ast::Statement* stmt);
-  bool ProcessExpression(ast::Expression* expr);
-  bool ProcessArrayAccessor(ast::ArrayAccessorExpression* expr);
-  bool ProcessAccessExpression(ast::ArrayAccessorExpression* expr,
-                               uint32_t size);
-
-  ScopeStack<ast::Variable*> scope_stack_;
+  ast::ArrayAccessorExpression* Transform(ast::ArrayAccessorExpression* expr,
+                                          ast::CloneContext* ctx,
+                                          diag::List* diags);
 };
 
 }  // namespace transform
