@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50fe1621_4ef9e2c4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-12-03T16:13:15Z",
+      "side": 1,
+      "message": "\u003e \"polution\" is a possible misspelling of \"pollution\".\n\nPlease fix.",
+      "parentUuid": "1ee9a305_164be851",
+      "range": {
+        "startLine": 11,
+        "startChar": 192,
+        "endLine": 11,
+        "endChar": 200
+      },
+      "revId": "520f6edaa2a61f374b047721e321910e8a3f32aa",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
