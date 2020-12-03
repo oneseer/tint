@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd684ce5_659c76ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-12-03T23:04:23Z",
+      "side": 1,
+      "message": "Hi Enrico,\n\nAround 10am GMT tomorrow, I intend to land https://dawn-review.googlesource.com/c/tint/+/34800 which will collide with this change. If this change isn\u0027t approved and landed before then, I\u0027ll do the work to migrate this change as a separate CL, which you can squash into this change.\n\nSorry for the collision.\n\nCheers,\nBen",
+      "revId": "e31a350a2589aa6c28711b30f1d6ac18642a7a01",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
