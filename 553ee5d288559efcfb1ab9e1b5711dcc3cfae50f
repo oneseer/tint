@@ -88,6 +88,24 @@
       "parentUuid": "92f43545_96265b86",
       "revId": "553ee5d288559efcfb1ab9e1b5711dcc3cfae50f",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acd4fa92_7873208b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-12-03T18:58:10Z",
+      "side": 1,
+      "message": "That is effectively the same as my \u0027I could fork everything in the transforms directory\u0027. All the transforms have changed in non-trivial ways to attempt to keep both paths going.\n\nI\u0027ll see if I can fudge it at the Manager interface level to use the new logic, then move it back into the original pointer.",
+      "parentUuid": "6e19270a_0c268097",
+      "revId": "553ee5d288559efcfb1ab9e1b5711dcc3cfae50f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
