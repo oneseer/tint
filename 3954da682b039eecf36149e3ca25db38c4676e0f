@@ -51,6 +51,24 @@
       "parentUuid": "5c3d3a1a_5cb73e87",
       "revId": "3954da682b039eecf36149e3ca25db38c4676e0f",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61b0e9bc_673bb47c",
+        "filename": "src/ast/access_decoration.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1001736
+      },
+      "writtenOn": "2020-12-03T18:05:28Z",
+      "side": 1,
+      "message": "No, we can\u0027t. These are used in ParserImpl::cast_decorations() to raise an error if the decoration cast cannot be accomplished. Oh well.",
+      "parentUuid": "3993cd90_cdffe750",
+      "revId": "3954da682b039eecf36149e3ca25db38c4676e0f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
