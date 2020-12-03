@@ -26,6 +26,11 @@
 namespace tint {
 namespace transform {
 
+enum class Transform {
+  kBoundArrayAccessors,
+  kVertexPulling,
+};
+
 /// Manager for the provided passes. The passes will be execute in the
 /// appended order. If any pass fails the manager will return immediately and
 /// the error can be retrieved with the error() method.
@@ -41,12 +46,14 @@ class Manager {
   ~Manager();
 
   /// Add pass to the manager
+  /// DEPRECATED
   /// @param transform the transform to append
   void append(std::unique_ptr<Transformer> transform) {
     transforms_.push_back(std::move(transform));
   }
 
   /// Runs the transforms
+  /// DEPRECATED
   /// @param module the module to run the transforms on
   /// @returns true on success; false otherwise
   bool Run(ast::Module* module);
@@ -54,6 +61,12 @@ class Manager {
   /// DEPRECATED
   /// @returns true on success; false otherwise
   bool Run();
+
+  /// Runs the transforms
+  /// @param module the module to run the transforms on
+  /// @param transforms the transforms to run
+  /// @returns true on success; false otherwise
+  bool Run(ast::Module& module, std::vector<Transform> transforms);
 
   /// @returns the error, or blank if none set
   std::string error() const { return error_; }

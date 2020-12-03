@@ -14,6 +14,8 @@
 
 #include "src/transform/manager.h"
 
+#include "src/transform/bound_array_accessors_transform.h"
+#include "src/transform/vertex_pulling_transform.h"
 #include "src/type_determiner.h"
 
 namespace tint {
@@ -47,6 +49,41 @@ bool Manager::Run(ast::Module* module) {
       error_ = td.error();
       return false;
     }
+  }
+
+  return true;
+}
+
+bool Manager::Run(ast::Module& module, std::vector<Transform> transforms) {
+  error_ = "";
+
+  for (auto& transform : transforms) {
+    switch (transform) {
+      case Transform::kBoundArrayAccessors: {
+        BoundArrayAccessorsTransform baat(&module);
+        if (!baat.Run()) {
+          error_ = baat.error();
+          return false;
+        }
+        break;
+      }
+      case Transform::kVertexPulling: {
+        VertexPullingTransform vpt(&module);
+        if (!vpt.Run()) {
+          error_ = vpt.error();
+          return false;
+        }
+        break;
+      }
+    }
+  }
+
+  // The transformed have potentially inserted nodes into the AST, so the type
+  // determiner needs to be run.
+  TypeDeterminer td(&module);
+  if (!td.Determine()) {
+    error_ = td.error();
+    return false;
   }
 
   return true;
