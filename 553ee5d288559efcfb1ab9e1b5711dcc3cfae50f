@@ -52,6 +52,24 @@
       "parentUuid": "edb6f0c1_a8a2c4cc",
       "revId": "553ee5d288559efcfb1ab9e1b5711dcc3cfae50f",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92f43545_96265b86",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-12-03T18:52:59Z",
+      "side": 1,
+      "message": "It\u0027s not just a change of signature, the new module is returned and the module parameter is no longer adjusted, meaning the old usage will do nothing.  That said, I might be able to do something really hacky. Let me experiment.",
+      "parentUuid": "c1344f18_7d06b14f",
+      "revId": "553ee5d288559efcfb1ab9e1b5711dcc3cfae50f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
