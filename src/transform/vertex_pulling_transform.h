@@ -25,7 +25,7 @@
 #include "src/ast/module.h"
 #include "src/ast/statement.h"
 #include "src/ast/variable.h"
-#include "src/transform/transformer.h"
+#include "src/transform/transform.h"
 
 namespace tint {
 namespace transform {
@@ -94,6 +94,12 @@ struct VertexBufferLayoutDescriptor {
   /// @param other the struct to copy
   VertexBufferLayoutDescriptor(const VertexBufferLayoutDescriptor& other);
 
+  /// Assignment operator
+  /// @param other the struct to copy
+  /// @returns this struct
+  VertexBufferLayoutDescriptor& operator=(
+      const VertexBufferLayoutDescriptor& other);
+
   ~VertexBufferLayoutDescriptor();
 
   /// The array stride used in the in buffer
@@ -106,22 +112,7 @@ struct VertexBufferLayoutDescriptor {
 
 /// Describes vertex state, which consists of many buffers containing vertex
 /// attributes
-struct VertexStateDescriptor {
-  /// Constructor
-  VertexStateDescriptor();
-  /// Constructor
-  /// @param in_vertex_buffers the vertex buffers
-  VertexStateDescriptor(
-      std::vector<VertexBufferLayoutDescriptor> in_vertex_buffers);
-  /// Copy constructor
-  /// @param other the struct to copy
-  VertexStateDescriptor(const VertexStateDescriptor& other);
-
-  ~VertexStateDescriptor();
-
-  /// The vertex buffers
-  std::vector<VertexBufferLayoutDescriptor> vertex_buffers;
-};
+using VertexStateDescriptor = std::vector<VertexBufferLayoutDescriptor>;
 
 /// Converts a module to use vertex pulling
 ///
@@ -143,21 +134,16 @@ struct VertexStateDescriptor {
 /// code, but these are types that the data may arrive as. We need to convert
 /// these smaller types into the base types such as `f32` and `u32` for the
 /// shader to use.
-class VertexPullingTransform : public Transformer {
+class VertexPullingTransform : public Transform {
  public:
   /// Constructor
-  /// @param mod the module to convert to vertex pulling
-  explicit VertexPullingTransform(ast::Module* mod);
-  /// Constructor
-  /// DEPRECATED
-  /// @param ctx the tint context
-  /// @param mod the module to convert to vertex pulling
-  VertexPullingTransform(Context* ctx, ast::Module* mod);
+  VertexPullingTransform();
+  /// Destructor
   ~VertexPullingTransform() override;
 
   /// Sets the vertex state descriptor, containing info about attributes
   /// @param vertex_state the vertex state descriptor
-  void SetVertexState(std::unique_ptr<VertexStateDescriptor> vertex_state);
+  void SetVertexState(const VertexStateDescriptor& vertex_state);
 
   /// Sets the entry point to add assignments into
   /// @param entry_point the vertex stage entry point
@@ -168,99 +154,116 @@ class VertexPullingTransform : public Transformer {
   /// @param number the set number we will use
   void SetPullingBufferBindingSet(uint32_t number);
 
-  /// Users of Tint should register the transform with transform manager and
-  /// invoke its Run(), instead of directly calling the transform's Run().
+  /// Runs the transform on `module`, returning the transformation result.
+  /// @note Users of Tint should register the transform with transform manager
+  /// and invoke its Run(), instead of directly calling the transform's Run().
   /// Calling Run() directly does not perform module state cleanup operations.
-  /// @returns true if the transformation was successful
-  bool Run() override;
+  /// @param module the source module to transform
+  /// @returns the transformation result
+  Output Run(ast::Module* module) override;
 
  private:
-  /// Generate the vertex buffer binding name
-  /// @param index index to append to buffer name
-  std::string GetVertexBufferName(uint32_t index);
+  struct Config {
+    Config();
+    Config(const Config&);
+    ~Config();
 
-  /// Inserts vertex_idx binding, or finds the existing one
-  void FindOrInsertVertexIndexIfUsed();
+    std::string entry_point_name;
+    VertexStateDescriptor vertex_state;
+    bool vertex_state_set = false;
+    // Default to 4 as it is past the limits of user-accessible sets
+    uint32_t pulling_set = 4u;
+  };
 
-  /// Inserts instance_idx binding, or finds the existing one
-  void FindOrInsertInstanceIndexIfUsed();
+  Config cfg;
 
-  /// Converts var<in> with a location decoration to var<private>
-  void ConvertVertexInputVariablesToPrivate();
+  struct State {
+    State(ast::Module* m, const Config& c);
+    ~State();
 
-  /// Adds storage buffer decorated variables for the vertex buffers
-  void AddVertexStorageBuffers();
+    /// Generate the vertex buffer binding name
+    /// @param index index to append to buffer name
+    std::string GetVertexBufferName(uint32_t index);
 
-  /// Adds assignment to the variables from the buffers
-  void AddVertexPullingPreamble(ast::Function* vertex_func);
+    /// Inserts vertex_idx binding, or finds the existing one
+    void FindOrInsertVertexIndexIfUsed();
 
-  /// Generates an expression holding a constant uint
-  /// @param value uint value
-  ast::Expression* GenUint(uint32_t value);
+    /// Inserts instance_idx binding, or finds the existing one
+    void FindOrInsertInstanceIndexIfUsed();
 
-  /// Generates an expression to read the shader value `kPullingPosVarName`
-  ast::Expression* CreatePullingPositionIdent();
+    /// Converts var<in> with a location decoration to var<private>
+    void ConvertVertexInputVariablesToPrivate();
 
-  /// Generates an expression reading from a buffer a specific format.
-  /// This reads the value wherever `kPullingPosVarName` points to at the time
-  /// of the read.
-  /// @param buffer the index of the vertex buffer
-  /// @param format the format to read
-  ast::Expression* AccessByFormat(uint32_t buffer, VertexFormat format);
+    /// Adds storage buffer decorated variables for the vertex buffers
+    void AddVertexStorageBuffers();
 
-  /// Generates an expression reading a uint32 from a vertex buffer
-  /// @param buffer the index of the vertex buffer
-  /// @param pos an expression for the position of the access, in bytes
-  ast::Expression* AccessU32(uint32_t buffer, ast::Expression* pos);
+    /// Adds assignment to the variables from the buffers
+    void AddVertexPullingPreamble(ast::Function* vertex_func);
 
-  /// Generates an expression reading an int32 from a vertex buffer
-  /// @param buffer the index of the vertex buffer
-  /// @param pos an expression for the position of the access, in bytes
-  ast::Expression* AccessI32(uint32_t buffer, ast::Expression* pos);
+    /// Generates an expression holding a constant uint
+    /// @param value uint value
+    ast::Expression* GenUint(uint32_t value);
 
-  /// Generates an expression reading a float from a vertex buffer
-  /// @param buffer the index of the vertex buffer
-  /// @param pos an expression for the position of the access, in bytes
-  ast::Expression* AccessF32(uint32_t buffer, ast::Expression* pos);
+    /// Generates an expression to read the shader value `kPullingPosVarName`
+    ast::Expression* CreatePullingPositionIdent();
 
-  /// Generates an expression reading a basic type (u32, i32, f32) from a vertex
-  /// buffer
-  /// @param buffer the index of the vertex buffer
-  /// @param pos an expression for the position of the access, in bytes
-  /// @param format the underlying vertex format
-  ast::Expression* AccessPrimitive(uint32_t buffer,
-                                   ast::Expression* pos,
-                                   VertexFormat format);
+    /// Generates an expression reading from a buffer a specific format.
+    /// This reads the value wherever `kPullingPosVarName` points to at the time
+    /// of the read.
+    /// @param buffer the index of the vertex buffer
+    /// @param format the format to read
+    ast::Expression* AccessByFormat(uint32_t buffer, VertexFormat format);
 
-  /// Generates an expression reading a vec2/3/4 from a vertex buffer.
-  /// This reads the value wherever `kPullingPosVarName` points to at the time
-  /// of the read.
-  /// @param buffer the index of the vertex buffer
-  /// @param element_stride stride between elements, in bytes
-  /// @param base_type underlying AST type
-  /// @param base_format underlying vertex format
-  /// @param count how many elements the vector has
-  ast::Expression* AccessVec(uint32_t buffer,
-                             uint32_t element_stride,
-                             ast::type::Type* base_type,
-                             VertexFormat base_format,
-                             uint32_t count);
+    /// Generates an expression reading a uint32 from a vertex buffer
+    /// @param buffer the index of the vertex buffer
+    /// @param pos an expression for the position of the access, in bytes
+    ast::Expression* AccessU32(uint32_t buffer, ast::Expression* pos);
 
-  // Used to grab corresponding types from the type manager
-  ast::type::Type* GetU32Type();
-  ast::type::Type* GetI32Type();
-  ast::type::Type* GetF32Type();
+    /// Generates an expression reading an int32 from a vertex buffer
+    /// @param buffer the index of the vertex buffer
+    /// @param pos an expression for the position of the access, in bytes
+    ast::Expression* AccessI32(uint32_t buffer, ast::Expression* pos);
 
-  std::string entry_point_name_;
+    /// Generates an expression reading a float from a vertex buffer
+    /// @param buffer the index of the vertex buffer
+    /// @param pos an expression for the position of the access, in bytes
+    ast::Expression* AccessF32(uint32_t buffer, ast::Expression* pos);
 
-  std::string vertex_index_name_;
-  std::string instance_index_name_;
+    /// Generates an expression reading a basic type (u32, i32, f32) from a
+    /// vertex buffer
+    /// @param buffer the index of the vertex buffer
+    /// @param pos an expression for the position of the access, in bytes
+    /// @param format the underlying vertex format
+    ast::Expression* AccessPrimitive(uint32_t buffer,
+                                     ast::Expression* pos,
+                                     VertexFormat format);
 
-  // Default to 4 as it is past the limits of user-accessible sets
-  uint32_t pulling_set_ = 4u;
+    /// Generates an expression reading a vec2/3/4 from a vertex buffer.
+    /// This reads the value wherever `kPullingPosVarName` points to at the time
+    /// of the read.
+    /// @param buffer the index of the vertex buffer
+    /// @param element_stride stride between elements, in bytes
+    /// @param base_type underlying AST type
+    /// @param base_format underlying vertex format
+    /// @param count how many elements the vector has
+    ast::Expression* AccessVec(uint32_t buffer,
+                               uint32_t element_stride,
+                               ast::type::Type* base_type,
+                               VertexFormat base_format,
+                               uint32_t count);
 
-  std::unordered_map<uint32_t, ast::Variable*> location_to_var_;
-  std::unique_ptr<VertexStateDescriptor> vertex_state_;
+    // Used to grab corresponding types from the type manager
+    ast::type::Type* GetU32Type();
+    ast::type::Type* GetI32Type();
+    ast::type::Type* GetF32Type();
+
+    ast::Module* const mod;
+    Config const cfg;
+
+    std::unordered_map<uint32_t, ast::Variable*> location_to_var;
+    std::string vertex_index_name;
+    std::string instance_index_name;
+  };
 };
 
 }  // namespace transform

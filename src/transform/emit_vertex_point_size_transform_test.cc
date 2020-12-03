@@ -21,7 +21,6 @@
 #include "src/ast/builder.h"
 #include "src/ast/stage_decoration.h"
 #include "src/ast/variable_decl_statement.h"
-#include "src/diagnostic/diagnostic.h"
 #include "src/diagnostic/formatter.h"
 #include "src/transform/manager.h"
 
@@ -31,24 +30,10 @@ namespace {
 
 class EmitVertexPointSizeTransformTest : public testing::Test {
  public:
-  struct Output {
-    ast::Module module;
-    diag::List diagnostics;
-  };
-  Output Transform(ast::Module mod) {
+  Transform::Output Transform(ast::Module in) {
     Manager manager;
-    manager.append(std::make_unique<EmitVertexPointSizeTransform>(&mod));
-    manager.Run(&mod);
-    Output out;
-    out.module = std::move(mod);
-    auto err = manager.error();
-    if (!err.empty()) {
-      diag::Diagnostic diag;
-      diag.message = err;
-      diag.severity = diag::Severity::Error;
-      out.diagnostics.add(std::move(diag));
-    }
-    return out;
+    manager.append(std::make_unique<EmitVertexPointSizeTransform>());
+    return manager.Run(&in);
   }
 };
 
