@@ -70,6 +70,24 @@
       "parentUuid": "c1344f18_7d06b14f",
       "revId": "553ee5d288559efcfb1ab9e1b5711dcc3cfae50f",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e19270a_0c268097",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-12-03T18:55:21Z",
+      "side": 1,
+      "message": "I think the suggestion from Austin would work. Leave all the old code in there under the old interface. Add the new code with the new signatures. Roll everything, then update Dawn to use the new signature. Roll everything. Remove old code.\n\nWe end up with a bunch of code bloat while we do the rolls, but everything should work in the interm, it just maybe using the old way, or the new way.",
+      "parentUuid": "92f43545_96265b86",
+      "revId": "553ee5d288559efcfb1ab9e1b5711dcc3cfae50f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
