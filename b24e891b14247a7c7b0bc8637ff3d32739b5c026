@@ -33,6 +33,24 @@
       "message": "nit: input is",
       "revId": "b24e891b14247a7c7b0bc8637ff3d32739b5c026",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c408bb2a_b768bb0c",
+        "filename": "src/ast/clone_context.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1001736
+      },
+      "writtenOn": "2020-12-03T16:25:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8461d51_efb19659",
+      "revId": "b24e891b14247a7c7b0bc8637ff3d32739b5c026",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
