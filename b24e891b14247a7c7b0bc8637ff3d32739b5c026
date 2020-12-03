@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebf2f37c_b121641a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-12-03T16:18:37Z",
+      "side": 1,
+      "message": "lgtm w/ nit.",
+      "revId": "b24e891b14247a7c7b0bc8637ff3d32739b5c026",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8461d51_efb19659",
+        "filename": "src/ast/clone_context.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-12-03T16:18:37Z",
+      "side": 1,
+      "message": "nit: input is",
+      "revId": "b24e891b14247a7c7b0bc8637ff3d32739b5c026",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
