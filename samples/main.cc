@@ -506,22 +506,22 @@ int main(int argc, const char** argv) {
     return 1;
   }
 
-  tint::transform::Manager transform_manager;
+  std::vector<tint::transform::Transform> transforms;
   for (const auto& name : options.transforms) {
     // TODO(dsinclair): The vertex pulling transform requires setup code to
     // be run that needs user input. Should we find a way to support that here
     // maybe through a provided file?
 
     if (name == "bound_array_accessors") {
-      transform_manager.append(
-          std::make_unique<tint::transform::BoundArrayAccessorsTransform>(
-              &mod));
+      transforms.push_back(tint::transform::Transform::kBoundArrayAccessors);
     } else {
       std::cerr << "Unknown transform name: " << name << std::endl;
       return 1;
     }
   }
-  if (!transform_manager.Run(&mod)) {
+
+  tint::transform::Manager transform_manager;
+  if (!transform_manager.Run(mod, transforms)) {
     std::cerr << "Transformer: " << transform_manager.error() << std::endl;
     return 1;
   }
