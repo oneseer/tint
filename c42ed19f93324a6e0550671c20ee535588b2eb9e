@@ -18,6 +18,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4be09c41_23229511",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001736
+      },
+      "writtenOn": "2020-12-03T14:18:36Z",
+      "side": 1,
+      "message": "\u003e Can we update samples/main.cc to have this as an available transform to run from the command line?\n\nDone, but be aware that you can now emit a wgsl file that cannot be parsed (pointsize is not a wgsl builtin)",
+      "parentUuid": "f7e3f42d_48799c73",
+      "revId": "c42ed19f93324a6e0550671c20ee535588b2eb9e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5dccb5a7_57996367",
@@ -31,6 +49,24 @@
       "writtenOn": "2020-12-03T02:20:06Z",
       "side": 1,
       "message": "nit: }  // namespace",
+      "revId": "c42ed19f93324a6e0550671c20ee535588b2eb9e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bbd67f5_6511cd77",
+        "filename": "src/transform/emit_vertex_point_size_transform.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1001736
+      },
+      "writtenOn": "2020-12-03T14:18:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5dccb5a7_57996367",
       "revId": "c42ed19f93324a6e0550671c20ee535588b2eb9e",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
