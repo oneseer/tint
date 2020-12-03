@@ -418,6 +418,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a1c12412_8b747e9b",
+        "filename": "src/transform/first_index_offset_transform.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2020-12-03T08:54:40Z",
+      "side": 1,
+      "message": "Oh that\u0027s unfortunate. I think eventually we\u0027ll create a root constant from the layout as well as some pipeline metadata but we\u0027re not there yet. It should still be possible to handle the comment above as AFAIK it is ok to have a root signature that\u0027s a superset of what the pipeline declares (and it allows us to do the optimization in Dawn later).",
+      "parentUuid": "75b7b48f_c52db250",
+      "revId": "b366e4ddfce23bceba6edd84a1e7f68a4ae01bf0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0e96cb49_be4d397e",
         "filename": "src/transform/first_index_offset_transform.h",
         "patchSetId": 1
@@ -447,6 +465,24 @@
       "side": 1,
       "message": "binding() gets mapped to register(b\u003cbinding\u003e). \"b\" registers are used for root constants and constant buffers. As for set(), space\u003cset\u003e is currently missing from the HLSL writer. Which means that bind groups other than 0 are also broken.",
       "parentUuid": "0e96cb49_be4d397e",
+      "revId": "b366e4ddfce23bceba6edd84a1e7f68a4ae01bf0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29ae6b0e_a3d40c0e",
+        "filename": "src/transform/first_index_offset_transform.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2020-12-03T08:54:40Z",
+      "side": 1,
+      "message": "Can you open a Tint bug for that if there isn\u0027t one already?",
+      "parentUuid": "0b0a8251_bea0bbd9",
       "revId": "b366e4ddfce23bceba6edd84a1e7f68a4ae01bf0",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
