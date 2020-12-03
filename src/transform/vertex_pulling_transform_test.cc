@@ -37,9 +37,8 @@ class VertexPullingTransformHelper {
  public:
   VertexPullingTransformHelper() {
     mod_ = std::make_unique<ast::Module>();
-    manager_ = std::make_unique<Manager>(&ctx_, mod_.get());
-    auto transform =
-        std::make_unique<VertexPullingTransform>(&ctx_, mod_.get());
+    manager_ = std::make_unique<Manager>();
+    auto transform = std::make_unique<VertexPullingTransform>(mod_.get());
     transform_ = transform.get();
     manager_->append(std::move(transform));
   }
@@ -58,7 +57,7 @@ class VertexPullingTransformHelper {
   void InitTransform(VertexStateDescriptor vertex_state) {
     EXPECT_TRUE(mod_->IsValid());
 
-    TypeDeterminer td(&ctx_, mod_.get());
+    TypeDeterminer td(mod_.get());
     EXPECT_TRUE(td.Determine());
 
     transform_->SetVertexState(
@@ -81,7 +80,10 @@ class VertexPullingTransformHelper {
   }
 
   ast::Module* mod() { return mod_.get(); }
+
+  bool ManagerRun() { return manager_->Run(mod_.get()); }
   Manager* manager() { return manager_.get(); }
+
   VertexPullingTransform* transform() { return transform_; }
 
   /// Creates a new `ast::Node` owned by the Module. When the Module is
@@ -94,7 +96,6 @@ class VertexPullingTransformHelper {
   }
 
  private:
-  Context ctx_;
   std::unique_ptr<ast::Module> mod_;
   std::unique_ptr<Manager> manager_;
   VertexPullingTransform* transform_;
@@ -104,13 +105,13 @@ class VertexPullingTransformTest : public VertexPullingTransformHelper,
                                    public testing::Test {};
 
 TEST_F(VertexPullingTransformTest, Error_NoVertexState) {
-  EXPECT_FALSE(manager()->Run());
+  EXPECT_FALSE(ManagerRun());
   EXPECT_EQ(manager()->error(), "SetVertexState not called");
 }
 
 TEST_F(VertexPullingTransformTest, Error_NoEntryPoint) {
   transform()->SetVertexState(std::make_unique<VertexStateDescriptor>());
-  EXPECT_FALSE(manager()->Run());
+  EXPECT_FALSE(ManagerRun());
   EXPECT_EQ(manager()->error(), "Vertex stage entry point not found");
 }
 
@@ -119,7 +120,7 @@ TEST_F(VertexPullingTransformTest, Error_InvalidEntryPoint) {
   InitTransform({});
   transform()->SetEntryPoint("_");
 
-  EXPECT_FALSE(manager()->Run());
+  EXPECT_FALSE(ManagerRun());
   EXPECT_EQ(manager()->error(), "Vertex stage entry point not found");
 }
 
@@ -132,14 +133,14 @@ TEST_F(VertexPullingTransformTest, Error_EntryPointWrongStage) {
   mod()->AddFunction(func);
 
   InitTransform({});
-  EXPECT_FALSE(manager()->Run());
+  EXPECT_FALSE(ManagerRun());
   EXPECT_EQ(manager()->error(), "Vertex stage entry point not found");
 }
 
 TEST_F(VertexPullingTransformTest, BasicModule) {
   InitBasicModule();
   InitTransform({});
-  EXPECT_TRUE(manager()->Run());
+  EXPECT_TRUE(ManagerRun());
 }
 
 TEST_F(VertexPullingTransformTest, OneAttribute) {
@@ -150,7 +151,7 @@ TEST_F(VertexPullingTransformTest, OneAttribute) {
 
   InitTransform({{{4, InputStepMode::kVertex, {{VertexFormat::kF32, 0, 0}}}}});
 
-  EXPECT_TRUE(manager()->Run());
+  EXPECT_TRUE(ManagerRun());
 
   EXPECT_EQ(R"(Module{
   TintVertexData Struct{
@@ -235,7 +236,7 @@ TEST_F(VertexPullingTransformTest, OneInstancedAttribute) {
   InitTransform(
       {{{4, InputStepMode::kInstance, {{VertexFormat::kF32, 0, 0}}}}});
 
-  EXPECT_TRUE(manager()->Run());
+  EXPECT_TRUE(ManagerRun());
 
   EXPECT_EQ(R"(Module{
   TintVertexData Struct{
@@ -320,7 +321,7 @@ TEST_F(VertexPullingTransformTest, OneAttributeDifferentOutputSet) {
   InitTransform({{{4, InputStepMode::kVertex, {{VertexFormat::kF32, 0, 0}}}}});
   transform()->SetPullingBufferBindingSet(5);
 
-  EXPECT_TRUE(manager()->Run());
+  EXPECT_TRUE(ManagerRun());
 
   EXPECT_EQ(R"(Module{
   TintVertexData Struct{
@@ -435,7 +436,7 @@ TEST_F(VertexPullingTransformTest, ExistingVertexIndexAndInstanceIndex) {
       {{{4, InputStepMode::kVertex, {{VertexFormat::kF32, 0, 0}}},
         {4, InputStepMode::kInstance, {{VertexFormat::kF32, 0, 1}}}}});
 
-  EXPECT_TRUE(manager()->Run());
+  EXPECT_TRUE(ManagerRun());
 
   EXPECT_EQ(R"(Module{
   TintVertexData Struct{
@@ -575,7 +576,7 @@ TEST_F(VertexPullingTransformTest, TwoAttributesSameBuffer) {
          InputStepMode::kVertex,
          {{VertexFormat::kF32, 0, 0}, {VertexFormat::kVec4F32, 0, 1}}}}});
 
-  EXPECT_TRUE(manager()->Run());
+  EXPECT_TRUE(ManagerRun());
 
   EXPECT_EQ(R"(Module{
   TintVertexData Struct{
@@ -760,7 +761,7 @@ TEST_F(VertexPullingTransformTest, FloatVectorAttributes) {
         {12, InputStepMode::kVertex, {{VertexFormat::kVec3F32, 0, 1}}},
         {16, InputStepMode::kVertex, {{VertexFormat::kVec4F32, 0, 2}}}}});
 
-  EXPECT_TRUE(manager()->Run());
+  EXPECT_TRUE(ManagerRun());
 
   EXPECT_EQ(R"(Module{
   TintVertexData Struct{

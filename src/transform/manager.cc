@@ -21,13 +21,7 @@ namespace transform {
 
 Manager::Manager() = default;
 
-Manager::Manager(Context*, ast::Module* module) : module_(module) {}
-
 Manager::~Manager() = default;
-
-bool Manager::Run() {
-  return Run(module_);
-}
 
 bool Manager::Run(ast::Module* module) {
   error_ = "";

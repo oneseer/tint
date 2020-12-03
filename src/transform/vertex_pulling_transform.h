@@ -148,11 +148,6 @@ class VertexPullingTransform : public Transformer {
   /// Constructor
   /// @param mod the module to convert to vertex pulling
   explicit VertexPullingTransform(ast::Module* mod);
-  /// Constructor
-  /// DEPRECATED
-  /// @param ctx the tint context
-  /// @param mod the module to convert to vertex pulling
-  VertexPullingTransform(Context* ctx, ast::Module* mod);
   ~VertexPullingTransform() override;
 
   /// Sets the vertex state descriptor, containing info about attributes

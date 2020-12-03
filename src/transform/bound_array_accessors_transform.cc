@@ -52,10 +52,6 @@ namespace transform {
 BoundArrayAccessorsTransform::BoundArrayAccessorsTransform(ast::Module* mod)
     : Transformer(mod) {}
 
-BoundArrayAccessorsTransform::BoundArrayAccessorsTransform(Context*,
-                                                           ast::Module* mod)
-    : BoundArrayAccessorsTransform(mod) {}
-
 BoundArrayAccessorsTransform::~BoundArrayAccessorsTransform() = default;
 
 bool BoundArrayAccessorsTransform::Run() {

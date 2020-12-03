@@ -20,7 +20,6 @@
 #include <utility>
 #include <vector>
 
-#include "src/context.h"
 #include "src/transform/transformer.h"
 
 namespace tint {
@@ -33,11 +32,6 @@ class Manager {
  public:
   /// Constructor
   Manager();
-  /// Constructor
-  /// DEPRECATED
-  /// @param context the tint context
-  /// @param module the module to transform
-  Manager(Context* context, ast::Module* module);
   ~Manager();
 
   /// Add pass to the manager
@@ -50,17 +44,12 @@ class Manager {
   /// @param module the module to run the transforms on
   /// @returns true on success; false otherwise
   bool Run(ast::Module* module);
-  /// Runs the transforms
-  /// DEPRECATED
-  /// @returns true on success; false otherwise
-  bool Run();
 
   /// @returns the error, or blank if none set
   std::string error() const { return error_; }
 
  private:
   std::vector<std::unique_ptr<Transformer>> transforms_;
-  ast::Module* module_ = nullptr;
 
   std::string error_;
 };

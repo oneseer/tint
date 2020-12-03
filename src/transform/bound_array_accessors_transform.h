@@ -21,7 +21,6 @@
 #include "src/ast/expression.h"
 #include "src/ast/module.h"
 #include "src/ast/statement.h"
-#include "src/context.h"
 #include "src/scope_stack.h"
 #include "src/transform/transformer.h"
 
@@ -37,11 +36,6 @@ class BoundArrayAccessorsTransform : public Transformer {
   /// Constructor
   /// @param mod the module transform
   explicit BoundArrayAccessorsTransform(ast::Module* mod);
-  /// Constructor
-  /// DEPRECATED
-  /// @param ctx the Tint context object
-  /// @param mod the module transform
-  BoundArrayAccessorsTransform(Context* ctx, ast::Module* mod);
   ~BoundArrayAccessorsTransform() override;
 
   /// Users of Tint should register the transform with transform manager and

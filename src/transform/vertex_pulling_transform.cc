@@ -55,9 +55,6 @@ static const char kDefaultInstanceIndexName[] = "_tint_pulling_instance_index";
 VertexPullingTransform::VertexPullingTransform(ast::Module* mod)
     : Transformer(mod) {}
 
-VertexPullingTransform::VertexPullingTransform(Context*, ast::Module* mod)
-    : VertexPullingTransform(mod) {}
-
 VertexPullingTransform::~VertexPullingTransform() = default;
 
 void VertexPullingTransform::SetVertexState(
