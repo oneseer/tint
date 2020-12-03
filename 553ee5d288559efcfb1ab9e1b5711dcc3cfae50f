@@ -16,6 +16,24 @@
       "message": "Uuuh is there no way to do without even with temporary shim functions or something?",
       "revId": "553ee5d288559efcfb1ab9e1b5711dcc3cfae50f",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "edb6f0c1_a8a2c4cc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-12-03T18:45:01Z",
+      "side": 1,
+      "message": "I could fork everything in the transforms directory.\nDan was suggesting we:\n - pause the rollers\n - land this\n - make the changes in Dawn, including a manually update of the DEPS\n - land that\n - re-enable rollers\n\nAny issues with this?",
+      "parentUuid": "233540ef_457b6ae2",
+      "revId": "553ee5d288559efcfb1ab9e1b5711dcc3cfae50f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
