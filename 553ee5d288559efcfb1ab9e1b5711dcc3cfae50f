@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "233540ef_457b6ae2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2020-12-03T18:30:17Z",
+      "side": 1,
+      "message": "Uuuh is there no way to do without even with temporary shim functions or something?",
+      "revId": "553ee5d288559efcfb1ab9e1b5711dcc3cfae50f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
