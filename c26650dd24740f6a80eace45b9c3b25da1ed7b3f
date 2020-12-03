@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08a40040_64107757",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-12-03T03:13:14Z",
+      "side": 1,
+      "message": "This can\u0027t land until the new namer is ready. The end to end tests use `fn main` which will break if we try to translate into MSL. So, we need to land a no-op namer transform, get that into dawn, and then land this with the implementation of the namer transform.",
+      "revId": "c26650dd24740f6a80eace45b9c3b25da1ed7b3f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
