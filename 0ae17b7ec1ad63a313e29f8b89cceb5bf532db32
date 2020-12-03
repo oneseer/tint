@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "765419f3_7627f76d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-12-03T16:12:26Z",
+      "side": 1,
+      "message": "\u003e \"infering\" is a possible misspelling of \"inferring\".\n\nPlease fix.",
+      "parentUuid": "1c0f1c14_c35d2ec1",
+      "range": {
+        "startLine": 9,
+        "startChar": 46,
+        "endLine": 9,
+        "endChar": 54
+      },
+      "revId": "0ae17b7ec1ad63a313e29f8b89cceb5bf532db32",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35585c70_15791b5a",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 808,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-12-03T16:12:26Z",
+      "side": 1,
+      "message": "The .h file should be added to the BUILD.gn and CMakeFiles along with the test file.",
+      "revId": "0ae17b7ec1ad63a313e29f8b89cceb5bf532db32",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
