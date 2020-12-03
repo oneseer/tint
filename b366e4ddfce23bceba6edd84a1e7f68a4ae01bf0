@@ -113,6 +113,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cf1888b5_047ba015",
+        "filename": "src/transform/first_index_offset_transform.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1000861
+      },
+      "writtenOn": "2020-12-03T00:58:13Z",
+      "side": 1,
+      "message": "AddFirstIndexOffset also check for shadowing by VariableDeclStatements. That said, Tint currently treats shadowing of globals by local variables as an error.\ni.e.\n [[builtin(vertex_idx)]] var\u003cin\u003e vex_idx : u32;\n fn sytx_err() -\u003e u32 {\n     const vex_idx : u32 \u003d 1;\n     return vex_idx;\n }\n ..\\vert_idx_test.wgsl:4:11 error v-0013: redeclared identifier \u0027vex_idx\u0027\n     const vex_idx : u32 \u003d 1;",
+      "parentUuid": "e3c4bc7b_fce1f1e6",
+      "range": {
+        "startLine": 339,
+        "startChar": 37,
+        "endLine": 339,
+        "endChar": 54
+      },
+      "revId": "b366e4ddfce23bceba6edd84a1e7f68a4ae01bf0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5a346611_4b7861d0",
         "filename": "src/transform/first_index_offset_transform.h",
         "patchSetId": 1
@@ -216,6 +240,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "75b7b48f_c52db250",
+        "filename": "src/transform/first_index_offset_transform.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1000861
+      },
+      "writtenOn": "2020-12-03T00:58:13Z",
+      "side": 1,
+      "message": "Since Dawn currently creates the root signature under the PipelineLayout::Initialize, I\u0027m not sure that we can allocate less than 2 root constants on all root signatures. As a single PipelineLayout could be theoretically be used with shaders that have different requires (one with vertex_index, one with both indices and and one without any). That said, we should only need to set them as required.",
+      "parentUuid": "88704e6e_2cb707d4",
+      "revId": "b366e4ddfce23bceba6edd84a1e7f68a4ae01bf0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0e96cb49_be4d397e",
         "filename": "src/transform/first_index_offset_transform.h",
         "patchSetId": 1
@@ -227,6 +269,24 @@
       "writtenOn": "2020-12-02T09:58:28Z",
       "side": 1,
       "message": "I think that\u0027s probably enough, but can you confirm that in the HLSL output this will give register(c\u003cbinding\u003e) space(\u003cset\u003e) and then we can map that to a root constant in Dawn via the root signature definition?\n\nDan, any concerns with transforms making WGSL that\u0027s technically invalid with respect to limits?",
+      "revId": "b366e4ddfce23bceba6edd84a1e7f68a4ae01bf0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b0a8251_bea0bbd9",
+        "filename": "src/transform/first_index_offset_transform.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000861
+      },
+      "writtenOn": "2020-12-03T00:58:13Z",
+      "side": 1,
+      "message": "binding() gets mapped to register(b\u003cbinding\u003e). \"b\" registers are used for root constants and constant buffers. As for set(), space\u003cset\u003e is currently missing from the HLSL writer. Which means that bind groups other than 0 are also broken.",
+      "parentUuid": "0e96cb49_be4d397e",
       "revId": "b366e4ddfce23bceba6edd84a1e7f68a4ae01bf0",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
