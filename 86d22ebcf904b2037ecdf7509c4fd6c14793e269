@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75d0035d_6df7288e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-12-03T03:38:49Z",
+      "side": 1,
+      "message": "Need https://dawn-review.googlesource.com/c/dawn/+/34725 to land and roll into Chromium first.",
+      "revId": "86d22ebcf904b2037ecdf7509c4fd6c14793e269",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
