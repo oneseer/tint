@@ -35,6 +35,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "278c1225_49f2b4bd",
+        "filename": "src/transform/first_index_offset_transform.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000861
+      },
+      "writtenOn": "2020-12-03T22:36:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "befe79ac_41a5f01f",
+      "revId": "b366e4ddfce23bceba6edd84a1e7f68a4ae01bf0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3c69fb55_c16c128d",
@@ -70,6 +88,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "095e559b_12719b11",
+        "filename": "src/transform/first_index_offset_transform.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000861
+      },
+      "writtenOn": "2020-12-03T22:36:48Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1c8b7331_976a908d",
+      "revId": "b366e4ddfce23bceba6edd84a1e7f68a4ae01bf0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0bc59da8_6e0521f0",
@@ -83,6 +119,24 @@
       "writtenOn": "2020-12-03T02:50:29Z",
       "side": 1,
       "message": "WGSL disallows shadow names, so I think we can remove this as it would have been a validation error in the first place.",
+      "revId": "b366e4ddfce23bceba6edd84a1e7f68a4ae01bf0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69b28a13_a25495fa",
+        "filename": "src/transform/first_index_offset_transform.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1000861
+      },
+      "writtenOn": "2020-12-03T22:36:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0bc59da8_6e0521f0",
       "revId": "b366e4ddfce23bceba6edd84a1e7f68a4ae01bf0",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -118,6 +172,24 @@
       "side": 1,
       "message": "This is something I think we\u0027re in agreement we want, but we\u0027re currently a long way from that.\nAgain, this is something I\u0027m looking at, but needs to be done globally. I wouldn\u0027t block this change for it.",
       "parentUuid": "36ec5b12_afde52f4",
+      "revId": "b366e4ddfce23bceba6edd84a1e7f68a4ae01bf0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34507529_05dcc8f1",
+        "filename": "src/transform/first_index_offset_transform.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1000861
+      },
+      "writtenOn": "2020-12-03T22:36:48Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d6fffba4_6d20b37f",
       "revId": "b366e4ddfce23bceba6edd84a1e7f68a4ae01bf0",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -193,6 +265,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "66b4bf9f_1aaa8f74",
+        "filename": "src/transform/first_index_offset_transform.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1000861
+      },
+      "writtenOn": "2020-12-03T22:36:48Z",
+      "side": 1,
+      "message": "Removed all shadowing checks and added comment on .h.",
+      "parentUuid": "53287501_60b076f7",
+      "range": {
+        "startLine": 339,
+        "startChar": 37,
+        "endLine": 339,
+        "endChar": 54
+      },
+      "revId": "b366e4ddfce23bceba6edd84a1e7f68a4ae01bf0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "28729a24_22b4cd89",
@@ -206,6 +302,24 @@
       "writtenOn": "2020-12-03T02:50:29Z",
       "side": 1,
       "message": "Offset support should work in HLSL, it just doesn\u0027t handle having to inject padding which we don\u0027t seem to need below. I think this comment can be removed.",
+      "revId": "b366e4ddfce23bceba6edd84a1e7f68a4ae01bf0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e39a66bd_4e8d7c38",
+        "filename": "src/transform/first_index_offset_transform.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1000861
+      },
+      "writtenOn": "2020-12-03T22:36:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "28729a24_22b4cd89",
       "revId": "b366e4ddfce23bceba6edd84a1e7f68a4ae01bf0",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -229,6 +343,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4ef7abaa_f9462714",
+        "filename": "src/transform/first_index_offset_transform.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1000861
+      },
+      "writtenOn": "2020-12-03T22:36:48Z",
+      "side": 1,
+      "message": "Indeed, it would be much simpler. It would completely remove the need to traverse the AST in this transformer.",
+      "parentUuid": "57af084a_7657d562",
+      "revId": "b366e4ddfce23bceba6edd84a1e7f68a4ae01bf0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "18613bfd_a93dd9fe",
         "filename": "src/transform/first_index_offset_transform.cc",
         "patchSetId": 1
@@ -240,6 +372,24 @@
       "writtenOn": "2020-12-03T02:50:29Z",
       "side": 1,
       "message": "This isn\u0027t needed. The transform manager will run TypeDetermination when all transforms are run so this should get populated automatically at that point.",
+      "revId": "b366e4ddfce23bceba6edd84a1e7f68a4ae01bf0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4c9e443_4586c814",
+        "filename": "src/transform/first_index_offset_transform.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1000861
+      },
+      "writtenOn": "2020-12-03T22:36:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18613bfd_a93dd9fe",
       "revId": "b366e4ddfce23bceba6edd84a1e7f68a4ae01bf0",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -261,6 +411,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a74cdb2_09bd1c73",
+        "filename": "src/transform/first_index_offset_transform.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1000861
+      },
+      "writtenOn": "2020-12-03T22:36:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "abcd45a9_27d59e91",
+      "revId": "b366e4ddfce23bceba6edd84a1e7f68a4ae01bf0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bb6a1f99_d8d699fc",
@@ -274,6 +442,24 @@
       "writtenOn": "2020-12-03T02:50:29Z",
       "side": 1,
       "message": "I don\u0027t think this is needed as type determination will run at the end of the transforms.",
+      "revId": "b366e4ddfce23bceba6edd84a1e7f68a4ae01bf0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5de45792_fe7b33df",
+        "filename": "src/transform/first_index_offset_transform.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 1000861
+      },
+      "writtenOn": "2020-12-03T22:36:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb6a1f99_d8d699fc",
       "revId": "b366e4ddfce23bceba6edd84a1e7f68a4ae01bf0",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -295,6 +481,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "35894d9f_c41b5b6c",
+        "filename": "src/transform/first_index_offset_transform.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1000861
+      },
+      "writtenOn": "2020-12-03T22:36:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a622cdca_958301d5",
+      "revId": "b366e4ddfce23bceba6edd84a1e7f68a4ae01bf0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5a346611_4b7861d0",
@@ -308,6 +512,30 @@
       "writtenOn": "2020-12-02T09:58:28Z",
       "side": 1,
       "message": "nit: instance, and they were just renamed to vertex_index and instance_index in the spec. This first line should probably mention that we\u0027re injecting root constant that contain BaseVertex and BaseInstance",
+      "range": {
+        "startLine": 27,
+        "startChar": 20,
+        "endLine": 27,
+        "endChar": 32
+      },
+      "revId": "b366e4ddfce23bceba6edd84a1e7f68a4ae01bf0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68728b4d_d99cf902",
+        "filename": "src/transform/first_index_offset_transform.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000861
+      },
+      "writtenOn": "2020-12-03T22:36:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a346611_4b7861d0",
       "range": {
         "startLine": 27,
         "startChar": 20,
@@ -341,6 +569,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "63bd240d_3380d4f4",
+        "filename": "src/transform/first_index_offset_transform.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000861
+      },
+      "writtenOn": "2020-12-03T22:36:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15eb2a11_2b008c38",
+      "range": {
+        "startLine": 32,
+        "startChar": 30,
+        "endLine": 32,
+        "endChar": 39
+      },
+      "revId": "b366e4ddfce23bceba6edd84a1e7f68a4ae01bf0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d6b3d2c5_53139955",
@@ -364,6 +616,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9270bde7_dd67bae1",
+        "filename": "src/transform/first_index_offset_transform.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000861
+      },
+      "writtenOn": "2020-12-03T22:36:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d6b3d2c5_53139955",
+      "range": {
+        "startLine": 39,
+        "startChar": 16,
+        "endLine": 39,
+        "endChar": 26
+      },
+      "revId": "b366e4ddfce23bceba6edd84a1e7f68a4ae01bf0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "192f4e54_c5c91b26",
@@ -377,6 +653,24 @@
       "writtenOn": "2020-12-02T09:58:28Z",
       "side": 1,
       "message": "nit: Use N and M as the binding and set are provided as arguments.",
+      "revId": "b366e4ddfce23bceba6edd84a1e7f68a4ae01bf0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d167b7b8_1aba246f",
+        "filename": "src/transform/first_index_offset_transform.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000861
+      },
+      "writtenOn": "2020-12-03T22:36:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "192f4e54_c5c91b26",
       "revId": "b366e4ddfce23bceba6edd84a1e7f68a4ae01bf0",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -434,6 +728,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "23be8ef8_6a32db83",
+        "filename": "src/transform/first_index_offset_transform.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1000861
+      },
+      "writtenOn": "2020-12-03T22:36:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a1c12412_8b747e9b",
+      "revId": "b366e4ddfce23bceba6edd84a1e7f68a4ae01bf0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0e96cb49_be4d397e",
@@ -483,6 +795,24 @@
       "side": 1,
       "message": "Can you open a Tint bug for that if there isn\u0027t one already?",
       "parentUuid": "0b0a8251_bea0bbd9",
+      "revId": "b366e4ddfce23bceba6edd84a1e7f68a4ae01bf0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b75a5de_777210e2",
+        "filename": "src/transform/first_index_offset_transform.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000861
+      },
+      "writtenOn": "2020-12-03T22:36:48Z",
+      "side": 1,
+      "message": "https://bugs.chromium.org/p/tint/issues/detail?id\u003d305 covers missing space\u003cset\u003e.",
+      "parentUuid": "29ae6b0e_a3d40c0e",
       "revId": "b366e4ddfce23bceba6edd84a1e7f68a4ae01bf0",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
