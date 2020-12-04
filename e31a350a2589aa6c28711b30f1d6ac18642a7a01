@@ -16,6 +16,24 @@
       "message": "Hi Enrico,\n\nAround 10am GMT tomorrow, I intend to land https://dawn-review.googlesource.com/c/tint/+/34800 which will collide with this change. If this change isn\u0027t approved and landed before then, I\u0027ll do the work to migrate this change as a separate CL, which you can squash into this change.\n\nSorry for the collision.\n\nCheers,\nBen",
       "revId": "e31a350a2589aa6c28711b30f1d6ac18642a7a01",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "517379ce_951f40d0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-12-04T09:47:46Z",
+      "side": 1,
+      "message": "Here\u0027s my rebase of this change:\n\nhttps://dawn-review.googlesource.com/c/tint/+/34901\n\nNote that the other transforms no longer have Transform in their name or file name, but I kept these as-is so you can see the diffs more clearly. I can fix this up as a followup change.",
+      "parentUuid": "dd684ce5_659c76ad",
+      "revId": "e31a350a2589aa6c28711b30f1d6ac18642a7a01",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
