@@ -1958,8 +1958,6 @@ void Builder::GenerateTextureIntrinsic(ast::IdentifierExpression* ident,
     spirv_params.emplace_back(gen_param(pidx.texture));
     spirv_params.emplace_back(gen_param(pidx.coords));
 
-    // TODO(dsinclair): Remove the LOD param from textureLoad on storage
-    // textures when https://github.com/gpuweb/gpuweb/pull/1032 gets merged.
     if (pidx.level != kNotUsed) {
       if (texture_type->Is<ast::type::MultisampledTexture>()) {
         spirv_operand_mask |= SpvImageOperandsSampleMask;

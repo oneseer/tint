@@ -18,6 +18,7 @@
 #include "src/ast/builder.h"
 #include "src/ast/intrinsic_texture_helper_test.h"
 #include "src/ast/type/depth_texture_type.h"
+#include "src/ast/type/multisampled_texture_type.h"
 #include "src/ast/type/sampled_texture_type.h"
 #include "src/context.h"
 #include "src/type_determiner.h"
@@ -1486,6 +1487,84 @@ expected_texture_overload_spirv expected_texture_overload(
 %20 = OpCompositeConstruct %13 %14 %15 %16 %17
 %8 = OpImageSampleDrefExplicitLod %4 %12 %20 %21 Lod %22
 )"};
+    case ValidTextureOverload::kLoad1dF32:
+      return {R"()", R"()"};
+    case ValidTextureOverload::kLoad1dU32:
+      return {R"()", R"()"};
+    case ValidTextureOverload::kLoad1dI32:
+      return {R"()", R"()"};
+    case ValidTextureOverload::kLoad1dArrayF32:
+      return {R"()", R"()"};
+    case ValidTextureOverload::kLoad1dArrayU32:
+      return {R"()", R"()"};
+    case ValidTextureOverload::kLoad1dArrayI32:
+      return {R"()", R"()"};
+    case ValidTextureOverload::kLoad2dF32:
+      return {R"()", R"()"};
+    case ValidTextureOverload::kLoad2dU32:
+      return {R"()", R"()"};
+    case ValidTextureOverload::kLoad2dI32:
+      return {R"()", R"()"};
+    case ValidTextureOverload::kLoadLevel2dF32:
+      return {R"()", R"()"};
+    case ValidTextureOverload::kLoadLevel2dU32:
+      return {R"()", R"()"};
+    case ValidTextureOverload::kLoadLevel2dI32:
+      return {R"()", R"()"};
+    case ValidTextureOverload::kLoad2dArrayF32:
+      return {R"()", R"()"};
+    case ValidTextureOverload::kLoad2dArrayU32:
+      return {R"()", R"()"};
+    case ValidTextureOverload::kLoad2dArrayI32:
+      return {R"()", R"()"};
+    case ValidTextureOverload::kLoadLevel2dArrayF32:
+      return {R"()", R"()"};
+    case ValidTextureOverload::kLoadLevel2dArrayU32:
+      return {R"()", R"()"};
+    case ValidTextureOverload::kLoadLevel2dArrayI32:
+      return {R"()", R"()"};
+    case ValidTextureOverload::kLoad3dF32:
+      return {R"()", R"()"};
+    case ValidTextureOverload::kLoad3dU32:
+      return {R"()", R"()"};
+    case ValidTextureOverload::kLoad3dI32:
+      return {R"()", R"()"};
+    case ValidTextureOverload::kLoadLevel3dF32:
+      return {R"()", R"()"};
+    case ValidTextureOverload::kLoadLevel3dU32:
+      return {R"()", R"()"};
+    case ValidTextureOverload::kLoadLevel3dI32:
+      return {R"()", R"()"};
+    case ValidTextureOverload::kLoadMultisampled2dF32:
+      return {R"()", R"()"};
+    case ValidTextureOverload::kLoadMultisampled2dU32:
+      return {R"()", R"()"};
+    case ValidTextureOverload::kLoadMultisampled2dI32:
+      return {R"()", R"()"};
+    case ValidTextureOverload::kLoadMultisampled2dArrayF32:
+      return {R"()", R"()"};
+    case ValidTextureOverload::kLoadMultisampled2dArrayU32:
+      return {R"()", R"()"};
+    case ValidTextureOverload::kLoadMultisampled2dArrayI32:
+      return {R"()", R"()"};
+    case ValidTextureOverload::kLoadDepth2dF32:
+      return {R"()", R"()"};
+    case ValidTextureOverload::kLoadLevelDepth2dF32:
+      return {R"()", R"()"};
+    case ValidTextureOverload::kLoadDepth2dArrayF32:
+      return {R"()", R"()"};
+    case ValidTextureOverload::kLoadLevelDepth2dArrayF32:
+      return {R"()", R"()"};
+    case ValidTextureOverload::kLoadStorageRO1dRgba32float:
+      return {R"()", R"()"};
+    case ValidTextureOverload::kLoadStorageRO1dArrayRgba32float:
+      return {R"()", R"()"};
+    case ValidTextureOverload::kLoadStorageRO2dRgba32float:
+      return {R"()", R"()"};
+    case ValidTextureOverload::kLoadStorageRO2dArrayRgba32float:
+      return {R"()", R"()"};
+    case ValidTextureOverload::kLoadStorageRO3dRgba32float:
+      return {R"()", R"()"};
   }
   return {"<unmatched texture overload>", "<unmatched texture overload>"};
 }  // NOLINT - Ignore the length of this function
@@ -1538,6 +1617,18 @@ TEST_P(IntrinsicTextureTest, Call) {
       tex = Var("texture", ast::StorageClass::kNone,
                 mod->create<ast::type::DepthTexture>(param.texture_dimension));
       break;
+
+    case ast::intrinsic::test::TextureKind::kMultisampled:
+      Var("texture", ast::StorageClass::kNone,
+          mod->create<ast::type::MultisampledTexture>(param.texture_dimension,
+                                                      datatype));
+      break;
+
+    case ast::intrinsic::test::TextureKind::kStorage:
+      Var("texture", ast::StorageClass::kNone,
+          mod->create<ast::type::StorageTexture>(param.texture_dimension,
+                                                 param.access_control,
+                                                 param.image_format));
   }
 
   auto* sampler = Var("sampler", ast::StorageClass::kNone, &sampler_type);
