@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45952e28_aa06b2db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000861
+      },
+      "writtenOn": "2020-12-04T20:28:05Z",
+      "side": 1,
+      "message": "I have also renamed the files to match the other transforms.\nThanks Ben for the rebase!\n\nAs for the changes to Output, IHMO it seems cleaner than having to keep a pointer to transform just to extract results.\n\n",
+      "revId": "ae972de0596623927fcdecddd23b512cdaf295fa",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
