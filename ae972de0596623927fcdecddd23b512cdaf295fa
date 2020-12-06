@@ -16,6 +16,29 @@
       "message": "I have also renamed the files to match the other transforms.\nThanks Ben for the rebase!\n\nAs for the changes to Output, IHMO it seems cleaner than having to keep a pointer to transform just to extract results.\n\n",
       "revId": "ae972de0596623927fcdecddd23b512cdaf295fa",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7e0c42e_8eeade6b",
+        "filename": "src/transform/first_index_offset.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-12-06T22:58:53Z",
+      "side": 1,
+      "message": "nit: The pattern I\u0027ve been migrating the codebase towards is:\n\n   if (auto* arr_acc \u003d expr-\u003eAs\u003cast::ArrayAccessorExpression\u003e()) {\n\n\nThat said, it\u0027s a minor thing, nothing to block this change for",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 61
+      },
+      "revId": "ae972de0596623927fcdecddd23b512cdaf295fa",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
