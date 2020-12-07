@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b53c7c5_c9648f12",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-12-07T20:33:44Z",
+      "side": 1,
+      "message": "LGTM with nit",
+      "revId": "7a15fd43613f43041eadee837dae61ed465e5d61",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1342813_15b0cdc5",
+        "filename": "src/ast/type/array_type.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-12-07T20:33:44Z",
+      "side": 1,
+      "message": "Nit: Please say that for a runtime-sized array, use size\u003d0",
+      "revId": "7a15fd43613f43041eadee837dae61ed465e5d61",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c09e62b_30f03906",
+        "filename": "src/ast/type/array_type_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-12-07T20:33:44Z",
+      "side": 1,
+      "message": "I think you can get away with just  {}  instead of spelling out ArrayDecorationList{}\n\nBut this is fine.",
+      "revId": "7a15fd43613f43041eadee837dae61ed465e5d61",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
