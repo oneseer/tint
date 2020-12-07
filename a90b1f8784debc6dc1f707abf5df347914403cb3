@@ -33,6 +33,24 @@
       "message": "I wonder why these don\u0027t have a source? They seem like they\u0027re in the source, given they have an opcode? Maybe file a bug to have correct source info added if we can?",
       "revId": "a90b1f8784debc6dc1f707abf5df347914403cb3",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e995f482_dffef8a6",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2298,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-12-07T21:13:51Z",
+      "side": 1,
+      "message": "Created https://bugs.chromium.org/p/tint/issues/detail?id\u003d396",
+      "parentUuid": "e2b25fc1_6c0d70e2",
+      "revId": "a90b1f8784debc6dc1f707abf5df347914403cb3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
