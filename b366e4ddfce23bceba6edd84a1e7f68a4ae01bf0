@@ -377,6 +377,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "391b94d7_4764ca01",
+        "filename": "src/transform/first_index_offset_transform.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1000861
+      },
+      "writtenOn": "2020-12-07T22:46:08Z",
+      "side": 1,
+      "message": "Done, added the changes to this CL.",
+      "parentUuid": "bb23b623_274ed4fe",
+      "revId": "b366e4ddfce23bceba6edd84a1e7f68a4ae01bf0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "18613bfd_a93dd9fe",
