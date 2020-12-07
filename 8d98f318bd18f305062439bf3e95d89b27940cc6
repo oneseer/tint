@@ -70,6 +70,24 @@
       "parentUuid": "def18c2f_be777d88",
       "revId": "8d98f318bd18f305062439bf3e95d89b27940cc6",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "984ec8a4_ae5db06f",
+        "filename": "src/ast/builder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-12-07T23:50:48Z",
+      "side": 1,
+      "message": "We found it was easier to figure out when all params were unused and to remove them when they were not defaulted. We\u0027d have to spend time to non-default the params and then to remove the params.",
+      "parentUuid": "d5281200_24eaa6c9",
+      "revId": "8d98f318bd18f305062439bf3e95d89b27940cc6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
