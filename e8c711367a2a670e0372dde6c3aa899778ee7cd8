@@ -33,6 +33,24 @@
       "message": "What about NClamp?",
       "revId": "e8c711367a2a670e0372dde6c3aa899778ee7cd8",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d9f1fad_6e39e787",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-12-07T19:52:34Z",
+      "side": 1,
+      "message": "I\u0027m missing about 45 other builtins.  I have a followup that will show that more clearly.",
+      "parentUuid": "0dd1850f_ac2e8eea",
+      "revId": "e8c711367a2a670e0372dde6c3aa899778ee7cd8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
