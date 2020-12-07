@@ -428,18 +428,26 @@ class Builder {
   /// @param name the variable name
   /// @param storage the variable storage class
   /// @param type the variable type
+  /// @param constructor optional constructor expression
+  /// @param decorations optional variable decorations
   /// @returns a `Variable` with the given name, storage and type
   Variable* Var(const std::string& name,
                 StorageClass storage,
-                type::Type* type);
+                type::Type* type,
+                Expression* constructor = nullptr,
+                VariableDecorationList decorations = {});
 
   /// @param name the variable name
   /// @param storage the variable storage class
   /// @param type the variable type
+  /// @param constructor optional constructor expression
+  /// @param decorations optional variable decorations
   /// @returns a constant `Variable` with the given name, storage and type
   Variable* Const(const std::string& name,
                   StorageClass storage,
-                  type::Type* type);
+                  type::Type* type,
+                  Expression* constructor = nullptr,
+                  VariableDecorationList decorations = {});
 
   /// @param func the function name
   /// @param args the function call arguments
