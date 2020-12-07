@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79484271_bdb6dced",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-12-07T14:36:55Z",
+      "side": 1,
+      "message": "lgtm w/ nit.",
+      "revId": "a90b1f8784debc6dc1f707abf5df347914403cb3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2b25fc1_6c0d70e2",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2298,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-12-07T14:36:55Z",
+      "side": 1,
+      "message": "I wonder why these don\u0027t have a source? They seem like they\u0027re in the source, given they have an opcode? Maybe file a bug to have correct source info added if we can?",
+      "revId": "a90b1f8784debc6dc1f707abf5df347914403cb3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
