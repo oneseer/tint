@@ -361,6 +361,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bb23b623_274ed4fe",
+        "filename": "src/transform/first_index_offset_transform.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-12-07T15:03:58Z",
+      "side": 1,
+      "message": "Do you want to add those helpers in this CL or would you prefer to land this as is and simplify later?",
+      "parentUuid": "4ef7abaa_f9462714",
+      "revId": "b366e4ddfce23bceba6edd84a1e7f68a4ae01bf0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "18613bfd_a93dd9fe",
         "filename": "src/transform/first_index_offset_transform.cc",
         "patchSetId": 1
