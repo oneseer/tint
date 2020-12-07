@@ -17,7 +17,6 @@
 #include "gtest/gtest.h"
 #include "spirv/unified1/spirv.h"
 #include "spirv/unified1/spirv.hpp11"
-#include "src/ast/decorated_variable.h"
 #include "src/ast/discard_statement.h"
 #include "src/ast/function.h"
 #include "src/ast/identifier_expression.h"
@@ -89,7 +88,13 @@ TEST_F(BuilderTest, Function_Terminator_ReturnValue) {
   ast::type::F32 f32;
 
   auto* var_a =
-      create<ast::Variable>(Source{}, "a", ast::StorageClass::kPrivate, &f32);
+      create<ast::Variable>(Source{},                        // source
+                            "a",                             // name
+                            ast::StorageClass::kPrivate,     // storage_class
+                            &f32,                            // type
+                            false,                           // is_const
+                            nullptr,                         // constructor
+                            ast::VariableDecorationList{});  // decorations
   td.RegisterVariableForTesting(var_a);
 
   auto* body = create<ast::BlockStatement>();
@@ -143,17 +148,19 @@ TEST_F(BuilderTest, Function_WithParams) {
   ast::type::F32 f32;
   ast::type::I32 i32;
 
-  ast::VariableList params;
-  auto* var_a =
-      create<ast::Variable>(Source{}, "a", ast::StorageClass::kFunction, &f32);
-  var_a->set_is_const(true);
-  params.push_back(var_a);
-  auto* var_b =
-      create<ast::Variable>(Source{}, "b", ast::StorageClass::kFunction, &i32);
-  var_b->set_is_const(true);
-  params.push_back(var_b);
+  ast::VariableList params = {
+      create<ast::Variable>(Source{},                      // source
+                            "a",                           // name
+                            ast::StorageClass::kFunction,  // storage_class
+                            &f32,                          // type
+                            true,                          // is_const
+                            nullptr,                       // constructor
+                            ast::VariableDecorationList{}),
+      create<ast::Variable>(Source{}, "b", ast::StorageClass::kFunction, &i32,
+                            true, nullptr, ast::VariableDecorationList{}),
+  };
 
-  auto* body = create<ast::BlockStatement>();
+  auto* body = create<ast::BlockStatement>();  // decorations
   body->append(create<ast::ReturnStatement>(
       Source{}, create<ast::IdentifierExpression>("a")));
   ast::Function func(Source{}, "a_func", params, &f32, body,
@@ -260,13 +267,17 @@ TEST_F(BuilderTest, Emit_Multiple_EntryPoint_With_Same_ModuleVar) {
   ast::type::Struct s("Data", str);
   ast::type::AccessControl ac(ast::AccessControl::kReadWrite, &s);
 
-  auto* data_var = create<ast::DecoratedVariable>(create<ast::Variable>(
-      Source{}, "data", ast::StorageClass::kStorageBuffer, &ac));
-
-  ast::VariableDecorationList decos;
-  decos.push_back(create<ast::BindingDecoration>(0, Source{}));
-  decos.push_back(create<ast::SetDecoration>(0, Source{}));
-  data_var->set_decorations(decos);
+  auto* data_var =
+      create<ast::Variable>(Source{},                           // source
+                            "data",                             // name
+                            ast::StorageClass::kStorageBuffer,  // storage_class
+                            &ac,                                // type
+                            false,                              // is_const
+                            nullptr,                            // constructor
+                            ast::VariableDecorationList{
+                                create<ast::BindingDecoration>(0, Source{}),
+                                create<ast::SetDecoration>(0, Source{}),
+                            });  // decorations
 
   mod->AddConstructedType(&s);
 
@@ -275,11 +286,16 @@ TEST_F(BuilderTest, Emit_Multiple_EntryPoint_With_Same_ModuleVar) {
 
   {
     ast::VariableList params;
-    auto* var = create<ast::Variable>(Source{}, "v",
-                                      ast::StorageClass::kFunction, &f32);
-    var->set_constructor(create<ast::MemberAccessorExpression>(
-        create<ast::IdentifierExpression>("data"),
-        create<ast::IdentifierExpression>("d")));
+    auto* var = create<ast::Variable>(
+        Source{},                      // source
+        "v",                           // name
+        ast::StorageClass::kFunction,  // storage_class
+        &f32,                          // type
+        false,                         // is_const
+        create<ast::MemberAccessorExpression>(
+            create<ast::IdentifierExpression>("data"),
+            create<ast::IdentifierExpression>("d")),  // constructor
+        ast::VariableDecorationList{});               // decorations
 
     auto* body = create<ast::BlockStatement>();
     body->append(create<ast::VariableDeclStatement>(var));
@@ -297,11 +313,16 @@ TEST_F(BuilderTest, Emit_Multiple_EntryPoint_With_Same_ModuleVar) {
 
   {
     ast::VariableList params;
-    auto* var = create<ast::Variable>(Source{}, "v",
-                                      ast::StorageClass::kFunction, &f32);
-    var->set_constructor(create<ast::MemberAccessorExpression>(
-        create<ast::IdentifierExpression>("data"),
-        create<ast::IdentifierExpression>("d")));
+    auto* var = create<ast::Variable>(
+        Source{},                      // source
+        "v",                           // name
+        ast::StorageClass::kFunction,  // storage_class
+        &f32,                          // type
+        false,                         // is_const
+        create<ast::MemberAccessorExpression>(
+            create<ast::IdentifierExpression>("data"),
+            create<ast::IdentifierExpression>("d")),  // constructor
+        ast::VariableDecorationList{});               // decorations
 
     auto* body = create<ast::BlockStatement>();
     body->append(create<ast::VariableDeclStatement>(var));

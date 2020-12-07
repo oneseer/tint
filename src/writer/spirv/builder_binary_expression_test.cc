@@ -122,7 +122,8 @@ TEST_P(BinaryArithSignedIntegerTest, Scalar_Loads) {
 
   ast::type::I32 i32;
 
-  ast::Variable var(Source{}, "param", ast::StorageClass::kFunction, &i32);
+  ast::Variable var(Source{}, "param", ast::StorageClass::kFunction, &i32,
+                    false, nullptr, ast::VariableDecorationList{});
 
   auto* lhs = create<ast::IdentifierExpression>("param");
   auto* rhs = create<ast::IdentifierExpression>("param");
@@ -634,8 +635,14 @@ TEST_F(BuilderTest, Binary_Multiply_MatrixScalar) {
   ast::type::F32 f32;
   ast::type::Matrix mat3(&f32, 3, 3);
 
-  auto* var = create<ast::Variable>(Source{}, "mat",
-                                    ast::StorageClass::kFunction, &mat3);
+  auto* var =
+      create<ast::Variable>(Source{},                        // source
+                            "mat",                           // name
+                            ast::StorageClass::kFunction,    // storage_class
+                            &mat3,                           // type
+                            false,                           // is_const
+                            nullptr,                         // constructor
+                            ast::VariableDecorationList{});  // decorations
   auto* lhs = create<ast::IdentifierExpression>("mat");
   auto* rhs = create<ast::ScalarConstructorExpression>(
       create<ast::FloatLiteral>(&f32, 1.f));
@@ -667,8 +674,14 @@ TEST_F(BuilderTest, Binary_Multiply_ScalarMatrix) {
   ast::type::F32 f32;
   ast::type::Matrix mat3(&f32, 3, 3);
 
-  auto* var = create<ast::Variable>(Source{}, "mat",
-                                    ast::StorageClass::kFunction, &mat3);
+  auto* var =
+      create<ast::Variable>(Source{},                        // source
+                            "mat",                           // name
+                            ast::StorageClass::kFunction,    // storage_class
+                            &mat3,                           // type
+                            false,                           // is_const
+                            nullptr,                         // constructor
+                            ast::VariableDecorationList{});  // decorations
   auto* lhs = create<ast::ScalarConstructorExpression>(
       create<ast::FloatLiteral>(&f32, 1.f));
   auto* rhs = create<ast::IdentifierExpression>("mat");
@@ -701,8 +714,14 @@ TEST_F(BuilderTest, Binary_Multiply_MatrixVector) {
   ast::type::Vector vec3(&f32, 3);
   ast::type::Matrix mat3(&f32, 3, 3);
 
-  auto* var = create<ast::Variable>(Source{}, "mat",
-                                    ast::StorageClass::kFunction, &mat3);
+  auto* var =
+      create<ast::Variable>(Source{},                        // source
+                            "mat",                           // name
+                            ast::StorageClass::kFunction,    // storage_class
+                            &mat3,                           // type
+                            false,                           // is_const
+                            nullptr,                         // constructor
+                            ast::VariableDecorationList{});  // decorations
   auto* lhs = create<ast::IdentifierExpression>("mat");
 
   ast::ExpressionList vals;
@@ -743,8 +762,14 @@ TEST_F(BuilderTest, Binary_Multiply_VectorMatrix) {
   ast::type::Vector vec3(&f32, 3);
   ast::type::Matrix mat3(&f32, 3, 3);
 
-  auto* var = create<ast::Variable>(Source{}, "mat",
-                                    ast::StorageClass::kFunction, &mat3);
+  auto* var =
+      create<ast::Variable>(Source{},                        // source
+                            "mat",                           // name
+                            ast::StorageClass::kFunction,    // storage_class
+                            &mat3,                           // type
+                            false,                           // is_const
+                            nullptr,                         // constructor
+                            ast::VariableDecorationList{});  // decorations
 
   ast::ExpressionList vals;
   vals.push_back(create<ast::ScalarConstructorExpression>(
@@ -786,8 +811,14 @@ TEST_F(BuilderTest, Binary_Multiply_MatrixMatrix) {
   ast::type::Vector vec3(&f32, 3);
   ast::type::Matrix mat3(&f32, 3, 3);
 
-  auto* var = create<ast::Variable>(Source{}, "mat",
-                                    ast::StorageClass::kFunction, &mat3);
+  auto* var =
+      create<ast::Variable>(Source{},                        // source
+                            "mat",                           // name
+                            ast::StorageClass::kFunction,    // storage_class
+                            &mat3,                           // type
+                            false,                           // is_const
+                            nullptr,                         // constructor
+                            ast::VariableDecorationList{});  // decorations
   auto* lhs = create<ast::IdentifierExpression>("mat");
   auto* rhs = create<ast::IdentifierExpression>("mat");
 
@@ -862,14 +893,24 @@ OpBranch %7
 TEST_F(BuilderTest, Binary_LogicalAnd_WithLoads) {
   ast::type::Bool bool_type;
 
-  auto* a_var = create<ast::Variable>(Source{}, "a",
-                                      ast::StorageClass::kFunction, &bool_type);
-  a_var->set_constructor(create<ast::ScalarConstructorExpression>(
-      create<ast::BoolLiteral>(&bool_type, true)));
-  auto* b_var = create<ast::Variable>(Source{}, "b",
-                                      ast::StorageClass::kFunction, &bool_type);
-  b_var->set_constructor(create<ast::ScalarConstructorExpression>(
-      create<ast::BoolLiteral>(&bool_type, false)));
+  auto* a_var = create<ast::Variable>(
+      Source{},                      // source
+      "a",                           // name
+      ast::StorageClass::kFunction,  // storage_class
+      &bool_type,                    // type
+      false,                         // is_const
+      create<ast::ScalarConstructorExpression>(
+          create<ast::BoolLiteral>(&bool_type, true)),  // constructor
+      ast::VariableDecorationList{});                   // decorations
+  auto* b_var = create<ast::Variable>(
+      Source{},                      // source
+      "b",                           // name
+      ast::StorageClass::kFunction,  // storage_class
+      &bool_type,                    // type
+      false,                         // is_const
+      create<ast::ScalarConstructorExpression>(
+          create<ast::BoolLiteral>(&bool_type, false)),  // constructor
+      ast::VariableDecorationList{});                    // decorations
 
   auto* lhs = create<ast::IdentifierExpression>("a");
   auto* rhs = create<ast::IdentifierExpression>("b");
@@ -1048,14 +1089,24 @@ OpBranch %7
 TEST_F(BuilderTest, Binary_LogicalOr_WithLoads) {
   ast::type::Bool bool_type;
 
-  auto* a_var = create<ast::Variable>(Source{}, "a",
-                                      ast::StorageClass::kFunction, &bool_type);
-  a_var->set_constructor(create<ast::ScalarConstructorExpression>(
-      create<ast::BoolLiteral>(&bool_type, true)));
-  auto* b_var = create<ast::Variable>(Source{}, "b",
-                                      ast::StorageClass::kFunction, &bool_type);
-  b_var->set_constructor(create<ast::ScalarConstructorExpression>(
-      create<ast::BoolLiteral>(&bool_type, false)));
+  auto* a_var = create<ast::Variable>(
+      Source{},                      // source
+      "a",                           // name
+      ast::StorageClass::kFunction,  // storage_class
+      &bool_type,                    // type
+      false,                         // is_const
+      create<ast::ScalarConstructorExpression>(
+          create<ast::BoolLiteral>(&bool_type, true)),  // constructor
+      ast::VariableDecorationList{});                   // decorations
+  auto* b_var = create<ast::Variable>(
+      Source{},                      // source
+      "b",                           // name
+      ast::StorageClass::kFunction,  // storage_class
+      &bool_type,                    // type
+      false,                         // is_const
+      create<ast::ScalarConstructorExpression>(
+          create<ast::BoolLiteral>(&bool_type, false)),  // constructor
+      ast::VariableDecorationList{});                    // decorations
 
   auto* lhs = create<ast::IdentifierExpression>("a");
   auto* rhs = create<ast::IdentifierExpression>("b");
