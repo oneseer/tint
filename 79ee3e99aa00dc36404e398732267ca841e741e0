@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5024c585_6402fd77",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-12-07T14:33:34Z",
+      "side": 1,
+      "message": "lgtm w/ nit.",
+      "revId": "79ee3e99aa00dc36404e398732267ca841e741e0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa6509d6_df61c2e7",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-12-07T14:33:34Z",
+      "side": 1,
+      "message": "nit: Can you add some space between these definitions, this is hard to read.",
+      "revId": "79ee3e99aa00dc36404e398732267ca841e741e0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
