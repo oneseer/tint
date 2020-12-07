@@ -13579,7 +13579,7 @@ TEST_F(SpvParserTest,
   FunctionEmitter fe(p.get(), *spirv_function(p.get(), 100));
   EXPECT_TRUE(fe.EmitBody()) << p->error();
   auto got = ToString(fe.ast_body());
-  auto expect = "unhandled case";
+  auto* expect = "unhandled case";
   ASSERT_EQ(expect, got);
 }
 
@@ -13614,7 +13614,7 @@ TEST_F(SpvParserTest,
   FunctionEmitter fe(p.get(), *spirv_function(p.get(), 100));
   EXPECT_TRUE(fe.EmitBody()) << p->error();
   auto got = ToString(fe.ast_body());
-  auto expect = "unhandled case";
+  auto* expect = "unhandled case";
   ASSERT_EQ(expect, got);
 }
 
