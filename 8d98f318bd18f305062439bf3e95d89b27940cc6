@@ -34,6 +34,24 @@
       "parentUuid": "f4732c9d_c387320c",
       "revId": "8d98f318bd18f305062439bf3e95d89b27940cc6",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "def18c2f_be777d88",
+        "filename": "src/ast/builder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-12-07T20:47:19Z",
+      "side": 1,
+      "message": "Then we we define a `Variable* Var(const std::string\u0026 name, StorageClass storage, type::Type* type)` which just calls the other and passes `nullptr, {}` to the last two params?",
+      "parentUuid": "209df150_b054c243",
+      "revId": "8d98f318bd18f305062439bf3e95d89b27940cc6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
