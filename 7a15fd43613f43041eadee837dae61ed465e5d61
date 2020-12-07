@@ -37,6 +37,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "74214348_0795fd7f",
+        "filename": "src/ast/type/array_type.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-12-07T22:17:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1342813_15b0cdc5",
+      "revId": "7a15fd43613f43041eadee837dae61ed465e5d61",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "8c09e62b_30f03906",
         "filename": "src/ast/type/array_type_test.cc",
         "patchSetId": 2
@@ -48,6 +66,24 @@
       "writtenOn": "2020-12-07T20:33:44Z",
       "side": 1,
       "message": "I think you can get away with just  {}  instead of spelling out ArrayDecorationList{}\n\nBut this is fine.",
+      "revId": "7a15fd43613f43041eadee837dae61ed465e5d61",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c645fe4_374bbec2",
+        "filename": "src/ast/type/array_type_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-12-07T22:17:33Z",
+      "side": 1,
+      "message": "I can here, with the create\u003c\u003e()\u0027s you can\u0027t as we\u0027re std::forward\u003c\u003e\u0027ing, and it cannot infer.\nThat said, I\u0027m leaning on being explicit, because a long list of random parameters is never fun to read.",
+      "parentUuid": "8c09e62b_30f03906",
       "revId": "7a15fd43613f43041eadee837dae61ed465e5d61",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
