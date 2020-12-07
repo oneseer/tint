@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ffcdb47_f600a435",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-12-07T20:33:39Z",
+      "side": 1,
+      "message": "\u003e \"simplifiy\" is a possible misspelling of \"simplify\".\n\nPlease fix.",
+      "parentUuid": "d6a52e1c_b746a855",
+      "range": {
+        "startLine": 7,
+        "startChar": 14,
+        "endLine": 7,
+        "endChar": 23
+      },
+      "revId": "3815b5377544c37fb4103256c41587f2f303fd91",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
