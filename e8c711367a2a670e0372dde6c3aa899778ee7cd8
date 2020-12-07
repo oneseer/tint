@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15d18c24_f90859b2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-12-07T17:11:30Z",
+      "side": 1,
+      "message": "lgtm w/ question",
+      "revId": "e8c711367a2a670e0372dde6c3aa899778ee7cd8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0dd1850f_ac2e8eea",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-12-07T17:11:30Z",
+      "side": 1,
+      "message": "What about NClamp?",
+      "revId": "e8c711367a2a670e0372dde6c3aa899778ee7cd8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
