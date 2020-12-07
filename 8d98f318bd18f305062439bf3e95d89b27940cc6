@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4732c9d_c387320c",
+        "filename": "src/ast/builder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-12-07T20:30:57Z",
+      "side": 1,
+      "message": "Can you please remove the default values? We ran into a lot of issues cleaning them up in PDFium and prefer to avoid them.",
+      "revId": "8d98f318bd18f305062439bf3e95d89b27940cc6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
