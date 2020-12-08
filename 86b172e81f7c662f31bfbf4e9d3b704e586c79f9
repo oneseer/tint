@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58bad092_b9bfa3ac",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 695,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-12-08T21:16:05Z",
+      "side": 0,
+      "message": "This is when we attach source-level info for the statement.\nThis is the only way it\u0027s done in the spirv-reader.",
+      "range": {
+        "startLine": 695,
+        "startChar": 2,
+        "endLine": 695,
+        "endChar": 27
+      },
+      "revId": "86b172e81f7c662f31bfbf4e9d3b704e586c79f9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ccd22e9_a9e3fcdb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-12-08T21:16:05Z",
+      "side": 1,
+      "message": "It looks like this is a regression: source level info is no longer attached to instructions inside functions. ?",
+      "revId": "a10a1d2fc98aae3a75d77661d3ed6a6056c04c8b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
