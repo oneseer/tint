@@ -232,6 +232,8 @@ set(TINT_LIB_SRCS
   scope_stack.h
   source.cc
   source.h
+  symbol_table.cc
+  symbol_table.h
   transform/emit_vertex_point_size.cc
   transform/emit_vertex_point_size.h
   transform/bound_array_accessors.cc
@@ -429,6 +431,7 @@ set(TINT_TEST_SRCS
   inspector/inspector_test.cc
   namer_test.cc
   scope_stack_test.cc
+  symbol_table_test.cc
   transform/emit_vertex_point_size_test.cc
   transform/bound_array_accessors_test.cc
   transform/vertex_pulling_test.cc
