@@ -30,7 +30,7 @@ using HlslGeneratorImplTest_Assign = TestHelper;
 TEST_F(HlslGeneratorImplTest_Assign, Emit_Assign) {
   auto* lhs = create<ast::IdentifierExpression>(Source{}, "lhs");
   auto* rhs = create<ast::IdentifierExpression>(Source{}, "rhs");
-  ast::AssignmentStatement assign(lhs, rhs);
+  ast::AssignmentStatement assign(Source{}, lhs, rhs);
 
   gen.increment_indent();
 

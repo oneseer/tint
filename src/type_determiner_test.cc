@@ -131,7 +131,7 @@ TEST_F(TypeDeterminerTest, Stmt_Assign) {
   auto* rhs = create<ast::ScalarConstructorExpression>(
       Source{}, create<ast::FloatLiteral>(Source{}, &f32, 2.3f));
 
-  ast::AssignmentStatement assign(lhs, rhs);
+  ast::AssignmentStatement assign(Source{}, lhs, rhs);
 
   EXPECT_TRUE(td()->DetermineResultType(&assign));
   ASSERT_NE(lhs->result_type(), nullptr);
@@ -150,12 +150,12 @@ TEST_F(TypeDeterminerTest, Stmt_Case) {
   auto* rhs = create<ast::ScalarConstructorExpression>(
       Source{}, create<ast::FloatLiteral>(Source{}, &f32, 2.3f));
 
-  auto* body = create<ast::BlockStatement>();
-  body->append(create<ast::AssignmentStatement>(lhs, rhs));
+  auto* body = create<ast::BlockStatement>(Source{});
+  body->append(create<ast::AssignmentStatement>(Source{}, lhs, rhs));
 
   ast::CaseSelectorList lit;
   lit.push_back(create<ast::SintLiteral>(Source{}, &i32, 3));
-  ast::CaseStatement cse(lit, body);
+  ast::CaseStatement cse(Source{}, lit, body);
 
   EXPECT_TRUE(td()->DetermineResultType(&cse));
   ASSERT_NE(lhs->result_type(), nullptr);
@@ -173,8 +173,8 @@ TEST_F(TypeDeterminerTest, Stmt_Block) {
   auto* rhs = create<ast::ScalarConstructorExpression>(
       Source{}, create<ast::FloatLiteral>(Source{}, &f32, 2.3f));
 
-  ast::BlockStatement block;
-  block.append(create<ast::AssignmentStatement>(lhs, rhs));
+  ast::BlockStatement block(Source{});
+  block.append(create<ast::AssignmentStatement>(Source{}, lhs, rhs));
 
   EXPECT_TRUE(td()->DetermineResultType(&block));
   ASSERT_NE(lhs->result_type(), nullptr);
@@ -192,10 +192,11 @@ TEST_F(TypeDeterminerTest, Stmt_Else) {
   auto* rhs = create<ast::ScalarConstructorExpression>(
       Source{}, create<ast::FloatLiteral>(Source{}, &f32, 2.3f));
 
-  auto* body = create<ast::BlockStatement>();
-  body->append(create<ast::AssignmentStatement>(lhs, rhs));
+  auto* body = create<ast::BlockStatement>(Source{});
+  body->append(create<ast::AssignmentStatement>(Source{}, lhs, rhs));
 
   ast::ElseStatement stmt(
+      Source{},
       create<ast::ScalarConstructorExpression>(
           Source{}, create<ast::SintLiteral>(Source{}, &i32, 3)),
       body);
@@ -218,10 +219,12 @@ TEST_F(TypeDeterminerTest, Stmt_If) {
   auto* else_rhs = create<ast::ScalarConstructorExpression>(
       Source{}, create<ast::FloatLiteral>(Source{}, &f32, 2.3f));
 
-  auto* else_body = create<ast::BlockStatement>();
-  else_body->append(create<ast::AssignmentStatement>(else_lhs, else_rhs));
+  auto* else_body = create<ast::BlockStatement>(Source{});
+  else_body->append(
+      create<ast::AssignmentStatement>(Source{}, else_lhs, else_rhs));
 
   auto* else_stmt = create<ast::ElseStatement>(
+      Source{},
       create<ast::ScalarConstructorExpression>(
           Source{}, create<ast::SintLiteral>(Source{}, &i32, 3)),
       else_body);
@@ -231,8 +234,8 @@ TEST_F(TypeDeterminerTest, Stmt_If) {
   auto* rhs = create<ast::ScalarConstructorExpression>(
       Source{}, create<ast::FloatLiteral>(Source{}, &f32, 2.3f));
 
-  auto* body = create<ast::BlockStatement>();
-  body->append(create<ast::AssignmentStatement>(lhs, rhs));
+  auto* body = create<ast::BlockStatement>(Source{});
+  body->append(create<ast::AssignmentStatement>(Source{}, lhs, rhs));
 
   ast::IfStatement stmt(
       Source{},
@@ -262,19 +265,19 @@ TEST_F(TypeDeterminerTest, Stmt_Loop) {
   auto* body_rhs = create<ast::ScalarConstructorExpression>(
       Source{}, create<ast::FloatLiteral>(Source{}, &f32, 2.3f));
 
-  auto* body = create<ast::BlockStatement>();
-  body->append(create<ast::AssignmentStatement>(body_lhs, body_rhs));
+  auto* body = create<ast::BlockStatement>(Source{});
+  body->append(create<ast::AssignmentStatement>(Source{}, body_lhs, body_rhs));
 
   auto* continuing_lhs = create<ast::ScalarConstructorExpression>(
       Source{}, create<ast::SintLiteral>(Source{}, &i32, 2));
   auto* continuing_rhs = create<ast::ScalarConstructorExpression>(
       Source{}, create<ast::FloatLiteral>(Source{}, &f32, 2.3f));
 
-  auto* continuing = create<ast::BlockStatement>();
-  continuing->append(
-      create<ast::AssignmentStatement>(continuing_lhs, continuing_rhs));
+  auto* continuing = create<ast::BlockStatement>(Source{});
+  continuing->append(create<ast::AssignmentStatement>(Source{}, continuing_lhs,
+                                                      continuing_rhs));
 
-  ast::LoopStatement stmt(body, continuing);
+  ast::LoopStatement stmt(Source{}, body, continuing);
 
   EXPECT_TRUE(td()->DetermineResultType(&stmt));
   ASSERT_NE(body_lhs->result_type(), nullptr);
@@ -315,16 +318,17 @@ TEST_F(TypeDeterminerTest, Stmt_Switch) {
   auto* rhs = create<ast::ScalarConstructorExpression>(
       Source{}, create<ast::FloatLiteral>(Source{}, &f32, 2.3f));
 
-  auto* body = create<ast::BlockStatement>();
-  body->append(create<ast::AssignmentStatement>(lhs, rhs));
+  auto* body = create<ast::BlockStatement>(Source{});
+  body->append(create<ast::AssignmentStatement>(Source{}, lhs, rhs));
 
   ast::CaseSelectorList lit;
   lit.push_back(create<ast::SintLiteral>(Source{}, &i32, 3));
 
   ast::CaseStatementList cases;
-  cases.push_back(create<ast::CaseStatement>(lit, body));
+  cases.push_back(create<ast::CaseStatement>(Source{}, lit, body));
 
   ast::SwitchStatement stmt(
+      Source{},
       create<ast::ScalarConstructorExpression>(
           Source{}, create<ast::SintLiteral>(Source{}, &i32, 2)),
       cases);
@@ -344,7 +348,7 @@ TEST_F(TypeDeterminerTest, Stmt_Call) {
 
   ast::VariableList params;
   auto* func = create<ast::Function>(Source{}, "my_func", params, &f32,
-                                     create<ast::BlockStatement>(),
+                                     create<ast::BlockStatement>(Source{}),
                                      ast::FunctionDecorationList{});
   mod->AddFunction(func);
 
@@ -356,7 +360,7 @@ TEST_F(TypeDeterminerTest, Stmt_Call) {
       Source{}, create<ast::IdentifierExpression>(Source{}, "my_func"),
       call_params);
 
-  ast::CallStatement call(expr);
+  ast::CallStatement call(Source{}, expr);
   EXPECT_TRUE(td()->DetermineResultType(&call));
   ASSERT_NE(expr->result_type(), nullptr);
   EXPECT_TRUE(expr->result_type()->Is<ast::type::F32>());
@@ -373,15 +377,15 @@ TEST_F(TypeDeterminerTest, Stmt_Call_undeclared) {
                                       Source{Source::Location{12, 34}}, "func"),
                                   call_params);
   ast::VariableList params0;
-  auto* main_body = create<ast::BlockStatement>();
-  main_body->append(create<ast::CallStatement>(call_expr));
+  auto* main_body = create<ast::BlockStatement>(Source{});
+  main_body->append(create<ast::CallStatement>(Source{}, call_expr));
   main_body->append(create<ast::ReturnStatement>(Source{}));
   auto* func_main =
       create<ast::Function>(Source{}, "main", params0, &f32, main_body,
                             ast::FunctionDecorationList{});
   mod->AddFunction(func_main);
 
-  auto* body = create<ast::BlockStatement>();
+  auto* body = create<ast::BlockStatement>(Source{});
   body->append(create<ast::ReturnStatement>(Source{}));
   auto* func = create<ast::Function>(Source{}, "func", params0, &f32, body,
                                      ast::FunctionDecorationList{});
@@ -406,7 +410,7 @@ TEST_F(TypeDeterminerTest, Stmt_VariableDecl) {
       ast::VariableDecorationList{});                    // decorations
   auto* init = var->constructor();
 
-  ast::VariableDeclStatement decl(var);
+  ast::VariableDeclStatement decl(Source{}, var);
 
   EXPECT_TRUE(td()->DetermineResultType(&decl));
   ASSERT_NE(init->result_type(), nullptr);
@@ -647,7 +651,7 @@ TEST_F(TypeDeterminerTest, Expr_Call) {
 
   ast::VariableList params;
   auto* func = create<ast::Function>(Source{}, "my_func", params, &f32,
-                                     create<ast::BlockStatement>(),
+                                     create<ast::BlockStatement>(Source{}),
                                      ast::FunctionDecorationList{});
   mod->AddFunction(func);
 
@@ -668,7 +672,7 @@ TEST_F(TypeDeterminerTest, Expr_Call_WithParams) {
 
   ast::VariableList params;
   auto* func = create<ast::Function>(Source{}, "my_func", params, &f32,
-                                     create<ast::BlockStatement>(),
+                                     create<ast::BlockStatement>(Source{}),
                                      ast::FunctionDecorationList{});
   mod->AddFunction(func);
 
@@ -815,10 +819,10 @@ TEST_F(TypeDeterminerTest, Expr_Identifier_FunctionVariable_Const) {
                             nullptr,                         // constructor
                             ast::VariableDecorationList{});  // decorations
 
-  auto* body = create<ast::BlockStatement>();
-  body->append(create<ast::VariableDeclStatement>(var));
+  auto* body = create<ast::BlockStatement>(Source{});
+  body->append(create<ast::VariableDeclStatement>(Source{}, var));
   body->append(create<ast::AssignmentStatement>(
-      my_var, create<ast::IdentifierExpression>(Source{}, "my_var")));
+      Source{}, my_var, create<ast::IdentifierExpression>(Source{}, "my_var")));
 
   ast::Function f(Source{}, "my_func", {}, &f32, body,
                   ast::FunctionDecorationList{});
@@ -834,8 +838,9 @@ TEST_F(TypeDeterminerTest, Expr_Identifier_FunctionVariable) {
 
   auto* my_var = create<ast::IdentifierExpression>(Source{}, "my_var");
 
-  auto* body = create<ast::BlockStatement>();
+  auto* body = create<ast::BlockStatement>(Source{});
   body->append(create<ast::VariableDeclStatement>(
+      Source{},
       create<ast::Variable>(Source{},                          // source
                             "my_var",                          // name
                             ast::StorageClass::kNone,          // storage_class
@@ -845,7 +850,7 @@ TEST_F(TypeDeterminerTest, Expr_Identifier_FunctionVariable) {
                             ast::VariableDecorationList{})));  // decorations
 
   body->append(create<ast::AssignmentStatement>(
-      my_var, create<ast::IdentifierExpression>(Source{}, "my_var")));
+      Source{}, my_var, create<ast::IdentifierExpression>(Source{}, "my_var")));
 
   ast::Function f(Source{}, "my_func", {}, &f32, body,
                   ast::FunctionDecorationList{});
@@ -866,8 +871,9 @@ TEST_F(TypeDeterminerTest, Expr_Identifier_Function_Ptr) {
 
   auto* my_var = create<ast::IdentifierExpression>(Source{}, "my_var");
 
-  auto* body = create<ast::BlockStatement>();
+  auto* body = create<ast::BlockStatement>(Source{});
   body->append(create<ast::VariableDeclStatement>(
+      Source{},
       create<ast::Variable>(Source{},                          // source
                             "my_var",                          // name
                             ast::StorageClass::kNone,          // storage_class
@@ -877,7 +883,7 @@ TEST_F(TypeDeterminerTest, Expr_Identifier_Function_Ptr) {
                             ast::VariableDecorationList{})));  // decorations
 
   body->append(create<ast::AssignmentStatement>(
-      my_var, create<ast::IdentifierExpression>(Source{}, "my_var")));
+      Source{}, my_var, create<ast::IdentifierExpression>(Source{}, "my_var")));
 
   ast::Function f(Source{}, "my_func", {}, &f32, body,
                   ast::FunctionDecorationList{});
@@ -897,7 +903,7 @@ TEST_F(TypeDeterminerTest, Expr_Identifier_Function) {
 
   ast::VariableList params;
   auto* func = create<ast::Function>(Source{}, "my_func", params, &f32,
-                                     create<ast::BlockStatement>(),
+                                     create<ast::BlockStatement>(Source{}),
                                      ast::FunctionDecorationList{});
   mod->AddFunction(func);
 
@@ -966,18 +972,18 @@ TEST_F(TypeDeterminerTest, Function_RegisterInputOutputVariables) {
   mod->AddGlobalVariable(priv_var);
 
   ast::VariableList params;
-  auto* body = create<ast::BlockStatement>();
+  auto* body = create<ast::BlockStatement>(Source{});
   body->append(create<ast::AssignmentStatement>(
-      create<ast::IdentifierExpression>(Source{}, "out_var"),
+      Source{}, create<ast::IdentifierExpression>(Source{}, "out_var"),
       create<ast::IdentifierExpression>(Source{}, "in_var")));
   body->append(create<ast::AssignmentStatement>(
-      create<ast::IdentifierExpression>(Source{}, "wg_var"),
+      Source{}, create<ast::IdentifierExpression>(Source{}, "wg_var"),
       create<ast::IdentifierExpression>(Source{}, "wg_var")));
   body->append(create<ast::AssignmentStatement>(
-      create<ast::IdentifierExpression>(Source{}, "sb_var"),
+      Source{}, create<ast::IdentifierExpression>(Source{}, "sb_var"),
       create<ast::IdentifierExpression>(Source{}, "sb_var")));
   body->append(create<ast::AssignmentStatement>(
-      create<ast::IdentifierExpression>(Source{}, "priv_var"),
+      Source{}, create<ast::IdentifierExpression>(Source{}, "priv_var"),
       create<ast::IdentifierExpression>(Source{}, "priv_var")));
   auto* func = create<ast::Function>(Source{}, "my_func", params, &f32, body,
                                      ast::FunctionDecorationList{});
@@ -1046,18 +1052,18 @@ TEST_F(TypeDeterminerTest, Function_RegisterInputOutputVariables_SubFunction) {
   mod->AddGlobalVariable(wg_var);
   mod->AddGlobalVariable(priv_var);
 
-  auto* body = create<ast::BlockStatement>();
+  auto* body = create<ast::BlockStatement>(Source{});
   body->append(create<ast::AssignmentStatement>(
-      create<ast::IdentifierExpression>(Source{}, "out_var"),
+      Source{}, create<ast::IdentifierExpression>(Source{}, "out_var"),
       create<ast::IdentifierExpression>(Source{}, "in_var")));
   body->append(create<ast::AssignmentStatement>(
-      create<ast::IdentifierExpression>(Source{}, "wg_var"),
+      Source{}, create<ast::IdentifierExpression>(Source{}, "wg_var"),
       create<ast::IdentifierExpression>(Source{}, "wg_var")));
   body->append(create<ast::AssignmentStatement>(
-      create<ast::IdentifierExpression>(Source{}, "sb_var"),
+      Source{}, create<ast::IdentifierExpression>(Source{}, "sb_var"),
       create<ast::IdentifierExpression>(Source{}, "sb_var")));
   body->append(create<ast::AssignmentStatement>(
-      create<ast::IdentifierExpression>(Source{}, "priv_var"),
+      Source{}, create<ast::IdentifierExpression>(Source{}, "priv_var"),
       create<ast::IdentifierExpression>(Source{}, "priv_var")));
   ast::VariableList params;
   auto* func = create<ast::Function>(Source{}, "my_func", params, &f32, body,
@@ -1065,9 +1071,9 @@ TEST_F(TypeDeterminerTest, Function_RegisterInputOutputVariables_SubFunction) {
 
   mod->AddFunction(func);
 
-  body = create<ast::BlockStatement>();
+  body = create<ast::BlockStatement>(Source{});
   body->append(create<ast::AssignmentStatement>(
-      create<ast::IdentifierExpression>(Source{}, "out_var"),
+      Source{}, create<ast::IdentifierExpression>(Source{}, "out_var"),
       create<ast::CallExpression>(
           Source{}, create<ast::IdentifierExpression>(Source{}, "my_func"),
           ast::ExpressionList{})));
@@ -1100,10 +1106,10 @@ TEST_F(TypeDeterminerTest, Function_NotRegisterFunctionVariable) {
                             nullptr,                         // constructor
                             ast::VariableDecorationList{});  // decorations
 
-  auto* body = create<ast::BlockStatement>();
-  body->append(create<ast::VariableDeclStatement>(var));
+  auto* body = create<ast::BlockStatement>(Source{});
+  body->append(create<ast::VariableDeclStatement>(Source{}, var));
   body->append(create<ast::AssignmentStatement>(
-      create<ast::IdentifierExpression>(Source{}, "var"),
+      Source{}, create<ast::IdentifierExpression>(Source{}, "var"),
       create<ast::ScalarConstructorExpression>(
           Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.f))));
 
@@ -2676,9 +2682,9 @@ TEST_F(TypeDeterminerTest, StorageClass_SetsIfMissing) {
                             false,                           // is_const
                             nullptr,                         // constructor
                             ast::VariableDecorationList{});  // decorations
-  auto* stmt = create<ast::VariableDeclStatement>(var);
+  auto* stmt = create<ast::VariableDeclStatement>(Source{}, var);
 
-  auto* body = create<ast::BlockStatement>();
+  auto* body = create<ast::BlockStatement>(Source{});
   body->append(stmt);
   auto* func = create<ast::Function>(Source{}, "func", ast::VariableList{},
                                      &i32, body, ast::FunctionDecorationList{});
@@ -2700,9 +2706,9 @@ TEST_F(TypeDeterminerTest, StorageClass_DoesNotSetOnConst) {
                             true,                            // is_const
                             nullptr,                         // constructor
                             ast::VariableDecorationList{});  // decorations
-  auto* stmt = create<ast::VariableDeclStatement>(var);
+  auto* stmt = create<ast::VariableDeclStatement>(Source{}, var);
 
-  auto* body = create<ast::BlockStatement>();
+  auto* body = create<ast::BlockStatement>(Source{});
   body->append(stmt);
   auto* func = create<ast::Function>(Source{}, "func", ast::VariableList{},
                                      &i32, body, ast::FunctionDecorationList{});
@@ -2724,9 +2730,9 @@ TEST_F(TypeDeterminerTest, StorageClass_NonFunctionClassError) {
                             false,                           // is_const
                             nullptr,                         // constructor
                             ast::VariableDecorationList{});  // decorations
-  auto* stmt = create<ast::VariableDeclStatement>(var);
+  auto* stmt = create<ast::VariableDeclStatement>(Source{}, var);
 
-  auto* body = create<ast::BlockStatement>();
+  auto* body = create<ast::BlockStatement>(Source{});
   body->append(stmt);
   auto* func = create<ast::Function>(Source{}, "func", ast::VariableList{},
                                      &i32, body, ast::FunctionDecorationList{});
@@ -4953,36 +4959,36 @@ TEST_F(TypeDeterminerTest, Function_EntryPoints_StageDecoration) {
   // ep_2 -> {}
 
   ast::VariableList params;
-  auto* body = create<ast::BlockStatement>();
+  auto* body = create<ast::BlockStatement>(Source{});
   auto* func_b = create<ast::Function>(Source{}, "b", params, &f32, body,
                                        ast::FunctionDecorationList{});
 
-  body = create<ast::BlockStatement>();
+  body = create<ast::BlockStatement>(Source{});
   body->append(create<ast::AssignmentStatement>(
-      create<ast::IdentifierExpression>(Source{}, "second"),
+      Source{}, create<ast::IdentifierExpression>(Source{}, "second"),
       create<ast::CallExpression>(
           Source{}, create<ast::IdentifierExpression>(Source{}, "b"),
           ast::ExpressionList{})));
   auto* func_c = create<ast::Function>(Source{}, "c", params, &f32, body,
                                        ast::FunctionDecorationList{});
 
-  body = create<ast::BlockStatement>();
+  body = create<ast::BlockStatement>(Source{});
   body->append(create<ast::AssignmentStatement>(
-      create<ast::IdentifierExpression>(Source{}, "first"),
+      Source{}, create<ast::IdentifierExpression>(Source{}, "first"),
       create<ast::CallExpression>(
           Source{}, create<ast::IdentifierExpression>(Source{}, "c"),
           ast::ExpressionList{})));
   auto* func_a = create<ast::Function>(Source{}, "a", params, &f32, body,
                                        ast::FunctionDecorationList{});
 
-  body = create<ast::BlockStatement>();
+  body = create<ast::BlockStatement>(Source{});
   body->append(create<ast::AssignmentStatement>(
-      create<ast::IdentifierExpression>(Source{}, "call_a"),
+      Source{}, create<ast::IdentifierExpression>(Source{}, "call_a"),
       create<ast::CallExpression>(
           Source{}, create<ast::IdentifierExpression>(Source{}, "a"),
           ast::ExpressionList{})));
   body->append(create<ast::AssignmentStatement>(
-      create<ast::IdentifierExpression>(Source{}, "call_b"),
+      Source{}, create<ast::IdentifierExpression>(Source{}, "call_b"),
       create<ast::CallExpression>(
           Source{}, create<ast::IdentifierExpression>(Source{}, "b"),
           ast::ExpressionList{})));
@@ -4992,9 +4998,9 @@ TEST_F(TypeDeterminerTest, Function_EntryPoints_StageDecoration) {
           create<ast::StageDecoration>(ast::PipelineStage::kVertex, Source{}),
       });
 
-  body = create<ast::BlockStatement>();
+  body = create<ast::BlockStatement>(Source{});
   body->append(create<ast::AssignmentStatement>(
-      create<ast::IdentifierExpression>(Source{}, "call_c"),
+      Source{}, create<ast::IdentifierExpression>(Source{}, "call_c"),
       create<ast::CallExpression>(
           Source{}, create<ast::IdentifierExpression>(Source{}, "c"),
           ast::ExpressionList{})));
