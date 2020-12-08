@@ -84,7 +84,7 @@ TEST_F(VariableTest, IsValid_WithConstructor) {
              StorageClass::kNone,
              &t,
              false,
-             create<IdentifierExpression>("ident"),
+             create<IdentifierExpression>(Source{}, "ident"),
              ast::VariableDecorationList{}};
   EXPECT_TRUE(v.IsValid());
 }
@@ -115,7 +115,7 @@ TEST_F(VariableTest, IsValid_InvalidConstructor) {
              StorageClass::kNone,
              &t,
              false,
-             create<IdentifierExpression>(""),
+             create<IdentifierExpression>(Source{}, ""),
              ast::VariableDecorationList{}};
   EXPECT_FALSE(v.IsValid());
 }
@@ -162,12 +162,13 @@ TEST_F(VariableTest, ConstantId) {
 
 TEST_F(VariableTest, Decorated_to_str) {
   type::F32 t;
-  auto* var = create<Variable>(Source{}, "my_var", StorageClass::kFunction, &t,
-                               false, create<IdentifierExpression>("expr"),
-                               VariableDecorationList{
-                                   create<BindingDecoration>(2, Source{}),
-                                   create<SetDecoration>(1, Source{}),
-                               });
+  auto* var =
+      create<Variable>(Source{}, "my_var", StorageClass::kFunction, &t, false,
+                       create<IdentifierExpression>(Source{}, "expr"),
+                       VariableDecorationList{
+                           create<BindingDecoration>(2, Source{}),
+                           create<SetDecoration>(1, Source{}),
+                       });
 
   std::ostringstream out;
   var->to_str(out, 2);

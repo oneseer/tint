@@ -22,9 +22,6 @@ TINT_INSTANTIATE_CLASS_ID(tint::ast::IdentifierExpression);
 namespace tint {
 namespace ast {
 
-IdentifierExpression::IdentifierExpression(const std::string& name)
-    : Base(), name_(name) {}
-
 IdentifierExpression::IdentifierExpression(const Source& source,
                                            const std::string& name)
     : Base(source), name_(name) {}

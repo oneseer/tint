@@ -1544,7 +1544,7 @@ TEST_P(IntrinsicTextureTest, Call) {
   ASSERT_TRUE(b.GenerateGlobalVariable(tex)) << b.error();
   ASSERT_TRUE(b.GenerateGlobalVariable(sampler)) << b.error();
 
-  ast::CallExpression call{Expr(param.function), param.args(this)};
+  ast::CallExpression call{Source{}, Expr(param.function), param.args(this)};
 
   EXPECT_TRUE(td.DetermineResultType(&call)) << td.error();
   EXPECT_EQ(b.GenerateExpression(&call), 8u) << b.error();

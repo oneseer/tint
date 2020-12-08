@@ -84,11 +84,11 @@ TEST_F(HlslGeneratorImplTest_EntryPoint,
   ast::VariableList params;
   auto* body = create<ast::BlockStatement>();
   body->append(create<ast::AssignmentStatement>(
-      create<ast::IdentifierExpression>("foo"),
-      create<ast::IdentifierExpression>("foo")));
+      create<ast::IdentifierExpression>(Source{}, "foo"),
+      create<ast::IdentifierExpression>(Source{}, "foo")));
   body->append(create<ast::AssignmentStatement>(
-      create<ast::IdentifierExpression>("bar"),
-      create<ast::IdentifierExpression>("bar")));
+      create<ast::IdentifierExpression>(Source{}, "bar"),
+      create<ast::IdentifierExpression>(Source{}, "bar")));
 
   auto* func = create<ast::Function>(
       Source{}, "vtx_main", params, &f32, body,
@@ -157,11 +157,11 @@ TEST_F(HlslGeneratorImplTest_EntryPoint,
 
   auto* body = create<ast::BlockStatement>();
   body->append(create<ast::AssignmentStatement>(
-      create<ast::IdentifierExpression>("foo"),
-      create<ast::IdentifierExpression>("foo")));
+      create<ast::IdentifierExpression>(Source{}, "foo"),
+      create<ast::IdentifierExpression>(Source{}, "foo")));
   body->append(create<ast::AssignmentStatement>(
-      create<ast::IdentifierExpression>("bar"),
-      create<ast::IdentifierExpression>("bar")));
+      create<ast::IdentifierExpression>(Source{}, "bar"),
+      create<ast::IdentifierExpression>(Source{}, "bar")));
 
   auto* func = create<ast::Function>(
       Source{}, "vtx_main", params, &f32, body,
@@ -230,11 +230,11 @@ TEST_F(HlslGeneratorImplTest_EntryPoint,
 
   auto* body = create<ast::BlockStatement>();
   body->append(create<ast::AssignmentStatement>(
-      create<ast::IdentifierExpression>("foo"),
-      create<ast::IdentifierExpression>("foo")));
+      create<ast::IdentifierExpression>(Source{}, "foo"),
+      create<ast::IdentifierExpression>(Source{}, "foo")));
   body->append(create<ast::AssignmentStatement>(
-      create<ast::IdentifierExpression>("bar"),
-      create<ast::IdentifierExpression>("bar")));
+      create<ast::IdentifierExpression>(Source{}, "bar"),
+      create<ast::IdentifierExpression>(Source{}, "bar")));
 
   auto* func = create<ast::Function>(
       Source{}, "main", params, &f32, body,
@@ -302,11 +302,11 @@ TEST_F(HlslGeneratorImplTest_EntryPoint,
   ast::VariableList params;
   auto* body = create<ast::BlockStatement>();
   body->append(create<ast::AssignmentStatement>(
-      create<ast::IdentifierExpression>("foo"),
-      create<ast::IdentifierExpression>("foo")));
+      create<ast::IdentifierExpression>(Source{}, "foo"),
+      create<ast::IdentifierExpression>(Source{}, "foo")));
   body->append(create<ast::AssignmentStatement>(
-      create<ast::IdentifierExpression>("bar"),
-      create<ast::IdentifierExpression>("bar")));
+      create<ast::IdentifierExpression>(Source{}, "bar"),
+      create<ast::IdentifierExpression>(Source{}, "bar")));
 
   auto* func = create<ast::Function>(
       Source{}, "main", params, &f32, body,
@@ -371,11 +371,11 @@ TEST_F(HlslGeneratorImplTest_EntryPoint,
   ast::VariableList params;
   auto* body = create<ast::BlockStatement>();
   body->append(create<ast::AssignmentStatement>(
-      create<ast::IdentifierExpression>("foo"),
-      create<ast::IdentifierExpression>("foo")));
+      create<ast::IdentifierExpression>(Source{}, "foo"),
+      create<ast::IdentifierExpression>(Source{}, "foo")));
   body->append(create<ast::AssignmentStatement>(
-      create<ast::IdentifierExpression>("bar"),
-      create<ast::IdentifierExpression>("bar")));
+      create<ast::IdentifierExpression>(Source{}, "bar"),
+      create<ast::IdentifierExpression>(Source{}, "bar")));
 
   auto* func = create<ast::Function>(
       Source{}, "main", params, &f32, body,
@@ -435,11 +435,11 @@ TEST_F(HlslGeneratorImplTest_EntryPoint,
   ast::VariableList params;
   auto* body = create<ast::BlockStatement>();
   body->append(create<ast::AssignmentStatement>(
-      create<ast::IdentifierExpression>("foo"),
-      create<ast::IdentifierExpression>("foo")));
+      create<ast::IdentifierExpression>(Source{}, "foo"),
+      create<ast::IdentifierExpression>(Source{}, "foo")));
   body->append(create<ast::AssignmentStatement>(
-      create<ast::IdentifierExpression>("bar"),
-      create<ast::IdentifierExpression>("bar")));
+      create<ast::IdentifierExpression>(Source{}, "bar"),
+      create<ast::IdentifierExpression>(Source{}, "bar")));
 
   auto* func = create<ast::Function>(
       Source{}, "main", params, &f32, body,
@@ -506,10 +506,10 @@ TEST_F(HlslGeneratorImplTest_EntryPoint,
   ast::VariableList params;
   auto* body = create<ast::BlockStatement>();
   body->append(create<ast::AssignmentStatement>(
-      create<ast::IdentifierExpression>("depth"),
+      create<ast::IdentifierExpression>(Source{}, "depth"),
       create<ast::MemberAccessorExpression>(
-          create<ast::IdentifierExpression>("coord"),
-          create<ast::IdentifierExpression>("x"))));
+          Source{}, create<ast::IdentifierExpression>(Source{}, "coord"),
+          create<ast::IdentifierExpression>(Source{}, "x"))));
 
   auto* func = create<ast::Function>(
       Source{}, "main", params, &void_type, body,
