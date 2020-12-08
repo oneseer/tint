@@ -16,6 +16,24 @@
       "message": "Dan, shall we add project-dawn-tryjob-access as a subgroup of project-tint-tryjobs-access (and vice versa if that\u0027s allowed)?",
       "revId": "94a965e452a8c3fdcc16507b24f19dab2a9014c1",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfd0b59a_85570e5d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-12-08T14:55:40Z",
+      "side": 1,
+      "message": "Done, I added dawn-tryjob-access as a subgroup of tint-tryjob-access. I think it\u0027s fine to have tint inherit dawn, I didn\u0027t want to try the other way as I didn\u0027t want to introduce a cycle in the graph, heh.",
+      "parentUuid": "e024c075_9d46e7b8",
+      "revId": "94a965e452a8c3fdcc16507b24f19dab2a9014c1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
