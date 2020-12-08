@@ -2889,7 +2889,7 @@ INSTANTIATE_TEST_SUITE_P(
     SpvParserTest_ImageAccessTest,
     ::testing::ValuesIn(std::vector<ImageAccessCase>{
         // OpImageFetch with no extra params
-        {"%float 2D 0 0 0 1 Rgba32f", "%99 = OpImageFetch %v4float %im %vu12",
+        {"%float 2D 0 0 0 1 Unknown", "%99 = OpImageFetch %v4float %im %vu12",
          R"(DecoratedVariable{
     Decorations{
       SetDecoration{2}
@@ -2916,7 +2916,7 @@ INSTANTIATE_TEST_SUITE_P(
       }
     })"},
         // OpImageFetch with ConstOffset
-        {"%float 2D 0 0 0 1 Rgba32f",
+        {"%float 2D 0 0 0 1 Unknown",
          "%99 = OpImageFetch %v4float %im %vu12 ConstOffset %offsets2d",
          R"(DecoratedVariable{
     Decorations{
@@ -2940,6 +2940,157 @@ INSTANTIATE_TEST_SUITE_P(
               Identifier[not set]{vu12}
               Identifier[not set]{offsets2d}
             )
+          }
+        }
+      }
+    })"}}));
+
+INSTANTIATE_TEST_SUITE_P(
+    ConvertResultSignedness,
+    SpvParserTest_ImageAccessTest,
+    ::testing::ValuesIn(std::vector<ImageAccessCase>{
+        // Any of the sampling, reading, or fetching use the same codepath.
+        // We'll test with OpImageFetch.
+
+        // Valid SPIR-V only has:
+        //      float scalar sampled type vs. floating result
+        //      integral scalar sampled type vs. integral result
+
+        // OpImageFetch requires no conversion, float -> v4float
+        {"%float 2D 0 0 0 1 Unknown", "%99 = OpImageFetch %v4float %im %vu12",
+         R"(DecoratedVariable{
+    Decorations{
+      SetDecoration{2}
+      BindingDecoration{1}
+    }
+    x_20
+    uniform_constant
+    __sampled_texture_2d__f32
+  })",
+         R"(VariableDeclStatement{
+      VariableConst{
+        x_99
+        none
+        __vec_4__f32
+        {
+          Call[not set]{
+            Identifier[not set]{textureLoad}
+            (
+              Identifier[not set]{x_20}
+              Identifier[not set]{vu12}
+            )
+          }
+        }
+      }
+    })"},
+        // OpImageFetch requires no conversion, uint -> v4uint
+        {"%uint 2D 0 0 0 1 Unknown", "%99 = OpImageFetch %v4uint %im %vu12",
+         R"(DecoratedVariable{
+    Decorations{
+      SetDecoration{2}
+      BindingDecoration{1}
+    }
+    x_20
+    uniform_constant
+    __sampled_texture_2d__u32
+  })",
+         R"(VariableDeclStatement{
+      VariableConst{
+        x_99
+        none
+        __vec_4__u32
+        {
+          Call[not set]{
+            Identifier[not set]{textureLoad}
+            (
+              Identifier[not set]{x_20}
+              Identifier[not set]{vu12}
+            )
+          }
+        }
+      }
+    })"},
+        // OpImageFetch requires conversion, uint -> v4int
+        {"%uint 2D 0 0 0 1 Unknown", "%99 = OpImageFetch %v4int %im %vu12",
+         R"(DecoratedVariable{
+    Decorations{
+      SetDecoration{2}
+      BindingDecoration{1}
+    }
+    x_20
+    uniform_constant
+    __sampled_texture_2d__u32
+  })",
+         R"(VariableDeclStatement{
+      VariableConst{
+        x_99
+        none
+        __vec_4__i32
+        {
+          Bitcast[not set]<__vec_4__i32>{
+            Call[not set]{
+              Identifier[not set]{textureLoad}
+              (
+                Identifier[not set]{x_20}
+                Identifier[not set]{vu12}
+              )
+            }
+          }
+        }
+      }
+    })"},
+        // OpImageFetch requires no conversion, int -> v4int
+        {"%int 2D 0 0 0 1 Unknown", "%99 = OpImageFetch %v4int %im %vu12",
+         R"(DecoratedVariable{
+    Decorations{
+      SetDecoration{2}
+      BindingDecoration{1}
+    }
+    x_20
+    uniform_constant
+    __sampled_texture_2d__i32
+  })",
+         R"(VariableDeclStatement{
+      VariableConst{
+        x_99
+        none
+        __vec_4__i32
+        {
+          Call[not set]{
+            Identifier[not set]{textureLoad}
+            (
+              Identifier[not set]{x_20}
+              Identifier[not set]{vu12}
+            )
+          }
+        }
+      }
+    })"},
+        // OpImageFetch requires conversion, int -> v4uint
+        {"%int 2D 0 0 0 1 Unknown", "%99 = OpImageFetch %v4uint %im %vu12",
+         R"(DecoratedVariable{
+    Decorations{
+      SetDecoration{2}
+      BindingDecoration{1}
+    }
+    x_20
+    uniform_constant
+    __sampled_texture_2d__i32
+  })",
+         R"(VariableDeclStatement{
+      VariableConst{
+        x_99
+        none
+        __vec_4__u32
+        {
+          Bitcast[not set]<__vec_4__u32>{
+            Call[not set]{
+              Identifier[not set]{textureLoad}
+              (
+                Identifier[not set]{x_20}
+                Identifier[not set]{vu12}
+              )
+            }
           }
         }
       }
@@ -3297,27 +3448,28 @@ INSTANTIATE_TEST_SUITE_P(Good_CubeArray,
 }
 )"}}}));
 
-INSTANTIATE_TEST_SUITE_P(BadInstructions,
-                         SpvParserTest_ImageCoordsTest,
-                         ::testing::ValuesIn(std::vector<ImageCoordsCase>{
-                             {"%float 1D 0 0 0 1 Unknown",
-                              "OpNop",
-                              "internal error: not an image access "
-                              "instruction: OpNop",
-                              {}},
-                             {"%float 1D 0 0 0 1 Unknown",
-                              "%50 = OpCopyObject %float %float_1",
-                              "internal error: couldn't find image for "
-                              "%50 = OpCopyObject %9 %36",
-                              {}},
-                             {"%float 1D 0 0 0 1 Unknown",
-                              "OpStore %float_var %float_1",
-                              "invalid type for image or sampler "
-                              "variable: %1 = OpVariable %2 Function",
-                              {}},
-                             // An example with a missing coordinate
-                             // won't assemble, so we skip it.
-                         }));
+INSTANTIATE_TEST_SUITE_P(
+    BadInstructions,
+    SpvParserTest_ImageCoordsTest,
+    ::testing::ValuesIn(std::vector<ImageCoordsCase>{
+        {"%float 1D 0 0 0 1 Unknown",
+         "OpNop",
+         "internal error: not an image access "
+         "instruction: OpNop",
+         {}},
+        {"%float 1D 0 0 0 1 Unknown",
+         "%50 = OpCopyObject %float %float_1",
+         "internal error: couldn't find image for "
+         "%50 = OpCopyObject %9 %36",
+         {}},
+        {"%float 1D 0 0 0 1 Unknown",
+         "OpStore %float_var %float_1",
+         "invalid type for image or sampler "
+         "variable or function parameter: %1 = OpVariable %2 Function",
+         {}},
+        // An example with a missing coordinate
+        // won't assemble, so we skip it.
+    }));
 
 INSTANTIATE_TEST_SUITE_P(
     Bad_Coordinate,
