@@ -34,7 +34,7 @@ TEST_F(WgslGeneratorImplTest, Generate) {
 
   mod.AddFunction(create<ast::Function>(
       Source{}, "my_func", ast::VariableList{}, &void_type,
-      create<ast::BlockStatement>(), ast::FunctionDecorationList{}));
+      create<ast::BlockStatement>(Source{}), ast::FunctionDecorationList{}));
 
   ASSERT_TRUE(gen.Generate(mod)) << gen.error();
   EXPECT_EQ(gen.result(), R"(fn my_func() -> void {

@@ -82,12 +82,12 @@ TEST_F(HlslGeneratorImplTest_EntryPoint,
   mod.AddGlobalVariable(bar_var);
 
   ast::VariableList params;
-  auto* body = create<ast::BlockStatement>();
+  auto* body = create<ast::BlockStatement>(Source{});
   body->append(create<ast::AssignmentStatement>(
-      create<ast::IdentifierExpression>(Source{}, "foo"),
+      Source{}, create<ast::IdentifierExpression>(Source{}, "foo"),
       create<ast::IdentifierExpression>(Source{}, "foo")));
   body->append(create<ast::AssignmentStatement>(
-      create<ast::IdentifierExpression>(Source{}, "bar"),
+      Source{}, create<ast::IdentifierExpression>(Source{}, "bar"),
       create<ast::IdentifierExpression>(Source{}, "bar")));
 
   auto* func = create<ast::Function>(
@@ -155,12 +155,12 @@ TEST_F(HlslGeneratorImplTest_EntryPoint,
 
   ast::VariableList params;
 
-  auto* body = create<ast::BlockStatement>();
+  auto* body = create<ast::BlockStatement>(Source{});
   body->append(create<ast::AssignmentStatement>(
-      create<ast::IdentifierExpression>(Source{}, "foo"),
+      Source{}, create<ast::IdentifierExpression>(Source{}, "foo"),
       create<ast::IdentifierExpression>(Source{}, "foo")));
   body->append(create<ast::AssignmentStatement>(
-      create<ast::IdentifierExpression>(Source{}, "bar"),
+      Source{}, create<ast::IdentifierExpression>(Source{}, "bar"),
       create<ast::IdentifierExpression>(Source{}, "bar")));
 
   auto* func = create<ast::Function>(
@@ -228,12 +228,12 @@ TEST_F(HlslGeneratorImplTest_EntryPoint,
 
   ast::VariableList params;
 
-  auto* body = create<ast::BlockStatement>();
+  auto* body = create<ast::BlockStatement>(Source{});
   body->append(create<ast::AssignmentStatement>(
-      create<ast::IdentifierExpression>(Source{}, "foo"),
+      Source{}, create<ast::IdentifierExpression>(Source{}, "foo"),
       create<ast::IdentifierExpression>(Source{}, "foo")));
   body->append(create<ast::AssignmentStatement>(
-      create<ast::IdentifierExpression>(Source{}, "bar"),
+      Source{}, create<ast::IdentifierExpression>(Source{}, "bar"),
       create<ast::IdentifierExpression>(Source{}, "bar")));
 
   auto* func = create<ast::Function>(
@@ -300,12 +300,12 @@ TEST_F(HlslGeneratorImplTest_EntryPoint,
   mod.AddGlobalVariable(bar_var);
 
   ast::VariableList params;
-  auto* body = create<ast::BlockStatement>();
+  auto* body = create<ast::BlockStatement>(Source{});
   body->append(create<ast::AssignmentStatement>(
-      create<ast::IdentifierExpression>(Source{}, "foo"),
+      Source{}, create<ast::IdentifierExpression>(Source{}, "foo"),
       create<ast::IdentifierExpression>(Source{}, "foo")));
   body->append(create<ast::AssignmentStatement>(
-      create<ast::IdentifierExpression>(Source{}, "bar"),
+      Source{}, create<ast::IdentifierExpression>(Source{}, "bar"),
       create<ast::IdentifierExpression>(Source{}, "bar")));
 
   auto* func = create<ast::Function>(
@@ -369,12 +369,12 @@ TEST_F(HlslGeneratorImplTest_EntryPoint,
   mod.AddGlobalVariable(bar_var);
 
   ast::VariableList params;
-  auto* body = create<ast::BlockStatement>();
+  auto* body = create<ast::BlockStatement>(Source{});
   body->append(create<ast::AssignmentStatement>(
-      create<ast::IdentifierExpression>(Source{}, "foo"),
+      Source{}, create<ast::IdentifierExpression>(Source{}, "foo"),
       create<ast::IdentifierExpression>(Source{}, "foo")));
   body->append(create<ast::AssignmentStatement>(
-      create<ast::IdentifierExpression>(Source{}, "bar"),
+      Source{}, create<ast::IdentifierExpression>(Source{}, "bar"),
       create<ast::IdentifierExpression>(Source{}, "bar")));
 
   auto* func = create<ast::Function>(
@@ -433,12 +433,12 @@ TEST_F(HlslGeneratorImplTest_EntryPoint,
   mod.AddGlobalVariable(bar_var);
 
   ast::VariableList params;
-  auto* body = create<ast::BlockStatement>();
+  auto* body = create<ast::BlockStatement>(Source{});
   body->append(create<ast::AssignmentStatement>(
-      create<ast::IdentifierExpression>(Source{}, "foo"),
+      Source{}, create<ast::IdentifierExpression>(Source{}, "foo"),
       create<ast::IdentifierExpression>(Source{}, "foo")));
   body->append(create<ast::AssignmentStatement>(
-      create<ast::IdentifierExpression>(Source{}, "bar"),
+      Source{}, create<ast::IdentifierExpression>(Source{}, "bar"),
       create<ast::IdentifierExpression>(Source{}, "bar")));
 
   auto* func = create<ast::Function>(
@@ -504,9 +504,9 @@ TEST_F(HlslGeneratorImplTest_EntryPoint,
   mod.AddGlobalVariable(depth_var);
 
   ast::VariableList params;
-  auto* body = create<ast::BlockStatement>();
+  auto* body = create<ast::BlockStatement>(Source{});
   body->append(create<ast::AssignmentStatement>(
-      create<ast::IdentifierExpression>(Source{}, "depth"),
+      Source{}, create<ast::IdentifierExpression>(Source{}, "depth"),
       create<ast::MemberAccessorExpression>(
           Source{}, create<ast::IdentifierExpression>(Source{}, "coord"),
           create<ast::IdentifierExpression>(Source{}, "x"))));

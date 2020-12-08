@@ -42,7 +42,7 @@ TEST_F(BuilderTest, FunctionDecoration_Stage) {
   ast::type::Void void_type;
 
   ast::Function func(
-      Source{}, "main", {}, &void_type, create<ast::BlockStatement>(),
+      Source{}, "main", {}, &void_type, create<ast::BlockStatement>(Source{}),
       ast::FunctionDecorationList{
           create<ast::StageDecoration>(ast::PipelineStage::kVertex, Source{}),
       });
@@ -68,7 +68,7 @@ TEST_P(FunctionDecoration_StageTest, Emit) {
   ast::type::Void void_type;
 
   ast::Function func(Source{}, "main", {}, &void_type,
-                     create<ast::BlockStatement>(),
+                     create<ast::BlockStatement>(Source{}),
                      ast::FunctionDecorationList{
                          create<ast::StageDecoration>(params.stage, Source{}),
                      });
@@ -97,7 +97,7 @@ TEST_F(BuilderTest, FunctionDecoration_Stage_WithUnusedInterfaceIds) {
   ast::type::Void void_type;
 
   ast::Function func(
-      Source{}, "main", {}, &void_type, create<ast::BlockStatement>(),
+      Source{}, "main", {}, &void_type, create<ast::BlockStatement>(Source{}),
       ast::FunctionDecorationList{
           create<ast::StageDecoration>(ast::PipelineStage::kVertex, Source{}),
       });
@@ -161,16 +161,16 @@ TEST_F(BuilderTest, FunctionDecoration_Stage_WithUsedInterfaceIds) {
   ast::type::F32 f32;
   ast::type::Void void_type;
 
-  auto* body = create<ast::BlockStatement>();
+  auto* body = create<ast::BlockStatement>(Source{});
   body->append(create<ast::AssignmentStatement>(
-      create<ast::IdentifierExpression>(Source{}, "my_out"),
+      Source{}, create<ast::IdentifierExpression>(Source{}, "my_out"),
       create<ast::IdentifierExpression>(Source{}, "my_in")));
   body->append(create<ast::AssignmentStatement>(
-      create<ast::IdentifierExpression>(Source{}, "my_wg"),
+      Source{}, create<ast::IdentifierExpression>(Source{}, "my_wg"),
       create<ast::IdentifierExpression>(Source{}, "my_wg")));
   // Add duplicate usages so we show they don't get output multiple times.
   body->append(create<ast::AssignmentStatement>(
-      create<ast::IdentifierExpression>(Source{}, "my_out"),
+      Source{}, create<ast::IdentifierExpression>(Source{}, "my_out"),
       create<ast::IdentifierExpression>(Source{}, "my_in")));
 
   ast::Function func(
@@ -244,7 +244,7 @@ TEST_F(BuilderTest, FunctionDecoration_ExecutionMode_Fragment_OriginUpperLeft) {
   ast::type::Void void_type;
 
   ast::Function func(
-      Source{}, "main", {}, &void_type, create<ast::BlockStatement>(),
+      Source{}, "main", {}, &void_type, create<ast::BlockStatement>(Source{}),
       ast::FunctionDecorationList{
           create<ast::StageDecoration>(ast::PipelineStage::kFragment, Source{}),
       });
@@ -259,7 +259,7 @@ TEST_F(BuilderTest, FunctionDecoration_WorkgroupSize_Default) {
   ast::type::Void void_type;
 
   ast::Function func(
-      Source{}, "main", {}, &void_type, create<ast::BlockStatement>(),
+      Source{}, "main", {}, &void_type, create<ast::BlockStatement>(Source{}),
       ast::FunctionDecorationList{
           create<ast::StageDecoration>(ast::PipelineStage::kCompute, Source{}),
       });
@@ -274,7 +274,7 @@ TEST_F(BuilderTest, FunctionDecoration_WorkgroupSize) {
   ast::type::Void void_type;
 
   ast::Function func(
-      Source{}, "main", {}, &void_type, create<ast::BlockStatement>(),
+      Source{}, "main", {}, &void_type, create<ast::BlockStatement>(Source{}),
       ast::FunctionDecorationList{
           create<ast::WorkgroupDecoration>(2u, 4u, 6u, Source{}),
           create<ast::StageDecoration>(ast::PipelineStage::kCompute, Source{}),
@@ -290,13 +290,13 @@ TEST_F(BuilderTest, FunctionDecoration_ExecutionMode_MultipleFragment) {
   ast::type::Void void_type;
 
   ast::Function func1(
-      Source{}, "main1", {}, &void_type, create<ast::BlockStatement>(),
+      Source{}, "main1", {}, &void_type, create<ast::BlockStatement>(Source{}),
       ast::FunctionDecorationList{
           create<ast::StageDecoration>(ast::PipelineStage::kFragment, Source{}),
       });
 
   ast::Function func2(
-      Source{}, "main2", {}, &void_type, create<ast::BlockStatement>(),
+      Source{}, "main2", {}, &void_type, create<ast::BlockStatement>(Source{}),
       ast::FunctionDecorationList{
           create<ast::StageDecoration>(ast::PipelineStage::kFragment, Source{}),
       });
