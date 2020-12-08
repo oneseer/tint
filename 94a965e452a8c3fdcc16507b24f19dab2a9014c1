@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e024c075_9d46e7b8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2020-12-08T01:32:19Z",
+      "side": 1,
+      "message": "Dan, shall we add project-dawn-tryjob-access as a subgroup of project-tint-tryjobs-access (and vice versa if that\u0027s allowed)?",
+      "revId": "94a965e452a8c3fdcc16507b24f19dab2a9014c1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
