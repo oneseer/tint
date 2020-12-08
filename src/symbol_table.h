@@ -33,8 +33,10 @@ class SymbolTable {
   /// Destructor
   ~SymbolTable();
 
-  /// Move assignment
-  SymbolTable& operator=(SymbolTable&&);
+  /// Move assignment operator
+  /// @param other the symbol table to move assign
+  /// @returns the new symbol table
+  SymbolTable& operator=(SymbolTable&& other);
 
   /// Registers a name into the symbol table, returning the Symbol.
   /// @param name the name to register

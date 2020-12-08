@@ -165,6 +165,17 @@ class Module {
   /// previously generated symbol will be returned.
   Symbol RegisterSymbol(const std::string& name);
 
+  /// Returns the `name` for `sym`
+  /// @param sym the symbol to retrieve the name for
+  /// @returns the use provided `name` for the symbol
+  std::string SymbolToName(const Symbol sym) const;
+
+  /// Returns the stringified version of the symbol
+  /// @param sym the symbol to convert
+  /// @returns the string form of the symbol. Note, this is not the originally
+  /// registered `name` but instead a unique representation of that name.
+  std::string SymbolToStr(const Symbol sym) const;
+
  private:
   Module(const Module&) = delete;
 

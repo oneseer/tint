@@ -81,6 +81,14 @@ Symbol Module::RegisterSymbol(const std::string& name) {
   return symbol_table_.RegisterSymbol(name);
 }
 
+std::string Module::SymbolToStr(const Symbol sym) const {
+  return symbol_table_.SymbolToStr(sym);
+}
+
+std::string Module::SymbolToName(const Symbol sym) const {
+  return symbol_table_.NameFor(sym);
+}
+
 bool Module::IsValid() const {
   for (auto* var : global_variables_) {
     if (var == nullptr || !var->IsValid()) {
