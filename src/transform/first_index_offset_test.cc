@@ -58,9 +58,9 @@ struct ModuleBuilder : public ast::BuilderWithModule {
 
   ast::Function* AddFunction(const std::string& name,
                              ast::VariableList params = {}) {
-    auto* func = create<ast::Function>(Source{}, name, std::move(params),
-                                       ty.u32, create<ast::BlockStatement>(),
-                                       ast::FunctionDecorationList());
+    auto* func = create<ast::Function>(
+        Source{}, name, std::move(params), ty.u32,
+        create<ast::BlockStatement>(Source{}), ast::FunctionDecorationList());
     mod->AddFunction(func);
     return func;
   }

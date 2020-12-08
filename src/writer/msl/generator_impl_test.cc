@@ -52,7 +52,7 @@ TEST_F(MslGeneratorImplTest, Generate) {
 
   auto* func = create<ast::Function>(
       Source{}, "my_func", ast::VariableList{}, &void_type,
-      create<ast::BlockStatement>(),
+      create<ast::BlockStatement>(Source{}),
       ast::FunctionDecorationList{
           create<ast::StageDecoration>(ast::PipelineStage::kCompute, Source{}),
       });

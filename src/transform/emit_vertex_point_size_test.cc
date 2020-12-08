@@ -55,8 +55,8 @@ TEST_F(EmitVertexPointSizeTest, VertexStageBasic) {
       auto* block = create<ast::BlockStatement>(Source{});
 
       block->append(create<ast::VariableDeclStatement>(
-          Var("builtin_assignments_should_happen_before_this",
-              tint::ast::StorageClass::kFunction, ty.f32)));
+          Source{}, Var("builtin_assignments_should_happen_before_this",
+                        tint::ast::StorageClass::kFunction, ty.f32)));
 
       mod->AddFunction(
           create<ast::Function>(Source{}, "non_entry_a", ast::VariableList{},
