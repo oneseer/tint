@@ -639,7 +639,7 @@ TEST_F(IntrinsicBuilderTest, Call_GLSLMethod_WithLoad) {
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
 
   ast::Function func(Source{}, "a_func", {}, ty.void_,
-                     create<ast::BlockStatement>(),
+                     create<ast::BlockStatement>(Source{}),
                      ast::FunctionDecorationList{});
 
   ASSERT_TRUE(b.GenerateGlobalVariable(var)) << b.error();
@@ -673,7 +673,7 @@ TEST_P(Intrinsic_Builtin_SingleParam_Float_Test, Call_Scalar) {
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
 
   ast::Function func(Source{}, "a_func", {}, ty.void_,
-                     create<ast::BlockStatement>(),
+                     create<ast::BlockStatement>(Source{}),
                      ast::FunctionDecorationList{});
 
   ASSERT_TRUE(b.GenerateFunction(&func)) << b.error();
@@ -701,7 +701,7 @@ TEST_P(Intrinsic_Builtin_SingleParam_Float_Test, Call_Vector) {
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
 
   ast::Function func(Source{}, "a_func", {}, ty.void_,
-                     create<ast::BlockStatement>(),
+                     create<ast::BlockStatement>(Source{}),
                      ast::FunctionDecorationList{});
 
   ASSERT_TRUE(b.GenerateFunction(&func)) << b.error();
@@ -755,7 +755,7 @@ TEST_F(IntrinsicBuilderTest, Call_Length_Scalar) {
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
 
   ast::Function func(Source{}, "a_func", {}, ty.void_,
-                     create<ast::BlockStatement>(),
+                     create<ast::BlockStatement>(Source{}),
                      ast::FunctionDecorationList{});
 
   ASSERT_TRUE(b.GenerateFunction(&func)) << b.error();
@@ -780,7 +780,7 @@ TEST_F(IntrinsicBuilderTest, Call_Length_Vector) {
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
 
   ast::Function func(Source{}, "a_func", {}, ty.void_,
-                     create<ast::BlockStatement>(),
+                     create<ast::BlockStatement>(Source{}),
                      ast::FunctionDecorationList{});
 
   ASSERT_TRUE(b.GenerateFunction(&func)) << b.error();
@@ -807,7 +807,7 @@ TEST_F(IntrinsicBuilderTest, Call_Normalize) {
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
 
   ast::Function func(Source{}, "a_func", {}, ty.void_,
-                     create<ast::BlockStatement>(),
+                     create<ast::BlockStatement>(Source{}),
                      ast::FunctionDecorationList{});
 
   ASSERT_TRUE(b.GenerateFunction(&func)) << b.error();
@@ -839,7 +839,7 @@ TEST_P(Intrinsic_Builtin_DualParam_Float_Test, Call_Scalar) {
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
 
   ast::Function func(Source{}, "a_func", {}, ty.void_,
-                     create<ast::BlockStatement>(),
+                     create<ast::BlockStatement>(Source{}),
                      ast::FunctionDecorationList{});
 
   ASSERT_TRUE(b.GenerateFunction(&func)) << b.error();
@@ -868,7 +868,7 @@ TEST_P(Intrinsic_Builtin_DualParam_Float_Test, Call_Vector) {
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
 
   ast::Function func(Source{}, "a_func", {}, ty.void_,
-                     create<ast::BlockStatement>(),
+                     create<ast::BlockStatement>(Source{}),
                      ast::FunctionDecorationList{});
 
   ASSERT_TRUE(b.GenerateFunction(&func)) << b.error();
@@ -905,7 +905,7 @@ TEST_F(IntrinsicBuilderTest, Call_Distance_Scalar) {
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
 
   ast::Function func(Source{}, "a_func", {}, ty.void_,
-                     create<ast::BlockStatement>(),
+                     create<ast::BlockStatement>(Source{}),
                      ast::FunctionDecorationList{});
 
   ASSERT_TRUE(b.GenerateFunction(&func)) << b.error();
@@ -931,7 +931,7 @@ TEST_F(IntrinsicBuilderTest, Call_Distance_Vector) {
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
 
   ast::Function func(Source{}, "a_func", {}, ty.void_,
-                     create<ast::BlockStatement>(),
+                     create<ast::BlockStatement>(Source{}),
                      ast::FunctionDecorationList{});
 
   ASSERT_TRUE(b.GenerateFunction(&func)) << b.error();
@@ -960,7 +960,7 @@ TEST_F(IntrinsicBuilderTest, Call_Cross) {
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
 
   ast::Function func(Source{}, "a_func", {}, ty.void_,
-                     create<ast::BlockStatement>(),
+                     create<ast::BlockStatement>(Source{}),
                      ast::FunctionDecorationList{});
 
   ASSERT_TRUE(b.GenerateFunction(&func)) << b.error();
@@ -991,7 +991,7 @@ TEST_P(Intrinsic_Builtin_ThreeParam_Float_Test, Call_Scalar) {
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
 
   ast::Function func(Source{}, "a_func", {}, ty.void_,
-                     create<ast::BlockStatement>(),
+                     create<ast::BlockStatement>(Source{}),
                      ast::FunctionDecorationList{});
 
   ASSERT_TRUE(b.GenerateFunction(&func)) << b.error();
@@ -1021,7 +1021,7 @@ TEST_P(Intrinsic_Builtin_ThreeParam_Float_Test, Call_Vector) {
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
 
   ast::Function func(Source{}, "a_func", {}, ty.void_,
-                     create<ast::BlockStatement>(),
+                     create<ast::BlockStatement>(Source{}),
                      ast::FunctionDecorationList{});
 
   ASSERT_TRUE(b.GenerateFunction(&func)) << b.error();
@@ -1062,7 +1062,7 @@ TEST_P(Intrinsic_Builtin_SingleParam_Sint_Test, Call_Scalar) {
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
 
   ast::Function func(Source{}, "a_func", {}, ty.void_,
-                     create<ast::BlockStatement>(),
+                     create<ast::BlockStatement>(Source{}),
                      ast::FunctionDecorationList{});
 
   ASSERT_TRUE(b.GenerateFunction(&func)) << b.error();
@@ -1090,7 +1090,7 @@ TEST_P(Intrinsic_Builtin_SingleParam_Sint_Test, Call_Vector) {
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
 
   ast::Function func(Source{}, "a_func", {}, ty.void_,
-                     create<ast::BlockStatement>(),
+                     create<ast::BlockStatement>(Source{}),
                      ast::FunctionDecorationList{});
 
   ASSERT_TRUE(b.GenerateFunction(&func)) << b.error();
@@ -1125,7 +1125,7 @@ TEST_P(Intrinsic_Builtin_SingleParam_Uint_Test, Call_Scalar) {
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
 
   ast::Function func(Source{}, "a_func", {}, ty.void_,
-                     create<ast::BlockStatement>(),
+                     create<ast::BlockStatement>(Source{}),
                      ast::FunctionDecorationList{});
 
   ASSERT_TRUE(b.GenerateFunction(&func)) << b.error();
@@ -1153,7 +1153,7 @@ TEST_P(Intrinsic_Builtin_SingleParam_Uint_Test, Call_Vector) {
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
 
   ast::Function func(Source{}, "a_func", {}, ty.void_,
-                     create<ast::BlockStatement>(),
+                     create<ast::BlockStatement>(Source{}),
                      ast::FunctionDecorationList{});
 
   ASSERT_TRUE(b.GenerateFunction(&func)) << b.error();
@@ -1188,7 +1188,7 @@ TEST_P(Intrinsic_Builtin_DualParam_SInt_Test, Call_Scalar) {
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
 
   ast::Function func(Source{}, "a_func", {}, ty.void_,
-                     create<ast::BlockStatement>(),
+                     create<ast::BlockStatement>(Source{}),
                      ast::FunctionDecorationList{});
 
   ASSERT_TRUE(b.GenerateFunction(&func)) << b.error();
@@ -1216,7 +1216,7 @@ TEST_P(Intrinsic_Builtin_DualParam_SInt_Test, Call_Vector) {
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
 
   ast::Function func(Source{}, "a_func", {}, ty.void_,
-                     create<ast::BlockStatement>(),
+                     create<ast::BlockStatement>(Source{}),
                      ast::FunctionDecorationList{});
 
   ASSERT_TRUE(b.GenerateFunction(&func)) << b.error();
@@ -1252,7 +1252,7 @@ TEST_P(Intrinsic_Builtin_DualParam_UInt_Test, Call_Scalar) {
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
 
   ast::Function func(Source{}, "a_func", {}, ty.void_,
-                     create<ast::BlockStatement>(),
+                     create<ast::BlockStatement>(Source{}),
                      ast::FunctionDecorationList{});
 
   ASSERT_TRUE(b.GenerateFunction(&func)) << b.error();
@@ -1280,7 +1280,7 @@ TEST_P(Intrinsic_Builtin_DualParam_UInt_Test, Call_Vector) {
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
 
   ast::Function func(Source{}, "a_func", {}, ty.void_,
-                     create<ast::BlockStatement>(),
+                     create<ast::BlockStatement>(Source{}),
                      ast::FunctionDecorationList{});
 
   ASSERT_TRUE(b.GenerateFunction(&func)) << b.error();
@@ -1316,7 +1316,7 @@ TEST_P(Intrinsic_Builtin_ThreeParam_Sint_Test, Call_Scalar) {
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
 
   ast::Function func(Source{}, "a_func", {}, ty.void_,
-                     create<ast::BlockStatement>(),
+                     create<ast::BlockStatement>(Source{}),
                      ast::FunctionDecorationList{});
 
   ASSERT_TRUE(b.GenerateFunction(&func)) << b.error();
@@ -1346,7 +1346,7 @@ TEST_P(Intrinsic_Builtin_ThreeParam_Sint_Test, Call_Vector) {
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
 
   ast::Function func(Source{}, "a_func", {}, ty.void_,
-                     create<ast::BlockStatement>(),
+                     create<ast::BlockStatement>(Source{}),
                      ast::FunctionDecorationList{});
 
   ASSERT_TRUE(b.GenerateFunction(&func)) << b.error();
@@ -1381,7 +1381,7 @@ TEST_P(Intrinsic_Builtin_ThreeParam_Uint_Test, Call_Scalar) {
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
 
   ast::Function func(Source{}, "a_func", {}, ty.void_,
-                     create<ast::BlockStatement>(),
+                     create<ast::BlockStatement>(Source{}),
                      ast::FunctionDecorationList{});
 
   ASSERT_TRUE(b.GenerateFunction(&func)) << b.error();
@@ -1411,7 +1411,7 @@ TEST_P(Intrinsic_Builtin_ThreeParam_Uint_Test, Call_Vector) {
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
 
   ast::Function func(Source{}, "a_func", {}, ty.void_,
-                     create<ast::BlockStatement>(),
+                     create<ast::BlockStatement>(Source{}),
                      ast::FunctionDecorationList{});
 
   ASSERT_TRUE(b.GenerateFunction(&func)) << b.error();
@@ -1444,7 +1444,7 @@ TEST_F(IntrinsicBuilderTest, Call_Determinant) {
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
 
   ast::Function func(Source{}, "a_func", {}, ty.void_,
-                     create<ast::BlockStatement>(),
+                     create<ast::BlockStatement>(Source{}),
                      ast::FunctionDecorationList{});
 
   ASSERT_TRUE(b.GenerateFunction(&func)) << b.error();
@@ -1488,7 +1488,7 @@ TEST_F(IntrinsicBuilderTest, Call_ArrayLength) {
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
 
   ast::Function func(Source{}, "a_func", {}, ty.void_,
-                     create<ast::BlockStatement>(),
+                     create<ast::BlockStatement>(Source{}),
                      ast::FunctionDecorationList{});
 
   ASSERT_TRUE(b.GenerateFunction(&func)) << b.error();
@@ -1528,7 +1528,7 @@ TEST_F(IntrinsicBuilderTest, Call_ArrayLength_OtherMembersInStruct) {
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
 
   ast::Function func(Source{}, "a_func", {}, ty.void_,
-                     create<ast::BlockStatement>(),
+                     create<ast::BlockStatement>(Source{}),
                      ast::FunctionDecorationList{});
 
   ASSERT_TRUE(b.GenerateFunction(&func)) << b.error();
@@ -1574,7 +1574,7 @@ TEST_F(IntrinsicBuilderTest, DISABLED_Call_ArrayLength_Ptr) {
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
 
   ast::Function func(Source{}, "a_func", {}, ty.void_,
-                     create<ast::BlockStatement>(),
+                     create<ast::BlockStatement>(Source{}),
                      ast::FunctionDecorationList{});
 
   ASSERT_TRUE(b.GenerateFunction(&func)) << b.error();

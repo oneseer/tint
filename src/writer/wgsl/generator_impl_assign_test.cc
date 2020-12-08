@@ -31,7 +31,7 @@ using WgslGeneratorImplTest = TestHelper;
 TEST_F(WgslGeneratorImplTest, Emit_Assign) {
   auto* lhs = create<ast::IdentifierExpression>(Source{}, "lhs");
   auto* rhs = create<ast::IdentifierExpression>(Source{}, "rhs");
-  ast::AssignmentStatement assign(lhs, rhs);
+  ast::AssignmentStatement assign(Source{}, lhs, rhs);
 
   gen.increment_indent();
 

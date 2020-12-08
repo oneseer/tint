@@ -81,7 +81,7 @@ class InspectorHelper {
   ast::Function* MakeEmptyBodyFunction(
       std::string name,
       ast::FunctionDecorationList decorations = {}) {
-    auto* body = create<ast::BlockStatement>();
+    auto* body = create<ast::BlockStatement>(Source{});
     body->append(create<ast::ReturnStatement>(Source{}));
     return create<ast::Function>(Source{}, name, ast::VariableList(),
                                  void_type(), body, decorations);
@@ -96,11 +96,11 @@ class InspectorHelper {
       std::string caller,
       std::string callee,
       ast::FunctionDecorationList decorations = {}) {
-    auto* body = create<ast::BlockStatement>();
+    auto* body = create<ast::BlockStatement>(Source{});
     auto* ident_expr = create<ast::IdentifierExpression>(Source{}, callee);
     auto* call_expr = create<ast::CallExpression>(Source{}, ident_expr,
                                                   ast::ExpressionList());
-    body->append(create<ast::CallStatement>(call_expr));
+    body->append(create<ast::CallStatement>(Source{}, call_expr));
     body->append(create<ast::ReturnStatement>(Source{}));
     return create<ast::Function>(Source{}, caller, ast::VariableList(),
                                  void_type(), body, decorations);
@@ -145,7 +145,7 @@ class InspectorHelper {
       std::string name,
       std::vector<std::tuple<std::string, std::string>> inout_vars,
       ast::FunctionDecorationList decorations = {}) {
-    auto* body = create<ast::BlockStatement>();
+    auto* body = create<ast::BlockStatement>(Source{});
     for (auto inout : inout_vars) {
       std::string in, out;
       std::tie(in, out) = inout;
@@ -171,7 +171,7 @@ class InspectorHelper {
       std::string callee,
       std::vector<std::tuple<std::string, std::string>> inout_vars,
       ast::FunctionDecorationList decorations = {}) {
-    auto* body = create<ast::BlockStatement>();
+    auto* body = create<ast::BlockStatement>(Source{});
     for (auto inout : inout_vars) {
       std::string in, out;
       std::tie(in, out) = inout;
@@ -182,7 +182,7 @@ class InspectorHelper {
     auto* ident_expr = create<ast::IdentifierExpression>(Source{}, callee);
     auto* call_expr = create<ast::CallExpression>(Source{}, ident_expr,
                                                   ast::ExpressionList());
-    body->append(create<ast::CallStatement>(call_expr));
+    body->append(create<ast::CallStatement>(Source{}, call_expr));
     body->append(create<ast::ReturnStatement>(Source{}));
     return create<ast::Function>(Source{}, caller, ast::VariableList(),
                                  void_type(), body, decorations);
@@ -415,21 +415,22 @@ class InspectorHelper {
       std::string func_name,
       std::string struct_name,
       std::vector<std::tuple<size_t, ast::type::Type*>> members) {
-    auto* body = create<ast::BlockStatement>();
+    auto* body = create<ast::BlockStatement>(Source{});
 
     for (auto member : members) {
       size_t member_idx;
       ast::type::Type* member_type;
       std::tie(member_idx, member_type) = member;
       std::string member_name = StructMemberName(member_idx, member_type);
-      body->append(create<ast::VariableDeclStatement>(create<ast::Variable>(
-          Source{},                          // source
-          "local" + member_name,             // name
-          ast::StorageClass::kNone,          // storage_class
-          member_type,                       // type
-          false,                             // is_const
-          nullptr,                           // constructor
-          ast::VariableDecorationList{})));  // decorations
+      body->append(create<ast::VariableDeclStatement>(
+          Source{}, create<ast::Variable>(
+                        Source{},                          // source
+                        "local" + member_name,             // name
+                        ast::StorageClass::kNone,          // storage_class
+                        member_type,                       // type
+                        false,                             // is_const
+                        nullptr,                           // constructor
+                        ast::VariableDecorationList{})));  // decorations
     }
 
     for (auto member : members) {
@@ -566,7 +567,7 @@ class InspectorHelper {
       ast::FunctionDecorationList decorations = {}) {
     std::string result_name = "sampler_result";
 
-    auto* body = create<ast::BlockStatement>();
+    auto* body = create<ast::BlockStatement>(Source{});
 
     auto* call_result =
         create<ast::Variable>(Source{},                        // source
@@ -576,7 +577,7 @@ class InspectorHelper {
                               false,                           // is_const
                               nullptr,                         // constructor
                               ast::VariableDecorationList{});  // decorations
-    body->append(create<ast::VariableDeclStatement>(call_result));
+    body->append(create<ast::VariableDeclStatement>(Source{}, call_result));
 
     ast::ExpressionList call_params;
     call_params.push_back(
@@ -589,7 +590,7 @@ class InspectorHelper {
         Source{}, create<ast::IdentifierExpression>(Source{}, "textureSample"),
         call_params);
 
-    body->append(create<ast::AssignmentStatement>(
+    body->append(create<ast::AssignmentStatement>(Source{},
         create<ast::IdentifierExpression>(Source{}, "sampler_result"),
         call_expr));
     body->append(create<ast::ReturnStatement>(Source{}));
@@ -617,7 +618,7 @@ class InspectorHelper {
       ast::FunctionDecorationList decorations = {}) {
     std::string result_name = "sampler_result";
 
-    auto* body = create<ast::BlockStatement>();
+    auto* body = create<ast::BlockStatement>(Source{});
 
     auto* call_result =
         create<ast::Variable>(Source{},                        // source
@@ -627,7 +628,7 @@ class InspectorHelper {
                               false,                           // is_const
                               nullptr,                         // constructor
                               ast::VariableDecorationList{});  // decorations
-    body->append(create<ast::VariableDeclStatement>(call_result));
+    body->append(create<ast::VariableDeclStatement>(Source{}, call_result));
 
     ast::ExpressionList call_params;
     call_params.push_back(
@@ -642,7 +643,7 @@ class InspectorHelper {
         Source{}, create<ast::IdentifierExpression>(Source{}, "textureSample"),
         call_params);
 
-    body->append(create<ast::AssignmentStatement>(
+    body->append(create<ast::AssignmentStatement>(Source{},
         create<ast::IdentifierExpression>(Source{}, "sampler_result"),
         call_expr));
     body->append(create<ast::ReturnStatement>(Source{}));
@@ -671,7 +672,7 @@ class InspectorHelper {
       ast::FunctionDecorationList decorations = {}) {
     std::string result_name = "sampler_result";
 
-    auto* body = create<ast::BlockStatement>();
+    auto* body = create<ast::BlockStatement>(Source{});
 
     auto* call_result =
         create<ast::Variable>(Source{},                        // source
@@ -681,7 +682,7 @@ class InspectorHelper {
                               false,                           // is_const
                               nullptr,                         // constructor
                               ast::VariableDecorationList{});  // decorations
-    body->append(create<ast::VariableDeclStatement>(call_result));
+    body->append(create<ast::VariableDeclStatement>(Source{}, call_result));
 
     ast::ExpressionList call_params;
     call_params.push_back(
@@ -697,7 +698,7 @@ class InspectorHelper {
         create<ast::IdentifierExpression>(Source{}, "textureSampleCompare"),
         call_params);
 
-    body->append(create<ast::AssignmentStatement>(
+    body->append(create<ast::AssignmentStatement>(Source{},
         create<ast::IdentifierExpression>(Source{}, "sampler_result"),
         call_expr));
     body->append(create<ast::ReturnStatement>(Source{}));
@@ -1523,9 +1524,9 @@ TEST_F(InspectorGetUniformBufferResourceBindingsTest, MultipleUniformBuffers) {
     auto* ident_expr = create<ast::IdentifierExpression>(Source{}, callee);
     auto* call_expr = create<ast::CallExpression>(Source{}, ident_expr,
                                                   ast::ExpressionList());
-    body->append(create<ast::CallStatement>(call_expr));
+    body->append(create<ast::CallStatement>(Source{}, call_expr));
   };
-  auto* body = create<ast::BlockStatement>();
+  auto* body = create<ast::BlockStatement>(Source{});
 
   AddFuncCall(body, "ub_foo_func");
   AddFuncCall(body, "ub_bar_func");
@@ -1669,9 +1670,9 @@ TEST_F(InspectorGetStorageBufferResourceBindingsTest, MultipleStorageBuffers) {
     auto* ident_expr = create<ast::IdentifierExpression>(Source{}, callee);
     auto* call_expr = create<ast::CallExpression>(Source{}, ident_expr,
                                                   ast::ExpressionList());
-    body->append(create<ast::CallStatement>(call_expr));
+    body->append(create<ast::CallStatement>(Source{}, call_expr));
   };
-  auto* body = create<ast::BlockStatement>();
+  auto* body = create<ast::BlockStatement>(Source{});
 
   AddFuncCall(body, "sb_foo_func");
   AddFuncCall(body, "sb_bar_func");
@@ -1842,9 +1843,9 @@ TEST_F(InspectorGetReadOnlyStorageBufferResourceBindingsTest,
     auto* ident_expr = create<ast::IdentifierExpression>(Source{}, callee);
     auto* call_expr = create<ast::CallExpression>(Source{}, ident_expr,
                                                   ast::ExpressionList());
-    body->append(create<ast::CallStatement>(call_expr));
+    body->append(create<ast::CallStatement>(Source{}, call_expr));
   };
-  auto* body = create<ast::BlockStatement>();
+  auto* body = create<ast::BlockStatement>(Source{});
 
   AddFuncCall(body, "sb_foo_func");
   AddFuncCall(body, "sb_bar_func");

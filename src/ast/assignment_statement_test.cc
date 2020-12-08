@@ -27,7 +27,7 @@ TEST_F(AssignmentStatementTest, Creation) {
   auto* lhs = create<IdentifierExpression>(Source{}, "lhs");
   auto* rhs = create<IdentifierExpression>(Source{}, "rhs");
 
-  AssignmentStatement stmt(lhs, rhs);
+  AssignmentStatement stmt(Source{}, lhs, rhs);
   EXPECT_EQ(stmt.lhs(), lhs);
   EXPECT_EQ(stmt.rhs(), rhs);
 }
@@ -46,7 +46,7 @@ TEST_F(AssignmentStatementTest, IsAssign) {
   auto* lhs = create<IdentifierExpression>(Source{}, "lhs");
   auto* rhs = create<IdentifierExpression>(Source{}, "rhs");
 
-  AssignmentStatement stmt(lhs, rhs);
+  AssignmentStatement stmt(Source{}, lhs, rhs);
   EXPECT_TRUE(stmt.Is<AssignmentStatement>());
 }
 
@@ -54,35 +54,35 @@ TEST_F(AssignmentStatementTest, IsValid) {
   auto* lhs = create<IdentifierExpression>(Source{}, "lhs");
   auto* rhs = create<IdentifierExpression>(Source{}, "rhs");
 
-  AssignmentStatement stmt(lhs, rhs);
+  AssignmentStatement stmt(Source{}, lhs, rhs);
   EXPECT_TRUE(stmt.IsValid());
 }
 
 TEST_F(AssignmentStatementTest, IsValid_MissingLHS) {
   auto* rhs = create<IdentifierExpression>(Source{}, "rhs");
 
-  AssignmentStatement stmt(nullptr, rhs);
+  AssignmentStatement stmt(Source{}, nullptr, rhs);
   EXPECT_FALSE(stmt.IsValid());
 }
 
 TEST_F(AssignmentStatementTest, IsValid_MissingRHS) {
   auto* lhs = create<IdentifierExpression>(Source{}, "lhs");
 
-  AssignmentStatement stmt(lhs, nullptr);
+  AssignmentStatement stmt(Source{}, lhs, nullptr);
   EXPECT_FALSE(stmt.IsValid());
 }
 
 TEST_F(AssignmentStatementTest, IsValid_InvalidLHS) {
   auto* lhs = create<IdentifierExpression>(Source{}, "");
   auto* rhs = create<IdentifierExpression>(Source{}, "rhs");
-  AssignmentStatement stmt(lhs, rhs);
+  AssignmentStatement stmt(Source{}, lhs, rhs);
   EXPECT_FALSE(stmt.IsValid());
 }
 
 TEST_F(AssignmentStatementTest, IsValid_InvalidRHS) {
   auto* lhs = create<IdentifierExpression>(Source{}, "lhs");
   auto* rhs = create<IdentifierExpression>(Source{}, "");
-  AssignmentStatement stmt(lhs, rhs);
+  AssignmentStatement stmt(Source{}, lhs, rhs);
   EXPECT_FALSE(stmt.IsValid());
 }
 
@@ -90,7 +90,7 @@ TEST_F(AssignmentStatementTest, ToStr) {
   auto* lhs = create<IdentifierExpression>(Source{}, "lhs");
   auto* rhs = create<IdentifierExpression>(Source{}, "rhs");
 
-  AssignmentStatement stmt(lhs, rhs);
+  AssignmentStatement stmt(Source{}, lhs, rhs);
   std::ostringstream out;
   stmt.to_str(out, 2);
 
