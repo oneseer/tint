@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d79ebc60_6905fb2d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-12-08T22:48:22Z",
+      "side": 1,
+      "message": "Dan, you\u0027ve reviewed the various \"rectify signedness\" code before, so adding you.\nRyan is the one that needs this to fix SClamp usages.",
+      "revId": "ce0def162da0dfc476b73330c3ca562891965d32",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
