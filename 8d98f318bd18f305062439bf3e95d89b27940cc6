@@ -88,6 +88,24 @@
       "parentUuid": "d5281200_24eaa6c9",
       "revId": "8d98f318bd18f305062439bf3e95d89b27940cc6",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40712d2c_1ef50072",
+        "filename": "src/ast/builder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1001736
+      },
+      "writtenOn": "2020-12-08T13:35:44Z",
+      "side": 1,
+      "message": "I don\u0027t follow, but done.",
+      "parentUuid": "984ec8a4_ae5db06f",
+      "revId": "8d98f318bd18f305062439bf3e95d89b27940cc6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
