@@ -229,9 +229,9 @@ TEST_F(WgslGeneratorImplTest,
         &f32,                          // type
         false,                         // is_const
         create<ast::MemberAccessorExpression>(
-            create<ast::IdentifierExpression>("data"),
-            create<ast::IdentifierExpression>("d")),  // constructor
-        ast::VariableDecorationList{});               // decorations
+            Source{}, create<ast::IdentifierExpression>(Source{}, "data"),
+            create<ast::IdentifierExpression>(Source{}, "d")),  // constructor
+        ast::VariableDecorationList{});                         // decorations
 
     auto* body = create<ast::BlockStatement>();
     body->append(create<ast::VariableDeclStatement>(var));
@@ -256,9 +256,9 @@ TEST_F(WgslGeneratorImplTest,
         &f32,                          // type
         false,                         // is_const
         create<ast::MemberAccessorExpression>(
-            create<ast::IdentifierExpression>("data"),
-            create<ast::IdentifierExpression>("d")),  // constructor
-        ast::VariableDecorationList{});               // decorations
+            Source{}, create<ast::IdentifierExpression>(Source{}, "data"),
+            create<ast::IdentifierExpression>(Source{}, "d")),  // constructor
+        ast::VariableDecorationList{});                         // decorations
 
     auto* body = create<ast::BlockStatement>();
     body->append(create<ast::VariableDeclStatement>(var));

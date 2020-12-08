@@ -93,11 +93,12 @@ TEST_F(HlslGeneratorImplTest_Intrinsic, DISABLED_Intrinsic_OuterProduct) {
                             ast::VariableDecorationList{});  // decorations
 
   ast::ExpressionList params;
-  params.push_back(create<ast::IdentifierExpression>("a"));
-  params.push_back(create<ast::IdentifierExpression>("b"));
+  params.push_back(create<ast::IdentifierExpression>(Source{}, "a"));
+  params.push_back(create<ast::IdentifierExpression>(Source{}, "b"));
 
-  ast::CallExpression call(create<ast::IdentifierExpression>("outer_product"),
-                           params);
+  ast::CallExpression call(
+      Source{}, create<ast::IdentifierExpression>(Source{}, "outer_product"),
+      params);
 
   td.RegisterVariableForTesting(a);
   td.RegisterVariableForTesting(b);
@@ -122,10 +123,11 @@ TEST_F(HlslGeneratorImplTest_Intrinsic, Intrinsic_Call) {
   ast::type::Vector vec(&f32, 3);
 
   ast::ExpressionList params;
-  params.push_back(create<ast::IdentifierExpression>("param1"));
-  params.push_back(create<ast::IdentifierExpression>("param2"));
+  params.push_back(create<ast::IdentifierExpression>(Source{}, "param1"));
+  params.push_back(create<ast::IdentifierExpression>(Source{}, "param2"));
 
-  ast::CallExpression call(create<ast::IdentifierExpression>("dot"), params);
+  ast::CallExpression call(
+      Source{}, create<ast::IdentifierExpression>(Source{}, "dot"), params);
 
   ast::Variable v1(Source{}, "param1", ast::StorageClass::kFunction, &vec,
                    false, nullptr, ast::VariableDecorationList{});

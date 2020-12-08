@@ -32,9 +32,9 @@ TEST_F(HlslGeneratorImplTest_Cast, EmitExpression_Cast_Scalar) {
   ast::type::F32 f32;
 
   ast::ExpressionList params;
-  params.push_back(create<ast::IdentifierExpression>("id"));
+  params.push_back(create<ast::IdentifierExpression>(Source{}, "id"));
 
-  ast::TypeConstructorExpression cast(&f32, params);
+  ast::TypeConstructorExpression cast(Source{}, &f32, params);
 
   ASSERT_TRUE(gen.EmitExpression(pre, out, &cast)) << gen.error();
   EXPECT_EQ(result(), "float(id)");
@@ -45,9 +45,9 @@ TEST_F(HlslGeneratorImplTest_Cast, EmitExpression_Cast_Vector) {
   ast::type::Vector vec3(&f32, 3);
 
   ast::ExpressionList params;
-  params.push_back(create<ast::IdentifierExpression>("id"));
+  params.push_back(create<ast::IdentifierExpression>(Source{}, "id"));
 
-  ast::TypeConstructorExpression cast(&vec3, params);
+  ast::TypeConstructorExpression cast(Source{}, &vec3, params);
 
   ASSERT_TRUE(gen.EmitExpression(pre, out, &cast)) << gen.error();
   EXPECT_EQ(result(), "float3(id)");
