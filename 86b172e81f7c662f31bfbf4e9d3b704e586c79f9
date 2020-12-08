@@ -16,6 +16,24 @@
       "message": "Why not use a delegated constructor?\n\n`Variable* Builder::Var(const std::string\u0026 name,\n                       StorageClass storage,\n                       type::Type* type) : Var(name, stroage, type, nullptr, {}) {}`",
       "revId": "86b172e81f7c662f31bfbf4e9d3b704e586c79f9",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6031b348_3422675e",
+        "filename": "src/ast/builder.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-12-08T15:07:06Z",
+      "side": 1,
+      "message": "Because it\u0027s not a constructor",
+      "parentUuid": "fb667804_a977c38d",
+      "revId": "86b172e81f7c662f31bfbf4e9d3b704e586c79f9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
