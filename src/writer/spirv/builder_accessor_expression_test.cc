@@ -58,7 +58,7 @@ TEST_F(BuilderTest, ArrayAccessor) {
 
   auto* ary = create<ast::IdentifierExpression>("ary");
   auto* idx_expr = create<ast::ScalarConstructorExpression>(
-      create<ast::SintLiteral>(&i32, 1));
+      create<ast::SintLiteral>(Source{}, &i32, 1));
 
   ast::ArrayAccessorExpression expr(ary, idx_expr);
 
@@ -148,12 +148,12 @@ TEST_F(BuilderTest, ArrayAccessor_Dynamic) {
   auto* ary = create<ast::IdentifierExpression>("ary");
 
   ast::ArrayAccessorExpression expr(
-      ary,
-      create<ast::BinaryExpression>(ast::BinaryOp::kAdd,
-                                    create<ast::ScalarConstructorExpression>(
-                                        create<ast::SintLiteral>(&i32, 1)),
-                                    create<ast::ScalarConstructorExpression>(
-                                        create<ast::SintLiteral>(&i32, 2))));
+      ary, create<ast::BinaryExpression>(
+               ast::BinaryOp::kAdd,
+               create<ast::ScalarConstructorExpression>(
+                   create<ast::SintLiteral>(Source{}, &i32, 1)),
+               create<ast::ScalarConstructorExpression>(
+                   create<ast::SintLiteral>(Source{}, &i32, 2))));
 
   td.RegisterVariableForTesting(&var);
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
@@ -197,9 +197,9 @@ TEST_F(BuilderTest, ArrayAccessor_MultiLevel) {
       create<ast::ArrayAccessorExpression>(
           create<ast::IdentifierExpression>("ary"),
           create<ast::ScalarConstructorExpression>(
-              create<ast::SintLiteral>(&i32, 3))),
+              create<ast::SintLiteral>(Source{}, &i32, 3))),
       create<ast::ScalarConstructorExpression>(
-          create<ast::SintLiteral>(&i32, 2)));
+          create<ast::SintLiteral>(Source{}, &i32, 2)));
 
   td.RegisterVariableForTesting(&var);
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
@@ -245,7 +245,7 @@ TEST_F(BuilderTest, Accessor_ArrayWithSwizzle) {
       create<ast::ArrayAccessorExpression>(
           create<ast::IdentifierExpression>("ary"),
           create<ast::ScalarConstructorExpression>(
-              create<ast::SintLiteral>(&i32, 2))),
+              create<ast::SintLiteral>(Source{}, &i32, 2))),
       create<ast::IdentifierExpression>("xy"));
 
   td.RegisterVariableForTesting(&var);
@@ -481,7 +481,7 @@ TEST_F(BuilderTest, MemberAccessor_Nested_Assignment_LHS) {
       create<ast::IdentifierExpression>("a"));
 
   auto* rhs = create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(&f32, 2.f));
+      create<ast::FloatLiteral>(Source{}, &f32, 2.f));
 
   ast::AssignmentStatement expr(lhs, rhs);
 
@@ -747,7 +747,7 @@ TEST_F(BuilderTest, MemberAccessor_Array_of_Swizzle) {
           create<ast::IdentifierExpression>("ident"),
           create<ast::IdentifierExpression>("yxz")),
       create<ast::ScalarConstructorExpression>(
-          create<ast::SintLiteral>(&i32, 1)));
+          create<ast::SintLiteral>(Source{}, &i32, 1)));
 
   td.RegisterVariableForTesting(&var);
   ASSERT_TRUE(td.DetermineResultType(&expr)) << td.error();
@@ -820,10 +820,10 @@ TEST_F(BuilderTest, Accessor_Mixed_ArrayAndMember) {
                       create<ast::ArrayAccessorExpression>(
                           create<ast::IdentifierExpression>("index"),
                           create<ast::ScalarConstructorExpression>(
-                              create<ast::SintLiteral>(&i32, 0))),
+                              create<ast::SintLiteral>(Source{}, &i32, 0))),
                       create<ast::IdentifierExpression>("foo")),
                   create<ast::ScalarConstructorExpression>(
-                      create<ast::SintLiteral>(&i32, 2))),
+                      create<ast::SintLiteral>(Source{}, &i32, 2))),
               create<ast::IdentifierExpression>("bar")),
           create<ast::IdentifierExpression>("baz")),
       create<ast::IdentifierExpression>("yx"));
@@ -881,34 +881,35 @@ TEST_F(BuilderTest, Accessor_Array_Of_Vec) {
   ary_params.push_back(create<ast::TypeConstructorExpression>(
       &vec, ast::ExpressionList{
                 create<ast::ScalarConstructorExpression>(
-                    create<ast::FloatLiteral>(&f32, 0.0)),
+                    create<ast::FloatLiteral>(Source{}, &f32, 0.0)),
                 create<ast::ScalarConstructorExpression>(
-                    create<ast::FloatLiteral>(&f32, 0.5)),
+                    create<ast::FloatLiteral>(Source{}, &f32, 0.5)),
             }));
 
   ary_params.push_back(create<ast::TypeConstructorExpression>(
       &vec, ast::ExpressionList{
                 create<ast::ScalarConstructorExpression>(
-                    create<ast::FloatLiteral>(&f32, -0.5)),
+                    create<ast::FloatLiteral>(Source{}, &f32, -0.5)),
                 create<ast::ScalarConstructorExpression>(
-                    create<ast::FloatLiteral>(&f32, -0.5)),
+                    create<ast::FloatLiteral>(Source{}, &f32, -0.5)),
             }));
 
   ary_params.push_back(create<ast::TypeConstructorExpression>(
       &vec, ast::ExpressionList{
                 create<ast::ScalarConstructorExpression>(
-                    create<ast::FloatLiteral>(&f32, 0.5)),
+                    create<ast::FloatLiteral>(Source{}, &f32, 0.5)),
                 create<ast::ScalarConstructorExpression>(
-                    create<ast::FloatLiteral>(&f32, -0.5)),
+                    create<ast::FloatLiteral>(Source{}, &f32, -0.5)),
             }));
 
   ast::Variable var(Source{}, "pos", ast::StorageClass::kPrivate, &arr, true,
                     create<ast::TypeConstructorExpression>(&arr, ary_params),
                     ast::VariableDecorationList{});
 
-  ast::ArrayAccessorExpression expr(create<ast::IdentifierExpression>("pos"),
-                                    create<ast::ScalarConstructorExpression>(
-                                        create<ast::UintLiteral>(&u32, 1)));
+  ast::ArrayAccessorExpression expr(
+      create<ast::IdentifierExpression>("pos"),
+      create<ast::ScalarConstructorExpression>(
+          create<ast::UintLiteral>(Source{}, &u32, 1)));
 
   td.RegisterVariableForTesting(&var);
   ASSERT_TRUE(td.DetermineResultType(var.constructor())) << td.error();
@@ -954,18 +955,19 @@ TEST_F(BuilderTest, Accessor_Const_Vec) {
 
   ast::ExpressionList vec_params;
   vec_params.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(&f32, 0.0)));
+      create<ast::FloatLiteral>(Source{}, &f32, 0.0)));
   vec_params.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(&f32, 0.5)));
+      create<ast::FloatLiteral>(Source{}, &f32, 0.5)));
 
   ast::Variable var(
       Source{}, "pos", ast::StorageClass::kPrivate, &vec, true,
       create<ast::TypeConstructorExpression>(&vec, std::move(vec_params)),
       ast::VariableDecorationList{});
 
-  ast::ArrayAccessorExpression expr(create<ast::IdentifierExpression>("pos"),
-                                    create<ast::ScalarConstructorExpression>(
-                                        create<ast::UintLiteral>(&u32, 1)));
+  ast::ArrayAccessorExpression expr(
+      create<ast::IdentifierExpression>("pos"),
+      create<ast::ScalarConstructorExpression>(
+          create<ast::UintLiteral>(Source{}, &u32, 1)));
 
   td.RegisterVariableForTesting(&var);
   ASSERT_TRUE(td.DetermineResultType(var.constructor())) << td.error();
