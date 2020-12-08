@@ -16,6 +16,24 @@
       "message": "It looks like this is a regression: source level info is no longer attached to instructions inside functions. ?",
       "revId": "a10a1d2fc98aae3a75d77661d3ed6a6056c04c8b",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f855ab8_6206f86b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-12-08T22:17:05Z",
+      "side": 1,
+      "message": "I\u0027m aware. However:\n• There are clearly zero tests for the SPIR-V reader emitting correct source info, as this broke nothing. We need tests.\n• This work has already uncovered Nodes that were not getting source assignments (see https://dawn-review.googlesource.com/c/tint/+/35010/1/src/reader/spirv/function.cc#2298)\n• I want to keep these massive changes as close to dumb-replacements as possible, and then follow up with a fixup for the SPIR-V reader. This should be easy to do as a post-step as we can simply search for \u0027Source{}\u0027.\n\nI\u0027m happy to hold of submitting these changes until the SPIR-V reader fixup change is ready.",
+      "parentUuid": "7ccd22e9_a9e3fcdb",
+      "revId": "a10a1d2fc98aae3a75d77661d3ed6a6056c04c8b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }

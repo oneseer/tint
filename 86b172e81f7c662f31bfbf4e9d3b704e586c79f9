@@ -22,6 +22,30 @@
       },
       "revId": "86b172e81f7c662f31bfbf4e9d3b704e586c79f9",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cb465ff_310efd14",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 695,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-12-08T22:17:05Z",
+      "side": 0,
+      "message": "Yup. Understood.",
+      "parentUuid": "58bad092_b9bfa3ac",
+      "range": {
+        "startLine": 695,
+        "startChar": 2,
+        "endLine": 695,
+        "endChar": 27
+      },
+      "revId": "86b172e81f7c662f31bfbf4e9d3b704e586c79f9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
