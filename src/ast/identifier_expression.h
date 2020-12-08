@@ -79,7 +79,7 @@ class IdentifierExpression : public Castable<IdentifierExpression, Expression> {
 
   Intrinsic intrinsic_ = Intrinsic::kNone;
   std::unique_ptr<intrinsic::Signature> intrinsic_sig_;
-  std::string name_;
+  std::string const name_;
 };
 
 }  // namespace ast

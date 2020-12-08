@@ -184,13 +184,13 @@ class Function : public Castable<Function, Node> {
   const std::vector<std::pair<Variable*, Function::BindingInfo>>
   ReferencedSampledTextureVariablesImpl(bool multisampled) const;
 
-  std::string name_;
-  VariableList params_;
-  type::Type* return_type_ = nullptr;
-  BlockStatement* body_ = nullptr;
+  std::string const name_;
+  VariableList const params_;
+  type::Type* const return_type_;
+  BlockStatement* const body_;
   std::vector<Variable*> referenced_module_vars_;
   std::vector<std::string> ancestor_entry_points_;
-  FunctionDecorationList decorations_;
+  FunctionDecorationList const decorations_;
 };
 
 /// A list of functions
