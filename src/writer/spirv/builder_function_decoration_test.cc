@@ -163,15 +163,15 @@ TEST_F(BuilderTest, FunctionDecoration_Stage_WithUsedInterfaceIds) {
 
   auto* body = create<ast::BlockStatement>();
   body->append(create<ast::AssignmentStatement>(
-      create<ast::IdentifierExpression>("my_out"),
-      create<ast::IdentifierExpression>("my_in")));
+      create<ast::IdentifierExpression>(Source{}, "my_out"),
+      create<ast::IdentifierExpression>(Source{}, "my_in")));
   body->append(create<ast::AssignmentStatement>(
-      create<ast::IdentifierExpression>("my_wg"),
-      create<ast::IdentifierExpression>("my_wg")));
+      create<ast::IdentifierExpression>(Source{}, "my_wg"),
+      create<ast::IdentifierExpression>(Source{}, "my_wg")));
   // Add duplicate usages so we show they don't get output multiple times.
   body->append(create<ast::AssignmentStatement>(
-      create<ast::IdentifierExpression>("my_out"),
-      create<ast::IdentifierExpression>("my_in")));
+      create<ast::IdentifierExpression>(Source{}, "my_out"),
+      create<ast::IdentifierExpression>(Source{}, "my_in")));
 
   ast::Function func(
       Source{}, "main", {}, &void_type, body,

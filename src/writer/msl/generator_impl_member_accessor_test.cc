@@ -29,10 +29,10 @@ namespace {
 using MslGeneratorImplTest = TestHelper;
 
 TEST_F(MslGeneratorImplTest, EmitExpression_MemberAccessor) {
-  auto* str = create<ast::IdentifierExpression>("str");
-  auto* mem = create<ast::IdentifierExpression>("mem");
+  auto* str = create<ast::IdentifierExpression>(Source{}, "str");
+  auto* mem = create<ast::IdentifierExpression>(Source{}, "mem");
 
-  ast::MemberAccessorExpression expr(str, mem);
+  ast::MemberAccessorExpression expr(Source{}, str, mem);
 
   ASSERT_TRUE(gen.EmitExpression(&expr)) << gen.error();
   EXPECT_EQ(gen.result(), "str.mem");

@@ -55,7 +55,8 @@ bool PackCoordAndArrayIndex(
   }
 
   // Cast array_idx to the vector element type
-  ast::TypeConstructorExpression array_index_cast(packed_el_ty, {array_idx});
+  ast::TypeConstructorExpression array_index_cast(Source{}, packed_el_ty,
+                                                  {array_idx});
   array_index_cast.set_result_type(packed_el_ty);
 
   ast::type::Vector packed_ty(packed_el_ty, packed_size);
@@ -70,7 +71,8 @@ bool PackCoordAndArrayIndex(
   }
   packed.emplace_back(&array_index_cast);
 
-  ast::TypeConstructorExpression constructor{&packed_ty, std::move(packed)};
+  ast::TypeConstructorExpression constructor{Source{}, &packed_ty,
+                                             std::move(packed)};
 
   return callback(&constructor);
 }

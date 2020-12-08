@@ -29,9 +29,6 @@ namespace ast {
 class IdentifierExpression : public Castable<IdentifierExpression, Expression> {
  public:
   /// Constructor
-  /// @param name the name
-  explicit IdentifierExpression(const std::string& name);
-  /// Constructor
   /// @param source the source
   /// @param name the name
   IdentifierExpression(const Source& source, const std::string& name);

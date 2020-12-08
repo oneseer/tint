@@ -51,13 +51,13 @@ TEST_F(BuilderTest, Return_WithValue) {
 
   ast::ExpressionList vals;
   vals.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
   vals.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
   vals.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 3.0f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 3.0f)));
 
-  auto* val = create<ast::TypeConstructorExpression>(&vec, vals);
+  auto* val = create<ast::TypeConstructorExpression>(Source{}, &vec, vals);
 
   ast::ReturnStatement ret(Source{}, val);
 
@@ -84,8 +84,8 @@ TEST_F(BuilderTest, Return_WithValue_GeneratesLoad) {
   ast::Variable var(Source{}, "param", ast::StorageClass::kFunction, &f32,
                     false, nullptr, ast::VariableDecorationList{});
 
-  ast::ReturnStatement ret(Source{},
-                           create<ast::IdentifierExpression>("param"));
+  ast::ReturnStatement ret(
+      Source{}, create<ast::IdentifierExpression>(Source{}, "param"));
 
   td.RegisterVariableForTesting(&var);
   EXPECT_TRUE(td.DetermineResultType(&ret)) << td.error();

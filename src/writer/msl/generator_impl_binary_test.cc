@@ -38,10 +38,10 @@ using MslBinaryTest = TestParamHelper<BinaryData>;
 TEST_P(MslBinaryTest, Emit) {
   auto params = GetParam();
 
-  auto* left = create<ast::IdentifierExpression>("left");
-  auto* right = create<ast::IdentifierExpression>("right");
+  auto* left = create<ast::IdentifierExpression>(Source{}, "left");
+  auto* right = create<ast::IdentifierExpression>(Source{}, "right");
 
-  ast::BinaryExpression expr(params.op, left, right);
+  ast::BinaryExpression expr(Source{}, params.op, left, right);
 
   ASSERT_TRUE(gen.EmitExpression(&expr)) << gen.error();
   EXPECT_EQ(gen.result(), params.result);

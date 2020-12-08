@@ -47,9 +47,9 @@ TEST_F(BuilderTest, Assign_Var) {
   ast::Variable v(Source{}, "var", ast::StorageClass::kOutput, &f32, false,
                   nullptr, ast::VariableDecorationList{});
 
-  auto* ident = create<ast::IdentifierExpression>("var");
+  auto* ident = create<ast::IdentifierExpression>(Source{}, "var");
   auto* val = create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1.0f));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.0f));
 
   ast::AssignmentStatement assign(ident, val);
 
@@ -82,9 +82,9 @@ TEST_F(BuilderTest, Assign_Var_ZeroConstructor) {
   ast::Variable v(Source{}, "var", ast::StorageClass::kOutput, &vec, false,
                   nullptr, ast::VariableDecorationList{});
 
-  auto* ident = create<ast::IdentifierExpression>("var");
+  auto* ident = create<ast::IdentifierExpression>(Source{}, "var");
   ast::ExpressionList vals;
-  auto* val = create<ast::TypeConstructorExpression>(&vec, vals);
+  auto* val = create<ast::TypeConstructorExpression>(Source{}, &vec, vals);
 
   ast::AssignmentStatement assign(ident, val);
 
@@ -116,25 +116,27 @@ TEST_F(BuilderTest, Assign_Var_Complex_ConstructorWithExtract) {
   ast::type::Vector vec2(&f32, 2);
 
   auto* first = create<ast::TypeConstructorExpression>(
-      &vec2, ast::ExpressionList{
-                 create<ast::ScalarConstructorExpression>(
-                     create<ast::FloatLiteral>(Source{}, &f32, 1.0f)),
-                 create<ast::ScalarConstructorExpression>(
-                     create<ast::FloatLiteral>(Source{}, &f32, 2.0f)),
-             });
+      Source{}, &vec2,
+      ast::ExpressionList{
+          create<ast::ScalarConstructorExpression>(
+              Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.0f)),
+          create<ast::ScalarConstructorExpression>(
+              Source{}, create<ast::FloatLiteral>(Source{}, &f32, 2.0f)),
+      });
 
   auto* init = create<ast::TypeConstructorExpression>(
-      &vec3, ast::ExpressionList{
-                 first,
-                 create<ast::ScalarConstructorExpression>(
-                     create<ast::FloatLiteral>(Source{}, &f32, 3.0f)),
-             });
+      Source{}, &vec3,
+      ast::ExpressionList{
+          first,
+          create<ast::ScalarConstructorExpression>(
+              Source{}, create<ast::FloatLiteral>(Source{}, &f32, 3.0f)),
+      });
 
   ast::Variable v(Source{}, "var", ast::StorageClass::kOutput, &vec3, false,
                   nullptr, ast::VariableDecorationList{});
 
-  ast::AssignmentStatement assign(create<ast::IdentifierExpression>("var"),
-                                  init);
+  ast::AssignmentStatement assign(
+      create<ast::IdentifierExpression>(Source{}, "var"), init);
 
   td.RegisterVariableForTesting(&v);
   ASSERT_TRUE(td.DetermineResultType(&assign)) << td.error();
@@ -171,19 +173,19 @@ TEST_F(BuilderTest, Assign_Var_Complex_Constructor) {
 
   ast::ExpressionList vals;
   vals.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
   vals.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 2.0f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 2.0f)));
   vals.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 3.0f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 3.0f)));
 
-  auto* init = create<ast::TypeConstructorExpression>(&vec3, vals);
+  auto* init = create<ast::TypeConstructorExpression>(Source{}, &vec3, vals);
 
   ast::Variable v(Source{}, "var", ast::StorageClass::kOutput, &vec3, false,
                   nullptr, ast::VariableDecorationList{});
 
-  ast::AssignmentStatement assign(create<ast::IdentifierExpression>("var"),
-                                  init);
+  ast::AssignmentStatement assign(
+      create<ast::IdentifierExpression>(Source{}, "var"), init);
 
   td.RegisterVariableForTesting(&v);
   ASSERT_TRUE(td.DetermineResultType(&assign)) << td.error();
@@ -231,11 +233,11 @@ TEST_F(BuilderTest, Assign_StructMember) {
                   false, nullptr, ast::VariableDecorationList{});
 
   auto* ident = create<ast::MemberAccessorExpression>(
-      create<ast::IdentifierExpression>("ident"),
-      create<ast::IdentifierExpression>("b"));
+      Source{}, create<ast::IdentifierExpression>(Source{}, "ident"),
+      create<ast::IdentifierExpression>(Source{}, "b"));
 
   auto* val = create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 4.0f));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 4.0f));
 
   ast::AssignmentStatement assign(ident, val);
 
@@ -273,17 +275,17 @@ TEST_F(BuilderTest, Assign_Vector) {
   ast::Variable v(Source{}, "var", ast::StorageClass::kOutput, &vec3, false,
                   nullptr, ast::VariableDecorationList{});
 
-  auto* ident = create<ast::IdentifierExpression>("var");
+  auto* ident = create<ast::IdentifierExpression>(Source{}, "var");
 
   ast::ExpressionList vals;
   vals.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
   vals.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
   vals.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 3.0f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 3.0f)));
 
-  auto* val = create<ast::TypeConstructorExpression>(&vec3, vals);
+  auto* val = create<ast::TypeConstructorExpression>(Source{}, &vec3, vals);
 
   ast::AssignmentStatement assign(ident, val);
 
@@ -322,10 +324,10 @@ TEST_F(BuilderTest, Assign_Vector_MemberByName) {
                   nullptr, ast::VariableDecorationList{});
 
   auto* ident = create<ast::MemberAccessorExpression>(
-      create<ast::IdentifierExpression>("var"),
-      create<ast::IdentifierExpression>("y"));
+      Source{}, create<ast::IdentifierExpression>(Source{}, "var"),
+      create<ast::IdentifierExpression>(Source{}, "y"));
   auto* val = create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1.0f));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.0f));
 
   ast::AssignmentStatement assign(ident, val);
 
@@ -368,11 +370,11 @@ TEST_F(BuilderTest, Assign_Vector_MemberByIndex) {
                   nullptr, ast::VariableDecorationList{});
 
   auto* ident = create<ast::ArrayAccessorExpression>(
-      create<ast::IdentifierExpression>("var"),
+      Source{}, create<ast::IdentifierExpression>(Source{}, "var"),
       create<ast::ScalarConstructorExpression>(
-          create<ast::SintLiteral>(Source{}, &i32, 1)));
+          Source{}, create<ast::SintLiteral>(Source{}, &i32, 1)));
   auto* val = create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1.0f));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.0f));
 
   ast::AssignmentStatement assign(ident, val);
 

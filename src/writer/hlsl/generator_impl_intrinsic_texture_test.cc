@@ -194,7 +194,7 @@ TEST_P(HlslGeneratorIntrinsicTextureTest, Call) {
 
   Var("sampler", ast::StorageClass::kNone, &sampler_type);
 
-  ast::CallExpression call{Expr(param.function), param.args(this)};
+  ast::CallExpression call{Source{}, Expr(param.function), param.args(this)};
 
   EXPECT_TRUE(td.DetermineResultType(&call)) << td.error();
 
