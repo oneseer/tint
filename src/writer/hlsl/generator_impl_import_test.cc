@@ -54,7 +54,7 @@ TEST_P(HlslImportData_SingleParamTest, FloatScalar) {
 
   ast::ExpressionList params;
   params.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(&f32, 1.f)));
+      create<ast::FloatLiteral>(Source{}, &f32, 1.f)));
 
   auto* ident = create<ast::IdentifierExpression>(param.name);
   ast::CallExpression expr(ident, params);
@@ -99,7 +99,7 @@ TEST_P(HlslImportData_SingleIntParamTest, IntScalar) {
 
   ast::ExpressionList params;
   params.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::SintLiteral>(&i32, 1)));
+      create<ast::SintLiteral>(Source{}, &i32, 1)));
 
   ast::CallExpression expr(create<ast::IdentifierExpression>(param.name),
                            params);
@@ -120,9 +120,9 @@ TEST_P(HlslImportData_DualParamTest, FloatScalar) {
 
   ast::ExpressionList params;
   params.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(&f32, 1.f)));
+      create<ast::FloatLiteral>(Source{}, &f32, 1.f)));
   params.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(&f32, 2.f)));
+      create<ast::FloatLiteral>(Source{}, &f32, 2.f)));
 
   ast::CallExpression expr(create<ast::IdentifierExpression>(param.name),
                            params);
@@ -152,21 +152,21 @@ TEST_P(HlslImportData_DualParam_VectorTest, FloatVector) {
   params.push_back(create<ast::TypeConstructorExpression>(
       &vec, ast::ExpressionList{
                 create<ast::ScalarConstructorExpression>(
-                    create<ast::FloatLiteral>(&f32, 1.f)),
+                    create<ast::FloatLiteral>(Source{}, &f32, 1.f)),
                 create<ast::ScalarConstructorExpression>(
-                    create<ast::FloatLiteral>(&f32, 2.f)),
+                    create<ast::FloatLiteral>(Source{}, &f32, 2.f)),
                 create<ast::ScalarConstructorExpression>(
-                    create<ast::FloatLiteral>(&f32, 3.f)),
+                    create<ast::FloatLiteral>(Source{}, &f32, 3.f)),
             }));
 
   params.push_back(create<ast::TypeConstructorExpression>(
       &vec, ast::ExpressionList{
                 create<ast::ScalarConstructorExpression>(
-                    create<ast::FloatLiteral>(&f32, 4.f)),
+                    create<ast::FloatLiteral>(Source{}, &f32, 4.f)),
                 create<ast::ScalarConstructorExpression>(
-                    create<ast::FloatLiteral>(&f32, 5.f)),
+                    create<ast::FloatLiteral>(Source{}, &f32, 5.f)),
                 create<ast::ScalarConstructorExpression>(
-                    create<ast::FloatLiteral>(&f32, 6.f)),
+                    create<ast::FloatLiteral>(Source{}, &f32, 6.f)),
             }));
 
   ast::CallExpression expr(create<ast::IdentifierExpression>(param.name),
@@ -190,9 +190,9 @@ TEST_P(HlslImportData_DualParam_Int_Test, IntScalar) {
 
   ast::ExpressionList params;
   params.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::SintLiteral>(&i32, 1)));
+      create<ast::SintLiteral>(Source{}, &i32, 1)));
   params.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::SintLiteral>(&i32, 2)));
+      create<ast::SintLiteral>(Source{}, &i32, 2)));
 
   ast::CallExpression expr(create<ast::IdentifierExpression>(param.name),
                            params);
@@ -214,11 +214,11 @@ TEST_P(HlslImportData_TripleParamTest, FloatScalar) {
 
   ast::ExpressionList params;
   params.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(&f32, 1.f)));
+      create<ast::FloatLiteral>(Source{}, &f32, 1.f)));
   params.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(&f32, 2.f)));
+      create<ast::FloatLiteral>(Source{}, &f32, 2.f)));
   params.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(&f32, 3.f)));
+      create<ast::FloatLiteral>(Source{}, &f32, 3.f)));
 
   ast::CallExpression expr(create<ast::IdentifierExpression>(param.name),
                            params);
@@ -247,11 +247,11 @@ TEST_P(HlslImportData_TripleParam_Int_Test, IntScalar) {
 
   ast::ExpressionList params;
   params.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::SintLiteral>(&i32, 1)));
+      create<ast::SintLiteral>(Source{}, &i32, 1)));
   params.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::SintLiteral>(&i32, 2)));
+      create<ast::SintLiteral>(Source{}, &i32, 2)));
   params.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::SintLiteral>(&i32, 3)));
+      create<ast::SintLiteral>(Source{}, &i32, 3)));
 
   ast::CallExpression expr(create<ast::IdentifierExpression>(param.name),
                            params);
