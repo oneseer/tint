@@ -25,8 +25,9 @@ namespace {
 using CallStatementTest = TestHelper;
 
 TEST_F(CallStatementTest, Creation) {
-  auto* expr = create<CallExpression>(create<IdentifierExpression>("func"),
-                                      ExpressionList{});
+  auto* expr = create<CallExpression>(
+      Source{}, create<IdentifierExpression>(Source{}, "func"),
+      ExpressionList{});
 
   CallStatement c(expr);
   EXPECT_EQ(c.expr(), expr);
@@ -38,8 +39,9 @@ TEST_F(CallStatementTest, IsCall) {
 }
 
 TEST_F(CallStatementTest, IsValid) {
-  CallStatement c(create<CallExpression>(create<IdentifierExpression>("func"),
-                                         ExpressionList{}));
+  CallStatement c(create<CallExpression>(
+      Source{}, create<IdentifierExpression>(Source{}, "func"),
+      ExpressionList{}));
   EXPECT_TRUE(c.IsValid());
 }
 
@@ -49,14 +51,15 @@ TEST_F(CallStatementTest, IsValid_MissingExpr) {
 }
 
 TEST_F(CallStatementTest, IsValid_InvalidExpr) {
-  CallExpression stmt(nullptr, {});
+  CallExpression stmt(Source{}, nullptr, {});
   CallStatement c(&stmt);
   EXPECT_FALSE(c.IsValid());
 }
 
 TEST_F(CallStatementTest, ToStr) {
-  CallStatement c(create<CallExpression>(create<IdentifierExpression>("func"),
-                                         ExpressionList{}));
+  CallStatement c(create<CallExpression>(
+      Source{}, create<IdentifierExpression>(Source{}, "func"),
+      ExpressionList{}));
 
   std::ostringstream out;
   c.to_str(out, 2);

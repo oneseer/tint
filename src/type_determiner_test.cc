@@ -128,9 +128,9 @@ TEST_F(TypeDeterminerTest, Stmt_Assign) {
   ast::type::I32 i32;
 
   auto* lhs = create<ast::ScalarConstructorExpression>(
-      create<ast::SintLiteral>(Source{}, &i32, 2));
+      Source{}, create<ast::SintLiteral>(Source{}, &i32, 2));
   auto* rhs = create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 2.3f));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 2.3f));
 
   ast::AssignmentStatement assign(lhs, rhs);
 
@@ -147,9 +147,9 @@ TEST_F(TypeDeterminerTest, Stmt_Case) {
   ast::type::F32 f32;
 
   auto* lhs = create<ast::ScalarConstructorExpression>(
-      create<ast::SintLiteral>(Source{}, &i32, 2));
+      Source{}, create<ast::SintLiteral>(Source{}, &i32, 2));
   auto* rhs = create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 2.3f));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 2.3f));
 
   auto* body = create<ast::BlockStatement>();
   body->append(create<ast::AssignmentStatement>(lhs, rhs));
@@ -170,9 +170,9 @@ TEST_F(TypeDeterminerTest, Stmt_Block) {
   ast::type::F32 f32;
 
   auto* lhs = create<ast::ScalarConstructorExpression>(
-      create<ast::SintLiteral>(Source{}, &i32, 2));
+      Source{}, create<ast::SintLiteral>(Source{}, &i32, 2));
   auto* rhs = create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 2.3f));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 2.3f));
 
   ast::BlockStatement block;
   block.append(create<ast::AssignmentStatement>(lhs, rhs));
@@ -189,16 +189,17 @@ TEST_F(TypeDeterminerTest, Stmt_Else) {
   ast::type::F32 f32;
 
   auto* lhs = create<ast::ScalarConstructorExpression>(
-      create<ast::SintLiteral>(Source{}, &i32, 2));
+      Source{}, create<ast::SintLiteral>(Source{}, &i32, 2));
   auto* rhs = create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 2.3f));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 2.3f));
 
   auto* body = create<ast::BlockStatement>();
   body->append(create<ast::AssignmentStatement>(lhs, rhs));
 
-  ast::ElseStatement stmt(create<ast::ScalarConstructorExpression>(
-                              create<ast::SintLiteral>(Source{}, &i32, 3)),
-                          body);
+  ast::ElseStatement stmt(
+      create<ast::ScalarConstructorExpression>(
+          Source{}, create<ast::SintLiteral>(Source{}, &i32, 3)),
+      body);
 
   EXPECT_TRUE(td()->DetermineResultType(&stmt));
   ASSERT_NE(stmt.condition()->result_type(), nullptr);
@@ -214,30 +215,31 @@ TEST_F(TypeDeterminerTest, Stmt_If) {
   ast::type::F32 f32;
 
   auto* else_lhs = create<ast::ScalarConstructorExpression>(
-      create<ast::SintLiteral>(Source{}, &i32, 2));
+      Source{}, create<ast::SintLiteral>(Source{}, &i32, 2));
   auto* else_rhs = create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 2.3f));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 2.3f));
 
   auto* else_body = create<ast::BlockStatement>();
   else_body->append(create<ast::AssignmentStatement>(else_lhs, else_rhs));
 
   auto* else_stmt = create<ast::ElseStatement>(
       create<ast::ScalarConstructorExpression>(
-          create<ast::SintLiteral>(Source{}, &i32, 3)),
+          Source{}, create<ast::SintLiteral>(Source{}, &i32, 3)),
       else_body);
 
   auto* lhs = create<ast::ScalarConstructorExpression>(
-      create<ast::SintLiteral>(Source{}, &i32, 2));
+      Source{}, create<ast::SintLiteral>(Source{}, &i32, 2));
   auto* rhs = create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 2.3f));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 2.3f));
 
   auto* body = create<ast::BlockStatement>();
   body->append(create<ast::AssignmentStatement>(lhs, rhs));
 
-  ast::IfStatement stmt(Source{},
-                        create<ast::ScalarConstructorExpression>(
-                            create<ast::SintLiteral>(Source{}, &i32, 3)),
-                        body, ast::ElseStatementList{else_stmt});
+  ast::IfStatement stmt(
+      Source{},
+      create<ast::ScalarConstructorExpression>(
+          Source{}, create<ast::SintLiteral>(Source{}, &i32, 3)),
+      body, ast::ElseStatementList{else_stmt});
 
   EXPECT_TRUE(td()->DetermineResultType(&stmt));
   ASSERT_NE(stmt.condition()->result_type(), nullptr);
@@ -257,17 +259,17 @@ TEST_F(TypeDeterminerTest, Stmt_Loop) {
   ast::type::F32 f32;
 
   auto* body_lhs = create<ast::ScalarConstructorExpression>(
-      create<ast::SintLiteral>(Source{}, &i32, 2));
+      Source{}, create<ast::SintLiteral>(Source{}, &i32, 2));
   auto* body_rhs = create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 2.3f));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 2.3f));
 
   auto* body = create<ast::BlockStatement>();
   body->append(create<ast::AssignmentStatement>(body_lhs, body_rhs));
 
   auto* continuing_lhs = create<ast::ScalarConstructorExpression>(
-      create<ast::SintLiteral>(Source{}, &i32, 2));
+      Source{}, create<ast::SintLiteral>(Source{}, &i32, 2));
   auto* continuing_rhs = create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 2.3f));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 2.3f));
 
   auto* continuing = create<ast::BlockStatement>();
   continuing->append(
@@ -290,7 +292,7 @@ TEST_F(TypeDeterminerTest, Stmt_Return) {
   ast::type::I32 i32;
 
   auto* cond = create<ast::ScalarConstructorExpression>(
-      create<ast::SintLiteral>(Source{}, &i32, 2));
+      Source{}, create<ast::SintLiteral>(Source{}, &i32, 2));
 
   ast::ReturnStatement ret(Source{}, cond);
 
@@ -310,9 +312,9 @@ TEST_F(TypeDeterminerTest, Stmt_Switch) {
   ast::type::F32 f32;
 
   auto* lhs = create<ast::ScalarConstructorExpression>(
-      create<ast::SintLiteral>(Source{}, &i32, 2));
+      Source{}, create<ast::SintLiteral>(Source{}, &i32, 2));
   auto* rhs = create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 2.3f));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 2.3f));
 
   auto* body = create<ast::BlockStatement>();
   body->append(create<ast::AssignmentStatement>(lhs, rhs));
@@ -323,9 +325,10 @@ TEST_F(TypeDeterminerTest, Stmt_Switch) {
   ast::CaseStatementList cases;
   cases.push_back(create<ast::CaseStatement>(lit, body));
 
-  ast::SwitchStatement stmt(create<ast::ScalarConstructorExpression>(
-                                create<ast::SintLiteral>(Source{}, &i32, 2)),
-                            cases);
+  ast::SwitchStatement stmt(
+      create<ast::ScalarConstructorExpression>(
+          Source{}, create<ast::SintLiteral>(Source{}, &i32, 2)),
+      cases);
 
   EXPECT_TRUE(td()->DetermineResultType(&stmt)) << td()->error();
   ASSERT_NE(stmt.condition()->result_type(), nullptr);
@@ -351,7 +354,8 @@ TEST_F(TypeDeterminerTest, Stmt_Call) {
 
   ast::ExpressionList call_params;
   auto* expr = create<ast::CallExpression>(
-      create<ast::IdentifierExpression>("my_func"), call_params);
+      Source{}, create<ast::IdentifierExpression>(Source{}, "my_func"),
+      call_params);
 
   ast::CallStatement call(expr);
   EXPECT_TRUE(td()->DetermineResultType(&call));
@@ -365,7 +369,8 @@ TEST_F(TypeDeterminerTest, Stmt_Call_undeclared) {
   ast::type::F32 f32;
   ast::ExpressionList call_params;
   auto* call_expr =
-      create<ast::CallExpression>(create<ast::IdentifierExpression>(
+      create<ast::CallExpression>(Source{},
+                                  create<ast::IdentifierExpression>(
                                       Source{Source::Location{12, 34}}, "func"),
                                   call_params);
   ast::VariableList params0;
@@ -397,6 +402,7 @@ TEST_F(TypeDeterminerTest, Stmt_VariableDecl) {
       &i32,                      // type
       false,                     // is_const
       create<ast::ScalarConstructorExpression>(
+          Source{},
           create<ast::SintLiteral>(Source{}, &i32, 2)),  // constructor
       ast::VariableDecorationList{});                    // decorations
   auto* init = var->constructor();
@@ -417,6 +423,7 @@ TEST_F(TypeDeterminerTest, Stmt_VariableDecl_ModuleScope) {
       &i32,                      // type
       false,                     // is_const
       create<ast::ScalarConstructorExpression>(
+          Source{},
           create<ast::SintLiteral>(Source{}, &i32, 2)),  // constructor
       ast::VariableDecorationList{});                    // decorations
   auto* init = var->constructor();
@@ -441,7 +448,7 @@ TEST_F(TypeDeterminerTest, Expr_ArrayAccessor_Array) {
   ast::type::Array ary(&f32, 3, ast::ArrayDecorationList{});
 
   auto* idx = create<ast::ScalarConstructorExpression>(
-      create<ast::SintLiteral>(Source{}, &i32, 2));
+      Source{}, create<ast::SintLiteral>(Source{}, &i32, 2));
   auto* var =
       create<ast::Variable>(Source{},                        // source
                             "my_var",                        // name
@@ -455,8 +462,8 @@ TEST_F(TypeDeterminerTest, Expr_ArrayAccessor_Array) {
   // Register the global
   EXPECT_TRUE(td()->Determine());
 
-  ast::ArrayAccessorExpression acc(create<ast::IdentifierExpression>("my_var"),
-                                   idx);
+  ast::ArrayAccessorExpression acc(
+      Source{}, create<ast::IdentifierExpression>(Source{}, "my_var"), idx);
   EXPECT_TRUE(td()->DetermineResultType(&acc));
   ASSERT_NE(acc.result_type(), nullptr);
   ASSERT_TRUE(acc.result_type()->Is<ast::type::Pointer>());
@@ -472,7 +479,7 @@ TEST_F(TypeDeterminerTest, Expr_ArrayAccessor_Alias_Array) {
   ast::type::Alias aary("myarrty", &ary);
 
   auto* idx = create<ast::ScalarConstructorExpression>(
-      create<ast::SintLiteral>(Source{}, &i32, 2));
+      Source{}, create<ast::SintLiteral>(Source{}, &i32, 2));
   auto* var =
       create<ast::Variable>(Source{},                        // source
                             "my_var",                        // name
@@ -486,8 +493,8 @@ TEST_F(TypeDeterminerTest, Expr_ArrayAccessor_Alias_Array) {
   // Register the global
   EXPECT_TRUE(td()->Determine());
 
-  ast::ArrayAccessorExpression acc(create<ast::IdentifierExpression>("my_var"),
-                                   idx);
+  ast::ArrayAccessorExpression acc(
+      Source{}, create<ast::IdentifierExpression>(Source{}, "my_var"), idx);
   EXPECT_TRUE(td()->DetermineResultType(&acc));
   ASSERT_NE(acc.result_type(), nullptr);
   ASSERT_TRUE(acc.result_type()->Is<ast::type::Pointer>());
@@ -502,7 +509,7 @@ TEST_F(TypeDeterminerTest, Expr_ArrayAccessor_Array_Constant) {
   ast::type::Array ary(&f32, 3, ast::ArrayDecorationList{});
 
   auto* idx = create<ast::ScalarConstructorExpression>(
-      create<ast::SintLiteral>(Source{}, &i32, 2));
+      Source{}, create<ast::SintLiteral>(Source{}, &i32, 2));
   auto* var =
       create<ast::Variable>(Source{},                        // source
                             "my_var",                        // name
@@ -516,8 +523,8 @@ TEST_F(TypeDeterminerTest, Expr_ArrayAccessor_Array_Constant) {
   // Register the global
   EXPECT_TRUE(td()->Determine());
 
-  ast::ArrayAccessorExpression acc(create<ast::IdentifierExpression>("my_var"),
-                                   idx);
+  ast::ArrayAccessorExpression acc(
+      Source{}, create<ast::IdentifierExpression>(Source{}, "my_var"), idx);
   EXPECT_TRUE(td()->DetermineResultType(&acc));
   ASSERT_NE(acc.result_type(), nullptr);
   EXPECT_TRUE(acc.result_type()->Is<ast::type::F32>())
@@ -530,7 +537,7 @@ TEST_F(TypeDeterminerTest, Expr_ArrayAccessor_Matrix) {
   ast::type::Matrix mat(&f32, 3, 2);
 
   auto* idx = create<ast::ScalarConstructorExpression>(
-      create<ast::SintLiteral>(Source{}, &i32, 2));
+      Source{}, create<ast::SintLiteral>(Source{}, &i32, 2));
   auto* var =
       create<ast::Variable>(Source{},                        // source
                             "my_var",                        // name
@@ -544,8 +551,8 @@ TEST_F(TypeDeterminerTest, Expr_ArrayAccessor_Matrix) {
   // Register the global
   EXPECT_TRUE(td()->Determine());
 
-  ast::ArrayAccessorExpression acc(create<ast::IdentifierExpression>("my_var"),
-                                   idx);
+  ast::ArrayAccessorExpression acc(
+      Source{}, create<ast::IdentifierExpression>(Source{}, "my_var"), idx);
   EXPECT_TRUE(td()->DetermineResultType(&acc));
   ASSERT_NE(acc.result_type(), nullptr);
   ASSERT_TRUE(acc.result_type()->Is<ast::type::Pointer>());
@@ -561,9 +568,9 @@ TEST_F(TypeDeterminerTest, Expr_ArrayAccessor_Matrix_BothDimensions) {
   ast::type::Matrix mat(&f32, 3, 2);
 
   auto* idx1 = create<ast::ScalarConstructorExpression>(
-      create<ast::SintLiteral>(Source{}, &i32, 2));
+      Source{}, create<ast::SintLiteral>(Source{}, &i32, 2));
   auto* idx2 = create<ast::ScalarConstructorExpression>(
-      create<ast::SintLiteral>(Source{}, &i32, 1));
+      Source{}, create<ast::SintLiteral>(Source{}, &i32, 1));
   auto* var =
       create<ast::Variable>(Source{},                        // source
                             "my_var",                        // name
@@ -578,8 +585,10 @@ TEST_F(TypeDeterminerTest, Expr_ArrayAccessor_Matrix_BothDimensions) {
   EXPECT_TRUE(td()->Determine());
 
   ast::ArrayAccessorExpression acc(
+      Source{},
       create<ast::ArrayAccessorExpression>(
-          create<ast::IdentifierExpression>("my_var"), idx1),
+          Source{}, create<ast::IdentifierExpression>(Source{}, "my_var"),
+          idx1),
       idx2);
 
   EXPECT_TRUE(td()->DetermineResultType(&acc));
@@ -596,7 +605,7 @@ TEST_F(TypeDeterminerTest, Expr_ArrayAccessor_Vector) {
   ast::type::Vector vec(&f32, 3);
 
   auto* idx = create<ast::ScalarConstructorExpression>(
-      create<ast::SintLiteral>(Source{}, &i32, 2));
+      Source{}, create<ast::SintLiteral>(Source{}, &i32, 2));
   auto* var =
       create<ast::Variable>(Source{},                        // source
                             "my_var",                        // name
@@ -610,8 +619,8 @@ TEST_F(TypeDeterminerTest, Expr_ArrayAccessor_Vector) {
   // Register the global
   EXPECT_TRUE(td()->Determine());
 
-  ast::ArrayAccessorExpression acc(create<ast::IdentifierExpression>("my_var"),
-                                   idx);
+  ast::ArrayAccessorExpression acc(
+      Source{}, create<ast::IdentifierExpression>(Source{}, "my_var"), idx);
   EXPECT_TRUE(td()->DetermineResultType(&acc));
   ASSERT_NE(acc.result_type(), nullptr);
   ASSERT_TRUE(acc.result_type()->Is<ast::type::Pointer>());
@@ -622,8 +631,8 @@ TEST_F(TypeDeterminerTest, Expr_ArrayAccessor_Vector) {
 
 TEST_F(TypeDeterminerTest, Expr_Bitcast) {
   ast::type::F32 f32;
-  ast::BitcastExpression bitcast(&f32,
-                                 create<ast::IdentifierExpression>("name"));
+  ast::BitcastExpression bitcast(
+      Source{}, &f32, create<ast::IdentifierExpression>(Source{}, "name"));
 
   ast::Variable v(Source{}, "name", ast::StorageClass::kPrivate, &f32, false,
                   nullptr, ast::VariableDecorationList{});
@@ -647,8 +656,9 @@ TEST_F(TypeDeterminerTest, Expr_Call) {
   EXPECT_TRUE(td()->Determine());
 
   ast::ExpressionList call_params;
-  ast::CallExpression call(create<ast::IdentifierExpression>("my_func"),
-                           call_params);
+  ast::CallExpression call(
+      Source{}, create<ast::IdentifierExpression>(Source{}, "my_func"),
+      call_params);
   EXPECT_TRUE(td()->DetermineResultType(&call));
   ASSERT_NE(call.result_type(), nullptr);
   EXPECT_TRUE(call.result_type()->Is<ast::type::F32>());
@@ -668,12 +678,13 @@ TEST_F(TypeDeterminerTest, Expr_Call_WithParams) {
 
   ast::ExpressionList call_params;
   call_params.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 2.4)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 2.4)));
 
   auto* param = call_params.back();
 
-  ast::CallExpression call(create<ast::IdentifierExpression>("my_func"),
-                           call_params);
+  ast::CallExpression call(
+      Source{}, create<ast::IdentifierExpression>(Source{}, "my_func"),
+      call_params);
   EXPECT_TRUE(td()->DetermineResultType(&call));
   ASSERT_NE(param->result_type(), nullptr);
   EXPECT_TRUE(param->result_type()->Is<ast::type::F32>());
@@ -687,9 +698,10 @@ TEST_F(TypeDeterminerTest, Expr_Call_Intrinsic) {
 
   ast::ExpressionList call_params;
   call_params.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 2.4)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 2.4)));
 
-  ast::CallExpression call(create<ast::IdentifierExpression>("round"),
+  ast::CallExpression call(Source{},
+                           create<ast::IdentifierExpression>(Source{}, "round"),
                            call_params);
 
   EXPECT_TRUE(td()->DetermineResultType(&call));
@@ -701,8 +713,8 @@ TEST_F(TypeDeterminerTest, Expr_Cast) {
   ast::type::F32 f32;
 
   ast::ExpressionList params;
-  params.push_back(create<ast::IdentifierExpression>("name"));
-  ast::TypeConstructorExpression cast(&f32, params);
+  params.push_back(create<ast::IdentifierExpression>(Source{}, "name"));
+  ast::TypeConstructorExpression cast(Source{}, &f32, params);
 
   ast::Variable v(Source{}, "name", ast::StorageClass::kPrivate, &f32, false,
                   nullptr, ast::VariableDecorationList{});
@@ -716,7 +728,7 @@ TEST_F(TypeDeterminerTest, Expr_Cast) {
 TEST_F(TypeDeterminerTest, Expr_Constructor_Scalar) {
   ast::type::F32 f32;
   ast::ScalarConstructorExpression s(
-      create<ast::FloatLiteral>(Source{}, &f32, 1.0f));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.0f));
 
   EXPECT_TRUE(td()->DetermineResultType(&s));
   ASSERT_NE(s.result_type(), nullptr);
@@ -729,13 +741,13 @@ TEST_F(TypeDeterminerTest, Expr_Constructor_Type) {
 
   ast::ExpressionList vals;
   vals.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
   vals.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
   vals.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 3.0f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 3.0f)));
 
-  ast::TypeConstructorExpression tc(&vec, vals);
+  ast::TypeConstructorExpression tc(Source{}, &vec, vals);
 
   EXPECT_TRUE(td()->DetermineResultType(&tc));
   ASSERT_NE(tc.result_type(), nullptr);
@@ -760,7 +772,7 @@ TEST_F(TypeDeterminerTest, Expr_Identifier_GlobalVariable) {
   // Register the global
   EXPECT_TRUE(td()->Determine());
 
-  ast::IdentifierExpression ident("my_var");
+  ast::IdentifierExpression ident(Source{}, "my_var");
   EXPECT_TRUE(td()->DetermineResultType(&ident));
   ASSERT_NE(ident.result_type(), nullptr);
   EXPECT_TRUE(ident.result_type()->Is<ast::type::Pointer>());
@@ -784,7 +796,7 @@ TEST_F(TypeDeterminerTest, Expr_Identifier_GlobalConstant) {
   // Register the global
   EXPECT_TRUE(td()->Determine());
 
-  ast::IdentifierExpression ident("my_var");
+  ast::IdentifierExpression ident(Source{}, "my_var");
   EXPECT_TRUE(td()->DetermineResultType(&ident));
   ASSERT_NE(ident.result_type(), nullptr);
   EXPECT_TRUE(ident.result_type()->Is<ast::type::F32>());
@@ -793,7 +805,7 @@ TEST_F(TypeDeterminerTest, Expr_Identifier_GlobalConstant) {
 TEST_F(TypeDeterminerTest, Expr_Identifier_FunctionVariable_Const) {
   ast::type::F32 f32;
 
-  auto* my_var = create<ast::IdentifierExpression>("my_var");
+  auto* my_var = create<ast::IdentifierExpression>(Source{}, "my_var");
 
   auto* var =
       create<ast::Variable>(Source{},                        // source
@@ -807,7 +819,7 @@ TEST_F(TypeDeterminerTest, Expr_Identifier_FunctionVariable_Const) {
   auto* body = create<ast::BlockStatement>();
   body->append(create<ast::VariableDeclStatement>(var));
   body->append(create<ast::AssignmentStatement>(
-      my_var, create<ast::IdentifierExpression>("my_var")));
+      my_var, create<ast::IdentifierExpression>(Source{}, "my_var")));
 
   ast::Function f(Source{}, "my_func", {}, &f32, body,
                   ast::FunctionDecorationList{});
@@ -821,7 +833,7 @@ TEST_F(TypeDeterminerTest, Expr_Identifier_FunctionVariable_Const) {
 TEST_F(TypeDeterminerTest, Expr_Identifier_FunctionVariable) {
   ast::type::F32 f32;
 
-  auto* my_var = create<ast::IdentifierExpression>("my_var");
+  auto* my_var = create<ast::IdentifierExpression>(Source{}, "my_var");
 
   auto* body = create<ast::BlockStatement>();
   body->append(create<ast::VariableDeclStatement>(
@@ -834,7 +846,7 @@ TEST_F(TypeDeterminerTest, Expr_Identifier_FunctionVariable) {
                             ast::VariableDecorationList{})));  // decorations
 
   body->append(create<ast::AssignmentStatement>(
-      my_var, create<ast::IdentifierExpression>("my_var")));
+      my_var, create<ast::IdentifierExpression>(Source{}, "my_var")));
 
   ast::Function f(Source{}, "my_func", {}, &f32, body,
                   ast::FunctionDecorationList{});
@@ -853,7 +865,7 @@ TEST_F(TypeDeterminerTest, Expr_Identifier_Function_Ptr) {
   ast::type::F32 f32;
   ast::type::Pointer ptr(&f32, ast::StorageClass::kFunction);
 
-  auto* my_var = create<ast::IdentifierExpression>("my_var");
+  auto* my_var = create<ast::IdentifierExpression>(Source{}, "my_var");
 
   auto* body = create<ast::BlockStatement>();
   body->append(create<ast::VariableDeclStatement>(
@@ -866,7 +878,7 @@ TEST_F(TypeDeterminerTest, Expr_Identifier_Function_Ptr) {
                             ast::VariableDecorationList{})));  // decorations
 
   body->append(create<ast::AssignmentStatement>(
-      my_var, create<ast::IdentifierExpression>("my_var")));
+      my_var, create<ast::IdentifierExpression>(Source{}, "my_var")));
 
   ast::Function f(Source{}, "my_func", {}, &f32, body,
                   ast::FunctionDecorationList{});
@@ -893,14 +905,14 @@ TEST_F(TypeDeterminerTest, Expr_Identifier_Function) {
   // Register the function
   EXPECT_TRUE(td()->Determine());
 
-  ast::IdentifierExpression ident("my_func");
+  ast::IdentifierExpression ident(Source{}, "my_func");
   EXPECT_TRUE(td()->DetermineResultType(&ident));
   ASSERT_NE(ident.result_type(), nullptr);
   EXPECT_TRUE(ident.result_type()->Is<ast::type::F32>());
 }
 
 TEST_F(TypeDeterminerTest, Expr_Identifier_Unknown) {
-  ast::IdentifierExpression a("a");
+  ast::IdentifierExpression a(Source{}, "a");
   EXPECT_FALSE(td()->DetermineResultType(&a));
 }
 
@@ -957,17 +969,17 @@ TEST_F(TypeDeterminerTest, Function_RegisterInputOutputVariables) {
   ast::VariableList params;
   auto* body = create<ast::BlockStatement>();
   body->append(create<ast::AssignmentStatement>(
-      create<ast::IdentifierExpression>("out_var"),
-      create<ast::IdentifierExpression>("in_var")));
+      create<ast::IdentifierExpression>(Source{}, "out_var"),
+      create<ast::IdentifierExpression>(Source{}, "in_var")));
   body->append(create<ast::AssignmentStatement>(
-      create<ast::IdentifierExpression>("wg_var"),
-      create<ast::IdentifierExpression>("wg_var")));
+      create<ast::IdentifierExpression>(Source{}, "wg_var"),
+      create<ast::IdentifierExpression>(Source{}, "wg_var")));
   body->append(create<ast::AssignmentStatement>(
-      create<ast::IdentifierExpression>("sb_var"),
-      create<ast::IdentifierExpression>("sb_var")));
+      create<ast::IdentifierExpression>(Source{}, "sb_var"),
+      create<ast::IdentifierExpression>(Source{}, "sb_var")));
   body->append(create<ast::AssignmentStatement>(
-      create<ast::IdentifierExpression>("priv_var"),
-      create<ast::IdentifierExpression>("priv_var")));
+      create<ast::IdentifierExpression>(Source{}, "priv_var"),
+      create<ast::IdentifierExpression>(Source{}, "priv_var")));
   auto* func = create<ast::Function>(Source{}, "my_func", params, &f32, body,
                                      ast::FunctionDecorationList{});
 
@@ -1037,17 +1049,17 @@ TEST_F(TypeDeterminerTest, Function_RegisterInputOutputVariables_SubFunction) {
 
   auto* body = create<ast::BlockStatement>();
   body->append(create<ast::AssignmentStatement>(
-      create<ast::IdentifierExpression>("out_var"),
-      create<ast::IdentifierExpression>("in_var")));
+      create<ast::IdentifierExpression>(Source{}, "out_var"),
+      create<ast::IdentifierExpression>(Source{}, "in_var")));
   body->append(create<ast::AssignmentStatement>(
-      create<ast::IdentifierExpression>("wg_var"),
-      create<ast::IdentifierExpression>("wg_var")));
+      create<ast::IdentifierExpression>(Source{}, "wg_var"),
+      create<ast::IdentifierExpression>(Source{}, "wg_var")));
   body->append(create<ast::AssignmentStatement>(
-      create<ast::IdentifierExpression>("sb_var"),
-      create<ast::IdentifierExpression>("sb_var")));
+      create<ast::IdentifierExpression>(Source{}, "sb_var"),
+      create<ast::IdentifierExpression>(Source{}, "sb_var")));
   body->append(create<ast::AssignmentStatement>(
-      create<ast::IdentifierExpression>("priv_var"),
-      create<ast::IdentifierExpression>("priv_var")));
+      create<ast::IdentifierExpression>(Source{}, "priv_var"),
+      create<ast::IdentifierExpression>(Source{}, "priv_var")));
   ast::VariableList params;
   auto* func = create<ast::Function>(Source{}, "my_func", params, &f32, body,
                                      ast::FunctionDecorationList{});
@@ -1056,9 +1068,10 @@ TEST_F(TypeDeterminerTest, Function_RegisterInputOutputVariables_SubFunction) {
 
   body = create<ast::BlockStatement>();
   body->append(create<ast::AssignmentStatement>(
-      create<ast::IdentifierExpression>("out_var"),
-      create<ast::CallExpression>(create<ast::IdentifierExpression>("my_func"),
-                                  ast::ExpressionList{})));
+      create<ast::IdentifierExpression>(Source{}, "out_var"),
+      create<ast::CallExpression>(
+          Source{}, create<ast::IdentifierExpression>(Source{}, "my_func"),
+          ast::ExpressionList{})));
   auto* func2 = create<ast::Function>(Source{}, "func", params, &f32, body,
                                       ast::FunctionDecorationList{});
 
@@ -1091,9 +1104,9 @@ TEST_F(TypeDeterminerTest, Function_NotRegisterFunctionVariable) {
   auto* body = create<ast::BlockStatement>();
   body->append(create<ast::VariableDeclStatement>(var));
   body->append(create<ast::AssignmentStatement>(
-      create<ast::IdentifierExpression>("var"),
+      create<ast::IdentifierExpression>(Source{}, "var"),
       create<ast::ScalarConstructorExpression>(
-          create<ast::FloatLiteral>(Source{}, &f32, 1.f))));
+          Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.f))));
 
   ast::VariableList params;
   auto* func = create<ast::Function>(Source{}, "my_func", params, &f32, body,
@@ -1138,10 +1151,11 @@ TEST_F(TypeDeterminerTest, Expr_MemberAccessor_Struct) {
   // Register the global
   EXPECT_TRUE(td()->Determine());
 
-  auto* ident = create<ast::IdentifierExpression>("my_struct");
-  auto* mem_ident = create<ast::IdentifierExpression>("second_member");
+  auto* ident = create<ast::IdentifierExpression>(Source{}, "my_struct");
+  auto* mem_ident =
+      create<ast::IdentifierExpression>(Source{}, "second_member");
 
-  ast::MemberAccessorExpression mem(ident, mem_ident);
+  ast::MemberAccessorExpression mem(Source{}, ident, mem_ident);
   EXPECT_TRUE(td()->DetermineResultType(&mem));
   ASSERT_NE(mem.result_type(), nullptr);
   ASSERT_TRUE(mem.result_type()->Is<ast::type::Pointer>());
@@ -1178,10 +1192,11 @@ TEST_F(TypeDeterminerTest, Expr_MemberAccessor_Struct_Alias) {
   // Register the global
   EXPECT_TRUE(td()->Determine());
 
-  auto* ident = create<ast::IdentifierExpression>("my_struct");
-  auto* mem_ident = create<ast::IdentifierExpression>("second_member");
+  auto* ident = create<ast::IdentifierExpression>(Source{}, "my_struct");
+  auto* mem_ident =
+      create<ast::IdentifierExpression>(Source{}, "second_member");
 
-  ast::MemberAccessorExpression mem(ident, mem_ident);
+  ast::MemberAccessorExpression mem(Source{}, ident, mem_ident);
   EXPECT_TRUE(td()->DetermineResultType(&mem));
   ASSERT_NE(mem.result_type(), nullptr);
   ASSERT_TRUE(mem.result_type()->Is<ast::type::Pointer>());
@@ -1207,10 +1222,10 @@ TEST_F(TypeDeterminerTest, Expr_MemberAccessor_VectorSwizzle) {
   // Register the global
   EXPECT_TRUE(td()->Determine());
 
-  auto* ident = create<ast::IdentifierExpression>("my_vec");
-  auto* swizzle = create<ast::IdentifierExpression>("xy");
+  auto* ident = create<ast::IdentifierExpression>(Source{}, "my_vec");
+  auto* swizzle = create<ast::IdentifierExpression>(Source{}, "xy");
 
-  ast::MemberAccessorExpression mem(ident, swizzle);
+  ast::MemberAccessorExpression mem(Source{}, ident, swizzle);
   EXPECT_TRUE(td()->DetermineResultType(&mem)) << td()->error();
   ASSERT_NE(mem.result_type(), nullptr);
   ASSERT_TRUE(mem.result_type()->Is<ast::type::Vector>());
@@ -1236,10 +1251,10 @@ TEST_F(TypeDeterminerTest, Expr_MemberAccessor_VectorSwizzle_SingleElement) {
   // Register the global
   EXPECT_TRUE(td()->Determine());
 
-  auto* ident = create<ast::IdentifierExpression>("my_vec");
-  auto* swizzle = create<ast::IdentifierExpression>("x");
+  auto* ident = create<ast::IdentifierExpression>(Source{}, "my_vec");
+  auto* swizzle = create<ast::IdentifierExpression>(Source{}, "x");
 
-  ast::MemberAccessorExpression mem(ident, swizzle);
+  ast::MemberAccessorExpression mem(Source{}, ident, swizzle);
   EXPECT_TRUE(td()->DetermineResultType(&mem)) << td()->error();
   ASSERT_NE(mem.result_type(), nullptr);
   ASSERT_TRUE(mem.result_type()->Is<ast::type::Pointer>());
@@ -1307,17 +1322,21 @@ TEST_F(TypeDeterminerTest, Expr_Accessor_MultiLevel) {
   // Register the global
   EXPECT_TRUE(td()->Determine());
 
-  auto* ident = create<ast::IdentifierExpression>("c");
-  auto* mem_ident = create<ast::IdentifierExpression>("mem");
-  auto* foo_ident = create<ast::IdentifierExpression>("foo");
+  auto* ident = create<ast::IdentifierExpression>(Source{}, "c");
+  auto* mem_ident = create<ast::IdentifierExpression>(Source{}, "mem");
+  auto* foo_ident = create<ast::IdentifierExpression>(Source{}, "foo");
   auto* idx = create<ast::ScalarConstructorExpression>(
-      create<ast::SintLiteral>(Source{}, &i32, 0));
-  auto* swizzle = create<ast::IdentifierExpression>("yx");
+      Source{}, create<ast::SintLiteral>(Source{}, &i32, 0));
+  auto* swizzle = create<ast::IdentifierExpression>(Source{}, "yx");
 
   ast::MemberAccessorExpression mem(
+      Source{},
       create<ast::MemberAccessorExpression>(
+          Source{},
           create<ast::ArrayAccessorExpression>(
-              create<ast::MemberAccessorExpression>(ident, mem_ident), idx),
+              Source{},
+              create<ast::MemberAccessorExpression>(Source{}, ident, mem_ident),
+              idx),
           foo_ident),
       swizzle);
   EXPECT_TRUE(td()->DetermineResultType(&mem)) << td()->error();
@@ -1348,8 +1367,9 @@ TEST_P(Expr_Binary_BitwiseTest, Scalar) {
   // Register the global
   ASSERT_TRUE(td()->Determine()) << td()->error();
 
-  ast::BinaryExpression expr(op, create<ast::IdentifierExpression>("val"),
-                             create<ast::IdentifierExpression>("val"));
+  ast::BinaryExpression expr(
+      Source{}, op, create<ast::IdentifierExpression>(Source{}, "val"),
+      create<ast::IdentifierExpression>(Source{}, "val"));
 
   ASSERT_TRUE(td()->DetermineResultType(&expr)) << td()->error();
   ASSERT_NE(expr.result_type(), nullptr);
@@ -1375,8 +1395,9 @@ TEST_P(Expr_Binary_BitwiseTest, Vector) {
   // Register the global
   ASSERT_TRUE(td()->Determine()) << td()->error();
 
-  ast::BinaryExpression expr(op, create<ast::IdentifierExpression>("val"),
-                             create<ast::IdentifierExpression>("val"));
+  ast::BinaryExpression expr(
+      Source{}, op, create<ast::IdentifierExpression>(Source{}, "val"),
+      create<ast::IdentifierExpression>(Source{}, "val"));
 
   ASSERT_TRUE(td()->DetermineResultType(&expr)) << td()->error();
   ASSERT_NE(expr.result_type(), nullptr);
@@ -1418,8 +1439,9 @@ TEST_P(Expr_Binary_LogicalTest, Scalar) {
   // Register the global
   ASSERT_TRUE(td()->Determine()) << td()->error();
 
-  ast::BinaryExpression expr(op, create<ast::IdentifierExpression>("val"),
-                             create<ast::IdentifierExpression>("val"));
+  ast::BinaryExpression expr(
+      Source{}, op, create<ast::IdentifierExpression>(Source{}, "val"),
+      create<ast::IdentifierExpression>(Source{}, "val"));
 
   ASSERT_TRUE(td()->DetermineResultType(&expr)) << td()->error();
   ASSERT_NE(expr.result_type(), nullptr);
@@ -1445,8 +1467,9 @@ TEST_P(Expr_Binary_LogicalTest, Vector) {
   // Register the global
   ASSERT_TRUE(td()->Determine()) << td()->error();
 
-  ast::BinaryExpression expr(op, create<ast::IdentifierExpression>("val"),
-                             create<ast::IdentifierExpression>("val"));
+  ast::BinaryExpression expr(
+      Source{}, op, create<ast::IdentifierExpression>(Source{}, "val"),
+      create<ast::IdentifierExpression>(Source{}, "val"));
 
   ASSERT_TRUE(td()->DetermineResultType(&expr)) << td()->error();
   ASSERT_NE(expr.result_type(), nullptr);
@@ -1481,8 +1504,9 @@ TEST_P(Expr_Binary_CompareTest, Scalar) {
   // Register the global
   ASSERT_TRUE(td()->Determine()) << td()->error();
 
-  ast::BinaryExpression expr(op, create<ast::IdentifierExpression>("val"),
-                             create<ast::IdentifierExpression>("val"));
+  ast::BinaryExpression expr(
+      Source{}, op, create<ast::IdentifierExpression>(Source{}, "val"),
+      create<ast::IdentifierExpression>(Source{}, "val"));
 
   ASSERT_TRUE(td()->DetermineResultType(&expr)) << td()->error();
   ASSERT_NE(expr.result_type(), nullptr);
@@ -1508,8 +1532,9 @@ TEST_P(Expr_Binary_CompareTest, Vector) {
   // Register the global
   ASSERT_TRUE(td()->Determine()) << td()->error();
 
-  ast::BinaryExpression expr(op, create<ast::IdentifierExpression>("val"),
-                             create<ast::IdentifierExpression>("val"));
+  ast::BinaryExpression expr(
+      Source{}, op, create<ast::IdentifierExpression>(Source{}, "val"),
+      create<ast::IdentifierExpression>(Source{}, "val"));
 
   ASSERT_TRUE(td()->DetermineResultType(&expr)) << td()->error();
   ASSERT_NE(expr.result_type(), nullptr);
@@ -1545,9 +1570,10 @@ TEST_F(TypeDeterminerTest, Expr_Binary_Multiply_Scalar_Scalar) {
   // Register the global
   ASSERT_TRUE(td()->Determine()) << td()->error();
 
-  ast::BinaryExpression expr(ast::BinaryOp::kMultiply,
-                             create<ast::IdentifierExpression>("val"),
-                             create<ast::IdentifierExpression>("val"));
+  ast::BinaryExpression expr(
+      Source{}, ast::BinaryOp::kMultiply,
+      create<ast::IdentifierExpression>(Source{}, "val"),
+      create<ast::IdentifierExpression>(Source{}, "val"));
 
   ASSERT_TRUE(td()->DetermineResultType(&expr)) << td()->error();
   ASSERT_NE(expr.result_type(), nullptr);
@@ -1580,9 +1606,10 @@ TEST_F(TypeDeterminerTest, Expr_Binary_Multiply_Vector_Scalar) {
   // Register the global
   ASSERT_TRUE(td()->Determine()) << td()->error();
 
-  ast::BinaryExpression expr(ast::BinaryOp::kMultiply,
-                             create<ast::IdentifierExpression>("vector"),
-                             create<ast::IdentifierExpression>("scalar"));
+  ast::BinaryExpression expr(
+      Source{}, ast::BinaryOp::kMultiply,
+      create<ast::IdentifierExpression>(Source{}, "vector"),
+      create<ast::IdentifierExpression>(Source{}, "scalar"));
 
   ASSERT_TRUE(td()->DetermineResultType(&expr)) << td()->error();
   ASSERT_NE(expr.result_type(), nullptr);
@@ -1620,9 +1647,10 @@ TEST_F(TypeDeterminerTest, Expr_Binary_Multiply_Scalar_Vector) {
   // Register the global
   ASSERT_TRUE(td()->Determine()) << td()->error();
 
-  ast::BinaryExpression expr(ast::BinaryOp::kMultiply,
-                             create<ast::IdentifierExpression>("scalar"),
-                             create<ast::IdentifierExpression>("vector"));
+  ast::BinaryExpression expr(
+      Source{}, ast::BinaryOp::kMultiply,
+      create<ast::IdentifierExpression>(Source{}, "scalar"),
+      create<ast::IdentifierExpression>(Source{}, "vector"));
 
   ASSERT_TRUE(td()->DetermineResultType(&expr)) << td()->error();
   ASSERT_NE(expr.result_type(), nullptr);
@@ -1651,9 +1679,10 @@ TEST_F(TypeDeterminerTest, Expr_Binary_Multiply_Vector_Vector) {
   // Register the global
   ASSERT_TRUE(td()->Determine()) << td()->error();
 
-  ast::BinaryExpression expr(ast::BinaryOp::kMultiply,
-                             create<ast::IdentifierExpression>("vector"),
-                             create<ast::IdentifierExpression>("vector"));
+  ast::BinaryExpression expr(
+      Source{}, ast::BinaryOp::kMultiply,
+      create<ast::IdentifierExpression>(Source{}, "vector"),
+      create<ast::IdentifierExpression>(Source{}, "vector"));
 
   ASSERT_TRUE(td()->DetermineResultType(&expr)) << td()->error();
   ASSERT_NE(expr.result_type(), nullptr);
@@ -1691,9 +1720,10 @@ TEST_F(TypeDeterminerTest, Expr_Binary_Multiply_Matrix_Scalar) {
   // Register the global
   ASSERT_TRUE(td()->Determine()) << td()->error();
 
-  ast::BinaryExpression expr(ast::BinaryOp::kMultiply,
-                             create<ast::IdentifierExpression>("matrix"),
-                             create<ast::IdentifierExpression>("scalar"));
+  ast::BinaryExpression expr(
+      Source{}, ast::BinaryOp::kMultiply,
+      create<ast::IdentifierExpression>(Source{}, "matrix"),
+      create<ast::IdentifierExpression>(Source{}, "scalar"));
 
   ASSERT_TRUE(td()->DetermineResultType(&expr)) << td()->error();
   ASSERT_NE(expr.result_type(), nullptr);
@@ -1731,9 +1761,10 @@ TEST_F(TypeDeterminerTest, Expr_Binary_Multiply_Scalar_Matrix) {
   // Register the global
   ASSERT_TRUE(td()->Determine()) << td()->error();
 
-  ast::BinaryExpression expr(ast::BinaryOp::kMultiply,
-                             create<ast::IdentifierExpression>("scalar"),
-                             create<ast::IdentifierExpression>("matrix"));
+  ast::BinaryExpression expr(
+      Source{}, ast::BinaryOp::kMultiply,
+      create<ast::IdentifierExpression>(Source{}, "scalar"),
+      create<ast::IdentifierExpression>(Source{}, "matrix"));
 
   ASSERT_TRUE(td()->DetermineResultType(&expr)) << td()->error();
   ASSERT_NE(expr.result_type(), nullptr);
@@ -1772,9 +1803,10 @@ TEST_F(TypeDeterminerTest, Expr_Binary_Multiply_Matrix_Vector) {
   // Register the global
   ASSERT_TRUE(td()->Determine()) << td()->error();
 
-  ast::BinaryExpression expr(ast::BinaryOp::kMultiply,
-                             create<ast::IdentifierExpression>("matrix"),
-                             create<ast::IdentifierExpression>("vector"));
+  ast::BinaryExpression expr(
+      Source{}, ast::BinaryOp::kMultiply,
+      create<ast::IdentifierExpression>(Source{}, "matrix"),
+      create<ast::IdentifierExpression>(Source{}, "vector"));
 
   ASSERT_TRUE(td()->DetermineResultType(&expr)) << td()->error();
   ASSERT_NE(expr.result_type(), nullptr);
@@ -1813,9 +1845,10 @@ TEST_F(TypeDeterminerTest, Expr_Binary_Multiply_Vector_Matrix) {
   // Register the global
   ASSERT_TRUE(td()->Determine()) << td()->error();
 
-  ast::BinaryExpression expr(ast::BinaryOp::kMultiply,
-                             create<ast::IdentifierExpression>("vector"),
-                             create<ast::IdentifierExpression>("matrix"));
+  ast::BinaryExpression expr(
+      Source{}, ast::BinaryOp::kMultiply,
+      create<ast::IdentifierExpression>(Source{}, "vector"),
+      create<ast::IdentifierExpression>(Source{}, "matrix"));
 
   ASSERT_TRUE(td()->DetermineResultType(&expr)) << td()->error();
   ASSERT_NE(expr.result_type(), nullptr);
@@ -1854,9 +1887,10 @@ TEST_F(TypeDeterminerTest, Expr_Binary_Multiply_Matrix_Matrix) {
   // Register the global
   ASSERT_TRUE(td()->Determine()) << td()->error();
 
-  ast::BinaryExpression expr(ast::BinaryOp::kMultiply,
-                             create<ast::IdentifierExpression>("mat4x3"),
-                             create<ast::IdentifierExpression>("mat3x4"));
+  ast::BinaryExpression expr(
+      Source{}, ast::BinaryOp::kMultiply,
+      create<ast::IdentifierExpression>(Source{}, "mat4x3"),
+      create<ast::IdentifierExpression>(Source{}, "mat3x4"));
 
   ASSERT_TRUE(td()->DetermineResultType(&expr)) << td()->error();
   ASSERT_NE(expr.result_type(), nullptr);
@@ -1888,10 +1922,10 @@ TEST_P(IntrinsicDerivativeTest, Scalar) {
   EXPECT_TRUE(td()->Determine());
 
   ast::ExpressionList call_params;
-  call_params.push_back(create<ast::IdentifierExpression>("ident"));
+  call_params.push_back(create<ast::IdentifierExpression>(Source{}, "ident"));
 
-  ast::CallExpression expr(create<ast::IdentifierExpression>(name),
-                           call_params);
+  ast::CallExpression expr(
+      Source{}, create<ast::IdentifierExpression>(Source{}, name), call_params);
   EXPECT_TRUE(td()->DetermineResultType(&expr));
 
   ASSERT_NE(expr.result_type(), nullptr);
@@ -1918,10 +1952,10 @@ TEST_P(IntrinsicDerivativeTest, Vector) {
   EXPECT_TRUE(td()->Determine());
 
   ast::ExpressionList call_params;
-  call_params.push_back(create<ast::IdentifierExpression>("ident"));
+  call_params.push_back(create<ast::IdentifierExpression>(Source{}, "ident"));
 
-  ast::CallExpression expr(create<ast::IdentifierExpression>(name),
-                           call_params);
+  ast::CallExpression expr(
+      Source{}, create<ast::IdentifierExpression>(Source{}, name), call_params);
   EXPECT_TRUE(td()->DetermineResultType(&expr));
 
   ASSERT_NE(expr.result_type(), nullptr);
@@ -1943,8 +1977,8 @@ TEST_P(IntrinsicDerivativeTest, MissingParam) {
   EXPECT_TRUE(td()->Determine());
 
   ast::ExpressionList call_params;
-  ast::CallExpression expr(create<ast::IdentifierExpression>(name),
-                           call_params);
+  ast::CallExpression expr(
+      Source{}, create<ast::IdentifierExpression>(Source{}, name), call_params);
   EXPECT_FALSE(td()->DetermineResultType(&expr));
   EXPECT_EQ(td()->error(), "incorrect number of parameters for " + name);
 }
@@ -1978,11 +2012,11 @@ TEST_P(IntrinsicDerivativeTest, ToomManyParams) {
   EXPECT_TRUE(td()->Determine());
 
   ast::ExpressionList call_params;
-  call_params.push_back(create<ast::IdentifierExpression>("ident1"));
-  call_params.push_back(create<ast::IdentifierExpression>("ident2"));
+  call_params.push_back(create<ast::IdentifierExpression>(Source{}, "ident1"));
+  call_params.push_back(create<ast::IdentifierExpression>(Source{}, "ident2"));
 
-  ast::CallExpression expr(create<ast::IdentifierExpression>(name),
-                           call_params);
+  ast::CallExpression expr(
+      Source{}, create<ast::IdentifierExpression>(Source{}, name), call_params);
   EXPECT_FALSE(td()->DetermineResultType(&expr));
   EXPECT_EQ(td()->error(), "incorrect number of parameters for " + name);
 }
@@ -2016,10 +2050,10 @@ TEST_P(Intrinsic, Test) {
   mod->AddGlobalVariable(var);
 
   ast::ExpressionList call_params;
-  call_params.push_back(create<ast::IdentifierExpression>("my_var"));
+  call_params.push_back(create<ast::IdentifierExpression>(Source{}, "my_var"));
 
-  ast::CallExpression expr(create<ast::IdentifierExpression>(name),
-                           call_params);
+  ast::CallExpression expr(
+      Source{}, create<ast::IdentifierExpression>(Source{}, name), call_params);
 
   // Register the variable
   EXPECT_TRUE(td()->Determine());
@@ -2050,10 +2084,10 @@ TEST_P(Intrinsic_FloatMethod, Vector) {
   mod->AddGlobalVariable(var);
 
   ast::ExpressionList call_params;
-  call_params.push_back(create<ast::IdentifierExpression>("my_var"));
+  call_params.push_back(create<ast::IdentifierExpression>(Source{}, "my_var"));
 
-  ast::CallExpression expr(create<ast::IdentifierExpression>(name),
-                           call_params);
+  ast::CallExpression expr(
+      Source{}, create<ast::IdentifierExpression>(Source{}, name), call_params);
 
   // Register the variable
   EXPECT_TRUE(td()->Determine());
@@ -2084,10 +2118,10 @@ TEST_P(Intrinsic_FloatMethod, Scalar) {
   mod->AddGlobalVariable(var);
 
   ast::ExpressionList call_params;
-  call_params.push_back(create<ast::IdentifierExpression>("my_var"));
+  call_params.push_back(create<ast::IdentifierExpression>(Source{}, "my_var"));
 
-  ast::CallExpression expr(create<ast::IdentifierExpression>(name),
-                           call_params);
+  ast::CallExpression expr(
+      Source{}, create<ast::IdentifierExpression>(Source{}, name), call_params);
 
   // Register the variable
   EXPECT_TRUE(td()->Determine());
@@ -2112,8 +2146,8 @@ TEST_P(Intrinsic_FloatMethod, MissingParam) {
   mod->AddGlobalVariable(var);
 
   ast::ExpressionList call_params;
-  ast::CallExpression expr(create<ast::IdentifierExpression>(name),
-                           call_params);
+  ast::CallExpression expr(
+      Source{}, create<ast::IdentifierExpression>(Source{}, name), call_params);
 
   // Register the variable
   EXPECT_TRUE(td()->Determine());
@@ -2137,11 +2171,11 @@ TEST_P(Intrinsic_FloatMethod, TooManyParams) {
   mod->AddGlobalVariable(var);
 
   ast::ExpressionList call_params;
-  call_params.push_back(create<ast::IdentifierExpression>("my_var"));
-  call_params.push_back(create<ast::IdentifierExpression>("my_var"));
+  call_params.push_back(create<ast::IdentifierExpression>(Source{}, "my_var"));
+  call_params.push_back(create<ast::IdentifierExpression>(Source{}, "my_var"));
 
-  ast::CallExpression expr(create<ast::IdentifierExpression>(name),
-                           call_params);
+  ast::CallExpression expr(
+      Source{}, create<ast::IdentifierExpression>(Source{}, name), call_params);
 
   // Register the variable
   EXPECT_TRUE(td()->Determine());
@@ -2211,7 +2245,7 @@ class Intrinsic_TextureOperation
                               nullptr,                         // constructor
                               ast::VariableDecorationList{});  // decorations
     mod->AddGlobalVariable(var);
-    call_params->push_back(create<ast::IdentifierExpression>(name));
+    call_params->push_back(create<ast::IdentifierExpression>(Source{}, name));
   }
 
   std::unique_ptr<ast::type::Type> subtype(Texture type) {
@@ -2243,8 +2277,9 @@ TEST_P(Intrinsic_StorageTextureOperation, TextureLoadRo) {
   add_call_param("coords", coords_type.get(), &call_params);
   add_call_param("lod", &i32, &call_params);
 
-  ast::CallExpression expr(create<ast::IdentifierExpression>("textureLoad"),
-                           call_params);
+  ast::CallExpression expr(
+      Source{}, create<ast::IdentifierExpression>(Source{}, "textureLoad"),
+      call_params);
 
   EXPECT_TRUE(td()->Determine());
   EXPECT_TRUE(td()->DetermineResultType(&expr));
@@ -2321,8 +2356,9 @@ TEST_P(Intrinsic_SampledTextureOperation, TextureLoadSampled) {
   add_call_param("coords", coords_type.get(), &call_params);
   add_call_param("lod", &i32, &call_params);
 
-  ast::CallExpression expr(create<ast::IdentifierExpression>("textureLoad"),
-                           call_params);
+  ast::CallExpression expr(
+      Source{}, create<ast::IdentifierExpression>(Source{}, "textureLoad"),
+      call_params);
 
   EXPECT_TRUE(td()->Determine());
   EXPECT_TRUE(td()->DetermineResultType(&expr));
@@ -2372,10 +2408,11 @@ TEST_F(TypeDeterminerTest, Intrinsic_Dot) {
   mod->AddGlobalVariable(var);
 
   ast::ExpressionList call_params;
-  call_params.push_back(create<ast::IdentifierExpression>("my_var"));
-  call_params.push_back(create<ast::IdentifierExpression>("my_var"));
+  call_params.push_back(create<ast::IdentifierExpression>(Source{}, "my_var"));
+  call_params.push_back(create<ast::IdentifierExpression>(Source{}, "my_var"));
 
-  ast::CallExpression expr(create<ast::IdentifierExpression>("dot"),
+  ast::CallExpression expr(Source{},
+                           create<ast::IdentifierExpression>(Source{}, "dot"),
                            call_params);
 
   // Register the variable
@@ -2411,12 +2448,14 @@ TEST_F(TypeDeterminerTest, Intrinsic_Select) {
   mod->AddGlobalVariable(bool_var);
 
   ast::ExpressionList call_params;
-  call_params.push_back(create<ast::IdentifierExpression>("my_var"));
-  call_params.push_back(create<ast::IdentifierExpression>("my_var"));
-  call_params.push_back(create<ast::IdentifierExpression>("bool_var"));
+  call_params.push_back(create<ast::IdentifierExpression>(Source{}, "my_var"));
+  call_params.push_back(create<ast::IdentifierExpression>(Source{}, "my_var"));
+  call_params.push_back(
+      create<ast::IdentifierExpression>(Source{}, "bool_var"));
 
-  ast::CallExpression expr(create<ast::IdentifierExpression>("select"),
-                           call_params);
+  ast::CallExpression expr(
+      Source{}, create<ast::IdentifierExpression>(Source{}, "select"),
+      call_params);
 
   // Register the variable
   EXPECT_TRUE(td()->Determine());
@@ -2445,10 +2484,11 @@ TEST_F(TypeDeterminerTest, Intrinsic_Select_TooFewParams) {
   mod->AddGlobalVariable(var);
 
   ast::ExpressionList call_params;
-  call_params.push_back(create<ast::IdentifierExpression>("v"));
+  call_params.push_back(create<ast::IdentifierExpression>(Source{}, "v"));
 
-  ast::CallExpression expr(create<ast::IdentifierExpression>("select"),
-                           call_params);
+  ast::CallExpression expr(
+      Source{}, create<ast::IdentifierExpression>(Source{}, "select"),
+      call_params);
 
   // Register the variable
   EXPECT_TRUE(td()->Determine());
@@ -2472,13 +2512,14 @@ TEST_F(TypeDeterminerTest, Intrinsic_Select_TooManyParams) {
   mod->AddGlobalVariable(var);
 
   ast::ExpressionList call_params;
-  call_params.push_back(create<ast::IdentifierExpression>("v"));
-  call_params.push_back(create<ast::IdentifierExpression>("v"));
-  call_params.push_back(create<ast::IdentifierExpression>("v"));
-  call_params.push_back(create<ast::IdentifierExpression>("v"));
+  call_params.push_back(create<ast::IdentifierExpression>(Source{}, "v"));
+  call_params.push_back(create<ast::IdentifierExpression>(Source{}, "v"));
+  call_params.push_back(create<ast::IdentifierExpression>(Source{}, "v"));
+  call_params.push_back(create<ast::IdentifierExpression>(Source{}, "v"));
 
-  ast::CallExpression expr(create<ast::IdentifierExpression>("select"),
-                           call_params);
+  ast::CallExpression expr(
+      Source{}, create<ast::IdentifierExpression>(Source{}, "select"),
+      call_params);
 
   // Register the variable
   EXPECT_TRUE(td()->Determine());
@@ -2512,11 +2553,12 @@ TEST_F(TypeDeterminerTest, Intrinsic_OuterProduct) {
   mod->AddGlobalVariable(var2);
 
   ast::ExpressionList call_params;
-  call_params.push_back(create<ast::IdentifierExpression>("v3"));
-  call_params.push_back(create<ast::IdentifierExpression>("v2"));
+  call_params.push_back(create<ast::IdentifierExpression>(Source{}, "v3"));
+  call_params.push_back(create<ast::IdentifierExpression>(Source{}, "v2"));
 
-  ast::CallExpression expr(create<ast::IdentifierExpression>("outerProduct"),
-                           call_params);
+  ast::CallExpression expr(
+      Source{}, create<ast::IdentifierExpression>(Source{}, "outerProduct"),
+      call_params);
 
   // Register the variable
   EXPECT_TRUE(td()->Determine());
@@ -2547,10 +2589,11 @@ TEST_F(TypeDeterminerTest, Intrinsic_OuterProduct_TooFewParams) {
   mod->AddGlobalVariable(var2);
 
   ast::ExpressionList call_params;
-  call_params.push_back(create<ast::IdentifierExpression>("v2"));
+  call_params.push_back(create<ast::IdentifierExpression>(Source{}, "v2"));
 
-  ast::CallExpression expr(create<ast::IdentifierExpression>("outerProduct"),
-                           call_params);
+  ast::CallExpression expr(
+      Source{}, create<ast::IdentifierExpression>(Source{}, "outerProduct"),
+      call_params);
 
   // Register the variable
   EXPECT_TRUE(td()->Determine());
@@ -2574,12 +2617,13 @@ TEST_F(TypeDeterminerTest, Intrinsic_OuterProduct_TooManyParams) {
   mod->AddGlobalVariable(var2);
 
   ast::ExpressionList call_params;
-  call_params.push_back(create<ast::IdentifierExpression>("v2"));
-  call_params.push_back(create<ast::IdentifierExpression>("v2"));
-  call_params.push_back(create<ast::IdentifierExpression>("v2"));
+  call_params.push_back(create<ast::IdentifierExpression>(Source{}, "v2"));
+  call_params.push_back(create<ast::IdentifierExpression>(Source{}, "v2"));
+  call_params.push_back(create<ast::IdentifierExpression>(Source{}, "v2"));
 
-  ast::CallExpression expr(create<ast::IdentifierExpression>("outerProduct"),
-                           call_params);
+  ast::CallExpression expr(
+      Source{}, create<ast::IdentifierExpression>(Source{}, "outerProduct"),
+      call_params);
 
   // Register the variable
   EXPECT_TRUE(td()->Determine());
@@ -2608,7 +2652,8 @@ TEST_P(UnaryOpExpressionTest, Expr_UnaryOp) {
   // Register the global
   EXPECT_TRUE(td()->Determine());
 
-  ast::UnaryOpExpression der(op, create<ast::IdentifierExpression>("ident"));
+  ast::UnaryOpExpression der(
+      Source{}, op, create<ast::IdentifierExpression>(Source{}, "ident"));
   EXPECT_TRUE(td()->DetermineResultType(&der));
   ASSERT_NE(der.result_type(), nullptr);
   ASSERT_TRUE(der.result_type()->Is<ast::type::Vector>());
@@ -2706,7 +2751,7 @@ using IntrinsicDataTest = TypeDeterminerTestWithParam<IntrinsicData>;
 TEST_P(IntrinsicDataTest, Lookup) {
   auto param = GetParam();
 
-  ast::IdentifierExpression ident(param.name);
+  ast::IdentifierExpression ident(Source{}, param.name);
   EXPECT_TRUE(td()->SetIntrinsicIfNeeded(&ident));
   EXPECT_EQ(ident.intrinsic(), param.intrinsic);
   EXPECT_TRUE(ident.IsIntrinsic());
@@ -2787,7 +2832,7 @@ INSTANTIATE_TEST_SUITE_P(
         IntrinsicData{"trunc", ast::Intrinsic::kTrunc}));
 
 TEST_F(TypeDeterminerTest, IntrinsicNotSetIfNotMatched) {
-  ast::IdentifierExpression ident("not_intrinsic");
+  ast::IdentifierExpression ident(Source{}, "not_intrinsic");
   EXPECT_FALSE(td()->SetIntrinsicIfNeeded(&ident));
   EXPECT_EQ(ident.intrinsic(), ast::Intrinsic::kNone);
   EXPECT_FALSE(ident.IsIntrinsic());
@@ -2801,11 +2846,11 @@ TEST_P(ImportData_SingleParamTest, Scalar) {
 
   ast::ExpressionList params;
   params.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1.f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.f)));
 
-  auto* ident = create<ast::IdentifierExpression>(param.name);
+  auto* ident = create<ast::IdentifierExpression>(Source{}, param.name);
 
-  ast::CallExpression call(ident, params);
+  ast::CallExpression call(Source{}, ident, params);
 
   EXPECT_TRUE(td()->DetermineResultType(&call)) << td()->error();
   ASSERT_NE(ident->result_type(), nullptr);
@@ -2820,18 +2865,19 @@ TEST_P(ImportData_SingleParamTest, Vector) {
 
   ast::ExpressionList vals;
   vals.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
   vals.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
   vals.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 3.0f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 3.0f)));
 
   ast::ExpressionList params;
-  params.push_back(create<ast::TypeConstructorExpression>(&vec, vals));
+  params.push_back(
+      create<ast::TypeConstructorExpression>(Source{}, &vec, vals));
 
-  auto* ident = create<ast::IdentifierExpression>(param.name);
+  auto* ident = create<ast::IdentifierExpression>(Source{}, param.name);
 
-  ast::CallExpression call(ident, params);
+  ast::CallExpression call(Source{}, ident, params);
 
   EXPECT_TRUE(td()->DetermineResultType(&call)) << td()->error();
   ASSERT_NE(ident->result_type(), nullptr);
@@ -2846,10 +2892,10 @@ TEST_P(ImportData_SingleParamTest, Error_Integer) {
 
   ast::ExpressionList params;
   params.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::SintLiteral>(Source{}, &i32, 1)));
+      Source{}, create<ast::SintLiteral>(Source{}, &i32, 1)));
 
-  auto* ident = create<ast::IdentifierExpression>(param.name);
-  ast::CallExpression call(ident, params);
+  auto* ident = create<ast::IdentifierExpression>(Source{}, param.name);
+  ast::CallExpression call(Source{}, ident, params);
 
   EXPECT_FALSE(td()->DetermineResultType(&call));
   EXPECT_EQ(td()->error(),
@@ -2862,8 +2908,8 @@ TEST_P(ImportData_SingleParamTest, Error_NoParams) {
 
   ast::ExpressionList params;
 
-  auto* ident = create<ast::IdentifierExpression>(param.name);
-  ast::CallExpression call(ident, params);
+  auto* ident = create<ast::IdentifierExpression>(Source{}, param.name);
+  ast::CallExpression call(Source{}, ident, params);
 
   EXPECT_FALSE(td()->DetermineResultType(&call));
   EXPECT_EQ(td()->error(), std::string("incorrect number of parameters for ") +
@@ -2876,14 +2922,14 @@ TEST_P(ImportData_SingleParamTest, Error_MultipleParams) {
   ast::type::F32 f32;
   ast::ExpressionList params;
   params.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1.f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.f)));
   params.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1.f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.f)));
   params.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1.f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.f)));
 
-  auto* ident = create<ast::IdentifierExpression>(param.name);
-  ast::CallExpression call(ident, params);
+  auto* ident = create<ast::IdentifierExpression>(Source{}, param.name);
+  ast::CallExpression call(Source{}, ident, params);
 
   EXPECT_FALSE(td()->DetermineResultType(&call));
   EXPECT_EQ(td()->error(), std::string("incorrect number of parameters for ") +
@@ -2925,11 +2971,11 @@ TEST_P(ImportData_SingleParam_FloatOrInt_Test, Float_Scalar) {
 
   ast::ExpressionList params;
   params.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1.f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.f)));
 
-  auto* ident = create<ast::IdentifierExpression>(param.name);
+  auto* ident = create<ast::IdentifierExpression>(Source{}, param.name);
 
-  ast::CallExpression call(ident, params);
+  ast::CallExpression call(Source{}, ident, params);
 
   EXPECT_TRUE(td()->DetermineResultType(&call)) << td()->error();
   ASSERT_NE(ident->result_type(), nullptr);
@@ -2944,18 +2990,19 @@ TEST_P(ImportData_SingleParam_FloatOrInt_Test, Float_Vector) {
 
   ast::ExpressionList vals;
   vals.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
   vals.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
   vals.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 3.0f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 3.0f)));
 
   ast::ExpressionList params;
-  params.push_back(create<ast::TypeConstructorExpression>(&vec, vals));
+  params.push_back(
+      create<ast::TypeConstructorExpression>(Source{}, &vec, vals));
 
-  auto* ident = create<ast::IdentifierExpression>(param.name);
+  auto* ident = create<ast::IdentifierExpression>(Source{}, param.name);
 
-  ast::CallExpression call(ident, params);
+  ast::CallExpression call(Source{}, ident, params);
 
   EXPECT_TRUE(td()->DetermineResultType(&call)) << td()->error();
   ASSERT_NE(ident->result_type(), nullptr);
@@ -2970,11 +3017,11 @@ TEST_P(ImportData_SingleParam_FloatOrInt_Test, Sint_Scalar) {
 
   ast::ExpressionList params;
   params.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::SintLiteral>(Source{}, &i32, -11)));
+      Source{}, create<ast::SintLiteral>(Source{}, &i32, -11)));
 
-  auto* ident = create<ast::IdentifierExpression>(param.name);
+  auto* ident = create<ast::IdentifierExpression>(Source{}, param.name);
 
-  ast::CallExpression call(ident, params);
+  ast::CallExpression call(Source{}, ident, params);
 
   EXPECT_TRUE(td()->DetermineResultType(&call)) << td()->error();
   ASSERT_NE(ident->result_type(), nullptr);
@@ -2989,18 +3036,19 @@ TEST_P(ImportData_SingleParam_FloatOrInt_Test, Sint_Vector) {
 
   ast::ExpressionList vals;
   vals.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::SintLiteral>(Source{}, &i32, 1)));
+      Source{}, create<ast::SintLiteral>(Source{}, &i32, 1)));
   vals.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::SintLiteral>(Source{}, &i32, 1)));
+      Source{}, create<ast::SintLiteral>(Source{}, &i32, 1)));
   vals.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::SintLiteral>(Source{}, &i32, 3)));
+      Source{}, create<ast::SintLiteral>(Source{}, &i32, 3)));
 
   ast::ExpressionList params;
-  params.push_back(create<ast::TypeConstructorExpression>(&vec, vals));
+  params.push_back(
+      create<ast::TypeConstructorExpression>(Source{}, &vec, vals));
 
-  auto* ident = create<ast::IdentifierExpression>(param.name);
+  auto* ident = create<ast::IdentifierExpression>(Source{}, param.name);
 
-  ast::CallExpression call(ident, params);
+  ast::CallExpression call(Source{}, ident, params);
 
   EXPECT_TRUE(td()->DetermineResultType(&call)) << td()->error();
   ASSERT_NE(ident->result_type(), nullptr);
@@ -3015,11 +3063,11 @@ TEST_P(ImportData_SingleParam_FloatOrInt_Test, Uint_Scalar) {
 
   ast::ExpressionList params;
   params.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::UintLiteral>(Source{}, &u32, 1)));
+      Source{}, create<ast::UintLiteral>(Source{}, &u32, 1)));
 
-  auto* ident = create<ast::IdentifierExpression>(param.name);
+  auto* ident = create<ast::IdentifierExpression>(Source{}, param.name);
 
-  ast::CallExpression call(ident, params);
+  ast::CallExpression call(Source{}, ident, params);
 
   EXPECT_TRUE(td()->DetermineResultType(&call)) << td()->error();
   ASSERT_NE(ident->result_type(), nullptr);
@@ -3034,18 +3082,19 @@ TEST_P(ImportData_SingleParam_FloatOrInt_Test, Uint_Vector) {
 
   ast::ExpressionList vals;
   vals.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::UintLiteral>(Source{}, &u32, 1.0f)));
+      Source{}, create<ast::UintLiteral>(Source{}, &u32, 1.0f)));
   vals.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::UintLiteral>(Source{}, &u32, 1.0f)));
+      Source{}, create<ast::UintLiteral>(Source{}, &u32, 1.0f)));
   vals.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::UintLiteral>(Source{}, &u32, 3.0f)));
+      Source{}, create<ast::UintLiteral>(Source{}, &u32, 3.0f)));
 
   ast::ExpressionList params;
-  params.push_back(create<ast::TypeConstructorExpression>(&vec, vals));
+  params.push_back(
+      create<ast::TypeConstructorExpression>(Source{}, &vec, vals));
 
-  auto* ident = create<ast::IdentifierExpression>(param.name);
+  auto* ident = create<ast::IdentifierExpression>(Source{}, param.name);
 
-  ast::CallExpression call(ident, params);
+  ast::CallExpression call(Source{}, ident, params);
 
   EXPECT_TRUE(td()->DetermineResultType(&call)) << td()->error();
   ASSERT_NE(ident->result_type(), nullptr);
@@ -3060,10 +3109,10 @@ TEST_P(ImportData_SingleParam_FloatOrInt_Test, Error_Bool) {
 
   ast::ExpressionList params;
   params.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::BoolLiteral>(Source{}, &bool_type, false)));
+      Source{}, create<ast::BoolLiteral>(Source{}, &bool_type, false)));
 
-  auto* ident = create<ast::IdentifierExpression>(param.name);
-  ast::CallExpression call(ident, params);
+  auto* ident = create<ast::IdentifierExpression>(Source{}, param.name);
+  ast::CallExpression call(Source{}, ident, params);
 
   EXPECT_FALSE(td()->DetermineResultType(&call));
   EXPECT_EQ(td()->error(),
@@ -3076,8 +3125,8 @@ TEST_P(ImportData_SingleParam_FloatOrInt_Test, Error_NoParams) {
 
   ast::ExpressionList params;
 
-  auto* ident = create<ast::IdentifierExpression>(param.name);
-  ast::CallExpression call(ident, params);
+  auto* ident = create<ast::IdentifierExpression>(Source{}, param.name);
+  ast::CallExpression call(Source{}, ident, params);
 
   EXPECT_FALSE(td()->DetermineResultType(&call));
   EXPECT_EQ(td()->error(), std::string("incorrect number of parameters for ") +
@@ -3090,14 +3139,14 @@ TEST_P(ImportData_SingleParam_FloatOrInt_Test, Error_MultipleParams) {
   ast::type::F32 f32;
   ast::ExpressionList params;
   params.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1.f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.f)));
   params.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1.f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.f)));
   params.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1.f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.f)));
 
-  auto* ident = create<ast::IdentifierExpression>(param.name);
-  ast::CallExpression call(ident, params);
+  auto* ident = create<ast::IdentifierExpression>(Source{}, param.name);
+  ast::CallExpression call(Source{}, ident, params);
 
   EXPECT_FALSE(td()->DetermineResultType(&call));
   EXPECT_EQ(td()->error(), std::string("incorrect number of parameters for ") +
@@ -3114,13 +3163,13 @@ TEST_F(TypeDeterminerTest, ImportData_Length_Scalar) {
 
   ast::ExpressionList params;
   params.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1.f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.f)));
 
   ASSERT_TRUE(td()->DetermineResultType(params)) << td()->error();
 
-  auto* ident = create<ast::IdentifierExpression>("length");
+  auto* ident = create<ast::IdentifierExpression>(Source{}, "length");
 
-  ast::CallExpression call(ident, params);
+  ast::CallExpression call(Source{}, ident, params);
 
   EXPECT_TRUE(td()->DetermineResultType(&call)) << td()->error();
   ASSERT_NE(ident->result_type(), nullptr);
@@ -3133,18 +3182,19 @@ TEST_F(TypeDeterminerTest, ImportData_Length_FloatVector) {
 
   ast::ExpressionList vals;
   vals.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
   vals.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
   vals.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 3.0f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 3.0f)));
 
   ast::ExpressionList params;
-  params.push_back(create<ast::TypeConstructorExpression>(&vec, vals));
+  params.push_back(
+      create<ast::TypeConstructorExpression>(Source{}, &vec, vals));
 
-  auto* ident = create<ast::IdentifierExpression>("length");
+  auto* ident = create<ast::IdentifierExpression>(Source{}, "length");
 
-  ast::CallExpression call(ident, params);
+  ast::CallExpression call(Source{}, ident, params);
 
   EXPECT_TRUE(td()->DetermineResultType(&call)) << td()->error();
   ASSERT_NE(ident->result_type(), nullptr);
@@ -3156,10 +3206,10 @@ TEST_F(TypeDeterminerTest, ImportData_Length_Error_Integer) {
 
   ast::ExpressionList params;
   params.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::SintLiteral>(Source{}, &i32, 1)));
+      Source{}, create<ast::SintLiteral>(Source{}, &i32, 1)));
 
-  auto* ident = create<ast::IdentifierExpression>("length");
-  ast::CallExpression call(ident, params);
+  auto* ident = create<ast::IdentifierExpression>(Source{}, "length");
+  ast::CallExpression call(Source{}, ident, params);
 
   EXPECT_FALSE(td()->DetermineResultType(&call));
   EXPECT_EQ(td()->error(),
@@ -3170,8 +3220,8 @@ TEST_F(TypeDeterminerTest, ImportData_Length_Error_Integer) {
 TEST_F(TypeDeterminerTest, ImportData_Length_Error_NoParams) {
   ast::ExpressionList params;
 
-  auto* ident = create<ast::IdentifierExpression>("length");
-  ast::CallExpression call(ident, params);
+  auto* ident = create<ast::IdentifierExpression>(Source{}, "length");
+  ast::CallExpression call(Source{}, ident, params);
 
   EXPECT_FALSE(td()->DetermineResultType(&call));
   EXPECT_EQ(td()->error(),
@@ -3182,14 +3232,14 @@ TEST_F(TypeDeterminerTest, ImportData_Length_Error_MultipleParams) {
   ast::type::F32 f32;
   ast::ExpressionList params;
   params.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1.f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.f)));
   params.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1.f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.f)));
   params.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1.f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.f)));
 
-  auto* ident = create<ast::IdentifierExpression>("length");
-  ast::CallExpression call(ident, params);
+  auto* ident = create<ast::IdentifierExpression>(Source{}, "length");
+  ast::CallExpression call(Source{}, ident, params);
 
   EXPECT_FALSE(td()->DetermineResultType(&call));
   EXPECT_EQ(td()->error(),
@@ -3204,13 +3254,13 @@ TEST_P(ImportData_TwoParamTest, Scalar) {
 
   ast::ExpressionList params;
   params.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1.f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.f)));
   params.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1.f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.f)));
 
-  auto* ident = create<ast::IdentifierExpression>(param.name);
+  auto* ident = create<ast::IdentifierExpression>(Source{}, param.name);
 
-  ast::CallExpression call(ident, params);
+  ast::CallExpression call(Source{}, ident, params);
 
   EXPECT_TRUE(td()->DetermineResultType(&call)) << td()->error();
   ASSERT_NE(ident->result_type(), nullptr);
@@ -3225,27 +3275,29 @@ TEST_P(ImportData_TwoParamTest, Vector) {
 
   ast::ExpressionList vals_1;
   vals_1.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
   vals_1.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
   vals_1.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 3.0f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 3.0f)));
 
   ast::ExpressionList vals_2;
   vals_2.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
   vals_2.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
   vals_2.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 3.0f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 3.0f)));
 
   ast::ExpressionList params;
-  params.push_back(create<ast::TypeConstructorExpression>(&vec, vals_1));
-  params.push_back(create<ast::TypeConstructorExpression>(&vec, vals_2));
+  params.push_back(
+      create<ast::TypeConstructorExpression>(Source{}, &vec, vals_1));
+  params.push_back(
+      create<ast::TypeConstructorExpression>(Source{}, &vec, vals_2));
 
-  auto* ident = create<ast::IdentifierExpression>(param.name);
+  auto* ident = create<ast::IdentifierExpression>(Source{}, param.name);
 
-  ast::CallExpression call(ident, params);
+  ast::CallExpression call(Source{}, ident, params);
 
   EXPECT_TRUE(td()->DetermineResultType(&call)) << td()->error();
   ASSERT_NE(ident->result_type(), nullptr);
@@ -3260,12 +3312,12 @@ TEST_P(ImportData_TwoParamTest, Error_Integer) {
 
   ast::ExpressionList params;
   params.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::SintLiteral>(Source{}, &i32, 1)));
+      Source{}, create<ast::SintLiteral>(Source{}, &i32, 1)));
   params.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::SintLiteral>(Source{}, &i32, 2)));
+      Source{}, create<ast::SintLiteral>(Source{}, &i32, 2)));
 
-  auto* ident = create<ast::IdentifierExpression>(param.name);
-  ast::CallExpression call(ident, params);
+  auto* ident = create<ast::IdentifierExpression>(Source{}, param.name);
+  ast::CallExpression call(Source{}, ident, params);
 
   EXPECT_FALSE(td()->DetermineResultType(&call));
   EXPECT_EQ(td()->error(),
@@ -3278,8 +3330,8 @@ TEST_P(ImportData_TwoParamTest, Error_NoParams) {
 
   ast::ExpressionList params;
 
-  auto* ident = create<ast::IdentifierExpression>(param.name);
-  ast::CallExpression call(ident, params);
+  auto* ident = create<ast::IdentifierExpression>(Source{}, param.name);
+  ast::CallExpression call(Source{}, ident, params);
 
   EXPECT_FALSE(td()->DetermineResultType(&call));
   EXPECT_EQ(td()->error(), std::string("incorrect number of parameters for ") +
@@ -3292,10 +3344,10 @@ TEST_P(ImportData_TwoParamTest, Error_OneParam) {
   ast::type::F32 f32;
   ast::ExpressionList params;
   params.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1.f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.f)));
 
-  auto* ident = create<ast::IdentifierExpression>(param.name);
-  ast::CallExpression call(ident, params);
+  auto* ident = create<ast::IdentifierExpression>(Source{}, param.name);
+  ast::CallExpression call(Source{}, ident, params);
 
   EXPECT_FALSE(td()->DetermineResultType(&call));
   EXPECT_EQ(td()->error(), std::string("incorrect number of parameters for ") +
@@ -3311,24 +3363,26 @@ TEST_P(ImportData_TwoParamTest, Error_MismatchedParamCount) {
 
   ast::ExpressionList vals_1;
   vals_1.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
   vals_1.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
 
   ast::ExpressionList vals_2;
   vals_2.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
   vals_2.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
   vals_2.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 3.0f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 3.0f)));
 
   ast::ExpressionList params;
-  params.push_back(create<ast::TypeConstructorExpression>(&vec2, vals_1));
-  params.push_back(create<ast::TypeConstructorExpression>(&vec3, vals_2));
+  params.push_back(
+      create<ast::TypeConstructorExpression>(Source{}, &vec2, vals_1));
+  params.push_back(
+      create<ast::TypeConstructorExpression>(Source{}, &vec3, vals_2));
 
-  auto* ident = create<ast::IdentifierExpression>(param.name);
-  ast::CallExpression call(ident, params);
+  auto* ident = create<ast::IdentifierExpression>(Source{}, param.name);
+  ast::CallExpression call(Source{}, ident, params);
 
   EXPECT_FALSE(td()->DetermineResultType(&call));
   EXPECT_EQ(td()->error(),
@@ -3343,19 +3397,20 @@ TEST_P(ImportData_TwoParamTest, Error_MismatchedParamType) {
 
   ast::ExpressionList vals;
   vals.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
   vals.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
   vals.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 3.0f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 3.0f)));
 
   ast::ExpressionList params;
   params.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
-  params.push_back(create<ast::TypeConstructorExpression>(&vec, vals));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
+  params.push_back(
+      create<ast::TypeConstructorExpression>(Source{}, &vec, vals));
 
-  auto* ident = create<ast::IdentifierExpression>(param.name);
-  ast::CallExpression call(ident, params);
+  auto* ident = create<ast::IdentifierExpression>(Source{}, param.name);
+  ast::CallExpression call(Source{}, ident, params);
 
   EXPECT_FALSE(td()->DetermineResultType(&call));
   EXPECT_EQ(td()->error(),
@@ -3368,14 +3423,14 @@ TEST_P(ImportData_TwoParamTest, Error_TooManyParams) {
   ast::type::F32 f32;
   ast::ExpressionList params;
   params.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1.f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.f)));
   params.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1.f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.f)));
   params.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1.f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.f)));
 
-  auto* ident = create<ast::IdentifierExpression>(param.name);
-  ast::CallExpression call(ident, params);
+  auto* ident = create<ast::IdentifierExpression>(Source{}, param.name);
+  ast::CallExpression call(Source{}, ident, params);
 
   EXPECT_FALSE(td()->DetermineResultType(&call));
   EXPECT_EQ(td()->error(), std::string("incorrect number of parameters for ") +
@@ -3395,13 +3450,13 @@ TEST_F(TypeDeterminerTest, ImportData_Distance_Scalar) {
 
   ast::ExpressionList params;
   params.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1.f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.f)));
   params.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1.f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.f)));
 
-  auto* ident = create<ast::IdentifierExpression>("distance");
+  auto* ident = create<ast::IdentifierExpression>(Source{}, "distance");
 
-  ast::CallExpression call(ident, params);
+  ast::CallExpression call(Source{}, ident, params);
 
   EXPECT_TRUE(td()->DetermineResultType(&call)) << td()->error();
   ASSERT_NE(ident->result_type(), nullptr);
@@ -3414,27 +3469,29 @@ TEST_F(TypeDeterminerTest, ImportData_Distance_Vector) {
 
   ast::ExpressionList vals_1;
   vals_1.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
   vals_1.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
   vals_1.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 3.0f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 3.0f)));
 
   ast::ExpressionList vals_2;
   vals_2.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
   vals_2.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
   vals_2.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 3.0f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 3.0f)));
 
   ast::ExpressionList params;
-  params.push_back(create<ast::TypeConstructorExpression>(&vec, vals_1));
-  params.push_back(create<ast::TypeConstructorExpression>(&vec, vals_2));
+  params.push_back(
+      create<ast::TypeConstructorExpression>(Source{}, &vec, vals_1));
+  params.push_back(
+      create<ast::TypeConstructorExpression>(Source{}, &vec, vals_2));
 
-  auto* ident = create<ast::IdentifierExpression>("distance");
+  auto* ident = create<ast::IdentifierExpression>(Source{}, "distance");
 
-  ast::CallExpression call(ident, params);
+  ast::CallExpression call(Source{}, ident, params);
 
   EXPECT_TRUE(td()->DetermineResultType(&call)) << td()->error();
   ASSERT_NE(ident->result_type(), nullptr);
@@ -3446,12 +3503,12 @@ TEST_F(TypeDeterminerTest, ImportData_Distance_Error_Integer) {
 
   ast::ExpressionList params;
   params.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::SintLiteral>(Source{}, &i32, 1)));
+      Source{}, create<ast::SintLiteral>(Source{}, &i32, 1)));
   params.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::SintLiteral>(Source{}, &i32, 2)));
+      Source{}, create<ast::SintLiteral>(Source{}, &i32, 2)));
 
-  auto* ident = create<ast::IdentifierExpression>("distance");
-  ast::CallExpression call(ident, params);
+  auto* ident = create<ast::IdentifierExpression>(Source{}, "distance");
+  ast::CallExpression call(Source{}, ident, params);
 
   EXPECT_FALSE(td()->DetermineResultType(&call));
   EXPECT_EQ(td()->error(),
@@ -3462,8 +3519,8 @@ TEST_F(TypeDeterminerTest, ImportData_Distance_Error_Integer) {
 TEST_F(TypeDeterminerTest, ImportData_Distance_Error_NoParams) {
   ast::ExpressionList params;
 
-  auto* ident = create<ast::IdentifierExpression>("distance");
-  ast::CallExpression call(ident, params);
+  auto* ident = create<ast::IdentifierExpression>(Source{}, "distance");
+  ast::CallExpression call(Source{}, ident, params);
 
   EXPECT_FALSE(td()->DetermineResultType(&call));
   EXPECT_EQ(td()->error(),
@@ -3474,10 +3531,10 @@ TEST_F(TypeDeterminerTest, ImportData_Distance_Error_OneParam) {
   ast::type::F32 f32;
   ast::ExpressionList params;
   params.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1.f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.f)));
 
-  auto* ident = create<ast::IdentifierExpression>("distance");
-  ast::CallExpression call(ident, params);
+  auto* ident = create<ast::IdentifierExpression>(Source{}, "distance");
+  ast::CallExpression call(Source{}, ident, params);
 
   EXPECT_FALSE(td()->DetermineResultType(&call));
   EXPECT_EQ(td()->error(),
@@ -3491,24 +3548,26 @@ TEST_F(TypeDeterminerTest, ImportData_Distance_Error_MismatchedParamCount) {
 
   ast::ExpressionList vals_1;
   vals_1.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
   vals_1.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
 
   ast::ExpressionList vals_2;
   vals_2.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
   vals_2.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
   vals_2.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 3.0f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 3.0f)));
 
   ast::ExpressionList params;
-  params.push_back(create<ast::TypeConstructorExpression>(&vec2, vals_1));
-  params.push_back(create<ast::TypeConstructorExpression>(&vec3, vals_2));
+  params.push_back(
+      create<ast::TypeConstructorExpression>(Source{}, &vec2, vals_1));
+  params.push_back(
+      create<ast::TypeConstructorExpression>(Source{}, &vec3, vals_2));
 
-  auto* ident = create<ast::IdentifierExpression>("distance");
-  ast::CallExpression call(ident, params);
+  auto* ident = create<ast::IdentifierExpression>(Source{}, "distance");
+  ast::CallExpression call(Source{}, ident, params);
 
   EXPECT_FALSE(td()->DetermineResultType(&call));
   EXPECT_EQ(td()->error(), "mismatched parameter types for distance");
@@ -3520,19 +3579,20 @@ TEST_F(TypeDeterminerTest, ImportData_Distance_Error_MismatchedParamType) {
 
   ast::ExpressionList vals;
   vals.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
   vals.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
   vals.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 3.0f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 3.0f)));
 
   ast::ExpressionList params;
   params.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
-  params.push_back(create<ast::TypeConstructorExpression>(&vec, vals));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
+  params.push_back(
+      create<ast::TypeConstructorExpression>(Source{}, &vec, vals));
 
-  auto* ident = create<ast::IdentifierExpression>("distance");
-  ast::CallExpression call(ident, params);
+  auto* ident = create<ast::IdentifierExpression>(Source{}, "distance");
+  ast::CallExpression call(Source{}, ident, params);
 
   EXPECT_FALSE(td()->DetermineResultType(&call));
   EXPECT_EQ(td()->error(), "mismatched parameter types for distance");
@@ -3542,14 +3602,14 @@ TEST_F(TypeDeterminerTest, ImportData_Distance_Error_TooManyParams) {
   ast::type::F32 f32;
   ast::ExpressionList params;
   params.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1.f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.f)));
   params.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1.f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.f)));
   params.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1.f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.f)));
 
-  auto* ident = create<ast::IdentifierExpression>("distance");
-  ast::CallExpression call(ident, params);
+  auto* ident = create<ast::IdentifierExpression>(Source{}, "distance");
+  ast::CallExpression call(Source{}, ident, params);
 
   EXPECT_FALSE(td()->DetermineResultType(&call));
   EXPECT_EQ(td()->error(),
@@ -3562,27 +3622,29 @@ TEST_F(TypeDeterminerTest, ImportData_Cross) {
 
   ast::ExpressionList vals_1;
   vals_1.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
   vals_1.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
   vals_1.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 3.0f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 3.0f)));
 
   ast::ExpressionList vals_2;
   vals_2.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
   vals_2.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
   vals_2.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 3.0f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 3.0f)));
 
   ast::ExpressionList params;
-  params.push_back(create<ast::TypeConstructorExpression>(&vec, vals_1));
-  params.push_back(create<ast::TypeConstructorExpression>(&vec, vals_2));
+  params.push_back(
+      create<ast::TypeConstructorExpression>(Source{}, &vec, vals_1));
+  params.push_back(
+      create<ast::TypeConstructorExpression>(Source{}, &vec, vals_2));
 
-  auto* ident = create<ast::IdentifierExpression>("cross");
+  auto* ident = create<ast::IdentifierExpression>(Source{}, "cross");
 
-  ast::CallExpression call(ident, params);
+  ast::CallExpression call(Source{}, ident, params);
 
   EXPECT_TRUE(td()->DetermineResultType(&call)) << td()->error();
   ASSERT_NE(ident->result_type(), nullptr);
@@ -3595,12 +3657,12 @@ TEST_F(TypeDeterminerTest, ImportData_Cross_Error_Scalar) {
 
   ast::ExpressionList params;
   params.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
   params.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
 
-  auto* ident = create<ast::IdentifierExpression>("cross");
-  ast::CallExpression call(ident, params);
+  auto* ident = create<ast::IdentifierExpression>(Source{}, "cross");
+  ast::CallExpression call(Source{}, ident, params);
 
   EXPECT_FALSE(td()->DetermineResultType(&call));
   EXPECT_EQ(td()->error(),
@@ -3613,26 +3675,28 @@ TEST_F(TypeDeterminerTest, ImportData_Cross_Error_IntType) {
 
   ast::ExpressionList vals_1;
   vals_1.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::SintLiteral>(Source{}, &i32, 1)));
+      Source{}, create<ast::SintLiteral>(Source{}, &i32, 1)));
   vals_1.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::SintLiteral>(Source{}, &i32, 1)));
+      Source{}, create<ast::SintLiteral>(Source{}, &i32, 1)));
   vals_1.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::SintLiteral>(Source{}, &i32, 3)));
+      Source{}, create<ast::SintLiteral>(Source{}, &i32, 3)));
 
   ast::ExpressionList vals_2;
   vals_2.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::SintLiteral>(Source{}, &i32, 1)));
+      Source{}, create<ast::SintLiteral>(Source{}, &i32, 1)));
   vals_2.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::SintLiteral>(Source{}, &i32, 1)));
+      Source{}, create<ast::SintLiteral>(Source{}, &i32, 1)));
   vals_2.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::SintLiteral>(Source{}, &i32, 3)));
+      Source{}, create<ast::SintLiteral>(Source{}, &i32, 3)));
 
   ast::ExpressionList params;
-  params.push_back(create<ast::TypeConstructorExpression>(&vec, vals_1));
-  params.push_back(create<ast::TypeConstructorExpression>(&vec, vals_2));
+  params.push_back(
+      create<ast::TypeConstructorExpression>(Source{}, &vec, vals_1));
+  params.push_back(
+      create<ast::TypeConstructorExpression>(Source{}, &vec, vals_2));
 
-  auto* ident = create<ast::IdentifierExpression>("cross");
-  ast::CallExpression call(ident, params);
+  auto* ident = create<ast::IdentifierExpression>(Source{}, "cross");
+  ast::CallExpression call(Source{}, ident, params);
 
   EXPECT_FALSE(td()->DetermineResultType(&call));
   EXPECT_EQ(td()->error(),
@@ -3641,8 +3705,8 @@ TEST_F(TypeDeterminerTest, ImportData_Cross_Error_IntType) {
 
 TEST_F(TypeDeterminerTest, ImportData_Cross_Error_MissingParams) {
   ast::ExpressionList params;
-  auto* ident = create<ast::IdentifierExpression>("cross");
-  ast::CallExpression call(ident, params);
+  auto* ident = create<ast::IdentifierExpression>(Source{}, "cross");
+  ast::CallExpression call(Source{}, ident, params);
 
   EXPECT_FALSE(td()->DetermineResultType(&call));
   EXPECT_EQ(td()->error(),
@@ -3655,17 +3719,18 @@ TEST_F(TypeDeterminerTest, ImportData_Cross_Error_TooFewParams) {
 
   ast::ExpressionList vals_1;
   vals_1.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
   vals_1.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
   vals_1.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 3.0f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 3.0f)));
 
   ast::ExpressionList params;
-  params.push_back(create<ast::TypeConstructorExpression>(&vec, vals_1));
+  params.push_back(
+      create<ast::TypeConstructorExpression>(Source{}, &vec, vals_1));
 
-  auto* ident = create<ast::IdentifierExpression>("cross");
-  ast::CallExpression call(ident, params);
+  auto* ident = create<ast::IdentifierExpression>(Source{}, "cross");
+  ast::CallExpression call(Source{}, ident, params);
 
   EXPECT_FALSE(td()->DetermineResultType(&call));
   EXPECT_EQ(td()->error(),
@@ -3678,35 +3743,38 @@ TEST_F(TypeDeterminerTest, ImportData_Cross_Error_TooManyParams) {
 
   ast::ExpressionList vals_1;
   vals_1.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
   vals_1.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
   vals_1.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 3.0f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 3.0f)));
 
   ast::ExpressionList vals_2;
   vals_2.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
   vals_2.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
   vals_2.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 3.0f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 3.0f)));
 
   ast::ExpressionList vals_3;
   vals_3.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
   vals_3.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
   vals_3.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 3.0f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 3.0f)));
 
   ast::ExpressionList params;
-  params.push_back(create<ast::TypeConstructorExpression>(&vec, vals_1));
-  params.push_back(create<ast::TypeConstructorExpression>(&vec, vals_2));
-  params.push_back(create<ast::TypeConstructorExpression>(&vec, vals_3));
+  params.push_back(
+      create<ast::TypeConstructorExpression>(Source{}, &vec, vals_1));
+  params.push_back(
+      create<ast::TypeConstructorExpression>(Source{}, &vec, vals_2));
+  params.push_back(
+      create<ast::TypeConstructorExpression>(Source{}, &vec, vals_3));
 
-  auto* ident = create<ast::IdentifierExpression>("cross");
-  ast::CallExpression call(ident, params);
+  auto* ident = create<ast::IdentifierExpression>(Source{}, "cross");
+  ast::CallExpression call(Source{}, ident, params);
 
   EXPECT_FALSE(td()->DetermineResultType(&call));
   EXPECT_EQ(td()->error(),
@@ -3721,15 +3789,15 @@ TEST_P(ImportData_ThreeParamTest, Scalar) {
 
   ast::ExpressionList params;
   params.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1.f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.f)));
   params.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1.f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.f)));
   params.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1.f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.f)));
 
-  auto* ident = create<ast::IdentifierExpression>(param.name);
+  auto* ident = create<ast::IdentifierExpression>(Source{}, param.name);
 
-  ast::CallExpression call(ident, params);
+  ast::CallExpression call(Source{}, ident, params);
 
   EXPECT_TRUE(td()->DetermineResultType(&call)) << td()->error();
   ASSERT_NE(ident->result_type(), nullptr);
@@ -3744,36 +3812,39 @@ TEST_P(ImportData_ThreeParamTest, Vector) {
 
   ast::ExpressionList vals_1;
   vals_1.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
   vals_1.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
   vals_1.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 3.0f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 3.0f)));
 
   ast::ExpressionList vals_2;
   vals_2.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
   vals_2.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
   vals_2.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 3.0f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 3.0f)));
 
   ast::ExpressionList vals_3;
   vals_3.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
   vals_3.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
   vals_3.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 3.0f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 3.0f)));
 
   ast::ExpressionList params;
-  params.push_back(create<ast::TypeConstructorExpression>(&vec, vals_1));
-  params.push_back(create<ast::TypeConstructorExpression>(&vec, vals_2));
-  params.push_back(create<ast::TypeConstructorExpression>(&vec, vals_3));
+  params.push_back(
+      create<ast::TypeConstructorExpression>(Source{}, &vec, vals_1));
+  params.push_back(
+      create<ast::TypeConstructorExpression>(Source{}, &vec, vals_2));
+  params.push_back(
+      create<ast::TypeConstructorExpression>(Source{}, &vec, vals_3));
 
-  auto* ident = create<ast::IdentifierExpression>(param.name);
+  auto* ident = create<ast::IdentifierExpression>(Source{}, param.name);
 
-  ast::CallExpression call(ident, params);
+  ast::CallExpression call(Source{}, ident, params);
 
   EXPECT_TRUE(td()->DetermineResultType(&call)) << td()->error();
   ASSERT_NE(ident->result_type(), nullptr);
@@ -3788,14 +3859,14 @@ TEST_P(ImportData_ThreeParamTest, Error_Integer) {
 
   ast::ExpressionList params;
   params.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::SintLiteral>(Source{}, &i32, 1)));
+      Source{}, create<ast::SintLiteral>(Source{}, &i32, 1)));
   params.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::SintLiteral>(Source{}, &i32, 2)));
+      Source{}, create<ast::SintLiteral>(Source{}, &i32, 2)));
   params.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::SintLiteral>(Source{}, &i32, 3)));
+      Source{}, create<ast::SintLiteral>(Source{}, &i32, 3)));
 
-  auto* ident = create<ast::IdentifierExpression>(param.name);
-  ast::CallExpression call(ident, params);
+  auto* ident = create<ast::IdentifierExpression>(Source{}, param.name);
+  ast::CallExpression call(Source{}, ident, params);
 
   EXPECT_FALSE(td()->DetermineResultType(&call));
   EXPECT_EQ(td()->error(),
@@ -3808,8 +3879,8 @@ TEST_P(ImportData_ThreeParamTest, Error_NoParams) {
 
   ast::ExpressionList params;
 
-  auto* ident = create<ast::IdentifierExpression>(param.name);
-  ast::CallExpression call(ident, params);
+  auto* ident = create<ast::IdentifierExpression>(Source{}, param.name);
+  ast::CallExpression call(Source{}, ident, params);
 
   EXPECT_FALSE(td()->DetermineResultType(&call));
   EXPECT_EQ(td()->error(), std::string("incorrect number of parameters for ") +
@@ -3822,10 +3893,10 @@ TEST_P(ImportData_ThreeParamTest, Error_OneParam) {
   ast::type::F32 f32;
   ast::ExpressionList params;
   params.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1.f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.f)));
 
-  auto* ident = create<ast::IdentifierExpression>(param.name);
-  ast::CallExpression call(ident, params);
+  auto* ident = create<ast::IdentifierExpression>(Source{}, param.name);
+  ast::CallExpression call(Source{}, ident, params);
 
   EXPECT_FALSE(td()->DetermineResultType(&call));
   EXPECT_EQ(td()->error(), std::string("incorrect number of parameters for ") +
@@ -3838,12 +3909,12 @@ TEST_P(ImportData_ThreeParamTest, Error_TwoParams) {
   ast::type::F32 f32;
   ast::ExpressionList params;
   params.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1.f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.f)));
   params.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1.f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.f)));
 
-  auto* ident = create<ast::IdentifierExpression>(param.name);
-  ast::CallExpression call(ident, params);
+  auto* ident = create<ast::IdentifierExpression>(Source{}, param.name);
+  ast::CallExpression call(Source{}, ident, params);
 
   EXPECT_FALSE(td()->DetermineResultType(&call));
   EXPECT_EQ(td()->error(), std::string("incorrect number of parameters for ") +
@@ -3859,33 +3930,36 @@ TEST_P(ImportData_ThreeParamTest, Error_MismatchedParamCount) {
 
   ast::ExpressionList vals_1;
   vals_1.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
   vals_1.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
 
   ast::ExpressionList vals_2;
   vals_2.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
   vals_2.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
   vals_2.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 3.0f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 3.0f)));
 
   ast::ExpressionList vals_3;
   vals_3.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
   vals_3.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
   vals_3.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 3.0f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 3.0f)));
 
   ast::ExpressionList params;
-  params.push_back(create<ast::TypeConstructorExpression>(&vec2, vals_1));
-  params.push_back(create<ast::TypeConstructorExpression>(&vec3, vals_2));
-  params.push_back(create<ast::TypeConstructorExpression>(&vec3, vals_3));
+  params.push_back(
+      create<ast::TypeConstructorExpression>(Source{}, &vec2, vals_1));
+  params.push_back(
+      create<ast::TypeConstructorExpression>(Source{}, &vec3, vals_2));
+  params.push_back(
+      create<ast::TypeConstructorExpression>(Source{}, &vec3, vals_3));
 
-  auto* ident = create<ast::IdentifierExpression>(param.name);
-  ast::CallExpression call(ident, params);
+  auto* ident = create<ast::IdentifierExpression>(Source{}, param.name);
+  ast::CallExpression call(Source{}, ident, params);
 
   EXPECT_FALSE(td()->DetermineResultType(&call));
   EXPECT_EQ(td()->error(),
@@ -3900,21 +3974,22 @@ TEST_P(ImportData_ThreeParamTest, Error_MismatchedParamType) {
 
   ast::ExpressionList vals;
   vals.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
   vals.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
   vals.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 3.0f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 3.0f)));
 
   ast::ExpressionList params;
   params.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
   params.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
-  params.push_back(create<ast::TypeConstructorExpression>(&vec, vals));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
+  params.push_back(
+      create<ast::TypeConstructorExpression>(Source{}, &vec, vals));
 
-  auto* ident = create<ast::IdentifierExpression>(param.name);
-  ast::CallExpression call(ident, params);
+  auto* ident = create<ast::IdentifierExpression>(Source{}, param.name);
+  ast::CallExpression call(Source{}, ident, params);
 
   EXPECT_FALSE(td()->DetermineResultType(&call));
   EXPECT_EQ(td()->error(),
@@ -3927,16 +4002,16 @@ TEST_P(ImportData_ThreeParamTest, Error_TooManyParams) {
   ast::type::F32 f32;
   ast::ExpressionList params;
   params.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1.f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.f)));
   params.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1.f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.f)));
   params.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1.f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.f)));
   params.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1.f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.f)));
 
-  auto* ident = create<ast::IdentifierExpression>(param.name);
-  ast::CallExpression call(ident, params);
+  auto* ident = create<ast::IdentifierExpression>(Source{}, param.name);
+  ast::CallExpression call(Source{}, ident, params);
 
   EXPECT_FALSE(td()->DetermineResultType(&call));
   EXPECT_EQ(td()->error(), std::string("incorrect number of parameters for ") +
@@ -3961,15 +4036,15 @@ TEST_P(ImportData_ThreeParam_FloatOrInt_Test, Float_Scalar) {
 
   ast::ExpressionList params;
   params.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1.f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.f)));
   params.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1.f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.f)));
   params.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1.f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.f)));
 
-  auto* ident = create<ast::IdentifierExpression>(param.name);
+  auto* ident = create<ast::IdentifierExpression>(Source{}, param.name);
 
-  ast::CallExpression call(ident, params);
+  ast::CallExpression call(Source{}, ident, params);
 
   EXPECT_TRUE(td()->DetermineResultType(&call)) << td()->error();
   ASSERT_NE(ident->result_type(), nullptr);
@@ -3984,36 +4059,39 @@ TEST_P(ImportData_ThreeParam_FloatOrInt_Test, Float_Vector) {
 
   ast::ExpressionList vals_1;
   vals_1.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
   vals_1.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
   vals_1.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 3.0f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 3.0f)));
 
   ast::ExpressionList vals_2;
   vals_2.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
   vals_2.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
   vals_2.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 3.0f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 3.0f)));
 
   ast::ExpressionList vals_3;
   vals_3.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
   vals_3.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
   vals_3.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 3.0f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 3.0f)));
 
   ast::ExpressionList params;
-  params.push_back(create<ast::TypeConstructorExpression>(&vec, vals_1));
-  params.push_back(create<ast::TypeConstructorExpression>(&vec, vals_2));
-  params.push_back(create<ast::TypeConstructorExpression>(&vec, vals_3));
+  params.push_back(
+      create<ast::TypeConstructorExpression>(Source{}, &vec, vals_1));
+  params.push_back(
+      create<ast::TypeConstructorExpression>(Source{}, &vec, vals_2));
+  params.push_back(
+      create<ast::TypeConstructorExpression>(Source{}, &vec, vals_3));
 
-  auto* ident = create<ast::IdentifierExpression>(param.name);
+  auto* ident = create<ast::IdentifierExpression>(Source{}, param.name);
 
-  ast::CallExpression call(ident, params);
+  ast::CallExpression call(Source{}, ident, params);
 
   EXPECT_TRUE(td()->DetermineResultType(&call)) << td()->error();
   ASSERT_NE(ident->result_type(), nullptr);
@@ -4028,15 +4106,15 @@ TEST_P(ImportData_ThreeParam_FloatOrInt_Test, Sint_Scalar) {
 
   ast::ExpressionList params;
   params.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::SintLiteral>(Source{}, &i32, 1)));
+      Source{}, create<ast::SintLiteral>(Source{}, &i32, 1)));
   params.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::SintLiteral>(Source{}, &i32, 1)));
+      Source{}, create<ast::SintLiteral>(Source{}, &i32, 1)));
   params.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::SintLiteral>(Source{}, &i32, 1)));
+      Source{}, create<ast::SintLiteral>(Source{}, &i32, 1)));
 
-  auto* ident = create<ast::IdentifierExpression>(param.name);
+  auto* ident = create<ast::IdentifierExpression>(Source{}, param.name);
 
-  ast::CallExpression call(ident, params);
+  ast::CallExpression call(Source{}, ident, params);
 
   EXPECT_TRUE(td()->DetermineResultType(&call)) << td()->error();
   ASSERT_NE(ident->result_type(), nullptr);
@@ -4051,36 +4129,39 @@ TEST_P(ImportData_ThreeParam_FloatOrInt_Test, Sint_Vector) {
 
   ast::ExpressionList vals_1;
   vals_1.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::SintLiteral>(Source{}, &i32, 1)));
+      Source{}, create<ast::SintLiteral>(Source{}, &i32, 1)));
   vals_1.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::SintLiteral>(Source{}, &i32, 1)));
+      Source{}, create<ast::SintLiteral>(Source{}, &i32, 1)));
   vals_1.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::SintLiteral>(Source{}, &i32, 3)));
+      Source{}, create<ast::SintLiteral>(Source{}, &i32, 3)));
 
   ast::ExpressionList vals_2;
   vals_2.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::SintLiteral>(Source{}, &i32, 1)));
+      Source{}, create<ast::SintLiteral>(Source{}, &i32, 1)));
   vals_2.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::SintLiteral>(Source{}, &i32, 1)));
+      Source{}, create<ast::SintLiteral>(Source{}, &i32, 1)));
   vals_2.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::SintLiteral>(Source{}, &i32, 3)));
+      Source{}, create<ast::SintLiteral>(Source{}, &i32, 3)));
 
   ast::ExpressionList vals_3;
   vals_3.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::SintLiteral>(Source{}, &i32, 1)));
+      Source{}, create<ast::SintLiteral>(Source{}, &i32, 1)));
   vals_3.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::SintLiteral>(Source{}, &i32, 1)));
+      Source{}, create<ast::SintLiteral>(Source{}, &i32, 1)));
   vals_3.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::SintLiteral>(Source{}, &i32, 3)));
+      Source{}, create<ast::SintLiteral>(Source{}, &i32, 3)));
 
   ast::ExpressionList params;
-  params.push_back(create<ast::TypeConstructorExpression>(&vec, vals_1));
-  params.push_back(create<ast::TypeConstructorExpression>(&vec, vals_2));
-  params.push_back(create<ast::TypeConstructorExpression>(&vec, vals_3));
+  params.push_back(
+      create<ast::TypeConstructorExpression>(Source{}, &vec, vals_1));
+  params.push_back(
+      create<ast::TypeConstructorExpression>(Source{}, &vec, vals_2));
+  params.push_back(
+      create<ast::TypeConstructorExpression>(Source{}, &vec, vals_3));
 
-  auto* ident = create<ast::IdentifierExpression>(param.name);
+  auto* ident = create<ast::IdentifierExpression>(Source{}, param.name);
 
-  ast::CallExpression call(ident, params);
+  ast::CallExpression call(Source{}, ident, params);
 
   EXPECT_TRUE(td()->DetermineResultType(&call)) << td()->error();
   ASSERT_NE(ident->result_type(), nullptr);
@@ -4095,15 +4176,15 @@ TEST_P(ImportData_ThreeParam_FloatOrInt_Test, Uint_Scalar) {
 
   ast::ExpressionList params;
   params.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::UintLiteral>(Source{}, &u32, 1)));
+      Source{}, create<ast::UintLiteral>(Source{}, &u32, 1)));
   params.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::UintLiteral>(Source{}, &u32, 1)));
+      Source{}, create<ast::UintLiteral>(Source{}, &u32, 1)));
   params.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::UintLiteral>(Source{}, &u32, 1)));
+      Source{}, create<ast::UintLiteral>(Source{}, &u32, 1)));
 
-  auto* ident = create<ast::IdentifierExpression>(param.name);
+  auto* ident = create<ast::IdentifierExpression>(Source{}, param.name);
 
-  ast::CallExpression call(ident, params);
+  ast::CallExpression call(Source{}, ident, params);
 
   EXPECT_TRUE(td()->DetermineResultType(&call)) << td()->error();
   ASSERT_NE(ident->result_type(), nullptr);
@@ -4118,36 +4199,39 @@ TEST_P(ImportData_ThreeParam_FloatOrInt_Test, Uint_Vector) {
 
   ast::ExpressionList vals_1;
   vals_1.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::UintLiteral>(Source{}, &u32, 1)));
+      Source{}, create<ast::UintLiteral>(Source{}, &u32, 1)));
   vals_1.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::UintLiteral>(Source{}, &u32, 1)));
+      Source{}, create<ast::UintLiteral>(Source{}, &u32, 1)));
   vals_1.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::UintLiteral>(Source{}, &u32, 3)));
+      Source{}, create<ast::UintLiteral>(Source{}, &u32, 3)));
 
   ast::ExpressionList vals_2;
   vals_2.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::UintLiteral>(Source{}, &u32, 1)));
+      Source{}, create<ast::UintLiteral>(Source{}, &u32, 1)));
   vals_2.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::UintLiteral>(Source{}, &u32, 1)));
+      Source{}, create<ast::UintLiteral>(Source{}, &u32, 1)));
   vals_2.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::UintLiteral>(Source{}, &u32, 3)));
+      Source{}, create<ast::UintLiteral>(Source{}, &u32, 3)));
 
   ast::ExpressionList vals_3;
   vals_3.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::UintLiteral>(Source{}, &u32, 1)));
+      Source{}, create<ast::UintLiteral>(Source{}, &u32, 1)));
   vals_3.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::UintLiteral>(Source{}, &u32, 1)));
+      Source{}, create<ast::UintLiteral>(Source{}, &u32, 1)));
   vals_3.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::UintLiteral>(Source{}, &u32, 3)));
+      Source{}, create<ast::UintLiteral>(Source{}, &u32, 3)));
 
   ast::ExpressionList params;
-  params.push_back(create<ast::TypeConstructorExpression>(&vec, vals_1));
-  params.push_back(create<ast::TypeConstructorExpression>(&vec, vals_2));
-  params.push_back(create<ast::TypeConstructorExpression>(&vec, vals_3));
+  params.push_back(
+      create<ast::TypeConstructorExpression>(Source{}, &vec, vals_1));
+  params.push_back(
+      create<ast::TypeConstructorExpression>(Source{}, &vec, vals_2));
+  params.push_back(
+      create<ast::TypeConstructorExpression>(Source{}, &vec, vals_3));
 
-  auto* ident = create<ast::IdentifierExpression>(param.name);
+  auto* ident = create<ast::IdentifierExpression>(Source{}, param.name);
 
-  ast::CallExpression call(ident, params);
+  ast::CallExpression call(Source{}, ident, params);
 
   EXPECT_TRUE(td()->DetermineResultType(&call)) << td()->error();
   ASSERT_NE(ident->result_type(), nullptr);
@@ -4162,14 +4246,14 @@ TEST_P(ImportData_ThreeParam_FloatOrInt_Test, Error_Bool) {
 
   ast::ExpressionList params;
   params.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::BoolLiteral>(Source{}, &bool_type, true)));
+      Source{}, create<ast::BoolLiteral>(Source{}, &bool_type, true)));
   params.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::BoolLiteral>(Source{}, &bool_type, false)));
+      Source{}, create<ast::BoolLiteral>(Source{}, &bool_type, false)));
   params.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::BoolLiteral>(Source{}, &bool_type, true)));
+      Source{}, create<ast::BoolLiteral>(Source{}, &bool_type, true)));
 
-  auto* ident = create<ast::IdentifierExpression>(param.name);
-  ast::CallExpression call(ident, params);
+  auto* ident = create<ast::IdentifierExpression>(Source{}, param.name);
+  ast::CallExpression call(Source{}, ident, params);
 
   EXPECT_FALSE(td()->DetermineResultType(&call));
   EXPECT_EQ(td()->error(),
@@ -4182,8 +4266,8 @@ TEST_P(ImportData_ThreeParam_FloatOrInt_Test, Error_NoParams) {
 
   ast::ExpressionList params;
 
-  auto* ident = create<ast::IdentifierExpression>(param.name);
-  ast::CallExpression call(ident, params);
+  auto* ident = create<ast::IdentifierExpression>(Source{}, param.name);
+  ast::CallExpression call(Source{}, ident, params);
 
   EXPECT_FALSE(td()->DetermineResultType(&call));
   EXPECT_EQ(td()->error(), std::string("incorrect number of parameters for ") +
@@ -4196,10 +4280,10 @@ TEST_P(ImportData_ThreeParam_FloatOrInt_Test, Error_OneParam) {
   ast::type::F32 f32;
   ast::ExpressionList params;
   params.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1.f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.f)));
 
-  auto* ident = create<ast::IdentifierExpression>(param.name);
-  ast::CallExpression call(ident, params);
+  auto* ident = create<ast::IdentifierExpression>(Source{}, param.name);
+  ast::CallExpression call(Source{}, ident, params);
 
   EXPECT_FALSE(td()->DetermineResultType(&call));
   EXPECT_EQ(td()->error(), std::string("incorrect number of parameters for ") +
@@ -4212,12 +4296,12 @@ TEST_P(ImportData_ThreeParam_FloatOrInt_Test, Error_TwoParams) {
   ast::type::F32 f32;
   ast::ExpressionList params;
   params.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1.f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.f)));
   params.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1.f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.f)));
 
-  auto* ident = create<ast::IdentifierExpression>(param.name);
-  ast::CallExpression call(ident, params);
+  auto* ident = create<ast::IdentifierExpression>(Source{}, param.name);
+  ast::CallExpression call(Source{}, ident, params);
 
   EXPECT_FALSE(td()->DetermineResultType(&call));
   EXPECT_EQ(td()->error(), std::string("incorrect number of parameters for ") +
@@ -4233,33 +4317,36 @@ TEST_P(ImportData_ThreeParam_FloatOrInt_Test, Error_MismatchedParamCount) {
 
   ast::ExpressionList vals_1;
   vals_1.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
   vals_1.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
 
   ast::ExpressionList vals_2;
   vals_2.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
   vals_2.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
   vals_2.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 3.0f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 3.0f)));
 
   ast::ExpressionList vals_3;
   vals_3.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
   vals_3.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
   vals_3.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 3.0f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 3.0f)));
 
   ast::ExpressionList params;
-  params.push_back(create<ast::TypeConstructorExpression>(&vec2, vals_1));
-  params.push_back(create<ast::TypeConstructorExpression>(&vec3, vals_2));
-  params.push_back(create<ast::TypeConstructorExpression>(&vec3, vals_3));
+  params.push_back(
+      create<ast::TypeConstructorExpression>(Source{}, &vec2, vals_1));
+  params.push_back(
+      create<ast::TypeConstructorExpression>(Source{}, &vec3, vals_2));
+  params.push_back(
+      create<ast::TypeConstructorExpression>(Source{}, &vec3, vals_3));
 
-  auto* ident = create<ast::IdentifierExpression>(param.name);
-  ast::CallExpression call(ident, params);
+  auto* ident = create<ast::IdentifierExpression>(Source{}, param.name);
+  ast::CallExpression call(Source{}, ident, params);
 
   EXPECT_FALSE(td()->DetermineResultType(&call));
   EXPECT_EQ(td()->error(),
@@ -4274,21 +4361,22 @@ TEST_P(ImportData_ThreeParam_FloatOrInt_Test, Error_MismatchedParamType) {
 
   ast::ExpressionList vals;
   vals.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
   vals.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
   vals.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 3.0f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 3.0f)));
 
   ast::ExpressionList params;
   params.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
   params.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
-  params.push_back(create<ast::TypeConstructorExpression>(&vec, vals));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
+  params.push_back(
+      create<ast::TypeConstructorExpression>(Source{}, &vec, vals));
 
-  auto* ident = create<ast::IdentifierExpression>(param.name);
-  ast::CallExpression call(ident, params);
+  auto* ident = create<ast::IdentifierExpression>(Source{}, param.name);
+  ast::CallExpression call(Source{}, ident, params);
 
   EXPECT_FALSE(td()->DetermineResultType(&call));
   EXPECT_EQ(td()->error(),
@@ -4301,16 +4389,16 @@ TEST_P(ImportData_ThreeParam_FloatOrInt_Test, Error_TooManyParams) {
   ast::type::F32 f32;
   ast::ExpressionList params;
   params.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1.f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.f)));
   params.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1.f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.f)));
   params.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1.f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.f)));
   params.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1.f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.f)));
 
-  auto* ident = create<ast::IdentifierExpression>(param.name);
-  ast::CallExpression call(ident, params);
+  auto* ident = create<ast::IdentifierExpression>(Source{}, param.name);
+  ast::CallExpression call(Source{}, ident, params);
 
   EXPECT_FALSE(td()->DetermineResultType(&call));
   EXPECT_EQ(td()->error(), std::string("incorrect number of parameters for ") +
@@ -4331,11 +4419,11 @@ TEST_P(ImportData_Int_SingleParamTest, Scalar) {
 
   ast::ExpressionList params;
   params.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::SintLiteral>(Source{}, &i32, 1)));
+      Source{}, create<ast::SintLiteral>(Source{}, &i32, 1)));
 
-  auto* ident = create<ast::IdentifierExpression>(param.name);
+  auto* ident = create<ast::IdentifierExpression>(Source{}, param.name);
 
-  ast::CallExpression call(ident, params);
+  ast::CallExpression call(Source{}, ident, params);
 
   EXPECT_TRUE(td()->DetermineResultType(&call)) << td()->error();
   ASSERT_NE(ident->result_type(), nullptr);
@@ -4350,18 +4438,19 @@ TEST_P(ImportData_Int_SingleParamTest, Vector) {
 
   ast::ExpressionList vals;
   vals.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::SintLiteral>(Source{}, &i32, 1)));
+      Source{}, create<ast::SintLiteral>(Source{}, &i32, 1)));
   vals.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::SintLiteral>(Source{}, &i32, 1)));
+      Source{}, create<ast::SintLiteral>(Source{}, &i32, 1)));
   vals.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::SintLiteral>(Source{}, &i32, 3)));
+      Source{}, create<ast::SintLiteral>(Source{}, &i32, 3)));
 
   ast::ExpressionList params;
-  params.push_back(create<ast::TypeConstructorExpression>(&vec, vals));
+  params.push_back(
+      create<ast::TypeConstructorExpression>(Source{}, &vec, vals));
 
-  auto* ident = create<ast::IdentifierExpression>(param.name);
+  auto* ident = create<ast::IdentifierExpression>(Source{}, param.name);
 
-  ast::CallExpression call(ident, params);
+  ast::CallExpression call(Source{}, ident, params);
 
   EXPECT_TRUE(td()->DetermineResultType(&call)) << td()->error();
   ASSERT_NE(ident->result_type(), nullptr);
@@ -4376,10 +4465,10 @@ TEST_P(ImportData_Int_SingleParamTest, Error_Float) {
 
   ast::ExpressionList params;
   params.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1.f)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.f)));
 
-  auto* ident = create<ast::IdentifierExpression>(param.name);
-  ast::CallExpression call(ident, params);
+  auto* ident = create<ast::IdentifierExpression>(Source{}, param.name);
+  ast::CallExpression call(Source{}, ident, params);
 
   EXPECT_FALSE(td()->DetermineResultType(&call));
   EXPECT_EQ(td()->error(),
@@ -4392,8 +4481,8 @@ TEST_P(ImportData_Int_SingleParamTest, Error_NoParams) {
 
   ast::ExpressionList params;
 
-  auto* ident = create<ast::IdentifierExpression>(param.name);
-  ast::CallExpression call(ident, params);
+  auto* ident = create<ast::IdentifierExpression>(Source{}, param.name);
+  ast::CallExpression call(Source{}, ident, params);
 
   EXPECT_FALSE(td()->DetermineResultType(&call));
   EXPECT_EQ(td()->error(), std::string("incorrect number of parameters for ") +
@@ -4406,14 +4495,14 @@ TEST_P(ImportData_Int_SingleParamTest, Error_MultipleParams) {
   ast::type::I32 i32;
   ast::ExpressionList params;
   params.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::SintLiteral>(Source{}, &i32, 1)));
+      Source{}, create<ast::SintLiteral>(Source{}, &i32, 1)));
   params.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::SintLiteral>(Source{}, &i32, 1)));
+      Source{}, create<ast::SintLiteral>(Source{}, &i32, 1)));
   params.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::SintLiteral>(Source{}, &i32, 1)));
+      Source{}, create<ast::SintLiteral>(Source{}, &i32, 1)));
 
-  auto* ident = create<ast::IdentifierExpression>(param.name);
-  ast::CallExpression call(ident, params);
+  auto* ident = create<ast::IdentifierExpression>(Source{}, param.name);
+  ast::CallExpression call(Source{}, ident, params);
 
   EXPECT_FALSE(td()->DetermineResultType(&call));
   EXPECT_EQ(td()->error(), std::string("incorrect number of parameters for ") +
@@ -4436,13 +4525,13 @@ TEST_P(ImportData_FloatOrInt_TwoParamTest, Scalar_Signed) {
 
   ast::ExpressionList params;
   params.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::SintLiteral>(Source{}, &i32, 1)));
+      Source{}, create<ast::SintLiteral>(Source{}, &i32, 1)));
   params.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::SintLiteral>(Source{}, &i32, 1)));
+      Source{}, create<ast::SintLiteral>(Source{}, &i32, 1)));
 
-  auto* ident = create<ast::IdentifierExpression>(param.name);
+  auto* ident = create<ast::IdentifierExpression>(Source{}, param.name);
 
-  ast::CallExpression call(ident, params);
+  ast::CallExpression call(Source{}, ident, params);
 
   EXPECT_TRUE(td()->DetermineResultType(&call)) << td()->error();
   ASSERT_NE(ident->result_type(), nullptr);
@@ -4456,13 +4545,13 @@ TEST_P(ImportData_FloatOrInt_TwoParamTest, Scalar_Unsigned) {
 
   ast::ExpressionList params;
   params.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::UintLiteral>(Source{}, &u32, 1)));
+      Source{}, create<ast::UintLiteral>(Source{}, &u32, 1)));
   params.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::UintLiteral>(Source{}, &u32, 1)));
+      Source{}, create<ast::UintLiteral>(Source{}, &u32, 1)));
 
-  auto* ident = create<ast::IdentifierExpression>(param.name);
+  auto* ident = create<ast::IdentifierExpression>(Source{}, param.name);
 
-  ast::CallExpression call(ident, params);
+  ast::CallExpression call(Source{}, ident, params);
 
   EXPECT_TRUE(td()->DetermineResultType(&call)) << td()->error();
   ASSERT_NE(ident->result_type(), nullptr);
@@ -4476,13 +4565,13 @@ TEST_P(ImportData_FloatOrInt_TwoParamTest, Scalar_Float) {
 
   ast::ExpressionList params;
   params.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1)));
   params.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1)));
 
-  auto* ident = create<ast::IdentifierExpression>(param.name);
+  auto* ident = create<ast::IdentifierExpression>(Source{}, param.name);
 
-  ast::CallExpression call(ident, params);
+  ast::CallExpression call(Source{}, ident, params);
 
   EXPECT_TRUE(td()->DetermineResultType(&call)) << td()->error();
   ASSERT_NE(ident->result_type(), nullptr);
@@ -4497,27 +4586,29 @@ TEST_P(ImportData_FloatOrInt_TwoParamTest, Vector_Signed) {
 
   ast::ExpressionList vals_1;
   vals_1.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::SintLiteral>(Source{}, &i32, 1)));
+      Source{}, create<ast::SintLiteral>(Source{}, &i32, 1)));
   vals_1.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::SintLiteral>(Source{}, &i32, 1)));
+      Source{}, create<ast::SintLiteral>(Source{}, &i32, 1)));
   vals_1.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::SintLiteral>(Source{}, &i32, 3)));
+      Source{}, create<ast::SintLiteral>(Source{}, &i32, 3)));
 
   ast::ExpressionList vals_2;
   vals_2.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::SintLiteral>(Source{}, &i32, 1)));
+      Source{}, create<ast::SintLiteral>(Source{}, &i32, 1)));
   vals_2.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::SintLiteral>(Source{}, &i32, 1)));
+      Source{}, create<ast::SintLiteral>(Source{}, &i32, 1)));
   vals_2.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::SintLiteral>(Source{}, &i32, 3)));
+      Source{}, create<ast::SintLiteral>(Source{}, &i32, 3)));
 
   ast::ExpressionList params;
-  params.push_back(create<ast::TypeConstructorExpression>(&vec, vals_1));
-  params.push_back(create<ast::TypeConstructorExpression>(&vec, vals_2));
+  params.push_back(
+      create<ast::TypeConstructorExpression>(Source{}, &vec, vals_1));
+  params.push_back(
+      create<ast::TypeConstructorExpression>(Source{}, &vec, vals_2));
 
-  auto* ident = create<ast::IdentifierExpression>(param.name);
+  auto* ident = create<ast::IdentifierExpression>(Source{}, param.name);
 
-  ast::CallExpression call(ident, params);
+  ast::CallExpression call(Source{}, ident, params);
 
   EXPECT_TRUE(td()->DetermineResultType(&call)) << td()->error();
   ASSERT_NE(ident->result_type(), nullptr);
@@ -4533,27 +4624,29 @@ TEST_P(ImportData_FloatOrInt_TwoParamTest, Vector_Unsigned) {
 
   ast::ExpressionList vals_1;
   vals_1.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::UintLiteral>(Source{}, &u32, 1)));
+      Source{}, create<ast::UintLiteral>(Source{}, &u32, 1)));
   vals_1.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::UintLiteral>(Source{}, &u32, 1)));
+      Source{}, create<ast::UintLiteral>(Source{}, &u32, 1)));
   vals_1.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::UintLiteral>(Source{}, &u32, 3)));
+      Source{}, create<ast::UintLiteral>(Source{}, &u32, 3)));
 
   ast::ExpressionList vals_2;
   vals_2.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::UintLiteral>(Source{}, &u32, 1)));
+      Source{}, create<ast::UintLiteral>(Source{}, &u32, 1)));
   vals_2.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::UintLiteral>(Source{}, &u32, 1)));
+      Source{}, create<ast::UintLiteral>(Source{}, &u32, 1)));
   vals_2.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::UintLiteral>(Source{}, &u32, 3)));
+      Source{}, create<ast::UintLiteral>(Source{}, &u32, 3)));
 
   ast::ExpressionList params;
-  params.push_back(create<ast::TypeConstructorExpression>(&vec, vals_1));
-  params.push_back(create<ast::TypeConstructorExpression>(&vec, vals_2));
+  params.push_back(
+      create<ast::TypeConstructorExpression>(Source{}, &vec, vals_1));
+  params.push_back(
+      create<ast::TypeConstructorExpression>(Source{}, &vec, vals_2));
 
-  auto* ident = create<ast::IdentifierExpression>(param.name);
+  auto* ident = create<ast::IdentifierExpression>(Source{}, param.name);
 
-  ast::CallExpression call(ident, params);
+  ast::CallExpression call(Source{}, ident, params);
 
   EXPECT_TRUE(td()->DetermineResultType(&call)) << td()->error();
   ASSERT_NE(ident->result_type(), nullptr);
@@ -4569,27 +4662,29 @@ TEST_P(ImportData_FloatOrInt_TwoParamTest, Vector_Float) {
 
   ast::ExpressionList vals_1;
   vals_1.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1)));
   vals_1.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1)));
   vals_1.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 3)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 3)));
 
   ast::ExpressionList vals_2;
   vals_2.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1)));
   vals_2.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 1)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1)));
   vals_2.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::FloatLiteral>(Source{}, &f32, 3)));
+      Source{}, create<ast::FloatLiteral>(Source{}, &f32, 3)));
 
   ast::ExpressionList params;
-  params.push_back(create<ast::TypeConstructorExpression>(&vec, vals_1));
-  params.push_back(create<ast::TypeConstructorExpression>(&vec, vals_2));
+  params.push_back(
+      create<ast::TypeConstructorExpression>(Source{}, &vec, vals_1));
+  params.push_back(
+      create<ast::TypeConstructorExpression>(Source{}, &vec, vals_2));
 
-  auto* ident = create<ast::IdentifierExpression>(param.name);
+  auto* ident = create<ast::IdentifierExpression>(Source{}, param.name);
 
-  ast::CallExpression call(ident, params);
+  ast::CallExpression call(Source{}, ident, params);
 
   EXPECT_TRUE(td()->DetermineResultType(&call)) << td()->error();
   ASSERT_NE(ident->result_type(), nullptr);
@@ -4604,12 +4699,12 @@ TEST_P(ImportData_FloatOrInt_TwoParamTest, Error_Bool) {
 
   ast::ExpressionList params;
   params.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::BoolLiteral>(Source{}, &bool_type, true)));
+      Source{}, create<ast::BoolLiteral>(Source{}, &bool_type, true)));
   params.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::BoolLiteral>(Source{}, &bool_type, false)));
+      Source{}, create<ast::BoolLiteral>(Source{}, &bool_type, false)));
 
-  auto* ident = create<ast::IdentifierExpression>(param.name);
-  ast::CallExpression call(ident, params);
+  auto* ident = create<ast::IdentifierExpression>(Source{}, param.name);
+  ast::CallExpression call(Source{}, ident, params);
 
   EXPECT_FALSE(td()->DetermineResultType(&call));
   EXPECT_EQ(td()->error(),
@@ -4622,8 +4717,8 @@ TEST_P(ImportData_FloatOrInt_TwoParamTest, Error_NoParams) {
 
   ast::ExpressionList params;
 
-  auto* ident = create<ast::IdentifierExpression>(param.name);
-  ast::CallExpression call(ident, params);
+  auto* ident = create<ast::IdentifierExpression>(Source{}, param.name);
+  ast::CallExpression call(Source{}, ident, params);
 
   EXPECT_FALSE(td()->DetermineResultType(&call));
   EXPECT_EQ(td()->error(), std::string("incorrect number of parameters for ") +
@@ -4636,10 +4731,10 @@ TEST_P(ImportData_FloatOrInt_TwoParamTest, Error_OneParam) {
   ast::type::I32 i32;
   ast::ExpressionList params;
   params.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::SintLiteral>(Source{}, &i32, 1)));
+      Source{}, create<ast::SintLiteral>(Source{}, &i32, 1)));
 
-  auto* ident = create<ast::IdentifierExpression>(param.name);
-  ast::CallExpression call(ident, params);
+  auto* ident = create<ast::IdentifierExpression>(Source{}, param.name);
+  ast::CallExpression call(Source{}, ident, params);
 
   EXPECT_FALSE(td()->DetermineResultType(&call));
   EXPECT_EQ(td()->error(), std::string("incorrect number of parameters for ") +
@@ -4655,24 +4750,26 @@ TEST_P(ImportData_FloatOrInt_TwoParamTest, Error_MismatchedParamCount) {
 
   ast::ExpressionList vals_1;
   vals_1.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::SintLiteral>(Source{}, &i32, 1)));
+      Source{}, create<ast::SintLiteral>(Source{}, &i32, 1)));
   vals_1.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::SintLiteral>(Source{}, &i32, 1)));
+      Source{}, create<ast::SintLiteral>(Source{}, &i32, 1)));
 
   ast::ExpressionList vals_2;
   vals_2.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::SintLiteral>(Source{}, &i32, 1)));
+      Source{}, create<ast::SintLiteral>(Source{}, &i32, 1)));
   vals_2.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::SintLiteral>(Source{}, &i32, 1)));
+      Source{}, create<ast::SintLiteral>(Source{}, &i32, 1)));
   vals_2.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::SintLiteral>(Source{}, &i32, 3)));
+      Source{}, create<ast::SintLiteral>(Source{}, &i32, 3)));
 
   ast::ExpressionList params;
-  params.push_back(create<ast::TypeConstructorExpression>(&vec2, vals_1));
-  params.push_back(create<ast::TypeConstructorExpression>(&vec3, vals_2));
+  params.push_back(
+      create<ast::TypeConstructorExpression>(Source{}, &vec2, vals_1));
+  params.push_back(
+      create<ast::TypeConstructorExpression>(Source{}, &vec3, vals_2));
 
-  auto* ident = create<ast::IdentifierExpression>(param.name);
-  ast::CallExpression call(ident, params);
+  auto* ident = create<ast::IdentifierExpression>(Source{}, param.name);
+  ast::CallExpression call(Source{}, ident, params);
 
   EXPECT_FALSE(td()->DetermineResultType(&call));
   EXPECT_EQ(td()->error(),
@@ -4687,19 +4784,20 @@ TEST_P(ImportData_FloatOrInt_TwoParamTest, Error_MismatchedParamType) {
 
   ast::ExpressionList vals;
   vals.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::SintLiteral>(Source{}, &i32, 1)));
+      Source{}, create<ast::SintLiteral>(Source{}, &i32, 1)));
   vals.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::SintLiteral>(Source{}, &i32, 1)));
+      Source{}, create<ast::SintLiteral>(Source{}, &i32, 1)));
   vals.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::SintLiteral>(Source{}, &i32, 3)));
+      Source{}, create<ast::SintLiteral>(Source{}, &i32, 3)));
 
   ast::ExpressionList params;
   params.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::SintLiteral>(Source{}, &i32, 1)));
-  params.push_back(create<ast::TypeConstructorExpression>(&vec, vals));
+      Source{}, create<ast::SintLiteral>(Source{}, &i32, 1)));
+  params.push_back(
+      create<ast::TypeConstructorExpression>(Source{}, &vec, vals));
 
-  auto* ident = create<ast::IdentifierExpression>(param.name);
-  ast::CallExpression call(ident, params);
+  auto* ident = create<ast::IdentifierExpression>(Source{}, param.name);
+  ast::CallExpression call(Source{}, ident, params);
 
   EXPECT_FALSE(td()->DetermineResultType(&call));
   EXPECT_EQ(td()->error(),
@@ -4712,14 +4810,14 @@ TEST_P(ImportData_FloatOrInt_TwoParamTest, Error_TooManyParams) {
   ast::type::I32 i32;
   ast::ExpressionList params;
   params.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::SintLiteral>(Source{}, &i32, 1)));
+      Source{}, create<ast::SintLiteral>(Source{}, &i32, 1)));
   params.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::SintLiteral>(Source{}, &i32, 1)));
+      Source{}, create<ast::SintLiteral>(Source{}, &i32, 1)));
   params.push_back(create<ast::ScalarConstructorExpression>(
-      create<ast::SintLiteral>(Source{}, &i32, 1)));
+      Source{}, create<ast::SintLiteral>(Source{}, &i32, 1)));
 
-  auto* ident = create<ast::IdentifierExpression>(param.name);
-  ast::CallExpression call(ident, params);
+  auto* ident = create<ast::IdentifierExpression>(Source{}, param.name);
+  ast::CallExpression call(Source{}, ident, params);
 
   EXPECT_FALSE(td()->DetermineResultType(&call));
   EXPECT_EQ(td()->error(), std::string("incorrect number of parameters for ") +
@@ -4750,11 +4848,11 @@ TEST_F(TypeDeterminerTest, ImportData_GLSL_Determinant) {
   ASSERT_TRUE(td()->Determine()) << td()->error();
 
   ast::ExpressionList params;
-  params.push_back(create<ast::IdentifierExpression>("var"));
+  params.push_back(create<ast::IdentifierExpression>(Source{}, "var"));
 
-  auto* ident = create<ast::IdentifierExpression>("determinant");
+  auto* ident = create<ast::IdentifierExpression>(Source{}, "determinant");
 
-  ast::CallExpression call(ident, params);
+  ast::CallExpression call(Source{}, ident, params);
 
   EXPECT_TRUE(td()->DetermineResultType(&call)) << td()->error();
   ASSERT_NE(ident->result_type(), nullptr);
@@ -4782,10 +4880,10 @@ TEST_P(ImportData_Matrix_OneParam_Test, Error_Float) {
   ASSERT_TRUE(td()->Determine()) << td()->error();
 
   ast::ExpressionList params;
-  params.push_back(create<ast::IdentifierExpression>("var"));
+  params.push_back(create<ast::IdentifierExpression>(Source{}, "var"));
 
-  auto* ident = create<ast::IdentifierExpression>(param.name);
-  ast::CallExpression call(ident, params);
+  auto* ident = create<ast::IdentifierExpression>(Source{}, param.name);
+  ast::CallExpression call(Source{}, ident, params);
 
   EXPECT_FALSE(td()->DetermineResultType(&call));
   EXPECT_EQ(td()->error(), std::string("incorrect type for ") + param.name +
@@ -4797,8 +4895,8 @@ TEST_P(ImportData_Matrix_OneParam_Test, NoParams) {
 
   ast::ExpressionList params;
 
-  auto* ident = create<ast::IdentifierExpression>(param.name);
-  ast::CallExpression call(ident, params);
+  auto* ident = create<ast::IdentifierExpression>(Source{}, param.name);
+  ast::CallExpression call(Source{}, ident, params);
 
   EXPECT_FALSE(td()->DetermineResultType(&call));
   EXPECT_EQ(td()->error(), std::string("incorrect number of parameters for ") +
@@ -4825,11 +4923,11 @@ TEST_P(ImportData_Matrix_OneParam_Test, TooManyParams) {
   ASSERT_TRUE(td()->Determine()) << td()->error();
 
   ast::ExpressionList params;
-  params.push_back(create<ast::IdentifierExpression>("var"));
-  params.push_back(create<ast::IdentifierExpression>("var"));
+  params.push_back(create<ast::IdentifierExpression>(Source{}, "var"));
+  params.push_back(create<ast::IdentifierExpression>(Source{}, "var"));
 
-  auto* ident = create<ast::IdentifierExpression>(param.name);
-  ast::CallExpression call(ident, params);
+  auto* ident = create<ast::IdentifierExpression>(Source{}, param.name);
+  ast::CallExpression call(Source{}, ident, params);
 
   EXPECT_FALSE(td()->DetermineResultType(&call));
   EXPECT_EQ(td()->error(), std::string("incorrect number of parameters for ") +
@@ -4862,29 +4960,33 @@ TEST_F(TypeDeterminerTest, Function_EntryPoints_StageDecoration) {
 
   body = create<ast::BlockStatement>();
   body->append(create<ast::AssignmentStatement>(
-      create<ast::IdentifierExpression>("second"),
-      create<ast::CallExpression>(create<ast::IdentifierExpression>("b"),
-                                  ast::ExpressionList{})));
+      create<ast::IdentifierExpression>(Source{}, "second"),
+      create<ast::CallExpression>(
+          Source{}, create<ast::IdentifierExpression>(Source{}, "b"),
+          ast::ExpressionList{})));
   auto* func_c = create<ast::Function>(Source{}, "c", params, &f32, body,
                                        ast::FunctionDecorationList{});
 
   body = create<ast::BlockStatement>();
   body->append(create<ast::AssignmentStatement>(
-      create<ast::IdentifierExpression>("first"),
-      create<ast::CallExpression>(create<ast::IdentifierExpression>("c"),
-                                  ast::ExpressionList{})));
+      create<ast::IdentifierExpression>(Source{}, "first"),
+      create<ast::CallExpression>(
+          Source{}, create<ast::IdentifierExpression>(Source{}, "c"),
+          ast::ExpressionList{})));
   auto* func_a = create<ast::Function>(Source{}, "a", params, &f32, body,
                                        ast::FunctionDecorationList{});
 
   body = create<ast::BlockStatement>();
   body->append(create<ast::AssignmentStatement>(
-      create<ast::IdentifierExpression>("call_a"),
-      create<ast::CallExpression>(create<ast::IdentifierExpression>("a"),
-                                  ast::ExpressionList{})));
+      create<ast::IdentifierExpression>(Source{}, "call_a"),
+      create<ast::CallExpression>(
+          Source{}, create<ast::IdentifierExpression>(Source{}, "a"),
+          ast::ExpressionList{})));
   body->append(create<ast::AssignmentStatement>(
-      create<ast::IdentifierExpression>("call_b"),
-      create<ast::CallExpression>(create<ast::IdentifierExpression>("b"),
-                                  ast::ExpressionList{})));
+      create<ast::IdentifierExpression>(Source{}, "call_b"),
+      create<ast::CallExpression>(
+          Source{}, create<ast::IdentifierExpression>(Source{}, "b"),
+          ast::ExpressionList{})));
   auto* ep_1 = create<ast::Function>(
       Source{}, "ep_1", params, &f32, body,
       ast::FunctionDecorationList{
@@ -4893,9 +4995,10 @@ TEST_F(TypeDeterminerTest, Function_EntryPoints_StageDecoration) {
 
   body = create<ast::BlockStatement>();
   body->append(create<ast::AssignmentStatement>(
-      create<ast::IdentifierExpression>("call_c"),
-      create<ast::CallExpression>(create<ast::IdentifierExpression>("c"),
-                                  ast::ExpressionList{})));
+      create<ast::IdentifierExpression>(Source{}, "call_c"),
+      create<ast::CallExpression>(
+          Source{}, create<ast::IdentifierExpression>(Source{}, "c"),
+          ast::ExpressionList{})));
   auto* ep_2 = create<ast::Function>(
       Source{}, "ep_2", params, &f32, body,
       ast::FunctionDecorationList{
@@ -5231,7 +5334,7 @@ TEST_P(TypeDeterminerTextureIntrinsicTest, Call) {
   param.buildSamplerVariable(this);
 
   auto* ident = Expr(param.function);
-  ast::CallExpression call{ident, param.args(this)};
+  ast::CallExpression call{Source{}, ident, param.args(this)};
 
   ASSERT_TRUE(td()->Determine()) << td()->error();
   ASSERT_TRUE(td()->DetermineResultType(&call)) << td()->error();

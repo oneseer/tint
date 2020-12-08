@@ -32,8 +32,8 @@ using HlslGeneratorImplTest_Call = TestHelper;
 TEST_F(HlslGeneratorImplTest_Call, EmitExpression_Call_WithoutParams) {
   ast::type::Void void_type;
 
-  auto* id = create<ast::IdentifierExpression>("my_func");
-  ast::CallExpression call(id, {});
+  auto* id = create<ast::IdentifierExpression>(Source{}, "my_func");
+  ast::CallExpression call(Source{}, id, {});
 
   auto* func = create<ast::Function>(Source{}, "my_func", ast::VariableList{},
                                      &void_type, create<ast::BlockStatement>(),
@@ -47,11 +47,11 @@ TEST_F(HlslGeneratorImplTest_Call, EmitExpression_Call_WithoutParams) {
 TEST_F(HlslGeneratorImplTest_Call, EmitExpression_Call_WithParams) {
   ast::type::Void void_type;
 
-  auto* id = create<ast::IdentifierExpression>("my_func");
+  auto* id = create<ast::IdentifierExpression>(Source{}, "my_func");
   ast::ExpressionList params;
-  params.push_back(create<ast::IdentifierExpression>("param1"));
-  params.push_back(create<ast::IdentifierExpression>("param2"));
-  ast::CallExpression call(id, params);
+  params.push_back(create<ast::IdentifierExpression>(Source{}, "param1"));
+  params.push_back(create<ast::IdentifierExpression>(Source{}, "param2"));
+  ast::CallExpression call(Source{}, id, params);
 
   auto* func = create<ast::Function>(Source{}, "my_func", ast::VariableList{},
                                      &void_type, create<ast::BlockStatement>(),
@@ -65,11 +65,11 @@ TEST_F(HlslGeneratorImplTest_Call, EmitExpression_Call_WithParams) {
 TEST_F(HlslGeneratorImplTest_Call, EmitStatement_Call) {
   ast::type::Void void_type;
 
-  auto* id = create<ast::IdentifierExpression>("my_func");
+  auto* id = create<ast::IdentifierExpression>(Source{}, "my_func");
   ast::ExpressionList params;
-  params.push_back(create<ast::IdentifierExpression>("param1"));
-  params.push_back(create<ast::IdentifierExpression>("param2"));
-  ast::CallStatement call(create<ast::CallExpression>(id, params));
+  params.push_back(create<ast::IdentifierExpression>(Source{}, "param1"));
+  params.push_back(create<ast::IdentifierExpression>(Source{}, "param2"));
+  ast::CallStatement call(create<ast::CallExpression>(Source{}, id, params));
 
   auto* func = create<ast::Function>(Source{}, "my_func", ast::VariableList{},
                                      &void_type, create<ast::BlockStatement>(),
