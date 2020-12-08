@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "500588e1_2718a8df",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-12-08T19:54:30Z",
+      "side": 1,
+      "message": "I have a strategy to remove all the new Source{} arguments from create\u003cT\u003e() functions, but I need to add them all first.\n\n",
+      "revId": "a10586862b7679adf23fd2fd513ccb49fea04539",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
