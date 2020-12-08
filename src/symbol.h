@@ -22,6 +22,13 @@ namespace tint {
 /// A symbol in the symbol table
 using Symbol = uint32_t;
 
+namespace symbol {
+
+/// Marker for an invalid symbol
+constexpr Symbol kInvalid = static_cast<uint32_t>(-1);
+
+}  // namespace symbol
+
 /// Converts a symbol to a unique string representation
 /// @param symbol the symbol to convert
 /// @returns the string form of `symbol`
