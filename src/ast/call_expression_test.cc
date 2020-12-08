@@ -24,12 +24,12 @@ namespace {
 using CallExpressionTest = TestHelper;
 
 TEST_F(CallExpressionTest, Creation) {
-  auto* func = create<IdentifierExpression>("func");
+  auto* func = create<IdentifierExpression>(Source{}, "func");
   ExpressionList params;
-  params.push_back(create<IdentifierExpression>("param1"));
-  params.push_back(create<IdentifierExpression>("param2"));
+  params.push_back(create<IdentifierExpression>(Source{}, "param1"));
+  params.push_back(create<IdentifierExpression>(Source{}, "param2"));
 
-  CallExpression stmt(func, params);
+  CallExpression stmt(Source{}, func, params);
   EXPECT_EQ(stmt.func(), func);
 
   const auto& vec = stmt.params();
@@ -39,7 +39,7 @@ TEST_F(CallExpressionTest, Creation) {
 }
 
 TEST_F(CallExpressionTest, Creation_WithSource) {
-  auto* func = create<IdentifierExpression>("func");
+  auto* func = create<IdentifierExpression>(Source{}, "func");
   CallExpression stmt(Source{Source::Location{20, 2}}, func, {});
   auto src = stmt.source();
   EXPECT_EQ(src.range.begin.line, 20u);
@@ -47,54 +47,54 @@ TEST_F(CallExpressionTest, Creation_WithSource) {
 }
 
 TEST_F(CallExpressionTest, IsCall) {
-  auto* func = create<IdentifierExpression>("func");
-  CallExpression stmt(func, {});
+  auto* func = create<IdentifierExpression>(Source{}, "func");
+  CallExpression stmt(Source{}, func, {});
   EXPECT_TRUE(stmt.Is<CallExpression>());
 }
 
 TEST_F(CallExpressionTest, IsValid) {
-  auto* func = create<IdentifierExpression>("func");
-  CallExpression stmt(func, {});
+  auto* func = create<IdentifierExpression>(Source{}, "func");
+  CallExpression stmt(Source{}, func, {});
   EXPECT_TRUE(stmt.IsValid());
 }
 
 TEST_F(CallExpressionTest, IsValid_MissingFunction) {
-  CallExpression stmt(nullptr, {});
+  CallExpression stmt(Source{}, nullptr, {});
   EXPECT_FALSE(stmt.IsValid());
 }
 
 TEST_F(CallExpressionTest, IsValid_NullParam) {
-  auto* func = create<IdentifierExpression>("func");
+  auto* func = create<IdentifierExpression>(Source{}, "func");
   ExpressionList params;
-  params.push_back(create<IdentifierExpression>("param1"));
+  params.push_back(create<IdentifierExpression>(Source{}, "param1"));
   params.push_back(nullptr);
-  params.push_back(create<IdentifierExpression>("param2"));
+  params.push_back(create<IdentifierExpression>(Source{}, "param2"));
 
-  CallExpression stmt(func, params);
+  CallExpression stmt(Source{}, func, params);
   EXPECT_FALSE(stmt.IsValid());
 }
 
 TEST_F(CallExpressionTest, IsValid_InvalidFunction) {
-  auto* func = create<IdentifierExpression>("");
+  auto* func = create<IdentifierExpression>(Source{}, "");
   ExpressionList params;
-  params.push_back(create<IdentifierExpression>("param1"));
+  params.push_back(create<IdentifierExpression>(Source{}, "param1"));
 
-  CallExpression stmt(func, params);
+  CallExpression stmt(Source{}, func, params);
   EXPECT_FALSE(stmt.IsValid());
 }
 
 TEST_F(CallExpressionTest, IsValid_InvalidParam) {
-  auto* func = create<IdentifierExpression>("func");
+  auto* func = create<IdentifierExpression>(Source{}, "func");
   ExpressionList params;
-  params.push_back(create<IdentifierExpression>(""));
+  params.push_back(create<IdentifierExpression>(Source{}, ""));
 
-  CallExpression stmt(func, params);
+  CallExpression stmt(Source{}, func, params);
   EXPECT_FALSE(stmt.IsValid());
 }
 
 TEST_F(CallExpressionTest, ToStr_NoParams) {
-  auto* func = create<IdentifierExpression>("func");
-  CallExpression stmt(func, {});
+  auto* func = create<IdentifierExpression>(Source{}, "func");
+  CallExpression stmt(Source{}, func, {});
   std::ostringstream out;
   stmt.to_str(out, 2);
   EXPECT_EQ(out.str(), R"(  Call[not set]{
@@ -106,12 +106,12 @@ TEST_F(CallExpressionTest, ToStr_NoParams) {
 }
 
 TEST_F(CallExpressionTest, ToStr_WithParams) {
-  auto* func = create<IdentifierExpression>("func");
+  auto* func = create<IdentifierExpression>(Source{}, "func");
   ExpressionList params;
-  params.push_back(create<IdentifierExpression>("param1"));
-  params.push_back(create<IdentifierExpression>("param2"));
+  params.push_back(create<IdentifierExpression>(Source{}, "param1"));
+  params.push_back(create<IdentifierExpression>(Source{}, "param2"));
 
-  CallExpression stmt(func, params);
+  CallExpression stmt(Source{}, func, params);
   std::ostringstream out;
   stmt.to_str(out, 2);
   EXPECT_EQ(out.str(), R"(  Call[not set]{

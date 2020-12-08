@@ -34,7 +34,7 @@ TEST_F(SwitchStatementTest, Creation) {
   CaseSelectorList lit;
   lit.push_back(create<SintLiteral>(Source{}, &i32, 1));
 
-  auto* ident = create<IdentifierExpression>("ident");
+  auto* ident = create<IdentifierExpression>(Source{}, "ident");
   CaseStatementList body;
   auto* case_stmt = create<CaseStatement>(lit, create<BlockStatement>());
   body.push_back(case_stmt);
@@ -46,7 +46,7 @@ TEST_F(SwitchStatementTest, Creation) {
 }
 
 TEST_F(SwitchStatementTest, Creation_WithSource) {
-  auto* ident = create<IdentifierExpression>("ident");
+  auto* ident = create<IdentifierExpression>(Source{}, "ident");
 
   SwitchStatement stmt(Source{Source::Location{20, 2}}, ident,
                        CaseStatementList());
@@ -61,7 +61,7 @@ TEST_F(SwitchStatementTest, IsSwitch) {
   CaseSelectorList lit;
   lit.push_back(create<SintLiteral>(Source{}, &i32, 2));
 
-  auto* ident = create<IdentifierExpression>("ident");
+  auto* ident = create<IdentifierExpression>(Source{}, "ident");
   CaseStatementList body;
   body.push_back(create<CaseStatement>(lit, create<BlockStatement>()));
 
@@ -75,7 +75,7 @@ TEST_F(SwitchStatementTest, IsValid) {
   CaseSelectorList lit;
   lit.push_back(create<SintLiteral>(Source{}, &i32, 2));
 
-  auto* ident = create<IdentifierExpression>("ident");
+  auto* ident = create<IdentifierExpression>(Source{}, "ident");
   CaseStatementList body;
   body.push_back(create<CaseStatement>(lit, create<BlockStatement>()));
 
@@ -102,7 +102,7 @@ TEST_F(SwitchStatementTest, IsValid_Invalid_Condition) {
   CaseSelectorList lit;
   lit.push_back(create<SintLiteral>(Source{}, &i32, 2));
 
-  auto* ident = create<IdentifierExpression>("");
+  auto* ident = create<IdentifierExpression>(Source{}, "");
   CaseStatementList body;
   body.push_back(create<CaseStatement>(lit, create<BlockStatement>()));
 
@@ -116,7 +116,7 @@ TEST_F(SwitchStatementTest, IsValid_Null_BodyStatement) {
   CaseSelectorList lit;
   lit.push_back(create<SintLiteral>(Source{}, &i32, 2));
 
-  auto* ident = create<IdentifierExpression>("ident");
+  auto* ident = create<IdentifierExpression>(Source{}, "ident");
   CaseStatementList body;
   body.push_back(create<CaseStatement>(lit, create<BlockStatement>()));
   body.push_back(nullptr);
@@ -126,7 +126,7 @@ TEST_F(SwitchStatementTest, IsValid_Null_BodyStatement) {
 }
 
 TEST_F(SwitchStatementTest, IsValid_Invalid_BodyStatement) {
-  auto* ident = create<IdentifierExpression>("ident");
+  auto* ident = create<IdentifierExpression>(Source{}, "ident");
 
   auto* case_body = create<BlockStatement>();
   case_body->append(nullptr);
@@ -139,7 +139,7 @@ TEST_F(SwitchStatementTest, IsValid_Invalid_BodyStatement) {
 }
 
 TEST_F(SwitchStatementTest, ToStr_Empty) {
-  auto* ident = create<IdentifierExpression>("ident");
+  auto* ident = create<IdentifierExpression>(Source{}, "ident");
 
   SwitchStatement stmt(ident, {});
   std::ostringstream out;
@@ -158,7 +158,7 @@ TEST_F(SwitchStatementTest, ToStr) {
   CaseSelectorList lit;
   lit.push_back(create<SintLiteral>(Source{}, &i32, 2));
 
-  auto* ident = create<IdentifierExpression>("ident");
+  auto* ident = create<IdentifierExpression>(Source{}, "ident");
   CaseStatementList body;
   body.push_back(create<CaseStatement>(lit, create<BlockStatement>()));
 

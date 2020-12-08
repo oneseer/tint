@@ -38,7 +38,7 @@ TEST_F(WgslGeneratorImplTest, Emit_Return) {
 }
 
 TEST_F(WgslGeneratorImplTest, Emit_ReturnWithValue) {
-  auto* expr = create<ast::IdentifierExpression>("expr");
+  auto* expr = create<ast::IdentifierExpression>(Source{}, "expr");
   ast::ReturnStatement r(Source{}, expr);
 
   gen.increment_indent();

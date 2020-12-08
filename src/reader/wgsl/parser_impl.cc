@@ -2026,7 +2026,8 @@ Maybe<ast::CallStatement*> ParserImpl::func_call_stmt() {
     return Failure::kErrored;
 
   return create<ast::CallStatement>(create<ast::CallExpression>(
-      source, create<ast::IdentifierExpression>(name), std::move(params)));
+      source, create<ast::IdentifierExpression>(Source{}, name),
+      std::move(params)));
 }
 
 // break_stmt

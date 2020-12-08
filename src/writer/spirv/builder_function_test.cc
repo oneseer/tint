@@ -98,7 +98,7 @@ TEST_F(BuilderTest, Function_Terminator_ReturnValue) {
 
   auto* body = create<ast::BlockStatement>();
   body->append(create<ast::ReturnStatement>(
-      Source{}, create<ast::IdentifierExpression>("a")));
+      Source{}, create<ast::IdentifierExpression>(Source{}, "a")));
   ASSERT_TRUE(td.DetermineResultType(body)) << td.error();
 
   ast::Function func(Source{}, "a_func", {}, &void_type, body,
@@ -167,7 +167,7 @@ TEST_F(BuilderTest, Function_WithParams) {
 
   auto* body = create<ast::BlockStatement>();
   body->append(create<ast::ReturnStatement>(
-      Source{}, create<ast::IdentifierExpression>("a")));
+      Source{}, create<ast::IdentifierExpression>(Source{}, "a")));
   ast::Function func(Source{}, "a_func", params, &f32, body,
                      ast::FunctionDecorationList{});
 
@@ -299,9 +299,9 @@ TEST_F(BuilderTest, Emit_Multiple_EntryPoint_With_Same_ModuleVar) {
         &f32,                          // type
         false,                         // is_const
         create<ast::MemberAccessorExpression>(
-            create<ast::IdentifierExpression>("data"),
-            create<ast::IdentifierExpression>("d")),  // constructor
-        ast::VariableDecorationList{});               // decorations
+            Source{}, create<ast::IdentifierExpression>(Source{}, "data"),
+            create<ast::IdentifierExpression>(Source{}, "d")),  // constructor
+        ast::VariableDecorationList{});                         // decorations
 
     auto* body = create<ast::BlockStatement>();
     body->append(create<ast::VariableDeclStatement>(var));
@@ -326,9 +326,9 @@ TEST_F(BuilderTest, Emit_Multiple_EntryPoint_With_Same_ModuleVar) {
         &f32,                          // type
         false,                         // is_const
         create<ast::MemberAccessorExpression>(
-            create<ast::IdentifierExpression>("data"),
-            create<ast::IdentifierExpression>("d")),  // constructor
-        ast::VariableDecorationList{});               // decorations
+            Source{}, create<ast::IdentifierExpression>(Source{}, "data"),
+            create<ast::IdentifierExpression>(Source{}, "d")),  // constructor
+        ast::VariableDecorationList{});                         // decorations
 
     auto* body = create<ast::BlockStatement>();
     body->append(create<ast::VariableDeclStatement>(var));
