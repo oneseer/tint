@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa26e3b6_e21c115c",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2200,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-12-08T14:52:19Z",
+      "side": 0,
+      "message": "I think we should leave this in, just check the decorations size and if it isn\u0027t empty error out as we\u0027re probably generating the wrong thing.",
+      "revId": "eb7865cd0d5bcbfc358540cfa191d53962deb0da",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ca2633e_034e1298",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2234,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-12-08T14:52:19Z",
+      "side": 0,
+      "message": "Same, I think we should check if decorations not empty \u0026\u0026 doesn\u0027t have a const id decoration then we error out as we aren\u0027t handling the decoration",
+      "revId": "eb7865cd0d5bcbfc358540cfa191d53962deb0da",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27a922d1_581eb3b3",
+        "filename": "src/writer/msl/generator_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1993,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-12-08T14:52:19Z",
+      "side": 0,
+      "message": "ditto and below",
+      "revId": "eb7865cd0d5bcbfc358540cfa191d53962deb0da",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
