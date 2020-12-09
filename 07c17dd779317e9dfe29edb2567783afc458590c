@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5dd2acd8_553cc1f3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-12-09T14:38:32Z",
+      "side": 1,
+      "message": "lgtm w/ question",
+      "revId": "07c17dd779317e9dfe29edb2567783afc458590c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6bb66159_3ff680b6",
+        "filename": "src/transform/manager.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-12-09T14:38:32Z",
+      "side": 1,
+      "message": "Is this assignment still needed? We no longer use module",
+      "revId": "07c17dd779317e9dfe29edb2567783afc458590c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
