@@ -33,6 +33,24 @@
       "message": "This is where I wonder if it\u0027s useful to remove the `set_source` but to still have the non-source constructor. There are a _lot_ of empty Source{} calls in the tests and various places. Would be nice if we didn\u0027t have to do that.",
       "revId": "592614c12fab00ef2e3d3726383ece0e1d2f0682",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96c5084d_de9fd5bb",
+        "filename": "src/transform/bound_array_accessors.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-12-09T15:39:55Z",
+      "side": 1,
+      "message": "Chatted offline. There is a plan to fold this into a create call in the future but want to make the change in steps.",
+      "parentUuid": "08ba96cc_28ccac62",
+      "revId": "592614c12fab00ef2e3d3726383ece0e1d2f0682",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
