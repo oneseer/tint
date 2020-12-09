@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2fa70c0_521a2b50",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-12-09T13:43:10Z",
+      "side": 1,
+      "message": "Checked a random sample of SPIR-V and HLSL calls, which seem correct. Still don\u0027t have a good way to test MSL.",
+      "revId": "b4ef90e62734e4988d2a55f4963829f0e78c32b1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
