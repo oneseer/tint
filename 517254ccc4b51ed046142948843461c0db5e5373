@@ -16,6 +16,23 @@
       "message": "I have a strategy to remove all the new Source{} arguments from create\u003cT\u003e() functions, but I need to add them all first.",
       "revId": "517254ccc4b51ed046142948843461c0db5e5373",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbc50d62_32cba814",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-12-09T04:23:02Z",
+      "side": 1,
+      "message": "Is this for consistency? Do you see a need to have source info on a literal? I\u0027d expect most of the following analysis would use the source off the higher level construct?",
+      "revId": "517254ccc4b51ed046142948843461c0db5e5373",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
