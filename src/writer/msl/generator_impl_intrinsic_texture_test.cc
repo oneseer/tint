@@ -229,6 +229,16 @@ std::string expected_texture_overload(
       return R"(texture_tint_0.read(int2(1, 2), 3))";
     case ValidTextureOverload::kLoadStorageRO3dRgba32float:
       return R"(texture_tint_0.read(int3(1, 2, 3)))";
+    case ValidTextureOverload::kStoreWO1dRgba32float:
+      return R"()";
+    case ValidTextureOverload::kStoreWO1dArrayRgba32float:
+      return R"()";
+    case ValidTextureOverload::kStoreWO2dRgba32float:
+      return R"()";
+    case ValidTextureOverload::kStoreWO2dArrayRgba32float:
+      return R"()";
+    case ValidTextureOverload::kStoreWO3dRgba32float:
+      return R"()";
   }
   return "<unmatched texture overload>";
 }  // NOLINT - Ignore the length of this function

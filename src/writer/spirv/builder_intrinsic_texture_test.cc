@@ -2564,6 +2564,16 @@ expected_texture_overload_spirv expected_texture_overload(
 %10 = OpLoad %3 %1
 %8 = OpImageRead %9 %10 %16
 )"};
+    case ValidTextureOverload::kStoreWO1dRgba32float:
+      return {R"()", R"()"};
+    case ValidTextureOverload::kStoreWO1dArrayRgba32float:
+      return {R"()", R"()"};
+    case ValidTextureOverload::kStoreWO2dRgba32float:
+      return {R"()", R"()"};
+    case ValidTextureOverload::kStoreWO2dArrayRgba32float:
+      return {R"()", R"()"};
+    case ValidTextureOverload::kStoreWO3dRgba32float:
+      return {R"()", R"()"};
   }
   return {"<unmatched texture overload>", "<unmatched texture overload>"};
 }  // NOLINT - Ignore the length of this function
