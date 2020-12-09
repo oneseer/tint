@@ -756,7 +756,7 @@ bool GeneratorImpl::EmitTextureCall(std::ostream& pre,
     case ast::Intrinsic::kTextureLoad:
       out << ".Load(";
       if (!texture_type->Is<ast::type::StorageTexture>()) {
-      pack_mip_in_coords = true;
+        pack_mip_in_coords = true;
       }
       break;
     default:
@@ -792,7 +792,7 @@ bool GeneratorImpl::EmitTextureCall(std::ostream& pre,
                         if (pack_mip_in_coords) {
                           return emit_vector_appended_with_i32_zero(packed);
                         } else {
-                        return EmitExpression(pre, out, packed);
+                          return EmitExpression(pre, out, packed);
                         }
                       })) {
       return false;
@@ -1334,7 +1334,9 @@ bool GeneratorImpl::EmitEntryPointData(
       // is not a block.
       // Relevant: https://github.com/gpuweb/gpuweb/issues/1004
       //           https://github.com/gpuweb/gpuweb/issues/1008
-      out << "cbuffer : register(b" << binding->value() << ") {" << std::endl;
+      auto name = "cbuffer_" + var->name();
+      out << "cbuffer " << name << " : register(b" << binding->value() << ") {"
+          << std::endl;
 
       increment_indent();
       make_indent(out);
