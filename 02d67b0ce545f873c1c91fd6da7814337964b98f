@@ -35,6 +35,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b943ecf_b768ce46",
+        "filename": "src/type_determiner.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 663,
+      "author": {
+        "id": 1001736
+      },
+      "writtenOn": "2020-12-09T15:32:54Z",
+      "side": 1,
+      "message": "Unintentional. Removed the assignment.",
+      "parentUuid": "2581a464_1207b4a4",
+      "revId": "02d67b0ce545f873c1c91fd6da7814337964b98f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "82889c26_ce76b243",
@@ -52,6 +70,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "88f5fbc3_f11ba834",
+        "filename": "src/type_determiner_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4539,
+      "author": {
+        "id": 1001736
+      },
+      "writtenOn": "2020-12-09T15:32:54Z",
+      "side": 1,
+      "message": "Because without them clang-format breaks some of these strings into two lines, and it makes my eyes hurt.",
+      "parentUuid": "82889c26_ce76b243",
+      "revId": "02d67b0ce545f873c1c91fd6da7814337964b98f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d1fda5e7_719f72e7",
@@ -65,6 +101,24 @@
       "writtenOn": "2020-12-09T15:00:24Z",
       "side": 1,
       "message": "nit: s/use to/used to",
+      "revId": "02d67b0ce545f873c1c91fd6da7814337964b98f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16ad8340_fdcf680f",
+        "filename": "src/writer/append_vector.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1001736
+      },
+      "writtenOn": "2020-12-09T15:32:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1fda5e7_719f72e7",
       "revId": "02d67b0ce545f873c1c91fd6da7814337964b98f",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
