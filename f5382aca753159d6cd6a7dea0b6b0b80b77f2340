@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ab23abd_0953a41b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-12-09T17:51:36Z",
+      "side": 1,
+      "message": "This fixes a problem introduced in https://dawn-review.googlesource.com/c/tint/+/35282",
+      "revId": "f5382aca753159d6cd6a7dea0b6b0b80b77f2340",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
