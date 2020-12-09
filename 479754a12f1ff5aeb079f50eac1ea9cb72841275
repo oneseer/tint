@@ -51,6 +51,24 @@
       "parentUuid": "c5c5bfb2_d8a64f4d",
       "revId": "479754a12f1ff5aeb079f50eac1ea9cb72841275",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b3df3dc_be81bd97",
+        "filename": "src/reader/spirv/parser_impl_handle_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2952,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-12-09T16:40:42Z",
+      "side": 1,
+      "message": "I\u0027ve added 5 cases for ImageRead and ImageSampledImplicitLod (as representative of all sampling instructions)",
+      "parentUuid": "47504cd5_cc3eac0e",
+      "revId": "479754a12f1ff5aeb079f50eac1ea9cb72841275",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
