@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a873f818_914ee53c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-12-09T04:14:54Z",
+      "side": 1,
+      "message": "lgtm w/ question",
+      "revId": "479754a12f1ff5aeb079f50eac1ea9cb72841275",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5c5bfb2_d8a64f4d",
+        "filename": "src/reader/spirv/parser_impl_handle_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2952,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-12-09T04:14:54Z",
+      "side": 1,
+      "message": "This is an assumption which could easily be broken in the future. Would it be a good idea to at least throw in one of these tests for each of sampling and reading so we\u0027re covered in that case?",
+      "revId": "479754a12f1ff5aeb079f50eac1ea9cb72841275",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
