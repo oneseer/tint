@@ -34,6 +34,24 @@
       "parentUuid": "7ccd22e9_a9e3fcdb",
       "revId": "a10a1d2fc98aae3a75d77661d3ed6a6056c04c8b",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6917723_5bfeeb77",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-12-09T16:44:25Z",
+      "side": 1,
+      "message": "Granted, tests were lacking.  That surprised me, and it\u0027s on me.\n\nI filed https://bugs.chromium.org/p/tint/issues/detail?id\u003d407 to myself.",
+      "parentUuid": "8f855ab8_6206f86b",
+      "revId": "a10a1d2fc98aae3a75d77661d3ed6a6056c04c8b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
