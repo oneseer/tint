@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "794a8094_fe7c9d44",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-12-09T15:09:17Z",
+      "side": 1,
+      "message": "I think I\u0027m missing the relevant words in the linked document it says:\n\n```\nName\n\n[in] Optional, ASCII string containing a unique buffer name.\n```\n\nwhere does it say the name is required for `cbuffer`?",
+      "revId": "f785b46a137b23e1de7f4d9d5690d975a9287e56",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
