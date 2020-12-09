@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b218d17b_7b954770",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-12-09T15:00:24Z",
+      "side": 1,
+      "message": "lgtm w/ nits",
+      "revId": "02d67b0ce545f873c1c91fd6da7814337964b98f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2581a464_1207b4a4",
+        "filename": "src/type_determiner.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 663,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-12-09T15:00:24Z",
+      "side": 1,
+      "message": "Can we split this into two lines.\n\n```\ntype \u003d mod_-\u003ecreate\u003cast::type::F32\u003e();\nexpr-\u003efunc()-\u003eset_result_type(type);\n```",
+      "revId": "02d67b0ce545f873c1c91fd6da7814337964b98f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82889c26_ce76b243",
+        "filename": "src/type_determiner_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4539,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-12-09T15:00:24Z",
+      "side": 1,
+      "message": "out of curiosity, why wrap in R\"()\"?",
+      "revId": "02d67b0ce545f873c1c91fd6da7814337964b98f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1fda5e7_719f72e7",
+        "filename": "src/writer/append_vector.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-12-09T15:00:24Z",
+      "side": 1,
+      "message": "nit: s/use to/used to",
+      "revId": "02d67b0ce545f873c1c91fd6da7814337964b98f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
