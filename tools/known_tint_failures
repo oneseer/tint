@@ -5,7 +5,6 @@ duplicate-stuct-name.fail.wgsl
 duplicate-var-name-within-func.fail.wgsl
 global-vars-must-be-unique-v2.fail.wgsl
 global-vars-must-be-unique-v3.fail.wgsl
-runtime-array-not-last.fail.wgsl
 self-recursion-v2.fail.wgsl
 self-recursion.fail.wgsl
 struct-member-def-before-use-v3.fail.wgsl
