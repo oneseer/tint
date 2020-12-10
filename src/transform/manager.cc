@@ -24,21 +24,17 @@ Manager::~Manager() = default;
 
 Transform::Output Manager::Run(ast::Module* module) {
   Output out;
-  if (!transforms_.empty()) {
-    for (auto& transform : transforms_) {
-      auto res = transform->Run(module);
-      out.module = std::move(res.module);
-      out.diagnostics.add(std::move(res.diagnostics));
-      if (out.diagnostics.contains_errors()) {
-        return out;
-      }
-      module = &out.module;
+  for (auto& transform : transforms_) {
+    auto res = transform->Run(module);
+    out.module = std::move(res.module);
+    out.diagnostics.add(std::move(res.diagnostics));
+    if (out.diagnostics.contains_errors()) {
+      return out;
     }
-  } else {
-    out.module = module->Clone();
+    module = &out.module;
   }
 
-  TypeDeterminer td(&out.module);
+  TypeDeterminer td(module);
   if (!td.Determine()) {
     diag::Diagnostic err;
     err.severity = diag::Severity::Error;

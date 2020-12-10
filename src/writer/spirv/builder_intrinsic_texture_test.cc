@@ -18,7 +18,6 @@
 #include "src/ast/builder.h"
 #include "src/ast/intrinsic_texture_helper_test.h"
 #include "src/ast/type/depth_texture_type.h"
-#include "src/ast/type/multisampled_texture_type.h"
 #include "src/ast/type/sampled_texture_type.h"
 #include "src/type_determiner.h"
 #include "src/writer/spirv/builder.h"
@@ -72,14 +71,14 @@ expected_texture_overload_spirv expected_texture_overload(
 %12 = OpTypeSampledImage %3
 %14 = OpTypeVector %4 2
 %15 = OpConstant %4 1
-%17 = OpTypeInt 32 1
+%17 = OpTypeInt 32 0
 %18 = OpConstant %17 2
 )",
           R"(
 %10 = OpLoad %7 %5
 %11 = OpLoad %3 %1
 %13 = OpSampledImage %12 %11 %10
-%16 = OpConvertSToF %4 %18
+%16 = OpConvertUToF %4 %18
 %19 = OpCompositeConstruct %14 %15 %16
 %8 = OpImageSampleImplicitLod %9 %13 %19
 )"};
@@ -149,14 +148,14 @@ expected_texture_overload_spirv expected_texture_overload(
 %14 = OpTypeVector %4 3
 %15 = OpConstant %4 1
 %16 = OpConstant %4 2
-%18 = OpTypeInt 32 1
+%18 = OpTypeInt 32 0
 %19 = OpConstant %18 3
 )",
           R"(
 %10 = OpLoad %7 %5
 %11 = OpLoad %3 %1
 %13 = OpSampledImage %12 %11 %10
-%17 = OpConvertSToF %4 %19
+%17 = OpConvertUToF %4 %19
 %20 = OpCompositeConstruct %14 %15 %16 %17
 %8 = OpImageSampleImplicitLod %9 %13 %20
 )"};
@@ -175,20 +174,21 @@ expected_texture_overload_spirv expected_texture_overload(
 %14 = OpTypeVector %4 3
 %15 = OpConstant %4 1
 %16 = OpConstant %4 2
-%18 = OpTypeInt 32 1
+%18 = OpTypeInt 32 0
 %19 = OpConstant %18 3
-%21 = OpTypeVector %18 2
-%22 = OpConstant %18 4
-%23 = OpConstant %18 5
-%24 = OpConstantComposite %21 %22 %23
+%22 = OpTypeInt 32 1
+%21 = OpTypeVector %22 2
+%23 = OpConstant %22 4
+%24 = OpConstant %22 5
+%25 = OpConstantComposite %21 %23 %24
 )",
           R"(
 %10 = OpLoad %7 %5
 %11 = OpLoad %3 %1
 %13 = OpSampledImage %12 %11 %10
-%17 = OpConvertSToF %4 %19
+%17 = OpConvertUToF %4 %19
 %20 = OpCompositeConstruct %14 %15 %16 %17
-%8 = OpImageSampleImplicitLod %9 %13 %20 Offset %24
+%8 = OpImageSampleImplicitLod %9 %13 %20 Offset %25
 )"};
     case ValidTextureOverload::kSample3dF32:
       return {
@@ -283,14 +283,14 @@ expected_texture_overload_spirv expected_texture_overload(
 %14 = OpConstant %4 1
 %15 = OpConstant %4 2
 %16 = OpConstant %4 3
-%18 = OpTypeInt 32 1
+%18 = OpTypeInt 32 0
 %19 = OpConstant %18 4
 )",
           R"(
 %10 = OpLoad %7 %5
 %11 = OpLoad %3 %1
 %13 = OpSampledImage %12 %11 %10
-%17 = OpConvertSToF %4 %19
+%17 = OpConvertUToF %4 %19
 %20 = OpCompositeConstruct %9 %14 %15 %16 %17
 %8 = OpImageSampleImplicitLod %9 %13 %20
 )"};
@@ -357,14 +357,14 @@ expected_texture_overload_spirv expected_texture_overload(
 %13 = OpTypeVector %4 3
 %14 = OpConstant %4 1
 %15 = OpConstant %4 2
-%17 = OpTypeInt 32 1
+%17 = OpTypeInt 32 0
 %18 = OpConstant %17 3
 )",
           R"(
 %9 = OpLoad %7 %5
 %10 = OpLoad %3 %1
 %12 = OpSampledImage %11 %10 %9
-%16 = OpConvertSToF %4 %18
+%16 = OpConvertUToF %4 %18
 %19 = OpCompositeConstruct %13 %14 %15 %16
 %8 = OpImageSampleImplicitLod %4 %12 %19
 )"};
@@ -382,20 +382,21 @@ expected_texture_overload_spirv expected_texture_overload(
 %13 = OpTypeVector %4 3
 %14 = OpConstant %4 1
 %15 = OpConstant %4 2
-%17 = OpTypeInt 32 1
+%17 = OpTypeInt 32 0
 %18 = OpConstant %17 3
-%20 = OpTypeVector %17 2
-%21 = OpConstant %17 4
-%22 = OpConstant %17 5
-%23 = OpConstantComposite %20 %21 %22
+%21 = OpTypeInt 32 1
+%20 = OpTypeVector %21 2
+%22 = OpConstant %21 4
+%23 = OpConstant %21 5
+%24 = OpConstantComposite %20 %22 %23
 )",
           R"(
 %9 = OpLoad %7 %5
 %10 = OpLoad %3 %1
 %12 = OpSampledImage %11 %10 %9
-%16 = OpConvertSToF %4 %18
+%16 = OpConvertUToF %4 %18
 %19 = OpCompositeConstruct %13 %14 %15 %16
-%8 = OpImageSampleImplicitLod %4 %12 %19 Offset %23
+%8 = OpImageSampleImplicitLod %4 %12 %19 Offset %24
 )"};
     case ValidTextureOverload::kSampleDepthCubeF32:
       return {
@@ -435,14 +436,14 @@ expected_texture_overload_spirv expected_texture_overload(
 %14 = OpConstant %4 1
 %15 = OpConstant %4 2
 %16 = OpConstant %4 3
-%18 = OpTypeInt 32 1
+%18 = OpTypeInt 32 0
 %19 = OpConstant %18 4
 )",
           R"(
 %9 = OpLoad %7 %5
 %10 = OpLoad %3 %1
 %12 = OpSampledImage %11 %10 %9
-%17 = OpConvertSToF %4 %19
+%17 = OpConvertUToF %4 %19
 %20 = OpCompositeConstruct %13 %14 %15 %16 %17
 %8 = OpImageSampleImplicitLod %4 %12 %20
 )"};
@@ -514,7 +515,7 @@ expected_texture_overload_spirv expected_texture_overload(
 %14 = OpTypeVector %4 3
 %15 = OpConstant %4 1
 %16 = OpConstant %4 2
-%18 = OpTypeInt 32 1
+%18 = OpTypeInt 32 0
 %19 = OpConstant %18 4
 %21 = OpConstant %4 3
 )",
@@ -522,7 +523,7 @@ expected_texture_overload_spirv expected_texture_overload(
 %10 = OpLoad %7 %5
 %11 = OpLoad %3 %1
 %13 = OpSampledImage %12 %11 %10
-%17 = OpConvertSToF %4 %19
+%17 = OpConvertUToF %4 %19
 %20 = OpCompositeConstruct %14 %15 %16 %17
 %8 = OpImageSampleImplicitLod %9 %13 %20 Bias %21
 )"};
@@ -541,21 +542,22 @@ expected_texture_overload_spirv expected_texture_overload(
 %14 = OpTypeVector %4 3
 %15 = OpConstant %4 1
 %16 = OpConstant %4 2
-%18 = OpTypeInt 32 1
+%18 = OpTypeInt 32 0
 %19 = OpConstant %18 3
 %21 = OpConstant %4 4
-%22 = OpTypeVector %18 2
-%23 = OpConstant %18 5
-%24 = OpConstant %18 6
-%25 = OpConstantComposite %22 %23 %24
+%23 = OpTypeInt 32 1
+%22 = OpTypeVector %23 2
+%24 = OpConstant %23 5
+%25 = OpConstant %23 6
+%26 = OpConstantComposite %22 %24 %25
 )",
           R"(
 %10 = OpLoad %7 %5
 %11 = OpLoad %3 %1
 %13 = OpSampledImage %12 %11 %10
-%17 = OpConvertSToF %4 %19
+%17 = OpConvertUToF %4 %19
 %20 = OpCompositeConstruct %14 %15 %16 %17
-%8 = OpImageSampleImplicitLod %9 %13 %20 Bias|Offset %21 %25
+%8 = OpImageSampleImplicitLod %9 %13 %20 Bias|Offset %21 %26
 )"};
     case ValidTextureOverload::kSampleBias3dF32:
       return {
@@ -653,7 +655,7 @@ expected_texture_overload_spirv expected_texture_overload(
 %14 = OpConstant %4 1
 %15 = OpConstant %4 2
 %16 = OpConstant %4 3
-%18 = OpTypeInt 32 1
+%18 = OpTypeInt 32 0
 %19 = OpConstant %18 3
 %21 = OpConstant %4 4
 )",
@@ -661,7 +663,7 @@ expected_texture_overload_spirv expected_texture_overload(
 %10 = OpLoad %7 %5
 %11 = OpLoad %3 %1
 %13 = OpSampledImage %12 %11 %10
-%17 = OpConvertSToF %4 %19
+%17 = OpConvertUToF %4 %19
 %20 = OpCompositeConstruct %9 %14 %15 %16 %17
 %8 = OpImageSampleImplicitLod %9 %13 %20 Bias %21
 )"};
@@ -733,7 +735,7 @@ expected_texture_overload_spirv expected_texture_overload(
 %14 = OpTypeVector %4 3
 %15 = OpConstant %4 1
 %16 = OpConstant %4 2
-%18 = OpTypeInt 32 1
+%18 = OpTypeInt 32 0
 %19 = OpConstant %18 3
 %21 = OpConstant %4 4
 )",
@@ -741,7 +743,7 @@ expected_texture_overload_spirv expected_texture_overload(
 %10 = OpLoad %7 %5
 %11 = OpLoad %3 %1
 %13 = OpSampledImage %12 %11 %10
-%17 = OpConvertSToF %4 %19
+%17 = OpConvertUToF %4 %19
 %20 = OpCompositeConstruct %14 %15 %16 %17
 %8 = OpImageSampleExplicitLod %9 %13 %20 Lod %21
 )"};
@@ -760,21 +762,22 @@ expected_texture_overload_spirv expected_texture_overload(
 %14 = OpTypeVector %4 3
 %15 = OpConstant %4 1
 %16 = OpConstant %4 2
-%18 = OpTypeInt 32 1
+%18 = OpTypeInt 32 0
 %19 = OpConstant %18 3
 %21 = OpConstant %4 4
-%22 = OpTypeVector %18 2
-%23 = OpConstant %18 5
-%24 = OpConstant %18 6
-%25 = OpConstantComposite %22 %23 %24
+%23 = OpTypeInt 32 1
+%22 = OpTypeVector %23 2
+%24 = OpConstant %23 5
+%25 = OpConstant %23 6
+%26 = OpConstantComposite %22 %24 %25
 )",
           R"(
 %10 = OpLoad %7 %5
 %11 = OpLoad %3 %1
 %13 = OpSampledImage %12 %11 %10
-%17 = OpConvertSToF %4 %19
+%17 = OpConvertUToF %4 %19
 %20 = OpCompositeConstruct %14 %15 %16 %17
-%8 = OpImageSampleExplicitLod %9 %13 %20 Lod|Offset %21 %25
+%8 = OpImageSampleExplicitLod %9 %13 %20 Lod|Offset %21 %26
 )"};
     case ValidTextureOverload::kSampleLevel3dF32:
       return {
@@ -872,7 +875,7 @@ expected_texture_overload_spirv expected_texture_overload(
 %14 = OpConstant %4 1
 %15 = OpConstant %4 2
 %16 = OpConstant %4 3
-%18 = OpTypeInt 32 1
+%18 = OpTypeInt 32 0
 %19 = OpConstant %18 4
 %21 = OpConstant %4 5
 )",
@@ -880,7 +883,7 @@ expected_texture_overload_spirv expected_texture_overload(
 %10 = OpLoad %7 %5
 %11 = OpLoad %3 %1
 %13 = OpSampledImage %12 %11 %10
-%17 = OpConvertSToF %4 %19
+%17 = OpConvertUToF %4 %19
 %20 = OpCompositeConstruct %9 %14 %15 %16 %17
 %8 = OpImageSampleExplicitLod %9 %13 %20 Lod %21
 )"};
@@ -899,7 +902,7 @@ expected_texture_overload_spirv expected_texture_overload(
 %14 = OpConstant %4 1
 %15 = OpConstant %4 2
 %16 = OpConstantComposite %13 %14 %15
-%17 = OpTypeInt 32 1
+%17 = OpTypeInt 32 0
 %18 = OpConstant %17 3
 )",
           R"(
@@ -923,18 +926,19 @@ expected_texture_overload_spirv expected_texture_overload(
 %14 = OpConstant %4 1
 %15 = OpConstant %4 2
 %16 = OpConstantComposite %13 %14 %15
-%17 = OpTypeInt 32 1
+%17 = OpTypeInt 32 0
 %18 = OpConstant %17 3
-%19 = OpTypeVector %17 2
-%20 = OpConstant %17 4
-%21 = OpConstant %17 5
-%22 = OpConstantComposite %19 %20 %21
+%20 = OpTypeInt 32 1
+%19 = OpTypeVector %20 2
+%21 = OpConstant %20 4
+%22 = OpConstant %20 5
+%23 = OpConstantComposite %19 %21 %22
 )",
           R"(
 %9 = OpLoad %7 %5
 %10 = OpLoad %3 %1
 %12 = OpSampledImage %11 %10 %9
-%8 = OpImageSampleExplicitLod %4 %12 %16 Lod|Offset %18 %22
+%8 = OpImageSampleExplicitLod %4 %12 %16 Lod|Offset %18 %23
 )"};
     case ValidTextureOverload::kSampleLevelDepth2dArrayF32:
       return {
@@ -950,7 +954,7 @@ expected_texture_overload_spirv expected_texture_overload(
 %13 = OpTypeVector %4 3
 %14 = OpConstant %4 1
 %15 = OpConstant %4 2
-%17 = OpTypeInt 32 1
+%17 = OpTypeInt 32 0
 %18 = OpConstant %17 3
 %20 = OpConstant %17 4
 )",
@@ -958,7 +962,7 @@ expected_texture_overload_spirv expected_texture_overload(
 %9 = OpLoad %7 %5
 %10 = OpLoad %3 %1
 %12 = OpSampledImage %11 %10 %9
-%16 = OpConvertSToF %4 %18
+%16 = OpConvertUToF %4 %18
 %19 = OpCompositeConstruct %13 %14 %15 %16
 %8 = OpImageSampleExplicitLod %4 %12 %19 Lod %20
 )"};
@@ -976,21 +980,22 @@ expected_texture_overload_spirv expected_texture_overload(
 %13 = OpTypeVector %4 3
 %14 = OpConstant %4 1
 %15 = OpConstant %4 2
-%17 = OpTypeInt 32 1
+%17 = OpTypeInt 32 0
 %18 = OpConstant %17 3
 %20 = OpConstant %17 4
-%21 = OpTypeVector %17 2
-%22 = OpConstant %17 5
-%23 = OpConstant %17 6
-%24 = OpConstantComposite %21 %22 %23
+%22 = OpTypeInt 32 1
+%21 = OpTypeVector %22 2
+%23 = OpConstant %22 5
+%24 = OpConstant %22 6
+%25 = OpConstantComposite %21 %23 %24
 )",
           R"(
 %9 = OpLoad %7 %5
 %10 = OpLoad %3 %1
 %12 = OpSampledImage %11 %10 %9
-%16 = OpConvertSToF %4 %18
+%16 = OpConvertUToF %4 %18
 %19 = OpCompositeConstruct %13 %14 %15 %16
-%8 = OpImageSampleExplicitLod %4 %12 %19 Lod|Offset %20 %24
+%8 = OpImageSampleExplicitLod %4 %12 %19 Lod|Offset %20 %25
 )"};
     case ValidTextureOverload::kSampleLevelDepthCubeF32:
       return {
@@ -1008,7 +1013,7 @@ expected_texture_overload_spirv expected_texture_overload(
 %15 = OpConstant %4 2
 %16 = OpConstant %4 3
 %17 = OpConstantComposite %13 %14 %15 %16
-%18 = OpTypeInt 32 1
+%18 = OpTypeInt 32 0
 %19 = OpConstant %18 4
 )",
           R"(
@@ -1032,7 +1037,7 @@ expected_texture_overload_spirv expected_texture_overload(
 %14 = OpConstant %4 1
 %15 = OpConstant %4 2
 %16 = OpConstant %4 3
-%18 = OpTypeInt 32 1
+%18 = OpTypeInt 32 0
 %19 = OpConstant %18 4
 %21 = OpConstant %18 5
 )",
@@ -1040,7 +1045,7 @@ expected_texture_overload_spirv expected_texture_overload(
 %9 = OpLoad %7 %5
 %10 = OpLoad %3 %1
 %12 = OpSampledImage %11 %10 %9
-%17 = OpConvertSToF %4 %19
+%17 = OpConvertUToF %4 %19
 %20 = OpCompositeConstruct %13 %14 %15 %16 %17
 %8 = OpImageSampleExplicitLod %4 %12 %20 Lod %21
 )"};
@@ -1122,7 +1127,7 @@ expected_texture_overload_spirv expected_texture_overload(
 %14 = OpTypeVector %4 3
 %15 = OpConstant %4 1
 %16 = OpConstant %4 2
-%18 = OpTypeInt 32 1
+%18 = OpTypeInt 32 0
 %19 = OpConstant %18 3
 %21 = OpTypeVector %4 2
 %22 = OpConstant %4 4
@@ -1136,7 +1141,7 @@ expected_texture_overload_spirv expected_texture_overload(
 %10 = OpLoad %7 %5
 %11 = OpLoad %3 %1
 %13 = OpSampledImage %12 %11 %10
-%17 = OpConvertSToF %4 %19
+%17 = OpConvertUToF %4 %19
 %20 = OpCompositeConstruct %14 %15 %16 %17
 %8 = OpImageSampleExplicitLod %9 %13 %20 Grad %24 %27
 )"};
@@ -1155,7 +1160,7 @@ expected_texture_overload_spirv expected_texture_overload(
 %14 = OpTypeVector %4 3
 %15 = OpConstant %4 1
 %16 = OpConstant %4 2
-%18 = OpTypeInt 32 1
+%18 = OpTypeInt 32 0
 %19 = OpConstant %18 3
 %21 = OpTypeVector %4 2
 %22 = OpConstant %4 4
@@ -1164,18 +1169,19 @@ expected_texture_overload_spirv expected_texture_overload(
 %25 = OpConstant %4 6
 %26 = OpConstant %4 7
 %27 = OpConstantComposite %21 %25 %26
-%28 = OpTypeVector %18 2
-%29 = OpConstant %18 8
-%30 = OpConstant %18 9
-%31 = OpConstantComposite %28 %29 %30
+%29 = OpTypeInt 32 1
+%28 = OpTypeVector %29 2
+%30 = OpConstant %29 8
+%31 = OpConstant %29 9
+%32 = OpConstantComposite %28 %30 %31
 )",
           R"(
 %10 = OpLoad %7 %5
 %11 = OpLoad %3 %1
 %13 = OpSampledImage %12 %11 %10
-%17 = OpConvertSToF %4 %19
+%17 = OpConvertUToF %4 %19
 %20 = OpCompositeConstruct %14 %15 %16 %17
-%8 = OpImageSampleExplicitLod %9 %13 %20 Grad|Offset %24 %27 %31
+%8 = OpImageSampleExplicitLod %9 %13 %20 Grad|Offset %24 %27 %32
 )"};
     case ValidTextureOverload::kSampleGrad3dF32:
       return {
@@ -1294,7 +1300,7 @@ expected_texture_overload_spirv expected_texture_overload(
 %14 = OpConstant %4 1
 %15 = OpConstant %4 2
 %16 = OpConstant %4 3
-%18 = OpTypeInt 32 1
+%18 = OpTypeInt 32 0
 %19 = OpConstant %18 4
 %21 = OpTypeVector %4 3
 %22 = OpConstant %4 5
@@ -1310,7 +1316,7 @@ expected_texture_overload_spirv expected_texture_overload(
 %10 = OpLoad %7 %5
 %11 = OpLoad %3 %1
 %13 = OpSampledImage %12 %11 %10
-%17 = OpConvertSToF %4 %19
+%17 = OpConvertUToF %4 %19
 %20 = OpCompositeConstruct %9 %14 %15 %16 %17
 %8 = OpImageSampleExplicitLod %9 %13 %20 Grad %25 %29
 )"};
@@ -1381,7 +1387,7 @@ expected_texture_overload_spirv expected_texture_overload(
 %13 = OpTypeVector %4 3
 %14 = OpConstant %4 1
 %15 = OpConstant %4 2
-%17 = OpTypeInt 32 1
+%17 = OpTypeInt 32 0
 %18 = OpConstant %17 4
 %20 = OpConstant %4 3
 %21 = OpConstant %4 0
@@ -1390,7 +1396,7 @@ expected_texture_overload_spirv expected_texture_overload(
 %9 = OpLoad %7 %5
 %10 = OpLoad %3 %1
 %12 = OpSampledImage %11 %10 %9
-%16 = OpConvertSToF %4 %18
+%16 = OpConvertUToF %4 %18
 %19 = OpCompositeConstruct %13 %14 %15 %16
 %8 = OpImageSampleDrefExplicitLod %4 %12 %19 %20 Lod %21
 )"};
@@ -1408,22 +1414,23 @@ expected_texture_overload_spirv expected_texture_overload(
 %13 = OpTypeVector %4 3
 %14 = OpConstant %4 1
 %15 = OpConstant %4 2
-%17 = OpTypeInt 32 1
+%17 = OpTypeInt 32 0
 %18 = OpConstant %17 4
 %20 = OpConstant %4 3
 %21 = OpConstant %4 0
-%22 = OpTypeVector %17 2
-%23 = OpConstant %17 5
-%24 = OpConstant %17 6
-%25 = OpConstantComposite %22 %23 %24
+%23 = OpTypeInt 32 1
+%22 = OpTypeVector %23 2
+%24 = OpConstant %23 5
+%25 = OpConstant %23 6
+%26 = OpConstantComposite %22 %24 %25
 )",
           R"(
 %9 = OpLoad %7 %5
 %10 = OpLoad %3 %1
 %12 = OpSampledImage %11 %10 %9
-%16 = OpConvertSToF %4 %18
+%16 = OpConvertUToF %4 %18
 %19 = OpCompositeConstruct %13 %14 %15 %16
-%8 = OpImageSampleDrefExplicitLod %4 %12 %19 %20 Lod|Offset %21 %25
+%8 = OpImageSampleDrefExplicitLod %4 %12 %19 %20 Lod|Offset %21 %26
 )"};
     case ValidTextureOverload::kSampleGradDepthCubeF32:
       return {
@@ -1465,7 +1472,7 @@ expected_texture_overload_spirv expected_texture_overload(
 %14 = OpConstant %4 1
 %15 = OpConstant %4 2
 %16 = OpConstant %4 3
-%18 = OpTypeInt 32 1
+%18 = OpTypeInt 32 0
 %19 = OpConstant %18 4
 %21 = OpConstant %4 5
 %22 = OpConstant %4 0
@@ -1474,1095 +1481,9 @@ expected_texture_overload_spirv expected_texture_overload(
 %9 = OpLoad %7 %5
 %10 = OpLoad %3 %1
 %12 = OpSampledImage %11 %10 %9
-%17 = OpConvertSToF %4 %19
+%17 = OpConvertUToF %4 %19
 %20 = OpCompositeConstruct %13 %14 %15 %16 %17
 %8 = OpImageSampleDrefExplicitLod %4 %12 %20 %21 Lod %22
-)"};
-    case ValidTextureOverload::kLoad1dF32:
-      return {R"(
-%4 = OpTypeFloat 32
-%3 = OpTypeImage %4 1D 0 0 0 1 Unknown
-%2 = OpTypePointer Private %3
-%1 = OpVariable %2 Private
-%7 = OpTypeSampler
-%6 = OpTypePointer Private %7
-%5 = OpVariable %6 Private
-%9 = OpTypeVector %4 4
-%11 = OpTypeInt 32 1
-%12 = OpConstant %11 1
-)",
-              R"(
-%10 = OpLoad %3 %1
-%8 = OpImageFetch %9 %10 %12
-)"};
-    case ValidTextureOverload::kLoad1dU32:
-      return {R"(
-%4 = OpTypeInt 32 0
-%3 = OpTypeImage %4 1D 0 0 0 1 Unknown
-%2 = OpTypePointer Private %3
-%1 = OpVariable %2 Private
-%7 = OpTypeSampler
-%6 = OpTypePointer Private %7
-%5 = OpVariable %6 Private
-%9 = OpTypeVector %4 4
-%11 = OpTypeInt 32 1
-%12 = OpConstant %11 1
-)",
-              R"(
-%10 = OpLoad %3 %1
-%8 = OpImageFetch %9 %10 %12
-)"};
-    case ValidTextureOverload::kLoad1dI32:
-      return {R"(
-%4 = OpTypeInt 32 1
-%3 = OpTypeImage %4 1D 0 0 0 1 Unknown
-%2 = OpTypePointer Private %3
-%1 = OpVariable %2 Private
-%7 = OpTypeSampler
-%6 = OpTypePointer Private %7
-%5 = OpVariable %6 Private
-%9 = OpTypeVector %4 4
-%11 = OpConstant %4 1
-)",
-              R"(
-%10 = OpLoad %3 %1
-%8 = OpImageFetch %9 %10 %11
-)"};
-    case ValidTextureOverload::kLoad1dArrayF32:
-      return {R"(
-%4 = OpTypeFloat 32
-%3 = OpTypeImage %4 1D 0 1 0 1 Unknown
-%2 = OpTypePointer Private %3
-%1 = OpVariable %2 Private
-%7 = OpTypeSampler
-%6 = OpTypePointer Private %7
-%5 = OpVariable %6 Private
-%9 = OpTypeVector %4 4
-%12 = OpTypeInt 32 1
-%11 = OpTypeVector %12 2
-%13 = OpConstant %12 1
-%14 = OpConstant %12 2
-%15 = OpConstantComposite %11 %13 %14
-)",
-              R"(
-%10 = OpLoad %3 %1
-%8 = OpImageFetch %9 %10 %15
-)"};
-    case ValidTextureOverload::kLoad1dArrayU32:
-      return {R"(
-%4 = OpTypeInt 32 0
-%3 = OpTypeImage %4 1D 0 1 0 1 Unknown
-%2 = OpTypePointer Private %3
-%1 = OpVariable %2 Private
-%7 = OpTypeSampler
-%6 = OpTypePointer Private %7
-%5 = OpVariable %6 Private
-%9 = OpTypeVector %4 4
-%12 = OpTypeInt 32 1
-%11 = OpTypeVector %12 2
-%13 = OpConstant %12 1
-%14 = OpConstant %12 2
-%15 = OpConstantComposite %11 %13 %14
-)",
-              R"(
-%10 = OpLoad %3 %1
-%8 = OpImageFetch %9 %10 %15
-)"};
-    case ValidTextureOverload::kLoad1dArrayI32:
-      return {R"(
-%4 = OpTypeInt 32 1
-%3 = OpTypeImage %4 1D 0 1 0 1 Unknown
-%2 = OpTypePointer Private %3
-%1 = OpVariable %2 Private
-%7 = OpTypeSampler
-%6 = OpTypePointer Private %7
-%5 = OpVariable %6 Private
-%9 = OpTypeVector %4 4
-%11 = OpTypeVector %4 2
-%12 = OpConstant %4 1
-%13 = OpConstant %4 2
-%14 = OpConstantComposite %11 %12 %13
-)",
-              R"(
-%10 = OpLoad %3 %1
-%8 = OpImageFetch %9 %10 %14
-)"};
-    case ValidTextureOverload::kLoad2dF32:
-      return {R"(
-%4 = OpTypeFloat 32
-%3 = OpTypeImage %4 2D 0 0 0 1 Unknown
-%2 = OpTypePointer Private %3
-%1 = OpVariable %2 Private
-%7 = OpTypeSampler
-%6 = OpTypePointer Private %7
-%5 = OpVariable %6 Private
-%9 = OpTypeVector %4 4
-%12 = OpTypeInt 32 1
-%11 = OpTypeVector %12 2
-%13 = OpConstant %12 1
-%14 = OpConstant %12 2
-%15 = OpConstantComposite %11 %13 %14
-)",
-              R"(
-%10 = OpLoad %3 %1
-%8 = OpImageFetch %9 %10 %15
-)"};
-    case ValidTextureOverload::kLoad2dU32:
-      return {R"(
-%4 = OpTypeInt 32 0
-%3 = OpTypeImage %4 2D 0 0 0 1 Unknown
-%2 = OpTypePointer Private %3
-%1 = OpVariable %2 Private
-%7 = OpTypeSampler
-%6 = OpTypePointer Private %7
-%5 = OpVariable %6 Private
-%9 = OpTypeVector %4 4
-%12 = OpTypeInt 32 1
-%11 = OpTypeVector %12 2
-%13 = OpConstant %12 1
-%14 = OpConstant %12 2
-%15 = OpConstantComposite %11 %13 %14
-)",
-              R"(
-%10 = OpLoad %3 %1
-%8 = OpImageFetch %9 %10 %15
-)"};
-    case ValidTextureOverload::kLoad2dI32:
-      return {R"(
-%4 = OpTypeInt 32 1
-%3 = OpTypeImage %4 2D 0 0 0 1 Unknown
-%2 = OpTypePointer Private %3
-%1 = OpVariable %2 Private
-%7 = OpTypeSampler
-%6 = OpTypePointer Private %7
-%5 = OpVariable %6 Private
-%9 = OpTypeVector %4 4
-%11 = OpTypeVector %4 2
-%12 = OpConstant %4 1
-%13 = OpConstant %4 2
-%14 = OpConstantComposite %11 %12 %13
-)",
-              R"(
-%10 = OpLoad %3 %1
-%8 = OpImageFetch %9 %10 %14
-)"};
-    case ValidTextureOverload::kLoad2dLevelF32:
-      return {R"(
-%4 = OpTypeFloat 32
-%3 = OpTypeImage %4 2D 0 0 0 1 Unknown
-%2 = OpTypePointer Private %3
-%1 = OpVariable %2 Private
-%7 = OpTypeSampler
-%6 = OpTypePointer Private %7
-%5 = OpVariable %6 Private
-%9 = OpTypeVector %4 4
-%12 = OpTypeInt 32 1
-%11 = OpTypeVector %12 2
-%13 = OpConstant %12 1
-%14 = OpConstant %12 2
-%15 = OpConstantComposite %11 %13 %14
-%16 = OpConstant %12 3
-)",
-              R"(
-%10 = OpLoad %3 %1
-%8 = OpImageFetch %9 %10 %15 Lod %16
-)"};
-    case ValidTextureOverload::kLoad2dLevelU32:
-      return {R"(
-%4 = OpTypeInt 32 0
-%3 = OpTypeImage %4 2D 0 0 0 1 Unknown
-%2 = OpTypePointer Private %3
-%1 = OpVariable %2 Private
-%7 = OpTypeSampler
-%6 = OpTypePointer Private %7
-%5 = OpVariable %6 Private
-%9 = OpTypeVector %4 4
-%12 = OpTypeInt 32 1
-%11 = OpTypeVector %12 2
-%13 = OpConstant %12 1
-%14 = OpConstant %12 2
-%15 = OpConstantComposite %11 %13 %14
-%16 = OpConstant %12 3
-)",
-              R"(
-%10 = OpLoad %3 %1
-%8 = OpImageFetch %9 %10 %15 Lod %16
-)"};
-    case ValidTextureOverload::kLoad2dLevelI32:
-      return {R"(
-%4 = OpTypeInt 32 1
-%3 = OpTypeImage %4 2D 0 0 0 1 Unknown
-%2 = OpTypePointer Private %3
-%1 = OpVariable %2 Private
-%7 = OpTypeSampler
-%6 = OpTypePointer Private %7
-%5 = OpVariable %6 Private
-%9 = OpTypeVector %4 4
-%11 = OpTypeVector %4 2
-%12 = OpConstant %4 1
-%13 = OpConstant %4 2
-%14 = OpConstantComposite %11 %12 %13
-%15 = OpConstant %4 3
-)",
-              R"(
-%10 = OpLoad %3 %1
-%8 = OpImageFetch %9 %10 %14 Lod %15
-)"};
-    case ValidTextureOverload::kLoad2dArrayF32:
-      return {R"(
-%4 = OpTypeFloat 32
-%3 = OpTypeImage %4 2D 0 1 0 1 Unknown
-%2 = OpTypePointer Private %3
-%1 = OpVariable %2 Private
-%7 = OpTypeSampler
-%6 = OpTypePointer Private %7
-%5 = OpVariable %6 Private
-%9 = OpTypeVector %4 4
-%12 = OpTypeInt 32 1
-%11 = OpTypeVector %12 3
-%13 = OpConstant %12 1
-%14 = OpConstant %12 2
-%15 = OpConstant %12 3
-%16 = OpConstantComposite %11 %13 %14 %15
-)",
-              R"(
-%10 = OpLoad %3 %1
-%8 = OpImageFetch %9 %10 %16
-)"};
-    case ValidTextureOverload::kLoad2dArrayU32:
-      return {R"(
-%4 = OpTypeInt 32 0
-%3 = OpTypeImage %4 2D 0 1 0 1 Unknown
-%2 = OpTypePointer Private %3
-%1 = OpVariable %2 Private
-%7 = OpTypeSampler
-%6 = OpTypePointer Private %7
-%5 = OpVariable %6 Private
-%9 = OpTypeVector %4 4
-%12 = OpTypeInt 32 1
-%11 = OpTypeVector %12 3
-%13 = OpConstant %12 1
-%14 = OpConstant %12 2
-%15 = OpConstant %12 3
-%16 = OpConstantComposite %11 %13 %14 %15
-)",
-              R"(
-%10 = OpLoad %3 %1
-%8 = OpImageFetch %9 %10 %16
-)"};
-    case ValidTextureOverload::kLoad2dArrayI32:
-      return {R"(
-%4 = OpTypeInt 32 1
-%3 = OpTypeImage %4 2D 0 1 0 1 Unknown
-%2 = OpTypePointer Private %3
-%1 = OpVariable %2 Private
-%7 = OpTypeSampler
-%6 = OpTypePointer Private %7
-%5 = OpVariable %6 Private
-%9 = OpTypeVector %4 4
-%11 = OpTypeVector %4 3
-%12 = OpConstant %4 1
-%13 = OpConstant %4 2
-%14 = OpConstant %4 3
-%15 = OpConstantComposite %11 %12 %13 %14
-)",
-              R"(
-%10 = OpLoad %3 %1
-%8 = OpImageFetch %9 %10 %15
-)"};
-    case ValidTextureOverload::kLoad2dArrayLevelF32:
-      return {R"(
-%4 = OpTypeFloat 32
-%3 = OpTypeImage %4 2D 0 1 0 1 Unknown
-%2 = OpTypePointer Private %3
-%1 = OpVariable %2 Private
-%7 = OpTypeSampler
-%6 = OpTypePointer Private %7
-%5 = OpVariable %6 Private
-%9 = OpTypeVector %4 4
-%12 = OpTypeInt 32 1
-%11 = OpTypeVector %12 3
-%13 = OpConstant %12 1
-%14 = OpConstant %12 2
-%15 = OpConstant %12 3
-%16 = OpConstantComposite %11 %13 %14 %15
-%17 = OpConstant %12 4
-)",
-              R"(
-%10 = OpLoad %3 %1
-%8 = OpImageFetch %9 %10 %16 Lod %17
-)"};
-    case ValidTextureOverload::kLoad2dArrayLevelU32:
-      return {R"(
-%4 = OpTypeInt 32 0
-%3 = OpTypeImage %4 2D 0 1 0 1 Unknown
-%2 = OpTypePointer Private %3
-%1 = OpVariable %2 Private
-%7 = OpTypeSampler
-%6 = OpTypePointer Private %7
-%5 = OpVariable %6 Private
-%9 = OpTypeVector %4 4
-%12 = OpTypeInt 32 1
-%11 = OpTypeVector %12 3
-%13 = OpConstant %12 1
-%14 = OpConstant %12 2
-%15 = OpConstant %12 3
-%16 = OpConstantComposite %11 %13 %14 %15
-%17 = OpConstant %12 4
-)",
-              R"(
-%10 = OpLoad %3 %1
-%8 = OpImageFetch %9 %10 %16 Lod %17
-)"};
-    case ValidTextureOverload::kLoad2dArrayLevelI32:
-      return {R"(
-%4 = OpTypeInt 32 1
-%3 = OpTypeImage %4 2D 0 1 0 1 Unknown
-%2 = OpTypePointer Private %3
-%1 = OpVariable %2 Private
-%7 = OpTypeSampler
-%6 = OpTypePointer Private %7
-%5 = OpVariable %6 Private
-%9 = OpTypeVector %4 4
-%11 = OpTypeVector %4 3
-%12 = OpConstant %4 1
-%13 = OpConstant %4 2
-%14 = OpConstant %4 3
-%15 = OpConstantComposite %11 %12 %13 %14
-%16 = OpConstant %4 4
-)",
-              R"(
-%10 = OpLoad %3 %1
-%8 = OpImageFetch %9 %10 %15 Lod %16
-)"};
-    case ValidTextureOverload::kLoad3dF32:
-      return {R"(
-%4 = OpTypeFloat 32
-%3 = OpTypeImage %4 3D 0 0 0 1 Unknown
-%2 = OpTypePointer Private %3
-%1 = OpVariable %2 Private
-%7 = OpTypeSampler
-%6 = OpTypePointer Private %7
-%5 = OpVariable %6 Private
-%9 = OpTypeVector %4 4
-%12 = OpTypeInt 32 1
-%11 = OpTypeVector %12 3
-%13 = OpConstant %12 1
-%14 = OpConstant %12 2
-%15 = OpConstant %12 3
-%16 = OpConstantComposite %11 %13 %14 %15
-)",
-              R"(
-%10 = OpLoad %3 %1
-%8 = OpImageFetch %9 %10 %16
-)"};
-    case ValidTextureOverload::kLoad3dU32:
-      return {R"(
-%4 = OpTypeInt 32 0
-%3 = OpTypeImage %4 3D 0 0 0 1 Unknown
-%2 = OpTypePointer Private %3
-%1 = OpVariable %2 Private
-%7 = OpTypeSampler
-%6 = OpTypePointer Private %7
-%5 = OpVariable %6 Private
-%9 = OpTypeVector %4 4
-%12 = OpTypeInt 32 1
-%11 = OpTypeVector %12 3
-%13 = OpConstant %12 1
-%14 = OpConstant %12 2
-%15 = OpConstant %12 3
-%16 = OpConstantComposite %11 %13 %14 %15
-)",
-              R"(
-%10 = OpLoad %3 %1
-%8 = OpImageFetch %9 %10 %16
-)"};
-    case ValidTextureOverload::kLoad3dI32:
-      return {R"(
-%4 = OpTypeInt 32 1
-%3 = OpTypeImage %4 3D 0 0 0 1 Unknown
-%2 = OpTypePointer Private %3
-%1 = OpVariable %2 Private
-%7 = OpTypeSampler
-%6 = OpTypePointer Private %7
-%5 = OpVariable %6 Private
-%9 = OpTypeVector %4 4
-%11 = OpTypeVector %4 3
-%12 = OpConstant %4 1
-%13 = OpConstant %4 2
-%14 = OpConstant %4 3
-%15 = OpConstantComposite %11 %12 %13 %14
-)",
-              R"(
-%10 = OpLoad %3 %1
-%8 = OpImageFetch %9 %10 %15
-)"};
-    case ValidTextureOverload::kLoad3dLevelF32:
-      return {R"(
-%4 = OpTypeFloat 32
-%3 = OpTypeImage %4 3D 0 0 0 1 Unknown
-%2 = OpTypePointer Private %3
-%1 = OpVariable %2 Private
-%7 = OpTypeSampler
-%6 = OpTypePointer Private %7
-%5 = OpVariable %6 Private
-%9 = OpTypeVector %4 4
-%12 = OpTypeInt 32 1
-%11 = OpTypeVector %12 3
-%13 = OpConstant %12 1
-%14 = OpConstant %12 2
-%15 = OpConstant %12 3
-%16 = OpConstantComposite %11 %13 %14 %15
-%17 = OpConstant %12 4
-)",
-              R"(
-%10 = OpLoad %3 %1
-%8 = OpImageFetch %9 %10 %16 Lod %17
-)"};
-    case ValidTextureOverload::kLoad3dLevelU32:
-      return {R"(
-%4 = OpTypeInt 32 0
-%3 = OpTypeImage %4 3D 0 0 0 1 Unknown
-%2 = OpTypePointer Private %3
-%1 = OpVariable %2 Private
-%7 = OpTypeSampler
-%6 = OpTypePointer Private %7
-%5 = OpVariable %6 Private
-%9 = OpTypeVector %4 4
-%12 = OpTypeInt 32 1
-%11 = OpTypeVector %12 3
-%13 = OpConstant %12 1
-%14 = OpConstant %12 2
-%15 = OpConstant %12 3
-%16 = OpConstantComposite %11 %13 %14 %15
-%17 = OpConstant %12 4
-)",
-              R"(
-%10 = OpLoad %3 %1
-%8 = OpImageFetch %9 %10 %16 Lod %17
-)"};
-    case ValidTextureOverload::kLoad3dLevelI32:
-      return {R"(
-%4 = OpTypeInt 32 1
-%3 = OpTypeImage %4 3D 0 0 0 1 Unknown
-%2 = OpTypePointer Private %3
-%1 = OpVariable %2 Private
-%7 = OpTypeSampler
-%6 = OpTypePointer Private %7
-%5 = OpVariable %6 Private
-%9 = OpTypeVector %4 4
-%11 = OpTypeVector %4 3
-%12 = OpConstant %4 1
-%13 = OpConstant %4 2
-%14 = OpConstant %4 3
-%15 = OpConstantComposite %11 %12 %13 %14
-%16 = OpConstant %4 4
-)",
-              R"(
-%10 = OpLoad %3 %1
-%8 = OpImageFetch %9 %10 %15 Lod %16
-)"};
-    case ValidTextureOverload::kLoadMultisampled2dF32:
-      return {R"(
-%4 = OpTypeFloat 32
-%3 = OpTypeImage %4 2D 0 0 1 1 Unknown
-%2 = OpTypePointer Private %3
-%1 = OpVariable %2 Private
-%7 = OpTypeSampler
-%6 = OpTypePointer Private %7
-%5 = OpVariable %6 Private
-%9 = OpTypeVector %4 4
-%12 = OpTypeInt 32 1
-%11 = OpTypeVector %12 2
-%13 = OpConstant %12 1
-%14 = OpConstant %12 2
-%15 = OpConstantComposite %11 %13 %14
-%16 = OpConstant %12 3
-)",
-              R"(
-%10 = OpLoad %3 %1
-%8 = OpImageFetch %9 %10 %15 Sample %16
-)"};
-    case ValidTextureOverload::kLoadMultisampled2dU32:
-      return {R"(
-%4 = OpTypeInt 32 0
-%3 = OpTypeImage %4 2D 0 0 1 1 Unknown
-%2 = OpTypePointer Private %3
-%1 = OpVariable %2 Private
-%7 = OpTypeSampler
-%6 = OpTypePointer Private %7
-%5 = OpVariable %6 Private
-%9 = OpTypeVector %4 4
-%12 = OpTypeInt 32 1
-%11 = OpTypeVector %12 2
-%13 = OpConstant %12 1
-%14 = OpConstant %12 2
-%15 = OpConstantComposite %11 %13 %14
-%16 = OpConstant %12 3
-)",
-              R"(
-%10 = OpLoad %3 %1
-%8 = OpImageFetch %9 %10 %15 Sample %16
-)"};
-    case ValidTextureOverload::kLoadMultisampled2dI32:
-      return {R"(
-%4 = OpTypeInt 32 1
-%3 = OpTypeImage %4 2D 0 0 1 1 Unknown
-%2 = OpTypePointer Private %3
-%1 = OpVariable %2 Private
-%7 = OpTypeSampler
-%6 = OpTypePointer Private %7
-%5 = OpVariable %6 Private
-%9 = OpTypeVector %4 4
-%11 = OpTypeVector %4 2
-%12 = OpConstant %4 1
-%13 = OpConstant %4 2
-%14 = OpConstantComposite %11 %12 %13
-%15 = OpConstant %4 3
-)",
-              R"(
-%10 = OpLoad %3 %1
-%8 = OpImageFetch %9 %10 %14 Sample %15
-)"};
-    case ValidTextureOverload::kLoadMultisampled2dArrayF32:
-      return {R"(
-%4 = OpTypeFloat 32
-%3 = OpTypeImage %4 2D 0 1 1 1 Unknown
-%2 = OpTypePointer Private %3
-%1 = OpVariable %2 Private
-%7 = OpTypeSampler
-%6 = OpTypePointer Private %7
-%5 = OpVariable %6 Private
-%9 = OpTypeVector %4 4
-%12 = OpTypeInt 32 1
-%11 = OpTypeVector %12 3
-%13 = OpConstant %12 1
-%14 = OpConstant %12 2
-%15 = OpConstant %12 3
-%16 = OpConstantComposite %11 %13 %14 %15
-%17 = OpConstant %12 4
-)",
-              R"(
-%10 = OpLoad %3 %1
-%8 = OpImageFetch %9 %10 %16 Sample %17
-)"};
-    case ValidTextureOverload::kLoadMultisampled2dArrayU32:
-      return {R"(
-%4 = OpTypeInt 32 0
-%3 = OpTypeImage %4 2D 0 1 1 1 Unknown
-%2 = OpTypePointer Private %3
-%1 = OpVariable %2 Private
-%7 = OpTypeSampler
-%6 = OpTypePointer Private %7
-%5 = OpVariable %6 Private
-%9 = OpTypeVector %4 4
-%12 = OpTypeInt 32 1
-%11 = OpTypeVector %12 3
-%13 = OpConstant %12 1
-%14 = OpConstant %12 2
-%15 = OpConstant %12 3
-%16 = OpConstantComposite %11 %13 %14 %15
-%17 = OpConstant %12 4
-)",
-              R"(
-%10 = OpLoad %3 %1
-%8 = OpImageFetch %9 %10 %16 Sample %17
-)"};
-    case ValidTextureOverload::kLoadMultisampled2dArrayI32:
-      return {R"(
-%4 = OpTypeInt 32 1
-%3 = OpTypeImage %4 2D 0 1 1 1 Unknown
-%2 = OpTypePointer Private %3
-%1 = OpVariable %2 Private
-%7 = OpTypeSampler
-%6 = OpTypePointer Private %7
-%5 = OpVariable %6 Private
-%9 = OpTypeVector %4 4
-%11 = OpTypeVector %4 3
-%12 = OpConstant %4 1
-%13 = OpConstant %4 2
-%14 = OpConstant %4 3
-%15 = OpConstantComposite %11 %12 %13 %14
-%16 = OpConstant %4 4
-)",
-              R"(
-%10 = OpLoad %3 %1
-%8 = OpImageFetch %9 %10 %15 Sample %16
-)"};
-    case ValidTextureOverload::kLoadDepth2dF32:
-      return {R"(
-%4 = OpTypeFloat 32
-%3 = OpTypeImage %4 2D 1 0 0 1 Unknown
-%2 = OpTypePointer Private %3
-%1 = OpVariable %2 Private
-%7 = OpTypeSampler
-%6 = OpTypePointer Private %7
-%5 = OpVariable %6 Private
-%11 = OpTypeInt 32 1
-%10 = OpTypeVector %11 2
-%12 = OpConstant %11 1
-%13 = OpConstant %11 2
-%14 = OpConstantComposite %10 %12 %13
-)",
-              R"(
-%9 = OpLoad %3 %1
-%8 = OpImageFetch %4 %9 %14
-)"};
-    case ValidTextureOverload::kLoadDepth2dLevelF32:
-      return {R"(
-%4 = OpTypeFloat 32
-%3 = OpTypeImage %4 2D 1 0 0 1 Unknown
-%2 = OpTypePointer Private %3
-%1 = OpVariable %2 Private
-%7 = OpTypeSampler
-%6 = OpTypePointer Private %7
-%5 = OpVariable %6 Private
-%11 = OpTypeInt 32 1
-%10 = OpTypeVector %11 2
-%12 = OpConstant %11 1
-%13 = OpConstant %11 2
-%14 = OpConstantComposite %10 %12 %13
-%15 = OpConstant %11 3
-)",
-              R"(
-%9 = OpLoad %3 %1
-%8 = OpImageFetch %4 %9 %14 Lod %15
-)"};
-    case ValidTextureOverload::kLoadDepth2dArrayF32:
-      return {R"(
-%4 = OpTypeFloat 32
-%3 = OpTypeImage %4 2D 1 1 0 1 Unknown
-%2 = OpTypePointer Private %3
-%1 = OpVariable %2 Private
-%7 = OpTypeSampler
-%6 = OpTypePointer Private %7
-%5 = OpVariable %6 Private
-%11 = OpTypeInt 32 1
-%10 = OpTypeVector %11 3
-%12 = OpConstant %11 1
-%13 = OpConstant %11 2
-%14 = OpConstant %11 3
-%15 = OpConstantComposite %10 %12 %13 %14
-)",
-              R"(
-%9 = OpLoad %3 %1
-%8 = OpImageFetch %4 %9 %15
-)"};
-    case ValidTextureOverload::kLoadDepth2dArrayLevelF32:
-      return {R"(
-%4 = OpTypeFloat 32
-%3 = OpTypeImage %4 2D 1 1 0 1 Unknown
-%2 = OpTypePointer Private %3
-%1 = OpVariable %2 Private
-%7 = OpTypeSampler
-%6 = OpTypePointer Private %7
-%5 = OpVariable %6 Private
-%11 = OpTypeInt 32 1
-%10 = OpTypeVector %11 3
-%12 = OpConstant %11 1
-%13 = OpConstant %11 2
-%14 = OpConstant %11 3
-%15 = OpConstantComposite %10 %12 %13 %14
-%16 = OpConstant %11 4
-)",
-              R"(
-%9 = OpLoad %3 %1
-%8 = OpImageFetch %4 %9 %15 Lod %16
-)"};
-    case ValidTextureOverload::kLoadStorageRO1dRgba32float:
-      return {R"(
-%4 = OpTypeFloat 32
-%3 = OpTypeImage %4 1D 0 0 0 2 Rgba32f
-%2 = OpTypePointer Private %3
-%1 = OpVariable %2 Private
-%7 = OpTypeSampler
-%6 = OpTypePointer Private %7
-%5 = OpVariable %6 Private
-%9 = OpTypeVector %4 4
-%11 = OpTypeInt 32 1
-%12 = OpConstant %11 1
-)",
-              R"(
-%10 = OpLoad %3 %1
-%8 = OpImageRead %9 %10 %12
-)"};
-    case ValidTextureOverload::kLoadStorageRO1dArrayRgba32float:
-      return {R"(
-%4 = OpTypeFloat 32
-%3 = OpTypeImage %4 1D 0 1 0 2 Rgba32f
-%2 = OpTypePointer Private %3
-%1 = OpVariable %2 Private
-%7 = OpTypeSampler
-%6 = OpTypePointer Private %7
-%5 = OpVariable %6 Private
-%9 = OpTypeVector %4 4
-%12 = OpTypeInt 32 1
-%11 = OpTypeVector %12 2
-%13 = OpConstant %12 1
-%14 = OpConstant %12 2
-%15 = OpConstantComposite %11 %13 %14
-)",
-              R"(
-%10 = OpLoad %3 %1
-%8 = OpImageRead %9 %10 %15
-)"};
-    case ValidTextureOverload::kLoadStorageRO2dRgba8unorm:
-      return {R"(
-%4 = OpTypeFloat 32
-%3 = OpTypeImage %4 2D 0 0 0 2 Rgba8
-%2 = OpTypePointer Private %3
-%1 = OpVariable %2 Private
-%7 = OpTypeSampler
-%6 = OpTypePointer Private %7
-%5 = OpVariable %6 Private
-%9 = OpTypeVector %4 4
-%12 = OpTypeInt 32 1
-%11 = OpTypeVector %12 2
-%13 = OpConstant %12 1
-%14 = OpConstant %12 2
-%15 = OpConstantComposite %11 %13 %14
-)",
-              R"(
-%10 = OpLoad %3 %1
-%8 = OpImageRead %9 %10 %15
-)"};
-    case ValidTextureOverload::kLoadStorageRO2dRgba8snorm:
-      return {R"(
-%4 = OpTypeFloat 32
-%3 = OpTypeImage %4 2D 0 0 0 2 Rgba8Snorm
-%2 = OpTypePointer Private %3
-%1 = OpVariable %2 Private
-%7 = OpTypeSampler
-%6 = OpTypePointer Private %7
-%5 = OpVariable %6 Private
-%9 = OpTypeVector %4 4
-%12 = OpTypeInt 32 1
-%11 = OpTypeVector %12 2
-%13 = OpConstant %12 1
-%14 = OpConstant %12 2
-%15 = OpConstantComposite %11 %13 %14
-)",
-              R"(
-%10 = OpLoad %3 %1
-%8 = OpImageRead %9 %10 %15
-)"};
-    case ValidTextureOverload::kLoadStorageRO2dRgba8uint:
-      return {R"(
-%4 = OpTypeInt 32 0
-%3 = OpTypeImage %4 2D 0 0 0 2 Rgba8ui
-%2 = OpTypePointer Private %3
-%1 = OpVariable %2 Private
-%7 = OpTypeSampler
-%6 = OpTypePointer Private %7
-%5 = OpVariable %6 Private
-%9 = OpTypeVector %4 4
-%12 = OpTypeInt 32 1
-%11 = OpTypeVector %12 2
-%13 = OpConstant %12 1
-%14 = OpConstant %12 2
-%15 = OpConstantComposite %11 %13 %14
-)",
-              R"(
-%10 = OpLoad %3 %1
-%8 = OpImageRead %9 %10 %15
-)"};
-    case ValidTextureOverload::kLoadStorageRO2dRgba8sint:
-      return {R"(
-%4 = OpTypeInt 32 1
-%3 = OpTypeImage %4 2D 0 0 0 2 Rgba8i
-%2 = OpTypePointer Private %3
-%1 = OpVariable %2 Private
-%7 = OpTypeSampler
-%6 = OpTypePointer Private %7
-%5 = OpVariable %6 Private
-%9 = OpTypeVector %4 4
-%11 = OpTypeVector %4 2
-%12 = OpConstant %4 1
-%13 = OpConstant %4 2
-%14 = OpConstantComposite %11 %12 %13
-)",
-              R"(
-%10 = OpLoad %3 %1
-%8 = OpImageRead %9 %10 %14
-)"};
-    case ValidTextureOverload::kLoadStorageRO2dRgba16uint:
-      return {R"(
-%4 = OpTypeInt 32 0
-%3 = OpTypeImage %4 2D 0 0 0 2 Rgba16ui
-%2 = OpTypePointer Private %3
-%1 = OpVariable %2 Private
-%7 = OpTypeSampler
-%6 = OpTypePointer Private %7
-%5 = OpVariable %6 Private
-%9 = OpTypeVector %4 4
-%12 = OpTypeInt 32 1
-%11 = OpTypeVector %12 2
-%13 = OpConstant %12 1
-%14 = OpConstant %12 2
-%15 = OpConstantComposite %11 %13 %14
-)",
-              R"(
-%10 = OpLoad %3 %1
-%8 = OpImageRead %9 %10 %15
-)"};
-    case ValidTextureOverload::kLoadStorageRO2dRgba16sint:
-      return {R"(
-%4 = OpTypeInt 32 1
-%3 = OpTypeImage %4 2D 0 0 0 2 Rgba16i
-%2 = OpTypePointer Private %3
-%1 = OpVariable %2 Private
-%7 = OpTypeSampler
-%6 = OpTypePointer Private %7
-%5 = OpVariable %6 Private
-%9 = OpTypeVector %4 4
-%11 = OpTypeVector %4 2
-%12 = OpConstant %4 1
-%13 = OpConstant %4 2
-%14 = OpConstantComposite %11 %12 %13
-)",
-              R"(
-%10 = OpLoad %3 %1
-%8 = OpImageRead %9 %10 %14
-)"};
-    case ValidTextureOverload::kLoadStorageRO2dRgba16float:
-      return {R"(
-%4 = OpTypeFloat 32
-%3 = OpTypeImage %4 2D 0 0 0 2 Rgba16f
-%2 = OpTypePointer Private %3
-%1 = OpVariable %2 Private
-%7 = OpTypeSampler
-%6 = OpTypePointer Private %7
-%5 = OpVariable %6 Private
-%9 = OpTypeVector %4 4
-%12 = OpTypeInt 32 1
-%11 = OpTypeVector %12 2
-%13 = OpConstant %12 1
-%14 = OpConstant %12 2
-%15 = OpConstantComposite %11 %13 %14
-)",
-              R"(
-%10 = OpLoad %3 %1
-%8 = OpImageRead %9 %10 %15
-)"};
-    case ValidTextureOverload::kLoadStorageRO2dR32uint:
-      return {R"(
-%4 = OpTypeInt 32 0
-%3 = OpTypeImage %4 2D 0 0 0 2 R32ui
-%2 = OpTypePointer Private %3
-%1 = OpVariable %2 Private
-%7 = OpTypeSampler
-%6 = OpTypePointer Private %7
-%5 = OpVariable %6 Private
-%9 = OpTypeVector %4 4
-%12 = OpTypeInt 32 1
-%11 = OpTypeVector %12 2
-%13 = OpConstant %12 1
-%14 = OpConstant %12 2
-%15 = OpConstantComposite %11 %13 %14
-)",
-              R"(
-%10 = OpLoad %3 %1
-%8 = OpImageRead %9 %10 %15
-)"};
-    case ValidTextureOverload::kLoadStorageRO2dR32sint:
-      return {R"(
-%4 = OpTypeInt 32 1
-%3 = OpTypeImage %4 2D 0 0 0 2 R32i
-%2 = OpTypePointer Private %3
-%1 = OpVariable %2 Private
-%7 = OpTypeSampler
-%6 = OpTypePointer Private %7
-%5 = OpVariable %6 Private
-%9 = OpTypeVector %4 4
-%11 = OpTypeVector %4 2
-%12 = OpConstant %4 1
-%13 = OpConstant %4 2
-%14 = OpConstantComposite %11 %12 %13
-)",
-              R"(
-%10 = OpLoad %3 %1
-%8 = OpImageRead %9 %10 %14
-)"};
-    case ValidTextureOverload::kLoadStorageRO2dR32float:
-      return {R"(
-%4 = OpTypeFloat 32
-%3 = OpTypeImage %4 2D 0 0 0 2 R32f
-%2 = OpTypePointer Private %3
-%1 = OpVariable %2 Private
-%7 = OpTypeSampler
-%6 = OpTypePointer Private %7
-%5 = OpVariable %6 Private
-%9 = OpTypeVector %4 4
-%12 = OpTypeInt 32 1
-%11 = OpTypeVector %12 2
-%13 = OpConstant %12 1
-%14 = OpConstant %12 2
-%15 = OpConstantComposite %11 %13 %14
-)",
-              R"(
-%10 = OpLoad %3 %1
-%8 = OpImageRead %9 %10 %15
-)"};
-    case ValidTextureOverload::kLoadStorageRO2dRg32uint:
-      return {R"(
-%4 = OpTypeInt 32 0
-%3 = OpTypeImage %4 2D 0 0 0 2 Rg32ui
-%2 = OpTypePointer Private %3
-%1 = OpVariable %2 Private
-%7 = OpTypeSampler
-%6 = OpTypePointer Private %7
-%5 = OpVariable %6 Private
-%9 = OpTypeVector %4 4
-%12 = OpTypeInt 32 1
-%11 = OpTypeVector %12 2
-%13 = OpConstant %12 1
-%14 = OpConstant %12 2
-%15 = OpConstantComposite %11 %13 %14
-)",
-              R"(
-%10 = OpLoad %3 %1
-%8 = OpImageRead %9 %10 %15
-)"};
-    case ValidTextureOverload::kLoadStorageRO2dRg32sint:
-      return {R"(
-%4 = OpTypeInt 32 1
-%3 = OpTypeImage %4 2D 0 0 0 2 Rg32i
-%2 = OpTypePointer Private %3
-%1 = OpVariable %2 Private
-%7 = OpTypeSampler
-%6 = OpTypePointer Private %7
-%5 = OpVariable %6 Private
-%9 = OpTypeVector %4 4
-%11 = OpTypeVector %4 2
-%12 = OpConstant %4 1
-%13 = OpConstant %4 2
-%14 = OpConstantComposite %11 %12 %13
-)",
-              R"(
-%10 = OpLoad %3 %1
-%8 = OpImageRead %9 %10 %14
-)"};
-    case ValidTextureOverload::kLoadStorageRO2dRg32float:
-      return {R"(
-%4 = OpTypeFloat 32
-%3 = OpTypeImage %4 2D 0 0 0 2 Rg32f
-%2 = OpTypePointer Private %3
-%1 = OpVariable %2 Private
-%7 = OpTypeSampler
-%6 = OpTypePointer Private %7
-%5 = OpVariable %6 Private
-%9 = OpTypeVector %4 4
-%12 = OpTypeInt 32 1
-%11 = OpTypeVector %12 2
-%13 = OpConstant %12 1
-%14 = OpConstant %12 2
-%15 = OpConstantComposite %11 %13 %14
-)",
-              R"(
-%10 = OpLoad %3 %1
-%8 = OpImageRead %9 %10 %15
-)"};
-    case ValidTextureOverload::kLoadStorageRO2dRgba32uint:
-      return {R"(
-%4 = OpTypeInt 32 0
-%3 = OpTypeImage %4 2D 0 0 0 2 Rgba32ui
-%2 = OpTypePointer Private %3
-%1 = OpVariable %2 Private
-%7 = OpTypeSampler
-%6 = OpTypePointer Private %7
-%5 = OpVariable %6 Private
-%9 = OpTypeVector %4 4
-%12 = OpTypeInt 32 1
-%11 = OpTypeVector %12 2
-%13 = OpConstant %12 1
-%14 = OpConstant %12 2
-%15 = OpConstantComposite %11 %13 %14
-)",
-              R"(
-%10 = OpLoad %3 %1
-%8 = OpImageRead %9 %10 %15
-)"};
-    case ValidTextureOverload::kLoadStorageRO2dRgba32sint:
-      return {R"(
-%4 = OpTypeInt 32 1
-%3 = OpTypeImage %4 2D 0 0 0 2 Rgba32i
-%2 = OpTypePointer Private %3
-%1 = OpVariable %2 Private
-%7 = OpTypeSampler
-%6 = OpTypePointer Private %7
-%5 = OpVariable %6 Private
-%9 = OpTypeVector %4 4
-%11 = OpTypeVector %4 2
-%12 = OpConstant %4 1
-%13 = OpConstant %4 2
-%14 = OpConstantComposite %11 %12 %13
-)",
-              R"(
-%10 = OpLoad %3 %1
-%8 = OpImageRead %9 %10 %14
-)"};
-    case ValidTextureOverload::kLoadStorageRO2dRgba32float:
-      return {R"(
-%4 = OpTypeFloat 32
-%3 = OpTypeImage %4 2D 0 0 0 2 Rgba32f
-%2 = OpTypePointer Private %3
-%1 = OpVariable %2 Private
-%7 = OpTypeSampler
-%6 = OpTypePointer Private %7
-%5 = OpVariable %6 Private
-%9 = OpTypeVector %4 4
-%12 = OpTypeInt 32 1
-%11 = OpTypeVector %12 2
-%13 = OpConstant %12 1
-%14 = OpConstant %12 2
-%15 = OpConstantComposite %11 %13 %14
-)",
-              R"(
-%10 = OpLoad %3 %1
-%8 = OpImageRead %9 %10 %15
-)"};
-    case ValidTextureOverload::kLoadStorageRO2dArrayRgba32float:
-
-      return {R"(
-%4 = OpTypeFloat 32
-%3 = OpTypeImage %4 2D 0 1 0 2 Rgba32f
-%2 = OpTypePointer Private %3
-%1 = OpVariable %2 Private
-%7 = OpTypeSampler
-%6 = OpTypePointer Private %7
-%5 = OpVariable %6 Private
-%9 = OpTypeVector %4 4
-%12 = OpTypeInt 32 1
-%11 = OpTypeVector %12 3
-%13 = OpConstant %12 1
-%14 = OpConstant %12 2
-%15 = OpConstant %12 3
-%16 = OpConstantComposite %11 %13 %14 %15
-)",
-              R"(
-%10 = OpLoad %3 %1
-%8 = OpImageRead %9 %10 %16
-)"};
-    case ValidTextureOverload::kLoadStorageRO3dRgba32float:
-      return {R"(
-%4 = OpTypeFloat 32
-%3 = OpTypeImage %4 3D 0 0 0 2 Rgba32f
-%2 = OpTypePointer Private %3
-%1 = OpVariable %2 Private
-%7 = OpTypeSampler
-%6 = OpTypePointer Private %7
-%5 = OpVariable %6 Private
-%9 = OpTypeVector %4 4
-%12 = OpTypeInt 32 1
-%11 = OpTypeVector %12 3
-%13 = OpConstant %12 1
-%14 = OpConstant %12 2
-%15 = OpConstant %12 3
-%16 = OpConstantComposite %11 %13 %14 %15
-)",
-              R"(
-%10 = OpLoad %3 %1
-%8 = OpImageRead %9 %10 %16
 )"};
   }
   return {"<unmatched texture overload>", "<unmatched texture overload>"};
@@ -2590,17 +1511,42 @@ TEST_P(IntrinsicTextureTest, Call) {
 
   b.push_function(Function{});
 
-  auto* texture = param.buildTextureVariable(this);
-  auto* sampler = param.buildSamplerVariable(this);
+  ast::type::Type* datatype = nullptr;
+  switch (param.texture_data_type) {
+    case ast::intrinsic::test::TextureDataType::kF32:
+      datatype = ty.f32;
+      break;
+    case ast::intrinsic::test::TextureDataType::kU32:
+      datatype = ty.u32;
+      break;
+    case ast::intrinsic::test::TextureDataType::kI32:
+      datatype = ty.i32;
+      break;
+  }
+
+  ast::type::Sampler sampler_type{param.sampler_kind};
+  ast::Variable* tex = nullptr;
+  switch (param.texture_kind) {
+    case ast::intrinsic::test::TextureKind::kRegular:
+      tex = Var("texture", ast::StorageClass::kNone,
+                mod->create<ast::type::SampledTexture>(param.texture_dimension,
+                                                       datatype));
+      break;
+
+    case ast::intrinsic::test::TextureKind::kDepth:
+      tex = Var("texture", ast::StorageClass::kNone,
+                mod->create<ast::type::DepthTexture>(param.texture_dimension));
+      break;
+  }
+
+  auto* sampler = Var("sampler", ast::StorageClass::kNone, &sampler_type);
+
+  ASSERT_TRUE(b.GenerateGlobalVariable(tex)) << b.error();
+  ASSERT_TRUE(b.GenerateGlobalVariable(sampler)) << b.error();
 
   ast::CallExpression call{Expr(param.function), param.args(this)};
 
-  EXPECT_TRUE(td.Determine()) << td.error();
   EXPECT_TRUE(td.DetermineResultType(&call)) << td.error();
-
-  ASSERT_TRUE(b.GenerateGlobalVariable(texture)) << b.error();
-  ASSERT_TRUE(b.GenerateGlobalVariable(sampler)) << b.error();
-
   EXPECT_EQ(b.GenerateExpression(&call), 8u) << b.error();
 
   auto expected = expected_texture_overload(param.overload);

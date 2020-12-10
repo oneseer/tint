@@ -71,8 +71,8 @@ void TypeDeterminer::set_error(const Source& src, const std::string& msg) {
   error_ += msg;
 }
 
-void TypeDeterminer::set_referenced_from_function_if_needed(ast::Variable* var,
-                                                            bool local) {
+void TypeDeterminer::set_referenced_from_function_if_needed(
+    ast::Variable* var) {
   if (current_function_ == nullptr) {
     return;
   }
@@ -82,9 +82,6 @@ void TypeDeterminer::set_referenced_from_function_if_needed(ast::Variable* var,
   }
 
   current_function_->add_referenced_module_variable(var);
-  if (local) {
-    current_function_->add_local_referenced_module_variable(var);
-  }
 }
 
 bool TypeDeterminer::Determine() {
@@ -397,7 +394,7 @@ bool TypeDeterminer::DetermineCall(ast::CallExpression* expr) {
 
         // We inherit any referenced variables from the callee.
         for (auto* var : callee_func->referenced_module_variables()) {
-          set_referenced_from_function_if_needed(var, false);
+          set_referenced_from_function_if_needed(var);
         }
       }
 
@@ -555,7 +552,6 @@ bool TypeDeterminer::DetermineIntrinsic(ast::IdentifierExpression* ident,
                                       ->As<ast::type::Texture>();
 
     bool is_array = false;
-    bool is_multisampled = texture->Is<ast::type::MultisampledTexture>();
     switch (texture->dim()) {
       case ast::type::TextureDimension::k1dArray:
       case ast::type::TextureDimension::k2dArray:
@@ -572,13 +568,13 @@ bool TypeDeterminer::DetermineIntrinsic(ast::IdentifierExpression* ident,
         if (is_array) {
           param.idx.array_index = param.count++;
         }
+
+        // TODO(dsinclair): Remove the LOD param from textureLoad on storage
+        // textures when https://github.com/gpuweb/gpuweb/pull/1032 gets merged.
         if (expr->params().size() > param.count) {
-          if (is_multisampled) {
-            param.idx.sample_index = param.count++;
-          } else {
-            param.idx.level = param.count++;
-          }
+          param.idx.level = param.count++;
         }
+
         break;
       case ast::Intrinsic::kTextureSample:
         param.idx.texture = param.count++;
@@ -660,21 +656,21 @@ bool TypeDeterminer::DetermineIntrinsic(ast::IdentifierExpression* ident,
 
     if (texture->Is<ast::type::DepthTexture>()) {
       expr->func()->set_result_type(mod_->create<ast::type::F32>());
-    } else {
-      ast::type::Type* type = nullptr;
-      if (auto* storage = texture->As<ast::type::StorageTexture>()) {
-        type = storage->type();
-      } else if (auto* sampled = texture->As<ast::type::SampledTexture>()) {
-        type = sampled->type();
-      } else if (auto* msampled =
-                     texture->As<ast::type::MultisampledTexture>()) {
-        type = msampled->type();
-      } else {
-        set_error(expr->source(), "unknown texture type for texture sampling");
-        return false;
-      }
-      expr->func()->set_result_type(mod_->create<ast::type::Vector>(type, 4));
+      return true;
     }
+
+    ast::type::Type* type = nullptr;
+    if (auto* storage = texture->As<ast::type::StorageTexture>()) {
+      type = storage->type();
+    } else if (auto* sampled = texture->As<ast::type::SampledTexture>()) {
+      type = sampled->type();
+    } else if (auto* msampled = texture->As<ast::type::MultisampledTexture>()) {
+      type = msampled->type();
+    } else {
+      set_error(expr->source(), "unknown texture type for texture sampling");
+      return false;
+    }
+    expr->func()->set_result_type(mod_->create<ast::type::Vector>(type, 4));
     return true;
   }
   if (ident->intrinsic() == ast::Intrinsic::kDot) {
@@ -853,7 +849,7 @@ bool TypeDeterminer::DetermineIdentifier(ast::IdentifierExpression* expr) {
           mod_->create<ast::type::Pointer>(var->type(), var->storage_class()));
     }
 
-    set_referenced_from_function_if_needed(var, true);
+    set_referenced_from_function_if_needed(var);
     return true;
   }
 

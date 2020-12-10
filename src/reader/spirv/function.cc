@@ -364,8 +364,6 @@ std::string GetGlslStd450FuncName(uint32_t ext_opcode) {
       return "fract";
     case GLSLstd450InverseSqrt:
       return "inverseSqrt";
-    case GLSLstd450Ldexp:
-      return "ldexp";
     case GLSLstd450Length:
       return "length";
     case GLSLstd450Log:
@@ -408,7 +406,7 @@ std::string GetGlslStd450FuncName(uint32_t ext_opcode) {
       return "trunc";
 
     default:
-    // TODO(dneto) - The following are not implemented.
+    // TODO(dneto). The following are not implemented.
     // They are grouped semantically, as in GLSL.std.450.h.
     case GLSLstd450RoundEven:
     case GLSLstd450SAbs:
@@ -433,6 +431,7 @@ std::string GetGlslStd450FuncName(uint32_t ext_opcode) {
 
     case GLSLstd450Frexp:
     case GLSLstd450FrexpStruct:
+    case GLSLstd450Ldexp:
 
     case GLSLstd450PackSnorm4x8:
     case GLSLstd450PackUnorm4x8:
@@ -2862,7 +2861,7 @@ TypedExpression FunctionEmitter::MakeOperand(
     const spvtools::opt::Instruction& inst,
     uint32_t operand_index) {
   auto expr = this->MakeExpression(inst.GetSingleWordInOperand(operand_index));
-  return parser_impl_.RectifyOperandSignedness(inst, std::move(expr));
+  return parser_impl_.RectifyOperandSignedness(inst.opcode(), std::move(expr));
 }
 
 TypedExpression FunctionEmitter::MaybeEmitCombinatorialValue(
@@ -2883,7 +2882,7 @@ TypedExpression FunctionEmitter::MaybeEmitCombinatorialValue(
     auto* binary_expr =
         create<ast::BinaryExpression>(binary_op, arg0.expr, arg1.expr);
     TypedExpression result{ast_type, binary_expr};
-    return parser_impl_.RectifyForcedResultType(result, inst, arg0.type);
+    return parser_impl_.RectifyForcedResultType(result, opcode, arg0.type);
   }
 
   auto unary_op = ast::UnaryOp::kNegation;
@@ -2891,7 +2890,7 @@ TypedExpression FunctionEmitter::MaybeEmitCombinatorialValue(
     auto arg0 = MakeOperand(inst, 0);
     auto* unary_expr = create<ast::UnaryOpExpression>(unary_op, arg0.expr);
     TypedExpression result{ast_type, unary_expr};
-    return parser_impl_.RectifyForcedResultType(result, inst, arg0.type);
+    return parser_impl_.RectifyForcedResultType(result, opcode, arg0.type);
   }
 
   const char* unary_builtin_name = GetUnaryBuiltInFunctionName(opcode);
@@ -3002,20 +3001,13 @@ TypedExpression FunctionEmitter::EmitGlslStd450ExtInst(
 
   auto* func = create<ast::IdentifierExpression>(name);
   ast::ExpressionList operands;
-  ast::type::Type* first_operand_type = nullptr;
   // All parameters to GLSL.std.450 extended instructions are IDs.
   for (uint32_t iarg = 2; iarg < inst.NumInOperands(); ++iarg) {
-    TypedExpression operand = MakeOperand(inst, iarg);
-    if (first_operand_type == nullptr) {
-      first_operand_type = operand.type;
-    }
-    operands.emplace_back(operand.expr);
+    operands.emplace_back(MakeOperand(inst, iarg).expr);
   }
   auto* ast_type = parser_impl_.ConvertType(inst.type_id());
   auto* call = create<ast::CallExpression>(func, std::move(operands));
-  TypedExpression call_expr{ast_type, call};
-  return parser_impl_.RectifyForcedResultType(call_expr, inst,
-                                              first_operand_type);
+  return {ast_type, call};
 }
 
 ast::IdentifierExpression* FunctionEmitter::Swizzle(uint32_t i) {
@@ -3940,32 +3932,9 @@ bool FunctionEmitter::EmitImageAccess(const spvtools::opt::Instruction& inst) {
 
   if (inst.type_id() != 0) {
     // It returns a value.
-    ast::Expression* value = call_expr;
-
-    // If necessary, convert the result to the signedness of the instruction
-    // result type. Compare the SPIR-V image's sampled component type with the
-    // component of the result type of the SPIR-V instruction.
     auto* result_type = parser_impl_.ConvertType(inst.type_id());
-    auto* result_component_type = result_type;
-    if (auto* result_vector_type = result_type->As<ast::type::Vector>()) {
-      result_component_type = result_vector_type->type();
-    }
-    auto* spirv_image_type =
-        parser_impl_.GetSpirvTypeForHandleMemoryObjectDeclaration(*image);
-    if (!spirv_image_type || (spirv_image_type->opcode() != SpvOpTypeImage)) {
-      return Fail() << "invalid image type for image memory object declaration "
-                    << image->PrettyPrint();
-    }
-    auto* expected_component_type =
-        parser_impl_.ConvertType(spirv_image_type->GetSingleWordInOperand(0));
-    if (expected_component_type != result_component_type) {
-      // This occurs if one is signed integer and the other is unsigned integer,
-      // or vice versa. Perform a bitcast.
-      value =
-          ast_module_.create<ast::BitcastExpression>(result_type, call_expr);
-    }
-
-    EmitConstDefOrWriteToHoistedVar(inst, {result_type, value});
+    // TODO(dneto): Convert result signedness if needed. crbug.com/tint/382
+    EmitConstDefOrWriteToHoistedVar(inst, {result_type, call_expr});
   } else {
     // It's an image write. No value is returned, so make a statement out
     // of the call.
