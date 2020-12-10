@@ -25,6 +25,7 @@
 #include "src/ast/builtin_decoration.h"
 #include "src/ast/call_statement.h"
 #include "src/ast/case_statement.h"
+#include "src/ast/clone_context.h"
 #include "src/ast/constructor_expression.h"
 #include "src/ast/decorated_variable.h"
 #include "src/ast/else_statement.h"
@@ -61,6 +62,20 @@ constexpr char kFirstVertexName[] = "tint_first_vertex_index";
 constexpr char kFirstInstanceName[] = "tint_first_instance_index";
 constexpr char kIndexOffsetPrefix[] = "tint_first_index_offset_";
 
+ast::DecoratedVariable* clone_variable_with_new_name(ast::CloneContext* ctx,
+                                                     ast::DecoratedVariable* in,
+                                                     std::string new_name) {
+  auto* var = ctx->mod->create<ast::Variable>(ctx->Clone(in->source()),
+                                              new_name, in->storage_class(),
+                                              ctx->Clone(in->type()));
+  var->set_is_const(in->is_const());
+  var->set_constructor(ctx->Clone(in->constructor()));
+
+  auto* out = ctx->mod->create<ast::DecoratedVariable>(var);
+  out->set_decorations(ctx->Clone(in->decorations()));
+  return out;
+}
+
 }  // namespace
 
 FirstIndexOffset::FirstIndexOffset(uint32_t binding, uint32_t set)
@@ -69,9 +84,66 @@ FirstIndexOffset::FirstIndexOffset(uint32_t binding, uint32_t set)
 FirstIndexOffset::~FirstIndexOffset() = default;
 
 Transform::Output FirstIndexOffset::Run(ast::Module* in) {
+  bool transform_already_applied = false;
+  std::string old_vertex_index_name;
+  std::string old_instance_index_name;
+  std::string new_vertex_index_name;
+  std::string new_instance_index_name;
+
   Output out;
-  out.module = in->Clone();
+
+  // Clone the AST, renaming all the kVertexIdx and kInstanceIdx builtins.
+  ast::CloneContext ctx(&out.module);
+  ctx.ReplaceAll([&](ast::DecoratedVariable* var) -> ast::DecoratedVariable* {
+    if (var->name() == kBufferName) {
+      transform_already_applied = true;
+    }
+
+    for (ast::VariableDecoration* dec : var->decorations()) {
+      if (auto* blt_dec = dec->As<ast::BuiltinDecoration>()) {
+        ast::Builtin blt_type = blt_dec->value();
+        if (blt_type == ast::Builtin::kVertexIdx) {
+          old_vertex_index_name = var->name();
+          new_vertex_index_name = kIndexOffsetPrefix + var->name();
+          has_vertex_index_ = true;
+          return clone_variable_with_new_name(&ctx, var, new_vertex_index_name);
+        } else if (blt_type == ast::Builtin::kInstanceIdx) {
+          old_instance_index_name = var->name();
+          new_instance_index_name = kIndexOffsetPrefix + var->name();
+          has_instance_index_ = true;
+          return clone_variable_with_new_name(&ctx, var,
+                                              new_instance_index_name);
+        }
+      }
+    }
+    return nullptr;
+  });
+  ctx.ReplaceAll(  // Note: This happens in the same pass as the rename above
+                   // which determines the original builtin variable names, but
+                   // this should be fine, as variables need to be declared
+                   // before any usage.
+      [&](ast::IdentifierExpression* ident) -> ast::IdentifierExpression* {
+        if (ident->name() == old_vertex_index_name) {
+          return ctx.mod->create<ast::IdentifierExpression>(
+              ctx.Clone(ident->source()), new_vertex_index_name);
+        }
+        if (ident->name() == old_instance_index_name) {
+          return ctx.mod->create<ast::IdentifierExpression>(
+              ctx.Clone(ident->source()), new_instance_index_name);
+        }
+        return nullptr;
+      });
+  in->Clone(&ctx);
+
   auto* mod = &out.module;
+
+  if (transform_already_applied) {
+    diag::Diagnostic err;
+    err.message = "First index offset transform has already been applied.";
+    err.severity = diag::Severity::Error;
+    out.diagnostics.add(std::move(err));
+    return out;
+  }
 
   // Running TypeDeterminer as we require local_referenced_builtin_variables()
   // to be populated
@@ -84,36 +156,6 @@ Transform::Output FirstIndexOffset::Run(ast::Module* in) {
     return out;
   }
 
-  std::string vertex_index_name;
-  std::string instance_index_name;
-
-  for (ast::Variable* var : mod->global_variables()) {
-    if (auto* dec_var = var->As<ast::DecoratedVariable>()) {
-      if (dec_var->name() == kBufferName) {
-        diag::Diagnostic err;
-        err.message = "First index offset transform has already been applied.";
-        err.severity = diag::Severity::Error;
-        out.diagnostics.add(std::move(err));
-        return out;
-      }
-
-      for (ast::VariableDecoration* dec : dec_var->decorations()) {
-        if (auto* blt_dec = dec->As<ast::BuiltinDecoration>()) {
-          ast::Builtin blt_type = blt_dec->value();
-          if (blt_type == ast::Builtin::kVertexIdx) {
-            vertex_index_name = var->name();
-            var->set_name(kIndexOffsetPrefix + var->name());
-            has_vertex_index_ = true;
-          } else if (blt_type == ast::Builtin::kInstanceIdx) {
-            instance_index_name = var->name();
-            var->set_name(kIndexOffsetPrefix + var->name());
-            has_instance_index_ = true;
-          }
-        }
-      }
-    }
-  }
-
   if (!has_vertex_index_ && !has_instance_index_) {
     return out;
   }
@@ -123,11 +165,11 @@ Transform::Output FirstIndexOffset::Run(ast::Module* in) {
   for (ast::Function* func : mod->functions()) {
     for (const auto& data : func->local_referenced_builtin_variables()) {
       if (data.second->value() == ast::Builtin::kVertexIdx) {
-        AddFirstIndexOffset(vertex_index_name, kFirstVertexName, buffer_var,
+        AddFirstIndexOffset(old_vertex_index_name, kFirstVertexName, buffer_var,
                             func, mod);
       } else if (data.second->value() == ast::Builtin::kInstanceIdx) {
-        AddFirstIndexOffset(instance_index_name, kFirstInstanceName, buffer_var,
-                            func, mod);
+        AddFirstIndexOffset(old_instance_index_name, kFirstInstanceName,
+                            buffer_var, func, mod);
       }
     }
   }
@@ -187,12 +229,10 @@ ast::Variable* FirstIndexOffset::AddUniformBuffer(ast::Module* mod) {
   auto* idx_var =
       mod->create<ast::DecoratedVariable>(mod->create<ast::Variable>(
           Source{}, kBufferName, ast::StorageClass::kUniform, struct_type));
-
-  ast::VariableDecorationList decorations;
-  decorations.push_back(
-      mod->create<ast::BindingDecoration>(binding_, Source{}));
-  decorations.push_back(mod->create<ast::SetDecoration>(set_, Source{}));
-  idx_var->set_decorations(std::move(decorations));
+  idx_var->set_decorations({
+      mod->create<ast::BindingDecoration>(binding_, Source{}),
+      mod->create<ast::SetDecoration>(set_, Source{}),
+  });
 
   mod->AddGlobalVariable(idx_var);
 

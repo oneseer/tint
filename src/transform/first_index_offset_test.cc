@@ -175,7 +175,7 @@ TEST_F(FirstIndexOffsetTest, BasicModuleVertexIndex) {
     }
     Return{
       {
-        Identifier[__u32]{vert_idx}
+        Identifier[__ptr_in__u32]{tint_first_index_offset_vert_idx}
       }
     }
   }
@@ -365,7 +365,7 @@ TEST_F(FirstIndexOffsetTest, NestedCalls) {
     }
     Return{
       {
-        Identifier[__u32]{vert_idx}
+        Identifier[__ptr_in__u32]{tint_first_index_offset_vert_idx}
       }
     }
   }
