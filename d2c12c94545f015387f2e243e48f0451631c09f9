@@ -24,6 +24,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "662fa3ad_e6b5fe49",
+        "filename": "src/namer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-12-10T17:52:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c903b0f5_a469ef08",
+      "range": {
+        "startLine": 37,
+        "startChar": 7,
+        "endLine": 37,
+        "endChar": 14
+      },
+      "revId": "d2c12c94545f015387f2e243e48f0451631c09f9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6a16e7f6_3014bb91",
@@ -47,6 +71,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2d173fb_b6a4c8f8",
+        "filename": "src/namer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-12-10T17:52:31Z",
+      "side": 1,
+      "message": "Turned into a reference now that Symbol is a class.",
+      "parentUuid": "6a16e7f6_3014bb91",
+      "range": {
+        "startLine": 38,
+        "startChar": 30,
+        "endLine": 38,
+        "endChar": 35
+      },
+      "revId": "d2c12c94545f015387f2e243e48f0451631c09f9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b238654e_f8e05f06",
@@ -60,6 +108,30 @@
       "writtenOn": "2020-12-10T15:23:36Z",
       "side": 1,
       "message": "I wasn\u0027t expecting this method. I thought you were just going to concatenate prefix + \u0027_\u0027 + symbol_id to generate a unique name.\n\nIf it is needed, prefix should probably also be passed to the constructor?",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 54
+      },
+      "revId": "d2c12c94545f015387f2e243e48f0451631c09f9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c0faa3b_a767d283",
+        "filename": "src/namer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-12-10T17:52:31Z",
+      "side": 1,
+      "message": "In most cases, yes. But, we also generate names internal to the backends (for things like tracking short-circuting in HLSL or loop/continuing things). This allows us to generate those internal names and keep them unique.\n\nThe prefix is dependent on the usage, so we use a different prefix for the short-circuit then for the loop stuff.",
+      "parentUuid": "b238654e_f8e05f06",
       "range": {
         "startLine": 40,
         "startChar": 0,
