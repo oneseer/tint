@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23e2684d_e4aae3ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-12-10T14:17:35Z",
+      "side": 1,
+      "message": "PTAL. This is the function conversion, I\u0027m working on the IdentifierExpression conversion. When they\u0027re both converted, I\u0027ll fixup other things which emit names, I\u0027ll add the namers into the generators. Once those are done I\u0027ll go back through and remove the `name` variables from both of these expressions (and any others)",
+      "revId": "65f0f46e2844b2c23594566365a191437733593a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
