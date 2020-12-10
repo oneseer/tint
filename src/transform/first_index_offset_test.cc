@@ -34,6 +34,7 @@
 #include "src/ast/type/u32_type.h"
 #include "src/ast/variable.h"
 #include "src/ast/variable_decoration.h"
+#include "src/demangler.h"
 #include "src/diagnostic/formatter.h"
 #include "src/source.h"
 #include "src/transform/manager.h"
@@ -153,7 +154,7 @@ TEST_F(FirstIndexOffsetTest, BasicModuleVertexIndex) {
     uniform
     __struct_TintFirstIndexOffsetData
   }
-  Function tint_symbol_1 -> __u32
+  Function test -> __u32
   ()
   {
     VariableDeclStatement{
@@ -181,7 +182,7 @@ TEST_F(FirstIndexOffsetTest, BasicModuleVertexIndex) {
   }
 }
 )",
-            result.module.to_str());
+            Demangler().Demangle(result.module, result.module.to_str()));
 }
 
 TEST_F(FirstIndexOffsetTest, BasicModuleInstanceIndex) {
@@ -343,7 +344,7 @@ TEST_F(FirstIndexOffsetTest, NestedCalls) {
     uniform
     __struct_TintFirstIndexOffsetData
   }
-  Function tint_symbol_1 -> __u32
+  Function func1 -> __u32
   ()
   {
     VariableDeclStatement{
@@ -369,7 +370,7 @@ TEST_F(FirstIndexOffsetTest, NestedCalls) {
       }
     }
   }
-  Function tint_symbol_2 -> __u32
+  Function func2 -> __u32
   ()
   {
     Return{
@@ -384,7 +385,7 @@ TEST_F(FirstIndexOffsetTest, NestedCalls) {
   }
 }
 )",
-            result.module.to_str());
+            Demangler().Demangle(result.module, result.module.to_str()));
 }
 
 }  // namespace
