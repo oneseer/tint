@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81a844b5_7ba017cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-12-10T21:52:02Z",
+      "side": 1,
+      "message": "PTAL. Time to annoyance was low for this one, heh.",
+      "revId": "074c4cfc9052b81fcc560ffbe3bcbeabae8094d9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
