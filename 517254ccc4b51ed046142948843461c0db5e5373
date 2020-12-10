@@ -51,6 +51,24 @@
       "parentUuid": "dbc50d62_32cba814",
       "revId": "517254ccc4b51ed046142948843461c0db5e5373",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5410c722_5700aa44",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-12-10T18:29:19Z",
+      "side": 1,
+      "message": "Switch case statements take literals, but we could make those LiteralExpressions. So, the merge could probably work with Literal inheriting from the Constructor type.\n\nLet\u0027s hold off on that until all this other stuff is done though, heh.",
+      "parentUuid": "aa669307_4ef32e66",
+      "revId": "517254ccc4b51ed046142948843461c0db5e5373",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
