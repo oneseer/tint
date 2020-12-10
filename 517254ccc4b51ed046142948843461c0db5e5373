@@ -33,6 +33,24 @@
       "message": "Is this for consistency? Do you see a need to have source info on a literal? I\u0027d expect most of the following analysis would use the source off the higher level construct?",
       "revId": "517254ccc4b51ed046142948843461c0db5e5373",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa669307_4ef32e66",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001736
+      },
+      "writtenOn": "2020-12-10T18:16:32Z",
+      "side": 1,
+      "message": "Yes for consistency. I want to find all occurrences of Source{} after all this and see if I can remove them all.\nThat said - I\u0027m wondering if we should just kill off ScalarConstructorExpression and have Literal be an expression. Any reason for the split?",
+      "parentUuid": "dbc50d62_32cba814",
+      "revId": "517254ccc4b51ed046142948843461c0db5e5373",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
