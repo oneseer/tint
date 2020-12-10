@@ -22,6 +22,30 @@
       },
       "revId": "e5a1e250cb43c284781277dcfb88541039473da0",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1fe98e9_43e26bdf",
+        "filename": "src/ast/function.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-12-10T18:13:23Z",
+      "side": 1,
+      "message": "The Symbols are copyable, my assumption is we\u0027d copy the symbol table in the Module, then all the old symbols would still be correct as we just copy them?",
+      "parentUuid": "3a90e60f_2208eb6b",
+      "range": {
+        "startLine": 241,
+        "startChar": 28,
+        "endLine": 241,
+        "endChar": 35
+      },
+      "revId": "e5a1e250cb43c284781277dcfb88541039473da0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
