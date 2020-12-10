@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c903b0f5_a469ef08",
+        "filename": "src/namer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-12-10T15:23:36Z",
+      "side": 1,
+      "message": "if it isn\u0027t found?",
+      "range": {
+        "startLine": 37,
+        "startChar": 7,
+        "endLine": 37,
+        "endChar": 14
+      },
+      "revId": "d2c12c94545f015387f2e243e48f0451631c09f9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a16e7f6_3014bb91",
+        "filename": "src/namer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-12-10T15:23:36Z",
+      "side": 1,
+      "message": "meaningless const here.",
+      "range": {
+        "startLine": 38,
+        "startChar": 30,
+        "endLine": 38,
+        "endChar": 35
+      },
+      "revId": "d2c12c94545f015387f2e243e48f0451631c09f9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b238654e_f8e05f06",
+        "filename": "src/namer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-12-10T15:23:36Z",
+      "side": 1,
+      "message": "I wasn\u0027t expecting this method. I thought you were just going to concatenate prefix + \u0027_\u0027 + symbol_id to generate a unique name.\n\nIf it is needed, prefix should probably also be passed to the constructor?",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 54
+      },
+      "revId": "d2c12c94545f015387f2e243e48f0451631c09f9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
