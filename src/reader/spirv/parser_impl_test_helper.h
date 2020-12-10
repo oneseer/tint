@@ -56,12 +56,12 @@ class SpvParserTestBase : public T {
 // Use this form when you don't need to template any further.
 using SpvParserTest = SpvParserTestBase<::testing::Test>;
 
-/// Returns the string dump of a function body.
-/// @param body the statement in the body
-/// @returnss the string dump of a function body.
-inline std::string ToString(const ast::BlockStatement* body) {
+/// Returns the string dump of a statement list.
+/// @param stmts the statement list
+/// @returns the string dump of a statement list.
+inline std::string ToString(const ast::StatementList& stmts) {
   std::ostringstream outs;
-  for (const auto* stmt : *body) {
+  for (const auto* stmt : stmts) {
     stmt->to_str(outs, 0);
   }
   return outs.str();

@@ -48,9 +48,10 @@ TEST_F(ModuleTest, LookupFunction) {
   type::F32 f32;
   Module m;
 
-  auto* func = create<Function>(Source{}, "main", VariableList{}, &f32,
-                                create<BlockStatement>(Source{}),
-                                ast::FunctionDecorationList{});
+  auto* func =
+      create<Function>(Source{}, "main", VariableList{}, &f32,
+                       create<BlockStatement>(Source{}, StatementList{}),
+                       ast::FunctionDecorationList{});
   m.AddFunction(func);
   EXPECT_EQ(func, m.FindFunctionByName("main"));
 }
@@ -127,9 +128,10 @@ TEST_F(ModuleTest, IsValid_Struct_EmptyName) {
 
 TEST_F(ModuleTest, IsValid_Function) {
   type::F32 f32;
-  auto* func = create<Function>(Source{}, "main", VariableList(), &f32,
-                                create<BlockStatement>(Source{}),
-                                ast::FunctionDecorationList{});
+  auto* func =
+      create<Function>(Source{}, "main", VariableList(), &f32,
+                       create<BlockStatement>(Source{}, StatementList{}),
+                       ast::FunctionDecorationList{});
 
   Module m;
   m.AddFunction(func);

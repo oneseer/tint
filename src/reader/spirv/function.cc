@@ -631,7 +631,7 @@ FunctionEmitter::FunctionEmitter(ParserImpl* pi,
       namer_(pi->namer()),
       function_(function),
       ep_info_(ep_info) {
-  PushNewStatementBlock(nullptr, 0, nullptr, nullptr, nullptr);
+  PushNewStatementBlock(nullptr, 0, nullptr, nullptr);
 }
 
 FunctionEmitter::FunctionEmitter(ParserImpl* pi,
@@ -644,12 +644,10 @@ FunctionEmitter::StatementBlock::StatementBlock(
     const Construct* construct,
     uint32_t end_id,
     CompletionAction completion_action,
-    ast::BlockStatement* statements,
     ast::CaseStatementList* cases)
     : construct_(construct),
       end_id_(end_id),
       completion_action_(completion_action),
-      statements_(statements),
       cases_(cases) {}
 
 FunctionEmitter::StatementBlock::StatementBlock(StatementBlock&&) = default;
@@ -658,15 +656,10 @@ FunctionEmitter::StatementBlock::~StatementBlock() = default;
 
 void FunctionEmitter::PushNewStatementBlock(const Construct* construct,
                                             uint32_t end_id,
-                                            ast::BlockStatement* block,
                                             ast::CaseStatementList* cases,
                                             CompletionAction action) {
-  if (block == nullptr) {
-    block = create<ast::BlockStatement>(Source{});
-  }
-
   statements_stack_.emplace_back(
-      StatementBlock{construct, end_id, action, block, cases});
+      StatementBlock{construct, end_id, action, cases});
 }
 
 void FunctionEmitter::PushGuard(const std::string& guard_name,
@@ -679,10 +672,12 @@ void FunctionEmitter::PushGuard(const std::string& guard_name,
   const auto& top = statements_stack_.back();
 
   auto* cond = create<ast::IdentifierExpression>(Source{}, guard_name);
-  auto* body = create<ast::BlockStatement>(Source{});
-  AddStatement(
-      create<ast::IfStatement>(Source{}, cond, body, ast::ElseStatementList{}));
-  PushNewStatementBlock(top.construct_, end_id, body, nullptr, nullptr);
+  PushNewStatementBlock(
+      top.construct_, end_id, nullptr, [=](const ast::StatementList& stmts) {
+        auto* body = create<ast::BlockStatement>(Source{}, stmts);
+        AddStatement(create<ast::IfStatement>(Source{}, cond, body,
+                                              ast::ElseStatementList{}));
+      });
 }
 
 void FunctionEmitter::PushTrueGuard(uint32_t end_id) {
@@ -690,13 +685,15 @@ void FunctionEmitter::PushTrueGuard(uint32_t end_id) {
   const auto& top = statements_stack_.back();
 
   auto* cond = MakeTrue(Source{});
-  auto* body = create<ast::BlockStatement>(Source{});
-  AddStatement(
-      create<ast::IfStatement>(Source{}, cond, body, ast::ElseStatementList{}));
-  PushNewStatementBlock(top.construct_, end_id, body, nullptr, nullptr);
+  PushNewStatementBlock(
+      top.construct_, end_id, nullptr, [=](const ast::StatementList& stmts) {
+        auto* body = create<ast::BlockStatement>(Source{}, stmts);
+        AddStatement(create<ast::IfStatement>(Source{}, cond, body,
+                                              ast::ElseStatementList{}));
+      });
 }
 
-const ast::BlockStatement* FunctionEmitter::ast_body() {
+const ast::StatementList FunctionEmitter::ast_body() {
   assert(!statements_stack_.empty());
   return statements_stack_[0].statements_;
 }
@@ -705,16 +702,16 @@ ast::Statement* FunctionEmitter::AddStatement(ast::Statement* statement) {
   assert(!statements_stack_.empty());
   auto* result = statement;
   if (result != nullptr) {
-    statements_stack_.back().statements_->append(statement);
+    statements_stack_.back().statements_.emplace_back(statement);
   }
   return result;
 }
 
 ast::Statement* FunctionEmitter::LastStatement() {
   assert(!statements_stack_.empty());
-  auto* statement_list = statements_stack_.back().statements_;
-  assert(!statement_list->empty());
-  return statement_list->last();
+  auto& statement_list = statements_stack_.back().statements_;
+  assert(!statement_list.empty());
+  return statement_list.back();
 }
 
 bool FunctionEmitter::Emit() {
@@ -742,14 +739,15 @@ bool FunctionEmitter::Emit() {
                   << statements_stack_.size();
   }
 
-  auto* body = statements_stack_[0].statements_;
+  auto& statements = statements_stack_[0].statements_;
+  auto* body = create<ast::BlockStatement>(Source{}, statements);
   ast_module_.AddFunction(create<ast::Function>(
       decl.source, decl.name, std::move(decl.params), decl.return_type, body,
       std::move(decl.decorations)));
 
   // Maintain the invariant by repopulating the one and only element.
   statements_stack_.clear();
-  PushNewStatementBlock(constructs_[0].get(), 0, nullptr, nullptr, nullptr);
+  PushNewStatementBlock(constructs_[0].get(), 0, nullptr, nullptr);
 
   return success();
 }
@@ -1937,11 +1935,12 @@ bool FunctionEmitter::EmitBasicBlock(const BlockInfo& block_info) {
   // Close off previous constructs.
   while (!statements_stack_.empty() &&
          (statements_stack_.back().end_id_ == block_info.id)) {
-    StatementBlock& sb = statements_stack_.back();
-    if (sb.completion_action_ != nullptr) {
-      sb.completion_action_();
-    }
+    auto action{std::move(statements_stack_.back().completion_action_)};
+    auto statements{std::move(statements_stack_.back().statements_)};
     statements_stack_.pop_back();
+    if (action != nullptr) {
+      action(statements);
+    }
   }
   if (statements_stack_.empty()) {
     return Fail() << "internal error: statements stack empty at block "
@@ -2140,7 +2139,6 @@ bool FunctionEmitter::EmitIfStart(const BlockInfo& block_info) {
   const auto condition_id =
       block_info.basic_block->terminator()->GetSingleWordInOperand(0);
   auto* cond = MakeExpression(condition_id).expr;
-  auto* body = create<ast::BlockStatement>(Source{});
 
   // Generate the code for the condition.
   // Use the IfBuilder to create the if-statement. The IfBuilder is constructed
@@ -2151,31 +2149,25 @@ bool FunctionEmitter::EmitIfStart(const BlockInfo& block_info) {
   // ast::BlockStatement.
   struct IfBuilder {
     IfBuilder(ast::Module* mod,
-              StatementBlock& statement_block,
-              tint::ast::Expression* cond,
-              ast::BlockStatement* body)
-        : mod_(mod),
-          dst_block_(statement_block.statements_),
-          dst_block_insertion_point_(statement_block.statements_->size()),
-          cond_(cond),
-          body_(body) {}
+              StatementsStack* statements_stack,
+              tint::ast::Expression* cond)
+        : mod_(mod), statements_stack_(statements_stack), cond_(cond) {}
 
     ~IfBuilder() {
-      dst_block_->insert(
-          dst_block_insertion_point_,
+      assert(body_ != nullptr);
+      statements_stack_->back().statements_.emplace_back(
           mod_->create<ast::IfStatement>(Source{}, cond_, body_, else_stmts_));
     }
 
     ast::Module* mod_;
-    ast::BlockStatement* dst_block_;
-    size_t dst_block_insertion_point_;
+    StatementsStack* statements_stack_;
     tint::ast::Expression* cond_;
     ast::BlockStatement* body_;
     ast::ElseStatementList else_stmts_;
   };
 
-  auto if_builder = std::make_shared<IfBuilder>(
-      &ast_module_, statements_stack_.back(), cond, body);
+  auto if_builder =
+      std::make_shared<IfBuilder>(&ast_module_, &statements_stack_, cond);
 
   // Compute the block IDs that should end the then-clause and the else-clause.
 
@@ -2215,14 +2207,13 @@ bool FunctionEmitter::EmitIfStart(const BlockInfo& block_info) {
   // But make sure we do it in the right order.
   auto push_else = [this, if_builder, else_end, construct]() {
     // Push the else clause onto the stack first.
-    auto* else_body = create<ast::BlockStatement>(Source{});
     PushNewStatementBlock(
-        construct, else_end, else_body, nullptr,
-        [this, if_builder, else_body]() {
+        construct, else_end, nullptr, [=](const ast::StatementList& stmts) {
           // Only set the else-clause if there are statements to fill it.
-          if (!else_body->empty()) {
+          if (!stmts.empty()) {
             // The "else" consists of the statement list from the top of
             // statements stack, without an elseif condition.
+            auto* else_body = create<ast::BlockStatement>(Source{}, stmts);
             if_builder->else_stmts_.emplace_back(
                 create<ast::ElseStatement>(Source{}, nullptr, else_body));
           }
@@ -2263,7 +2254,10 @@ bool FunctionEmitter::EmitIfStart(const BlockInfo& block_info) {
     }
 
     // Push the then clause onto the stack.
-    PushNewStatementBlock(construct, then_end, body, nullptr, [if_builder] {});
+    PushNewStatementBlock(
+        construct, then_end, nullptr, [=](const ast::StatementList& stmts) {
+          if_builder->body_ = create<ast::BlockStatement>(Source{}, stmts);
+        });
   }
 
   return success();
@@ -2288,7 +2282,7 @@ bool FunctionEmitter::EmitSwitchStart(const BlockInfo& block_info) {
   // Grab a pointer to the case list.  It will get buried in the statement block
   // stack.
   auto* cases = &(swch->body());
-  PushNewStatementBlock(construct, construct->end_id, nullptr, cases, nullptr);
+  PushNewStatementBlock(construct, construct->end_id, cases, nullptr);
 
   // We will push statement-blocks onto the stack to gather the statements in
   // the default clause and cases clauses. Determine the list of blocks
@@ -2355,18 +2349,21 @@ bool FunctionEmitter::EmitSwitchStart(const BlockInfo& block_info) {
     const auto end_id = (i + 1 < clause_heads.size()) ? clause_heads[i + 1]->id
                                                       : construct->end_id;
 
-    // Create the case clause.  Temporarily put it in the wrong order
-    // on the case statement list.
-    auto* body = create<ast::BlockStatement>(Source{});
-    cases->emplace_back(create<ast::CaseStatement>(Source{}, selectors, body));
-
-    PushNewStatementBlock(construct, end_id, body, nullptr, nullptr);
+    // Create the case clause.
+    PushNewStatementBlock(
+        construct, end_id, nullptr, [=](const ast::StatementList& stmts) {
+          auto* body = create<ast::BlockStatement>(Source{}, stmts);
+          cases->emplace_back(
+              create<ast::CaseStatement>(Source{}, selectors, body));
+        });
 
     if ((default_info == clause_heads[i]) && has_selectors &&
         construct->ContainsPos(default_info->pos)) {
       // Generate a default clause with a just fallthrough.
-      auto* stmts = create<ast::BlockStatement>(Source{});
-      stmts->append(create<ast::FallthroughStatement>(Source{}));
+      auto* stmts = create<ast::BlockStatement>(
+          Source{}, ast::StatementList{
+                        create<ast::FallthroughStatement>(Source{}),
+                    });
       auto* case_stmt =
           create<ast::CaseStatement>(Source{}, ast::CaseSelectorList{}, stmts);
       cases->emplace_back(case_stmt);
@@ -2385,10 +2382,12 @@ bool FunctionEmitter::EmitSwitchStart(const BlockInfo& block_info) {
 }
 
 bool FunctionEmitter::EmitLoopStart(const Construct* construct) {
-  auto* body = create<ast::BlockStatement>(Source{});
-  AddStatement(create<ast::LoopStatement>(
-      Source{}, body, create<ast::BlockStatement>(Source{})));
-  PushNewStatementBlock(construct, construct->end_id, body, nullptr, nullptr);
+  PushNewStatementBlock(
+      construct, construct->end_id, nullptr,
+      [this](const ast::StatementList& stmts) {
+        AddStatement(create<ast::LoopStatement>(
+            Source{}, create<ast::BlockStatement>(Source{}, stmts), nullptr));
+      });
   return success();
 }
 
@@ -2401,8 +2400,13 @@ bool FunctionEmitter::EmitContinuingStart(const Construct* construct) {
     return Fail() << "internal error: starting continue construct, "
                      "expected loop on top of stack";
   }
-  PushNewStatementBlock(construct, construct->end_id, loop->continuing(),
-                        nullptr, nullptr);
+  PushNewStatementBlock(construct, construct->end_id, nullptr,
+                        [=](const ast::StatementList&) {
+                          // loop->set_continuing();
+                          // auto* continuing =
+                          //     create<ast::BlockStatement>(Source{},
+                          //     ast::StatementList{});
+                        });
 
   return success();
 }
@@ -2586,17 +2590,20 @@ ast::Statement* FunctionEmitter::MakeSimpleIf(ast::Expression* condition,
   }
   ast::ElseStatementList else_stmts;
   if (else_stmt != nullptr) {
-    auto* stmts = create<ast::BlockStatement>(Source{});
-    stmts->append(else_stmt);
+    auto* stmts = create<ast::BlockStatement>(Source{}, ast::StatementList{
+                                                            else_stmt,
+                                                        });
     else_stmts.emplace_back(
         create<ast::ElseStatement>(Source{}, nullptr, stmts));
   }
-  auto* if_block = create<ast::BlockStatement>(Source{});
+  ast::StatementList if_stmts;
+  if (then_stmt != nullptr) {
+    if_stmts.emplace_back(then_stmt);
+  }
+  auto* if_block = create<ast::BlockStatement>(Source{}, if_stmts);
   auto* if_stmt =
       create<ast::IfStatement>(Source{}, condition, if_block, else_stmts);
-  if (then_stmt != nullptr) {
-    if_block->append(then_stmt);
-  }
+
   return if_stmt;
 }
 

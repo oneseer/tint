@@ -42,7 +42,8 @@ TEST_F(FunctionTest, Creation) {
   auto* var = params[0];
 
   Function f(Source{}, "func", params, &void_type,
-             create<BlockStatement>(Source{}), FunctionDecorationList{});
+             create<BlockStatement>(Source{}, StatementList{}),
+             FunctionDecorationList{});
   EXPECT_EQ(f.name(), "func");
   ASSERT_EQ(f.params().size(), 1u);
   EXPECT_EQ(f.return_type(), &void_type);
@@ -59,7 +60,8 @@ TEST_F(FunctionTest, Creation_WithSource) {
                                     ast::VariableDecorationList{}));
 
   Function f(Source{Source::Location{20, 2}}, "func", params, &void_type,
-             create<BlockStatement>(Source{}), FunctionDecorationList{});
+             create<BlockStatement>(Source{}, StatementList{}),
+             FunctionDecorationList{});
   auto src = f.source();
   EXPECT_EQ(src.range.begin.line, 20u);
   EXPECT_EQ(src.range.begin.column, 2u);
@@ -72,7 +74,8 @@ TEST_F(FunctionTest, AddDuplicateReferencedVariables) {
   Variable v(Source{}, "var", StorageClass::kInput, &i32, false, nullptr,
              ast::VariableDecorationList{});
   Function f(Source{}, "func", VariableList{}, &void_type,
-             create<BlockStatement>(Source{}), FunctionDecorationList{});
+             create<BlockStatement>(Source{}, StatementList{}),
+             FunctionDecorationList{});
 
   f.add_referenced_module_variable(&v);
   ASSERT_EQ(f.referenced_module_variables().size(), 1u);
@@ -117,7 +120,8 @@ TEST_F(FunctionTest, GetReferenceLocations) {
       });
 
   Function f(Source{}, "func", VariableList{}, &void_type,
-             create<BlockStatement>(Source{}), FunctionDecorationList{});
+             create<BlockStatement>(Source{}, StatementList{}),
+             FunctionDecorationList{});
 
   f.add_referenced_module_variable(loc1);
   f.add_referenced_module_variable(builtin1);
@@ -162,7 +166,8 @@ TEST_F(FunctionTest, GetReferenceBuiltins) {
       });
 
   Function f(Source{}, "func", VariableList{}, &void_type,
-             create<BlockStatement>(Source{}), FunctionDecorationList{});
+             create<BlockStatement>(Source{}, StatementList{}),
+             FunctionDecorationList{});
 
   f.add_referenced_module_variable(loc1);
   f.add_referenced_module_variable(builtin1);
@@ -181,7 +186,8 @@ TEST_F(FunctionTest, GetReferenceBuiltins) {
 TEST_F(FunctionTest, AddDuplicateEntryPoints) {
   type::Void void_type;
   Function f(Source{}, "func", VariableList{}, &void_type,
-             create<BlockStatement>(Source{}), FunctionDecorationList{});
+             create<BlockStatement>(Source{}, StatementList{}),
+             FunctionDecorationList{});
 
   f.add_ancestor_entry_point("main");
   ASSERT_EQ(1u, f.ancestor_entry_points().size());
@@ -201,9 +207,10 @@ TEST_F(FunctionTest, IsValid) {
                                     false, nullptr,
                                     ast::VariableDecorationList{}));
 
-  auto* body = create<BlockStatement>(Source{});
-  body->append(create<DiscardStatement>(Source{}));
-
+  auto* body =
+      create<BlockStatement>(Source{}, StatementList{
+                                           create<DiscardStatement>(Source{}),
+                                       });
   Function f(Source{}, "func", params, &void_type, body,
              FunctionDecorationList{});
   EXPECT_TRUE(f.IsValid());
@@ -218,7 +225,8 @@ TEST_F(FunctionTest, IsValid_EmptyName) {
                                     false, nullptr,
                                     ast::VariableDecorationList{}));
 
-  Function f(Source{}, "", params, &void_type, create<BlockStatement>(Source{}),
+  Function f(Source{}, "", params, &void_type,
+             create<BlockStatement>(Source{}, StatementList{}),
              FunctionDecorationList{});
   EXPECT_FALSE(f.IsValid());
 }
@@ -232,7 +240,8 @@ TEST_F(FunctionTest, IsValid_MissingReturnType) {
                                     ast::VariableDecorationList{}));
 
   Function f(Source{}, "func", params, nullptr,
-             create<BlockStatement>(Source{}), FunctionDecorationList{});
+             create<BlockStatement>(Source{}, StatementList{}),
+             FunctionDecorationList{});
   EXPECT_FALSE(f.IsValid());
 }
 
@@ -247,7 +256,8 @@ TEST_F(FunctionTest, IsValid_NullParam) {
   params.push_back(nullptr);
 
   Function f(Source{}, "func", params, &void_type,
-             create<BlockStatement>(Source{}), FunctionDecorationList{});
+             create<BlockStatement>(Source{}, StatementList{}),
+             FunctionDecorationList{});
   EXPECT_FALSE(f.IsValid());
 }
 
@@ -260,7 +270,8 @@ TEST_F(FunctionTest, IsValid_InvalidParam) {
                                     ast::VariableDecorationList{}));
 
   Function f(Source{}, "func", params, &void_type,
-             create<BlockStatement>(Source{}), FunctionDecorationList{});
+             create<BlockStatement>(Source{}, StatementList{}),
+             FunctionDecorationList{});
   EXPECT_FALSE(f.IsValid());
 }
 
@@ -273,10 +284,11 @@ TEST_F(FunctionTest, IsValid_NullBodyStatement) {
                                     false, nullptr,
                                     ast::VariableDecorationList{}));
 
-  auto* body = create<BlockStatement>(Source{});
-  body->append(create<DiscardStatement>(Source{}));
-  body->append(nullptr);
-
+  auto* body =
+      create<BlockStatement>(Source{}, StatementList{
+                                           create<DiscardStatement>(Source{}),
+                                           nullptr,
+                                       });
   Function f(Source{}, "func", params, &void_type, body,
              FunctionDecorationList{});
 
@@ -292,10 +304,11 @@ TEST_F(FunctionTest, IsValid_InvalidBodyStatement) {
                                     false, nullptr,
                                     ast::VariableDecorationList{}));
 
-  auto* body = create<BlockStatement>(Source{});
-  body->append(create<DiscardStatement>(Source{}));
-  body->append(nullptr);
-
+  auto* body =
+      create<BlockStatement>(Source{}, StatementList{
+                                           create<DiscardStatement>(Source{}),
+                                           nullptr,
+                                       });
   Function f(Source{}, "func", params, &void_type, body,
              FunctionDecorationList{});
   EXPECT_FALSE(f.IsValid());
@@ -305,9 +318,10 @@ TEST_F(FunctionTest, ToStr) {
   type::Void void_type;
   type::I32 i32;
 
-  auto* body = create<BlockStatement>(Source{});
-  body->append(create<DiscardStatement>(Source{}));
-
+  auto* body =
+      create<BlockStatement>(Source{}, StatementList{
+                                           create<DiscardStatement>(Source{}),
+                                       });
   Function f(Source{}, "func", {}, &void_type, body, FunctionDecorationList{});
 
   std::ostringstream out;
@@ -324,9 +338,10 @@ TEST_F(FunctionTest, ToStr_WithDecoration) {
   type::Void void_type;
   type::I32 i32;
 
-  auto* body = create<BlockStatement>(Source{});
-  body->append(create<DiscardStatement>(Source{}));
-
+  auto* body =
+      create<BlockStatement>(Source{}, StatementList{
+                                           create<DiscardStatement>(Source{}),
+                                       });
   Function f(
       Source{}, "func", {}, &void_type, body,
       FunctionDecorationList{create<WorkgroupDecoration>(2, 4, 6, Source{})});
@@ -351,9 +366,10 @@ TEST_F(FunctionTest, ToStr_WithParams) {
                                     false, nullptr,
                                     ast::VariableDecorationList{}));
 
-  auto* body = create<BlockStatement>(Source{});
-  body->append(create<DiscardStatement>(Source{}));
-
+  auto* body =
+      create<BlockStatement>(Source{}, StatementList{
+                                           create<DiscardStatement>(Source{}),
+                                       });
   Function f(Source{}, "func", params, &void_type, body,
              FunctionDecorationList{});
 
@@ -376,7 +392,8 @@ TEST_F(FunctionTest, ToStr_WithParams) {
 TEST_F(FunctionTest, TypeName) {
   type::Void void_type;
 
-  Function f(Source{}, "func", {}, &void_type, create<BlockStatement>(Source{}),
+  Function f(Source{}, "func", {}, &void_type,
+             create<BlockStatement>(Source{}, StatementList{}),
              FunctionDecorationList{});
   EXPECT_EQ(f.type_name(), "__func__void");
 }
@@ -395,7 +412,8 @@ TEST_F(FunctionTest, TypeName_WithParams) {
                                     ast::VariableDecorationList{}));
 
   Function f(Source{}, "func", params, &void_type,
-             create<BlockStatement>(Source{}), FunctionDecorationList{});
+             create<BlockStatement>(Source{}, StatementList{}),
+             FunctionDecorationList{});
   EXPECT_EQ(f.type_name(), "__func__void__i32__f32");
 }
 
@@ -403,9 +421,8 @@ TEST_F(FunctionTest, GetLastStatement) {
   type::Void void_type;
 
   VariableList params;
-  auto* body = create<BlockStatement>(Source{});
   auto* stmt = create<DiscardStatement>(Source{});
-  body->append(stmt);
+  auto* body = create<BlockStatement>(Source{}, StatementList{stmt});
   Function f(Source{}, "func", params, &void_type, body,
              FunctionDecorationList{});
 
@@ -416,7 +433,7 @@ TEST_F(FunctionTest, GetLastStatement_nullptr) {
   type::Void void_type;
 
   VariableList params;
-  auto* body = create<BlockStatement>(Source{});
+  auto* body = create<BlockStatement>(Source{}, StatementList{});
   Function f(Source{}, "func", params, &void_type, body,
              FunctionDecorationList{});
 
@@ -425,7 +442,8 @@ TEST_F(FunctionTest, GetLastStatement_nullptr) {
 
 TEST_F(FunctionTest, WorkgroupSize_NoneSet) {
   type::Void void_type;
-  Function f(Source{}, "f", {}, &void_type, create<BlockStatement>(Source{}),
+  Function f(Source{}, "f", {}, &void_type,
+             create<BlockStatement>(Source{}, StatementList{}),
              FunctionDecorationList{});
   uint32_t x = 0;
   uint32_t y = 0;
@@ -438,7 +456,8 @@ TEST_F(FunctionTest, WorkgroupSize_NoneSet) {
 
 TEST_F(FunctionTest, WorkgroupSize) {
   type::Void void_type;
-  Function f(Source{}, "f", {}, &void_type, create<BlockStatement>(Source{}),
+  Function f(Source{}, "f", {}, &void_type,
+             create<BlockStatement>(Source{}, StatementList{}),
              {create<WorkgroupDecoration>(2u, 4u, 6u, Source{})});
 
   uint32_t x = 0;
