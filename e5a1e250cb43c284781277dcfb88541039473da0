@@ -46,6 +46,30 @@
       },
       "revId": "e5a1e250cb43c284781277dcfb88541039473da0",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84b85a79_53859578",
+        "filename": "src/ast/function.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-12-10T18:19:58Z",
+      "side": 1,
+      "message": "Means symbols will forever accumulate between transform runs, but works for me.",
+      "parentUuid": "e1fe98e9_43e26bdf",
+      "range": {
+        "startLine": 241,
+        "startChar": 28,
+        "endLine": 241,
+        "endChar": 35
+      },
+      "revId": "e5a1e250cb43c284781277dcfb88541039473da0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
