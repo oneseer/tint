@@ -70,6 +70,30 @@
       },
       "revId": "e5a1e250cb43c284781277dcfb88541039473da0",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf475b82_8bfe109a",
+        "filename": "src/ast/function.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-12-10T18:23:00Z",
+      "side": 1,
+      "message": "Yup, but I don\u0027t necessarily see us creating that many new names during transform runs, so probably OK for now. If we find we use too much memory we can deal with it then.",
+      "parentUuid": "84b85a79_53859578",
+      "range": {
+        "startLine": 241,
+        "startChar": 28,
+        "endLine": 241,
+        "endChar": 35
+      },
+      "revId": "e5a1e250cb43c284781277dcfb88541039473da0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
