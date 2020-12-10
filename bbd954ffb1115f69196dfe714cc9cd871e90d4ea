@@ -74,6 +74,24 @@
       "message": "This seems wrong?",
       "revId": "bbd954ffb1115f69196dfe714cc9cd871e90d4ea",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "541be676_a15820da",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2095,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-12-10T14:39:03Z",
+      "side": 1,
+      "message": "Will fix.",
+      "parentUuid": "95f984a9_0516195d",
+      "revId": "bbd954ffb1115f69196dfe714cc9cd871e90d4ea",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
