@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a90e60f_2208eb6b",
+        "filename": "src/ast/function.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-12-10T18:02:42Z",
+      "side": 1,
+      "message": "Humm, this is a bit dodge. I appreciate you need the symbol table to duplicate the symbol to the target module, which we don\u0027t have to hand currently.\nMy fear is that if we create a new symbol while cloning, all the indices are going to go out of whack. I think we\u0027re going to have to include the source module as well as the target in the CloneContext. Could we fix up these Clone functions to `ctx-\u003eClone(symbol_)`, even if its a passthrough (like Source)?",
+      "range": {
+        "startLine": 241,
+        "startChar": 28,
+        "endLine": 241,
+        "endChar": 35
+      },
+      "revId": "e5a1e250cb43c284781277dcfb88541039473da0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
