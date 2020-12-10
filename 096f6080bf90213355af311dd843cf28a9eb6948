@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9cf514ee_f328c5e5",
+        "filename": "src/transform/first_index_offset.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-12-10T13:55:01Z",
+      "side": 1,
+      "message": "Note, I\u0027m not bothering with any scoping here as the builtins need to be global, and shadowing is illegal, right?",
+      "range": {
+        "startLine": 126,
+        "startChar": 12,
+        "endLine": 126,
+        "endChar": 27
+      },
+      "revId": "096f6080bf90213355af311dd843cf28a9eb6948",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
