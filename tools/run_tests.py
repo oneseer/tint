@@ -201,19 +201,20 @@ class TestRunner:
             test_prog = os.path.abspath(
                 os.path.join(self.options.build_dir, 'tint'))
             if not os.path.isfile(test_prog):
-                print("Cannot find test program {}".format(test_prog))
+                print("Cannot find test program here 1:{}".format(test_prog))
                 return 1
 
             self.options.test_prog_path = test_prog
 
         if not os.path.isfile(self.options.test_prog_path):
-            print("Cannot find test program '{}'".format(
+            print("Cannot find test program here 2:'{}'".format(
                 self.options.test_prog_path))
             return 1
 
         input_file_re = re.compile('^.+[\.]wgsl')
         self.test_cases = []
 
+        print self.options.build_dir
         if self.args:
             for filename in self.args:
                 input_path = os.path.join(self.options.test_dir, filename)
