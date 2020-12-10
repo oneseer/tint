@@ -43,6 +43,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6ee0cbe5_e242f141",
+        "filename": "src/writer/hlsl/generator_impl_intrinsic_texture_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-12-10T14:38:44Z",
+      "side": 1,
+      "message": "https://docs.microsoft.com/en-us/windows/win32/direct3dhlsl/sm5-object-rwtexture3d-operatorindex",
+      "parentUuid": "5aa1f93c_23990a50",
+      "revId": "bbd954ffb1115f69196dfe714cc9cd871e90d4ea",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "95f984a9_0516195d",
         "filename": "src/writer/spirv/builder.cc",
         "patchSetId": 4
