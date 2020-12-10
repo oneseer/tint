@@ -3,6 +3,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3eb6472f_80496c59",
+        "filename": "src/transform/first_index_offset.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-12-10T14:31:27Z",
+      "side": 1,
+      "message": "Can this just `return if transform_already_applied` ?",
+      "revId": "096f6080bf90213355af311dd843cf28a9eb6948",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1aadd6bc_27d63966",
+        "filename": "src/transform/first_index_offset.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-12-10T14:31:27Z",
+      "side": 1,
+      "message": "What does `nullptr` mean here, it will just use the old node cloned without a transform?",
+      "revId": "096f6080bf90213355af311dd843cf28a9eb6948",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9cf514ee_f328c5e5",
         "filename": "src/transform/first_index_offset.cc",
         "patchSetId": 1
@@ -20,6 +54,47 @@
         "endLine": 126,
         "endChar": 27
       },
+      "revId": "096f6080bf90213355af311dd843cf28a9eb6948",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b15cf689_90bc85da",
+        "filename": "src/transform/first_index_offset.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-12-10T14:31:27Z",
+      "side": 1,
+      "message": "Yup, no shadowing and module scoped builtins.",
+      "parentUuid": "9cf514ee_f328c5e5",
+      "range": {
+        "startLine": 126,
+        "startChar": 12,
+        "endLine": 126,
+        "endChar": 27
+      },
+      "revId": "096f6080bf90213355af311dd843cf28a9eb6948",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "047b0b2d_23808837",
+        "filename": "src/transform/first_index_offset_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-12-10T14:31:27Z",
+      "side": 1,
+      "message": "I don\u0027t think this is needed. We want to be using `vert_idx` here as we just calculated it above. It seems that, for some reason, the `vert_idx` variable is getting stuff into it\u0027s own block?\n\nThe problem with this is that we aren\u0027t initializing `tint_first_index_offset_vert_idx` isn\u0027t initialized as needed.",
       "revId": "096f6080bf90213355af311dd843cf28a9eb6948",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
