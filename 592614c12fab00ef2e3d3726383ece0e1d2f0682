@@ -51,6 +51,24 @@
       "parentUuid": "08ba96cc_28ccac62",
       "revId": "592614c12fab00ef2e3d3726383ece0e1d2f0682",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "324fb4c2_1d82b3af",
+        "filename": "src/transform/bound_array_accessors.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1001736
+      },
+      "writtenOn": "2020-12-10T18:18:17Z",
+      "side": 1,
+      "message": "I completely agree. So the plan is in writing - I intent to make ast::Builder::create\u003cT\u003e() add the source as the first parameter if it isn\u0027t already provided. This injected source will come from a field of the builder, so we can update the source location when we want to, and have all future ASTs use that.",
+      "parentUuid": "96c5084d_de9fd5bb",
+      "revId": "592614c12fab00ef2e3d3726383ece0e1d2f0682",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
