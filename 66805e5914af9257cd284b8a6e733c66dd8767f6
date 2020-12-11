@@ -34,6 +34,23 @@
       "parentUuid": "ac301149_df55e4df",
       "revId": "66805e5914af9257cd284b8a6e733c66dd8767f6",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2be97627_9a1bbb4d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-12-11T15:21:40Z",
+      "side": 1,
+      "message": "I\u0027ve got https://dawn-review.googlesource.com/c/tint/+/35540 out.\nIt had tests, which this one lacks.  Suggest submitting that one instead.",
+      "revId": "66805e5914af9257cd284b8a6e733c66dd8767f6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
