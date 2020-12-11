@@ -249,7 +249,8 @@ ast::VariableDeclStatement* FirstIndexOffset::CreateFirstIndexOffset(
     const std::string& field_name,
     ast::Variable* buffer_var,
     ast::Module* mod) {
-  auto* buffer = mod->create<ast::IdentifierExpression>(buffer_var->name());
+  auto* buffer = mod->create<ast::IdentifierExpression>(
+      mod->RegisterSymbol(buffer_var->name()), buffer_var->name());
   auto* var = mod->create<ast::Variable>(Source{}, original_name,
                                          ast::StorageClass::kNone,
                                          mod->create<ast::type::U32>());
@@ -257,9 +258,12 @@ ast::VariableDeclStatement* FirstIndexOffset::CreateFirstIndexOffset(
   var->set_is_const(true);
   var->set_constructor(mod->create<ast::BinaryExpression>(
       ast::BinaryOp::kAdd,
-      mod->create<ast::IdentifierExpression>(kIndexOffsetPrefix + var->name()),
+      mod->create<ast::IdentifierExpression>(
+          mod->RegisterSymbol(kIndexOffsetPrefix + var->name()),
+          kIndexOffsetPrefix + var->name()),
       mod->create<ast::MemberAccessorExpression>(
-          buffer, mod->create<ast::IdentifierExpression>(field_name))));
+          buffer, mod->create<ast::IdentifierExpression>(
+                      mod->RegisterSymbol(field_name), field_name))));
   return mod->create<ast::VariableDeclStatement>(var);
 }
 

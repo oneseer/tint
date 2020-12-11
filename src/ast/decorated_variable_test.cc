@@ -117,7 +117,8 @@ TEST_F(DecoratedVariableTest, to_str) {
   type::F32 t;
   auto* var = create<Variable>(Source{}, "my_var", StorageClass::kFunction, &t);
   DecoratedVariable dv(var);
-  dv.set_constructor(create<IdentifierExpression>("expr"));
+  dv.set_constructor(
+      create<IdentifierExpression>(mod.RegisterSymbol("expr"), "expr"));
 
   VariableDecorationList decos;
   decos.push_back(create<BindingDecoration>(2, Source{}));
@@ -126,7 +127,7 @@ TEST_F(DecoratedVariableTest, to_str) {
   dv.set_decorations(decos);
   std::ostringstream out;
   dv.to_str(out, 2);
-  EXPECT_EQ(out.str(), R"(  DecoratedVariable{
+  EXPECT_EQ(demangle(out.str()), R"(  DecoratedVariable{
     Decorations{
       BindingDecoration{2}
       SetDecoration{1}

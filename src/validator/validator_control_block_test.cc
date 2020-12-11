@@ -48,8 +48,8 @@ TEST_F(ValidateControlBlockTest, SwitchSelectorExpressionNoneIntegerType_Fail) {
   var->set_constructor(create<ast::ScalarConstructorExpression>(
       create<ast::SintLiteral>(&f32, 3.14f)));
 
-  auto* cond =
-      create<ast::IdentifierExpression>(Source{Source::Location{12, 34}}, "a");
+  auto* cond = create<ast::IdentifierExpression>(
+      Source{Source::Location{12, 34}}, mod()->RegisterSymbol("a"), "a");
   ast::CaseSelectorList default_csl;
   auto* block_default = create<ast::BlockStatement>();
   ast::CaseStatementList body;
@@ -77,7 +77,8 @@ TEST_F(ValidateControlBlockTest, SwitchWithoutDefault_Fail) {
   var->set_constructor(create<ast::ScalarConstructorExpression>(
       create<ast::SintLiteral>(&i32, 2)));
 
-  auto* cond = create<ast::IdentifierExpression>("a");
+  auto* cond =
+      create<ast::IdentifierExpression>(mod()->RegisterSymbol("a"), "a");
   ast::CaseSelectorList csl;
   csl.push_back(create<ast::SintLiteral>(&i32, 1));
   ast::CaseStatementList body;
@@ -110,7 +111,8 @@ TEST_F(ValidateControlBlockTest, SwitchWithTwoDefault_Fail) {
       create<ast::SintLiteral>(&i32, 2)));
 
   ast::CaseStatementList switch_body;
-  auto* cond = create<ast::IdentifierExpression>("a");
+  auto* cond =
+      create<ast::IdentifierExpression>(mod()->RegisterSymbol("a"), "a");
 
   ast::CaseSelectorList default_csl_1;
   auto* block_default_1 = create<ast::BlockStatement>();
@@ -154,7 +156,8 @@ TEST_F(ValidateControlBlockTest,
       create<ast::SintLiteral>(&i32, 2)));
 
   ast::CaseStatementList switch_body;
-  auto* cond = create<ast::IdentifierExpression>("a");
+  auto* cond =
+      create<ast::IdentifierExpression>(mod()->RegisterSymbol("a"), "a");
 
   ast::CaseSelectorList csl;
   csl.push_back(create<ast::UintLiteral>(&u32, 1));
@@ -191,7 +194,8 @@ TEST_F(ValidateControlBlockTest,
       create<ast::UintLiteral>(&u32, 2)));
 
   ast::CaseStatementList switch_body;
-  auto* cond = create<ast::IdentifierExpression>("a");
+  auto* cond =
+      create<ast::IdentifierExpression>(mod()->RegisterSymbol("a"), "a");
 
   ast::CaseSelectorList csl;
   csl.push_back(create<ast::SintLiteral>(&i32, -1));
@@ -227,7 +231,8 @@ TEST_F(ValidateControlBlockTest, NonUniqueCaseSelectorValueUint_Fail) {
       create<ast::UintLiteral>(&u32, 3)));
 
   ast::CaseStatementList switch_body;
-  auto* cond = create<ast::IdentifierExpression>("a");
+  auto* cond =
+      create<ast::IdentifierExpression>(mod()->RegisterSymbol("a"), "a");
 
   ast::CaseSelectorList csl_1;
   csl_1.push_back(create<ast::UintLiteral>(&u32, 0));
@@ -269,7 +274,8 @@ TEST_F(ValidateControlBlockTest, NonUniqueCaseSelectorValueSint_Fail) {
       create<ast::SintLiteral>(&i32, 2)));
 
   ast::CaseStatementList switch_body;
-  auto* cond = create<ast::IdentifierExpression>("a");
+  auto* cond =
+      create<ast::IdentifierExpression>(mod()->RegisterSymbol("a"), "a");
 
   ast::CaseSelectorList csl_1;
   csl_1.push_back(create<ast::SintLiteral>(&i32, 10));
@@ -310,7 +316,8 @@ TEST_F(ValidateControlBlockTest, LastClauseLastStatementIsFallthrough_Fail) {
   var->set_constructor(create<ast::ScalarConstructorExpression>(
       create<ast::SintLiteral>(&i32, 2)));
 
-  auto* cond = create<ast::IdentifierExpression>("a");
+  auto* cond =
+      create<ast::IdentifierExpression>(mod()->RegisterSymbol("a"), "a");
   ast::CaseSelectorList default_csl;
   auto* block_default = create<ast::BlockStatement>();
   block_default->append(
@@ -341,7 +348,8 @@ TEST_F(ValidateControlBlockTest, SwitchCase_Pass) {
   var->set_constructor(create<ast::ScalarConstructorExpression>(
       create<ast::SintLiteral>(&i32, 2)));
 
-  auto* cond = create<ast::IdentifierExpression>("a");
+  auto* cond =
+      create<ast::IdentifierExpression>(mod()->RegisterSymbol("a"), "a");
   ast::CaseSelectorList default_csl;
   auto* block_default = create<ast::BlockStatement>();
   ast::CaseStatementList body;
@@ -375,7 +383,8 @@ TEST_F(ValidateControlBlockTest, SwitchCaseAlias_Pass) {
   var->set_constructor(create<ast::ScalarConstructorExpression>(
       create<ast::SintLiteral>(&u32, 2)));
 
-  auto* cond = create<ast::IdentifierExpression>("a");
+  auto* cond =
+      create<ast::IdentifierExpression>(mod()->RegisterSymbol("a"), "a");
   ast::CaseSelectorList default_csl;
   auto* block_default = create<ast::BlockStatement>();
   ast::CaseStatementList body;

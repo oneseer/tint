@@ -86,8 +86,10 @@ TEST_F(HlslGeneratorImplTest_Loop, Emit_LoopNestedWithContinuing) {
   body = create<ast::BlockStatement>();
   body->append(inner);
 
-  auto* lhs = create<ast::IdentifierExpression>("lhs");
-  auto* rhs = create<ast::IdentifierExpression>("rhs");
+  auto* lhs =
+      create<ast::IdentifierExpression>(mod.RegisterSymbol("lhs"), "lhs");
+  auto* rhs =
+      create<ast::IdentifierExpression>(mod.RegisterSymbol("rhs"), "rhs");
 
   continuing = create<ast::BlockStatement>();
   continuing->append(create<ast::AssignmentStatement>(lhs, rhs));
@@ -154,8 +156,10 @@ TEST_F(HlslGeneratorImplTest_Loop, Emit_LoopWithVarUsedInContinuing) {
   body->append(create<ast::VariableDeclStatement>(create<ast::Variable>(
       Source{}, "other", ast::StorageClass::kFunction, &f32)));
 
-  auto* lhs = create<ast::IdentifierExpression>("lhs");
-  auto* rhs = create<ast::IdentifierExpression>("rhs");
+  auto* lhs =
+      create<ast::IdentifierExpression>(mod.RegisterSymbol("lhs"), "lhs");
+  auto* rhs =
+      create<ast::IdentifierExpression>(mod.RegisterSymbol("rhs"), "rhs");
 
   auto* continuing = create<ast::BlockStatement>();
   continuing->append(create<ast::AssignmentStatement>(lhs, rhs));

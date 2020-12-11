@@ -44,7 +44,7 @@ TEST_F(BuilderTest, Block) {
   outer.append(create<ast::VariableDeclStatement>(create<ast::Variable>(
       Source{}, "var", ast::StorageClass::kFunction, &f32)));
   outer.append(create<ast::AssignmentStatement>(
-      create<ast::IdentifierExpression>("var"),
+      create<ast::IdentifierExpression>(mod->RegisterSymbol("var"), "var"),
       create<ast::ScalarConstructorExpression>(
           create<ast::FloatLiteral>(&f32, 1.0f))));
 
@@ -52,13 +52,13 @@ TEST_F(BuilderTest, Block) {
   inner->append(create<ast::VariableDeclStatement>(create<ast::Variable>(
       Source{}, "var", ast::StorageClass::kFunction, &f32)));
   inner->append(create<ast::AssignmentStatement>(
-      create<ast::IdentifierExpression>("var"),
+      create<ast::IdentifierExpression>(mod->RegisterSymbol("var"), "var"),
       create<ast::ScalarConstructorExpression>(
           create<ast::FloatLiteral>(&f32, 2.0f))));
 
   outer.append(inner);
   outer.append(create<ast::AssignmentStatement>(
-      create<ast::IdentifierExpression>("var"),
+      create<ast::IdentifierExpression>(mod->RegisterSymbol("var"), "var"),
       create<ast::ScalarConstructorExpression>(
           create<ast::FloatLiteral>(&f32, 3.0f))));
 

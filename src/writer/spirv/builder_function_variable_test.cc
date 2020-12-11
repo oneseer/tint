@@ -169,7 +169,8 @@ TEST_F(BuilderTest, FunctionVar_WithNonConstantConstructorLoadedFromVar) {
   td.RegisterVariableForTesting(&v);
 
   ast::Variable v2(Source{}, "v2", ast::StorageClass::kFunction, &f32);
-  v2.set_constructor(create<ast::IdentifierExpression>("v"));
+  v2.set_constructor(
+      create<ast::IdentifierExpression>(mod->RegisterSymbol("v"), "v"));
   td.RegisterVariableForTesting(&v2);
 
   ASSERT_TRUE(td.DetermineResultType(v2.constructor())) << td.error();
@@ -215,7 +216,8 @@ TEST_F(BuilderTest, FunctionVar_ConstWithVarInitializer) {
 
   ast::Variable v2(Source{}, "v2", ast::StorageClass::kFunction, &f32);
   v2.set_is_const(true);
-  v2.set_constructor(create<ast::IdentifierExpression>("v"));
+  v2.set_constructor(
+      create<ast::IdentifierExpression>(mod->RegisterSymbol("v"), "v"));
   td.RegisterVariableForTesting(&v2);
 
   ASSERT_TRUE(td.DetermineResultType(v2.constructor())) << td.error();

@@ -210,8 +210,8 @@ TEST_F(WgslGeneratorImplTest,
     auto* var = create<ast::Variable>(Source{}, "v",
                                       ast::StorageClass::kFunction, &f32);
     var->set_constructor(create<ast::MemberAccessorExpression>(
-        create<ast::IdentifierExpression>("data"),
-        create<ast::IdentifierExpression>("d")));
+        create<ast::IdentifierExpression>(mod.RegisterSymbol("data"), "data"),
+        create<ast::IdentifierExpression>(mod.RegisterSymbol("d"), "d")));
 
     auto* body = create<ast::BlockStatement>();
     body->append(create<ast::VariableDeclStatement>(var));
@@ -232,8 +232,8 @@ TEST_F(WgslGeneratorImplTest,
     auto* var = create<ast::Variable>(Source{}, "v",
                                       ast::StorageClass::kFunction, &f32);
     var->set_constructor(create<ast::MemberAccessorExpression>(
-        create<ast::IdentifierExpression>("data"),
-        create<ast::IdentifierExpression>("d")));
+        create<ast::IdentifierExpression>(mod.RegisterSymbol("data"), "data"),
+        create<ast::IdentifierExpression>(mod.RegisterSymbol("d"), "d")));
 
     auto* body = create<ast::BlockStatement>();
     body->append(create<ast::VariableDeclStatement>(var));

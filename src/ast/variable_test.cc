@@ -75,7 +75,8 @@ TEST_F(VariableTest, IsValid) {
 TEST_F(VariableTest, IsValid_WithConstructor) {
   type::I32 t;
   Variable v{Source{}, "my_var", StorageClass::kNone, &t};
-  v.set_constructor(create<IdentifierExpression>("ident"));
+  v.set_constructor(
+      create<IdentifierExpression>(mod.RegisterSymbol("ident"), "ident"));
   EXPECT_TRUE(v.IsValid());
 }
 
@@ -98,7 +99,7 @@ TEST_F(VariableTest, IsValid_MissingBoth) {
 TEST_F(VariableTest, IsValid_InvalidConstructor) {
   type::I32 t;
   Variable v{Source{}, "my_var", StorageClass::kNone, &t};
-  v.set_constructor(create<IdentifierExpression>(""));
+  v.set_constructor(create<IdentifierExpression>(mod.RegisterSymbol(""), ""));
   EXPECT_FALSE(v.IsValid());
 }
 
