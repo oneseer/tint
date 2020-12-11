@@ -80,7 +80,7 @@ TEST_P(IntrinsicBoolTest, Call_Bool) {
   auto param = GetParam();
 
   auto* var = Var("v", ast::StorageClass::kPrivate, ty.vec3<bool>());
-  auto expr = Call(param.name, "v");
+  auto* expr = Call(param.name, "v");
 
   ASSERT_TRUE(td.DetermineResultType(expr)) << td.error();
 
@@ -109,7 +109,7 @@ TEST_P(IntrinsicFloatTest, Call_Float_Scalar) {
   auto param = GetParam();
 
   auto* var = Var("v", ast::StorageClass::kPrivate, ty.f32);
-  auto expr = Call(param.name, "v");
+  auto* expr = Call(param.name, "v");
 
   ASSERT_TRUE(td.DetermineResultType(expr)) << td.error();
 
@@ -133,7 +133,7 @@ TEST_P(IntrinsicFloatTest, Call_Float_Vector) {
   auto param = GetParam();
 
   auto* var = Var("v", ast::StorageClass::kPrivate, ty.vec3<f32>());
-  auto expr = Call(param.name, "v");
+  auto* expr = Call(param.name, "v");
 
   ASSERT_TRUE(td.DetermineResultType(expr)) << td.error();
 
@@ -164,7 +164,7 @@ TEST_P(IntrinsicIntTest, Call_SInt_Scalar) {
   auto param = GetParam();
 
   auto* var = Var("v", ast::StorageClass::kPrivate, ty.i32);
-  auto expr = Call(param.name, "v");
+  auto* expr = Call(param.name, "v");
 
   ASSERT_TRUE(td.DetermineResultType(expr)) << td.error();
 
@@ -187,7 +187,7 @@ TEST_P(IntrinsicIntTest, Call_SInt_Vector) {
   auto param = GetParam();
 
   auto* var = Var("v", ast::StorageClass::kPrivate, ty.vec3<i32>());
-  auto expr = Call(param.name, "v");
+  auto* expr = Call(param.name, "v");
 
   ASSERT_TRUE(td.DetermineResultType(expr)) << td.error();
 
@@ -211,7 +211,7 @@ TEST_P(IntrinsicIntTest, Call_UInt_Scalar) {
   auto param = GetParam();
 
   auto* var = Var("v", ast::StorageClass::kPrivate, ty.u32);
-  auto expr = Call(param.name, "v");
+  auto* expr = Call(param.name, "v");
 
   ASSERT_TRUE(td.DetermineResultType(expr)) << td.error();
 
@@ -234,7 +234,7 @@ TEST_P(IntrinsicIntTest, Call_UInt_Vector) {
   auto param = GetParam();
 
   auto* var = Var("v", ast::StorageClass::kPrivate, ty.vec3<u32>());
-  auto expr = Call(param.name, "v");
+  auto* expr = Call(param.name, "v");
 
   ASSERT_TRUE(td.DetermineResultType(expr)) << td.error();
 
@@ -261,7 +261,7 @@ INSTANTIATE_TEST_SUITE_P(
 
 TEST_F(IntrinsicBuilderTest, Call_Dot) {
   auto* var = Var("v", ast::StorageClass::kPrivate, ty.vec3<f32>());
-  auto expr = Call("dot", "v", "v");
+  auto* expr = Call("dot", "v", "v");
 
   ASSERT_TRUE(td.DetermineResultType(expr)) << td.error();
 
@@ -287,7 +287,7 @@ TEST_P(IntrinsicDeriveTest, Call_Derivative_Scalar) {
   auto param = GetParam();
 
   auto* var = Var("v", ast::StorageClass::kPrivate, ty.f32);
-  auto expr = Call(param.name, "v");
+  auto* expr = Call(param.name, "v");
 
   ASSERT_TRUE(td.DetermineResultType(expr)) << td.error();
 
@@ -310,7 +310,7 @@ TEST_P(IntrinsicDeriveTest, Call_Derivative_Vector) {
   auto param = GetParam();
 
   auto* var = Var("v", ast::StorageClass::kPrivate, ty.vec3<f32>());
-  auto expr = Call(param.name, "v");
+  auto* expr = Call(param.name, "v");
 
   ASSERT_TRUE(td.DetermineResultType(expr)) << td.error();
 
@@ -353,7 +353,7 @@ TEST_F(IntrinsicBuilderTest, Call_OuterProduct) {
   auto* v2 = Var("v2", ast::StorageClass::kPrivate, ty.vec2<f32>());
   auto* v3 = Var("v3", ast::StorageClass::kPrivate, ty.vec3<f32>());
 
-  auto expr = Call("outerProduct", "v2", "v3");
+  auto* expr = Call("outerProduct", "v2", "v3");
 
   ASSERT_TRUE(td.DetermineResultType(expr)) << td.error();
 
@@ -384,7 +384,7 @@ TEST_F(IntrinsicBuilderTest, Call_OuterProduct) {
 TEST_F(IntrinsicBuilderTest, Call_Select) {
   auto* v3 = Var("v3", ast::StorageClass::kPrivate, ty.vec3<f32>());
   auto* bool_v3 = Var("bool_v3", ast::StorageClass::kPrivate, ty.vec3<bool>());
-  auto expr = Call("select", "v3", "v3", "bool_v3");
+  auto* expr = Call("select", "v3", "v3", "bool_v3");
 
   ASSERT_TRUE(td.DetermineResultType(expr)) << td.error();
 
@@ -426,11 +426,11 @@ TEST_F(IntrinsicBuilderTest, Call_TextureSampleCompare_Twice) {
   auto* sampler = Var("sampler", ast::StorageClass::kNone, &s);
   ASSERT_TRUE(b.GenerateGlobalVariable(sampler)) << b.error();
 
-  auto expr1 = Call("textureSampleCompare", "texture", "sampler",
-                    vec2<f32>(1.0f, 2.0f), 2.0f);
+  auto* expr1 = Call("textureSampleCompare", "texture", "sampler",
+                     vec2<f32>(1.0f, 2.0f), 2.0f);
 
-  auto expr2 = Call("textureSampleCompare", "texture", "sampler",
-                    vec2<f32>(1.0f, 2.0f), 2.0f);
+  auto* expr2 = Call("textureSampleCompare", "texture", "sampler",
+                     vec2<f32>(1.0f, 2.0f), 2.0f);
 
   EXPECT_TRUE(td.DetermineResultType(expr1)) << td.error();
   EXPECT_TRUE(td.DetermineResultType(expr2)) << td.error();
@@ -467,17 +467,17 @@ TEST_F(IntrinsicBuilderTest, Call_TextureSampleCompare_Twice) {
 
 TEST_F(IntrinsicBuilderTest, Call_GLSLMethod_WithLoad) {
   auto* var = Var("ident", ast::StorageClass::kPrivate, ty.f32);
-  auto expr = Call("round", "ident");
+  auto* expr = Call("round", "ident");
 
   ASSERT_TRUE(td.DetermineResultType(expr)) << td.error();
 
-  ast::Function func(
-      Source{}, "a_func", {}, ty.void_,
-      create<ast::BlockStatement>(Source{}, ast::StatementList{}),
-      ast::FunctionDecorationList{});
+  auto* func =
+      create<ast::Function>("a_func", ast::VariableList{}, ty.void_,
+                            create<ast::BlockStatement>(ast::StatementList{}),
+                            ast::FunctionDecorationList{});
 
   ASSERT_TRUE(b.GenerateGlobalVariable(var)) << b.error();
-  ASSERT_TRUE(b.GenerateFunction(&func)) << b.error();
+  ASSERT_TRUE(b.GenerateFunction(func)) << b.error();
 
   EXPECT_EQ(b.GenerateCallExpression(expr), 9u) << b.error();
   EXPECT_EQ(DumpBuilder(b), R"(%10 = OpExtInstImport "GLSL.std.450"
@@ -503,15 +503,15 @@ using Intrinsic_Builtin_SingleParam_Float_Test =
 TEST_P(Intrinsic_Builtin_SingleParam_Float_Test, Call_Scalar) {
   auto param = GetParam();
 
-  auto expr = Call(param.name, 1.0f);
+  auto* expr = Call(param.name, 1.0f);
   ASSERT_TRUE(td.DetermineResultType(expr)) << td.error();
 
-  ast::Function func(
-      Source{}, "a_func", {}, ty.void_,
-      create<ast::BlockStatement>(Source{}, ast::StatementList{}),
-      ast::FunctionDecorationList{});
+  auto* func =
+      create<ast::Function>("a_func", ast::VariableList{}, ty.void_,
+                            create<ast::BlockStatement>(ast::StatementList{}),
+                            ast::FunctionDecorationList{});
 
-  ASSERT_TRUE(b.GenerateFunction(&func)) << b.error();
+  ASSERT_TRUE(b.GenerateFunction(func)) << b.error();
 
   EXPECT_EQ(b.GenerateCallExpression(expr), 5u) << b.error();
   EXPECT_EQ(DumpBuilder(b), R"(%7 = OpExtInstImport "GLSL.std.450"
@@ -532,15 +532,15 @@ OpFunctionEnd
 TEST_P(Intrinsic_Builtin_SingleParam_Float_Test, Call_Vector) {
   auto param = GetParam();
 
-  auto expr = Call(param.name, vec2<f32>(1.0f, 1.0f));
+  auto* expr = Call(param.name, vec2<f32>(1.0f, 1.0f));
   ASSERT_TRUE(td.DetermineResultType(expr)) << td.error();
 
-  ast::Function func(
-      Source{}, "a_func", {}, ty.void_,
-      create<ast::BlockStatement>(Source{}, ast::StatementList{}),
-      ast::FunctionDecorationList{});
+  auto* func =
+      create<ast::Function>("a_func", ast::VariableList{}, ty.void_,
+                            create<ast::BlockStatement>(ast::StatementList{}),
+                            ast::FunctionDecorationList{});
 
-  ASSERT_TRUE(b.GenerateFunction(&func)) << b.error();
+  ASSERT_TRUE(b.GenerateFunction(func)) << b.error();
 
   EXPECT_EQ(b.GenerateCallExpression(expr), 5u) << b.error();
   EXPECT_EQ(DumpBuilder(b), R"(%8 = OpExtInstImport "GLSL.std.450"
@@ -586,16 +586,16 @@ INSTANTIATE_TEST_SUITE_P(IntrinsicBuilderTest,
                                          IntrinsicData{"trunc", "Trunc"}));
 
 TEST_F(IntrinsicBuilderTest, Call_Length_Scalar) {
-  auto expr = Call("length", 1.0f);
+  auto* expr = Call("length", 1.0f);
 
   ASSERT_TRUE(td.DetermineResultType(expr)) << td.error();
 
-  ast::Function func(
-      Source{}, "a_func", {}, ty.void_,
-      create<ast::BlockStatement>(Source{}, ast::StatementList{}),
-      ast::FunctionDecorationList{});
+  auto* func =
+      create<ast::Function>("a_func", ast::VariableList{}, ty.void_,
+                            create<ast::BlockStatement>(ast::StatementList{}),
+                            ast::FunctionDecorationList{});
 
-  ASSERT_TRUE(b.GenerateFunction(&func)) << b.error();
+  ASSERT_TRUE(b.GenerateFunction(func)) << b.error();
 
   EXPECT_EQ(b.GenerateCallExpression(expr), 5u) << b.error();
   EXPECT_EQ(DumpBuilder(b), R"(%7 = OpExtInstImport "GLSL.std.450"
@@ -613,15 +613,15 @@ OpFunctionEnd
 }
 
 TEST_F(IntrinsicBuilderTest, Call_Length_Vector) {
-  auto expr = Call("length", vec2<f32>(1.0f, 1.0f));
+  auto* expr = Call("length", vec2<f32>(1.0f, 1.0f));
   ASSERT_TRUE(td.DetermineResultType(expr)) << td.error();
 
-  ast::Function func(
-      Source{}, "a_func", {}, ty.void_,
-      create<ast::BlockStatement>(Source{}, ast::StatementList{}),
-      ast::FunctionDecorationList{});
+  auto* func =
+      create<ast::Function>("a_func", ast::VariableList{}, ty.void_,
+                            create<ast::BlockStatement>(ast::StatementList{}),
+                            ast::FunctionDecorationList{});
 
-  ASSERT_TRUE(b.GenerateFunction(&func)) << b.error();
+  ASSERT_TRUE(b.GenerateFunction(func)) << b.error();
 
   EXPECT_EQ(b.GenerateCallExpression(expr), 5u) << b.error();
   EXPECT_EQ(DumpBuilder(b), R"(%7 = OpExtInstImport "GLSL.std.450"
@@ -641,15 +641,15 @@ OpFunctionEnd
 }
 
 TEST_F(IntrinsicBuilderTest, Call_Normalize) {
-  auto expr = Call("normalize", vec2<f32>(1.0f, 1.0f));
+  auto* expr = Call("normalize", vec2<f32>(1.0f, 1.0f));
   ASSERT_TRUE(td.DetermineResultType(expr)) << td.error();
 
-  ast::Function func(
-      Source{}, "a_func", {}, ty.void_,
-      create<ast::BlockStatement>(Source{}, ast::StatementList{}),
-      ast::FunctionDecorationList{});
+  auto* func =
+      create<ast::Function>("a_func", ast::VariableList{}, ty.void_,
+                            create<ast::BlockStatement>(ast::StatementList{}),
+                            ast::FunctionDecorationList{});
 
-  ASSERT_TRUE(b.GenerateFunction(&func)) << b.error();
+  ASSERT_TRUE(b.GenerateFunction(func)) << b.error();
 
   EXPECT_EQ(b.GenerateCallExpression(expr), 5u) << b.error();
   EXPECT_EQ(DumpBuilder(b), R"(%8 = OpExtInstImport "GLSL.std.450"
@@ -673,16 +673,16 @@ using Intrinsic_Builtin_DualParam_Float_Test =
 TEST_P(Intrinsic_Builtin_DualParam_Float_Test, Call_Scalar) {
   auto param = GetParam();
 
-  auto expr = Call(param.name, 1.0f, 1.0f);
+  auto* expr = Call(param.name, 1.0f, 1.0f);
 
   ASSERT_TRUE(td.DetermineResultType(expr)) << td.error();
 
-  ast::Function func(
-      Source{}, "a_func", {}, ty.void_,
-      create<ast::BlockStatement>(Source{}, ast::StatementList{}),
-      ast::FunctionDecorationList{});
+  auto* func =
+      create<ast::Function>("a_func", ast::VariableList{}, ty.void_,
+                            create<ast::BlockStatement>(ast::StatementList{}),
+                            ast::FunctionDecorationList{});
 
-  ASSERT_TRUE(b.GenerateFunction(&func)) << b.error();
+  ASSERT_TRUE(b.GenerateFunction(func)) << b.error();
 
   EXPECT_EQ(b.GenerateCallExpression(expr), 5u) << b.error();
   EXPECT_EQ(DumpBuilder(b), R"(%7 = OpExtInstImport "GLSL.std.450"
@@ -703,16 +703,16 @@ OpFunctionEnd
 TEST_P(Intrinsic_Builtin_DualParam_Float_Test, Call_Vector) {
   auto param = GetParam();
 
-  auto expr = Call(param.name, vec2<f32>(1.0f, 1.0f), vec2<f32>(1.0f, 1.0f));
+  auto* expr = Call(param.name, vec2<f32>(1.0f, 1.0f), vec2<f32>(1.0f, 1.0f));
 
   ASSERT_TRUE(td.DetermineResultType(expr)) << td.error();
 
-  ast::Function func(
-      Source{}, "a_func", {}, ty.void_,
-      create<ast::BlockStatement>(Source{}, ast::StatementList{}),
-      ast::FunctionDecorationList{});
+  auto* func =
+      create<ast::Function>("a_func", ast::VariableList{}, ty.void_,
+                            create<ast::BlockStatement>(ast::StatementList{}),
+                            ast::FunctionDecorationList{});
 
-  ASSERT_TRUE(b.GenerateFunction(&func)) << b.error();
+  ASSERT_TRUE(b.GenerateFunction(func)) << b.error();
 
   EXPECT_EQ(b.GenerateCallExpression(expr), 5u) << b.error();
   EXPECT_EQ(DumpBuilder(b), R"(%8 = OpExtInstImport "GLSL.std.450"
@@ -741,16 +741,16 @@ INSTANTIATE_TEST_SUITE_P(IntrinsicBuilderTest,
                                          IntrinsicData{"step", "Step"}));
 
 TEST_F(IntrinsicBuilderTest, Call_Distance_Scalar) {
-  auto expr = Call("distance", 1.0f, 1.0f);
+  auto* expr = Call("distance", 1.0f, 1.0f);
 
   ASSERT_TRUE(td.DetermineResultType(expr)) << td.error();
 
-  ast::Function func(
-      Source{}, "a_func", {}, ty.void_,
-      create<ast::BlockStatement>(Source{}, ast::StatementList{}),
-      ast::FunctionDecorationList{});
+  auto* func =
+      create<ast::Function>("a_func", ast::VariableList{}, ty.void_,
+                            create<ast::BlockStatement>(ast::StatementList{}),
+                            ast::FunctionDecorationList{});
 
-  ASSERT_TRUE(b.GenerateFunction(&func)) << b.error();
+  ASSERT_TRUE(b.GenerateFunction(func)) << b.error();
 
   EXPECT_EQ(b.GenerateCallExpression(expr), 5u) << b.error();
   EXPECT_EQ(DumpBuilder(b), R"(%7 = OpExtInstImport "GLSL.std.450"
@@ -768,16 +768,16 @@ OpFunctionEnd
 }
 
 TEST_F(IntrinsicBuilderTest, Call_Distance_Vector) {
-  auto expr = Call("distance", vec2<f32>(1.0f, 1.0f), vec2<f32>(1.0f, 1.0f));
+  auto* expr = Call("distance", vec2<f32>(1.0f, 1.0f), vec2<f32>(1.0f, 1.0f));
 
   ASSERT_TRUE(td.DetermineResultType(expr)) << td.error();
 
-  ast::Function func(
-      Source{}, "a_func", {}, ty.void_,
-      create<ast::BlockStatement>(Source{}, ast::StatementList{}),
-      ast::FunctionDecorationList{});
+  auto* func =
+      create<ast::Function>("a_func", ast::VariableList{}, ty.void_,
+                            create<ast::BlockStatement>(ast::StatementList{}),
+                            ast::FunctionDecorationList{});
 
-  ASSERT_TRUE(b.GenerateFunction(&func)) << b.error();
+  ASSERT_TRUE(b.GenerateFunction(func)) << b.error();
 
   EXPECT_EQ(b.GenerateCallExpression(expr), 5u) << b.error();
   EXPECT_EQ(DumpBuilder(b), R"(%7 = OpExtInstImport "GLSL.std.450"
@@ -797,17 +797,17 @@ OpFunctionEnd
 }
 
 TEST_F(IntrinsicBuilderTest, Call_Cross) {
-  auto expr =
+  auto* expr =
       Call("cross", vec3<f32>(1.0f, 1.0f, 1.0f), vec3<f32>(1.0f, 1.0f, 1.0f));
 
   ASSERT_TRUE(td.DetermineResultType(expr)) << td.error();
 
-  ast::Function func(
-      Source{}, "a_func", {}, ty.void_,
-      create<ast::BlockStatement>(Source{}, ast::StatementList{}),
-      ast::FunctionDecorationList{});
+  auto* func =
+      create<ast::Function>("a_func", ast::VariableList{}, ty.void_,
+                            create<ast::BlockStatement>(ast::StatementList{}),
+                            ast::FunctionDecorationList{});
 
-  ASSERT_TRUE(b.GenerateFunction(&func)) << b.error();
+  ASSERT_TRUE(b.GenerateFunction(func)) << b.error();
 
   EXPECT_EQ(b.GenerateCallExpression(expr), 5u) << b.error();
   EXPECT_EQ(DumpBuilder(b), R"(%8 = OpExtInstImport "GLSL.std.450"
@@ -831,15 +831,15 @@ using Intrinsic_Builtin_ThreeParam_Float_Test =
 TEST_P(Intrinsic_Builtin_ThreeParam_Float_Test, Call_Scalar) {
   auto param = GetParam();
 
-  auto expr = Call(param.name, 1.0f, 1.0f, 1.0f);
+  auto* expr = Call(param.name, 1.0f, 1.0f, 1.0f);
   ASSERT_TRUE(td.DetermineResultType(expr)) << td.error();
 
-  ast::Function func(
-      Source{}, "a_func", {}, ty.void_,
-      create<ast::BlockStatement>(Source{}, ast::StatementList{}),
-      ast::FunctionDecorationList{});
+  auto* func =
+      create<ast::Function>("a_func", ast::VariableList{}, ty.void_,
+                            create<ast::BlockStatement>(ast::StatementList{}),
+                            ast::FunctionDecorationList{});
 
-  ASSERT_TRUE(b.GenerateFunction(&func)) << b.error();
+  ASSERT_TRUE(b.GenerateFunction(func)) << b.error();
 
   EXPECT_EQ(b.GenerateCallExpression(expr), 5u) << b.error();
   EXPECT_EQ(DumpBuilder(b), R"(%7 = OpExtInstImport "GLSL.std.450"
@@ -860,17 +860,17 @@ OpFunctionEnd
 TEST_P(Intrinsic_Builtin_ThreeParam_Float_Test, Call_Vector) {
   auto param = GetParam();
 
-  auto expr = Call(param.name, vec2<f32>(1.0f, 1.0f), vec2<f32>(1.0f, 1.0f),
-                   vec2<f32>(1.0f, 1.0f));
+  auto* expr = Call(param.name, vec2<f32>(1.0f, 1.0f), vec2<f32>(1.0f, 1.0f),
+                    vec2<f32>(1.0f, 1.0f));
 
   ASSERT_TRUE(td.DetermineResultType(expr)) << td.error();
 
-  ast::Function func(
-      Source{}, "a_func", {}, ty.void_,
-      create<ast::BlockStatement>(Source{}, ast::StatementList{}),
-      ast::FunctionDecorationList{});
+  auto* func =
+      create<ast::Function>("a_func", ast::VariableList{}, ty.void_,
+                            create<ast::BlockStatement>(ast::StatementList{}),
+                            ast::FunctionDecorationList{});
 
-  ASSERT_TRUE(b.GenerateFunction(&func)) << b.error();
+  ASSERT_TRUE(b.GenerateFunction(func)) << b.error();
 
   EXPECT_EQ(b.GenerateCallExpression(expr), 5u) << b.error();
   EXPECT_EQ(DumpBuilder(b), R"(%8 = OpExtInstImport "GLSL.std.450"
@@ -904,15 +904,15 @@ using Intrinsic_Builtin_SingleParam_Sint_Test =
 TEST_P(Intrinsic_Builtin_SingleParam_Sint_Test, Call_Scalar) {
   auto param = GetParam();
 
-  auto expr = Call(param.name, 1);
+  auto* expr = Call(param.name, 1);
   ASSERT_TRUE(td.DetermineResultType(expr)) << td.error();
 
-  ast::Function func(
-      Source{}, "a_func", {}, ty.void_,
-      create<ast::BlockStatement>(Source{}, ast::StatementList{}),
-      ast::FunctionDecorationList{});
+  auto* func =
+      create<ast::Function>("a_func", ast::VariableList{}, ty.void_,
+                            create<ast::BlockStatement>(ast::StatementList{}),
+                            ast::FunctionDecorationList{});
 
-  ASSERT_TRUE(b.GenerateFunction(&func)) << b.error();
+  ASSERT_TRUE(b.GenerateFunction(func)) << b.error();
 
   EXPECT_EQ(b.GenerateCallExpression(expr), 5u) << b.error();
   EXPECT_EQ(DumpBuilder(b), R"(%7 = OpExtInstImport "GLSL.std.450"
@@ -933,15 +933,15 @@ OpFunctionEnd
 TEST_P(Intrinsic_Builtin_SingleParam_Sint_Test, Call_Vector) {
   auto param = GetParam();
 
-  auto expr = Call(param.name, vec2<i32>(1, 1));
+  auto* expr = Call(param.name, vec2<i32>(1, 1));
   ASSERT_TRUE(td.DetermineResultType(expr)) << td.error();
 
-  ast::Function func(
-      Source{}, "a_func", {}, ty.void_,
-      create<ast::BlockStatement>(Source{}, ast::StatementList{}),
-      ast::FunctionDecorationList{});
+  auto* func =
+      create<ast::Function>("a_func", ast::VariableList{}, ty.void_,
+                            create<ast::BlockStatement>(ast::StatementList{}),
+                            ast::FunctionDecorationList{});
 
-  ASSERT_TRUE(b.GenerateFunction(&func)) << b.error();
+  ASSERT_TRUE(b.GenerateFunction(func)) << b.error();
 
   EXPECT_EQ(b.GenerateCallExpression(expr), 5u) << b.error();
   EXPECT_EQ(DumpBuilder(b), R"(%8 = OpExtInstImport "GLSL.std.450"
@@ -969,15 +969,15 @@ using Intrinsic_Builtin_SingleParam_Uint_Test =
 TEST_P(Intrinsic_Builtin_SingleParam_Uint_Test, Call_Scalar) {
   auto param = GetParam();
 
-  auto expr = Call(param.name, 1u);
+  auto* expr = Call(param.name, 1u);
   ASSERT_TRUE(td.DetermineResultType(expr)) << td.error();
 
-  ast::Function func(
-      Source{}, "a_func", {}, ty.void_,
-      create<ast::BlockStatement>(Source{}, ast::StatementList{}),
-      ast::FunctionDecorationList{});
+  auto* func =
+      create<ast::Function>("a_func", ast::VariableList{}, ty.void_,
+                            create<ast::BlockStatement>(ast::StatementList{}),
+                            ast::FunctionDecorationList{});
 
-  ASSERT_TRUE(b.GenerateFunction(&func)) << b.error();
+  ASSERT_TRUE(b.GenerateFunction(func)) << b.error();
 
   EXPECT_EQ(b.GenerateCallExpression(expr), 5u) << b.error();
   EXPECT_EQ(DumpBuilder(b), R"(%7 = OpExtInstImport "GLSL.std.450"
@@ -998,15 +998,15 @@ OpFunctionEnd
 TEST_P(Intrinsic_Builtin_SingleParam_Uint_Test, Call_Vector) {
   auto param = GetParam();
 
-  auto expr = Call(param.name, vec2<u32>(1u, 1u));
+  auto* expr = Call(param.name, vec2<u32>(1u, 1u));
   ASSERT_TRUE(td.DetermineResultType(expr)) << td.error();
 
-  ast::Function func(
-      Source{}, "a_func", {}, ty.void_,
-      create<ast::BlockStatement>(Source{}, ast::StatementList{}),
-      ast::FunctionDecorationList{});
+  auto* func =
+      create<ast::Function>("a_func", ast::VariableList{}, ty.void_,
+                            create<ast::BlockStatement>(ast::StatementList{}),
+                            ast::FunctionDecorationList{});
 
-  ASSERT_TRUE(b.GenerateFunction(&func)) << b.error();
+  ASSERT_TRUE(b.GenerateFunction(func)) << b.error();
 
   EXPECT_EQ(b.GenerateCallExpression(expr), 5u) << b.error();
   EXPECT_EQ(DumpBuilder(b), R"(%8 = OpExtInstImport "GLSL.std.450"
@@ -1034,15 +1034,15 @@ using Intrinsic_Builtin_DualParam_SInt_Test =
 TEST_P(Intrinsic_Builtin_DualParam_SInt_Test, Call_Scalar) {
   auto param = GetParam();
 
-  auto expr = Call(param.name, 1, 1);
+  auto* expr = Call(param.name, 1, 1);
   ASSERT_TRUE(td.DetermineResultType(expr)) << td.error();
 
-  ast::Function func(
-      Source{}, "a_func", {}, ty.void_,
-      create<ast::BlockStatement>(Source{}, ast::StatementList{}),
-      ast::FunctionDecorationList{});
+  auto* func =
+      create<ast::Function>("a_func", ast::VariableList{}, ty.void_,
+                            create<ast::BlockStatement>(ast::StatementList{}),
+                            ast::FunctionDecorationList{});
 
-  ASSERT_TRUE(b.GenerateFunction(&func)) << b.error();
+  ASSERT_TRUE(b.GenerateFunction(func)) << b.error();
 
   EXPECT_EQ(b.GenerateCallExpression(expr), 5u) << b.error();
   EXPECT_EQ(DumpBuilder(b), R"(%7 = OpExtInstImport "GLSL.std.450"
@@ -1063,15 +1063,15 @@ OpFunctionEnd
 TEST_P(Intrinsic_Builtin_DualParam_SInt_Test, Call_Vector) {
   auto param = GetParam();
 
-  auto expr = Call(param.name, vec2<i32>(1, 1), vec2<i32>(1, 1));
+  auto* expr = Call(param.name, vec2<i32>(1, 1), vec2<i32>(1, 1));
   ASSERT_TRUE(td.DetermineResultType(expr)) << td.error();
 
-  ast::Function func(
-      Source{}, "a_func", {}, ty.void_,
-      create<ast::BlockStatement>(Source{}, ast::StatementList{}),
-      ast::FunctionDecorationList{});
+  auto* func =
+      create<ast::Function>("a_func", ast::VariableList{}, ty.void_,
+                            create<ast::BlockStatement>(ast::StatementList{}),
+                            ast::FunctionDecorationList{});
 
-  ASSERT_TRUE(b.GenerateFunction(&func)) << b.error();
+  ASSERT_TRUE(b.GenerateFunction(func)) << b.error();
 
   EXPECT_EQ(b.GenerateCallExpression(expr), 5u) << b.error();
   EXPECT_EQ(DumpBuilder(b), R"(%8 = OpExtInstImport "GLSL.std.450"
@@ -1100,15 +1100,15 @@ using Intrinsic_Builtin_DualParam_UInt_Test =
 TEST_P(Intrinsic_Builtin_DualParam_UInt_Test, Call_Scalar) {
   auto param = GetParam();
 
-  auto expr = Call(param.name, 1u, 1u);
+  auto* expr = Call(param.name, 1u, 1u);
   ASSERT_TRUE(td.DetermineResultType(expr)) << td.error();
 
-  ast::Function func(
-      Source{}, "a_func", {}, ty.void_,
-      create<ast::BlockStatement>(Source{}, ast::StatementList{}),
-      ast::FunctionDecorationList{});
+  auto* func =
+      create<ast::Function>("a_func", ast::VariableList{}, ty.void_,
+                            create<ast::BlockStatement>(ast::StatementList{}),
+                            ast::FunctionDecorationList{});
 
-  ASSERT_TRUE(b.GenerateFunction(&func)) << b.error();
+  ASSERT_TRUE(b.GenerateFunction(func)) << b.error();
 
   EXPECT_EQ(b.GenerateCallExpression(expr), 5u) << b.error();
   EXPECT_EQ(DumpBuilder(b), R"(%7 = OpExtInstImport "GLSL.std.450"
@@ -1129,15 +1129,15 @@ OpFunctionEnd
 TEST_P(Intrinsic_Builtin_DualParam_UInt_Test, Call_Vector) {
   auto param = GetParam();
 
-  auto expr = Call(param.name, vec2<u32>(1u, 1u), vec2<u32>(1u, 1u));
+  auto* expr = Call(param.name, vec2<u32>(1u, 1u), vec2<u32>(1u, 1u));
   ASSERT_TRUE(td.DetermineResultType(expr)) << td.error();
 
-  ast::Function func(
-      Source{}, "a_func", {}, ty.void_,
-      create<ast::BlockStatement>(Source{}, ast::StatementList{}),
-      ast::FunctionDecorationList{});
+  auto* func =
+      create<ast::Function>("a_func", ast::VariableList{}, ty.void_,
+                            create<ast::BlockStatement>(ast::StatementList{}),
+                            ast::FunctionDecorationList{});
 
-  ASSERT_TRUE(b.GenerateFunction(&func)) << b.error();
+  ASSERT_TRUE(b.GenerateFunction(func)) << b.error();
 
   EXPECT_EQ(b.GenerateCallExpression(expr), 5u) << b.error();
   EXPECT_EQ(DumpBuilder(b), R"(%8 = OpExtInstImport "GLSL.std.450"
@@ -1166,15 +1166,15 @@ using Intrinsic_Builtin_ThreeParam_Sint_Test =
 TEST_P(Intrinsic_Builtin_ThreeParam_Sint_Test, Call_Scalar) {
   auto param = GetParam();
 
-  auto expr = Call(param.name, 1, 1, 1);
+  auto* expr = Call(param.name, 1, 1, 1);
   ASSERT_TRUE(td.DetermineResultType(expr)) << td.error();
 
-  ast::Function func(
-      Source{}, "a_func", {}, ty.void_,
-      create<ast::BlockStatement>(Source{}, ast::StatementList{}),
-      ast::FunctionDecorationList{});
+  auto* func =
+      create<ast::Function>("a_func", ast::VariableList{}, ty.void_,
+                            create<ast::BlockStatement>(ast::StatementList{}),
+                            ast::FunctionDecorationList{});
 
-  ASSERT_TRUE(b.GenerateFunction(&func)) << b.error();
+  ASSERT_TRUE(b.GenerateFunction(func)) << b.error();
 
   EXPECT_EQ(b.GenerateCallExpression(expr), 5u) << b.error();
   EXPECT_EQ(DumpBuilder(b), R"(%7 = OpExtInstImport "GLSL.std.450"
@@ -1195,17 +1195,17 @@ OpFunctionEnd
 TEST_P(Intrinsic_Builtin_ThreeParam_Sint_Test, Call_Vector) {
   auto param = GetParam();
 
-  auto expr =
+  auto* expr =
       Call(param.name, vec2<i32>(1, 1), vec2<i32>(1, 1), vec2<i32>(1, 1));
 
   ASSERT_TRUE(td.DetermineResultType(expr)) << td.error();
 
-  ast::Function func(
-      Source{}, "a_func", {}, ty.void_,
-      create<ast::BlockStatement>(Source{}, ast::StatementList{}),
-      ast::FunctionDecorationList{});
+  auto* func =
+      create<ast::Function>("a_func", ast::VariableList{}, ty.void_,
+                            create<ast::BlockStatement>(ast::StatementList{}),
+                            ast::FunctionDecorationList{});
 
-  ASSERT_TRUE(b.GenerateFunction(&func)) << b.error();
+  ASSERT_TRUE(b.GenerateFunction(func)) << b.error();
 
   EXPECT_EQ(b.GenerateCallExpression(expr), 5u) << b.error();
   EXPECT_EQ(DumpBuilder(b), R"(%8 = OpExtInstImport "GLSL.std.450"
@@ -1233,15 +1233,15 @@ using Intrinsic_Builtin_ThreeParam_Uint_Test =
 TEST_P(Intrinsic_Builtin_ThreeParam_Uint_Test, Call_Scalar) {
   auto param = GetParam();
 
-  auto expr = Call(param.name, 1u, 1u, 1u);
+  auto* expr = Call(param.name, 1u, 1u, 1u);
   ASSERT_TRUE(td.DetermineResultType(expr)) << td.error();
 
-  ast::Function func(
-      Source{}, "a_func", {}, ty.void_,
-      create<ast::BlockStatement>(Source{}, ast::StatementList{}),
-      ast::FunctionDecorationList{});
+  auto* func =
+      create<ast::Function>("a_func", ast::VariableList{}, ty.void_,
+                            create<ast::BlockStatement>(ast::StatementList{}),
+                            ast::FunctionDecorationList{});
 
-  ASSERT_TRUE(b.GenerateFunction(&func)) << b.error();
+  ASSERT_TRUE(b.GenerateFunction(func)) << b.error();
 
   EXPECT_EQ(b.GenerateCallExpression(expr), 5u) << b.error();
   EXPECT_EQ(DumpBuilder(b), R"(%7 = OpExtInstImport "GLSL.std.450"
@@ -1262,17 +1262,17 @@ OpFunctionEnd
 TEST_P(Intrinsic_Builtin_ThreeParam_Uint_Test, Call_Vector) {
   auto param = GetParam();
 
-  auto expr =
+  auto* expr =
       Call(param.name, vec2<u32>(1u, 1u), vec2<u32>(1u, 1u), vec2<u32>(1u, 1u));
 
   ASSERT_TRUE(td.DetermineResultType(expr)) << td.error();
 
-  ast::Function func(
-      Source{}, "a_func", {}, ty.void_,
-      create<ast::BlockStatement>(Source{}, ast::StatementList{}),
-      ast::FunctionDecorationList{});
+  auto* func =
+      create<ast::Function>("a_func", ast::VariableList{}, ty.void_,
+                            create<ast::BlockStatement>(ast::StatementList{}),
+                            ast::FunctionDecorationList{});
 
-  ASSERT_TRUE(b.GenerateFunction(&func)) << b.error();
+  ASSERT_TRUE(b.GenerateFunction(func)) << b.error();
 
   EXPECT_EQ(b.GenerateCallExpression(expr), 5u) << b.error();
   EXPECT_EQ(DumpBuilder(b), R"(%8 = OpExtInstImport "GLSL.std.450"
@@ -1297,16 +1297,16 @@ INSTANTIATE_TEST_SUITE_P(IntrinsicBuilderTest,
 
 TEST_F(IntrinsicBuilderTest, Call_Determinant) {
   auto* var = Var("var", ast::StorageClass::kPrivate, ty.mat3x3<f32>());
-  auto expr = Call("determinant", "var");
+  auto* expr = Call("determinant", "var");
 
   ASSERT_TRUE(td.DetermineResultType(expr)) << td.error();
 
-  ast::Function func(
-      Source{}, "a_func", {}, ty.void_,
-      create<ast::BlockStatement>(Source{}, ast::StatementList{}),
-      ast::FunctionDecorationList{});
+  auto* func =
+      create<ast::Function>("a_func", ast::VariableList{}, ty.void_,
+                            create<ast::BlockStatement>(ast::StatementList{}),
+                            ast::FunctionDecorationList{});
 
-  ASSERT_TRUE(b.GenerateFunction(&func)) << b.error();
+  ASSERT_TRUE(b.GenerateFunction(func)) << b.error();
 
   ASSERT_TRUE(b.GenerateGlobalVariable(var)) << b.error();
   EXPECT_EQ(b.GenerateCallExpression(expr), 11u) << b.error();
@@ -1334,25 +1334,24 @@ OpFunctionEnd
 TEST_F(IntrinsicBuilderTest, Call_ArrayLength) {
   ast::StructMemberDecorationList decos;
   ast::StructMemberList members;
-  members.push_back(
-      create<ast::StructMember>(Source{}, "a", ty.array<f32>(), decos));
+  members.push_back(create<ast::StructMember>("a", ty.array<f32>(), decos));
 
-  auto* s = create<ast::Struct>(Source{}, members, ast::StructDecorationList{});
+  auto* s = create<ast::Struct>(members, ast::StructDecorationList{});
   ast::type::Struct s_type("my_struct", s);
 
   auto* var = Var("b", ast::StorageClass::kPrivate, &s_type);
 
-  auto expr = Call("arrayLength", create<ast::MemberAccessorExpression>(
-                                      Source{}, Expr("b"), Expr("a")));
+  auto* expr = Call("arrayLength", create<ast::MemberAccessorExpression>(
+                                       Expr("b"), Expr("a")));
 
   ASSERT_TRUE(td.DetermineResultType(expr)) << td.error();
 
-  ast::Function func(
-      Source{}, "a_func", {}, ty.void_,
-      create<ast::BlockStatement>(Source{}, ast::StatementList{}),
-      ast::FunctionDecorationList{});
+  auto* func =
+      create<ast::Function>("a_func", ast::VariableList{}, ty.void_,
+                            create<ast::BlockStatement>(ast::StatementList{}),
+                            ast::FunctionDecorationList{});
 
-  ASSERT_TRUE(b.GenerateFunction(&func)) << b.error();
+  ASSERT_TRUE(b.GenerateFunction(func)) << b.error();
   ASSERT_TRUE(b.GenerateGlobalVariable(var)) << b.error();
   EXPECT_EQ(b.GenerateExpression(expr), 11u) << b.error();
 
@@ -1376,25 +1375,24 @@ TEST_F(IntrinsicBuilderTest, Call_ArrayLength) {
 TEST_F(IntrinsicBuilderTest, Call_ArrayLength_OtherMembersInStruct) {
   ast::StructMemberDecorationList decos;
   ast::StructMemberList members;
-  members.push_back(create<ast::StructMember>(Source{}, "z", ty.f32, decos));
-  members.push_back(
-      create<ast::StructMember>(Source{}, "a", ty.array<f32>(), decos));
+  members.push_back(create<ast::StructMember>("z", ty.f32, decos));
+  members.push_back(create<ast::StructMember>("a", ty.array<f32>(), decos));
 
-  auto* s = create<ast::Struct>(Source{}, members, ast::StructDecorationList{});
+  auto* s = create<ast::Struct>(members, ast::StructDecorationList{});
   ast::type::Struct s_type("my_struct", s);
 
   auto* var = Var("b", ast::StorageClass::kPrivate, &s_type);
-  auto expr = Call("arrayLength", create<ast::MemberAccessorExpression>(
-                                      Source{}, Expr("b"), Expr("a")));
+  auto* expr = Call("arrayLength", create<ast::MemberAccessorExpression>(
+                                       Expr("b"), Expr("a")));
 
   ASSERT_TRUE(td.DetermineResultType(expr)) << td.error();
 
-  ast::Function func(
-      Source{}, "a_func", {}, ty.void_,
-      create<ast::BlockStatement>(Source{}, ast::StatementList{}),
-      ast::FunctionDecorationList{});
+  auto* func =
+      create<ast::Function>("a_func", ast::VariableList{}, ty.void_,
+                            create<ast::BlockStatement>(ast::StatementList{}),
+                            ast::FunctionDecorationList{});
 
-  ASSERT_TRUE(b.GenerateFunction(&func)) << b.error();
+  ASSERT_TRUE(b.GenerateFunction(func)) << b.error();
   ASSERT_TRUE(b.GenerateGlobalVariable(var)) << b.error();
   EXPECT_EQ(b.GenerateExpression(expr), 11u) << b.error();
 
@@ -1421,28 +1419,26 @@ TEST_F(IntrinsicBuilderTest, DISABLED_Call_ArrayLength_Ptr) {
 
   ast::StructMemberDecorationList decos;
   ast::StructMemberList members;
-  members.push_back(create<ast::StructMember>(Source{}, "z", ty.f32, decos));
-  members.push_back(
-      create<ast::StructMember>(Source{}, "a", ty.array<f32>(), decos));
+  members.push_back(create<ast::StructMember>("z", ty.f32, decos));
+  members.push_back(create<ast::StructMember>("a", ty.array<f32>(), decos));
 
-  auto* s = create<ast::Struct>(Source{}, members, ast::StructDecorationList{});
+  auto* s = create<ast::Struct>(members, ast::StructDecorationList{});
   ast::type::Struct s_type("my_struct", s);
 
   auto* var = Var("b", ast::StorageClass::kPrivate, &s_type);
 
   Var("ptr_var", ast::StorageClass::kPrivate, &ptr,
-      create<ast::MemberAccessorExpression>(Source{}, Expr("b"), Expr("a")),
-      {});
+      create<ast::MemberAccessorExpression>(Expr("b"), Expr("a")), {});
 
-  auto expr = Call("arrayLength", "ptr_var");
+  auto* expr = Call("arrayLength", "ptr_var");
   ASSERT_TRUE(td.DetermineResultType(expr)) << td.error();
 
-  ast::Function func(
-      Source{}, "a_func", {}, ty.void_,
-      create<ast::BlockStatement>(Source{}, ast::StatementList{}),
-      ast::FunctionDecorationList{});
+  auto* func =
+      create<ast::Function>("a_func", ast::VariableList{}, ty.void_,
+                            create<ast::BlockStatement>(ast::StatementList{}),
+                            ast::FunctionDecorationList{});
 
-  ASSERT_TRUE(b.GenerateFunction(&func)) << b.error();
+  ASSERT_TRUE(b.GenerateFunction(func)) << b.error();
   ASSERT_TRUE(b.GenerateGlobalVariable(var)) << b.error();
   EXPECT_EQ(b.GenerateExpression(expr), 11u) << b.error();
 

@@ -52,30 +52,27 @@ struct ModuleBuilder : public ast::BuilderWithModule {
 TEST_F(EmitVertexPointSizeTest, VertexStageBasic) {
   struct Builder : ModuleBuilder {
     void Build() override {
-      auto* block = create<ast::BlockStatement>(
-          Source{},
-          ast::StatementList{
-              create<ast::VariableDeclStatement>(
-                  Source{}, Var("builtin_assignments_should_happen_before_this",
-                                tint::ast::StorageClass::kFunction, ty.f32)),
-          });
+      auto* block = create<ast::BlockStatement>(ast::StatementList{
+          create<ast::VariableDeclStatement>(
+              Var("builtin_assignments_should_happen_before_this",
+                  tint::ast::StorageClass::kFunction, ty.f32)),
+      });
 
       mod->AddFunction(create<ast::Function>(
-          Source{}, "non_entry_a", ast::VariableList{}, ty.void_,
-          create<ast::BlockStatement>(Source{}, ast::StatementList{}),
+          "non_entry_a", ast::VariableList{}, ty.void_,
+          create<ast::BlockStatement>(ast::StatementList{}),
           ast::FunctionDecorationList{}));
 
       auto* entry = create<ast::Function>(
-          Source{}, "entry", ast::VariableList{}, ty.void_, block,
+          "entry", ast::VariableList{}, ty.void_, block,
           ast::FunctionDecorationList{
-              create<ast::StageDecoration>(Source{},
-                                           ast::PipelineStage::kVertex),
+              create<ast::StageDecoration>(ast::PipelineStage::kVertex),
           });
       mod->AddFunction(entry);
 
       mod->AddFunction(create<ast::Function>(
-          Source{}, "non_entry_b", ast::VariableList{}, ty.void_,
-          create<ast::BlockStatement>(Source{}, ast::StatementList{}),
+          "non_entry_b", ast::VariableList{}, ty.void_,
+          create<ast::BlockStatement>(ast::StatementList{}),
           ast::FunctionDecorationList{}));
     }
   };
@@ -126,21 +123,20 @@ TEST_F(EmitVertexPointSizeTest, VertexStageEmpty) {
   struct Builder : ModuleBuilder {
     void Build() override {
       mod->AddFunction(create<ast::Function>(
-          Source{}, "non_entry_a", ast::VariableList{}, ty.void_,
-          create<ast::BlockStatement>(Source{}, ast::StatementList{}),
+          "non_entry_a", ast::VariableList{}, ty.void_,
+          create<ast::BlockStatement>(ast::StatementList{}),
           ast::FunctionDecorationList{}));
 
       mod->AddFunction(create<ast::Function>(
-          Source{}, "entry", ast::VariableList{}, ty.void_,
-          create<ast::BlockStatement>(Source{}, ast::StatementList{}),
+          "entry", ast::VariableList{}, ty.void_,
+          create<ast::BlockStatement>(ast::StatementList{}),
           ast::FunctionDecorationList{
-              create<ast::StageDecoration>(Source{},
-                                           ast::PipelineStage::kVertex),
+              create<ast::StageDecoration>(ast::PipelineStage::kVertex),
           }));
 
       mod->AddFunction(create<ast::Function>(
-          Source{}, "non_entry_b", ast::VariableList{}, ty.void_,
-          create<ast::BlockStatement>(Source{}, ast::StatementList{}),
+          "non_entry_b", ast::VariableList{}, ty.void_,
+          create<ast::BlockStatement>(ast::StatementList{}),
           ast::FunctionDecorationList{}));
     }
   };
@@ -184,20 +180,18 @@ TEST_F(EmitVertexPointSizeTest, NonVertexStage) {
   struct Builder : ModuleBuilder {
     void Build() override {
       auto* fragment_entry = create<ast::Function>(
-          Source{}, "fragment_entry", ast::VariableList{}, ty.void_,
-          create<ast::BlockStatement>(Source{}, ast::StatementList{}),
+          "fragment_entry", ast::VariableList{}, ty.void_,
+          create<ast::BlockStatement>(ast::StatementList{}),
           ast::FunctionDecorationList{
-              create<ast::StageDecoration>(Source{},
-                                           ast::PipelineStage::kFragment),
+              create<ast::StageDecoration>(ast::PipelineStage::kFragment),
           });
       mod->AddFunction(fragment_entry);
 
       auto* compute_entry = create<ast::Function>(
-          Source{}, "compute_entry", ast::VariableList{}, ty.void_,
-          create<ast::BlockStatement>(Source{}, ast::StatementList{}),
+          "compute_entry", ast::VariableList{}, ty.void_,
+          create<ast::BlockStatement>(ast::StatementList{}),
           ast::FunctionDecorationList{
-              create<ast::StageDecoration>(Source{},
-                                           ast::PipelineStage::kCompute),
+              create<ast::StageDecoration>(ast::PipelineStage::kCompute),
           });
       mod->AddFunction(compute_entry);
     }
