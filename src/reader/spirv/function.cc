@@ -3884,6 +3884,7 @@ bool FunctionEmitter::EmitImageAccess(const spvtools::opt::Instruction& inst) {
   const auto num_args = inst.NumInOperands();
 
   std::string builtin_name;
+  bool use_load_suffix = true;
   switch (inst.opcode()) {
     case SpvOpImageSampleImplicitLod:
     case SpvOpImageSampleExplicitLod:
@@ -3909,13 +3910,16 @@ bool FunctionEmitter::EmitImageAccess(const spvtools::opt::Instruction& inst) {
     case SpvOpImageFetch:
       // Read a single texel from a sampled image.
       builtin_name = "textureLoad";
+      use_load_suffix = false;
       break;
     case SpvOpImageRead:
       // Read a single texel from a storage image.
       builtin_name = "textureLoad";
+      use_load_suffix = false;
       break;
     case SpvOpImageWrite:
       builtin_name = "textureStore";
+      use_load_suffix = false;
       if (arg_index < num_args) {
         auto texel = MakeOperand(inst, arg_index);
         auto* converted_texel =
@@ -3950,7 +3954,9 @@ bool FunctionEmitter::EmitImageAccess(const spvtools::opt::Instruction& inst) {
     arg_index++;
   }
   if (arg_index < num_args && (image_operands_mask & SpvImageOperandsLodMask)) {
-    builtin_name += "Level";
+    if (use_load_suffix) {
+      builtin_name += "Level";
+    }
     auto* lod_operand = MakeOperand(inst, arg_index).expr;
     // When sampling from a depth texture, the Lod operand must be an unsigned
     // integer.
