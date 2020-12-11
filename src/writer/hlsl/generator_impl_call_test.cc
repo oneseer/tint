@@ -37,7 +37,8 @@ TEST_F(HlslGeneratorImplTest_Call, EmitExpression_Call_WithoutParams) {
 
   auto* func = create<ast::Function>(
       Source{}, "my_func", ast::VariableList{}, &void_type,
-      create<ast::BlockStatement>(Source{}), ast::FunctionDecorationList{});
+      create<ast::BlockStatement>(Source{}, ast::StatementList{}),
+      ast::FunctionDecorationList{});
   mod.AddFunction(func);
 
   ASSERT_TRUE(gen.EmitExpression(pre, out, &call)) << gen.error();
@@ -55,7 +56,8 @@ TEST_F(HlslGeneratorImplTest_Call, EmitExpression_Call_WithParams) {
 
   auto* func = create<ast::Function>(
       Source{}, "my_func", ast::VariableList{}, &void_type,
-      create<ast::BlockStatement>(Source{}), ast::FunctionDecorationList{});
+      create<ast::BlockStatement>(Source{}, ast::StatementList{}),
+      ast::FunctionDecorationList{});
   mod.AddFunction(func);
 
   ASSERT_TRUE(gen.EmitExpression(pre, out, &call)) << gen.error();
@@ -74,7 +76,8 @@ TEST_F(HlslGeneratorImplTest_Call, EmitStatement_Call) {
 
   auto* func = create<ast::Function>(
       Source{}, "my_func", ast::VariableList{}, &void_type,
-      create<ast::BlockStatement>(Source{}), ast::FunctionDecorationList{});
+      create<ast::BlockStatement>(Source{}, ast::StatementList{}),
+      ast::FunctionDecorationList{});
   mod.AddFunction(func);
   gen.increment_indent();
   ASSERT_TRUE(gen.EmitStatement(out, &call)) << gen.error();

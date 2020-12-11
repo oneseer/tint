@@ -29,9 +29,10 @@ using WgslGeneratorImplTest = TestHelper;
 
 TEST_F(WgslGeneratorImplTest, Emit_If) {
   auto* cond = create<ast::IdentifierExpression>(Source{}, "cond");
-  auto* body = create<ast::BlockStatement>(Source{});
-  body->append(create<ast::DiscardStatement>(Source{}));
-
+  auto* body = create<ast::BlockStatement>(
+      Source{}, ast::StatementList{
+                    create<ast::DiscardStatement>(Source{}),
+                });
   ast::IfStatement i(Source{}, cond, body, ast::ElseStatementList{});
 
   gen.increment_indent();
@@ -45,13 +46,16 @@ TEST_F(WgslGeneratorImplTest, Emit_If) {
 
 TEST_F(WgslGeneratorImplTest, Emit_IfWithElseIf) {
   auto* else_cond = create<ast::IdentifierExpression>(Source{}, "else_cond");
-  auto* else_body = create<ast::BlockStatement>(Source{});
-  else_body->append(create<ast::DiscardStatement>(Source{}));
+  auto* else_body = create<ast::BlockStatement>(
+      Source{}, ast::StatementList{
+                    create<ast::DiscardStatement>(Source{}),
+                });
 
   auto* cond = create<ast::IdentifierExpression>(Source{}, "cond");
-  auto* body = create<ast::BlockStatement>(Source{});
-  body->append(create<ast::DiscardStatement>(Source{}));
-
+  auto* body = create<ast::BlockStatement>(
+      Source{}, ast::StatementList{
+                    create<ast::DiscardStatement>(Source{}),
+                });
   ast::IfStatement i(
       Source{}, cond, body,
       {create<ast::ElseStatement>(Source{}, else_cond, else_body)});
@@ -68,13 +72,16 @@ TEST_F(WgslGeneratorImplTest, Emit_IfWithElseIf) {
 }
 
 TEST_F(WgslGeneratorImplTest, Emit_IfWithElse) {
-  auto* else_body = create<ast::BlockStatement>(Source{});
-  else_body->append(create<ast::DiscardStatement>(Source{}));
+  auto* else_body = create<ast::BlockStatement>(
+      Source{}, ast::StatementList{
+                    create<ast::DiscardStatement>(Source{}),
+                });
 
   auto* cond = create<ast::IdentifierExpression>(Source{}, "cond");
-  auto* body = create<ast::BlockStatement>(Source{});
-  body->append(create<ast::DiscardStatement>(Source{}));
-
+  auto* body = create<ast::BlockStatement>(
+      Source{}, ast::StatementList{
+                    create<ast::DiscardStatement>(Source{}),
+                });
   ast::IfStatement i(
       Source{}, cond, body,
       {create<ast::ElseStatement>(Source{}, nullptr, else_body)});
@@ -93,16 +100,21 @@ TEST_F(WgslGeneratorImplTest, Emit_IfWithElse) {
 TEST_F(WgslGeneratorImplTest, Emit_IfWithMultiple) {
   auto* else_cond = create<ast::IdentifierExpression>(Source{}, "else_cond");
 
-  auto* else_body = create<ast::BlockStatement>(Source{});
-  else_body->append(create<ast::DiscardStatement>(Source{}));
+  auto* else_body = create<ast::BlockStatement>(
+      Source{}, ast::StatementList{
+                    create<ast::DiscardStatement>(Source{}),
+                });
 
-  auto* else_body_2 = create<ast::BlockStatement>(Source{});
-  else_body_2->append(create<ast::DiscardStatement>(Source{}));
+  auto* else_body_2 = create<ast::BlockStatement>(
+      Source{}, ast::StatementList{
+                    create<ast::DiscardStatement>(Source{}),
+                });
 
   auto* cond = create<ast::IdentifierExpression>(Source{}, "cond");
-  auto* body = create<ast::BlockStatement>(Source{});
-  body->append(create<ast::DiscardStatement>(Source{}));
-
+  auto* body = create<ast::BlockStatement>(
+      Source{}, ast::StatementList{
+                    create<ast::DiscardStatement>(Source{}),
+                });
   ast::IfStatement i(
       Source{}, cond, body,
       {

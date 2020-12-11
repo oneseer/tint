@@ -81,14 +81,16 @@ TEST_F(MslGeneratorImplTest, Emit_Function_EntryPointData_Vertex_Input) {
   mod.AddGlobalVariable(bar_var);
 
   ast::VariableList params;
-  auto* body = create<ast::BlockStatement>(Source{});
-  body->append(create<ast::AssignmentStatement>(
-      Source{}, create<ast::IdentifierExpression>(Source{}, "foo"),
-      create<ast::IdentifierExpression>(Source{}, "foo")));
-  body->append(create<ast::AssignmentStatement>(
-      Source{}, create<ast::IdentifierExpression>(Source{}, "bar"),
-      create<ast::IdentifierExpression>(Source{}, "bar")));
-
+  auto* body = create<ast::BlockStatement>(
+      Source{},
+      ast::StatementList{
+          create<ast::AssignmentStatement>(
+              Source{}, create<ast::IdentifierExpression>(Source{}, "foo"),
+              create<ast::IdentifierExpression>(Source{}, "foo")),
+          create<ast::AssignmentStatement>(
+              Source{}, create<ast::IdentifierExpression>(Source{}, "bar"),
+              create<ast::IdentifierExpression>(Source{}, "bar")),
+      });
   auto* func = create<ast::Function>(
       Source{}, "vtx_main", params, &f32, body,
       ast::FunctionDecorationList{
@@ -151,14 +153,16 @@ TEST_F(MslGeneratorImplTest, Emit_Function_EntryPointData_Vertex_Output) {
   mod.AddGlobalVariable(bar_var);
 
   ast::VariableList params;
-  auto* body = create<ast::BlockStatement>(Source{});
-  body->append(create<ast::AssignmentStatement>(
-      Source{}, create<ast::IdentifierExpression>(Source{}, "foo"),
-      create<ast::IdentifierExpression>(Source{}, "foo")));
-  body->append(create<ast::AssignmentStatement>(
-      Source{}, create<ast::IdentifierExpression>(Source{}, "bar"),
-      create<ast::IdentifierExpression>(Source{}, "bar")));
-
+  auto* body = create<ast::BlockStatement>(
+      Source{},
+      ast::StatementList{
+          create<ast::AssignmentStatement>(
+              Source{}, create<ast::IdentifierExpression>(Source{}, "foo"),
+              create<ast::IdentifierExpression>(Source{}, "foo")),
+          create<ast::AssignmentStatement>(
+              Source{}, create<ast::IdentifierExpression>(Source{}, "bar"),
+              create<ast::IdentifierExpression>(Source{}, "bar")),
+      });
   auto* func = create<ast::Function>(
       Source{}, "vtx_main", params, &f32, body,
       ast::FunctionDecorationList{
@@ -221,13 +225,16 @@ TEST_F(MslGeneratorImplTest, Emit_Function_EntryPointData_Fragment_Input) {
   mod.AddGlobalVariable(bar_var);
 
   ast::VariableList params;
-  auto* body = create<ast::BlockStatement>(Source{});
-  body->append(create<ast::AssignmentStatement>(
-      Source{}, create<ast::IdentifierExpression>(Source{}, "foo"),
-      create<ast::IdentifierExpression>(Source{}, "foo")));
-  body->append(create<ast::AssignmentStatement>(
-      Source{}, create<ast::IdentifierExpression>(Source{}, "bar"),
-      create<ast::IdentifierExpression>(Source{}, "bar")));
+  auto* body = create<ast::BlockStatement>(
+      Source{},
+      ast::StatementList{
+          create<ast::AssignmentStatement>(
+              Source{}, create<ast::IdentifierExpression>(Source{}, "foo"),
+              create<ast::IdentifierExpression>(Source{}, "foo")),
+          create<ast::AssignmentStatement>(
+              Source{}, create<ast::IdentifierExpression>(Source{}, "bar"),
+              create<ast::IdentifierExpression>(Source{}, "bar")),
+      });
   auto* func = create<ast::Function>(
       Source{}, "main", params, &f32, body,
       ast::FunctionDecorationList{
@@ -290,14 +297,16 @@ TEST_F(MslGeneratorImplTest, Emit_Function_EntryPointData_Fragment_Output) {
   mod.AddGlobalVariable(bar_var);
 
   ast::VariableList params;
-  auto* body = create<ast::BlockStatement>(Source{});
-  body->append(create<ast::AssignmentStatement>(
-      Source{}, create<ast::IdentifierExpression>(Source{}, "foo"),
-      create<ast::IdentifierExpression>(Source{}, "foo")));
-  body->append(create<ast::AssignmentStatement>(
-      Source{}, create<ast::IdentifierExpression>(Source{}, "bar"),
-      create<ast::IdentifierExpression>(Source{}, "bar")));
-
+  auto* body = create<ast::BlockStatement>(
+      Source{},
+      ast::StatementList{
+          create<ast::AssignmentStatement>(
+              Source{}, create<ast::IdentifierExpression>(Source{}, "foo"),
+              create<ast::IdentifierExpression>(Source{}, "foo")),
+          create<ast::AssignmentStatement>(
+              Source{}, create<ast::IdentifierExpression>(Source{}, "bar"),
+              create<ast::IdentifierExpression>(Source{}, "bar")),
+      });
   auto* func = create<ast::Function>(
       Source{}, "main", params, &f32, body,
       ast::FunctionDecorationList{
@@ -357,14 +366,16 @@ TEST_F(MslGeneratorImplTest, Emit_Function_EntryPointData_Compute_Input) {
   mod.AddGlobalVariable(bar_var);
 
   ast::VariableList params;
-  auto* body = create<ast::BlockStatement>(Source{});
-  body->append(create<ast::AssignmentStatement>(
-      Source{}, create<ast::IdentifierExpression>(Source{}, "foo"),
-      create<ast::IdentifierExpression>(Source{}, "foo")));
-  body->append(create<ast::AssignmentStatement>(
-      Source{}, create<ast::IdentifierExpression>(Source{}, "bar"),
-      create<ast::IdentifierExpression>(Source{}, "bar")));
-
+  auto* body = create<ast::BlockStatement>(
+      Source{},
+      ast::StatementList{
+          create<ast::AssignmentStatement>(
+              Source{}, create<ast::IdentifierExpression>(Source{}, "foo"),
+              create<ast::IdentifierExpression>(Source{}, "foo")),
+          create<ast::AssignmentStatement>(
+              Source{}, create<ast::IdentifierExpression>(Source{}, "bar"),
+              create<ast::IdentifierExpression>(Source{}, "bar")),
+      });
   auto* func = create<ast::Function>(
       Source{}, "main", params, &f32, body,
       ast::FunctionDecorationList{
@@ -419,14 +430,16 @@ TEST_F(MslGeneratorImplTest, Emit_Function_EntryPointData_Compute_Output) {
   mod.AddGlobalVariable(bar_var);
 
   ast::VariableList params;
-  auto* body = create<ast::BlockStatement>(Source{});
-  body->append(create<ast::AssignmentStatement>(
-      Source{}, create<ast::IdentifierExpression>(Source{}, "foo"),
-      create<ast::IdentifierExpression>(Source{}, "foo")));
-  body->append(create<ast::AssignmentStatement>(
-      Source{}, create<ast::IdentifierExpression>(Source{}, "bar"),
-      create<ast::IdentifierExpression>(Source{}, "bar")));
-
+  auto* body = create<ast::BlockStatement>(
+      Source{},
+      ast::StatementList{
+          create<ast::AssignmentStatement>(
+              Source{}, create<ast::IdentifierExpression>(Source{}, "foo"),
+              create<ast::IdentifierExpression>(Source{}, "foo")),
+          create<ast::AssignmentStatement>(
+              Source{}, create<ast::IdentifierExpression>(Source{}, "bar"),
+              create<ast::IdentifierExpression>(Source{}, "bar")),
+      });
   auto* func = create<ast::Function>(
       Source{}, "main", params, &f32, body,
       ast::FunctionDecorationList{
@@ -488,13 +501,16 @@ TEST_F(MslGeneratorImplTest, Emit_Function_EntryPointData_Builtins) {
 
   ast::VariableList params;
 
-  auto* body = create<ast::BlockStatement>(Source{});
-  body->append(create<ast::AssignmentStatement>(
-      Source{}, create<ast::IdentifierExpression>(Source{}, "depth"),
-      create<ast::MemberAccessorExpression>(
-          Source{}, create<ast::IdentifierExpression>(Source{}, "coord"),
-          create<ast::IdentifierExpression>(Source{}, "x"))));
-
+  auto* body = create<ast::BlockStatement>(
+      Source{},
+      ast::StatementList{
+          create<ast::AssignmentStatement>(
+              Source{}, create<ast::IdentifierExpression>(Source{}, "depth"),
+              create<ast::MemberAccessorExpression>(
+                  Source{},
+                  create<ast::IdentifierExpression>(Source{}, "coord"),
+                  create<ast::IdentifierExpression>(Source{}, "x"))),
+      });
   auto* func = create<ast::Function>(
       Source{}, "main", params, &void_type, body,
       ast::FunctionDecorationList{

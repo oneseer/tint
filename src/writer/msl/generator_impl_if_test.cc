@@ -30,9 +30,10 @@ using MslGeneratorImplTest = TestHelper;
 
 TEST_F(MslGeneratorImplTest, Emit_If) {
   auto* cond = create<ast::IdentifierExpression>(Source{}, "cond");
-  auto* body = create<ast::BlockStatement>(Source{});
-  body->append(create<ast::ReturnStatement>(Source{}));
-
+  auto* body = create<ast::BlockStatement>(
+      Source{}, ast::StatementList{
+                    create<ast::ReturnStatement>(Source{}),
+                });
   ast::IfStatement i(Source{}, cond, body, ast::ElseStatementList{});
 
   gen.increment_indent();
@@ -46,13 +47,16 @@ TEST_F(MslGeneratorImplTest, Emit_If) {
 
 TEST_F(MslGeneratorImplTest, Emit_IfWithElseIf) {
   auto* else_cond = create<ast::IdentifierExpression>(Source{}, "else_cond");
-  auto* else_body = create<ast::BlockStatement>(Source{});
-  else_body->append(create<ast::ReturnStatement>(Source{}));
+  auto* else_body = create<ast::BlockStatement>(
+      Source{}, ast::StatementList{
+                    create<ast::ReturnStatement>(Source{}),
+                });
 
   auto* cond = create<ast::IdentifierExpression>(Source{}, "cond");
-  auto* body = create<ast::BlockStatement>(Source{});
-  body->append(create<ast::ReturnStatement>(Source{}));
-
+  auto* body = create<ast::BlockStatement>(
+      Source{}, ast::StatementList{
+                    create<ast::ReturnStatement>(Source{}),
+                });
   ast::IfStatement i(
       Source{}, cond, body,
       {create<ast::ElseStatement>(Source{}, else_cond, else_body)});
@@ -69,13 +73,16 @@ TEST_F(MslGeneratorImplTest, Emit_IfWithElseIf) {
 }
 
 TEST_F(MslGeneratorImplTest, Emit_IfWithElse) {
-  auto* else_body = create<ast::BlockStatement>(Source{});
-  else_body->append(create<ast::ReturnStatement>(Source{}));
+  auto* else_body = create<ast::BlockStatement>(
+      Source{}, ast::StatementList{
+                    create<ast::ReturnStatement>(Source{}),
+                });
 
   auto* cond = create<ast::IdentifierExpression>(Source{}, "cond");
-  auto* body = create<ast::BlockStatement>(Source{});
-  body->append(create<ast::ReturnStatement>(Source{}));
-
+  auto* body = create<ast::BlockStatement>(
+      Source{}, ast::StatementList{
+                    create<ast::ReturnStatement>(Source{}),
+                });
   ast::IfStatement i(
       Source{}, cond, body,
       {create<ast::ElseStatement>(Source{}, nullptr, else_body)});
@@ -94,16 +101,21 @@ TEST_F(MslGeneratorImplTest, Emit_IfWithElse) {
 TEST_F(MslGeneratorImplTest, Emit_IfWithMultiple) {
   auto* else_cond = create<ast::IdentifierExpression>(Source{}, "else_cond");
 
-  auto* else_body = create<ast::BlockStatement>(Source{});
-  else_body->append(create<ast::ReturnStatement>(Source{}));
+  auto* else_body = create<ast::BlockStatement>(
+      Source{}, ast::StatementList{
+                    create<ast::ReturnStatement>(Source{}),
+                });
 
-  auto* else_body_2 = create<ast::BlockStatement>(Source{});
-  else_body_2->append(create<ast::ReturnStatement>(Source{}));
+  auto* else_body_2 = create<ast::BlockStatement>(
+      Source{}, ast::StatementList{
+                    create<ast::ReturnStatement>(Source{}),
+                });
 
   auto* cond = create<ast::IdentifierExpression>(Source{}, "cond");
-  auto* body = create<ast::BlockStatement>(Source{});
-  body->append(create<ast::ReturnStatement>(Source{}));
-
+  auto* body = create<ast::BlockStatement>(
+      Source{}, ast::StatementList{
+                    create<ast::ReturnStatement>(Source{}),
+                });
   ast::IfStatement i(
       Source{}, cond, body,
       {
