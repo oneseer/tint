@@ -68,8 +68,8 @@ TEST_F(EmitVertexPointSizeTest, VertexStageBasic) {
       auto* entry = create<ast::Function>(
           Source{}, "entry", ast::VariableList{}, ty.void_, block,
           ast::FunctionDecorationList{
-              create<ast::StageDecoration>(ast::PipelineStage::kVertex,
-                                           Source{}),
+              create<ast::StageDecoration>(Source{},
+                                           ast::PipelineStage::kVertex),
           });
       mod->AddFunction(entry);
 
@@ -134,8 +134,8 @@ TEST_F(EmitVertexPointSizeTest, VertexStageEmpty) {
           Source{}, "entry", ast::VariableList{}, ty.void_,
           create<ast::BlockStatement>(Source{}, ast::StatementList{}),
           ast::FunctionDecorationList{
-              create<ast::StageDecoration>(ast::PipelineStage::kVertex,
-                                           Source{}),
+              create<ast::StageDecoration>(Source{},
+                                           ast::PipelineStage::kVertex),
           }));
 
       mod->AddFunction(create<ast::Function>(
@@ -187,8 +187,8 @@ TEST_F(EmitVertexPointSizeTest, NonVertexStage) {
           Source{}, "fragment_entry", ast::VariableList{}, ty.void_,
           create<ast::BlockStatement>(Source{}, ast::StatementList{}),
           ast::FunctionDecorationList{
-              create<ast::StageDecoration>(ast::PipelineStage::kFragment,
-                                           Source{}),
+              create<ast::StageDecoration>(Source{},
+                                           ast::PipelineStage::kFragment),
           });
       mod->AddFunction(fragment_entry);
 
@@ -196,8 +196,8 @@ TEST_F(EmitVertexPointSizeTest, NonVertexStage) {
           Source{}, "compute_entry", ast::VariableList{}, ty.void_,
           create<ast::BlockStatement>(Source{}, ast::StatementList{}),
           ast::FunctionDecorationList{
-              create<ast::StageDecoration>(ast::PipelineStage::kCompute,
-                                           Source{}),
+              create<ast::StageDecoration>(Source{},
+                                           ast::PipelineStage::kCompute),
           });
       mod->AddFunction(compute_entry);
     }
