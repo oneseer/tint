@@ -39,6 +39,30 @@
       },
       "revId": "074c4cfc9052b81fcc560ffbe3bcbeabae8094d9",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41a82653_68c212bb",
+        "filename": "src/demangler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-12-11T15:52:12Z",
+      "side": 1,
+      "message": "Yup, we can fix up later if it\u0027s an issue.",
+      "parentUuid": "73860b3d_be06dce7",
+      "range": {
+        "startLine": 50,
+        "startChar": 4,
+        "endLine": 50,
+        "endChar": 15
+      },
+      "revId": "074c4cfc9052b81fcc560ffbe3bcbeabae8094d9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
