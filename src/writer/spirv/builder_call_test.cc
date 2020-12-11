@@ -60,18 +60,22 @@ TEST_F(BuilderTest, Expression_Call) {
                             nullptr,                          // constructor
                             ast::VariableDecorationList{}));  // decorations
 
-  auto* body = create<ast::BlockStatement>(Source{});
-  body->append(create<ast::ReturnStatement>(
-      Source{}, create<ast::BinaryExpression>(
-                    Source{}, ast::BinaryOp::kAdd,
-                    create<ast::IdentifierExpression>(Source{}, "a"),
-                    create<ast::IdentifierExpression>(Source{}, "b"))));
+  auto* body = create<ast::BlockStatement>(
+      Source{},
+      ast::StatementList{
+          create<ast::ReturnStatement>(
+              Source{}, create<ast::BinaryExpression>(
+                            Source{}, ast::BinaryOp::kAdd,
+                            create<ast::IdentifierExpression>(Source{}, "a"),
+                            create<ast::IdentifierExpression>(Source{}, "b"))),
+      });
   ast::Function a_func(Source{}, "a_func", func_params, &f32, body,
                        ast::FunctionDecorationList{});
 
-  ast::Function func(Source{}, "main", {}, &void_type,
-                     create<ast::BlockStatement>(Source{}),
-                     ast::FunctionDecorationList{});
+  ast::Function func(
+      Source{}, "main", {}, &void_type,
+      create<ast::BlockStatement>(Source{}, ast::StatementList{}),
+      ast::FunctionDecorationList{});
 
   ast::ExpressionList call_params;
   call_params.push_back(create<ast::ScalarConstructorExpression>(
@@ -139,19 +143,22 @@ TEST_F(BuilderTest, Statement_Call) {
                             nullptr,                          // constructor
                             ast::VariableDecorationList{}));  // decorations
 
-  auto* body = create<ast::BlockStatement>(Source{});
-  body->append(create<ast::ReturnStatement>(
-      Source{}, create<ast::BinaryExpression>(
-                    Source{}, ast::BinaryOp::kAdd,
-                    create<ast::IdentifierExpression>(Source{}, "a"),
-                    create<ast::IdentifierExpression>(Source{}, "b"))));
-
+  auto* body = create<ast::BlockStatement>(
+      Source{},
+      ast::StatementList{
+          create<ast::ReturnStatement>(
+              Source{}, create<ast::BinaryExpression>(
+                            Source{}, ast::BinaryOp::kAdd,
+                            create<ast::IdentifierExpression>(Source{}, "a"),
+                            create<ast::IdentifierExpression>(Source{}, "b"))),
+      });
   ast::Function a_func(Source{}, "a_func", func_params, &void_type, body,
                        ast::FunctionDecorationList{});
 
-  ast::Function func(Source{}, "main", {}, &void_type,
-                     create<ast::BlockStatement>(Source{}),
-                     ast::FunctionDecorationList{});
+  ast::Function func(
+      Source{}, "main", {}, &void_type,
+      create<ast::BlockStatement>(Source{}, ast::StatementList{}),
+      ast::FunctionDecorationList{});
 
   ast::ExpressionList call_params;
   call_params.push_back(create<ast::ScalarConstructorExpression>(
