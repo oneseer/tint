@@ -1,0 +1,52 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f56f8155_4fb59d73",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4061,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-12-11T20:31:44Z",
+      "side": 1,
+      "message": "\u003e \"integeral\" is a possible misspelling of \"integral\".\n\nPlease fix.",
+      "parentUuid": "93587515_30301b6d",
+      "range": {
+        "startLine": 4061,
+        "startChar": 42,
+        "endLine": 4061,
+        "endChar": 51
+      },
+      "revId": "8080b815aba973cd7fb942632d54375e645fa030",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "972d89db_ab2c71cb",
+        "filename": "src/reader/spirv/function.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 709,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-12-11T20:31:44Z",
+      "side": 1,
+      "message": "\u003e \"reutrns\" is a possible misspelling of \"returns\".\n\nPlease fix.",
+      "parentUuid": "ab814520_7e9c6d7a",
+      "range": {
+        "startLine": 709,
+        "startChar": 7,
+        "endLine": 709,
+        "endChar": 14
+      },
+      "revId": "8080b815aba973cd7fb942632d54375e645fa030",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
