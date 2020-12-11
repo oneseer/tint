@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8bb1301_59060243",
+        "filename": "src/reader/spirv/parser_impl_handle_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2392,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-12-11T19:38:55Z",
+      "side": 1,
+      "message": "Most of the tests are not specifically checking conversion of the coordinates.\nSo switch them to signed integers to avoid causing noise in the test results there.\n\nLater on we have specific tests to check the type preservation and conversion of the coordinates.",
+      "range": {
+        "startLine": 2392,
+        "startChar": 56,
+        "endLine": 2392,
+        "endChar": 61
+      },
+      "revId": "51e67226637a2d60dcce9598e84378faec67c593",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
