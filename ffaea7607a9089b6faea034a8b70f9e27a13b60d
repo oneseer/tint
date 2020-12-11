@@ -16,6 +16,23 @@
       "message": "PTAL.",
       "revId": "ffaea7607a9089b6faea034a8b70f9e27a13b60d",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70b94d8f_f5b5354b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-12-11T12:46:22Z",
+      "side": 1,
+      "message": "Can\u0027t wait for these merge conflicts! 😊",
+      "revId": "ffaea7607a9089b6faea034a8b70f9e27a13b60d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
