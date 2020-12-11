@@ -65,8 +65,8 @@ Transform::Output EmitVertexPointSize::Run(ast::Module* in) {
         nullptr,                     // constructor
         ast::VariableDecorationList{
             // decorations
-            out.module.create<ast::BuiltinDecoration>(ast::Builtin::kPointSize,
-                                                      Source{}),
+            out.module.create<ast::BuiltinDecoration>(Source{},
+                                                      ast::Builtin::kPointSize),
         });
     out.module.AddGlobalVariable(pointsize_var);
 
