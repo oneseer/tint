@@ -3957,6 +3957,12 @@ bool FunctionEmitter::EmitImageAccess(const spvtools::opt::Instruction& inst) {
     image_operands_mask ^= SpvImageOperandsConstOffsetMask;
     arg_index++;
   }
+  if (arg_index < num_args &&
+      (image_operands_mask & SpvImageOperandsSampleMask)) {
+    params.push_back(MakeOperand(inst, arg_index).expr);
+    image_operands_mask ^= SpvImageOperandsSampleMask;
+    arg_index++;
+  }
   if (image_operands_mask) {
     return Fail() << "unsupported image operands (" << image_operands_mask
                   << "): " << inst.PrettyPrint();
