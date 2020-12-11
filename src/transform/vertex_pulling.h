@@ -178,7 +178,7 @@ class VertexPulling : public Transform {
   Config cfg;
 
   struct State {
-    State(ast::Module* m, const Config& c);
+    State(ast::Module* in, ast::Module* out, const Config& c);
     ~State();
 
     /// Generate the vertex buffer binding name
@@ -257,7 +257,8 @@ class VertexPulling : public Transform {
     ast::type::Type* GetI32Type();
     ast::type::Type* GetF32Type();
 
-    ast::Module* const mod;
+    ast::Module* const in;
+    ast::Module* const out;
     Config const cfg;
 
     std::unordered_map<uint32_t, ast::Variable*> location_to_var;
