@@ -164,15 +164,7 @@ Transform::Output FirstIndexOffset::Run(ast::Module* in) {
                 instance_index_name, kFirstInstanceName, buffer_var, ctx.mod));
           }
         }
-        for (auto* s : *func->body()) {
-          statements.emplace_back(ctx.Clone(s));
-        }
-        return ctx.mod->create<ast::Function>(
-            ctx.Clone(func->source()), func->name(), ctx.Clone(func->params()),
-            ctx.Clone(func->return_type()),
-            ctx.mod->create<ast::BlockStatement>(
-                ctx.Clone(func->body()->source()), statements),
-            ctx.Clone(func->decorations()));
+        return CloneWithStatementsAtStart(&ctx, func, statements);
       });
 
   in->Clone(&ctx);
