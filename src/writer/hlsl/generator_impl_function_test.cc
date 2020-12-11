@@ -55,8 +55,10 @@ using HlslGeneratorImplTest_Function = TestHelper;
 TEST_F(HlslGeneratorImplTest_Function, Emit_Function) {
   ast::type::Void void_type;
 
-  auto* body = create<ast::BlockStatement>(Source{});
-  body->append(create<ast::ReturnStatement>(Source{}));
+  auto* body = create<ast::BlockStatement>(
+      Source{}, ast::StatementList{
+                    create<ast::ReturnStatement>(Source{}),
+                });
   auto* func =
       create<ast::Function>(Source{}, "my_func", ast::VariableList{},
                             &void_type, body, ast::FunctionDecorationList{});
@@ -75,8 +77,10 @@ TEST_F(HlslGeneratorImplTest_Function, Emit_Function) {
 TEST_F(HlslGeneratorImplTest_Function, Emit_Function_Name_Collision) {
   ast::type::Void void_type;
 
-  auto* body = create<ast::BlockStatement>(Source{});
-  body->append(create<ast::ReturnStatement>(Source{}));
+  auto* body = create<ast::BlockStatement>(
+      Source{}, ast::StatementList{
+                    create<ast::ReturnStatement>(Source{}),
+                });
   auto* func =
       create<ast::Function>(Source{}, "GeometryShader", ast::VariableList{},
                             &void_type, body, ast::FunctionDecorationList{});
@@ -116,8 +120,10 @@ TEST_F(HlslGeneratorImplTest_Function, Emit_Function_WithParams) {
 
   ast::type::Void void_type;
 
-  auto* body = create<ast::BlockStatement>(Source{});
-  body->append(create<ast::ReturnStatement>(Source{}));
+  auto* body = create<ast::BlockStatement>(
+      Source{}, ast::StatementList{
+                    create<ast::ReturnStatement>(Source{}),
+                });
   auto* func = create<ast::Function>(Source{}, "my_func", params, &void_type,
                                      body, ast::FunctionDecorationList{});
 
@@ -168,11 +174,14 @@ TEST_F(HlslGeneratorImplTest_Function,
   mod.AddGlobalVariable(bar_var);
 
   ast::VariableList params;
-  auto* body = create<ast::BlockStatement>(Source{});
-  body->append(create<ast::AssignmentStatement>(
-      Source{}, create<ast::IdentifierExpression>(Source{}, "bar"),
-      create<ast::IdentifierExpression>(Source{}, "foo")));
-  body->append(create<ast::ReturnStatement>(Source{}));
+  auto* body = create<ast::BlockStatement>(
+      Source{},
+      ast::StatementList{
+          create<ast::AssignmentStatement>(
+              Source{}, create<ast::IdentifierExpression>(Source{}, "bar"),
+              create<ast::IdentifierExpression>(Source{}, "foo")),
+          create<ast::ReturnStatement>(Source{}),
+      });
   auto* func = create<ast::Function>(
       Source{}, "frag_main", params, &void_type, body,
       ast::FunctionDecorationList{
@@ -237,13 +246,17 @@ TEST_F(HlslGeneratorImplTest_Function,
   mod.AddGlobalVariable(depth_var);
 
   ast::VariableList params;
-  auto* body = create<ast::BlockStatement>(Source{});
-  body->append(create<ast::AssignmentStatement>(
-      Source{}, create<ast::IdentifierExpression>(Source{}, "depth"),
-      create<ast::MemberAccessorExpression>(
-          Source{}, create<ast::IdentifierExpression>(Source{}, "coord"),
-          create<ast::IdentifierExpression>(Source{}, "x"))));
-  body->append(create<ast::ReturnStatement>(Source{}));
+  auto* body = create<ast::BlockStatement>(
+      Source{},
+      ast::StatementList{
+          create<ast::AssignmentStatement>(
+              Source{}, create<ast::IdentifierExpression>(Source{}, "depth"),
+              create<ast::MemberAccessorExpression>(
+                  Source{},
+                  create<ast::IdentifierExpression>(Source{}, "coord"),
+                  create<ast::IdentifierExpression>(Source{}, "x"))),
+          create<ast::ReturnStatement>(Source{}),
+      });
   auto* func = create<ast::Function>(
       Source{}, "frag_main", params, &void_type, body,
       ast::FunctionDecorationList{
@@ -305,9 +318,11 @@ TEST_F(HlslGeneratorImplTest_Function,
           create<ast::IdentifierExpression>(Source{}, "x")),  // constructor
       ast::VariableDecorationList{});                         // decorations
 
-  auto* body = create<ast::BlockStatement>(Source{});
-  body->append(create<ast::VariableDeclStatement>(Source{}, var));
-  body->append(create<ast::ReturnStatement>(Source{}));
+  auto* body = create<ast::BlockStatement>(
+      Source{}, ast::StatementList{
+                    create<ast::VariableDeclStatement>(Source{}, var),
+                    create<ast::ReturnStatement>(Source{}),
+                });
   auto* func = create<ast::Function>(
       Source{}, "frag_main", params, &void_type, body,
       ast::FunctionDecorationList{
@@ -378,9 +393,11 @@ TEST_F(HlslGeneratorImplTest_Function,
           create<ast::IdentifierExpression>(Source{}, "x")),  // constructor
       ast::VariableDecorationList{});                         // decorations
 
-  auto* body = create<ast::BlockStatement>(Source{});
-  body->append(create<ast::VariableDeclStatement>(Source{}, var));
-  body->append(create<ast::ReturnStatement>(Source{}));
+  auto* body = create<ast::BlockStatement>(
+      Source{}, ast::StatementList{
+                    create<ast::VariableDeclStatement>(Source{}, var),
+                    create<ast::ReturnStatement>(Source{}),
+                });
   auto* func = create<ast::Function>(
       Source{}, "frag_main", params, &void_type, body,
       ast::FunctionDecorationList{
@@ -454,9 +471,11 @@ TEST_F(HlslGeneratorImplTest_Function,
           create<ast::IdentifierExpression>(Source{}, "b")),  // constructor
       ast::VariableDecorationList{});                         // decorations
 
-  auto* body = create<ast::BlockStatement>(Source{});
-  body->append(create<ast::VariableDeclStatement>(Source{}, var));
-  body->append(create<ast::ReturnStatement>(Source{}));
+  auto* body = create<ast::BlockStatement>(
+      Source{}, ast::StatementList{
+                    create<ast::VariableDeclStatement>(Source{}, var),
+                    create<ast::ReturnStatement>(Source{}),
+                });
   auto* func = create<ast::Function>(
       Source{}, "frag_main", params, &void_type, body,
       ast::FunctionDecorationList{
@@ -526,9 +545,11 @@ TEST_F(HlslGeneratorImplTest_Function,
           create<ast::IdentifierExpression>(Source{}, "b")),  // constructor
       ast::VariableDecorationList{});                         // decorations
 
-  auto* body = create<ast::BlockStatement>(Source{});
-  body->append(create<ast::VariableDeclStatement>(Source{}, var));
-  body->append(create<ast::ReturnStatement>(Source{}));
+  auto* body = create<ast::BlockStatement>(
+      Source{}, ast::StatementList{
+                    create<ast::VariableDeclStatement>(Source{}, var),
+                    create<ast::ReturnStatement>(Source{}),
+                });
   auto* func = create<ast::Function>(
       Source{}, "frag_main", params, &void_type, body,
       ast::FunctionDecorationList{
@@ -587,20 +608,22 @@ TEST_F(HlslGeneratorImplTest_Function,
 
   mod.AddGlobalVariable(coord_var);
 
-  ast::VariableList params;
-  auto* assign = create<ast::AssignmentStatement>(
+  auto* body = create<ast::BlockStatement>(
       Source{},
-      create<ast::MemberAccessorExpression>(
-          Source{}, create<ast::IdentifierExpression>(Source{}, "coord"),
-          create<ast::IdentifierExpression>(Source{}, "b")),
-      create<ast::ScalarConstructorExpression>(
-          Source{}, create<ast::FloatLiteral>(Source{}, &f32, 2.0f)));
+      ast::StatementList{
+          create<ast::AssignmentStatement>(
+              Source{},
+              create<ast::MemberAccessorExpression>(
+                  Source{},
+                  create<ast::IdentifierExpression>(Source{}, "coord"),
+                  create<ast::IdentifierExpression>(Source{}, "b")),
+              create<ast::ScalarConstructorExpression>(
+                  Source{}, create<ast::FloatLiteral>(Source{}, &f32, 2.0f))),
+          create<ast::ReturnStatement>(Source{}),
+      });
 
-  auto* body = create<ast::BlockStatement>(Source{});
-  body->append(assign);
-  body->append(create<ast::ReturnStatement>(Source{}));
   auto* func = create<ast::Function>(
-      Source{}, "frag_main", params, &void_type, body,
+      Source{}, "frag_main", ast::VariableList{}, &void_type, body,
       ast::FunctionDecorationList{
           create<ast::StageDecoration>(ast::PipelineStage::kFragment, Source{}),
       });
@@ -679,15 +702,18 @@ TEST_F(
                             nullptr,                          // constructor
                             ast::VariableDecorationList{}));  // decorations
 
-  auto* body = create<ast::BlockStatement>(Source{});
-  body->append(create<ast::AssignmentStatement>(
-      Source{}, create<ast::IdentifierExpression>(Source{}, "bar"),
-      create<ast::IdentifierExpression>(Source{}, "foo")));
-  body->append(create<ast::AssignmentStatement>(
-      Source{}, create<ast::IdentifierExpression>(Source{}, "val"),
-      create<ast::IdentifierExpression>(Source{}, "param")));
-  body->append(create<ast::ReturnStatement>(
-      Source{}, create<ast::IdentifierExpression>(Source{}, "foo")));
+  auto* body = create<ast::BlockStatement>(
+      Source{},
+      ast::StatementList{
+          create<ast::AssignmentStatement>(
+              Source{}, create<ast::IdentifierExpression>(Source{}, "bar"),
+              create<ast::IdentifierExpression>(Source{}, "foo")),
+          create<ast::AssignmentStatement>(
+              Source{}, create<ast::IdentifierExpression>(Source{}, "val"),
+              create<ast::IdentifierExpression>(Source{}, "param")),
+          create<ast::ReturnStatement>(
+              Source{}, create<ast::IdentifierExpression>(Source{}, "foo")),
+      });
   auto* sub_func = create<ast::Function>(Source{}, "sub_func", params, &f32,
                                          body, ast::FunctionDecorationList{});
 
@@ -697,13 +723,17 @@ TEST_F(
   expr.push_back(create<ast::ScalarConstructorExpression>(
       Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
 
-  body = create<ast::BlockStatement>(Source{});
-  body->append(create<ast::AssignmentStatement>(
-      Source{}, create<ast::IdentifierExpression>(Source{}, "bar"),
-      create<ast::CallExpression>(
-          Source{}, create<ast::IdentifierExpression>(Source{}, "sub_func"),
-          expr)));
-  body->append(create<ast::ReturnStatement>(Source{}));
+  body = create<ast::BlockStatement>(
+      Source{},
+      ast::StatementList{
+          create<ast::AssignmentStatement>(
+              Source{}, create<ast::IdentifierExpression>(Source{}, "bar"),
+              create<ast::CallExpression>(
+                  Source{},
+                  create<ast::IdentifierExpression>(Source{}, "sub_func"),
+                  expr)),
+          create<ast::ReturnStatement>(Source{}),
+      });
   auto* func_1 = create<ast::Function>(
       Source{}, "ep_1", params, &void_type, body,
       ast::FunctionDecorationList{
@@ -770,9 +800,12 @@ TEST_F(HlslGeneratorImplTest_Function,
                             nullptr,                          // constructor
                             ast::VariableDecorationList{}));  // decorations
 
-  auto* body = create<ast::BlockStatement>(Source{});
-  body->append(create<ast::ReturnStatement>(
-      Source{}, create<ast::IdentifierExpression>(Source{}, "param")));
+  auto* body = create<ast::BlockStatement>(
+      Source{},
+      ast::StatementList{
+          create<ast::ReturnStatement>(
+              Source{}, create<ast::IdentifierExpression>(Source{}, "param")),
+      });
   auto* sub_func = create<ast::Function>(Source{}, "sub_func", params, &f32,
                                          body, ast::FunctionDecorationList{});
 
@@ -782,13 +815,17 @@ TEST_F(HlslGeneratorImplTest_Function,
   expr.push_back(create<ast::ScalarConstructorExpression>(
       Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
 
-  body = create<ast::BlockStatement>(Source{});
-  body->append(create<ast::AssignmentStatement>(
-      Source{}, create<ast::IdentifierExpression>(Source{}, "depth"),
-      create<ast::CallExpression>(
-          Source{}, create<ast::IdentifierExpression>(Source{}, "sub_func"),
-          expr)));
-  body->append(create<ast::ReturnStatement>(Source{}));
+  body = create<ast::BlockStatement>(
+      Source{},
+      ast::StatementList{
+          create<ast::AssignmentStatement>(
+              Source{}, create<ast::IdentifierExpression>(Source{}, "depth"),
+              create<ast::CallExpression>(
+                  Source{},
+                  create<ast::IdentifierExpression>(Source{}, "sub_func"),
+                  expr)),
+          create<ast::ReturnStatement>(Source{}),
+      });
   auto* func_1 = create<ast::Function>(
       Source{}, "ep_1", params, &void_type, body,
       ast::FunctionDecorationList{
@@ -863,14 +900,18 @@ TEST_F(
                             nullptr,                          // constructor
                             ast::VariableDecorationList{}));  // decorations
 
-  auto* body = create<ast::BlockStatement>(Source{});
-  body->append(create<ast::AssignmentStatement>(
-      Source{}, create<ast::IdentifierExpression>(Source{}, "depth"),
-      create<ast::MemberAccessorExpression>(
-          Source{}, create<ast::IdentifierExpression>(Source{}, "coord"),
-          create<ast::IdentifierExpression>(Source{}, "x"))));
-  body->append(create<ast::ReturnStatement>(
-      Source{}, create<ast::IdentifierExpression>(Source{}, "param")));
+  auto* body = create<ast::BlockStatement>(
+      Source{},
+      ast::StatementList{
+          create<ast::AssignmentStatement>(
+              Source{}, create<ast::IdentifierExpression>(Source{}, "depth"),
+              create<ast::MemberAccessorExpression>(
+                  Source{},
+                  create<ast::IdentifierExpression>(Source{}, "coord"),
+                  create<ast::IdentifierExpression>(Source{}, "x"))),
+          create<ast::ReturnStatement>(
+              Source{}, create<ast::IdentifierExpression>(Source{}, "param")),
+      });
   auto* sub_func = create<ast::Function>(Source{}, "sub_func", params, &f32,
                                          body, ast::FunctionDecorationList{});
 
@@ -880,13 +921,17 @@ TEST_F(
   expr.push_back(create<ast::ScalarConstructorExpression>(
       Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.0f)));
 
-  body = create<ast::BlockStatement>(Source{});
-  body->append(create<ast::AssignmentStatement>(
-      Source{}, create<ast::IdentifierExpression>(Source{}, "depth"),
-      create<ast::CallExpression>(
-          Source{}, create<ast::IdentifierExpression>(Source{}, "sub_func"),
-          expr)));
-  body->append(create<ast::ReturnStatement>(Source{}));
+  body = create<ast::BlockStatement>(
+      Source{},
+      ast::StatementList{
+          create<ast::AssignmentStatement>(
+              Source{}, create<ast::IdentifierExpression>(Source{}, "depth"),
+              create<ast::CallExpression>(
+                  Source{},
+                  create<ast::IdentifierExpression>(Source{}, "sub_func"),
+                  expr)),
+          create<ast::ReturnStatement>(Source{}),
+      });
   auto* func_1 = create<ast::Function>(
       Source{}, "ep_1", params, &void_type, body,
       ast::FunctionDecorationList{
@@ -952,12 +997,17 @@ TEST_F(HlslGeneratorImplTest_Function,
                             nullptr,                          // constructor
                             ast::VariableDecorationList{}));  // decorations
 
-  auto* body = create<ast::BlockStatement>(Source{});
-  body->append(create<ast::ReturnStatement>(
+  auto* body = create<ast::BlockStatement>(
       Source{},
-      create<ast::MemberAccessorExpression>(
-          Source{}, create<ast::IdentifierExpression>(Source{}, "coord"),
-          create<ast::IdentifierExpression>(Source{}, "x"))));
+      ast::StatementList{
+          create<ast::ReturnStatement>(
+              Source{},
+              create<ast::MemberAccessorExpression>(
+                  Source{},
+                  create<ast::IdentifierExpression>(Source{}, "coord"),
+                  create<ast::IdentifierExpression>(Source{}, "x"))),
+      });
+
   auto* sub_func = create<ast::Function>(Source{}, "sub_func", params, &f32,
                                          body, ast::FunctionDecorationList{});
 
@@ -978,9 +1028,12 @@ TEST_F(HlslGeneratorImplTest_Function,
           expr),                       // constructor
       ast::VariableDecorationList{});  // decorations
 
-  body = create<ast::BlockStatement>(Source{});
-  body->append(create<ast::VariableDeclStatement>(Source{}, var));
-  body->append(create<ast::ReturnStatement>(Source{}));
+  body = create<ast::BlockStatement>(
+      Source{}, ast::StatementList{
+                    create<ast::VariableDeclStatement>(Source{}, var),
+                    create<ast::ReturnStatement>(Source{}),
+                });
+
   auto* func = create<ast::Function>(
       Source{}, "frag_main", params, &void_type, body,
       ast::FunctionDecorationList{
@@ -1040,12 +1093,17 @@ TEST_F(HlslGeneratorImplTest_Function,
                             nullptr,                          // constructor
                             ast::VariableDecorationList{}));  // decorations
 
-  auto* body = create<ast::BlockStatement>(Source{});
-  body->append(create<ast::ReturnStatement>(
+  auto* body = create<ast::BlockStatement>(
       Source{},
-      create<ast::MemberAccessorExpression>(
-          Source{}, create<ast::IdentifierExpression>(Source{}, "coord"),
-          create<ast::IdentifierExpression>(Source{}, "x"))));
+      ast::StatementList{
+          create<ast::ReturnStatement>(
+              Source{},
+              create<ast::MemberAccessorExpression>(
+                  Source{},
+                  create<ast::IdentifierExpression>(Source{}, "coord"),
+                  create<ast::IdentifierExpression>(Source{}, "x"))),
+      });
+
   auto* sub_func = create<ast::Function>(Source{}, "sub_func", params, &f32,
                                          body, ast::FunctionDecorationList{});
 
@@ -1066,9 +1124,12 @@ TEST_F(HlslGeneratorImplTest_Function,
           expr),                       // constructor
       ast::VariableDecorationList{});  // decorations
 
-  body = create<ast::BlockStatement>(Source{});
-  body->append(create<ast::VariableDeclStatement>(Source{}, var));
-  body->append(create<ast::ReturnStatement>(Source{}));
+  body = create<ast::BlockStatement>(
+      Source{}, ast::StatementList{
+                    create<ast::VariableDeclStatement>(Source{}, var),
+                    create<ast::ReturnStatement>(Source{}),
+                });
+
   auto* func = create<ast::Function>(
       Source{}, "frag_main", params, &void_type, body,
       ast::FunctionDecorationList{
@@ -1114,27 +1175,31 @@ TEST_F(HlslGeneratorImplTest_Function,
   td.RegisterVariableForTesting(bar_var);
   mod.AddGlobalVariable(bar_var);
 
+  auto* list = create<ast::BlockStatement>(
+      Source{}, ast::StatementList{
+                    create<ast::ReturnStatement>(Source{}),
+                });
+
   ast::VariableList params;
-  auto* body = create<ast::BlockStatement>(Source{});
-  body->append(create<ast::AssignmentStatement>(
-      Source{}, create<ast::IdentifierExpression>(Source{}, "bar"),
-      create<ast::ScalarConstructorExpression>(
-          Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.0f))));
-
-  auto* list = create<ast::BlockStatement>(Source{});
-  list->append(create<ast::ReturnStatement>(Source{}));
-
-  body->append(create<ast::IfStatement>(
+  auto* body = create<ast::BlockStatement>(
       Source{},
-      create<ast::BinaryExpression>(
-          Source{}, ast::BinaryOp::kEqual,
-          create<ast::ScalarConstructorExpression>(
-              Source{}, create<ast::SintLiteral>(Source{}, &i32, 1)),
-          create<ast::ScalarConstructorExpression>(
-              Source{}, create<ast::SintLiteral>(Source{}, &i32, 1))),
-      list, ast::ElseStatementList{}));
+      ast::StatementList{
+          create<ast::AssignmentStatement>(
+              Source{}, create<ast::IdentifierExpression>(Source{}, "bar"),
+              create<ast::ScalarConstructorExpression>(
+                  Source{}, create<ast::FloatLiteral>(Source{}, &f32, 1.0f))),
+          create<ast::IfStatement>(
+              Source{},
+              create<ast::BinaryExpression>(
+                  Source{}, ast::BinaryOp::kEqual,
+                  create<ast::ScalarConstructorExpression>(
+                      Source{}, create<ast::SintLiteral>(Source{}, &i32, 1)),
+                  create<ast::ScalarConstructorExpression>(
+                      Source{}, create<ast::SintLiteral>(Source{}, &i32, 1))),
+              list, ast::ElseStatementList{}),
+          create<ast::ReturnStatement>(Source{}),
+      });
 
-  body->append(create<ast::ReturnStatement>(Source{}));
   auto* func_1 = create<ast::Function>(
       Source{}, "ep_1", params, &void_type, body,
       ast::FunctionDecorationList{
@@ -1167,7 +1232,7 @@ TEST_F(HlslGeneratorImplTest_Function,
 
   auto* func = create<ast::Function>(
       Source{}, "GeometryShader", ast::VariableList{}, &void_type,
-      create<ast::BlockStatement>(Source{}),
+      create<ast::BlockStatement>(Source{}, ast::StatementList{}),
       ast::FunctionDecorationList{
           create<ast::StageDecoration>(ast::PipelineStage::kFragment, Source{}),
       });
@@ -1186,8 +1251,11 @@ TEST_F(HlslGeneratorImplTest_Function,
   ast::type::Void void_type;
 
   ast::VariableList params;
-  auto* body = create<ast::BlockStatement>(Source{});
-  body->append(create<ast::ReturnStatement>(Source{}));
+  auto* body = create<ast::BlockStatement>(
+      Source{}, ast::StatementList{
+                    create<ast::ReturnStatement>(Source{}),
+                });
+
   auto* func = create<ast::Function>(
       Source{}, "main", params, &void_type, body,
       ast::FunctionDecorationList{
@@ -1211,8 +1279,11 @@ TEST_F(HlslGeneratorImplTest_Function,
   ast::type::Void void_type;
 
   ast::VariableList params;
-  auto* body = create<ast::BlockStatement>(Source{});
-  body->append(create<ast::ReturnStatement>(Source{}));
+  auto* body = create<ast::BlockStatement>(
+      Source{}, ast::StatementList{
+                    create<ast::ReturnStatement>(Source{}),
+                });
+
   auto* func = create<ast::Function>(
       Source{}, "main", params, &void_type, body,
       ast::FunctionDecorationList{
@@ -1248,8 +1319,10 @@ TEST_F(HlslGeneratorImplTest_Function, Emit_Function_WithArrayParams) {
 
   ast::type::Void void_type;
 
-  auto* body = create<ast::BlockStatement>(Source{});
-  body->append(create<ast::ReturnStatement>(Source{}));
+  auto* body = create<ast::BlockStatement>(
+      Source{}, ast::StatementList{
+                    create<ast::ReturnStatement>(Source{}),
+                });
   auto* func = create<ast::Function>(Source{}, "my_func", params, &void_type,
                                      body, ast::FunctionDecorationList{});
 
@@ -1328,9 +1401,12 @@ TEST_F(HlslGeneratorImplTest_Function,
             create<ast::IdentifierExpression>(Source{}, "d")),  // constructor
         ast::VariableDecorationList{});                         // decorations
 
-    auto* body = create<ast::BlockStatement>(Source{});
-    body->append(create<ast::VariableDeclStatement>(Source{}, var));
-    body->append(create<ast::ReturnStatement>(Source{}));
+    auto* body = create<ast::BlockStatement>(
+        Source{}, ast::StatementList{
+                      create<ast::VariableDeclStatement>(Source{}, var),
+                      create<ast::ReturnStatement>(Source{}),
+                  });
+
     auto* func =
         create<ast::Function>(Source{}, "a", params, &void_type, body,
                               ast::FunctionDecorationList{
@@ -1354,9 +1430,12 @@ TEST_F(HlslGeneratorImplTest_Function,
             create<ast::IdentifierExpression>(Source{}, "d")),  // constructor
         ast::VariableDecorationList{});                         // decorations
 
-    auto* body = create<ast::BlockStatement>(Source{});
-    body->append(create<ast::VariableDeclStatement>(Source{}, var));
-    body->append(create<ast::ReturnStatement>(Source{}));
+    auto* body = create<ast::BlockStatement>(
+        Source{}, ast::StatementList{
+                      create<ast::VariableDeclStatement>(Source{}, var),
+                      create<ast::ReturnStatement>(Source{}),
+                  });
+
     auto* func =
         create<ast::Function>(Source{}, "b", params, &void_type, body,
                               ast::FunctionDecorationList{

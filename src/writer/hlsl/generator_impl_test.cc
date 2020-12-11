@@ -31,7 +31,8 @@ TEST_F(HlslGeneratorImplTest, Generate) {
   ast::type::Void void_type;
   auto* func = create<ast::Function>(
       Source{}, "my_func", ast::VariableList{}, &void_type,
-      create<ast::BlockStatement>(Source{}), ast::FunctionDecorationList{});
+      create<ast::BlockStatement>(Source{}, ast::StatementList{}),
+      ast::FunctionDecorationList{});
   mod.AddFunction(func);
 
   ASSERT_TRUE(gen.Generate(out)) << gen.error();
