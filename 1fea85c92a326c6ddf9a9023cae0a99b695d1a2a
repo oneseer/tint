@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f482fcc4_c05597d4",
+        "filename": "src/reader/wgsl/parser_impl_for_stmt_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-12-12T16:28:53Z",
+      "side": 1,
+      "message": "e_for.value ?",
+      "revId": "1fea85c92a326c6ddf9a9023cae0a99b695d1a2a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbf71ec7_823c2389",
+        "filename": "src/transform/emit_vertex_point_size.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-12-12T16:28:53Z",
+      "side": 1,
+      "message": "If we make this before we clone, we\u0027ll create a new f32 pointer. When we then clone, we\u0027ll copy in the old f32 pointer, which means this pointer goes dangling and we\u0027ll leak, no?",
+      "revId": "1fea85c92a326c6ddf9a9023cae0a99b695d1a2a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63a7ae53_4c79b57e",
+        "filename": "src/transform/vertex_pulling.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-12-12T16:28:53Z",
+      "side": 1,
+      "message": "Not sure of the ordering on this one, but it may have the same problem where we create this in the out module, and then clone from the in and overwrite the f32 pointer.",
+      "revId": "1fea85c92a326c6ddf9a9023cae0a99b695d1a2a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
