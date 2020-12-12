@@ -16,6 +16,23 @@
       "message": "This needs a re-review.  128 commits have gone in since the first review.",
       "revId": "ce8b973364c3555fc245ad1a4bd061b7d9eb1126",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a994793d_19f4ef9f",
+        "filename": "src/writer/spirv/builder_assign_test.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-12-12T02:14:38Z",
+      "side": 1,
+      "message": "Why not `EXPECT_EQ(b.error(), \"Internal error: trying to add SPIR-V instruction 62 outside a function\"))`? The `Eq` shouldn\u0027t be needed.  (and other tests)",
+      "revId": "ce8b973364c3555fc245ad1a4bd061b7d9eb1126",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
