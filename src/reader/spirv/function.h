@@ -289,6 +289,29 @@ inline std::ostream& operator<<(std::ostream& o, const DefInfo& di) {
   return o;
 }
 
+/// A placeholder Statement that exists for for the duration of building a
+/// BlockStatement. Once the BlockStatement is built, Build() will be called to
+/// construct the final AST node, which will be used in the place of this
+/// StatementBuilder.
+/// StatementBuilders are used to simplify construction of AST nodes that will
+/// become immutable. The builders may hold mutable state while the
+/// BlockStatement is being constructed, which becomes an immutable node on
+/// BlockStatement::Finalize().
+class StatementBuilder : public Castable<StatementBuilder, ast::Statement> {
+ public:
+  /// Constructor
+  StatementBuilder() : Base(Source{}) {}
+
+  /// @param mod the ast Module to build into
+  /// @returns the build AST node
+  virtual ast::Statement* Build(ast::Module* mod) const = 0;
+
+ private:
+  bool IsValid() const override;
+  Node* Clone(ast::CloneContext*) const override;
+  void to_str(std::ostream& out, size_t indent) const override;
+};
+
 /// A FunctionEmitter emits a SPIR-V function onto a Tint AST module.
 class FunctionEmitter {
  public:
@@ -317,10 +340,10 @@ class FunctionEmitter {
   /// @returns true if emission has failed.
   bool failed() const { return !success(); }
 
-  /// Returns the body of the function.  It is the bottom of the statement
-  /// stack.
+  /// Replaces any StatementBuilders with their built result and returns the
+  /// body of the function. It is the bottom of the statement stack.
   /// @returns the body of the function.
-  const ast::BlockStatement* ast_body();
+  const ast::StatementList ast_body();
 
   /// Records failure.
   /// @returns a FailStream on which to emit diagnostics.
@@ -803,6 +826,14 @@ class FunctionEmitter {
   /// @returns a pointer to the statement.
   ast::Statement* AddStatement(ast::Statement* statement);
 
+  template <typename T, typename... ARGS>
+  T* AddStatementBuilder(ARGS&&... args) {
+    // The builder is temporary and is not owned by the module.
+    auto builder = new T(std::forward<ARGS>(args)...);
+    AddStatement(builder);
+    return builder;
+  }
+
   /// Returns the source record for the given instruction.
   /// @param inst the SPIR-V instruction
   /// @return the Source record, or a default one
@@ -811,7 +842,7 @@ class FunctionEmitter {
   /// @returns the last statetment in the top of the statement stack.
   ast::Statement* LastStatement();
 
-  using CompletionAction = std::function<void()>;
+  using CompletionAction = std::function<void(const ast::StatementList&)>;
 
   // A StatementBlock represents a braced-list of statements while it is being
   // constructed.
@@ -819,10 +850,14 @@ class FunctionEmitter {
     StatementBlock(const Construct* construct,
                    uint32_t end_id,
                    CompletionAction completion_action,
-                   ast::BlockStatement* statements,
                    ast::CaseStatementList* cases);
     StatementBlock(StatementBlock&&);
     ~StatementBlock();
+
+    /// Replaces any StatementBuilders with the their built result, and calls
+    /// the completion callback (if set).
+    /// @param mod the module
+    void Finalize(ast::Module* mod);
 
     // The construct to which this construct constributes.
     const Construct* construct_;
@@ -836,18 +871,16 @@ class FunctionEmitter {
     // Only one of |statements| or |cases| is active.
 
     // The list of statements being built, if this construct is not a switch.
-    ast::BlockStatement* statements_ = nullptr;
+    ast::StatementList statements_;
     // The list of switch cases being built, if this construct is a switch.
     ast::CaseStatementList* cases_ = nullptr;
   };
 
   /// Pushes an empty statement block onto the statements stack.
-  /// @param block the block to push into
   /// @param cases the case list to push into
   /// @param action the completion action for this block
   void PushNewStatementBlock(const Construct* construct,
                              uint32_t end_id,
-                             ast::BlockStatement* block,
                              ast::CaseStatementList* cases,
                              CompletionAction action);
 
@@ -879,6 +912,8 @@ class FunctionEmitter {
     return ast_module_.create<T>(std::forward<ARGS>(args)...);
   }
 
+  using StatementsStack = std::vector<StatementBlock>;
+
   ParserImpl& parser_impl_;
   ast::Module& ast_module_;
   spvtools::opt::IRContext& ir_context_;
@@ -895,7 +930,7 @@ class FunctionEmitter {
   // for the entire function.  This stack is never empty.
   // The |construct| member for the 0th element is only valid during the
   // lifetime of the EmitFunctionBodyStatements method.
-  std::vector<StatementBlock> statements_stack_;
+  StatementsStack statements_stack_;
 
   // The set of IDs that have already had an identifier name generated for it.
   std::unordered_set<uint32_t> identifier_values_;
