@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "5bd32ff1_e3dff3ea",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001736
+      },
+      "writtenOn": "2020-12-14T12:06:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8abf48e_edf70db2",
+      "range": {
+        "startLine": 7,
+        "startChar": 38,
+        "endLine": 7,
+        "endChar": 47
+      },
+      "revId": "e7f0adf95a24506edf386ef0e934f70a026c78de",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "a73e6d95_f5bd869a",
         "filename": "src/writer/spirv/builder.cc",
         "patchSetId": 1
@@ -37,6 +61,24 @@
       "writtenOn": "2020-12-11T14:39:35Z",
       "side": 1,
       "message": "\"  This mode declares that this entry point dynamically writes the FragDepth-decorated variable. Behavior is undefined if this mode is declared and an invocation does not write to FragDepth, or vice versa. \"\n\nThe match to the SPIR-V rule is pretty good, but imperfect.\n\nI filed https://bugs.chromium.org/p/tint/issues/detail?id\u003d410 for followup.\n\nI\u0027ll wait for the followup for test coverage.",
+      "revId": "e7f0adf95a24506edf386ef0e934f70a026c78de",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b729cba2_3e9b3f23",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 483,
+      "author": {
+        "id": 1001736
+      },
+      "writtenOn": "2020-12-14T12:06:22Z",
+      "side": 1,
+      "message": "Added a basic test, added a comment on that bug.",
+      "parentUuid": "a73e6d95_f5bd869a",
       "revId": "e7f0adf95a24506edf386ef0e934f70a026c78de",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
