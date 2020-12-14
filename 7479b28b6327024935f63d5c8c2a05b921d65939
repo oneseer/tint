@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7bfea5f6_607b302a",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4156,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-12-14T10:41:48Z",
+      "side": 1,
+      "message": "nit: this reads a bit strangely, and I\u0027m not entirely sure what you mean. Must it be a vector because it has at least one component and an array index?",
+      "range": {
+        "startLine": 4156,
+        "startChar": 7,
+        "endLine": 4156,
+        "endChar": 68
+      },
+      "revId": "7479b28b6327024935f63d5c8c2a05b921d65939",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
