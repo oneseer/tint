@@ -18,6 +18,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3379a628_5068edef",
+        "filename": "src/reader/spirv/function.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1001736
+      },
+      "writtenOn": "2020-12-14T10:19:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e9afb40b_82f8f1c1",
+      "revId": "c8f7d090478b2c7218b9244e6b891177b93d521b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9da1ade2_bdb61407",
@@ -35,6 +53,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ab69b19_2b427e7c",
+        "filename": "src/reader/spirv/function.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 834,
+      "author": {
+        "id": 1001736
+      },
+      "writtenOn": "2020-12-14T10:19:32Z",
+      "side": 1,
+      "message": "I wasn\u0027t keen on the idea of freeing builders if they hadn\u0027t been transformed, as I assumed this was likely masking a bug, and ASAN would alert us to it - however syntax error cases do appear to leave the StatementBuilders in an unfinalized state, so this was potentially leaking - so, good catch.\n\nI\u0027ve turned StatementBuilder into a proper class, and made the destructor clean up in this situation.",
+      "parentUuid": "9da1ade2_bdb61407",
+      "revId": "c8f7d090478b2c7218b9244e6b891177b93d521b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "482a5e2f_9fa6ddf5",
@@ -48,6 +84,24 @@
       "writtenOn": "2020-12-14T03:24:07Z",
       "side": 1,
       "message": "nit: with the built result",
+      "revId": "c8f7d090478b2c7218b9244e6b891177b93d521b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d359f5cc_845e7daa",
+        "filename": "src/reader/spirv/function.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 859,
+      "author": {
+        "id": 1001736
+      },
+      "writtenOn": "2020-12-14T10:19:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "482a5e2f_9fa6ddf5",
       "revId": "c8f7d090478b2c7218b9244e6b891177b93d521b",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
