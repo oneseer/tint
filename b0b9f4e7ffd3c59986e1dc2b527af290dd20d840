@@ -175,6 +175,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4f4c0e9c_819fb653",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 745,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-12-14T18:56:39Z",
+      "side": 1,
+      "message": "SGTM. As long as it ends up that way, landing it later in the stack is fine.",
+      "parentUuid": "6460ccb4_b1b5d99e",
+      "revId": "b0b9f4e7ffd3c59986e1dc2b527af290dd20d840",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bab0290b_3502eeba",
         "filename": "src/reader/spirv/function.h",
         "patchSetId": 5
