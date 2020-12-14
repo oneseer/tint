@@ -16,6 +16,24 @@
       "message": "Insert still exists, so this one still seems relevant.",
       "revId": "55bdf6904c74f295fe2644c8f81211cf606df348",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5054525_efe1c5ff",
+        "filename": "src/ast/block_statement_test.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1001736
+      },
+      "writtenOn": "2020-12-14T10:19:44Z",
+      "side": 0,
+      "message": "Added... then removed again in the next CL.",
+      "parentUuid": "057e4529_57bf031e",
+      "revId": "55bdf6904c74f295fe2644c8f81211cf606df348",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }

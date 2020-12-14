@@ -18,6 +18,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7f9fe53_74359e67",
+        "filename": "src/ast/function_test.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1001736
+      },
+      "writtenOn": "2020-12-14T10:19:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5097a8c0_22079b0f",
+      "revId": "e05a55e6e3677c4181b395c67b0abd4743f56ec8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "41e1a0ac_21c7bc21",
@@ -31,6 +49,24 @@
       "writtenOn": "2020-12-14T03:52:54Z",
       "side": 1,
       "message": "We already have this, it\u0027s func, why find it again?",
+      "revId": "e05a55e6e3677c4181b395c67b0abd4743f56ec8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3c82a86_e2e83109",
+        "filename": "src/transform/vertex_pulling.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1001736
+      },
+      "writtenOn": "2020-12-14T10:19:44Z",
+      "side": 1,
+      "message": "Good spot. Artefact left over from another approach I didn\u0027t go with. Fixed.",
+      "parentUuid": "41e1a0ac_21c7bc21",
       "revId": "e05a55e6e3677c4181b395c67b0abd4743f56ec8",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
