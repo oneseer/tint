@@ -86,6 +86,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "030fd1c5_ff6007b0",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 745,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-12-14T18:25:13Z",
+      "side": 1,
+      "message": "Was the plan to make this change, or to leave as is? Doesn\u0027t look like it was pushed if so.",
+      "parentUuid": "17b59f00_0e92a798",
+      "revId": "b0b9f4e7ffd3c59986e1dc2b527af290dd20d840",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bab0290b_3502eeba",
         "filename": "src/reader/spirv/function.h",
         "patchSetId": 5
