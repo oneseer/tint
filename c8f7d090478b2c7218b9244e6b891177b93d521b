@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9afb40b_82f8f1c1",
+        "filename": "src/reader/spirv/function.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-12-14T03:24:07Z",
+      "side": 1,
+      "message": "nit: for for",
+      "revId": "c8f7d090478b2c7218b9244e6b891177b93d521b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9da1ade2_bdb61407",
+        "filename": "src/reader/spirv/function.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 834,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-12-14T03:24:07Z",
+      "side": 1,
+      "message": "If something happens before finalize is called, this will leak. Can we push these onto a list somewhere as unique pointers so we maintain ownership somewhere.",
+      "revId": "c8f7d090478b2c7218b9244e6b891177b93d521b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "482a5e2f_9fa6ddf5",
+        "filename": "src/reader/spirv/function.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 859,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-12-14T03:24:07Z",
+      "side": 1,
+      "message": "nit: with the built result",
+      "revId": "c8f7d090478b2c7218b9244e6b891177b93d521b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
