@@ -51,6 +51,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "597cacbd_85d27e79",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 624,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-12-14T18:37:23Z",
+      "side": 1,
+      "message": "I suppose this could have been:\n\nast::CaseStatementList reversed_cases(cases.rbegin(), cases.rend());\n\nBut that\u0027s a party trick.  No request to change.",
+      "revId": "b0b9f4e7ffd3c59986e1dc2b527af290dd20d840",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9f291bc5_fbb14c3b",
         "filename": "src/reader/spirv/function.cc",
         "patchSetId": 5
@@ -97,6 +114,24 @@
       "writtenOn": "2020-12-14T18:25:13Z",
       "side": 1,
       "message": "Was the plan to make this change, or to leave as is? Doesn\u0027t look like it was pushed if so.",
+      "parentUuid": "17b59f00_0e92a798",
+      "revId": "b0b9f4e7ffd3c59986e1dc2b527af290dd20d840",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8bf8662_ead790b6",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 745,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-12-14T18:37:23Z",
+      "side": 1,
+      "message": "Right, I agree with Dan. Hygienically the rest of the code does automatic-destruction/deletion.",
       "parentUuid": "17b59f00_0e92a798",
       "revId": "b0b9f4e7ffd3c59986e1dc2b527af290dd20d840",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
