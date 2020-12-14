@@ -16,6 +16,24 @@
       "message": "I\u0027m saddened I haven\u0027t got test coverage for this.",
       "revId": "85c6e86eb429d4f99ca239db24cd0c8f62bb8c04",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd257326_ec2bcc5c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-12-14T11:33:30Z",
+      "side": 1,
+      "message": "Added a test.",
+      "parentUuid": "0d1053aa_7fe3d36e",
+      "revId": "85c6e86eb429d4f99ca239db24cd0c8f62bb8c04",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
