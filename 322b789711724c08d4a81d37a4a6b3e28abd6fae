@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10e03bc5_ad858a03",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-12-14T18:01:07Z",
+      "side": 1,
+      "message": "lgtm w/ nit.",
+      "revId": "322b789711724c08d4a81d37a4a6b3e28abd6fae",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44300edf_87514585",
+        "filename": "src/ast/builder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-12-14T18:01:07Z",
+      "side": 1,
+      "message": "Instead of `unbounded` maybe `runtime-array` as that\u0027s what we call them in other places?",
+      "revId": "322b789711724c08d4a81d37a4a6b3e28abd6fae",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
