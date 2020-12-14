@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2dfb6501_e3c20aa2",
+        "filename": "src/reader/wgsl/parser_impl_for_stmt_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-12-14T04:08:09Z",
+      "side": 1,
+      "message": "e_for.value",
+      "revId": "86554413d370975938e33504ec1d77c6eb836963",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "905ce8cb_d3bb60e0",
+        "filename": "src/transform/emit_vertex_point_size.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-12-14T04:08:09Z",
+      "side": 1,
+      "message": "Just to check, all of the types get re-created, so this we end up with two different pointers, yea?",
+      "revId": "86554413d370975938e33504ec1d77c6eb836963",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
