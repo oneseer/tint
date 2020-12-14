@@ -191,6 +191,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "66a57e6b_3c252334",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 745,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-12-14T19:17:00Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4f4c0e9c_819fb653",
+      "revId": "b0b9f4e7ffd3c59986e1dc2b527af290dd20d840",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bab0290b_3502eeba",
