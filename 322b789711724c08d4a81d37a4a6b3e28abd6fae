@@ -33,6 +33,24 @@
       "message": "Instead of `unbounded` maybe `runtime-array` as that\u0027s what we call them in other places?",
       "revId": "322b789711724c08d4a81d37a4a6b3e28abd6fae",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b386940_1d9b7c25",
+        "filename": "src/ast/builder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-12-14T19:56:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44300edf_87514585",
+      "revId": "322b789711724c08d4a81d37a4a6b3e28abd6fae",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
