@@ -18,6 +18,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "174f4e38_b82fa1b8",
+        "filename": "src/reader/wgsl/parser_impl_for_stmt_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1001736
+      },
+      "writtenOn": "2020-12-14T10:21:23Z",
+      "side": 1,
+      "message": "Good catch. Done.",
+      "parentUuid": "2dfb6501_e3c20aa2",
+      "revId": "86554413d370975938e33504ec1d77c6eb836963",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "905ce8cb_d3bb60e0",
@@ -31,6 +49,24 @@
       "writtenOn": "2020-12-14T04:08:09Z",
       "side": 1,
       "message": "Just to check, all of the types get re-created, so this we end up with two different pointers, yea?",
+      "revId": "86554413d370975938e33504ec1d77c6eb836963",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba8f508f_176e2aaf",
+        "filename": "src/transform/emit_vertex_point_size.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1001736
+      },
+      "writtenOn": "2020-12-14T10:21:23Z",
+      "side": 1,
+      "message": "Not entirely sure which two pointers you mean.\n\nThe TL;DR - You\u0027ll have one F32 type in out.module. This will be a different pointer to the F32 in `in`.\n\nThe long story:\n\ncreate\u003cF32\u003e() here will call into:\n\n  EnableIfIsType\u003cT, type::Type\u003e* Module::create(ARGS\u0026\u0026... args)\n\nWhich goes directly to the out.module\u0027s TypeManager::Get\u003cF32\u003e(). This\u0027ll create a unique F32 type in out.module\u0027s TypeManager.\n\nLater, when we clone the types below, all clones all first start with:\n\n  T* CloneContext::Clone(T* a)\n\nWhich, if the \u0027in\u0027 F32 type pointer isn\u0027t already in cloned_ (which in this case it isn\u0027t), it\u0027ll call F32::Clone(). The F32::Clone() (like all Types) call ctx-\u003emod-\u003ecreate\u003cT\u003e(), which again goes via the out.module\u0027s TypeManager. If the type was already cloned, then CloneContext::Clone() will just de-alias the pointer without even hitting the TypeManager.",
+      "parentUuid": "905ce8cb_d3bb60e0",
       "revId": "86554413d370975938e33504ec1d77c6eb836963",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
