@@ -69,6 +69,50 @@ TEST(FirstParamType, Lambda) {
   static_assert(std::is_same<FirstParamTypeT<decltype(l)>, S>::value, "");
 }
 
+/*
+TEST(ParamType, Function) {
+  F({});  // Avoid unused method warning
+  static_assert(std::is_same<ParamTypeT<decltype(&F)>, S>::value, "");
+}
+
+TEST(ParamType, Method) {
+  class C {
+   public:
+    void f(S) {}
+  };
+  C().f({});  // Avoid unused method warning
+  static_assert(std::is_same<ParamTypeT<decltype(&C::f)>, S>::value, "");
+}
+
+TEST(ParamType, ConstMethod) {
+  class C {
+   public:
+    void f(S) const {}
+  };
+  C().f({});  // Avoid unused method warning
+  static_assert(std::is_same<ParamTypeT<decltype(&C::f)>, S>::value, "");
+}
+
+TEST(ParamType, StaticMethod) {
+  class C {
+   public:
+    static void f(S) {}
+  };
+  C().f({});  // Avoid unused method warning
+  static_assert(std::is_same<ParamTypeT<decltype(&C::f)>, S>::value, "");
+}
+
+TEST(ParamType, FunctionLike) {
+  static_assert(std::is_same<ParamTypeT<std::function<void(S)>>, S>::value,
+                "");
+}
+
+TEST(ParamType, Lambda) {
+  auto l = [](S) {};
+  static_assert(std::is_same<ParamTypeT<decltype(l)>, S>::value, "");
+}
+*/
+
 }  // namespace traits
 }  // namespace ast
 }  // namespace tint

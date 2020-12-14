@@ -22,6 +22,7 @@
 #include "src/ast/traits.h"
 #include "src/castable.h"
 #include "src/source.h"
+#include "src/symbol.h"
 
 namespace tint {
 namespace ast {
@@ -32,8 +33,9 @@ class Module;
 class CloneContext {
  public:
   /// Constructor
-  /// @param m the target module to clone into
-  explicit CloneContext(Module* m);
+  /// @param to the target module to clone into
+  /// @param from the target module to clone into
+  CloneContext(Module* to, Module const* from);
 
   /// Destructor
   ~CloneContext();
@@ -70,13 +72,18 @@ class CloneContext {
     return static_cast<T*>(c);
   }
 
-  /// Clones the `Source` `s` into `mod`
+  /// Clones the Source `s` into `mod`
   /// TODO(bclayton) - Currently this 'clone' is a shallow copy. If/when
   /// `Source.File`s are owned by the `Module` this should make a copy of the
   /// file.
   /// @param s the `Source` to clone
   /// @return the cloned source
-  Source Clone(const Source& s) { return s; }
+  Source Clone(const Source& s) const { return s; }
+
+  /// Clones the Symbol `s` into `mod`
+  /// @param s the Symbol to clone
+  /// @return the cloned source
+  Symbol Clone(const Symbol& s) const;
 
   /// Clones each of the elements of the vector `v` into the module #mod->
   /// @param v the vector to clone
@@ -95,8 +102,9 @@ class CloneContext {
   /// is called with a type that matches (or derives from) the type of the first
   /// parameter of `replacer`.
   ///
-  /// `replacer` must be function-like with the signature: `T* (T*)`, where `T`
-  /// is a type deriving from CastableBase.
+  /// `replacer` must be function-like with the signature:
+  ///   `T* (T*, CloneContext*)`
+  ///  where `T` is a type deriving from CastableBase.
   ///
   /// If `replacer` returns a nullptr then Clone() will attempt the next
   /// registered replacer function that matches the object type. If no replacers
@@ -108,7 +116,7 @@ class CloneContext {
   /// ```
   ///   // Replace all ast::UintLiterals with the number 42
   ///   CloneCtx ctx(mod);
-  ///   ctx.ReplaceAll([&] (ast::UintLiteral* in) {
+  ///   ctx.ReplaceAll([&] (ast::UintLiteral* in, CloneContext*) {
   ///     return ctx.mod->create<ast::UintLiteral>(ctx.Clone(in->source()),
   ///                                              ctx.Clone(in->type()), 42);
   ///   });
@@ -117,21 +125,32 @@ class CloneContext {
   ///
   /// @param replacer a function or function-like object with the signature
   ///        `T* (T*)`, where `T` derives from CastableBase
+  /// @returns this CloneContext so calls can be chained
   template <typename F>
-  void ReplaceAll(F replacer) {
+  CloneContext& ReplaceAll(F replacer) {
     using TPtr = traits::FirstParamTypeT<F>;
     using T = typename std::remove_pointer<TPtr>::type;
     transforms_.emplace_back([=](CastableBase* in) {
       auto* in_as_t = in->As<T>();
-      return in_as_t != nullptr ? replacer(in_as_t) : nullptr;
+      return in_as_t != nullptr ? replacer(in_as_t, this) : nullptr;
     });
+    return *this;
   }
+
+  /// Clone performs the clone of the module #src to #mod.
+  void Clone();
 
   /// The target module to clone into.
   Module* const mod;
 
+  /// The source module to clone from.
+  Module const* const src;
+
  private:
   using Transform = std::function<CastableBase*(CastableBase*)>;
+
+  CloneContext(const CloneContext&) = delete;
+  CloneContext& operator=(const CloneContext&) = delete;
 
   /// LookupOrTransform is the template-independent logic of Clone().
   /// This is outside of Clone() to reduce the amount of template-instantiated
