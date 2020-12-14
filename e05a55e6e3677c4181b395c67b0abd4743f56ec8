@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5097a8c0_22079b0f",
+        "filename": "src/ast/function_test.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-12-14T03:52:54Z",
+      "side": 1,
+      "message": "You can put `stmt` into body and use body directly instead of wrapping in another block statement.",
+      "revId": "e05a55e6e3677c4181b395c67b0abd4743f56ec8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41e1a0ac_21c7bc21",
+        "filename": "src/transform/vertex_pulling.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-12-14T03:52:54Z",
+      "side": 1,
+      "message": "We already have this, it\u0027s func, why find it again?",
+      "revId": "e05a55e6e3677c4181b395c67b0abd4743f56ec8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
