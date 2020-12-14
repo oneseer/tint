@@ -22,6 +22,30 @@
       },
       "revId": "7479b28b6327024935f63d5c8c2a05b921d65939",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ade1c3d9_fc9e71fd",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4156,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-12-14T15:55:29Z",
+      "side": 1,
+      "message": "Yes, at least that.  I\u0027ll reword.",
+      "parentUuid": "7bfea5f6_607b302a",
+      "range": {
+        "startLine": 4156,
+        "startChar": 7,
+        "endLine": 4156,
+        "endChar": 68
+      },
+      "revId": "7479b28b6327024935f63d5c8c2a05b921d65939",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
