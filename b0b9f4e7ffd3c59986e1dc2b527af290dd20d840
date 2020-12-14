@@ -157,6 +157,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6460ccb4_b1b5d99e",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 745,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-12-14T18:54:42Z",
+      "side": 1,
+      "message": "I accidentally put this in the change a few up:\n\nhttps://dawn-review.googlesource.com/c/tint/+/35421/8..10\n\nI\u0027d push this diff down to this change, but I know Dan is basing his work on this stack now, so maybe it would be easier to land these as-is?",
+      "parentUuid": "883e6831_79596a61",
+      "revId": "b0b9f4e7ffd3c59986e1dc2b527af290dd20d840",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bab0290b_3502eeba",
         "filename": "src/reader/spirv/function.h",
         "patchSetId": 5
