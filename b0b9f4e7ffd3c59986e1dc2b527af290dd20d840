@@ -1,0 +1,93 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc140310_dfcb30ab",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 611,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-12-14T14:00:46Z",
+      "side": 1,
+      "message": "\u003e \"Statment\" is a possible misspelling of \"Statement\".\n\nPlease fix.",
+      "parentUuid": "f2624620_8b3cdede",
+      "range": {
+        "startLine": 611,
+        "startChar": 38,
+        "endLine": 611,
+        "endChar": 46
+      },
+      "revId": "b0b9f4e7ffd3c59986e1dc2b527af290dd20d840",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f291bc5_fbb14c3b",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 745,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-12-14T14:00:46Z",
+      "side": 1,
+      "message": "Why not add a vector of unique_ptr to the StatementBlock which stores the builder and then stuff the pointer into the AST? Then this whole block goes away as the unique ptr will get freed when the StatementBlock goes away. We no longer have to juggle the new/delete.",
+      "revId": "b0b9f4e7ffd3c59986e1dc2b527af290dd20d840",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bab0290b_3502eeba",
+        "filename": "src/reader/spirv/function.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 878,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-12-14T14:00:46Z",
+      "side": 1,
+      "message": "\u003e \"triggerd\" is a possible misspelling of \"triggered\".\n\nPlease fix.",
+      "parentUuid": "24284d6b_68b1d0e4",
+      "range": {
+        "startLine": 878,
+        "startChar": 8,
+        "endLine": 878,
+        "endChar": 16
+      },
+      "revId": "b0b9f4e7ffd3c59986e1dc2b527af290dd20d840",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24bd25aa_f05813f6",
+        "filename": "src/reader/spirv/function.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 896,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-12-14T14:00:46Z",
+      "side": 1,
+      "message": "\u003e \"triggerd\" is a possible misspelling of \"triggered\".\n\nPlease fix.",
+      "parentUuid": "884e2ba6_ad7c5271",
+      "range": {
+        "startLine": 896,
+        "startChar": 69,
+        "endLine": 896,
+        "endChar": 77
+      },
+      "revId": "b0b9f4e7ffd3c59986e1dc2b527af290dd20d840",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
