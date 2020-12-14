@@ -69,6 +69,24 @@
       "parentUuid": "905ce8cb_d3bb60e0",
       "revId": "86554413d370975938e33504ec1d77c6eb836963",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e263c297_6de3bb56",
+        "filename": "src/transform/emit_vertex_point_size.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-12-14T13:56:04Z",
+      "side": 1,
+      "message": "Right, sounds good. I just wanted to make sure that for all types in the new AST we were going through the create call and not copying the pointers over from the old AST.",
+      "parentUuid": "ba8f508f_176e2aaf",
+      "revId": "86554413d370975938e33504ec1d77c6eb836963",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }

@@ -18,6 +18,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e86fba8c_d0b0785b",
+        "filename": "src/reader/wgsl/parser_impl_for_stmt_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-12-14T13:56:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f482fcc4_c05597d4",
+      "revId": "1fea85c92a326c6ddf9a9023cae0a99b695d1a2a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cbf71ec7_823c2389",
@@ -35,6 +53,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ce94134_802bd446",
+        "filename": "src/transform/emit_vertex_point_size.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-12-14T13:56:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cbf71ec7_823c2389",
+      "revId": "1fea85c92a326c6ddf9a9023cae0a99b695d1a2a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "63a7ae53_4c79b57e",
@@ -48,6 +84,24 @@
       "writtenOn": "2020-12-12T16:28:53Z",
       "side": 1,
       "message": "Not sure of the ordering on this one, but it may have the same problem where we create this in the out module, and then clone from the in and overwrite the f32 pointer.",
+      "revId": "1fea85c92a326c6ddf9a9023cae0a99b695d1a2a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db1c9ff3_bd75a896",
+        "filename": "src/transform/vertex_pulling.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-12-14T13:56:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "63a7ae53_4c79b57e",
       "revId": "1fea85c92a326c6ddf9a9023cae0a99b695d1a2a",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
