@@ -53,10 +53,10 @@ TEST_F(HlslGeneratorImplTest_Alias, EmitAlias_Struct) {
   auto* str = create<ast::Struct>(
       Source{},
       ast::StructMemberList{
-          create<ast::StructMember>(Source{}, "a", &f32,
-                                    ast::StructMemberDecorationList{}),
+          create<ast::StructMember>(Source{}, mod.RegisterSymbol("a"), "a",
+                                    &f32, ast::StructMemberDecorationList{}),
           create<ast::StructMember>(
-              Source{}, "b", &i32,
+              Source{}, mod.RegisterSymbol("b"), "b", &i32,
               ast::StructMemberDecorationList{
                   create<ast::StructMemberOffsetDecoration>(Source{}, 4)}),
       },

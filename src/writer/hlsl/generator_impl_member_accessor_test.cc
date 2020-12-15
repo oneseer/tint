@@ -51,7 +51,8 @@ TEST_F(HlslGeneratorImplTest_MemberAccessor, EmitExpression_MemberAccessor) {
   ast::StructMemberList members;
   ast::StructMemberDecorationList deco;
   deco.push_back(create<ast::StructMemberOffsetDecoration>(Source{}, 0));
-  members.push_back(create<ast::StructMember>(Source{}, "mem", &f32, deco));
+  members.push_back(create<ast::StructMember>(
+      Source{}, mod.RegisterSymbol("mem"), "mem", &f32, deco));
 
   auto* strct =
       create<ast::Struct>(Source{}, members, ast::StructDecorationList{});
@@ -99,11 +100,13 @@ TEST_F(HlslGeneratorImplTest_MemberAccessor,
   ast::StructMemberList members;
   ast::StructMemberDecorationList a_deco;
   a_deco.push_back(create<ast::StructMemberOffsetDecoration>(Source{}, 0));
-  members.push_back(create<ast::StructMember>(Source{}, "a", &i32, a_deco));
+  members.push_back(create<ast::StructMember>(Source{}, mod.RegisterSymbol("a"),
+                                              "a", &i32, a_deco));
 
   ast::StructMemberDecorationList b_deco;
   b_deco.push_back(create<ast::StructMemberOffsetDecoration>(Source{}, 4));
-  members.push_back(create<ast::StructMember>(Source{}, "b", &f32, b_deco));
+  members.push_back(create<ast::StructMember>(Source{}, mod.RegisterSymbol("b"),
+                                              "b", &f32, b_deco));
 
   auto* str =
       create<ast::Struct>(Source{}, members, ast::StructDecorationList{});
@@ -153,11 +156,13 @@ TEST_F(HlslGeneratorImplTest_MemberAccessor,
   ast::StructMemberList members;
   ast::StructMemberDecorationList a_deco;
   a_deco.push_back(create<ast::StructMemberOffsetDecoration>(Source{}, 0));
-  members.push_back(create<ast::StructMember>(Source{}, "a", &i32, a_deco));
+  members.push_back(create<ast::StructMember>(Source{}, mod.RegisterSymbol("a"),
+                                              "a", &i32, a_deco));
 
   ast::StructMemberDecorationList b_deco;
   b_deco.push_back(create<ast::StructMemberOffsetDecoration>(Source{}, 4));
-  members.push_back(create<ast::StructMember>(Source{}, "b", &f32, b_deco));
+  members.push_back(create<ast::StructMember>(Source{}, mod.RegisterSymbol("b"),
+                                              "b", &f32, b_deco));
 
   auto* str =
       create<ast::Struct>(Source{}, members, ast::StructDecorationList{});
@@ -211,11 +216,11 @@ TEST_F(HlslGeneratorImplTest_MemberAccessor,
       Source{},
       ast::StructMemberList{
           create<ast::StructMember>(
-              Source{}, "z", &i32,
+              Source{}, mod.RegisterSymbol("z"), "z", &i32,
               ast::StructMemberDecorationList{
                   create<ast::StructMemberOffsetDecoration>(Source{}, 0)}),
           create<ast::StructMember>(
-              Source{}, "a", &mat,
+              Source{}, mod.RegisterSymbol("a"), "a", &mat,
               ast::StructMemberDecorationList{
                   create<ast::StructMemberOffsetDecoration>(Source{}, 4)}),
       },
@@ -289,11 +294,13 @@ TEST_F(HlslGeneratorImplTest_MemberAccessor,
   ast::StructMemberList members;
   ast::StructMemberDecorationList a_deco;
   a_deco.push_back(create<ast::StructMemberOffsetDecoration>(Source{}, 0));
-  members.push_back(create<ast::StructMember>(Source{}, "z", &i32, a_deco));
+  members.push_back(create<ast::StructMember>(Source{}, mod.RegisterSymbol("z"),
+                                              "z", &i32, a_deco));
 
   ast::StructMemberDecorationList b_deco;
   b_deco.push_back(create<ast::StructMemberOffsetDecoration>(Source{}, 4));
-  members.push_back(create<ast::StructMember>(Source{}, "a", &mat, b_deco));
+  members.push_back(create<ast::StructMember>(Source{}, mod.RegisterSymbol("a"),
+                                              "a", &mat, b_deco));
 
   auto* str =
       create<ast::Struct>(Source{}, members, ast::StructDecorationList{});
@@ -354,11 +361,13 @@ TEST_F(HlslGeneratorImplTest_MemberAccessor,
   ast::StructMemberList members;
   ast::StructMemberDecorationList a_deco;
   a_deco.push_back(create<ast::StructMemberOffsetDecoration>(Source{}, 0));
-  members.push_back(create<ast::StructMember>(Source{}, "z", &i32, a_deco));
+  members.push_back(create<ast::StructMember>(Source{}, mod.RegisterSymbol("z"),
+                                              "z", &i32, a_deco));
 
   ast::StructMemberDecorationList b_deco;
   b_deco.push_back(create<ast::StructMemberOffsetDecoration>(Source{}, 4));
-  members.push_back(create<ast::StructMember>(Source{}, "a", &mat, b_deco));
+  members.push_back(create<ast::StructMember>(Source{}, mod.RegisterSymbol("a"),
+                                              "a", &mat, b_deco));
 
   auto* str =
       create<ast::Struct>(Source{}, members, ast::StructDecorationList{});
@@ -415,11 +424,13 @@ TEST_F(HlslGeneratorImplTest_MemberAccessor,
   ast::StructMemberList members;
   ast::StructMemberDecorationList a_deco;
   a_deco.push_back(create<ast::StructMemberOffsetDecoration>(Source{}, 0));
-  members.push_back(create<ast::StructMember>(Source{}, "z", &i32, a_deco));
+  members.push_back(create<ast::StructMember>(Source{}, mod.RegisterSymbol("z"),
+                                              "z", &i32, a_deco));
 
   ast::StructMemberDecorationList b_deco;
   b_deco.push_back(create<ast::StructMemberOffsetDecoration>(Source{}, 4));
-  members.push_back(create<ast::StructMember>(Source{}, "a", &mat, b_deco));
+  members.push_back(create<ast::StructMember>(Source{}, mod.RegisterSymbol("a"),
+                                              "a", &mat, b_deco));
 
   auto* str =
       create<ast::Struct>(Source{}, members, ast::StructDecorationList{});
@@ -472,7 +483,8 @@ TEST_F(
   ast::StructMemberList members;
   ast::StructMemberDecorationList deco;
   deco.push_back(create<ast::StructMemberOffsetDecoration>(Source{}, 0));
-  members.push_back(create<ast::StructMember>(Source{}, "a", &mat, deco));
+  members.push_back(create<ast::StructMember>(Source{}, mod.RegisterSymbol("a"),
+                                              "a", &mat, deco));
 
   auto* str =
       create<ast::Struct>(Source{}, members, ast::StructDecorationList{});
@@ -525,11 +537,13 @@ TEST_F(HlslGeneratorImplTest_MemberAccessor,
   ast::StructMemberList members;
   ast::StructMemberDecorationList a_deco;
   a_deco.push_back(create<ast::StructMemberOffsetDecoration>(Source{}, 0));
-  members.push_back(create<ast::StructMember>(Source{}, "z", &i32, a_deco));
+  members.push_back(create<ast::StructMember>(Source{}, mod.RegisterSymbol("z"),
+                                              "z", &i32, a_deco));
 
   ast::StructMemberDecorationList b_deco;
   b_deco.push_back(create<ast::StructMemberOffsetDecoration>(Source{}, 16));
-  members.push_back(create<ast::StructMember>(Source{}, "a", &mat, b_deco));
+  members.push_back(create<ast::StructMember>(Source{}, mod.RegisterSymbol("a"),
+                                              "a", &mat, b_deco));
 
   auto* str =
       create<ast::Struct>(Source{}, members, ast::StructDecorationList{});
@@ -590,7 +604,8 @@ TEST_F(HlslGeneratorImplTest_MemberAccessor,
   ast::StructMemberList members;
   ast::StructMemberDecorationList a_deco;
   a_deco.push_back(create<ast::StructMemberOffsetDecoration>(Source{}, 0));
-  members.push_back(create<ast::StructMember>(Source{}, "a", &ary, a_deco));
+  members.push_back(create<ast::StructMember>(Source{}, mod.RegisterSymbol("a"),
+                                              "a", &ary, a_deco));
 
   auto* str =
       create<ast::Struct>(Source{}, members, ast::StructDecorationList{});
@@ -647,7 +662,8 @@ TEST_F(HlslGeneratorImplTest_MemberAccessor,
   ast::StructMemberList members;
   ast::StructMemberDecorationList a_deco;
   a_deco.push_back(create<ast::StructMemberOffsetDecoration>(Source{}, 0));
-  members.push_back(create<ast::StructMember>(Source{}, "a", &ary, a_deco));
+  members.push_back(create<ast::StructMember>(Source{}, mod.RegisterSymbol("a"),
+                                              "a", &ary, a_deco));
 
   auto* str =
       create<ast::Struct>(Source{}, members, ast::StructDecorationList{});
@@ -710,11 +726,13 @@ TEST_F(HlslGeneratorImplTest_MemberAccessor,
   ast::StructMemberList members;
   ast::StructMemberDecorationList a_deco;
   a_deco.push_back(create<ast::StructMemberOffsetDecoration>(Source{}, 0));
-  members.push_back(create<ast::StructMember>(Source{}, "a", &i32, a_deco));
+  members.push_back(create<ast::StructMember>(Source{}, mod.RegisterSymbol("a"),
+                                              "a", &i32, a_deco));
 
   ast::StructMemberDecorationList b_deco;
   b_deco.push_back(create<ast::StructMemberOffsetDecoration>(Source{}, 4));
-  members.push_back(create<ast::StructMember>(Source{}, "b", &f32, b_deco));
+  members.push_back(create<ast::StructMember>(Source{}, mod.RegisterSymbol("b"),
+                                              "b", &f32, b_deco));
 
   auto* str =
       create<ast::Struct>(Source{}, members, ast::StructDecorationList{});
@@ -772,7 +790,8 @@ TEST_F(HlslGeneratorImplTest_MemberAccessor,
   ast::StructMemberList members;
   ast::StructMemberDecorationList a_deco;
   a_deco.push_back(create<ast::StructMemberOffsetDecoration>(Source{}, 0));
-  members.push_back(create<ast::StructMember>(Source{}, "a", &ary, a_deco));
+  members.push_back(create<ast::StructMember>(Source{}, mod.RegisterSymbol("a"),
+                                              "a", &ary, a_deco));
 
   auto* str =
       create<ast::Struct>(Source{}, members, ast::StructDecorationList{});
@@ -831,11 +850,13 @@ TEST_F(HlslGeneratorImplTest_MemberAccessor,
   ast::StructMemberList members;
   ast::StructMemberDecorationList a_deco;
   a_deco.push_back(create<ast::StructMemberOffsetDecoration>(Source{}, 0));
-  members.push_back(create<ast::StructMember>(Source{}, "a", &i32, a_deco));
+  members.push_back(create<ast::StructMember>(Source{}, mod.RegisterSymbol("a"),
+                                              "a", &i32, a_deco));
 
   ast::StructMemberDecorationList b_deco;
   b_deco.push_back(create<ast::StructMemberOffsetDecoration>(Source{}, 4));
-  members.push_back(create<ast::StructMember>(Source{}, "b", &f32, b_deco));
+  members.push_back(create<ast::StructMember>(Source{}, mod.RegisterSymbol("b"),
+                                              "b", &f32, b_deco));
 
   auto* str =
       create<ast::Struct>(Source{}, members, ast::StructDecorationList{});
@@ -892,11 +913,13 @@ TEST_F(HlslGeneratorImplTest_MemberAccessor,
   ast::StructMemberList members;
   ast::StructMemberDecorationList a_deco;
   a_deco.push_back(create<ast::StructMemberOffsetDecoration>(Source{}, 0));
-  members.push_back(create<ast::StructMember>(Source{}, "a", &ivec3, a_deco));
+  members.push_back(create<ast::StructMember>(Source{}, mod.RegisterSymbol("a"),
+                                              "a", &ivec3, a_deco));
 
   ast::StructMemberDecorationList b_deco;
   b_deco.push_back(create<ast::StructMemberOffsetDecoration>(Source{}, 16));
-  members.push_back(create<ast::StructMember>(Source{}, "b", &fvec3, b_deco));
+  members.push_back(create<ast::StructMember>(Source{}, mod.RegisterSymbol("b"),
+                                              "b", &fvec3, b_deco));
 
   auto* str =
       create<ast::Struct>(Source{}, members, ast::StructDecorationList{});
@@ -949,11 +972,13 @@ TEST_F(HlslGeneratorImplTest_MemberAccessor,
   ast::StructMemberList members;
   ast::StructMemberDecorationList a_deco;
   a_deco.push_back(create<ast::StructMemberOffsetDecoration>(Source{}, 0));
-  members.push_back(create<ast::StructMember>(Source{}, "a", &ivec3, a_deco));
+  members.push_back(create<ast::StructMember>(Source{}, mod.RegisterSymbol("a"),
+                                              "a", &ivec3, a_deco));
 
   ast::StructMemberDecorationList b_deco;
   b_deco.push_back(create<ast::StructMemberOffsetDecoration>(Source{}, 16));
-  members.push_back(create<ast::StructMember>(Source{}, "b", &fvec3, b_deco));
+  members.push_back(create<ast::StructMember>(Source{}, mod.RegisterSymbol("b"),
+                                              "b", &fvec3, b_deco));
 
   auto* str =
       create<ast::Struct>(Source{}, members, ast::StructDecorationList{});
@@ -1024,11 +1049,11 @@ TEST_F(HlslGeneratorImplTest_MemberAccessor,
       Source{},
       ast::StructMemberList{
           create<ast::StructMember>(
-              Source{}, "a", &ivec3,
+              Source{}, mod.RegisterSymbol("a"), "a", &ivec3,
               ast::StructMemberDecorationList{
                   create<ast::StructMemberOffsetDecoration>(Source{}, 0)}),
           create<ast::StructMember>(
-              Source{}, "b", &fvec3,
+              Source{}, mod.RegisterSymbol("b"), "b", &fvec3,
               ast::StructMemberDecorationList{
                   create<ast::StructMemberOffsetDecoration>(Source{}, 16)}),
       },
@@ -1045,7 +1070,7 @@ TEST_F(HlslGeneratorImplTest_MemberAccessor,
       Source{},
       ast::StructMemberList{
           create<ast::StructMember>(
-              Source{}, "c", &ary,
+              Source{}, mod.RegisterSymbol("c"), "c", &ary,
               ast::StructMemberDecorationList{
                   create<ast::StructMemberOffsetDecoration>(Source{}, 0)}),
       },
@@ -1115,11 +1140,11 @@ TEST_F(HlslGeneratorImplTest_MemberAccessor,
       Source{},
       ast::StructMemberList{
           create<ast::StructMember>(
-              Source{}, "a", &ivec3,
+              Source{}, mod.RegisterSymbol("a"), "a", &ivec3,
               ast::StructMemberDecorationList{
                   create<ast::StructMemberOffsetDecoration>(Source{}, 0)}),
           create<ast::StructMember>(
-              Source{}, "b", &fvec3,
+              Source{}, mod.RegisterSymbol("b"), "b", &fvec3,
               ast::StructMemberDecorationList{
                   create<ast::StructMemberOffsetDecoration>(Source{}, 16)}),
       },
@@ -1134,7 +1159,7 @@ TEST_F(HlslGeneratorImplTest_MemberAccessor,
   auto* pre_str = create<ast::Struct>(
       Source{},
       ast::StructMemberList{create<ast::StructMember>(
-          Source{}, "c", &ary,
+          Source{}, mod.RegisterSymbol("c"), "c", &ary,
           ast::StructMemberDecorationList{
               create<ast::StructMemberOffsetDecoration>(Source{}, 0)})},
       ast::StructDecorationList{});
@@ -1205,11 +1230,11 @@ TEST_F(
       Source{},
       ast::StructMemberList{
           create<ast::StructMember>(
-              Source{}, "a", &ivec3,
+              Source{}, mod.RegisterSymbol("a"), "a", &ivec3,
               ast::StructMemberDecorationList{
                   create<ast::StructMemberOffsetDecoration>(Source{}, 0)}),
           create<ast::StructMember>(
-              Source{}, "b", &fvec3,
+              Source{}, mod.RegisterSymbol("b"), "b", &fvec3,
               ast::StructMemberDecorationList{
                   create<ast::StructMemberOffsetDecoration>(Source{}, 16)}),
       },
@@ -1225,7 +1250,7 @@ TEST_F(
   auto* pre_str = create<ast::Struct>(
       Source{},
       ast::StructMemberList{create<ast::StructMember>(
-          Source{}, "c", &ary,
+          Source{}, mod.RegisterSymbol("c"), "c", &ary,
           ast::StructMemberDecorationList{
               create<ast::StructMemberOffsetDecoration>(Source{}, 0)})},
       ast::StructDecorationList{});
@@ -1295,11 +1320,11 @@ TEST_F(HlslGeneratorImplTest_MemberAccessor,
       Source{},
       ast::StructMemberList{
           create<ast::StructMember>(
-              Source{}, "a", &ivec3,
+              Source{}, mod.RegisterSymbol("a"), "a", &ivec3,
               ast::StructMemberDecorationList{
                   create<ast::StructMemberOffsetDecoration>(Source{}, 0)}),
           create<ast::StructMember>(
-              Source{}, "b", &fvec3,
+              Source{}, mod.RegisterSymbol("b"), "b", &fvec3,
               ast::StructMemberDecorationList{
                   create<ast::StructMemberOffsetDecoration>(Source{}, 16)}),
       },
@@ -1315,7 +1340,7 @@ TEST_F(HlslGeneratorImplTest_MemberAccessor,
   auto* pre_str = create<ast::Struct>(
       Source{},
       ast::StructMemberList{create<ast::StructMember>(
-          Source{}, "c", &ary,
+          Source{}, mod.RegisterSymbol("c"), "c", &ary,
           ast::StructMemberDecorationList{
               create<ast::StructMemberOffsetDecoration>(Source{}, 0)})},
       ast::StructDecorationList{});
@@ -1385,11 +1410,11 @@ TEST_F(HlslGeneratorImplTest_MemberAccessor,
       Source{},
       ast::StructMemberList{
           create<ast::StructMember>(
-              Source{}, "a", &ivec3,
+              Source{}, mod.RegisterSymbol("a"), "a", &ivec3,
               ast::StructMemberDecorationList{
                   create<ast::StructMemberOffsetDecoration>(Source{}, 0)}),
           create<ast::StructMember>(
-              Source{}, "b", &fvec3,
+              Source{}, mod.RegisterSymbol("b"), "b", &fvec3,
               ast::StructMemberDecorationList{
                   create<ast::StructMemberOffsetDecoration>(Source{}, 16)}),
       },
@@ -1405,7 +1430,7 @@ TEST_F(HlslGeneratorImplTest_MemberAccessor,
   auto* pre_str = create<ast::Struct>(
       Source{},
       ast::StructMemberList{create<ast::StructMember>(
-          Source{}, "c", &ary,
+          Source{}, mod.RegisterSymbol("c"), "c", &ary,
           ast::StructMemberDecorationList{
               create<ast::StructMemberOffsetDecoration>(Source{}, 0)})},
       ast::StructDecorationList{});
@@ -1485,11 +1510,11 @@ TEST_F(HlslGeneratorImplTest_MemberAccessor,
       Source{},
       ast::StructMemberList{
           create<ast::StructMember>(
-              Source{}, "a", &ivec3,
+              Source{}, mod.RegisterSymbol("a"), "a", &ivec3,
               ast::StructMemberDecorationList{
                   create<ast::StructMemberOffsetDecoration>(Source{}, 0)}),
           create<ast::StructMember>(
-              Source{}, "b", &fvec3,
+              Source{}, mod.RegisterSymbol("b"), "b", &fvec3,
               ast::StructMemberDecorationList{
                   create<ast::StructMemberOffsetDecoration>(Source{}, 16)}),
       },
@@ -1505,7 +1530,7 @@ TEST_F(HlslGeneratorImplTest_MemberAccessor,
   auto* pre_str = create<ast::Struct>(
       Source{},
       ast::StructMemberList{create<ast::StructMember>(
-          Source{}, "c", &ary,
+          Source{}, mod.RegisterSymbol("c"), "c", &ary,
           ast::StructMemberDecorationList{
               create<ast::StructMemberOffsetDecoration>(Source{}, 0)})},
       ast::StructDecorationList{});
