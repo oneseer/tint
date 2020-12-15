@@ -39,6 +39,30 @@
       },
       "revId": "ae5fac33719bc012912d24bea130437208b6a957",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e10b6100_1446a926",
+        "filename": "src/ast/builder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 589,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-12-15T22:03:32Z",
+      "side": 1,
+      "message": "I can change to something else, I went with `create` originally because StructMember is closer to a type then an AST node and all the type creation is `create`.",
+      "parentUuid": "2cb0dca4_355dd430",
+      "range": {
+        "startLine": 589,
+        "startChar": 2,
+        "endLine": 589,
+        "endChar": 76
+      },
+      "revId": "ae5fac33719bc012912d24bea130437208b6a957",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
