@@ -33,6 +33,24 @@
       "message": "Why not `EXPECT_EQ(b.error(), \"Internal error: trying to add SPIR-V instruction 62 outside a function\"))`? The `Eq` shouldn\u0027t be needed.  (and other tests)",
       "revId": "ce8b973364c3555fc245ad1a4bd061b7d9eb1126",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df077c20_6501ac3b",
+        "filename": "src/writer/spirv/builder_assign_test.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-12-15T16:41:14Z",
+      "side": 1,
+      "message": "+1\n\nI\u0027ve been fixing these tests to use EXPECT_EQ whenever I find myself trying to diagnose a failing test. Example:\n\nhttps://dawn-review.googlesource.com/c/tint/+/35507\n\nTo quote the CL description:\n\n  Improve error messages raised by SpvParserTest\n\n    EXPECT_THAT(xxx, Eq(yyy)) \u003c\u003c ToString(xxx);\n\n  is a less-idiomatic way of writing:\n\n    EXPECT_EQ(xxx, yyy);\n\n  The latter also provides a diff when two strings do not match.\n\n  Refactor these to:\n\n    auto got \u003d xxx;\n    auto expect \u003d yyy;\n    EXPECT_EQ(got, expect);\n\n  So that the error message clearly shows which one is the generated, and which one is the reference.",
+      "parentUuid": "a994793d_19f4ef9f",
+      "revId": "ce8b973364c3555fc245ad1a4bd061b7d9eb1126",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
