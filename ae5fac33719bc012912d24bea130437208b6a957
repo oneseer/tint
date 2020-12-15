@@ -63,6 +63,30 @@
       },
       "revId": "ae5fac33719bc012912d24bea130437208b6a957",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2237e59_c11c442e",
+        "filename": "src/ast/builder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 589,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-12-15T23:15:43Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "e10b6100_1446a926",
+      "range": {
+        "startLine": 589,
+        "startChar": 2,
+        "endLine": 589,
+        "endChar": 76
+      },
+      "revId": "ae5fac33719bc012912d24bea130437208b6a957",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
