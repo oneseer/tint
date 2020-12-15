@@ -16,6 +16,24 @@
       "message": "Of course after this, I\u0027d love to remove the getters and just expose the const fields. 😊",
       "revId": "5099b6cf49cbe24bd4a79ec04c5e476d4ae0787c",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a32c947c_c88c81e5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-12-15T14:50:40Z",
+      "side": 1,
+      "message": "Please ... no. If we ever need to change the access into these we then have to go and change all the accesses to methods, and that\u0027s ... a pain.",
+      "parentUuid": "5cce8752_42017bc2",
+      "revId": "5099b6cf49cbe24bd4a79ec04c5e476d4ae0787c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
