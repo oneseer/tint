@@ -721,7 +721,7 @@ FunctionEmitter::FunctionEmitter(ParserImpl* pi,
 FunctionEmitter::~FunctionEmitter() = default;
 
 FunctionEmitter::StatementBlock::StatementBlock(
-    const spirv::Construct* construct,
+    const Construct* construct,
     uint32_t end_id,
     FunctionEmitter::CompletionAction completion_action,
     ast::CaseStatementList* cases)
@@ -777,10 +777,11 @@ void FunctionEmitter::PushGuard(const std::string& guard_name,
       Source{}, ast_module_.RegisterSymbol(guard_name), guard_name);
   auto* builder = AddStatementBuilder<IfStatementBuilder>(cond);
 
-  PushNewStatementBlock(
-      top.Construct(), end_id, nullptr, [=](const ast::StatementList& stmts) {
-        builder->body = create<ast::BlockStatement>(Source{}, stmts);
-      });
+  PushNewStatementBlock(top.GetConstruct(), end_id, nullptr,
+                        [=](const ast::StatementList& stmts) {
+                          builder->body =
+                              create<ast::BlockStatement>(Source{}, stmts);
+                        });
 }
 
 void FunctionEmitter::PushTrueGuard(uint32_t end_id) {
@@ -790,17 +791,18 @@ void FunctionEmitter::PushTrueGuard(uint32_t end_id) {
   auto* cond = MakeTrue(Source{});
   auto* builder = AddStatementBuilder<IfStatementBuilder>(cond);
 
-  PushNewStatementBlock(
-      top.Construct(), end_id, nullptr, [=](const ast::StatementList& stmts) {
-        builder->body = create<ast::BlockStatement>(Source{}, stmts);
-      });
+  PushNewStatementBlock(top.GetConstruct(), end_id, nullptr,
+                        [=](const ast::StatementList& stmts) {
+                          builder->body =
+                              create<ast::BlockStatement>(Source{}, stmts);
+                        });
 }
 
 const ast::StatementList FunctionEmitter::ast_body() {
   assert(!statements_stack_.empty());
   auto& entry = statements_stack_[0];
   entry.Finalize(&ast_module_);
-  return entry.Statements();
+  return entry.GetStatements();
 }
 
 ast::Statement* FunctionEmitter::AddStatement(ast::Statement* statement) {
@@ -813,7 +815,7 @@ ast::Statement* FunctionEmitter::AddStatement(ast::Statement* statement) {
 
 ast::Statement* FunctionEmitter::LastStatement() {
   assert(!statements_stack_.empty());
-  auto& statement_list = statements_stack_.back().Statements();
+  auto& statement_list = statements_stack_.back().GetStatements();
   assert(!statement_list.empty());
   return statement_list.back();
 }
@@ -845,7 +847,7 @@ bool FunctionEmitter::Emit() {
 
   statements_stack_[0].Finalize(&ast_module_);
 
-  auto& statements = statements_stack_[0].Statements();
+  auto& statements = statements_stack_[0].GetStatements();
   auto* body = create<ast::BlockStatement>(Source{}, statements);
   ast_module_.AddFunction(
       create<ast::Function>(decl.source, ast_module_.RegisterSymbol(decl.name),
@@ -2046,7 +2048,7 @@ bool FunctionEmitter::EmitFunctionBodyStatements() {
 bool FunctionEmitter::EmitBasicBlock(const BlockInfo& block_info) {
   // Close off previous constructs.
   while (!statements_stack_.empty() &&
-         (statements_stack_.back().EndId() == block_info.id)) {
+         (statements_stack_.back().GetEndId() == block_info.id)) {
     statements_stack_.back().Finalize(&ast_module_);
     statements_stack_.pop_back();
   }
@@ -2060,7 +2062,7 @@ bool FunctionEmitter::EmitBasicBlock(const BlockInfo& block_info) {
   std::vector<const Construct*> entering_constructs;  // inner most comes first
   {
     auto* here = block_info.construct;
-    auto* const top_construct = statements_stack_.back().Construct();
+    auto* const top_construct = statements_stack_.back().GetConstruct();
     while (here != top_construct) {
       // Only enter a construct at its header block.
       if (here->begin_id == block_info.id) {
@@ -2570,7 +2572,7 @@ bool FunctionEmitter::EmitNormalTerminator(const BlockInfo& block_info) {
 
       AddStatement(MakeSimpleIf(cond, true_branch, false_branch));
       if (!flow_guard.empty()) {
-        PushGuard(flow_guard, statements_stack_.back().EndId());
+        PushGuard(flow_guard, statements_stack_.back().GetEndId());
       }
       return true;
     }
