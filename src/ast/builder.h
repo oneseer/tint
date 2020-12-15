@@ -30,6 +30,9 @@
 #include "src/ast/module.h"
 #include "src/ast/scalar_constructor_expression.h"
 #include "src/ast/sint_literal.h"
+#include "src/ast/struct.h"
+#include "src/ast/struct_member.h"
+#include "src/ast/struct_member_offset_decoration.h"
 #include "src/ast/type/array_type.h"
 #include "src/ast/type/bool_type.h"
 #include "src/ast/type/f32_type.h"
@@ -569,6 +572,38 @@ class Builder {
   Expression* Member(OBJ&& obj, IDX&& idx) {
     return create<MemberAccessorExpression>(Expr(std::forward<OBJ>(obj)),
                                             Expr(std::forward<IDX>(idx)));
+  }
+
+  /// Creates a StructMemberOffsetDecoration
+  /// @param val the offset value
+  /// @returns the offset decoration pointer
+  StructMemberOffsetDecoration* MemberOffset(uint32_t val) {
+    return mod->create<StructMemberOffsetDecoration>(source_, val);
+  }
+
+  /// Creates a StructMember
+  /// @param name the struct member name
+  /// @param type the struct member type
+  /// @returns the struct member pointer
+  template <typename T, typename NAME, typename TYPE>
+  traits::EnableIfIsType<T, StructMember>* create(NAME&& name, TYPE&& type) {
+    return mod->create<StructMember>(
+        source_, mod->RegisterSymbol(name), std::forward<NAME>(name),
+        std::forward<TYPE>(type), StructMemberDecorationList{});
+  }
+
+  /// Creates a StructMember
+  /// @param name the struct member name
+  /// @param type the struct member type
+  /// @param decos the struct member decorations
+  /// @returns the struct member pointer
+  template <typename T, typename NAME, typename TYPE>
+  traits::EnableIfIsType<T, StructMember>*
+  create(NAME&& name, TYPE&& type, StructMemberDecorationList&& decos) {
+    return mod->create<StructMember>(
+        source_, mod->RegisterSymbol(name), std::forward<NAME>(name),
+        std::forward<TYPE>(type),
+        std::forward<StructMemberDecorationList>(decos));
   }
 
   /// Creates a new Node owned by the Module, with the explicit Source.
