@@ -51,6 +51,24 @@
       "parentUuid": "a994793d_19f4ef9f",
       "revId": "ce8b973364c3555fc245ad1a4bd061b7d9eb1126",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55536164_650e2d78",
+        "filename": "src/writer/spirv/builder_assign_test.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-12-15T17:33:23Z",
+      "side": 1,
+      "message": "Somehow I got used to the Eq way, as is I think it *used* to be better about diagnosing the result.\nDone",
+      "parentUuid": "df077c20_6501ac3b",
+      "revId": "ce8b973364c3555fc245ad1a4bd061b7d9eb1126",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
