@@ -16,6 +16,29 @@
       "message": "PTAL.",
       "revId": "ae5fac33719bc012912d24bea130437208b6a957",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cb0dca4_355dd430",
+        "filename": "src/ast/builder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 589,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-12-15T21:03:06Z",
+      "side": 1,
+      "message": "We have to be a bit careful here - traits::EnableIfIsType\u003cT, BASE\u003e will evaluate to their respective BASE types for both StructMember and Node, and I\u0027m slightly surprised that the compiler isn\u0027t complaining about an ambiguous overload when calling this.\n\nI\u0027ve made sure so far that only one overload of `create` passes the EnableIfIsType condition at any given time to avoid this (ast::type::Type does not derive from ast::Node, or vice-versa).\n\nFor all other helpers, I\u0027ve given the method a non-generic name. I appreciate I\u0027ve already used Member() for a MemberAccessorExpression, and now we need a StructMember builder helper. Perhaps Member() should be renamed to IndexMember() or something?",
+      "range": {
+        "startLine": 589,
+        "startChar": 2,
+        "endLine": 589,
+        "endChar": 76
+      },
+      "revId": "ae5fac33719bc012912d24bea130437208b6a957",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
