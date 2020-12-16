@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2fcc06a_f5a6d153",
+        "filename": "src/ast/builder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 605,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-12-16T11:50:55Z",
+      "side": 1,
+      "message": "nit: Most of this CL (which is not the highlighted code) is unrelated to the change description.",
+      "range": {
+        "startLine": 575,
+        "startChar": 3,
+        "endLine": 605,
+        "endChar": 51
+      },
+      "revId": "18d38b514d5694be3d3f415d0533f6154ce0b1f6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
