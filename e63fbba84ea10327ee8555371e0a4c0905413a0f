@@ -16,6 +16,70 @@
       "message": "PTAL. Sorry.",
       "revId": "e63fbba84ea10327ee8555371e0a4c0905413a0f",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c17c2d3_d34862eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-12-16T20:22:20Z",
+      "side": 1,
+      "message": "LGTM with spelling nit.",
+      "revId": "e63fbba84ea10327ee8555371e0a4c0905413a0f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "731204dc_cad8a51a",
+        "filename": "src/ast/builder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-12-16T20:22:20Z",
+      "side": 1,
+      "message": "nit.\n\n\u003e \"stuct\" is a possible misspelling of \"struct\".\n\nPlease fix.",
+      "parentUuid": "19939878_31ffe2af",
+      "range": {
+        "startLine": 180,
+        "startChar": 22,
+        "endLine": 180,
+        "endChar": 27
+      },
+      "revId": "e63fbba84ea10327ee8555371e0a4c0905413a0f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11ae6612_bb5e411d",
+        "filename": "src/ast/builder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2020-12-16T20:22:20Z",
+      "side": 1,
+      "message": "This makes it look like a data member.\nBut it\u0027s the best option.\nWe\u0027ve already got landed code which uses void_, for example.",
+      "range": {
+        "startLine": 182,
+        "startChar": 16,
+        "endLine": 182,
+        "endChar": 23
+      },
+      "revId": "e63fbba84ea10327ee8555371e0a4c0905413a0f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
