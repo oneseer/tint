@@ -22,6 +22,30 @@
       },
       "revId": "18d38b514d5694be3d3f415d0533f6154ce0b1f6",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6af98117_26299643",
+        "filename": "src/ast/builder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 605,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-12-16T14:38:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a2fcc06a_f5a6d153",
+      "range": {
+        "startLine": 575,
+        "startChar": 3,
+        "endLine": 605,
+        "endChar": 51
+      },
+      "revId": "18d38b514d5694be3d3f415d0533f6154ce0b1f6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
