@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84e877cb_5377ac19",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2020-12-16T11:52:35Z",
+      "side": 1,
+      "message": "Lovely. Again though - maybe include in the CL description that you\u0027re also using this new helper everwhere.",
+      "revId": "d286a8a8ea9851cc82600b12a4674542db8edb2d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
