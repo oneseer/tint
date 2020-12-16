@@ -16,6 +16,24 @@
       "message": "Lovely. Again though - maybe include in the CL description that you\u0027re also using this new helper everwhere.",
       "revId": "d286a8a8ea9851cc82600b12a4674542db8edb2d",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "617d7c62_bf499523",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2020-12-16T14:38:56Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "84e877cb_5377ac19",
+      "revId": "d286a8a8ea9851cc82600b12a4674542db8edb2d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
