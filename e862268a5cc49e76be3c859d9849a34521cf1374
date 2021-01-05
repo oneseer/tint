@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fea1d73_a5d11fdb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-01-05T22:27:55Z",
+      "side": 1,
+      "message": "lgtm w/ question",
+      "revId": "e862268a5cc49e76be3c859d9849a34521cf1374",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e9ac579_c7d1d079",
+        "filename": "BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 831,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-01-05T22:27:55Z",
+      "side": 1,
+      "message": "Do these tests need to move to a conditional block as well?",
+      "revId": "e862268a5cc49e76be3c859d9849a34521cf1374",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
