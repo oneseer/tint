@@ -16,6 +16,24 @@
       "message": "Do we plan to allow the developer to specify a different namer in the future?",
       "revId": "1d259687f050261d68926d9c711aaec82cadc800",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2183ba94_3e3f2d9b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-01-06T13:40:46Z",
+      "side": 1,
+      "message": "Yes. I want the sample app to us the UnsafeNamer and the default will switch to the MangleNamer. Then, Dawn can have a flag to switch to unsafe for debugging if desired.\n\nI\u0027m not submitting this yet, as I want to get the namer changes down and submit them all at once. As is, this will break the metal backend on dawn as most of the tests use `main` and the unsafe namer doesn\u0027t rename it anymore.",
+      "parentUuid": "1ac50405_9a15dcc8",
+      "revId": "1d259687f050261d68926d9c711aaec82cadc800",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
