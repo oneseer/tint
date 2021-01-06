@@ -16,6 +16,24 @@
       "message": "Can you duplicate the tests which use # to have a // variant? Then we remove # it\u0027s just removes.",
       "revId": "1bf99478ab45d562e340c07b59df37ac88aa0591",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "198b4ee7_a44f85ff",
+        "filename": "src/reader/wgsl/lexer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-01-06T19:21:56Z",
+      "side": 1,
+      "message": "Updated the tests to check for // given that # will be removed soon",
+      "parentUuid": "4668b2af_d8444f63",
+      "revId": "1bf99478ab45d562e340c07b59df37ac88aa0591",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
