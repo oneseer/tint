@@ -427,9 +427,9 @@ class Builder {
   uint32_t GenerateTypeIfNeeded(ast::type::Type* type);
   /// Generates a texture type declaration
   /// @param texture the texture to generate
-  /// @param result the result operand
-  /// @returns true if the texture was successfully generated
-  bool GenerateTextureType(ast::type::Texture* texture, const Operand& result);
+  /// @returns the texture id if the texture was successfully generated,
+  /// otherwise 0
+  uint32_t GenerateTextureType(ast::type::Texture* texture);
   /// Generates an array type declaration
   /// @param ary the array to generate
   /// @param result the result operand
@@ -520,6 +520,7 @@ class Builder {
   std::unordered_map<std::string, uint32_t> const_to_id_;
   std::unordered_map<std::string, uint32_t>
       texture_type_name_to_sampled_image_type_id_;
+  std::unordered_map<std::string, uint32_t> image_type_to_id_;
   ScopeStack<uint32_t> scope_stack_;
   std::unordered_map<uint32_t, ast::Variable*> spirv_id_to_variable_;
   std::vector<uint32_t> merge_stack_;

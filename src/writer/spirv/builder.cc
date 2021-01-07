@@ -2569,8 +2569,13 @@ uint32_t Builder::GenerateTypeIfNeeded(ast::type::Type* type) {
     return val->second;
   }
 
-  auto result = result_op();
-  auto id = result.to_i();
+  uint32_t id = 0;
+
+  auto result = [&] {
+    auto op = result_op();
+    id = op.to_i();
+    return op;
+  };
 
   if (auto* ac = type->As<ast::type::AccessControl>()) {
     auto* subtype = ac->type()->UnwrapIfNeeded();
@@ -2579,45 +2584,48 @@ uint32_t Builder::GenerateTypeIfNeeded(ast::type::Type* type) {
       return 0;
     }
     if (!GenerateStructType(subtype->As<ast::type::Struct>(),
-                            ac->access_control(), result)) {
+                            ac->access_control(), result())) {
       return 0;
     }
   } else if (auto* arr = type->As<ast::type::Array>()) {
-    if (!GenerateArrayType(arr, result)) {
+    if (!GenerateArrayType(arr, result())) {
       return 0;
     }
   } else if (type->Is<ast::type::Bool>()) {
-    push_type(spv::Op::OpTypeBool, {result});
+    push_type(spv::Op::OpTypeBool, {result()});
   } else if (type->Is<ast::type::F32>()) {
-    push_type(spv::Op::OpTypeFloat, {result, Operand::Int(32)});
+    push_type(spv::Op::OpTypeFloat, {result(), Operand::Int(32)});
   } else if (type->Is<ast::type::I32>()) {
-    push_type(spv::Op::OpTypeInt, {result, Operand::Int(32), Operand::Int(1)});
+    push_type(spv::Op::OpTypeInt,
+              {result(), Operand::Int(32), Operand::Int(1)});
   } else if (auto* mat = type->As<ast::type::Matrix>()) {
-    if (!GenerateMatrixType(mat, result)) {
+    if (!GenerateMatrixType(mat, result())) {
       return 0;
     }
   } else if (auto* ptr = type->As<ast::type::Pointer>()) {
-    if (!GeneratePointerType(ptr, result)) {
+    if (!GeneratePointerType(ptr, result())) {
       return 0;
     }
   } else if (auto* str = type->As<ast::type::Struct>()) {
-    if (!GenerateStructType(str, ast::AccessControl::kReadWrite, result)) {
+    if (!GenerateStructType(str, ast::AccessControl::kReadWrite, result())) {
       return 0;
     }
   } else if (type->Is<ast::type::U32>()) {
-    push_type(spv::Op::OpTypeInt, {result, Operand::Int(32), Operand::Int(0)});
+    push_type(spv::Op::OpTypeInt,
+              {result(), Operand::Int(32), Operand::Int(0)});
   } else if (auto* vec = type->As<ast::type::Vector>()) {
-    if (!GenerateVectorType(vec, result)) {
+    if (!GenerateVectorType(vec, result())) {
       return 0;
     }
   } else if (type->Is<ast::type::Void>()) {
-    push_type(spv::Op::OpTypeVoid, {result});
+    push_type(spv::Op::OpTypeVoid, {result()});
   } else if (auto* tex = type->As<ast::type::Texture>()) {
-    if (!GenerateTextureType(tex, result)) {
+    id = GenerateTextureType(tex);
+    if (id == 0) {
       return 0;
     }
   } else if (type->Is<ast::type::Sampler>()) {
-    push_type(spv::Op::OpTypeSampler, {result});
+    push_type(spv::Op::OpTypeSampler, {result()});
 
     // Register both of the sampler type names. In SPIR-V they're the same
     // sampler type, so we need to match that when we do the dedup check.
@@ -2634,8 +2642,11 @@ uint32_t Builder::GenerateTypeIfNeeded(ast::type::Type* type) {
 }
 
 // TODO(tommek): Cover multisampled textures here when they're included in AST
-bool Builder::GenerateTextureType(ast::type::Texture* texture,
-                                  const Operand& result) {
+uint32_t Builder::GenerateTextureType(ast::type::Texture* texture) {
+  // `result` generated early to reduce existing test churn with ids.
+  // Should be moved after image_type_to_id_ check.
+  auto result = result_op();
+
   uint32_t array_literal = 0u;
   const auto dim = texture->dim();
   if (dim == ast::type::TextureDimension::k1dArray ||
@@ -2699,7 +2710,7 @@ bool Builder::GenerateTextureType(ast::type::Texture* texture,
     type_id = GenerateTypeIfNeeded(st->type());
   }
   if (type_id == 0u) {
-    return false;
+    return 0;
   }
 
   uint32_t format_literal = SpvImageFormat_::SpvImageFormatUnknown;
@@ -2707,13 +2718,28 @@ bool Builder::GenerateTextureType(ast::type::Texture* texture,
     format_literal = convert_image_format_to_spv(t->image_format());
   }
 
+  std::stringstream info;
+  info << "type_id" << type_id << " "
+       << "dim_literal" << dim_literal << " "
+       << "depth_literal" << depth_literal << " "
+       << "array_literal" << array_literal << " "
+       << "ms_literal" << ms_literal << " "
+       << "sampled_literal" << sampled_literal << " "
+       << "format_literal" << format_literal;
+  auto it = image_type_to_id_.find(info.str());
+  if (it != image_type_to_id_.end()) {
+    return it->second;
+  }
+
+  image_type_to_id_[info.str()] = result.to_i();
+
   push_type(spv::Op::OpTypeImage,
             {result, Operand::Int(type_id), Operand::Int(dim_literal),
              Operand::Int(depth_literal), Operand::Int(array_literal),
              Operand::Int(ms_literal), Operand::Int(sampled_literal),
              Operand::Int(format_literal)});
 
-  return true;
+  return result.to_i();
 }
 
 bool Builder::GenerateArrayType(ast::type::Array* ary, const Operand& result) {

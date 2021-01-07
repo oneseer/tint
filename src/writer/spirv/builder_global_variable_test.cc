@@ -537,6 +537,38 @@ TEST_F(BuilderTest, GlobalVar_TextureStorageWriteOnly) {
 )");
 }
 
+TEST_F(BuilderTest, GlobalVar_DuplicateTextureStorageTexelTypes) {
+  // var<uniform_constant> a : texture_storage_ro_2d<r32uint>;
+  // var<uniform_constant> b : texture_storage_wo_2d<r32uint>;
+
+  ast::type::StorageTexture type_a(ast::type::TextureDimension::k2d,
+                                   ast::AccessControl::kReadOnly,
+                                   ast::type::ImageFormat::kR32Uint);
+  ASSERT_TRUE(td.DetermineStorageTextureSubtype(&type_a)) << td.error();
+
+  ast::type::StorageTexture type_b(ast::type::TextureDimension::k2d,
+                                   ast::AccessControl::kWriteOnly,
+                                   ast::type::ImageFormat::kR32Uint);
+  ASSERT_TRUE(td.DetermineStorageTextureSubtype(&type_b)) << td.error();
+
+  auto* var_a = Var("a", ast::StorageClass::kUniformConstant, &type_a);
+  EXPECT_TRUE(b.GenerateGlobalVariable(var_a)) << b.error();
+  auto* var_b = Var("b", ast::StorageClass::kUniformConstant, &type_b);
+  EXPECT_TRUE(b.GenerateGlobalVariable(var_b)) << b.error();
+
+  EXPECT_EQ(DumpInstructions(b.annots()), R"(OpDecorate %1 NonWritable
+OpDecorate %5 NonReadable
+)");
+  // There must only be one OpTypeImage declaration with the same arguments
+  EXPECT_EQ(DumpInstructions(b.types()), R"(%4 = OpTypeInt 32 0
+%3 = OpTypeImage %4 2D 0 0 0 2 R32ui
+%2 = OpTypePointer UniformConstant %3
+%1 = OpVariable %2 UniformConstant
+%6 = OpTypePointer UniformConstant %3
+%5 = OpVariable %6 UniformConstant
+)");
+}
+
 }  // namespace
 }  // namespace spirv
 }  // namespace writer
