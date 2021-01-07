@@ -1847,6 +1847,15 @@ uint32_t Builder::GenerateIntrinsic(ast::IdentifierExpression* ident,
 
   auto intrinsic = ident->intrinsic();
 
+  if (ast::intrinsic::IsFineDerivative(intrinsic) ||
+      ast::intrinsic::IsCoarseDerivative(intrinsic)) {
+    push_capability(SpvCapabilityDerivativeControl);
+  }
+
+  if (ast::intrinsic::IsImageQueryIntrinsic(intrinsic)) {
+    push_capability(SpvCapabilityImageQuery);
+  }
+
   if (ast::intrinsic::IsTextureIntrinsic(intrinsic)) {
     if (!GenerateTextureIntrinsic(ident, call, Operand::Int(result_type_id),
                                   result)) {
@@ -1856,11 +1865,6 @@ uint32_t Builder::GenerateIntrinsic(ast::IdentifierExpression* ident,
   }
 
   OperandList params = {Operand::Int(result_type_id), result};
-
-  if (ast::intrinsic::IsFineDerivative(intrinsic) ||
-      ast::intrinsic::IsCoarseDerivative(intrinsic)) {
-    push_capability(SpvCapabilityDerivativeControl);
-  }
 
   spv::Op op = spv::Op::OpNop;
   if (intrinsic == ast::Intrinsic::kAny) {
@@ -2058,6 +2062,16 @@ bool Builder::GenerateTextureIntrinsic(ast::IdentifierExpression* ident,
   };
 
   switch (ident->intrinsic()) {
+    case ast::Intrinsic::kTextureDimensions: {
+      spirv_params.emplace_back(gen_param(pidx.texture));
+      if (pidx.level != kNotUsed) {
+        op = spv::Op::OpImageQuerySizeLod;
+        spirv_params.emplace_back(gen_param(pidx.level));
+      } else {
+        op = spv::Op::OpImageQuerySize;
+      }
+      break;
+    }
     case ast::Intrinsic::kTextureLoad: {
       op = texture_type->Is<ast::type::StorageTexture>()
                ? spv::Op::OpImageRead
