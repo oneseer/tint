@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8aeb24f0_bef6a588",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-01-07T19:56:13Z",
+      "side": 1,
+      "message": "PTAL. Sadly, this will break Dawn so I\u0027ll need to roll manually. This fixes up the demangler in the sampler as currently the module gets moved into the generator and then the demangle call just emits blanks for every entry.",
+      "revId": "81fb729e3d99142f9b905184e5bb00473ea80055",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
