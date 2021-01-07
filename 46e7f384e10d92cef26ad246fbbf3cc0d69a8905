@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1d3855a0_0768b5ba",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-01-07T16:37:25Z",
+      "side": 1,
+      "message": "I don\u0027t think it is misleading. Maybe poorly worded?\n\nWe will de-alias two of the same `texture_storage_ro_2d\u003cr32uint\u003e` or two of `texture_storage_wo_2d\u003cr32uint\u003e`, but if we have one of each, we will generate the same `OpTypeImage %4 2D 0 0 0 2 R32ui` which is a validation error.\n\n\u003e WGSL does not treat these as a distinct type\n\nMy point is here that we don\u0027t declare a WGSL type for the [image + dimensions + texel-type], we declare the composite of access + [image + dimensions + texel-type] which is the distinct type in WGSL.",
+      "parentUuid": "b1a202a7_8082c43c",
+      "revId": "46e7f384e10d92cef26ad246fbbf3cc0d69a8905",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b2bef43d_0fae6e28",
         "filename": "src/writer/spirv/builder.cc",
         "patchSetId": 1
@@ -31,6 +49,24 @@
       "writtenOn": "2021-01-07T16:24:58Z",
       "side": 1,
       "message": "What\u0027s this for? Seems unrelated to the issue at hand, is it just to keep from skipping numbers? The numbers themselves don\u0027t matter.",
+      "revId": "46e7f384e10d92cef26ad246fbbf3cc0d69a8905",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd993d7b_3a3f0cc1",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2574,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-01-07T16:37:25Z",
+      "side": 1,
+      "message": "GenerateTextureType() no longer takes the result-id as it may return an existing one. As GenerateTextureType() now returns an id, it seems error-prone to be creating an id before calling GenerateTextureType(), as it\u0027s just tempting someone to use that instead of the returned value.",
+      "parentUuid": "b2bef43d_0fae6e28",
       "revId": "46e7f384e10d92cef26ad246fbbf3cc0d69a8905",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
