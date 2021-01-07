@@ -84,6 +84,7 @@ enum class Intrinsic {
   kStep,
   kTan,
   kTanh,
+  kTextureDimensions,
   kTextureLoad,
   kTextureSample,
   kTextureSampleBias,
