@@ -29,11 +29,14 @@ class CommonFuzzer {
   explicit CommonFuzzer(InputFormat input, OutputFormat output);
   ~CommonFuzzer();
 
+  void SetTransformManager(transform::Manager* tm) { transform_manager_ = tm; }
+
   int Run(const uint8_t* data, size_t size);
 
  private:
   InputFormat input_;
   OutputFormat output_;
+  transform::Manager* transform_manager_;
 };
 
 }  // namespace fuzzers
