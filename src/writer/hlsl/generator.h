@@ -32,7 +32,7 @@ class Generator : public Text {
  public:
   /// Constructor
   /// @param module the module to convert
-  explicit Generator(ast::Module module);
+  explicit Generator(ast::Module& module);
   ~Generator() override;
 
   /// Resets the generator

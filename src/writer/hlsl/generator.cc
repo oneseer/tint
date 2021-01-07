@@ -20,8 +20,8 @@ namespace tint {
 namespace writer {
 namespace hlsl {
 
-Generator::Generator(ast::Module module)
-    : Text(std::move(module)),
+Generator::Generator(ast::Module& module)
+    : Text(module),
       namer_(std::make_unique<UnsafeNamer>(&module)),
       impl_(std::make_unique<GeneratorImpl>(&module_, namer_.get())) {}
 

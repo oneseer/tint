@@ -20,9 +20,8 @@ namespace tint {
 namespace writer {
 namespace wgsl {
 
-Generator::Generator(ast::Module module)
-    : Text(std::move(module)),
-      impl_(std::make_unique<GeneratorImpl>(&module_)) {}
+Generator::Generator(ast::Module& module)
+    : Text(module), impl_(std::make_unique<GeneratorImpl>(&module_)) {}
 
 Generator::~Generator() = default;
 

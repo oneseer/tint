@@ -27,7 +27,7 @@ class Text : public Writer {
  public:
   /// Constructor
   /// @param module the module to convert
-  explicit Text(ast::Module module);
+  explicit Text(ast::Module& module);
   ~Text() override;
 
   /// @returns the result data
