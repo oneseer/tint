@@ -74,6 +74,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "aecb7cb5_e381900a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-01-07T16:47:41Z",
+      "side": 1,
+      "message": "Can we disable this test on the dawn side and re-enable when the fixes to tint land?",
+      "parentUuid": "76deb0d8_041b7e48",
+      "revId": "46e7f384e10d92cef26ad246fbbf3cc0d69a8905",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b2bef43d_0fae6e28",
         "filename": "src/writer/spirv/builder.cc",
         "patchSetId": 1
