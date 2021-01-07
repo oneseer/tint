@@ -22,7 +22,7 @@ namespace hlsl {
 
 Generator::Generator(ast::Module& module)
     : Text(module),
-      namer_(std::make_unique<UnsafeNamer>(&module)),
+      namer_(std::make_unique<MangleNamer>(&module)),
       impl_(std::make_unique<GeneratorImpl>(&module_, namer_.get())) {}
 
 Generator::~Generator() = default;
