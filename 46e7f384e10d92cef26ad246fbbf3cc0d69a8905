@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "22509b4b_7692635c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-01-07T16:44:22Z",
+      "side": 1,
+      "message": "So ... this is kinda changing in the WGSL spec?\n\nWhere we have `texture_storage_wo_2d\u003cr32uint\u003e` we\u0027ll have `[[access(write)]] texture_storage_2d\u003cr32uint\u003e` once I get the PR fixed up so it\u0027s merge-able. In that case, the access control types will contain a type which is the same for both of these and I think this will just ... work ....\n\nI think we should hold off on this until we can get the storage types changed up to match the new spec and see how it falls out.",
+      "parentUuid": "1d3855a0_0768b5ba",
+      "revId": "46e7f384e10d92cef26ad246fbbf3cc0d69a8905",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b2bef43d_0fae6e28",
         "filename": "src/writer/spirv/builder.cc",
         "patchSetId": 1
