@@ -16,6 +16,57 @@
       "message": "PTAL",
       "revId": "569c08947e3126ed6a1d68ad309e80b5f3e7ae8e",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2dbe280b_34aed718",
+        "filename": "fuzzers/tint_common_fuzzer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-01-07T01:27:23Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be in the spv section and behind a BUILD_SPIRV_READER flag?",
+      "revId": "569c08947e3126ed6a1d68ad309e80b5f3e7ae8e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e5f6da3_52a41f68",
+        "filename": "fuzzers/tint_common_fuzzer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-01-07T01:27:23Z",
+      "side": 1,
+      "message": "nit: put the break inside the {}\u0027s",
+      "revId": "569c08947e3126ed6a1d68ad309e80b5f3e7ae8e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bbc7872_92e36d77",
+        "filename": "fuzzers/tint_common_fuzzer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-01-07T01:27:23Z",
+      "side": 1,
+      "message": "Why does it use the wgsl parser when we\u0027re in InputFormat::kSpv?",
+      "revId": "569c08947e3126ed6a1d68ad309e80b5f3e7ae8e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
