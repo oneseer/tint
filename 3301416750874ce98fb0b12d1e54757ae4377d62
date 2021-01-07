@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a31f432_d58af871",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-01-07T21:21:54Z",
+      "side": 1,
+      "message": "\u003e \"seperately\" is a possible misspelling of \"separately\".\n\nPlease fix.",
+      "parentUuid": "c10a8a99_de2b616a",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 10
+      },
+      "revId": "3301416750874ce98fb0b12d1e54757ae4377d62",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
