@@ -20,17 +20,17 @@ namespace tint {
 namespace writer {
 namespace msl {
 
-Generator::Generator(ast::Module module)
-    : Text(std::move(module)),
-      namer_(std::make_unique<UnsafeNamer>(&module_)),
-      impl_(std::make_unique<GeneratorImpl>(&module_, namer_.get())) {}
+Generator::Generator(ast::Module* module)
+    : Text(module),
+      namer_(std::make_unique<UnsafeNamer>(module_)),
+      impl_(std::make_unique<GeneratorImpl>(module_, namer_.get())) {}
 
 Generator::~Generator() = default;
 
 void Generator::Reset() {
   set_error("");
   namer_->Reset();
-  impl_ = std::make_unique<GeneratorImpl>(&module_, namer_.get());
+  impl_ = std::make_unique<GeneratorImpl>(module_, namer_.get());
 }
 
 bool Generator::Generate() {
