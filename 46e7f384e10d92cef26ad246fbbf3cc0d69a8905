@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1a202a7_8082c43c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-01-07T16:24:58Z",
+      "side": 1,
+      "message": "This comment is a bit misleading, I think? Is the issue the read/write flag attached to the storage type? If I create a type where all the values are the same, we should get a single type, but we include the access flag in that type?",
+      "revId": "46e7f384e10d92cef26ad246fbbf3cc0d69a8905",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2bef43d_0fae6e28",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2574,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-01-07T16:24:58Z",
+      "side": 1,
+      "message": "What\u0027s this for? Seems unrelated to the issue at hand, is it just to keep from skipping numbers? The numbers themselves don\u0027t matter.",
+      "revId": "46e7f384e10d92cef26ad246fbbf3cc0d69a8905",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
