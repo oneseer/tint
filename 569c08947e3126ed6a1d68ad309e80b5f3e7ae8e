@@ -35,6 +35,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2c3453c_1b5e0499",
+        "filename": "fuzzers/tint_common_fuzzer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-01-07T15:26:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2dbe280b_34aed718",
+      "revId": "569c08947e3126ed6a1d68ad309e80b5f3e7ae8e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6e5f6da3_52a41f68",
@@ -52,6 +70,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3caa3479_334610e8",
+        "filename": "fuzzers/tint_common_fuzzer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-01-07T15:26:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e5f6da3_52a41f68",
+      "revId": "569c08947e3126ed6a1d68ad309e80b5f3e7ae8e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4bbc7872_92e36d77",
@@ -65,6 +101,24 @@
       "writtenOn": "2021-01-07T01:27:23Z",
       "side": 1,
       "message": "Why does it use the wgsl parser when we\u0027re in InputFormat::kSpv?",
+      "revId": "569c08947e3126ed6a1d68ad309e80b5f3e7ae8e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2594f66e_ee925d03",
+        "filename": "fuzzers/tint_common_fuzzer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-01-07T15:26:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4bbc7872_92e36d77",
       "revId": "569c08947e3126ed6a1d68ad309e80b5f3e7ae8e",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
