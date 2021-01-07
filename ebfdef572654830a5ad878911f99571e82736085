@@ -33,6 +33,24 @@
       "message": "nit: 2021 (and in other files)",
       "revId": "ebfdef572654830a5ad878911f99571e82736085",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89c96b6a_ad8e1190",
+        "filename": "fuzzers/tint_spv_reader_msl_writer_fuzzer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-01-07T20:26:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c8e4fb9_3d04bbf8",
+      "revId": "ebfdef572654830a5ad878911f99571e82736085",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
