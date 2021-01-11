@@ -1,0 +1,22 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6a7a81d_68b6e150",
+        "filename": "src/writer/hlsl/generator_impl_intrinsic_texture_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-01-11T14:30:00Z",
+      "side": 1,
+      "message": "\u003e Single-parameter constructors should be marked explicit. (confidence 5/5).\n\u003e To disable, add: // NOLINT(runtime/explicit)\n\nPlease fix.",
+      "parentUuid": "6921ee9a_f5ecd951",
+      "revId": "caeb41cd4594049739da8d8aeeceabf748831875",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}

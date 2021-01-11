@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00558ffc_c6e03686",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-01-11T14:30:00Z",
+      "side": 1,
+      "message": "This LGTM, but is going to cause issues with the CL chain I just started landed, can you hold off landing this until the namer stuff lands?",
+      "revId": "1a743dcdbea790c8b7045b026414adceaec04c9c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5054559_90a8d064",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2112,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-01-11T14:30:00Z",
+      "side": 1,
+      "message": "nit: The `spirv::` shouldn\u0027t be need, here and other places.",
+      "revId": "1a743dcdbea790c8b7045b026414adceaec04c9c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d46991f6_723149ba",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2249,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-01-11T14:30:00Z",
+      "side": 1,
+      "message": "Why not default post_emission to a lambda which returns true?",
+      "revId": "1a743dcdbea790c8b7045b026414adceaec04c9c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
