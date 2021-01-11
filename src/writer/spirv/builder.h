@@ -85,8 +85,7 @@ class Builder {
 
   /// Constructor
   /// @param mod the module to generate from
-  /// @param namer the namer to use
-  Builder(ast::Module* mod, Namer* namer);
+  explicit Builder(ast::Module* mod);
   ~Builder();
 
   /// Generates the SPIR-V instructions for the given module
@@ -492,7 +491,7 @@ class Builder {
   Operand result_op();
 
   ast::Module* mod_;
-  Namer* namer_ = nullptr;
+  std::unique_ptr<Namer> namer_;
   std::string error_;
   uint32_t next_id_ = 1;
   uint32_t current_label_id_ = 0;
