@@ -361,7 +361,7 @@ bool GeneratorImpl::EmitFunction(ast::Function* func) {
   }
 
   make_indent();
-  out_ << "fn " << module_.SymbolToName(func->symbol()) << "(";
+  out_ << "fn " << func->name() << "(";
 
   bool first = true;
   for (auto* v : func->params()) {
