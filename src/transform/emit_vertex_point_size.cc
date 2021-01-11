@@ -53,6 +53,7 @@ Transform::Output EmitVertexPointSize::Run(ast::Module* in) {
   auto* pointsize_var = out.module.create<ast::Variable>(
       Source{},                                  // source
       out.module.RegisterSymbol(kPointSizeVar),  // symbol
+      kPointSizeVar,                             // name
       ast::StorageClass::kOutput,                // storage_class
       f32,                                       // type
       false,                                     // is_const
@@ -68,7 +69,7 @@ Transform::Output EmitVertexPointSize::Run(ast::Module* in) {
   auto* one = out.module.create<ast::ScalarConstructorExpression>(
       Source{}, out.module.create<ast::FloatLiteral>(Source{}, f32, 1.0f));
   auto* pointsize_ident = out.module.create<ast::IdentifierExpression>(
-      Source{}, out.module.RegisterSymbol(kPointSizeVar));
+      Source{}, out.module.RegisterSymbol(kPointSizeVar), kPointSizeVar);
   auto* pointsize_assign = out.module.create<ast::AssignmentStatement>(
       Source{}, pointsize_ident, one);
 
