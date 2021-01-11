@@ -504,8 +504,8 @@ bool TypeDeterminer::DetermineIntrinsic(ast::IdentifierExpression* ident,
                                         ast::CallExpression* expr) {
   if (ast::intrinsic::IsDerivative(ident->intrinsic())) {
     if (expr->params().size() != 1) {
-      set_error(expr->source(), "incorrect number of parameters for " +
-                                    mod_->SymbolToName(ident->symbol()));
+      set_error(expr->source(),
+                "incorrect number of parameters for " + ident->name());
       return false;
     }
 
@@ -525,8 +525,8 @@ bool TypeDeterminer::DetermineIntrinsic(ast::IdentifierExpression* ident,
   }
   if (ast::intrinsic::IsFloatClassificationIntrinsic(ident->intrinsic())) {
     if (expr->params().size() != 1) {
-      set_error(expr->source(), "incorrect number of parameters for " +
-                                    mod_->SymbolToName(ident->symbol()));
+      set_error(expr->source(),
+                "incorrect number of parameters for " + ident->name());
       return false;
     }
 
@@ -548,8 +548,7 @@ bool TypeDeterminer::DetermineIntrinsic(ast::IdentifierExpression* ident,
     if (!texture_param->result_type()
              ->UnwrapPtrIfNeeded()
              ->Is<ast::type::Texture>()) {
-      set_error(expr->source(), "invalid first argument for " +
-                                    mod_->SymbolToName(ident->symbol()));
+      set_error(expr->source(), "invalid first argument for " + ident->name());
       return false;
     }
     ast::type::Texture* texture = texture_param->result_type()
@@ -659,10 +658,9 @@ bool TypeDeterminer::DetermineIntrinsic(ast::IdentifierExpression* ident,
 
     if (expr->params().size() != param.count) {
       set_error(expr->source(),
-                "incorrect number of parameters for " +
-                    mod_->SymbolToName(ident->symbol()) + ", got " +
-                    std::to_string(expr->params().size()) + " and expected " +
-                    std::to_string(param.count));
+                "incorrect number of parameters for " + ident->name() +
+                    ", got " + std::to_string(expr->params().size()) +
+                    " and expected " + std::to_string(param.count));
       return false;
     }
 
@@ -703,8 +701,8 @@ bool TypeDeterminer::DetermineIntrinsic(ast::IdentifierExpression* ident,
   }
   if (ident->intrinsic() == ast::Intrinsic::kOuterProduct) {
     if (expr->params().size() != 2) {
-      set_error(expr->source(), "incorrect number of parameters for " +
-                                    mod_->SymbolToName(ident->symbol()));
+      set_error(expr->source(),
+                "incorrect number of parameters for " + ident->name());
       return false;
     }
 
@@ -712,8 +710,7 @@ bool TypeDeterminer::DetermineIntrinsic(ast::IdentifierExpression* ident,
     auto* param1_type = expr->params()[1]->result_type()->UnwrapPtrIfNeeded();
     if (!param0_type->Is<ast::type::Vector>() ||
         !param1_type->Is<ast::type::Vector>()) {
-      set_error(expr->source(), "invalid parameter type for " +
-                                    mod_->SymbolToName(ident->symbol()));
+      set_error(expr->source(), "invalid parameter type for " + ident->name());
       return false;
     }
 
@@ -726,8 +723,7 @@ bool TypeDeterminer::DetermineIntrinsic(ast::IdentifierExpression* ident,
   if (ident->intrinsic() == ast::Intrinsic::kSelect) {
     if (expr->params().size() != 3) {
       set_error(expr->source(), "incorrect number of parameters for " +
-                                    mod_->SymbolToName(ident->symbol()) +
-                                    " expected 3 got " +
+                                    ident->name() + " expected 3 got " +
                                     std::to_string(expr->params().size()));
       return false;
     }
@@ -746,14 +742,13 @@ bool TypeDeterminer::DetermineIntrinsic(ast::IdentifierExpression* ident,
     }
   }
   if (data == nullptr) {
-    error_ = "unable to find intrinsic " + mod_->SymbolToName(ident->symbol());
+    error_ = "unable to find intrinsic " + ident->name();
     return false;
   }
 
   if (expr->params().size() != data->param_count) {
     set_error(expr->source(), "incorrect number of parameters for " +
-                                  mod_->SymbolToName(ident->symbol()) +
-                                  ". Expected " +
+                                  ident->name() + ". Expected " +
                                   std::to_string(data->param_count) + " got " +
                                   std::to_string(expr->params().size()));
     return false;
@@ -769,8 +764,7 @@ bool TypeDeterminer::DetermineIntrinsic(ast::IdentifierExpression* ident,
         if (!result_types.back()->is_float_scalar_or_vector() &&
             !result_types.back()->is_integer_scalar_or_vector()) {
           set_error(expr->source(),
-                    "incorrect type for " +
-                        mod_->SymbolToName(ident->symbol()) + ". " +
+                    "incorrect type for " + ident->name() + ". " +
                         "Requires float or int, scalar or vector values");
           return false;
         }
@@ -778,8 +772,7 @@ bool TypeDeterminer::DetermineIntrinsic(ast::IdentifierExpression* ident,
       case IntrinsicDataType::kFloatScalarOrVector:
         if (!result_types.back()->is_float_scalar_or_vector()) {
           set_error(expr->source(),
-                    "incorrect type for " +
-                        mod_->SymbolToName(ident->symbol()) + ". " +
+                    "incorrect type for " + ident->name() + ". " +
                         "Requires float scalar or float vector values");
           return false;
         }
@@ -788,16 +781,14 @@ bool TypeDeterminer::DetermineIntrinsic(ast::IdentifierExpression* ident,
       case IntrinsicDataType::kIntScalarOrVector:
         if (!result_types.back()->is_integer_scalar_or_vector()) {
           set_error(expr->source(),
-                    "incorrect type for " +
-                        mod_->SymbolToName(ident->symbol()) + ". " +
+                    "incorrect type for " + ident->name() + ". " +
                         "Requires integer scalar or integer vector values");
           return false;
         }
         break;
       case IntrinsicDataType::kFloatVector:
         if (!result_types.back()->is_float_vector()) {
-          set_error(expr->source(), "incorrect type for " +
-                                        mod_->SymbolToName(ident->symbol()) +
+          set_error(expr->source(), "incorrect type for " + ident->name() +
                                         ". " + "Requires float vector values");
           return false;
         }
@@ -805,8 +796,7 @@ bool TypeDeterminer::DetermineIntrinsic(ast::IdentifierExpression* ident,
             result_types.back()->As<ast::type::Vector>()->size() !=
                 data->vector_size) {
           set_error(expr->source(), "incorrect vector size for " +
-                                        mod_->SymbolToName(ident->symbol()) +
-                                        ". " + "Requires " +
+                                        ident->name() + ". " + "Requires " +
                                         std::to_string(data->vector_size) +
                                         " elements");
           return false;
@@ -814,8 +804,7 @@ bool TypeDeterminer::DetermineIntrinsic(ast::IdentifierExpression* ident,
         break;
       case IntrinsicDataType::kMatrix:
         if (!result_types.back()->Is<ast::type::Matrix>()) {
-          set_error(expr->source(), "incorrect type for " +
-                                        mod_->SymbolToName(ident->symbol()) +
+          set_error(expr->source(), "incorrect type for " + ident->name() +
                                         ". Requires matrix value");
           return false;
         }
@@ -826,8 +815,8 @@ bool TypeDeterminer::DetermineIntrinsic(ast::IdentifierExpression* ident,
   // Verify all the parameter types match
   for (size_t i = 1; i < data->param_count; ++i) {
     if (result_types[0] != result_types[i]) {
-      set_error(expr->source(), "mismatched parameter types for " +
-                                    mod_->SymbolToName(ident->symbol()));
+      set_error(expr->source(),
+                "mismatched parameter types for " + ident->name());
       return false;
     }
   }
@@ -902,144 +891,143 @@ bool TypeDeterminer::DetermineIdentifier(ast::IdentifierExpression* expr) {
 }
 
 bool TypeDeterminer::SetIntrinsicIfNeeded(ast::IdentifierExpression* ident) {
-  auto name = mod_->SymbolToName(ident->symbol());
-  if (name == "abs") {
+  if (ident->name() == "abs") {
     ident->set_intrinsic(ast::Intrinsic::kAbs);
-  } else if (name == "acos") {
+  } else if (ident->name() == "acos") {
     ident->set_intrinsic(ast::Intrinsic::kAcos);
-  } else if (name == "all") {
+  } else if (ident->name() == "all") {
     ident->set_intrinsic(ast::Intrinsic::kAll);
-  } else if (name == "any") {
+  } else if (ident->name() == "any") {
     ident->set_intrinsic(ast::Intrinsic::kAny);
-  } else if (name == "arrayLength") {
+  } else if (ident->name() == "arrayLength") {
     ident->set_intrinsic(ast::Intrinsic::kArrayLength);
-  } else if (name == "asin") {
+  } else if (ident->name() == "asin") {
     ident->set_intrinsic(ast::Intrinsic::kAsin);
-  } else if (name == "atan") {
+  } else if (ident->name() == "atan") {
     ident->set_intrinsic(ast::Intrinsic::kAtan);
-  } else if (name == "atan2") {
+  } else if (ident->name() == "atan2") {
     ident->set_intrinsic(ast::Intrinsic::kAtan2);
-  } else if (name == "ceil") {
+  } else if (ident->name() == "ceil") {
     ident->set_intrinsic(ast::Intrinsic::kCeil);
-  } else if (name == "clamp") {
+  } else if (ident->name() == "clamp") {
     ident->set_intrinsic(ast::Intrinsic::kClamp);
-  } else if (name == "cos") {
+  } else if (ident->name() == "cos") {
     ident->set_intrinsic(ast::Intrinsic::kCos);
-  } else if (name == "cosh") {
+  } else if (ident->name() == "cosh") {
     ident->set_intrinsic(ast::Intrinsic::kCosh);
-  } else if (name == "countOneBits") {
+  } else if (ident->name() == "countOneBits") {
     ident->set_intrinsic(ast::Intrinsic::kCountOneBits);
-  } else if (name == "cross") {
+  } else if (ident->name() == "cross") {
     ident->set_intrinsic(ast::Intrinsic::kCross);
-  } else if (name == "determinant") {
+  } else if (ident->name() == "determinant") {
     ident->set_intrinsic(ast::Intrinsic::kDeterminant);
-  } else if (name == "distance") {
+  } else if (ident->name() == "distance") {
     ident->set_intrinsic(ast::Intrinsic::kDistance);
-  } else if (name == "dot") {
+  } else if (ident->name() == "dot") {
     ident->set_intrinsic(ast::Intrinsic::kDot);
-  } else if (name == "dpdx") {
+  } else if (ident->name() == "dpdx") {
     ident->set_intrinsic(ast::Intrinsic::kDpdx);
-  } else if (name == "dpdxCoarse") {
+  } else if (ident->name() == "dpdxCoarse") {
     ident->set_intrinsic(ast::Intrinsic::kDpdxCoarse);
-  } else if (name == "dpdxFine") {
+  } else if (ident->name() == "dpdxFine") {
     ident->set_intrinsic(ast::Intrinsic::kDpdxFine);
-  } else if (name == "dpdy") {
+  } else if (ident->name() == "dpdy") {
     ident->set_intrinsic(ast::Intrinsic::kDpdy);
-  } else if (name == "dpdyCoarse") {
+  } else if (ident->name() == "dpdyCoarse") {
     ident->set_intrinsic(ast::Intrinsic::kDpdyCoarse);
-  } else if (name == "dpdyFine") {
+  } else if (ident->name() == "dpdyFine") {
     ident->set_intrinsic(ast::Intrinsic::kDpdyFine);
-  } else if (name == "exp") {
+  } else if (ident->name() == "exp") {
     ident->set_intrinsic(ast::Intrinsic::kExp);
-  } else if (name == "exp2") {
+  } else if (ident->name() == "exp2") {
     ident->set_intrinsic(ast::Intrinsic::kExp2);
-  } else if (name == "faceForward") {
+  } else if (ident->name() == "faceForward") {
     ident->set_intrinsic(ast::Intrinsic::kFaceForward);
-  } else if (name == "floor") {
+  } else if (ident->name() == "floor") {
     ident->set_intrinsic(ast::Intrinsic::kFloor);
-  } else if (name == "fma") {
+  } else if (ident->name() == "fma") {
     ident->set_intrinsic(ast::Intrinsic::kFma);
-  } else if (name == "fract") {
+  } else if (ident->name() == "fract") {
     ident->set_intrinsic(ast::Intrinsic::kFract);
-  } else if (name == "frexp") {
+  } else if (ident->name() == "frexp") {
     ident->set_intrinsic(ast::Intrinsic::kFrexp);
-  } else if (name == "fwidth") {
+  } else if (ident->name() == "fwidth") {
     ident->set_intrinsic(ast::Intrinsic::kFwidth);
-  } else if (name == "fwidthCoarse") {
+  } else if (ident->name() == "fwidthCoarse") {
     ident->set_intrinsic(ast::Intrinsic::kFwidthCoarse);
-  } else if (name == "fwidthFine") {
+  } else if (ident->name() == "fwidthFine") {
     ident->set_intrinsic(ast::Intrinsic::kFwidthFine);
-  } else if (name == "inverseSqrt") {
+  } else if (ident->name() == "inverseSqrt") {
     ident->set_intrinsic(ast::Intrinsic::kInverseSqrt);
-  } else if (name == "isFinite") {
+  } else if (ident->name() == "isFinite") {
     ident->set_intrinsic(ast::Intrinsic::kIsFinite);
-  } else if (name == "isInf") {
+  } else if (ident->name() == "isInf") {
     ident->set_intrinsic(ast::Intrinsic::kIsInf);
-  } else if (name == "isNan") {
+  } else if (ident->name() == "isNan") {
     ident->set_intrinsic(ast::Intrinsic::kIsNan);
-  } else if (name == "isNormal") {
+  } else if (ident->name() == "isNormal") {
     ident->set_intrinsic(ast::Intrinsic::kIsNormal);
-  } else if (name == "ldexp") {
+  } else if (ident->name() == "ldexp") {
     ident->set_intrinsic(ast::Intrinsic::kLdexp);
-  } else if (name == "length") {
+  } else if (ident->name() == "length") {
     ident->set_intrinsic(ast::Intrinsic::kLength);
-  } else if (name == "log") {
+  } else if (ident->name() == "log") {
     ident->set_intrinsic(ast::Intrinsic::kLog);
-  } else if (name == "log2") {
+  } else if (ident->name() == "log2") {
     ident->set_intrinsic(ast::Intrinsic::kLog2);
-  } else if (name == "max") {
+  } else if (ident->name() == "max") {
     ident->set_intrinsic(ast::Intrinsic::kMax);
-  } else if (name == "min") {
+  } else if (ident->name() == "min") {
     ident->set_intrinsic(ast::Intrinsic::kMin);
-  } else if (name == "mix") {
+  } else if (ident->name() == "mix") {
     ident->set_intrinsic(ast::Intrinsic::kMix);
-  } else if (name == "modf") {
+  } else if (ident->name() == "modf") {
     ident->set_intrinsic(ast::Intrinsic::kModf);
-  } else if (name == "normalize") {
+  } else if (ident->name() == "normalize") {
     ident->set_intrinsic(ast::Intrinsic::kNormalize);
-  } else if (name == "outerProduct") {
+  } else if (ident->name() == "outerProduct") {
     ident->set_intrinsic(ast::Intrinsic::kOuterProduct);
-  } else if (name == "pow") {
+  } else if (ident->name() == "pow") {
     ident->set_intrinsic(ast::Intrinsic::kPow);
-  } else if (name == "reflect") {
+  } else if (ident->name() == "reflect") {
     ident->set_intrinsic(ast::Intrinsic::kReflect);
-  } else if (name == "reverseBits") {
+  } else if (ident->name() == "reverseBits") {
     ident->set_intrinsic(ast::Intrinsic::kReverseBits);
-  } else if (name == "round") {
+  } else if (ident->name() == "round") {
     ident->set_intrinsic(ast::Intrinsic::kRound);
-  } else if (name == "select") {
+  } else if (ident->name() == "select") {
     ident->set_intrinsic(ast::Intrinsic::kSelect);
-  } else if (name == "sign") {
+  } else if (ident->name() == "sign") {
     ident->set_intrinsic(ast::Intrinsic::kSign);
-  } else if (name == "sin") {
+  } else if (ident->name() == "sin") {
     ident->set_intrinsic(ast::Intrinsic::kSin);
-  } else if (name == "sinh") {
+  } else if (ident->name() == "sinh") {
     ident->set_intrinsic(ast::Intrinsic::kSinh);
-  } else if (name == "smoothStep") {
+  } else if (ident->name() == "smoothStep") {
     ident->set_intrinsic(ast::Intrinsic::kSmoothStep);
-  } else if (name == "sqrt") {
+  } else if (ident->name() == "sqrt") {
     ident->set_intrinsic(ast::Intrinsic::kSqrt);
-  } else if (name == "step") {
+  } else if (ident->name() == "step") {
     ident->set_intrinsic(ast::Intrinsic::kStep);
-  } else if (name == "tan") {
+  } else if (ident->name() == "tan") {
     ident->set_intrinsic(ast::Intrinsic::kTan);
-  } else if (name == "tanh") {
+  } else if (ident->name() == "tanh") {
     ident->set_intrinsic(ast::Intrinsic::kTanh);
-  } else if (name == "textureLoad") {
+  } else if (ident->name() == "textureLoad") {
     ident->set_intrinsic(ast::Intrinsic::kTextureLoad);
-  } else if (name == "textureStore") {
+  } else if (ident->name() == "textureStore") {
     ident->set_intrinsic(ast::Intrinsic::kTextureStore);
-  } else if (name == "textureSample") {
+  } else if (ident->name() == "textureSample") {
     ident->set_intrinsic(ast::Intrinsic::kTextureSample);
-  } else if (name == "textureSampleBias") {
+  } else if (ident->name() == "textureSampleBias") {
     ident->set_intrinsic(ast::Intrinsic::kTextureSampleBias);
-  } else if (name == "textureSampleCompare") {
+  } else if (ident->name() == "textureSampleCompare") {
     ident->set_intrinsic(ast::Intrinsic::kTextureSampleCompare);
-  } else if (name == "textureSampleGrad") {
+  } else if (ident->name() == "textureSampleGrad") {
     ident->set_intrinsic(ast::Intrinsic::kTextureSampleGrad);
-  } else if (name == "textureSampleLevel") {
+  } else if (ident->name() == "textureSampleLevel") {
     ident->set_intrinsic(ast::Intrinsic::kTextureSampleLevel);
-  } else if (name == "trunc") {
+  } else if (ident->name() == "trunc") {
     ident->set_intrinsic(ast::Intrinsic::kTrunc);
   } else {
     return false;

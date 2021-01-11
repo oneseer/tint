@@ -563,18 +563,17 @@ bool GeneratorImpl::EmitCall(ast::CallExpression* expr) {
     return true;
   }
 
-  auto name = namer_->NameFor(ident->symbol());
-  auto caller_sym = ident->symbol();
+  auto name = ident->name();
+  auto caller_sym = module_->GetSymbol(name);
   auto it = ep_func_name_remapped_.find(current_ep_sym_.to_str() + "_" +
                                         caller_sym.to_str());
   if (it != ep_func_name_remapped_.end()) {
     name = it->second;
   }
 
-  auto* func = module_->FindFunctionBySymbol(ident->symbol());
+  auto* func = module_->FindFunctionBySymbol(module_->GetSymbol(ident->name()));
   if (func == nullptr) {
-    error_ =
-        "Unable to find function: " + module_->SymbolToName(ident->symbol());
+    error_ = "Unable to find function: " + name;
     return false;
   }
 
@@ -679,7 +678,7 @@ bool GeneratorImpl::EmitTextureCall(ast::CallExpression* expr) {
       break;
     default:
       error_ = "Internal compiler error: Unhandled texture intrinsic '" +
-               module_->SymbolToName(ident->symbol()) + "'";
+               ident->name() + "'";
       return false;
   }
 
@@ -806,7 +805,7 @@ std::string GeneratorImpl::generate_builtin_name(
     case ast::Intrinsic::kTrunc:
     case ast::Intrinsic::kSign:
     case ast::Intrinsic::kClamp:
-      out += module_->SymbolToName(ident->symbol());
+      out += ident->name();
       break;
     case ast::Intrinsic::kAbs:
       if (ident->result_type()->Is<ast::type::F32>()) {
@@ -842,8 +841,7 @@ std::string GeneratorImpl::generate_builtin_name(
       out += "rsqrt";
       break;
     default:
-      error_ =
-          "Unknown import method: " + module_->SymbolToName(ident->symbol());
+      error_ = "Unknown import method: " + ident->name();
       return "";
   }
   return out;
