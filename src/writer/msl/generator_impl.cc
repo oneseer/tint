@@ -607,7 +607,7 @@ bool GeneratorImpl::EmitCall(ast::CallExpression* expr) {
       out_ << ", ";
     }
     first = false;
-    out_ << namer_->NameFor(var->symbol());
+    out_ << var->name();
   }
 
   for (const auto& data : func->referenced_uniform_variables()) {
@@ -616,7 +616,7 @@ bool GeneratorImpl::EmitCall(ast::CallExpression* expr) {
       out_ << ", ";
     }
     first = false;
-    out_ << namer_->NameFor(var->symbol());
+    out_ << var->name();
   }
 
   for (const auto& data : func->referenced_storagebuffer_variables()) {
@@ -625,7 +625,7 @@ bool GeneratorImpl::EmitCall(ast::CallExpression* expr) {
       out_ << ", ";
     }
     first = false;
-    out_ << namer_->NameFor(var->symbol());
+    out_ << var->name();
   }
 
   const auto& params = expr->params();
@@ -1035,7 +1035,7 @@ bool GeneratorImpl::EmitEntryPointData(ast::Function* func) {
         return false;
       }
 
-      out_ << " " << namer_->NameFor(var->symbol()) << " [[";
+      out_ << " " << var->name() << " [[";
       if (func->pipeline_stage() == ast::PipelineStage::kVertex) {
         out_ << "attribute(" << loc << ")";
       } else if (func->pipeline_stage() == ast::PipelineStage::kFragment) {
@@ -1072,7 +1072,7 @@ bool GeneratorImpl::EmitEntryPointData(ast::Function* func) {
         return false;
       }
 
-      out_ << " " << namer_->NameFor(var->symbol()) << " [[";
+      out_ << " " << var->name() << " [[";
 
       if (auto* location = deco->As<ast::LocationDecoration>()) {
         auto loc = location->value();
@@ -1275,7 +1275,7 @@ bool GeneratorImpl::EmitFunctionInternal(ast::Function* func,
     if (!EmitType(var->type(), Symbol())) {
       return false;
     }
-    out_ << "& " << namer_->NameFor(var->symbol());
+    out_ << "& " << var->name();
   }
 
   for (const auto& data : func->referenced_uniform_variables()) {
@@ -1290,7 +1290,7 @@ bool GeneratorImpl::EmitFunctionInternal(ast::Function* func,
     if (!EmitType(var->type(), Symbol())) {
       return false;
     }
-    out_ << "& " << namer_->NameFor(var->symbol());
+    out_ << "& " << var->name();
   }
 
   for (const auto& data : func->referenced_storagebuffer_variables()) {
@@ -1313,7 +1313,7 @@ bool GeneratorImpl::EmitFunctionInternal(ast::Function* func,
     if (!EmitType(ac->type(), Symbol())) {
       return false;
     }
-    out_ << "& " << namer_->NameFor(var->symbol());
+    out_ << "& " << var->name();
   }
 
   for (auto* v : func->params()) {
@@ -1327,7 +1327,7 @@ bool GeneratorImpl::EmitFunctionInternal(ast::Function* func,
     }
     // Array name is output as part of the type
     if (!v->type()->Is<ast::type::Array>()) {
-      out_ << " " << namer_->NameFor(v->symbol());
+      out_ << " " << v->name();
     }
   }
 
@@ -1419,7 +1419,7 @@ bool GeneratorImpl::EmitEntryPointFunction(ast::Function* func) {
       error_ = "unknown builtin";
       return false;
     }
-    out_ << " " << namer_->NameFor(var->symbol()) << " [[" << attr << "]]";
+    out_ << " " << var->name() << " [[" << attr << "]]";
   }
 
   for (auto data : func->referenced_uniform_variables()) {
@@ -1434,8 +1434,7 @@ bool GeneratorImpl::EmitEntryPointFunction(ast::Function* func) {
     // set. https://bugs.chromium.org/p/tint/issues/detail?id=104
     auto* binding = data.second.binding;
     if (binding == nullptr) {
-      error_ = "unable to find binding information for uniform: " +
-               module_->SymbolToName(var->symbol());
+      error_ = "unable to find binding information for uniform: " + var->name();
       return false;
     }
     // auto* set = data.second.set;
@@ -1446,8 +1445,7 @@ bool GeneratorImpl::EmitEntryPointFunction(ast::Function* func) {
     if (!EmitType(var->type(), Symbol())) {
       return false;
     }
-    out_ << "& " << namer_->NameFor(var->symbol()) << " [[buffer("
-         << binding->value() << ")]]";
+    out_ << "& " << var->name() << " [[buffer(" << binding->value() << ")]]";
   }
 
   for (auto data : func->referenced_storagebuffer_variables()) {
@@ -1476,8 +1474,7 @@ bool GeneratorImpl::EmitEntryPointFunction(ast::Function* func) {
     if (!EmitType(ac->type(), Symbol())) {
       return false;
     }
-    out_ << "& " << namer_->NameFor(var->symbol()) << " [[buffer("
-         << binding->value() << ")]]";
+    out_ << "& " << var->name() << " [[buffer(" << binding->value() << ")]]";
   }
 
   out_ << ") {" << std::endl;
@@ -1592,7 +1589,7 @@ bool GeneratorImpl::EmitLoop(ast::LoopStatement* stmt) {
       make_indent();
 
       auto* var = decl->variable();
-      out_ << namer_->NameFor(var->symbol()) << " = ";
+      out_ << var->name() << " = ";
       if (var->constructor() != nullptr) {
         if (!EmitExpression(var->constructor())) {
           return false;
@@ -2023,7 +2020,7 @@ bool GeneratorImpl::EmitVariable(ast::Variable* var, bool skip_constructor) {
     return false;
   }
   if (!var->type()->Is<ast::type::Array>()) {
-    out_ << " " << namer_->NameFor(var->symbol());
+    out_ << " " << var->name();
   }
 
   if (!skip_constructor) {
@@ -2065,7 +2062,7 @@ bool GeneratorImpl::EmitProgramConstVariable(const ast::Variable* var) {
     return false;
   }
   if (!var->type()->Is<ast::type::Array>()) {
-    out_ << " " << namer_->NameFor(var->symbol());
+    out_ << " " << var->name();
   }
 
   if (var->HasConstantIdDecoration()) {
