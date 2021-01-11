@@ -30,12 +30,8 @@ namespace msl {
 class Generator : public Text {
  public:
   /// Constructor
-  /// DEPRECATED
   /// @param module the module to convert
   explicit Generator(ast::Module module);
-  /// Constructor
-  /// @param module the module to convert
-  explicit Generator(ast::Module* module);
   ~Generator() override;
 
   /// Resets the generator
