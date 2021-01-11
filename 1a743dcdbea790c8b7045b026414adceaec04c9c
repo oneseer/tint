@@ -53,6 +53,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aca32148_93370bf7",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2112,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-01-11T20:26:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d5054559_90a8d064",
+      "revId": "1a743dcdbea790c8b7045b026414adceaec04c9c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d46991f6_723149ba",
@@ -66,6 +84,24 @@
       "writtenOn": "2021-01-11T14:30:00Z",
       "side": 1,
       "message": "Why not default post_emission to a lambda which returns true?",
+      "revId": "1a743dcdbea790c8b7045b026414adceaec04c9c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ba2a6ac_5ae6f810",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2249,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-01-11T20:26:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d46991f6_723149ba",
       "revId": "1a743dcdbea790c8b7045b026414adceaec04c9c",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
