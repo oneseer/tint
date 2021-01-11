@@ -16,6 +16,24 @@
       "message": "Previously, tests always had SampleDref* operations yielding v4floats.\nBut in valid SPIR-V they always return a scalar.\nSo fix the tests.\n\n(FYI.  The SPIR-V reader tests bypass SPIR-V validation so the tests can exercise extra things.)",
       "revId": "53c814ade33fb67cb253c9c32efe28198800a0f1",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96a1c339_56f1c127",
+        "filename": "src/reader/spirv/parser_impl_handle_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 930,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-01-11T14:14:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f8fdbf3c_0ada44eb",
+      "revId": "53c814ade33fb67cb253c9c32efe28198800a0f1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
