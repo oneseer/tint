@@ -20,17 +20,17 @@ namespace tint {
 namespace writer {
 namespace spirv {
 
-Generator::Generator(ast::Module module)
-    : writer::Writer(std::move(module)),
-      namer_(std::make_unique<UnsafeNamer>(&module_)),
-      builder_(std::make_unique<Builder>(&module_, namer_.get())),
+Generator::Generator(ast::Module* module)
+    : writer::Writer(module),
+      namer_(std::make_unique<UnsafeNamer>(module_)),
+      builder_(std::make_unique<Builder>(module_, namer_.get())),
       writer_(std::make_unique<BinaryWriter>()) {}
 
 Generator::~Generator() = default;
 
 void Generator::Reset() {
   namer_->Reset();
-  builder_ = std::make_unique<Builder>(&module_, namer_.get());
+  builder_ = std::make_unique<Builder>(module_, namer_.get());
   writer_ = std::make_unique<BinaryWriter>();
 }
 
