@@ -103,12 +103,12 @@ bool Module::IsValid() const {
         return false;
       }
       if (auto* str = alias->type()->As<type::Struct>()) {
-        if (!str->symbol().IsValid()) {
+        if (str->name().empty()) {
           return false;
         }
       }
     } else if (auto* str = ty->As<type::Struct>()) {
-      if (!str->symbol().IsValid()) {
+      if (str->name().empty()) {
         return false;
       }
     } else {
@@ -139,7 +139,7 @@ std::string Module::to_str() const {
         str->impl()->to_str(out, indent);
       }
     } else if (auto* str = ty->As<type::Struct>()) {
-      out << str->symbol().to_str() << " ";
+      out << str->name() << " ";
       str->impl()->to_str(out, indent);
     }
   }
