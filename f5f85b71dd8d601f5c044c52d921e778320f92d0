@@ -22,6 +22,23 @@
       },
       "revId": "f5f85b71dd8d601f5c044c52d921e778320f92d0",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c4899bf_c23a68ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-01-11T13:57:24Z",
+      "side": 1,
+      "message": "+2 with the CL subject line being updated. Thanks for the changes",
+      "revId": "f5f85b71dd8d601f5c044c52d921e778320f92d0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
