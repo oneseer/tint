@@ -22,15 +22,13 @@ namespace msl {
 
 Generator::Generator(ast::Module module)
     : Text(std::move(module)),
-      namer_(std::make_unique<UnsafeNamer>(&module_)),
-      impl_(std::make_unique<GeneratorImpl>(&module_, namer_.get())) {}
+      impl_(std::make_unique<GeneratorImpl>(&module_)) {}
 
 Generator::~Generator() = default;
 
 void Generator::Reset() {
   set_error("");
-  namer_->Reset();
-  impl_ = std::make_unique<GeneratorImpl>(&module_, namer_.get());
+  impl_ = std::make_unique<GeneratorImpl>(&module_);
 }
 
 bool Generator::Generate() {
