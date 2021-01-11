@@ -567,7 +567,7 @@ bool GeneratorImpl::EmitStructType(const ast::type::Struct* str) {
       out_ << "[[offset(" << offset->offset() << ")]]" << std::endl;
     }
     make_indent();
-    out_ << module_.SymbolToName(mem->symbol()) << " : ";
+    out_ << mem->name() << " : ";
     if (!EmitType(mem->type())) {
       return false;
     }
