@@ -16,6 +16,29 @@
       "message": "Dzmitry is pushing back on this, but this is the current spec, and what we currently in tint is broken.\nThis change refactors things in a way that switching to vec2\u003ci32\u003e or i32 would be easy, so I\u0027d like to land this and then possibly rework if needed.",
       "revId": "6abf3a318e327963df8b0e80d8ae8b45e2a12252",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef463c58_0672acfa",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 749,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-01-12T20:52:15Z",
+      "side": 1,
+      "message": "Should probably be UnwrapAll so that aliases are handled too.\nBut that\u0027s probably a systematic issue in the backends.\n\nDoes not block this PR.",
+      "range": {
+        "startLine": 749,
+        "startChar": 30,
+        "endLine": 749,
+        "endChar": 47
+      },
+      "revId": "6abf3a318e327963df8b0e80d8ae8b45e2a12252",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
