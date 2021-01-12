@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "984d9a02_852fb0ab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-01-12T15:55:27Z",
+      "side": 1,
+      "message": "PTAL, I have tested this locally by linking it into a Chromium build and confirmed the fuzzers build.",
+      "revId": "13e6eff42932570e6bcb08d06f39771743ffb811",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
