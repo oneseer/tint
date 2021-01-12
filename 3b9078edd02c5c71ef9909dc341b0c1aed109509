@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa91b3b8_9df58090",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2121,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-01-12T20:26:20Z",
+      "side": 1,
+      "message": "I think storage images should also use OpImageQuerySize.\n\nFor one, that\u0027s how Glslang and Clspv do it.\nI *know* the SPIR-V spec implies storage images can use OpImageQuerySizeLod. But I\u0027m concerned that\u0027s a relatively untested path.",
+      "range": {
+        "startLine": 2121,
+        "startChar": 8,
+        "endLine": 2121,
+        "endChar": 39
+      },
+      "revId": "3b9078edd02c5c71ef9909dc341b0c1aed109509",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "eee7dab7_38fc7bdb",
@@ -19,6 +42,29 @@
         "startChar": 3,
         "endLine": 2123,
         "endChar": 6
+      },
+      "revId": "3b9078edd02c5c71ef9909dc341b0c1aed109509",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6479af1_48b162d1",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2123,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-01-12T20:26:20Z",
+      "side": 1,
+      "message": "nit: indentation seems wrong",
+      "range": {
+        "startLine": 2123,
+        "startChar": 6,
+        "endLine": 2123,
+        "endChar": 8
       },
       "revId": "3b9078edd02c5c71ef9909dc341b0c1aed109509",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
