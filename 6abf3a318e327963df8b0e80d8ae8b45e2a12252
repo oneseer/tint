@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72d3a237_898ea74f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-01-12T20:01:29Z",
+      "side": 1,
+      "message": "Dzmitry is pushing back on this, but this is the current spec, and what we currently in tint is broken.\nThis change refactors things in a way that switching to vec2\u003ci32\u003e or i32 would be easy, so I\u0027d like to land this and then possibly rework if needed.",
+      "revId": "6abf3a318e327963df8b0e80d8ae8b45e2a12252",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
