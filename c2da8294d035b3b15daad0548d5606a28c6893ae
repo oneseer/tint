@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3929003_f656935b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-01-12T20:57:42Z",
+      "side": 1,
+      "message": "This is fine because textureSampleCompare isn\u0027t implemented yet.  So that\u0027s future work.",
+      "revId": "c2da8294d035b3b15daad0548d5606a28c6893ae",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
