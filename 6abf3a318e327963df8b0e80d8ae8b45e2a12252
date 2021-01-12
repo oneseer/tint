@@ -39,6 +39,30 @@
       },
       "revId": "6abf3a318e327963df8b0e80d8ae8b45e2a12252",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a672ac9f_0362ddde",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 749,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-01-12T21:02:36Z",
+      "side": 1,
+      "message": "Ack - keeping as-is as this was the behavior before this change",
+      "parentUuid": "ef463c58_0672acfa",
+      "range": {
+        "startLine": 749,
+        "startChar": 30,
+        "endLine": 749,
+        "endChar": 47
+      },
+      "revId": "6abf3a318e327963df8b0e80d8ae8b45e2a12252",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
