@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "134b8479_5fe62e52",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-01-12T15:04:26Z",
+      "side": 1,
+      "message": "Fixed the SPIR-V assembly: was triggering an assert in the optimizer because I had used %main instead of %100, which caused a use-without-def assert to fire in the debug build.",
+      "revId": "735e8565bca26397c28e6fdddfcbfa5225326685",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
