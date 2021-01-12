@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e9260db_d055c2cd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-01-12T04:32:33Z",
+      "side": 1,
+      "message": "Revert of my namer change. TBRing, trying to fix the Dawn bots.",
+      "revId": "2bc6f95441f3b82b36bdcb7694bdd3d4295d96c0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
