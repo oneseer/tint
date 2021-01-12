@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eee7dab7_38fc7bdb",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2123,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-01-12T20:16:02Z",
+      "side": 1,
+      "message": "I notice the tab-alignment is off here - not sure why my format-on-save didn\u0027t fix this.\nHowever, it is corrected in the next CL up.",
+      "range": {
+        "startLine": 2123,
+        "startChar": 3,
+        "endLine": 2123,
+        "endChar": 6
+      },
+      "revId": "3b9078edd02c5c71ef9909dc341b0c1aed109509",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
