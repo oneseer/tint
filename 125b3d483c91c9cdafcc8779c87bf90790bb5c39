@@ -90,6 +90,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a211757_45cd45e3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-01-13T15:06:50Z",
+      "side": 1,
+      "message": "Does gcc work as well?",
+      "parentUuid": "135d2b94_f0f2aa5a",
+      "revId": "125b3d483c91c9cdafcc8779c87bf90790bb5c39",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "8f2d54a8_79a73e9b",
