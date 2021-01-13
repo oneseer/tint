@@ -182,6 +182,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "866f2ff2_7639bcf4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-01-13T16:04:45Z",
+      "side": 1,
+      "message": "We have other places where we disable multiple pragmas for a given function or import. Why is it impractical?",
+      "parentUuid": "576aa03f_06caeff0",
+      "revId": "125b3d483c91c9cdafcc8779c87bf90790bb5c39",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "8f2d54a8_79a73e9b",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
