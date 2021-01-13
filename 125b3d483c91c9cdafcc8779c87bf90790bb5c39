@@ -54,6 +54,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ce66681_e3a028f2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2021-01-13T14:56:36Z",
+      "side": 1,
+      "message": "What we\u0027ve done in Dawn is add a DAWN_UNUSED macro that just does the (void) trick, but that we can easily grep once we can use c++17 (but that\u0027s still some time away because that\u0027s blocked on NaCl removal in Chromium)",
+      "parentUuid": "d3ee7129_3bc407ee",
+      "revId": "125b3d483c91c9cdafcc8779c87bf90790bb5c39",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "8f2d54a8_79a73e9b",
