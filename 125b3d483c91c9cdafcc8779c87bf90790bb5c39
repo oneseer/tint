@@ -272,6 +272,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "7a894ccb_846f69d6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1002006
+      },
+      "writtenOn": "2021-01-13T18:32:02Z",
+      "side": 1,
+      "message": "To add, the extra \"#if _MSC_VER\" are now in, tested on the dry run CQ here and on VS2019 too.",
+      "parentUuid": "e498eb75_1b5424ef",
+      "revId": "125b3d483c91c9cdafcc8779c87bf90790bb5c39",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "8f2d54a8_79a73e9b",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
