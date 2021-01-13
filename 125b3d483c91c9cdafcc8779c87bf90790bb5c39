@@ -164,6 +164,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "576aa03f_06caeff0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1002006
+      },
+      "writtenOn": "2021-01-13T15:53:53Z",
+      "side": 1,
+      "message": "I disabled \"unknown pragma\" for the file as a whole, and suppressed the unused param per function for VS. I wasn\u0027t comfortable disabling the unknown pragma for the entire file but it\u0027s impractical to disable it 3x per function. This works.\n\nI\u0027m surprised GCC doesn\u0027t warn (since usually a GCC diagnostic works with Clang but not the other way around). One thing of note, it would need all of the writers disabling to trigger the warning.",
+      "parentUuid": "e1e19a97_e5663be3",
+      "revId": "125b3d483c91c9cdafcc8779c87bf90790bb5c39",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "8f2d54a8_79a73e9b",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
