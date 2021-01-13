@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2cc1464e_5e6d42d8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002006
+      },
+      "writtenOn": "2021-01-13T11:01:54Z",
+      "side": 1,
+      "message": "This is a Tint-specific fix for Dawn, needed to build with VS2019.",
+      "revId": "3574649170c0ddc5279586902dd1449bea09c162",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
