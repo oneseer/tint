@@ -146,6 +146,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "e1e19a97_e5663be3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-01-13T15:46:05Z",
+      "side": 1,
+      "message": "Did you try adding the pragma for windows instead of the macro? Did that work? We have folks building with GCC, so it hasn\u0027t been triggering that warning and didn\u0027t need to be disabled.",
+      "parentUuid": "a3bbe074_9737d4ca",
+      "revId": "125b3d483c91c9cdafcc8779c87bf90790bb5c39",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "8f2d54a8_79a73e9b",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
