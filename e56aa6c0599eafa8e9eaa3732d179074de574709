@@ -16,6 +16,23 @@
       "message": "Will hold of landing until all dependencies are updated.",
       "revId": "e56aa6c0599eafa8e9eaa3732d179074de574709",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51c8aee5_8920fd57",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-01-13T15:42:20Z",
+      "side": 1,
+      "message": "We also need to check the CTS and Austins Sample repo.",
+      "revId": "e56aa6c0599eafa8e9eaa3732d179074de574709",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
