@@ -236,6 +236,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "80b7f934_16f028a4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-01-13T16:17:06Z",
+      "side": 1,
+      "message": "I prefer that to the UNUSED macro as it\u0027s obvious what\u0027s being disabled for that function, as opposed to the UNUSED which disables the warning by side effect.",
+      "parentUuid": "9818f47c_1a88f9f4",
+      "revId": "125b3d483c91c9cdafcc8779c87bf90790bb5c39",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "8f2d54a8_79a73e9b",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
