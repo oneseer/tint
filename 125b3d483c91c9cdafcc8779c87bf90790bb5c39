@@ -128,6 +128,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "a3bbe074_9737d4ca",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1002006
+      },
+      "writtenOn": "2021-01-13T15:38:24Z",
+      "side": 1,
+      "message": "I replaced the (void) with a macro that does the same. The reasoning:\n\n- It doesn\u0027t need C++17\n- The intent is still clear\n- I don\u0027t think the Clang pragma works with GCC anyway",
+      "parentUuid": "8a00ec3e_806f9ca4",
+      "revId": "125b3d483c91c9cdafcc8779c87bf90790bb5c39",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "8f2d54a8_79a73e9b",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
