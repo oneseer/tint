@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97afd2f3_959ae803",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-01-13T03:34:58Z",
+      "side": 1,
+      "message": "This is in response to removing outerProduct as a WGSL builtin.\nhttps://github.com/gpuweb/gpuweb/pull/1290",
+      "revId": "9718f742e1b7873fb486b8e81847dc1152b9bd9e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
