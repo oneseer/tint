@@ -200,6 +200,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "05ab3322_49d2b5eb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1002006
+      },
+      "writtenOn": "2021-01-13T16:14:30Z",
+      "side": 1,
+      "message": "Without doing it file-wide, it would look something like this:\n\n#pragma warning(disable : 4068; suppress : 4100)\n#pragma Clang diagnostic push\n#pragma Clang diagnostic ignore \"-Wunused-parameter\"\nFormat parse_format([[maybe_unused]] const std::string\u0026 fmt) {\n#pragma Clang diagnostic pop\n#pragma warning(default : 4068)\n\nWhich works but the function gets lost in the noise.",
+      "parentUuid": "866f2ff2_7639bcf4",
+      "revId": "125b3d483c91c9cdafcc8779c87bf90790bb5c39",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "8f2d54a8_79a73e9b",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
