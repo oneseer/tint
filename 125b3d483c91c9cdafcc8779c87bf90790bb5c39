@@ -108,6 +108,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a00ec3e_806f9ca4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1002006
+      },
+      "writtenOn": "2021-01-13T15:18:55Z",
+      "side": 1,
+      "message": "I don\u0027t know, I\u0027ve only been building with the same Clang and VS as the builders.",
+      "parentUuid": "5a211757_45cd45e3",
+      "revId": "125b3d483c91c9cdafcc8779c87bf90790bb5c39",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "8f2d54a8_79a73e9b",
