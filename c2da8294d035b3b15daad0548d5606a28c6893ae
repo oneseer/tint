@@ -34,6 +34,24 @@
       "parentUuid": "e3929003_f656935b",
       "revId": "c2da8294d035b3b15daad0548d5606a28c6893ae",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "048786e2_5c8c8f71",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-01-13T15:52:23Z",
+      "side": 1,
+      "message": "Turns out it is implemented - I just screwed up the enum names:\nhttps://dawn-review.googlesource.com/c/tint/+/37705",
+      "parentUuid": "f757c3c2_e4b096a5",
+      "revId": "c2da8294d035b3b15daad0548d5606a28c6893ae",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
