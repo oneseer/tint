@@ -254,6 +254,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "e498eb75_1b5424ef",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1002006
+      },
+      "writtenOn": "2021-01-13T18:08:49Z",
+      "side": 1,
+      "message": "Interesting, Windows clang is fine with the collection of pragmas, Linux isn\u0027t:\n\n/main.cc:88:9: error: unknown pragma ignored [-Werror,-Wunknown-pragmas]\n#pragma warning(disable : 4068; suppress : 4100)\n\nIt would need #if _MSC_VER around the Win macros (since disabling the unknown pragmas for Clang would trigger VS).",
+      "parentUuid": "80b7f934_16f028a4",
+      "revId": "125b3d483c91c9cdafcc8779c87bf90790bb5c39",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "8f2d54a8_79a73e9b",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
