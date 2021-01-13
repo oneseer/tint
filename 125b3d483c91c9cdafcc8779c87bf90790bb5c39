@@ -72,6 +72,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "135d2b94_f0f2aa5a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1002006
+      },
+      "writtenOn": "2021-01-13T15:05:03Z",
+      "side": 1,
+      "message": "It doesn\u0027t need, AFAIK, C++17 enabling. I tested the [[maybe_unused]] combined with the VS-only pragma, with both the depot tools\u0027 clang and with VS2019, and with both standalone Tint and Dawn, and it works just fine. Clang docs look to say that it\u0027s been there (in Clang) since C++11:\n\nhttps://clang.llvm.org/docs/AttributeReference.html#maybe-unused-unused",
+      "parentUuid": "0ce66681_e3a028f2",
+      "revId": "125b3d483c91c9cdafcc8779c87bf90790bb5c39",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "8f2d54a8_79a73e9b",
