@@ -16,6 +16,29 @@
       "message": "PTAL.",
       "revId": "fd0ec3555234088a51f62d1b50cfa2d1c30d7e1a",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e83fd0a_c7051943",
+        "filename": "src/reader/spirv/parser_impl_handle_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2574,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-01-13T18:29:15Z",
+      "side": 1,
+      "message": "Did anything change here, or are we having fun with different versions of clang-format?",
+      "range": {
+        "startLine": 2567,
+        "startChar": 0,
+        "endLine": 2574,
+        "endChar": 11
+      },
+      "revId": "fd0ec3555234088a51f62d1b50cfa2d1c30d7e1a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
