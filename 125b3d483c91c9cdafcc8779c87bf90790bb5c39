@@ -290,6 +290,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "390f7bd4_4126155e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-01-13T18:45:07Z",
+      "side": 1,
+      "message": "I thought we had `-Wno-unknown-pragmas` in the top level build files? Is that not the case (or is it in Cmake and not BUILD.gn, or not for the right config)?",
+      "parentUuid": "7a894ccb_846f69d6",
+      "revId": "125b3d483c91c9cdafcc8779c87bf90790bb5c39",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "8f2d54a8_79a73e9b",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
