@@ -18,6 +18,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc7bae9f_d22207d9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1002006
+      },
+      "writtenOn": "2021-01-13T14:43:06Z",
+      "side": 1,
+      "message": "This adds a lot of noise around each of the functions (to my eyes). It\u0027ll get the job done, sure, but I find it a lot messier than a one-line void cast.\n\nThe far nicest, IMO, would be the [[maybe_unused]] attribute, so:\n\n    Format parse_format([[maybe_unused]] const std::string\u0026 fmt) {\n\nWhich needs C++17 but works fine in Clang. Suppressing the warning in VS gives this:\n\n    #pragma warning(suppress : 4068 5051)\n    Format parse_format([[maybe_unused]] const std::string\u0026 fmt) {\n\nWhich suppresses the unused warning (C4068) for VS, correctly marks and suppresses the parameter in Clang, and also suppresses the C++17 attribute in VS (C5051). I think it does this is a nice clear fashion too.",
+      "parentUuid": "cd78f9b7_dbaa3c77",
+      "revId": "125b3d483c91c9cdafcc8779c87bf90790bb5c39",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "8f2d54a8_79a73e9b",
