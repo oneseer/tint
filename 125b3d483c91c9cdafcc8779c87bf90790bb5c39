@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd78f9b7_dbaa3c77",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-01-13T13:56:31Z",
+      "side": 1,
+      "message": "Can we add:\n```\n#pragma warning(disable : 2220)\n```\nand\n```\n#pragma warning(error: 2220)\n```\n\ninstead?",
+      "revId": "125b3d483c91c9cdafcc8779c87bf90790bb5c39",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "8f2d54a8_79a73e9b",
@@ -14,6 +31,23 @@
       "writtenOn": "2021-01-13T11:06:44Z",
       "side": 1,
       "message": "PTAL",
+      "revId": "125b3d483c91c9cdafcc8779c87bf90790bb5c39",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1a2ccf9_1e189b84",
+        "filename": "samples/main.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-01-13T13:56:31Z",
+      "side": 1,
+      "message": "I\u0027m not a fan of the `(void)fmt;` way of doing this, would prefer if we an do it by disabling the warning.",
       "revId": "125b3d483c91c9cdafcc8779c87bf90790bb5c39",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
