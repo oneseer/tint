@@ -302,15 +302,15 @@ class Token {
     kTextureSampledCube,
     /// A 'texture_cube_array'
     kTextureSampledCubeArray,
-    /// A 'texture_wo_1d'
+    /// A 'texture_storage_wo_1d'
     kTextureStorageWriteonly1d,
-    /// A 'texture_wo_2d_array'
+    /// A 'texture_storage_wo_2d_array'
     kTextureStorageWriteonly1dArray,
-    /// A 'texture_wo_2d'
+    /// A 'texture_storage_wo_2d'
     kTextureStorageWriteonly2d,
-    /// A 'texture_wo_2d_array'
+    /// A 'texture_storage_wo_2d_array'
     kTextureStorageWriteonly2dArray,
-    /// A 'texture_wo_3d'
+    /// A 'texture_storage_wo_3d'
     kTextureStorageWriteonly3d,
     /// A 'true'
     kTrue,
