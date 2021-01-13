@@ -39,6 +39,30 @@
       },
       "revId": "fd0ec3555234088a51f62d1b50cfa2d1c30d7e1a",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1f9c441_f705c490",
+        "filename": "src/reader/spirv/parser_impl_handle_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2574,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-01-13T18:46:13Z",
+      "side": 1,
+      "message": "Clang format looks like don\u0027t see any differences and there are no references to access control stuff.",
+      "parentUuid": "0e83fd0a_c7051943",
+      "range": {
+        "startLine": 2567,
+        "startChar": 0,
+        "endLine": 2574,
+        "endChar": 11
+      },
+      "revId": "fd0ec3555234088a51f62d1b50cfa2d1c30d7e1a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
