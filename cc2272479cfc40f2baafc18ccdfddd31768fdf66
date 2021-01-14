@@ -22,6 +22,30 @@
       },
       "revId": "cc2272479cfc40f2baafc18ccdfddd31768fdf66",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "997edf76_ec3bcb44",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 765,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-01-14T17:45:09Z",
+      "side": 1,
+      "message": "Ah, this is a reimplementation with simplified logic by splitting out the different query types. This is better/simpler.",
+      "parentUuid": "71a1002c_599d353e",
+      "range": {
+        "startLine": 751,
+        "startChar": 0,
+        "endLine": 765,
+        "endChar": 11
+      },
+      "revId": "cc2272479cfc40f2baafc18ccdfddd31768fdf66",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
