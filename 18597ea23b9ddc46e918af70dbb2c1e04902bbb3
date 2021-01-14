@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b0e9173_9053776f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-01-14T00:05:09Z",
+      "side": 1,
+      "message": "Unless there are CTS tests for these, I don\u0027t think there\u0027s currently any use of these, and can probably be removed immediately as a follow up",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 0
+      },
+      "revId": "18597ea23b9ddc46e918af70dbb2c1e04902bbb3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "98352794_e4420701",
@@ -14,6 +37,29 @@
       "writtenOn": "2021-01-13T22:09:00Z",
       "side": 1,
       "message": "PTAL.",
+      "revId": "18597ea23b9ddc46e918af70dbb2c1e04902bbb3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "961ca49d_75adb575",
+        "filename": "src/reader/wgsl/lexer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 750,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-01-14T00:05:09Z",
+      "side": 1,
+      "message": "This already exists below?",
+      "range": {
+        "startLine": 732,
+        "startChar": 2,
+        "endLine": 750,
+        "endChar": 11
+      },
       "revId": "18597ea23b9ddc46e918af70dbb2c1e04902bbb3",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
