@@ -29,8 +29,11 @@
 #include "src/ast/switch_statement.h"
 #include "src/ast/type/array_type.h"
 #include "src/ast/type/i32_type.h"
+#include "src/ast/type/matrix_type.h"
+#include "src/ast/type/pointer_type.h"
 #include "src/ast/type/struct_type.h"
 #include "src/ast/type/u32_type.h"
+#include "src/ast/type/vector_type.h"
 #include "src/ast/type/void_type.h"
 #include "src/ast/uint_literal.h"
 #include "src/ast/variable_decl_statement.h"
@@ -275,6 +278,10 @@ bool ValidatorImpl::ValidateDeclStatement(
               "redeclared identifier '" + module_.SymbolToName(symbol) + "'");
     return false;
   }
+  // TODO(dneto): Check type compatibility of the initializer.
+  //  - if it's non-constant, then is storable or can be dereferenced to be
+  //    storable.
+  //  - types match or the RHS can be dereferenced to equal the LHS type.
   variable_stack_.set(symbol, decl->variable());
   if (auto* arr =
           decl->variable()->type()->UnwrapAll()->As<ast::type::Array>()) {
@@ -431,53 +438,58 @@ bool ValidatorImpl::ValidateAssign(const ast::AssignmentStatement* a) {
   if (!a) {
     return false;
   }
-  if (!(ValidateConstant(a))) {
+  auto* lhs = a->lhs();
+  auto* rhs = a->rhs();
+  if (!ValidateExpression(lhs)) {
     return false;
   }
-  if (!(ValidateExpression(a->lhs()) && ValidateExpression(a->rhs()))) {
+  if (!ValidateExpression(rhs)) {
     return false;
   }
-  if (!ValidateResultTypes(a)) {
-    return false;
+  // Pointers are not storable in WGSL, but the right-hand side must be
+  // storable. The raw right-hand side might be a pointer value which must be
+  // loaded (dereferenced) to provide the value to be stored.
+  auto* rhs_result_type = rhs->result_type()->UnwrapAll();
+  if (!IsStorable(rhs_result_type)) {
+    add_error(a->source(), "v-000x",
+              "invalid assignment: right-hand-side is not storable: " +
+                  rhs->result_type()->type_name());
   }
-
-  return true;
-}
-
-bool ValidatorImpl::ValidateConstant(const ast::AssignmentStatement* assign) {
-  if (!assign) {
-    return false;
-  }
-
-  if (auto* ident = assign->lhs()->As<ast::IdentifierExpression>()) {
-    ast::Variable* var;
-    if (variable_stack_.get(ident->symbol(), &var)) {
-      if (var->is_const()) {
-        add_error(assign->source(), "v-0021",
-                  "cannot re-assign a constant: '" +
-                      module_.SymbolToName(ident->symbol()) + "'");
-        return false;
+  auto* lhs_result_type = lhs->result_type()->UnwrapIfNeeded();
+  if (auto* lhs_reference_type = As<ast::type::Pointer>(lhs_result_type)) {
+    auto* lhs_store_type = lhs_reference_type->type()->UnwrapIfNeeded();
+    if (lhs_store_type != rhs_result_type) {
+      add_error(a->source(), "v-000x",
+                "invalid assignment: can't assign value of type '" +
+                    rhs_result_type->type_name() + "' to storage for '" +
+                    lhs_store_type->type_name() + "'");
+      return false;
+    }
+  } else {
+    // Give a nicer message if the LHS is a const identifier.
+    // It's likely to be a common programmer error.
+    if (auto* ident = a->lhs()->As<ast::IdentifierExpression>()) {
+      ast::Variable* var;
+      if (variable_stack_.get(ident->symbol(), &var)) {
+        if (var->is_const()) {
+          add_error(a->source(), "v-0021",
+                    "cannot re-assign a constant: '" +
+                        module_.SymbolToName(ident->symbol()) + "'");
+          return false;
+        }
+      } else {
+        // The identifier is not defined. This has already been caught
+        // when validating the subexpression.
       }
     }
-  }
-  return true;
-}
-
-bool ValidatorImpl::ValidateResultTypes(const ast::AssignmentStatement* a) {
-  if (!a->lhs()->result_type() || !a->rhs()->result_type()) {
-    add_error(a->source(), "result_type() is nullptr");
+    // Issue a generic error.
+    add_error(
+        lhs->source(), "v-000x",
+        "invalid assignment: left-hand-side does not reference storage: " +
+            rhs->result_type()->type_name());
     return false;
   }
 
-  auto* lhs_result_type = a->lhs()->result_type()->UnwrapAll();
-  auto* rhs_result_type = a->rhs()->result_type()->UnwrapAll();
-  if (lhs_result_type != rhs_result_type) {
-    // TODO(sarahM0): figur out what should be the error number.
-    add_error(a->source(), "v-000x",
-              "invalid assignment of '" + lhs_result_type->type_name() +
-                  "' to '" + rhs_result_type->type_name() + "'");
-    return false;
-  }
   return true;
 }
 
@@ -504,6 +516,50 @@ bool ValidatorImpl::ValidateIdentifier(const ast::IdentifierExpression* ident) {
     return false;
   }
   return true;
+}
+
+bool ValidatorImpl::IsStorable(ast::type::Type* type) {
+  if (known_storable_.count(type)) {
+    return true;
+  }
+  if (known_not_storable_.count(type)) {
+    return false;
+  }
+  auto yes = [this, type]() {
+    known_storable_.insert(type);
+    return true;
+  };
+  auto no = [this, type]() {
+    known_not_storable_.insert(type);
+    return false;
+  };
+  if (pending_storable_.count(type)) {
+    // There is a loop in the type system. Reject it.
+    return no();
+  }
+  pending_storable_.insert(type);
+  if (type == nullptr) {
+    return no();
+  }
+  if (type->is_scalar() || type->Is<ast::type::Vector>() ||
+      type->Is<ast::type::Matrix>()) {
+    return yes();
+  }
+  if (ast::type::Array* array_type = type->As<ast::type::Array>()) {
+    return IsStorable(array_type->type()) ? yes() : no();
+  }
+  if (ast::type::Struct* struct_type = type->As<ast::type::Struct>()) {
+    for (const auto* member : struct_type->impl()->members()) {
+      if (!IsStorable(member->type())) {
+        return no();
+      }
+    }
+    return yes();
+  }
+  if (ast::type::Alias* alias_type = type->As<ast::type::Alias>()) {
+    return IsStorable(alias_type->type()) ? yes() : no();
+  }
+  return no();
 }
 
 }  // namespace tint

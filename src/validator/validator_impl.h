@@ -108,14 +108,6 @@ class ValidatorImpl {
   /// @param ident the identifer to check if its in the scope
   /// @return true if idnet was defined
   bool ValidateIdentifier(const ast::IdentifierExpression* ident);
-  /// Validates if the input follows type checking rules
-  /// @param assign the assignment to check
-  /// @returns ture if successful
-  bool ValidateResultTypes(const ast::AssignmentStatement* assign);
-  /// Validate v-0021: Cannot re-assign a constant
-  /// @param assign is the assigment to check if its lhs is a const
-  /// @returns false if lhs of assign is a constant identifier
-  bool ValidateConstant(const ast::AssignmentStatement* assign);
   /// Validates declaration name uniqueness
   /// @param decl is the new declaration to be added
   /// @returns true if no previous declaration with the `decl` 's name
