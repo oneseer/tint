@@ -33,6 +33,24 @@
       "message": "Since we\u0027re doing both of these loops below, would it be simpler to create this and the row val on line 4628? Was initially confusing as to why these were getting created as lists.",
       "revId": "9718f742e1b7873fb486b8e81847dc1152b9bd9e",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "807a2e3c_a41ac5fe",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4620,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-01-14T15:57:04Z",
+      "side": 1,
+      "message": "That\u0027s how I coded it initially.  I had through this would allow me to evaluate the arguments only once. But it ended up generating the same thing (reasons).\nI\u0027ll change it to how you  suggest.",
+      "parentUuid": "3df238ba_1c4155ef",
+      "revId": "9718f742e1b7873fb486b8e81847dc1152b9bd9e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
