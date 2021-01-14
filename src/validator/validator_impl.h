@@ -17,6 +17,7 @@
 
 #include <string>
 #include <unordered_map>
+#include <unordered_set>
 #include <vector>
 
 #include "src/ast/assignment_statement.h"
@@ -147,12 +148,29 @@ class ValidatorImpl {
   bool ValidateConstructedTypes(
       const std::vector<ast::type::Type*>& constructed_types);
 
+  /// Testing method to inserting a given variable into the current scope.
+  void RegisterVariableForTesting(ast::Variable* var) {
+    variable_stack_.set(var->symbol(), var);
+  }
+
+  /// Returns true if the given type is storable. This uses and
+  /// updates `storable_` and `not_storable_`.
+  /// @param type the given type
+  /// @returns true if the given type is storable.
+  bool IsStorable(ast::type::Type* type);
+
  private:
   const ast::Module& module_;
   diag::List diags_;
   ScopeStack<ast::Variable*> variable_stack_;
   ScopeStack<ast::Function*> function_stack_;
   ast::Function* current_function_ = nullptr;
+  // The set of known storable types.
+  std::unordered_set<ast::type::Type*> known_storable_;
+  // The set of known not storable types.
+  std::unordered_set<ast::type::Type*> known_not_storable_;
+  // The set of types that have or are being checked for storability.
+  std::unordered_set<ast::type::Type*> pending_storable_;
 };
 
 }  // namespace tint
