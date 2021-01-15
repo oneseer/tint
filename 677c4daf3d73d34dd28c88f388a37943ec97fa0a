@@ -33,6 +33,23 @@
       "message": "Seems I can\u0027t change the state of this CL to start the review. Please commit this if it looks good.",
       "revId": "677c4daf3d73d34dd28c88f388a37943ec97fa0a",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1250f20d_4bd86740",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002138
+      },
+      "writtenOn": "2021-01-15T14:18:07Z",
+      "side": 1,
+      "message": "Thanks, I have no access right in this repo to land.\n\nI also don\u0027t have a \"Start review\" button to get this CL into a landable state...",
+      "revId": "677c4daf3d73d34dd28c88f388a37943ec97fa0a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
