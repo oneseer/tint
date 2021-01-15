@@ -145,7 +145,7 @@ class ValidatorImpl {
   /// @param constructed_types the types to check
   /// @returns true if the valdiation was successful
   bool ValidateConstructedTypes(
-      const std::vector<ast::type::Type*>& constructed_types);
+      const std::vector<type::Type*>& constructed_types);
 
  private:
   const ast::Module& module_;
