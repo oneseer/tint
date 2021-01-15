@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "677c4daf3d73d34dd28c88f388a37943ec97fa0a",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff1a4cd5_72f089e2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002138
+      },
+      "writtenOn": "2021-01-15T09:23:59Z",
+      "side": 1,
+      "message": "Seems I can\u0027t change the state of this CL to start the review. Please commit this if it looks good.",
+      "revId": "677c4daf3d73d34dd28c88f388a37943ec97fa0a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
