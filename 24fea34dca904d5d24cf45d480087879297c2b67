@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3302d0de_01a74e02",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-01-15T20:17:25Z",
+      "side": 1,
+      "message": "I haven\u0027t done code review on this.\nI agree in principle to this change. \n\nI recommend you update docs/arch.md with this an overview of this new design.\n",
+      "revId": "24fea34dca904d5d24cf45d480087879297c2b67",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
