@@ -52,6 +52,24 @@
       "parentUuid": "8d3dd0ae_d1a27a98",
       "revId": "51581158f65629f1a88e0c93b00aad4c58a54752",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63783301_863b2e92",
+        "filename": "src/validator/validator_impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-01-18T19:39:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce087ec6_c810223c",
+      "revId": "51581158f65629f1a88e0c93b00aad4c58a54752",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
