@@ -16,6 +16,42 @@
       "message": "Previously this would error on a None value, now it succeeds, is that intentional?",
       "revId": "7edf1fbc20280177bc8e38c480972f2c76290a87",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a71aa46f_b1f95514",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4372,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-01-18T21:46:49Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "96e9074b_e246b2eb",
+      "revId": "7edf1fbc20280177bc8e38c480972f2c76290a87",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e285cdd4_8a0719d0",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4372,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-01-18T21:46:49Z",
+      "side": 0,
+      "message": "Fixed by issuing an error if the num_axes value is out of bounds. Replaces an assert.",
+      "parentUuid": "96e9074b_e246b2eb",
+      "revId": "7edf1fbc20280177bc8e38c480972f2c76290a87",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
