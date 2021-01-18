@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0031e87_7fd7141a",
+        "filename": "src/validator/validator_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-01-18T15:12:07Z",
+      "side": 1,
+      "message": "Should this return?",
+      "revId": "a401883f06724183adee7e83997bf88cf49a8859",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6c7d6dc_44872cfc",
+        "filename": "src/validator/validator_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 460,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-01-18T15:12:07Z",
+      "side": 1,
+      "message": "What happens if the LHS reference_type points to a pointer?",
+      "revId": "a401883f06724183adee7e83997bf88cf49a8859",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06c87932_d3a6dbec",
+        "filename": "src/validator/validator_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-01-18T15:12:07Z",
+      "side": 1,
+      "message": "I\u0027d remove `to storage for` as it\u0027s not going to mean much to folks, just \u0027 to \u0027 would work.",
+      "revId": "a401883f06724183adee7e83997bf88cf49a8859",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4093b6d_d8ac3492",
+        "filename": "src/validator/validator_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-01-18T15:12:07Z",
+      "side": 1,
+      "message": "Why move this out of the helper function?",
+      "revId": "a401883f06724183adee7e83997bf88cf49a8859",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fe88e17_197d87a4",
+        "filename": "src/validator/validator_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-01-18T15:12:07Z",
+      "side": 1,
+      "message": "This should probably return an error saying this is impossible instead of just allowing it.",
+      "revId": "a401883f06724183adee7e83997bf88cf49a8859",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85a9a2b3_548fd206",
+        "filename": "src/validator/validator_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 488,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-01-18T15:12:07Z",
+      "side": 1,
+      "message": "I don\u0027t understand this, `does not reference storage` what does that mean?",
+      "revId": "a401883f06724183adee7e83997bf88cf49a8859",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
