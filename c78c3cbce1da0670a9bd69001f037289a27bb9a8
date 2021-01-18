@@ -33,6 +33,24 @@
       "message": "I presume this is temporary and will be removed later.\n\nnit:  add a TODO to remove storage_buffer later.",
       "revId": "c78c3cbce1da0670a9bd69001f037289a27bb9a8",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd442df7_58c728a6",
+        "filename": "src/reader/wgsl/lexer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 643,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-01-18T21:04:42Z",
+      "side": 1,
+      "message": "The needed removals are in the tracking sheet. I don\u0027t think we need duplicate comments in the code.",
+      "parentUuid": "c70ac17b_1351ebe2",
+      "revId": "c78c3cbce1da0670a9bd69001f037289a27bb9a8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
