@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a278dac4_1b624a57",
+        "filename": "src/validator/validator_impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-01-18T15:03:32Z",
+      "side": 1,
+      "message": "Why cache? This seems like it\u0027s easily calculatable and this adds 3 caches that we have to keep up to date.",
+      "revId": "51581158f65629f1a88e0c93b00aad4c58a54752",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
