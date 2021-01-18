@@ -160,6 +160,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "75865fdc_1335f9b6",
+        "filename": "src/validator/validator_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-01-18T19:50:33Z",
+      "side": 1,
+      "message": "Mostly I\u0027m concerned about these methods becoming giant if/switch calls, pulling bits out to functions, even if used once, keeps this a bit more readable, I think.",
+      "parentUuid": "dc983e17_a0249672",
+      "revId": "a401883f06724183adee7e83997bf88cf49a8859",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4fe88e17_197d87a4",
         "filename": "src/validator/validator_impl.cc",
         "patchSetId": 3
