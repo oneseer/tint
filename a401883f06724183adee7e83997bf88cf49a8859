@@ -53,6 +53,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "44b8f7db_8242efab",
+        "filename": "src/validator/validator_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-01-18T20:10:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3ea2d86_1b04526b",
+      "revId": "a401883f06724183adee7e83997bf88cf49a8859",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f6c7d6dc_44872cfc",
@@ -172,6 +190,24 @@
       "side": 1,
       "message": "Mostly I\u0027m concerned about these methods becoming giant if/switch calls, pulling bits out to functions, even if used once, keeps this a bit more readable, I think.",
       "parentUuid": "dc983e17_a0249672",
+      "revId": "a401883f06724183adee7e83997bf88cf49a8859",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bff0c122_a7e4b442",
+        "filename": "src/validator/validator_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-01-18T20:10:13Z",
+      "side": 1,
+      "message": "Done.\n\nIt\u0027s become ValidateBadAssignmentToIdentifier because by the time we get to it we know the assignment is bad.",
+      "parentUuid": "75865fdc_1335f9b6",
       "revId": "a401883f06724183adee7e83997bf88cf49a8859",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
