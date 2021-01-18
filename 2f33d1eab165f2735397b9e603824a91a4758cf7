@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c028507_61fa94ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-01-18T20:31:56Z",
+      "side": 1,
+      "message": "Hi! I\u0027ve fixed a couple of typos in the fuzzers\u0027 CMakeLists file. Not sure who is supposed to review this, so I pinged you (sorry about that 😊).",
+      "revId": "2f33d1eab165f2735397b9e603824a91a4758cf7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
