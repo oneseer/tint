@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "172aa9da_42d1440a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2021-01-18T16:36:22Z",
+      "side": 1,
+      "message": "I agree with Dan in most parts and one comment on the error numbers.",
+      "revId": "a401883f06724183adee7e83997bf88cf49a8859",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a0031e87_7fd7141a",
@@ -82,6 +99,23 @@
       "writtenOn": "2021-01-18T15:12:07Z",
       "side": 1,
       "message": "This should probably return an error saying this is impossible instead of just allowing it.",
+      "revId": "a401883f06724183adee7e83997bf88cf49a8859",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f2334d2_62011588",
+        "filename": "src/validator/validator_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 487,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2021-01-18T16:36:22Z",
+      "side": 1,
+      "message": "I think error is different from the one on line 462. I\u0027d suggest using something other than v-000x so it would be easier when we rename them to real error codes.",
       "revId": "a401883f06724183adee7e83997bf88cf49a8859",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
