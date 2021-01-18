@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96e9074b_e246b2eb",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4372,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-01-18T21:07:28Z",
+      "side": 0,
+      "message": "Previously this would error on a None value, now it succeeds, is that intentional?",
+      "revId": "7edf1fbc20280177bc8e38c480972f2c76290a87",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}

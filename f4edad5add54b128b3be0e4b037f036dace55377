@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a878927_e6e9040e",
+        "filename": "src/ast/type/texture_type.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-01-18T21:07:28Z",
+      "side": 1,
+      "message": "Tests?",
+      "revId": "f4edad5add54b128b3be0e4b037f036dace55377",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
