@@ -38,13 +38,15 @@ TEST_F(WgslGeneratorImplTest, Emit_Case) {
   lit.push_back(create<ast::SintLiteral>(ty.i32, 5));
   auto* c = create<ast::CaseStatement>(lit, body);
 
-  gen.increment_indent();
+  Build([&](GeneratorImpl& gen) {
+    gen.increment_indent();
 
-  ASSERT_TRUE(gen.EmitCase(c)) << gen.error();
-  EXPECT_EQ(gen.result(), R"(  case 5: {
+    ASSERT_TRUE(gen.EmitCase(c)) << gen.error();
+    EXPECT_EQ(gen.result(), R"(  case 5: {
     break;
   }
 )");
+  });
 }
 
 TEST_F(WgslGeneratorImplTest, Emit_Case_MultipleSelectors) {
@@ -56,13 +58,15 @@ TEST_F(WgslGeneratorImplTest, Emit_Case_MultipleSelectors) {
   lit.push_back(create<ast::SintLiteral>(ty.i32, 6));
   auto* c = create<ast::CaseStatement>(lit, body);
 
-  gen.increment_indent();
+  Build([&](GeneratorImpl& gen) {
+    gen.increment_indent();
 
-  ASSERT_TRUE(gen.EmitCase(c)) << gen.error();
-  EXPECT_EQ(gen.result(), R"(  case 5, 6: {
+    ASSERT_TRUE(gen.EmitCase(c)) << gen.error();
+    EXPECT_EQ(gen.result(), R"(  case 5, 6: {
     break;
   }
 )");
+  });
 }
 
 TEST_F(WgslGeneratorImplTest, Emit_Case_Default) {
@@ -71,13 +75,15 @@ TEST_F(WgslGeneratorImplTest, Emit_Case_Default) {
   });
   auto* c = create<ast::CaseStatement>(ast::CaseSelectorList{}, body);
 
-  gen.increment_indent();
+  Build([&](GeneratorImpl& gen) {
+    gen.increment_indent();
 
-  ASSERT_TRUE(gen.EmitCase(c)) << gen.error();
-  EXPECT_EQ(gen.result(), R"(  default: {
+    ASSERT_TRUE(gen.EmitCase(c)) << gen.error();
+    EXPECT_EQ(gen.result(), R"(  default: {
     break;
   }
 )");
+  });
 }
 
 }  // namespace

@@ -72,8 +72,8 @@ set(TINT_LIB_SRCS
   ast/call_statement.h
   ast/case_statement.cc
   ast/case_statement.h
-  ast/clone_context.cc
-  ast/clone_context.h
+  clone_context.cc
+  clone_context.h
   ast/constant_id_decoration.cc
   ast/constant_id_decoration.h
   ast/constructor_expression.cc
@@ -114,6 +114,8 @@ set(TINT_LIB_SRCS
   ast/loop_statement.h
   ast/member_accessor_expression.cc
   ast/member_accessor_expression.h
+  ast/module_builder.cc
+  ast/module_builder.h
   ast/module.cc
   ast/module.h
   ast/node.cc
@@ -150,7 +152,6 @@ set(TINT_LIB_SRCS
   ast/struct_member_offset_decoration.h
   ast/switch_statement.cc
   ast/switch_statement.h
-  ast/traits.h
   ast/type_constructor_expression.cc
   ast/type_constructor_expression.h
   ast/type_decoration.cc
@@ -190,6 +191,10 @@ set(TINT_LIB_SRCS
   namer.h
   reader/reader.cc
   reader/reader.h
+  program_builder.cc
+  program_builder.h
+  program.cc
+  program.h
   scope_stack.h
   source.cc
   source.h
@@ -197,6 +202,7 @@ set(TINT_LIB_SRCS
   symbol.h
   symbol_table.cc
   symbol_table.h
+  traits.h
   transform/emit_vertex_point_size.cc
   transform/emit_vertex_point_size.h
   transform/bound_array_accessors.cc
@@ -401,7 +407,7 @@ if(${TINT_BUILD_TESTS})
     ast/call_expression_test.cc
     ast/call_statement_test.cc
     ast/case_statement_test.cc
-    ast/clone_context_test.cc
+    clone_context_test.cc
     ast/constant_id_decoration_test.cc
     ast/continue_statement_test.cc
     ast/decoration_test.cc
@@ -433,7 +439,6 @@ if(${TINT_BUILD_TESTS})
     ast/struct_test.cc
     ast/switch_statement_test.cc
     ast/test_helper.h
-    ast/traits_test.cc
     ast/type_constructor_expression_test.cc
     ast/uint_literal_test.cc
     ast/unary_op_expression_test.cc
@@ -450,6 +455,7 @@ if(${TINT_BUILD_TESTS})
     scope_stack_test.cc
     symbol_table_test.cc
     symbol_test.cc
+    traits_test.cc
     type_determiner_test.cc
     type/access_control_type_test.cc
     type/alias_type_test.cc

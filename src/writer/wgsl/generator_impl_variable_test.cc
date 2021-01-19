@@ -36,17 +36,21 @@ using WgslGeneratorImplTest = TestHelper;
 TEST_F(WgslGeneratorImplTest, EmitVariable) {
   auto* v = Var("a", ast::StorageClass::kNone, ty.f32);
 
-  ASSERT_TRUE(gen.EmitVariable(v)) << gen.error();
-  EXPECT_EQ(gen.result(), R"(var a : f32;
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.EmitVariable(v)) << gen.error();
+    EXPECT_EQ(gen.result(), R"(var a : f32;
 )");
+  });
 }
 
 TEST_F(WgslGeneratorImplTest, EmitVariable_StorageClass) {
   auto* v = Var("a", ast::StorageClass::kInput, ty.f32);
 
-  ASSERT_TRUE(gen.EmitVariable(v)) << gen.error();
-  EXPECT_EQ(gen.result(), R"(var<in> a : f32;
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.EmitVariable(v)) << gen.error();
+    EXPECT_EQ(gen.result(), R"(var<in> a : f32;
 )");
+  });
 }
 
 TEST_F(WgslGeneratorImplTest, EmitVariable_Decorated) {
@@ -55,9 +59,11 @@ TEST_F(WgslGeneratorImplTest, EmitVariable_Decorated) {
                     create<ast::LocationDecoration>(2),
                 });
 
-  ASSERT_TRUE(gen.EmitVariable(v)) << gen.error();
-  EXPECT_EQ(gen.result(), R"([[location(2)]] var a : f32;
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.EmitVariable(v)) << gen.error();
+    EXPECT_EQ(gen.result(), R"([[location(2)]] var a : f32;
 )");
+  });
 }
 
 TEST_F(WgslGeneratorImplTest, EmitVariable_Decorated_Multiple) {
@@ -70,29 +76,35 @@ TEST_F(WgslGeneratorImplTest, EmitVariable_Decorated_Multiple) {
                     create<ast::ConstantIdDecoration>(42),
                 });
 
-  ASSERT_TRUE(gen.EmitVariable(v)) << gen.error();
-  EXPECT_EQ(
-      gen.result(),
-      R"([[builtin(position), binding(0), group(1), location(2), constant_id(42)]] var a : f32;
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.EmitVariable(v)) << gen.error();
+    EXPECT_EQ(
+        gen.result(),
+        R"([[builtin(position), binding(0), group(1), location(2), constant_id(42)]] var a : f32;
 )");
+  });
 }
 
 TEST_F(WgslGeneratorImplTest, EmitVariable_Constructor) {
   auto* v = Var("a", ast::StorageClass::kNone, ty.f32, Expr("initializer"),
                 ast::VariableDecorationList{});
 
-  ASSERT_TRUE(gen.EmitVariable(v)) << gen.error();
-  EXPECT_EQ(gen.result(), R"(var a : f32 = initializer;
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.EmitVariable(v)) << gen.error();
+    EXPECT_EQ(gen.result(), R"(var a : f32 = initializer;
 )");
+  });
 }
 
 TEST_F(WgslGeneratorImplTest, EmitVariable_Const) {
   auto* v = Const("a", ast::StorageClass::kNone, ty.f32, Expr("initializer"),
                   ast::VariableDecorationList{});
 
-  ASSERT_TRUE(gen.EmitVariable(v)) << gen.error();
-  EXPECT_EQ(gen.result(), R"(const a : f32 = initializer;
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.EmitVariable(v)) << gen.error();
+    EXPECT_EQ(gen.result(), R"(const a : f32 = initializer;
 )");
+  });
 }
 
 }  // namespace

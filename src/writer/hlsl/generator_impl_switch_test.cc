@@ -51,10 +51,12 @@ TEST_F(HlslGeneratorImplTest_Switch, Emit_Switch) {
 
   auto* cond = Expr("cond");
   auto* s = create<ast::SwitchStatement>(cond, body);
-  gen.increment_indent();
 
-  ASSERT_TRUE(gen.EmitStatement(out, s)) << gen.error();
-  EXPECT_EQ(result(), R"(  switch(cond) {
+  Build([&](GeneratorImpl& gen) {
+    gen.increment_indent();
+
+    ASSERT_TRUE(gen.EmitStatement(out, s)) << gen.error();
+    EXPECT_EQ(result(), R"(  switch(cond) {
     case 5: {
       break;
     }
@@ -63,6 +65,7 @@ TEST_F(HlslGeneratorImplTest_Switch, Emit_Switch) {
     }
   }
 )");
+  });
 }
 
 }  // namespace

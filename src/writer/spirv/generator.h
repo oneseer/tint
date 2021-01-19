@@ -32,8 +32,8 @@ namespace spirv {
 class Generator : public writer::Writer {
  public:
   /// Constructor
-  /// @param module the module to convert
-  explicit Generator(ast::Module module);
+  /// @param program the program to write
+  explicit Generator(Program* program);
   ~Generator() override;
 
   /// Resets the generator

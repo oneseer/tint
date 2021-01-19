@@ -32,13 +32,15 @@ TEST_F(HlslGeneratorImplTest_If, Emit_If) {
       create<ast::ReturnStatement>(),
   });
   auto* i = create<ast::IfStatement>(cond, body, ast::ElseStatementList{});
-  gen.increment_indent();
 
-  ASSERT_TRUE(gen.EmitStatement(out, i)) << gen.error();
-  EXPECT_EQ(result(), R"(  if (cond) {
+  Build([&](GeneratorImpl& gen) {
+    gen.increment_indent();
+    ASSERT_TRUE(gen.EmitStatement(out, i)) << gen.error();
+    EXPECT_EQ(result(), R"(  if (cond) {
     return;
   }
 )");
+  });
 }
 
 TEST_F(HlslGeneratorImplTest_If, Emit_IfWithElseIf) {
@@ -55,10 +57,11 @@ TEST_F(HlslGeneratorImplTest_If, Emit_IfWithElseIf) {
       cond, body,
       ast::ElseStatementList{create<ast::ElseStatement>(else_cond, else_body)});
 
-  gen.increment_indent();
+  Build([&](GeneratorImpl& gen) {
+    gen.increment_indent();
 
-  ASSERT_TRUE(gen.EmitStatement(out, i)) << gen.error();
-  EXPECT_EQ(result(), R"(  if (cond) {
+    ASSERT_TRUE(gen.EmitStatement(out, i)) << gen.error();
+    EXPECT_EQ(result(), R"(  if (cond) {
     return;
   } else {
     if (else_cond) {
@@ -66,6 +69,7 @@ TEST_F(HlslGeneratorImplTest_If, Emit_IfWithElseIf) {
     }
   }
 )");
+  });
 }
 
 TEST_F(HlslGeneratorImplTest_If, Emit_IfWithElse) {
@@ -81,15 +85,17 @@ TEST_F(HlslGeneratorImplTest_If, Emit_IfWithElse) {
       cond, body,
       ast::ElseStatementList{create<ast::ElseStatement>(nullptr, else_body)});
 
-  gen.increment_indent();
+  Build([&](GeneratorImpl& gen) {
+    gen.increment_indent();
 
-  ASSERT_TRUE(gen.EmitStatement(out, i)) << gen.error();
-  EXPECT_EQ(result(), R"(  if (cond) {
+    ASSERT_TRUE(gen.EmitStatement(out, i)) << gen.error();
+    EXPECT_EQ(result(), R"(  if (cond) {
     return;
   } else {
     return;
   }
 )");
+  });
 }
 
 TEST_F(HlslGeneratorImplTest_If, Emit_IfWithMultiple) {
@@ -114,10 +120,11 @@ TEST_F(HlslGeneratorImplTest_If, Emit_IfWithMultiple) {
           create<ast::ElseStatement>(nullptr, else_body_2),
       });
 
-  gen.increment_indent();
+  Build([&](GeneratorImpl& gen) {
+    gen.increment_indent();
 
-  ASSERT_TRUE(gen.EmitStatement(out, i)) << gen.error();
-  EXPECT_EQ(result(), R"(  if (cond) {
+    ASSERT_TRUE(gen.EmitStatement(out, i)) << gen.error();
+    EXPECT_EQ(result(), R"(  if (cond) {
     return;
   } else {
     if (else_cond) {
@@ -127,6 +134,7 @@ TEST_F(HlslGeneratorImplTest_If, Emit_IfWithMultiple) {
     }
   }
 )");
+  });
 }
 
 }  // namespace

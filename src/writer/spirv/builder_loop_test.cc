@@ -44,11 +44,12 @@ TEST_F(BuilderTest, Loop_Empty) {
       create<ast::BlockStatement>(ast::StatementList{}));
 
   ASSERT_TRUE(td.DetermineResultType(loop)) << td.error();
-  b.push_function(Function{});
+  Build([&](spirv::Builder& b) {
+    b.push_function(Function{});
 
-  EXPECT_TRUE(b.GenerateLoopStatement(loop)) << b.error();
-  EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()),
-            R"(OpBranch %1
+    EXPECT_TRUE(b.GenerateLoopStatement(loop)) << b.error();
+    EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()),
+              R"(OpBranch %1
 %1 = OpLabel
 OpLoopMerge %2 %3 None
 OpBranch %4
@@ -58,6 +59,7 @@ OpBranch %3
 OpBranch %1
 %2 = OpLabel
 )");
+  });
 }
 
 TEST_F(BuilderTest, Loop_WithoutContinuing) {
@@ -75,18 +77,19 @@ TEST_F(BuilderTest, Loop_WithoutContinuing) {
   td.RegisterVariableForTesting(var);
   ASSERT_TRUE(td.DetermineResultType(loop)) << td.error();
 
-  b.push_function(Function{});
-  ASSERT_TRUE(b.GenerateGlobalVariable(var)) << b.error();
+  Build([&](spirv::Builder& b) {
+    b.push_function(Function{});
+    ASSERT_TRUE(b.GenerateGlobalVariable(var)) << b.error();
 
-  EXPECT_TRUE(b.GenerateLoopStatement(loop)) << b.error();
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%3 = OpTypeInt 32 1
+    EXPECT_TRUE(b.GenerateLoopStatement(loop)) << b.error();
+    EXPECT_EQ(DumpInstructions(b.types()), R"(%3 = OpTypeInt 32 1
 %2 = OpTypePointer Private %3
 %4 = OpConstantNull %3
 %1 = OpVariable %2 Private %4
 %9 = OpConstant %3 2
 )");
-  EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()),
-            R"(OpBranch %5
+    EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()),
+              R"(OpBranch %5
 %5 = OpLabel
 OpLoopMerge %6 %7 None
 OpBranch %8
@@ -97,6 +100,7 @@ OpBranch %7
 OpBranch %5
 %6 = OpLabel
 )");
+  });
 }
 
 TEST_F(BuilderTest, Loop_WithContinuing) {
@@ -118,19 +122,20 @@ TEST_F(BuilderTest, Loop_WithContinuing) {
   td.RegisterVariableForTesting(var);
   ASSERT_TRUE(td.DetermineResultType(loop)) << td.error();
 
-  b.push_function(Function{});
-  ASSERT_TRUE(b.GenerateGlobalVariable(var)) << b.error();
+  Build([&](spirv::Builder& b) {
+    b.push_function(Function{});
+    ASSERT_TRUE(b.GenerateGlobalVariable(var)) << b.error();
 
-  EXPECT_TRUE(b.GenerateLoopStatement(loop)) << b.error();
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%3 = OpTypeInt 32 1
+    EXPECT_TRUE(b.GenerateLoopStatement(loop)) << b.error();
+    EXPECT_EQ(DumpInstructions(b.types()), R"(%3 = OpTypeInt 32 1
 %2 = OpTypePointer Private %3
 %4 = OpConstantNull %3
 %1 = OpVariable %2 Private %4
 %9 = OpConstant %3 2
 %10 = OpConstant %3 3
 )");
-  EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()),
-            R"(OpBranch %5
+    EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()),
+              R"(OpBranch %5
 %5 = OpLabel
 OpLoopMerge %6 %7 None
 OpBranch %8
@@ -142,6 +147,7 @@ OpStore %1 %10
 OpBranch %5
 %6 = OpLabel
 )");
+  });
 }
 
 TEST_F(BuilderTest, Loop_WithContinue) {
@@ -156,11 +162,12 @@ TEST_F(BuilderTest, Loop_WithContinue) {
 
   ASSERT_TRUE(td.DetermineResultType(loop)) << td.error();
 
-  b.push_function(Function{});
+  Build([&](spirv::Builder& b) {
+    b.push_function(Function{});
 
-  EXPECT_TRUE(b.GenerateLoopStatement(loop)) << b.error();
-  EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()),
-            R"(OpBranch %1
+    EXPECT_TRUE(b.GenerateLoopStatement(loop)) << b.error();
+    EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()),
+              R"(OpBranch %1
 %1 = OpLabel
 OpLoopMerge %2 %3 None
 OpBranch %4
@@ -170,6 +177,7 @@ OpBranch %3
 OpBranch %1
 %2 = OpLabel
 )");
+  });
 }
 
 TEST_F(BuilderTest, Loop_WithBreak) {
@@ -184,11 +192,12 @@ TEST_F(BuilderTest, Loop_WithBreak) {
 
   ASSERT_TRUE(td.DetermineResultType(loop)) << td.error();
 
-  b.push_function(Function{});
+  Build([&](spirv::Builder& b) {
+    b.push_function(Function{});
 
-  EXPECT_TRUE(b.GenerateLoopStatement(loop)) << b.error();
-  EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()),
-            R"(OpBranch %1
+    EXPECT_TRUE(b.GenerateLoopStatement(loop)) << b.error();
+    EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()),
+              R"(OpBranch %1
 %1 = OpLabel
 OpLoopMerge %2 %3 None
 OpBranch %4
@@ -198,6 +207,7 @@ OpBranch %2
 OpBranch %1
 %2 = OpLabel
 )");
+  });
 }
 
 }  // namespace

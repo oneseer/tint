@@ -34,13 +34,15 @@ TEST_F(WgslGeneratorImplTest, Emit_If) {
   });
   auto* i = create<ast::IfStatement>(cond, body, ast::ElseStatementList{});
 
-  gen.increment_indent();
+  Build([&](GeneratorImpl& gen) {
+    gen.increment_indent();
 
-  ASSERT_TRUE(gen.EmitStatement(i)) << gen.error();
-  EXPECT_EQ(gen.result(), R"(  if (cond) {
+    ASSERT_TRUE(gen.EmitStatement(i)) << gen.error();
+    EXPECT_EQ(gen.result(), R"(  if (cond) {
     discard;
   }
 )");
+  });
 }
 
 TEST_F(WgslGeneratorImplTest, Emit_IfWithElseIf) {
@@ -56,15 +58,17 @@ TEST_F(WgslGeneratorImplTest, Emit_IfWithElseIf) {
       ast::ElseStatementList{
           create<ast::ElseStatement>(Expr("else_cond"), else_body)});
 
-  gen.increment_indent();
+  Build([&](GeneratorImpl& gen) {
+    gen.increment_indent();
 
-  ASSERT_TRUE(gen.EmitStatement(i)) << gen.error();
-  EXPECT_EQ(gen.result(), R"(  if (cond) {
+    ASSERT_TRUE(gen.EmitStatement(i)) << gen.error();
+    EXPECT_EQ(gen.result(), R"(  if (cond) {
     discard;
   } elseif (else_cond) {
     discard;
   }
 )");
+  });
 }
 
 TEST_F(WgslGeneratorImplTest, Emit_IfWithElse) {
@@ -80,15 +84,17 @@ TEST_F(WgslGeneratorImplTest, Emit_IfWithElse) {
       cond, body,
       ast::ElseStatementList{create<ast::ElseStatement>(nullptr, else_body)});
 
-  gen.increment_indent();
+  Build([&](GeneratorImpl& gen) {
+    gen.increment_indent();
 
-  ASSERT_TRUE(gen.EmitStatement(i)) << gen.error();
-  EXPECT_EQ(gen.result(), R"(  if (cond) {
+    ASSERT_TRUE(gen.EmitStatement(i)) << gen.error();
+    EXPECT_EQ(gen.result(), R"(  if (cond) {
     discard;
   } else {
     discard;
   }
 )");
+  });
 }
 
 TEST_F(WgslGeneratorImplTest, Emit_IfWithMultiple) {
@@ -110,10 +116,11 @@ TEST_F(WgslGeneratorImplTest, Emit_IfWithMultiple) {
           create<ast::ElseStatement>(nullptr, else_body_2),
       });
 
-  gen.increment_indent();
+  Build([&](GeneratorImpl& gen) {
+    gen.increment_indent();
 
-  ASSERT_TRUE(gen.EmitStatement(i)) << gen.error();
-  EXPECT_EQ(gen.result(), R"(  if (cond) {
+    ASSERT_TRUE(gen.EmitStatement(i)) << gen.error();
+    EXPECT_EQ(gen.result(), R"(  if (cond) {
     discard;
   } elseif (else_cond) {
     discard;
@@ -121,6 +128,7 @@ TEST_F(WgslGeneratorImplTest, Emit_IfWithMultiple) {
     discard;
   }
 )");
+  });
 }
 
 }  // namespace

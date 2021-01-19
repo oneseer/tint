@@ -31,14 +31,21 @@ namespace wgsl {
 template <typename BASE>
 class TestHelperBase : public BASE, public ast::BuilderWithModule {
  public:
-  TestHelperBase() : td(mod), gen(mod) {}
+  TestHelperBase() : td(builder) {}
 
   ~TestHelperBase() = default;
 
+  /// Builds the program and calls `f` with the GeneratorImpl.
+  /// @note Build can only be called once
+  /// @param f the function to call with the built GeneratorImpl
+  void Build(std::function<void(GeneratorImpl&)> f) {
+    Program program(Builder::Build());
+    GeneratorImpl v(&program);
+    f(v);
+  }
+
   /// The type determiner
   TypeDeterminer td;
-  /// The generator
-  GeneratorImpl gen;
 };
 using TestHelper = TestHelperBase<testing::Test>;
 
