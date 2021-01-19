@@ -32,6 +32,7 @@
 #include "src/ast/variable_decl_statement.h"
 #include "src/diagnostic/diagnostic.h"
 #include "src/diagnostic/formatter.h"
+#include "src/program.h"
 #include "src/scope_stack.h"
 
 namespace tint {
@@ -40,8 +41,8 @@ namespace tint {
 class ValidatorImpl {
  public:
   /// Constructor
-  /// @param module the module to validate
-  explicit ValidatorImpl(const ast::Module* module);
+  /// @param program the program to validate
+  explicit ValidatorImpl(const Program* program);
   ~ValidatorImpl();
 
   /// Runs the validator
@@ -159,7 +160,7 @@ class ValidatorImpl {
   }
 
  private:
-  const ast::Module& module_;
+  const Program* program_;
   diag::List diags_;
   ScopeStack<ast::Variable*> variable_stack_;
   ScopeStack<ast::Function*> function_stack_;

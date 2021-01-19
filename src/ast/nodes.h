@@ -1,4 +1,4 @@
-// Copyright 2020 The Tint Authors.
+// Copyright 2021 The Tint Authors.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -12,24 +12,20 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-#include "src/ast/clone_context.h"
+#ifndef SRC_AST_NODES_H_
+#define SRC_AST_NODES_H_
 
-#include "src/ast/module.h"
+#include "src/ast/node.h"
+#include "src/block_allocator.h"
 
 namespace tint {
 namespace ast {
 
-CloneContext::CloneContext(Module* to, Module const* from)
-    : mod(to), src(from) {}
-CloneContext::~CloneContext() = default;
+class Node;
 
-Symbol CloneContext::Clone(const Symbol& s) const {
-  return mod->RegisterSymbol(src->SymbolToName(s));
-}
-
-void CloneContext::Clone() {
-  src->Clone(this);
-}
+using Nodes = BlockAllocator<Node>;
 
 }  // namespace ast
 }  // namespace tint
+
+#endif  // SRC_AST_NODES_H_

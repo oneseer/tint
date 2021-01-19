@@ -29,8 +29,8 @@ namespace wgsl {
 class Generator : public Text {
  public:
   /// Constructor
-  /// @param module the module to convert
-  explicit Generator(ast::Module module);
+  /// @param program the program to convert
+  explicit Generator(Program* program);
   ~Generator() override;
 
   /// Resets the generator

@@ -53,31 +53,40 @@ TEST_F(MslGeneratorImplTest, Generate) {
            ast::FunctionDecorationList{
                create<ast::StageDecoration>(ast::PipelineStage::kCompute),
            });
-  mod->AddFunction(func);
+  builder->AST().Functions().Add(func);
 
-  ASSERT_TRUE(gen.Generate()) << gen.error();
-  EXPECT_EQ(gen.result(), R"(#include <metal_stdlib>
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.Generate()) << gen.error();
+    EXPECT_EQ(gen.result(), R"(#include <metal_stdlib>
 
 kernel void my_func() {
   return;
 }
 
 )");
+  });
 }
 
 TEST_F(MslGeneratorImplTest, InputStructName) {
-  ASSERT_EQ(gen.generate_name("func_main_in"), "func_main_in");
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_EQ(gen.generate_name("func_main_in"), "func_main_in");
+  });
 }
 
 TEST_F(MslGeneratorImplTest, InputStructName_ConflictWithExisting) {
-  gen.namer_for_testing()->NameFor("func_main_out");
-  ASSERT_EQ(gen.generate_name("func_main_out"), "func_main_out_0");
+  Build([&](GeneratorImpl& gen) {
+    gen.namer_for_testing()->NameFor("func_main_out");
+    ASSERT_EQ(gen.generate_name("func_main_out"), "func_main_out_0");
+  });
 }
 
 TEST_F(MslGeneratorImplTest, NameConflictWith_InputStructName) {
-  ASSERT_EQ(gen.generate_name("func_main_in"), "func_main_in");
-  ASSERT_TRUE(gen.EmitIdentifier(Expr("func_main_in")));
-  EXPECT_EQ(gen.result(), "func_main_in_0");
+  auto* ident = Expr("func_main_in");
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_EQ(gen.generate_name("func_main_in"), "func_main_in");
+    ASSERT_TRUE(gen.EmitIdentifier(ident));
+    EXPECT_EQ(gen.result(), "func_main_in_0");
+  });
 }
 
 struct MslBuiltinData {
@@ -92,8 +101,10 @@ using MslBuiltinConversionTest = TestParamHelper<MslBuiltinData>;
 TEST_P(MslBuiltinConversionTest, Emit) {
   auto params = GetParam();
 
-  EXPECT_EQ(gen.builtin_to_attribute(params.builtin),
-            std::string(params.attribute_name));
+  Build([&](GeneratorImpl& gen) {
+    EXPECT_EQ(gen.builtin_to_attribute(params.builtin),
+              std::string(params.attribute_name));
+  });
 }
 INSTANTIATE_TEST_SUITE_P(
     MslGeneratorImplTest,
@@ -113,32 +124,46 @@ INSTANTIATE_TEST_SUITE_P(
 
 TEST_F(MslGeneratorImplTest, calculate_alignment_size_alias) {
   auto* alias = ty.alias("a", ty.f32);
-  EXPECT_EQ(4u, gen.calculate_alignment_size(alias));
+  Build([&](GeneratorImpl& gen) {
+    EXPECT_EQ(4u, gen.calculate_alignment_size(alias));
+  });
 }
 
 TEST_F(MslGeneratorImplTest, calculate_alignment_size_array) {
-  EXPECT_EQ(4u * 4u, gen.calculate_alignment_size(ty.array<f32, 4>()));
+  Build([&](GeneratorImpl& gen) {
+    EXPECT_EQ(4u * 4u, gen.calculate_alignment_size(ty.array<f32, 4>()));
+  });
 }
 
 TEST_F(MslGeneratorImplTest, calculate_alignment_size_bool) {
-  EXPECT_EQ(1u, gen.calculate_alignment_size(ty.bool_));
+  Build([&](GeneratorImpl& gen) {
+    EXPECT_EQ(1u, gen.calculate_alignment_size(ty.bool_));
+  });
 }
 
 TEST_F(MslGeneratorImplTest, calculate_alignment_size_f32) {
-  EXPECT_EQ(4u, gen.calculate_alignment_size(ty.f32));
+  Build([&](GeneratorImpl& gen) {
+    EXPECT_EQ(4u, gen.calculate_alignment_size(ty.f32));
+  });
 }
 
 TEST_F(MslGeneratorImplTest, calculate_alignment_size_i32) {
-  EXPECT_EQ(4u, gen.calculate_alignment_size(ty.i32));
+  Build([&](GeneratorImpl& gen) {
+    EXPECT_EQ(4u, gen.calculate_alignment_size(ty.i32));
+  });
 }
 
 TEST_F(MslGeneratorImplTest, calculate_alignment_size_matrix) {
-  EXPECT_EQ(4u * 3u * 2u, gen.calculate_alignment_size(ty.mat3x2<f32>()));
+  Build([&](GeneratorImpl& gen) {
+    EXPECT_EQ(4u * 3u * 2u, gen.calculate_alignment_size(ty.mat3x2<f32>()));
+  });
 }
 
 TEST_F(MslGeneratorImplTest, calculate_alignment_size_pointer) {
   type::Pointer ptr(ty.bool_, ast::StorageClass::kPrivate);
-  EXPECT_EQ(0u, gen.calculate_alignment_size(&ptr));
+  Build([&](GeneratorImpl& gen) {
+    EXPECT_EQ(0u, gen.calculate_alignment_size(&ptr));
+  });
 }
 
 TEST_F(MslGeneratorImplTest, calculate_alignment_size_struct) {
@@ -149,7 +174,10 @@ TEST_F(MslGeneratorImplTest, calculate_alignment_size_struct) {
       ast::StructDecorationList{});
 
   auto* s = ty.struct_("S", str);
-  EXPECT_EQ(132u, gen.calculate_alignment_size(s));
+
+  Build([&](GeneratorImpl& gen) {
+    EXPECT_EQ(132u, gen.calculate_alignment_size(s));
+  });
 }
 
 TEST_F(MslGeneratorImplTest, calculate_alignment_size_struct_of_struct) {
@@ -168,11 +196,16 @@ TEST_F(MslGeneratorImplTest, calculate_alignment_size_struct_of_struct) {
       ast::StructDecorationList{});
 
   auto* outer_s = ty.struct_("Outer", outer_str);
-  EXPECT_EQ(80u, gen.calculate_alignment_size(outer_s));
+
+  Build([&](GeneratorImpl& gen) {
+    EXPECT_EQ(80u, gen.calculate_alignment_size(outer_s));
+  });
 }
 
 TEST_F(MslGeneratorImplTest, calculate_alignment_size_u32) {
-  EXPECT_EQ(4u, gen.calculate_alignment_size(ty.u32));
+  Build([&](GeneratorImpl& gen) {
+    EXPECT_EQ(4u, gen.calculate_alignment_size(ty.u32));
+  });
 }
 
 struct MslVectorSizeData {
@@ -188,7 +221,9 @@ TEST_P(MslVectorSizeBoolTest, calculate) {
   auto param = GetParam();
 
   type::Vector vec(ty.bool_, param.elements);
-  EXPECT_EQ(param.byte_size, gen.calculate_alignment_size(&vec));
+  Build([&](GeneratorImpl& gen) {
+    EXPECT_EQ(param.byte_size, gen.calculate_alignment_size(&vec));
+  });
 }
 INSTANTIATE_TEST_SUITE_P(MslGeneratorImplTest,
                          MslVectorSizeBoolTest,
@@ -201,7 +236,10 @@ TEST_P(MslVectorSizeI32Test, calculate) {
   auto param = GetParam();
 
   type::Vector vec(ty.i32, param.elements);
-  EXPECT_EQ(param.byte_size, gen.calculate_alignment_size(&vec));
+
+  Build([&](GeneratorImpl& gen) {
+    EXPECT_EQ(param.byte_size, gen.calculate_alignment_size(&vec));
+  });
 }
 INSTANTIATE_TEST_SUITE_P(MslGeneratorImplTest,
                          MslVectorSizeI32Test,
@@ -214,7 +252,9 @@ TEST_P(MslVectorSizeU32Test, calculate) {
   auto param = GetParam();
 
   type::Vector vec(ty.u32, param.elements);
-  EXPECT_EQ(param.byte_size, gen.calculate_alignment_size(&vec));
+  Build([&](GeneratorImpl& gen) {
+    EXPECT_EQ(param.byte_size, gen.calculate_alignment_size(&vec));
+  });
 }
 INSTANTIATE_TEST_SUITE_P(MslGeneratorImplTest,
                          MslVectorSizeU32Test,
@@ -227,7 +267,9 @@ TEST_P(MslVectorSizeF32Test, calculate) {
   auto param = GetParam();
 
   type::Vector vec(ty.f32, param.elements);
-  EXPECT_EQ(param.byte_size, gen.calculate_alignment_size(&vec));
+  Build([&](GeneratorImpl& gen) {
+    EXPECT_EQ(param.byte_size, gen.calculate_alignment_size(&vec));
+  });
 }
 INSTANTIATE_TEST_SUITE_P(MslGeneratorImplTest,
                          MslVectorSizeF32Test,

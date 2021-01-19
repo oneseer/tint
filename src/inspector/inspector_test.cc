@@ -70,8 +70,7 @@ namespace {
 class InspectorHelper : public ast::BuilderWithModule {
  public:
   InspectorHelper()
-      : td_(std::make_unique<TypeDeterminer>(mod)),
-        inspector_(std::make_unique<Inspector>(*mod)),
+      : td_(std::make_unique<TypeDeterminer>(builder)),
         sampler_type_(type::SamplerKind::kSampler),
         comparison_sampler_type_(type::SamplerKind::kComparisonSampler) {}
 
@@ -114,11 +113,11 @@ class InspectorHelper : public ast::BuilderWithModule {
       std::string in, out;
       std::tie(in, out) = inout;
 
-      mod->AddGlobalVariable(
+      builder->AST().AddGlobalVariable(
           Var(in, ast::StorageClass::kInput, ty.u32, nullptr,
               ast::VariableDecorationList{
                   create<ast::LocationDecoration>(location++)}));
-      mod->AddGlobalVariable(
+      builder->AST().AddGlobalVariable(
           Var(out, ast::StorageClass::kOutput, ty.u32, nullptr,
               ast::VariableDecorationList{
                   create<ast::LocationDecoration>(location++)}));
@@ -187,7 +186,7 @@ class InspectorHelper : public ast::BuilderWithModule {
                       ast::VariableDecorationList{
                           create<ast::ConstantIdDecoration>(id),
                       });
-    mod->AddGlobalVariable(var);
+    builder->AST().AddGlobalVariable(var);
   }
 
   /// @param type AST type of the literal, must resolve to BoolLiteral
@@ -275,13 +274,12 @@ class InspectorHelper : public ast::BuilderWithModule {
   /// @returns a tuple {struct type, access control type}, where the struct has
   ///          the layout for an uniform buffer, and the control type wraps the
   ///          struct.
-  std::tuple<type::Struct*, std::unique_ptr<type::AccessControl>>
-  MakeUniformBufferTypes(
+  std::tuple<type::Struct*, type::AccessControl*> MakeUniformBufferTypes(
       const std::string& name,
       std::vector<std::tuple<type::Type*, uint32_t>> members_info) {
     auto* struct_type = MakeStructType(name, members_info, true);
-    auto access_type = std::make_unique<type::AccessControl>(
-        ast::AccessControl::kReadOnly, struct_type);
+    auto* access_type =
+        create<type::AccessControl>(ast::AccessControl::kReadOnly, struct_type);
     return {struct_type, std::move(access_type)};
   }
 
@@ -292,12 +290,11 @@ class InspectorHelper : public ast::BuilderWithModule {
   /// @returns a tuple {struct type, access control type}, where the struct has
   ///          the layout for a storage buffer, and the control type wraps the
   ///          struct.
-  std::tuple<type::Struct*, std::unique_ptr<type::AccessControl>>
-  MakeStorageBufferTypes(
+  std::tuple<type::Struct*, type::AccessControl*> MakeStorageBufferTypes(
       const std::string& name,
       std::vector<std::tuple<type::Type*, uint32_t>> members_info) {
     auto* struct_type = MakeStructType(name, members_info, false);
-    auto access_type = std::make_unique<type::AccessControl>(
+    auto* access_type = create<type::AccessControl>(
         ast::AccessControl::kReadWrite, struct_type);
     return {struct_type, std::move(access_type)};
   }
@@ -309,13 +306,13 @@ class InspectorHelper : public ast::BuilderWithModule {
   /// @returns a tuple {struct type, access control type}, where the struct has
   ///          the layout for a read-only storage buffer, and the control type
   ///          wraps the struct.
-  std::tuple<type::Struct*, std::unique_ptr<type::AccessControl>>
+  std::tuple<type::Struct*, type::AccessControl*>
   MakeReadOnlyStorageBufferTypes(
       const std::string& name,
       std::vector<std::tuple<type::Type*, uint32_t>> members_info) {
     auto* struct_type = MakeStructType(name, members_info, false);
-    auto access_type = std::make_unique<type::AccessControl>(
-        ast::AccessControl::kReadOnly, struct_type);
+    auto* access_type =
+        create<type::AccessControl>(ast::AccessControl::kReadOnly, struct_type);
     return {struct_type, std::move(access_type)};
   }
 
@@ -336,7 +333,7 @@ class InspectorHelper : public ast::BuilderWithModule {
                         create<ast::GroupDecoration>(group),
                     });
 
-    mod->AddGlobalVariable(var);
+    builder->AST().AddGlobalVariable(var);
   }
 
   /// Adds an uniform buffer variable to the module
@@ -424,28 +421,26 @@ class InspectorHelper : public ast::BuilderWithModule {
   /// @param dim the dimensions of the texture
   /// @param type the data type of the sampled texture
   /// @returns the generated SampleTextureType
-  std::unique_ptr<type::SampledTexture> MakeSampledTextureType(
-      type::TextureDimension dim,
-      type::Type* type) {
-    return std::make_unique<type::SampledTexture>(dim, type);
+  type::SampledTexture* MakeSampledTextureType(type::TextureDimension dim,
+                                               type::Type* type) {
+    return create<type::SampledTexture>(dim, type);
   }
 
   /// Generates a DepthTexture appropriate for the params
   /// @param dim the dimensions of the texture
   /// @returns the generated DepthTexture
-  std::unique_ptr<type::DepthTexture> MakeDepthTextureType(
-      type::TextureDimension dim) {
-    return std::make_unique<type::DepthTexture>(dim);
+  type::DepthTexture* MakeDepthTextureType(type::TextureDimension dim) {
+    return create<type::DepthTexture>(dim);
   }
 
   /// Generates a MultisampledTexture appropriate for the params
   /// @param dim the dimensions of the texture
   /// @param type the data type of the sampled texture
   /// @returns the generated SampleTextureType
-  std::unique_ptr<type::MultisampledTexture> MakeMultisampledTextureType(
+  type::MultisampledTexture* MakeMultisampledTextureType(
       type::TextureDimension dim,
       type::Type* type) {
-    return std::make_unique<type::MultisampledTexture>(dim, type);
+    return create<type::MultisampledTexture>(dim, type);
   }
 
   /// Adds a sampled texture variable to the module
@@ -473,7 +468,7 @@ class InspectorHelper : public ast::BuilderWithModule {
   }
 
   void AddGlobalVariable(const std::string& name, type::Type* type) {
-    mod->AddGlobalVariable(
+    builder->AST().AddGlobalVariable(
         Var(name, ast::StorageClass::kUniformConstant, type));
   }
 
@@ -481,7 +476,7 @@ class InspectorHelper : public ast::BuilderWithModule {
   /// @param name the name of the variable
   /// @param type the type to use
   void AddDepthTexture(const std::string& name, type::Type* type) {
-    mod->AddGlobalVariable(
+    builder->AST().AddGlobalVariable(
         Var(name, ast::StorageClass::kUniformConstant, type));
   }
 
@@ -615,8 +610,14 @@ class InspectorHelper : public ast::BuilderWithModule {
     return vec_type(base_type, 3);
   }
 
+  template <typename F>
+  void Build(F&& f) {
+    Program program(Builder::Build());
+    Inspector inspector(&program);
+    f(inspector);
+  }
+
   TypeDeterminer* td() { return td_.get(); }
-  Inspector* inspector() { return inspector_.get(); }
 
   type::Array* u32_array_type(uint32_t count) {
     if (array_type_memo_.find(count) == array_type_memo_.end()) {
@@ -632,22 +633,19 @@ class InspectorHelper : public ast::BuilderWithModule {
     if (vector_type_memo_.find(std::tie(type, count)) ==
         vector_type_memo_.end()) {
       vector_type_memo_[std::tie(type, count)] =
-          std::make_unique<type::Vector>(ty.u32, count);
+          create<type::Vector>(ty.u32, count);
     }
-    return vector_type_memo_[std::tie(type, count)].get();
+    return vector_type_memo_[std::tie(type, count)];
   }
   type::Sampler* sampler_type() { return &sampler_type_; }
   type::Sampler* comparison_sampler_type() { return &comparison_sampler_type_; }
 
  private:
   std::unique_ptr<TypeDeterminer> td_;
-  std::unique_ptr<Inspector> inspector_;
-
   type::Sampler sampler_type_;
   type::Sampler comparison_sampler_type_;
   std::map<uint32_t, type::Array*> array_type_memo_;
-  std::map<std::tuple<type::Type*, uint32_t>, std::unique_ptr<type::Vector>>
-      vector_type_memo_;
+  std::map<std::tuple<type::Type*, uint32_t>, type::Vector*> vector_type_memo_;
 };
 
 class InspectorGetEntryPointTest : public InspectorHelper,
@@ -699,19 +697,23 @@ class InspectorGetMultisampledTextureResourceBindingsTestWithParam
       public testing::TestWithParam<GetMultisampledTextureTestParams> {};
 
 TEST_F(InspectorGetEntryPointTest, NoFunctions) {
-  auto result = inspector()->GetEntryPoints();
-  ASSERT_FALSE(inspector()->has_error()) << inspector()->error();
+  Build([&](Inspector& inspector) {
+    auto result = inspector.GetEntryPoints();
+    ASSERT_FALSE(inspector.has_error()) << inspector.error();
 
-  EXPECT_EQ(0u, result.size());
+    EXPECT_EQ(0u, result.size());
+  });
 }
 
 TEST_F(InspectorGetEntryPointTest, NoEntryPoints) {
-  mod->AddFunction(MakeEmptyBodyFunction("foo", {}));
+  builder->AST().Functions().Add(MakeEmptyBodyFunction("foo", {}));
 
-  auto result = inspector()->GetEntryPoints();
-  ASSERT_FALSE(inspector()->has_error()) << inspector()->error();
+  Build([&](Inspector& inspector) {
+    auto result = inspector.GetEntryPoints();
+    ASSERT_FALSE(inspector.has_error()) << inspector.error();
 
-  EXPECT_EQ(0u, result.size());
+    EXPECT_EQ(0u, result.size());
+  });
 }
 
 TEST_F(InspectorGetEntryPointTest, OneEntryPoint) {
@@ -719,17 +721,19 @@ TEST_F(InspectorGetEntryPointTest, OneEntryPoint) {
       "foo", ast::FunctionDecorationList{
                  create<ast::StageDecoration>(ast::PipelineStage::kVertex),
              });
-  mod->AddFunction(foo);
+  builder->AST().Functions().Add(foo);
 
   // TODO(dsinclair): Update to run the namer transform when available.
 
-  auto result = inspector()->GetEntryPoints();
-  ASSERT_FALSE(inspector()->has_error()) << inspector()->error();
+  Build([&](Inspector& inspector) {
+    auto result = inspector.GetEntryPoints();
+    ASSERT_FALSE(inspector.has_error()) << inspector.error();
 
-  ASSERT_EQ(1u, result.size());
-  EXPECT_EQ("foo", result[0].name);
-  EXPECT_EQ("foo", result[0].remapped_name);
-  EXPECT_EQ(ast::PipelineStage::kVertex, result[0].stage);
+    ASSERT_EQ(1u, result.size());
+    EXPECT_EQ("foo", result[0].name);
+    EXPECT_EQ("foo", result[0].remapped_name);
+    EXPECT_EQ(ast::PipelineStage::kVertex, result[0].stage);
+  });
 }
 
 TEST_F(InspectorGetEntryPointTest, MultipleEntryPoints) {
@@ -737,58 +741,62 @@ TEST_F(InspectorGetEntryPointTest, MultipleEntryPoints) {
       "foo", ast::FunctionDecorationList{
                  create<ast::StageDecoration>(ast::PipelineStage::kVertex),
              });
-  mod->AddFunction(foo);
+  builder->AST().Functions().Add(foo);
 
   auto* bar = MakeEmptyBodyFunction(
       "bar", ast::FunctionDecorationList{
                  create<ast::StageDecoration>(ast::PipelineStage::kCompute),
              });
-  mod->AddFunction(bar);
+  builder->AST().Functions().Add(bar);
 
   // TODO(dsinclair): Update to run the namer transform when available.
 
-  auto result = inspector()->GetEntryPoints();
-  ASSERT_FALSE(inspector()->has_error()) << inspector()->error();
+  Build([&](Inspector& inspector) {
+    auto result = inspector.GetEntryPoints();
+    ASSERT_FALSE(inspector.has_error()) << inspector.error();
 
-  ASSERT_EQ(2u, result.size());
-  EXPECT_EQ("foo", result[0].name);
-  EXPECT_EQ("foo", result[0].remapped_name);
-  EXPECT_EQ(ast::PipelineStage::kVertex, result[0].stage);
-  EXPECT_EQ("bar", result[1].name);
-  EXPECT_EQ("bar", result[1].remapped_name);
-  EXPECT_EQ(ast::PipelineStage::kCompute, result[1].stage);
+    ASSERT_EQ(2u, result.size());
+    EXPECT_EQ("foo", result[0].name);
+    EXPECT_EQ("foo", result[0].remapped_name);
+    EXPECT_EQ(ast::PipelineStage::kVertex, result[0].stage);
+    EXPECT_EQ("bar", result[1].name);
+    EXPECT_EQ("bar", result[1].remapped_name);
+    EXPECT_EQ(ast::PipelineStage::kCompute, result[1].stage);
+  });
 }
 
 TEST_F(InspectorGetEntryPointTest, MixFunctionsAndEntryPoints) {
   auto* func = MakeEmptyBodyFunction("func", {});
-  mod->AddFunction(func);
+  builder->AST().Functions().Add(func);
 
   auto* foo = MakeCallerBodyFunction(
       "foo", "func",
       ast::FunctionDecorationList{
           create<ast::StageDecoration>(ast::PipelineStage::kVertex),
       });
-  mod->AddFunction(foo);
+  builder->AST().Functions().Add(foo);
 
   auto* bar = MakeCallerBodyFunction(
       "bar", "func",
       ast::FunctionDecorationList{
           create<ast::StageDecoration>(ast::PipelineStage::kFragment),
       });
-  mod->AddFunction(bar);
+  builder->AST().Functions().Add(bar);
 
   // TODO(dsinclair): Update to run the namer transform when available.
 
-  auto result = inspector()->GetEntryPoints();
-  EXPECT_FALSE(inspector()->has_error());
+  Build([&](Inspector& inspector) {
+    auto result = inspector.GetEntryPoints();
+    EXPECT_FALSE(inspector.has_error());
 
-  ASSERT_EQ(2u, result.size());
-  EXPECT_EQ("foo", result[0].name);
-  EXPECT_EQ("foo", result[0].remapped_name);
-  EXPECT_EQ(ast::PipelineStage::kVertex, result[0].stage);
-  EXPECT_EQ("bar", result[1].name);
-  EXPECT_EQ("bar", result[1].remapped_name);
-  EXPECT_EQ(ast::PipelineStage::kFragment, result[1].stage);
+    ASSERT_EQ(2u, result.size());
+    EXPECT_EQ("foo", result[0].name);
+    EXPECT_EQ("foo", result[0].remapped_name);
+    EXPECT_EQ(ast::PipelineStage::kVertex, result[0].stage);
+    EXPECT_EQ("bar", result[1].name);
+    EXPECT_EQ("bar", result[1].remapped_name);
+    EXPECT_EQ(ast::PipelineStage::kFragment, result[1].stage);
+  });
 }
 
 TEST_F(InspectorGetEntryPointTest, DefaultWorkgroupSize) {
@@ -797,17 +805,19 @@ TEST_F(InspectorGetEntryPointTest, DefaultWorkgroupSize) {
       ast::FunctionDecorationList{
           create<ast::StageDecoration>(ast::PipelineStage::kVertex),
       });
-  mod->AddFunction(foo);
+  builder->AST().Functions().Add(foo);
 
-  auto result = inspector()->GetEntryPoints();
-  ASSERT_FALSE(inspector()->has_error()) << inspector()->error();
+  Build([&](Inspector& inspector) {
+    auto result = inspector.GetEntryPoints();
+    ASSERT_FALSE(inspector.has_error()) << inspector.error();
 
-  ASSERT_EQ(1u, result.size());
-  uint32_t x, y, z;
-  std::tie(x, y, z) = result[0].workgroup_size();
-  EXPECT_EQ(1u, x);
-  EXPECT_EQ(1u, y);
-  EXPECT_EQ(1u, z);
+    ASSERT_EQ(1u, result.size());
+    uint32_t x, y, z;
+    std::tie(x, y, z) = result[0].workgroup_size();
+    EXPECT_EQ(1u, x);
+    EXPECT_EQ(1u, y);
+    EXPECT_EQ(1u, z);
+  });
 }
 
 TEST_F(InspectorGetEntryPointTest, NonDefaultWorkgroupSize) {
@@ -816,36 +826,40 @@ TEST_F(InspectorGetEntryPointTest, NonDefaultWorkgroupSize) {
                  create<ast::StageDecoration>(ast::PipelineStage::kCompute),
                  create<ast::WorkgroupDecoration>(8u, 2u, 1u),
              });
-  mod->AddFunction(foo);
+  builder->AST().Functions().Add(foo);
 
-  auto result = inspector()->GetEntryPoints();
-  ASSERT_FALSE(inspector()->has_error()) << inspector()->error();
+  Build([&](Inspector& inspector) {
+    auto result = inspector.GetEntryPoints();
+    ASSERT_FALSE(inspector.has_error()) << inspector.error();
 
-  ASSERT_EQ(1u, result.size());
-  uint32_t x, y, z;
-  std::tie(x, y, z) = result[0].workgroup_size();
-  EXPECT_EQ(8u, x);
-  EXPECT_EQ(2u, y);
-  EXPECT_EQ(1u, z);
+    ASSERT_EQ(1u, result.size());
+    uint32_t x, y, z;
+    std::tie(x, y, z) = result[0].workgroup_size();
+    EXPECT_EQ(8u, x);
+    EXPECT_EQ(2u, y);
+    EXPECT_EQ(1u, z);
+  });
 }
 
 TEST_F(InspectorGetEntryPointTest, NoInOutVariables) {
   auto* func = MakeEmptyBodyFunction("func", {});
-  mod->AddFunction(func);
+  builder->AST().Functions().Add(func);
 
   auto* foo = MakeCallerBodyFunction(
       "foo", "func",
       ast::FunctionDecorationList{
           create<ast::StageDecoration>(ast::PipelineStage::kVertex),
       });
-  mod->AddFunction(foo);
+  builder->AST().Functions().Add(foo);
 
-  auto result = inspector()->GetEntryPoints();
-  ASSERT_FALSE(inspector()->has_error()) << inspector()->error();
+  Build([&](Inspector& inspector) {
+    auto result = inspector.GetEntryPoints();
+    ASSERT_FALSE(inspector.has_error()) << inspector.error();
 
-  ASSERT_EQ(1u, result.size());
-  EXPECT_EQ(0u, result[0].input_variables.size());
-  EXPECT_EQ(0u, result[0].output_variables.size());
+    ASSERT_EQ(1u, result.size());
+    EXPECT_EQ(0u, result[0].input_variables.size());
+    EXPECT_EQ(0u, result[0].output_variables.size());
+  });
 }
 
 TEST_F(InspectorGetEntryPointTest, EntryPointInOutVariables) {
@@ -856,23 +870,25 @@ TEST_F(InspectorGetEntryPointTest, EntryPointInOutVariables) {
       ast::FunctionDecorationList{
           create<ast::StageDecoration>(ast::PipelineStage::kVertex),
       });
-  mod->AddFunction(foo);
+  builder->AST().Functions().Add(foo);
 
   ASSERT_TRUE(td()->Determine()) << td()->error();
 
-  auto result = inspector()->GetEntryPoints();
-  ASSERT_FALSE(inspector()->has_error()) << inspector()->error();
+  Build([&](Inspector& inspector) {
+    auto result = inspector.GetEntryPoints();
+    ASSERT_FALSE(inspector.has_error()) << inspector.error();
 
-  ASSERT_EQ(1u, result.size());
+    ASSERT_EQ(1u, result.size());
 
-  ASSERT_EQ(1u, result[0].input_variables.size());
-  EXPECT_EQ("in_var", result[0].input_variables[0].name);
-  EXPECT_TRUE(result[0].input_variables[0].has_location_decoration);
-  EXPECT_EQ(0u, result[0].input_variables[0].location_decoration);
-  ASSERT_EQ(1u, result[0].output_variables.size());
-  EXPECT_EQ("out_var", result[0].output_variables[0].name);
-  EXPECT_TRUE(result[0].output_variables[0].has_location_decoration);
-  EXPECT_EQ(1u, result[0].output_variables[0].location_decoration);
+    ASSERT_EQ(1u, result[0].input_variables.size());
+    EXPECT_EQ("in_var", result[0].input_variables[0].name);
+    EXPECT_TRUE(result[0].input_variables[0].has_location_decoration);
+    EXPECT_EQ(0u, result[0].input_variables[0].location_decoration);
+    ASSERT_EQ(1u, result[0].output_variables.size());
+    EXPECT_EQ("out_var", result[0].output_variables[0].name);
+    EXPECT_TRUE(result[0].output_variables[0].has_location_decoration);
+    EXPECT_EQ(1u, result[0].output_variables[0].location_decoration);
+  });
 }
 
 TEST_F(InspectorGetEntryPointTest, FunctionInOutVariables) {
@@ -880,30 +896,32 @@ TEST_F(InspectorGetEntryPointTest, FunctionInOutVariables) {
 
   auto* func =
       MakeInOutVariableBodyFunction("func", {{"in_var", "out_var"}}, {});
-  mod->AddFunction(func);
+  builder->AST().Functions().Add(func);
 
   auto* foo = MakeCallerBodyFunction(
       "foo", "func",
       ast::FunctionDecorationList{
           create<ast::StageDecoration>(ast::PipelineStage::kVertex),
       });
-  mod->AddFunction(foo);
+  builder->AST().Functions().Add(foo);
 
   ASSERT_TRUE(td()->Determine()) << td()->error();
 
-  auto result = inspector()->GetEntryPoints();
-  ASSERT_FALSE(inspector()->has_error()) << inspector()->error();
+  Build([&](Inspector& inspector) {
+    auto result = inspector.GetEntryPoints();
+    ASSERT_FALSE(inspector.has_error()) << inspector.error();
 
-  ASSERT_EQ(1u, result.size());
+    ASSERT_EQ(1u, result.size());
 
-  ASSERT_EQ(1u, result[0].input_variables.size());
-  EXPECT_EQ("in_var", result[0].input_variables[0].name);
-  EXPECT_TRUE(result[0].input_variables[0].has_location_decoration);
-  EXPECT_EQ(0u, result[0].input_variables[0].location_decoration);
-  ASSERT_EQ(1u, result[0].output_variables.size());
-  EXPECT_EQ("out_var", result[0].output_variables[0].name);
-  EXPECT_TRUE(result[0].output_variables[0].has_location_decoration);
-  EXPECT_EQ(1u, result[0].output_variables[0].location_decoration);
+    ASSERT_EQ(1u, result[0].input_variables.size());
+    EXPECT_EQ("in_var", result[0].input_variables[0].name);
+    EXPECT_TRUE(result[0].input_variables[0].has_location_decoration);
+    EXPECT_EQ(0u, result[0].input_variables[0].location_decoration);
+    ASSERT_EQ(1u, result[0].output_variables.size());
+    EXPECT_EQ("out_var", result[0].output_variables[0].name);
+    EXPECT_TRUE(result[0].output_variables[0].has_location_decoration);
+    EXPECT_EQ(1u, result[0].output_variables[0].location_decoration);
+  });
 }
 
 TEST_F(InspectorGetEntryPointTest, RepeatedInOutVariables) {
@@ -911,30 +929,32 @@ TEST_F(InspectorGetEntryPointTest, RepeatedInOutVariables) {
 
   auto* func =
       MakeInOutVariableBodyFunction("func", {{"in_var", "out_var"}}, {});
-  mod->AddFunction(func);
+  builder->AST().Functions().Add(func);
 
   auto* foo = MakeInOutVariableCallerBodyFunction(
       "foo", "func", {{"in_var", "out_var"}},
       ast::FunctionDecorationList{
           create<ast::StageDecoration>(ast::PipelineStage::kVertex),
       });
-  mod->AddFunction(foo);
+  builder->AST().Functions().Add(foo);
 
   ASSERT_TRUE(td()->Determine()) << td()->error();
 
-  auto result = inspector()->GetEntryPoints();
-  ASSERT_FALSE(inspector()->has_error()) << inspector()->error();
+  Build([&](Inspector& inspector) {
+    auto result = inspector.GetEntryPoints();
+    ASSERT_FALSE(inspector.has_error()) << inspector.error();
 
-  ASSERT_EQ(1u, result.size());
+    ASSERT_EQ(1u, result.size());
 
-  ASSERT_EQ(1u, result[0].input_variables.size());
-  EXPECT_EQ("in_var", result[0].input_variables[0].name);
-  EXPECT_TRUE(result[0].input_variables[0].has_location_decoration);
-  EXPECT_EQ(0u, result[0].input_variables[0].location_decoration);
-  ASSERT_EQ(1u, result[0].output_variables.size());
-  EXPECT_EQ("out_var", result[0].output_variables[0].name);
-  EXPECT_TRUE(result[0].output_variables[0].has_location_decoration);
-  EXPECT_EQ(1u, result[0].output_variables[0].location_decoration);
+    ASSERT_EQ(1u, result[0].input_variables.size());
+    EXPECT_EQ("in_var", result[0].input_variables[0].name);
+    EXPECT_TRUE(result[0].input_variables[0].has_location_decoration);
+    EXPECT_EQ(0u, result[0].input_variables[0].location_decoration);
+    ASSERT_EQ(1u, result[0].output_variables.size());
+    EXPECT_EQ("out_var", result[0].output_variables[0].name);
+    EXPECT_TRUE(result[0].output_variables[0].has_location_decoration);
+    EXPECT_EQ(1u, result[0].output_variables[0].location_decoration);
+  });
 }
 
 TEST_F(InspectorGetEntryPointTest, EntryPointMultipleInOutVariables) {
@@ -945,29 +965,31 @@ TEST_F(InspectorGetEntryPointTest, EntryPointMultipleInOutVariables) {
       ast::FunctionDecorationList{
           create<ast::StageDecoration>(ast::PipelineStage::kVertex),
       });
-  mod->AddFunction(foo);
+  builder->AST().Functions().Add(foo);
 
   ASSERT_TRUE(td()->Determine()) << td()->error();
 
-  auto result = inspector()->GetEntryPoints();
-  ASSERT_FALSE(inspector()->has_error()) << inspector()->error();
+  Build([&](Inspector& inspector) {
+    auto result = inspector.GetEntryPoints();
+    ASSERT_FALSE(inspector.has_error()) << inspector.error();
 
-  ASSERT_EQ(1u, result.size());
+    ASSERT_EQ(1u, result.size());
 
-  ASSERT_EQ(2u, result[0].input_variables.size());
-  EXPECT_TRUE(ContainsName(result[0].input_variables, "in_var"));
-  EXPECT_TRUE(ContainsName(result[0].input_variables, "in2_var"));
-  EXPECT_TRUE(result[0].input_variables[0].has_location_decoration);
-  EXPECT_EQ(0u, result[0].input_variables[0].location_decoration);
-  EXPECT_TRUE(result[0].input_variables[1].has_location_decoration);
-  EXPECT_EQ(2u, result[0].input_variables[1].location_decoration);
-  ASSERT_EQ(2u, result[0].output_variables.size());
-  EXPECT_TRUE(ContainsName(result[0].output_variables, "out_var"));
-  EXPECT_TRUE(ContainsName(result[0].output_variables, "out2_var"));
-  EXPECT_TRUE(result[0].output_variables[0].has_location_decoration);
-  EXPECT_EQ(1u, result[0].output_variables[0].location_decoration);
-  EXPECT_TRUE(result[0].output_variables[1].has_location_decoration);
-  EXPECT_EQ(3u, result[0].output_variables[1].location_decoration);
+    ASSERT_EQ(2u, result[0].input_variables.size());
+    EXPECT_TRUE(ContainsName(result[0].input_variables, "in_var"));
+    EXPECT_TRUE(ContainsName(result[0].input_variables, "in2_var"));
+    EXPECT_TRUE(result[0].input_variables[0].has_location_decoration);
+    EXPECT_EQ(0u, result[0].input_variables[0].location_decoration);
+    EXPECT_TRUE(result[0].input_variables[1].has_location_decoration);
+    EXPECT_EQ(2u, result[0].input_variables[1].location_decoration);
+    ASSERT_EQ(2u, result[0].output_variables.size());
+    EXPECT_TRUE(ContainsName(result[0].output_variables, "out_var"));
+    EXPECT_TRUE(ContainsName(result[0].output_variables, "out2_var"));
+    EXPECT_TRUE(result[0].output_variables[0].has_location_decoration);
+    EXPECT_EQ(1u, result[0].output_variables[0].location_decoration);
+    EXPECT_TRUE(result[0].output_variables[1].has_location_decoration);
+    EXPECT_EQ(3u, result[0].output_variables[1].location_decoration);
+  });
 }
 
 TEST_F(InspectorGetEntryPointTest, FunctionMultipleInOutVariables) {
@@ -975,37 +997,39 @@ TEST_F(InspectorGetEntryPointTest, FunctionMultipleInOutVariables) {
 
   auto* func = MakeInOutVariableBodyFunction(
       "func", {{"in_var", "out_var"}, {"in2_var", "out2_var"}}, {});
-  mod->AddFunction(func);
+  builder->AST().Functions().Add(func);
 
   auto* foo = MakeCallerBodyFunction(
       "foo", "func",
       ast::FunctionDecorationList{
           create<ast::StageDecoration>(ast::PipelineStage::kVertex),
       });
-  mod->AddFunction(foo);
+  builder->AST().Functions().Add(foo);
 
   ASSERT_TRUE(td()->Determine()) << td()->error();
 
-  auto result = inspector()->GetEntryPoints();
-  ASSERT_FALSE(inspector()->has_error()) << inspector()->error();
+  Build([&](Inspector& inspector) {
+    auto result = inspector.GetEntryPoints();
+    ASSERT_FALSE(inspector.has_error()) << inspector.error();
 
-  ASSERT_EQ(1u, result.size());
+    ASSERT_EQ(1u, result.size());
 
-  ASSERT_EQ(2u, result[0].input_variables.size());
-  EXPECT_TRUE(ContainsName(result[0].input_variables, "in_var"));
-  EXPECT_TRUE(ContainsName(result[0].input_variables, "in2_var"));
-  EXPECT_TRUE(result[0].input_variables[0].has_location_decoration);
-  EXPECT_EQ(0u, result[0].input_variables[0].location_decoration);
-  EXPECT_TRUE(result[0].input_variables[1].has_location_decoration);
-  EXPECT_EQ(2u, result[0].input_variables[1].location_decoration);
-  ASSERT_EQ(2u, result[0].output_variables.size());
-  ASSERT_EQ(2u, result[0].output_variables.size());
-  EXPECT_TRUE(ContainsName(result[0].output_variables, "out_var"));
-  EXPECT_TRUE(ContainsName(result[0].output_variables, "out2_var"));
-  EXPECT_TRUE(result[0].output_variables[0].has_location_decoration);
-  EXPECT_EQ(1u, result[0].output_variables[0].location_decoration);
-  EXPECT_TRUE(result[0].output_variables[1].has_location_decoration);
-  EXPECT_EQ(3u, result[0].output_variables[1].location_decoration);
+    ASSERT_EQ(2u, result[0].input_variables.size());
+    EXPECT_TRUE(ContainsName(result[0].input_variables, "in_var"));
+    EXPECT_TRUE(ContainsName(result[0].input_variables, "in2_var"));
+    EXPECT_TRUE(result[0].input_variables[0].has_location_decoration);
+    EXPECT_EQ(0u, result[0].input_variables[0].location_decoration);
+    EXPECT_TRUE(result[0].input_variables[1].has_location_decoration);
+    EXPECT_EQ(2u, result[0].input_variables[1].location_decoration);
+    ASSERT_EQ(2u, result[0].output_variables.size());
+    ASSERT_EQ(2u, result[0].output_variables.size());
+    EXPECT_TRUE(ContainsName(result[0].output_variables, "out_var"));
+    EXPECT_TRUE(ContainsName(result[0].output_variables, "out2_var"));
+    EXPECT_TRUE(result[0].output_variables[0].has_location_decoration);
+    EXPECT_EQ(1u, result[0].output_variables[0].location_decoration);
+    EXPECT_TRUE(result[0].output_variables[1].has_location_decoration);
+    EXPECT_EQ(3u, result[0].output_variables[1].location_decoration);
+  });
 }
 
 TEST_F(InspectorGetEntryPointTest, MultipleEntryPointsInOutVariables) {
@@ -1016,45 +1040,48 @@ TEST_F(InspectorGetEntryPointTest, MultipleEntryPointsInOutVariables) {
       ast::FunctionDecorationList{
           create<ast::StageDecoration>(ast::PipelineStage::kVertex),
       });
-  mod->AddFunction(foo);
+  builder->AST().Functions().Add(foo);
 
   auto* bar = MakeInOutVariableBodyFunction(
       "bar", {{"in2_var", "out_var"}},
       ast::FunctionDecorationList{
           create<ast::StageDecoration>(ast::PipelineStage::kCompute),
       });
-  mod->AddFunction(bar);
+  builder->AST().Functions().Add(bar);
 
   ASSERT_TRUE(td()->Determine()) << td()->error();
 
-  // TODO(dsinclair): Update to run the namer transform when available.
+  // TODO(dsinclair): Update to run the namer transform when
+  // available.
 
-  auto result = inspector()->GetEntryPoints();
-  ASSERT_FALSE(inspector()->has_error()) << inspector()->error();
+  Build([&](Inspector& inspector) {
+    auto result = inspector.GetEntryPoints();
+    ASSERT_FALSE(inspector.has_error()) << inspector.error();
 
-  ASSERT_EQ(2u, result.size());
+    ASSERT_EQ(2u, result.size());
 
-  ASSERT_EQ("foo", result[0].name);
-  ASSERT_EQ("foo", result[0].remapped_name);
-  ASSERT_EQ(1u, result[0].input_variables.size());
-  EXPECT_EQ("in_var", result[0].input_variables[0].name);
-  EXPECT_TRUE(result[0].input_variables[0].has_location_decoration);
-  EXPECT_EQ(0u, result[0].input_variables[0].location_decoration);
-  ASSERT_EQ(1u, result[0].output_variables.size());
-  EXPECT_EQ("out2_var", result[0].output_variables[0].name);
-  EXPECT_TRUE(result[0].output_variables[0].has_location_decoration);
-  EXPECT_EQ(3u, result[0].output_variables[0].location_decoration);
+    ASSERT_EQ("foo", result[0].name);
+    ASSERT_EQ("foo", result[0].remapped_name);
+    ASSERT_EQ(1u, result[0].input_variables.size());
+    EXPECT_EQ("in_var", result[0].input_variables[0].name);
+    EXPECT_TRUE(result[0].input_variables[0].has_location_decoration);
+    EXPECT_EQ(0u, result[0].input_variables[0].location_decoration);
+    ASSERT_EQ(1u, result[0].output_variables.size());
+    EXPECT_EQ("out2_var", result[0].output_variables[0].name);
+    EXPECT_TRUE(result[0].output_variables[0].has_location_decoration);
+    EXPECT_EQ(3u, result[0].output_variables[0].location_decoration);
 
-  ASSERT_EQ("bar", result[1].name);
-  ASSERT_EQ("bar", result[1].remapped_name);
-  ASSERT_EQ(1u, result[1].input_variables.size());
-  EXPECT_EQ("in2_var", result[1].input_variables[0].name);
-  EXPECT_TRUE(result[1].input_variables[0].has_location_decoration);
-  EXPECT_EQ(2u, result[1].input_variables[0].location_decoration);
-  ASSERT_EQ(1u, result[1].output_variables.size());
-  EXPECT_EQ("out_var", result[1].output_variables[0].name);
-  EXPECT_TRUE(result[1].output_variables[0].has_location_decoration);
-  EXPECT_EQ(1u, result[1].output_variables[0].location_decoration);
+    ASSERT_EQ("bar", result[1].name);
+    ASSERT_EQ("bar", result[1].remapped_name);
+    ASSERT_EQ(1u, result[1].input_variables.size());
+    EXPECT_EQ("in2_var", result[1].input_variables[0].name);
+    EXPECT_TRUE(result[1].input_variables[0].has_location_decoration);
+    EXPECT_EQ(2u, result[1].input_variables[0].location_decoration);
+    ASSERT_EQ(1u, result[1].output_variables.size());
+    EXPECT_EQ("out_var", result[1].output_variables[0].name);
+    EXPECT_TRUE(result[1].output_variables[0].has_location_decoration);
+    EXPECT_EQ(1u, result[1].output_variables[0].location_decoration);
+  });
 }
 
 TEST_F(InspectorGetEntryPointTest, MultipleEntryPointsSharedInOutVariables) {
@@ -1062,80 +1089,87 @@ TEST_F(InspectorGetEntryPointTest, MultipleEntryPointsSharedInOutVariables) {
 
   auto* func =
       MakeInOutVariableBodyFunction("func", {{"in2_var", "out2_var"}}, {});
-  mod->AddFunction(func);
+  builder->AST().Functions().Add(func);
 
   auto* foo = MakeInOutVariableCallerBodyFunction(
       "foo", "func", {{"in_var", "out_var"}},
       ast::FunctionDecorationList{
           create<ast::StageDecoration>(ast::PipelineStage::kVertex),
       });
-  mod->AddFunction(foo);
+  builder->AST().Functions().Add(foo);
 
   auto* bar = MakeCallerBodyFunction(
       "bar", "func",
       ast::FunctionDecorationList{
           create<ast::StageDecoration>(ast::PipelineStage::kCompute),
       });
-  mod->AddFunction(bar);
+  builder->AST().Functions().Add(bar);
 
   ASSERT_TRUE(td()->Determine()) << td()->error();
 
-  // TODO(dsinclair): Update to run the namer transform when available.
+  // TODO(dsinclair): Update to run the namer transform when
+  // available.
 
-  auto result = inspector()->GetEntryPoints();
-  ASSERT_FALSE(inspector()->has_error()) << inspector()->error();
+  Build([&](Inspector& inspector) {
+    auto result = inspector.GetEntryPoints();
+    ASSERT_FALSE(inspector.has_error()) << inspector.error();
 
-  ASSERT_EQ(2u, result.size());
+    ASSERT_EQ(2u, result.size());
 
-  ASSERT_EQ("foo", result[0].name);
-  ASSERT_EQ("foo", result[0].remapped_name);
-  EXPECT_EQ(2u, result[0].input_variables.size());
-  EXPECT_TRUE(ContainsName(result[0].input_variables, "in_var"));
-  EXPECT_TRUE(ContainsName(result[0].input_variables, "in2_var"));
-  EXPECT_TRUE(result[0].input_variables[0].has_location_decoration);
-  EXPECT_EQ(0u, result[0].input_variables[0].location_decoration);
-  EXPECT_TRUE(result[0].input_variables[1].has_location_decoration);
-  EXPECT_EQ(2u, result[0].input_variables[1].location_decoration);
+    ASSERT_EQ("foo", result[0].name);
+    ASSERT_EQ("foo", result[0].remapped_name);
+    EXPECT_EQ(2u, result[0].input_variables.size());
+    EXPECT_TRUE(ContainsName(result[0].input_variables, "in_var"));
+    EXPECT_TRUE(ContainsName(result[0].input_variables, "in2_var"));
+    EXPECT_TRUE(result[0].input_variables[0].has_location_decoration);
+    EXPECT_EQ(0u, result[0].input_variables[0].location_decoration);
+    EXPECT_TRUE(result[0].input_variables[1].has_location_decoration);
+    EXPECT_EQ(2u, result[0].input_variables[1].location_decoration);
 
-  EXPECT_EQ(2u, result[0].output_variables.size());
-  EXPECT_TRUE(ContainsName(result[0].output_variables, "out_var"));
-  EXPECT_TRUE(ContainsName(result[0].output_variables, "out2_var"));
-  EXPECT_TRUE(result[0].output_variables[0].has_location_decoration);
-  EXPECT_EQ(1u, result[0].output_variables[0].location_decoration);
-  EXPECT_TRUE(result[0].output_variables[0].has_location_decoration);
-  EXPECT_EQ(3u, result[0].output_variables[1].location_decoration);
+    EXPECT_EQ(2u, result[0].output_variables.size());
+    EXPECT_TRUE(ContainsName(result[0].output_variables, "out_var"));
+    EXPECT_TRUE(ContainsName(result[0].output_variables, "out2_var"));
+    EXPECT_TRUE(result[0].output_variables[0].has_location_decoration);
+    EXPECT_EQ(1u, result[0].output_variables[0].location_decoration);
+    EXPECT_TRUE(result[0].output_variables[0].has_location_decoration);
+    EXPECT_EQ(3u, result[0].output_variables[1].location_decoration);
 
-  ASSERT_EQ("bar", result[1].name);
-  ASSERT_EQ("bar", result[1].remapped_name);
-  EXPECT_EQ(1u, result[1].input_variables.size());
-  EXPECT_EQ("in2_var", result[1].input_variables[0].name);
-  EXPECT_TRUE(result[1].input_variables[0].has_location_decoration);
-  EXPECT_EQ(2u, result[1].input_variables[0].location_decoration);
+    ASSERT_EQ("bar", result[1].name);
+    ASSERT_EQ("bar", result[1].remapped_name);
+    EXPECT_EQ(1u, result[1].input_variables.size());
+    EXPECT_EQ("in2_var", result[1].input_variables[0].name);
+    EXPECT_TRUE(result[1].input_variables[0].has_location_decoration);
+    EXPECT_EQ(2u, result[1].input_variables[0].location_decoration);
 
-  EXPECT_EQ(1u, result[1].output_variables.size());
-  EXPECT_EQ("out2_var", result[1].output_variables[0].name);
-  EXPECT_TRUE(result[1].output_variables[0].has_location_decoration);
-  EXPECT_EQ(3u, result[1].output_variables[0].location_decoration);
+    EXPECT_EQ(1u, result[1].output_variables.size());
+    EXPECT_EQ("out2_var", result[1].output_variables[0].name);
+    EXPECT_TRUE(result[1].output_variables[0].has_location_decoration);
+    EXPECT_EQ(3u, result[1].output_variables[0].location_decoration);
+  });
 }
 
 // TODO(rharrison): Reenable once GetRemappedNameForEntryPoint isn't a pass
 // through
 TEST_F(InspectorGetRemappedNameForEntryPointTest, DISABLED_NoFunctions) {
-  auto result = inspector()->GetRemappedNameForEntryPoint("foo");
-  ASSERT_TRUE(inspector()->has_error());
+  Build([&](Inspector& inspector) {
+    auto result = inspector.GetRemappedNameForEntryPoint("foo");
+    ASSERT_TRUE(inspector.has_error());
 
-  EXPECT_EQ("", result);
+    EXPECT_EQ("", result);
+  });
 }
 
 // TODO(rharrison): Reenable once GetRemappedNameForEntryPoint isn't a pass
 // through
 TEST_F(InspectorGetRemappedNameForEntryPointTest, DISABLED_NoEntryPoints) {
-  mod->AddFunction(MakeEmptyBodyFunction("foo", {}));
+  builder->AST().Functions().Add(MakeEmptyBodyFunction("foo", {}));
 
-  auto result = inspector()->GetRemappedNameForEntryPoint("foo");
-  ASSERT_TRUE(inspector()->has_error());
+  Build([&](Inspector& inspector) {
+    auto result = inspector.GetRemappedNameForEntryPoint("foo");
+    ASSERT_TRUE(inspector.has_error());
 
-  EXPECT_EQ("", result);
+    EXPECT_EQ("", result);
+  });
 }
 
 // TODO(rharrison): Reenable once GetRemappedNameForEntryPoint isn't a pass
@@ -1145,14 +1179,17 @@ TEST_F(InspectorGetRemappedNameForEntryPointTest, DISABLED_OneEntryPoint) {
       "foo", ast::FunctionDecorationList{
                  create<ast::StageDecoration>(ast::PipelineStage::kVertex),
              });
-  mod->AddFunction(foo);
+  builder->AST().Functions().Add(foo);
 
-  // TODO(dsinclair): Update to run the namer transform when available.
+  // TODO(dsinclair): Update to run the namer transform when
+  // available.
 
-  auto result = inspector()->GetRemappedNameForEntryPoint("foo");
-  ASSERT_FALSE(inspector()->has_error()) << inspector()->error();
+  Build([&](Inspector& inspector) {
+    auto result = inspector.GetRemappedNameForEntryPoint("foo");
+    ASSERT_FALSE(inspector.has_error()) << inspector.error();
 
-  EXPECT_EQ("foo", result);
+    EXPECT_EQ("foo", result);
+  });
 }
 
 // TODO(rharrison): Reenable once GetRemappedNameForEntryPoint isn't a pass
@@ -1163,26 +1200,29 @@ TEST_F(InspectorGetRemappedNameForEntryPointTest,
       "foo", ast::FunctionDecorationList{
                  create<ast::StageDecoration>(ast::PipelineStage::kVertex),
              });
-  mod->AddFunction(foo);
+  builder->AST().Functions().Add(foo);
 
-  // TODO(dsinclair): Update to run the namer transform when available.
+  // TODO(dsinclair): Update to run the namer transform when
+  // available.
 
   auto* bar = MakeEmptyBodyFunction(
       "bar", ast::FunctionDecorationList{
                  create<ast::StageDecoration>(ast::PipelineStage::kCompute),
              });
-  mod->AddFunction(bar);
+  builder->AST().Functions().Add(bar);
 
-  {
-    auto result = inspector()->GetRemappedNameForEntryPoint("foo");
-    ASSERT_FALSE(inspector()->has_error()) << inspector()->error();
-    EXPECT_EQ("foo", result);
-  }
-  {
-    auto result = inspector()->GetRemappedNameForEntryPoint("bar");
-    ASSERT_FALSE(inspector()->has_error()) << inspector()->error();
-    EXPECT_EQ("bar", result);
-  }
+  Build([&](Inspector& inspector) {
+    {
+      auto result = inspector.GetRemappedNameForEntryPoint("foo");
+      ASSERT_FALSE(inspector.has_error()) << inspector.error();
+      EXPECT_EQ("foo", result);
+    }
+    {
+      auto result = inspector.GetRemappedNameForEntryPoint("bar");
+      ASSERT_FALSE(inspector.has_error()) << inspector.error();
+      EXPECT_EQ("bar", result);
+    }
+  });
 }
 
 TEST_F(InspectorGetConstantIDsTest, Bool) {
@@ -1192,19 +1232,21 @@ TEST_F(InspectorGetConstantIDsTest, Bool) {
   AddConstantID<bool>("bar", 20, ty.bool_, &val_true);
   AddConstantID<bool>("baz", 300, ty.bool_, &val_false);
 
-  auto result = inspector()->GetConstantIDs();
-  ASSERT_EQ(3u, result.size());
+  Build([&](Inspector& inspector) {
+    auto result = inspector.GetConstantIDs();
+    ASSERT_EQ(3u, result.size());
 
-  ASSERT_TRUE(result.find(1) != result.end());
-  EXPECT_TRUE(result[1].IsNull());
+    ASSERT_TRUE(result.find(1) != result.end());
+    EXPECT_TRUE(result[1].IsNull());
 
-  ASSERT_TRUE(result.find(20) != result.end());
-  EXPECT_TRUE(result[20].IsBool());
-  EXPECT_TRUE(result[20].AsBool());
+    ASSERT_TRUE(result.find(20) != result.end());
+    EXPECT_TRUE(result[20].IsBool());
+    EXPECT_TRUE(result[20].AsBool());
 
-  ASSERT_TRUE(result.find(300) != result.end());
-  EXPECT_TRUE(result[300].IsBool());
-  EXPECT_FALSE(result[300].AsBool());
+    ASSERT_TRUE(result.find(300) != result.end());
+    EXPECT_TRUE(result[300].IsBool());
+    EXPECT_FALSE(result[300].AsBool());
+  });
 }
 
 TEST_F(InspectorGetConstantIDsTest, U32) {
@@ -1212,15 +1254,17 @@ TEST_F(InspectorGetConstantIDsTest, U32) {
   AddConstantID<uint32_t>("foo", 1, ty.u32, nullptr);
   AddConstantID<uint32_t>("bar", 20, ty.u32, &val);
 
-  auto result = inspector()->GetConstantIDs();
-  ASSERT_EQ(2u, result.size());
+  Build([&](Inspector& inspector) {
+    auto result = inspector.GetConstantIDs();
+    ASSERT_EQ(2u, result.size());
 
-  ASSERT_TRUE(result.find(1) != result.end());
-  EXPECT_TRUE(result[1].IsNull());
+    ASSERT_TRUE(result.find(1) != result.end());
+    EXPECT_TRUE(result[1].IsNull());
 
-  ASSERT_TRUE(result.find(20) != result.end());
-  EXPECT_TRUE(result[20].IsU32());
-  EXPECT_EQ(42u, result[20].AsU32());
+    ASSERT_TRUE(result.find(20) != result.end());
+    EXPECT_TRUE(result[20].IsU32());
+    EXPECT_EQ(42u, result[20].AsU32());
+  });
 }
 
 TEST_F(InspectorGetConstantIDsTest, I32) {
@@ -1230,19 +1274,21 @@ TEST_F(InspectorGetConstantIDsTest, I32) {
   AddConstantID<int32_t>("bar", 20, ty.i32, &val_neg);
   AddConstantID<int32_t>("baz", 300, ty.i32, &val_pos);
 
-  auto result = inspector()->GetConstantIDs();
-  ASSERT_EQ(3u, result.size());
+  Build([&](Inspector& inspector) {
+    auto result = inspector.GetConstantIDs();
+    ASSERT_EQ(3u, result.size());
 
-  ASSERT_TRUE(result.find(1) != result.end());
-  EXPECT_TRUE(result[1].IsNull());
+    ASSERT_TRUE(result.find(1) != result.end());
+    EXPECT_TRUE(result[1].IsNull());
 
-  ASSERT_TRUE(result.find(20) != result.end());
-  EXPECT_TRUE(result[20].IsI32());
-  EXPECT_EQ(-42, result[20].AsI32());
+    ASSERT_TRUE(result.find(20) != result.end());
+    EXPECT_TRUE(result[20].IsI32());
+    EXPECT_EQ(-42, result[20].AsI32());
 
-  ASSERT_TRUE(result.find(300) != result.end());
-  EXPECT_TRUE(result[300].IsI32());
-  EXPECT_EQ(42, result[300].AsI32());
+    ASSERT_TRUE(result.find(300) != result.end());
+    EXPECT_TRUE(result[300].IsI32());
+    EXPECT_EQ(42, result[300].AsI32());
+  });
 }
 
 TEST_F(InspectorGetConstantIDsTest, Float) {
@@ -1254,55 +1300,61 @@ TEST_F(InspectorGetConstantIDsTest, Float) {
   AddConstantID<float>("baz", 300, ty.f32, &val_neg);
   AddConstantID<float>("x", 4000, ty.f32, &val_pos);
 
-  auto result = inspector()->GetConstantIDs();
-  ASSERT_EQ(4u, result.size());
+  Build([&](Inspector& inspector) {
+    auto result = inspector.GetConstantIDs();
+    ASSERT_EQ(4u, result.size());
 
-  ASSERT_TRUE(result.find(1) != result.end());
-  EXPECT_TRUE(result[1].IsNull());
+    ASSERT_TRUE(result.find(1) != result.end());
+    EXPECT_TRUE(result[1].IsNull());
 
-  ASSERT_TRUE(result.find(20) != result.end());
-  EXPECT_TRUE(result[20].IsFloat());
-  EXPECT_FLOAT_EQ(0.0, result[20].AsFloat());
+    ASSERT_TRUE(result.find(20) != result.end());
+    EXPECT_TRUE(result[20].IsFloat());
+    EXPECT_FLOAT_EQ(0.0, result[20].AsFloat());
 
-  ASSERT_TRUE(result.find(300) != result.end());
-  EXPECT_TRUE(result[300].IsFloat());
-  EXPECT_FLOAT_EQ(-10.0, result[300].AsFloat());
+    ASSERT_TRUE(result.find(300) != result.end());
+    EXPECT_TRUE(result[300].IsFloat());
+    EXPECT_FLOAT_EQ(-10.0, result[300].AsFloat());
 
-  ASSERT_TRUE(result.find(4000) != result.end());
-  EXPECT_TRUE(result[4000].IsFloat());
-  EXPECT_FLOAT_EQ(15.0, result[4000].AsFloat());
+    ASSERT_TRUE(result.find(4000) != result.end());
+    EXPECT_TRUE(result[4000].IsFloat());
+    EXPECT_FLOAT_EQ(15.0, result[4000].AsFloat());
+  });
 }
 
 TEST_F(InspectorGetUniformBufferResourceBindingsTest, MissingEntryPoint) {
-  auto result = inspector()->GetUniformBufferResourceBindings("ep_func");
-  ASSERT_TRUE(inspector()->has_error());
-  std::string error = inspector()->error();
-  EXPECT_TRUE(error.find("not found") != std::string::npos);
+  Build([&](Inspector& inspector) {
+    auto result = inspector.GetUniformBufferResourceBindings("ep_func");
+    ASSERT_TRUE(inspector.has_error());
+    std::string error = inspector.error();
+    EXPECT_TRUE(error.find("not found") != std::string::npos);
+  });
 }
 
 TEST_F(InspectorGetUniformBufferResourceBindingsTest, NonEntryPointFunc) {
   type::Struct* foo_struct_type;
-  std::unique_ptr<type::AccessControl> foo_control_type;
+  type::AccessControl* foo_control_type;
   std::tie(foo_struct_type, foo_control_type) =
       MakeUniformBufferTypes("foo_type", {{ty.i32, 0}});
-  AddUniformBuffer("foo_ub", foo_control_type.get(), 0, 0);
+  AddUniformBuffer("foo_ub", foo_control_type, 0, 0);
 
   auto* ub_func = MakeStructVariableReferenceBodyFunction("ub_func", "foo_ub",
                                                           {{0, ty.i32}});
-  mod->AddFunction(ub_func);
+  builder->AST().Functions().Add(ub_func);
 
   auto* ep_func = MakeCallerBodyFunction(
       "ep_func", "ub_func",
       ast::FunctionDecorationList{
           create<ast::StageDecoration>(ast::PipelineStage::kVertex),
       });
-  mod->AddFunction(ep_func);
+  builder->AST().Functions().Add(ep_func);
 
   ASSERT_TRUE(td()->Determine()) << td()->error();
 
-  auto result = inspector()->GetUniformBufferResourceBindings("ub_func");
-  std::string error = inspector()->error();
-  EXPECT_TRUE(error.find("not an entry point") != std::string::npos);
+  Build([&](Inspector& inspector) {
+    auto result = inspector.GetUniformBufferResourceBindings("ub_func");
+    std::string error = inspector.error();
+    EXPECT_TRUE(error.find("not an entry point") != std::string::npos);
+  });
 }
 
 TEST_F(InspectorGetUniformBufferResourceBindingsTest, MissingBlockDeco) {
@@ -1317,94 +1369,100 @@ TEST_F(InspectorGetUniformBufferResourceBindingsTest, MissingBlockDeco) {
 
   auto* ub_func = MakeStructVariableReferenceBodyFunction("ub_func", "foo_ub",
                                                           {{0, ty.i32}});
-  mod->AddFunction(ub_func);
+  builder->AST().Functions().Add(ub_func);
 
   auto* ep_func = MakeCallerBodyFunction(
       "ep_func", "ub_func",
       ast::FunctionDecorationList{
           create<ast::StageDecoration>(ast::PipelineStage::kVertex),
       });
-  mod->AddFunction(ep_func);
+  builder->AST().Functions().Add(ep_func);
 
   ASSERT_TRUE(td()->Determine()) << td()->error();
 
-  auto result = inspector()->GetUniformBufferResourceBindings("ep_func");
-  ASSERT_FALSE(inspector()->has_error()) << inspector()->error();
-  EXPECT_EQ(0u, result.size());
+  Build([&](Inspector& inspector) {
+    auto result = inspector.GetUniformBufferResourceBindings("ep_func");
+    ASSERT_FALSE(inspector.has_error()) << inspector.error();
+    EXPECT_EQ(0u, result.size());
+  });
 }
 
 TEST_F(InspectorGetUniformBufferResourceBindingsTest, Simple) {
   type::Struct* foo_struct_type;
-  std::unique_ptr<type::AccessControl> foo_control_type;
+  type::AccessControl* foo_control_type;
   std::tie(foo_struct_type, foo_control_type) =
       MakeUniformBufferTypes("foo_type", {{ty.i32, 0}});
-  AddUniformBuffer("foo_ub", foo_control_type.get(), 0, 0);
+  AddUniformBuffer("foo_ub", foo_control_type, 0, 0);
 
   auto* ub_func = MakeStructVariableReferenceBodyFunction("ub_func", "foo_ub",
                                                           {{0, ty.i32}});
-  mod->AddFunction(ub_func);
+  builder->AST().Functions().Add(ub_func);
 
   auto* ep_func = MakeCallerBodyFunction(
       "ep_func", "ub_func",
       ast::FunctionDecorationList{
           create<ast::StageDecoration>(ast::PipelineStage::kVertex),
       });
-  mod->AddFunction(ep_func);
+  builder->AST().Functions().Add(ep_func);
 
   ASSERT_TRUE(td()->Determine()) << td()->error();
 
-  auto result = inspector()->GetUniformBufferResourceBindings("ep_func");
-  ASSERT_FALSE(inspector()->has_error()) << inspector()->error();
-  ASSERT_EQ(1u, result.size());
+  Build([&](Inspector& inspector) {
+    auto result = inspector.GetUniformBufferResourceBindings("ep_func");
+    ASSERT_FALSE(inspector.has_error()) << inspector.error();
+    ASSERT_EQ(1u, result.size());
 
-  EXPECT_EQ(0u, result[0].bind_group);
-  EXPECT_EQ(0u, result[0].binding);
-  EXPECT_EQ(16u, result[0].min_buffer_binding_size);
+    EXPECT_EQ(0u, result[0].bind_group);
+    EXPECT_EQ(0u, result[0].binding);
+    EXPECT_EQ(16u, result[0].min_buffer_binding_size);
+  });
 }
 
 TEST_F(InspectorGetUniformBufferResourceBindingsTest, MultipleMembers) {
   type::Struct* foo_struct_type;
-  std::unique_ptr<type::AccessControl> foo_control_type;
+  type::AccessControl* foo_control_type;
   std::tie(foo_struct_type, foo_control_type) = MakeUniformBufferTypes(
       "foo_type", {{ty.i32, 0}, {ty.u32, 4}, {ty.f32, 8}});
-  AddUniformBuffer("foo_ub", foo_control_type.get(), 0, 0);
+  AddUniformBuffer("foo_ub", foo_control_type, 0, 0);
 
   auto* ub_func = MakeStructVariableReferenceBodyFunction(
       "ub_func", "foo_ub", {{0, ty.i32}, {1, ty.u32}, {2, ty.f32}});
-  mod->AddFunction(ub_func);
+  builder->AST().Functions().Add(ub_func);
 
   auto* ep_func = MakeCallerBodyFunction(
       "ep_func", "ub_func",
       ast::FunctionDecorationList{
           create<ast::StageDecoration>(ast::PipelineStage::kVertex),
       });
-  mod->AddFunction(ep_func);
+  builder->AST().Functions().Add(ep_func);
 
   ASSERT_TRUE(td()->Determine()) << td()->error();
 
-  auto result = inspector()->GetUniformBufferResourceBindings("ep_func");
-  ASSERT_FALSE(inspector()->has_error()) << inspector()->error();
-  ASSERT_EQ(1u, result.size());
+  Build([&](Inspector& inspector) {
+    auto result = inspector.GetUniformBufferResourceBindings("ep_func");
+    ASSERT_FALSE(inspector.has_error()) << inspector.error();
+    ASSERT_EQ(1u, result.size());
 
-  EXPECT_EQ(0u, result[0].bind_group);
-  EXPECT_EQ(0u, result[0].binding);
-  EXPECT_EQ(16u, result[0].min_buffer_binding_size);
+    EXPECT_EQ(0u, result[0].bind_group);
+    EXPECT_EQ(0u, result[0].binding);
+    EXPECT_EQ(16u, result[0].min_buffer_binding_size);
+  });
 }
 
 TEST_F(InspectorGetUniformBufferResourceBindingsTest, MultipleUniformBuffers) {
   type::Struct* ub_struct_type;
-  std::unique_ptr<type::AccessControl> ub_control_type;
+  type::AccessControl* ub_control_type;
   std::tie(ub_struct_type, ub_control_type) = MakeUniformBufferTypes(
       "ub_type", {{ty.i32, 0}, {ty.u32, 4}, {ty.f32, 8}});
-  AddUniformBuffer("ub_foo", ub_control_type.get(), 0, 0);
-  AddUniformBuffer("ub_bar", ub_control_type.get(), 0, 1);
-  AddUniformBuffer("ub_baz", ub_control_type.get(), 2, 0);
+  AddUniformBuffer("ub_foo", ub_control_type, 0, 0);
+  AddUniformBuffer("ub_bar", ub_control_type, 0, 1);
+  AddUniformBuffer("ub_baz", ub_control_type, 2, 0);
 
   auto AddReferenceFunc = [this](const std::string& func_name,
                                  const std::string& var_name) {
     auto* ub_func = MakeStructVariableReferenceBodyFunction(
         func_name, var_name, {{0, ty.i32}, {1, ty.u32}, {2, ty.f32}});
-    mod->AddFunction(ub_func);
+    builder->AST().Functions().Add(ub_func);
   };
   AddReferenceFunc("ub_foo_func", "ub_foo");
   AddReferenceFunc("ub_bar_func", "ub_bar");
@@ -1422,128 +1480,136 @@ TEST_F(InspectorGetUniformBufferResourceBindingsTest, MultipleUniformBuffers) {
            ast::FunctionDecorationList{
                create<ast::StageDecoration>(ast::PipelineStage::kVertex),
            });
-  mod->AddFunction(func);
+  builder->AST().Functions().Add(func);
 
   ASSERT_TRUE(td()->Determine()) << td()->error();
 
-  auto result = inspector()->GetUniformBufferResourceBindings("ep_func");
-  ASSERT_FALSE(inspector()->has_error()) << inspector()->error();
-  ASSERT_EQ(3u, result.size());
+  Build([&](Inspector& inspector) {
+    auto result = inspector.GetUniformBufferResourceBindings("ep_func");
+    ASSERT_FALSE(inspector.has_error()) << inspector.error();
+    ASSERT_EQ(3u, result.size());
 
-  EXPECT_EQ(0u, result[0].bind_group);
-  EXPECT_EQ(0u, result[0].binding);
-  EXPECT_EQ(16u, result[0].min_buffer_binding_size);
+    EXPECT_EQ(0u, result[0].bind_group);
+    EXPECT_EQ(0u, result[0].binding);
+    EXPECT_EQ(16u, result[0].min_buffer_binding_size);
 
-  EXPECT_EQ(0u, result[1].bind_group);
-  EXPECT_EQ(1u, result[1].binding);
-  EXPECT_EQ(16u, result[1].min_buffer_binding_size);
+    EXPECT_EQ(0u, result[1].bind_group);
+    EXPECT_EQ(1u, result[1].binding);
+    EXPECT_EQ(16u, result[1].min_buffer_binding_size);
 
-  EXPECT_EQ(2u, result[2].bind_group);
-  EXPECT_EQ(0u, result[2].binding);
-  EXPECT_EQ(16u, result[2].min_buffer_binding_size);
+    EXPECT_EQ(2u, result[2].bind_group);
+    EXPECT_EQ(0u, result[2].binding);
+    EXPECT_EQ(16u, result[2].min_buffer_binding_size);
+  });
 }
 
 TEST_F(InspectorGetUniformBufferResourceBindingsTest, ContainingArray) {
   type::Struct* foo_struct_type;
-  std::unique_ptr<type::AccessControl> foo_control_type;
+  type::AccessControl* foo_control_type;
   std::tie(foo_struct_type, foo_control_type) =
       MakeUniformBufferTypes("foo_type", {{ty.i32, 0}, {u32_array_type(4), 4}});
-  AddUniformBuffer("foo_ub", foo_control_type.get(), 0, 0);
+  AddUniformBuffer("foo_ub", foo_control_type, 0, 0);
 
   auto* ub_func = MakeStructVariableReferenceBodyFunction("ub_func", "foo_ub",
                                                           {{0, ty.i32}});
-  mod->AddFunction(ub_func);
+  builder->AST().Functions().Add(ub_func);
 
   auto* ep_func = MakeCallerBodyFunction(
       "ep_func", "ub_func",
       ast::FunctionDecorationList{
           create<ast::StageDecoration>(ast::PipelineStage::kVertex),
       });
-  mod->AddFunction(ep_func);
+  builder->AST().Functions().Add(ep_func);
 
   ASSERT_TRUE(td()->Determine()) << td()->error();
 
-  auto result = inspector()->GetUniformBufferResourceBindings("ep_func");
-  ASSERT_FALSE(inspector()->has_error()) << inspector()->error();
-  ASSERT_EQ(1u, result.size());
+  Build([&](Inspector& inspector) {
+    auto result = inspector.GetUniformBufferResourceBindings("ep_func");
+    ASSERT_FALSE(inspector.has_error()) << inspector.error();
+    ASSERT_EQ(1u, result.size());
 
-  EXPECT_EQ(0u, result[0].bind_group);
-  EXPECT_EQ(0u, result[0].binding);
-  EXPECT_EQ(32u, result[0].min_buffer_binding_size);
+    EXPECT_EQ(0u, result[0].bind_group);
+    EXPECT_EQ(0u, result[0].binding);
+    EXPECT_EQ(32u, result[0].min_buffer_binding_size);
+  });
 }
 
 TEST_F(InspectorGetStorageBufferResourceBindingsTest, Simple) {
   type::Struct* foo_struct_type;
-  std::unique_ptr<type::AccessControl> foo_control_type;
+  type::AccessControl* foo_control_type;
   std::tie(foo_struct_type, foo_control_type) =
       MakeStorageBufferTypes("foo_type", {{ty.i32, 0}});
-  AddStorageBuffer("foo_sb", foo_control_type.get(), 0, 0);
+  AddStorageBuffer("foo_sb", foo_control_type, 0, 0);
 
   auto* sb_func = MakeStructVariableReferenceBodyFunction("sb_func", "foo_sb",
                                                           {{0, ty.i32}});
-  mod->AddFunction(sb_func);
+  builder->AST().Functions().Add(sb_func);
 
   auto* ep_func = MakeCallerBodyFunction(
       "ep_func", "sb_func",
       ast::FunctionDecorationList{
           create<ast::StageDecoration>(ast::PipelineStage::kVertex),
       });
-  mod->AddFunction(ep_func);
+  builder->AST().Functions().Add(ep_func);
 
   ASSERT_TRUE(td()->Determine()) << td()->error();
 
-  auto result = inspector()->GetStorageBufferResourceBindings("ep_func");
-  ASSERT_FALSE(inspector()->has_error()) << inspector()->error();
-  ASSERT_EQ(1u, result.size());
+  Build([&](Inspector& inspector) {
+    auto result = inspector.GetStorageBufferResourceBindings("ep_func");
+    ASSERT_FALSE(inspector.has_error()) << inspector.error();
+    ASSERT_EQ(1u, result.size());
 
-  EXPECT_EQ(0u, result[0].bind_group);
-  EXPECT_EQ(0u, result[0].binding);
-  EXPECT_EQ(4u, result[0].min_buffer_binding_size);
+    EXPECT_EQ(0u, result[0].bind_group);
+    EXPECT_EQ(0u, result[0].binding);
+    EXPECT_EQ(4u, result[0].min_buffer_binding_size);
+  });
 }
 
 TEST_F(InspectorGetStorageBufferResourceBindingsTest, MultipleMembers) {
   type::Struct* foo_struct_type;
-  std::unique_ptr<type::AccessControl> foo_control_type;
+  type::AccessControl* foo_control_type;
   std::tie(foo_struct_type, foo_control_type) = MakeStorageBufferTypes(
       "foo_type", {{ty.i32, 0}, {ty.u32, 4}, {ty.f32, 8}});
-  AddStorageBuffer("foo_sb", foo_control_type.get(), 0, 0);
+  AddStorageBuffer("foo_sb", foo_control_type, 0, 0);
 
   auto* sb_func = MakeStructVariableReferenceBodyFunction(
       "sb_func", "foo_sb", {{0, ty.i32}, {1, ty.u32}, {2, ty.f32}});
-  mod->AddFunction(sb_func);
+  builder->AST().Functions().Add(sb_func);
 
   auto* ep_func = MakeCallerBodyFunction(
       "ep_func", "sb_func",
       ast::FunctionDecorationList{
           create<ast::StageDecoration>(ast::PipelineStage::kVertex),
       });
-  mod->AddFunction(ep_func);
+  builder->AST().Functions().Add(ep_func);
 
   ASSERT_TRUE(td()->Determine()) << td()->error();
 
-  auto result = inspector()->GetStorageBufferResourceBindings("ep_func");
-  ASSERT_FALSE(inspector()->has_error()) << inspector()->error();
-  ASSERT_EQ(1u, result.size());
+  Build([&](Inspector& inspector) {
+    auto result = inspector.GetStorageBufferResourceBindings("ep_func");
+    ASSERT_FALSE(inspector.has_error()) << inspector.error();
+    ASSERT_EQ(1u, result.size());
 
-  EXPECT_EQ(0u, result[0].bind_group);
-  EXPECT_EQ(0u, result[0].binding);
-  EXPECT_EQ(12u, result[0].min_buffer_binding_size);
+    EXPECT_EQ(0u, result[0].bind_group);
+    EXPECT_EQ(0u, result[0].binding);
+    EXPECT_EQ(12u, result[0].min_buffer_binding_size);
+  });
 }
 
 TEST_F(InspectorGetStorageBufferResourceBindingsTest, MultipleStorageBuffers) {
   type::Struct* sb_struct_type;
-  std::unique_ptr<type::AccessControl> sb_control_type;
+  type::AccessControl* sb_control_type;
   std::tie(sb_struct_type, sb_control_type) = MakeStorageBufferTypes(
       "sb_type", {{ty.i32, 0}, {ty.u32, 4}, {ty.f32, 8}});
-  AddStorageBuffer("sb_foo", sb_control_type.get(), 0, 0);
-  AddStorageBuffer("sb_bar", sb_control_type.get(), 0, 1);
-  AddStorageBuffer("sb_baz", sb_control_type.get(), 2, 0);
+  AddStorageBuffer("sb_foo", sb_control_type, 0, 0);
+  AddStorageBuffer("sb_bar", sb_control_type, 0, 1);
+  AddStorageBuffer("sb_baz", sb_control_type, 2, 0);
 
   auto AddReferenceFunc = [this](const std::string& func_name,
                                  const std::string& var_name) {
     auto* sb_func = MakeStructVariableReferenceBodyFunction(
         func_name, var_name, {{0, ty.i32}, {1, ty.u32}, {2, ty.f32}});
-    mod->AddFunction(sb_func);
+    builder->AST().Functions().Add(sb_func);
   };
   AddReferenceFunc("sb_foo_func", "sb_foo");
   AddReferenceFunc("sb_bar_func", "sb_bar");
@@ -1564,155 +1630,164 @@ TEST_F(InspectorGetStorageBufferResourceBindingsTest, MultipleStorageBuffers) {
            ast::FunctionDecorationList{
                create<ast::StageDecoration>(ast::PipelineStage::kVertex),
            });
-  mod->AddFunction(func);
+  builder->AST().Functions().Add(func);
 
   ASSERT_TRUE(td()->Determine()) << td()->error();
 
-  auto result = inspector()->GetStorageBufferResourceBindings("ep_func");
-  ASSERT_FALSE(inspector()->has_error()) << inspector()->error();
-  ASSERT_EQ(3u, result.size());
+  Build([&](Inspector& inspector) {
+    auto result = inspector.GetStorageBufferResourceBindings("ep_func");
+    ASSERT_FALSE(inspector.has_error()) << inspector.error();
+    ASSERT_EQ(3u, result.size());
 
-  EXPECT_EQ(0u, result[0].bind_group);
-  EXPECT_EQ(0u, result[0].binding);
-  EXPECT_EQ(12u, result[0].min_buffer_binding_size);
+    EXPECT_EQ(0u, result[0].bind_group);
+    EXPECT_EQ(0u, result[0].binding);
+    EXPECT_EQ(12u, result[0].min_buffer_binding_size);
 
-  EXPECT_EQ(0u, result[1].bind_group);
-  EXPECT_EQ(1u, result[1].binding);
-  EXPECT_EQ(12u, result[1].min_buffer_binding_size);
+    EXPECT_EQ(0u, result[1].bind_group);
+    EXPECT_EQ(1u, result[1].binding);
+    EXPECT_EQ(12u, result[1].min_buffer_binding_size);
 
-  EXPECT_EQ(2u, result[2].bind_group);
-  EXPECT_EQ(0u, result[2].binding);
-  EXPECT_EQ(12u, result[2].min_buffer_binding_size);
+    EXPECT_EQ(2u, result[2].bind_group);
+    EXPECT_EQ(0u, result[2].binding);
+    EXPECT_EQ(12u, result[2].min_buffer_binding_size);
+  });
 }
 
 TEST_F(InspectorGetStorageBufferResourceBindingsTest, ContainingArray) {
   type::Struct* foo_struct_type;
-  std::unique_ptr<type::AccessControl> foo_control_type;
+  type::AccessControl* foo_control_type;
   std::tie(foo_struct_type, foo_control_type) =
       MakeStorageBufferTypes("foo_type", {{ty.i32, 0}, {u32_array_type(4), 4}});
-  AddStorageBuffer("foo_sb", foo_control_type.get(), 0, 0);
+  AddStorageBuffer("foo_sb", foo_control_type, 0, 0);
 
   auto* sb_func = MakeStructVariableReferenceBodyFunction("sb_func", "foo_sb",
                                                           {{0, ty.i32}});
-  mod->AddFunction(sb_func);
+  builder->AST().Functions().Add(sb_func);
 
   auto* ep_func = MakeCallerBodyFunction(
       "ep_func", "sb_func",
       ast::FunctionDecorationList{
           create<ast::StageDecoration>(ast::PipelineStage::kVertex),
       });
-  mod->AddFunction(ep_func);
+  builder->AST().Functions().Add(ep_func);
 
   ASSERT_TRUE(td()->Determine()) << td()->error();
 
-  auto result = inspector()->GetStorageBufferResourceBindings("ep_func");
-  ASSERT_FALSE(inspector()->has_error()) << inspector()->error();
-  ASSERT_EQ(1u, result.size());
+  Build([&](Inspector& inspector) {
+    auto result = inspector.GetStorageBufferResourceBindings("ep_func");
+    ASSERT_FALSE(inspector.has_error()) << inspector.error();
+    ASSERT_EQ(1u, result.size());
 
-  EXPECT_EQ(0u, result[0].bind_group);
-  EXPECT_EQ(0u, result[0].binding);
-  EXPECT_EQ(20u, result[0].min_buffer_binding_size);
+    EXPECT_EQ(0u, result[0].bind_group);
+    EXPECT_EQ(0u, result[0].binding);
+    EXPECT_EQ(20u, result[0].min_buffer_binding_size);
+  });
 }
 
 TEST_F(InspectorGetStorageBufferResourceBindingsTest, ContainingRuntimeArray) {
   type::Struct* foo_struct_type;
-  std::unique_ptr<type::AccessControl> foo_control_type;
+  type::AccessControl* foo_control_type;
   std::tie(foo_struct_type, foo_control_type) =
       MakeStorageBufferTypes("foo_type", {{ty.i32, 0}, {u32_array_type(0), 4}});
-  AddStorageBuffer("foo_sb", foo_control_type.get(), 0, 0);
+  AddStorageBuffer("foo_sb", foo_control_type, 0, 0);
 
   auto* sb_func = MakeStructVariableReferenceBodyFunction("sb_func", "foo_sb",
                                                           {{0, ty.i32}});
-  mod->AddFunction(sb_func);
+  builder->AST().Functions().Add(sb_func);
 
   auto* ep_func = MakeCallerBodyFunction(
       "ep_func", "sb_func",
       ast::FunctionDecorationList{
           create<ast::StageDecoration>(ast::PipelineStage::kVertex),
       });
-  mod->AddFunction(ep_func);
+  builder->AST().Functions().Add(ep_func);
 
   ASSERT_TRUE(td()->Determine()) << td()->error();
 
-  auto result = inspector()->GetStorageBufferResourceBindings("ep_func");
-  ASSERT_FALSE(inspector()->has_error()) << inspector()->error();
-  ASSERT_EQ(1u, result.size());
+  Build([&](Inspector& inspector) {
+    auto result = inspector.GetStorageBufferResourceBindings("ep_func");
+    ASSERT_FALSE(inspector.has_error()) << inspector.error();
+    ASSERT_EQ(1u, result.size());
 
-  EXPECT_EQ(0u, result[0].bind_group);
-  EXPECT_EQ(0u, result[0].binding);
-  EXPECT_EQ(8u, result[0].min_buffer_binding_size);
+    EXPECT_EQ(0u, result[0].bind_group);
+    EXPECT_EQ(0u, result[0].binding);
+    EXPECT_EQ(8u, result[0].min_buffer_binding_size);
+  });
 }
 
 TEST_F(InspectorGetStorageBufferResourceBindingsTest, SkipReadOnly) {
   type::Struct* foo_struct_type;
-  std::unique_ptr<type::AccessControl> foo_control_type;
+  type::AccessControl* foo_control_type;
   std::tie(foo_struct_type, foo_control_type) =
       MakeReadOnlyStorageBufferTypes("foo_type", {{ty.i32, 0}});
-  AddStorageBuffer("foo_sb", foo_control_type.get(), 0, 0);
+  AddStorageBuffer("foo_sb", foo_control_type, 0, 0);
 
   auto* sb_func = MakeStructVariableReferenceBodyFunction("sb_func", "foo_sb",
                                                           {{0, ty.i32}});
-  mod->AddFunction(sb_func);
+  builder->AST().Functions().Add(sb_func);
 
   auto* ep_func = MakeCallerBodyFunction(
       "ep_func", "sb_func",
       ast::FunctionDecorationList{
           create<ast::StageDecoration>(ast::PipelineStage::kVertex),
       });
-  mod->AddFunction(ep_func);
+  builder->AST().Functions().Add(ep_func);
 
   ASSERT_TRUE(td()->Determine()) << td()->error();
 
-  auto result = inspector()->GetStorageBufferResourceBindings("ep_func");
-  ASSERT_FALSE(inspector()->has_error()) << inspector()->error();
-  ASSERT_EQ(0u, result.size());
+  Build([&](Inspector& inspector) {
+    auto result = inspector.GetStorageBufferResourceBindings("ep_func");
+    ASSERT_FALSE(inspector.has_error()) << inspector.error();
+    ASSERT_EQ(0u, result.size());
+  });
 }
 
 TEST_F(InspectorGetReadOnlyStorageBufferResourceBindingsTest, Simple) {
   type::Struct* foo_struct_type;
-  std::unique_ptr<type::AccessControl> foo_control_type;
+  type::AccessControl* foo_control_type;
   std::tie(foo_struct_type, foo_control_type) =
       MakeReadOnlyStorageBufferTypes("foo_type", {{ty.i32, 0}});
-  AddStorageBuffer("foo_sb", foo_control_type.get(), 0, 0);
+  AddStorageBuffer("foo_sb", foo_control_type, 0, 0);
 
   auto* sb_func = MakeStructVariableReferenceBodyFunction("sb_func", "foo_sb",
                                                           {{0, ty.i32}});
-  mod->AddFunction(sb_func);
+  builder->AST().Functions().Add(sb_func);
 
   auto* ep_func = MakeCallerBodyFunction(
       "ep_func", "sb_func",
       ast::FunctionDecorationList{
           create<ast::StageDecoration>(ast::PipelineStage::kVertex),
       });
-  mod->AddFunction(ep_func);
+  builder->AST().Functions().Add(ep_func);
 
   ASSERT_TRUE(td()->Determine()) << td()->error();
 
-  auto result =
-      inspector()->GetReadOnlyStorageBufferResourceBindings("ep_func");
-  ASSERT_FALSE(inspector()->has_error()) << inspector()->error();
-  ASSERT_EQ(1u, result.size());
+  Build([&](Inspector& inspector) {
+    auto result = inspector.GetReadOnlyStorageBufferResourceBindings("ep_func");
+    ASSERT_FALSE(inspector.has_error()) << inspector.error();
+    ASSERT_EQ(1u, result.size());
 
-  EXPECT_EQ(0u, result[0].bind_group);
-  EXPECT_EQ(0u, result[0].binding);
-  EXPECT_EQ(4u, result[0].min_buffer_binding_size);
+    EXPECT_EQ(0u, result[0].bind_group);
+    EXPECT_EQ(0u, result[0].binding);
+    EXPECT_EQ(4u, result[0].min_buffer_binding_size);
+  });
 }
 
 TEST_F(InspectorGetReadOnlyStorageBufferResourceBindingsTest,
        MultipleStorageBuffers) {
   type::Struct* sb_struct_type;
-  std::unique_ptr<type::AccessControl> sb_control_type;
+  type::AccessControl* sb_control_type;
   std::tie(sb_struct_type, sb_control_type) = MakeReadOnlyStorageBufferTypes(
       "sb_type", {{ty.i32, 0}, {ty.u32, 4}, {ty.f32, 8}});
-  AddStorageBuffer("sb_foo", sb_control_type.get(), 0, 0);
-  AddStorageBuffer("sb_bar", sb_control_type.get(), 0, 1);
-  AddStorageBuffer("sb_baz", sb_control_type.get(), 2, 0);
+  AddStorageBuffer("sb_foo", sb_control_type, 0, 0);
+  AddStorageBuffer("sb_bar", sb_control_type, 0, 1);
+  AddStorageBuffer("sb_baz", sb_control_type, 2, 0);
 
   auto AddReferenceFunc = [this](const std::string& func_name,
                                  const std::string& var_name) {
     auto* sb_func = MakeStructVariableReferenceBodyFunction(
         func_name, var_name, {{0, ty.i32}, {1, ty.u32}, {2, ty.f32}});
-    mod->AddFunction(sb_func);
+    builder->AST().Functions().Add(sb_func);
   };
   AddReferenceFunc("sb_foo_func", "sb_foo");
   AddReferenceFunc("sb_bar_func", "sb_bar");
@@ -1733,119 +1808,123 @@ TEST_F(InspectorGetReadOnlyStorageBufferResourceBindingsTest,
            ast::FunctionDecorationList{
                create<ast::StageDecoration>(ast::PipelineStage::kVertex),
            });
-  mod->AddFunction(func);
+  builder->AST().Functions().Add(func);
 
   ASSERT_TRUE(td()->Determine()) << td()->error();
 
-  auto result =
-      inspector()->GetReadOnlyStorageBufferResourceBindings("ep_func");
-  ASSERT_FALSE(inspector()->has_error()) << inspector()->error();
-  ASSERT_EQ(3u, result.size());
+  Build([&](Inspector& inspector) {
+    auto result = inspector.GetReadOnlyStorageBufferResourceBindings("ep_func");
+    ASSERT_FALSE(inspector.has_error()) << inspector.error();
+    ASSERT_EQ(3u, result.size());
 
-  EXPECT_EQ(0u, result[0].bind_group);
-  EXPECT_EQ(0u, result[0].binding);
-  EXPECT_EQ(12u, result[0].min_buffer_binding_size);
+    EXPECT_EQ(0u, result[0].bind_group);
+    EXPECT_EQ(0u, result[0].binding);
+    EXPECT_EQ(12u, result[0].min_buffer_binding_size);
 
-  EXPECT_EQ(0u, result[1].bind_group);
-  EXPECT_EQ(1u, result[1].binding);
-  EXPECT_EQ(12u, result[1].min_buffer_binding_size);
+    EXPECT_EQ(0u, result[1].bind_group);
+    EXPECT_EQ(1u, result[1].binding);
+    EXPECT_EQ(12u, result[1].min_buffer_binding_size);
 
-  EXPECT_EQ(2u, result[2].bind_group);
-  EXPECT_EQ(0u, result[2].binding);
-  EXPECT_EQ(12u, result[2].min_buffer_binding_size);
+    EXPECT_EQ(2u, result[2].bind_group);
+    EXPECT_EQ(0u, result[2].binding);
+    EXPECT_EQ(12u, result[2].min_buffer_binding_size);
+  });
 }
 
 TEST_F(InspectorGetReadOnlyStorageBufferResourceBindingsTest, ContainingArray) {
   type::Struct* foo_struct_type;
-  std::unique_ptr<type::AccessControl> foo_control_type;
+  type::AccessControl* foo_control_type;
   std::tie(foo_struct_type, foo_control_type) = MakeReadOnlyStorageBufferTypes(
       "foo_type", {{ty.i32, 0}, {u32_array_type(4), 4}});
-  AddStorageBuffer("foo_sb", foo_control_type.get(), 0, 0);
+  AddStorageBuffer("foo_sb", foo_control_type, 0, 0);
 
   auto* sb_func = MakeStructVariableReferenceBodyFunction("sb_func", "foo_sb",
                                                           {{0, ty.i32}});
-  mod->AddFunction(sb_func);
+  builder->AST().Functions().Add(sb_func);
 
   auto* ep_func = MakeCallerBodyFunction(
       "ep_func", "sb_func",
       ast::FunctionDecorationList{
           create<ast::StageDecoration>(ast::PipelineStage::kVertex),
       });
-  mod->AddFunction(ep_func);
+  builder->AST().Functions().Add(ep_func);
 
   ASSERT_TRUE(td()->Determine()) << td()->error();
 
-  auto result =
-      inspector()->GetReadOnlyStorageBufferResourceBindings("ep_func");
-  ASSERT_FALSE(inspector()->has_error()) << inspector()->error();
-  ASSERT_EQ(1u, result.size());
+  Build([&](Inspector& inspector) {
+    auto result = inspector.GetReadOnlyStorageBufferResourceBindings("ep_func");
+    ASSERT_FALSE(inspector.has_error()) << inspector.error();
+    ASSERT_EQ(1u, result.size());
 
-  EXPECT_EQ(0u, result[0].bind_group);
-  EXPECT_EQ(0u, result[0].binding);
-  EXPECT_EQ(20u, result[0].min_buffer_binding_size);
+    EXPECT_EQ(0u, result[0].bind_group);
+    EXPECT_EQ(0u, result[0].binding);
+    EXPECT_EQ(20u, result[0].min_buffer_binding_size);
+  });
 }
 
 TEST_F(InspectorGetReadOnlyStorageBufferResourceBindingsTest,
        ContainingRuntimeArray) {
   type::Struct* foo_struct_type;
-  std::unique_ptr<type::AccessControl> foo_control_type;
+  type::AccessControl* foo_control_type;
   std::tie(foo_struct_type, foo_control_type) = MakeReadOnlyStorageBufferTypes(
       "foo_type", {{ty.i32, 0}, {u32_array_type(0), 4}});
-  AddStorageBuffer("foo_sb", foo_control_type.get(), 0, 0);
+  AddStorageBuffer("foo_sb", foo_control_type, 0, 0);
 
   auto* sb_func = MakeStructVariableReferenceBodyFunction("sb_func", "foo_sb",
                                                           {{0, ty.i32}});
-  mod->AddFunction(sb_func);
+  builder->AST().Functions().Add(sb_func);
 
   auto* ep_func = MakeCallerBodyFunction(
       "ep_func", "sb_func",
       ast::FunctionDecorationList{
           create<ast::StageDecoration>(ast::PipelineStage::kVertex),
       });
-  mod->AddFunction(ep_func);
+  builder->AST().Functions().Add(ep_func);
 
   ASSERT_TRUE(td()->Determine()) << td()->error();
 
-  auto result =
-      inspector()->GetReadOnlyStorageBufferResourceBindings("ep_func");
-  ASSERT_FALSE(inspector()->has_error()) << inspector()->error();
-  ASSERT_EQ(1u, result.size());
+  Build([&](Inspector& inspector) {
+    auto result = inspector.GetReadOnlyStorageBufferResourceBindings("ep_func");
+    ASSERT_FALSE(inspector.has_error()) << inspector.error();
+    ASSERT_EQ(1u, result.size());
 
-  EXPECT_EQ(0u, result[0].bind_group);
-  EXPECT_EQ(0u, result[0].binding);
-  EXPECT_EQ(8u, result[0].min_buffer_binding_size);
+    EXPECT_EQ(0u, result[0].bind_group);
+    EXPECT_EQ(0u, result[0].binding);
+    EXPECT_EQ(8u, result[0].min_buffer_binding_size);
+  });
 }
 
 TEST_F(InspectorGetReadOnlyStorageBufferResourceBindingsTest, SkipNonReadOnly) {
   type::Struct* foo_struct_type;
-  std::unique_ptr<type::AccessControl> foo_control_type;
+  type::AccessControl* foo_control_type;
   std::tie(foo_struct_type, foo_control_type) =
       MakeStorageBufferTypes("foo_type", {{ty.i32, 0}});
-  AddStorageBuffer("foo_sb", foo_control_type.get(), 0, 0);
+  AddStorageBuffer("foo_sb", foo_control_type, 0, 0);
 
   auto* sb_func = MakeStructVariableReferenceBodyFunction("sb_func", "foo_sb",
                                                           {{0, ty.i32}});
-  mod->AddFunction(sb_func);
+  builder->AST().Functions().Add(sb_func);
 
   auto* ep_func = MakeCallerBodyFunction(
       "ep_func", "sb_func",
       ast::FunctionDecorationList{
           create<ast::StageDecoration>(ast::PipelineStage::kVertex),
       });
-  mod->AddFunction(ep_func);
+  builder->AST().Functions().Add(ep_func);
 
   ASSERT_TRUE(td()->Determine()) << td()->error();
 
-  auto result =
-      inspector()->GetReadOnlyStorageBufferResourceBindings("ep_func");
-  ASSERT_FALSE(inspector()->has_error()) << inspector()->error();
-  ASSERT_EQ(0u, result.size());
+  Build([&](Inspector& inspector) {
+    auto result = inspector.GetReadOnlyStorageBufferResourceBindings("ep_func");
+    ASSERT_FALSE(inspector.has_error()) << inspector.error();
+    ASSERT_EQ(0u, result.size());
+  });
 }
 
 TEST_F(InspectorGetSamplerResourceBindingsTest, Simple) {
-  auto sampled_texture_type =
+  auto* sampled_texture_type =
       MakeSampledTextureType(type::TextureDimension::k1d, ty.f32);
-  AddSampledTexture("foo_texture", sampled_texture_type.get(), 0, 0);
+  AddSampledTexture("foo_texture", sampled_texture_type, 0, 0);
   AddSampler("foo_sampler", 0, 1);
   AddGlobalVariable("foo_coords", ty.f32);
 
@@ -1854,16 +1933,18 @@ TEST_F(InspectorGetSamplerResourceBindingsTest, Simple) {
       ast::FunctionDecorationList{
           create<ast::StageDecoration>(ast::PipelineStage::kVertex),
       });
-  mod->AddFunction(func);
+  builder->AST().Functions().Add(func);
 
   ASSERT_TRUE(td()->Determine()) << td()->error();
 
-  auto result = inspector()->GetSamplerResourceBindings("ep");
-  ASSERT_FALSE(inspector()->has_error()) << inspector()->error();
+  Build([&](Inspector& inspector) {
+    auto result = inspector.GetSamplerResourceBindings("ep");
+    ASSERT_FALSE(inspector.has_error()) << inspector.error();
 
-  ASSERT_EQ(1u, result.size());
-  EXPECT_EQ(0u, result[0].bind_group);
-  EXPECT_EQ(1u, result[0].binding);
+    ASSERT_EQ(1u, result.size());
+    EXPECT_EQ(0u, result[0].bind_group);
+    EXPECT_EQ(1u, result[0].binding);
+  });
 }
 
 TEST_F(InspectorGetSamplerResourceBindingsTest, NoSampler) {
@@ -1871,48 +1952,52 @@ TEST_F(InspectorGetSamplerResourceBindingsTest, NoSampler) {
       "ep_func", ast::FunctionDecorationList{
                      create<ast::StageDecoration>(ast::PipelineStage::kVertex),
                  });
-  mod->AddFunction(func);
+  builder->AST().Functions().Add(func);
 
   ASSERT_TRUE(td()->Determine()) << td()->error();
 
-  auto result = inspector()->GetSamplerResourceBindings("ep_func");
-  ASSERT_FALSE(inspector()->has_error()) << inspector()->error();
+  Build([&](Inspector& inspector) {
+    auto result = inspector.GetSamplerResourceBindings("ep_func");
+    ASSERT_FALSE(inspector.has_error()) << inspector.error();
 
-  ASSERT_EQ(0u, result.size());
+    ASSERT_EQ(0u, result.size());
+  });
 }
 
 TEST_F(InspectorGetSamplerResourceBindingsTest, InFunction) {
-  auto sampled_texture_type =
+  auto* sampled_texture_type =
       MakeSampledTextureType(type::TextureDimension::k1d, ty.f32);
-  AddSampledTexture("foo_texture", sampled_texture_type.get(), 0, 0);
+  AddSampledTexture("foo_texture", sampled_texture_type, 0, 0);
   AddSampler("foo_sampler", 0, 1);
   AddGlobalVariable("foo_coords", ty.f32);
 
   auto* foo_func = MakeSamplerReferenceBodyFunction(
       "foo_func", "foo_texture", "foo_sampler", "foo_coords", ty.f32, {});
-  mod->AddFunction(foo_func);
+  builder->AST().Functions().Add(foo_func);
 
   auto* ep_func = MakeCallerBodyFunction(
       "ep_func", "foo_func",
       ast::FunctionDecorationList{
           create<ast::StageDecoration>(ast::PipelineStage::kVertex),
       });
-  mod->AddFunction(ep_func);
+  builder->AST().Functions().Add(ep_func);
 
   ASSERT_TRUE(td()->Determine()) << td()->error();
 
-  auto result = inspector()->GetSamplerResourceBindings("ep_func");
-  ASSERT_FALSE(inspector()->has_error()) << inspector()->error();
+  Build([&](Inspector& inspector) {
+    auto result = inspector.GetSamplerResourceBindings("ep_func");
+    ASSERT_FALSE(inspector.has_error()) << inspector.error();
 
-  ASSERT_EQ(1u, result.size());
-  EXPECT_EQ(0u, result[0].bind_group);
-  EXPECT_EQ(1u, result[0].binding);
+    ASSERT_EQ(1u, result.size());
+    EXPECT_EQ(0u, result[0].bind_group);
+    EXPECT_EQ(1u, result[0].binding);
+  });
 }
 
 TEST_F(InspectorGetSamplerResourceBindingsTest, UnknownEntryPoint) {
-  auto sampled_texture_type =
+  auto* sampled_texture_type =
       MakeSampledTextureType(type::TextureDimension::k1d, ty.f32);
-  AddSampledTexture("foo_texture", sampled_texture_type.get(), 0, 0);
+  AddSampledTexture("foo_texture", sampled_texture_type, 0, 0);
   AddSampler("foo_sampler", 0, 1);
   AddGlobalVariable("foo_coords", ty.f32);
 
@@ -1921,17 +2006,19 @@ TEST_F(InspectorGetSamplerResourceBindingsTest, UnknownEntryPoint) {
       ast::FunctionDecorationList{
           create<ast::StageDecoration>(ast::PipelineStage::kVertex),
       });
-  mod->AddFunction(func);
+  builder->AST().Functions().Add(func);
 
   ASSERT_TRUE(td()->Determine()) << td()->error();
 
-  auto result = inspector()->GetSamplerResourceBindings("foo");
-  ASSERT_TRUE(inspector()->has_error()) << inspector()->error();
+  Build([&](Inspector& inspector) {
+    auto result = inspector.GetSamplerResourceBindings("foo");
+    ASSERT_TRUE(inspector.has_error()) << inspector.error();
+  });
 }
 
 TEST_F(InspectorGetSamplerResourceBindingsTest, SkipsComparisonSamplers) {
-  auto depth_texture_type = MakeDepthTextureType(type::TextureDimension::k2d);
-  AddDepthTexture("foo_texture", depth_texture_type.get());
+  auto* depth_texture_type = MakeDepthTextureType(type::TextureDimension::k2d);
+  AddDepthTexture("foo_texture", depth_texture_type);
   AddComparisonSampler("foo_sampler", 0, 1);
   AddGlobalVariable("foo_coords", ty.f32);
   AddGlobalVariable("foo_depth", ty.f32);
@@ -1941,19 +2028,21 @@ TEST_F(InspectorGetSamplerResourceBindingsTest, SkipsComparisonSamplers) {
       ast::FunctionDecorationList{
           create<ast::StageDecoration>(ast::PipelineStage::kVertex),
       });
-  mod->AddFunction(func);
+  builder->AST().Functions().Add(func);
 
   ASSERT_TRUE(td()->Determine()) << td()->error();
 
-  auto result = inspector()->GetSamplerResourceBindings("ep");
-  ASSERT_FALSE(inspector()->has_error()) << inspector()->error();
+  Build([&](Inspector& inspector) {
+    auto result = inspector.GetSamplerResourceBindings("ep");
+    ASSERT_FALSE(inspector.has_error()) << inspector.error();
 
-  ASSERT_EQ(0u, result.size());
+    ASSERT_EQ(0u, result.size());
+  });
 }
 
 TEST_F(InspectorGetComparisonSamplerResourceBindingsTest, Simple) {
-  auto depth_texture_type = MakeDepthTextureType(type::TextureDimension::k2d);
-  AddDepthTexture("foo_texture", depth_texture_type.get());
+  auto* depth_texture_type = MakeDepthTextureType(type::TextureDimension::k2d);
+  AddDepthTexture("foo_texture", depth_texture_type);
   AddComparisonSampler("foo_sampler", 0, 1);
   AddGlobalVariable("foo_coords", ty.f32);
   AddGlobalVariable("foo_depth", ty.f32);
@@ -1963,16 +2052,18 @@ TEST_F(InspectorGetComparisonSamplerResourceBindingsTest, Simple) {
       ast::FunctionDecorationList{
           create<ast::StageDecoration>(ast::PipelineStage::kVertex),
       });
-  mod->AddFunction(func);
+  builder->AST().Functions().Add(func);
 
   ASSERT_TRUE(td()->Determine()) << td()->error();
 
-  auto result = inspector()->GetComparisonSamplerResourceBindings("ep");
-  ASSERT_FALSE(inspector()->has_error()) << inspector()->error();
+  Build([&](Inspector& inspector) {
+    auto result = inspector.GetComparisonSamplerResourceBindings("ep");
+    ASSERT_FALSE(inspector.has_error()) << inspector.error();
 
-  ASSERT_EQ(1u, result.size());
-  EXPECT_EQ(0u, result[0].bind_group);
-  EXPECT_EQ(1u, result[0].binding);
+    ASSERT_EQ(1u, result.size());
+    EXPECT_EQ(0u, result[0].bind_group);
+    EXPECT_EQ(1u, result[0].binding);
+  });
 }
 
 TEST_F(InspectorGetComparisonSamplerResourceBindingsTest, NoSampler) {
@@ -1980,19 +2071,21 @@ TEST_F(InspectorGetComparisonSamplerResourceBindingsTest, NoSampler) {
       "ep_func", ast::FunctionDecorationList{
                      create<ast::StageDecoration>(ast::PipelineStage::kVertex),
                  });
-  mod->AddFunction(func);
+  builder->AST().Functions().Add(func);
 
   ASSERT_TRUE(td()->Determine()) << td()->error();
 
-  auto result = inspector()->GetComparisonSamplerResourceBindings("ep_func");
-  ASSERT_FALSE(inspector()->has_error()) << inspector()->error();
+  Build([&](Inspector& inspector) {
+    auto result = inspector.GetComparisonSamplerResourceBindings("ep_func");
+    ASSERT_FALSE(inspector.has_error()) << inspector.error();
 
-  ASSERT_EQ(0u, result.size());
+    ASSERT_EQ(0u, result.size());
+  });
 }
 
 TEST_F(InspectorGetComparisonSamplerResourceBindingsTest, InFunction) {
-  auto depth_texture_type = MakeDepthTextureType(type::TextureDimension::k2d);
-  AddDepthTexture("foo_texture", depth_texture_type.get());
+  auto* depth_texture_type = MakeDepthTextureType(type::TextureDimension::k2d);
+  AddDepthTexture("foo_texture", depth_texture_type);
   AddComparisonSampler("foo_sampler", 0, 1);
   AddGlobalVariable("foo_coords", ty.f32);
   AddGlobalVariable("foo_depth", ty.f32);
@@ -2000,28 +2093,30 @@ TEST_F(InspectorGetComparisonSamplerResourceBindingsTest, InFunction) {
   auto* foo_func = MakeComparisonSamplerReferenceBodyFunction(
       "foo_func", "foo_texture", "foo_sampler", "foo_coords", "foo_depth",
       ty.f32, {});
-  mod->AddFunction(foo_func);
+  builder->AST().Functions().Add(foo_func);
 
   auto* ep_func = MakeCallerBodyFunction(
       "ep_func", "foo_func",
       ast::FunctionDecorationList{
           create<ast::StageDecoration>(ast::PipelineStage::kVertex),
       });
-  mod->AddFunction(ep_func);
+  builder->AST().Functions().Add(ep_func);
 
   ASSERT_TRUE(td()->Determine()) << td()->error();
 
-  auto result = inspector()->GetComparisonSamplerResourceBindings("ep_func");
-  ASSERT_FALSE(inspector()->has_error()) << inspector()->error();
+  Build([&](Inspector& inspector) {
+    auto result = inspector.GetComparisonSamplerResourceBindings("ep_func");
+    ASSERT_FALSE(inspector.has_error()) << inspector.error();
 
-  ASSERT_EQ(1u, result.size());
-  EXPECT_EQ(0u, result[0].bind_group);
-  EXPECT_EQ(1u, result[0].binding);
+    ASSERT_EQ(1u, result.size());
+    EXPECT_EQ(0u, result[0].bind_group);
+    EXPECT_EQ(1u, result[0].binding);
+  });
 }
 
 TEST_F(InspectorGetComparisonSamplerResourceBindingsTest, UnknownEntryPoint) {
-  auto depth_texture_type = MakeDepthTextureType(type::TextureDimension::k2d);
-  AddDepthTexture("foo_texture", depth_texture_type.get());
+  auto* depth_texture_type = MakeDepthTextureType(type::TextureDimension::k2d);
+  AddDepthTexture("foo_texture", depth_texture_type);
   AddComparisonSampler("foo_sampler", 0, 1);
   AddGlobalVariable("foo_coords", ty.f32);
   AddGlobalVariable("foo_depth", ty.f32);
@@ -2031,18 +2126,20 @@ TEST_F(InspectorGetComparisonSamplerResourceBindingsTest, UnknownEntryPoint) {
       ast::FunctionDecorationList{
           create<ast::StageDecoration>(ast::PipelineStage::kVertex),
       });
-  mod->AddFunction(func);
+  builder->AST().Functions().Add(func);
 
   ASSERT_TRUE(td()->Determine()) << td()->error();
 
-  auto result = inspector()->GetSamplerResourceBindings("foo");
-  ASSERT_TRUE(inspector()->has_error()) << inspector()->error();
+  Build([&](Inspector& inspector) {
+    auto result = inspector.GetSamplerResourceBindings("foo");
+    ASSERT_TRUE(inspector.has_error()) << inspector.error();
+  });
 }
 
 TEST_F(InspectorGetComparisonSamplerResourceBindingsTest, SkipsSamplers) {
-  auto sampled_texture_type =
+  auto* sampled_texture_type =
       MakeSampledTextureType(type::TextureDimension::k1d, ty.f32);
-  AddSampledTexture("foo_texture", sampled_texture_type.get(), 0, 0);
+  AddSampledTexture("foo_texture", sampled_texture_type, 0, 0);
   AddSampler("foo_sampler", 0, 1);
   AddGlobalVariable("foo_coords", ty.f32);
 
@@ -2051,14 +2148,16 @@ TEST_F(InspectorGetComparisonSamplerResourceBindingsTest, SkipsSamplers) {
       ast::FunctionDecorationList{
           create<ast::StageDecoration>(ast::PipelineStage::kVertex),
       });
-  mod->AddFunction(func);
+  builder->AST().Functions().Add(func);
 
   ASSERT_TRUE(td()->Determine()) << td()->error();
 
-  auto result = inspector()->GetComparisonSamplerResourceBindings("ep");
-  ASSERT_FALSE(inspector()->has_error()) << inspector()->error();
+  Build([&](Inspector& inspector) {
+    auto result = inspector.GetComparisonSamplerResourceBindings("ep");
+    ASSERT_FALSE(inspector.has_error()) << inspector.error();
 
-  ASSERT_EQ(0u, result.size());
+    ASSERT_EQ(0u, result.size());
+  });
 }
 
 TEST_F(InspectorGetSampledTextureResourceBindingsTest, Empty) {
@@ -2066,18 +2165,20 @@ TEST_F(InspectorGetSampledTextureResourceBindingsTest, Empty) {
       "foo", ast::FunctionDecorationList{
                  create<ast::StageDecoration>(ast::PipelineStage::kVertex),
              });
-  mod->AddFunction(foo);
+  builder->AST().Functions().Add(foo);
 
-  auto result = inspector()->GetSampledTextureResourceBindings("foo");
-  ASSERT_FALSE(inspector()->has_error()) << inspector()->error();
+  Build([&](Inspector& inspector) {
+    auto result = inspector.GetSampledTextureResourceBindings("foo");
+    ASSERT_FALSE(inspector.has_error()) << inspector.error();
 
-  EXPECT_EQ(0u, result.size());
+    EXPECT_EQ(0u, result.size());
+  });
 }
 
 TEST_P(InspectorGetSampledTextureResourceBindingsTestWithParam, textureSample) {
-  auto sampled_texture_type = MakeSampledTextureType(
+  auto* sampled_texture_type = MakeSampledTextureType(
       GetParam().type_dim, GetBaseType(GetParam().sampled_kind));
-  AddSampledTexture("foo_texture", sampled_texture_type.get(), 0, 0);
+  AddSampledTexture("foo_texture", sampled_texture_type, 0, 0);
   AddSampler("foo_sampler", 0, 1);
   auto* coord_type =
       GetCoordsType(GetParam().type_dim, GetParam().sampled_kind);
@@ -2089,25 +2190,27 @@ TEST_P(InspectorGetSampledTextureResourceBindingsTestWithParam, textureSample) {
       ast::FunctionDecorationList{
           create<ast::StageDecoration>(ast::PipelineStage::kVertex),
       });
-  mod->AddFunction(func);
+  builder->AST().Functions().Add(func);
 
   ASSERT_TRUE(td()->Determine()) << td()->error();
 
-  auto result = inspector()->GetSampledTextureResourceBindings("ep");
-  ASSERT_FALSE(inspector()->has_error()) << inspector()->error();
+  Build([&](Inspector& inspector) {
+    auto result = inspector.GetSampledTextureResourceBindings("ep");
+    ASSERT_FALSE(inspector.has_error()) << inspector.error();
 
-  ASSERT_EQ(1u, result.size());
-  EXPECT_EQ(0u, result[0].bind_group);
-  EXPECT_EQ(0u, result[0].binding);
-  EXPECT_EQ(GetParam().inspector_dim, result[0].dim);
-  EXPECT_EQ(GetParam().sampled_kind, result[0].sampled_kind);
+    ASSERT_EQ(1u, result.size());
+    EXPECT_EQ(0u, result[0].bind_group);
+    EXPECT_EQ(0u, result[0].binding);
+    EXPECT_EQ(GetParam().inspector_dim, result[0].dim);
+    EXPECT_EQ(GetParam().sampled_kind, result[0].sampled_kind);
 
-  // Prove that sampled and multi-sampled bindings are accounted
-  // for separately.
-  auto multisampled_result =
-      inspector()->GetMultisampledTextureResourceBindings("ep");
-  ASSERT_FALSE(inspector()->has_error()) << inspector()->error();
-  ASSERT_TRUE(multisampled_result.empty());
+    // Prove that sampled and multi-sampled bindings are accounted
+    // for separately.
+    auto multisampled_result =
+        inspector.GetMultisampledTextureResourceBindings("ep");
+    ASSERT_FALSE(inspector.has_error()) << inspector.error();
+    ASSERT_TRUE(multisampled_result.empty());
+  });
 }
 
 INSTANTIATE_TEST_SUITE_P(
@@ -2165,9 +2268,9 @@ INSTANTIATE_TEST_SUITE_P(
 
 TEST_P(InspectorGetSampledArrayTextureResourceBindingsTestWithParam,
        textureSample) {
-  auto sampled_texture_type = MakeSampledTextureType(
+  auto* sampled_texture_type = MakeSampledTextureType(
       GetParam().type_dim, GetBaseType(GetParam().sampled_kind));
-  AddSampledTexture("foo_texture", sampled_texture_type.get(), 0, 0);
+  AddSampledTexture("foo_texture", sampled_texture_type, 0, 0);
   AddSampler("foo_sampler", 0, 1);
   auto* coord_type =
       GetCoordsType(GetParam().type_dim, GetParam().sampled_kind);
@@ -2180,18 +2283,20 @@ TEST_P(InspectorGetSampledArrayTextureResourceBindingsTestWithParam,
       ast::FunctionDecorationList{
           create<ast::StageDecoration>(ast::PipelineStage::kVertex),
       });
-  mod->AddFunction(func);
+  builder->AST().Functions().Add(func);
 
   ASSERT_TRUE(td()->Determine()) << td()->error();
 
-  auto result = inspector()->GetSampledTextureResourceBindings("ep");
-  ASSERT_FALSE(inspector()->has_error()) << inspector()->error();
+  Build([&](Inspector& inspector) {
+    auto result = inspector.GetSampledTextureResourceBindings("ep");
+    ASSERT_FALSE(inspector.has_error()) << inspector.error();
 
-  ASSERT_EQ(1u, result.size());
-  EXPECT_EQ(0u, result[0].bind_group);
-  EXPECT_EQ(0u, result[0].binding);
-  EXPECT_EQ(GetParam().inspector_dim, result[0].dim);
-  EXPECT_EQ(GetParam().sampled_kind, result[0].sampled_kind);
+    ASSERT_EQ(1u, result.size());
+    EXPECT_EQ(0u, result[0].bind_group);
+    EXPECT_EQ(0u, result[0].binding);
+    EXPECT_EQ(GetParam().inspector_dim, result[0].dim);
+    EXPECT_EQ(GetParam().sampled_kind, result[0].sampled_kind);
+  });
 }
 
 INSTANTIATE_TEST_SUITE_P(
@@ -2237,9 +2342,9 @@ INSTANTIATE_TEST_SUITE_P(
 
 TEST_P(InspectorGetMultisampledTextureResourceBindingsTestWithParam,
        textureSample) {
-  auto multisampled_texture_type = MakeMultisampledTextureType(
+  auto* multisampled_texture_type = MakeMultisampledTextureType(
       GetParam().type_dim, GetBaseType(GetParam().sampled_kind));
-  AddMultisampledTexture("foo_texture", multisampled_texture_type.get(), 0, 0);
+  AddMultisampledTexture("foo_texture", multisampled_texture_type, 0, 0);
   AddSampler("foo_sampler", 0, 1);
   auto* coord_type =
       GetCoordsType(GetParam().type_dim, GetParam().sampled_kind);
@@ -2251,25 +2356,27 @@ TEST_P(InspectorGetMultisampledTextureResourceBindingsTestWithParam,
       ast::FunctionDecorationList{
           create<ast::StageDecoration>(ast::PipelineStage::kVertex),
       });
-  mod->AddFunction(func);
+  builder->AST().Functions().Add(func);
 
   ASSERT_TRUE(td()->Determine()) << td()->error();
 
-  auto result = inspector()->GetMultisampledTextureResourceBindings("ep");
-  ASSERT_FALSE(inspector()->has_error()) << inspector()->error();
+  Build([&](Inspector& inspector) {
+    auto result = inspector.GetMultisampledTextureResourceBindings("ep");
+    ASSERT_FALSE(inspector.has_error()) << inspector.error();
 
-  ASSERT_EQ(1u, result.size());
-  EXPECT_EQ(0u, result[0].bind_group);
-  EXPECT_EQ(0u, result[0].binding);
-  EXPECT_EQ(GetParam().inspector_dim, result[0].dim);
-  EXPECT_EQ(GetParam().sampled_kind, result[0].sampled_kind);
+    ASSERT_EQ(1u, result.size());
+    EXPECT_EQ(0u, result[0].bind_group);
+    EXPECT_EQ(0u, result[0].binding);
+    EXPECT_EQ(GetParam().inspector_dim, result[0].dim);
+    EXPECT_EQ(GetParam().sampled_kind, result[0].sampled_kind);
 
-  // Prove that sampled and multi-sampled bindings are accounted
-  // for separately.
-  auto single_sampled_result =
-      inspector()->GetSampledTextureResourceBindings("ep");
-  ASSERT_FALSE(inspector()->has_error()) << inspector()->error();
-  ASSERT_TRUE(single_sampled_result.empty());
+    // Prove that sampled and multi-sampled bindings are accounted
+    // for separately.
+    auto single_sampled_result =
+        inspector.GetSampledTextureResourceBindings("ep");
+    ASSERT_FALSE(inspector.has_error()) << inspector.error();
+    ASSERT_TRUE(single_sampled_result.empty());
+  });
 }
 
 INSTANTIATE_TEST_SUITE_P(
@@ -2306,19 +2413,21 @@ TEST_F(InspectorGetMultisampledArrayTextureResourceBindingsTest, Empty) {
       "foo", ast::FunctionDecorationList{
                  create<ast::StageDecoration>(ast::PipelineStage::kVertex),
              });
-  mod->AddFunction(foo);
+  builder->AST().Functions().Add(foo);
 
-  auto result = inspector()->GetSampledTextureResourceBindings("foo");
-  ASSERT_FALSE(inspector()->has_error()) << inspector()->error();
+  Build([&](Inspector& inspector) {
+    auto result = inspector.GetSampledTextureResourceBindings("foo");
+    ASSERT_FALSE(inspector.has_error()) << inspector.error();
 
-  EXPECT_EQ(0u, result.size());
+    EXPECT_EQ(0u, result.size());
+  });
 }
 
 TEST_P(InspectorGetMultisampledArrayTextureResourceBindingsTestWithParam,
        textureSample) {
-  auto multisampled_texture_type = MakeMultisampledTextureType(
+  auto* multisampled_texture_type = MakeMultisampledTextureType(
       GetParam().type_dim, GetBaseType(GetParam().sampled_kind));
-  AddMultisampledTexture("foo_texture", multisampled_texture_type.get(), 0, 0);
+  AddMultisampledTexture("foo_texture", multisampled_texture_type, 0, 0);
   AddSampler("foo_sampler", 0, 1);
   auto* coord_type =
       GetCoordsType(GetParam().type_dim, GetParam().sampled_kind);
@@ -2331,18 +2440,20 @@ TEST_P(InspectorGetMultisampledArrayTextureResourceBindingsTestWithParam,
       ast::FunctionDecorationList{
           create<ast::StageDecoration>(ast::PipelineStage::kVertex),
       });
-  mod->AddFunction(func);
+  builder->AST().Functions().Add(func);
 
   ASSERT_TRUE(td()->Determine()) << td()->error();
 
-  auto result = inspector()->GetMultisampledTextureResourceBindings("ep");
-  ASSERT_FALSE(inspector()->has_error()) << inspector()->error();
+  Build([&](Inspector& inspector) {
+    auto result = inspector.GetMultisampledTextureResourceBindings("ep");
+    ASSERT_FALSE(inspector.has_error()) << inspector.error();
 
-  ASSERT_EQ(1u, result.size());
-  EXPECT_EQ(0u, result[0].bind_group);
-  EXPECT_EQ(0u, result[0].binding);
-  EXPECT_EQ(GetParam().inspector_dim, result[0].dim);
-  EXPECT_EQ(GetParam().sampled_kind, result[0].sampled_kind);
+    ASSERT_EQ(1u, result.size());
+    EXPECT_EQ(0u, result[0].bind_group);
+    EXPECT_EQ(0u, result[0].binding);
+    EXPECT_EQ(GetParam().inspector_dim, result[0].dim);
+    EXPECT_EQ(GetParam().sampled_kind, result[0].sampled_kind);
+  });
 }
 
 INSTANTIATE_TEST_SUITE_P(

@@ -58,8 +58,8 @@ TEST_F(MslGeneratorImplTest, Emit_Function_EntryPointData_Vertex_Input) {
   td.RegisterVariableForTesting(foo_var);
   td.RegisterVariableForTesting(bar_var);
 
-  mod->AddGlobalVariable(foo_var);
-  mod->AddGlobalVariable(bar_var);
+  builder->AST().AddGlobalVariable(foo_var);
+  builder->AST().AddGlobalVariable(bar_var);
 
   auto body = ast::StatementList{
       create<ast::AssignmentStatement>(Expr("foo"), Expr("foo")),
@@ -71,17 +71,19 @@ TEST_F(MslGeneratorImplTest, Emit_Function_EntryPointData_Vertex_Input) {
                create<ast::StageDecoration>(ast::PipelineStage::kVertex),
            });
 
-  mod->AddFunction(func);
+  builder->AST().Functions().Add(func);
 
   ASSERT_TRUE(td.Determine()) << td.error();
 
-  ASSERT_TRUE(gen.EmitEntryPointData(func)) << gen.error();
-  EXPECT_EQ(gen.result(), R"(struct vtx_main_in {
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.EmitEntryPointData(func)) << gen.error();
+    EXPECT_EQ(gen.result(), R"(struct vtx_main_in {
   float foo [[attribute(0)]];
   int bar [[attribute(1)]];
 };
 
 )");
+  });
 }
 
 TEST_F(MslGeneratorImplTest, Emit_Function_EntryPointData_Vertex_Output) {
@@ -104,8 +106,8 @@ TEST_F(MslGeneratorImplTest, Emit_Function_EntryPointData_Vertex_Output) {
   td.RegisterVariableForTesting(foo_var);
   td.RegisterVariableForTesting(bar_var);
 
-  mod->AddGlobalVariable(foo_var);
-  mod->AddGlobalVariable(bar_var);
+  builder->AST().AddGlobalVariable(foo_var);
+  builder->AST().AddGlobalVariable(bar_var);
 
   auto body = ast::StatementList{
       create<ast::AssignmentStatement>(Expr("foo"), Expr("foo")),
@@ -117,17 +119,19 @@ TEST_F(MslGeneratorImplTest, Emit_Function_EntryPointData_Vertex_Output) {
                create<ast::StageDecoration>(ast::PipelineStage::kVertex),
            });
 
-  mod->AddFunction(func);
+  builder->AST().Functions().Add(func);
 
   ASSERT_TRUE(td.Determine()) << td.error();
 
-  ASSERT_TRUE(gen.EmitEntryPointData(func)) << gen.error();
-  EXPECT_EQ(gen.result(), R"(struct vtx_main_out {
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.EmitEntryPointData(func)) << gen.error();
+    EXPECT_EQ(gen.result(), R"(struct vtx_main_out {
   float foo [[user(locn0)]];
   int bar [[user(locn1)]];
 };
 
 )");
+  });
 }
 
 TEST_F(MslGeneratorImplTest, Emit_Function_EntryPointData_Fragment_Input) {
@@ -150,8 +154,8 @@ TEST_F(MslGeneratorImplTest, Emit_Function_EntryPointData_Fragment_Input) {
   td.RegisterVariableForTesting(foo_var);
   td.RegisterVariableForTesting(bar_var);
 
-  mod->AddGlobalVariable(foo_var);
-  mod->AddGlobalVariable(bar_var);
+  builder->AST().AddGlobalVariable(foo_var);
+  builder->AST().AddGlobalVariable(bar_var);
 
   auto body = ast::StatementList{
       create<ast::AssignmentStatement>(Expr("foo"), Expr("foo")),
@@ -163,17 +167,19 @@ TEST_F(MslGeneratorImplTest, Emit_Function_EntryPointData_Fragment_Input) {
                create<ast::StageDecoration>(ast::PipelineStage::kFragment),
            });
 
-  mod->AddFunction(func);
+  builder->AST().Functions().Add(func);
 
   ASSERT_TRUE(td.Determine()) << td.error();
 
-  ASSERT_TRUE(gen.EmitEntryPointData(func)) << gen.error();
-  EXPECT_EQ(gen.result(), R"(struct main_in {
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.EmitEntryPointData(func)) << gen.error();
+    EXPECT_EQ(gen.result(), R"(struct main_in {
   float foo [[user(locn0)]];
   int bar [[user(locn1)]];
 };
 
 )");
+  });
 }
 
 TEST_F(MslGeneratorImplTest, Emit_Function_EntryPointData_Fragment_Output) {
@@ -196,8 +202,8 @@ TEST_F(MslGeneratorImplTest, Emit_Function_EntryPointData_Fragment_Output) {
   td.RegisterVariableForTesting(foo_var);
   td.RegisterVariableForTesting(bar_var);
 
-  mod->AddGlobalVariable(foo_var);
-  mod->AddGlobalVariable(bar_var);
+  builder->AST().AddGlobalVariable(foo_var);
+  builder->AST().AddGlobalVariable(bar_var);
 
   auto body = ast::StatementList{
       create<ast::AssignmentStatement>(Expr("foo"), Expr("foo")),
@@ -209,17 +215,19 @@ TEST_F(MslGeneratorImplTest, Emit_Function_EntryPointData_Fragment_Output) {
                create<ast::StageDecoration>(ast::PipelineStage::kFragment),
            });
 
-  mod->AddFunction(func);
+  builder->AST().Functions().Add(func);
 
   ASSERT_TRUE(td.Determine()) << td.error();
 
-  ASSERT_TRUE(gen.EmitEntryPointData(func)) << gen.error();
-  EXPECT_EQ(gen.result(), R"(struct main_out {
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.EmitEntryPointData(func)) << gen.error();
+    EXPECT_EQ(gen.result(), R"(struct main_out {
   float foo [[color(0)]];
   int bar [[color(1)]];
 };
 
 )");
+  });
 }
 
 TEST_F(MslGeneratorImplTest, Emit_Function_EntryPointData_Compute_Input) {
@@ -239,8 +247,8 @@ TEST_F(MslGeneratorImplTest, Emit_Function_EntryPointData_Compute_Input) {
   td.RegisterVariableForTesting(foo_var);
   td.RegisterVariableForTesting(bar_var);
 
-  mod->AddGlobalVariable(foo_var);
-  mod->AddGlobalVariable(bar_var);
+  builder->AST().AddGlobalVariable(foo_var);
+  builder->AST().AddGlobalVariable(bar_var);
 
   auto body = ast::StatementList{
       create<ast::AssignmentStatement>(Expr("foo"), Expr("foo")),
@@ -252,12 +260,14 @@ TEST_F(MslGeneratorImplTest, Emit_Function_EntryPointData_Compute_Input) {
                create<ast::StageDecoration>(ast::PipelineStage::kCompute),
            });
 
-  mod->AddFunction(func);
+  builder->AST().Functions().Add(func);
 
   ASSERT_TRUE(td.Determine()) << td.error();
 
-  ASSERT_FALSE(gen.EmitEntryPointData(func)) << gen.error();
-  EXPECT_EQ(gen.error(), R"(invalid location variable for pipeline stage)");
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_FALSE(gen.EmitEntryPointData(func)) << gen.error();
+    EXPECT_EQ(gen.error(), R"(invalid location variable for pipeline stage)");
+  });
 }
 
 TEST_F(MslGeneratorImplTest, Emit_Function_EntryPointData_Compute_Output) {
@@ -277,8 +287,8 @@ TEST_F(MslGeneratorImplTest, Emit_Function_EntryPointData_Compute_Output) {
   td.RegisterVariableForTesting(foo_var);
   td.RegisterVariableForTesting(bar_var);
 
-  mod->AddGlobalVariable(foo_var);
-  mod->AddGlobalVariable(bar_var);
+  builder->AST().AddGlobalVariable(foo_var);
+  builder->AST().AddGlobalVariable(bar_var);
 
   auto body = ast::StatementList{
       create<ast::AssignmentStatement>(Expr("foo"), Expr("foo")),
@@ -290,12 +300,14 @@ TEST_F(MslGeneratorImplTest, Emit_Function_EntryPointData_Compute_Output) {
                create<ast::StageDecoration>(ast::PipelineStage::kCompute),
            });
 
-  mod->AddFunction(func);
+  builder->AST().Functions().Add(func);
 
   ASSERT_TRUE(td.Determine()) << td.error();
 
-  ASSERT_FALSE(gen.EmitEntryPointData(func)) << gen.error();
-  EXPECT_EQ(gen.error(), R"(invalid location variable for pipeline stage)");
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_FALSE(gen.EmitEntryPointData(func)) << gen.error();
+    EXPECT_EQ(gen.error(), R"(invalid location variable for pipeline stage)");
+  });
 }
 
 TEST_F(MslGeneratorImplTest, Emit_Function_EntryPointData_Builtins) {
@@ -322,8 +334,8 @@ TEST_F(MslGeneratorImplTest, Emit_Function_EntryPointData_Builtins) {
   td.RegisterVariableForTesting(coord_var);
   td.RegisterVariableForTesting(depth_var);
 
-  mod->AddGlobalVariable(coord_var);
-  mod->AddGlobalVariable(depth_var);
+  builder->AST().AddGlobalVariable(coord_var);
+  builder->AST().AddGlobalVariable(depth_var);
 
   auto body = ast::StatementList{create<ast::AssignmentStatement>(
       Expr("depth"), MemberAccessor("coord", "x"))};
@@ -333,16 +345,18 @@ TEST_F(MslGeneratorImplTest, Emit_Function_EntryPointData_Builtins) {
                create<ast::StageDecoration>(ast::PipelineStage::kFragment),
            });
 
-  mod->AddFunction(func);
+  builder->AST().Functions().Add(func);
 
   ASSERT_TRUE(td.Determine()) << td.error();
 
-  ASSERT_TRUE(gen.EmitEntryPointData(func)) << gen.error();
-  EXPECT_EQ(gen.result(), R"(struct main_out {
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.EmitEntryPointData(func)) << gen.error();
+    EXPECT_EQ(gen.result(), R"(struct main_out {
   float depth [[depth(any)]];
 };
 
 )");
+  });
 }
 
 }  // namespace

@@ -40,6 +40,7 @@
 #include "src/ast/location_decoration.h"
 #include "src/ast/loop_statement.h"
 #include "src/ast/member_accessor_expression.h"
+#include "src/ast/module.h"
 #include "src/ast/return_statement.h"
 #include "src/ast/scalar_constructor_expression.h"
 #include "src/ast/sint_literal.h"
@@ -56,7 +57,9 @@
 #include "src/ast/variable.h"
 #include "src/ast/variable_decl_statement.h"
 #include "src/ast/workgroup_decoration.h"
+#include "src/program.h"
 #include "src/type/access_control_type.h"
+#include "src/type/alias_type.h"
 #include "src/type/array_type.h"
 #include "src/type/bool_type.h"
 #include "src/type/depth_texture_type.h"
@@ -78,30 +81,30 @@ namespace tint {
 namespace writer {
 namespace wgsl {
 
-GeneratorImpl::GeneratorImpl(ast::Module* module)
-    : TextGenerator(), module_(*module) {}
+GeneratorImpl::GeneratorImpl(const Program* program)
+    : TextGenerator(), program_(program) {}
 
 GeneratorImpl::~GeneratorImpl() = default;
 
 bool GeneratorImpl::Generate() {
-  for (auto* const ty : module_.constructed_types()) {
+  for (auto* const ty : program_->AST().ConstructedTypes()) {
     if (!EmitConstructedType(ty)) {
       return false;
     }
   }
-  if (!module_.constructed_types().empty())
+  if (!program_->AST().ConstructedTypes().empty())
     out_ << std::endl;
 
-  for (auto* var : module_.global_variables()) {
+  for (auto* var : program_->AST().GlobalVariables()) {
     if (!EmitVariable(var)) {
       return false;
     }
   }
-  if (!module_.global_variables().empty()) {
+  if (!program_->AST().GlobalVariables().empty()) {
     out_ << std::endl;
   }
 
-  for (auto* func : module_.functions()) {
+  for (auto* func : program_->AST().Functions()) {
     if (!EmitFunction(func)) {
       return false;
     }
@@ -114,7 +117,7 @@ bool GeneratorImpl::Generate() {
 bool GeneratorImpl::GenerateEntryPoint(ast::PipelineStage stage,
                                        const std::string& name) {
   auto* func =
-      module_.FindFunctionBySymbolAndStage(module_.GetSymbol(name), stage);
+      program_->AST().Functions().Find(program_->Symbols().Get(name), stage);
   if (func == nullptr) {
     error_ = "Unable to find requested entry point: " + name;
     return false;
@@ -122,18 +125,18 @@ bool GeneratorImpl::GenerateEntryPoint(ast::PipelineStage stage,
 
   // TODO(dsinclair): We always emit constructed types even if they aren't
   // strictly needed
-  for (auto* const ty : module_.constructed_types()) {
+  for (auto* const ty : program_->AST().ConstructedTypes()) {
     if (!EmitConstructedType(ty)) {
       return false;
     }
   }
-  if (!module_.constructed_types().empty()) {
+  if (!program_->AST().ConstructedTypes().empty()) {
     out_ << std::endl;
   }
 
   // TODO(dsinclair): This should be smarter and only emit needed const
   // variables
-  for (auto* var : module_.global_variables()) {
+  for (auto* var : program_->AST().GlobalVariables()) {
     if (!var->is_const()) {
       continue;
     }
@@ -153,8 +156,8 @@ bool GeneratorImpl::GenerateEntryPoint(ast::PipelineStage stage,
     out_ << std::endl;
   }
 
-  for (auto* f : module_.functions()) {
-    if (!f->HasAncestorEntryPoint(module_.GetSymbol(name))) {
+  for (auto* f : program_->AST().Functions()) {
+    if (!f->HasAncestorEntryPoint(program_->Symbols().Get(name))) {
       continue;
     }
 
@@ -175,7 +178,7 @@ bool GeneratorImpl::GenerateEntryPoint(ast::PipelineStage stage,
 bool GeneratorImpl::EmitConstructedType(const type::Type* ty) {
   make_indent();
   if (auto* alias = ty->As<type::Alias>()) {
-    out_ << "type " << module_.SymbolToName(alias->symbol()) << " = ";
+    out_ << "type " << program_->Symbols().NameFor(alias->symbol()) << " = ";
     if (!EmitType(alias->type())) {
       return false;
     }
@@ -338,7 +341,7 @@ bool GeneratorImpl::EmitLiteral(ast::Literal* lit) {
 
 bool GeneratorImpl::EmitIdentifier(ast::IdentifierExpression* expr) {
   auto* ident = expr->As<ast::IdentifierExpression>();
-  out_ << module_.SymbolToName(ident->symbol());
+  out_ << program_->Symbols().NameFor(ident->symbol());
   return true;
 }
 
@@ -361,7 +364,7 @@ bool GeneratorImpl::EmitFunction(ast::Function* func) {
   }
 
   make_indent();
-  out_ << "fn " << module_.SymbolToName(func->symbol()) << "(";
+  out_ << "fn " << program_->Symbols().NameFor(func->symbol()) << "(";
 
   bool first = true;
   for (auto* v : func->params()) {
@@ -370,7 +373,7 @@ bool GeneratorImpl::EmitFunction(ast::Function* func) {
     }
     first = false;
 
-    out_ << module_.SymbolToName(v->symbol()) << " : ";
+    out_ << program_->Symbols().NameFor(v->symbol()) << " : ";
 
     if (!EmitType(v->type())) {
       return false;
@@ -418,7 +421,7 @@ bool GeneratorImpl::EmitType(type::Type* type) {
     }
     return true;
   } else if (auto* alias = type->As<type::Alias>()) {
-    out_ << module_.SymbolToName(alias->symbol());
+    out_ << program_->Symbols().NameFor(alias->symbol());
   } else if (auto* ary = type->As<type::Array>()) {
     for (auto* deco : ary->decorations()) {
       if (auto* stride = deco->As<ast::StrideDecoration>()) {
@@ -462,7 +465,7 @@ bool GeneratorImpl::EmitType(type::Type* type) {
   } else if (auto* str = type->As<type::Struct>()) {
     // The struct, as a type, is just the name. We should have already emitted
     // the declaration through a call to |EmitStructType| earlier.
-    out_ << module_.SymbolToName(str->symbol());
+    out_ << program_->Symbols().NameFor(str->symbol());
   } else if (auto* texture = type->As<type::Texture>()) {
     out_ << "texture_";
     if (texture->Is<type::DepthTexture>()) {
@@ -550,7 +553,8 @@ bool GeneratorImpl::EmitStructType(const type::Struct* str) {
     deco->to_str(out_, 0);
     out_ << "]]" << std::endl;
   }
-  out_ << "struct " << module_.SymbolToName(str->symbol()) << " {" << std::endl;
+  out_ << "struct " << program_->Symbols().NameFor(str->symbol()) << " {"
+       << std::endl;
 
   increment_indent();
   for (auto* mem : impl->members()) {
@@ -563,7 +567,7 @@ bool GeneratorImpl::EmitStructType(const type::Struct* str) {
       out_ << "[[offset(" << offset->offset() << ")]]" << std::endl;
     }
     make_indent();
-    out_ << module_.SymbolToName(mem->symbol()) << " : ";
+    out_ << program_->Symbols().NameFor(mem->symbol()) << " : ";
     if (!EmitType(mem->type())) {
       return false;
     }
@@ -593,7 +597,7 @@ bool GeneratorImpl::EmitVariable(ast::Variable* var) {
     }
   }
 
-  out_ << " " << module_.SymbolToName(var->symbol()) << " : ";
+  out_ << " " << program_->Symbols().NameFor(var->symbol()) << " : ";
   if (!EmitType(var->type())) {
     return false;
   }

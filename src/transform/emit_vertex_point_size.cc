@@ -19,11 +19,14 @@
 
 #include "src/ast/assignment_statement.h"
 #include "src/ast/block_statement.h"
-#include "src/ast/clone_context.h"
 #include "src/ast/float_literal.h"
 #include "src/ast/identifier_expression.h"
+#include "src/ast/module.h"
 #include "src/ast/scalar_constructor_expression.h"
 #include "src/ast/variable.h"
+#include "src/clone_context.h"
+#include "src/program.h"
+#include "src/program_builder.h"
 #include "src/type/f32_type.h"
 #include "src/type/type_manager.h"
 
@@ -38,44 +41,42 @@ const char kPointSizeVar[] = "tint_pointsize";
 EmitVertexPointSize::EmitVertexPointSize() = default;
 EmitVertexPointSize::~EmitVertexPointSize() = default;
 
-Transform::Output EmitVertexPointSize::Run(ast::Module* in) {
-  Output out;
-
-  if (!in->HasStage(ast::PipelineStage::kVertex)) {
+Transform::Output EmitVertexPointSize::Run(const Program* in) {
+  if (!in->AST().Functions().HasStage(ast::PipelineStage::kVertex)) {
     // If the module doesn't have any vertex stages, then there's nothing to do.
-    out.module = in->Clone();
-    return out;
+    return Output(Program(in->Clone()));
   }
 
-  auto* f32 = out.module.create<type::F32>();
+  ProgramBuilder out;
+  auto* f32 = out.Create<type::F32>();
 
   // Declare the pointsize builtin output variable.
-  auto* pointsize_var = out.module.create<ast::Variable>(
-      Source{},                                  // source
-      out.module.RegisterSymbol(kPointSizeVar),  // symbol
-      ast::StorageClass::kOutput,                // storage_class
-      f32,                                       // type
-      false,                                     // is_const
-      nullptr,                                   // constructor
+  auto* pointsize_var = out.Create<ast::Variable>(
+      Source{},                               // source
+      out.Symbols().Register(kPointSizeVar),  // symbol
+      ast::StorageClass::kOutput,             // storage_class
+      f32,                                    // type
+      false,                                  // is_const
+      nullptr,                                // constructor
       ast::VariableDecorationList{
           // decorations
-          out.module.create<ast::BuiltinDecoration>(Source{},
-                                                    ast::Builtin::kPointSize),
+          out.Create<ast::BuiltinDecoration>(Source{},
+                                             ast::Builtin::kPointSize),
       });
-  out.module.AddGlobalVariable(pointsize_var);
+  out.AST().AddGlobalVariable(pointsize_var);
 
   // Build the AST expression & statement for assigning pointsize one.
-  auto* one = out.module.create<ast::ScalarConstructorExpression>(
-      Source{}, out.module.create<ast::FloatLiteral>(Source{}, f32, 1.0f));
-  auto* pointsize_ident = out.module.create<ast::IdentifierExpression>(
-      Source{}, out.module.RegisterSymbol(kPointSizeVar));
-  auto* pointsize_assign = out.module.create<ast::AssignmentStatement>(
-      Source{}, pointsize_ident, one);
+  auto* one = out.Create<ast::ScalarConstructorExpression>(
+      Source{}, out.Create<ast::FloatLiteral>(Source{}, f32, 1.0f));
+  auto* pointsize_ident = out.Create<ast::IdentifierExpression>(
+      Source{}, out.Symbols().Register(kPointSizeVar));
+  auto* pointsize_assign =
+      out.Create<ast::AssignmentStatement>(Source{}, pointsize_ident, one);
 
   // Add the pointsize assignment statement to the front of all vertex stages.
-  ast::CloneContext(&out.module, in)
+  CloneContext(&out, in)
       .ReplaceAll(
-          [&](ast::CloneContext* ctx, ast::Function* func) -> ast::Function* {
+          [&](CloneContext* ctx, ast::Function* func) -> ast::Function* {
             if (func->pipeline_stage() != ast::PipelineStage::kVertex) {
               return nullptr;  // Just clone func
             }
@@ -83,7 +84,7 @@ Transform::Output EmitVertexPointSize::Run(ast::Module* in) {
           })
       .Clone();
 
-  return out;
+  return Output(Program(std::move(out)));
 }
 
 }  // namespace transform

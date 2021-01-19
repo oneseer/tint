@@ -53,62 +53,74 @@ using BuilderTest_Type = TestHelper;
 
 TEST_F(BuilderTest_Type, GenerateAlias) {
   auto* alias_type = ty.alias("my_type", ty.f32);
-  auto id = b.GenerateTypeIfNeeded(alias_type);
-  ASSERT_FALSE(b.has_error()) << b.error();
-  EXPECT_EQ(id, 1u);
+  Build([&](spirv::Builder& b) {
+    auto id = b.GenerateTypeIfNeeded(alias_type);
+    ASSERT_FALSE(b.has_error()) << b.error();
+    EXPECT_EQ(id, 1u);
 
-  EXPECT_EQ(b.types().size(), 1u);
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%1 = OpTypeFloat 32
+    EXPECT_EQ(b.types().size(), 1u);
+    EXPECT_EQ(DumpInstructions(b.types()), R"(%1 = OpTypeFloat 32
 )");
+  });
 }
 
 TEST_F(BuilderTest_Type, ReturnsGeneratedAlias) {
   auto* alias_type = ty.alias("my_type", ty.f32);
 
-  EXPECT_EQ(b.GenerateTypeIfNeeded(alias_type), 1u);
-  ASSERT_FALSE(b.has_error()) << b.error();
-  EXPECT_EQ(b.GenerateTypeIfNeeded(ty.i32), 2u);
-  ASSERT_FALSE(b.has_error()) << b.error();
-  EXPECT_EQ(b.GenerateTypeIfNeeded(alias_type), 1u);
-  ASSERT_FALSE(b.has_error()) << b.error();
-  EXPECT_EQ(b.GenerateTypeIfNeeded(ty.f32), 1u);
-  ASSERT_FALSE(b.has_error()) << b.error();
+  Build([&](spirv::Builder& b) {
+    EXPECT_EQ(b.GenerateTypeIfNeeded(alias_type), 1u);
+    ASSERT_FALSE(b.has_error()) << b.error();
+    EXPECT_EQ(b.GenerateTypeIfNeeded(ty.i32), 2u);
+    ASSERT_FALSE(b.has_error()) << b.error();
+    EXPECT_EQ(b.GenerateTypeIfNeeded(alias_type), 1u);
+    ASSERT_FALSE(b.has_error()) << b.error();
+    EXPECT_EQ(b.GenerateTypeIfNeeded(ty.f32), 1u);
+    ASSERT_FALSE(b.has_error()) << b.error();
+  });
 }
 
 TEST_F(BuilderTest_Type, GenerateRuntimeArray) {
   type::Array ary(ty.i32, 0, ast::ArrayDecorationList{});
-  auto id = b.GenerateTypeIfNeeded(&ary);
-  ASSERT_FALSE(b.has_error()) << b.error();
-  EXPECT_EQ(1u, id);
 
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeInt 32 1
+  Build([&](spirv::Builder& b) {
+    auto id = b.GenerateTypeIfNeeded(&ary);
+    ASSERT_FALSE(b.has_error()) << b.error();
+    EXPECT_EQ(1u, id);
+
+    EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeInt 32 1
 %1 = OpTypeRuntimeArray %2
 )");
+  });
 }
 
 TEST_F(BuilderTest_Type, ReturnsGeneratedRuntimeArray) {
   type::Array ary(ty.i32, 0, ast::ArrayDecorationList{});
 
-  EXPECT_EQ(b.GenerateTypeIfNeeded(&ary), 1u);
-  EXPECT_EQ(b.GenerateTypeIfNeeded(&ary), 1u);
-  ASSERT_FALSE(b.has_error()) << b.error();
+  Build([&](spirv::Builder& b) {
+    EXPECT_EQ(b.GenerateTypeIfNeeded(&ary), 1u);
+    EXPECT_EQ(b.GenerateTypeIfNeeded(&ary), 1u);
+    ASSERT_FALSE(b.has_error()) << b.error();
 
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeInt 32 1
+    EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeInt 32 1
 %1 = OpTypeRuntimeArray %2
 )");
+  });
 }
 
 TEST_F(BuilderTest_Type, GenerateArray) {
   type::Array ary(ty.i32, 4, ast::ArrayDecorationList{});
-  auto id = b.GenerateTypeIfNeeded(&ary);
-  ASSERT_FALSE(b.has_error()) << b.error();
-  EXPECT_EQ(1u, id);
 
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeInt 32 1
+  Build([&](spirv::Builder& b) {
+    auto id = b.GenerateTypeIfNeeded(&ary);
+    ASSERT_FALSE(b.has_error()) << b.error();
+    EXPECT_EQ(1u, id);
+
+    EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeInt 32 1
 %3 = OpTypeInt 32 0
 %4 = OpConstant %3 4
 %1 = OpTypeArray %2 %4
 )");
+  });
 }
 
 TEST_F(BuilderTest_Type, GenerateArray_WithStride) {
@@ -117,128 +129,155 @@ TEST_F(BuilderTest_Type, GenerateArray_WithStride) {
                       create<ast::StrideDecoration>(16u),
                   });
 
-  auto id = b.GenerateTypeIfNeeded(&ary);
-  ASSERT_FALSE(b.has_error()) << b.error();
-  EXPECT_EQ(1u, id);
+  Build([&](spirv::Builder& b) {
+    auto id = b.GenerateTypeIfNeeded(&ary);
+    ASSERT_FALSE(b.has_error()) << b.error();
+    EXPECT_EQ(1u, id);
 
-  EXPECT_EQ(DumpInstructions(b.annots()), R"(OpDecorate %1 ArrayStride 16
+    EXPECT_EQ(DumpInstructions(b.annots()), R"(OpDecorate %1 ArrayStride 16
 )");
 
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeInt 32 1
+    EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeInt 32 1
 %3 = OpTypeInt 32 0
 %4 = OpConstant %3 4
 %1 = OpTypeArray %2 %4
 )");
+  });
 }
 
 TEST_F(BuilderTest_Type, ReturnsGeneratedArray) {
   type::Array ary(ty.i32, 4, ast::ArrayDecorationList{});
 
-  EXPECT_EQ(b.GenerateTypeIfNeeded(&ary), 1u);
-  EXPECT_EQ(b.GenerateTypeIfNeeded(&ary), 1u);
-  ASSERT_FALSE(b.has_error()) << b.error();
+  Build([&](spirv::Builder& b) {
+    EXPECT_EQ(b.GenerateTypeIfNeeded(&ary), 1u);
+    EXPECT_EQ(b.GenerateTypeIfNeeded(&ary), 1u);
+    ASSERT_FALSE(b.has_error()) << b.error();
 
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeInt 32 1
+    EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeInt 32 1
 %3 = OpTypeInt 32 0
 %4 = OpConstant %3 4
 %1 = OpTypeArray %2 %4
 )");
+  });
 }
 
 TEST_F(BuilderTest_Type, GenerateBool) {
-  auto id = b.GenerateTypeIfNeeded(ty.bool_);
-  ASSERT_FALSE(b.has_error()) << b.error();
-  EXPECT_EQ(id, 1u);
+  Build([&](spirv::Builder& b) {
+    auto id = b.GenerateTypeIfNeeded(ty.bool_);
+    ASSERT_FALSE(b.has_error()) << b.error();
+    EXPECT_EQ(id, 1u);
 
-  ASSERT_EQ(b.types().size(), 1u);
-  EXPECT_EQ(DumpInstruction(b.types()[0]), R"(%1 = OpTypeBool
+    ASSERT_EQ(b.types().size(), 1u);
+    EXPECT_EQ(DumpInstruction(b.types()[0]), R"(%1 = OpTypeBool
 )");
+  });
 }
 
 TEST_F(BuilderTest_Type, ReturnsGeneratedBool) {
-  EXPECT_EQ(b.GenerateTypeIfNeeded(ty.bool_), 1u);
-  ASSERT_FALSE(b.has_error()) << b.error();
-  EXPECT_EQ(b.GenerateTypeIfNeeded(ty.i32), 2u);
-  ASSERT_FALSE(b.has_error()) << b.error();
-  EXPECT_EQ(b.GenerateTypeIfNeeded(ty.bool_), 1u);
-  ASSERT_FALSE(b.has_error()) << b.error();
+  Build([&](spirv::Builder& b) {
+    EXPECT_EQ(b.GenerateTypeIfNeeded(ty.bool_), 1u);
+    ASSERT_FALSE(b.has_error()) << b.error();
+    EXPECT_EQ(b.GenerateTypeIfNeeded(ty.i32), 2u);
+    ASSERT_FALSE(b.has_error()) << b.error();
+    EXPECT_EQ(b.GenerateTypeIfNeeded(ty.bool_), 1u);
+    ASSERT_FALSE(b.has_error()) << b.error();
+  });
 }
 
 TEST_F(BuilderTest_Type, GenerateF32) {
-  auto id = b.GenerateTypeIfNeeded(ty.f32);
-  ASSERT_FALSE(b.has_error()) << b.error();
-  EXPECT_EQ(id, 1u);
+  Build([&](spirv::Builder& b) {
+    auto id = b.GenerateTypeIfNeeded(ty.f32);
+    ASSERT_FALSE(b.has_error()) << b.error();
+    EXPECT_EQ(id, 1u);
 
-  ASSERT_EQ(b.types().size(), 1u);
-  EXPECT_EQ(DumpInstruction(b.types()[0]), R"(%1 = OpTypeFloat 32
+    ASSERT_EQ(b.types().size(), 1u);
+    EXPECT_EQ(DumpInstruction(b.types()[0]), R"(%1 = OpTypeFloat 32
 )");
+  });
 }
 
 TEST_F(BuilderTest_Type, ReturnsGeneratedF32) {
-  EXPECT_EQ(b.GenerateTypeIfNeeded(ty.f32), 1u);
-  ASSERT_FALSE(b.has_error()) << b.error();
-  EXPECT_EQ(b.GenerateTypeIfNeeded(ty.i32), 2u);
-  ASSERT_FALSE(b.has_error()) << b.error();
-  EXPECT_EQ(b.GenerateTypeIfNeeded(ty.f32), 1u);
-  ASSERT_FALSE(b.has_error()) << b.error();
+  Build([&](spirv::Builder& b) {
+    EXPECT_EQ(b.GenerateTypeIfNeeded(ty.f32), 1u);
+    ASSERT_FALSE(b.has_error()) << b.error();
+    EXPECT_EQ(b.GenerateTypeIfNeeded(ty.i32), 2u);
+    ASSERT_FALSE(b.has_error()) << b.error();
+    EXPECT_EQ(b.GenerateTypeIfNeeded(ty.f32), 1u);
+    ASSERT_FALSE(b.has_error()) << b.error();
+  });
 }
 
 TEST_F(BuilderTest_Type, GenerateI32) {
-  auto id = b.GenerateTypeIfNeeded(ty.i32);
-  ASSERT_FALSE(b.has_error()) << b.error();
-  EXPECT_EQ(id, 1u);
+  Build([&](spirv::Builder& b) {
+    auto id = b.GenerateTypeIfNeeded(ty.i32);
+    ASSERT_FALSE(b.has_error()) << b.error();
+    EXPECT_EQ(id, 1u);
 
-  ASSERT_EQ(b.types().size(), 1u);
-  EXPECT_EQ(DumpInstruction(b.types()[0]), R"(%1 = OpTypeInt 32 1
+    ASSERT_EQ(b.types().size(), 1u);
+    EXPECT_EQ(DumpInstruction(b.types()[0]), R"(%1 = OpTypeInt 32 1
 )");
+  });
 }
 
 TEST_F(BuilderTest_Type, ReturnsGeneratedI32) {
-  EXPECT_EQ(b.GenerateTypeIfNeeded(ty.i32), 1u);
-  ASSERT_FALSE(b.has_error()) << b.error();
-  EXPECT_EQ(b.GenerateTypeIfNeeded(ty.f32), 2u);
-  ASSERT_FALSE(b.has_error()) << b.error();
-  EXPECT_EQ(b.GenerateTypeIfNeeded(ty.i32), 1u);
-  ASSERT_FALSE(b.has_error()) << b.error();
+  Build([&](spirv::Builder& b) {
+    EXPECT_EQ(b.GenerateTypeIfNeeded(ty.i32), 1u);
+    ASSERT_FALSE(b.has_error()) << b.error();
+    EXPECT_EQ(b.GenerateTypeIfNeeded(ty.f32), 2u);
+    ASSERT_FALSE(b.has_error()) << b.error();
+    EXPECT_EQ(b.GenerateTypeIfNeeded(ty.i32), 1u);
+    ASSERT_FALSE(b.has_error()) << b.error();
+  });
 }
 
 TEST_F(BuilderTest_Type, GenerateMatrix) {
-  auto id = b.GenerateTypeIfNeeded(ty.mat2x3<f32>());
-  ASSERT_FALSE(b.has_error()) << b.error();
-  EXPECT_EQ(id, 1u);
+  Build([&](spirv::Builder& b) {
+    auto id = b.GenerateTypeIfNeeded(ty.mat2x3<f32>());
+    ASSERT_FALSE(b.has_error()) << b.error();
+    EXPECT_EQ(id, 1u);
 
-  EXPECT_EQ(b.types().size(), 3u);
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%3 = OpTypeFloat 32
+    EXPECT_EQ(b.types().size(), 3u);
+    EXPECT_EQ(DumpInstructions(b.types()), R"(%3 = OpTypeFloat 32
 %2 = OpTypeVector %3 3
 %1 = OpTypeMatrix %2 2
 )");
+  });
 }
 
 TEST_F(BuilderTest_Type, ReturnsGeneratedMatrix) {
   auto* mat = ty.mat4x3<i32>();
-  EXPECT_EQ(b.GenerateTypeIfNeeded(mat), 1u);
-  ASSERT_FALSE(b.has_error()) << b.error();
-  EXPECT_EQ(b.GenerateTypeIfNeeded(ty.i32), 3u);
-  ASSERT_FALSE(b.has_error()) << b.error();
-  EXPECT_EQ(b.GenerateTypeIfNeeded(mat), 1u);
-  ASSERT_FALSE(b.has_error()) << b.error();
+
+  Build([&](spirv::Builder& b) {
+    EXPECT_EQ(b.GenerateTypeIfNeeded(mat), 1u);
+    ASSERT_FALSE(b.has_error()) << b.error();
+    EXPECT_EQ(b.GenerateTypeIfNeeded(ty.i32), 3u);
+    ASSERT_FALSE(b.has_error()) << b.error();
+    EXPECT_EQ(b.GenerateTypeIfNeeded(mat), 1u);
+    ASSERT_FALSE(b.has_error()) << b.error();
+  });
 }
 
 TEST_F(BuilderTest_Type, GeneratePtr) {
   type::Pointer ptr(ty.i32, ast::StorageClass::kOutput);
-  auto id = b.GenerateTypeIfNeeded(&ptr);
-  ASSERT_FALSE(b.has_error()) << b.error();
-  EXPECT_EQ(1u, id);
 
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeInt 32 1
+  Build([&](spirv::Builder& b) {
+    auto id = b.GenerateTypeIfNeeded(&ptr);
+    ASSERT_FALSE(b.has_error()) << b.error();
+    EXPECT_EQ(1u, id);
+
+    EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeInt 32 1
 %1 = OpTypePointer Output %2
 )");
+  });
 }
 
 TEST_F(BuilderTest_Type, ReturnsGeneratedPtr) {
   type::Pointer ptr(ty.i32, ast::StorageClass::kOutput);
-  EXPECT_EQ(b.GenerateTypeIfNeeded(&ptr), 1u);
-  EXPECT_EQ(b.GenerateTypeIfNeeded(&ptr), 1u);
+
+  Build([&](spirv::Builder& b) {
+    EXPECT_EQ(b.GenerateTypeIfNeeded(&ptr), 1u);
+    EXPECT_EQ(b.GenerateTypeIfNeeded(&ptr), 1u);
+  });
 }
 
 TEST_F(BuilderTest_Type, GenerateStruct_Empty) {
@@ -246,15 +285,17 @@ TEST_F(BuilderTest_Type, GenerateStruct_Empty) {
       create<ast::Struct>(ast::StructMemberList{}, ast::StructDecorationList{});
   auto* s_type = ty.struct_("S", s);
 
-  auto id = b.GenerateTypeIfNeeded(s_type);
-  ASSERT_FALSE(b.has_error()) << b.error();
-  EXPECT_EQ(id, 1u);
+  Build([&](spirv::Builder& b) {
+    auto id = b.GenerateTypeIfNeeded(s_type);
+    ASSERT_FALSE(b.has_error()) << b.error();
+    EXPECT_EQ(id, 1u);
 
-  EXPECT_EQ(b.types().size(), 1u);
-  EXPECT_EQ(DumpInstructions(b.debug()), R"(OpName %1 "S"
+    EXPECT_EQ(b.types().size(), 1u);
+    EXPECT_EQ(DumpInstructions(b.debug()), R"(OpName %1 "S"
 )");
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%1 = OpTypeStruct
+    EXPECT_EQ(DumpInstructions(b.types()), R"(%1 = OpTypeStruct
 )");
+  });
 }
 
 TEST_F(BuilderTest_Type, GenerateStruct) {
@@ -262,16 +303,18 @@ TEST_F(BuilderTest_Type, GenerateStruct) {
                                 ast::StructDecorationList{});
   auto* s_type = ty.struct_("my_struct", s);
 
-  auto id = b.GenerateTypeIfNeeded(s_type);
-  ASSERT_FALSE(b.has_error()) << b.error();
-  EXPECT_EQ(id, 1u);
+  Build([&](spirv::Builder& b) {
+    auto id = b.GenerateTypeIfNeeded(s_type);
+    ASSERT_FALSE(b.has_error()) << b.error();
+    EXPECT_EQ(id, 1u);
 
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeFloat 32
+    EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeFloat 32
 %1 = OpTypeStruct %2
 )");
-  EXPECT_EQ(DumpInstructions(b.debug()), R"(OpName %1 "my_struct"
+    EXPECT_EQ(DumpInstructions(b.debug()), R"(OpName %1 "my_struct"
 OpMemberName %1 0 "a"
 )");
+  });
 }
 
 TEST_F(BuilderTest_Type, GenerateStruct_Decorated) {
@@ -282,18 +325,20 @@ TEST_F(BuilderTest_Type, GenerateStruct_Decorated) {
                                 struct_decos);
   auto* s_type = ty.struct_("my_struct", s);
 
-  auto id = b.GenerateTypeIfNeeded(s_type);
-  ASSERT_FALSE(b.has_error()) << b.error();
-  EXPECT_EQ(id, 1u);
+  Build([&](spirv::Builder& b) {
+    auto id = b.GenerateTypeIfNeeded(s_type);
+    ASSERT_FALSE(b.has_error()) << b.error();
+    EXPECT_EQ(id, 1u);
 
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeFloat 32
+    EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeFloat 32
 %1 = OpTypeStruct %2
 )");
-  EXPECT_EQ(DumpInstructions(b.debug()), R"(OpName %1 "my_struct"
+    EXPECT_EQ(DumpInstructions(b.debug()), R"(OpName %1 "my_struct"
 OpMemberName %1 0 "a"
 )");
-  EXPECT_EQ(DumpInstructions(b.annots()), R"(OpDecorate %1 Block
+    EXPECT_EQ(DumpInstructions(b.annots()), R"(OpDecorate %1 Block
 )");
+  });
 }
 
 TEST_F(BuilderTest_Type, GenerateStruct_DecoratedMembers) {
@@ -303,20 +348,22 @@ TEST_F(BuilderTest_Type, GenerateStruct_DecoratedMembers) {
       ast::StructDecorationList{});
   auto* s_type = ty.struct_("S", s);
 
-  auto id = b.GenerateTypeIfNeeded(s_type);
-  ASSERT_FALSE(b.has_error()) << b.error();
-  EXPECT_EQ(id, 1u);
+  Build([&](spirv::Builder& b) {
+    auto id = b.GenerateTypeIfNeeded(s_type);
+    ASSERT_FALSE(b.has_error()) << b.error();
+    EXPECT_EQ(id, 1u);
 
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeFloat 32
+    EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeFloat 32
 %1 = OpTypeStruct %2 %2
 )");
-  EXPECT_EQ(DumpInstructions(b.debug()), R"(OpName %1 "S"
+    EXPECT_EQ(DumpInstructions(b.debug()), R"(OpName %1 "S"
 OpMemberName %1 0 "a"
 OpMemberName %1 1 "b"
 )");
-  EXPECT_EQ(DumpInstructions(b.annots()), R"(OpMemberDecorate %1 0 Offset 0
+    EXPECT_EQ(DumpInstructions(b.annots()), R"(OpMemberDecorate %1 0 Offset 0
 OpMemberDecorate %1 1 Offset 8
 )");
+  });
 }
 
 TEST_F(BuilderTest_Type, GenerateStruct_NonLayout_Matrix) {
@@ -327,11 +374,12 @@ TEST_F(BuilderTest_Type, GenerateStruct_NonLayout_Matrix) {
                           ast::StructDecorationList{});
   auto* s_type = ty.struct_("S", s);
 
-  auto id = b.GenerateTypeIfNeeded(s_type);
-  ASSERT_FALSE(b.has_error()) << b.error();
-  EXPECT_EQ(id, 1u);
+  Build([&](spirv::Builder& b) {
+    auto id = b.GenerateTypeIfNeeded(s_type);
+    ASSERT_FALSE(b.has_error()) << b.error();
+    EXPECT_EQ(id, 1u);
 
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%4 = OpTypeFloat 32
+    EXPECT_EQ(DumpInstructions(b.types()), R"(%4 = OpTypeFloat 32
 %3 = OpTypeVector %4 2
 %2 = OpTypeMatrix %3 2
 %6 = OpTypeVector %4 3
@@ -340,12 +388,13 @@ TEST_F(BuilderTest_Type, GenerateStruct_NonLayout_Matrix) {
 %7 = OpTypeMatrix %8 4
 %1 = OpTypeStruct %2 %5 %7
 )");
-  EXPECT_EQ(DumpInstructions(b.debug()), R"(OpName %1 "S"
+    EXPECT_EQ(DumpInstructions(b.debug()), R"(OpName %1 "S"
 OpMemberName %1 0 "a"
 OpMemberName %1 1 "b"
 OpMemberName %1 2 "c"
 )");
-  EXPECT_EQ(DumpInstructions(b.annots()), "");
+    EXPECT_EQ(DumpInstructions(b.annots()), "");
+  });
 }
 
 TEST_F(BuilderTest_Type, GenerateStruct_DecoratedMembers_LayoutMatrix) {
@@ -357,11 +406,12 @@ TEST_F(BuilderTest_Type, GenerateStruct_DecoratedMembers_LayoutMatrix) {
       ast::StructDecorationList{});
   auto* s_type = ty.struct_("S", s);
 
-  auto id = b.GenerateTypeIfNeeded(s_type);
-  ASSERT_FALSE(b.has_error()) << b.error();
-  EXPECT_EQ(id, 1u);
+  Build([&](spirv::Builder& b) {
+    auto id = b.GenerateTypeIfNeeded(s_type);
+    ASSERT_FALSE(b.has_error()) << b.error();
+    EXPECT_EQ(id, 1u);
 
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%4 = OpTypeFloat 32
+    EXPECT_EQ(DumpInstructions(b.types()), R"(%4 = OpTypeFloat 32
 %3 = OpTypeVector %4 2
 %2 = OpTypeMatrix %3 2
 %6 = OpTypeVector %4 3
@@ -370,12 +420,12 @@ TEST_F(BuilderTest_Type, GenerateStruct_DecoratedMembers_LayoutMatrix) {
 %7 = OpTypeMatrix %8 4
 %1 = OpTypeStruct %2 %5 %7
 )");
-  EXPECT_EQ(DumpInstructions(b.debug()), R"(OpName %1 "S"
+    EXPECT_EQ(DumpInstructions(b.debug()), R"(OpName %1 "S"
 OpMemberName %1 0 "a"
 OpMemberName %1 1 "b"
 OpMemberName %1 2 "c"
 )");
-  EXPECT_EQ(DumpInstructions(b.annots()), R"(OpMemberDecorate %1 0 Offset 0
+    EXPECT_EQ(DumpInstructions(b.annots()), R"(OpMemberDecorate %1 0 Offset 0
 OpMemberDecorate %1 0 ColMajor
 OpMemberDecorate %1 0 MatrixStride 8
 OpMemberDecorate %1 1 Offset 16
@@ -385,6 +435,7 @@ OpMemberDecorate %1 2 Offset 48
 OpMemberDecorate %1 2 ColMajor
 OpMemberDecorate %1 2 MatrixStride 16
 )");
+  });
 }
 
 TEST_F(BuilderTest_Type, GenerateStruct_DecoratedMembers_LayoutArraysOfMatrix) {
@@ -408,11 +459,12 @@ TEST_F(BuilderTest_Type, GenerateStruct_DecoratedMembers_LayoutArraysOfMatrix) {
       ast::StructDecorationList{});
   auto* s_type = ty.struct_("S", s);
 
-  auto id = b.GenerateTypeIfNeeded(s_type);
-  ASSERT_FALSE(b.has_error()) << b.error();
-  EXPECT_EQ(id, 1u);
+  Build([&](spirv::Builder& b) {
+    auto id = b.GenerateTypeIfNeeded(s_type);
+    ASSERT_FALSE(b.has_error()) << b.error();
+    EXPECT_EQ(id, 1u);
 
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%5 = OpTypeFloat 32
+    EXPECT_EQ(DumpInstructions(b.types()), R"(%5 = OpTypeFloat 32
 %4 = OpTypeVector %5 2
 %3 = OpTypeMatrix %4 2
 %6 = OpTypeInt 32 0
@@ -426,12 +478,12 @@ TEST_F(BuilderTest_Type, GenerateStruct_DecoratedMembers_LayoutArraysOfMatrix) {
 %11 = OpTypeRuntimeArray %12
 %1 = OpTypeStruct %2 %8 %11
 )");
-  EXPECT_EQ(DumpInstructions(b.debug()), R"(OpName %1 "S"
+    EXPECT_EQ(DumpInstructions(b.debug()), R"(OpName %1 "S"
 OpMemberName %1 0 "a"
 OpMemberName %1 1 "b"
 OpMemberName %1 2 "c"
 )");
-  EXPECT_EQ(DumpInstructions(b.annots()), R"(OpMemberDecorate %1 0 Offset 0
+    EXPECT_EQ(DumpInstructions(b.annots()), R"(OpMemberDecorate %1 0 Offset 0
 OpMemberDecorate %1 0 ColMajor
 OpMemberDecorate %1 0 MatrixStride 8
 OpMemberDecorate %1 1 Offset 16
@@ -441,65 +493,79 @@ OpMemberDecorate %1 2 Offset 48
 OpMemberDecorate %1 2 ColMajor
 OpMemberDecorate %1 2 MatrixStride 16
 )");
+  });
 }
 
 TEST_F(BuilderTest_Type, GenerateU32) {
-  auto id = b.GenerateTypeIfNeeded(ty.u32);
-  ASSERT_FALSE(b.has_error()) << b.error();
-  EXPECT_EQ(id, 1u);
+  Build([&](spirv::Builder& b) {
+    auto id = b.GenerateTypeIfNeeded(ty.u32);
+    ASSERT_FALSE(b.has_error()) << b.error();
+    EXPECT_EQ(id, 1u);
 
-  ASSERT_EQ(b.types().size(), 1u);
-  EXPECT_EQ(DumpInstruction(b.types()[0]), R"(%1 = OpTypeInt 32 0
+    ASSERT_EQ(b.types().size(), 1u);
+    EXPECT_EQ(DumpInstruction(b.types()[0]), R"(%1 = OpTypeInt 32 0
 )");
+  });
 }
 
 TEST_F(BuilderTest_Type, ReturnsGeneratedU32) {
-  EXPECT_EQ(b.GenerateTypeIfNeeded(ty.u32), 1u);
-  ASSERT_FALSE(b.has_error()) << b.error();
-  EXPECT_EQ(b.GenerateTypeIfNeeded(ty.f32), 2u);
-  ASSERT_FALSE(b.has_error()) << b.error();
-  EXPECT_EQ(b.GenerateTypeIfNeeded(ty.u32), 1u);
-  ASSERT_FALSE(b.has_error()) << b.error();
+  Build([&](spirv::Builder& b) {
+    EXPECT_EQ(b.GenerateTypeIfNeeded(ty.u32), 1u);
+    ASSERT_FALSE(b.has_error()) << b.error();
+    EXPECT_EQ(b.GenerateTypeIfNeeded(ty.f32), 2u);
+    ASSERT_FALSE(b.has_error()) << b.error();
+    EXPECT_EQ(b.GenerateTypeIfNeeded(ty.u32), 1u);
+    ASSERT_FALSE(b.has_error()) << b.error();
+  });
 }
 
 TEST_F(BuilderTest_Type, GenerateVector) {
-  auto id = b.GenerateTypeIfNeeded(ty.vec3<f32>());
-  ASSERT_FALSE(b.has_error()) << b.error();
-  EXPECT_EQ(id, 1u);
+  Build([&](spirv::Builder& b) {
+    auto id = b.GenerateTypeIfNeeded(ty.vec3<f32>());
+    ASSERT_FALSE(b.has_error()) << b.error();
+    EXPECT_EQ(id, 1u);
 
-  EXPECT_EQ(b.types().size(), 2u);
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeFloat 32
+    EXPECT_EQ(b.types().size(), 2u);
+    EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeFloat 32
 %1 = OpTypeVector %2 3
 )");
+  });
 }
 
 TEST_F(BuilderTest_Type, ReturnsGeneratedVector) {
   auto* vec_type = ty.vec3<i32>();
-  EXPECT_EQ(b.GenerateTypeIfNeeded(vec_type), 1u);
-  ASSERT_FALSE(b.has_error()) << b.error();
-  EXPECT_EQ(b.GenerateTypeIfNeeded(ty.i32), 2u);
-  ASSERT_FALSE(b.has_error()) << b.error();
-  EXPECT_EQ(b.GenerateTypeIfNeeded(vec_type), 1u);
-  ASSERT_FALSE(b.has_error()) << b.error();
+
+  Build([&](spirv::Builder& b) {
+    EXPECT_EQ(b.GenerateTypeIfNeeded(vec_type), 1u);
+    ASSERT_FALSE(b.has_error()) << b.error();
+    EXPECT_EQ(b.GenerateTypeIfNeeded(ty.i32), 2u);
+    ASSERT_FALSE(b.has_error()) << b.error();
+    EXPECT_EQ(b.GenerateTypeIfNeeded(vec_type), 1u);
+    ASSERT_FALSE(b.has_error()) << b.error();
+  });
 }
 
 TEST_F(BuilderTest_Type, GenerateVoid) {
-  auto id = b.GenerateTypeIfNeeded(ty.void_);
-  ASSERT_FALSE(b.has_error()) << b.error();
-  EXPECT_EQ(id, 1u);
+  Build([&](spirv::Builder& b) {
+    auto id = b.GenerateTypeIfNeeded(ty.void_);
+    ASSERT_FALSE(b.has_error()) << b.error();
+    EXPECT_EQ(id, 1u);
 
-  ASSERT_EQ(b.types().size(), 1u);
-  EXPECT_EQ(DumpInstruction(b.types()[0]), R"(%1 = OpTypeVoid
+    ASSERT_EQ(b.types().size(), 1u);
+    EXPECT_EQ(DumpInstruction(b.types()[0]), R"(%1 = OpTypeVoid
 )");
+  });
 }
 
 TEST_F(BuilderTest_Type, ReturnsGeneratedVoid) {
-  EXPECT_EQ(b.GenerateTypeIfNeeded(ty.void_), 1u);
-  ASSERT_FALSE(b.has_error()) << b.error();
-  EXPECT_EQ(b.GenerateTypeIfNeeded(ty.i32), 2u);
-  ASSERT_FALSE(b.has_error()) << b.error();
-  EXPECT_EQ(b.GenerateTypeIfNeeded(ty.void_), 1u);
-  ASSERT_FALSE(b.has_error()) << b.error();
+  Build([&](spirv::Builder& b) {
+    EXPECT_EQ(b.GenerateTypeIfNeeded(ty.void_), 1u);
+    ASSERT_FALSE(b.has_error()) << b.error();
+    EXPECT_EQ(b.GenerateTypeIfNeeded(ty.i32), 2u);
+    ASSERT_FALSE(b.has_error()) << b.error();
+    EXPECT_EQ(b.GenerateTypeIfNeeded(ty.void_), 1u);
+    ASSERT_FALSE(b.has_error()) << b.error();
+  });
 }
 
 struct PtrData {
@@ -514,7 +580,9 @@ using PtrDataTest = TestParamHelper<PtrData>;
 TEST_P(PtrDataTest, ConvertStorageClass) {
   auto params = GetParam();
 
-  EXPECT_EQ(b.ConvertStorageClass(params.ast_class), params.result);
+  Build([&](spirv::Builder& b) {
+    EXPECT_EQ(b.ConvertStorageClass(params.ast_class), params.result);
+  });
 }
 INSTANTIATE_TEST_SUITE_P(
     BuilderTest_Type,
@@ -535,204 +603,236 @@ INSTANTIATE_TEST_SUITE_P(
 TEST_F(BuilderTest_Type, DepthTexture_Generate_2d) {
   type::DepthTexture two_d(type::TextureDimension::k2d);
 
-  auto id_two_d = b.GenerateTypeIfNeeded(&two_d);
-  ASSERT_FALSE(b.has_error()) << b.error();
-  EXPECT_EQ(1u, id_two_d);
+  Build([&](spirv::Builder& b) {
+    auto id_two_d = b.GenerateTypeIfNeeded(&two_d);
+    ASSERT_FALSE(b.has_error()) << b.error();
+    EXPECT_EQ(1u, id_two_d);
 
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeFloat 32
+    EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeFloat 32
 %1 = OpTypeImage %2 2D 1 0 0 1 Unknown
 )");
+  });
 }
 
 TEST_F(BuilderTest_Type, DepthTexture_Generate_2dArray) {
   type::DepthTexture two_d_array(type::TextureDimension::k2dArray);
 
-  auto id_two_d_array = b.GenerateTypeIfNeeded(&two_d_array);
-  ASSERT_FALSE(b.has_error()) << b.error();
-  EXPECT_EQ(1u, id_two_d_array);
+  Build([&](spirv::Builder& b) {
+    auto id_two_d_array = b.GenerateTypeIfNeeded(&two_d_array);
+    ASSERT_FALSE(b.has_error()) << b.error();
+    EXPECT_EQ(1u, id_two_d_array);
 
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeFloat 32
+    EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeFloat 32
 %1 = OpTypeImage %2 2D 1 1 0 1 Unknown
 )");
+  });
 }
 
 TEST_F(BuilderTest_Type, DepthTexture_Generate_Cube) {
   type::DepthTexture cube(type::TextureDimension::kCube);
 
-  auto id_cube = b.GenerateTypeIfNeeded(&cube);
-  ASSERT_FALSE(b.has_error()) << b.error();
-  EXPECT_EQ(1u, id_cube);
+  Build([&](spirv::Builder& b) {
+    auto id_cube = b.GenerateTypeIfNeeded(&cube);
+    ASSERT_FALSE(b.has_error()) << b.error();
+    EXPECT_EQ(1u, id_cube);
 
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeFloat 32
+    EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeFloat 32
 %1 = OpTypeImage %2 Cube 1 0 0 1 Unknown
 )");
-  EXPECT_EQ(DumpInstructions(b.capabilities()), "");
+    EXPECT_EQ(DumpInstructions(b.capabilities()), "");
+  });
 }
 
 TEST_F(BuilderTest_Type, DepthTexture_Generate_CubeArray) {
   type::DepthTexture cube_array(type::TextureDimension::kCubeArray);
 
-  auto id_cube_array = b.GenerateTypeIfNeeded(&cube_array);
-  ASSERT_FALSE(b.has_error()) << b.error();
-  EXPECT_EQ(1u, id_cube_array);
+  Build([&](spirv::Builder& b) {
+    auto id_cube_array = b.GenerateTypeIfNeeded(&cube_array);
+    ASSERT_FALSE(b.has_error()) << b.error();
+    EXPECT_EQ(1u, id_cube_array);
 
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeFloat 32
+    EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeFloat 32
 %1 = OpTypeImage %2 Cube 1 1 0 1 Unknown
 )");
-  EXPECT_EQ(DumpInstructions(b.capabilities()),
-            R"(OpCapability SampledCubeArray
+    EXPECT_EQ(DumpInstructions(b.capabilities()),
+              R"(OpCapability SampledCubeArray
 )");
+  });
 }
 
 TEST_F(BuilderTest_Type, MultisampledTexture_Generate_2d_i32) {
   type::MultisampledTexture ms(type::TextureDimension::k2d, ty.i32);
 
-  EXPECT_EQ(1u, b.GenerateTypeIfNeeded(&ms));
-  ASSERT_FALSE(b.has_error()) << b.error();
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeInt 32 1
+  Build([&](spirv::Builder& b) {
+    EXPECT_EQ(1u, b.GenerateTypeIfNeeded(&ms));
+    ASSERT_FALSE(b.has_error()) << b.error();
+    EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeInt 32 1
 %1 = OpTypeImage %2 2D 0 0 1 1 Unknown
 )");
+  });
 }
 
 TEST_F(BuilderTest_Type, MultisampledTexture_Generate_2d_u32) {
   type::MultisampledTexture ms(type::TextureDimension::k2d, ty.u32);
 
-  EXPECT_EQ(b.GenerateTypeIfNeeded(&ms), 1u);
-  ASSERT_FALSE(b.has_error()) << b.error();
-  EXPECT_EQ(DumpInstructions(b.types()),
-            R"(%2 = OpTypeInt 32 0
+  Build([&](spirv::Builder& b) {
+    EXPECT_EQ(b.GenerateTypeIfNeeded(&ms), 1u);
+    ASSERT_FALSE(b.has_error()) << b.error();
+    EXPECT_EQ(DumpInstructions(b.types()),
+              R"(%2 = OpTypeInt 32 0
 %1 = OpTypeImage %2 2D 0 0 1 1 Unknown
 )");
+  });
 }
 
 TEST_F(BuilderTest_Type, MultisampledTexture_Generate_2d_f32) {
   type::MultisampledTexture ms(type::TextureDimension::k2d, ty.f32);
 
-  EXPECT_EQ(b.GenerateTypeIfNeeded(&ms), 1u);
-  ASSERT_FALSE(b.has_error()) << b.error();
-  EXPECT_EQ(DumpInstructions(b.types()),
-            R"(%2 = OpTypeFloat 32
+  Build([&](spirv::Builder& b) {
+    EXPECT_EQ(b.GenerateTypeIfNeeded(&ms), 1u);
+    ASSERT_FALSE(b.has_error()) << b.error();
+    EXPECT_EQ(DumpInstructions(b.types()),
+              R"(%2 = OpTypeFloat 32
 %1 = OpTypeImage %2 2D 0 0 1 1 Unknown
 )");
+  });
 }
 
 TEST_F(BuilderTest_Type, SampledTexture_Generate_1d_i32) {
   type::SampledTexture s(type::TextureDimension::k1d, ty.i32);
 
-  EXPECT_EQ(b.GenerateTypeIfNeeded(&s), 1u);
-  ASSERT_FALSE(b.has_error()) << b.error();
-  EXPECT_EQ(DumpInstructions(b.types()),
-            R"(%2 = OpTypeInt 32 1
+  Build([&](spirv::Builder& b) {
+    EXPECT_EQ(b.GenerateTypeIfNeeded(&s), 1u);
+    ASSERT_FALSE(b.has_error()) << b.error();
+    EXPECT_EQ(DumpInstructions(b.types()),
+              R"(%2 = OpTypeInt 32 1
 %1 = OpTypeImage %2 1D 0 0 0 1 Unknown
 )");
 
-  EXPECT_EQ(DumpInstructions(b.capabilities()),
-            R"(OpCapability Sampled1D
+    EXPECT_EQ(DumpInstructions(b.capabilities()),
+              R"(OpCapability Sampled1D
 )");
+  });
 }
 
 TEST_F(BuilderTest_Type, SampledTexture_Generate_1d_u32) {
   type::SampledTexture s(type::TextureDimension::k1d, ty.u32);
 
-  EXPECT_EQ(b.GenerateTypeIfNeeded(&s), 1u);
-  ASSERT_FALSE(b.has_error()) << b.error();
-  EXPECT_EQ(DumpInstructions(b.types()),
-            R"(%2 = OpTypeInt 32 0
+  Build([&](spirv::Builder& b) {
+    EXPECT_EQ(b.GenerateTypeIfNeeded(&s), 1u);
+    ASSERT_FALSE(b.has_error()) << b.error();
+    EXPECT_EQ(DumpInstructions(b.types()),
+              R"(%2 = OpTypeInt 32 0
 %1 = OpTypeImage %2 1D 0 0 0 1 Unknown
 )");
 
-  EXPECT_EQ(DumpInstructions(b.capabilities()),
-            R"(OpCapability Sampled1D
+    EXPECT_EQ(DumpInstructions(b.capabilities()),
+              R"(OpCapability Sampled1D
 )");
+  });
 }
 
 TEST_F(BuilderTest_Type, SampledTexture_Generate_1d_f32) {
   type::SampledTexture s(type::TextureDimension::k1d, ty.f32);
 
-  EXPECT_EQ(b.GenerateTypeIfNeeded(&s), 1u);
-  ASSERT_FALSE(b.has_error()) << b.error();
-  EXPECT_EQ(DumpInstructions(b.types()),
-            R"(%2 = OpTypeFloat 32
+  Build([&](spirv::Builder& b) {
+    EXPECT_EQ(b.GenerateTypeIfNeeded(&s), 1u);
+    ASSERT_FALSE(b.has_error()) << b.error();
+    EXPECT_EQ(DumpInstructions(b.types()),
+              R"(%2 = OpTypeFloat 32
 %1 = OpTypeImage %2 1D 0 0 0 1 Unknown
 )");
 
-  EXPECT_EQ(DumpInstructions(b.capabilities()),
-            R"(OpCapability Sampled1D
+    EXPECT_EQ(DumpInstructions(b.capabilities()),
+              R"(OpCapability Sampled1D
 )");
+  });
 }
 
 TEST_F(BuilderTest_Type, SampledTexture_Generate_1dArray) {
   type::SampledTexture s(type::TextureDimension::k1dArray, ty.f32);
 
-  EXPECT_EQ(b.GenerateTypeIfNeeded(&s), 1u);
-  ASSERT_FALSE(b.has_error()) << b.error();
-  EXPECT_EQ(DumpInstructions(b.types()),
-            R"(%2 = OpTypeFloat 32
+  Build([&](spirv::Builder& b) {
+    EXPECT_EQ(b.GenerateTypeIfNeeded(&s), 1u);
+    ASSERT_FALSE(b.has_error()) << b.error();
+    EXPECT_EQ(DumpInstructions(b.types()),
+              R"(%2 = OpTypeFloat 32
 %1 = OpTypeImage %2 1D 0 1 0 1 Unknown
 )");
 
-  EXPECT_EQ(DumpInstructions(b.capabilities()),
-            R"(OpCapability Sampled1D
+    EXPECT_EQ(DumpInstructions(b.capabilities()),
+              R"(OpCapability Sampled1D
 )");
+  });
 }
 
 TEST_F(BuilderTest_Type, SampledTexture_Generate_2d) {
   type::SampledTexture s(type::TextureDimension::k2d, ty.f32);
 
-  EXPECT_EQ(b.GenerateTypeIfNeeded(&s), 1u);
-  ASSERT_FALSE(b.has_error()) << b.error();
-  EXPECT_EQ(DumpInstructions(b.types()),
-            R"(%2 = OpTypeFloat 32
+  Build([&](spirv::Builder& b) {
+    EXPECT_EQ(b.GenerateTypeIfNeeded(&s), 1u);
+    ASSERT_FALSE(b.has_error()) << b.error();
+    EXPECT_EQ(DumpInstructions(b.types()),
+              R"(%2 = OpTypeFloat 32
 %1 = OpTypeImage %2 2D 0 0 0 1 Unknown
 )");
+  });
 }
 
 TEST_F(BuilderTest_Type, SampledTexture_Generate_2d_array) {
   type::SampledTexture s(type::TextureDimension::k2dArray, ty.f32);
 
-  EXPECT_EQ(b.GenerateTypeIfNeeded(&s), 1u);
-  ASSERT_FALSE(b.has_error()) << b.error();
-  EXPECT_EQ(DumpInstructions(b.types()),
-            R"(%2 = OpTypeFloat 32
+  Build([&](spirv::Builder& b) {
+    EXPECT_EQ(b.GenerateTypeIfNeeded(&s), 1u);
+    ASSERT_FALSE(b.has_error()) << b.error();
+    EXPECT_EQ(DumpInstructions(b.types()),
+              R"(%2 = OpTypeFloat 32
 %1 = OpTypeImage %2 2D 0 1 0 1 Unknown
 )");
+  });
 }
 
 TEST_F(BuilderTest_Type, SampledTexture_Generate_3d) {
   type::SampledTexture s(type::TextureDimension::k3d, ty.f32);
 
-  EXPECT_EQ(b.GenerateTypeIfNeeded(&s), 1u);
-  ASSERT_FALSE(b.has_error()) << b.error();
-  EXPECT_EQ(DumpInstructions(b.types()),
-            R"(%2 = OpTypeFloat 32
+  Build([&](spirv::Builder& b) {
+    EXPECT_EQ(b.GenerateTypeIfNeeded(&s), 1u);
+    ASSERT_FALSE(b.has_error()) << b.error();
+    EXPECT_EQ(DumpInstructions(b.types()),
+              R"(%2 = OpTypeFloat 32
 %1 = OpTypeImage %2 3D 0 0 0 1 Unknown
 )");
+  });
 }
 
 TEST_F(BuilderTest_Type, SampledTexture_Generate_Cube) {
   type::SampledTexture s(type::TextureDimension::kCube, ty.f32);
 
-  EXPECT_EQ(b.GenerateTypeIfNeeded(&s), 1u);
-  ASSERT_FALSE(b.has_error()) << b.error();
-  EXPECT_EQ(DumpInstructions(b.types()),
-            R"(%2 = OpTypeFloat 32
+  Build([&](spirv::Builder& b) {
+    EXPECT_EQ(b.GenerateTypeIfNeeded(&s), 1u);
+    ASSERT_FALSE(b.has_error()) << b.error();
+    EXPECT_EQ(DumpInstructions(b.types()),
+              R"(%2 = OpTypeFloat 32
 %1 = OpTypeImage %2 Cube 0 0 0 1 Unknown
 )");
-  EXPECT_EQ(DumpInstructions(b.capabilities()), "");
+    EXPECT_EQ(DumpInstructions(b.capabilities()), "");
+  });
 }
 
 TEST_F(BuilderTest_Type, SampledTexture_Generate_CubeArray) {
   type::SampledTexture s(type::TextureDimension::kCubeArray, ty.f32);
 
-  EXPECT_EQ(b.GenerateTypeIfNeeded(&s), 1u);
-  ASSERT_FALSE(b.has_error()) << b.error();
-  EXPECT_EQ(DumpInstructions(b.types()),
-            R"(%2 = OpTypeFloat 32
+  Build([&](spirv::Builder& b) {
+    EXPECT_EQ(b.GenerateTypeIfNeeded(&s), 1u);
+    ASSERT_FALSE(b.has_error()) << b.error();
+    EXPECT_EQ(DumpInstructions(b.types()),
+              R"(%2 = OpTypeFloat 32
 %1 = OpTypeImage %2 Cube 0 1 0 1 Unknown
 )");
-  EXPECT_EQ(DumpInstructions(b.capabilities()),
-            R"(OpCapability SampledCubeArray
+    EXPECT_EQ(DumpInstructions(b.capabilities()),
+              R"(OpCapability SampledCubeArray
 )");
+  });
 }
 
 TEST_F(BuilderTest_Type, StorageTexture_Generate_1d_R16Float) {
@@ -740,16 +840,19 @@ TEST_F(BuilderTest_Type, StorageTexture_Generate_1d_R16Float) {
                          type::ImageFormat::kR16Float);
 
   ASSERT_TRUE(td.DetermineStorageTextureSubtype(&s)) << td.error();
-  EXPECT_EQ(b.GenerateTypeIfNeeded(&s), 1u);
-  ASSERT_FALSE(b.has_error()) << b.error();
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeFloat 32
+
+  Build([&](spirv::Builder& b) {
+    EXPECT_EQ(b.GenerateTypeIfNeeded(&s), 1u);
+    ASSERT_FALSE(b.has_error()) << b.error();
+    EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeFloat 32
 %1 = OpTypeImage %2 1D 0 0 0 2 R16f
 )");
 
-  EXPECT_EQ(DumpInstructions(b.capabilities()),
-            R"(OpCapability Image1D
+    EXPECT_EQ(DumpInstructions(b.capabilities()),
+              R"(OpCapability Image1D
 OpCapability StorageImageExtendedFormats
 )");
+  });
 }
 
 TEST_F(BuilderTest_Type, StorageTexture_Generate_1d_R8SNorm) {
@@ -757,16 +860,19 @@ TEST_F(BuilderTest_Type, StorageTexture_Generate_1d_R8SNorm) {
                          type::ImageFormat::kR8Snorm);
 
   ASSERT_TRUE(td.DetermineStorageTextureSubtype(&s)) << td.error();
-  EXPECT_EQ(b.GenerateTypeIfNeeded(&s), 1u);
-  ASSERT_FALSE(b.has_error()) << b.error();
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeFloat 32
+
+  Build([&](spirv::Builder& b) {
+    EXPECT_EQ(b.GenerateTypeIfNeeded(&s), 1u);
+    ASSERT_FALSE(b.has_error()) << b.error();
+    EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeFloat 32
 %1 = OpTypeImage %2 1D 0 0 0 2 R8Snorm
 )");
 
-  EXPECT_EQ(DumpInstructions(b.capabilities()),
-            R"(OpCapability Image1D
+    EXPECT_EQ(DumpInstructions(b.capabilities()),
+              R"(OpCapability Image1D
 OpCapability StorageImageExtendedFormats
 )");
+  });
 }
 
 TEST_F(BuilderTest_Type, StorageTexture_Generate_1d_R8UNorm) {
@@ -774,16 +880,19 @@ TEST_F(BuilderTest_Type, StorageTexture_Generate_1d_R8UNorm) {
                          type::ImageFormat::kR8Unorm);
 
   ASSERT_TRUE(td.DetermineStorageTextureSubtype(&s)) << td.error();
-  EXPECT_EQ(b.GenerateTypeIfNeeded(&s), 1u);
-  ASSERT_FALSE(b.has_error()) << b.error();
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeFloat 32
+
+  Build([&](spirv::Builder& b) {
+    EXPECT_EQ(b.GenerateTypeIfNeeded(&s), 1u);
+    ASSERT_FALSE(b.has_error()) << b.error();
+    EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeFloat 32
 %1 = OpTypeImage %2 1D 0 0 0 2 R8
 )");
 
-  EXPECT_EQ(DumpInstructions(b.capabilities()),
-            R"(OpCapability Image1D
+    EXPECT_EQ(DumpInstructions(b.capabilities()),
+              R"(OpCapability Image1D
 OpCapability StorageImageExtendedFormats
 )");
+  });
 }
 
 TEST_F(BuilderTest_Type, StorageTexture_Generate_1d_R8Uint) {
@@ -791,11 +900,14 @@ TEST_F(BuilderTest_Type, StorageTexture_Generate_1d_R8Uint) {
                          type::ImageFormat::kR8Uint);
 
   ASSERT_TRUE(td.DetermineStorageTextureSubtype(&s)) << td.error();
-  EXPECT_EQ(b.GenerateTypeIfNeeded(&s), 1u);
-  ASSERT_FALSE(b.has_error()) << b.error();
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeInt 32 0
+
+  Build([&](spirv::Builder& b) {
+    EXPECT_EQ(b.GenerateTypeIfNeeded(&s), 1u);
+    ASSERT_FALSE(b.has_error()) << b.error();
+    EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeInt 32 0
 %1 = OpTypeImage %2 1D 0 0 0 2 R8ui
 )");
+  });
 }
 
 TEST_F(BuilderTest_Type, StorageTexture_Generate_1d_R8Sint) {
@@ -803,11 +915,14 @@ TEST_F(BuilderTest_Type, StorageTexture_Generate_1d_R8Sint) {
                          type::ImageFormat::kR8Sint);
 
   ASSERT_TRUE(td.DetermineStorageTextureSubtype(&s)) << td.error();
-  EXPECT_EQ(b.GenerateTypeIfNeeded(&s), 1u);
-  ASSERT_FALSE(b.has_error()) << b.error();
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeInt 32 1
+
+  Build([&](spirv::Builder& b) {
+    EXPECT_EQ(b.GenerateTypeIfNeeded(&s), 1u);
+    ASSERT_FALSE(b.has_error()) << b.error();
+    EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeInt 32 1
 %1 = OpTypeImage %2 1D 0 0 0 2 R8i
 )");
+  });
 }
 
 TEST_F(BuilderTest_Type, StorageTexture_Generate_1d_array) {
@@ -815,16 +930,19 @@ TEST_F(BuilderTest_Type, StorageTexture_Generate_1d_array) {
                          type::ImageFormat::kR16Float);
 
   ASSERT_TRUE(td.DetermineStorageTextureSubtype(&s)) << td.error();
-  EXPECT_EQ(b.GenerateTypeIfNeeded(&s), 1u);
-  ASSERT_FALSE(b.has_error()) << b.error();
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeFloat 32
+
+  Build([&](spirv::Builder& b) {
+    EXPECT_EQ(b.GenerateTypeIfNeeded(&s), 1u);
+    ASSERT_FALSE(b.has_error()) << b.error();
+    EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeFloat 32
 %1 = OpTypeImage %2 1D 0 1 0 2 R16f
 )");
 
-  EXPECT_EQ(DumpInstructions(b.capabilities()),
-            R"(OpCapability Image1D
+    EXPECT_EQ(DumpInstructions(b.capabilities()),
+              R"(OpCapability Image1D
 OpCapability StorageImageExtendedFormats
 )");
+  });
 }
 
 TEST_F(BuilderTest_Type, StorageTexture_Generate_2d) {
@@ -832,11 +950,14 @@ TEST_F(BuilderTest_Type, StorageTexture_Generate_2d) {
                          type::ImageFormat::kR16Float);
 
   ASSERT_TRUE(td.DetermineStorageTextureSubtype(&s)) << td.error();
-  EXPECT_EQ(b.GenerateTypeIfNeeded(&s), 1u);
-  ASSERT_FALSE(b.has_error()) << b.error();
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeFloat 32
+
+  Build([&](spirv::Builder& b) {
+    EXPECT_EQ(b.GenerateTypeIfNeeded(&s), 1u);
+    ASSERT_FALSE(b.has_error()) << b.error();
+    EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeFloat 32
 %1 = OpTypeImage %2 2D 0 0 0 2 R16f
 )");
+  });
 }
 
 TEST_F(BuilderTest_Type, StorageTexture_Generate_2dArray) {
@@ -844,11 +965,14 @@ TEST_F(BuilderTest_Type, StorageTexture_Generate_2dArray) {
                          type::ImageFormat::kR16Float);
 
   ASSERT_TRUE(td.DetermineStorageTextureSubtype(&s)) << td.error();
-  EXPECT_EQ(b.GenerateTypeIfNeeded(&s), 1u);
-  ASSERT_FALSE(b.has_error()) << b.error();
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeFloat 32
+
+  Build([&](spirv::Builder& b) {
+    EXPECT_EQ(b.GenerateTypeIfNeeded(&s), 1u);
+    ASSERT_FALSE(b.has_error()) << b.error();
+    EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeFloat 32
 %1 = OpTypeImage %2 2D 0 1 0 2 R16f
 )");
+  });
 }
 
 TEST_F(BuilderTest_Type, StorageTexture_Generate_3d) {
@@ -856,11 +980,14 @@ TEST_F(BuilderTest_Type, StorageTexture_Generate_3d) {
                          type::ImageFormat::kR16Float);
 
   ASSERT_TRUE(td.DetermineStorageTextureSubtype(&s)) << td.error();
-  EXPECT_EQ(b.GenerateTypeIfNeeded(&s), 1u);
-  ASSERT_FALSE(b.has_error()) << b.error();
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeFloat 32
+
+  Build([&](spirv::Builder& b) {
+    EXPECT_EQ(b.GenerateTypeIfNeeded(&s), 1u);
+    ASSERT_FALSE(b.has_error()) << b.error();
+    EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeFloat 32
 %1 = OpTypeImage %2 3D 0 0 0 2 R16f
 )");
+  });
 }
 
 TEST_F(BuilderTest_Type,
@@ -869,11 +996,14 @@ TEST_F(BuilderTest_Type,
                          type::ImageFormat::kR32Float);
 
   ASSERT_TRUE(td.DetermineStorageTextureSubtype(&s)) << td.error();
-  EXPECT_EQ(b.GenerateTypeIfNeeded(&s), 1u);
-  ASSERT_FALSE(b.has_error()) << b.error();
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeFloat 32
+
+  Build([&](spirv::Builder& b) {
+    EXPECT_EQ(b.GenerateTypeIfNeeded(&s), 1u);
+    ASSERT_FALSE(b.has_error()) << b.error();
+    EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeFloat 32
 %1 = OpTypeImage %2 2D 0 0 0 2 R32f
 )");
+  });
 }
 
 TEST_F(BuilderTest_Type,
@@ -882,11 +1012,14 @@ TEST_F(BuilderTest_Type,
                          type::ImageFormat::kR32Sint);
 
   ASSERT_TRUE(td.DetermineStorageTextureSubtype(&s)) << td.error();
-  EXPECT_EQ(b.GenerateTypeIfNeeded(&s), 1u);
-  ASSERT_FALSE(b.has_error()) << b.error();
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeInt 32 1
+
+  Build([&](spirv::Builder& b) {
+    EXPECT_EQ(b.GenerateTypeIfNeeded(&s), 1u);
+    ASSERT_FALSE(b.has_error()) << b.error();
+    EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeInt 32 1
 %1 = OpTypeImage %2 2D 0 0 0 2 R32i
 )");
+  });
 }
 
 TEST_F(BuilderTest_Type,
@@ -895,36 +1028,48 @@ TEST_F(BuilderTest_Type,
                          type::ImageFormat::kR32Uint);
 
   ASSERT_TRUE(td.DetermineStorageTextureSubtype(&s)) << td.error();
-  EXPECT_EQ(b.GenerateTypeIfNeeded(&s), 1u);
-  ASSERT_FALSE(b.has_error()) << b.error();
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeInt 32 0
+
+  Build([&](spirv::Builder& b) {
+    EXPECT_EQ(b.GenerateTypeIfNeeded(&s), 1u);
+    ASSERT_FALSE(b.has_error()) << b.error();
+    EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeInt 32 0
 %1 = OpTypeImage %2 2D 0 0 0 2 R32ui
 )");
+  });
 }
 
 TEST_F(BuilderTest_Type, Sampler) {
   type::Sampler sampler(type::SamplerKind::kSampler);
-  EXPECT_EQ(b.GenerateTypeIfNeeded(&sampler), 1u);
-  ASSERT_FALSE(b.has_error()) << b.error();
-  EXPECT_EQ(DumpInstructions(b.types()), "%1 = OpTypeSampler\n");
+
+  Build([&](spirv::Builder& b) {
+    EXPECT_EQ(b.GenerateTypeIfNeeded(&sampler), 1u);
+    ASSERT_FALSE(b.has_error()) << b.error();
+    EXPECT_EQ(DumpInstructions(b.types()), "%1 = OpTypeSampler\n");
+  });
 }
 
 TEST_F(BuilderTest_Type, ComparisonSampler) {
   type::Sampler sampler(type::SamplerKind::kComparisonSampler);
-  EXPECT_EQ(b.GenerateTypeIfNeeded(&sampler), 1u);
-  ASSERT_FALSE(b.has_error()) << b.error();
-  EXPECT_EQ(DumpInstructions(b.types()), "%1 = OpTypeSampler\n");
+
+  Build([&](spirv::Builder& b) {
+    EXPECT_EQ(b.GenerateTypeIfNeeded(&sampler), 1u);
+    ASSERT_FALSE(b.has_error()) << b.error();
+    EXPECT_EQ(DumpInstructions(b.types()), "%1 = OpTypeSampler\n");
+  });
 }
 
 TEST_F(BuilderTest_Type, Dedup_Sampler_And_ComparisonSampler) {
   type::Sampler comp_sampler(type::SamplerKind::kComparisonSampler);
-  EXPECT_EQ(b.GenerateTypeIfNeeded(&comp_sampler), 1u);
-
   type::Sampler sampler(type::SamplerKind::kSampler);
-  EXPECT_EQ(b.GenerateTypeIfNeeded(&sampler), 1u);
 
-  ASSERT_FALSE(b.has_error()) << b.error();
-  EXPECT_EQ(DumpInstructions(b.types()), "%1 = OpTypeSampler\n");
+  Build([&](spirv::Builder& b) {
+    EXPECT_EQ(b.GenerateTypeIfNeeded(&comp_sampler), 1u);
+
+    EXPECT_EQ(b.GenerateTypeIfNeeded(&sampler), 1u);
+
+    ASSERT_FALSE(b.has_error()) << b.error();
+    EXPECT_EQ(DumpInstructions(b.types()), "%1 = OpTypeSampler\n");
+  });
 }
 
 }  // namespace

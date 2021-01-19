@@ -36,15 +36,18 @@ using ImageFormatConversionTest = TestParamHelper<TestData>;
 TEST_P(ImageFormatConversionTest, ImageFormatConversion) {
   auto param = GetParam();
 
-  EXPECT_EQ(b.convert_image_format_to_spv(param.ast_format), param.spv_format);
+  Build([&](spirv::Builder& b) {
+    EXPECT_EQ(b.convert_image_format_to_spv(param.ast_format),
+              param.spv_format);
 
-  if (param.extended_format) {
-    EXPECT_EQ(DumpInstructions(b.capabilities()),
-              R"(OpCapability StorageImageExtendedFormats
+    if (param.extended_format) {
+      EXPECT_EQ(DumpInstructions(b.capabilities()),
+                R"(OpCapability StorageImageExtendedFormats
 )");
-  } else {
-    EXPECT_EQ(DumpInstructions(b.capabilities()), "");
-  }
+    } else {
+      EXPECT_EQ(DumpInstructions(b.capabilities()), "");
+    }
+  });
 }
 
 INSTANTIATE_TEST_SUITE_P(

@@ -41,13 +41,15 @@ TEST_F(MslGeneratorImplTest, Emit_Loop) {
   });
   auto* l = create<ast::LoopStatement>(body, nullptr);
 
-  gen.increment_indent();
+  Build([&](GeneratorImpl& gen) {
+    gen.increment_indent();
 
-  ASSERT_TRUE(gen.EmitStatement(l)) << gen.error();
-  EXPECT_EQ(gen.result(), R"(  for(;;) {
+    ASSERT_TRUE(gen.EmitStatement(l)) << gen.error();
+    EXPECT_EQ(gen.result(), R"(  for(;;) {
     discard_fragment();
   }
 )");
+  });
 }
 
 TEST_F(MslGeneratorImplTest, Emit_LoopWithContinuing) {
@@ -59,10 +61,11 @@ TEST_F(MslGeneratorImplTest, Emit_LoopWithContinuing) {
   });
   auto* l = create<ast::LoopStatement>(body, continuing);
 
-  gen.increment_indent();
+  Build([&](GeneratorImpl& gen) {
+    gen.increment_indent();
 
-  ASSERT_TRUE(gen.EmitStatement(l)) << gen.error();
-  EXPECT_EQ(gen.result(), R"(  {
+    ASSERT_TRUE(gen.EmitStatement(l)) << gen.error();
+    EXPECT_EQ(gen.result(), R"(  {
     bool tint_msl_is_first_1 = true;
     for(;;) {
       if (!tint_msl_is_first_1) {
@@ -74,6 +77,7 @@ TEST_F(MslGeneratorImplTest, Emit_LoopWithContinuing) {
     }
   }
 )");
+  });
 }
 
 TEST_F(MslGeneratorImplTest, Emit_LoopNestedWithContinuing) {
@@ -95,10 +99,11 @@ TEST_F(MslGeneratorImplTest, Emit_LoopNestedWithContinuing) {
 
   auto* outer = create<ast::LoopStatement>(body, continuing);
 
-  gen.increment_indent();
+  Build([&](GeneratorImpl& gen) {
+    gen.increment_indent();
 
-  ASSERT_TRUE(gen.EmitStatement(outer)) << gen.error();
-  EXPECT_EQ(gen.result(), R"(  {
+    ASSERT_TRUE(gen.EmitStatement(outer)) << gen.error();
+    EXPECT_EQ(gen.result(), R"(  {
     bool tint_msl_is_first_1 = true;
     for(;;) {
       if (!tint_msl_is_first_1) {
@@ -120,6 +125,7 @@ TEST_F(MslGeneratorImplTest, Emit_LoopNestedWithContinuing) {
     }
   }
 )");
+  });
 }
 
 TEST_F(MslGeneratorImplTest, Emit_LoopWithVarUsedInContinuing) {
@@ -155,12 +161,14 @@ TEST_F(MslGeneratorImplTest, Emit_LoopWithVarUsedInContinuing) {
   auto* continuing = create<ast::BlockStatement>(ast::StatementList{
       create<ast::AssignmentStatement>(Expr("lhs"), Expr("rhs")),
   });
-  gen.increment_indent();
 
   auto* outer = create<ast::LoopStatement>(body, continuing);
 
-  ASSERT_TRUE(gen.EmitStatement(outer)) << gen.error();
-  EXPECT_EQ(gen.result(), R"(  {
+  Build([&](GeneratorImpl& gen) {
+    gen.increment_indent();
+
+    ASSERT_TRUE(gen.EmitStatement(outer)) << gen.error();
+    EXPECT_EQ(gen.result(), R"(  {
     bool tint_msl_is_first_1 = true;
     float lhs;
     float other;
@@ -175,6 +183,7 @@ TEST_F(MslGeneratorImplTest, Emit_LoopWithVarUsedInContinuing) {
     }
   }
 )");
+  });
 }
 
 }  // namespace

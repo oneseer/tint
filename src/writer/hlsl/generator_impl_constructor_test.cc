@@ -38,72 +38,92 @@ using HlslGeneratorImplTest_Constructor = TestHelper;
 TEST_F(HlslGeneratorImplTest_Constructor, EmitConstructor_Bool) {
   auto* expr = Expr(false);
 
-  ASSERT_TRUE(gen.EmitConstructor(pre, out, expr)) << gen.error();
-  EXPECT_EQ(result(), "false");
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.EmitConstructor(pre, out, expr)) << gen.error();
+    EXPECT_EQ(result(), "false");
+  });
 }
 
 TEST_F(HlslGeneratorImplTest_Constructor, EmitConstructor_Int) {
   auto* expr = Expr(-12345);
 
-  ASSERT_TRUE(gen.EmitConstructor(pre, out, expr)) << gen.error();
-  EXPECT_EQ(result(), "-12345");
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.EmitConstructor(pre, out, expr)) << gen.error();
+    EXPECT_EQ(result(), "-12345");
+  });
 }
 
 TEST_F(HlslGeneratorImplTest_Constructor, EmitConstructor_UInt) {
   auto* expr = Expr(56779u);
 
-  ASSERT_TRUE(gen.EmitConstructor(pre, out, expr)) << gen.error();
-  EXPECT_EQ(result(), "56779u");
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.EmitConstructor(pre, out, expr)) << gen.error();
+    EXPECT_EQ(result(), "56779u");
+  });
 }
 
 TEST_F(HlslGeneratorImplTest_Constructor, EmitConstructor_Float) {
   // Use a number close to 1<<30 but whose decimal representation ends in 0.
   auto* expr = Expr(static_cast<float>((1 << 30) - 4));
 
-  ASSERT_TRUE(gen.EmitConstructor(pre, out, expr)) << gen.error();
-  EXPECT_EQ(result(), "1073741824.0f");
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.EmitConstructor(pre, out, expr)) << gen.error();
+    EXPECT_EQ(result(), "1073741824.0f");
+  });
 }
 
 TEST_F(HlslGeneratorImplTest_Constructor, EmitConstructor_Type_Float) {
   auto* expr = Construct<f32>(-1.2e-5f);
 
-  ASSERT_TRUE(gen.EmitConstructor(pre, out, expr)) << gen.error();
-  EXPECT_EQ(result(), "float(-0.000012f)");
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.EmitConstructor(pre, out, expr)) << gen.error();
+    EXPECT_EQ(result(), "float(-0.000012f)");
+  });
 }
 
 TEST_F(HlslGeneratorImplTest_Constructor, EmitConstructor_Type_Bool) {
   auto* expr = Construct<bool>(true);
 
-  ASSERT_TRUE(gen.EmitConstructor(pre, out, expr)) << gen.error();
-  EXPECT_EQ(result(), "bool(true)");
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.EmitConstructor(pre, out, expr)) << gen.error();
+    EXPECT_EQ(result(), "bool(true)");
+  });
 }
 
 TEST_F(HlslGeneratorImplTest_Constructor, EmitConstructor_Type_Int) {
   auto* expr = Construct<i32>(-12345);
 
-  ASSERT_TRUE(gen.EmitConstructor(pre, out, expr)) << gen.error();
-  EXPECT_EQ(result(), "int(-12345)");
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.EmitConstructor(pre, out, expr)) << gen.error();
+    EXPECT_EQ(result(), "int(-12345)");
+  });
 }
 
 TEST_F(HlslGeneratorImplTest_Constructor, EmitConstructor_Type_Uint) {
   auto* expr = Construct<u32>(12345u);
 
-  ASSERT_TRUE(gen.EmitConstructor(pre, out, expr)) << gen.error();
-  EXPECT_EQ(result(), "uint(12345u)");
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.EmitConstructor(pre, out, expr)) << gen.error();
+    EXPECT_EQ(result(), "uint(12345u)");
+  });
 }
 
 TEST_F(HlslGeneratorImplTest_Constructor, EmitConstructor_Type_Vec) {
   auto* expr = vec3<f32>(1.f, 2.f, 3.f);
 
-  ASSERT_TRUE(gen.EmitConstructor(pre, out, expr)) << gen.error();
-  EXPECT_EQ(result(), "float3(1.0f, 2.0f, 3.0f)");
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.EmitConstructor(pre, out, expr)) << gen.error();
+    EXPECT_EQ(result(), "float3(1.0f, 2.0f, 3.0f)");
+  });
 }
 
 TEST_F(HlslGeneratorImplTest_Constructor, EmitConstructor_Type_Vec_Empty) {
   auto* expr = vec3<f32>();
 
-  ASSERT_TRUE(gen.EmitConstructor(pre, out, expr)) << gen.error();
-  EXPECT_EQ(result(), "float3(0.0f)");
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.EmitConstructor(pre, out, expr)) << gen.error();
+    EXPECT_EQ(result(), "float3(0.0f)");
+  });
 }
 
 TEST_F(HlslGeneratorImplTest_Constructor, EmitConstructor_Type_Mat) {
@@ -112,22 +132,26 @@ TEST_F(HlslGeneratorImplTest_Constructor, EmitConstructor_Type_Mat) {
 
   auto* expr = mat2x3<f32>(vec3<f32>(1.f, 2.f, 3.f), vec3<f32>(3.f, 4.f, 5.f));
 
-  ASSERT_TRUE(gen.EmitConstructor(pre, out, expr)) << gen.error();
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.EmitConstructor(pre, out, expr)) << gen.error();
 
-  // A matrix of type T with n columns and m rows can also be constructed from
-  // n vectors of type T with m components.
-  EXPECT_EQ(result(),
-            "float3x2(float3(1.0f, 2.0f, 3.0f), float3(3.0f, 4.0f, 5.0f))");
+    // A matrix of type T with n columns and m rows can also be constructed from
+    // n vectors of type T with m components.
+    EXPECT_EQ(result(),
+              "float3x2(float3(1.0f, 2.0f, 3.0f), float3(3.0f, 4.0f, 5.0f))");
+  });
 }
 
 TEST_F(HlslGeneratorImplTest_Constructor, EmitConstructor_Type_Array) {
   auto* expr = Construct(ty.array(ty.vec3<f32>(), 3), vec3<f32>(1.f, 2.f, 3.f),
                          vec3<f32>(4.f, 5.f, 6.f), vec3<f32>(7.f, 8.f, 9.f));
 
-  ASSERT_TRUE(gen.EmitConstructor(pre, out, expr)) << gen.error();
-  EXPECT_EQ(result(),
-            "{float3(1.0f, 2.0f, 3.0f), float3(4.0f, 5.0f, 6.0f),"
-            " float3(7.0f, 8.0f, 9.0f)}");
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.EmitConstructor(pre, out, expr)) << gen.error();
+    EXPECT_EQ(result(),
+              "{float3(1.0f, 2.0f, 3.0f), float3(4.0f, 5.0f, 6.0f),"
+              " float3(7.0f, 8.0f, 9.0f)}");
+  });
 }
 
 // TODO(dsinclair): Add struct constructor test.

@@ -40,8 +40,11 @@ TEST_P(MslBinaryTest, Emit) {
 
   auto* expr =
       create<ast::BinaryExpression>(params.op, Expr("left"), Expr("right"));
-  ASSERT_TRUE(gen.EmitExpression(expr)) << gen.error();
-  EXPECT_EQ(gen.result(), params.result);
+
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.EmitExpression(expr)) << gen.error();
+    EXPECT_EQ(gen.result(), params.result);
+  });
 }
 INSTANTIATE_TEST_SUITE_P(
     MslGeneratorImplTest,

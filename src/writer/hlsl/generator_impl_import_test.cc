@@ -54,8 +54,11 @@ TEST_P(HlslImportData_SingleParamTest, FloatScalar) {
   auto* expr = Call(ident, 1.f);
 
   ASSERT_TRUE(td.DetermineResultType(expr)) << td.error();
-  ASSERT_TRUE(gen.EmitCall(pre, out, expr)) << gen.error();
-  EXPECT_EQ(result(), std::string(param.hlsl_name) + "(1.0f)");
+
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.EmitCall(pre, out, expr)) << gen.error();
+    EXPECT_EQ(result(), std::string(param.hlsl_name) + "(1.0f)");
+  });
 }
 INSTANTIATE_TEST_SUITE_P(HlslGeneratorImplTest_Import,
                          HlslImportData_SingleParamTest,
@@ -92,8 +95,11 @@ TEST_P(HlslImportData_SingleIntParamTest, IntScalar) {
   auto* expr = Call(param.name, Expr(1));
 
   ASSERT_TRUE(td.DetermineResultType(expr)) << td.error();
-  ASSERT_TRUE(gen.EmitCall(pre, out, expr)) << gen.error();
-  EXPECT_EQ(result(), std::string(param.hlsl_name) + "(1)");
+
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.EmitCall(pre, out, expr)) << gen.error();
+    EXPECT_EQ(result(), std::string(param.hlsl_name) + "(1)");
+  });
 }
 INSTANTIATE_TEST_SUITE_P(HlslGeneratorImplTest_Import,
                          HlslImportData_SingleIntParamTest,
@@ -106,8 +112,11 @@ TEST_P(HlslImportData_DualParamTest, FloatScalar) {
   auto* expr = Call(param.name, 1.f, 2.f);
 
   ASSERT_TRUE(td.DetermineResultType(expr)) << td.error();
-  ASSERT_TRUE(gen.EmitCall(pre, out, expr)) << gen.error();
-  EXPECT_EQ(result(), std::string(param.hlsl_name) + "(1.0f, 2.0f)");
+
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.EmitCall(pre, out, expr)) << gen.error();
+    EXPECT_EQ(result(), std::string(param.hlsl_name) + "(1.0f, 2.0f)");
+  });
 }
 INSTANTIATE_TEST_SUITE_P(HlslGeneratorImplTest_Import,
                          HlslImportData_DualParamTest,
@@ -127,10 +136,13 @@ TEST_P(HlslImportData_DualParam_VectorTest, FloatVector) {
       Call(param.name, vec3<f32>(1.f, 2.f, 3.f), vec3<f32>(4.f, 5.f, 6.f));
 
   ASSERT_TRUE(td.DetermineResultType(expr)) << td.error();
-  ASSERT_TRUE(gen.EmitCall(pre, out, expr)) << gen.error();
-  EXPECT_EQ(result(),
-            std::string(param.hlsl_name) +
-                "(float3(1.0f, 2.0f, 3.0f), float3(4.0f, 5.0f, 6.0f))");
+
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.EmitCall(pre, out, expr)) << gen.error();
+    EXPECT_EQ(result(),
+              std::string(param.hlsl_name) +
+                  "(float3(1.0f, 2.0f, 3.0f), float3(4.0f, 5.0f, 6.0f))");
+  });
 }
 INSTANTIATE_TEST_SUITE_P(HlslGeneratorImplTest_Import,
                          HlslImportData_DualParam_VectorTest,
@@ -143,8 +155,11 @@ TEST_P(HlslImportData_DualParam_Int_Test, IntScalar) {
   auto* expr = Call(param.name, 1, 2);
 
   ASSERT_TRUE(td.DetermineResultType(expr)) << td.error();
-  ASSERT_TRUE(gen.EmitCall(pre, out, expr)) << gen.error();
-  EXPECT_EQ(result(), std::string(param.hlsl_name) + "(1, 2)");
+
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.EmitCall(pre, out, expr)) << gen.error();
+    EXPECT_EQ(result(), std::string(param.hlsl_name) + "(1, 2)");
+  });
 }
 INSTANTIATE_TEST_SUITE_P(HlslGeneratorImplTest_Import,
                          HlslImportData_DualParam_Int_Test,
@@ -158,8 +173,11 @@ TEST_P(HlslImportData_TripleParamTest, FloatScalar) {
   auto* expr = Call(param.name, 1.f, 2.f, 3.f);
 
   ASSERT_TRUE(td.DetermineResultType(expr)) << td.error();
-  ASSERT_TRUE(gen.EmitCall(pre, out, expr)) << gen.error();
-  EXPECT_EQ(result(), std::string(param.hlsl_name) + "(1.0f, 2.0f, 3.0f)");
+
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.EmitCall(pre, out, expr)) << gen.error();
+    EXPECT_EQ(result(), std::string(param.hlsl_name) + "(1.0f, 2.0f, 3.0f)");
+  });
 }
 INSTANTIATE_TEST_SUITE_P(
     HlslGeneratorImplTest_Import,
@@ -180,8 +198,11 @@ TEST_P(HlslImportData_TripleParam_Int_Test, IntScalar) {
   auto* expr = Call(param.name, 1, 2, 3);
 
   ASSERT_TRUE(td.DetermineResultType(expr)) << td.error();
-  ASSERT_TRUE(gen.EmitCall(pre, out, expr)) << gen.error();
-  EXPECT_EQ(result(), std::string(param.hlsl_name) + "(1, 2, 3)");
+
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.EmitCall(pre, out, expr)) << gen.error();
+    EXPECT_EQ(result(), std::string(param.hlsl_name) + "(1, 2, 3)");
+  });
 }
 INSTANTIATE_TEST_SUITE_P(HlslGeneratorImplTest_Import,
                          HlslImportData_TripleParam_Int_Test,
@@ -192,13 +213,16 @@ TEST_F(HlslGeneratorImplTest_Import, HlslImportData_Determinant) {
 
   auto* expr = Call("determinant", "var");
 
-  mod->AddGlobalVariable(var);
+  builder->AST().AddGlobalVariable(var);
 
   // Register the global
   ASSERT_TRUE(td.Determine()) << td.error();
   ASSERT_TRUE(td.DetermineResultType(expr)) << td.error();
-  ASSERT_TRUE(gen.EmitCall(pre, out, expr)) << gen.error();
-  EXPECT_EQ(result(), std::string("determinant(var)"));
+
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.EmitCall(pre, out, expr)) << gen.error();
+    EXPECT_EQ(result(), std::string("determinant(var)"));
+  });
 }
 
 }  // namespace
