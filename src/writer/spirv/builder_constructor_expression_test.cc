@@ -52,12 +52,14 @@ using SpvBuilderConstructorTest = TestHelper;
 TEST_F(SpvBuilderConstructorTest, Const) {
   auto* c = Expr(42.2f);
 
-  EXPECT_EQ(b.GenerateConstructorExpression(nullptr, c, true), 2u);
-  ASSERT_FALSE(b.has_error()) << b.error();
+  Build([&](spirv::Builder& b) {
+    EXPECT_EQ(b.GenerateConstructorExpression(nullptr, c, true), 2u);
+    ASSERT_FALSE(b.has_error()) << b.error();
 
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%1 = OpTypeFloat 32
+    EXPECT_EQ(DumpInstructions(b.types()), R"(%1 = OpTypeFloat 32
 %2 = OpConstant %1 42.2000008
 )");
+  });
 }
 
 TEST_F(SpvBuilderConstructorTest, Type_WithCasts_OutsideFunction_IsError) {
@@ -65,11 +67,13 @@ TEST_F(SpvBuilderConstructorTest, Type_WithCasts_OutsideFunction_IsError) {
 
   EXPECT_TRUE(td.DetermineResultType(t)) << td.error();
 
-  EXPECT_EQ(b.GenerateExpression(t), 0u);
-  EXPECT_TRUE(b.has_error()) << b.error();
-  EXPECT_EQ(b.error(),
-            "Internal error: trying to add SPIR-V instruction 124 outside a "
-            "function");
+  Build([&](spirv::Builder& b) {
+    EXPECT_EQ(b.GenerateExpression(t), 0u);
+    EXPECT_TRUE(b.has_error()) << b.error();
+    EXPECT_EQ(b.error(),
+              "Internal error: trying to add SPIR-V instruction 124 outside a "
+              "function");
+  });
 }
 
 TEST_F(SpvBuilderConstructorTest, Type) {
@@ -77,15 +81,17 @@ TEST_F(SpvBuilderConstructorTest, Type) {
 
   EXPECT_TRUE(td.DetermineResultType(t)) << td.error();
 
-  EXPECT_EQ(b.GenerateConstructorExpression(nullptr, t, true), 5u);
-  ASSERT_FALSE(b.has_error()) << b.error();
+  Build([&](spirv::Builder& b) {
+    EXPECT_EQ(b.GenerateConstructorExpression(nullptr, t, true), 5u);
+    ASSERT_FALSE(b.has_error()) << b.error();
 
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeFloat 32
+    EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeFloat 32
 %1 = OpTypeVector %2 3
 %3 = OpConstant %2 1
 %4 = OpConstant %2 3
 %5 = OpConstantComposite %1 %3 %3 %4
 )");
+  });
 }
 
 TEST_F(SpvBuilderConstructorTest, Type_WithCasts) {
@@ -93,21 +99,23 @@ TEST_F(SpvBuilderConstructorTest, Type_WithCasts) {
 
   EXPECT_TRUE(td.DetermineResultType(t)) << td.error();
 
-  b.push_function(Function{});
+  Build([&](spirv::Builder& b) {
+    b.push_function(Function{});
 
-  EXPECT_EQ(b.GenerateExpression(t), 7u);
-  ASSERT_FALSE(b.has_error()) << b.error();
+    EXPECT_EQ(b.GenerateExpression(t), 7u);
+    ASSERT_FALSE(b.has_error()) << b.error();
 
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeFloat 32
+    EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeFloat 32
 %1 = OpTypeVector %2 2
 %4 = OpTypeInt 32 1
 %5 = OpConstant %4 1
 )");
-  EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()),
-            R"(%3 = OpConvertSToF %2 %5
+    EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()),
+              R"(%3 = OpConvertSToF %2 %5
 %6 = OpConvertSToF %2 %5
 %7 = OpCompositeConstruct %1 %3 %6
 )");
+  });
 }
 
 TEST_F(SpvBuilderConstructorTest, Type_WithAlias) {
@@ -119,16 +127,18 @@ TEST_F(SpvBuilderConstructorTest, Type_WithAlias) {
 
   ASSERT_TRUE(td.DetermineResultType(cast)) << td.error();
 
-  b.push_function(Function{});
-  EXPECT_EQ(b.GenerateExpression(cast), 1u);
+  Build([&](spirv::Builder& b) {
+    b.push_function(Function{});
+    EXPECT_EQ(b.GenerateExpression(cast), 1u);
 
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeInt 32 1
+    EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeInt 32 1
 %3 = OpTypeFloat 32
 %4 = OpConstant %3 2.29999995
 )");
-  EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()),
-            R"(%1 = OpConvertFToS %2 %4
+    EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()),
+              R"(%1 = OpConvertFToS %2 %4
 )");
+  });
 }
 
 TEST_F(SpvBuilderConstructorTest, Type_IdentifierExpression_Param) {
@@ -138,26 +148,28 @@ TEST_F(SpvBuilderConstructorTest, Type_IdentifierExpression_Param) {
 
   EXPECT_TRUE(td.DetermineResultType(t)) << td.error();
 
-  b.push_function(Function{});
-  ASSERT_TRUE(b.GenerateFunctionVariable(var)) << b.error();
+  Build([&](spirv::Builder& b) {
+    b.push_function(Function{});
+    ASSERT_TRUE(b.GenerateFunctionVariable(var)) << b.error();
 
-  EXPECT_EQ(b.GenerateExpression(t), 8u);
-  ASSERT_FALSE(b.has_error()) << b.error();
+    EXPECT_EQ(b.GenerateExpression(t), 8u);
+    ASSERT_FALSE(b.has_error()) << b.error();
 
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%3 = OpTypeFloat 32
+    EXPECT_EQ(DumpInstructions(b.types()), R"(%3 = OpTypeFloat 32
 %2 = OpTypePointer Function %3
 %4 = OpConstantNull %3
 %5 = OpTypeVector %3 2
 %6 = OpConstant %3 1
 )");
-  EXPECT_EQ(DumpInstructions(b.functions()[0].variables()),
-            R"(%1 = OpVariable %2 Function %4
+    EXPECT_EQ(DumpInstructions(b.functions()[0].variables()),
+              R"(%1 = OpVariable %2 Function %4
 )");
 
-  EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()),
-            R"(%7 = OpLoad %3 %1
+    EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()),
+              R"(%7 = OpLoad %3 %1
 %8 = OpCompositeConstruct %5 %6 %7
 )");
+  });
 }
 
 TEST_F(SpvBuilderConstructorTest, Vector_Bitcast_Params) {
@@ -165,22 +177,24 @@ TEST_F(SpvBuilderConstructorTest, Vector_Bitcast_Params) {
 
   EXPECT_TRUE(td.DetermineResultType(t)) << td.error();
 
-  b.push_function(Function{});
+  Build([&](spirv::Builder& b) {
+    b.push_function(Function{});
 
-  EXPECT_EQ(b.GenerateExpression(t), 7u);
-  ASSERT_FALSE(b.has_error()) << b.error();
+    EXPECT_EQ(b.GenerateExpression(t), 7u);
+    ASSERT_FALSE(b.has_error()) << b.error();
 
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeInt 32 0
+    EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeInt 32 0
 %1 = OpTypeVector %2 2
 %3 = OpTypeInt 32 1
 %4 = OpConstant %3 1
 )");
 
-  EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()),
-            R"(%5 = OpBitcast %2 %4
+    EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()),
+              R"(%5 = OpBitcast %2 %4
 %6 = OpBitcast %2 %4
 %7 = OpCompositeConstruct %1 %5 %6
 )");
+  });
 }
 
 TEST_F(SpvBuilderConstructorTest, Type_NonConst_Value_Fails) {
@@ -191,9 +205,11 @@ TEST_F(SpvBuilderConstructorTest, Type_NonConst_Value_Fails) {
 
   EXPECT_TRUE(td.DetermineResultType(t)) << td.error();
 
-  EXPECT_EQ(b.GenerateConstructorExpression(nullptr, t, true), 0u);
-  EXPECT_TRUE(b.has_error());
-  EXPECT_EQ(b.error(), R"(constructor must be a constant expression)");
+  Build([&](spirv::Builder& b) {
+    EXPECT_EQ(b.GenerateConstructorExpression(nullptr, t, true), 0u);
+    EXPECT_TRUE(b.has_error());
+    EXPECT_EQ(b.error(), R"(constructor must be a constant expression)");
+  });
 }
 
 TEST_F(SpvBuilderConstructorTest, Type_Bool_With_Bool) {
@@ -201,15 +217,17 @@ TEST_F(SpvBuilderConstructorTest, Type_Bool_With_Bool) {
 
   ASSERT_TRUE(td.DetermineResultType(cast)) << td.error();
 
-  b.push_function(Function{});
+  Build([&](spirv::Builder& b) {
+    b.push_function(Function{});
 
-  EXPECT_EQ(b.GenerateExpression(cast), 3u);
-  ASSERT_FALSE(b.has_error()) << b.error();
+    EXPECT_EQ(b.GenerateExpression(cast), 3u);
+    ASSERT_FALSE(b.has_error()) << b.error();
 
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeBool
+    EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeBool
 %3 = OpConstantTrue %2
 )");
-  EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()), R"()");
+    EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()), R"()");
+  });
 }
 
 TEST_F(SpvBuilderConstructorTest, Type_I32_With_I32) {
@@ -217,13 +235,15 @@ TEST_F(SpvBuilderConstructorTest, Type_I32_With_I32) {
 
   ASSERT_TRUE(td.DetermineResultType(cast)) << td.error();
 
-  b.push_function(Function{});
-  EXPECT_EQ(b.GenerateExpression(cast), 3u);
+  Build([&](spirv::Builder& b) {
+    b.push_function(Function{});
+    EXPECT_EQ(b.GenerateExpression(cast), 3u);
 
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeInt 32 1
+    EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeInt 32 1
 %3 = OpConstant %2 2
 )");
-  EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()), R"()");
+    EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()), R"()");
+  });
 }
 
 TEST_F(SpvBuilderConstructorTest, Type_U32_With_U32) {
@@ -231,13 +251,15 @@ TEST_F(SpvBuilderConstructorTest, Type_U32_With_U32) {
 
   ASSERT_TRUE(td.DetermineResultType(cast)) << td.error();
 
-  b.push_function(Function{});
-  EXPECT_EQ(b.GenerateExpression(cast), 3u);
+  Build([&](spirv::Builder& b) {
+    b.push_function(Function{});
+    EXPECT_EQ(b.GenerateExpression(cast), 3u);
 
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeInt 32 0
+    EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeInt 32 0
 %3 = OpConstant %2 2
 )");
-  EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()), R"()");
+    EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()), R"()");
+  });
 }
 
 TEST_F(SpvBuilderConstructorTest, Type_F32_With_F32) {
@@ -245,13 +267,15 @@ TEST_F(SpvBuilderConstructorTest, Type_F32_With_F32) {
 
   ASSERT_TRUE(td.DetermineResultType(cast)) << td.error();
 
-  b.push_function(Function{});
-  EXPECT_EQ(b.GenerateExpression(cast), 3u);
+  Build([&](spirv::Builder& b) {
+    b.push_function(Function{});
+    EXPECT_EQ(b.GenerateExpression(cast), 3u);
 
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeFloat 32
+    EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeFloat 32
 %3 = OpConstant %2 2
 )");
-  EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()), R"()");
+    EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()), R"()");
+  });
 }
 
 TEST_F(SpvBuilderConstructorTest, Type_Vec2_With_F32_F32) {
@@ -259,14 +283,16 @@ TEST_F(SpvBuilderConstructorTest, Type_Vec2_With_F32_F32) {
 
   ASSERT_TRUE(td.DetermineResultType(cast)) << td.error();
 
-  b.push_function(Function{});
-  EXPECT_EQ(b.GenerateExpression(cast), 4u);
+  Build([&](spirv::Builder& b) {
+    b.push_function(Function{});
+    EXPECT_EQ(b.GenerateExpression(cast), 4u);
 
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeFloat 32
+    EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeFloat 32
 %1 = OpTypeVector %2 2
 %3 = OpConstant %2 2
 %4 = OpConstantComposite %1 %3 %3
 )");
+  });
 }
 
 TEST_F(SpvBuilderConstructorTest, Type_Vec2_With_Vec2) {
@@ -275,15 +301,17 @@ TEST_F(SpvBuilderConstructorTest, Type_Vec2_With_Vec2) {
 
   ASSERT_TRUE(td.DetermineResultType(cast)) << td.error();
 
-  b.push_function(Function{});
-  EXPECT_EQ(b.GenerateExpression(cast), 5u);
+  Build([&](spirv::Builder& b) {
+    b.push_function(Function{});
+    EXPECT_EQ(b.GenerateExpression(cast), 5u);
 
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%3 = OpTypeFloat 32
+    EXPECT_EQ(DumpInstructions(b.types()), R"(%3 = OpTypeFloat 32
 %2 = OpTypeVector %3 2
 %4 = OpConstant %3 2
 %5 = OpConstantComposite %2 %4 %4
 )");
-  EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()), R"()");
+    EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()), R"()");
+  });
 }
 
 TEST_F(SpvBuilderConstructorTest, Type_Vec3_With_F32_F32_F32) {
@@ -291,14 +319,16 @@ TEST_F(SpvBuilderConstructorTest, Type_Vec3_With_F32_F32_F32) {
 
   ASSERT_TRUE(td.DetermineResultType(cast)) << td.error();
 
-  b.push_function(Function{});
-  EXPECT_EQ(b.GenerateExpression(cast), 4u);
+  Build([&](spirv::Builder& b) {
+    b.push_function(Function{});
+    EXPECT_EQ(b.GenerateExpression(cast), 4u);
 
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeFloat 32
+    EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeFloat 32
 %1 = OpTypeVector %2 3
 %3 = OpConstant %2 2
 %4 = OpConstantComposite %1 %3 %3 %3
 )");
+  });
 }
 
 TEST_F(SpvBuilderConstructorTest, Type_Vec3_With_F32_Vec2) {
@@ -306,20 +336,22 @@ TEST_F(SpvBuilderConstructorTest, Type_Vec3_With_F32_Vec2) {
 
   ASSERT_TRUE(td.DetermineResultType(cast)) << td.error();
 
-  b.push_function(Function{});
-  EXPECT_EQ(b.GenerateExpression(cast), 8u);
+  Build([&](spirv::Builder& b) {
+    b.push_function(Function{});
+    EXPECT_EQ(b.GenerateExpression(cast), 8u);
 
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeFloat 32
+    EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeFloat 32
 %1 = OpTypeVector %2 3
 %3 = OpConstant %2 2
 %4 = OpTypeVector %2 2
 %5 = OpConstantComposite %4 %3 %3
 )");
-  EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()),
-            R"(%6 = OpCompositeExtract %2 %5 0
+    EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()),
+              R"(%6 = OpCompositeExtract %2 %5 0
 %7 = OpCompositeExtract %2 %5 1
 %8 = OpCompositeConstruct %1 %3 %6 %7
 )");
+  });
 }
 
 TEST_F(SpvBuilderConstructorTest, Type_Vec3_With_Vec2_F32) {
@@ -327,20 +359,22 @@ TEST_F(SpvBuilderConstructorTest, Type_Vec3_With_Vec2_F32) {
 
   ASSERT_TRUE(td.DetermineResultType(cast)) << td.error();
 
-  b.push_function(Function{});
-  EXPECT_EQ(b.GenerateExpression(cast), 8u);
+  Build([&](spirv::Builder& b) {
+    b.push_function(Function{});
+    EXPECT_EQ(b.GenerateExpression(cast), 8u);
 
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeFloat 32
+    EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeFloat 32
 %1 = OpTypeVector %2 3
 %3 = OpTypeVector %2 2
 %4 = OpConstant %2 2
 %5 = OpConstantComposite %3 %4 %4
 )");
-  EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()),
-            R"(%6 = OpCompositeExtract %2 %5 0
+    EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()),
+              R"(%6 = OpCompositeExtract %2 %5 0
 %7 = OpCompositeExtract %2 %5 1
 %8 = OpCompositeConstruct %1 %6 %7 %4
 )");
+  });
 }
 
 TEST_F(SpvBuilderConstructorTest, Type_Vec3_With_Vec3) {
@@ -349,15 +383,17 @@ TEST_F(SpvBuilderConstructorTest, Type_Vec3_With_Vec3) {
 
   ASSERT_TRUE(td.DetermineResultType(cast)) << td.error();
 
-  b.push_function(Function{});
-  EXPECT_EQ(b.GenerateExpression(cast), 5u);
+  Build([&](spirv::Builder& b) {
+    b.push_function(Function{});
+    EXPECT_EQ(b.GenerateExpression(cast), 5u);
 
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%3 = OpTypeFloat 32
+    EXPECT_EQ(DumpInstructions(b.types()), R"(%3 = OpTypeFloat 32
 %2 = OpTypeVector %3 3
 %4 = OpConstant %3 2
 %5 = OpConstantComposite %2 %4 %4 %4
 )");
-  EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()), R"()");
+    EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()), R"()");
+  });
 }
 
 TEST_F(SpvBuilderConstructorTest, Type_Vec4_With_F32_F32_F32_F32) {
@@ -365,14 +401,16 @@ TEST_F(SpvBuilderConstructorTest, Type_Vec4_With_F32_F32_F32_F32) {
 
   ASSERT_TRUE(td.DetermineResultType(cast)) << td.error();
 
-  b.push_function(Function{});
-  EXPECT_EQ(b.GenerateExpression(cast), 4u);
+  Build([&](spirv::Builder& b) {
+    b.push_function(Function{});
+    EXPECT_EQ(b.GenerateExpression(cast), 4u);
 
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeFloat 32
+    EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeFloat 32
 %1 = OpTypeVector %2 4
 %3 = OpConstant %2 2
 %4 = OpConstantComposite %1 %3 %3 %3 %3
 )");
+  });
 }
 
 TEST_F(SpvBuilderConstructorTest, Type_Vec4_With_F32_F32_Vec2) {
@@ -380,20 +418,22 @@ TEST_F(SpvBuilderConstructorTest, Type_Vec4_With_F32_F32_Vec2) {
 
   ASSERT_TRUE(td.DetermineResultType(cast)) << td.error();
 
-  b.push_function(Function{});
-  EXPECT_EQ(b.GenerateExpression(cast), 8u);
+  Build([&](spirv::Builder& b) {
+    b.push_function(Function{});
+    EXPECT_EQ(b.GenerateExpression(cast), 8u);
 
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeFloat 32
+    EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeFloat 32
 %1 = OpTypeVector %2 4
 %3 = OpConstant %2 2
 %4 = OpTypeVector %2 2
 %5 = OpConstantComposite %4 %3 %3
 )");
-  EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()),
-            R"(%6 = OpCompositeExtract %2 %5 0
+    EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()),
+              R"(%6 = OpCompositeExtract %2 %5 0
 %7 = OpCompositeExtract %2 %5 1
 %8 = OpCompositeConstruct %1 %3 %3 %6 %7
 )");
+  });
 }
 
 TEST_F(SpvBuilderConstructorTest, Type_Vec4_With_F32_Vec2_F32) {
@@ -401,20 +441,22 @@ TEST_F(SpvBuilderConstructorTest, Type_Vec4_With_F32_Vec2_F32) {
 
   ASSERT_TRUE(td.DetermineResultType(cast)) << td.error();
 
-  b.push_function(Function{});
-  EXPECT_EQ(b.GenerateExpression(cast), 8u);
+  Build([&](spirv::Builder& b) {
+    b.push_function(Function{});
+    EXPECT_EQ(b.GenerateExpression(cast), 8u);
 
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeFloat 32
+    EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeFloat 32
 %1 = OpTypeVector %2 4
 %3 = OpConstant %2 2
 %4 = OpTypeVector %2 2
 %5 = OpConstantComposite %4 %3 %3
 )");
-  EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()),
-            R"(%6 = OpCompositeExtract %2 %5 0
+    EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()),
+              R"(%6 = OpCompositeExtract %2 %5 0
 %7 = OpCompositeExtract %2 %5 1
 %8 = OpCompositeConstruct %1 %3 %6 %7 %3
 )");
+  });
 }
 
 TEST_F(SpvBuilderConstructorTest, Type_Vec4_With_Vec2_F32_F32) {
@@ -422,20 +464,22 @@ TEST_F(SpvBuilderConstructorTest, Type_Vec4_With_Vec2_F32_F32) {
 
   ASSERT_TRUE(td.DetermineResultType(cast)) << td.error();
 
-  b.push_function(Function{});
-  EXPECT_EQ(b.GenerateExpression(cast), 8u);
+  Build([&](spirv::Builder& b) {
+    b.push_function(Function{});
+    EXPECT_EQ(b.GenerateExpression(cast), 8u);
 
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeFloat 32
+    EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeFloat 32
 %1 = OpTypeVector %2 4
 %3 = OpTypeVector %2 2
 %4 = OpConstant %2 2
 %5 = OpConstantComposite %3 %4 %4
 )");
-  EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()),
-            R"(%6 = OpCompositeExtract %2 %5 0
+    EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()),
+              R"(%6 = OpCompositeExtract %2 %5 0
 %7 = OpCompositeExtract %2 %5 1
 %8 = OpCompositeConstruct %1 %6 %7 %4 %4
 )");
+  });
 }
 
 TEST_F(SpvBuilderConstructorTest, Type_Vec4_With_Vec2_Vec2) {
@@ -443,22 +487,24 @@ TEST_F(SpvBuilderConstructorTest, Type_Vec4_With_Vec2_Vec2) {
 
   ASSERT_TRUE(td.DetermineResultType(cast)) << td.error();
 
-  b.push_function(Function{});
-  EXPECT_EQ(b.GenerateExpression(cast), 10u);
+  Build([&](spirv::Builder& b) {
+    b.push_function(Function{});
+    EXPECT_EQ(b.GenerateExpression(cast), 10u);
 
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeFloat 32
+    EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeFloat 32
 %1 = OpTypeVector %2 4
 %3 = OpTypeVector %2 2
 %4 = OpConstant %2 2
 %5 = OpConstantComposite %3 %4 %4
 )");
-  EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()),
-            R"(%6 = OpCompositeExtract %2 %5 0
+    EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()),
+              R"(%6 = OpCompositeExtract %2 %5 0
 %7 = OpCompositeExtract %2 %5 1
 %8 = OpCompositeExtract %2 %5 0
 %9 = OpCompositeExtract %2 %5 1
 %10 = OpCompositeConstruct %1 %6 %7 %8 %9
 )");
+  });
 }
 
 TEST_F(SpvBuilderConstructorTest, Type_Vec4_With_F32_Vec3) {
@@ -466,21 +512,23 @@ TEST_F(SpvBuilderConstructorTest, Type_Vec4_With_F32_Vec3) {
 
   ASSERT_TRUE(td.DetermineResultType(cast)) << td.error();
 
-  b.push_function(Function{});
-  EXPECT_EQ(b.GenerateExpression(cast), 9u);
+  Build([&](spirv::Builder& b) {
+    b.push_function(Function{});
+    EXPECT_EQ(b.GenerateExpression(cast), 9u);
 
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeFloat 32
+    EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeFloat 32
 %1 = OpTypeVector %2 4
 %3 = OpConstant %2 2
 %4 = OpTypeVector %2 3
 %5 = OpConstantComposite %4 %3 %3 %3
 )");
-  EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()),
-            R"(%6 = OpCompositeExtract %2 %5 0
+    EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()),
+              R"(%6 = OpCompositeExtract %2 %5 0
 %7 = OpCompositeExtract %2 %5 1
 %8 = OpCompositeExtract %2 %5 2
 %9 = OpCompositeConstruct %1 %3 %6 %7 %8
 )");
+  });
 }
 
 TEST_F(SpvBuilderConstructorTest, Type_Vec4_With_Vec3_F32) {
@@ -488,21 +536,23 @@ TEST_F(SpvBuilderConstructorTest, Type_Vec4_With_Vec3_F32) {
 
   ASSERT_TRUE(td.DetermineResultType(cast)) << td.error();
 
-  b.push_function(Function{});
-  EXPECT_EQ(b.GenerateExpression(cast), 9u);
+  Build([&](spirv::Builder& b) {
+    b.push_function(Function{});
+    EXPECT_EQ(b.GenerateExpression(cast), 9u);
 
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeFloat 32
+    EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeFloat 32
 %1 = OpTypeVector %2 4
 %3 = OpTypeVector %2 3
 %4 = OpConstant %2 2
 %5 = OpConstantComposite %3 %4 %4 %4
 )");
-  EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()),
-            R"(%6 = OpCompositeExtract %2 %5 0
+    EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()),
+              R"(%6 = OpCompositeExtract %2 %5 0
 %7 = OpCompositeExtract %2 %5 1
 %8 = OpCompositeExtract %2 %5 2
 %9 = OpCompositeConstruct %1 %6 %7 %8 %4
 )");
+  });
 }
 
 TEST_F(SpvBuilderConstructorTest, Type_Vec4_With_Vec4) {
@@ -511,15 +561,17 @@ TEST_F(SpvBuilderConstructorTest, Type_Vec4_With_Vec4) {
 
   ASSERT_TRUE(td.DetermineResultType(cast)) << td.error();
 
-  b.push_function(Function{});
-  EXPECT_EQ(b.GenerateExpression(cast), 5u);
+  Build([&](spirv::Builder& b) {
+    b.push_function(Function{});
+    EXPECT_EQ(b.GenerateExpression(cast), 5u);
 
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%3 = OpTypeFloat 32
+    EXPECT_EQ(DumpInstructions(b.types()), R"(%3 = OpTypeFloat 32
 %2 = OpTypeVector %3 4
 %4 = OpConstant %3 2
 %5 = OpConstantComposite %2 %4 %4 %4 %4
 )");
-  EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()), R"()");
+    EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()), R"()");
+  });
 }
 
 TEST_F(SpvBuilderConstructorTest, Type_ModuleScope_Vec2_With_Vec2) {
@@ -527,14 +579,16 @@ TEST_F(SpvBuilderConstructorTest, Type_ModuleScope_Vec2_With_Vec2) {
 
   ASSERT_TRUE(td.DetermineResultType(cast)) << td.error();
 
-  b.push_function(Function{});
-  EXPECT_EQ(b.GenerateConstructorExpression(nullptr, cast, true), 5u);
+  Build([&](spirv::Builder& b) {
+    b.push_function(Function{});
+    EXPECT_EQ(b.GenerateConstructorExpression(nullptr, cast, true), 5u);
 
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%3 = OpTypeFloat 32
+    EXPECT_EQ(DumpInstructions(b.types()), R"(%3 = OpTypeFloat 32
 %2 = OpTypeVector %3 2
 %4 = OpConstant %3 2
 %5 = OpConstantComposite %2 %4 %4
 )");
+  });
 }
 
 TEST_F(SpvBuilderConstructorTest, Type_ModuleScope_Vec3_With_Vec3) {
@@ -542,14 +596,16 @@ TEST_F(SpvBuilderConstructorTest, Type_ModuleScope_Vec3_With_Vec3) {
 
   ASSERT_TRUE(td.DetermineResultType(cast)) << td.error();
 
-  b.push_function(Function{});
-  EXPECT_EQ(b.GenerateConstructorExpression(nullptr, cast, true), 5u);
+  Build([&](spirv::Builder& b) {
+    b.push_function(Function{});
+    EXPECT_EQ(b.GenerateConstructorExpression(nullptr, cast, true), 5u);
 
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%3 = OpTypeFloat 32
+    EXPECT_EQ(DumpInstructions(b.types()), R"(%3 = OpTypeFloat 32
 %2 = OpTypeVector %3 3
 %4 = OpConstant %3 2
 %5 = OpConstantComposite %2 %4 %4 %4
 )");
+  });
 }
 
 TEST_F(SpvBuilderConstructorTest, Type_ModuleScope_Vec4_With_Vec4) {
@@ -557,14 +613,16 @@ TEST_F(SpvBuilderConstructorTest, Type_ModuleScope_Vec4_With_Vec4) {
 
   ASSERT_TRUE(td.DetermineResultType(cast)) << td.error();
 
-  b.push_function(Function{});
-  EXPECT_EQ(b.GenerateConstructorExpression(nullptr, cast, true), 5u);
+  Build([&](spirv::Builder& b) {
+    b.push_function(Function{});
+    EXPECT_EQ(b.GenerateConstructorExpression(nullptr, cast, true), 5u);
 
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%3 = OpTypeFloat 32
+    EXPECT_EQ(DumpInstructions(b.types()), R"(%3 = OpTypeFloat 32
 %2 = OpTypeVector %3 4
 %4 = OpConstant %3 2
 %5 = OpConstantComposite %2 %4 %4 %4 %4
 )");
+  });
 }
 
 TEST_F(SpvBuilderConstructorTest, Type_ModuleScope_Vec3_With_F32_Vec2) {
@@ -572,10 +630,11 @@ TEST_F(SpvBuilderConstructorTest, Type_ModuleScope_Vec3_With_F32_Vec2) {
 
   ASSERT_TRUE(td.DetermineResultType(cast)) << td.error();
 
-  b.push_function(Function{});
-  EXPECT_EQ(b.GenerateConstructorExpression(nullptr, cast, true), 11u);
+  Build([&](spirv::Builder& b) {
+    b.push_function(Function{});
+    EXPECT_EQ(b.GenerateConstructorExpression(nullptr, cast, true), 11u);
 
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeFloat 32
+    EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeFloat 32
 %1 = OpTypeVector %2 3
 %3 = OpConstant %2 2
 %4 = OpTypeVector %2 2
@@ -587,6 +646,7 @@ TEST_F(SpvBuilderConstructorTest, Type_ModuleScope_Vec3_With_F32_Vec2) {
 %9 = OpSpecConstantOp %2 CompositeExtract %5 10
 %11 = OpSpecConstantComposite %1 %3 %6 %9
 )");
+  });
 }
 
 TEST_F(SpvBuilderConstructorTest, Type_ModuleScope_Vec3_With_Vec2_F32) {
@@ -594,10 +654,11 @@ TEST_F(SpvBuilderConstructorTest, Type_ModuleScope_Vec3_With_Vec2_F32) {
 
   ASSERT_TRUE(td.DetermineResultType(cast)) << td.error();
 
-  b.push_function(Function{});
-  EXPECT_EQ(b.GenerateConstructorExpression(nullptr, cast, true), 11u);
+  Build([&](spirv::Builder& b) {
+    b.push_function(Function{});
+    EXPECT_EQ(b.GenerateConstructorExpression(nullptr, cast, true), 11u);
 
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeFloat 32
+    EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeFloat 32
 %1 = OpTypeVector %2 3
 %3 = OpTypeVector %2 2
 %4 = OpConstant %2 2
@@ -609,6 +670,7 @@ TEST_F(SpvBuilderConstructorTest, Type_ModuleScope_Vec3_With_Vec2_F32) {
 %9 = OpSpecConstantOp %2 CompositeExtract %5 10
 %11 = OpSpecConstantComposite %1 %6 %9 %4
 )");
+  });
 }
 
 TEST_F(SpvBuilderConstructorTest, Type_ModuleScope_Vec4_With_F32_F32_Vec2) {
@@ -616,10 +678,11 @@ TEST_F(SpvBuilderConstructorTest, Type_ModuleScope_Vec4_With_F32_F32_Vec2) {
 
   ASSERT_TRUE(td.DetermineResultType(cast)) << td.error();
 
-  b.push_function(Function{});
-  EXPECT_EQ(b.GenerateConstructorExpression(nullptr, cast, true), 11u);
+  Build([&](spirv::Builder& b) {
+    b.push_function(Function{});
+    EXPECT_EQ(b.GenerateConstructorExpression(nullptr, cast, true), 11u);
 
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeFloat 32
+    EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeFloat 32
 %1 = OpTypeVector %2 4
 %3 = OpConstant %2 2
 %4 = OpTypeVector %2 2
@@ -631,6 +694,7 @@ TEST_F(SpvBuilderConstructorTest, Type_ModuleScope_Vec4_With_F32_F32_Vec2) {
 %9 = OpSpecConstantOp %2 CompositeExtract %5 10
 %11 = OpSpecConstantComposite %1 %3 %3 %6 %9
 )");
+  });
 }
 
 TEST_F(SpvBuilderConstructorTest, Type_ModuleScope_Vec4_With_F32_Vec2_F32) {
@@ -638,10 +702,11 @@ TEST_F(SpvBuilderConstructorTest, Type_ModuleScope_Vec4_With_F32_Vec2_F32) {
 
   ASSERT_TRUE(td.DetermineResultType(cast)) << td.error();
 
-  b.push_function(Function{});
-  EXPECT_EQ(b.GenerateConstructorExpression(nullptr, cast, true), 11u);
+  Build([&](spirv::Builder& b) {
+    b.push_function(Function{});
+    EXPECT_EQ(b.GenerateConstructorExpression(nullptr, cast, true), 11u);
 
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeFloat 32
+    EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeFloat 32
 %1 = OpTypeVector %2 4
 %3 = OpConstant %2 2
 %4 = OpTypeVector %2 2
@@ -653,6 +718,7 @@ TEST_F(SpvBuilderConstructorTest, Type_ModuleScope_Vec4_With_F32_Vec2_F32) {
 %9 = OpSpecConstantOp %2 CompositeExtract %5 10
 %11 = OpSpecConstantComposite %1 %3 %6 %9 %3
 )");
+  });
 }
 
 TEST_F(SpvBuilderConstructorTest, Type_ModuleScope_Vec4_With_Vec2_F32_F32) {
@@ -660,10 +726,11 @@ TEST_F(SpvBuilderConstructorTest, Type_ModuleScope_Vec4_With_Vec2_F32_F32) {
 
   ASSERT_TRUE(td.DetermineResultType(cast)) << td.error();
 
-  b.push_function(Function{});
-  EXPECT_EQ(b.GenerateConstructorExpression(nullptr, cast, true), 11u);
+  Build([&](spirv::Builder& b) {
+    b.push_function(Function{});
+    EXPECT_EQ(b.GenerateConstructorExpression(nullptr, cast, true), 11u);
 
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeFloat 32
+    EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeFloat 32
 %1 = OpTypeVector %2 4
 %3 = OpTypeVector %2 2
 %4 = OpConstant %2 2
@@ -675,6 +742,7 @@ TEST_F(SpvBuilderConstructorTest, Type_ModuleScope_Vec4_With_Vec2_F32_F32) {
 %9 = OpSpecConstantOp %2 CompositeExtract %5 10
 %11 = OpSpecConstantComposite %1 %6 %9 %4 %4
 )");
+  });
 }
 
 TEST_F(SpvBuilderConstructorTest, Type_ModuleScope_Vec4_With_Vec2_Vec2) {
@@ -682,10 +750,11 @@ TEST_F(SpvBuilderConstructorTest, Type_ModuleScope_Vec4_With_Vec2_Vec2) {
 
   ASSERT_TRUE(td.DetermineResultType(cast)) << td.error();
 
-  b.push_function(Function{});
-  EXPECT_EQ(b.GenerateConstructorExpression(nullptr, cast, true), 13u);
+  Build([&](spirv::Builder& b) {
+    b.push_function(Function{});
+    EXPECT_EQ(b.GenerateConstructorExpression(nullptr, cast, true), 13u);
 
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeFloat 32
+    EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeFloat 32
 %1 = OpTypeVector %2 4
 %3 = OpTypeVector %2 2
 %4 = OpConstant %2 2
@@ -699,6 +768,7 @@ TEST_F(SpvBuilderConstructorTest, Type_ModuleScope_Vec4_With_Vec2_Vec2) {
 %12 = OpSpecConstantOp %2 CompositeExtract %5 10
 %13 = OpSpecConstantComposite %1 %6 %9 %11 %12
 )");
+  });
 }
 
 TEST_F(SpvBuilderConstructorTest, Type_ModuleScope_Vec4_With_F32_Vec3) {
@@ -706,10 +776,11 @@ TEST_F(SpvBuilderConstructorTest, Type_ModuleScope_Vec4_With_F32_Vec3) {
 
   ASSERT_TRUE(td.DetermineResultType(cast)) << td.error();
 
-  b.push_function(Function{});
-  EXPECT_EQ(b.GenerateConstructorExpression(nullptr, cast, true), 13u);
+  Build([&](spirv::Builder& b) {
+    b.push_function(Function{});
+    EXPECT_EQ(b.GenerateConstructorExpression(nullptr, cast, true), 13u);
 
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeFloat 32
+    EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeFloat 32
 %1 = OpTypeVector %2 4
 %3 = OpConstant %2 2
 %4 = OpTypeVector %2 3
@@ -723,6 +794,7 @@ TEST_F(SpvBuilderConstructorTest, Type_ModuleScope_Vec4_With_F32_Vec3) {
 %11 = OpSpecConstantOp %2 CompositeExtract %5 12
 %13 = OpSpecConstantComposite %1 %3 %6 %9 %11
 )");
+  });
 }
 
 TEST_F(SpvBuilderConstructorTest, Type_ModuleScope_Vec4_With_Vec3_F32) {
@@ -730,10 +802,11 @@ TEST_F(SpvBuilderConstructorTest, Type_ModuleScope_Vec4_With_Vec3_F32) {
 
   ASSERT_TRUE(td.DetermineResultType(cast)) << td.error();
 
-  b.push_function(Function{});
-  EXPECT_EQ(b.GenerateConstructorExpression(nullptr, cast, true), 13u);
+  Build([&](spirv::Builder& b) {
+    b.push_function(Function{});
+    EXPECT_EQ(b.GenerateConstructorExpression(nullptr, cast, true), 13u);
 
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeFloat 32
+    EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeFloat 32
 %1 = OpTypeVector %2 4
 %3 = OpTypeVector %2 3
 %4 = OpConstant %2 2
@@ -747,6 +820,7 @@ TEST_F(SpvBuilderConstructorTest, Type_ModuleScope_Vec4_With_Vec3_F32) {
 %11 = OpSpecConstantOp %2 CompositeExtract %5 12
 %13 = OpSpecConstantComposite %1 %6 %9 %11 %4
 )");
+  });
 }
 
 TEST_F(SpvBuilderConstructorTest, Type_Mat2x2_With_Vec2_Vec2) {
@@ -754,16 +828,18 @@ TEST_F(SpvBuilderConstructorTest, Type_Mat2x2_With_Vec2_Vec2) {
 
   ASSERT_TRUE(td.DetermineResultType(cast)) << td.error();
 
-  b.push_function(Function{});
-  EXPECT_EQ(b.GenerateExpression(cast), 6u);
+  Build([&](spirv::Builder& b) {
+    b.push_function(Function{});
+    EXPECT_EQ(b.GenerateExpression(cast), 6u);
 
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%3 = OpTypeFloat 32
+    EXPECT_EQ(DumpInstructions(b.types()), R"(%3 = OpTypeFloat 32
 %2 = OpTypeVector %3 2
 %1 = OpTypeMatrix %2 2
 %4 = OpConstant %3 2
 %5 = OpConstantComposite %2 %4 %4
 %6 = OpConstantComposite %1 %5 %5
 )");
+  });
 }
 
 TEST_F(SpvBuilderConstructorTest, Type_Mat3x2_With_Vec2_Vec2_Vec2) {
@@ -772,16 +848,18 @@ TEST_F(SpvBuilderConstructorTest, Type_Mat3x2_With_Vec2_Vec2_Vec2) {
 
   ASSERT_TRUE(td.DetermineResultType(cast)) << td.error();
 
-  b.push_function(Function{});
-  EXPECT_EQ(b.GenerateExpression(cast), 6u);
+  Build([&](spirv::Builder& b) {
+    b.push_function(Function{});
+    EXPECT_EQ(b.GenerateExpression(cast), 6u);
 
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%3 = OpTypeFloat 32
+    EXPECT_EQ(DumpInstructions(b.types()), R"(%3 = OpTypeFloat 32
 %2 = OpTypeVector %3 2
 %1 = OpTypeMatrix %2 3
 %4 = OpConstant %3 2
 %5 = OpConstantComposite %2 %4 %4
 %6 = OpConstantComposite %1 %5 %5 %5
 )");
+  });
 }
 
 TEST_F(SpvBuilderConstructorTest, Type_Mat4x2_With_Vec2_Vec2_Vec2_Vec2) {
@@ -790,16 +868,18 @@ TEST_F(SpvBuilderConstructorTest, Type_Mat4x2_With_Vec2_Vec2_Vec2_Vec2) {
 
   ASSERT_TRUE(td.DetermineResultType(cast)) << td.error();
 
-  b.push_function(Function{});
-  EXPECT_EQ(b.GenerateExpression(cast), 6u);
+  Build([&](spirv::Builder& b) {
+    b.push_function(Function{});
+    EXPECT_EQ(b.GenerateExpression(cast), 6u);
 
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%3 = OpTypeFloat 32
+    EXPECT_EQ(DumpInstructions(b.types()), R"(%3 = OpTypeFloat 32
 %2 = OpTypeVector %3 2
 %1 = OpTypeMatrix %2 4
 %4 = OpConstant %3 2
 %5 = OpConstantComposite %2 %4 %4
 %6 = OpConstantComposite %1 %5 %5 %5 %5
 )");
+  });
 }
 
 TEST_F(SpvBuilderConstructorTest, Type_Mat2x3_With_Vec3_Vec3) {
@@ -808,16 +888,18 @@ TEST_F(SpvBuilderConstructorTest, Type_Mat2x3_With_Vec3_Vec3) {
 
   ASSERT_TRUE(td.DetermineResultType(cast)) << td.error();
 
-  b.push_function(Function{});
-  EXPECT_EQ(b.GenerateExpression(cast), 6u);
+  Build([&](spirv::Builder& b) {
+    b.push_function(Function{});
+    EXPECT_EQ(b.GenerateExpression(cast), 6u);
 
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%3 = OpTypeFloat 32
+    EXPECT_EQ(DumpInstructions(b.types()), R"(%3 = OpTypeFloat 32
 %2 = OpTypeVector %3 3
 %1 = OpTypeMatrix %2 2
 %4 = OpConstant %3 2
 %5 = OpConstantComposite %2 %4 %4 %4
 %6 = OpConstantComposite %1 %5 %5
 )");
+  });
 }
 
 TEST_F(SpvBuilderConstructorTest, Type_Mat3x3_With_Vec3_Vec3_Vec3) {
@@ -827,16 +909,18 @@ TEST_F(SpvBuilderConstructorTest, Type_Mat3x3_With_Vec3_Vec3_Vec3) {
 
   ASSERT_TRUE(td.DetermineResultType(cast)) << td.error();
 
-  b.push_function(Function{});
-  EXPECT_EQ(b.GenerateExpression(cast), 6u);
+  Build([&](spirv::Builder& b) {
+    b.push_function(Function{});
+    EXPECT_EQ(b.GenerateExpression(cast), 6u);
 
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%3 = OpTypeFloat 32
+    EXPECT_EQ(DumpInstructions(b.types()), R"(%3 = OpTypeFloat 32
 %2 = OpTypeVector %3 3
 %1 = OpTypeMatrix %2 3
 %4 = OpConstant %3 2
 %5 = OpConstantComposite %2 %4 %4 %4
 %6 = OpConstantComposite %1 %5 %5 %5
 )");
+  });
 }
 
 TEST_F(SpvBuilderConstructorTest, Type_Mat4x3_With_Vec3_Vec3_Vec3_Vec3) {
@@ -846,16 +930,18 @@ TEST_F(SpvBuilderConstructorTest, Type_Mat4x3_With_Vec3_Vec3_Vec3_Vec3) {
 
   ASSERT_TRUE(td.DetermineResultType(cast)) << td.error();
 
-  b.push_function(Function{});
-  EXPECT_EQ(b.GenerateExpression(cast), 6u);
+  Build([&](spirv::Builder& b) {
+    b.push_function(Function{});
+    EXPECT_EQ(b.GenerateExpression(cast), 6u);
 
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%3 = OpTypeFloat 32
+    EXPECT_EQ(DumpInstructions(b.types()), R"(%3 = OpTypeFloat 32
 %2 = OpTypeVector %3 3
 %1 = OpTypeMatrix %2 4
 %4 = OpConstant %3 2
 %5 = OpConstantComposite %2 %4 %4 %4
 %6 = OpConstantComposite %1 %5 %5 %5 %5
 )");
+  });
 }
 
 TEST_F(SpvBuilderConstructorTest, Type_Mat2x4_With_Vec4_Vec4) {
@@ -864,16 +950,18 @@ TEST_F(SpvBuilderConstructorTest, Type_Mat2x4_With_Vec4_Vec4) {
 
   ASSERT_TRUE(td.DetermineResultType(cast)) << td.error();
 
-  b.push_function(Function{});
-  EXPECT_EQ(b.GenerateExpression(cast), 6u);
+  Build([&](spirv::Builder& b) {
+    b.push_function(Function{});
+    EXPECT_EQ(b.GenerateExpression(cast), 6u);
 
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%3 = OpTypeFloat 32
+    EXPECT_EQ(DumpInstructions(b.types()), R"(%3 = OpTypeFloat 32
 %2 = OpTypeVector %3 4
 %1 = OpTypeMatrix %2 2
 %4 = OpConstant %3 2
 %5 = OpConstantComposite %2 %4 %4 %4 %4
 %6 = OpConstantComposite %1 %5 %5
 )");
+  });
 }
 
 TEST_F(SpvBuilderConstructorTest, Type_Mat3x4_With_Vec4_Vec4_Vec4) {
@@ -883,16 +971,18 @@ TEST_F(SpvBuilderConstructorTest, Type_Mat3x4_With_Vec4_Vec4_Vec4) {
 
   ASSERT_TRUE(td.DetermineResultType(cast)) << td.error();
 
-  b.push_function(Function{});
-  EXPECT_EQ(b.GenerateExpression(cast), 6u);
+  Build([&](spirv::Builder& b) {
+    b.push_function(Function{});
+    EXPECT_EQ(b.GenerateExpression(cast), 6u);
 
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%3 = OpTypeFloat 32
+    EXPECT_EQ(DumpInstructions(b.types()), R"(%3 = OpTypeFloat 32
 %2 = OpTypeVector %3 4
 %1 = OpTypeMatrix %2 3
 %4 = OpConstant %3 2
 %5 = OpConstantComposite %2 %4 %4 %4 %4
 %6 = OpConstantComposite %1 %5 %5 %5
 )");
+  });
 }
 
 TEST_F(SpvBuilderConstructorTest, Type_Mat4x4_With_Vec4_Vec4_Vec4_Vec4) {
@@ -902,16 +992,18 @@ TEST_F(SpvBuilderConstructorTest, Type_Mat4x4_With_Vec4_Vec4_Vec4_Vec4) {
 
   ASSERT_TRUE(td.DetermineResultType(cast)) << td.error();
 
-  b.push_function(Function{});
-  EXPECT_EQ(b.GenerateExpression(cast), 6u);
+  Build([&](spirv::Builder& b) {
+    b.push_function(Function{});
+    EXPECT_EQ(b.GenerateExpression(cast), 6u);
 
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%3 = OpTypeFloat 32
+    EXPECT_EQ(DumpInstructions(b.types()), R"(%3 = OpTypeFloat 32
 %2 = OpTypeVector %3 4
 %1 = OpTypeMatrix %2 4
 %4 = OpConstant %3 2
 %5 = OpConstantComposite %2 %4 %4 %4 %4
 %6 = OpConstantComposite %1 %5 %5 %5 %5
 )");
+  });
 }
 
 TEST_F(SpvBuilderConstructorTest, Type_Array_5_F32) {
@@ -919,16 +1011,18 @@ TEST_F(SpvBuilderConstructorTest, Type_Array_5_F32) {
 
   ASSERT_TRUE(td.DetermineResultType(cast)) << td.error();
 
-  b.push_function(Function{});
-  EXPECT_EQ(b.GenerateExpression(cast), 6u);
+  Build([&](spirv::Builder& b) {
+    b.push_function(Function{});
+    EXPECT_EQ(b.GenerateExpression(cast), 6u);
 
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeFloat 32
+    EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeFloat 32
 %3 = OpTypeInt 32 0
 %4 = OpConstant %3 5
 %1 = OpTypeArray %2 %4
 %5 = OpConstant %2 2
 %6 = OpConstantComposite %1 %5 %5 %5 %5 %5
 )");
+  });
 }
 
 TEST_F(SpvBuilderConstructorTest, Type_Array_2_Vec3) {
@@ -937,10 +1031,11 @@ TEST_F(SpvBuilderConstructorTest, Type_Array_2_Vec3) {
 
   ASSERT_TRUE(td.DetermineResultType(cast)) << td.error();
 
-  b.push_function(Function{});
-  EXPECT_EQ(b.GenerateExpression(cast), 8u);
+  Build([&](spirv::Builder& b) {
+    b.push_function(Function{});
+    EXPECT_EQ(b.GenerateExpression(cast), 8u);
 
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeFloat 32
+    EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeFloat 32
 %3 = OpTypeInt 32 0
 %4 = OpConstant %3 2
 %1 = OpTypeArray %2 %4
@@ -949,6 +1044,7 @@ TEST_F(SpvBuilderConstructorTest, Type_Array_2_Vec3) {
 %7 = OpConstantComposite %5 %6 %6 %6
 %8 = OpConstantComposite %1 %7 %7
 )");
+  });
 }
 
 TEST_F(SpvBuilderConstructorTest, Type_Struct) {
@@ -963,18 +1059,20 @@ TEST_F(SpvBuilderConstructorTest, Type_Struct) {
   auto* t = Construct(s_type, 2.0f, vec3<f32>(2.0f, 2.0f, 2.0f));
   EXPECT_TRUE(td.DetermineResultType(t)) << td.error();
 
-  b.push_function(Function{});
+  Build([&](spirv::Builder& b) {
+    b.push_function(Function{});
 
-  EXPECT_EQ(b.GenerateExpression(t), 6u);
-  ASSERT_FALSE(b.has_error()) << b.error();
+    EXPECT_EQ(b.GenerateExpression(t), 6u);
+    ASSERT_FALSE(b.has_error()) << b.error();
 
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeFloat 32
+    EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeFloat 32
 %3 = OpTypeVector %2 3
 %1 = OpTypeStruct %2 %3
 %4 = OpConstant %2 2
 %5 = OpConstantComposite %3 %4 %4 %4
 %6 = OpConstantComposite %1 %4 %5
 )");
+  });
 }
 
 TEST_F(SpvBuilderConstructorTest, Type_ZeroInit_F32) {
@@ -982,14 +1080,16 @@ TEST_F(SpvBuilderConstructorTest, Type_ZeroInit_F32) {
 
   EXPECT_TRUE(td.DetermineResultType(t)) << td.error();
 
-  b.push_function(Function{});
+  Build([&](spirv::Builder& b) {
+    b.push_function(Function{});
 
-  EXPECT_EQ(b.GenerateExpression(t), 2u);
-  ASSERT_FALSE(b.has_error()) << b.error();
+    EXPECT_EQ(b.GenerateExpression(t), 2u);
+    ASSERT_FALSE(b.has_error()) << b.error();
 
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%1 = OpTypeFloat 32
+    EXPECT_EQ(DumpInstructions(b.types()), R"(%1 = OpTypeFloat 32
 %2 = OpConstantNull %1
 )");
+  });
 }
 
 TEST_F(SpvBuilderConstructorTest, Type_ZeroInit_I32) {
@@ -997,14 +1097,16 @@ TEST_F(SpvBuilderConstructorTest, Type_ZeroInit_I32) {
 
   EXPECT_TRUE(td.DetermineResultType(t)) << td.error();
 
-  b.push_function(Function{});
+  Build([&](spirv::Builder& b) {
+    b.push_function(Function{});
 
-  EXPECT_EQ(b.GenerateExpression(t), 2u);
-  ASSERT_FALSE(b.has_error()) << b.error();
+    EXPECT_EQ(b.GenerateExpression(t), 2u);
+    ASSERT_FALSE(b.has_error()) << b.error();
 
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%1 = OpTypeInt 32 1
+    EXPECT_EQ(DumpInstructions(b.types()), R"(%1 = OpTypeInt 32 1
 %2 = OpConstantNull %1
 )");
+  });
 }
 
 TEST_F(SpvBuilderConstructorTest, Type_ZeroInit_U32) {
@@ -1012,14 +1114,16 @@ TEST_F(SpvBuilderConstructorTest, Type_ZeroInit_U32) {
 
   EXPECT_TRUE(td.DetermineResultType(t)) << td.error();
 
-  b.push_function(Function{});
+  Build([&](spirv::Builder& b) {
+    b.push_function(Function{});
 
-  EXPECT_EQ(b.GenerateExpression(t), 2u);
-  ASSERT_FALSE(b.has_error()) << b.error();
+    EXPECT_EQ(b.GenerateExpression(t), 2u);
+    ASSERT_FALSE(b.has_error()) << b.error();
 
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%1 = OpTypeInt 32 0
+    EXPECT_EQ(DumpInstructions(b.types()), R"(%1 = OpTypeInt 32 0
 %2 = OpConstantNull %1
 )");
+  });
 }
 
 TEST_F(SpvBuilderConstructorTest, Type_ZeroInit_Bool) {
@@ -1027,14 +1131,16 @@ TEST_F(SpvBuilderConstructorTest, Type_ZeroInit_Bool) {
 
   EXPECT_TRUE(td.DetermineResultType(t)) << td.error();
 
-  b.push_function(Function{});
+  Build([&](spirv::Builder& b) {
+    b.push_function(Function{});
 
-  EXPECT_EQ(b.GenerateExpression(t), 2u);
-  ASSERT_FALSE(b.has_error()) << b.error();
+    EXPECT_EQ(b.GenerateExpression(t), 2u);
+    ASSERT_FALSE(b.has_error()) << b.error();
 
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%1 = OpTypeBool
+    EXPECT_EQ(DumpInstructions(b.types()), R"(%1 = OpTypeBool
 %2 = OpConstantNull %1
 )");
+  });
 }
 
 TEST_F(SpvBuilderConstructorTest, Type_ZeroInit_Vector) {
@@ -1042,15 +1148,17 @@ TEST_F(SpvBuilderConstructorTest, Type_ZeroInit_Vector) {
 
   EXPECT_TRUE(td.DetermineResultType(t)) << td.error();
 
-  b.push_function(Function{});
+  Build([&](spirv::Builder& b) {
+    b.push_function(Function{});
 
-  EXPECT_EQ(b.GenerateExpression(t), 3u);
-  ASSERT_FALSE(b.has_error()) << b.error();
+    EXPECT_EQ(b.GenerateExpression(t), 3u);
+    ASSERT_FALSE(b.has_error()) << b.error();
 
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeInt 32 1
+    EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeInt 32 1
 %1 = OpTypeVector %2 2
 %3 = OpConstantNull %1
 )");
+  });
 }
 
 TEST_F(SpvBuilderConstructorTest, Type_ZeroInit_Matrix) {
@@ -1058,16 +1166,18 @@ TEST_F(SpvBuilderConstructorTest, Type_ZeroInit_Matrix) {
 
   EXPECT_TRUE(td.DetermineResultType(t)) << td.error();
 
-  b.push_function(Function{});
+  Build([&](spirv::Builder& b) {
+    b.push_function(Function{});
 
-  EXPECT_EQ(b.GenerateExpression(t), 4u);
-  ASSERT_FALSE(b.has_error()) << b.error();
+    EXPECT_EQ(b.GenerateExpression(t), 4u);
+    ASSERT_FALSE(b.has_error()) << b.error();
 
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%3 = OpTypeFloat 32
+    EXPECT_EQ(DumpInstructions(b.types()), R"(%3 = OpTypeFloat 32
 %2 = OpTypeVector %3 2
 %1 = OpTypeMatrix %2 4
 %4 = OpConstantNull %1
 )");
+  });
 }
 
 TEST_F(SpvBuilderConstructorTest, Type_ZeroInit_Array) {
@@ -1075,17 +1185,19 @@ TEST_F(SpvBuilderConstructorTest, Type_ZeroInit_Array) {
 
   EXPECT_TRUE(td.DetermineResultType(t)) << td.error();
 
-  b.push_function(Function{});
+  Build([&](spirv::Builder& b) {
+    b.push_function(Function{});
 
-  EXPECT_EQ(b.GenerateExpression(t), 5u);
-  ASSERT_FALSE(b.has_error()) << b.error();
+    EXPECT_EQ(b.GenerateExpression(t), 5u);
+    ASSERT_FALSE(b.has_error()) << b.error();
 
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeInt 32 1
+    EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeInt 32 1
 %3 = OpTypeInt 32 0
 %4 = OpConstant %3 2
 %1 = OpTypeArray %2 %4
 %5 = OpConstantNull %1
 )");
+  });
 }
 
 TEST_F(SpvBuilderConstructorTest, Type_ZeroInit_Struct) {
@@ -1098,15 +1210,17 @@ TEST_F(SpvBuilderConstructorTest, Type_ZeroInit_Struct) {
   auto* t = Construct(s_type);
   EXPECT_TRUE(td.DetermineResultType(t)) << td.error();
 
-  b.push_function(Function{});
+  Build([&](spirv::Builder& b) {
+    b.push_function(Function{});
 
-  EXPECT_EQ(b.GenerateExpression(t), 3u);
-  ASSERT_FALSE(b.has_error()) << b.error();
+    EXPECT_EQ(b.GenerateExpression(t), 3u);
+    ASSERT_FALSE(b.has_error()) << b.error();
 
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeFloat 32
+    EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeFloat 32
 %1 = OpTypeStruct %2
 %3 = OpConstantNull %1
 )");
+  });
 }
 
 TEST_F(SpvBuilderConstructorTest, Type_Convert_U32_To_I32) {
@@ -1114,16 +1228,18 @@ TEST_F(SpvBuilderConstructorTest, Type_Convert_U32_To_I32) {
 
   ASSERT_TRUE(td.DetermineResultType(cast)) << td.error();
 
-  b.push_function(Function{});
-  EXPECT_EQ(b.GenerateExpression(cast), 1u);
+  Build([&](spirv::Builder& b) {
+    b.push_function(Function{});
+    EXPECT_EQ(b.GenerateExpression(cast), 1u);
 
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeInt 32 1
+    EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeInt 32 1
 %3 = OpTypeInt 32 0
 %4 = OpConstant %3 2
 )");
-  EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()),
-            R"(%1 = OpBitcast %2 %4
+    EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()),
+              R"(%1 = OpBitcast %2 %4
 )");
+  });
 }
 
 TEST_F(SpvBuilderConstructorTest, Type_Convert_I32_To_U32) {
@@ -1131,16 +1247,18 @@ TEST_F(SpvBuilderConstructorTest, Type_Convert_I32_To_U32) {
 
   ASSERT_TRUE(td.DetermineResultType(cast)) << td.error();
 
-  b.push_function(Function{});
-  EXPECT_EQ(b.GenerateExpression(cast), 1u);
+  Build([&](spirv::Builder& b) {
+    b.push_function(Function{});
+    EXPECT_EQ(b.GenerateExpression(cast), 1u);
 
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeInt 32 0
+    EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeInt 32 0
 %3 = OpTypeInt 32 1
 %4 = OpConstant %3 2
 )");
-  EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()),
-            R"(%1 = OpBitcast %2 %4
+    EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()),
+              R"(%1 = OpBitcast %2 %4
 )");
+  });
 }
 
 TEST_F(SpvBuilderConstructorTest, Type_Convert_F32_To_I32) {
@@ -1148,16 +1266,18 @@ TEST_F(SpvBuilderConstructorTest, Type_Convert_F32_To_I32) {
 
   ASSERT_TRUE(td.DetermineResultType(cast)) << td.error();
 
-  b.push_function(Function{});
-  EXPECT_EQ(b.GenerateExpression(cast), 1u);
+  Build([&](spirv::Builder& b) {
+    b.push_function(Function{});
+    EXPECT_EQ(b.GenerateExpression(cast), 1u);
 
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeInt 32 1
+    EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeInt 32 1
 %3 = OpTypeFloat 32
 %4 = OpConstant %3 2.4000001
 )");
-  EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()),
-            R"(%1 = OpConvertFToS %2 %4
+    EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()),
+              R"(%1 = OpConvertFToS %2 %4
 )");
+  });
 }
 
 TEST_F(SpvBuilderConstructorTest, Type_Convert_F32_To_U32) {
@@ -1165,16 +1285,18 @@ TEST_F(SpvBuilderConstructorTest, Type_Convert_F32_To_U32) {
 
   ASSERT_TRUE(td.DetermineResultType(cast)) << td.error();
 
-  b.push_function(Function{});
-  EXPECT_EQ(b.GenerateExpression(cast), 1u);
+  Build([&](spirv::Builder& b) {
+    b.push_function(Function{});
+    EXPECT_EQ(b.GenerateExpression(cast), 1u);
 
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeInt 32 0
+    EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeInt 32 0
 %3 = OpTypeFloat 32
 %4 = OpConstant %3 2.4000001
 )");
-  EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()),
-            R"(%1 = OpConvertFToU %2 %4
+    EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()),
+              R"(%1 = OpConvertFToU %2 %4
 )");
+  });
 }
 
 TEST_F(SpvBuilderConstructorTest, Type_Convert_I32_To_F32) {
@@ -1182,16 +1304,18 @@ TEST_F(SpvBuilderConstructorTest, Type_Convert_I32_To_F32) {
 
   ASSERT_TRUE(td.DetermineResultType(cast)) << td.error();
 
-  b.push_function(Function{});
-  EXPECT_EQ(b.GenerateExpression(cast), 1u);
+  Build([&](spirv::Builder& b) {
+    b.push_function(Function{});
+    EXPECT_EQ(b.GenerateExpression(cast), 1u);
 
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeFloat 32
+    EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeFloat 32
 %3 = OpTypeInt 32 1
 %4 = OpConstant %3 2
 )");
-  EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()),
-            R"(%1 = OpConvertSToF %2 %4
+    EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()),
+              R"(%1 = OpConvertSToF %2 %4
 )");
+  });
 }
 
 TEST_F(SpvBuilderConstructorTest, Type_Convert_U32_To_F32) {
@@ -1199,16 +1323,18 @@ TEST_F(SpvBuilderConstructorTest, Type_Convert_U32_To_F32) {
 
   ASSERT_TRUE(td.DetermineResultType(cast)) << td.error();
 
-  b.push_function(Function{});
-  EXPECT_EQ(b.GenerateExpression(cast), 1u);
+  Build([&](spirv::Builder& b) {
+    b.push_function(Function{});
+    EXPECT_EQ(b.GenerateExpression(cast), 1u);
 
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeFloat 32
+    EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeFloat 32
 %3 = OpTypeInt 32 0
 %4 = OpConstant %3 2
 )");
-  EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()),
-            R"(%1 = OpConvertUToF %2 %4
+    EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()),
+              R"(%1 = OpConvertUToF %2 %4
 )");
+  });
 }
 
 TEST_F(SpvBuilderConstructorTest, Type_Convert_Vectors_U32_to_I32) {
@@ -1218,11 +1344,12 @@ TEST_F(SpvBuilderConstructorTest, Type_Convert_Vectors_U32_to_I32) {
 
   ASSERT_TRUE(td.DetermineResultType(cast)) << td.error();
 
-  b.push_function(Function{});
-  ASSERT_TRUE(b.GenerateGlobalVariable(var)) << b.error();
-  EXPECT_EQ(b.GenerateExpression(cast), 6u) << b.error();
+  Build([&](spirv::Builder& b) {
+    b.push_function(Function{});
+    ASSERT_TRUE(b.GenerateGlobalVariable(var)) << b.error();
+    EXPECT_EQ(b.GenerateExpression(cast), 6u) << b.error();
 
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%4 = OpTypeInt 32 0
+    EXPECT_EQ(DumpInstructions(b.types()), R"(%4 = OpTypeInt 32 0
 %3 = OpTypeVector %4 3
 %2 = OpTypePointer Private %3
 %5 = OpConstantNull %3
@@ -1230,10 +1357,11 @@ TEST_F(SpvBuilderConstructorTest, Type_Convert_Vectors_U32_to_I32) {
 %8 = OpTypeInt 32 1
 %7 = OpTypeVector %8 3
 )");
-  EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()),
-            R"(%9 = OpLoad %3 %1
+    EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()),
+              R"(%9 = OpLoad %3 %1
 %6 = OpBitcast %7 %9
 )");
+  });
 }
 
 TEST_F(SpvBuilderConstructorTest, Type_Convert_Vectors_F32_to_I32) {
@@ -1243,11 +1371,12 @@ TEST_F(SpvBuilderConstructorTest, Type_Convert_Vectors_F32_to_I32) {
 
   ASSERT_TRUE(td.DetermineResultType(cast)) << td.error();
 
-  b.push_function(Function{});
-  ASSERT_TRUE(b.GenerateGlobalVariable(var)) << b.error();
-  EXPECT_EQ(b.GenerateExpression(cast), 6u) << b.error();
+  Build([&](spirv::Builder& b) {
+    b.push_function(Function{});
+    ASSERT_TRUE(b.GenerateGlobalVariable(var)) << b.error();
+    EXPECT_EQ(b.GenerateExpression(cast), 6u) << b.error();
 
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%4 = OpTypeFloat 32
+    EXPECT_EQ(DumpInstructions(b.types()), R"(%4 = OpTypeFloat 32
 %3 = OpTypeVector %4 3
 %2 = OpTypePointer Private %3
 %5 = OpConstantNull %3
@@ -1255,10 +1384,11 @@ TEST_F(SpvBuilderConstructorTest, Type_Convert_Vectors_F32_to_I32) {
 %8 = OpTypeInt 32 1
 %7 = OpTypeVector %8 3
 )");
-  EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()),
-            R"(%9 = OpLoad %3 %1
+    EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()),
+              R"(%9 = OpLoad %3 %1
 %6 = OpConvertFToS %7 %9
 )");
+  });
 }
 
 TEST_F(SpvBuilderConstructorTest, Type_Convert_Vectors_I32_to_U32) {
@@ -1268,11 +1398,12 @@ TEST_F(SpvBuilderConstructorTest, Type_Convert_Vectors_I32_to_U32) {
 
   ASSERT_TRUE(td.DetermineResultType(cast)) << td.error();
 
-  b.push_function(Function{});
-  ASSERT_TRUE(b.GenerateGlobalVariable(var)) << b.error();
-  EXPECT_EQ(b.GenerateExpression(cast), 6u) << b.error();
+  Build([&](spirv::Builder& b) {
+    b.push_function(Function{});
+    ASSERT_TRUE(b.GenerateGlobalVariable(var)) << b.error();
+    EXPECT_EQ(b.GenerateExpression(cast), 6u) << b.error();
 
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%4 = OpTypeInt 32 1
+    EXPECT_EQ(DumpInstructions(b.types()), R"(%4 = OpTypeInt 32 1
 %3 = OpTypeVector %4 3
 %2 = OpTypePointer Private %3
 %5 = OpConstantNull %3
@@ -1280,10 +1411,11 @@ TEST_F(SpvBuilderConstructorTest, Type_Convert_Vectors_I32_to_U32) {
 %8 = OpTypeInt 32 0
 %7 = OpTypeVector %8 3
 )");
-  EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()),
-            R"(%9 = OpLoad %3 %1
+    EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()),
+              R"(%9 = OpLoad %3 %1
 %6 = OpBitcast %7 %9
 )");
+  });
 }
 
 TEST_F(SpvBuilderConstructorTest, Type_Convert_Vectors_F32_to_U32) {
@@ -1293,11 +1425,12 @@ TEST_F(SpvBuilderConstructorTest, Type_Convert_Vectors_F32_to_U32) {
 
   ASSERT_TRUE(td.DetermineResultType(cast)) << td.error();
 
-  b.push_function(Function{});
-  ASSERT_TRUE(b.GenerateGlobalVariable(var)) << b.error();
-  EXPECT_EQ(b.GenerateExpression(cast), 6u) << b.error();
+  Build([&](spirv::Builder& b) {
+    b.push_function(Function{});
+    ASSERT_TRUE(b.GenerateGlobalVariable(var)) << b.error();
+    EXPECT_EQ(b.GenerateExpression(cast), 6u) << b.error();
 
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%4 = OpTypeFloat 32
+    EXPECT_EQ(DumpInstructions(b.types()), R"(%4 = OpTypeFloat 32
 %3 = OpTypeVector %4 3
 %2 = OpTypePointer Private %3
 %5 = OpConstantNull %3
@@ -1305,10 +1438,11 @@ TEST_F(SpvBuilderConstructorTest, Type_Convert_Vectors_F32_to_U32) {
 %8 = OpTypeInt 32 0
 %7 = OpTypeVector %8 3
 )");
-  EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()),
-            R"(%9 = OpLoad %3 %1
+    EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()),
+              R"(%9 = OpLoad %3 %1
 %6 = OpConvertFToU %7 %9
 )");
+  });
 }
 
 TEST_F(SpvBuilderConstructorTest, Type_Convert_Vectors_I32_to_F32) {
@@ -1318,11 +1452,12 @@ TEST_F(SpvBuilderConstructorTest, Type_Convert_Vectors_I32_to_F32) {
 
   ASSERT_TRUE(td.DetermineResultType(cast)) << td.error();
 
-  b.push_function(Function{});
-  ASSERT_TRUE(b.GenerateGlobalVariable(var)) << b.error();
-  EXPECT_EQ(b.GenerateExpression(cast), 6u) << b.error();
+  Build([&](spirv::Builder& b) {
+    b.push_function(Function{});
+    ASSERT_TRUE(b.GenerateGlobalVariable(var)) << b.error();
+    EXPECT_EQ(b.GenerateExpression(cast), 6u) << b.error();
 
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%4 = OpTypeInt 32 1
+    EXPECT_EQ(DumpInstructions(b.types()), R"(%4 = OpTypeInt 32 1
 %3 = OpTypeVector %4 3
 %2 = OpTypePointer Private %3
 %5 = OpConstantNull %3
@@ -1330,10 +1465,11 @@ TEST_F(SpvBuilderConstructorTest, Type_Convert_Vectors_I32_to_F32) {
 %8 = OpTypeFloat 32
 %7 = OpTypeVector %8 3
 )");
-  EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()),
-            R"(%9 = OpLoad %3 %1
+    EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()),
+              R"(%9 = OpLoad %3 %1
 %6 = OpConvertSToF %7 %9
 )");
+  });
 }
 
 TEST_F(SpvBuilderConstructorTest, Type_Convert_Vectors_U32_to_F32) {
@@ -1343,11 +1479,12 @@ TEST_F(SpvBuilderConstructorTest, Type_Convert_Vectors_U32_to_F32) {
 
   ASSERT_TRUE(td.DetermineResultType(cast)) << td.error();
 
-  b.push_function(Function{});
-  ASSERT_TRUE(b.GenerateGlobalVariable(var)) << b.error();
-  EXPECT_EQ(b.GenerateExpression(cast), 6u) << b.error();
+  Build([&](spirv::Builder& b) {
+    b.push_function(Function{});
+    ASSERT_TRUE(b.GenerateGlobalVariable(var)) << b.error();
+    EXPECT_EQ(b.GenerateExpression(cast), 6u) << b.error();
 
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%4 = OpTypeInt 32 0
+    EXPECT_EQ(DumpInstructions(b.types()), R"(%4 = OpTypeInt 32 0
 %3 = OpTypeVector %4 3
 %2 = OpTypePointer Private %3
 %5 = OpConstantNull %3
@@ -1355,10 +1492,11 @@ TEST_F(SpvBuilderConstructorTest, Type_Convert_Vectors_U32_to_F32) {
 %8 = OpTypeFloat 32
 %7 = OpTypeVector %8 3
 )");
-  EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()),
-            R"(%9 = OpLoad %3 %1
+    EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()),
+              R"(%9 = OpLoad %3 %1
 %6 = OpConvertUToF %7 %9
 )");
+  });
 }
 
 TEST_F(SpvBuilderConstructorTest,
@@ -1368,8 +1506,10 @@ TEST_F(SpvBuilderConstructorTest,
 
   ASSERT_TRUE(td.DetermineResultType(t)) << td.error();
 
-  EXPECT_TRUE(b.is_constructor_const(t, true));
-  EXPECT_FALSE(b.has_error());
+  Build([&](spirv::Builder& b) {
+    EXPECT_TRUE(b.is_constructor_const(t, true));
+    EXPECT_FALSE(b.has_error());
+  });
 }
 
 TEST_F(SpvBuilderConstructorTest, IsConstructorConst_GlobalVector_WithIdent) {
@@ -1382,9 +1522,11 @@ TEST_F(SpvBuilderConstructorTest, IsConstructorConst_GlobalVector_WithIdent) {
 
   ASSERT_TRUE(td.DetermineResultType(t)) << td.error();
 
-  EXPECT_FALSE(b.is_constructor_const(t, true));
-  EXPECT_TRUE(b.has_error());
-  EXPECT_EQ(b.error(), "constructor must be a constant expression");
+  Build([&](spirv::Builder& b) {
+    EXPECT_FALSE(b.is_constructor_const(t, true));
+    EXPECT_TRUE(b.has_error());
+    EXPECT_EQ(b.error(), "constructor must be a constant expression");
+  });
 }
 
 TEST_F(SpvBuilderConstructorTest,
@@ -1396,8 +1538,10 @@ TEST_F(SpvBuilderConstructorTest,
 
   ASSERT_TRUE(td.DetermineResultType(t)) << td.error();
 
-  EXPECT_TRUE(b.is_constructor_const(t, true));
-  EXPECT_FALSE(b.has_error());
+  Build([&](spirv::Builder& b) {
+    EXPECT_TRUE(b.is_constructor_const(t, true));
+    EXPECT_FALSE(b.has_error());
+  });
 }
 
 TEST_F(SpvBuilderConstructorTest,
@@ -1408,8 +1552,10 @@ TEST_F(SpvBuilderConstructorTest,
 
   ASSERT_TRUE(td.DetermineResultType(t)) << td.error();
 
-  EXPECT_FALSE(b.is_constructor_const(t, true));
-  EXPECT_FALSE(b.has_error());
+  Build([&](spirv::Builder& b) {
+    EXPECT_FALSE(b.is_constructor_const(t, true));
+    EXPECT_FALSE(b.has_error());
+  });
 }
 
 TEST_F(SpvBuilderConstructorTest,
@@ -1420,8 +1566,10 @@ TEST_F(SpvBuilderConstructorTest,
 
   ASSERT_TRUE(td.DetermineResultType(t)) << td.error();
 
-  EXPECT_FALSE(b.is_constructor_const(t, true));
-  EXPECT_FALSE(b.has_error());
+  Build([&](spirv::Builder& b) {
+    EXPECT_FALSE(b.is_constructor_const(t, true));
+    EXPECT_FALSE(b.has_error());
+  });
 }
 
 TEST_F(SpvBuilderConstructorTest,
@@ -1432,8 +1580,10 @@ TEST_F(SpvBuilderConstructorTest,
 
   ASSERT_TRUE(td.DetermineResultType(t)) << td.error();
 
-  EXPECT_TRUE(b.is_constructor_const(t, false));
-  EXPECT_FALSE(b.has_error());
+  Build([&](spirv::Builder& b) {
+    EXPECT_TRUE(b.is_constructor_const(t, false));
+    EXPECT_FALSE(b.has_error());
+  });
 }
 
 TEST_F(SpvBuilderConstructorTest, IsConstructorConst_Vector_WithIdent) {
@@ -1447,8 +1597,10 @@ TEST_F(SpvBuilderConstructorTest, IsConstructorConst_Vector_WithIdent) {
 
   ASSERT_TRUE(td.DetermineResultType(t)) << td.error();
 
-  EXPECT_FALSE(b.is_constructor_const(t, false));
-  EXPECT_FALSE(b.has_error());
+  Build([&](spirv::Builder& b) {
+    EXPECT_FALSE(b.is_constructor_const(t, false));
+    EXPECT_FALSE(b.has_error());
+  });
 }
 
 TEST_F(SpvBuilderConstructorTest,
@@ -1463,8 +1615,10 @@ TEST_F(SpvBuilderConstructorTest,
 
   ASSERT_TRUE(td.DetermineResultType(t)) << td.error();
 
-  EXPECT_TRUE(b.is_constructor_const(t, false));
-  EXPECT_FALSE(b.has_error());
+  Build([&](spirv::Builder& b) {
+    EXPECT_TRUE(b.is_constructor_const(t, false));
+    EXPECT_FALSE(b.has_error());
+  });
 }
 
 TEST_F(SpvBuilderConstructorTest,
@@ -1475,8 +1629,10 @@ TEST_F(SpvBuilderConstructorTest,
 
   ASSERT_TRUE(td.DetermineResultType(t)) << td.error();
 
-  EXPECT_FALSE(b.is_constructor_const(t, false));
-  EXPECT_FALSE(b.has_error());
+  Build([&](spirv::Builder& b) {
+    EXPECT_FALSE(b.is_constructor_const(t, false));
+    EXPECT_FALSE(b.has_error());
+  });
 }
 
 TEST_F(SpvBuilderConstructorTest, IsConstructorConst_WithTypeCastConstructor) {
@@ -1486,8 +1642,10 @@ TEST_F(SpvBuilderConstructorTest, IsConstructorConst_WithTypeCastConstructor) {
 
   ASSERT_TRUE(td.DetermineResultType(t)) << td.error();
 
-  EXPECT_FALSE(b.is_constructor_const(t, false));
-  EXPECT_FALSE(b.has_error());
+  Build([&](spirv::Builder& b) {
+    EXPECT_FALSE(b.is_constructor_const(t, false));
+    EXPECT_FALSE(b.has_error());
+  });
 }
 
 TEST_F(SpvBuilderConstructorTest, IsConstructorConst_BitCastScalars) {
@@ -1495,8 +1653,10 @@ TEST_F(SpvBuilderConstructorTest, IsConstructorConst_BitCastScalars) {
 
   ASSERT_TRUE(td.DetermineResultType(t)) << td.error();
 
-  EXPECT_FALSE(b.is_constructor_const(t, false));
-  EXPECT_FALSE(b.has_error());
+  Build([&](spirv::Builder& b) {
+    EXPECT_FALSE(b.is_constructor_const(t, false));
+    EXPECT_FALSE(b.has_error());
+  });
 }
 
 TEST_F(SpvBuilderConstructorTest, IsConstructorConst_Struct) {
@@ -1510,8 +1670,10 @@ TEST_F(SpvBuilderConstructorTest, IsConstructorConst_Struct) {
   auto* t = Construct(s_type, 2.f, vec3<f32>(2.f, 2.f, 2.f));
   ASSERT_TRUE(td.DetermineResultType(t)) << td.error();
 
-  EXPECT_TRUE(b.is_constructor_const(t, false));
-  EXPECT_FALSE(b.has_error());
+  Build([&](spirv::Builder& b) {
+    EXPECT_TRUE(b.is_constructor_const(t, false));
+    EXPECT_FALSE(b.has_error());
+  });
 }
 
 TEST_F(SpvBuilderConstructorTest,
@@ -1531,8 +1693,10 @@ TEST_F(SpvBuilderConstructorTest,
 
   ASSERT_TRUE(td.DetermineResultType(t)) << td.error();
 
-  EXPECT_FALSE(b.is_constructor_const(t, false));
-  EXPECT_FALSE(b.has_error());
+  Build([&](spirv::Builder& b) {
+    EXPECT_FALSE(b.is_constructor_const(t, false));
+    EXPECT_FALSE(b.has_error());
+  });
 }
 
 }  // namespace

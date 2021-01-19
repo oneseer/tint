@@ -32,10 +32,12 @@ TEST_F(HlslGeneratorImplTest_Assign, Emit_Assign) {
   auto* rhs = Expr("rhs");
   auto* assign = create<ast::AssignmentStatement>(lhs, rhs);
 
-  gen.increment_indent();
+  Build([&](GeneratorImpl& gen) {
+    gen.increment_indent();
 
-  ASSERT_TRUE(gen.EmitStatement(out, assign)) << gen.error();
-  EXPECT_EQ(result(), "  lhs = rhs;\n");
+    ASSERT_TRUE(gen.EmitStatement(out, assign)) << gen.error();
+    EXPECT_EQ(result(), "  lhs = rhs;\n");
+  });
 }
 
 }  // namespace

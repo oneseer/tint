@@ -25,7 +25,6 @@
 #include "src/ast/builtin_decoration.h"
 #include "src/ast/call_statement.h"
 #include "src/ast/case_statement.h"
-#include "src/ast/clone_context.h"
 #include "src/ast/constructor_expression.h"
 #include "src/ast/else_statement.h"
 #include "src/ast/expression.h"
@@ -42,11 +41,15 @@
 #include "src/ast/struct_member.h"
 #include "src/ast/struct_member_offset_decoration.h"
 #include "src/ast/switch_statement.h"
+#include "src/ast/translation_unit.h"
 #include "src/ast/type_constructor_expression.h"
 #include "src/ast/unary_op_expression.h"
 #include "src/ast/variable.h"
 #include "src/ast/variable_decl_statement.h"
 #include "src/ast/variable_decoration.h"
+#include "src/clone_context.h"
+#include "src/program.h"
+#include "src/program_builder.h"
 #include "src/type/struct_type.h"
 #include "src/type/u32_type.h"
 #include "src/type_determiner.h"
@@ -61,17 +64,17 @@ constexpr char kFirstVertexName[] = "tint_first_vertex_index";
 constexpr char kFirstInstanceName[] = "tint_first_instance_index";
 constexpr char kIndexOffsetPrefix[] = "tint_first_index_offset_";
 
-ast::Variable* clone_variable_with_new_name(ast::CloneContext* ctx,
+ast::Variable* clone_variable_with_new_name(CloneContext* ctx,
                                             ast::Variable* in,
                                             std::string new_name) {
-  return ctx->mod->create<ast::Variable>(
-      ctx->Clone(in->source()),            // source
-      ctx->mod->RegisterSymbol(new_name),  // symbol
-      in->storage_class(),                 // storage_class
-      ctx->Clone(in->type()),              // type
-      in->is_const(),                      // is_const
-      ctx->Clone(in->constructor()),       // constructor
-      ctx->Clone(in->decorations()));      // decorations
+  return ctx->dst->Create<ast::Variable>(
+      ctx->Clone(in->source()),                // source
+      ctx->dst->Symbols().Register(new_name),  // symbol
+      in->storage_class(),                     // storage_class
+      ctx->Clone(in->type()),                  // type
+      in->is_const(),                          // is_const
+      ctx->Clone(in->constructor()),           // constructor
+      ctx->Clone(in->decorations()));          // decorations
 }
 
 }  // namespace
@@ -81,11 +84,11 @@ FirstIndexOffset::FirstIndexOffset(uint32_t binding, uint32_t group)
 
 FirstIndexOffset::~FirstIndexOffset() = default;
 
-Transform::Output FirstIndexOffset::Run(ast::Module* in) {
+Transform::Output FirstIndexOffset::Run(const Program* in) {
   // First do a quick check to see if the transform has already been applied.
-  for (ast::Variable* var : in->global_variables()) {
+  for (ast::Variable* var : in->AST().GlobalVariables()) {
     if (auto* dec_var = var->As<ast::Variable>()) {
-      if (dec_var->symbol() == in->RegisterSymbol(kBufferName)) {
+      if (dec_var->symbol() == in->Symbols().Get(kBufferName)) {
         diag::Diagnostic err;
         err.message = "First index offset transform has already been applied.";
         err.severity = diag::Severity::Error;
@@ -99,14 +102,20 @@ Transform::Output FirstIndexOffset::Run(ast::Module* in) {
   // Running TypeDeterminer as we require local_referenced_builtin_variables()
   // to be populated. TODO(bclayton) - it should not be necessary to re-run the
   // type determiner if semantic information is already generated. Remove.
-  TypeDeterminer td(in);
-  if (!td.Determine()) {
-    diag::Diagnostic err;
-    err.severity = diag::Severity::Error;
-    err.message = td.error();
-    Output out;
-    out.diagnostics.add(std::move(err));
-    return out;
+  Program program;
+  {
+    ProgramBuilder builder = in->Clone();
+    TypeDeterminer td(&builder);
+    if (!td.Determine()) {
+      diag::Diagnostic err;
+      err.severity = diag::Severity::Error;
+      err.message = td.error();
+      Output out;
+      out.diagnostics.add(std::move(err));
+      return out;
+    }
+    program = Program(std::move(builder));
+    in = &program;
   }
 
   Symbol vertex_index_sym;
@@ -115,9 +124,9 @@ Transform::Output FirstIndexOffset::Run(ast::Module* in) {
   // Lazilly construct the UniformBuffer on first call to
   // maybe_create_buffer_var()
   ast::Variable* buffer_var = nullptr;
-  auto maybe_create_buffer_var = [&](ast::Module* mod) {
+  auto maybe_create_buffer_var = [&](ProgramBuilder* dst) {
     if (buffer_var == nullptr) {
-      buffer_var = AddUniformBuffer(mod);
+      buffer_var = AddUniformBuffer(dst);
     }
   };
 
@@ -125,35 +134,34 @@ Transform::Output FirstIndexOffset::Run(ast::Module* in) {
   // add a CreateFirstIndexOffset() statement to each function that uses one of
   // these builtins.
 
-  Output out;
-  ast::CloneContext(&out.module, in)
-      .ReplaceAll(
-          [&](ast::CloneContext* ctx, ast::Variable* var) -> ast::Variable* {
-            for (ast::VariableDecoration* dec : var->decorations()) {
-              if (auto* blt_dec = dec->As<ast::BuiltinDecoration>()) {
-                ast::Builtin blt_type = blt_dec->value();
-                if (blt_type == ast::Builtin::kVertexIndex) {
-                  vertex_index_sym = var->symbol();
-                  has_vertex_index_ = true;
-                  return clone_variable_with_new_name(
-                      ctx, var,
-                      kIndexOffsetPrefix + in->SymbolToName(var->symbol()));
-                } else if (blt_type == ast::Builtin::kInstanceIndex) {
-                  instance_index_sym = var->symbol();
-                  has_instance_index_ = true;
-                  return clone_variable_with_new_name(
-                      ctx, var,
-                      kIndexOffsetPrefix + in->SymbolToName(var->symbol()));
-                }
-              }
+  ProgramBuilder out;
+  CloneContext(&out, in)
+      .ReplaceAll([&](CloneContext* ctx, ast::Variable* var) -> ast::Variable* {
+        for (ast::VariableDecoration* dec : var->decorations()) {
+          if (auto* blt_dec = dec->As<ast::BuiltinDecoration>()) {
+            ast::Builtin blt_type = blt_dec->value();
+            if (blt_type == ast::Builtin::kVertexIndex) {
+              vertex_index_sym = var->symbol();
+              has_vertex_index_ = true;
+              return clone_variable_with_new_name(
+                  ctx, var,
+                  kIndexOffsetPrefix + in->Symbols().NameFor(var->symbol()));
+            } else if (blt_type == ast::Builtin::kInstanceIndex) {
+              instance_index_sym = var->symbol();
+              has_instance_index_ = true;
+              return clone_variable_with_new_name(
+                  ctx, var,
+                  kIndexOffsetPrefix + in->Symbols().NameFor(var->symbol()));
             }
-            return nullptr;  // Just clone var
-          })
+          }
+        }
+        return nullptr;  // Just clone var
+      })
       .ReplaceAll(  // Note: This happens in the same pass as the rename above
                     // which determines the original builtin variable names,
                     // but this should be fine, as variables are cloned first.
-          [&](ast::CloneContext* ctx, ast::Function* func) -> ast::Function* {
-            maybe_create_buffer_var(ctx->mod);
+          [&](CloneContext* ctx, ast::Function* func) -> ast::Function* {
+            maybe_create_buffer_var(ctx->dst);
             if (buffer_var == nullptr) {
               return nullptr;  // no transform need, just clone func
             }
@@ -162,19 +170,19 @@ Transform::Output FirstIndexOffset::Run(ast::Module* in) {
                  func->local_referenced_builtin_variables()) {
               if (data.second->value() == ast::Builtin::kVertexIndex) {
                 statements.emplace_back(CreateFirstIndexOffset(
-                    in->SymbolToName(vertex_index_sym), kFirstVertexName,
-                    buffer_var, ctx->mod));
+                    in->Symbols().NameFor(vertex_index_sym), kFirstVertexName,
+                    buffer_var, ctx->dst));
               } else if (data.second->value() == ast::Builtin::kInstanceIndex) {
                 statements.emplace_back(CreateFirstIndexOffset(
-                    in->SymbolToName(instance_index_sym), kFirstInstanceName,
-                    buffer_var, ctx->mod));
+                    in->Symbols().NameFor(instance_index_sym),
+                    kFirstInstanceName, buffer_var, ctx->dst));
               }
             }
             return CloneWithStatementsAtStart(ctx, func, statements);
           })
       .Clone();
 
-  return out;
+  return Output(Program(std::move(out)));
 }
 
 bool FirstIndexOffset::HasVertexIndex() {
@@ -195,16 +203,16 @@ uint32_t FirstIndexOffset::GetFirstInstanceOffset() {
   return instance_index_offset_;
 }
 
-ast::Variable* FirstIndexOffset::AddUniformBuffer(ast::Module* mod) {
-  auto* u32_type = mod->create<type::U32>();
+ast::Variable* FirstIndexOffset::AddUniformBuffer(ProgramBuilder* dst) {
+  auto* u32_type = dst->Create<type::U32>();
   ast::StructMemberList members;
   uint32_t offset = 0;
   if (has_vertex_index_) {
     ast::StructMemberDecorationList member_dec;
     member_dec.push_back(
-        mod->create<ast::StructMemberOffsetDecoration>(Source{}, offset));
-    members.push_back(mod->create<ast::StructMember>(
-        Source{}, mod->RegisterSymbol(kFirstVertexName), u32_type,
+        dst->Create<ast::StructMemberOffsetDecoration>(Source{}, offset));
+    members.push_back(dst->Create<ast::StructMember>(
+        Source{}, dst->Symbols().Register(kFirstVertexName), u32_type,
         std::move(member_dec)));
     vertex_index_offset_ = offset;
     offset += 4;
@@ -213,36 +221,36 @@ ast::Variable* FirstIndexOffset::AddUniformBuffer(ast::Module* mod) {
   if (has_instance_index_) {
     ast::StructMemberDecorationList member_dec;
     member_dec.push_back(
-        mod->create<ast::StructMemberOffsetDecoration>(Source{}, offset));
-    members.push_back(mod->create<ast::StructMember>(
-        Source{}, mod->RegisterSymbol(kFirstInstanceName), u32_type,
+        dst->Create<ast::StructMemberOffsetDecoration>(Source{}, offset));
+    members.push_back(dst->Create<ast::StructMember>(
+        Source{}, dst->Symbols().Register(kFirstInstanceName), u32_type,
         std::move(member_dec)));
     instance_index_offset_ = offset;
     offset += 4;
   }
 
   ast::StructDecorationList decos;
-  decos.push_back(mod->create<ast::StructBlockDecoration>(Source{}));
+  decos.push_back(dst->Create<ast::StructBlockDecoration>(Source{}));
 
-  auto* struct_type = mod->create<type::Struct>(
-      mod->RegisterSymbol(kStructName),
-      mod->create<ast::Struct>(Source{}, std::move(members), std::move(decos)));
+  auto* struct_type = dst->Create<type::Struct>(
+      dst->Symbols().Register(kStructName),
+      dst->Create<ast::Struct>(Source{}, std::move(members), std::move(decos)));
 
-  auto* idx_var = mod->create<ast::Variable>(
-      Source{},                          // source
-      mod->RegisterSymbol(kBufferName),  // symbol
-      ast::StorageClass::kUniform,       // storage_class
-      struct_type,                       // type
-      false,                             // is_const
-      nullptr,                           // constructor
+  auto* idx_var = dst->Create<ast::Variable>(
+      Source{},                              // source
+      dst->Symbols().Register(kBufferName),  // symbol
+      ast::StorageClass::kUniform,           // storage_class
+      struct_type,                           // type
+      false,                                 // is_const
+      nullptr,                               // constructor
       ast::VariableDecorationList{
-          mod->create<ast::BindingDecoration>(Source{}, binding_),
-          mod->create<ast::GroupDecoration>(Source{}, group_),
+          dst->Create<ast::BindingDecoration>(Source{}, binding_),
+          dst->Create<ast::GroupDecoration>(Source{}, group_),
       });  // decorations
 
-  mod->AddGlobalVariable(idx_var);
+  dst->AST().AddGlobalVariable(idx_var);
 
-  mod->AddConstructedType(struct_type);
+  dst->AST().AddConstructedType(struct_type);
 
   return idx_var;
 }
@@ -251,28 +259,28 @@ ast::VariableDeclStatement* FirstIndexOffset::CreateFirstIndexOffset(
     const std::string& original_name,
     const std::string& field_name,
     ast::Variable* buffer_var,
-    ast::Module* mod) {
+    ProgramBuilder* dst) {
   auto* buffer =
-      mod->create<ast::IdentifierExpression>(Source{}, buffer_var->symbol());
+      dst->Create<ast::IdentifierExpression>(Source{}, buffer_var->symbol());
 
   auto lhs_name = kIndexOffsetPrefix + original_name;
-  auto* constructor = mod->create<ast::BinaryExpression>(
+  auto* constructor = dst->Create<ast::BinaryExpression>(
       Source{}, ast::BinaryOp::kAdd,
-      mod->create<ast::IdentifierExpression>(Source{},
-                                             mod->RegisterSymbol(lhs_name)),
-      mod->create<ast::MemberAccessorExpression>(
+      dst->Create<ast::IdentifierExpression>(Source{},
+                                             dst->Symbols().Register(lhs_name)),
+      dst->Create<ast::MemberAccessorExpression>(
           Source{}, buffer,
-          mod->create<ast::IdentifierExpression>(
-              Source{}, mod->RegisterSymbol(field_name))));
-  auto* var =
-      mod->create<ast::Variable>(Source{},                            // source
-                                 mod->RegisterSymbol(original_name),  // symbol
-                                 ast::StorageClass::kNone,  // storage_class
-                                 mod->create<type::U32>(),  // type
-                                 true,                      // is_const
-                                 constructor,               // constructor
-                                 ast::VariableDecorationList{});  // decorations
-  return mod->create<ast::VariableDeclStatement>(Source{}, var);
+          dst->Create<ast::IdentifierExpression>(
+              Source{}, dst->Symbols().Register(field_name))));
+  auto* var = dst->Create<ast::Variable>(
+      Source{},                                // source
+      dst->Symbols().Register(original_name),  // symbol
+      ast::StorageClass::kNone,                // storage_class
+      dst->Create<type::U32>(),                // type
+      true,                                    // is_const
+      constructor,                             // constructor
+      ast::VariableDecorationList{});          // decorations
+  return dst->Create<ast::VariableDeclStatement>(Source{}, var);
 }
 
 }  // namespace transform

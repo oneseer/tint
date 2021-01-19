@@ -31,25 +31,31 @@ TEST_F(MslGeneratorImplTest, Emit_Block) {
   auto* b = create<ast::BlockStatement>(ast::StatementList{
       create<ast::DiscardStatement>(),
   });
-  gen.increment_indent();
 
-  ASSERT_TRUE(gen.EmitStatement(b)) << gen.error();
-  EXPECT_EQ(gen.result(), R"(  {
+  Build([&](GeneratorImpl& gen) {
+    gen.increment_indent();
+
+    ASSERT_TRUE(gen.EmitStatement(b)) << gen.error();
+    EXPECT_EQ(gen.result(), R"(  {
     discard_fragment();
   }
 )");
+  });
 }
 
 TEST_F(MslGeneratorImplTest, Emit_Block_WithoutNewline) {
   auto* b = create<ast::BlockStatement>(ast::StatementList{
       create<ast::DiscardStatement>(),
   });
-  gen.increment_indent();
 
-  ASSERT_TRUE(gen.EmitBlock(b)) << gen.error();
-  EXPECT_EQ(gen.result(), R"({
+  Build([&](GeneratorImpl& gen) {
+    gen.increment_indent();
+
+    ASSERT_TRUE(gen.EmitBlock(b)) << gen.error();
+    EXPECT_EQ(gen.result(), R"({
     discard_fragment();
   })");
+  });
 }
 
 }  // namespace

@@ -34,6 +34,7 @@
 #include "src/ast/expression.h"
 #include "src/ast/module.h"
 #include "src/ast/struct_member_decoration.h"
+#include "src/program_builder.h"
 #include "src/reader/reader.h"
 #include "src/reader/spirv/entry_point_info.h"
 #include "src/reader/spirv/enum_converter.h"
@@ -95,12 +96,13 @@ class ParserImpl : Reader {
   /// @returns true if the parse was successful, false otherwise.
   bool Parse() override;
 
-  /// @returns the module. The module in the parser will be reset after this.
-  ast::Module module() override;
+  /// @returns the program. The program builder in the parser will be reset
+  /// after this.
+  tint::Program Program() override;
 
-  /// Returns a pointer to the module, without resetting it.
-  /// @returns the module
-  ast::Module& get_module() { return ast_module_; }
+  /// @returns a reference to the internal builder, without building the
+  /// program. To be used only for testing.
+  ProgramBuilder& builder() { return builder_; }
 
   /// Logs failure, ands return a failure stream to accumulate diagnostic
   /// messages. By convention, a failure should only be logged along with
@@ -524,20 +526,19 @@ class ParserImpl : Reader {
   bool ParseArrayDecorations(const spvtools::opt::analysis::Type* spv_type,
                              ast::ArrayDecorationList* decorations);
 
-  /// Creates a new `ast::Node` owned by the Module. When the Module is
-  /// destructed, the `ast::Node` will also be destructed.
+  /// Creates a new `ast::Node` owned by the ProgramBuilder.
   /// @param args the arguments to pass to the type constructor
   /// @returns the node pointer
   template <typename T, typename... ARGS>
   T* create(ARGS&&... args) {
-    return ast_module_.create<T>(std::forward<ARGS>(args)...);
+    return builder_.Create<T>(std::forward<ARGS>(args)...);
   }
 
   // The SPIR-V binary we're parsing
   std::vector<uint32_t> spv_binary_;
 
-  // The resulting module in Tint AST form.
-  ast::Module ast_module_;
+  // The program builder.
+  ProgramBuilder builder_;
 
   // Is the parse successful?
   bool success_ = true;

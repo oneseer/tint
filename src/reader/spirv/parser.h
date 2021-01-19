@@ -40,8 +40,9 @@ class Parser : public Reader {
   /// @returns true if the parse was successful, false otherwise.
   bool Parse() override;
 
-  /// @returns the module. The module in the parser will be reset after this.
-  ast::Module module() override;
+  /// @returns the program. The program builder in the parser will be reset
+  /// after this.
+  tint::Program Program() override;
 
  private:
   std::unique_ptr<ParserImpl> impl_;

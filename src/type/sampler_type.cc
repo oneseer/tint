@@ -14,8 +14,8 @@
 
 #include "src/type/sampler_type.h"
 
-#include "src/ast/clone_context.h"
-#include "src/ast/module.h"
+#include "src/clone_context.h"
+#include "src/program_builder.h"
 
 TINT_INSTANTIATE_CLASS_ID(tint::type::Sampler);
 
@@ -46,7 +46,7 @@ std::string Sampler::type_name() const {
 }
 
 Sampler* Sampler::Clone(CloneContext* ctx) const {
-  return ctx->mod->create<Sampler>(kind_);
+  return ctx->dst->Create<Sampler>(kind_);
 }
 
 }  // namespace type

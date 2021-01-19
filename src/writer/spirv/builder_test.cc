@@ -31,26 +31,32 @@ namespace {
 using BuilderTest = TestHelper;
 
 TEST_F(BuilderTest, InsertsPreamble) {
-  ASSERT_TRUE(b.Build());
-  EXPECT_EQ(DumpBuilder(b), R"(OpCapability Shader
+  Build([&](spirv::Builder& b) {
+    ASSERT_TRUE(b.Build());
+    EXPECT_EQ(DumpBuilder(b), R"(OpCapability Shader
 OpMemoryModel Logical GLSL450
 )");
+  });
 }
 
 TEST_F(BuilderTest, TracksIdBounds) {
-  for (size_t i = 0; i < 5; i++) {
-    EXPECT_EQ(b.next_id(), i + 1);
-  }
+  Build([&](spirv::Builder& b) {
+    for (size_t i = 0; i < 5; i++) {
+      EXPECT_EQ(b.next_id(), i + 1);
+    }
 
-  EXPECT_EQ(6u, b.id_bound());
+    EXPECT_EQ(6u, b.id_bound());
+  });
 }
 
 TEST_F(BuilderTest, Capabilities_Dedup) {
-  b.push_capability(SpvCapabilityShader);
-  b.push_capability(SpvCapabilityShader);
-  b.push_capability(SpvCapabilityShader);
+  Build([&](spirv::Builder& b) {
+    b.push_capability(SpvCapabilityShader);
+    b.push_capability(SpvCapabilityShader);
+    b.push_capability(SpvCapabilityShader);
 
-  EXPECT_EQ(DumpInstructions(b.capabilities()), "OpCapability Shader\n");
+    EXPECT_EQ(DumpInstructions(b.capabilities()), "OpCapability Shader\n");
+  });
 }
 
 }  // namespace

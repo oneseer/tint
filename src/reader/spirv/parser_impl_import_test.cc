@@ -16,6 +16,7 @@
 #include <sstream>
 
 #include "gmock/gmock.h"
+#include "src/ast/translation_unit.h"
 #include "src/reader/spirv/parser_impl.h"
 #include "src/reader/spirv/parser_impl_test_helper.h"
 #include "src/reader/spirv/spirv_tools_helpers_test.h"
@@ -35,7 +36,7 @@ TEST_F(SpvParserTest, Import_NoImport) {
   auto p = parser(test::Assemble("%1 = OpTypeVoid"));
   EXPECT_TRUE(p->BuildAndParseInternalModule());
   EXPECT_TRUE(p->error().empty());
-  const auto module_ast = p->module().to_str();
+  const auto module_ast = p->Program().AST().to_str();
   EXPECT_THAT(module_ast, Not(HasSubstr("Import")));
 }
 

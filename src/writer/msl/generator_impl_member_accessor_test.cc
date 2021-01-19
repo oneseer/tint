@@ -31,8 +31,10 @@ using MslGeneratorImplTest = TestHelper;
 TEST_F(MslGeneratorImplTest, EmitExpression_MemberAccessor) {
   auto* expr = MemberAccessor("str", "mem");
 
-  ASSERT_TRUE(gen.EmitExpression(expr)) << gen.error();
-  EXPECT_EQ(gen.result(), "str.mem");
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.EmitExpression(expr)) << gen.error();
+    EXPECT_EQ(gen.result(), "str.mem");
+  });
 }
 
 }  // namespace

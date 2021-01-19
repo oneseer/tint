@@ -15,8 +15,10 @@
 #ifndef SRC_VALIDATOR_VALIDATOR_TEST_HELPER_H_
 #define SRC_VALIDATOR_VALIDATOR_TEST_HELPER_H_
 
+#include <functional>
 #include <memory>
 #include <utility>
+#include <vector>
 
 #include "src/ast/builder.h"
 #include "src/type/void_type.h"
@@ -32,9 +34,25 @@ class ValidatorTestHelper : public ast::BuilderWithModule {
   ValidatorTestHelper();
   ~ValidatorTestHelper() override;
 
-  /// A handle to validator
-  /// @returns a pointer to the validator
-  ValidatorImpl* v() const { return v_.get(); }
+  /// Builds the program and calls `f` with the Validator.
+  /// @note Build can only be called once
+  /// @param f the function to call with the built Validator
+  void Build(std::function<void(ValidatorImpl&)> f) {
+    Build([&](Program&, ValidatorImpl& validator) { f(validator); });
+  }
+
+  /// Builds the program and calls `f` with the Program and Validator.
+  /// @note Build can only be called once
+  /// @param f the function to call with the built Program and Validator
+  void Build(std::function<void(Program&, ValidatorImpl&)> f) {
+    Program program(Builder::Build());
+    ValidatorImpl v(&program);
+    for (auto* var : vars_for_testing_) {
+      v.RegisterVariableForTesting(var);
+    }
+    f(program, v);
+  }
+
   /// A handle to type_determiner
   /// @returns a pointer to the type_determiner object
   TypeDeterminer* td() const { return td_.get(); }
@@ -42,13 +60,13 @@ class ValidatorTestHelper : public ast::BuilderWithModule {
   /// Inserts a variable into the current scope.
   /// @param var the variable to register.
   void RegisterVariable(ast::Variable* var) {
-    v_->RegisterVariableForTesting(var);
+    vars_for_testing_.emplace_back(var);
     td_->RegisterVariableForTesting(var);
   }
 
  private:
-  std::unique_ptr<ValidatorImpl> v_;
   std::unique_ptr<TypeDeterminer> td_;
+  std::vector<ast::Variable*> vars_for_testing_;
 };
 
 }  // namespace tint

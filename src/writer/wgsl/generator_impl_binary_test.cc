@@ -42,8 +42,10 @@ TEST_P(WgslBinaryTest, Emit) {
 
   auto* expr = create<ast::BinaryExpression>(params.op, left, right);
 
-  ASSERT_TRUE(gen.EmitExpression(expr)) << gen.error();
-  EXPECT_EQ(gen.result(), params.result);
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.EmitExpression(expr)) << gen.error();
+    EXPECT_EQ(gen.result(), params.result);
+  });
 }
 INSTANTIATE_TEST_SUITE_P(
     WgslGeneratorImplTest,
