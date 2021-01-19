@@ -72,9 +72,9 @@ class FirstIndexOffset : public Transform {
   /// @note Users of Tint should register the transform with transform manager
   /// and invoke its Run(), instead of directly calling the transform's Run().
   /// Calling Run() directly does not perform module state cleanup operations.
-  /// @param module the source module to transform
+  /// @param program the source Program to transform
   /// @returns the transformation result
-  Output Run(ast::Module* module) override;
+  Output Run(const Program* program) override;
 
   /// @returns whether shader uses vertex_index
   bool HasVertexIndex();
@@ -91,17 +91,17 @@ class FirstIndexOffset : public Transform {
  private:
   /// Adds uniform buffer with firstVertex/Instance to module
   /// @returns variable of new uniform buffer
-  ast::Variable* AddUniformBuffer(ast::Module* mod);
+  ast::Variable* AddUniformBuffer(ProgramBuilder* builder);
   /// Adds constant with modified original_name builtin to func
   /// @param original_name the name of the original builtin used in function
   /// @param field_name name of field in firstVertex/Instance buffer
   /// @param buffer_var variable of firstVertex/Instance buffer
-  /// @param module the target module to contain the new ast nodes
+  /// @param builder the target to contain the new ast nodes
   ast::VariableDeclStatement* CreateFirstIndexOffset(
       const std::string& original_name,
       const std::string& field_name,
       ast::Variable* buffer_var,
-      ast::Module* module);
+      ProgramBuilder* builder);
 
   uint32_t binding_;
   uint32_t group_;

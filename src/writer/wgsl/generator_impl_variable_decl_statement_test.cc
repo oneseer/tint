@@ -35,10 +35,12 @@ TEST_F(WgslGeneratorImplTest, Emit_VariableDeclStatement) {
 
   auto* stmt = create<ast::VariableDeclStatement>(var);
 
-  gen.increment_indent();
+  Build([&](GeneratorImpl& gen) {
+    gen.increment_indent();
 
-  ASSERT_TRUE(gen.EmitStatement(stmt)) << gen.error();
-  EXPECT_EQ(gen.result(), "  var a : f32;\n");
+    ASSERT_TRUE(gen.EmitStatement(stmt)) << gen.error();
+    EXPECT_EQ(gen.result(), "  var a : f32;\n");
+  });
 }
 
 TEST_F(WgslGeneratorImplTest, Emit_VariableDeclStatement_Function) {
@@ -50,10 +52,12 @@ TEST_F(WgslGeneratorImplTest, Emit_VariableDeclStatement_Function) {
 
   auto* stmt = create<ast::VariableDeclStatement>(var);
 
-  gen.increment_indent();
+  Build([&](GeneratorImpl& gen) {
+    gen.increment_indent();
 
-  ASSERT_TRUE(gen.EmitStatement(stmt)) << gen.error();
-  EXPECT_EQ(gen.result(), "  var a : f32;\n");
+    ASSERT_TRUE(gen.EmitStatement(stmt)) << gen.error();
+    EXPECT_EQ(gen.result(), "  var a : f32;\n");
+  });
 }
 
 TEST_F(WgslGeneratorImplTest, Emit_VariableDeclStatement_Private) {
@@ -61,10 +65,12 @@ TEST_F(WgslGeneratorImplTest, Emit_VariableDeclStatement_Private) {
 
   auto* stmt = create<ast::VariableDeclStatement>(var);
 
-  gen.increment_indent();
+  Build([&](GeneratorImpl& gen) {
+    gen.increment_indent();
 
-  ASSERT_TRUE(gen.EmitStatement(stmt)) << gen.error();
-  EXPECT_EQ(gen.result(), "  var<private> a : f32;\n");
+    ASSERT_TRUE(gen.EmitStatement(stmt)) << gen.error();
+    EXPECT_EQ(gen.result(), "  var<private> a : f32;\n");
+  });
 }
 
 }  // namespace

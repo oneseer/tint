@@ -52,12 +52,15 @@
 #include "src/ast/struct_member.h"
 #include "src/ast/struct_member_offset_decoration.h"
 #include "src/ast/switch_statement.h"
+#include "src/ast/translation_unit.h"
 #include "src/ast/type_constructor_expression.h"
 #include "src/ast/uint_literal.h"
 #include "src/ast/unary_op_expression.h"
 #include "src/ast/variable.h"
 #include "src/ast/variable_decl_statement.h"
+#include "src/program.h"
 #include "src/type/access_control_type.h"
+#include "src/type/alias_type.h"
 #include "src/type/array_type.h"
 #include "src/type/bool_type.h"
 #include "src/type/depth_texture_type.h"
@@ -285,7 +288,10 @@ Builder::AccessorInfo::AccessorInfo() : source_id(0), source_type(nullptr) {}
 
 Builder::AccessorInfo::~AccessorInfo() {}
 
-Builder::Builder(ast::Module* mod) : mod_(mod), scope_stack_({}) {}
+Builder::Builder(Program* program)
+    : program_(program),
+      type_mgr_(type::Manager::Wrap(program->Types())),
+      scope_stack_({}) {}
 
 Builder::~Builder() = default;
 
@@ -296,13 +302,13 @@ bool Builder::Build() {
                     {Operand::Int(SpvAddressingModelLogical),
                      Operand::Int(SpvMemoryModelGLSL450)});
 
-  for (auto* var : mod_->global_variables()) {
+  for (auto* var : program_->AST().GlobalVariables()) {
     if (!GenerateGlobalVariable(var)) {
       return false;
     }
   }
 
-  for (auto* func : mod_->functions()) {
+  for (auto* func : program_->AST().Functions()) {
     if (!GenerateFunction(func)) {
       return false;
     }
@@ -447,8 +453,9 @@ bool Builder::GenerateEntryPoint(ast::Function* func, uint32_t id) {
     return false;
   }
 
-  OperandList operands = {Operand::Int(stage), Operand::Int(id),
-                          Operand::String(mod_->SymbolToName(func->symbol()))};
+  OperandList operands = {
+      Operand::Int(stage), Operand::Int(id),
+      Operand::String(program_->Symbols().NameFor(func->symbol()))};
 
   for (const auto* var : func->referenced_module_variables()) {
     // For SPIR-V 1.3 we only output Input/output variables. If we update to
@@ -461,7 +468,7 @@ bool Builder::GenerateEntryPoint(ast::Function* func, uint32_t id) {
     uint32_t var_id;
     if (!scope_stack_.get(var->symbol(), &var_id)) {
       error_ = "unable to find ID for global variable: " +
-               mod_->SymbolToName(var->symbol());
+               program_->Symbols().NameFor(var->symbol());
       return false;
     }
 
@@ -541,7 +548,7 @@ bool Builder::GenerateFunction(ast::Function* func) {
 
   push_debug(spv::Op::OpName,
              {Operand::Int(func_id),
-              Operand::String(mod_->SymbolToName(func->symbol()))});
+              Operand::String(program_->Symbols().NameFor(func->symbol()))});
 
   auto ret_id = GenerateTypeIfNeeded(func->return_type());
   if (ret_id == 0) {
@@ -567,7 +574,7 @@ bool Builder::GenerateFunction(ast::Function* func) {
 
     push_debug(spv::Op::OpName,
                {Operand::Int(param_id),
-                Operand::String(mod_->SymbolToName(param->symbol()))});
+                Operand::String(program_->Symbols().NameFor(param->symbol()))});
     params.push_back(Instruction{spv::Op::OpFunctionParameter,
                                  {Operand::Int(param_type_id), param_op}});
 
@@ -658,7 +665,7 @@ bool Builder::GenerateFunctionVariable(ast::Variable* var) {
 
   push_debug(spv::Op::OpName,
              {Operand::Int(var_id),
-              Operand::String(mod_->SymbolToName(var->symbol()))});
+              Operand::String(program_->Symbols().NameFor(var->symbol()))});
 
   // TODO(dsinclair) We could detect if the constructor is fully const and emit
   // an initializer value for the variable instead of doing the OpLoad.
@@ -710,7 +717,7 @@ bool Builder::GenerateGlobalVariable(ast::Variable* var) {
     }
     push_debug(spv::Op::OpName,
                {Operand::Int(init_id),
-                Operand::String(mod_->SymbolToName(var->symbol()))});
+                Operand::String(program_->Symbols().NameFor(var->symbol()))});
 
     scope_stack_.set_global(var->symbol(), init_id);
     spirv_id_to_variable_[init_id] = var;
@@ -732,7 +739,7 @@ bool Builder::GenerateGlobalVariable(ast::Variable* var) {
 
   push_debug(spv::Op::OpName,
              {Operand::Int(var_id),
-              Operand::String(mod_->SymbolToName(var->symbol()))});
+              Operand::String(program_->Symbols().NameFor(var->symbol()))});
 
   OperandList ops = {Operand::Int(type_id), result,
                      Operand::Int(ConvertStorageClass(sc))};
@@ -913,7 +920,7 @@ bool Builder::GenerateMemberAccessor(ast::MemberAccessorExpression* expr,
   }
 
   // TODO(dsinclair): Swizzle stuff
-  auto swiz = mod_->SymbolToName(expr->member()->symbol());
+  auto swiz = program_->Symbols().NameFor(expr->member()->symbol());
   // Single element swizzle is either an access chain or a composite extract
   if (swiz.size() == 1) {
     auto val = IndexFromName(swiz[0]);
@@ -1121,7 +1128,7 @@ uint32_t Builder::GenerateIdentifierExpression(
   }
 
   error_ = "unable to find variable with identifier: " +
-           mod_->SymbolToName(expr->symbol());
+           program_->Symbols().NameFor(expr->symbol());
   return 0;
 }
 
@@ -1814,7 +1821,7 @@ uint32_t Builder::GenerateCallExpression(ast::CallExpression* expr) {
   auto func_id = func_symbol_to_id_[ident->symbol()];
   if (func_id == 0) {
     error_ = "unable to find called function: " +
-             mod_->SymbolToName(ident->symbol());
+             program_->Symbols().NameFor(ident->symbol());
     return 0;
   }
   ops.push_back(Operand::Int(func_id));
@@ -1946,7 +1953,7 @@ uint32_t Builder::GenerateIntrinsic(ast::IdentifierExpression* ident,
     auto inst_id =
         intrinsic_to_glsl_method(ident->result_type(), ident->intrinsic());
     if (inst_id == 0) {
-      error_ = "unknown method " + mod_->SymbolToName(ident->symbol());
+      error_ = "unknown method " + program_->Symbols().NameFor(ident->symbol());
       return 0;
     }
 
@@ -1958,7 +1965,7 @@ uint32_t Builder::GenerateIntrinsic(ast::IdentifierExpression* ident,
 
   if (op == spv::Op::OpNop) {
     error_ = "unable to determine operator for: " +
-             mod_->SymbolToName(ident->symbol());
+             program_->Symbols().NameFor(ident->symbol());
     return 0;
   }
 
@@ -2041,8 +2048,8 @@ bool Builder::GenerateTextureIntrinsic(ast::IdentifierExpression* ident,
   // to calling append_result_type_and_id_to_spirv_params().
   auto append_result_type_and_id_to_spirv_params_for_read = [&]() {
     if (texture_type->Is<type::DepthTexture>()) {
-      auto* f32 = mod_->create<type::F32>();
-      auto* spirv_result_type = mod_->create<type::Vector>(f32, 4);
+      auto* f32 = type_mgr_.Get<type::F32>();
+      auto* spirv_result_type = type_mgr_.Get<type::Vector>(f32, 4);
       auto spirv_result = result_op();
       post_emission = [=] {
         return push_function_inst(
@@ -2074,7 +2081,7 @@ bool Builder::GenerateTextureIntrinsic(ast::IdentifierExpression* ident,
           auto* element_type = ElementTypeOf(call->result_type());
           auto spirv_result = result_op();
           auto* spirv_result_type =
-              mod_->create<type::Vector>(element_type, spirv_result_width);
+              type_mgr_.Get<type::Vector>(element_type, spirv_result_width);
           if (swizzle.size() > 1) {
             post_emission = [=] {
               OperandList operands{
@@ -2192,7 +2199,7 @@ bool Builder::GenerateTextureIntrinsic(ast::IdentifierExpression* ident,
         op = spv::Op::OpImageQuerySizeLod;
         spirv_params.emplace_back(gen_param(pidx.level));
       } else {
-        ast::SintLiteral i32_0(Source{}, mod_->create<type::I32>(), 0);
+        ast::SintLiteral i32_0(Source{}, type_mgr_.Get<type::I32>(), 0);
         op = spv::Op::OpImageQuerySizeLod;
         spirv_params.emplace_back(
             Operand::Int(GenerateLiteralIfNeeded(nullptr, &i32_0)));
@@ -2227,7 +2234,7 @@ bool Builder::GenerateTextureIntrinsic(ast::IdentifierExpression* ident,
           texture_type->Is<type::StorageTexture>()) {
         op = spv::Op::OpImageQuerySize;
       } else {
-        ast::SintLiteral i32_0(Source{}, mod_->create<type::I32>(), 0);
+        ast::SintLiteral i32_0(Source{}, type_mgr_.Get<type::I32>(), 0);
         op = spv::Op::OpImageQuerySizeLod;
         spirv_params.emplace_back(
             Operand::Int(GenerateLiteralIfNeeded(nullptr, &i32_0)));
@@ -2306,7 +2313,7 @@ bool Builder::GenerateTextureIntrinsic(ast::IdentifierExpression* ident,
       if (call->params()[pidx.level]->result_type()->Is<type::I32>()) {
         // Depth textures have i32 parameters for the level, but SPIR-V expects
         // F32. Cast.
-        auto* f32 = mod_->create<type::F32>();
+        auto* f32 = type_mgr_.Get<type::F32>();
         ast::TypeConstructorExpression cast(Source{}, f32,
                                             {call->params()[pidx.level]});
         level = Operand::Int(GenerateExpression(&cast));
@@ -2373,7 +2380,7 @@ bool Builder::GenerateTextureIntrinsic(ast::IdentifierExpression* ident,
 
   if (op == spv::Op::OpNop) {
     error_ = "unable to determine operator for: " +
-             mod_->SymbolToName(ident->symbol());
+             program_->Symbols().NameFor(ident->symbol());
     return false;
   }
 
@@ -2992,9 +2999,10 @@ bool Builder::GenerateStructType(type::Struct* struct_type,
   auto* impl = struct_type->impl();
 
   if (struct_type->symbol().IsValid()) {
-    push_debug(spv::Op::OpName,
-               {Operand::Int(struct_id),
-                Operand::String(mod_->SymbolToName(struct_type->symbol()))});
+    push_debug(
+        spv::Op::OpName,
+        {Operand::Int(struct_id),
+         Operand::String(program_->Symbols().NameFor(struct_type->symbol()))});
   }
 
   OperandList ops;
@@ -3037,7 +3045,7 @@ uint32_t Builder::GenerateStructMember(uint32_t struct_id,
                                        ast::StructMember* member) {
   push_debug(spv::Op::OpMemberName,
              {Operand::Int(struct_id), Operand::Int(idx),
-              Operand::String(mod_->SymbolToName(member->symbol()))});
+              Operand::String(program_->Symbols().NameFor(member->symbol()))});
 
   bool has_layout = false;
   for (auto* deco : member->decorations()) {

@@ -33,24 +33,30 @@ TEST_F(HlslGeneratorImplTest_Bitcast, EmitExpression_Bitcast_Float) {
   auto* id = Expr("id");
   auto* bitcast = create<ast::BitcastExpression>(ty.f32, id);
 
-  ASSERT_TRUE(gen.EmitExpression(pre, out, bitcast)) << gen.error();
-  EXPECT_EQ(result(), "asfloat(id)");
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.EmitExpression(pre, out, bitcast)) << gen.error();
+    EXPECT_EQ(result(), "asfloat(id)");
+  });
 }
 
 TEST_F(HlslGeneratorImplTest_Bitcast, EmitExpression_Bitcast_Int) {
   auto* id = Expr("id");
   auto* bitcast = create<ast::BitcastExpression>(ty.i32, id);
 
-  ASSERT_TRUE(gen.EmitExpression(pre, out, bitcast)) << gen.error();
-  EXPECT_EQ(result(), "asint(id)");
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.EmitExpression(pre, out, bitcast)) << gen.error();
+    EXPECT_EQ(result(), "asint(id)");
+  });
 }
 
 TEST_F(HlslGeneratorImplTest_Bitcast, EmitExpression_Bitcast_Uint) {
   auto* id = Expr("id");
   auto* bitcast = create<ast::BitcastExpression>(ty.u32, id);
 
-  ASSERT_TRUE(gen.EmitExpression(pre, out, bitcast)) << gen.error();
-  EXPECT_EQ(result(), "asuint(id)");
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.EmitExpression(pre, out, bitcast)) << gen.error();
+    EXPECT_EQ(result(), "asuint(id)");
+  });
 }
 
 }  // namespace

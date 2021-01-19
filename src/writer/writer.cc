@@ -19,7 +19,7 @@
 namespace tint {
 namespace writer {
 
-Writer::Writer(ast::Module module) : module_(std::move(module)) {}
+Writer::Writer(Program* program) : program_(program) {}
 
 Writer::~Writer() = default;
 

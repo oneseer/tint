@@ -15,6 +15,7 @@
 #ifndef SRC_VALIDATOR_VALIDATOR_TEST_HELPER_H_
 #define SRC_VALIDATOR_VALIDATOR_TEST_HELPER_H_
 
+#include <functional>
 #include <memory>
 #include <utility>
 
@@ -32,15 +33,29 @@ class ValidatorTestHelper : public ast::BuilderWithModule {
   ValidatorTestHelper();
   ~ValidatorTestHelper() override;
 
-  /// A handle to validator
-  /// @returns a pointer to the validator
-  ValidatorImpl* v() const { return v_.get(); }
+  /// Builds the program and calls `f` with the Validator.
+  /// @note Build can only be called once
+  /// @param f the function to call with the built Validator
+  void Build(std::function<void(ValidatorImpl&)> f) {
+    Program program(Builder::Build());
+    ValidatorImpl v(&program);
+    f(v);
+  }
+
+  /// Builds the program and calls `f` with the Program and Validator.
+  /// @note Build can only be called once
+  /// @param f the function to call with the built Program and Validator
+  void Build(std::function<void(Program&, ValidatorImpl&)> f) {
+    Program program(Builder::Build());
+    ValidatorImpl v(&program);
+    f(program, v);
+  }
+
   /// A handle to type_determiner
   /// @returns a pointer to the type_determiner object
   TypeDeterminer* td() const { return td_.get(); }
 
  private:
-  std::unique_ptr<ValidatorImpl> v_;
   std::unique_ptr<TypeDeterminer> td_;
 };
 

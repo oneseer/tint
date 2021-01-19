@@ -29,9 +29,11 @@ using WgslGeneratorImplTest = TestHelper;
 
 TEST_F(WgslGeneratorImplTest, EmitAlias_F32) {
   auto* alias = ty.alias("a", ty.f32);
-  ASSERT_TRUE(gen.EmitConstructedType(alias)) << gen.error();
-  EXPECT_EQ(gen.result(), R"(type a = f32;
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.EmitConstructedType(alias)) << gen.error();
+    EXPECT_EQ(gen.result(), R"(type a = f32;
 )");
+  });
 }
 
 TEST_F(WgslGeneratorImplTest, EmitConstructedType_Struct) {
@@ -43,15 +45,17 @@ TEST_F(WgslGeneratorImplTest, EmitConstructedType_Struct) {
   auto* s = ty.struct_("A", str);
   auto* alias = ty.alias("B", s);
 
-  ASSERT_TRUE(gen.EmitConstructedType(s)) << gen.error();
-  ASSERT_TRUE(gen.EmitConstructedType(alias)) << gen.error();
-  EXPECT_EQ(gen.result(), R"(struct A {
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.EmitConstructedType(s)) << gen.error();
+    ASSERT_TRUE(gen.EmitConstructedType(alias)) << gen.error();
+    EXPECT_EQ(gen.result(), R"(struct A {
   a : f32;
   [[offset(4)]]
   b : i32;
 };
 type B = A;
 )");
+  });
 }
 
 TEST_F(WgslGeneratorImplTest, EmitAlias_ToStruct) {
@@ -63,9 +67,11 @@ TEST_F(WgslGeneratorImplTest, EmitAlias_ToStruct) {
   auto* s = ty.struct_("A", str);
   auto* alias = ty.alias("B", s);
 
-  ASSERT_TRUE(gen.EmitConstructedType(alias)) << gen.error();
-  EXPECT_EQ(gen.result(), R"(type B = A;
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.EmitConstructedType(alias)) << gen.error();
+    EXPECT_EQ(gen.result(), R"(type B = A;
 )");
+  });
 }
 
 }  // namespace

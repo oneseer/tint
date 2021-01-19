@@ -26,8 +26,8 @@ namespace writer {
 class Text : public Writer {
  public:
   /// Constructor
-  /// @param module the module to convert
-  explicit Text(ast::Module module);
+  /// @param program the program to convert
+  explicit Text(Program* program);
   ~Text() override;
 
   /// @returns the result data

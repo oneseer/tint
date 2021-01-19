@@ -35,13 +35,15 @@ TEST_F(MslGeneratorImplTest, Emit_If) {
   });
   auto* i = create<ast::IfStatement>(cond, body, ast::ElseStatementList{});
 
-  gen.increment_indent();
+  Build([&](GeneratorImpl& gen) {
+    gen.increment_indent();
 
-  ASSERT_TRUE(gen.EmitStatement(i)) << gen.error();
-  EXPECT_EQ(gen.result(), R"(  if (cond) {
+    ASSERT_TRUE(gen.EmitStatement(i)) << gen.error();
+    EXPECT_EQ(gen.result(), R"(  if (cond) {
     return;
   }
 )");
+  });
 }
 
 TEST_F(MslGeneratorImplTest, Emit_IfWithElseIf) {
@@ -60,15 +62,17 @@ TEST_F(MslGeneratorImplTest, Emit_IfWithElseIf) {
           create<ast::ElseStatement>(else_cond, else_body),
       });
 
-  gen.increment_indent();
+  Build([&](GeneratorImpl& gen) {
+    gen.increment_indent();
 
-  ASSERT_TRUE(gen.EmitStatement(i)) << gen.error();
-  EXPECT_EQ(gen.result(), R"(  if (cond) {
+    ASSERT_TRUE(gen.EmitStatement(i)) << gen.error();
+    EXPECT_EQ(gen.result(), R"(  if (cond) {
     return;
   } else if (else_cond) {
     return;
   }
 )");
+  });
 }
 
 TEST_F(MslGeneratorImplTest, Emit_IfWithElse) {
@@ -86,15 +90,17 @@ TEST_F(MslGeneratorImplTest, Emit_IfWithElse) {
           create<ast::ElseStatement>(nullptr, else_body),
       });
 
-  gen.increment_indent();
+  Build([&](GeneratorImpl& gen) {
+    gen.increment_indent();
 
-  ASSERT_TRUE(gen.EmitStatement(i)) << gen.error();
-  EXPECT_EQ(gen.result(), R"(  if (cond) {
+    ASSERT_TRUE(gen.EmitStatement(i)) << gen.error();
+    EXPECT_EQ(gen.result(), R"(  if (cond) {
     return;
   } else {
     return;
   }
 )");
+  });
 }
 
 TEST_F(MslGeneratorImplTest, Emit_IfWithMultiple) {
@@ -119,10 +125,11 @@ TEST_F(MslGeneratorImplTest, Emit_IfWithMultiple) {
           create<ast::ElseStatement>(nullptr, else_body_2),
       });
 
-  gen.increment_indent();
+  Build([&](GeneratorImpl& gen) {
+    gen.increment_indent();
 
-  ASSERT_TRUE(gen.EmitStatement(i)) << gen.error();
-  EXPECT_EQ(gen.result(), R"(  if (cond) {
+    ASSERT_TRUE(gen.EmitStatement(i)) << gen.error();
+    EXPECT_EQ(gen.result(), R"(  if (cond) {
     return;
   } else if (else_cond) {
     return;
@@ -130,6 +137,7 @@ TEST_F(MslGeneratorImplTest, Emit_IfWithMultiple) {
     return;
   }
 )");
+  });
 }
 
 }  // namespace

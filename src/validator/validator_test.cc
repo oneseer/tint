@@ -38,6 +38,7 @@
 #include "src/ast/struct.h"
 #include "src/ast/struct_member.h"
 #include "src/ast/switch_statement.h"
+#include "src/ast/translation_unit.h"
 #include "src/ast/type_constructor_expression.h"
 #include "src/ast/variable.h"
 #include "src/ast/variable_decl_statement.h"
@@ -68,10 +69,12 @@ TEST_F(ValidatorTest, DISABLED_AssignToScalar_Fail) {
   SetSource(Source{Source::Location{12, 34}});
   create<ast::AssignmentStatement>(lhs, rhs);
 
-  // TODO(sarahM0): Invalidate assignment to scalar.
-  ASSERT_TRUE(v()->has_error());
-  // TODO(sarahM0): figure out what should be the error number.
-  EXPECT_EQ(v()->error(), "12:34 v-000x: invalid assignment");
+  Build([&](ValidatorImpl& v) {
+    // TODO(sarahM0): Invalidate assignment to scalar.
+    ASSERT_TRUE(v.has_error());
+    // TODO(sarahM0): figure out what should be the error number.
+    EXPECT_EQ(v.error(), "12:34 v-000x: invalid assignment");
+  });
 }
 
 TEST_F(ValidatorTest, UsingUndefinedVariable_Fail) {
@@ -120,7 +123,8 @@ TEST_F(ValidatorTest, AssignCompatibleTypes_Pass) {
   EXPECT_TRUE(td()->DetermineResultType(assign)) << td()->error();
   ASSERT_NE(lhs->result_type(), nullptr);
   ASSERT_NE(rhs->result_type(), nullptr);
-  EXPECT_TRUE(v()->ValidateResultTypes(assign));
+
+  Build([&](ValidatorImpl& v) { EXPECT_TRUE(v.ValidateResultTypes(assign)); });
 }
 
 TEST_F(ValidatorTest, AssignIncompatibleTypes_Fail) {
@@ -142,11 +146,13 @@ TEST_F(ValidatorTest, AssignIncompatibleTypes_Fail) {
   ASSERT_NE(lhs->result_type(), nullptr);
   ASSERT_NE(rhs->result_type(), nullptr);
 
-  EXPECT_FALSE(v()->ValidateResultTypes(assign));
-  ASSERT_TRUE(v()->has_error());
-  // TODO(sarahM0): figure out what should be the error number.
-  EXPECT_EQ(v()->error(),
-            "12:34 v-000x: invalid assignment of '__i32' to '__f32'");
+  Build([&](ValidatorImpl& v) {
+    EXPECT_FALSE(v.ValidateResultTypes(assign));
+    ASSERT_TRUE(v.has_error());
+    // TODO(sarahM0): figure out what should be the error number.
+    EXPECT_EQ(v.error(),
+              "12:34 v-000x: invalid assignment of '__i32' to '__f32'");
+  });
 }
 
 TEST_F(ValidatorTest, AssignCompatibleTypesInBlockStatement_Pass) {
@@ -170,7 +176,9 @@ TEST_F(ValidatorTest, AssignCompatibleTypesInBlockStatement_Pass) {
   ASSERT_NE(lhs->result_type(), nullptr);
   ASSERT_NE(rhs->result_type(), nullptr);
 
-  EXPECT_TRUE(v()->ValidateStatements(body)) << v()->error();
+  Build([&](ValidatorImpl& v) {
+    EXPECT_TRUE(v.ValidateStatements(body)) << v.error();
+  });
 }
 
 TEST_F(ValidatorTest, AssignIncompatibleTypesInBlockStatement_Fail) {
@@ -195,52 +203,64 @@ TEST_F(ValidatorTest, AssignIncompatibleTypesInBlockStatement_Fail) {
   ASSERT_NE(lhs->result_type(), nullptr);
   ASSERT_NE(rhs->result_type(), nullptr);
 
-  EXPECT_FALSE(v()->ValidateStatements(block));
-  ASSERT_TRUE(v()->has_error());
-  // TODO(sarahM0): figure out what should be the error number.
-  EXPECT_EQ(v()->error(),
-            "12:34 v-000x: invalid assignment of '__i32' to '__f32'");
+  Build([&](ValidatorImpl& v) {
+    EXPECT_FALSE(v.ValidateStatements(block));
+    ASSERT_TRUE(v.has_error());
+    // TODO(sarahM0): figure out what should be the error number.
+    EXPECT_EQ(v.error(),
+              "12:34 v-000x: invalid assignment of '__i32' to '__f32'");
+  });
 }
 
 TEST_F(ValidatorTest, GlobalVariableWithStorageClass_Pass) {
   // var<in> gloabl_var: f32;
-  mod->AddGlobalVariable(Var(Source{Source::Location{12, 34}}, "global_var",
-                             ast::StorageClass::kInput, ty.f32, nullptr,
-                             ast::VariableDecorationList{}));
-  EXPECT_TRUE(v()->ValidateGlobalVariables(mod->global_variables()))
-      << v()->error();
+  builder->AST().AddGlobalVariable(Var(
+      Source{Source::Location{12, 34}}, "global_var", ast::StorageClass::kInput,
+      ty.f32, nullptr, ast::VariableDecorationList{}));
+
+  Build([&](Program& program, ValidatorImpl& v) {
+    EXPECT_TRUE(v.ValidateGlobalVariables(program.AST().GlobalVariables()))
+        << v.error();
+  });
 }
 
 TEST_F(ValidatorTest, GlobalVariableNoStorageClass_Fail) {
   // var gloabl_var: f32;
-  mod->AddGlobalVariable(Var(Source{Source::Location{12, 34}}, "global_var",
-                             ast::StorageClass::kNone, ty.f32, nullptr,
-                             ast::VariableDecorationList{}));
+  builder->AST().AddGlobalVariable(Var(
+      Source{Source::Location{12, 34}}, "global_var", ast::StorageClass::kNone,
+      ty.f32, nullptr, ast::VariableDecorationList{}));
   EXPECT_TRUE(td()->Determine()) << td()->error();
-  EXPECT_FALSE(v()->Validate());
-  EXPECT_EQ(v()->error(),
-            "12:34 v-0022: global variables must have a storage class");
+
+  Build([&](ValidatorImpl& v) {
+    EXPECT_FALSE(v.Validate());
+    EXPECT_EQ(v.error(),
+              "12:34 v-0022: global variables must have a storage class");
+  });
 }
 
 TEST_F(ValidatorTest, GlobalConstantWithStorageClass_Fail) {
   // const<in> gloabl_var: f32;
-  mod->AddGlobalVariable(Const(Source{Source::Location{12, 34}}, "global_var",
-                               ast::StorageClass::kInput, ty.f32, nullptr,
-                               ast::VariableDecorationList{}));
+  builder->AST().AddGlobalVariable(Const(
+      Source{Source::Location{12, 34}}, "global_var", ast::StorageClass::kInput,
+      ty.f32, nullptr, ast::VariableDecorationList{}));
   EXPECT_TRUE(td()->Determine()) << td()->error();
-  EXPECT_FALSE(v()->Validate());
-  EXPECT_EQ(
-      v()->error(),
-      "12:34 v-global01: global constants shouldn't have a storage class");
+
+  Build([&](ValidatorImpl& v) {
+    EXPECT_FALSE(v.Validate());
+    EXPECT_EQ(
+        v.error(),
+        "12:34 v-global01: global constants shouldn't have a storage class");
+  });
 }
 
 TEST_F(ValidatorTest, GlobalConstNoStorageClass_Pass) {
   // const gloabl_var: f32;
-  mod->AddGlobalVariable(Const(Source{Source::Location{12, 34}}, "global_var",
-                               ast::StorageClass::kNone, ty.f32, nullptr,
-                               ast::VariableDecorationList{}));
+  builder->AST().AddGlobalVariable(Const(
+      Source{Source::Location{12, 34}}, "global_var", ast::StorageClass::kNone,
+      ty.f32, nullptr, ast::VariableDecorationList{}));
   EXPECT_TRUE(td()->Determine()) << td()->error();
-  EXPECT_FALSE(v()->Validate()) << v()->error();
+
+  Build([&](ValidatorImpl& v) { EXPECT_FALSE(v.Validate()) << v.error(); });
 }
 
 TEST_F(ValidatorTest, UsingUndefinedVariableGlobalVariable_Fail) {
@@ -248,8 +268,9 @@ TEST_F(ValidatorTest, UsingUndefinedVariableGlobalVariable_Fail) {
   // fn my_func() -> f32 {
   //   not_global_var = 3.14f;
   // }
-  mod->AddGlobalVariable(Var("global_var", ast::StorageClass::kPrivate, ty.f32,
-                             Expr(2.1f), ast::VariableDecorationList{}));
+  builder->AST().AddGlobalVariable(
+      Var("global_var", ast::StorageClass::kPrivate, ty.f32, Expr(2.1f),
+          ast::VariableDecorationList{}));
 
   SetSource(Source{Source::Location{12, 34}});
   auto* lhs = Expr("not_global_var");
@@ -261,10 +282,12 @@ TEST_F(ValidatorTest, UsingUndefinedVariableGlobalVariable_Fail) {
                             Source{Source::Location{12, 34}}, lhs, rhs),
                     },
                     ast::FunctionDecorationList{});
-  mod->AddFunction(func);
+  builder->AST().Functions().Add(func);
 
-  EXPECT_FALSE(v()->Validate());
-  EXPECT_EQ(v()->error(), "12:34 v-0006: 'not_global_var' is not declared");
+  Build([&](ValidatorImpl& v) {
+    EXPECT_FALSE(v.Validate());
+    EXPECT_EQ(v.error(), "12:34 v-0006: 'not_global_var' is not declared");
+  });
 }
 
 TEST_F(ValidatorTest, UsingUndefinedVariableGlobalVariable_Pass) {
@@ -274,8 +297,9 @@ TEST_F(ValidatorTest, UsingUndefinedVariableGlobalVariable_Pass) {
   //   return;
   // }
 
-  mod->AddGlobalVariable(Var("global_var", ast::StorageClass::kPrivate, ty.f32,
-                             Expr(2.1f), ast::VariableDecorationList{}));
+  builder->AST().AddGlobalVariable(
+      Var("global_var", ast::StorageClass::kPrivate, ty.f32, Expr(2.1f),
+          ast::VariableDecorationList{}));
 
   auto* func = Func(
       "my_func", ast::VariableList{}, ty.void_,
@@ -287,10 +311,11 @@ TEST_F(ValidatorTest, UsingUndefinedVariableGlobalVariable_Pass) {
       ast::FunctionDecorationList{
           create<ast::StageDecoration>(ast::PipelineStage::kVertex),
       });
-  mod->AddFunction(func);
+  builder->AST().Functions().Add(func);
 
   EXPECT_TRUE(td()->Determine()) << td()->error();
-  EXPECT_TRUE(v()->Validate()) << v()->error();
+
+  Build([&](ValidatorImpl& v) { EXPECT_TRUE(v.Validate()) << v.error(); });
 }
 
 TEST_F(ValidatorTest, UsingUndefinedVariableInnerScope_Fail) {
@@ -319,8 +344,11 @@ TEST_F(ValidatorTest, UsingUndefinedVariableInnerScope_Fail) {
   EXPECT_TRUE(td()->DetermineStatements(outer_body)) << td()->error();
   ASSERT_NE(lhs->result_type(), nullptr);
   ASSERT_NE(rhs->result_type(), nullptr);
-  EXPECT_FALSE(v()->ValidateStatements(outer_body));
-  EXPECT_EQ(v()->error(), "12:34 v-0006: 'a' is not declared");
+
+  Build([&](ValidatorImpl& v) {
+    EXPECT_FALSE(v.ValidateStatements(outer_body));
+    EXPECT_EQ(v.error(), "12:34 v-0006: 'a' is not declared");
+  });
 }
 
 TEST_F(ValidatorTest, UsingUndefinedVariableOuterScope_Pass) {
@@ -349,7 +377,10 @@ TEST_F(ValidatorTest, UsingUndefinedVariableOuterScope_Pass) {
   EXPECT_TRUE(td()->DetermineStatements(outer_body)) << td()->error();
   ASSERT_NE(lhs->result_type(), nullptr);
   ASSERT_NE(rhs->result_type(), nullptr);
-  EXPECT_TRUE(v()->ValidateStatements(outer_body)) << v()->error();
+
+  Build([&](ValidatorImpl& v) {
+    EXPECT_TRUE(v.ValidateStatements(outer_body)) << v.error();
+  });
 }
 
 TEST_F(ValidatorTest, GlobalVariableUnique_Pass) {
@@ -357,15 +388,17 @@ TEST_F(ValidatorTest, GlobalVariableUnique_Pass) {
   // var global_var1 : i32 = 0;
   auto* var0 = Var("global_var0", ast::StorageClass::kPrivate, ty.f32,
                    Expr(0.1f), ast::VariableDecorationList{});
-  mod->AddGlobalVariable(var0);
+  builder->AST().AddGlobalVariable(var0);
 
   auto* var1 = Var(Source{Source::Location{12, 34}}, "global_var1",
                    ast::StorageClass::kPrivate, ty.f32, Expr(0),
                    ast::VariableDecorationList{});
-  mod->AddGlobalVariable(var1);
+  builder->AST().AddGlobalVariable(var1);
 
-  EXPECT_TRUE(v()->ValidateGlobalVariables(mod->global_variables()))
-      << v()->error();
+  Build([&](Program& program, ValidatorImpl& v) {
+    EXPECT_TRUE(v.ValidateGlobalVariables(program.AST().GlobalVariables()))
+        << v.error();
+  });
 }
 
 TEST_F(ValidatorTest, GlobalVariableNotUnique_Fail) {
@@ -373,16 +406,18 @@ TEST_F(ValidatorTest, GlobalVariableNotUnique_Fail) {
   // var global_var : i32 = 0;
   auto* var0 = Var("global_var", ast::StorageClass::kPrivate, ty.f32,
                    Expr(0.1f), ast::VariableDecorationList{});
-  mod->AddGlobalVariable(var0);
+  builder->AST().AddGlobalVariable(var0);
 
   auto* var1 = Var(Source{Source::Location{12, 34}}, "global_var",
                    ast::StorageClass::kPrivate, ty.i32, Expr(0),
                    ast::VariableDecorationList{});
-  mod->AddGlobalVariable(var1);
+  builder->AST().AddGlobalVariable(var1);
 
-  EXPECT_FALSE(v()->ValidateGlobalVariables(mod->global_variables()));
-  EXPECT_EQ(v()->error(),
-            "12:34 v-0011: redeclared global identifier 'global_var'");
+  Build([&](Program& program, ValidatorImpl& v) {
+    EXPECT_FALSE(v.ValidateGlobalVariables(program.AST().GlobalVariables()));
+    EXPECT_EQ(v.error(),
+              "12:34 v-0011: redeclared global identifier 'global_var'");
+  });
 }
 
 TEST_F(ValidatorTest, AssignToConstant_Fail) {
@@ -406,8 +441,10 @@ TEST_F(ValidatorTest, AssignToConstant_Fail) {
   ASSERT_NE(lhs->result_type(), nullptr);
   ASSERT_NE(rhs->result_type(), nullptr);
 
-  EXPECT_FALSE(v()->ValidateStatements(body));
-  EXPECT_EQ(v()->error(), "12:34 v-0021: cannot re-assign a constant: 'a'");
+  Build([&](ValidatorImpl& v) {
+    EXPECT_FALSE(v.ValidateStatements(body));
+    EXPECT_EQ(v.error(), "12:34 v-0021: cannot re-assign a constant: 'a'");
+  });
 }
 
 TEST_F(ValidatorTest, GlobalVariableFunctionVariableNotUnique_Fail) {
@@ -419,7 +456,7 @@ TEST_F(ValidatorTest, GlobalVariableFunctionVariableNotUnique_Fail) {
 
   auto* global_var = Var("a", ast::StorageClass::kPrivate, ty.f32, Expr(2.1f),
                          ast::VariableDecorationList{});
-  mod->AddGlobalVariable(global_var);
+  builder->AST().AddGlobalVariable(global_var);
 
   auto* var = Var("a", ast::StorageClass::kNone, ty.f32, Expr(2.0f),
                   ast::VariableDecorationList{});
@@ -431,12 +468,15 @@ TEST_F(ValidatorTest, GlobalVariableFunctionVariableNotUnique_Fail) {
                     },
                     ast::FunctionDecorationList{});
 
-  mod->AddFunction(func);
+  builder->AST().Functions().Add(func);
 
   EXPECT_TRUE(td()->Determine()) << td()->error();
   EXPECT_TRUE(td()->DetermineFunction(func)) << td()->error();
-  EXPECT_FALSE(v()->Validate()) << v()->error();
-  EXPECT_EQ(v()->error(), "12:34 v-0013: redeclared identifier 'a'");
+
+  Build([&](ValidatorImpl& v) {
+    EXPECT_FALSE(v.Validate()) << v.error();
+    EXPECT_EQ(v.error(), "12:34 v-0013: redeclared identifier 'a'");
+  });
 }
 
 TEST_F(ValidatorTest, RedeclaredIndentifier_Fail) {
@@ -458,12 +498,15 @@ TEST_F(ValidatorTest, RedeclaredIndentifier_Fail) {
                     },
                     ast::FunctionDecorationList{});
 
-  mod->AddFunction(func);
+  builder->AST().Functions().Add(func);
 
   EXPECT_TRUE(td()->Determine()) << td()->error();
   EXPECT_TRUE(td()->DetermineFunction(func)) << td()->error();
-  EXPECT_FALSE(v()->Validate());
-  EXPECT_EQ(v()->error(), "12:34 v-0014: redeclared identifier 'a'");
+
+  Build([&](ValidatorImpl& v) {
+    EXPECT_FALSE(v.Validate());
+    EXPECT_EQ(v.error(), "12:34 v-0014: redeclared identifier 'a'");
+  });
 }
 
 TEST_F(ValidatorTest, RedeclaredIdentifierInnerScope_Pass) {
@@ -489,7 +532,10 @@ TEST_F(ValidatorTest, RedeclaredIdentifierInnerScope_Pass) {
   });
 
   EXPECT_TRUE(td()->DetermineStatements(outer_body)) << td()->error();
-  EXPECT_TRUE(v()->ValidateStatements(outer_body)) << v()->error();
+
+  Build([&](ValidatorImpl& v) {
+    EXPECT_TRUE(v.ValidateStatements(outer_body)) << v.error();
+  });
 }
 
 TEST_F(ValidatorTest, DISABLED_RedeclaredIdentifierInnerScope_False) {
@@ -516,8 +562,11 @@ TEST_F(ValidatorTest, DISABLED_RedeclaredIdentifierInnerScope_False) {
   });
 
   EXPECT_TRUE(td()->DetermineStatements(outer_body)) << td()->error();
-  EXPECT_FALSE(v()->ValidateStatements(outer_body));
-  EXPECT_EQ(v()->error(), "12:34 v-0014: redeclared identifier 'a'");
+
+  Build([&](ValidatorImpl& v) {
+    EXPECT_FALSE(v.ValidateStatements(outer_body));
+    EXPECT_EQ(v.error(), "12:34 v-0014: redeclared identifier 'a'");
+  });
 }
 
 TEST_F(ValidatorTest, RedeclaredIdentifierDifferentFunctions_Pass) {
@@ -548,11 +597,12 @@ TEST_F(ValidatorTest, RedeclaredIdentifierDifferentFunctions_Pass) {
                create<ast::StageDecoration>(ast::PipelineStage::kVertex),
            });
 
-  mod->AddFunction(func0);
-  mod->AddFunction(func1);
+  builder->AST().Functions().Add(func0);
+  builder->AST().Functions().Add(func1);
 
   EXPECT_TRUE(td()->Determine()) << td()->error();
-  EXPECT_TRUE(v()->Validate()) << v()->error();
+
+  Build([&](ValidatorImpl& v) { EXPECT_TRUE(v.Validate()) << v.error(); });
 }
 
 TEST_F(ValidatorTest, VariableDeclNoConstructor_Pass) {
@@ -576,7 +626,10 @@ TEST_F(ValidatorTest, VariableDeclNoConstructor_Pass) {
   EXPECT_TRUE(td()->DetermineStatements(body)) << td()->error();
   ASSERT_NE(lhs->result_type(), nullptr);
   ASSERT_NE(rhs->result_type(), nullptr);
-  EXPECT_TRUE(v()->ValidateStatements(body)) << v()->error();
+
+  Build([&](ValidatorImpl& v) {
+    EXPECT_TRUE(v.ValidateStatements(body)) << v.error();
+  });
 }
 
 }  // namespace
