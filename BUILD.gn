@@ -12,6 +12,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+import("//build/config/chromeos/ui_mode.gni")
 import("//build_overrides/build.gni")
 import("//testing/test.gni")
 import("tint_overrides_with_defaults.gni")
@@ -447,7 +448,7 @@ source_set("libtint_core_src") {
     "src/writer/writer.h",
   ]
 
-  if (is_linux) {
+  if (is_linux || is_chromeos_lacros) {
     sources += [ "src/diagnostic/printer_linux.cc" ]
   } else if (is_win) {
     sources += [ "src/diagnostic/printer_windows.cc" ]
