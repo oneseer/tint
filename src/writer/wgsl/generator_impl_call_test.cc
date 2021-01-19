@@ -32,8 +32,10 @@ TEST_F(WgslGeneratorImplTest, EmitExpression_Call_WithoutParams) {
   auto* id = Expr("my_func");
   auto* call = create<ast::CallExpression>(id, ast::ExpressionList{});
 
-  ASSERT_TRUE(gen.EmitExpression(call)) << gen.error();
-  EXPECT_EQ(gen.result(), "my_func()");
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.EmitExpression(call)) << gen.error();
+    EXPECT_EQ(gen.result(), "my_func()");
+  });
 }
 
 TEST_F(WgslGeneratorImplTest, EmitExpression_Call_WithParams) {
@@ -41,8 +43,10 @@ TEST_F(WgslGeneratorImplTest, EmitExpression_Call_WithParams) {
   auto* call = create<ast::CallExpression>(
       id, ast::ExpressionList{Expr("param1"), Expr("param2")});
 
-  ASSERT_TRUE(gen.EmitExpression(call)) << gen.error();
-  EXPECT_EQ(gen.result(), "my_func(param1, param2)");
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.EmitExpression(call)) << gen.error();
+    EXPECT_EQ(gen.result(), "my_func(param1, param2)");
+  });
 }
 
 TEST_F(WgslGeneratorImplTest, EmitStatement_Call) {
@@ -51,9 +55,11 @@ TEST_F(WgslGeneratorImplTest, EmitStatement_Call) {
   auto* call = create<ast::CallStatement>(create<ast::CallExpression>(
       id, ast::ExpressionList{Expr("param1"), Expr("param2")}));
 
-  gen.increment_indent();
-  ASSERT_TRUE(gen.EmitStatement(call)) << gen.error();
-  EXPECT_EQ(gen.result(), "  my_func(param1, param2);\n");
+  Build([&](GeneratorImpl& gen) {
+    gen.increment_indent();
+    ASSERT_TRUE(gen.EmitStatement(call)) << gen.error();
+    EXPECT_EQ(gen.result(), "  my_func(param1, param2);\n");
+  });
 }
 
 }  // namespace

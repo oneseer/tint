@@ -36,16 +36,18 @@ TEST_F(BuilderTest, Bitcast) {
 
   ASSERT_TRUE(td.DetermineResultType(bitcast)) << td.error();
 
-  b.push_function(Function{});
-  EXPECT_EQ(b.GenerateBitcastExpression(bitcast), 1u);
+  Build([&](spirv::Builder& b) {
+    b.push_function(Function{});
+    EXPECT_EQ(b.GenerateBitcastExpression(bitcast), 1u);
 
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeInt 32 0
+    EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeInt 32 0
 %3 = OpTypeFloat 32
 %4 = OpConstant %3 2.4000001
 )");
-  EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()),
-            R"(%1 = OpBitcast %2 %4
+    EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()),
+              R"(%1 = OpBitcast %2 %4
 )");
+  });
 }
 
 TEST_F(BuilderTest, Bitcast_DuplicateType) {
@@ -53,15 +55,17 @@ TEST_F(BuilderTest, Bitcast_DuplicateType) {
 
   ASSERT_TRUE(td.DetermineResultType(bitcast)) << td.error();
 
-  b.push_function(Function{});
-  EXPECT_EQ(b.GenerateBitcastExpression(bitcast), 1u);
+  Build([&](spirv::Builder& b) {
+    b.push_function(Function{});
+    EXPECT_EQ(b.GenerateBitcastExpression(bitcast), 1u);
 
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeFloat 32
+    EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeFloat 32
 %3 = OpConstant %2 2.4000001
 )");
-  EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()),
-            R"(%1 = OpCopyObject %2 %3
+    EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()),
+              R"(%1 = OpCopyObject %2 %3
 )");
+  });
 }
 
 }  // namespace

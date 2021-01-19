@@ -59,15 +59,18 @@ TEST_F(HlslGeneratorImplTest_Function, Emit_Function) {
                     },
                     ast::FunctionDecorationList{});
 
-  mod->AddFunction(func);
-  gen.increment_indent();
+  builder->AST().Functions().Add(func);
 
-  ASSERT_TRUE(gen.Generate(out)) << gen.error();
-  EXPECT_EQ(result(), R"(  void my_func() {
+  Build([&](GeneratorImpl& gen) {
+    gen.increment_indent();
+
+    ASSERT_TRUE(gen.Generate(out)) << gen.error();
+    EXPECT_EQ(result(), R"(  void my_func() {
     return;
   }
 
 )");
+  });
 }
 
 TEST_F(HlslGeneratorImplTest_Function, Emit_Function_Name_Collision) {
@@ -77,15 +80,18 @@ TEST_F(HlslGeneratorImplTest_Function, Emit_Function_Name_Collision) {
                     },
                     ast::FunctionDecorationList{});
 
-  mod->AddFunction(func);
-  gen.increment_indent();
+  builder->AST().Functions().Add(func);
 
-  ASSERT_TRUE(gen.Generate(out)) << gen.error();
-  EXPECT_EQ(result(), R"(  void GeometryShader_tint_0() {
+  Build([&](GeneratorImpl& gen) {
+    gen.increment_indent();
+
+    ASSERT_TRUE(gen.Generate(out)) << gen.error();
+    EXPECT_EQ(result(), R"(  void GeometryShader_tint_0() {
     return;
   }
 
 )");
+  });
 }
 
 TEST_F(HlslGeneratorImplTest_Function, Emit_Function_WithParams) {
@@ -99,15 +105,18 @@ TEST_F(HlslGeneratorImplTest_Function, Emit_Function_WithParams) {
            },
            ast::FunctionDecorationList{});
 
-  mod->AddFunction(func);
-  gen.increment_indent();
+  builder->AST().Functions().Add(func);
 
-  ASSERT_TRUE(gen.Generate(out)) << gen.error();
-  EXPECT_EQ(result(), R"(  void my_func(float a, int b) {
+  Build([&](GeneratorImpl& gen) {
+    gen.increment_indent();
+
+    ASSERT_TRUE(gen.Generate(out)) << gen.error();
+    EXPECT_EQ(result(), R"(  void my_func(float a, int b) {
     return;
   }
 
 )");
+  });
 }
 
 TEST_F(HlslGeneratorImplTest_Function,
@@ -119,15 +128,18 @@ TEST_F(HlslGeneratorImplTest_Function,
                create<ast::StageDecoration>(ast::PipelineStage::kFragment),
            });
 
-  mod->AddFunction(func);
+  builder->AST().Functions().Add(func);
 
   ASSERT_TRUE(td.Determine()) << td.error();
-  ASSERT_TRUE(gen.Generate(out)) << gen.error();
-  EXPECT_EQ(result(), R"(void main() {
+
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.Generate(out)) << gen.error();
+    EXPECT_EQ(result(), R"(void main() {
   return;
 }
 
 )");
+  });
 }
 
 TEST_F(HlslGeneratorImplTest_Function,
@@ -145,8 +157,8 @@ TEST_F(HlslGeneratorImplTest_Function,
   td.RegisterVariableForTesting(foo_var);
   td.RegisterVariableForTesting(bar_var);
 
-  mod->AddGlobalVariable(foo_var);
-  mod->AddGlobalVariable(bar_var);
+  builder->AST().AddGlobalVariable(foo_var);
+  builder->AST().AddGlobalVariable(bar_var);
 
   auto* func =
       Func("main", ast::VariableList{}, ty.void_,
@@ -157,11 +169,13 @@ TEST_F(HlslGeneratorImplTest_Function,
                create<ast::StageDecoration>(ast::PipelineStage::kFragment),
            });
 
-  mod->AddFunction(func);
+  builder->AST().Functions().Add(func);
 
   ASSERT_TRUE(td.Determine()) << td.error();
-  ASSERT_TRUE(gen.Generate(out)) << gen.error();
-  EXPECT_EQ(result(), R"(struct main_in {
+
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.Generate(out)) << gen.error();
+    EXPECT_EQ(result(), R"(struct main_in {
   float foo : TEXCOORD0;
 };
 
@@ -176,6 +190,7 @@ main_out main(main_in tint_in) {
 }
 
 )");
+  });
 }
 
 TEST_F(HlslGeneratorImplTest_Function,
@@ -193,8 +208,8 @@ TEST_F(HlslGeneratorImplTest_Function,
   td.RegisterVariableForTesting(foo_var);
   td.RegisterVariableForTesting(bar_var);
 
-  mod->AddGlobalVariable(foo_var);
-  mod->AddGlobalVariable(bar_var);
+  builder->AST().AddGlobalVariable(foo_var);
+  builder->AST().AddGlobalVariable(bar_var);
 
   auto* func =
       Func("frag_main", ast::VariableList{}, ty.void_,
@@ -206,11 +221,13 @@ TEST_F(HlslGeneratorImplTest_Function,
                create<ast::StageDecoration>(ast::PipelineStage::kFragment),
            });
 
-  mod->AddFunction(func);
+  builder->AST().Functions().Add(func);
 
   ASSERT_TRUE(td.Determine()) << td.error();
-  ASSERT_TRUE(gen.Generate(out)) << gen.error();
-  EXPECT_EQ(result(), R"(struct frag_main_in {
+
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.Generate(out)) << gen.error();
+    EXPECT_EQ(result(), R"(struct frag_main_in {
   float foo : TEXCOORD0;
 };
 
@@ -225,6 +242,7 @@ frag_main_out frag_main(frag_main_in tint_in) {
 }
 
 )");
+  });
 }
 
 TEST_F(HlslGeneratorImplTest_Function,
@@ -244,8 +262,8 @@ TEST_F(HlslGeneratorImplTest_Function,
   td.RegisterVariableForTesting(coord_var);
   td.RegisterVariableForTesting(depth_var);
 
-  mod->AddGlobalVariable(coord_var);
-  mod->AddGlobalVariable(depth_var);
+  builder->AST().AddGlobalVariable(coord_var);
+  builder->AST().AddGlobalVariable(depth_var);
 
   auto* func =
       Func("frag_main", ast::VariableList{}, ty.void_,
@@ -258,11 +276,13 @@ TEST_F(HlslGeneratorImplTest_Function,
                create<ast::StageDecoration>(ast::PipelineStage::kFragment),
            });
 
-  mod->AddFunction(func);
+  builder->AST().Functions().Add(func);
 
   ASSERT_TRUE(td.Determine()) << td.error();
-  ASSERT_TRUE(gen.Generate(out)) << gen.error();
-  EXPECT_EQ(result(), R"(struct frag_main_in {
+
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.Generate(out)) << gen.error();
+    EXPECT_EQ(result(), R"(struct frag_main_in {
   float4 coord : SV_Position;
 };
 
@@ -277,6 +297,7 @@ frag_main_out frag_main(frag_main_in tint_in) {
 }
 
 )");
+  });
 }
 
 TEST_F(HlslGeneratorImplTest_Function,
@@ -289,7 +310,7 @@ TEST_F(HlslGeneratorImplTest_Function,
           });
 
   td.RegisterVariableForTesting(coord_var);
-  mod->AddGlobalVariable(coord_var);
+  builder->AST().AddGlobalVariable(coord_var);
 
   auto* var = Var("v", ast::StorageClass::kFunction, ty.f32,
                   MemberAccessor("coord", "x"), ast::VariableDecorationList{});
@@ -304,11 +325,13 @@ TEST_F(HlslGeneratorImplTest_Function,
                create<ast::StageDecoration>(ast::PipelineStage::kFragment),
            });
 
-  mod->AddFunction(func);
+  builder->AST().Functions().Add(func);
 
   ASSERT_TRUE(td.Determine()) << td.error();
-  ASSERT_TRUE(gen.Generate(out)) << gen.error();
-  EXPECT_EQ(result(), R"(cbuffer cbuffer_coord : register(b0) {
+
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.Generate(out)) << gen.error();
+    EXPECT_EQ(result(), R"(cbuffer cbuffer_coord : register(b0) {
   float4 coord;
 };
 
@@ -318,6 +341,7 @@ void frag_main() {
 }
 
 )");
+  });
 }
 
 TEST_F(HlslGeneratorImplTest_Function,
@@ -334,10 +358,10 @@ TEST_F(HlslGeneratorImplTest_Function,
                             create<ast::GroupDecoration>(1),
                         });
 
-  mod->AddConstructedType(s);
+  builder->AST().AddConstructedType(s);
 
   td.RegisterVariableForTesting(coord_var);
-  mod->AddGlobalVariable(coord_var);
+  builder->AST().AddGlobalVariable(coord_var);
 
   auto* var = Var("v", ast::StorageClass::kFunction, ty.f32,
                   create<ast::MemberAccessorExpression>(
@@ -354,11 +378,13 @@ TEST_F(HlslGeneratorImplTest_Function,
                create<ast::StageDecoration>(ast::PipelineStage::kFragment),
            });
 
-  mod->AddFunction(func);
+  builder->AST().Functions().Add(func);
 
   ASSERT_TRUE(td.Determine()) << td.error();
-  ASSERT_TRUE(gen.Generate(out)) << gen.error();
-  EXPECT_EQ(result(), R"(struct Uniforms {
+
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.Generate(out)) << gen.error();
+    EXPECT_EQ(result(), R"(struct Uniforms {
   float4 coord;
 };
 
@@ -370,6 +396,7 @@ void frag_main() {
 }
 
 )");
+  });
 }
 
 TEST_F(HlslGeneratorImplTest_Function,
@@ -390,7 +417,7 @@ TEST_F(HlslGeneratorImplTest_Function,
           });
 
   td.RegisterVariableForTesting(coord_var);
-  mod->AddGlobalVariable(coord_var);
+  builder->AST().AddGlobalVariable(coord_var);
 
   auto* var = Var("v", ast::StorageClass::kFunction, ty.f32,
                   MemberAccessor("coord", "b"), ast::VariableDecorationList{});
@@ -405,11 +432,13 @@ TEST_F(HlslGeneratorImplTest_Function,
                create<ast::StageDecoration>(ast::PipelineStage::kFragment),
            });
 
-  mod->AddFunction(func);
+  builder->AST().Functions().Add(func);
 
   ASSERT_TRUE(td.Determine()) << td.error();
-  ASSERT_TRUE(gen.Generate(out)) << gen.error();
-  EXPECT_EQ(result(), R"(RWByteAddressBuffer coord : register(u0);
+
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.Generate(out)) << gen.error();
+    EXPECT_EQ(result(), R"(RWByteAddressBuffer coord : register(u0);
 
 void frag_main() {
   float v = asfloat(coord.Load(4));
@@ -417,6 +446,7 @@ void frag_main() {
 }
 
 )");
+  });
 }
 
 TEST_F(HlslGeneratorImplTest_Function,
@@ -438,7 +468,7 @@ TEST_F(HlslGeneratorImplTest_Function,
           });
 
   td.RegisterVariableForTesting(coord_var);
-  mod->AddGlobalVariable(coord_var);
+  builder->AST().AddGlobalVariable(coord_var);
 
   auto* var = Var("v", ast::StorageClass::kFunction, ty.f32,
                   MemberAccessor("coord", "b"), ast::VariableDecorationList{});
@@ -453,11 +483,13 @@ TEST_F(HlslGeneratorImplTest_Function,
                create<ast::StageDecoration>(ast::PipelineStage::kFragment),
            });
 
-  mod->AddFunction(func);
+  builder->AST().Functions().Add(func);
 
   ASSERT_TRUE(td.Determine()) << td.error();
-  ASSERT_TRUE(gen.Generate(out)) << gen.error();
-  EXPECT_EQ(result(), R"(ByteAddressBuffer coord : register(u0);
+
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.Generate(out)) << gen.error();
+    EXPECT_EQ(result(), R"(ByteAddressBuffer coord : register(u0);
 
 void frag_main() {
   float v = asfloat(coord.Load(4));
@@ -465,6 +497,7 @@ void frag_main() {
 }
 
 )");
+  });
 }
 
 TEST_F(HlslGeneratorImplTest_Function,
@@ -485,7 +518,7 @@ TEST_F(HlslGeneratorImplTest_Function,
           });
 
   td.RegisterVariableForTesting(coord_var);
-  mod->AddGlobalVariable(coord_var);
+  builder->AST().AddGlobalVariable(coord_var);
 
   auto* func =
       Func("frag_main", ast::VariableList{}, ty.void_,
@@ -498,11 +531,13 @@ TEST_F(HlslGeneratorImplTest_Function,
                create<ast::StageDecoration>(ast::PipelineStage::kFragment),
            });
 
-  mod->AddFunction(func);
+  builder->AST().Functions().Add(func);
 
   ASSERT_TRUE(td.Determine()) << td.error();
-  ASSERT_TRUE(gen.Generate(out)) << gen.error();
-  EXPECT_EQ(result(), R"(RWByteAddressBuffer coord : register(u0);
+
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.Generate(out)) << gen.error();
+    EXPECT_EQ(result(), R"(RWByteAddressBuffer coord : register(u0);
 
 void frag_main() {
   coord.Store(4, asuint(2.0f));
@@ -510,12 +545,12 @@ void frag_main() {
 }
 
 )");
+  });
 }
 
 TEST_F(
     HlslGeneratorImplTest_Function,
     Emit_FunctionDecoration_Called_By_EntryPoints_WithLocationGlobals_And_Params) {  // NOLINT
-
   auto* foo_var = Var("foo", ast::StorageClass::kInput, ty.f32, nullptr,
                       ast::VariableDecorationList{
                           create<ast::LocationDecoration>(0),
@@ -535,9 +570,9 @@ TEST_F(
   td.RegisterVariableForTesting(bar_var);
   td.RegisterVariableForTesting(val_var);
 
-  mod->AddGlobalVariable(foo_var);
-  mod->AddGlobalVariable(bar_var);
-  mod->AddGlobalVariable(val_var);
+  builder->AST().AddGlobalVariable(foo_var);
+  builder->AST().AddGlobalVariable(bar_var);
+  builder->AST().AddGlobalVariable(val_var);
 
   auto* sub_func = Func(
       "sub_func",
@@ -550,7 +585,7 @@ TEST_F(
       },
       ast::FunctionDecorationList{});
 
-  mod->AddFunction(sub_func);
+  builder->AST().Functions().Add(sub_func);
 
   auto* func_1 = Func(
       "ep_1", ast::VariableList{}, ty.void_,
@@ -562,11 +597,13 @@ TEST_F(
           create<ast::StageDecoration>(ast::PipelineStage::kFragment),
       });
 
-  mod->AddFunction(func_1);
+  builder->AST().Functions().Add(func_1);
 
   ASSERT_TRUE(td.Determine()) << td.error();
-  ASSERT_TRUE(gen.Generate(out)) << gen.error();
-  EXPECT_EQ(result(), R"(struct ep_1_in {
+
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.Generate(out)) << gen.error();
+    EXPECT_EQ(result(), R"(struct ep_1_in {
   float foo : TEXCOORD0;
 };
 
@@ -588,6 +625,7 @@ ep_1_out ep_1(ep_1_in tint_in) {
 }
 
 )");
+  });
 }
 
 TEST_F(HlslGeneratorImplTest_Function,
@@ -600,7 +638,7 @@ TEST_F(HlslGeneratorImplTest_Function,
 
   td.RegisterVariableForTesting(depth_var);
 
-  mod->AddGlobalVariable(depth_var);
+  builder->AST().AddGlobalVariable(depth_var);
 
   auto* sub_func = Func(
       "sub_func",
@@ -611,7 +649,7 @@ TEST_F(HlslGeneratorImplTest_Function,
       },
       ast::FunctionDecorationList{});
 
-  mod->AddFunction(sub_func);
+  builder->AST().Functions().Add(sub_func);
 
   auto* func_1 =
       Func("ep_1", ast::VariableList{}, ty.void_,
@@ -624,11 +662,13 @@ TEST_F(HlslGeneratorImplTest_Function,
                create<ast::StageDecoration>(ast::PipelineStage::kFragment),
            });
 
-  mod->AddFunction(func_1);
+  builder->AST().Functions().Add(func_1);
 
   ASSERT_TRUE(td.Determine()) << td.error();
-  ASSERT_TRUE(gen.Generate(out)) << gen.error();
-  EXPECT_EQ(result(), R"(struct ep_1_out {
+
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.Generate(out)) << gen.error();
+    EXPECT_EQ(result(), R"(struct ep_1_out {
   float depth : SV_Depth;
 };
 
@@ -643,12 +683,12 @@ ep_1_out ep_1() {
 }
 
 )");
+  });
 }
 
 TEST_F(
     HlslGeneratorImplTest_Function,
     Emit_FunctionDecoration_Called_By_EntryPoints_WithBuiltinGlobals_And_Params) {  // NOLINT
-
   auto* coord_var =
       Var("coord", ast::StorageClass::kInput, ty.vec4<f32>(), nullptr,
           ast::VariableDecorationList{
@@ -664,8 +704,8 @@ TEST_F(
   td.RegisterVariableForTesting(coord_var);
   td.RegisterVariableForTesting(depth_var);
 
-  mod->AddGlobalVariable(coord_var);
-  mod->AddGlobalVariable(depth_var);
+  builder->AST().AddGlobalVariable(coord_var);
+  builder->AST().AddGlobalVariable(depth_var);
 
   auto* sub_func = Func(
       "sub_func",
@@ -678,7 +718,7 @@ TEST_F(
       },
       ast::FunctionDecorationList{});
 
-  mod->AddFunction(sub_func);
+  builder->AST().Functions().Add(sub_func);
 
   auto* func_1 =
       Func("ep_1", ast::VariableList{}, ty.void_,
@@ -691,11 +731,13 @@ TEST_F(
                create<ast::StageDecoration>(ast::PipelineStage::kFragment),
            });
 
-  mod->AddFunction(func_1);
+  builder->AST().Functions().Add(func_1);
 
   ASSERT_TRUE(td.Determine()) << td.error();
-  ASSERT_TRUE(gen.Generate(out)) << gen.error();
-  EXPECT_EQ(result(), R"(struct ep_1_in {
+
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.Generate(out)) << gen.error();
+    EXPECT_EQ(result(), R"(struct ep_1_in {
   float4 coord : SV_Position;
 };
 
@@ -715,6 +757,7 @@ ep_1_out ep_1(ep_1_in tint_in) {
 }
 
 )");
+  });
 }
 
 TEST_F(HlslGeneratorImplTest_Function,
@@ -728,7 +771,7 @@ TEST_F(HlslGeneratorImplTest_Function,
 
   td.RegisterVariableForTesting(coord_var);
 
-  mod->AddGlobalVariable(coord_var);
+  builder->AST().AddGlobalVariable(coord_var);
 
   auto* sub_func = Func(
       "sub_func",
@@ -739,7 +782,7 @@ TEST_F(HlslGeneratorImplTest_Function,
       },
       ast::FunctionDecorationList{});
 
-  mod->AddFunction(sub_func);
+  builder->AST().Functions().Add(sub_func);
 
   auto* var = Var("v", ast::StorageClass::kFunction, ty.f32,
                   Call("sub_func", 1.0f), ast::VariableDecorationList{});
@@ -754,11 +797,13 @@ TEST_F(HlslGeneratorImplTest_Function,
                create<ast::StageDecoration>(ast::PipelineStage::kFragment),
            });
 
-  mod->AddFunction(func);
+  builder->AST().Functions().Add(func);
 
   ASSERT_TRUE(td.Determine()) << td.error();
-  ASSERT_TRUE(gen.Generate(out)) << gen.error();
-  EXPECT_EQ(result(), R"(cbuffer cbuffer_coord : register(b0) {
+
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.Generate(out)) << gen.error();
+    EXPECT_EQ(result(), R"(cbuffer cbuffer_coord : register(b0) {
   float4 coord;
 };
 
@@ -772,6 +817,7 @@ void frag_main() {
 }
 
 )");
+  });
 }
 
 TEST_F(HlslGeneratorImplTest_Function,
@@ -786,7 +832,7 @@ TEST_F(HlslGeneratorImplTest_Function,
 
   td.RegisterVariableForTesting(coord_var);
 
-  mod->AddGlobalVariable(coord_var);
+  builder->AST().AddGlobalVariable(coord_var);
 
   auto* sub_func = Func(
       "sub_func",
@@ -797,7 +843,7 @@ TEST_F(HlslGeneratorImplTest_Function,
       },
       ast::FunctionDecorationList{});
 
-  mod->AddFunction(sub_func);
+  builder->AST().Functions().Add(sub_func);
 
   auto* var = Var("v", ast::StorageClass::kFunction, ty.f32,
                   Call("sub_func", 1.0f), ast::VariableDecorationList{});
@@ -812,11 +858,13 @@ TEST_F(HlslGeneratorImplTest_Function,
                create<ast::StageDecoration>(ast::PipelineStage::kFragment),
            });
 
-  mod->AddFunction(func);
+  builder->AST().Functions().Add(func);
 
   ASSERT_TRUE(td.Determine()) << td.error();
-  ASSERT_TRUE(gen.Generate(out)) << gen.error();
-  EXPECT_EQ(result(), R"(RWByteAddressBuffer coord : register(u0);
+
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.Generate(out)) << gen.error();
+    EXPECT_EQ(result(), R"(RWByteAddressBuffer coord : register(u0);
 
 float sub_func(float param) {
   return asfloat(coord.Load((4 * 0)));
@@ -828,6 +876,7 @@ void frag_main() {
 }
 
 )");
+  });
 }
 
 TEST_F(HlslGeneratorImplTest_Function,
@@ -838,7 +887,7 @@ TEST_F(HlslGeneratorImplTest_Function,
                       });
 
   td.RegisterVariableForTesting(bar_var);
-  mod->AddGlobalVariable(bar_var);
+  builder->AST().AddGlobalVariable(bar_var);
 
   auto* list = create<ast::BlockStatement>(ast::StatementList{
       create<ast::ReturnStatement>(),
@@ -857,11 +906,13 @@ TEST_F(HlslGeneratorImplTest_Function,
           create<ast::StageDecoration>(ast::PipelineStage::kFragment),
       });
 
-  mod->AddFunction(func_1);
+  builder->AST().Functions().Add(func_1);
 
   ASSERT_TRUE(td.Determine()) << td.error();
-  ASSERT_TRUE(gen.Generate(out)) << gen.error();
-  EXPECT_EQ(result(), R"(struct ep_1_out {
+
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.Generate(out)) << gen.error();
+    EXPECT_EQ(result(), R"(struct ep_1_out {
   float bar : SV_Target1;
 };
 
@@ -875,6 +926,7 @@ ep_1_out ep_1() {
 }
 
 )");
+  });
 }
 
 TEST_F(HlslGeneratorImplTest_Function,
@@ -885,14 +937,16 @@ TEST_F(HlslGeneratorImplTest_Function,
           create<ast::StageDecoration>(ast::PipelineStage::kFragment),
       });
 
-  mod->AddFunction(func);
+  builder->AST().Functions().Add(func);
 
-  ASSERT_TRUE(gen.Generate(out)) << gen.error();
-  EXPECT_EQ(result(), R"(void GeometryShader_tint_0() {
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.Generate(out)) << gen.error();
+    EXPECT_EQ(result(), R"(void GeometryShader_tint_0() {
   return;
 }
 
 )");
+  });
 }
 
 TEST_F(HlslGeneratorImplTest_Function,
@@ -906,16 +960,19 @@ TEST_F(HlslGeneratorImplTest_Function,
                create<ast::StageDecoration>(ast::PipelineStage::kCompute),
            });
 
-  mod->AddFunction(func);
+  builder->AST().Functions().Add(func);
 
   ASSERT_TRUE(td.Determine()) << td.error();
-  ASSERT_TRUE(gen.Generate(out)) << gen.error();
-  EXPECT_EQ(result(), R"([numthreads(1, 1, 1)]
+
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.Generate(out)) << gen.error();
+    EXPECT_EQ(result(), R"([numthreads(1, 1, 1)]
 void main() {
   return;
 }
 
 )");
+  });
 }
 
 TEST_F(HlslGeneratorImplTest_Function,
@@ -930,16 +987,19 @@ TEST_F(HlslGeneratorImplTest_Function,
                create<ast::WorkgroupDecoration>(2u, 4u, 6u),
            });
 
-  mod->AddFunction(func);
+  builder->AST().Functions().Add(func);
 
   ASSERT_TRUE(td.Determine()) << td.error();
-  ASSERT_TRUE(gen.Generate(out)) << gen.error();
-  EXPECT_EQ(result(), R"([numthreads(2, 4, 6)]
+
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.Generate(out)) << gen.error();
+    EXPECT_EQ(result(), R"([numthreads(2, 4, 6)]
 void main() {
   return;
 }
 
 )");
+  });
 }
 
 TEST_F(HlslGeneratorImplTest_Function, Emit_Function_WithArrayParams) {
@@ -952,15 +1012,18 @@ TEST_F(HlslGeneratorImplTest_Function, Emit_Function_WithArrayParams) {
       },
       ast::FunctionDecorationList{});
 
-  mod->AddFunction(func);
-  gen.increment_indent();
+  builder->AST().Functions().Add(func);
 
-  ASSERT_TRUE(gen.Generate(out)) << gen.error();
-  EXPECT_EQ(result(), R"(  void my_func(float a[5]) {
+  Build([&](GeneratorImpl& gen) {
+    gen.increment_indent();
+
+    ASSERT_TRUE(gen.Generate(out)) << gen.error();
+    EXPECT_EQ(result(), R"(  void my_func(float a[5]) {
     return;
   }
 
 )");
+  });
 }
 
 // https://crbug.com/tint/297
@@ -994,9 +1057,9 @@ TEST_F(HlslGeneratorImplTest_Function,
                            create<ast::GroupDecoration>(0),
                        });
 
-  mod->AddConstructedType(s);
+  builder->AST().AddConstructedType(s);
   td.RegisterVariableForTesting(data_var);
-  mod->AddGlobalVariable(data_var);
+  builder->AST().AddGlobalVariable(data_var);
 
   {
     auto* var = Var("v", ast::StorageClass::kFunction, ty.f32,
@@ -1012,7 +1075,7 @@ TEST_F(HlslGeneratorImplTest_Function,
                  create<ast::StageDecoration>(ast::PipelineStage::kCompute),
              });
 
-    mod->AddFunction(func);
+    builder->AST().Functions().Add(func);
   }
 
   {
@@ -1029,12 +1092,13 @@ TEST_F(HlslGeneratorImplTest_Function,
                  create<ast::StageDecoration>(ast::PipelineStage::kCompute),
              });
 
-    mod->AddFunction(func);
+    builder->AST().Functions().Add(func);
   }
 
   ASSERT_TRUE(td.Determine()) << td.error();
-  ASSERT_TRUE(gen.Generate(out)) << gen.error();
-  EXPECT_EQ(result(), R"(struct Data {
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.Generate(out)) << gen.error();
+    EXPECT_EQ(result(), R"(struct Data {
   float d;
 };
 
@@ -1053,6 +1117,7 @@ void b() {
 }
 
 )");
+  });
 }
 
 }  // namespace

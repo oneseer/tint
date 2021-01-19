@@ -14,8 +14,8 @@
 
 #include "src/type/void_type.h"
 
-#include "src/ast/clone_context.h"
-#include "src/ast/module.h"
+#include "src/clone_context.h"
+#include "src/program_builder.h"
 
 TINT_INSTANTIATE_CLASS_ID(tint::type::Void);
 
@@ -33,7 +33,7 @@ std::string Void::type_name() const {
 }
 
 Void* Void::Clone(CloneContext* ctx) const {
-  return ctx->mod->create<Void>();
+  return ctx->dst->Create<Void>();
 }
 
 }  // namespace type

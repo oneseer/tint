@@ -36,30 +36,39 @@ TEST_F(HlslGeneratorImplTest_VariableDecl, Emit_VariableDeclStatement) {
   auto* var = Var("a", ast::StorageClass::kNone, ty.f32);
 
   auto* stmt = create<ast::VariableDeclStatement>(var);
-  gen.increment_indent();
 
-  ASSERT_TRUE(gen.EmitStatement(out, stmt)) << gen.error();
-  EXPECT_EQ(result(), "  float a;\n");
+  Build([&](GeneratorImpl& gen) {
+    gen.increment_indent();
+
+    ASSERT_TRUE(gen.EmitStatement(out, stmt)) << gen.error();
+    EXPECT_EQ(result(), "  float a;\n");
+  });
 }
 
 TEST_F(HlslGeneratorImplTest_VariableDecl, Emit_VariableDeclStatement_Const) {
   auto* var = Const("a", ast::StorageClass::kNone, ty.f32);
 
   auto* stmt = create<ast::VariableDeclStatement>(var);
-  gen.increment_indent();
 
-  ASSERT_TRUE(gen.EmitStatement(out, stmt)) << gen.error();
-  EXPECT_EQ(result(), "  const float a;\n");
+  Build([&](GeneratorImpl& gen) {
+    gen.increment_indent();
+
+    ASSERT_TRUE(gen.EmitStatement(out, stmt)) << gen.error();
+    EXPECT_EQ(result(), "  const float a;\n");
+  });
 }
 
 TEST_F(HlslGeneratorImplTest_VariableDecl, Emit_VariableDeclStatement_Array) {
   auto* var = Var("a", ast::StorageClass::kNone, ty.array<f32, 5>());
 
   auto* stmt = create<ast::VariableDeclStatement>(var);
-  gen.increment_indent();
 
-  ASSERT_TRUE(gen.EmitStatement(out, stmt)) << gen.error();
-  EXPECT_EQ(result(), "  float a[5];\n");
+  Build([&](GeneratorImpl& gen) {
+    gen.increment_indent();
+
+    ASSERT_TRUE(gen.EmitStatement(out, stmt)) << gen.error();
+    EXPECT_EQ(result(), "  float a[5];\n");
+  });
 }
 
 TEST_F(HlslGeneratorImplTest_VariableDecl,
@@ -67,20 +76,26 @@ TEST_F(HlslGeneratorImplTest_VariableDecl,
   auto* var = Var("a", ast::StorageClass::kFunction, ty.f32);
 
   auto* stmt = create<ast::VariableDeclStatement>(var);
-  gen.increment_indent();
 
-  ASSERT_TRUE(gen.EmitStatement(out, stmt)) << gen.error();
-  EXPECT_EQ(result(), "  float a;\n");
+  Build([&](GeneratorImpl& gen) {
+    gen.increment_indent();
+
+    ASSERT_TRUE(gen.EmitStatement(out, stmt)) << gen.error();
+    EXPECT_EQ(result(), "  float a;\n");
+  });
 }
 
 TEST_F(HlslGeneratorImplTest_VariableDecl, Emit_VariableDeclStatement_Private) {
   auto* var = Var("a", ast::StorageClass::kPrivate, ty.f32);
 
   auto* stmt = create<ast::VariableDeclStatement>(var);
-  gen.increment_indent();
 
-  ASSERT_TRUE(gen.EmitStatement(out, stmt)) << gen.error();
-  EXPECT_EQ(result(), "  float a;\n");
+  Build([&](GeneratorImpl& gen) {
+    gen.increment_indent();
+
+    ASSERT_TRUE(gen.EmitStatement(out, stmt)) << gen.error();
+    EXPECT_EQ(result(), "  float a;\n");
+  });
 }
 
 TEST_F(HlslGeneratorImplTest_VariableDecl,
@@ -89,9 +104,12 @@ TEST_F(HlslGeneratorImplTest_VariableDecl,
                   ast::VariableDecorationList{});
 
   auto* stmt = create<ast::VariableDeclStatement>(var);
-  ASSERT_TRUE(gen.EmitStatement(out, stmt)) << gen.error();
-  EXPECT_EQ(result(), R"(float a = initializer;
+
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.EmitStatement(out, stmt)) << gen.error();
+    EXPECT_EQ(result(), R"(float a = initializer;
 )");
+  });
 }
 
 TEST_F(HlslGeneratorImplTest_VariableDecl,
@@ -100,9 +118,12 @@ TEST_F(HlslGeneratorImplTest_VariableDecl,
                   ast::VariableDecorationList{});
 
   auto* stmt = create<ast::VariableDeclStatement>(var);
-  ASSERT_TRUE(gen.EmitStatement(out, stmt)) << gen.error();
-  EXPECT_EQ(result(), R"(float3 a = float3(0.0f);
+
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.EmitStatement(out, stmt)) << gen.error();
+    EXPECT_EQ(result(), R"(float3 a = float3(0.0f);
 )");
+  });
 }
 
 TEST_F(HlslGeneratorImplTest_VariableDecl,
@@ -111,10 +132,13 @@ TEST_F(HlslGeneratorImplTest_VariableDecl,
                   mat2x3<f32>(), ast::VariableDecorationList{});
 
   auto* stmt = create<ast::VariableDeclStatement>(var);
-  ASSERT_TRUE(gen.EmitStatement(out, stmt)) << gen.error();
-  EXPECT_EQ(result(),
-            R"(float3x2 a = float3x2(0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f);
+
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.EmitStatement(out, stmt)) << gen.error();
+    EXPECT_EQ(result(),
+              R"(float3x2 a = float3x2(0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f);
 )");
+  });
 }
 
 }  // namespace

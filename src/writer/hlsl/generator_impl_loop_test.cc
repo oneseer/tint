@@ -38,13 +38,16 @@ TEST_F(HlslGeneratorImplTest_Loop, Emit_Loop) {
       create<ast::DiscardStatement>(),
   });
   auto* l = create<ast::LoopStatement>(body, nullptr);
-  gen.increment_indent();
 
-  ASSERT_TRUE(gen.EmitStatement(out, l)) << gen.error();
-  EXPECT_EQ(result(), R"(  for(;;) {
+  Build([&](GeneratorImpl& gen) {
+    gen.increment_indent();
+
+    ASSERT_TRUE(gen.EmitStatement(out, l)) << gen.error();
+    EXPECT_EQ(result(), R"(  for(;;) {
     discard;
   }
 )");
+  });
 }
 
 TEST_F(HlslGeneratorImplTest_Loop, Emit_LoopWithContinuing) {
@@ -55,10 +58,12 @@ TEST_F(HlslGeneratorImplTest_Loop, Emit_LoopWithContinuing) {
       create<ast::ReturnStatement>(),
   });
   auto* l = create<ast::LoopStatement>(body, continuing);
-  gen.increment_indent();
 
-  ASSERT_TRUE(gen.EmitStatement(out, l)) << gen.error();
-  EXPECT_EQ(result(), R"(  {
+  Build([&](GeneratorImpl& gen) {
+    gen.increment_indent();
+
+    ASSERT_TRUE(gen.EmitStatement(out, l)) << gen.error();
+    EXPECT_EQ(result(), R"(  {
     bool tint_hlsl_is_first_1 = true;
     for(;;) {
       if (!tint_hlsl_is_first_1) {
@@ -70,6 +75,7 @@ TEST_F(HlslGeneratorImplTest_Loop, Emit_LoopWithContinuing) {
     }
   }
 )");
+  });
 }
 
 TEST_F(HlslGeneratorImplTest_Loop, Emit_LoopNestedWithContinuing) {
@@ -93,10 +99,12 @@ TEST_F(HlslGeneratorImplTest_Loop, Emit_LoopNestedWithContinuing) {
   });
 
   auto* outer = create<ast::LoopStatement>(body, continuing);
-  gen.increment_indent();
 
-  ASSERT_TRUE(gen.EmitStatement(out, outer)) << gen.error();
-  EXPECT_EQ(result(), R"(  {
+  Build([&](GeneratorImpl& gen) {
+    gen.increment_indent();
+
+    ASSERT_TRUE(gen.EmitStatement(out, outer)) << gen.error();
+    EXPECT_EQ(result(), R"(  {
     bool tint_hlsl_is_first_1 = true;
     for(;;) {
       if (!tint_hlsl_is_first_1) {
@@ -118,6 +126,7 @@ TEST_F(HlslGeneratorImplTest_Loop, Emit_LoopNestedWithContinuing) {
     }
   }
 )");
+  });
 }
 
 TEST_F(HlslGeneratorImplTest_Loop, Emit_LoopWithVarUsedInContinuing) {
@@ -158,10 +167,12 @@ TEST_F(HlslGeneratorImplTest_Loop, Emit_LoopWithVarUsedInContinuing) {
       create<ast::AssignmentStatement>(lhs, rhs),
   });
   auto* outer = create<ast::LoopStatement>(body, continuing);
-  gen.increment_indent();
 
-  ASSERT_TRUE(gen.EmitStatement(out, outer)) << gen.error();
-  EXPECT_EQ(result(), R"(  {
+  Build([&](GeneratorImpl& gen) {
+    gen.increment_indent();
+
+    ASSERT_TRUE(gen.EmitStatement(out, outer)) << gen.error();
+    EXPECT_EQ(result(), R"(  {
     bool tint_hlsl_is_first_1 = true;
     float lhs;
     float other;
@@ -176,6 +187,7 @@ TEST_F(HlslGeneratorImplTest_Loop, Emit_LoopWithVarUsedInContinuing) {
     }
   }
 )");
+  });
 }
 
 }  // namespace

@@ -18,17 +18,13 @@
 #include <string>
 
 #include "src/castable.h"
+#include "src/clone_context.h"
 
 namespace tint {
 
-namespace ast {
-class Module;
-class CloneContext;
-}  // namespace ast
+class ProgramBuilder;
 
 namespace type {
-
-using CloneContext = ast::CloneContext;  // TEMP
 
 /// Supported memory layouts for calculating sizes
 enum class MemoryLayout { kUniformBuffer, kStorageBuffer };
@@ -43,7 +39,7 @@ class Type : public Castable<Type> {
   /// Clones this type and all transitive types using the `CloneContext` `ctx`.
   /// @param ctx the clone context
   /// @return the newly cloned type
-  virtual Type* Clone(ast::CloneContext* ctx) const = 0;
+  virtual Type* Clone(CloneContext* ctx) const = 0;
 
   /// @returns the name for this type. The type name is unique over all types.
   virtual std::string type_name() const = 0;
@@ -104,12 +100,12 @@ class Type : public Castable<Type> {
 
   /// A helper method for cloning the `Type` `t` if it is not null.
   /// If `t` is null, then `Clone()` returns null.
-  /// @param m the module to clone `n` into
+  /// @param b the program builder to clone `n` into
   /// @param t the `Type` to clone (if not null)
   /// @return the cloned type
   template <typename T>
-  static T* Clone(ast::Module* m, const T* t) {
-    return (t != nullptr) ? static_cast<T*>(t->Clone(m)) : nullptr;
+  static T* Clone(ProgramBuilder* b, const T* t) {
+    return (t != nullptr) ? static_cast<T*>(t->Clone(b)) : nullptr;
   }
 };
 

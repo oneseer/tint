@@ -4118,8 +4118,7 @@ class IntrinsicTextureTest
     td.RegisterVariableForTesting(var);
   }
 
-  TypeDeterminer td{mod};
-  spirv::Builder b{mod};
+  TypeDeterminer td{builder};
 };
 
 INSTANTIATE_TEST_SUITE_P(
@@ -4130,8 +4129,6 @@ INSTANTIATE_TEST_SUITE_P(
 TEST_P(IntrinsicTextureTest, Call) {
   auto param = GetParam();
 
-  b.push_function(Function{});
-
   auto* texture = param.buildTextureVariable(this);
   auto* sampler = param.buildSamplerVariable(this);
 
@@ -4141,6 +4138,10 @@ TEST_P(IntrinsicTextureTest, Call) {
   EXPECT_TRUE(td.Determine()) << td.error();
   EXPECT_TRUE(td.DetermineResultType(call)) << td.error();
 
+  Program program(std::move(*builder));
+  spirv::Builder b(&program);
+
+  b.push_function(Function{});
   ASSERT_TRUE(b.GenerateGlobalVariable(texture)) << b.error();
   ASSERT_TRUE(b.GenerateGlobalVariable(sampler)) << b.error();
 
@@ -4157,8 +4158,8 @@ TEST_P(IntrinsicTextureTest, Call) {
 TEST_P(IntrinsicTextureTest, ValidateSPIRV) {
   auto param = GetParam();
 
-  mod->AddGlobalVariable(param.buildTextureVariable(this));
-  mod->AddGlobalVariable(param.buildSamplerVariable(this));
+  builder->AST().AddGlobalVariable(param.buildTextureVariable(this));
+  builder->AST().AddGlobalVariable(param.buildSamplerVariable(this));
 
   auto* call =
       create<ast::CallExpression>(Expr(param.function), param.args(this));
@@ -4172,9 +4173,12 @@ TEST_P(IntrinsicTextureTest, ValidateSPIRV) {
                create<ast::StageDecoration>(ast::PipelineStage::kFragment),
            });
 
-  mod->AddFunction(main);
+  builder->AST().Functions().Add(main);
 
   ASSERT_TRUE(td.Determine()) << td.error();
+
+  Program program(std::move(*builder));
+  spirv::Builder b(&program);
 
   ASSERT_TRUE(b.Build()) << td.error();
 
@@ -4221,11 +4225,14 @@ TEST_P(IntrinsicTextureTest, OutsideFunction_IsError) {
   auto* texture = param.buildTextureVariable(this);
   auto* sampler = param.buildSamplerVariable(this);
 
-  ASSERT_TRUE(b.GenerateGlobalVariable(texture)) << b.error();
-  ASSERT_TRUE(b.GenerateGlobalVariable(sampler)) << b.error();
-
   auto* call =
       create<ast::CallExpression>(Expr(param.function), param.args(this));
+
+  Program program(std::move(*builder));
+  spirv::Builder b(&program);
+
+  ASSERT_TRUE(b.GenerateGlobalVariable(texture)) << b.error();
+  ASSERT_TRUE(b.GenerateGlobalVariable(sampler)) << b.error();
 
   EXPECT_TRUE(td.DetermineResultType(call)) << td.error();
   EXPECT_EQ(b.GenerateExpression(call), 0u);

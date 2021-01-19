@@ -71,8 +71,8 @@ struct ResourceBinding {
 class Inspector {
  public:
   /// Constructor
-  /// @param module Shader module to extract information from.
-  explicit Inspector(const ast::Module& module);
+  /// @param program Shader program to extract information from.
+  explicit Inspector(Program* program);
   ~Inspector();
 
   /// @returns error messages from the Inspector
@@ -127,7 +127,7 @@ class Inspector {
       const std::string& entry_point);
 
  private:
-  const ast::Module& module_;
+  Program* program_;
   std::string error_;
 
   /// @param name name of the entry point to find

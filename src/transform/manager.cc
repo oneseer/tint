@@ -14,6 +14,7 @@
 
 #include "src/transform/manager.h"
 
+#include "src/program_builder.h"
 #include "src/type_determiner.h"
 
 namespace tint {
@@ -22,28 +23,32 @@ namespace transform {
 Manager::Manager() = default;
 Manager::~Manager() = default;
 
-Transform::Output Manager::Run(ast::Module* module) {
+Transform::Output Manager::Run(const Program* program) {
   Output out;
   if (!transforms_.empty()) {
     for (auto& transform : transforms_) {
-      auto res = transform->Run(module);
-      out.module = std::move(res.module);
+      auto res = transform->Run(program);
+      out.program = std::move(res.program);
       out.diagnostics.add(std::move(res.diagnostics));
       if (out.diagnostics.contains_errors()) {
         return out;
       }
-      module = &out.module;
+      program = &out.program;
     }
   } else {
-    out.module = module->Clone();
+    out.program = Program(program->Clone());
   }
 
-  TypeDeterminer td(&out.module);
-  if (!td.Determine()) {
-    diag::Diagnostic err;
-    err.severity = diag::Severity::Error;
-    err.message = td.error();
-    out.diagnostics.add(std::move(err));
+  {  // TODO: Fix this
+    ProgramBuilder builder = program->Clone();
+    TypeDeterminer td(&builder);
+    if (!td.Determine()) {
+      diag::Diagnostic err;
+      err.severity = diag::Severity::Error;
+      err.message = td.error();
+      out.diagnostics.add(std::move(err));
+    }
+    out.program = Program(std::move(builder));
   }
 
   return out;

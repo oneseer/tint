@@ -46,19 +46,21 @@ TEST_F(BuilderTest, Switch_Empty) {
   auto* expr = create<ast::SwitchStatement>(Expr(1), ast::CaseStatementList{});
   ASSERT_TRUE(td.DetermineResultType(expr)) << td.error();
 
-  b.push_function(Function{});
+  Build([&](spirv::Builder& b) {
+    b.push_function(Function{});
 
-  EXPECT_TRUE(b.GenerateSwitchStatement(expr)) << b.error();
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeInt 32 1
+    EXPECT_TRUE(b.GenerateSwitchStatement(expr)) << b.error();
+    EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeInt 32 1
 %3 = OpConstant %2 1
 )");
-  EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()),
-            R"(OpSelectionMerge %1 None
+    EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()),
+              R"(OpSelectionMerge %1 None
 OpSwitch %3 %4
 %4 = OpLabel
 OpBranch %1
 %1 = OpLabel
 )");
+  });
 }
 
 TEST_F(BuilderTest, Switch_WithCase) {
@@ -97,13 +99,14 @@ TEST_F(BuilderTest, Switch_WithCase) {
   auto* func = Func("a_func", {}, ty.i32, ast::StatementList{},
                     ast::FunctionDecorationList{});
 
-  ASSERT_TRUE(b.GenerateGlobalVariable(v)) << b.error();
-  ASSERT_TRUE(b.GenerateGlobalVariable(a)) << b.error();
-  ASSERT_TRUE(b.GenerateFunction(func)) << b.error();
+  Build([&](spirv::Builder& b) {
+    ASSERT_TRUE(b.GenerateGlobalVariable(v)) << b.error();
+    ASSERT_TRUE(b.GenerateGlobalVariable(a)) << b.error();
+    ASSERT_TRUE(b.GenerateFunction(func)) << b.error();
 
-  EXPECT_TRUE(b.GenerateSwitchStatement(expr)) << b.error();
+    EXPECT_TRUE(b.GenerateSwitchStatement(expr)) << b.error();
 
-  EXPECT_EQ(DumpBuilder(b), R"(OpName %1 "v"
+    EXPECT_EQ(DumpBuilder(b), R"(OpName %1 "v"
 OpName %5 "a"
 OpName %7 "a_func"
 %3 = OpTypeInt 32 1
@@ -131,6 +134,7 @@ OpBranch %9
 OpReturn
 OpFunctionEnd
 )");
+  });
 }
 
 TEST_F(BuilderTest, Switch_WithDefault) {
@@ -158,13 +162,14 @@ TEST_F(BuilderTest, Switch_WithDefault) {
   auto* func = Func("a_func", {}, ty.i32, ast::StatementList{},
                     ast::FunctionDecorationList{});
 
-  ASSERT_TRUE(b.GenerateGlobalVariable(v)) << b.error();
-  ASSERT_TRUE(b.GenerateGlobalVariable(a)) << b.error();
-  ASSERT_TRUE(b.GenerateFunction(func)) << b.error();
+  Build([&](spirv::Builder& b) {
+    ASSERT_TRUE(b.GenerateGlobalVariable(v)) << b.error();
+    ASSERT_TRUE(b.GenerateGlobalVariable(a)) << b.error();
+    ASSERT_TRUE(b.GenerateFunction(func)) << b.error();
 
-  EXPECT_TRUE(b.GenerateSwitchStatement(expr)) << b.error();
+    EXPECT_TRUE(b.GenerateSwitchStatement(expr)) << b.error();
 
-  EXPECT_EQ(DumpBuilder(b), R"(OpName %1 "v"
+    EXPECT_EQ(DumpBuilder(b), R"(OpName %1 "v"
 OpName %5 "a"
 OpName %7 "a_func"
 %3 = OpTypeInt 32 1
@@ -186,6 +191,7 @@ OpBranch %9
 OpReturn
 OpFunctionEnd
 )");
+  });
 }
 
 TEST_F(BuilderTest, Switch_WithCaseAndDefault) {
@@ -232,13 +238,14 @@ TEST_F(BuilderTest, Switch_WithCaseAndDefault) {
   auto* func = Func("a_func", {}, ty.i32, ast::StatementList{},
                     ast::FunctionDecorationList{});
 
-  ASSERT_TRUE(b.GenerateGlobalVariable(v)) << b.error();
-  ASSERT_TRUE(b.GenerateGlobalVariable(a)) << b.error();
-  ASSERT_TRUE(b.GenerateFunction(func)) << b.error();
+  Build([&](spirv::Builder& b) {
+    ASSERT_TRUE(b.GenerateGlobalVariable(v)) << b.error();
+    ASSERT_TRUE(b.GenerateGlobalVariable(a)) << b.error();
+    ASSERT_TRUE(b.GenerateFunction(func)) << b.error();
 
-  EXPECT_TRUE(b.GenerateSwitchStatement(expr)) << b.error();
+    EXPECT_TRUE(b.GenerateSwitchStatement(expr)) << b.error();
 
-  EXPECT_EQ(DumpBuilder(b), R"(OpName %1 "v"
+    EXPECT_EQ(DumpBuilder(b), R"(OpName %1 "v"
 OpName %5 "a"
 OpName %7 "a_func"
 %3 = OpTypeInt 32 1
@@ -268,6 +275,7 @@ OpBranch %9
 OpReturn
 OpFunctionEnd
 )");
+  });
 }
 
 TEST_F(BuilderTest, Switch_CaseWithFallthrough) {
@@ -315,13 +323,14 @@ TEST_F(BuilderTest, Switch_CaseWithFallthrough) {
   auto* func = Func("a_func", {}, ty.i32, ast::StatementList{},
                     ast::FunctionDecorationList{});
 
-  ASSERT_TRUE(b.GenerateGlobalVariable(v)) << b.error();
-  ASSERT_TRUE(b.GenerateGlobalVariable(a)) << b.error();
-  ASSERT_TRUE(b.GenerateFunction(func)) << b.error();
+  Build([&](spirv::Builder& b) {
+    ASSERT_TRUE(b.GenerateGlobalVariable(v)) << b.error();
+    ASSERT_TRUE(b.GenerateGlobalVariable(a)) << b.error();
+    ASSERT_TRUE(b.GenerateFunction(func)) << b.error();
 
-  EXPECT_TRUE(b.GenerateSwitchStatement(expr)) << b.error();
+    EXPECT_TRUE(b.GenerateSwitchStatement(expr)) << b.error();
 
-  EXPECT_EQ(DumpBuilder(b), R"(OpName %1 "v"
+    EXPECT_EQ(DumpBuilder(b), R"(OpName %1 "v"
 OpName %5 "a"
 OpName %7 "a_func"
 %3 = OpTypeInt 32 1
@@ -351,6 +360,7 @@ OpBranch %9
 OpReturn
 OpFunctionEnd
 )");
+  });
 }
 
 TEST_F(BuilderTest, Switch_CaseFallthroughLastStatement) {
@@ -382,12 +392,14 @@ TEST_F(BuilderTest, Switch_CaseFallthroughLastStatement) {
   auto* func = Func("a_func", {}, ty.i32, ast::StatementList{},
                     ast::FunctionDecorationList{});
 
-  ASSERT_TRUE(b.GenerateGlobalVariable(v)) << b.error();
-  ASSERT_TRUE(b.GenerateGlobalVariable(a)) << b.error();
-  ASSERT_TRUE(b.GenerateFunction(func)) << b.error();
+  Build([&](spirv::Builder& b) {
+    ASSERT_TRUE(b.GenerateGlobalVariable(v)) << b.error();
+    ASSERT_TRUE(b.GenerateGlobalVariable(a)) << b.error();
+    ASSERT_TRUE(b.GenerateFunction(func)) << b.error();
 
-  EXPECT_FALSE(b.GenerateSwitchStatement(expr)) << b.error();
-  EXPECT_EQ(b.error(), "fallthrough of last case statement is disallowed");
+    EXPECT_FALSE(b.GenerateSwitchStatement(expr)) << b.error();
+    EXPECT_EQ(b.error(), "fallthrough of last case statement is disallowed");
+  });
 }
 
 TEST_F(BuilderTest, Switch_WithNestedBreak) {
@@ -425,13 +437,14 @@ TEST_F(BuilderTest, Switch_WithNestedBreak) {
   auto* func = Func("a_func", {}, ty.i32, ast::StatementList{},
                     ast::FunctionDecorationList{});
 
-  ASSERT_TRUE(b.GenerateGlobalVariable(v)) << b.error();
-  ASSERT_TRUE(b.GenerateGlobalVariable(a)) << b.error();
-  ASSERT_TRUE(b.GenerateFunction(func)) << b.error();
+  Build([&](spirv::Builder& b) {
+    ASSERT_TRUE(b.GenerateGlobalVariable(v)) << b.error();
+    ASSERT_TRUE(b.GenerateGlobalVariable(a)) << b.error();
+    ASSERT_TRUE(b.GenerateFunction(func)) << b.error();
 
-  EXPECT_TRUE(b.GenerateSwitchStatement(expr)) << b.error();
+    EXPECT_TRUE(b.GenerateSwitchStatement(expr)) << b.error();
 
-  EXPECT_EQ(DumpBuilder(b), R"(OpName %1 "v"
+    EXPECT_EQ(DumpBuilder(b), R"(OpName %1 "v"
 OpName %5 "a"
 OpName %7 "a_func"
 %3 = OpTypeInt 32 1
@@ -462,6 +475,7 @@ OpBranch %9
 OpReturn
 OpFunctionEnd
 )");
+  });
 }
 
 }  // namespace

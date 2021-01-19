@@ -28,6 +28,9 @@
 #include "src/transform/transform.h"
 
 namespace tint {
+
+class ProgramBuilder;
+
 namespace transform {
 
 /// Describes the format of data in a vertex buffer
@@ -163,9 +166,9 @@ class VertexPulling : public Transform {
   /// @note Users of Tint should register the transform with transform manager
   /// and invoke its Run(), instead of directly calling the transform's Run().
   /// Calling Run() directly does not perform module state cleanup operations.
-  /// @param module the source module to transform
+  /// @param program the source Program to transform
   /// @returns the transformation result
-  Output Run(ast::Module* module) override;
+  Output Run(const Program* program) override;
 
  private:
   struct Config {
@@ -183,7 +186,7 @@ class VertexPulling : public Transform {
   Config cfg;
 
   struct State {
-    State(ast::Module* in, ast::Module* out, const Config& c);
+    State(const Program* in, ProgramBuilder* out, const Config& c);
     explicit State(const State&);
     ~State();
 
@@ -263,8 +266,8 @@ class VertexPulling : public Transform {
     type::Type* GetI32Type() const;
     type::Type* GetF32Type() const;
 
-    ast::Module* const in;
-    ast::Module* const out;
+    Program const* const in;
+    ProgramBuilder* const out;
     Config const cfg;
 
     std::unordered_map<uint32_t, ast::Variable*> location_to_var;

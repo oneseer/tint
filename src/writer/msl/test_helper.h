@@ -32,13 +32,20 @@ namespace msl {
 template <typename BASE>
 class TestHelperBase : public BASE, public ast::BuilderWithModule {
  public:
-  TestHelperBase() : td(mod), gen(mod) {}
+  TestHelperBase() : td(builder) {}
   ~TestHelperBase() = default;
+
+  /// Build the program, calls `f` with the GeneratorImpl constructed with the
+  /// program.
+  template <typename F>
+  void Build(F&& f) {
+    Program program(std::move(*builder));
+    GeneratorImpl v(&program);
+    f(v);
+  }
 
   /// The type determiner
   TypeDeterminer td;
-  /// The generator
-  GeneratorImpl gen;
 };
 using TestHelper = TestHelperBase<testing::Test>;
 

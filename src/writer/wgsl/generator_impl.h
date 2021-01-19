@@ -53,8 +53,8 @@ namespace wgsl {
 class GeneratorImpl : public TextGenerator {
  public:
   /// Constructor
-  /// @param mod the module to generate
-  explicit GeneratorImpl(ast::Module* mod);
+  /// @param program the program
+  GeneratorImpl(const Program* program);
   ~GeneratorImpl();
 
   /// Generates the result data
@@ -205,7 +205,7 @@ class GeneratorImpl : public TextGenerator {
   bool EmitVariableDecorations(ast::Variable* var);
 
  private:
-  ast::Module& module_;
+  Program const* const program_;
 };
 
 }  // namespace wgsl

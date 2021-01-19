@@ -49,8 +49,8 @@ class Writer {
 
  protected:
   /// Constructor
-  /// @param module the tint module to convert
-  explicit Writer(ast::Module module);
+  /// @param program the tint program to convert
+  explicit Writer(Program* program);
 
   /// Sets the error string
   /// @param msg the error message
@@ -58,8 +58,8 @@ class Writer {
 
   /// An error message, if an error was encountered
   std::string error_;
-  /// The module being converted
-  ast::Module module_;
+  /// The program being converted
+  Program* const program_;
 };
 
 }  // namespace writer

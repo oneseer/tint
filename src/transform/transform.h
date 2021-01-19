@@ -19,8 +19,8 @@
 #include <string>
 #include <utility>
 
-#include "src/ast/module.h"
 #include "src/diagnostic/diagnostic.h"
+#include "src/program.h"
 
 namespace tint {
 namespace transform {
@@ -35,19 +35,26 @@ class Transform {
 
   /// The return type of Run()
   struct Output {
-    /// The transformed module. May be empty on error.
-    ast::Module module;
+    /// Constructor
+    Output();
+    /// Constructor
+    explicit Output(Program&&);
+    /// Constructor
+    Output(Program&&, diag::List);
+
+    /// The transformed program. May be empty on error.
+    Program program;
     /// Diagnostics raised while running the Transform.
     diag::List diagnostics;
   };
 
-  /// Runs the transform on `module`, returning the transformation result.
+  /// Runs the transform on `program`, returning the transformation result.
   /// @note Users of Tint should register the transform with transform manager
   /// and invoke its Run(), instead of directly calling the transform's Run().
   /// Calling Run() directly does not perform module state cleanup operations.
-  /// @param module the source module to transform
+  /// @param program the source Program to transform
   /// @returns the transformation result
-  virtual Output Run(ast::Module* module) = 0;
+  virtual Output Run(const Program* program) = 0;
 
  protected:
   /// Clones the function `in` adding `statements` to the beginning of the
@@ -57,7 +64,7 @@ class Transform {
   /// @param statements the statements to prepend to `in`'s body
   /// @return the cloned function
   static ast::Function* CloneWithStatementsAtStart(
-      ast::CloneContext* ctx,
+      CloneContext* ctx,
       ast::Function* in,
       ast::StatementList statements);
 };

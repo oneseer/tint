@@ -32,15 +32,20 @@ class ValidatorTestHelper : public ast::BuilderWithModule {
   ValidatorTestHelper();
   ~ValidatorTestHelper() override;
 
-  /// A handle to validator
-  /// @returns a pointer to the validator
-  ValidatorImpl* v() const { return v_.get(); }
+  /// Build the program, calls `f` with the Validator constructed with the
+  /// program.
+  template <typename F>
+  void Build(F&& f) {
+    Program program(std::move(*builder));
+    ValidatorImpl v(&program);
+    f(v);
+  }
+
   /// A handle to type_determiner
   /// @returns a pointer to the type_determiner object
   TypeDeterminer* td() const { return td_.get(); }
 
  private:
-  std::unique_ptr<ValidatorImpl> v_;
   std::unique_ptr<TypeDeterminer> td_;
 };
 

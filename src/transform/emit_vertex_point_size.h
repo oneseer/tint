@@ -32,13 +32,13 @@ class EmitVertexPointSize : public Transform {
   /// Destructor
   ~EmitVertexPointSize() override;
 
-  /// Runs the transform on `module`, returning the transformation result.
+  /// Runs the transform on `program`, returning the transformation result.
   /// @note Users of Tint should register the transform with transform manager
   /// and invoke its Run(), instead of directly calling the transform's Run().
   /// Calling Run() directly does not perform module state cleanup operations.
-  /// @param module the source module to transform
+  /// @param program the source Program to transform
   /// @returns the transformation result
-  Output Run(ast::Module* module) override;
+  Output Run(const Program* program) override;
 };
 
 }  // namespace transform

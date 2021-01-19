@@ -82,11 +82,11 @@ class Builder {
   };
 
   /// Constructor
-  /// @param mod the module to generate from
-  explicit Builder(ast::Module* mod);
+  /// @param program the program
+  explicit Builder(Program* program);
   ~Builder();
 
-  /// Generates the SPIR-V instructions for the given module
+  /// Generates the SPIR-V instructions for the given program
   /// @returns true if the SPIR-V was successfully built
   bool Build();
 
@@ -98,7 +98,7 @@ class Builder {
   /// @returns the number of uint32_t's needed to make up the results
   uint32_t total_size() const;
 
-  /// @returns the id bound for this module
+  /// @returns the id bound for this program
   uint32_t id_bound() const { return next_id_; }
 
   /// @returns the next id to be used
@@ -487,7 +487,8 @@ class Builder {
   /// automatically.
   Operand result_op();
 
-  ast::Module* mod_;
+  Program* program_;
+  type::Manager type_mgr_;
   std::string error_;
   uint32_t next_id_ = 1;
   uint32_t current_label_id_ = 0;

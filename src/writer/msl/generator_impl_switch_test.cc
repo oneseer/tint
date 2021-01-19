@@ -52,10 +52,12 @@ TEST_F(MslGeneratorImplTest, Emit_Switch) {
   body.push_back(def);
 
   auto* s = create<ast::SwitchStatement>(Expr("cond"), body);
-  gen.increment_indent();
 
-  ASSERT_TRUE(gen.EmitStatement(s)) << gen.error();
-  EXPECT_EQ(gen.result(), R"(  switch(cond) {
+  Build([&](GeneratorImpl& gen) {
+    gen.increment_indent();
+
+    ASSERT_TRUE(gen.EmitStatement(s)) << gen.error();
+    EXPECT_EQ(gen.result(), R"(  switch(cond) {
     case 5: {
       break;
     }
@@ -64,6 +66,7 @@ TEST_F(MslGeneratorImplTest, Emit_Switch) {
     }
   }
 )");
+  });
 }
 
 }  // namespace
