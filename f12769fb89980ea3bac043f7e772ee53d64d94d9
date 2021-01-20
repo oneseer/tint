@@ -33,6 +33,24 @@
       "message": "Should initialize `location_decoration` to nullptr.",
       "revId": "f12769fb89980ea3bac043f7e772ee53d64d94d9",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31a6711d_27f2bb59",
+        "filename": "src/inspector/inspector.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-01-20T15:10:18Z",
+      "side": 1,
+      "message": "location_decoration is a uint32_t, not a pointer.",
+      "parentUuid": "193672de_291d5e99",
+      "revId": "f12769fb89980ea3bac043f7e772ee53d64d94d9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
