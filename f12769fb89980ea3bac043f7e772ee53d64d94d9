@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "f12769fb89980ea3bac043f7e772ee53d64d94d9",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "193672de_291d5e99",
+        "filename": "src/inspector/inspector.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-01-20T14:19:43Z",
+      "side": 1,
+      "message": "Should initialize `location_decoration` to nullptr.",
+      "revId": "f12769fb89980ea3bac043f7e772ee53d64d94d9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
