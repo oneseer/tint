@@ -31,20 +31,24 @@ using WgslGeneratorImplTest = TestHelper;
 TEST_F(WgslGeneratorImplTest, Emit_Return) {
   auto* r = create<ast::ReturnStatement>();
 
-  gen.increment_indent();
+  Build([&](GeneratorImpl& gen) {
+    gen.increment_indent();
 
-  ASSERT_TRUE(gen.EmitStatement(r)) << gen.error();
-  EXPECT_EQ(gen.result(), "  return;\n");
+    ASSERT_TRUE(gen.EmitStatement(r)) << gen.error();
+    EXPECT_EQ(gen.result(), "  return;\n");
+  });
 }
 
 TEST_F(WgslGeneratorImplTest, Emit_ReturnWithValue) {
   auto* expr = Expr("expr");
   auto* r = create<ast::ReturnStatement>(expr);
 
-  gen.increment_indent();
+  Build([&](GeneratorImpl& gen) {
+    gen.increment_indent();
 
-  ASSERT_TRUE(gen.EmitStatement(r)) << gen.error();
-  EXPECT_EQ(gen.result(), "  return expr;\n");
+    ASSERT_TRUE(gen.EmitStatement(r)) << gen.error();
+    EXPECT_EQ(gen.result(), "  return expr;\n");
+  });
 }
 
 }  // namespace

@@ -40,7 +40,10 @@ inline std::ostream& operator<<(std::ostream& out, IntrinsicData data) {
 using MslIntrinsicTest = TestParamHelper<IntrinsicData>;
 TEST_P(MslIntrinsicTest, Emit) {
   auto param = GetParam();
-  EXPECT_EQ(gen.generate_intrinsic_name(param.intrinsic), param.msl_name);
+
+  Build([&](GeneratorImpl& gen) {
+    EXPECT_EQ(gen.generate_intrinsic_name(param.intrinsic), param.msl_name);
+  });
 }
 INSTANTIATE_TEST_SUITE_P(
     MslGeneratorImplTest,
@@ -66,7 +69,9 @@ INSTANTIATE_TEST_SUITE_P(
                     IntrinsicData{ast::Intrinsic::kSelect, "select"}));
 
 TEST_F(MslGeneratorImplTest, Intrinsic_Bad_Name) {
-  EXPECT_EQ(gen.generate_intrinsic_name(ast::Intrinsic::kNone), "");
+  Build([&](GeneratorImpl& gen) {
+    EXPECT_EQ(gen.generate_intrinsic_name(ast::Intrinsic::kNone), "");
+  });
 }
 
 TEST_F(MslGeneratorImplTest, Intrinsic_Call) {
@@ -80,9 +85,11 @@ TEST_F(MslGeneratorImplTest, Intrinsic_Call) {
 
   ASSERT_TRUE(td.DetermineResultType(call)) << td.error();
 
-  gen.increment_indent();
-  ASSERT_TRUE(gen.EmitExpression(call)) << gen.error();
-  EXPECT_EQ(gen.result(), "  dot(param1, param2)");
+  Build([&](GeneratorImpl& gen) {
+    gen.increment_indent();
+    ASSERT_TRUE(gen.EmitExpression(call)) << gen.error();
+    EXPECT_EQ(gen.result(), "  dot(param1, param2)");
+  });
 }
 
 }  // namespace

@@ -49,8 +49,9 @@ TEST_F(BuilderTest, Function_Empty) {
   auto* func = Func("a_func", {}, ty.void_, ast::StatementList{},
                     ast::FunctionDecorationList{});
 
-  ASSERT_TRUE(b.GenerateFunction(func));
-  EXPECT_EQ(DumpBuilder(b), R"(OpName %3 "a_func"
+  Build([&](spirv::Builder& b) {
+    ASSERT_TRUE(b.GenerateFunction(func));
+    EXPECT_EQ(DumpBuilder(b), R"(OpName %3 "a_func"
 %2 = OpTypeVoid
 %1 = OpTypeFunction %2
 %3 = OpFunction %2 None %1
@@ -58,6 +59,7 @@ TEST_F(BuilderTest, Function_Empty) {
 OpReturn
 OpFunctionEnd
 )");
+  });
 }
 
 TEST_F(BuilderTest, Function_Terminator_Return) {
@@ -67,8 +69,9 @@ TEST_F(BuilderTest, Function_Terminator_Return) {
                     },
                     ast::FunctionDecorationList{});
 
-  ASSERT_TRUE(b.GenerateFunction(func));
-  EXPECT_EQ(DumpBuilder(b), R"(OpName %3 "a_func"
+  Build([&](spirv::Builder& b) {
+    ASSERT_TRUE(b.GenerateFunction(func));
+    EXPECT_EQ(DumpBuilder(b), R"(OpName %3 "a_func"
 %2 = OpTypeVoid
 %1 = OpTypeFunction %2
 %3 = OpFunction %2 None %1
@@ -76,6 +79,7 @@ TEST_F(BuilderTest, Function_Terminator_Return) {
 OpReturn
 OpFunctionEnd
 )");
+  });
 }
 
 TEST_F(BuilderTest, Function_Terminator_ReturnValue) {
@@ -87,9 +91,11 @@ TEST_F(BuilderTest, Function_Terminator_ReturnValue) {
                     ast::FunctionDecorationList{});
 
   ASSERT_TRUE(td.DetermineFunction(func)) << td.error();
-  ASSERT_TRUE(b.GenerateGlobalVariable(var_a)) << b.error();
-  ASSERT_TRUE(b.GenerateFunction(func)) << b.error();
-  EXPECT_EQ(DumpBuilder(b), R"(OpName %1 "a"
+
+  Build([&](spirv::Builder& b) {
+    ASSERT_TRUE(b.GenerateGlobalVariable(var_a)) << b.error();
+    ASSERT_TRUE(b.GenerateFunction(func)) << b.error();
+    EXPECT_EQ(DumpBuilder(b), R"(OpName %1 "a"
 OpName %7 "a_func"
 %3 = OpTypeFloat 32
 %2 = OpTypePointer Private %3
@@ -103,6 +109,7 @@ OpName %7 "a_func"
 OpReturnValue %9
 OpFunctionEnd
 )");
+  });
 }
 
 TEST_F(BuilderTest, Function_Terminator_Discard) {
@@ -112,8 +119,9 @@ TEST_F(BuilderTest, Function_Terminator_Discard) {
                     },
                     ast::FunctionDecorationList{});
 
-  ASSERT_TRUE(b.GenerateFunction(func));
-  EXPECT_EQ(DumpBuilder(b), R"(OpName %3 "a_func"
+  Build([&](spirv::Builder& b) {
+    ASSERT_TRUE(b.GenerateFunction(func));
+    EXPECT_EQ(DumpBuilder(b), R"(OpName %3 "a_func"
 %2 = OpTypeVoid
 %1 = OpTypeFunction %2
 %3 = OpFunction %2 None %1
@@ -121,6 +129,7 @@ TEST_F(BuilderTest, Function_Terminator_Discard) {
 OpKill
 OpFunctionEnd
 )");
+  });
 }
 
 TEST_F(BuilderTest, Function_WithParams) {
@@ -135,8 +144,9 @@ TEST_F(BuilderTest, Function_WithParams) {
   td.RegisterVariableForTesting(func->params()[1]);
   EXPECT_TRUE(td.DetermineFunction(func));
 
-  ASSERT_TRUE(b.GenerateFunction(func));
-  EXPECT_EQ(DumpBuilder(b), R"(OpName %4 "a_func"
+  Build([&](spirv::Builder& b) {
+    ASSERT_TRUE(b.GenerateFunction(func));
+    EXPECT_EQ(DumpBuilder(b), R"(OpName %4 "a_func"
 OpName %5 "a"
 OpName %6 "b"
 %2 = OpTypeFloat 32
@@ -150,6 +160,7 @@ OpName %6 "b"
 OpReturnValue %8
 OpFunctionEnd
 )") << DumpBuilder(b);
+  });
 }
 
 TEST_F(BuilderTest, Function_WithBody) {
@@ -159,8 +170,9 @@ TEST_F(BuilderTest, Function_WithBody) {
                     },
                     ast::FunctionDecorationList{});
 
-  ASSERT_TRUE(b.GenerateFunction(func));
-  EXPECT_EQ(DumpBuilder(b), R"(OpName %3 "a_func"
+  Build([&](spirv::Builder& b) {
+    ASSERT_TRUE(b.GenerateFunction(func));
+    EXPECT_EQ(DumpBuilder(b), R"(OpName %3 "a_func"
 %2 = OpTypeVoid
 %1 = OpTypeFunction %2
 %3 = OpFunction %2 None %1
@@ -168,16 +180,19 @@ TEST_F(BuilderTest, Function_WithBody) {
 OpReturn
 OpFunctionEnd
 )");
+  });
 }
 
 TEST_F(BuilderTest, FunctionType) {
   auto* func = Func("a_func", {}, ty.void_, ast::StatementList{},
                     ast::FunctionDecorationList{});
 
-  ASSERT_TRUE(b.GenerateFunction(func));
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeVoid
+  Build([&](spirv::Builder& b) {
+    ASSERT_TRUE(b.GenerateFunction(func));
+    EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeVoid
 %1 = OpTypeFunction %2
 )");
+  });
 }
 
 TEST_F(BuilderTest, FunctionType_DeDuplicate) {
@@ -186,11 +201,13 @@ TEST_F(BuilderTest, FunctionType_DeDuplicate) {
   auto* func2 = Func("b_func", {}, ty.void_, ast::StatementList{},
                      ast::FunctionDecorationList{});
 
-  ASSERT_TRUE(b.GenerateFunction(func1));
-  ASSERT_TRUE(b.GenerateFunction(func2));
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeVoid
+  Build([&](spirv::Builder& b) {
+    ASSERT_TRUE(b.GenerateFunction(func1));
+    ASSERT_TRUE(b.GenerateFunction(func2));
+    EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeVoid
 %1 = OpTypeFunction %2
 )");
+  });
 }
 
 // https://crbug.com/tint/297
@@ -266,8 +283,9 @@ TEST_F(BuilderTest, Emit_Multiple_EntryPoint_With_Same_ModuleVar) {
 
   ASSERT_TRUE(td.Determine()) << td.error();
 
-  ASSERT_TRUE(b.Build());
-  EXPECT_EQ(DumpBuilder(b), R"(OpCapability Shader
+  Build([&](spirv::Builder& b) {
+    ASSERT_TRUE(b.Build());
+    EXPECT_EQ(DumpBuilder(b), R"(OpCapability Shader
 OpMemoryModel Logical GLSL450
 OpEntryPoint GLCompute %7 "a"
 OpEntryPoint GLCompute %17 "b"
@@ -312,6 +330,7 @@ OpStore %21 %20
 OpReturn
 OpFunctionEnd
 )");
+  });
 }
 
 }  // namespace

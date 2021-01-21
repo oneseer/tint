@@ -53,10 +53,11 @@ TEST_F(WgslGeneratorImplTest, Emit_Switch) {
   auto* cond = Expr("cond");
   auto* s = create<ast::SwitchStatement>(cond, body);
 
-  gen.increment_indent();
+  Build([&](GeneratorImpl& gen) {
+    gen.increment_indent();
 
-  ASSERT_TRUE(gen.EmitStatement(s)) << gen.error();
-  EXPECT_EQ(gen.result(), R"(  switch(cond) {
+    ASSERT_TRUE(gen.EmitStatement(s)) << gen.error();
+    EXPECT_EQ(gen.result(), R"(  switch(cond) {
     case 5: {
       break;
     }
@@ -65,6 +66,7 @@ TEST_F(WgslGeneratorImplTest, Emit_Switch) {
     }
   }
 )");
+  });
 }
 
 }  // namespace

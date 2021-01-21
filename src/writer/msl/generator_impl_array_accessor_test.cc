@@ -34,16 +34,20 @@ using MslGeneratorImplTest = TestHelper;
 TEST_F(MslGeneratorImplTest, EmitExpression_ArrayAccessor) {
   auto* expr = IndexAccessor(Expr("ary"), 5);
 
-  ASSERT_TRUE(gen.EmitExpression(expr)) << gen.error();
-  EXPECT_EQ(gen.result(), "ary[5]");
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.EmitExpression(expr)) << gen.error();
+    EXPECT_EQ(gen.result(), "ary[5]");
+  });
 }
 
 TEST_F(MslGeneratorImplTest, EmitArrayAccessor) {
   auto* expr = IndexAccessor(Expr("ary"), Expr("idx"));
 
-  ASSERT_TRUE(gen.EmitArrayAccessor(expr->As<ast::ArrayAccessorExpression>()))
-      << gen.error();
-  EXPECT_EQ(gen.result(), "ary[idx]");
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.EmitArrayAccessor(expr->As<ast::ArrayAccessorExpression>()))
+        << gen.error();
+    EXPECT_EQ(gen.result(), "ary[idx]");
+  });
 }
 
 }  // namespace

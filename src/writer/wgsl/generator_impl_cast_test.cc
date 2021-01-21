@@ -31,8 +31,10 @@ using WgslGeneratorImplTest = TestHelper;
 TEST_F(WgslGeneratorImplTest, EmitExpression_Cast) {
   auto* cast = Construct<f32>("id");
 
-  ASSERT_TRUE(gen.EmitExpression(cast)) << gen.error();
-  EXPECT_EQ(gen.result(), "f32(id)");
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.EmitExpression(cast)) << gen.error();
+    EXPECT_EQ(gen.result(), "f32(id)");
+  });
 }
 
 }  // namespace

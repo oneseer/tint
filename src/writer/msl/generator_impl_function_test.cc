@@ -63,16 +63,19 @@ TEST_F(MslGeneratorImplTest, Emit_Function) {
                     ast::FunctionDecorationList{});
 
   mod->AddFunction(func);
-  gen.increment_indent();
 
-  ASSERT_TRUE(gen.Generate()) << gen.error();
-  EXPECT_EQ(gen.result(), R"(#include <metal_stdlib>
+  Build([&](GeneratorImpl& gen) {
+    gen.increment_indent();
+
+    ASSERT_TRUE(gen.Generate()) << gen.error();
+    EXPECT_EQ(gen.result(), R"(#include <metal_stdlib>
 
   void my_func() {
     return;
   }
 
 )");
+  });
 }
 
 TEST_F(MslGeneratorImplTest, Emit_Function_Name_Collision) {
@@ -83,16 +86,19 @@ TEST_F(MslGeneratorImplTest, Emit_Function_Name_Collision) {
                     ast::FunctionDecorationList{});
 
   mod->AddFunction(func);
-  gen.increment_indent();
 
-  ASSERT_TRUE(gen.Generate()) << gen.error();
-  EXPECT_EQ(gen.result(), R"(#include <metal_stdlib>
+  Build([&](GeneratorImpl& gen) {
+    gen.increment_indent();
+
+    ASSERT_TRUE(gen.Generate()) << gen.error();
+    EXPECT_EQ(gen.result(), R"(#include <metal_stdlib>
 
   void main_tint_0() {
     return;
   }
 
 )");
+  });
 }
 
 TEST_F(MslGeneratorImplTest, Emit_Function_WithParams) {
@@ -107,16 +113,19 @@ TEST_F(MslGeneratorImplTest, Emit_Function_WithParams) {
                     ast::FunctionDecorationList{});
 
   mod->AddFunction(func);
-  gen.increment_indent();
 
-  ASSERT_TRUE(gen.Generate()) << gen.error();
-  EXPECT_EQ(gen.result(), R"(#include <metal_stdlib>
+  Build([&](GeneratorImpl& gen) {
+    gen.increment_indent();
+
+    ASSERT_TRUE(gen.Generate()) << gen.error();
+    EXPECT_EQ(gen.result(), R"(#include <metal_stdlib>
 
   void my_func(float a, int b) {
     return;
   }
 
 )");
+  });
 }
 
 TEST_F(MslGeneratorImplTest, Emit_FunctionDecoration_EntryPoint_NoReturn_Void) {
@@ -129,14 +138,16 @@ TEST_F(MslGeneratorImplTest, Emit_FunctionDecoration_EntryPoint_NoReturn_Void) {
 
   ASSERT_TRUE(td.Determine()) << td.error();
 
-  ASSERT_TRUE(gen.Generate()) << gen.error();
-  EXPECT_EQ(gen.result(), R"(#include <metal_stdlib>
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.Generate()) << gen.error();
+    EXPECT_EQ(gen.result(), R"(#include <metal_stdlib>
 
 fragment void main_tint_0() {
   return;
 }
 
 )");
+  });
 }
 
 TEST_F(MslGeneratorImplTest,
@@ -167,8 +178,9 @@ TEST_F(MslGeneratorImplTest,
 
   ASSERT_TRUE(td.Determine()) << td.error();
 
-  ASSERT_TRUE(gen.Generate()) << gen.error();
-  EXPECT_EQ(gen.result(), R"(#include <metal_stdlib>
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.Generate()) << gen.error();
+    EXPECT_EQ(gen.result(), R"(#include <metal_stdlib>
 
 struct main_in {
   float foo [[user(locn0)]];
@@ -185,6 +197,7 @@ fragment main_out main_tint_0(main_in tint_in [[stage_in]]) {
 }
 
 )");
+  });
 }
 
 TEST_F(MslGeneratorImplTest, Emit_FunctionDecoration_EntryPoint_WithInOutVars) {
@@ -214,8 +227,9 @@ TEST_F(MslGeneratorImplTest, Emit_FunctionDecoration_EntryPoint_WithInOutVars) {
 
   ASSERT_TRUE(td.Determine()) << td.error();
 
-  ASSERT_TRUE(gen.Generate()) << gen.error();
-  EXPECT_EQ(gen.result(), R"(#include <metal_stdlib>
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.Generate()) << gen.error();
+    EXPECT_EQ(gen.result(), R"(#include <metal_stdlib>
 
 struct frag_main_in {
   float foo [[user(locn0)]];
@@ -232,6 +246,7 @@ fragment frag_main_out frag_main(frag_main_in tint_in [[stage_in]]) {
 }
 
 )");
+  });
 }
 
 TEST_F(MslGeneratorImplTest,
@@ -267,8 +282,9 @@ TEST_F(MslGeneratorImplTest,
 
   ASSERT_TRUE(td.Determine()) << td.error();
 
-  ASSERT_TRUE(gen.Generate()) << gen.error();
-  EXPECT_EQ(gen.result(), R"(#include <metal_stdlib>
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.Generate()) << gen.error();
+    EXPECT_EQ(gen.result(), R"(#include <metal_stdlib>
 
 struct frag_main_out {
   float depth [[depth(any)]];
@@ -281,6 +297,7 @@ fragment frag_main_out frag_main(float4 coord [[position]]) {
 }
 
 )");
+  });
 }
 
 TEST_F(MslGeneratorImplTest, Emit_FunctionDecoration_EntryPoint_With_Uniform) {
@@ -310,8 +327,9 @@ TEST_F(MslGeneratorImplTest, Emit_FunctionDecoration_EntryPoint_With_Uniform) {
 
   ASSERT_TRUE(td.Determine()) << td.error();
 
-  ASSERT_TRUE(gen.Generate()) << gen.error();
-  EXPECT_EQ(gen.result(), R"(#include <metal_stdlib>
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.Generate()) << gen.error();
+    EXPECT_EQ(gen.result(), R"(#include <metal_stdlib>
 
 fragment void frag_main(constant float4& coord [[buffer(0)]]) {
   float v = coord.x;
@@ -319,6 +337,7 @@ fragment void frag_main(constant float4& coord [[buffer(0)]]) {
 }
 
 )");
+  });
 }
 
 TEST_F(MslGeneratorImplTest,
@@ -358,8 +377,10 @@ TEST_F(MslGeneratorImplTest,
   mod->AddFunction(func);
 
   ASSERT_TRUE(td.Determine()) << td.error();
-  ASSERT_TRUE(gen.Generate()) << gen.error();
-  EXPECT_EQ(gen.result(), R"(#include <metal_stdlib>
+
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.Generate()) << gen.error();
+    EXPECT_EQ(gen.result(), R"(#include <metal_stdlib>
 
 struct Data {
   int a;
@@ -372,6 +393,7 @@ fragment void frag_main(device Data& coord [[buffer(0)]]) {
 }
 
 )");
+  });
 }
 
 TEST_F(MslGeneratorImplTest,
@@ -410,8 +432,9 @@ TEST_F(MslGeneratorImplTest,
 
   ASSERT_TRUE(td.Determine()) << td.error();
 
-  ASSERT_TRUE(gen.Generate()) << gen.error();
-  EXPECT_EQ(gen.result(), R"(#include <metal_stdlib>
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.Generate()) << gen.error();
+    EXPECT_EQ(gen.result(), R"(#include <metal_stdlib>
 
 struct Data {
   int a;
@@ -424,6 +447,7 @@ fragment void frag_main(const device Data& coord [[buffer(0)]]) {
 }
 
 )");
+  });
 }
 
 TEST_F(
@@ -475,8 +499,9 @@ TEST_F(
 
   ASSERT_TRUE(td.Determine()) << td.error();
 
-  ASSERT_TRUE(gen.Generate()) << gen.error();
-  EXPECT_EQ(gen.result(), R"(#include <metal_stdlib>
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.Generate()) << gen.error();
+    EXPECT_EQ(gen.result(), R"(#include <metal_stdlib>
 
 struct ep_1_in {
   float foo [[user(locn0)]];
@@ -500,6 +525,7 @@ fragment ep_1_out ep_1(ep_1_in tint_in [[stage_in]]) {
 }
 
 )");
+  });
 }
 
 TEST_F(MslGeneratorImplTest,
@@ -538,8 +564,9 @@ TEST_F(MslGeneratorImplTest,
 
   ASSERT_TRUE(td.Determine()) << td.error();
 
-  ASSERT_TRUE(gen.Generate()) << gen.error();
-  EXPECT_EQ(gen.result(), R"(#include <metal_stdlib>
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.Generate()) << gen.error();
+    EXPECT_EQ(gen.result(), R"(#include <metal_stdlib>
 
 struct ep_1_out {
   float depth [[depth(any)]];
@@ -556,6 +583,7 @@ fragment ep_1_out ep_1() {
 }
 
 )");
+  });
 }
 
 TEST_F(
@@ -603,8 +631,10 @@ TEST_F(
   mod->AddFunction(func_1);
 
   ASSERT_TRUE(td.Determine()) << td.error();
-  ASSERT_TRUE(gen.Generate()) << gen.error();
-  EXPECT_EQ(gen.result(), R"(#include <metal_stdlib>
+
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.Generate()) << gen.error();
+    EXPECT_EQ(gen.result(), R"(#include <metal_stdlib>
 
 struct ep_1_out {
   float depth [[depth(any)]];
@@ -622,6 +652,7 @@ fragment ep_1_out ep_1(float4 coord [[position]]) {
 }
 
 )");
+  });
 }
 
 TEST_F(MslGeneratorImplTest,
@@ -664,8 +695,10 @@ TEST_F(MslGeneratorImplTest,
   mod->AddFunction(func);
 
   ASSERT_TRUE(td.Determine()) << td.error();
-  ASSERT_TRUE(gen.Generate()) << gen.error();
-  EXPECT_EQ(gen.result(), R"(#include <metal_stdlib>
+
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.Generate()) << gen.error();
+    EXPECT_EQ(gen.result(), R"(#include <metal_stdlib>
 
 float sub_func(constant float4& coord, float param) {
   return coord.x;
@@ -677,6 +710,7 @@ fragment void frag_main(constant float4& coord [[buffer(0)]]) {
 }
 
 )");
+  });
 }
 
 TEST_F(MslGeneratorImplTest,
@@ -726,8 +760,9 @@ TEST_F(MslGeneratorImplTest,
 
   ASSERT_TRUE(td.Determine()) << td.error();
 
-  ASSERT_TRUE(gen.Generate()) << gen.error();
-  EXPECT_EQ(gen.result(), R"(#include <metal_stdlib>
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.Generate()) << gen.error();
+    EXPECT_EQ(gen.result(), R"(#include <metal_stdlib>
 
 struct Data {
   int a;
@@ -744,6 +779,7 @@ fragment void frag_main(device Data& coord [[buffer(0)]]) {
 }
 
 )");
+  });
 }
 
 TEST_F(MslGeneratorImplTest,
@@ -796,8 +832,9 @@ TEST_F(MslGeneratorImplTest,
 
   ASSERT_TRUE(td.Determine()) << td.error();
 
-  ASSERT_TRUE(gen.Generate()) << gen.error();
-  EXPECT_EQ(gen.result(), R"(#include <metal_stdlib>
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.Generate()) << gen.error();
+    EXPECT_EQ(gen.result(), R"(#include <metal_stdlib>
 
 struct Data {
   int a;
@@ -814,6 +851,7 @@ fragment void frag_main(const device Data& coord [[buffer(0)]]) {
 }
 
 )");
+  });
 }
 
 TEST_F(MslGeneratorImplTest,
@@ -846,8 +884,10 @@ TEST_F(MslGeneratorImplTest,
   mod->AddFunction(func_1);
 
   ASSERT_TRUE(td.Determine()) << td.error();
-  ASSERT_TRUE(gen.Generate()) << gen.error();
-  EXPECT_EQ(gen.result(), R"(#include <metal_stdlib>
+
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.Generate()) << gen.error();
+    EXPECT_EQ(gen.result(), R"(#include <metal_stdlib>
 
 struct ep_1_out {
   float bar [[color(1)]];
@@ -863,6 +903,7 @@ fragment ep_1_out ep_1() {
 }
 
 )");
+  });
 }
 
 TEST_F(MslGeneratorImplTest,
@@ -875,14 +916,16 @@ TEST_F(MslGeneratorImplTest,
 
   mod->AddFunction(func);
 
-  ASSERT_TRUE(gen.Generate()) << gen.error();
-  EXPECT_EQ(gen.result(), R"(#include <metal_stdlib>
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.Generate()) << gen.error();
+    EXPECT_EQ(gen.result(), R"(#include <metal_stdlib>
 
 kernel void main_tint_0() {
   return;
 }
 
 )");
+  });
 }
 
 TEST_F(MslGeneratorImplTest, Emit_Function_WithArrayParams) {
@@ -896,16 +939,19 @@ TEST_F(MslGeneratorImplTest, Emit_Function_WithArrayParams) {
                     ast::FunctionDecorationList{});
 
   mod->AddFunction(func);
-  gen.increment_indent();
 
-  ASSERT_TRUE(gen.Generate()) << gen.error();
-  EXPECT_EQ(gen.result(), R"(#include <metal_stdlib>
+  Build([&](GeneratorImpl& gen) {
+    gen.increment_indent();
+
+    ASSERT_TRUE(gen.Generate()) << gen.error();
+    EXPECT_EQ(gen.result(), R"(#include <metal_stdlib>
 
   void my_func(float a[5]) {
     return;
   }
 
 )");
+  });
 }
 
 // https://crbug.com/tint/297
@@ -977,8 +1023,9 @@ TEST_F(MslGeneratorImplTest,
 
   ASSERT_TRUE(td.Determine()) << td.error();
 
-  ASSERT_TRUE(gen.Generate()) << gen.error();
-  EXPECT_EQ(gen.result(), R"(#include <metal_stdlib>
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.Generate()) << gen.error();
+    EXPECT_EQ(gen.result(), R"(#include <metal_stdlib>
 
 struct Data {
   float d;
@@ -995,6 +1042,7 @@ kernel void b(device Data& data [[buffer(0)]]) {
 }
 
 )");
+  });
 }
 
 }  // namespace

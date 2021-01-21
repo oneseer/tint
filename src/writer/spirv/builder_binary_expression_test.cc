@@ -61,16 +61,19 @@ TEST_P(BinaryArithSignedIntegerTest, Scalar) {
 
   ASSERT_TRUE(td.DetermineResultType(expr)) << td.error();
 
-  b.push_function(Function{});
+  Build([&](spirv::Builder& b) {
+    b.push_function(Function{});
 
-  EXPECT_EQ(b.GenerateBinaryExpression(expr), 4u) << b.error();
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%1 = OpTypeInt 32 1
+    EXPECT_EQ(b.GenerateBinaryExpression(expr), 4u) << b.error();
+    EXPECT_EQ(DumpInstructions(b.types()), R"(%1 = OpTypeInt 32 1
 %2 = OpConstant %1 3
 %3 = OpConstant %1 4
 )");
-  EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()),
-            "%4 = " + param.name + " %1 %2 %3\n");
+    EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()),
+              "%4 = " + param.name + " %1 %2 %3\n");
+  });
 }
+
 TEST_P(BinaryArithSignedIntegerTest, Vector) {
   auto param = GetParam();
 
@@ -81,16 +84,18 @@ TEST_P(BinaryArithSignedIntegerTest, Vector) {
 
   ASSERT_TRUE(td.DetermineResultType(expr)) << td.error();
 
-  b.push_function(Function{});
+  Build([&](spirv::Builder& b) {
+    b.push_function(Function{});
 
-  EXPECT_EQ(b.GenerateBinaryExpression(expr), 5u) << b.error();
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeInt 32 1
+    EXPECT_EQ(b.GenerateBinaryExpression(expr), 5u) << b.error();
+    EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeInt 32 1
 %1 = OpTypeVector %2 3
 %3 = OpConstant %2 1
 %4 = OpConstantComposite %1 %3 %3 %3
 )");
-  EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()),
-            "%5 = " + param.name + " %1 %4 %4\n");
+    EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()),
+              "%5 = " + param.name + " %1 %4 %4\n");
+  });
 }
 TEST_P(BinaryArithSignedIntegerTest, Scalar_Loads) {
   auto param = GetParam();
@@ -102,24 +107,26 @@ TEST_P(BinaryArithSignedIntegerTest, Scalar_Loads) {
   td.RegisterVariableForTesting(var);
   EXPECT_TRUE(td.DetermineResultType(expr)) << td.error();
 
-  b.push_function(Function{});
-  EXPECT_TRUE(b.GenerateFunctionVariable(var)) << b.error();
-  EXPECT_EQ(b.GenerateBinaryExpression(expr), 7u) << b.error();
-  ASSERT_FALSE(b.has_error()) << b.error();
+  Build([&](spirv::Builder& b) {
+    b.push_function(Function{});
+    EXPECT_TRUE(b.GenerateFunctionVariable(var)) << b.error();
+    EXPECT_EQ(b.GenerateBinaryExpression(expr), 7u) << b.error();
+    ASSERT_FALSE(b.has_error()) << b.error();
 
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%3 = OpTypeInt 32 1
+    EXPECT_EQ(DumpInstructions(b.types()), R"(%3 = OpTypeInt 32 1
 %2 = OpTypePointer Function %3
 %4 = OpConstantNull %3
 )");
-  EXPECT_EQ(DumpInstructions(b.functions()[0].variables()),
-            R"(%1 = OpVariable %2 Function %4
+    EXPECT_EQ(DumpInstructions(b.functions()[0].variables()),
+              R"(%1 = OpVariable %2 Function %4
 )");
-  EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()),
-            R"(%5 = OpLoad %3 %1
+    EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()),
+              R"(%5 = OpLoad %3 %1
 %6 = OpLoad %3 %1
 %7 = )" + param.name +
-                R"( %3 %5 %6
+                  R"( %3 %5 %6
 )");
+  });
 }
 INSTANTIATE_TEST_SUITE_P(
     BuilderTest,
@@ -147,15 +154,17 @@ TEST_P(BinaryArithUnsignedIntegerTest, Scalar) {
 
   ASSERT_TRUE(td.DetermineResultType(expr)) << td.error();
 
-  b.push_function(Function{});
+  Build([&](spirv::Builder& b) {
+    b.push_function(Function{});
 
-  EXPECT_EQ(b.GenerateBinaryExpression(expr), 4u) << b.error();
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%1 = OpTypeInt 32 0
+    EXPECT_EQ(b.GenerateBinaryExpression(expr), 4u) << b.error();
+    EXPECT_EQ(DumpInstructions(b.types()), R"(%1 = OpTypeInt 32 0
 %2 = OpConstant %1 3
 %3 = OpConstant %1 4
 )");
-  EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()),
-            "%4 = " + param.name + " %1 %2 %3\n");
+    EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()),
+              "%4 = " + param.name + " %1 %2 %3\n");
+  });
 }
 TEST_P(BinaryArithUnsignedIntegerTest, Vector) {
   auto param = GetParam();
@@ -167,16 +176,18 @@ TEST_P(BinaryArithUnsignedIntegerTest, Vector) {
 
   ASSERT_TRUE(td.DetermineResultType(expr)) << td.error();
 
-  b.push_function(Function{});
+  Build([&](spirv::Builder& b) {
+    b.push_function(Function{});
 
-  EXPECT_EQ(b.GenerateBinaryExpression(expr), 5u) << b.error();
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeInt 32 0
+    EXPECT_EQ(b.GenerateBinaryExpression(expr), 5u) << b.error();
+    EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeInt 32 0
 %1 = OpTypeVector %2 3
 %3 = OpConstant %2 1
 %4 = OpConstantComposite %1 %3 %3 %3
 )");
-  EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()),
-            "%5 = " + param.name + " %1 %4 %4\n");
+    EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()),
+              "%5 = " + param.name + " %1 %4 %4\n");
+  });
 }
 INSTANTIATE_TEST_SUITE_P(
     BuilderTest,
@@ -203,15 +214,17 @@ TEST_P(BinaryArithFloatTest, Scalar) {
   auto* expr = create<ast::BinaryExpression>(param.op, lhs, rhs);
 
   ASSERT_TRUE(td.DetermineResultType(expr)) << td.error();
-  b.push_function(Function{});
+  Build([&](spirv::Builder& b) {
+    b.push_function(Function{});
 
-  EXPECT_EQ(b.GenerateBinaryExpression(expr), 4u) << b.error();
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%1 = OpTypeFloat 32
+    EXPECT_EQ(b.GenerateBinaryExpression(expr), 4u) << b.error();
+    EXPECT_EQ(DumpInstructions(b.types()), R"(%1 = OpTypeFloat 32
 %2 = OpConstant %1 3.20000005
 %3 = OpConstant %1 4.5
 )");
-  EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()),
-            "%4 = " + param.name + " %1 %2 %3\n");
+    EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()),
+              "%4 = " + param.name + " %1 %2 %3\n");
+  });
 }
 
 TEST_P(BinaryArithFloatTest, Vector) {
@@ -224,16 +237,18 @@ TEST_P(BinaryArithFloatTest, Vector) {
 
   ASSERT_TRUE(td.DetermineResultType(expr)) << td.error();
 
-  b.push_function(Function{});
+  Build([&](spirv::Builder& b) {
+    b.push_function(Function{});
 
-  EXPECT_EQ(b.GenerateBinaryExpression(expr), 5u) << b.error();
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeFloat 32
+    EXPECT_EQ(b.GenerateBinaryExpression(expr), 5u) << b.error();
+    EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeFloat 32
 %1 = OpTypeVector %2 3
 %3 = OpConstant %2 1
 %4 = OpConstantComposite %1 %3 %3 %3
 )");
-  EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()),
-            "%5 = " + param.name + " %1 %4 %4\n");
+    EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()),
+              "%5 = " + param.name + " %1 %4 %4\n");
+  });
 }
 INSTANTIATE_TEST_SUITE_P(
     BuilderTest,
@@ -255,16 +270,18 @@ TEST_P(BinaryCompareUnsignedIntegerTest, Scalar) {
 
   ASSERT_TRUE(td.DetermineResultType(expr)) << td.error();
 
-  b.push_function(Function{});
+  Build([&](spirv::Builder& b) {
+    b.push_function(Function{});
 
-  EXPECT_EQ(b.GenerateBinaryExpression(expr), 4u) << b.error();
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%1 = OpTypeInt 32 0
+    EXPECT_EQ(b.GenerateBinaryExpression(expr), 4u) << b.error();
+    EXPECT_EQ(DumpInstructions(b.types()), R"(%1 = OpTypeInt 32 0
 %2 = OpConstant %1 3
 %3 = OpConstant %1 4
 %5 = OpTypeBool
 )");
-  EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()),
-            "%4 = " + param.name + " %5 %2 %3\n");
+    EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()),
+              "%4 = " + param.name + " %5 %2 %3\n");
+  });
 }
 
 TEST_P(BinaryCompareUnsignedIntegerTest, Vector) {
@@ -277,18 +294,20 @@ TEST_P(BinaryCompareUnsignedIntegerTest, Vector) {
 
   ASSERT_TRUE(td.DetermineResultType(expr)) << td.error();
 
-  b.push_function(Function{});
+  Build([&](spirv::Builder& b) {
+    b.push_function(Function{});
 
-  EXPECT_EQ(b.GenerateBinaryExpression(expr), 5u) << b.error();
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeInt 32 0
+    EXPECT_EQ(b.GenerateBinaryExpression(expr), 5u) << b.error();
+    EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeInt 32 0
 %1 = OpTypeVector %2 3
 %3 = OpConstant %2 1
 %4 = OpConstantComposite %1 %3 %3 %3
 %7 = OpTypeBool
 %6 = OpTypeVector %7 3
 )");
-  EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()),
-            "%5 = " + param.name + " %6 %4 %4\n");
+    EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()),
+              "%5 = " + param.name + " %6 %4 %4\n");
+  });
 }
 INSTANTIATE_TEST_SUITE_P(
     BuilderTest,
@@ -312,16 +331,18 @@ TEST_P(BinaryCompareSignedIntegerTest, Scalar) {
 
   ASSERT_TRUE(td.DetermineResultType(expr)) << td.error();
 
-  b.push_function(Function{});
+  Build([&](spirv::Builder& b) {
+    b.push_function(Function{});
 
-  EXPECT_EQ(b.GenerateBinaryExpression(expr), 4u) << b.error();
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%1 = OpTypeInt 32 1
+    EXPECT_EQ(b.GenerateBinaryExpression(expr), 4u) << b.error();
+    EXPECT_EQ(DumpInstructions(b.types()), R"(%1 = OpTypeInt 32 1
 %2 = OpConstant %1 3
 %3 = OpConstant %1 4
 %5 = OpTypeBool
 )");
-  EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()),
-            "%4 = " + param.name + " %5 %2 %3\n");
+    EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()),
+              "%4 = " + param.name + " %5 %2 %3\n");
+  });
 }
 
 TEST_P(BinaryCompareSignedIntegerTest, Vector) {
@@ -334,18 +355,20 @@ TEST_P(BinaryCompareSignedIntegerTest, Vector) {
 
   ASSERT_TRUE(td.DetermineResultType(expr)) << td.error();
 
-  b.push_function(Function{});
+  Build([&](spirv::Builder& b) {
+    b.push_function(Function{});
 
-  EXPECT_EQ(b.GenerateBinaryExpression(expr), 5u) << b.error();
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeInt 32 1
+    EXPECT_EQ(b.GenerateBinaryExpression(expr), 5u) << b.error();
+    EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeInt 32 1
 %1 = OpTypeVector %2 3
 %3 = OpConstant %2 1
 %4 = OpConstantComposite %1 %3 %3 %3
 %7 = OpTypeBool
 %6 = OpTypeVector %7 3
 )");
-  EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()),
-            "%5 = " + param.name + " %6 %4 %4\n");
+    EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()),
+              "%5 = " + param.name + " %6 %4 %4\n");
+  });
 }
 INSTANTIATE_TEST_SUITE_P(
     BuilderTest,
@@ -369,16 +392,18 @@ TEST_P(BinaryCompareFloatTest, Scalar) {
 
   ASSERT_TRUE(td.DetermineResultType(expr)) << td.error();
 
-  b.push_function(Function{});
+  Build([&](spirv::Builder& b) {
+    b.push_function(Function{});
 
-  EXPECT_EQ(b.GenerateBinaryExpression(expr), 4u) << b.error();
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%1 = OpTypeFloat 32
+    EXPECT_EQ(b.GenerateBinaryExpression(expr), 4u) << b.error();
+    EXPECT_EQ(DumpInstructions(b.types()), R"(%1 = OpTypeFloat 32
 %2 = OpConstant %1 3.20000005
 %3 = OpConstant %1 4.5
 %5 = OpTypeBool
 )");
-  EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()),
-            "%4 = " + param.name + " %5 %2 %3\n");
+    EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()),
+              "%4 = " + param.name + " %5 %2 %3\n");
+  });
 }
 
 TEST_P(BinaryCompareFloatTest, Vector) {
@@ -391,18 +416,20 @@ TEST_P(BinaryCompareFloatTest, Vector) {
 
   ASSERT_TRUE(td.DetermineResultType(expr)) << td.error();
 
-  b.push_function(Function{});
+  Build([&](spirv::Builder& b) {
+    b.push_function(Function{});
 
-  EXPECT_EQ(b.GenerateBinaryExpression(expr), 5u) << b.error();
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeFloat 32
+    EXPECT_EQ(b.GenerateBinaryExpression(expr), 5u) << b.error();
+    EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeFloat 32
 %1 = OpTypeVector %2 3
 %3 = OpConstant %2 1
 %4 = OpConstantComposite %1 %3 %3 %3
 %7 = OpTypeBool
 %6 = OpTypeVector %7 3
 )");
-  EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()),
-            "%5 = " + param.name + " %6 %4 %4\n");
+    EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()),
+              "%5 = " + param.name + " %6 %4 %4\n");
+  });
 }
 INSTANTIATE_TEST_SUITE_P(
     BuilderTest,
@@ -424,16 +451,19 @@ TEST_F(BuilderTest, Binary_Multiply_VectorScalar) {
 
   ASSERT_TRUE(td.DetermineResultType(expr)) << td.error();
 
-  b.push_function(Function{});
+  Build([&](spirv::Builder& b) {
+    b.push_function(Function{});
 
-  EXPECT_EQ(b.GenerateBinaryExpression(expr), 5u) << b.error();
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeFloat 32
+    EXPECT_EQ(b.GenerateBinaryExpression(expr), 5u) << b.error();
+    EXPECT_EQ(DumpInstructions(b.types()),
+              R"(%2 = OpTypeFloat 32
 %1 = OpTypeVector %2 3
 %3 = OpConstant %2 1
 %4 = OpConstantComposite %1 %3 %3 %3
 )");
-  EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()),
-            "%5 = OpVectorTimesScalar %1 %4 %3\n");
+    EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()),
+              "%5 = OpVectorTimesScalar %1 %4 %3\n");
+  });
 }
 
 TEST_F(BuilderTest, Binary_Multiply_ScalarVector) {
@@ -445,16 +475,19 @@ TEST_F(BuilderTest, Binary_Multiply_ScalarVector) {
 
   ASSERT_TRUE(td.DetermineResultType(expr)) << td.error();
 
-  b.push_function(Function{});
+  Build([&](spirv::Builder& b) {
+    b.push_function(Function{});
 
-  EXPECT_EQ(b.GenerateBinaryExpression(expr), 5u) << b.error();
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%1 = OpTypeFloat 32
+    EXPECT_EQ(b.GenerateBinaryExpression(expr), 5u) << b.error();
+    EXPECT_EQ(DumpInstructions(b.types()),
+              R"(%1 = OpTypeFloat 32
 %2 = OpConstant %1 1
 %3 = OpTypeVector %1 3
 %4 = OpConstantComposite %3 %2 %2 %2
 )");
-  EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()),
-            "%5 = OpVectorTimesScalar %3 %4 %2\n");
+    EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()),
+              "%5 = OpVectorTimesScalar %3 %4 %2\n");
+  });
 }
 
 TEST_F(BuilderTest, Binary_Multiply_MatrixScalar) {
@@ -465,21 +498,24 @@ TEST_F(BuilderTest, Binary_Multiply_MatrixScalar) {
                                              Expr("mat"), Expr(1.f));
   ASSERT_TRUE(td.DetermineResultType(expr)) << td.error();
 
-  b.push_function(Function{});
-  ASSERT_TRUE(b.GenerateGlobalVariable(var)) << b.error();
+  Build([&](spirv::Builder& b) {
+    b.push_function(Function{});
+    ASSERT_TRUE(b.GenerateGlobalVariable(var)) << b.error();
 
-  EXPECT_EQ(b.GenerateBinaryExpression(expr), 8u) << b.error();
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%5 = OpTypeFloat 32
+    EXPECT_EQ(b.GenerateBinaryExpression(expr), 8u) << b.error();
+    EXPECT_EQ(DumpInstructions(b.types()),
+              R"(%5 = OpTypeFloat 32
 %4 = OpTypeVector %5 3
 %3 = OpTypeMatrix %4 3
 %2 = OpTypePointer Function %3
 %1 = OpVariable %2 Function
 %7 = OpConstant %5 1
 )");
-  EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()),
-            R"(%6 = OpLoad %3 %1
+    EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()),
+              R"(%6 = OpLoad %3 %1
 %8 = OpMatrixTimesScalar %3 %6 %7
 )");
+  });
 }
 
 TEST_F(BuilderTest, Binary_Multiply_ScalarMatrix) {
@@ -491,21 +527,24 @@ TEST_F(BuilderTest, Binary_Multiply_ScalarMatrix) {
 
   ASSERT_TRUE(td.DetermineResultType(expr)) << td.error();
 
-  b.push_function(Function{});
-  ASSERT_TRUE(b.GenerateGlobalVariable(var)) << b.error();
+  Build([&](spirv::Builder& b) {
+    b.push_function(Function{});
+    ASSERT_TRUE(b.GenerateGlobalVariable(var)) << b.error();
 
-  EXPECT_EQ(b.GenerateBinaryExpression(expr), 8u) << b.error();
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%5 = OpTypeFloat 32
+    EXPECT_EQ(b.GenerateBinaryExpression(expr), 8u) << b.error();
+    EXPECT_EQ(DumpInstructions(b.types()),
+              R"(%5 = OpTypeFloat 32
 %4 = OpTypeVector %5 3
 %3 = OpTypeMatrix %4 3
 %2 = OpTypePointer Function %3
 %1 = OpVariable %2 Function
 %6 = OpConstant %5 1
 )");
-  EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()),
-            R"(%7 = OpLoad %3 %1
+    EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()),
+              R"(%7 = OpLoad %3 %1
 %8 = OpMatrixTimesScalar %3 %7 %6
 )");
+  });
 }
 
 TEST_F(BuilderTest, Binary_Multiply_MatrixVector) {
@@ -519,11 +558,13 @@ TEST_F(BuilderTest, Binary_Multiply_MatrixVector) {
 
   ASSERT_TRUE(td.DetermineResultType(expr)) << td.error();
 
-  b.push_function(Function{});
-  ASSERT_TRUE(b.GenerateGlobalVariable(var)) << b.error();
+  Build([&](spirv::Builder& b) {
+    b.push_function(Function{});
+    ASSERT_TRUE(b.GenerateGlobalVariable(var)) << b.error();
 
-  EXPECT_EQ(b.GenerateBinaryExpression(expr), 9u) << b.error();
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%5 = OpTypeFloat 32
+    EXPECT_EQ(b.GenerateBinaryExpression(expr), 9u) << b.error();
+    EXPECT_EQ(DumpInstructions(b.types()),
+              R"(%5 = OpTypeFloat 32
 %4 = OpTypeVector %5 3
 %3 = OpTypeMatrix %4 3
 %2 = OpTypePointer Function %3
@@ -531,10 +572,11 @@ TEST_F(BuilderTest, Binary_Multiply_MatrixVector) {
 %7 = OpConstant %5 1
 %8 = OpConstantComposite %4 %7 %7 %7
 )");
-  EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()),
-            R"(%6 = OpLoad %3 %1
+    EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()),
+              R"(%6 = OpLoad %3 %1
 %9 = OpMatrixTimesVector %4 %6 %8
 )");
+  });
 }
 
 TEST_F(BuilderTest, Binary_Multiply_VectorMatrix) {
@@ -548,11 +590,13 @@ TEST_F(BuilderTest, Binary_Multiply_VectorMatrix) {
 
   ASSERT_TRUE(td.DetermineResultType(expr)) << td.error();
 
-  b.push_function(Function{});
-  ASSERT_TRUE(b.GenerateGlobalVariable(var)) << b.error();
+  Build([&](spirv::Builder& b) {
+    b.push_function(Function{});
+    ASSERT_TRUE(b.GenerateGlobalVariable(var)) << b.error();
 
-  EXPECT_EQ(b.GenerateBinaryExpression(expr), 9u) << b.error();
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%5 = OpTypeFloat 32
+    EXPECT_EQ(b.GenerateBinaryExpression(expr), 9u) << b.error();
+    EXPECT_EQ(DumpInstructions(b.types()),
+              R"(%5 = OpTypeFloat 32
 %4 = OpTypeVector %5 3
 %3 = OpTypeMatrix %4 3
 %2 = OpTypePointer Function %3
@@ -560,10 +604,11 @@ TEST_F(BuilderTest, Binary_Multiply_VectorMatrix) {
 %6 = OpConstant %5 1
 %7 = OpConstantComposite %4 %6 %6 %6
 )");
-  EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()),
-            R"(%8 = OpLoad %3 %1
+    EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()),
+              R"(%8 = OpLoad %3 %1
 %9 = OpVectorTimesMatrix %4 %7 %8
 )");
+  });
 }
 
 TEST_F(BuilderTest, Binary_Multiply_MatrixMatrix) {
@@ -575,21 +620,24 @@ TEST_F(BuilderTest, Binary_Multiply_MatrixMatrix) {
 
   ASSERT_TRUE(td.DetermineResultType(expr)) << td.error();
 
-  b.push_function(Function{});
-  ASSERT_TRUE(b.GenerateGlobalVariable(var)) << b.error();
+  Build([&](spirv::Builder& b) {
+    b.push_function(Function{});
+    ASSERT_TRUE(b.GenerateGlobalVariable(var)) << b.error();
 
-  EXPECT_EQ(b.GenerateBinaryExpression(expr), 8u) << b.error();
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%5 = OpTypeFloat 32
+    EXPECT_EQ(b.GenerateBinaryExpression(expr), 8u) << b.error();
+    EXPECT_EQ(DumpInstructions(b.types()),
+              R"(%5 = OpTypeFloat 32
 %4 = OpTypeVector %5 3
 %3 = OpTypeMatrix %4 3
 %2 = OpTypePointer Function %3
 %1 = OpVariable %2 Function
 )");
-  EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()),
-            R"(%6 = OpLoad %3 %1
+    EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()),
+              R"(%6 = OpLoad %3 %1
 %7 = OpLoad %3 %1
 %8 = OpMatrixTimesMatrix %3 %6 %7
 )");
+  });
 }
 
 TEST_F(BuilderTest, Binary_LogicalAnd) {
@@ -604,19 +652,21 @@ TEST_F(BuilderTest, Binary_LogicalAnd) {
 
   ASSERT_TRUE(td.DetermineResultType(expr)) << td.error();
 
-  b.push_function(Function{});
-  b.GenerateLabel(b.next_id());
+  Build([&](spirv::Builder& b) {
+    b.push_function(Function{});
+    b.GenerateLabel(b.next_id());
 
-  EXPECT_EQ(b.GenerateBinaryExpression(expr), 12u) << b.error();
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeInt 32 1
+    EXPECT_EQ(b.GenerateBinaryExpression(expr), 12u) << b.error();
+    EXPECT_EQ(DumpInstructions(b.types()),
+              R"(%2 = OpTypeInt 32 1
 %3 = OpConstant %2 1
 %4 = OpConstant %2 2
 %6 = OpTypeBool
 %9 = OpConstant %2 3
 %10 = OpConstant %2 4
 )");
-  EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()),
-            R"(%1 = OpLabel
+    EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()),
+              R"(%1 = OpLabel
 %5 = OpIEqual %6 %3 %4
 OpSelectionMerge %7 None
 OpBranchConditional %5 %8 %7
@@ -626,6 +676,7 @@ OpBranch %7
 %7 = OpLabel
 %12 = OpPhi %6 %5 %1 %11 %8
 )");
+  });
 }
 
 TEST_F(BuilderTest, Binary_LogicalAnd_WithLoads) {
@@ -642,22 +693,23 @@ TEST_F(BuilderTest, Binary_LogicalAnd_WithLoads) {
 
   ASSERT_TRUE(td.DetermineResultType(expr)) << td.error();
 
-  b.push_function(Function{});
-  b.GenerateLabel(b.next_id());
+  Build([&](spirv::Builder& b) {
+    b.push_function(Function{});
+    b.GenerateLabel(b.next_id());
 
-  ASSERT_TRUE(b.GenerateGlobalVariable(a_var)) << b.error();
-  ASSERT_TRUE(b.GenerateGlobalVariable(b_var)) << b.error();
+    ASSERT_TRUE(b.GenerateGlobalVariable(a_var)) << b.error();
+    ASSERT_TRUE(b.GenerateGlobalVariable(b_var)) << b.error();
 
-  EXPECT_EQ(b.GenerateBinaryExpression(expr), 12u) << b.error();
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeBool
+    EXPECT_EQ(b.GenerateBinaryExpression(expr), 12u) << b.error();
+    EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeBool
 %3 = OpConstantTrue %2
 %5 = OpTypePointer Function %2
 %4 = OpVariable %5 Function %3
 %6 = OpConstantFalse %2
 %7 = OpVariable %5 Function %6
 )");
-  EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()),
-            R"(%1 = OpLabel
+    EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()),
+              R"(%1 = OpLabel
 %8 = OpLoad %2 %4
 OpSelectionMerge %9 None
 OpBranchConditional %8 %10 %9
@@ -667,6 +719,7 @@ OpBranch %9
 %9 = OpLabel
 %12 = OpPhi %2 %8 %1 %11 %10
 )");
+  });
 }
 
 TEST_F(BuilderTest, Binary_logicalOr_Nested_LogicalAnd) {
@@ -682,16 +735,17 @@ TEST_F(BuilderTest, Binary_logicalOr_Nested_LogicalAnd) {
 
   ASSERT_TRUE(td.DetermineResultType(expr)) << td.error();
 
-  b.push_function(Function{});
-  b.GenerateLabel(b.next_id());
+  Build([&](spirv::Builder& b) {
+    b.push_function(Function{});
+    b.GenerateLabel(b.next_id());
 
-  EXPECT_EQ(b.GenerateBinaryExpression(expr), 10u) << b.error();
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeBool
+    EXPECT_EQ(b.GenerateBinaryExpression(expr), 10u) << b.error();
+    EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeBool
 %3 = OpConstantTrue %2
 %8 = OpConstantFalse %2
 )");
-  EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()),
-            R"(%1 = OpLabel
+    EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()),
+              R"(%1 = OpLabel
 OpSelectionMerge %4 None
 OpBranchConditional %3 %4 %5
 %5 = OpLabel
@@ -705,6 +759,7 @@ OpBranch %4
 %4 = OpLabel
 %10 = OpPhi %2 %3 %1 %9 %6
 )");
+  });
 }
 
 TEST_F(BuilderTest, Binary_logicalAnd_Nested_LogicalOr) {
@@ -720,16 +775,17 @@ TEST_F(BuilderTest, Binary_logicalAnd_Nested_LogicalOr) {
 
   ASSERT_TRUE(td.DetermineResultType(expr)) << td.error();
 
-  b.push_function(Function{});
-  b.GenerateLabel(b.next_id());
+  Build([&](spirv::Builder& b) {
+    b.push_function(Function{});
+    b.GenerateLabel(b.next_id());
 
-  EXPECT_EQ(b.GenerateBinaryExpression(expr), 10u) << b.error();
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeBool
+    EXPECT_EQ(b.GenerateBinaryExpression(expr), 10u) << b.error();
+    EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeBool
 %3 = OpConstantTrue %2
 %8 = OpConstantFalse %2
 )");
-  EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()),
-            R"(%1 = OpLabel
+    EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()),
+              R"(%1 = OpLabel
 OpSelectionMerge %4 None
 OpBranchConditional %3 %5 %4
 %5 = OpLabel
@@ -743,6 +799,7 @@ OpBranch %4
 %4 = OpLabel
 %10 = OpPhi %2 %3 %1 %9 %6
 )");
+  });
 }
 
 TEST_F(BuilderTest, Binary_LogicalOr) {
@@ -757,19 +814,21 @@ TEST_F(BuilderTest, Binary_LogicalOr) {
 
   ASSERT_TRUE(td.DetermineResultType(expr)) << td.error();
 
-  b.push_function(Function{});
-  b.GenerateLabel(b.next_id());
+  Build([&](spirv::Builder& b) {
+    b.push_function(Function{});
+    b.GenerateLabel(b.next_id());
 
-  EXPECT_EQ(b.GenerateBinaryExpression(expr), 12u) << b.error();
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeInt 32 1
+    EXPECT_EQ(b.GenerateBinaryExpression(expr), 12u) << b.error();
+    EXPECT_EQ(DumpInstructions(b.types()),
+              R"(%2 = OpTypeInt 32 1
 %3 = OpConstant %2 1
 %4 = OpConstant %2 2
 %6 = OpTypeBool
 %9 = OpConstant %2 3
 %10 = OpConstant %2 4
 )");
-  EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()),
-            R"(%1 = OpLabel
+    EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()),
+              R"(%1 = OpLabel
 %5 = OpIEqual %6 %3 %4
 OpSelectionMerge %7 None
 OpBranchConditional %5 %7 %8
@@ -779,6 +838,7 @@ OpBranch %7
 %7 = OpLabel
 %12 = OpPhi %6 %5 %1 %11 %8
 )");
+  });
 }
 
 TEST_F(BuilderTest, Binary_LogicalOr_WithLoads) {
@@ -795,22 +855,23 @@ TEST_F(BuilderTest, Binary_LogicalOr_WithLoads) {
 
   ASSERT_TRUE(td.DetermineResultType(expr)) << td.error();
 
-  b.push_function(Function{});
-  b.GenerateLabel(b.next_id());
+  Build([&](spirv::Builder& b) {
+    b.push_function(Function{});
+    b.GenerateLabel(b.next_id());
 
-  ASSERT_TRUE(b.GenerateGlobalVariable(a_var)) << b.error();
-  ASSERT_TRUE(b.GenerateGlobalVariable(b_var)) << b.error();
+    ASSERT_TRUE(b.GenerateGlobalVariable(a_var)) << b.error();
+    ASSERT_TRUE(b.GenerateGlobalVariable(b_var)) << b.error();
 
-  EXPECT_EQ(b.GenerateBinaryExpression(expr), 12u) << b.error();
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeBool
+    EXPECT_EQ(b.GenerateBinaryExpression(expr), 12u) << b.error();
+    EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeBool
 %3 = OpConstantTrue %2
 %5 = OpTypePointer Function %2
 %4 = OpVariable %5 Function %3
 %6 = OpConstantFalse %2
 %7 = OpVariable %5 Function %6
 )");
-  EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()),
-            R"(%1 = OpLabel
+    EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()),
+              R"(%1 = OpLabel
 %8 = OpLoad %2 %4
 OpSelectionMerge %9 None
 OpBranchConditional %8 %9 %10
@@ -820,6 +881,7 @@ OpBranch %9
 %9 = OpLabel
 %12 = OpPhi %2 %8 %1 %11 %10
 )");
+  });
 }
 
 }  // namespace

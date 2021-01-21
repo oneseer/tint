@@ -36,8 +36,10 @@ TEST_F(WgslGeneratorImplTest, EmitExpression_ArrayAccessor) {
 
   auto* expr = create<ast::ArrayAccessorExpression>(ary, idx);
 
-  ASSERT_TRUE(gen.EmitExpression(expr)) << gen.error();
-  EXPECT_EQ(gen.result(), "ary[5]");
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.EmitExpression(expr)) << gen.error();
+    EXPECT_EQ(gen.result(), "ary[5]");
+  });
 }
 
 TEST_F(WgslGeneratorImplTest, EmitArrayAccessor) {
@@ -46,8 +48,10 @@ TEST_F(WgslGeneratorImplTest, EmitArrayAccessor) {
 
   auto* expr = create<ast::ArrayAccessorExpression>(ary, idx);
 
-  ASSERT_TRUE(gen.EmitArrayAccessor(expr)) << gen.error();
-  EXPECT_EQ(gen.result(), "ary[idx]");
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.EmitArrayAccessor(expr)) << gen.error();
+    EXPECT_EQ(gen.result(), "ary[idx]");
+  });
 }
 
 }  // namespace
