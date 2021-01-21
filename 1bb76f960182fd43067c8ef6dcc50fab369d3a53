@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16c4a463_b6e465c7",
+        "filename": "src/ast/function.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-01-21T14:57:08Z",
+      "side": 1,
+      "message": "Just saw this. Will remove.",
+      "range": {
+        "startLine": 215,
+        "startChar": 0,
+        "endLine": 218,
+        "endChar": 49
+      },
+      "revId": "1bb76f960182fd43067c8ef6dcc50fab369d3a53",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
