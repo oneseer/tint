@@ -18,6 +18,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b8a1076_a2ed284a",
+        "filename": "src/block_allocator.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-01-21T14:45:51Z",
+      "side": 1,
+      "message": "The class is templated",
+      "parentUuid": "01f927f2_0cde136b",
+      "revId": "3b22888b188dc7dd62e55793361ac40e70f9ada0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e9b3cb42_df116ab9",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-01-21T14:43:26Z",
       "side": 1,
       "message": "Why friends, why not just make the constructor public? Is there an issue with me creating my own view?",
+      "revId": "3b22888b188dc7dd62e55793361ac40e70f9ada0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62fceecb_b1e1d6da",
+        "filename": "src/block_allocator.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-01-21T14:45:51Z",
+      "side": 1,
+      "message": "Reduces the public interface, and there\u0027s already a set of methods for constructing views.\nOnce I start optimizing, I may need to change the signature, and I don\u0027t want to cause API breaking changes.",
+      "parentUuid": "e9b3cb42_df116ab9",
       "revId": "3b22888b188dc7dd62e55793361ac40e70f9ada0",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
