@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ddee553f_75fa7084",
+        "filename": "src/validator/validator_function_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-01-21T14:49:14Z",
+      "side": 1,
+      "message": "I\u0027m not really a fan of this, it makes the tests harder to understand. Why do we need to do this? It seems like the build method doesn\u0027t do much other than create the validator?",
+      "revId": "64e6660f362d3875054cd461f0b5f04ff2e2756d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
