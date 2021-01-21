@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01f927f2_0cde136b",
+        "filename": "src/block_allocator.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-01-21T14:43:26Z",
+      "side": 1,
+      "message": "I\u0027m surprised this isn\u0027t making the build unhappy. I don\u0027t think the chrome compiler likes \u003ddefault in the header files.",
+      "revId": "3b22888b188dc7dd62e55793361ac40e70f9ada0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9b3cb42_df116ab9",
+        "filename": "src/block_allocator.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-01-21T14:43:26Z",
+      "side": 1,
+      "message": "Why friends, why not just make the constructor public? Is there an issue with me creating my own view?",
+      "revId": "3b22888b188dc7dd62e55793361ac40e70f9ada0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
