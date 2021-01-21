@@ -34,6 +34,24 @@
       "parentUuid": "ddee553f_75fa7084",
       "revId": "64e6660f362d3875054cd461f0b5f04ff2e2756d",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7c1b83f_3b1b4880",
+        "filename": "src/validator/validator_function_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-01-21T14:59:08Z",
+      "side": 1,
+      "message": "Using the lambda to do this seems like it\u0027s making the code more complex. Is there another way we can do this which drops the lambda?",
+      "parentUuid": "9374d4ef_c3eb81c1",
+      "revId": "64e6660f362d3875054cd461f0b5f04ff2e2756d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
