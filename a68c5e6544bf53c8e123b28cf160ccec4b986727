@@ -34,6 +34,24 @@
       "parentUuid": "1480ec48_1a047f5a",
       "revId": "a68c5e6544bf53c8e123b28cf160ccec4b986727",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "006d5c92_612f8908",
+        "filename": "src/type/type_manager.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-01-21T14:57:25Z",
+      "side": 0,
+      "message": "Did you check Dawn usage?",
+      "parentUuid": "04249fe0_f3d88d49",
+      "revId": "a68c5e6544bf53c8e123b28cf160ccec4b986727",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
