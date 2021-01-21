@@ -16,6 +16,24 @@
       "message": "I\u0027m not really a fan of this, it makes the tests harder to understand. Why do we need to do this? It seems like the build method doesn\u0027t do much other than create the validator?",
       "revId": "64e6660f362d3875054cd461f0b5f04ff2e2756d",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9374d4ef_c3eb81c1",
+        "filename": "src/validator/validator_function_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-01-21T14:53:48Z",
+      "side": 1,
+      "message": "See the CL description.\nConsumers of modules (writers, validator) will take an immutable `Program`, not a `ProgramBuilder`. Building finalizes the state of the program / module, so making changes after you\u0027ve built the consumer will be a no-op to the consumer. This makes tests really fragile (there were a whole bunch of places where we were testing writers and modifying the AST at the same time).\nThis pattern clearly defines when the module / program is fully constructed, and forces you to place all the testing *after* this point.\n\n\u003e It seems like the build method doesn\u0027t do much other than create the validator?\n\nAt the moment, yes. These Build() functions will do the ProgramBuilder -\u003e Program stage in a future CL.",
+      "parentUuid": "ddee553f_75fa7084",
+      "revId": "64e6660f362d3875054cd461f0b5f04ff2e2756d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
