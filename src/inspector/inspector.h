@@ -25,6 +25,7 @@
 #include "src/ast/pipeline_stage.h"
 #include "src/inspector/entry_point.h"
 #include "src/inspector/scalar.h"
+#include "src/program.h"
 
 namespace tint {
 namespace inspector {
@@ -74,6 +75,10 @@ class Inspector {
   /// @param module Shader module to extract information from.
   explicit Inspector(const ast::Module& module);
   ~Inspector();
+
+  /// Constructor
+  /// @param program Shader program to extract information from.
+  explicit Inspector(const Program* program);
 
   /// @returns error messages from the Inspector
   const std::string& error() { return error_; }

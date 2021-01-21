@@ -19,6 +19,7 @@
 #include <sstream>
 #include <string>
 
+#include "src/program.h"
 #include "src/writer/hlsl/generator_impl.h"
 #include "src/writer/text.h"
 
@@ -34,8 +35,9 @@ class Generator : public Text {
   explicit Generator(ast::Module module);
   ~Generator() override;
 
-  /// Resets the generator
-  void Reset() override;
+  /// Constructor
+  /// @param program the program to convert
+  explicit Generator(Program* program);
 
   /// Generates the result data
   /// @returns true on successful generation; false otherwise
@@ -55,6 +57,7 @@ class Generator : public Text {
   std::string error() const;
 
  private:
+  ast::Module module_;
   std::ostringstream out_;
   std::unique_ptr<GeneratorImpl> impl_;
 };
