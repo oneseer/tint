@@ -55,14 +55,15 @@ namespace transform {
 BoundArrayAccessors::BoundArrayAccessors() = default;
 BoundArrayAccessors::~BoundArrayAccessors() = default;
 
-Transform::Output BoundArrayAccessors::Run(ast::Module* in) {
-  Output out;
-  CloneContext(&out.module, in)
+Transform::Output BoundArrayAccessors::Run(const Program* in) {
+  ProgramBuilder out;
+  diag::List diagnostics;
+  CloneContext(&out, in)
       .ReplaceAll([&](CloneContext* ctx, ast::ArrayAccessorExpression* expr) {
-        return Transform(expr, ctx, &out.diagnostics);
+        return Transform(expr, ctx, &diagnostics);
       })
       .Clone();
-  return out;
+  return Output(Program(std::move(out)), std::move(diagnostics));
 }
 
 ast::ArrayAccessorExpression* BoundArrayAccessors::Transform(

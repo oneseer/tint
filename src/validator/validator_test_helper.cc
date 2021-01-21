@@ -14,12 +14,13 @@
 
 #include "src/validator/validator_test_helper.h"
 
+#include <assert.h>
 #include <memory>
 
 namespace tint {
 
 ValidatorTestHelper::ValidatorTestHelper() {
-  td_ = std::make_unique<TypeDeterminer>(mod);
+  td_ = std::make_unique<TypeDeterminer>(builder);
 }
 
 ValidatorTestHelper::~ValidatorTestHelper() = default;

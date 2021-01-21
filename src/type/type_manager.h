@@ -50,8 +50,8 @@ class Manager {
   /// @return the pointer to the registered type
   template <typename T, typename... ARGS>
   T* Get(ARGS&&... args) {
-    // Note: We do not use std::forward here, as we may need to use the
-    // arguments again for the call to Create<T>() below.
+    // Note: We do not forward here, as moving may invalidate the arguments for
+    // Create<T> below.
     auto name = T(args...).type_name();
     auto it = by_name_.find(name);
     if (it != by_name_.end()) {
@@ -61,6 +61,19 @@ class Manager {
     auto* type = types_.Create<T>(std::forward<ARGS>(args)...);
     by_name_.emplace(name, type);
     return type;
+  }
+
+  /// Wrap returns a new Manager created with the types of `inner`.
+  /// The Manager returned by Wrap is intended to temporarily extend the types
+  /// of an existing immutable Manager.
+  /// As the copied types are owned by `inner`, `inner` must not be destructed
+  /// or assigned while using the returned Manager.
+  /// @param inner the immutable Manager to extend
+  /// @return the Manager that wraps `inner`
+  static Manager Wrap(const Manager& inner) {
+    Manager out;
+    out.by_name_ = inner.by_name_;
+    return out;
   }
 
   /// Returns the type map

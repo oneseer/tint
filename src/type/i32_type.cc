@@ -14,8 +14,8 @@
 
 #include "src/type/i32_type.h"
 
-#include "src/ast/module.h"
 #include "src/clone_context.h"
+#include "src/program_builder.h"
 
 TINT_INSTANTIATE_CLASS_ID(tint::type::I32);
 
@@ -41,7 +41,7 @@ uint64_t I32::BaseAlignment(MemoryLayout) const {
 }
 
 I32* I32::Clone(CloneContext* ctx) const {
-  return ctx->dst->create<I32>();
+  return ctx->dst->Create<I32>();
 }
 
 }  // namespace type

@@ -15,8 +15,8 @@
 #include "src/ast/if_statement.h"
 
 #include "src/ast/else_statement.h"
-#include "src/ast/module.h"
 #include "src/clone_context.h"
+#include "src/program_builder.h"
 
 TINT_INSTANTIATE_CLASS_ID(tint::ast::IfStatement);
 
@@ -37,7 +37,7 @@ IfStatement::IfStatement(IfStatement&&) = default;
 IfStatement::~IfStatement() = default;
 
 IfStatement* IfStatement::Clone(CloneContext* ctx) const {
-  auto* cloned = ctx->dst->create<IfStatement>(
+  auto* cloned = ctx->dst->Create<IfStatement>(
       ctx->Clone(source()), ctx->Clone(condition_), ctx->Clone(body_),
       ctx->Clone(else_statements_));
   return cloned;

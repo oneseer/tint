@@ -21,8 +21,8 @@
 
 #include "gtest/gtest.h"
 #include "src/ast/builder.h"
-#include "src/ast/module.h"
 #include "src/demangler.h"
+#include "src/program_builder.h"
 
 namespace tint {
 namespace type {
@@ -35,7 +35,7 @@ class TestHelperBase : public BASE, public ast::BuilderWithModule {
   /// @param s the string to demangle
   /// @returns the demangled string
   std::string demangle(const std::string& s) {
-    return demanger.Demangle(*mod, s);
+    return demanger.Demangle(builder, s);
   }
 
   /// A demangler

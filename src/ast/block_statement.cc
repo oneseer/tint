@@ -14,8 +14,8 @@
 
 #include "src/ast/block_statement.h"
 
-#include "src/ast/module.h"
 #include "src/clone_context.h"
+#include "src/program_builder.h"
 
 TINT_INSTANTIATE_CLASS_ID(tint::ast::BlockStatement);
 
@@ -31,7 +31,7 @@ BlockStatement::BlockStatement(BlockStatement&&) = default;
 BlockStatement::~BlockStatement() = default;
 
 BlockStatement* BlockStatement::Clone(CloneContext* ctx) const {
-  return ctx->dst->create<BlockStatement>(ctx->Clone(source()),
+  return ctx->dst->Create<BlockStatement>(ctx->Clone(source()),
                                           ctx->Clone(statements_));
 }
 

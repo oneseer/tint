@@ -17,8 +17,8 @@
 #include <cassert>
 #include <sstream>
 
-#include "src/ast/module.h"
 #include "src/clone_context.h"
+#include "src/program_builder.h"
 
 TINT_INSTANTIATE_CLASS_ID(tint::type::DepthTexture);
 
@@ -52,7 +52,7 @@ std::string DepthTexture::type_name() const {
 }
 
 DepthTexture* DepthTexture::Clone(CloneContext* ctx) const {
-  return ctx->dst->create<DepthTexture>(dim());
+  return ctx->dst->Create<DepthTexture>(dim());
 }
 
 }  // namespace type

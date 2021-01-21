@@ -15,8 +15,8 @@
 #include "src/ast/call_statement.h"
 
 #include "src/ast/call_expression.h"
-#include "src/ast/module.h"
 #include "src/clone_context.h"
+#include "src/program_builder.h"
 
 TINT_INSTANTIATE_CLASS_ID(tint::ast::CallStatement);
 
@@ -31,7 +31,7 @@ CallStatement::CallStatement(CallStatement&&) = default;
 CallStatement::~CallStatement() = default;
 
 CallStatement* CallStatement::Clone(CloneContext* ctx) const {
-  return ctx->dst->create<CallStatement>(ctx->Clone(source()),
+  return ctx->dst->Create<CallStatement>(ctx->Clone(source()),
                                          ctx->Clone(call_));
 }
 

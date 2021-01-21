@@ -27,7 +27,7 @@
 
 namespace tint {
 
-/// Determines if the module is complete and valid
+/// Determines if the program is complete and valid
 class Validator {
  public:
   /// Constructor
@@ -35,9 +35,9 @@ class Validator {
   ~Validator();
 
   /// Runs the validator
-  /// @param module the module to validate
+  /// @param program the program to validate
   /// @returns true if the validation was successful
-  bool Validate(const ast::Module* module);
+  bool Validate(Program* program);
 
   /// @returns error messages from the validator
   std::string error() {

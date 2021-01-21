@@ -33,7 +33,7 @@ namespace hlsl {
 template <typename BODY>
 class TestHelperBase : public BODY, public ast::BuilderWithModule {
  public:
-  TestHelperBase() : td(mod) {}
+  TestHelperBase() : td(builder) {}
   ~TestHelperBase() = default;
 
   /// Builds and returns a GeneratorImpl from the module.
@@ -44,7 +44,7 @@ class TestHelperBase : public BODY, public ast::BuilderWithModule {
     if (gen_) {
       return *gen_;
     }
-    gen_ = std::make_unique<GeneratorImpl>(mod);
+    gen_ = std::make_unique<GeneratorImpl>(&Builder::BuildProgram());
     return *gen_;
   }
 

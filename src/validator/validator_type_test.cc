@@ -14,6 +14,7 @@
 
 #include "gtest/gtest.h"
 #include "src/ast/array_accessor_expression.h"
+#include "src/ast/module.h"
 #include "src/ast/struct.h"
 #include "src/ast/struct_block_decoration.h"
 #include "src/ast/struct_member.h"
@@ -51,11 +52,12 @@ TEST_F(ValidatorTypeTest, RuntimeArrayIsLast_Pass) {
 
   auto* struct_type = ty.struct_("Foo", st);
 
-  mod->AddConstructedType(struct_type);
+  builder->AST().AddConstructedType(struct_type);
 
+  const Program& program = BuildProgram();
   ValidatorImpl& v = Build();
 
-  EXPECT_TRUE(v.ValidateConstructedTypes(mod->constructed_types()));
+  EXPECT_TRUE(v.ValidateConstructedTypes(program.AST().ConstructedTypes()));
 }
 
 TEST_F(ValidatorTypeTest, RuntimeArrayIsLastNoBlock_Fail) {
@@ -71,11 +73,12 @@ TEST_F(ValidatorTypeTest, RuntimeArrayIsLastNoBlock_Fail) {
                           decos);
 
   auto* struct_type = ty.struct_("Foo", st);
-  mod->AddConstructedType(struct_type);
+  builder->AST().AddConstructedType(struct_type);
 
+  const Program& program = BuildProgram();
   ValidatorImpl& v = Build();
 
-  EXPECT_FALSE(v.ValidateConstructedTypes(mod->constructed_types()));
+  EXPECT_FALSE(v.ValidateConstructedTypes(program.AST().ConstructedTypes()));
   EXPECT_EQ(v.error(),
             "v-0031: a struct containing a runtime-sized array must be "
             "in the 'storage' storage class: 'Foo'");
@@ -99,11 +102,12 @@ TEST_F(ValidatorTypeTest, RuntimeArrayIsNotLast_Fail) {
 
   auto* struct_type = ty.struct_("Foo", st);
 
-  mod->AddConstructedType(struct_type);
+  builder->AST().AddConstructedType(struct_type);
 
+  const Program& program = BuildProgram();
   ValidatorImpl& v = Build();
 
-  EXPECT_FALSE(v.ValidateConstructedTypes(mod->constructed_types()));
+  EXPECT_FALSE(v.ValidateConstructedTypes(program.AST().ConstructedTypes()));
   EXPECT_EQ(v.error(),
             "12:34 v-0015: runtime arrays may only appear as the last member "
             "of a struct");
@@ -125,11 +129,12 @@ TEST_F(ValidatorTypeTest, AliasRuntimeArrayIsNotLast_Fail) {
       ast::StructMemberList{Member("b", alias), Member("a", ty.u32)}, decos);
 
   auto* struct_type = ty.struct_("s", st);
-  mod->AddConstructedType(struct_type);
+  builder->AST().AddConstructedType(struct_type);
 
+  const Program& program = BuildProgram();
   ValidatorImpl& v = Build();
 
-  EXPECT_FALSE(v.ValidateConstructedTypes(mod->constructed_types()));
+  EXPECT_FALSE(v.ValidateConstructedTypes(program.AST().ConstructedTypes()));
   EXPECT_EQ(v.error(),
             "v-0015: runtime arrays may only appear as the last member "
             "of a struct");
@@ -151,11 +156,12 @@ TEST_F(ValidatorTypeTest, AliasRuntimeArrayIsLast_Pass) {
       ast::StructMemberList{Member("a", ty.u32), Member("b", alias)}, decos);
 
   auto* struct_type = ty.struct_("s", st);
-  mod->AddConstructedType(struct_type);
+  builder->AST().AddConstructedType(struct_type);
 
+  const Program& program = BuildProgram();
   ValidatorImpl& v = Build();
 
-  EXPECT_TRUE(v.ValidateConstructedTypes(mod->constructed_types()));
+  EXPECT_TRUE(v.ValidateConstructedTypes(program.AST().ConstructedTypes()));
 }
 
 TEST_F(ValidatorTypeTest, RuntimeArrayInFunction_Fail) {
@@ -172,7 +178,7 @@ TEST_F(ValidatorTypeTest, RuntimeArrayInFunction_Fail) {
            ast::FunctionDecorationList{
                create<ast::StageDecoration>(ast::PipelineStage::kVertex),
            });
-  mod->Functions().Add(func);
+  builder->AST().Functions().Add(func);
 
   EXPECT_TRUE(td()->Determine()) << td()->error();
 
@@ -197,7 +203,7 @@ TEST_F(ValidatorTypeTest, RuntimeArrayAsParameter_Fail) {
                         create<ast::ReturnStatement>(),
                     },
                     ast::FunctionDecorationList{});
-  mod->Functions().Add(func);
+  builder->AST().Functions().Add(func);
 
   auto* main =
       Func("main", ast::VariableList{}, ty.void_,
@@ -207,7 +213,7 @@ TEST_F(ValidatorTypeTest, RuntimeArrayAsParameter_Fail) {
            ast::FunctionDecorationList{
                create<ast::StageDecoration>(ast::PipelineStage::kVertex),
            });
-  mod->Functions().Add(main);
+  builder->AST().Functions().Add(main);
 
   EXPECT_TRUE(td()->Determine()) << td()->error();
 

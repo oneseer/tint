@@ -14,20 +14,41 @@
 
 #include "src/clone_context.h"
 
+#include "src/ast/function.h"
 #include "src/ast/module.h"
+#include "src/ast/module_builder.h"
+#include "src/program.h"
+#include "src/program_builder.h"
 
 namespace tint {
 
-CloneContext::CloneContext(ast::Module* to, ast::Module const* from)
+CloneContext::CloneContext(ProgramBuilder* to, Program const* from)
     : dst(to), src(from) {}
 CloneContext::~CloneContext() = default;
 
 Symbol CloneContext::Clone(const Symbol& s) const {
-  return dst->RegisterSymbol(src->SymbolToName(s));
+  return dst->Symbols().Register(src->Symbols().NameFor(s));
 }
 
 void CloneContext::Clone() {
-  src->Clone(this);
+  for (auto* ty : src->AST().ConstructedTypes()) {
+    dst->AST().AddConstructedType(Clone(ty));
+  }
+  for (auto* var : src->AST().GlobalVariables()) {
+    dst->AST().AddGlobalVariable(Clone(var));
+  }
+  for (auto* func : src->AST().Functions()) {
+    dst->AST().Functions().Add(Clone(func));
+  }
+}
+
+ast::FunctionList CloneContext::Clone(const ast::FunctionList& v) {
+  ast::FunctionList out;
+  out.reserve(v.size());
+  for (ast::Function* el : v) {
+    out.Add(Clone(el));
+  }
+  return out;
 }
 
 }  // namespace tint

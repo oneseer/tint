@@ -31,7 +31,7 @@ namespace wgsl {
 template <typename BASE>
 class TestHelperBase : public BASE, public ast::BuilderWithModule {
  public:
-  TestHelperBase() : td(mod) {}
+  TestHelperBase() : td(builder) {}
 
   ~TestHelperBase() = default;
 
@@ -43,7 +43,7 @@ class TestHelperBase : public BASE, public ast::BuilderWithModule {
     if (gen_) {
       return *gen_;
     }
-    gen_ = std::make_unique<GeneratorImpl>(mod);
+    gen_ = std::make_unique<GeneratorImpl>(&Builder::BuildProgram());
     return *gen_;
   }
 

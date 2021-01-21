@@ -20,6 +20,7 @@
 #include <vector>
 
 #include "src/ast/module.h"
+#include "src/diagnostic/diagnostic.h"
 #include "src/scope_stack.h"
 #include "src/type/storage_texture_type.h"
 
@@ -39,16 +40,23 @@ class Variable;
 
 }  // namespace ast
 
-/// Determines types for all items in the given tint module
+/// Determines types for all items in the given tint program
 class TypeDeterminer {
  public:
   /// Constructor
-  /// @param mod the module to update with typing information
-  explicit TypeDeterminer(ast::Module* mod);
+  /// @param builder the program builder
+  explicit TypeDeterminer(ProgramBuilder* builder);
   ~TypeDeterminer();
 
   /// @returns error messages from the type determiner
   const std::string& error() { return error_; }
+
+  /// Run the type determiner on `program`, replacing the Program with a new
+  /// program containing type information.
+  /// @param program a pointer to the program variable that will be read from
+  /// and assigned to
+  /// @returns a list of diagnostic messages
+  static diag::List Run(Program* program);
 
   /// @returns true if the type determiner was successful
   bool Determine();
@@ -126,7 +134,7 @@ class TypeDeterminer {
   bool DetermineMemberAccessor(ast::MemberAccessorExpression* expr);
   bool DetermineUnaryOp(ast::UnaryOpExpression* expr);
 
-  ast::Module* mod_;
+  ProgramBuilder* builder_;
   std::string error_;
   ScopeStack<ast::Variable*> variable_stack_;
   std::unordered_map<Symbol, ast::Function*> symbol_to_function_;

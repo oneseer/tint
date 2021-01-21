@@ -14,8 +14,8 @@
 
 #include "src/ast/uint_literal.h"
 
-#include "src/ast/module.h"
 #include "src/clone_context.h"
+#include "src/program_builder.h"
 
 TINT_INSTANTIATE_CLASS_ID(tint::ast::UintLiteral);
 
@@ -36,7 +36,7 @@ std::string UintLiteral::name() const {
 }
 
 UintLiteral* UintLiteral::Clone(CloneContext* ctx) const {
-  return ctx->dst->create<UintLiteral>(ctx->Clone(source()), ctx->Clone(type()),
+  return ctx->dst->Create<UintLiteral>(ctx->Clone(source()), ctx->Clone(type()),
                                        value_);
 }
 

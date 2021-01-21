@@ -28,28 +28,31 @@ namespace tint {
 
 // Forward declarations
 namespace ast {
-class Module;
-}  // namespace ast
+class FunctionList;
+}
+class Program;
+class ProgramBuilder;
 
 /// CloneContext holds the state used while cloning AST nodes and types.
 class CloneContext {
  public:
   /// Constructor
-  /// @param to the target module to clone into
-  /// @param from the source module to clone from
-  CloneContext(ast::Module* to, ast::Module const* from);
+  /// @param to the target ProgramBuilder to clone into
+  /// @param from the source Program to clone from
+  CloneContext(ProgramBuilder* to, Program const* from);
 
   /// Destructor
   ~CloneContext();
 
-  /// Clones the Node or type::Type `a` into the module #dst if `a` is not
-  /// null. If `a` is null, then Clone() returns null. If `a` has been cloned
-  /// already by this CloneContext then the same cloned pointer is returned.
+  /// Clones the Node or type::Type `a` into the ProgramBuilder #dst if `a` is
+  /// not null. If `a` is null, then Clone() returns null. If `a` has been
+  /// cloned already by this CloneContext then the same cloned pointer is
+  /// returned.
   ///
   /// Clone() may use a function registered with ReplaceAll() to create a
   /// transformed version of the object. See ReplaceAll() for more information.
   ///
-  /// The Node or type::Type `a` must be owned by the module #src.
+  /// The Node or type::Type `a` must be owned by the Program #src.
   ///
   /// @note Semantic information such as resolved expression type and intrinsic
   /// information is not cloned.
@@ -78,7 +81,7 @@ class CloneContext {
 
   /// Clones the Source `s` into `dst`
   /// TODO(bclayton) - Currently this 'clone' is a shallow copy. If/when
-  /// `Source.File`s are owned by the `Module` this should make a copy of the
+  /// `Source.File`s are owned by the Program this should make a copy of the
   /// file.
   /// @param s the `Source` to clone
   /// @return the cloned source
@@ -86,15 +89,16 @@ class CloneContext {
 
   /// Clones the Symbol `s` into `dst`
   ///
-  /// The Symbol `s` must be owned by the module #src.
+  /// The Symbol `s` must be owned by the Program #src.
   ///
   /// @param s the Symbol to clone
   /// @return the cloned source
   Symbol Clone(const Symbol& s) const;
 
-  /// Clones each of the elements of the vector `v` into the module #dst->
+  /// Clones each of the elements of the vector `v` into the ProgramBuilder
+  /// #dst.
   ///
-  /// All the elements of the vector `v` must be owned by the module #src.
+  /// All the elements of the vector `v` must be owned by the Program #src.
   ///
   /// @param v the vector to clone
   /// @return the cloned vector
@@ -107,6 +111,15 @@ class CloneContext {
     }
     return out;
   }
+
+  /// Clones each of the elements of the vector `v` into the ProgramBuilder
+  /// #dst.
+  ///
+  /// All the elements of the vector `v` must be owned by the Program #src.
+  ///
+  /// @param v the vector to clone
+  /// @return the cloned vector
+  ast::FunctionList Clone(const ast::FunctionList& v);
 
   /// ReplaceAll() registers `replacer` to be called whenever the Clone() method
   /// is called with a type that matches (or derives from) the type of the
@@ -127,9 +140,10 @@ class CloneContext {
   ///   // Replace all ast::UintLiterals with the number 42
   ///   CloneCtx ctx(&out, in)
   ///     .ReplaceAll([&] (CloneContext* ctx, ast::UintLiteral* l) {
-  ///       return ctx->dst->create<ast::UintLiteral>(ctx->Clone(l->source()),
-  ///                                                 ctx->Clone(l->type()),
-  ///                                                 42);
+  ///       return ctx->dst->Create<ast::UintLiteral>(
+  ///           ctx->Clone(l->source()),
+  ///           ctx->Clone(l->type()),
+  ///           42);
   ///     }).Clone();
   /// ```
   ///
@@ -147,14 +161,27 @@ class CloneContext {
     return *this;
   }
 
-  /// Clone performs the clone of the entire module #src to #dst.
+  /// Replace replaces all occurances of `what` in #src with `with` in #dst when
+  /// calling Clone().
+  /// @param what a pointer to the object in #src that will be replaced with
+  /// `with`
+  /// @param with a pointer to the replacement object that will be used when
+  /// cloning into #dst
+  /// @returns this CloneContext so calls can be chained
+  template <typename T>
+  CloneContext& Replace(T* what, T* with) {
+    cloned_.emplace(what, with);
+    return *this;
+  }
+
+  /// Clone performs the clone of the entire Program #src to #dst.
   void Clone();
 
-  /// The target module to clone into.
-  ast::Module* const dst;
+  /// The target ProgramBuilder to clone into.
+  ProgramBuilder* const dst;
 
-  /// The source module to clone from.
-  ast::Module const* const src;
+  /// The source Program to clone from.
+  Program const* const src;
 
  private:
   using Transform = std::function<CastableBase*(CastableBase*)>;

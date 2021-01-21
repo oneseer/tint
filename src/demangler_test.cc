@@ -13,6 +13,7 @@
 // limitations under the License.
 
 #include "src/demangler.h"
+#include "src/symbol_table.h"
 
 #include "gtest/gtest.h"
 
@@ -22,30 +23,30 @@ namespace {
 using DemanglerTest = testing::Test;
 
 TEST_F(DemanglerTest, NoSymbols) {
-  ast::Module m;
-  m.RegisterSymbol("sym1");
+  SymbolTable t;
+  t.Register("sym1");
 
   Demangler d;
-  EXPECT_EQ("test str", d.Demangle(m, "test str"));
+  EXPECT_EQ("test str", d.Demangle(t, "test str"));
 }
 
 TEST_F(DemanglerTest, Symbol) {
-  ast::Module m;
-  m.RegisterSymbol("sym1");
+  SymbolTable t;
+  t.Register("sym1");
 
   Demangler d;
-  EXPECT_EQ("test sym1 str", d.Demangle(m, "test tint_symbol_1 str"));
+  EXPECT_EQ("test sym1 str", d.Demangle(t, "test tint_symbol_1 str"));
 }
 
 TEST_F(DemanglerTest, MultipleSymbols) {
-  ast::Module m;
-  m.RegisterSymbol("sym1");
-  m.RegisterSymbol("sym2");
+  SymbolTable t;
+  t.Register("sym1");
+  t.Register("sym2");
 
   Demangler d;
   EXPECT_EQ(
       "test sym1 sym2 sym1 str",
-      d.Demangle(m, "test tint_symbol_1 tint_symbol_2 tint_symbol_1 str"));
+      d.Demangle(t, "test tint_symbol_1 tint_symbol_2 tint_symbol_1 str"));
 }
 
 }  // namespace

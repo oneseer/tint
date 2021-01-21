@@ -112,6 +112,8 @@ set(TINT_LIB_SRCS
   ast/loop_statement.h
   ast/member_accessor_expression.cc
   ast/member_accessor_expression.h
+  ast/module_builder.cc
+  ast/module_builder.h
   ast/module.cc
   ast/module.h
   ast/node.cc
@@ -189,6 +191,10 @@ set(TINT_LIB_SRCS
   namer.h
   reader/reader.cc
   reader/reader.h
+  program_builder.cc
+  program_builder.h
+  program.cc
+  program.h
   scope_stack.h
   source.cc
   source.h

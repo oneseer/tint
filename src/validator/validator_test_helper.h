@@ -42,7 +42,7 @@ class ValidatorTestHelper : public ast::BuilderWithModule {
     if (val_) {
       return *val_;
     }
-    val_ = std::make_unique<ValidatorImpl>(mod);
+    val_ = std::make_unique<ValidatorImpl>(&BuildProgram());
     for (auto* var : vars_for_testing_) {
       val_->RegisterVariableForTesting(var);
     }

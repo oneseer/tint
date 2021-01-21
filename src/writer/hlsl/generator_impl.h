@@ -34,12 +34,12 @@
 #include "src/ast/literal.h"
 #include "src/ast/loop_statement.h"
 #include "src/ast/member_accessor_expression.h"
-#include "src/ast/module.h"
 #include "src/ast/return_statement.h"
 #include "src/ast/scalar_constructor_expression.h"
 #include "src/ast/switch_statement.h"
 #include "src/ast/type_constructor_expression.h"
 #include "src/ast/unary_op_expression.h"
+#include "src/program.h"
 #include "src/scope_stack.h"
 #include "src/type/struct_type.h"
 #include "src/writer/hlsl/namer.h"
@@ -52,8 +52,8 @@ namespace hlsl {
 class GeneratorImpl {
  public:
   /// Constructor
-  /// @param module the module to generate
-  explicit GeneratorImpl(ast::Module* module);
+  /// @param program the program to generate
+  explicit GeneratorImpl(const Program* program);
   ~GeneratorImpl();
 
   /// Increment the emitter indent level
@@ -368,7 +368,8 @@ class GeneratorImpl {
   /// @param func the function to check
   /// @returns true if there are output struct variables used in the function
   bool has_referenced_out_var_needing_struct(ast::Function* func);
-  /// Determines if any used module variable requires an input or output struct.
+  /// Determines if any used program variable requires an input or output
+  /// struct.
   /// @param func the function to check
   /// @returns true if an input or output struct is required.
   bool has_referenced_var_needing_struct(ast::Function* func);
@@ -396,7 +397,8 @@ class GeneratorImpl {
   size_t indent_ = 0;
 
   Namer namer_;
-  ast::Module* module_ = nullptr;
+  const Program* program_ = nullptr;
+  type::Manager types_;
   Symbol current_ep_sym_;
   bool generating_entry_point_ = false;
   uint32_t loop_emission_counter_ = 0;

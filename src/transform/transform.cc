@@ -17,9 +17,15 @@
 #include "src/ast/block_statement.h"
 #include "src/ast/function.h"
 #include "src/clone_context.h"
+#include "src/program_builder.h"
 
 namespace tint {
 namespace transform {
+
+Transform::Output::Output() = default;
+Transform::Output::Output(Program&& p) : program(std::move(p)) {}
+Transform::Output::Output(Program&& p, diag::List&& d)
+    : program(std::move(p)), diagnostics(std::move(d)) {}
 
 Transform::Transform() = default;
 Transform::~Transform() = default;
@@ -31,10 +37,10 @@ ast::Function* Transform::CloneWithStatementsAtStart(
   for (auto* s : *in->body()) {
     statements.emplace_back(ctx->Clone(s));
   }
-  return ctx->dst->create<ast::Function>(
+  return ctx->dst->Create<ast::Function>(
       ctx->Clone(in->source()), ctx->Clone(in->symbol()),
       ctx->Clone(in->params()), ctx->Clone(in->return_type()),
-      ctx->dst->create<ast::BlockStatement>(ctx->Clone(in->body()->source()),
+      ctx->dst->Create<ast::BlockStatement>(ctx->Clone(in->body()->source()),
                                             statements),
       ctx->Clone(in->decorations()));
 }

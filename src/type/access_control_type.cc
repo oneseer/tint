@@ -16,8 +16,8 @@
 
 #include <assert.h>
 
-#include "src/ast/module.h"
 #include "src/clone_context.h"
+#include "src/program_builder.h"
 
 TINT_INSTANTIATE_CLASS_ID(tint::type::AccessControl);
 
@@ -59,7 +59,7 @@ uint64_t AccessControl::BaseAlignment(MemoryLayout mem_layout) const {
 }
 
 AccessControl* AccessControl::Clone(CloneContext* ctx) const {
-  return ctx->dst->create<AccessControl>(access_, ctx->Clone(subtype_));
+  return ctx->dst->Create<AccessControl>(access_, ctx->Clone(subtype_));
 }
 
 }  // namespace type

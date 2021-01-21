@@ -42,9 +42,9 @@ class Manager : public Transform {
   }
 
   /// Runs the transforms on `module`, returning the transformation result.
-  /// @param module the source module to transform
+  /// @param program the source Program to transform
   /// @returns the transformed module and diagnostics
-  Output Run(ast::Module* module) override;
+  Output Run(const Program* program) override;
 
  private:
   std::vector<std::unique_ptr<Transform>> transforms_;

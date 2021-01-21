@@ -242,10 +242,10 @@ TEST_F(BuilderTest, Emit_Multiple_EntryPoint_With_Same_ModuleVar) {
                            create<ast::GroupDecoration>(0),
                        });
 
-  mod->AddConstructedType(s);
+  builder->AST().AddConstructedType(s);
 
   td.RegisterVariableForTesting(data_var);
-  mod->AddGlobalVariable(data_var);
+  builder->AST().AddGlobalVariable(data_var);
 
   {
     auto* var = Var("v", ast::StorageClass::kFunction, ty.f32,
@@ -261,7 +261,7 @@ TEST_F(BuilderTest, Emit_Multiple_EntryPoint_With_Same_ModuleVar) {
                  create<ast::StageDecoration>(ast::PipelineStage::kCompute),
              });
 
-    mod->Functions().Add(func);
+    builder->AST().Functions().Add(func);
   }
 
   {
@@ -278,7 +278,7 @@ TEST_F(BuilderTest, Emit_Multiple_EntryPoint_With_Same_ModuleVar) {
                  create<ast::StageDecoration>(ast::PipelineStage::kCompute),
              });
 
-    mod->Functions().Add(func);
+    builder->AST().Functions().Add(func);
   }
 
   ASSERT_TRUE(td.Determine()) << td.error();

@@ -32,7 +32,7 @@ namespace spirv {
 template <typename BASE>
 class TestHelperBase : public ast::BuilderWithModule, public BASE {
  public:
-  TestHelperBase() : td(mod) {}
+  TestHelperBase() : td(builder) {}
   ~TestHelperBase() override = default;
 
   /// Builds and returns a spirv::Builder from the module.
@@ -43,7 +43,7 @@ class TestHelperBase : public ast::BuilderWithModule, public BASE {
     if (spirv_builder) {
       return *spirv_builder;
     }
-    spirv_builder = std::make_unique<spirv::Builder>(mod);
+    spirv_builder = std::make_unique<spirv::Builder>(&Builder::BuildProgram());
     return *spirv_builder;
   }
 

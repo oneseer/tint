@@ -14,8 +14,8 @@
 
 #include "src/ast/null_literal.h"
 
-#include "src/ast/module.h"
 #include "src/clone_context.h"
+#include "src/program_builder.h"
 
 TINT_INSTANTIATE_CLASS_ID(tint::ast::NullLiteral);
 
@@ -36,7 +36,7 @@ std::string NullLiteral::name() const {
 }
 
 NullLiteral* NullLiteral::Clone(CloneContext* ctx) const {
-  return ctx->dst->create<NullLiteral>(ctx->Clone(source()),
+  return ctx->dst->Create<NullLiteral>(ctx->Clone(source()),
                                        ctx->Clone(type()));
 }
 

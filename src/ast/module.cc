@@ -1,4 +1,4 @@
-// Copyright 2020 The Tint Authors.
+// Copyright 2021 The Tint Authors.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -15,49 +15,58 @@
 #include "src/ast/module.h"
 
 #include <sstream>
+#include <string>
+#include <utility>
 
-#include "src/clone_context.h"
+#include "src/program_builder.h"
+#include "src/type/alias_type.h"
 #include "src/type/struct_type.h"
+
+TINT_INSTANTIATE_CLASS_ID(tint::ast::Module);
 
 namespace tint {
 namespace ast {
 
-Module::Module() = default;
-
-Module::Module(Module&&) = default;
-
-Module& Module::operator=(Module&& rhs) = default;
+Module::Module(std::vector<type::Type*> constructed_types,
+               FunctionList functions,
+               VariableList global_variables)
+    : Base(Source{}),
+      constructed_types_(std::move(constructed_types)),
+      functions_(std::move(functions)),
+      global_variables_(std::move(global_variables)) {}
 
 Module::~Module() = default;
 
-Module Module::Clone() const {
-  Module out;
-  CloneContext(&out, this).Clone();
-  return out;
-}
-
-void Module::Clone(CloneContext* ctx) const {
-  for (auto* ty : constructed_types_) {
-    ctx->dst->constructed_types_.emplace_back(ctx->Clone(ty));
+void Module::to_str(std::ostream& out, size_t indent) const {
+  make_indent(out, indent);
+  out << "Module{" << std::endl;
+  indent += 2;
+  for (auto* const ty : constructed_types_) {
+    make_indent(out, indent);
+    if (auto* alias = ty->As<type::Alias>()) {
+      out << alias->symbol().to_str() << " -> " << alias->type()->type_name()
+          << std::endl;
+      if (auto* str = alias->type()->As<type::Struct>()) {
+        str->impl()->to_str(out, indent);
+      }
+    } else if (auto* str = ty->As<type::Struct>()) {
+      out << str->symbol().to_str() << " ";
+      str->impl()->to_str(out, indent);
+    }
   }
   for (auto* var : global_variables_) {
-    ctx->dst->global_variables_.emplace_back(ctx->Clone(var));
+    var->to_str(out, indent);
   }
   for (auto* func : functions_) {
-    ctx->dst->functions_.emplace_back(ctx->Clone(func));
+    func->to_str(out, indent);
   }
+  out << "}" << std::endl;
 }
 
-Symbol Module::RegisterSymbol(const std::string& name) {
-  return symbol_table_.Register(name);
-}
-
-Symbol Module::GetSymbol(const std::string& name) const {
-  return symbol_table_.GetSymbol(name);
-}
-
-std::string Module::SymbolToName(const Symbol sym) const {
-  return symbol_table_.NameFor(sym);
+std::string Module::to_str() const {
+  std::ostringstream out;
+  to_str(out, 0);
+  return out.str();
 }
 
 bool Module::IsValid() const {
@@ -95,35 +104,10 @@ bool Module::IsValid() const {
   return true;
 }
 
-std::string Module::to_str() const {
-  std::ostringstream out;
-
-  out << "Module{" << std::endl;
-  const auto indent = 2;
-  for (auto* const ty : constructed_types_) {
-    for (size_t i = 0; i < indent; ++i) {
-      out << " ";
-    }
-    if (auto* alias = ty->As<type::Alias>()) {
-      out << alias->symbol().to_str() << " -> " << alias->type()->type_name()
-          << std::endl;
-      if (auto* str = alias->type()->As<type::Struct>()) {
-        str->impl()->to_str(out, indent);
-      }
-    } else if (auto* str = ty->As<type::Struct>()) {
-      out << str->symbol().to_str() << " ";
-      str->impl()->to_str(out, indent);
-    }
-  }
-  for (auto* var : global_variables_) {
-    var->to_str(out, indent);
-  }
-  for (auto* func : functions_) {
-    func->to_str(out, indent);
-  }
-  out << "}" << std::endl;
-
-  return out.str();
+Module* Module::Clone(CloneContext* ctx) const {
+  return ctx->dst->Create<Module>(ctx->Clone(constructed_types_),
+                                  ctx->Clone(functions_),
+                                  ctx->Clone(global_variables_));
 }
 
 }  // namespace ast

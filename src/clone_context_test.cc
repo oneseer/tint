@@ -14,9 +14,10 @@
 
 #include "src/clone_context.h"
 
-#include "gtest/gtest.h"
+#include <utility>
 
-#include "src/ast/module.h"
+#include "gtest/gtest.h"
+#include "src/program_builder.h"
 
 namespace tint {
 namespace {
@@ -29,7 +30,7 @@ struct Cloneable : public Castable<Cloneable, ast::Node> {
   Cloneable* c = nullptr;
 
   Cloneable* Clone(CloneContext* ctx) const override {
-    auto* out = ctx->dst->create<Cloneable>();
+    auto* out = ctx->dst->Create<Cloneable>();
     out->a = ctx->Clone(a);
     out->b = ctx->Clone(b);
     out->c = ctx->Clone(c);
@@ -44,14 +45,15 @@ struct Replaceable : public Castable<Replaceable, Cloneable> {};
 struct Replacement : public Castable<Replacement, Replaceable> {};
 
 TEST(CloneContext, Clone) {
-  ast::Module original;
-  auto* original_root = original.create<Cloneable>();
-  original_root->a = original.create<Cloneable>();
-  original_root->a->b = original.create<Cloneable>();
-  original_root->b = original.create<Cloneable>();
+  ProgramBuilder builder;
+  auto* original_root = builder.Create<Cloneable>();
+  original_root->a = builder.Create<Cloneable>();
+  original_root->a->b = builder.Create<Cloneable>();
+  original_root->b = builder.Create<Cloneable>();
   original_root->b->a = original_root->a;  // Aliased
-  original_root->b->b = original.create<Cloneable>();
+  original_root->b->b = builder.Create<Cloneable>();
   original_root->c = original_root->b;  // Aliased
+  Program original(std::move(builder));
 
   //                          root
   //        ╭──────────────────┼──────────────────╮
@@ -63,7 +65,7 @@ TEST(CloneContext, Clone) {
   //
   // C: Clonable
 
-  ast::Module cloned;
+  ProgramBuilder cloned;
   auto* cloned_root = CloneContext(&cloned, &original).Clone(original_root);
 
   EXPECT_NE(cloned_root->a, nullptr);
@@ -88,13 +90,14 @@ TEST(CloneContext, Clone) {
 }
 
 TEST(CloneContext, CloneWithReplacements) {
-  ast::Module original;
-  auto* original_root = original.create<Cloneable>();
-  original_root->a = original.create<Cloneable>();
-  original_root->a->b = original.create<Replaceable>();
-  original_root->b = original.create<Replaceable>();
+  ProgramBuilder builder;
+  auto* original_root = builder.Create<Cloneable>();
+  original_root->a = builder.Create<Cloneable>();
+  original_root->a->b = builder.Create<Replaceable>();
+  original_root->b = builder.Create<Replaceable>();
   original_root->b->a = original_root->a;  // Aliased
   original_root->c = original_root->b;     // Aliased
+  Program original(std::move(builder));
 
   //                          root
   //        ╭──────────────────┼──────────────────╮
@@ -107,11 +110,11 @@ TEST(CloneContext, CloneWithReplacements) {
   // C: Clonable
   // R: Replaceable
 
-  ast::Module cloned;
+  ProgramBuilder cloned;
   auto* cloned_root = CloneContext(&cloned, &original)
                           .ReplaceAll([&](CloneContext* ctx, Replaceable* in) {
-                            auto* out = cloned.create<Replacement>();
-                            out->b = cloned.create<Cloneable>();
+                            auto* out = cloned.Create<Replacement>();
+                            out->b = cloned.Create<Cloneable>();
                             out->c = ctx->Clone(in->a);
                             return out;
                           })
