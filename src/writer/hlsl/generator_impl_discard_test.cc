@@ -26,10 +26,12 @@ using HlslGeneratorImplTest_Discard = TestHelper;
 TEST_F(HlslGeneratorImplTest_Discard, Emit_Discard) {
   auto* stmt = create<ast::DiscardStatement>();
 
-  gen.increment_indent();
+  Build([&](GeneratorImpl& gen) {
+    gen.increment_indent();
 
-  ASSERT_TRUE(gen.EmitStatement(out, stmt)) << gen.error();
-  EXPECT_EQ(result(), "  discard;\n");
+    ASSERT_TRUE(gen.EmitStatement(out, stmt)) << gen.error();
+    EXPECT_EQ(result(), "  discard;\n");
+  });
 }
 
 }  // namespace

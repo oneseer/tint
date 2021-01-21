@@ -43,10 +43,12 @@ TEST_F(BuilderTest, FunctionDecoration_Stage) {
                create<ast::StageDecoration>(ast::PipelineStage::kVertex),
            });
 
-  ASSERT_TRUE(b.GenerateFunction(func)) << b.error();
-  EXPECT_EQ(DumpInstructions(b.entry_points()),
-            R"(OpEntryPoint Vertex %3 "main"
+  Build([&](spirv::Builder& b) {
+    ASSERT_TRUE(b.GenerateFunction(func)) << b.error();
+    EXPECT_EQ(DumpInstructions(b.entry_points()),
+              R"(OpEntryPoint Vertex %3 "main"
 )");
+  });
 }
 
 struct FunctionStageData {
@@ -66,14 +68,16 @@ TEST_P(FunctionDecoration_StageTest, Emit) {
                         create<ast::StageDecoration>(params.stage),
                     });
 
-  ASSERT_TRUE(b.GenerateFunction(func)) << b.error();
+  Build([&](spirv::Builder& b) {
+    ASSERT_TRUE(b.GenerateFunction(func)) << b.error();
 
-  auto preamble = b.entry_points();
-  ASSERT_GE(preamble.size(), 1u);
-  EXPECT_EQ(preamble[0].opcode(), spv::Op::OpEntryPoint);
+    auto preamble = b.entry_points();
+    ASSERT_GE(preamble.size(), 1u);
+    EXPECT_EQ(preamble[0].opcode(), spv::Op::OpEntryPoint);
 
-  ASSERT_GE(preamble[0].operands().size(), 3u);
-  EXPECT_EQ(preamble[0].operands()[0].to_i(), params.model);
+    ASSERT_GE(preamble[0].operands().size(), 3u);
+    EXPECT_EQ(preamble[0].operands()[0].to_i(), params.model);
+  });
 }
 INSTANTIATE_TEST_SUITE_P(
     BuilderTest,
@@ -96,21 +100,22 @@ TEST_F(BuilderTest, FunctionDecoration_Stage_WithUnusedInterfaceIds) {
   auto* v_out = Var("my_out", ast::StorageClass::kOutput, ty.f32);
   auto* v_wg = Var("my_wg", ast::StorageClass::kWorkgroup, ty.f32);
 
-  EXPECT_TRUE(b.GenerateGlobalVariable(v_in)) << b.error();
-  EXPECT_TRUE(b.GenerateGlobalVariable(v_out)) << b.error();
-  EXPECT_TRUE(b.GenerateGlobalVariable(v_wg)) << b.error();
-
   mod->AddGlobalVariable(v_in);
   mod->AddGlobalVariable(v_out);
   mod->AddGlobalVariable(v_wg);
 
-  ASSERT_TRUE(b.GenerateFunction(func)) << b.error();
-  EXPECT_EQ(DumpInstructions(b.debug()), R"(OpName %1 "my_in"
+  Build([&](spirv::Builder& b) {
+    EXPECT_TRUE(b.GenerateGlobalVariable(v_in)) << b.error();
+    EXPECT_TRUE(b.GenerateGlobalVariable(v_out)) << b.error();
+    EXPECT_TRUE(b.GenerateGlobalVariable(v_wg)) << b.error();
+
+    ASSERT_TRUE(b.GenerateFunction(func)) << b.error();
+    EXPECT_EQ(DumpInstructions(b.debug()), R"(OpName %1 "my_in"
 OpName %4 "my_out"
 OpName %7 "my_wg"
 OpName %11 "main"
 )");
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%3 = OpTypeFloat 32
+    EXPECT_EQ(DumpInstructions(b.types()), R"(%3 = OpTypeFloat 32
 %2 = OpTypePointer Input %3
 %1 = OpVariable %2 Input
 %5 = OpTypePointer Output %3
@@ -121,9 +126,10 @@ OpName %11 "main"
 %10 = OpTypeVoid
 %9 = OpTypeFunction %10
 )");
-  EXPECT_EQ(DumpInstructions(b.entry_points()),
-            R"(OpEntryPoint Vertex %11 "main"
+    EXPECT_EQ(DumpInstructions(b.entry_points()),
+              R"(OpEntryPoint Vertex %11 "main"
 )");
+  });
 }
 
 TEST_F(BuilderTest, FunctionDecoration_Stage_WithUsedInterfaceIds) {
@@ -143,27 +149,28 @@ TEST_F(BuilderTest, FunctionDecoration_Stage_WithUsedInterfaceIds) {
   auto* v_out = Var("my_out", ast::StorageClass::kOutput, ty.f32);
   auto* v_wg = Var("my_wg", ast::StorageClass::kWorkgroup, ty.f32);
 
+  mod->AddGlobalVariable(v_in);
+  mod->AddGlobalVariable(v_out);
+  mod->AddGlobalVariable(v_wg);
+
   td.RegisterVariableForTesting(v_in);
   td.RegisterVariableForTesting(v_out);
   td.RegisterVariableForTesting(v_wg);
 
   ASSERT_TRUE(td.DetermineFunction(func)) << td.error();
 
-  EXPECT_TRUE(b.GenerateGlobalVariable(v_in)) << b.error();
-  EXPECT_TRUE(b.GenerateGlobalVariable(v_out)) << b.error();
-  EXPECT_TRUE(b.GenerateGlobalVariable(v_wg)) << b.error();
+  Build([&](spirv::Builder& b) {
+    EXPECT_TRUE(b.GenerateGlobalVariable(v_in)) << b.error();
+    EXPECT_TRUE(b.GenerateGlobalVariable(v_out)) << b.error();
+    EXPECT_TRUE(b.GenerateGlobalVariable(v_wg)) << b.error();
 
-  mod->AddGlobalVariable(v_in);
-  mod->AddGlobalVariable(v_out);
-  mod->AddGlobalVariable(v_wg);
-
-  ASSERT_TRUE(b.GenerateFunction(func)) << b.error();
-  EXPECT_EQ(DumpInstructions(b.debug()), R"(OpName %1 "my_in"
+    ASSERT_TRUE(b.GenerateFunction(func)) << b.error();
+    EXPECT_EQ(DumpInstructions(b.debug()), R"(OpName %1 "my_in"
 OpName %4 "my_out"
 OpName %7 "my_wg"
 OpName %11 "main"
 )");
-  EXPECT_EQ(DumpInstructions(b.types()), R"(%3 = OpTypeFloat 32
+    EXPECT_EQ(DumpInstructions(b.types()), R"(%3 = OpTypeFloat 32
 %2 = OpTypePointer Input %3
 %1 = OpVariable %2 Input
 %5 = OpTypePointer Output %3
@@ -174,9 +181,10 @@ OpName %11 "main"
 %10 = OpTypeVoid
 %9 = OpTypeFunction %10
 )");
-  EXPECT_EQ(DumpInstructions(b.entry_points()),
-            R"(OpEntryPoint Vertex %11 "main" %4 %1
+    EXPECT_EQ(DumpInstructions(b.entry_points()),
+              R"(OpEntryPoint Vertex %11 "main" %4 %1
 )");
+  });
 }
 
 TEST_F(BuilderTest, FunctionDecoration_ExecutionMode_Fragment_OriginUpperLeft) {
@@ -186,10 +194,12 @@ TEST_F(BuilderTest, FunctionDecoration_ExecutionMode_Fragment_OriginUpperLeft) {
                create<ast::StageDecoration>(ast::PipelineStage::kFragment),
            });
 
-  ASSERT_TRUE(b.GenerateExecutionModes(func, 3)) << b.error();
-  EXPECT_EQ(DumpInstructions(b.execution_modes()),
-            R"(OpExecutionMode %3 OriginUpperLeft
+  Build([&](spirv::Builder& b) {
+    ASSERT_TRUE(b.GenerateExecutionModes(func, 3)) << b.error();
+    EXPECT_EQ(DumpInstructions(b.execution_modes()),
+              R"(OpExecutionMode %3 OriginUpperLeft
 )");
+  });
 }
 
 TEST_F(BuilderTest, FunctionDecoration_ExecutionMode_WorkgroupSize_Default) {
@@ -199,10 +209,12 @@ TEST_F(BuilderTest, FunctionDecoration_ExecutionMode_WorkgroupSize_Default) {
                create<ast::StageDecoration>(ast::PipelineStage::kCompute),
            });
 
-  ASSERT_TRUE(b.GenerateExecutionModes(func, 3)) << b.error();
-  EXPECT_EQ(DumpInstructions(b.execution_modes()),
-            R"(OpExecutionMode %3 LocalSize 1 1 1
+  Build([&](spirv::Builder& b) {
+    ASSERT_TRUE(b.GenerateExecutionModes(func, 3)) << b.error();
+    EXPECT_EQ(DumpInstructions(b.execution_modes()),
+              R"(OpExecutionMode %3 LocalSize 1 1 1
 )");
+  });
 }
 
 TEST_F(BuilderTest, FunctionDecoration_ExecutionMode_WorkgroupSize) {
@@ -213,10 +225,12 @@ TEST_F(BuilderTest, FunctionDecoration_ExecutionMode_WorkgroupSize) {
                create<ast::StageDecoration>(ast::PipelineStage::kCompute),
            });
 
-  ASSERT_TRUE(b.GenerateExecutionModes(func, 3)) << b.error();
-  EXPECT_EQ(DumpInstructions(b.execution_modes()),
-            R"(OpExecutionMode %3 LocalSize 2 4 6
+  Build([&](spirv::Builder& b) {
+    ASSERT_TRUE(b.GenerateExecutionModes(func, 3)) << b.error();
+    EXPECT_EQ(DumpInstructions(b.execution_modes()),
+              R"(OpExecutionMode %3 LocalSize 2 4 6
 )");
+  });
 }
 
 TEST_F(BuilderTest, FunctionDecoration_ExecutionMode_MultipleFragment) {
@@ -232,10 +246,11 @@ TEST_F(BuilderTest, FunctionDecoration_ExecutionMode_MultipleFragment) {
                create<ast::StageDecoration>(ast::PipelineStage::kFragment),
            });
 
-  ASSERT_TRUE(b.GenerateFunction(func1)) << b.error();
-  ASSERT_TRUE(b.GenerateFunction(func2)) << b.error();
-  EXPECT_EQ(DumpBuilder(b),
-            R"(OpEntryPoint Fragment %3 "main1"
+  Build([&](spirv::Builder& b) {
+    ASSERT_TRUE(b.GenerateFunction(func1)) << b.error();
+    ASSERT_TRUE(b.GenerateFunction(func2)) << b.error();
+    EXPECT_EQ(DumpBuilder(b),
+              R"(OpEntryPoint Fragment %3 "main1"
 OpEntryPoint Fragment %5 "main2"
 OpExecutionMode %3 OriginUpperLeft
 OpExecutionMode %5 OriginUpperLeft
@@ -252,6 +267,7 @@ OpFunctionEnd
 OpReturn
 OpFunctionEnd
 )");
+  });
 }
 
 TEST_F(BuilderTest, FunctionDecoration_ExecutionMode_FragDepth) {
@@ -271,10 +287,12 @@ TEST_F(BuilderTest, FunctionDecoration_ExecutionMode_FragDepth) {
 
   func->add_referenced_module_variable(fragdepth);
 
-  ASSERT_TRUE(b.GenerateExecutionModes(func, 3)) << b.error();
-  EXPECT_EQ(DumpInstructions(b.execution_modes()),
-            R"(OpExecutionMode %3 DepthReplacing
+  Build([&](spirv::Builder& b) {
+    ASSERT_TRUE(b.GenerateExecutionModes(func, 3)) << b.error();
+    EXPECT_EQ(DumpInstructions(b.execution_modes()),
+              R"(OpExecutionMode %3 DepthReplacing
 )");
+  });
 }
 
 }  // namespace

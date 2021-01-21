@@ -72,8 +72,11 @@ TEST_P(HlslBinaryTest, Emit_f32) {
   auto* expr = create<ast::BinaryExpression>(params.op, left, right);
 
   ASSERT_TRUE(td.DetermineResultType(expr)) << td.error();
-  ASSERT_TRUE(gen.EmitExpression(pre, out, expr)) << gen.error();
-  EXPECT_EQ(result(), params.result);
+
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.EmitExpression(pre, out, expr)) << gen.error();
+    EXPECT_EQ(result(), params.result);
+  });
 }
 TEST_P(HlslBinaryTest, Emit_u32) {
   auto params = GetParam();
@@ -90,8 +93,11 @@ TEST_P(HlslBinaryTest, Emit_u32) {
   auto* expr = create<ast::BinaryExpression>(params.op, left, right);
 
   ASSERT_TRUE(td.DetermineResultType(expr)) << td.error();
-  ASSERT_TRUE(gen.EmitExpression(pre, out, expr)) << gen.error();
-  EXPECT_EQ(result(), params.result);
+
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.EmitExpression(pre, out, expr)) << gen.error();
+    EXPECT_EQ(result(), params.result);
+  });
 }
 TEST_P(HlslBinaryTest, Emit_i32) {
   auto params = GetParam();
@@ -108,8 +114,11 @@ TEST_P(HlslBinaryTest, Emit_i32) {
   auto* expr = create<ast::BinaryExpression>(params.op, left, right);
 
   ASSERT_TRUE(td.DetermineResultType(expr)) << td.error();
-  ASSERT_TRUE(gen.EmitExpression(pre, out, expr)) << gen.error();
-  EXPECT_EQ(result(), params.result);
+
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.EmitExpression(pre, out, expr)) << gen.error();
+    EXPECT_EQ(result(), params.result);
+  });
 }
 INSTANTIATE_TEST_SUITE_P(
     HlslGeneratorImplTest,
@@ -140,10 +149,13 @@ TEST_F(HlslGeneratorImplTest_Binary, Multiply_VectorScalar) {
       create<ast::BinaryExpression>(ast::BinaryOp::kMultiply, lhs, rhs);
 
   ASSERT_TRUE(td.DetermineResultType(expr)) << td.error();
-  EXPECT_TRUE(gen.EmitExpression(pre, out, expr)) << gen.error();
-  EXPECT_EQ(result(),
-            "(float3(1.0f, 1.0f, 1.0f) * "
-            "1.0f)");
+
+  Build([&](GeneratorImpl& gen) {
+    EXPECT_TRUE(gen.EmitExpression(pre, out, expr)) << gen.error();
+    EXPECT_EQ(result(),
+              "(float3(1.0f, 1.0f, 1.0f) * "
+              "1.0f)");
+  });
 }
 
 TEST_F(HlslGeneratorImplTest_Binary, Multiply_ScalarVector) {
@@ -154,10 +166,13 @@ TEST_F(HlslGeneratorImplTest_Binary, Multiply_ScalarVector) {
       create<ast::BinaryExpression>(ast::BinaryOp::kMultiply, lhs, rhs);
 
   ASSERT_TRUE(td.DetermineResultType(expr)) << td.error();
-  EXPECT_TRUE(gen.EmitExpression(pre, out, expr)) << gen.error();
-  EXPECT_EQ(result(),
-            "(1.0f * float3(1.0f, 1.0f, "
-            "1.0f))");
+
+  Build([&](GeneratorImpl& gen) {
+    EXPECT_TRUE(gen.EmitExpression(pre, out, expr)) << gen.error();
+    EXPECT_EQ(result(),
+              "(1.0f * float3(1.0f, 1.0f, "
+              "1.0f))");
+  });
 }
 
 TEST_F(HlslGeneratorImplTest_Binary, Multiply_MatrixScalar) {
@@ -171,8 +186,11 @@ TEST_F(HlslGeneratorImplTest_Binary, Multiply_MatrixScalar) {
       create<ast::BinaryExpression>(ast::BinaryOp::kMultiply, lhs, rhs);
 
   ASSERT_TRUE(td.DetermineResultType(expr)) << td.error();
-  EXPECT_TRUE(gen.EmitExpression(pre, out, expr)) << gen.error();
-  EXPECT_EQ(result(), "(mat * 1.0f)");
+
+  Build([&](GeneratorImpl& gen) {
+    EXPECT_TRUE(gen.EmitExpression(pre, out, expr)) << gen.error();
+    EXPECT_EQ(result(), "(mat * 1.0f)");
+  });
 }
 
 TEST_F(HlslGeneratorImplTest_Binary, Multiply_ScalarMatrix) {
@@ -186,8 +204,11 @@ TEST_F(HlslGeneratorImplTest_Binary, Multiply_ScalarMatrix) {
       create<ast::BinaryExpression>(ast::BinaryOp::kMultiply, lhs, rhs);
 
   ASSERT_TRUE(td.DetermineResultType(expr)) << td.error();
-  EXPECT_TRUE(gen.EmitExpression(pre, out, expr)) << gen.error();
-  EXPECT_EQ(result(), "(1.0f * mat)");
+
+  Build([&](GeneratorImpl& gen) {
+    EXPECT_TRUE(gen.EmitExpression(pre, out, expr)) << gen.error();
+    EXPECT_EQ(result(), "(1.0f * mat)");
+  });
 }
 
 TEST_F(HlslGeneratorImplTest_Binary, Multiply_MatrixVector) {
@@ -201,8 +222,11 @@ TEST_F(HlslGeneratorImplTest_Binary, Multiply_MatrixVector) {
       create<ast::BinaryExpression>(ast::BinaryOp::kMultiply, lhs, rhs);
 
   ASSERT_TRUE(td.DetermineResultType(expr)) << td.error();
-  EXPECT_TRUE(gen.EmitExpression(pre, out, expr)) << gen.error();
-  EXPECT_EQ(result(), "mul(mat, float3(1.0f, 1.0f, 1.0f))");
+
+  Build([&](GeneratorImpl& gen) {
+    EXPECT_TRUE(gen.EmitExpression(pre, out, expr)) << gen.error();
+    EXPECT_EQ(result(), "mul(mat, float3(1.0f, 1.0f, 1.0f))");
+  });
 }
 
 TEST_F(HlslGeneratorImplTest_Binary, Multiply_VectorMatrix) {
@@ -216,8 +240,11 @@ TEST_F(HlslGeneratorImplTest_Binary, Multiply_VectorMatrix) {
       create<ast::BinaryExpression>(ast::BinaryOp::kMultiply, lhs, rhs);
 
   ASSERT_TRUE(td.DetermineResultType(expr)) << td.error();
-  EXPECT_TRUE(gen.EmitExpression(pre, out, expr)) << gen.error();
-  EXPECT_EQ(result(), "mul(float3(1.0f, 1.0f, 1.0f), mat)");
+
+  Build([&](GeneratorImpl& gen) {
+    EXPECT_TRUE(gen.EmitExpression(pre, out, expr)) << gen.error();
+    EXPECT_EQ(result(), "mul(float3(1.0f, 1.0f, 1.0f), mat)");
+  });
 }
 
 TEST_F(HlslGeneratorImplTest_Binary, Multiply_MatrixMatrix) {
@@ -231,8 +258,11 @@ TEST_F(HlslGeneratorImplTest_Binary, Multiply_MatrixMatrix) {
       create<ast::BinaryExpression>(ast::BinaryOp::kMultiply, lhs, rhs);
 
   ASSERT_TRUE(td.DetermineResultType(expr)) << td.error();
-  EXPECT_TRUE(gen.EmitExpression(pre, out, expr)) << gen.error();
-  EXPECT_EQ(result(), "mul(mat, mat)");
+
+  Build([&](GeneratorImpl& gen) {
+    EXPECT_TRUE(gen.EmitExpression(pre, out, expr)) << gen.error();
+    EXPECT_EQ(result(), "mul(mat, mat)");
+  });
 }
 
 TEST_F(HlslGeneratorImplTest_Binary, Logical_And) {
@@ -242,13 +272,15 @@ TEST_F(HlslGeneratorImplTest_Binary, Logical_And) {
   auto* expr =
       create<ast::BinaryExpression>(ast::BinaryOp::kLogicalAnd, left, right);
 
-  ASSERT_TRUE(gen.EmitExpression(pre, out, expr)) << gen.error();
-  EXPECT_EQ(result(), "(_tint_tmp)");
-  EXPECT_EQ(pre_result(), R"(bool _tint_tmp = left;
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.EmitExpression(pre, out, expr)) << gen.error();
+    EXPECT_EQ(result(), "(_tint_tmp)");
+    EXPECT_EQ(pre_result(), R"(bool _tint_tmp = left;
 if (_tint_tmp) {
   _tint_tmp = right;
 }
 )");
+  });
 }
 
 TEST_F(HlslGeneratorImplTest_Binary, Logical_Multi) {
@@ -263,9 +295,10 @@ TEST_F(HlslGeneratorImplTest_Binary, Logical_Multi) {
       create<ast::BinaryExpression>(ast::BinaryOp::kLogicalAnd, a, b),
       create<ast::BinaryExpression>(ast::BinaryOp::kLogicalOr, c, d));
 
-  ASSERT_TRUE(gen.EmitExpression(pre, out, expr)) << gen.error();
-  EXPECT_EQ(result(), "(_tint_tmp_0)");
-  EXPECT_EQ(pre_result(), R"(bool _tint_tmp = a;
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.EmitExpression(pre, out, expr)) << gen.error();
+    EXPECT_EQ(result(), "(_tint_tmp_0)");
+    EXPECT_EQ(pre_result(), R"(bool _tint_tmp = a;
 if (_tint_tmp) {
   _tint_tmp = b;
 }
@@ -278,6 +311,7 @@ if (!_tint_tmp_0) {
   _tint_tmp_0 = (_tint_tmp_1);
 }
 )");
+  });
 }
 
 TEST_F(HlslGeneratorImplTest_Binary, Logical_Or) {
@@ -287,13 +321,15 @@ TEST_F(HlslGeneratorImplTest_Binary, Logical_Or) {
   auto* expr =
       create<ast::BinaryExpression>(ast::BinaryOp::kLogicalOr, left, right);
 
-  ASSERT_TRUE(gen.EmitExpression(pre, out, expr)) << gen.error();
-  EXPECT_EQ(result(), "(_tint_tmp)");
-  EXPECT_EQ(pre_result(), R"(bool _tint_tmp = left;
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.EmitExpression(pre, out, expr)) << gen.error();
+    EXPECT_EQ(result(), "(_tint_tmp)");
+    EXPECT_EQ(pre_result(), R"(bool _tint_tmp = left;
 if (!_tint_tmp) {
   _tint_tmp = right;
 }
 )");
+  });
 }
 
 TEST_F(HlslGeneratorImplTest_Binary, If_WithLogical) {
@@ -331,8 +367,9 @@ TEST_F(HlslGeneratorImplTest_Binary, If_WithLogical) {
           else_stmt,
       });
 
-  ASSERT_TRUE(gen.EmitStatement(out, expr)) << gen.error();
-  EXPECT_EQ(result(), R"(bool _tint_tmp = a;
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.EmitStatement(out, expr)) << gen.error();
+    EXPECT_EQ(result(), R"(bool _tint_tmp = a;
 if (_tint_tmp) {
   _tint_tmp = b;
 }
@@ -350,6 +387,7 @@ if ((_tint_tmp)) {
   }
 }
 )");
+  });
 }
 
 TEST_F(HlslGeneratorImplTest_Binary, Return_WithLogical) {
@@ -362,8 +400,9 @@ TEST_F(HlslGeneratorImplTest_Binary, Return_WithLogical) {
       ast::BinaryOp::kLogicalOr,
       create<ast::BinaryExpression>(ast::BinaryOp::kLogicalAnd, a, b), c));
 
-  ASSERT_TRUE(gen.EmitStatement(out, expr)) << gen.error();
-  EXPECT_EQ(result(), R"(bool _tint_tmp = a;
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.EmitStatement(out, expr)) << gen.error();
+    EXPECT_EQ(result(), R"(bool _tint_tmp = a;
 if (_tint_tmp) {
   _tint_tmp = b;
 }
@@ -373,6 +412,7 @@ if (!_tint_tmp_0) {
 }
 return (_tint_tmp_0);
 )");
+  });
 }
 
 TEST_F(HlslGeneratorImplTest_Binary, Assign_WithLogical) {
@@ -388,8 +428,9 @@ TEST_F(HlslGeneratorImplTest_Binary, Assign_WithLogical) {
           ast::BinaryOp::kLogicalAnd,
           create<ast::BinaryExpression>(ast::BinaryOp::kLogicalOr, b, c), d));
 
-  ASSERT_TRUE(gen.EmitStatement(out, expr)) << gen.error();
-  EXPECT_EQ(result(), R"(bool _tint_tmp = b;
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.EmitStatement(out, expr)) << gen.error();
+    EXPECT_EQ(result(), R"(bool _tint_tmp = b;
 if (!_tint_tmp) {
   _tint_tmp = c;
 }
@@ -399,6 +440,7 @@ if (_tint_tmp_0) {
 }
 a = (_tint_tmp_0);
 )");
+  });
 }
 
 TEST_F(HlslGeneratorImplTest_Binary, Decl_WithLogical) {
@@ -417,8 +459,9 @@ TEST_F(HlslGeneratorImplTest_Binary, Decl_WithLogical) {
 
   auto* expr = create<ast::VariableDeclStatement>(var);
 
-  ASSERT_TRUE(gen.EmitStatement(out, expr)) << gen.error();
-  EXPECT_EQ(result(), R"(bool _tint_tmp = b;
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.EmitStatement(out, expr)) << gen.error();
+    EXPECT_EQ(result(), R"(bool _tint_tmp = b;
 if (_tint_tmp) {
   _tint_tmp = c;
 }
@@ -428,6 +471,7 @@ if (!_tint_tmp_0) {
 }
 bool a = (_tint_tmp_0);
 )");
+  });
 }
 
 TEST_F(HlslGeneratorImplTest_Binary, Bitcast_WithLogical) {
@@ -443,8 +487,9 @@ TEST_F(HlslGeneratorImplTest_Binary, Bitcast_WithLogical) {
           ast::BinaryOp::kLogicalAnd, a,
           create<ast::BinaryExpression>(ast::BinaryOp::kLogicalOr, b, c)));
 
-  ASSERT_TRUE(gen.EmitExpression(pre, out, expr)) << gen.error();
-  EXPECT_EQ(pre_result(), R"(bool _tint_tmp = a;
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.EmitExpression(pre, out, expr)) << gen.error();
+    EXPECT_EQ(pre_result(), R"(bool _tint_tmp = a;
 if (_tint_tmp) {
   bool _tint_tmp_0 = b;
   if (!_tint_tmp_0) {
@@ -453,7 +498,8 @@ if (_tint_tmp) {
   _tint_tmp = (_tint_tmp_0);
 }
 )");
-  EXPECT_EQ(result(), R"(asint((_tint_tmp)))");
+    EXPECT_EQ(result(), R"(asint((_tint_tmp)))");
+  });
 }
 
 TEST_F(HlslGeneratorImplTest_Binary, Call_WithLogical) {
@@ -477,8 +523,9 @@ TEST_F(HlslGeneratorImplTest_Binary, Call_WithLogical) {
 
   auto* expr = create<ast::CallStatement>(Call("foo", params));
 
-  ASSERT_TRUE(gen.EmitStatement(out, expr)) << gen.error();
-  EXPECT_EQ(result(), R"(bool _tint_tmp = a;
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.EmitStatement(out, expr)) << gen.error();
+    EXPECT_EQ(result(), R"(bool _tint_tmp = a;
 if (_tint_tmp) {
   _tint_tmp = b;
 }
@@ -500,6 +547,7 @@ if (_tint_tmp_2) {
 }
 foo((_tint_tmp), (_tint_tmp_0), (_tint_tmp_2));
 )");
+  });
 }
 
 }  // namespace

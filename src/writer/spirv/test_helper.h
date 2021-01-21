@@ -32,13 +32,19 @@ namespace spirv {
 template <typename BASE>
 class TestHelperBase : public ast::BuilderWithModule, public BASE {
  public:
-  TestHelperBase() : td(mod), b(mod) {}
+  TestHelperBase() : td(mod) {}
   ~TestHelperBase() override = default;
+
+  /// Builds a spirv::Builder from the module and then calls `f` passing the
+  /// newly constructed builder as the single argument.
+  /// @param f the function to call with the built spirv::Builder
+  void Build(std::function<void(spirv::Builder&)> f) {
+    spirv::Builder v(mod);
+    f(v);
+  }
 
   /// The type determiner
   TypeDeterminer td;
-  /// The generator
-  spirv::Builder b;
 
  protected:
   /// Called whenever a new variable is built with `Var()`.

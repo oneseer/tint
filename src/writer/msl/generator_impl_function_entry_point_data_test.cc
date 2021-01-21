@@ -75,13 +75,15 @@ TEST_F(MslGeneratorImplTest, Emit_Function_EntryPointData_Vertex_Input) {
 
   ASSERT_TRUE(td.Determine()) << td.error();
 
-  ASSERT_TRUE(gen.EmitEntryPointData(func)) << gen.error();
-  EXPECT_EQ(gen.result(), R"(struct vtx_main_in {
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.EmitEntryPointData(func)) << gen.error();
+    EXPECT_EQ(gen.result(), R"(struct vtx_main_in {
   float foo [[attribute(0)]];
   int bar [[attribute(1)]];
 };
 
 )");
+  });
 }
 
 TEST_F(MslGeneratorImplTest, Emit_Function_EntryPointData_Vertex_Output) {
@@ -121,13 +123,15 @@ TEST_F(MslGeneratorImplTest, Emit_Function_EntryPointData_Vertex_Output) {
 
   ASSERT_TRUE(td.Determine()) << td.error();
 
-  ASSERT_TRUE(gen.EmitEntryPointData(func)) << gen.error();
-  EXPECT_EQ(gen.result(), R"(struct vtx_main_out {
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.EmitEntryPointData(func)) << gen.error();
+    EXPECT_EQ(gen.result(), R"(struct vtx_main_out {
   float foo [[user(locn0)]];
   int bar [[user(locn1)]];
 };
 
 )");
+  });
 }
 
 TEST_F(MslGeneratorImplTest, Emit_Function_EntryPointData_Fragment_Input) {
@@ -167,13 +171,15 @@ TEST_F(MslGeneratorImplTest, Emit_Function_EntryPointData_Fragment_Input) {
 
   ASSERT_TRUE(td.Determine()) << td.error();
 
-  ASSERT_TRUE(gen.EmitEntryPointData(func)) << gen.error();
-  EXPECT_EQ(gen.result(), R"(struct main_in {
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.EmitEntryPointData(func)) << gen.error();
+    EXPECT_EQ(gen.result(), R"(struct main_in {
   float foo [[user(locn0)]];
   int bar [[user(locn1)]];
 };
 
 )");
+  });
 }
 
 TEST_F(MslGeneratorImplTest, Emit_Function_EntryPointData_Fragment_Output) {
@@ -213,13 +219,15 @@ TEST_F(MslGeneratorImplTest, Emit_Function_EntryPointData_Fragment_Output) {
 
   ASSERT_TRUE(td.Determine()) << td.error();
 
-  ASSERT_TRUE(gen.EmitEntryPointData(func)) << gen.error();
-  EXPECT_EQ(gen.result(), R"(struct main_out {
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.EmitEntryPointData(func)) << gen.error();
+    EXPECT_EQ(gen.result(), R"(struct main_out {
   float foo [[color(0)]];
   int bar [[color(1)]];
 };
 
 )");
+  });
 }
 
 TEST_F(MslGeneratorImplTest, Emit_Function_EntryPointData_Compute_Input) {
@@ -256,8 +264,10 @@ TEST_F(MslGeneratorImplTest, Emit_Function_EntryPointData_Compute_Input) {
 
   ASSERT_TRUE(td.Determine()) << td.error();
 
-  ASSERT_FALSE(gen.EmitEntryPointData(func)) << gen.error();
-  EXPECT_EQ(gen.error(), R"(invalid location variable for pipeline stage)");
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_FALSE(gen.EmitEntryPointData(func)) << gen.error();
+    EXPECT_EQ(gen.error(), R"(invalid location variable for pipeline stage)");
+  });
 }
 
 TEST_F(MslGeneratorImplTest, Emit_Function_EntryPointData_Compute_Output) {
@@ -294,8 +304,10 @@ TEST_F(MslGeneratorImplTest, Emit_Function_EntryPointData_Compute_Output) {
 
   ASSERT_TRUE(td.Determine()) << td.error();
 
-  ASSERT_FALSE(gen.EmitEntryPointData(func)) << gen.error();
-  EXPECT_EQ(gen.error(), R"(invalid location variable for pipeline stage)");
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_FALSE(gen.EmitEntryPointData(func)) << gen.error();
+    EXPECT_EQ(gen.error(), R"(invalid location variable for pipeline stage)");
+  });
 }
 
 TEST_F(MslGeneratorImplTest, Emit_Function_EntryPointData_Builtins) {
@@ -337,12 +349,14 @@ TEST_F(MslGeneratorImplTest, Emit_Function_EntryPointData_Builtins) {
 
   ASSERT_TRUE(td.Determine()) << td.error();
 
-  ASSERT_TRUE(gen.EmitEntryPointData(func)) << gen.error();
-  EXPECT_EQ(gen.result(), R"(struct main_out {
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.EmitEntryPointData(func)) << gen.error();
+    EXPECT_EQ(gen.result(), R"(struct main_out {
   float depth [[depth(any)]];
 };
 
 )");
+  });
 }
 
 }  // namespace

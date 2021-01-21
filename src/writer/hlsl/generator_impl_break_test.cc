@@ -29,10 +29,12 @@ using HlslGeneratorImplTest_Break = TestHelper;
 TEST_F(HlslGeneratorImplTest_Break, Emit_Break) {
   auto* b = create<ast::BreakStatement>();
 
-  gen.increment_indent();
+  Build([&](GeneratorImpl& gen) {
+    gen.increment_indent();
 
-  ASSERT_TRUE(gen.EmitStatement(out, b)) << gen.error();
-  EXPECT_EQ(result(), "  break;\n");
+    ASSERT_TRUE(gen.EmitStatement(out, b)) << gen.error();
+    EXPECT_EQ(result(), "  break;\n");
+  });
 }
 
 }  // namespace

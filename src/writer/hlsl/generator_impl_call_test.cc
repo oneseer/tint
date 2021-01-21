@@ -36,8 +36,10 @@ TEST_F(HlslGeneratorImplTest_Call, EmitExpression_Call_WithoutParams) {
                     ast::StatementList{}, ast::FunctionDecorationList{});
   mod->AddFunction(func);
 
-  ASSERT_TRUE(gen.EmitExpression(pre, out, call)) << gen.error();
-  EXPECT_EQ(result(), "my_func()");
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.EmitExpression(pre, out, call)) << gen.error();
+    EXPECT_EQ(result(), "my_func()");
+  });
 }
 
 TEST_F(HlslGeneratorImplTest_Call, EmitExpression_Call_WithParams) {
@@ -47,8 +49,10 @@ TEST_F(HlslGeneratorImplTest_Call, EmitExpression_Call_WithParams) {
                     ast::StatementList{}, ast::FunctionDecorationList{});
   mod->AddFunction(func);
 
-  ASSERT_TRUE(gen.EmitExpression(pre, out, call)) << gen.error();
-  EXPECT_EQ(result(), "my_func(param1, param2)");
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.EmitExpression(pre, out, call)) << gen.error();
+    EXPECT_EQ(result(), "my_func(param1, param2)");
+  });
 }
 
 TEST_F(HlslGeneratorImplTest_Call, EmitStatement_Call) {
@@ -57,9 +61,12 @@ TEST_F(HlslGeneratorImplTest_Call, EmitStatement_Call) {
   auto* func = Func("my_func", ast::VariableList{}, ty.void_,
                     ast::StatementList{}, ast::FunctionDecorationList{});
   mod->AddFunction(func);
-  gen.increment_indent();
-  ASSERT_TRUE(gen.EmitStatement(out, call)) << gen.error();
-  EXPECT_EQ(result(), "  my_func(param1, param2);\n");
+
+  Build([&](GeneratorImpl& gen) {
+    gen.increment_indent();
+    ASSERT_TRUE(gen.EmitStatement(out, call)) << gen.error();
+    EXPECT_EQ(result(), "  my_func(param1, param2);\n");
+  });
 }
 
 }  // namespace

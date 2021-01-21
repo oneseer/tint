@@ -33,13 +33,15 @@ TEST_F(WgslGeneratorImplTest, Emit_Loop) {
   });
   auto* l = create<ast::LoopStatement>(body, nullptr);
 
-  gen.increment_indent();
+  Build([&](GeneratorImpl& gen) {
+    gen.increment_indent();
 
-  ASSERT_TRUE(gen.EmitStatement(l)) << gen.error();
-  EXPECT_EQ(gen.result(), R"(  loop {
+    ASSERT_TRUE(gen.EmitStatement(l)) << gen.error();
+    EXPECT_EQ(gen.result(), R"(  loop {
     discard;
   }
 )");
+  });
 }
 
 TEST_F(WgslGeneratorImplTest, Emit_LoopWithContinuing) {
@@ -51,10 +53,11 @@ TEST_F(WgslGeneratorImplTest, Emit_LoopWithContinuing) {
   });
   auto* l = create<ast::LoopStatement>(body, continuing);
 
-  gen.increment_indent();
+  Build([&](GeneratorImpl& gen) {
+    gen.increment_indent();
 
-  ASSERT_TRUE(gen.EmitStatement(l)) << gen.error();
-  EXPECT_EQ(gen.result(), R"(  loop {
+    ASSERT_TRUE(gen.EmitStatement(l)) << gen.error();
+    EXPECT_EQ(gen.result(), R"(  loop {
     discard;
 
     continuing {
@@ -62,6 +65,7 @@ TEST_F(WgslGeneratorImplTest, Emit_LoopWithContinuing) {
     }
   }
 )");
+  });
 }
 
 }  // namespace

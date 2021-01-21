@@ -48,14 +48,16 @@ TEST_F(WgslGeneratorImplTest, Emit_Function) {
                     },
                     ast::FunctionDecorationList{});
 
-  gen.increment_indent();
+  Build([&](GeneratorImpl& gen) {
+    gen.increment_indent();
 
-  ASSERT_TRUE(gen.EmitFunction(func));
-  EXPECT_EQ(gen.result(), R"(  fn my_func() -> void {
+    ASSERT_TRUE(gen.EmitFunction(func));
+    EXPECT_EQ(gen.result(), R"(  fn my_func() -> void {
     discard;
     return;
   }
 )");
+  });
 }
 
 TEST_F(WgslGeneratorImplTest, Emit_Function_WithParams) {
@@ -70,14 +72,16 @@ TEST_F(WgslGeneratorImplTest, Emit_Function_WithParams) {
            },
            ast::FunctionDecorationList{});
 
-  gen.increment_indent();
+  Build([&](GeneratorImpl& gen) {
+    gen.increment_indent();
 
-  ASSERT_TRUE(gen.EmitFunction(func));
-  EXPECT_EQ(gen.result(), R"(  fn my_func(a : f32, b : i32) -> void {
+    ASSERT_TRUE(gen.EmitFunction(func));
+    EXPECT_EQ(gen.result(), R"(  fn my_func(a : f32, b : i32) -> void {
     discard;
     return;
   }
 )");
+  });
 }
 
 TEST_F(WgslGeneratorImplTest, Emit_Function_WithDecoration_WorkgroupSize) {
@@ -90,15 +94,17 @@ TEST_F(WgslGeneratorImplTest, Emit_Function_WithDecoration_WorkgroupSize) {
                         create<ast::WorkgroupDecoration>(2u, 4u, 6u),
                     });
 
-  gen.increment_indent();
+  Build([&](GeneratorImpl& gen) {
+    gen.increment_indent();
 
-  ASSERT_TRUE(gen.EmitFunction(func));
-  EXPECT_EQ(gen.result(), R"(  [[workgroup_size(2, 4, 6)]]
+    ASSERT_TRUE(gen.EmitFunction(func));
+    EXPECT_EQ(gen.result(), R"(  [[workgroup_size(2, 4, 6)]]
   fn my_func() -> void {
     discard;
     return;
   }
 )");
+  });
 }
 
 TEST_F(WgslGeneratorImplTest, Emit_Function_WithDecoration_Stage) {
@@ -112,15 +118,17 @@ TEST_F(WgslGeneratorImplTest, Emit_Function_WithDecoration_Stage) {
                create<ast::StageDecoration>(ast::PipelineStage::kFragment),
            });
 
-  gen.increment_indent();
+  Build([&](GeneratorImpl& gen) {
+    gen.increment_indent();
 
-  ASSERT_TRUE(gen.EmitFunction(func));
-  EXPECT_EQ(gen.result(), R"(  [[stage(fragment)]]
+    ASSERT_TRUE(gen.EmitFunction(func));
+    EXPECT_EQ(gen.result(), R"(  [[stage(fragment)]]
   fn my_func() -> void {
     discard;
     return;
   }
 )");
+  });
 }
 
 TEST_F(WgslGeneratorImplTest, Emit_Function_WithDecoration_Multiple) {
@@ -135,16 +143,18 @@ TEST_F(WgslGeneratorImplTest, Emit_Function_WithDecoration_Multiple) {
                create<ast::WorkgroupDecoration>(2u, 4u, 6u),
            });
 
-  gen.increment_indent();
+  Build([&](GeneratorImpl& gen) {
+    gen.increment_indent();
 
-  ASSERT_TRUE(gen.EmitFunction(func));
-  EXPECT_EQ(gen.result(), R"(  [[stage(fragment)]]
+    ASSERT_TRUE(gen.EmitFunction(func));
+    EXPECT_EQ(gen.result(), R"(  [[stage(fragment)]]
   [[workgroup_size(2, 4, 6)]]
   fn my_func() -> void {
     discard;
     return;
   }
 )");
+  });
 }
 
 // https://crbug.com/tint/297
@@ -226,8 +236,9 @@ TEST_F(WgslGeneratorImplTest,
 
   ASSERT_TRUE(td.Determine()) << td.error();
 
-  ASSERT_TRUE(gen.Generate()) << gen.error();
-  EXPECT_EQ(gen.result(), R"([[block]]
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.Generate()) << gen.error();
+    EXPECT_EQ(gen.result(), R"([[block]]
 struct Data {
   [[offset(0)]]
   d : f32;
@@ -249,6 +260,7 @@ fn b() -> void {
 }
 
 )");
+  });
 }
 
 }  // namespace

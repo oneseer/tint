@@ -15,8 +15,10 @@
 #ifndef SRC_VALIDATOR_VALIDATOR_TEST_HELPER_H_
 #define SRC_VALIDATOR_VALIDATOR_TEST_HELPER_H_
 
+#include <functional>
 #include <memory>
 #include <utility>
+#include <vector>
 
 #include "src/ast/builder.h"
 #include "src/type/void_type.h"
@@ -32,9 +34,17 @@ class ValidatorTestHelper : public ast::BuilderWithModule {
   ValidatorTestHelper();
   ~ValidatorTestHelper() override;
 
-  /// A handle to validator
-  /// @returns a pointer to the validator
-  ValidatorImpl* v() const { return v_.get(); }
+  /// Builds a validator from the module and then calls `f` passing the newly
+  /// constructed validator as the single argument.
+  /// @param f the function to call with the built ValidatorImpl
+  void Build(std::function<void(ValidatorImpl&)> f) {
+    ValidatorImpl v(mod);
+    for (auto* var : vars_for_testing_) {
+      v.RegisterVariableForTesting(var);
+    }
+    f(v);
+  }
+
   /// A handle to type_determiner
   /// @returns a pointer to the type_determiner object
   TypeDeterminer* td() const { return td_.get(); }
@@ -42,13 +52,13 @@ class ValidatorTestHelper : public ast::BuilderWithModule {
   /// Inserts a variable into the current scope.
   /// @param var the variable to register.
   void RegisterVariable(ast::Variable* var) {
-    v_->RegisterVariableForTesting(var);
+    vars_for_testing_.emplace_back(var);
     td_->RegisterVariableForTesting(var);
   }
 
  private:
-  std::unique_ptr<ValidatorImpl> v_;
   std::unique_ptr<TypeDeterminer> td_;
+  std::vector<ast::Variable*> vars_for_testing_;
 };
 
 }  // namespace tint

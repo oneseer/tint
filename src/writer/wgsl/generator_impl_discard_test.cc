@@ -27,10 +27,12 @@ using WgslGeneratorImplTest = TestHelper;
 TEST_F(WgslGeneratorImplTest, Emit_Discard) {
   auto* k = create<ast::DiscardStatement>();
 
-  gen.increment_indent();
+  Build([&](GeneratorImpl& gen) {
+    gen.increment_indent();
 
-  ASSERT_TRUE(gen.EmitStatement(k)) << gen.error();
-  EXPECT_EQ(gen.result(), "  discard;\n");
+    ASSERT_TRUE(gen.EmitStatement(k)) << gen.error();
+    EXPECT_EQ(gen.result(), "  discard;\n");
+  });
 }
 
 }  // namespace

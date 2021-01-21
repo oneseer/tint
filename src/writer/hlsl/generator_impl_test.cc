@@ -32,30 +32,39 @@ TEST_F(HlslGeneratorImplTest, Generate) {
                     ast::StatementList{}, ast::FunctionDecorationList{});
   mod->AddFunction(func);
 
-  ASSERT_TRUE(gen.Generate(out)) << gen.error();
-  EXPECT_EQ(result(), R"(void my_func() {
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.Generate(out)) << gen.error();
+    EXPECT_EQ(result(), R"(void my_func() {
 }
 
 )");
+  });
 }
 
 TEST_F(HlslGeneratorImplTest, InputStructName) {
-  ASSERT_EQ(gen.generate_name("func_main_in"), "func_main_in");
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_EQ(gen.generate_name("func_main_in"), "func_main_in");
+  });
 }
 
 TEST_F(HlslGeneratorImplTest, InputStructName_ConflictWithExisting) {
   // Register the struct name as existing.
-  auto* namer = gen.namer_for_testing();
-  namer->NameFor("func_main_out");
+  Build([&](GeneratorImpl& gen) {
+    auto* namer = gen.namer_for_testing();
+    namer->NameFor("func_main_out");
 
-  ASSERT_EQ(gen.generate_name("func_main_out"), "func_main_out_0");
+    ASSERT_EQ(gen.generate_name("func_main_out"), "func_main_out_0");
+  });
 }
 
 TEST_F(HlslGeneratorImplTest, NameConflictWith_InputStructName) {
-  ASSERT_EQ(gen.generate_name("func_main_in"), "func_main_in");
+  auto* expr = Expr("func_main_in");
 
-  ASSERT_TRUE(gen.EmitIdentifier(pre, out, Expr("func_main_in")));
-  EXPECT_EQ(result(), "func_main_in_0");
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_EQ(gen.generate_name("func_main_in"), "func_main_in");
+    ASSERT_TRUE(gen.EmitIdentifier(pre, out, expr));
+    EXPECT_EQ(result(), "func_main_in_0");
+  });
 }
 
 struct HlslBuiltinData {
@@ -69,8 +78,10 @@ inline std::ostream& operator<<(std::ostream& out, HlslBuiltinData data) {
 using HlslBuiltinConversionTest = TestParamHelper<HlslBuiltinData>;
 TEST_P(HlslBuiltinConversionTest, Emit) {
   auto params = GetParam();
-  EXPECT_EQ(gen.builtin_to_attribute(params.builtin),
-            std::string(params.attribute_name));
+  Build([&](GeneratorImpl& gen) {
+    EXPECT_EQ(gen.builtin_to_attribute(params.builtin),
+              std::string(params.attribute_name));
+  });
 }
 INSTANTIATE_TEST_SUITE_P(
     HlslGeneratorImplTest,

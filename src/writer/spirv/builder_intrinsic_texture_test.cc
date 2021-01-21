@@ -28,6 +28,7 @@
 #include "src/writer/spirv/binary_writer.h"
 #include "src/writer/spirv/builder.h"
 #include "src/writer/spirv/spv_dump.h"
+#include "src/writer/spirv/test_helper.h"
 
 namespace tint {
 namespace writer {
@@ -4110,17 +4111,8 @@ OpImageWrite %10 %16 %22
           "<unmatched texture overload>"};
 }  // NOLINT - Ignore the length of this function
 
-class IntrinsicTextureTest
-    : public ast::BuilderWithModule,
-      public testing::TestWithParam<ast::intrinsic::test::TextureOverloadCase> {
- protected:
-  void OnVariableBuilt(ast::Variable* var) override {
-    td.RegisterVariableForTesting(var);
-  }
-
-  TypeDeterminer td{mod};
-  spirv::Builder b{mod};
-};
+using IntrinsicTextureTest =
+    TestParamHelper<ast::intrinsic::test::TextureOverloadCase>;
 
 INSTANTIATE_TEST_SUITE_P(
     IntrinsicTextureTest,
@@ -4129,8 +4121,6 @@ INSTANTIATE_TEST_SUITE_P(
 
 TEST_P(IntrinsicTextureTest, Call) {
   auto param = GetParam();
-
-  b.push_function(Function{});
 
   auto* texture = param.buildTextureVariable(this);
   auto* sampler = param.buildSamplerVariable(this);
@@ -4141,16 +4131,19 @@ TEST_P(IntrinsicTextureTest, Call) {
   EXPECT_TRUE(td.Determine()) << td.error();
   EXPECT_TRUE(td.DetermineResultType(call)) << td.error();
 
-  ASSERT_TRUE(b.GenerateGlobalVariable(texture)) << b.error();
-  ASSERT_TRUE(b.GenerateGlobalVariable(sampler)) << b.error();
+  Build([&](spirv::Builder& b) {
+    b.push_function(Function{});
+    ASSERT_TRUE(b.GenerateGlobalVariable(texture)) << b.error();
+    ASSERT_TRUE(b.GenerateGlobalVariable(sampler)) << b.error();
 
-  EXPECT_EQ(b.GenerateExpression(call), 8u) << b.error();
+    EXPECT_EQ(b.GenerateExpression(call), 8u) << b.error();
 
-  auto expected = expected_texture_overload(param.overload);
-  EXPECT_EQ(expected.types, "\n" + DumpInstructions(b.types()));
-  EXPECT_EQ(expected.instructions,
-            "\n" + DumpInstructions(b.functions()[0].instructions()));
-  EXPECT_EQ(expected.capabilities, "\n" + DumpInstructions(b.capabilities()));
+    auto expected = expected_texture_overload(param.overload);
+    EXPECT_EQ(expected.types, "\n" + DumpInstructions(b.types()));
+    EXPECT_EQ(expected.instructions,
+              "\n" + DumpInstructions(b.functions()[0].instructions()));
+    EXPECT_EQ(expected.capabilities, "\n" + DumpInstructions(b.capabilities()));
+  });
 }
 
 // Check the SPIRV generated passes validation
@@ -4176,40 +4169,42 @@ TEST_P(IntrinsicTextureTest, ValidateSPIRV) {
 
   ASSERT_TRUE(td.Determine()) << td.error();
 
-  ASSERT_TRUE(b.Build()) << td.error();
+  Build([&](spirv::Builder& b) {
+    ASSERT_TRUE(b.Build()) << td.error();
 
-  BinaryWriter writer;
-  writer.WriteHeader(b.id_bound());
-  writer.WriteBuilder(&b);
-  auto binary = writer.result();
+    BinaryWriter writer;
+    writer.WriteHeader(b.id_bound());
+    writer.WriteBuilder(&b);
+    auto binary = writer.result();
 
-  std::string spv_errors;
-  auto msg_consumer = [&spv_errors](spv_message_level_t level, const char*,
-                                    const spv_position_t& position,
-                                    const char* message) {
-    switch (level) {
-      case SPV_MSG_FATAL:
-      case SPV_MSG_INTERNAL_ERROR:
-      case SPV_MSG_ERROR:
-        spv_errors += "error: line " + std::to_string(position.index) + ": " +
-                      message + "\n";
-        break;
-      case SPV_MSG_WARNING:
-        spv_errors += "warning: line " + std::to_string(position.index) + ": " +
-                      message + "\n";
-        break;
-      case SPV_MSG_INFO:
-        spv_errors += "info: line " + std::to_string(position.index) + ": " +
-                      message + "\n";
-        break;
-      case SPV_MSG_DEBUG:
-        break;
-    }
-  };
+    std::string spv_errors;
+    auto msg_consumer = [&spv_errors](spv_message_level_t level, const char*,
+                                      const spv_position_t& position,
+                                      const char* message) {
+      switch (level) {
+        case SPV_MSG_FATAL:
+        case SPV_MSG_INTERNAL_ERROR:
+        case SPV_MSG_ERROR:
+          spv_errors += "error: line " + std::to_string(position.index) + ": " +
+                        message + "\n";
+          break;
+        case SPV_MSG_WARNING:
+          spv_errors += "warning: line " + std::to_string(position.index) +
+                        ": " + message + "\n";
+          break;
+        case SPV_MSG_INFO:
+          spv_errors += "info: line " + std::to_string(position.index) + ": " +
+                        message + "\n";
+          break;
+        case SPV_MSG_DEBUG:
+          break;
+      }
+    };
 
-  spvtools::SpirvTools tools(SPV_ENV_VULKAN_1_2);
-  tools.SetMessageConsumer(msg_consumer);
-  ASSERT_TRUE(tools.Validate(binary)) << spv_errors;
+    spvtools::SpirvTools tools(SPV_ENV_VULKAN_1_2);
+    tools.SetMessageConsumer(msg_consumer);
+    ASSERT_TRUE(tools.Validate(binary)) << spv_errors;
+  });
 }
 
 TEST_P(IntrinsicTextureTest, OutsideFunction_IsError) {
@@ -4221,18 +4216,20 @@ TEST_P(IntrinsicTextureTest, OutsideFunction_IsError) {
   auto* texture = param.buildTextureVariable(this);
   auto* sampler = param.buildSamplerVariable(this);
 
-  ASSERT_TRUE(b.GenerateGlobalVariable(texture)) << b.error();
-  ASSERT_TRUE(b.GenerateGlobalVariable(sampler)) << b.error();
-
   auto* call =
       create<ast::CallExpression>(Expr(param.function), param.args(this));
 
   EXPECT_TRUE(td.DetermineResultType(call)) << td.error();
-  EXPECT_EQ(b.GenerateExpression(call), 0u);
-  EXPECT_THAT(b.error(),
-              ::testing::StartsWith(
-                  "Internal error: trying to add SPIR-V instruction "));
-  EXPECT_THAT(b.error(), ::testing::EndsWith(" outside a function"));
+
+  Build([&](spirv::Builder& b) {
+    ASSERT_TRUE(b.GenerateGlobalVariable(texture)) << b.error();
+    ASSERT_TRUE(b.GenerateGlobalVariable(sampler)) << b.error();
+    EXPECT_EQ(b.GenerateExpression(call), 0u);
+    EXPECT_THAT(b.error(),
+                ::testing::StartsWith(
+                    "Internal error: trying to add SPIR-V instruction "));
+    EXPECT_THAT(b.error(), ::testing::EndsWith(" outside a function"));
+  });
 }
 
 }  // namespace

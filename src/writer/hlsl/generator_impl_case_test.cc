@@ -38,13 +38,15 @@ TEST_F(HlslGeneratorImplTest_Case, Emit_Case) {
   lit.push_back(Literal(5));
   auto* c = create<ast::CaseStatement>(lit, body);
 
-  gen.increment_indent();
+  Build([&](GeneratorImpl& gen) {
+    gen.increment_indent();
 
-  ASSERT_TRUE(gen.EmitCase(out, c)) << gen.error();
-  EXPECT_EQ(result(), R"(  case 5: {
+    ASSERT_TRUE(gen.EmitCase(out, c)) << gen.error();
+    EXPECT_EQ(result(), R"(  case 5: {
     break;
   }
 )");
+  });
 }
 
 TEST_F(HlslGeneratorImplTest_Case, Emit_Case_BreaksByDefault) {
@@ -53,13 +55,15 @@ TEST_F(HlslGeneratorImplTest_Case, Emit_Case_BreaksByDefault) {
   auto* c = create<ast::CaseStatement>(
       lit, create<ast::BlockStatement>(ast::StatementList{}));
 
-  gen.increment_indent();
+  Build([&](GeneratorImpl& gen) {
+    gen.increment_indent();
 
-  ASSERT_TRUE(gen.EmitCase(out, c)) << gen.error();
-  EXPECT_EQ(result(), R"(  case 5: {
+    ASSERT_TRUE(gen.EmitCase(out, c)) << gen.error();
+    EXPECT_EQ(result(), R"(  case 5: {
     break;
   }
 )");
+  });
 }
 
 TEST_F(HlslGeneratorImplTest_Case, Emit_Case_WithFallthrough) {
@@ -70,13 +74,15 @@ TEST_F(HlslGeneratorImplTest_Case, Emit_Case_WithFallthrough) {
   lit.push_back(Literal(5));
   auto* c = create<ast::CaseStatement>(lit, body);
 
-  gen.increment_indent();
+  Build([&](GeneratorImpl& gen) {
+    gen.increment_indent();
 
-  ASSERT_TRUE(gen.EmitCase(out, c)) << gen.error();
-  EXPECT_EQ(result(), R"(  case 5: {
+    ASSERT_TRUE(gen.EmitCase(out, c)) << gen.error();
+    EXPECT_EQ(result(), R"(  case 5: {
     /* fallthrough */
   }
 )");
+  });
 }
 
 TEST_F(HlslGeneratorImplTest_Case, Emit_Case_MultipleSelectors) {
@@ -88,14 +94,16 @@ TEST_F(HlslGeneratorImplTest_Case, Emit_Case_MultipleSelectors) {
   lit.push_back(Literal(6));
   auto* c = create<ast::CaseStatement>(lit, body);
 
-  gen.increment_indent();
+  Build([&](GeneratorImpl& gen) {
+    gen.increment_indent();
 
-  ASSERT_TRUE(gen.EmitCase(out, c)) << gen.error();
-  EXPECT_EQ(result(), R"(  case 5:
+    ASSERT_TRUE(gen.EmitCase(out, c)) << gen.error();
+    EXPECT_EQ(result(), R"(  case 5:
   case 6: {
     break;
   }
 )");
+  });
 }
 
 TEST_F(HlslGeneratorImplTest_Case, Emit_Case_Default) {
@@ -104,13 +112,15 @@ TEST_F(HlslGeneratorImplTest_Case, Emit_Case_Default) {
   });
   auto* c = create<ast::CaseStatement>(ast::CaseSelectorList{}, body);
 
-  gen.increment_indent();
+  Build([&](GeneratorImpl& gen) {
+    gen.increment_indent();
 
-  ASSERT_TRUE(gen.EmitCase(out, c)) << gen.error();
-  EXPECT_EQ(result(), R"(  default: {
+    ASSERT_TRUE(gen.EmitCase(out, c)) << gen.error();
+    EXPECT_EQ(result(), R"(  default: {
     break;
   }
 )");
+  });
 }
 
 }  // namespace

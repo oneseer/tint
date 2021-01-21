@@ -75,13 +75,16 @@ TEST_F(HlslGeneratorImplTest_EntryPoint,
   std::unordered_set<Symbol> globals;
 
   ASSERT_TRUE(td.Determine()) << td.error();
-  ASSERT_TRUE(gen.EmitEntryPointData(out, func, globals)) << gen.error();
-  EXPECT_EQ(result(), R"(struct vtx_main_in {
+
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.EmitEntryPointData(out, func, globals)) << gen.error();
+    EXPECT_EQ(result(), R"(struct vtx_main_in {
   float foo : TEXCOORD0;
   int bar : TEXCOORD1;
 };
 
 )");
+  });
 }
 
 TEST_F(HlslGeneratorImplTest_EntryPoint,
@@ -125,13 +128,16 @@ TEST_F(HlslGeneratorImplTest_EntryPoint,
   std::unordered_set<Symbol> globals;
 
   ASSERT_TRUE(td.Determine()) << td.error();
-  ASSERT_TRUE(gen.EmitEntryPointData(out, func, globals)) << gen.error();
-  EXPECT_EQ(result(), R"(struct vtx_main_out {
+
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.EmitEntryPointData(out, func, globals)) << gen.error();
+    EXPECT_EQ(result(), R"(struct vtx_main_out {
   float foo : TEXCOORD0;
   int bar : TEXCOORD1;
 };
 
 )");
+  });
 }
 
 TEST_F(HlslGeneratorImplTest_EntryPoint,
@@ -175,13 +181,16 @@ TEST_F(HlslGeneratorImplTest_EntryPoint,
   std::unordered_set<Symbol> globals;
 
   ASSERT_TRUE(td.Determine()) << td.error();
-  ASSERT_TRUE(gen.EmitEntryPointData(out, func, globals)) << gen.error();
-  EXPECT_EQ(result(), R"(struct main_in {
+
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.EmitEntryPointData(out, func, globals)) << gen.error();
+    EXPECT_EQ(result(), R"(struct main_in {
   float foo : TEXCOORD0;
   int bar : TEXCOORD1;
 };
 
 )");
+  });
 }
 
 TEST_F(HlslGeneratorImplTest_EntryPoint,
@@ -225,13 +234,16 @@ TEST_F(HlslGeneratorImplTest_EntryPoint,
   std::unordered_set<Symbol> globals;
 
   ASSERT_TRUE(td.Determine()) << td.error();
-  ASSERT_TRUE(gen.EmitEntryPointData(out, func, globals)) << gen.error();
-  EXPECT_EQ(result(), R"(struct main_out {
+
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.EmitEntryPointData(out, func, globals)) << gen.error();
+    EXPECT_EQ(result(), R"(struct main_out {
   float foo : SV_Target0;
   int bar : SV_Target1;
 };
 
 )");
+  });
 }
 
 TEST_F(HlslGeneratorImplTest_EntryPoint,
@@ -272,8 +284,11 @@ TEST_F(HlslGeneratorImplTest_EntryPoint,
   std::unordered_set<Symbol> globals;
 
   ASSERT_TRUE(td.Determine()) << td.error();
-  ASSERT_FALSE(gen.EmitEntryPointData(out, func, globals)) << gen.error();
-  EXPECT_EQ(gen.error(), R"(invalid location variable for pipeline stage)");
+
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_FALSE(gen.EmitEntryPointData(out, func, globals)) << gen.error();
+    EXPECT_EQ(gen.error(), R"(invalid location variable for pipeline stage)");
+  });
 }
 
 TEST_F(HlslGeneratorImplTest_EntryPoint,
@@ -314,8 +329,11 @@ TEST_F(HlslGeneratorImplTest_EntryPoint,
   std::unordered_set<Symbol> globals;
 
   ASSERT_TRUE(td.Determine()) << td.error();
-  ASSERT_FALSE(gen.EmitEntryPointData(out, func, globals)) << gen.error();
-  EXPECT_EQ(gen.error(), R"(invalid location variable for pipeline stage)");
+
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_FALSE(gen.EmitEntryPointData(out, func, globals)) << gen.error();
+    EXPECT_EQ(gen.error(), R"(invalid location variable for pipeline stage)");
+  });
 }
 
 TEST_F(HlslGeneratorImplTest_EntryPoint,
@@ -364,8 +382,10 @@ TEST_F(HlslGeneratorImplTest_EntryPoint,
   std::unordered_set<Symbol> globals;
 
   ASSERT_TRUE(td.Determine()) << td.error();
-  ASSERT_TRUE(gen.EmitEntryPointData(out, func, globals)) << gen.error();
-  EXPECT_EQ(result(), R"(struct main_in {
+
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.EmitEntryPointData(out, func, globals)) << gen.error();
+    EXPECT_EQ(result(), R"(struct main_in {
   float4 coord : SV_Position;
 };
 
@@ -374,6 +394,7 @@ struct main_out {
 };
 
 )");
+  });
 }
 
 }  // namespace

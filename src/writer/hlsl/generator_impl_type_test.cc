@@ -47,89 +47,122 @@ using HlslGeneratorImplTest_Type = TestHelper;
 TEST_F(HlslGeneratorImplTest_Type, EmitType_Alias) {
   auto* alias = ty.alias("alias", ty.f32);
 
-  ASSERT_TRUE(gen.EmitType(out, alias, "")) << gen.error();
-  EXPECT_EQ(result(), "alias");
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.EmitType(out, alias, "")) << gen.error();
+    EXPECT_EQ(result(), "alias");
+  });
 }
 
 TEST_F(HlslGeneratorImplTest_Type, EmitType_Alias_NameCollision) {
   auto* alias = ty.alias("bool", ty.f32);
 
-  ASSERT_TRUE(gen.EmitType(out, alias, "")) << gen.error();
-  EXPECT_EQ(result(), "bool_tint_0");
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.EmitType(out, alias, "")) << gen.error();
+    EXPECT_EQ(result(), "bool_tint_0");
+  });
 }
 
 TEST_F(HlslGeneratorImplTest_Type, EmitType_Array) {
-  ASSERT_TRUE(gen.EmitType(out, ty.array<bool, 4>(), "ary")) << gen.error();
-  EXPECT_EQ(result(), "bool ary[4]");
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.EmitType(out, ty.array<bool, 4>(), "ary")) << gen.error();
+    EXPECT_EQ(result(), "bool ary[4]");
+  });
 }
 
 TEST_F(HlslGeneratorImplTest_Type, EmitType_ArrayOfArray) {
   auto* arr = ty.array(ty.array<bool, 4>(), 5);
-  ASSERT_TRUE(gen.EmitType(out, arr, "ary")) << gen.error();
-  EXPECT_EQ(result(), "bool ary[5][4]");
+
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.EmitType(out, arr, "ary")) << gen.error();
+    EXPECT_EQ(result(), "bool ary[5][4]");
+  });
 }
 
 // TODO(dsinclair): Is this possible? What order should it output in?
 TEST_F(HlslGeneratorImplTest_Type,
        DISABLED_EmitType_ArrayOfArrayOfRuntimeArray) {
   auto* arr = ty.array(ty.array(ty.array<bool, 4>(), 5), 0);
-  ASSERT_TRUE(gen.EmitType(out, arr, "ary")) << gen.error();
-  EXPECT_EQ(result(), "bool ary[5][4][1]");
+
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.EmitType(out, arr, "ary")) << gen.error();
+    EXPECT_EQ(result(), "bool ary[5][4][1]");
+  });
 }
 
 TEST_F(HlslGeneratorImplTest_Type, EmitType_ArrayOfArrayOfArray) {
   auto* arr = ty.array(ty.array(ty.array<bool, 4>(), 5), 6);
-  ASSERT_TRUE(gen.EmitType(out, arr, "ary")) << gen.error();
-  EXPECT_EQ(result(), "bool ary[6][5][4]");
+
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.EmitType(out, arr, "ary")) << gen.error();
+    EXPECT_EQ(result(), "bool ary[6][5][4]");
+  });
 }
 
 TEST_F(HlslGeneratorImplTest_Type, EmitType_Array_NameCollision) {
-  ASSERT_TRUE(gen.EmitType(out, ty.array<bool, 4>(), "bool")) << gen.error();
-  EXPECT_EQ(result(), "bool bool_tint_0[4]");
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.EmitType(out, ty.array<bool, 4>(), "bool")) << gen.error();
+    EXPECT_EQ(result(), "bool bool_tint_0[4]");
+  });
 }
 
 TEST_F(HlslGeneratorImplTest_Type, EmitType_Array_WithoutName) {
-  ASSERT_TRUE(gen.EmitType(out, ty.array<bool, 4>(), "")) << gen.error();
-  EXPECT_EQ(result(), "bool[4]");
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.EmitType(out, ty.array<bool, 4>(), "")) << gen.error();
+    EXPECT_EQ(result(), "bool[4]");
+  });
 }
 
 TEST_F(HlslGeneratorImplTest_Type, DISABLED_EmitType_RuntimeArray) {
-  ASSERT_TRUE(gen.EmitType(out, ty.array<bool>(), "ary")) << gen.error();
-  EXPECT_EQ(result(), "bool ary[]");
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.EmitType(out, ty.array<bool>(), "ary")) << gen.error();
+    EXPECT_EQ(result(), "bool ary[]");
+  });
 }
 
 TEST_F(HlslGeneratorImplTest_Type,
        DISABLED_EmitType_RuntimeArray_NameCollision) {
-  ASSERT_TRUE(gen.EmitType(out, ty.array<bool>(), "double")) << gen.error();
-  EXPECT_EQ(result(), "bool double_tint_0[]");
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.EmitType(out, ty.array<bool>(), "double")) << gen.error();
+    EXPECT_EQ(result(), "bool double_tint_0[]");
+  });
 }
 
 TEST_F(HlslGeneratorImplTest_Type, EmitType_Bool) {
-  ASSERT_TRUE(gen.EmitType(out, ty.bool_, "")) << gen.error();
-  EXPECT_EQ(result(), "bool");
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.EmitType(out, ty.bool_, "")) << gen.error();
+    EXPECT_EQ(result(), "bool");
+  });
 }
 
 TEST_F(HlslGeneratorImplTest_Type, EmitType_F32) {
-  ASSERT_TRUE(gen.EmitType(out, ty.f32, "")) << gen.error();
-  EXPECT_EQ(result(), "float");
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.EmitType(out, ty.f32, "")) << gen.error();
+    EXPECT_EQ(result(), "float");
+  });
 }
 
 TEST_F(HlslGeneratorImplTest_Type, EmitType_I32) {
-  ASSERT_TRUE(gen.EmitType(out, ty.i32, "")) << gen.error();
-  EXPECT_EQ(result(), "int");
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.EmitType(out, ty.i32, "")) << gen.error();
+    EXPECT_EQ(result(), "int");
+  });
 }
 
 TEST_F(HlslGeneratorImplTest_Type, EmitType_Matrix) {
-  ASSERT_TRUE(gen.EmitType(out, ty.mat2x3<f32>(), "")) << gen.error();
-  EXPECT_EQ(result(), "float3x2");
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.EmitType(out, ty.mat2x3<f32>(), "")) << gen.error();
+    EXPECT_EQ(result(), "float3x2");
+  });
 }
 
 // TODO(dsinclair): How to annotate as workgroup?
 TEST_F(HlslGeneratorImplTest_Type, DISABLED_EmitType_Pointer) {
   type::Pointer p(ty.f32, ast::StorageClass::kWorkgroup);
 
-  ASSERT_TRUE(gen.EmitType(out, &p, "")) << gen.error();
-  EXPECT_EQ(result(), "float*");
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.EmitType(out, &p, "")) << gen.error();
+    EXPECT_EQ(result(), "float*");
+  });
 }
 
 TEST_F(HlslGeneratorImplTest_Type, EmitType_StructDecl) {
@@ -139,12 +172,14 @@ TEST_F(HlslGeneratorImplTest_Type, EmitType_StructDecl) {
       ast::StructDecorationList{});
 
   auto* s = ty.struct_("S", str);
-  ASSERT_TRUE(gen.EmitStructType(out, s, "S")) << gen.error();
-  EXPECT_EQ(result(), R"(struct S {
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.EmitStructType(out, s, "S")) << gen.error();
+    EXPECT_EQ(result(), R"(struct S {
   int a;
   float b;
 };
 )");
+  });
 }
 
 TEST_F(HlslGeneratorImplTest_Type, EmitType_Struct) {
@@ -154,8 +189,10 @@ TEST_F(HlslGeneratorImplTest_Type, EmitType_Struct) {
       ast::StructDecorationList{});
 
   auto* s = ty.struct_("S", str);
-  ASSERT_TRUE(gen.EmitType(out, s, "")) << gen.error();
-  EXPECT_EQ(result(), "S");
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.EmitType(out, s, "")) << gen.error();
+    EXPECT_EQ(result(), "S");
+  });
 }
 
 TEST_F(HlslGeneratorImplTest_Type, DISABLED_EmitType_Struct_InjectPadding) {
@@ -166,8 +203,9 @@ TEST_F(HlslGeneratorImplTest_Type, DISABLED_EmitType_Struct_InjectPadding) {
       ast::StructDecorationList{});
 
   auto* s = ty.struct_("S", str);
-  ASSERT_TRUE(gen.EmitType(out, s, "")) << gen.error();
-  EXPECT_EQ(result(), R"(struct {
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.EmitType(out, s, "")) << gen.error();
+    EXPECT_EQ(result(), R"(struct {
   int8_t pad_0[4];
   int a;
   int8_t pad_1[24];
@@ -175,6 +213,7 @@ TEST_F(HlslGeneratorImplTest_Type, DISABLED_EmitType_Struct_InjectPadding) {
   int8_t pad_2[92];
   float c;
 })");
+  });
 }
 
 TEST_F(HlslGeneratorImplTest_Type, EmitType_Struct_NameCollision) {
@@ -183,12 +222,14 @@ TEST_F(HlslGeneratorImplTest_Type, EmitType_Struct_NameCollision) {
       ast::StructDecorationList{});
 
   auto* s = ty.struct_("S", str);
-  ASSERT_TRUE(gen.EmitStructType(out, s, "S")) << gen.error();
-  EXPECT_EQ(result(), R"(struct S {
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.EmitStructType(out, s, "S")) << gen.error();
+    EXPECT_EQ(result(), R"(struct S {
   int double_tint_0;
   float float_tint_0;
 };
 )");
+  });
 }
 
 // TODO(dsinclair): How to translate [[block]]
@@ -202,40 +243,52 @@ TEST_F(HlslGeneratorImplTest_Type, DISABLED_EmitType_Struct_WithDecoration) {
       decos);
 
   auto* s = ty.struct_("S", str);
-  ASSERT_TRUE(gen.EmitStructType(out, s, "B")) << gen.error();
-  EXPECT_EQ(result(), R"(struct B {
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.EmitStructType(out, s, "B")) << gen.error();
+    EXPECT_EQ(result(), R"(struct B {
   int a;
   float b;
 })");
+  });
 }
 
 TEST_F(HlslGeneratorImplTest_Type, EmitType_U32) {
-  ASSERT_TRUE(gen.EmitType(out, ty.u32, "")) << gen.error();
-  EXPECT_EQ(result(), "uint");
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.EmitType(out, ty.u32, "")) << gen.error();
+    EXPECT_EQ(result(), "uint");
+  });
 }
 
 TEST_F(HlslGeneratorImplTest_Type, EmitType_Vector) {
-  ASSERT_TRUE(gen.EmitType(out, ty.vec3<f32>(), "")) << gen.error();
-  EXPECT_EQ(result(), "float3");
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.EmitType(out, ty.vec3<f32>(), "")) << gen.error();
+    EXPECT_EQ(result(), "float3");
+  });
 }
 
 TEST_F(HlslGeneratorImplTest_Type, EmitType_Void) {
-  ASSERT_TRUE(gen.EmitType(out, ty.void_, "")) << gen.error();
-  EXPECT_EQ(result(), "void");
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.EmitType(out, ty.void_, "")) << gen.error();
+    EXPECT_EQ(result(), "void");
+  });
 }
 
 TEST_F(HlslGeneratorImplTest_Type, EmitSampler) {
   type::Sampler sampler(type::SamplerKind::kSampler);
 
-  ASSERT_TRUE(gen.EmitType(out, &sampler, "")) << gen.error();
-  EXPECT_EQ(result(), "SamplerState");
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.EmitType(out, &sampler, "")) << gen.error();
+    EXPECT_EQ(result(), "SamplerState");
+  });
 }
 
 TEST_F(HlslGeneratorImplTest_Type, EmitSamplerComparison) {
   type::Sampler sampler(type::SamplerKind::kComparisonSampler);
 
-  ASSERT_TRUE(gen.EmitType(out, &sampler, "")) << gen.error();
-  EXPECT_EQ(result(), "SamplerComparisonState");
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.EmitType(out, &sampler, "")) << gen.error();
+    EXPECT_EQ(result(), "SamplerComparisonState");
+  });
 }
 
 struct HlslDepthTextureData {
@@ -252,8 +305,10 @@ TEST_P(HlslDepthtexturesTest, Emit) {
 
   type::DepthTexture s(params.dim);
 
-  ASSERT_TRUE(gen.EmitType(out, &s, "")) << gen.error();
-  EXPECT_EQ(result(), params.result);
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.EmitType(out, &s, "")) << gen.error();
+    EXPECT_EQ(result(), params.result);
+  });
 }
 INSTANTIATE_TEST_SUITE_P(
     HlslGeneratorImplTest_Type,
@@ -280,8 +335,10 @@ TEST_P(HlslSampledtexturesTest, Emit) {
 
   type::SampledTexture s(params.dim, ty.f32);
 
-  ASSERT_TRUE(gen.EmitType(out, &s, "")) << gen.error();
-  EXPECT_EQ(result(), params.result);
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.EmitType(out, &s, "")) << gen.error();
+    EXPECT_EQ(result(), params.result);
+  });
 }
 INSTANTIATE_TEST_SUITE_P(
     HlslGeneratorImplTest_Type,
@@ -299,8 +356,10 @@ INSTANTIATE_TEST_SUITE_P(
 TEST_F(HlslGeneratorImplTest_Type, EmitMultisampledTexture) {
   type::MultisampledTexture s(type::TextureDimension::k2d, ty.f32);
 
-  ASSERT_TRUE(gen.EmitType(out, &s, "")) << gen.error();
-  EXPECT_EQ(result(), "Texture2D");
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.EmitType(out, &s, "")) << gen.error();
+    EXPECT_EQ(result(), "Texture2D");
+  });
 }
 
 struct HlslStorageTextureData {
@@ -323,8 +382,10 @@ TEST_P(HlslStoragetexturesTest, Emit) {
                                    : ast::AccessControl::kWriteOnly,
                          &s);
 
-  ASSERT_TRUE(gen.EmitType(out, &ac, "")) << gen.error();
-  EXPECT_EQ(result(), params.result);
+  Build([&](GeneratorImpl& gen) {
+    ASSERT_TRUE(gen.EmitType(out, &ac, "")) << gen.error();
+    EXPECT_EQ(result(), params.result);
+  });
 }
 INSTANTIATE_TEST_SUITE_P(
     HlslGeneratorImplTest_Type,

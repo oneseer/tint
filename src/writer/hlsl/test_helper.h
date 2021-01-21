@@ -33,8 +33,16 @@ namespace hlsl {
 template <typename BODY>
 class TestHelperBase : public BODY, public ast::BuilderWithModule {
  public:
-  TestHelperBase() : td(mod), gen(mod) {}
+  TestHelperBase() : td(mod) {}
   ~TestHelperBase() = default;
+
+  /// Builds a GeneratorImpl from the module and then calls `f` passing the
+  /// newly constructed generator as the single argument.
+  /// @param f the function to call with the built GeneratorImpl
+  void Build(std::function<void(GeneratorImpl&)> f) {
+    GeneratorImpl v(mod);
+    f(v);
+  }
 
   /// @returns the result string
   std::string result() const { return out.str(); }
@@ -44,8 +52,6 @@ class TestHelperBase : public BODY, public ast::BuilderWithModule {
 
   /// The type determiner
   TypeDeterminer td;
-  /// The generator
-  GeneratorImpl gen;
 
   /// The output stream
   std::ostringstream out;
