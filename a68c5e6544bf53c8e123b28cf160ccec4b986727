@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1480ec48_1a047f5a",
+        "filename": "src/type/type_manager.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-01-21T14:54:42Z",
+      "side": 0,
+      "message": "I assume removing this is fine because we\u0027re making this immutable?",
+      "revId": "a68c5e6544bf53c8e123b28cf160ccec4b986727",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
