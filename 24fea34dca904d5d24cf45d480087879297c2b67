@@ -16,6 +16,24 @@
       "message": "I haven\u0027t done code review on this.\nI agree in principle to this change. \n\nI recommend you update docs/arch.md with this an overview of this new design.\n",
       "revId": "24fea34dca904d5d24cf45d480087879297c2b67",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bce418b_d2fa2817",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-01-21T13:56:43Z",
+      "side": 1,
+      "message": "\u003e I recommend you update docs/arch.md with this an overview of this new design.\n\nAck. Probably worth doing after reviewing and landing all of the changes, as there\u0027s a whole lotta code shuffling.",
+      "parentUuid": "3302d0de_01a74e02",
+      "revId": "24fea34dca904d5d24cf45d480087879297c2b67",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
