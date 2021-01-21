@@ -52,6 +52,24 @@
       "parentUuid": "9374d4ef_c3eb81c1",
       "revId": "64e6660f362d3875054cd461f0b5f04ff2e2756d",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ced56c93_aef69c60",
+        "filename": "src/validator/validator_function_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-01-21T16:03:55Z",
+      "side": 1,
+      "message": "Dropped the lambda",
+      "parentUuid": "e7c1b83f_3b1b4880",
+      "revId": "64e6660f362d3875054cd461f0b5f04ff2e2756d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
