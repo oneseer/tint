@@ -70,7 +70,7 @@ TEST_F(HlslGeneratorImplTest_EntryPoint,
                create<ast::StageDecoration>(ast::PipelineStage::kVertex),
            });
 
-  mod->AddFunction(func);
+  mod->Functions().Add(func);
 
   std::unordered_set<Symbol> globals;
 
@@ -120,7 +120,7 @@ TEST_F(HlslGeneratorImplTest_EntryPoint,
                create<ast::StageDecoration>(ast::PipelineStage::kVertex),
            });
 
-  mod->AddFunction(func);
+  mod->Functions().Add(func);
 
   std::unordered_set<Symbol> globals;
 
@@ -170,7 +170,7 @@ TEST_F(HlslGeneratorImplTest_EntryPoint,
                create<ast::StageDecoration>(ast::PipelineStage::kVertex),
            });
 
-  mod->AddFunction(func);
+  mod->Functions().Add(func);
 
   std::unordered_set<Symbol> globals;
 
@@ -220,7 +220,7 @@ TEST_F(HlslGeneratorImplTest_EntryPoint,
                create<ast::StageDecoration>(ast::PipelineStage::kFragment),
            });
 
-  mod->AddFunction(func);
+  mod->Functions().Add(func);
 
   std::unordered_set<Symbol> globals;
 
@@ -267,7 +267,7 @@ TEST_F(HlslGeneratorImplTest_EntryPoint,
                create<ast::StageDecoration>(ast::PipelineStage::kCompute),
            });
 
-  mod->AddFunction(func);
+  mod->Functions().Add(func);
 
   std::unordered_set<Symbol> globals;
 
@@ -309,7 +309,7 @@ TEST_F(HlslGeneratorImplTest_EntryPoint,
                create<ast::StageDecoration>(ast::PipelineStage::kCompute),
            });
 
-  mod->AddFunction(func);
+  mod->Functions().Add(func);
 
   std::unordered_set<Symbol> globals;
 
@@ -359,7 +359,7 @@ TEST_F(HlslGeneratorImplTest_EntryPoint,
                create<ast::StageDecoration>(ast::PipelineStage::kFragment),
            });
 
-  mod->AddFunction(func);
+  mod->Functions().Add(func);
 
   std::unordered_set<Symbol> globals;
 
