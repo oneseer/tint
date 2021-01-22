@@ -552,7 +552,7 @@ int main(int argc, const char** argv) {
     return 1;
   }
 
-  mod = std::move(out.module);
+  mod = std::move(out.program);
 
   std::unique_ptr<tint::writer::Writer> writer;
 

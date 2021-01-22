@@ -25,6 +25,10 @@ Generator::Generator(ast::Module module)
       builder_(std::make_unique<Builder>(&module_)),
       writer_(std::make_unique<BinaryWriter>()) {}
 
+Generator::Generator(const Program* program)
+    : builder_(std::make_unique<Builder>(program)),
+      writer_(std::make_unique<BinaryWriter>()) {}
+
 Generator::~Generator() = default;
 
 void Generator::Reset() {

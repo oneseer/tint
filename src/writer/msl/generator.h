@@ -29,8 +29,14 @@ namespace msl {
 class Generator : public Text {
  public:
   /// Constructor
+  /// [DEPRECATED] - Use Generator(const Program* program)
   /// @param module the module to convert
   explicit Generator(ast::Module module);
+
+  /// Constructor
+  /// @param program the program to convert
+  explicit Generator(const Program* program);
+
   ~Generator() override;
 
   /// Resets the generator

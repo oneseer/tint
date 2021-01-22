@@ -49,8 +49,12 @@ class Writer {
 
  protected:
   /// Constructor
+  /// [DEPRECATED] Use Writer()
   /// @param module the tint module to convert
   explicit Writer(ast::Module module);
+
+  /// Constructor
+  Writer();
 
   /// Sets the error string
   /// @param msg the error message

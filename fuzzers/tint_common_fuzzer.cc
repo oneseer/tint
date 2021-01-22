@@ -159,7 +159,7 @@ int CommonFuzzer::Run(const uint8_t* data, size_t size) {
       return 0;
     }
 
-    mod = std::move(out.module);
+    mod = std::move(out.program);
   }
 
   std::unique_ptr<writer::Writer> writer;

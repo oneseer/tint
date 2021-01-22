@@ -21,6 +21,7 @@ namespace writer {
 
 Writer::Writer(ast::Module module) : module_(std::move(module)) {}
 
+Writer::Writer() = default;
 Writer::~Writer() = default;
 
 }  // namespace writer

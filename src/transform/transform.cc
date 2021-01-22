@@ -21,6 +21,19 @@
 namespace tint {
 namespace transform {
 
+Transform::Output::Output() = default;
+Transform::Output::Output(Program&& p) : program(std::move(p)) {}
+Transform::Output::Output(Program&& p, diag::List&& d)
+    : program(std::move(p)), diagnostics(std::move(d)) {}
+Transform::Output::~Output() = default;
+Transform::Output::Output(Output&&) = default;
+Transform::Output& Transform::Output::operator=(Output&& rhs) {
+  // TODO(bclayton): This can be defaulted once the module field is removed
+  program = std::move(rhs.program);
+  diagnostics = std::move(rhs.diagnostics);
+  return *this;
+}
+
 Transform::Transform() = default;
 Transform::~Transform() = default;
 

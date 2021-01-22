@@ -68,13 +68,13 @@ class FirstIndexOffset : public Transform {
   FirstIndexOffset(uint32_t binding, uint32_t group);
   ~FirstIndexOffset() override;
 
-  /// Runs the transform on `module`, returning the transformation result.
+  /// Runs the transform on `program`, returning the transformation result.
   /// @note Users of Tint should register the transform with transform manager
   /// and invoke its Run(), instead of directly calling the transform's Run().
-  /// Calling Run() directly does not perform module state cleanup operations.
-  /// @param module the source module to transform
+  /// Calling Run() directly does not perform program state cleanup operations.
+  /// @param program the source program to transform
   /// @returns the transformation result
-  Output Run(ast::Module* module) override;
+  Output Run(const Program* program) override;
 
   /// @returns whether shader uses vertex_index
   bool HasVertexIndex();

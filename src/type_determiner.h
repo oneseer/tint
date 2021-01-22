@@ -19,7 +19,7 @@
 #include <unordered_map>
 #include <vector>
 
-#include "src/ast/module.h"
+#include "src/program.h"
 #include "src/scope_stack.h"
 #include "src/type/storage_texture_type.h"
 
@@ -43,8 +43,8 @@ class Variable;
 class TypeDeterminer {
  public:
   /// Constructor
-  /// @param mod the module to update with typing information
-  explicit TypeDeterminer(ast::Module* mod);
+  /// @param mod the program to update with typing information
+  explicit TypeDeterminer(Program* mod);
   ~TypeDeterminer();
 
   /// @returns error messages from the type determiner
@@ -126,7 +126,7 @@ class TypeDeterminer {
   bool DetermineMemberAccessor(ast::MemberAccessorExpression* expr);
   bool DetermineUnaryOp(ast::UnaryOpExpression* expr);
 
-  ast::Module* mod_;
+  Program* program_;
   std::string error_;
   ScopeStack<ast::Variable*> variable_stack_;
   std::unordered_map<Symbol, ast::Function*> symbol_to_function_;

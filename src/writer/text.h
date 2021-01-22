@@ -26,8 +26,12 @@ namespace writer {
 class Text : public Writer {
  public:
   /// Constructor
+  /// [DEPRECATED] Use Text()
   /// @param module the module to convert
   explicit Text(ast::Module module);
+
+  /// Constructor
+  Text();
   ~Text() override;
 
   /// @returns the result data

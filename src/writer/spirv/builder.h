@@ -37,13 +37,13 @@
 #include "src/ast/literal.h"
 #include "src/ast/loop_statement.h"
 #include "src/ast/member_accessor_expression.h"
-#include "src/ast/module.h"
 #include "src/ast/return_statement.h"
 #include "src/ast/struct_member.h"
 #include "src/ast/switch_statement.h"
 #include "src/ast/type_constructor_expression.h"
 #include "src/ast/unary_op_expression.h"
 #include "src/ast/variable_decl_statement.h"
+#include "src/program.h"
 #include "src/scope_stack.h"
 #include "src/type/access_control_type.h"
 #include "src/type/array_type.h"
@@ -82,8 +82,8 @@ class Builder {
   };
 
   /// Constructor
-  /// @param mod the module to generate from
-  explicit Builder(ast::Module* mod);
+  /// @param program the program to generate from
+  explicit Builder(const Program* program);
   ~Builder();
 
   /// Generates the SPIR-V instructions for the given module
@@ -487,7 +487,7 @@ class Builder {
   /// automatically.
   Operand result_op();
 
-  ast::Module* mod_;
+  const Program* program_;
   std::string error_;
   uint32_t next_id_ = 1;
   uint32_t current_label_id_ = 0;

@@ -19,13 +19,13 @@
 #include <string>
 #include <utility>
 
-#include "src/ast/module.h"
 #include "src/diagnostic/diagnostic.h"
+#include "src/program.h"
 
 namespace tint {
 namespace transform {
 
-/// Interface for ast::Module transforms
+/// Interface for Program transforms
 class Transform {
  public:
   /// Constructor
@@ -34,20 +34,49 @@ class Transform {
   virtual ~Transform();
 
   /// The return type of Run()
-  struct Output {
-    /// The transformed module. May be empty on error.
-    ast::Module module;
+  class Output {
+   public:
+    /// Constructor
+    Output();
+
+    /// Constructor
+    /// @param program the program to move into this Output
+    explicit Output(Program&& program);
+
+    /// Constructor
+    /// @param program the program to move into this Output
+    /// @param diags the list of diagnostics to move into this Output
+    Output(Program&& program, diag::List&& diags);
+
+    /// Move constructor
+    /// @param output the output to move into this Output
+    Output(Output&& output);
+
+    /// Destructor
+    ~Output();
+
+    /// Move assignment operator
+    /// @returns this Output
+    Output& operator=(Output&&);
+
+    /// The transformed program. May be empty on error.
+    Program program;
+
     /// Diagnostics raised while running the Transform.
     diag::List diagnostics;
+
+    /// The transformed module. May be empty on error.
+    /// [DEPRECATED] - Exists as an alias to program
+    ast::Module& module{program};
   };
 
-  /// Runs the transform on `module`, returning the transformation result.
+  /// Runs the transform on `program`, returning the transformation result.
   /// @note Users of Tint should register the transform with transform manager
   /// and invoke its Run(), instead of directly calling the transform's Run().
-  /// Calling Run() directly does not perform module state cleanup operations.
-  /// @param module the source module to transform
+  /// Calling Run() directly does not perform program state cleanup operations.
+  /// @param program the source program to transform
   /// @returns the transformation result
-  virtual Output Run(ast::Module* module) = 0;
+  virtual Output Run(const Program* program) = 0;
 
  protected:
   /// Clones the function `in` adding `statements` to the beginning of the

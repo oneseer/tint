@@ -41,10 +41,10 @@ class Manager : public Transform {
     transforms_.push_back(std::move(transform));
   }
 
-  /// Runs the transforms on `module`, returning the transformation result.
-  /// @param module the source module to transform
-  /// @returns the transformed module and diagnostics
-  Output Run(ast::Module* module) override;
+  /// Runs the transforms on `program`, returning the transformation result.
+  /// @param program the source program to transform
+  /// @returns the transformed program and diagnostics
+  Output Run(const Program* program) override;
 
  private:
   std::vector<std::unique_ptr<Transform>> transforms_;
