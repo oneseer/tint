@@ -34,6 +34,24 @@
       "parentUuid": "193471a5_e9cdcf96",
       "revId": "b9669ce486c7ac6ea6624d9b2637cb3766b6c886",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae22fe12_30c4c51a",
+        "filename": "src/type_determiner.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-01-25T21:07:45Z",
+      "side": 1,
+      "message": "The same could be said for validation, and transformation. At this point, we don\u0027t have a higher level API wrapper, so we expose the lower level primitives and callers have to use those primitives correctly.",
+      "parentUuid": "f4a4a614_f0abbd0c",
+      "revId": "b9669ce486c7ac6ea6624d9b2637cb3766b6c886",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
