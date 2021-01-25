@@ -329,8 +329,10 @@ TEST_F(ValidatorTest, GlobalVariableWithStorageClass_Pass) {
                               ast::VariableDecorationList{}));
 
   ValidatorImpl& v = Build();
+  const Program* program = v.program();
 
-  EXPECT_TRUE(v.ValidateGlobalVariables(AST().GlobalVariables())) << v.error();
+  EXPECT_TRUE(v.ValidateGlobalVariables(program->AST().GlobalVariables()))
+      << v.error();
 }
 
 TEST_F(ValidatorTest, GlobalVariableNoStorageClass_Fail) {
@@ -509,8 +511,10 @@ TEST_F(ValidatorTest, GlobalVariableUnique_Pass) {
   AST().AddGlobalVariable(var1);
 
   ValidatorImpl& v = Build();
+  const Program* program = v.program();
 
-  EXPECT_TRUE(v.ValidateGlobalVariables(AST().GlobalVariables())) << v.error();
+  EXPECT_TRUE(v.ValidateGlobalVariables(program->AST().GlobalVariables()))
+      << v.error();
 }
 
 TEST_F(ValidatorTest, GlobalVariableNotUnique_Fail) {
@@ -526,8 +530,9 @@ TEST_F(ValidatorTest, GlobalVariableNotUnique_Fail) {
   AST().AddGlobalVariable(var1);
 
   ValidatorImpl& v = Build();
+  const Program* program = v.program();
 
-  EXPECT_FALSE(v.ValidateGlobalVariables(AST().GlobalVariables()));
+  EXPECT_FALSE(v.ValidateGlobalVariables(program->AST().GlobalVariables()));
   EXPECT_EQ(v.error(),
             "12:34 v-0011: redeclared global identifier 'global_var'");
 }
