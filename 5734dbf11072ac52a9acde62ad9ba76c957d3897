@@ -176,6 +176,24 @@
       "parentUuid": "5c9939ca_7369f460",
       "revId": "5734dbf11072ac52a9acde62ad9ba76c957d3897",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8fbed43_a2950d0e",
+        "filename": "src/program.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-01-25T20:58:46Z",
+      "side": 1,
+      "message": "The inspector should handle any name conversions. It will return the right things to Dawn instead of expecting Dawn to do the name lookups.",
+      "parentUuid": "3b387ddf_a97a0eb0",
+      "revId": "5734dbf11072ac52a9acde62ad9ba76c957d3897",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
