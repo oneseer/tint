@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "790c9152_cd4ffd01",
+        "filename": "src/transform/vertex_pulling.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-01-25T18:39:39Z",
+      "side": 1,
+      "message": "This isn\u0027t where the replacement happens anymore. It\u0027s where the replacement is created.",
+      "revId": "eafa043a89b9ccd0da91e0102ffa4582a878ee03",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
