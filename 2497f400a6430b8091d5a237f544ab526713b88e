@@ -69,6 +69,24 @@
       "parentUuid": "f31043fb_a025d591",
       "revId": "2497f400a6430b8091d5a237f544ab526713b88e",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe2adeaa_40419f7c",
+        "filename": "src/ast/module.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-01-25T16:10:39Z",
+      "side": 1,
+      "message": "*Shrug* I think it\u0027s about the same?\n\nA fun thing I encountered here is that you cannot use type aliases )`type Program \u003d ast::Module` or `type ast::Module \u003d Program`) to accomplish this as Dawn forward declares `ast::Module` in the header. A forward declaration completely breaks the aliasing.",
+      "parentUuid": "69356d78_7f44ee2f",
+      "revId": "2497f400a6430b8091d5a237f544ab526713b88e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
