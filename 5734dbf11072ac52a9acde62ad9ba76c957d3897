@@ -18,6 +18,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf11c64b_5c386f87",
+        "filename": "src/ast/module.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-01-25T19:51:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2169b6c8_dafe7a15",
+      "revId": "5734dbf11072ac52a9acde62ad9ba76c957d3897",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bcb86e1d_93fb7123",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-01-25T18:16:37Z",
       "side": 1,
       "message": "dst is a `Program` not a `ProgramBuilder`",
+      "revId": "5734dbf11072ac52a9acde62ad9ba76c957d3897",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a11d1dce_7121f959",
+        "filename": "src/clone_context.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-01-25T19:51:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bcb86e1d_93fb7123",
       "revId": "5734dbf11072ac52a9acde62ad9ba76c957d3897",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
