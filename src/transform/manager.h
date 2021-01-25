@@ -41,9 +41,9 @@ class Manager : public Transform {
     transforms_.push_back(std::move(transform));
   }
 
-  /// Runs the transforms on `program`, returning the transformation result.
-  /// @param program the source program to transform
-  /// @returns the transformed program and diagnostics
+  /// Runs the transforms on `module`, returning the transformation result.
+  /// @param program the source Program to transform
+  /// @returns the transformed module and diagnostics
   Output Run(const Program* program) override;
 
  private:

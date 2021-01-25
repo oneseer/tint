@@ -19,8 +19,8 @@
 #include "src/ast/case_statement.h"
 #include "src/ast/fallthrough_statement.h"
 #include "src/ast/identifier_expression.h"
+#include "src/ast/module.h"
 #include "src/ast/sint_literal.h"
-#include "src/program.h"
 #include "src/type/i32_type.h"
 #include "src/writer/msl/generator_impl.h"
 #include "src/writer/msl/test_helper.h"
@@ -37,7 +37,7 @@ TEST_F(MslGeneratorImplTest, Emit_Case) {
       create<ast::BreakStatement>(),
   });
   ast::CaseSelectorList lit;
-  lit.push_back(create<ast::SintLiteral>(ty.i32, 5));
+  lit.push_back(create<ast::SintLiteral>(ty.i32(), 5));
   auto* c = create<ast::CaseStatement>(lit, body);
 
   GeneratorImpl& gen = Build();
@@ -53,7 +53,7 @@ TEST_F(MslGeneratorImplTest, Emit_Case) {
 
 TEST_F(MslGeneratorImplTest, Emit_Case_BreaksByDefault) {
   ast::CaseSelectorList lit;
-  lit.push_back(create<ast::SintLiteral>(ty.i32, 5));
+  lit.push_back(create<ast::SintLiteral>(ty.i32(), 5));
   auto* c = create<ast::CaseStatement>(
       lit, create<ast::BlockStatement>(ast::StatementList{}));
 
@@ -73,7 +73,7 @@ TEST_F(MslGeneratorImplTest, Emit_Case_WithFallthrough) {
       create<ast::FallthroughStatement>(),
   });
   ast::CaseSelectorList lit;
-  lit.push_back(create<ast::SintLiteral>(ty.i32, 5));
+  lit.push_back(create<ast::SintLiteral>(ty.i32(), 5));
   auto* c = create<ast::CaseStatement>(lit, body);
 
   GeneratorImpl& gen = Build();
@@ -92,8 +92,8 @@ TEST_F(MslGeneratorImplTest, Emit_Case_MultipleSelectors) {
       create<ast::BreakStatement>(),
   });
   ast::CaseSelectorList lit;
-  lit.push_back(create<ast::SintLiteral>(ty.i32, 5));
-  lit.push_back(create<ast::SintLiteral>(ty.i32, 6));
+  lit.push_back(create<ast::SintLiteral>(ty.i32(), 5));
+  lit.push_back(create<ast::SintLiteral>(ty.i32(), 6));
   auto* c = create<ast::CaseStatement>(lit, body);
 
   GeneratorImpl& gen = Build();

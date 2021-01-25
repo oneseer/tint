@@ -14,6 +14,7 @@
 
 #include "gtest/gtest.h"
 #include "src/ast/array_accessor_expression.h"
+#include "src/ast/module.h"
 #include "src/ast/struct.h"
 #include "src/ast/struct_block_decoration.h"
 #include "src/ast/struct_member.h"
@@ -45,17 +46,18 @@ TEST_F(ValidatorTypeTest, RuntimeArrayIsLast_Pass) {
   ast::StructDecorationList decos;
   decos.push_back(create<ast::StructBlockDecoration>());
   auto* st =
-      create<ast::Struct>(ast::StructMemberList{Member("vf", ty.f32),
+      create<ast::Struct>(ast::StructMemberList{Member("vf", ty.f32()),
                                                 Member("rt", ty.array<f32>())},
                           decos);
 
   auto* struct_type = ty.struct_("Foo", st);
 
-  mod->AST().AddConstructedType(struct_type);
+  AST().AddConstructedType(struct_type);
 
   ValidatorImpl& v = Build();
+  const Program* program = v.program();
 
-  EXPECT_TRUE(v.ValidateConstructedTypes(mod->AST().ConstructedTypes()));
+  EXPECT_TRUE(v.ValidateConstructedTypes(program->AST().ConstructedTypes()));
 }
 
 TEST_F(ValidatorTypeTest, RuntimeArrayIsLastNoBlock_Fail) {
@@ -66,16 +68,17 @@ TEST_F(ValidatorTypeTest, RuntimeArrayIsLastNoBlock_Fail) {
 
   ast::StructDecorationList decos;
   auto* st =
-      create<ast::Struct>(ast::StructMemberList{Member("vf", ty.f32),
+      create<ast::Struct>(ast::StructMemberList{Member("vf", ty.f32()),
                                                 Member("rt", ty.array<f32>())},
                           decos);
 
   auto* struct_type = ty.struct_("Foo", st);
-  mod->AST().AddConstructedType(struct_type);
+  AST().AddConstructedType(struct_type);
 
   ValidatorImpl& v = Build();
+  const Program* program = v.program();
 
-  EXPECT_FALSE(v.ValidateConstructedTypes(mod->AST().ConstructedTypes()));
+  EXPECT_FALSE(v.ValidateConstructedTypes(program->AST().ConstructedTypes()));
   EXPECT_EQ(v.error(),
             "v-0031: a struct containing a runtime-sized array must be "
             "in the 'storage' storage class: 'Foo'");
@@ -95,15 +98,16 @@ TEST_F(ValidatorTypeTest, RuntimeArrayIsNotLast_Fail) {
   auto* rt = Member("rt", ty.array<f32>());
   SetSource(Source{});
   auto* st = create<ast::Struct>(
-      ast::StructMemberList{rt, Member("vf", ty.f32)}, decos);
+      ast::StructMemberList{rt, Member("vf", ty.f32())}, decos);
 
   auto* struct_type = ty.struct_("Foo", st);
 
-  mod->AST().AddConstructedType(struct_type);
+  AST().AddConstructedType(struct_type);
 
   ValidatorImpl& v = Build();
+  const Program* program = v.program();
 
-  EXPECT_FALSE(v.ValidateConstructedTypes(mod->AST().ConstructedTypes()));
+  EXPECT_FALSE(v.ValidateConstructedTypes(program->AST().ConstructedTypes()));
   EXPECT_EQ(v.error(),
             "12:34 v-0015: runtime arrays may only appear as the last member "
             "of a struct");
@@ -122,14 +126,15 @@ TEST_F(ValidatorTypeTest, AliasRuntimeArrayIsNotLast_Fail) {
   ast::StructDecorationList decos;
   decos.push_back(create<ast::StructBlockDecoration>());
   auto* st = create<ast::Struct>(
-      ast::StructMemberList{Member("b", alias), Member("a", ty.u32)}, decos);
+      ast::StructMemberList{Member("b", alias), Member("a", ty.u32())}, decos);
 
   auto* struct_type = ty.struct_("s", st);
-  mod->AST().AddConstructedType(struct_type);
+  AST().AddConstructedType(struct_type);
 
   ValidatorImpl& v = Build();
+  const Program* program = v.program();
 
-  EXPECT_FALSE(v.ValidateConstructedTypes(mod->AST().ConstructedTypes()));
+  EXPECT_FALSE(v.ValidateConstructedTypes(program->AST().ConstructedTypes()));
   EXPECT_EQ(v.error(),
             "v-0015: runtime arrays may only appear as the last member "
             "of a struct");
@@ -148,14 +153,15 @@ TEST_F(ValidatorTypeTest, AliasRuntimeArrayIsLast_Pass) {
   ast::StructDecorationList decos;
   decos.push_back(create<ast::StructBlockDecoration>());
   auto* st = create<ast::Struct>(
-      ast::StructMemberList{Member("a", ty.u32), Member("b", alias)}, decos);
+      ast::StructMemberList{Member("a", ty.u32()), Member("b", alias)}, decos);
 
   auto* struct_type = ty.struct_("s", st);
-  mod->AST().AddConstructedType(struct_type);
+  AST().AddConstructedType(struct_type);
 
   ValidatorImpl& v = Build();
+  const Program* program = v.program();
 
-  EXPECT_TRUE(v.ValidateConstructedTypes(mod->AST().ConstructedTypes()));
+  EXPECT_TRUE(v.ValidateConstructedTypes(program->AST().ConstructedTypes()));
 }
 
 TEST_F(ValidatorTypeTest, RuntimeArrayInFunction_Fail) {
@@ -164,7 +170,7 @@ TEST_F(ValidatorTypeTest, RuntimeArrayInFunction_Fail) {
 
   auto* var = Var("a", ast::StorageClass::kNone, ty.array<i32>());
   auto* func =
-      Func("func", ast::VariableList{}, ty.void_,
+      Func("func", ast::VariableList{}, ty.void_(),
            ast::StatementList{
                create<ast::VariableDeclStatement>(
                    Source{Source::Location{12, 34}}, var),
@@ -172,7 +178,7 @@ TEST_F(ValidatorTypeTest, RuntimeArrayInFunction_Fail) {
            ast::FunctionDecorationList{
                create<ast::StageDecoration>(ast::PipelineStage::kVertex),
            });
-  mod->AST().Functions().Add(func);
+  AST().Functions().Add(func);
 
   EXPECT_TRUE(td()->Determine()) << td()->error();
 
@@ -192,22 +198,22 @@ TEST_F(ValidatorTypeTest, RuntimeArrayAsParameter_Fail) {
       Var(Source{Source::Location{12, 34}}, "a", ast::StorageClass::kNone,
           ty.array<i32>(), nullptr, ast::VariableDecorationList{});
 
-  auto* func = Func("func", ast::VariableList{param}, ty.void_,
+  auto* func = Func("func", ast::VariableList{param}, ty.void_(),
                     ast::StatementList{
                         create<ast::ReturnStatement>(),
                     },
                     ast::FunctionDecorationList{});
-  mod->AST().Functions().Add(func);
+  AST().Functions().Add(func);
 
   auto* main =
-      Func("main", ast::VariableList{}, ty.void_,
+      Func("main", ast::VariableList{}, ty.void_(),
            ast::StatementList{
                create<ast::ReturnStatement>(),
            },
            ast::FunctionDecorationList{
                create<ast::StageDecoration>(ast::PipelineStage::kVertex),
            });
-  mod->AST().Functions().Add(main);
+  AST().Functions().Add(main);
 
   EXPECT_TRUE(td()->Determine()) << td()->error();
 

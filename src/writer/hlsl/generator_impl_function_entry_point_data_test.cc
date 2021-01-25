@@ -19,11 +19,11 @@
 #include "src/ast/identifier_expression.h"
 #include "src/ast/location_decoration.h"
 #include "src/ast/member_accessor_expression.h"
+#include "src/ast/module.h"
 #include "src/ast/pipeline_stage.h"
 #include "src/ast/return_statement.h"
 #include "src/ast/stage_decoration.h"
 #include "src/ast/variable.h"
-#include "src/program.h"
 #include "src/type_determiner.h"
 #include "src/writer/hlsl/test_helper.h"
 
@@ -44,12 +44,12 @@ TEST_F(HlslGeneratorImplTest_EntryPoint,
   //   int bar : TEXCOORD1;
   // };
 
-  auto* foo_var = Var("foo", ast::StorageClass::kInput, ty.f32, nullptr,
+  auto* foo_var = Var("foo", ast::StorageClass::kInput, ty.f32(), nullptr,
                       ast::VariableDecorationList{
                           create<ast::LocationDecoration>(0),
                       });
 
-  auto* bar_var = Var("bar", ast::StorageClass::kInput, ty.i32, nullptr,
+  auto* bar_var = Var("bar", ast::StorageClass::kInput, ty.i32(), nullptr,
                       ast::VariableDecorationList{
                           create<ast::LocationDecoration>(1),
                       });
@@ -57,11 +57,11 @@ TEST_F(HlslGeneratorImplTest_EntryPoint,
   td.RegisterVariableForTesting(foo_var);
   td.RegisterVariableForTesting(bar_var);
 
-  mod->AST().AddGlobalVariable(foo_var);
-  mod->AST().AddGlobalVariable(bar_var);
+  AST().AddGlobalVariable(foo_var);
+  AST().AddGlobalVariable(bar_var);
 
   auto* func =
-      Func("vtx_main", ast::VariableList{}, ty.f32,
+      Func("vtx_main", ast::VariableList{}, ty.f32(),
            ast::StatementList{
                create<ast::AssignmentStatement>(Expr("foo"), Expr("foo")),
                create<ast::AssignmentStatement>(Expr("bar"), Expr("bar")),
@@ -70,7 +70,7 @@ TEST_F(HlslGeneratorImplTest_EntryPoint,
                create<ast::StageDecoration>(ast::PipelineStage::kVertex),
            });
 
-  mod->AST().Functions().Add(func);
+  AST().Functions().Add(func);
 
   std::unordered_set<Symbol> globals;
 
@@ -97,12 +97,12 @@ TEST_F(HlslGeneratorImplTest_EntryPoint,
   //   int bar : TEXCOORD1;
   // };
 
-  auto* foo_var = Var("foo", ast::StorageClass::kOutput, ty.f32, nullptr,
+  auto* foo_var = Var("foo", ast::StorageClass::kOutput, ty.f32(), nullptr,
                       ast::VariableDecorationList{
                           create<ast::LocationDecoration>(0),
                       });
 
-  auto* bar_var = Var("bar", ast::StorageClass::kOutput, ty.i32, nullptr,
+  auto* bar_var = Var("bar", ast::StorageClass::kOutput, ty.i32(), nullptr,
                       ast::VariableDecorationList{
                           create<ast::LocationDecoration>(1),
                       });
@@ -110,11 +110,11 @@ TEST_F(HlslGeneratorImplTest_EntryPoint,
   td.RegisterVariableForTesting(foo_var);
   td.RegisterVariableForTesting(bar_var);
 
-  mod->AST().AddGlobalVariable(foo_var);
-  mod->AST().AddGlobalVariable(bar_var);
+  AST().AddGlobalVariable(foo_var);
+  AST().AddGlobalVariable(bar_var);
 
   auto* func =
-      Func("vtx_main", ast::VariableList{}, ty.f32,
+      Func("vtx_main", ast::VariableList{}, ty.f32(),
            ast::StatementList{
                create<ast::AssignmentStatement>(Expr("foo"), Expr("foo")),
                create<ast::AssignmentStatement>(Expr("bar"), Expr("bar")),
@@ -123,7 +123,7 @@ TEST_F(HlslGeneratorImplTest_EntryPoint,
                create<ast::StageDecoration>(ast::PipelineStage::kVertex),
            });
 
-  mod->AST().Functions().Add(func);
+  AST().Functions().Add(func);
 
   std::unordered_set<Symbol> globals;
 
@@ -150,12 +150,12 @@ TEST_F(HlslGeneratorImplTest_EntryPoint,
   //   int bar : TEXCOORD1;
   // };
 
-  auto* foo_var = Var("foo", ast::StorageClass::kInput, ty.f32, nullptr,
+  auto* foo_var = Var("foo", ast::StorageClass::kInput, ty.f32(), nullptr,
                       ast::VariableDecorationList{
                           create<ast::LocationDecoration>(0),
                       });
 
-  auto* bar_var = Var("bar", ast::StorageClass::kInput, ty.i32, nullptr,
+  auto* bar_var = Var("bar", ast::StorageClass::kInput, ty.i32(), nullptr,
                       ast::VariableDecorationList{
                           create<ast::LocationDecoration>(1),
                       });
@@ -163,11 +163,11 @@ TEST_F(HlslGeneratorImplTest_EntryPoint,
   td.RegisterVariableForTesting(foo_var);
   td.RegisterVariableForTesting(bar_var);
 
-  mod->AST().AddGlobalVariable(foo_var);
-  mod->AST().AddGlobalVariable(bar_var);
+  AST().AddGlobalVariable(foo_var);
+  AST().AddGlobalVariable(bar_var);
 
   auto* func =
-      Func("main", ast::VariableList{}, ty.f32,
+      Func("main", ast::VariableList{}, ty.f32(),
            ast::StatementList{
                create<ast::AssignmentStatement>(Expr("foo"), Expr("foo")),
                create<ast::AssignmentStatement>(Expr("bar"), Expr("bar")),
@@ -176,7 +176,7 @@ TEST_F(HlslGeneratorImplTest_EntryPoint,
                create<ast::StageDecoration>(ast::PipelineStage::kVertex),
            });
 
-  mod->AST().Functions().Add(func);
+  AST().Functions().Add(func);
 
   std::unordered_set<Symbol> globals;
 
@@ -203,12 +203,12 @@ TEST_F(HlslGeneratorImplTest_EntryPoint,
   //   int bar : SV_Target1;
   // };
 
-  auto* foo_var = Var("foo", ast::StorageClass::kOutput, ty.f32, nullptr,
+  auto* foo_var = Var("foo", ast::StorageClass::kOutput, ty.f32(), nullptr,
                       ast::VariableDecorationList{
                           create<ast::LocationDecoration>(0),
                       });
 
-  auto* bar_var = Var("bar", ast::StorageClass::kOutput, ty.i32, nullptr,
+  auto* bar_var = Var("bar", ast::StorageClass::kOutput, ty.i32(), nullptr,
                       ast::VariableDecorationList{
                           create<ast::LocationDecoration>(1),
                       });
@@ -216,11 +216,11 @@ TEST_F(HlslGeneratorImplTest_EntryPoint,
   td.RegisterVariableForTesting(foo_var);
   td.RegisterVariableForTesting(bar_var);
 
-  mod->AST().AddGlobalVariable(foo_var);
-  mod->AST().AddGlobalVariable(bar_var);
+  AST().AddGlobalVariable(foo_var);
+  AST().AddGlobalVariable(bar_var);
 
   auto* func =
-      Func("main", ast::VariableList{}, ty.f32,
+      Func("main", ast::VariableList{}, ty.f32(),
            ast::StatementList{
                create<ast::AssignmentStatement>(Expr("foo"), Expr("foo")),
                create<ast::AssignmentStatement>(Expr("bar"), Expr("bar")),
@@ -229,7 +229,7 @@ TEST_F(HlslGeneratorImplTest_EntryPoint,
                create<ast::StageDecoration>(ast::PipelineStage::kFragment),
            });
 
-  mod->AST().Functions().Add(func);
+  AST().Functions().Add(func);
 
   std::unordered_set<Symbol> globals;
 
@@ -253,12 +253,12 @@ TEST_F(HlslGeneratorImplTest_EntryPoint,
   //
   // -> Error, not allowed
 
-  auto* foo_var = Var("foo", ast::StorageClass::kInput, ty.f32, nullptr,
+  auto* foo_var = Var("foo", ast::StorageClass::kInput, ty.f32(), nullptr,
                       ast::VariableDecorationList{
                           create<ast::LocationDecoration>(0),
                       });
 
-  auto* bar_var = Var("bar", ast::StorageClass::kInput, ty.i32, nullptr,
+  auto* bar_var = Var("bar", ast::StorageClass::kInput, ty.i32(), nullptr,
                       ast::VariableDecorationList{
                           create<ast::LocationDecoration>(1),
                       });
@@ -266,11 +266,11 @@ TEST_F(HlslGeneratorImplTest_EntryPoint,
   td.RegisterVariableForTesting(foo_var);
   td.RegisterVariableForTesting(bar_var);
 
-  mod->AST().AddGlobalVariable(foo_var);
-  mod->AST().AddGlobalVariable(bar_var);
+  AST().AddGlobalVariable(foo_var);
+  AST().AddGlobalVariable(bar_var);
 
   auto* func =
-      Func("main", ast::VariableList{}, ty.f32,
+      Func("main", ast::VariableList{}, ty.f32(),
            ast::StatementList{
                create<ast::AssignmentStatement>(Expr("foo"), Expr("foo")),
                create<ast::AssignmentStatement>(Expr("bar"), Expr("bar")),
@@ -279,7 +279,7 @@ TEST_F(HlslGeneratorImplTest_EntryPoint,
                create<ast::StageDecoration>(ast::PipelineStage::kCompute),
            });
 
-  mod->AST().Functions().Add(func);
+  AST().Functions().Add(func);
 
   std::unordered_set<Symbol> globals;
 
@@ -298,12 +298,12 @@ TEST_F(HlslGeneratorImplTest_EntryPoint,
   //
   // -> Error not allowed
 
-  auto* foo_var = Var("foo", ast::StorageClass::kOutput, ty.f32, nullptr,
+  auto* foo_var = Var("foo", ast::StorageClass::kOutput, ty.f32(), nullptr,
                       ast::VariableDecorationList{
                           create<ast::LocationDecoration>(0),
                       });
 
-  auto* bar_var = Var("bar", ast::StorageClass::kOutput, ty.i32, nullptr,
+  auto* bar_var = Var("bar", ast::StorageClass::kOutput, ty.i32(), nullptr,
                       ast::VariableDecorationList{
                           create<ast::LocationDecoration>(1),
                       });
@@ -311,11 +311,11 @@ TEST_F(HlslGeneratorImplTest_EntryPoint,
   td.RegisterVariableForTesting(foo_var);
   td.RegisterVariableForTesting(bar_var);
 
-  mod->AST().AddGlobalVariable(foo_var);
-  mod->AST().AddGlobalVariable(bar_var);
+  AST().AddGlobalVariable(foo_var);
+  AST().AddGlobalVariable(bar_var);
 
   auto* func =
-      Func("main", ast::VariableList{}, ty.f32,
+      Func("main", ast::VariableList{}, ty.f32(),
            ast::StatementList{
                create<ast::AssignmentStatement>(Expr("foo"), Expr("foo")),
                create<ast::AssignmentStatement>(Expr("bar"), Expr("bar")),
@@ -324,7 +324,7 @@ TEST_F(HlslGeneratorImplTest_EntryPoint,
                create<ast::StageDecoration>(ast::PipelineStage::kCompute),
            });
 
-  mod->AST().Functions().Add(func);
+  AST().Functions().Add(func);
 
   std::unordered_set<Symbol> globals;
 
@@ -356,7 +356,7 @@ TEST_F(HlslGeneratorImplTest_EntryPoint,
           });
 
   auto* depth_var =
-      Var("depth", ast::StorageClass::kOutput, ty.f32, nullptr,
+      Var("depth", ast::StorageClass::kOutput, ty.f32(), nullptr,
           ast::VariableDecorationList{
               create<ast::BuiltinDecoration>(ast::Builtin::kFragDepth),
           });
@@ -364,11 +364,11 @@ TEST_F(HlslGeneratorImplTest_EntryPoint,
   td.RegisterVariableForTesting(coord_var);
   td.RegisterVariableForTesting(depth_var);
 
-  mod->AST().AddGlobalVariable(coord_var);
-  mod->AST().AddGlobalVariable(depth_var);
+  AST().AddGlobalVariable(coord_var);
+  AST().AddGlobalVariable(depth_var);
 
   auto* func =
-      Func("main", ast::VariableList{}, ty.void_,
+      Func("main", ast::VariableList{}, ty.void_(),
            ast::StatementList{
                create<ast::AssignmentStatement>(Expr("depth"),
                                                 MemberAccessor("coord", "x")),
@@ -377,7 +377,7 @@ TEST_F(HlslGeneratorImplTest_EntryPoint,
                create<ast::StageDecoration>(ast::PipelineStage::kFragment),
            });
 
-  mod->AST().Functions().Add(func);
+  AST().Functions().Add(func);
 
   std::unordered_set<Symbol> globals;
 

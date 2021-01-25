@@ -25,7 +25,7 @@
 namespace tint {
 namespace transform {
 
-/// Interface for Program transforms
+/// Interface for ast::Module transforms
 class Transform {
  public:
   /// Constructor
@@ -37,27 +37,13 @@ class Transform {
   struct Output {
     /// Constructor
     Output();
-
     /// Constructor
     /// @param program the program to move into this Output
     explicit Output(Program&& program);
-
     /// Constructor
     /// @param program the program to move into this Output
     /// @param diags the list of diagnostics to move into this Output
     Output(Program&& program, diag::List&& diags);
-
-    /// Move constructor
-    /// @param output the output to move into this Output
-    Output(Output&& output);
-
-    /// Destructor
-    ~Output();
-
-    /// Move assignment operator
-    /// @param rhs the Output to move into this Output
-    /// @returns this Output
-    Output& operator=(Output&& rhs);
 
     /// The transformed program. May be empty on error.
     Program program;
@@ -68,8 +54,8 @@ class Transform {
   /// Runs the transform on `program`, returning the transformation result.
   /// @note Users of Tint should register the transform with transform manager
   /// and invoke its Run(), instead of directly calling the transform's Run().
-  /// Calling Run() directly does not perform program state cleanup operations.
-  /// @param program the source program to transform
+  /// Calling Run() directly does not perform module state cleanup operations.
+  /// @param program the source Program to transform
   /// @returns the transformation result
   virtual Output Run(const Program* program) = 0;
 

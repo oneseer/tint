@@ -15,8 +15,8 @@
 #include "gtest/gtest.h"
 #include "src/ast/bitcast_expression.h"
 #include "src/ast/float_literal.h"
+#include "src/ast/module.h"
 #include "src/ast/scalar_constructor_expression.h"
-#include "src/program.h"
 #include "src/type/f32_type.h"
 #include "src/type/u32_type.h"
 #include "src/type_determiner.h"
@@ -32,7 +32,7 @@ namespace {
 using BuilderTest = TestHelper;
 
 TEST_F(BuilderTest, Bitcast) {
-  auto* bitcast = create<ast::BitcastExpression>(ty.u32, Expr(2.4f));
+  auto* bitcast = create<ast::BitcastExpression>(ty.u32(), Expr(2.4f));
 
   ASSERT_TRUE(td.DetermineResultType(bitcast)) << td.error();
 
@@ -51,7 +51,7 @@ TEST_F(BuilderTest, Bitcast) {
 }
 
 TEST_F(BuilderTest, Bitcast_DuplicateType) {
-  auto* bitcast = create<ast::BitcastExpression>(ty.f32, Expr(2.4f));
+  auto* bitcast = create<ast::BitcastExpression>(ty.f32(), Expr(2.4f));
 
   ASSERT_TRUE(td.DetermineResultType(bitcast)) << td.error();
 
