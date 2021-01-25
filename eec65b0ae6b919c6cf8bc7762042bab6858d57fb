@@ -18,6 +18,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb07f352_10f5213d",
+        "filename": "src/ast/module.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-01-25T16:28:03Z",
+      "side": 1,
+      "message": "Class re-added in a later change. Just keeping the file alive so the commit history isn\u0027t littered with deletes and adds.",
+      "parentUuid": "677e6532_e8bd2147",
+      "revId": "eec65b0ae6b919c6cf8bc7762042bab6858d57fb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d157b56f_2e5b9d49",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-01-25T15:50:04Z",
       "side": 1,
       "message": "nit: 2021",
+      "revId": "eec65b0ae6b919c6cf8bc7762042bab6858d57fb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd306466_9c2b58c8",
+        "filename": "src/program.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-01-25T16:28:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d157b56f_2e5b9d49",
       "revId": "eec65b0ae6b919c6cf8bc7762042bab6858d57fb",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -52,6 +88,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "649ea9a6_34e51b91",
+        "filename": "src/program.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-01-25T16:28:03Z",
+      "side": 1,
+      "message": "This is actually moved out to ast::Module in a later change (you\u0027re printing the AST here).\nKept it as Module to reduce the churn.",
+      "parentUuid": "85b93df8_6fb277df",
+      "revId": "eec65b0ae6b919c6cf8bc7762042bab6858d57fb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d7dba651_1f76188d",
@@ -65,6 +119,24 @@
       "writtenOn": "2021-01-25T15:50:04Z",
       "side": 1,
       "message": "... programules, heh.",
+      "revId": "eec65b0ae6b919c6cf8bc7762042bab6858d57fb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0a32048_61a7630e",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 592,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-01-25T16:28:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7dba651_1f76188d",
       "revId": "eec65b0ae6b919c6cf8bc7762042bab6858d57fb",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -86,6 +158,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f162420e_03c516f4",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2033,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-01-25T16:28:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5fabe58_0fbcb3b2",
+      "revId": "eec65b0ae6b919c6cf8bc7762042bab6858d57fb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "78d2283a_2d6e3602",
@@ -99,6 +189,24 @@
       "writtenOn": "2021-01-25T15:50:04Z",
       "side": 1,
       "message": "...",
+      "revId": "eec65b0ae6b919c6cf8bc7762042bab6858d57fb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60bce1e6_c8df1679",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2445,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-01-25T16:28:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78d2283a_2d6e3602",
       "revId": "eec65b0ae6b919c6cf8bc7762042bab6858d57fb",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
