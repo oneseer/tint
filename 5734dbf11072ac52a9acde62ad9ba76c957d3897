@@ -54,6 +54,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ec7f74d_5245afe2",
+        "filename": "src/ast/module.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-01-25T20:54:26Z",
+      "side": 1,
+      "message": "Really done.",
+      "parentUuid": "02fe1d9f_2950c433",
+      "revId": "5734dbf11072ac52a9acde62ad9ba76c957d3897",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bcb86e1d_93fb7123",
@@ -138,6 +156,24 @@
       "side": 1,
       "message": "The original idea with the namer and demangler was to hide the fact that the symbol table exists. It feels like we\u0027re shoving the internal parts out into the interface which make more sense as an implementation detail. The fact that SymbolTable exists shouldn\u0027t matter, just that given a symbol a module can translate it ... somehow.\n\nI guess this is fine going forward, just a different view on things.",
       "parentUuid": "61599a73_cc56a8fb",
+      "revId": "5734dbf11072ac52a9acde62ad9ba76c957d3897",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b387ddf_a97a0eb0",
+        "filename": "src/program.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-01-25T20:54:26Z",
+      "side": 1,
+      "message": "I\u0027ve always been anticipating that the SymbolTable will need to be public for reflection purposes. But to be fair, I haven\u0027t looked deeply at the inspector interface, so I might be talking rubbish.",
+      "parentUuid": "5c9939ca_7369f460",
       "revId": "5734dbf11072ac52a9acde62ad9ba76c957d3897",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
