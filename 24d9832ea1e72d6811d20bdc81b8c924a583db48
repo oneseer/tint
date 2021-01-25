@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df1f2377_17bae41b",
+        "filename": "src/type/type_manager.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-01-25T18:31:53Z",
+      "side": 1,
+      "message": "Would this be safer as a pure Clone, where we also clone the `types_`? That removes the lifetime tying that\u0027s happening.\n\nOr, alternatively, the wrapped manager should register itself with `inner`, and clear the registration on destruction. Then `inner` can check if there are any registered wraps when it goes out of scope.",
+      "revId": "24d9832ea1e72d6811d20bdc81b8c924a583db48",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
