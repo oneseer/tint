@@ -16,6 +16,24 @@
       "message": "This isn\u0027t where the replacement happens anymore. It\u0027s where the replacement is created.",
       "revId": "eafa043a89b9ccd0da91e0102ffa4582a878ee03",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81477b65_b50db2b4",
+        "filename": "src/transform/vertex_pulling.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-01-25T19:51:53Z",
+      "side": 1,
+      "message": "Good spot. Fixed",
+      "parentUuid": "790c9152_cd4ffd01",
+      "revId": "eafa043a89b9ccd0da91e0102ffa4582a878ee03",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
