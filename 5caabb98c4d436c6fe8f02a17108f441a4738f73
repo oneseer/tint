@@ -16,6 +16,24 @@
       "message": "should these be program instead of mod?",
       "revId": "5caabb98c4d436c6fe8f02a17108f441a4738f73",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71e4528a_b8f70b9b",
+        "filename": "src/ast/builder.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 746,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-01-25T21:04:54Z",
+      "side": 1,
+      "message": "Doesn\u0027t really matter, they\u0027re the same, and the whole class is absorbed into ProgramBuilder in the next change.",
+      "parentUuid": "a3ed75a9_f488a7c4",
+      "revId": "5caabb98c4d436c6fe8f02a17108f441a4738f73",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
