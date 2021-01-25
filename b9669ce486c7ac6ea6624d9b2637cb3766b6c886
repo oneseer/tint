@@ -16,6 +16,24 @@
       "message": "I\u0027m confused why this is needed? Couldn\u0027t we have just constructed a type determiner with the program and called determine?",
       "revId": "b9669ce486c7ac6ea6624d9b2637cb3766b6c886",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4a4a614_f0abbd0c",
+        "filename": "src/type_determiner.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-01-25T21:02:18Z",
+      "side": 1,
+      "message": "Program is immutable, so the new interface needs to return a new Program with additional type information. None of the existing methods return anything - they in-place modify the pointer passed to the constructor.\n\nAt the end of the stack of these changes TypeDeterminer operates on a ProgramBuilder - keeping the interface similar to what we have now, and this helper keeps the changes to Dawn to a minimum.\n\nI haven\u0027t settled on the final public interface for TypeDeterminer. I\u0027d like ProgramBuilder to remain tint-private, and I really don\u0027t think all these Determine() methods should have been tint-public in the first place.\n\nI remember a discussion about whether the TypeDeterminer should be public at all - and I\u0027m coming to the opinion that maybe it shouldn\u0027t. Programs produced by the tint library should either already be resolved, or tint should resolve-on-demand when passed a program without semantic info. Expecting the external application to know if/when to resolve seems like asking a lot.\n\nAnyway, this is just a stepping-stone change, that allows us to keep Dawn happy. Either way, this function is very likely going to die.",
+      "parentUuid": "193471a5_e9cdcf96",
+      "revId": "b9669ce486c7ac6ea6624d9b2637cb3766b6c886",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
