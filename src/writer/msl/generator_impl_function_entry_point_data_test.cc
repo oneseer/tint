@@ -19,10 +19,10 @@
 #include "src/ast/identifier_expression.h"
 #include "src/ast/location_decoration.h"
 #include "src/ast/member_accessor_expression.h"
+#include "src/ast/module.h"
 #include "src/ast/pipeline_stage.h"
 #include "src/ast/stage_decoration.h"
 #include "src/ast/variable.h"
-#include "src/program.h"
 #include "src/type/f32_type.h"
 #include "src/type/i32_type.h"
 #include "src/type/vector_type.h"
@@ -48,30 +48,30 @@ TEST_F(MslGeneratorImplTest, Emit_Function_EntryPointData_Vertex_Input) {
   // };
 
   auto* foo_var =
-      Var("foo", ast::StorageClass::kInput, ty.f32, nullptr,
+      Var("foo", ast::StorageClass::kInput, ty.f32(), nullptr,
           ast::VariableDecorationList{create<ast::LocationDecoration>(0)});
 
   auto* bar_var =
-      Var("bar", ast::StorageClass::kInput, ty.i32, nullptr,
+      Var("bar", ast::StorageClass::kInput, ty.i32(), nullptr,
           ast::VariableDecorationList{create<ast::LocationDecoration>(1)});
 
   td.RegisterVariableForTesting(foo_var);
   td.RegisterVariableForTesting(bar_var);
 
-  mod->AST().AddGlobalVariable(foo_var);
-  mod->AST().AddGlobalVariable(bar_var);
+  AST().AddGlobalVariable(foo_var);
+  AST().AddGlobalVariable(bar_var);
 
   auto body = ast::StatementList{
       create<ast::AssignmentStatement>(Expr("foo"), Expr("foo")),
       create<ast::AssignmentStatement>(Expr("bar"), Expr("bar")),
   };
   auto* func =
-      Func("vtx_main", ast::VariableList{}, ty.f32, body,
+      Func("vtx_main", ast::VariableList{}, ty.f32(), body,
            ast::FunctionDecorationList{
                create<ast::StageDecoration>(ast::PipelineStage::kVertex),
            });
 
-  mod->AST().Functions().Add(func);
+  AST().Functions().Add(func);
 
   ASSERT_TRUE(td.Determine()) << td.error();
 
@@ -96,30 +96,30 @@ TEST_F(MslGeneratorImplTest, Emit_Function_EntryPointData_Vertex_Output) {
   // };
 
   auto* foo_var =
-      Var("foo", ast::StorageClass::kOutput, ty.f32, nullptr,
+      Var("foo", ast::StorageClass::kOutput, ty.f32(), nullptr,
           ast::VariableDecorationList{create<ast::LocationDecoration>(0)});
 
   auto* bar_var =
-      Var("bar", ast::StorageClass::kOutput, ty.i32, nullptr,
+      Var("bar", ast::StorageClass::kOutput, ty.i32(), nullptr,
           ast::VariableDecorationList{create<ast::LocationDecoration>(1)});
 
   td.RegisterVariableForTesting(foo_var);
   td.RegisterVariableForTesting(bar_var);
 
-  mod->AST().AddGlobalVariable(foo_var);
-  mod->AST().AddGlobalVariable(bar_var);
+  AST().AddGlobalVariable(foo_var);
+  AST().AddGlobalVariable(bar_var);
 
   auto body = ast::StatementList{
       create<ast::AssignmentStatement>(Expr("foo"), Expr("foo")),
       create<ast::AssignmentStatement>(Expr("bar"), Expr("bar")),
   };
   auto* func =
-      Func("vtx_main", ast::VariableList{}, ty.f32, body,
+      Func("vtx_main", ast::VariableList{}, ty.f32(), body,
            ast::FunctionDecorationList{
                create<ast::StageDecoration>(ast::PipelineStage::kVertex),
            });
 
-  mod->AST().Functions().Add(func);
+  AST().Functions().Add(func);
 
   ASSERT_TRUE(td.Determine()) << td.error();
 
@@ -144,30 +144,30 @@ TEST_F(MslGeneratorImplTest, Emit_Function_EntryPointData_Fragment_Input) {
   // };
 
   auto* foo_var =
-      Var("foo", ast::StorageClass::kInput, ty.f32, nullptr,
+      Var("foo", ast::StorageClass::kInput, ty.f32(), nullptr,
           ast::VariableDecorationList{create<ast::LocationDecoration>(0)});
 
   auto* bar_var =
-      Var("bar", ast::StorageClass::kInput, ty.i32, nullptr,
+      Var("bar", ast::StorageClass::kInput, ty.i32(), nullptr,
           ast::VariableDecorationList{create<ast::LocationDecoration>(1)});
 
   td.RegisterVariableForTesting(foo_var);
   td.RegisterVariableForTesting(bar_var);
 
-  mod->AST().AddGlobalVariable(foo_var);
-  mod->AST().AddGlobalVariable(bar_var);
+  AST().AddGlobalVariable(foo_var);
+  AST().AddGlobalVariable(bar_var);
 
   auto body = ast::StatementList{
       create<ast::AssignmentStatement>(Expr("foo"), Expr("foo")),
       create<ast::AssignmentStatement>(Expr("bar"), Expr("bar")),
   };
   auto* func =
-      Func("main", ast::VariableList{}, ty.f32, body,
+      Func("main", ast::VariableList{}, ty.f32(), body,
            ast::FunctionDecorationList{
                create<ast::StageDecoration>(ast::PipelineStage::kFragment),
            });
 
-  mod->AST().Functions().Add(func);
+  AST().Functions().Add(func);
 
   ASSERT_TRUE(td.Determine()) << td.error();
 
@@ -192,30 +192,30 @@ TEST_F(MslGeneratorImplTest, Emit_Function_EntryPointData_Fragment_Output) {
   // };
 
   auto* foo_var =
-      Var("foo", ast::StorageClass::kOutput, ty.f32, nullptr,
+      Var("foo", ast::StorageClass::kOutput, ty.f32(), nullptr,
           ast::VariableDecorationList{create<ast::LocationDecoration>(0)});
 
   auto* bar_var =
-      Var("bar", ast::StorageClass::kOutput, ty.i32, nullptr,
+      Var("bar", ast::StorageClass::kOutput, ty.i32(), nullptr,
           ast::VariableDecorationList{create<ast::LocationDecoration>(1)});
 
   td.RegisterVariableForTesting(foo_var);
   td.RegisterVariableForTesting(bar_var);
 
-  mod->AST().AddGlobalVariable(foo_var);
-  mod->AST().AddGlobalVariable(bar_var);
+  AST().AddGlobalVariable(foo_var);
+  AST().AddGlobalVariable(bar_var);
 
   auto body = ast::StatementList{
       create<ast::AssignmentStatement>(Expr("foo"), Expr("foo")),
       create<ast::AssignmentStatement>(Expr("bar"), Expr("bar")),
   };
   auto* func =
-      Func("main", ast::VariableList{}, ty.f32, body,
+      Func("main", ast::VariableList{}, ty.f32(), body,
            ast::FunctionDecorationList{
                create<ast::StageDecoration>(ast::PipelineStage::kFragment),
            });
 
-  mod->AST().Functions().Add(func);
+  AST().Functions().Add(func);
 
   ASSERT_TRUE(td.Determine()) << td.error();
 
@@ -237,30 +237,30 @@ TEST_F(MslGeneratorImplTest, Emit_Function_EntryPointData_Compute_Input) {
   // -> Error, not allowed
 
   auto* foo_var =
-      Var("foo", ast::StorageClass::kInput, ty.f32, nullptr,
+      Var("foo", ast::StorageClass::kInput, ty.f32(), nullptr,
           ast::VariableDecorationList{create<ast::LocationDecoration>(0)});
 
   auto* bar_var =
-      Var("bar", ast::StorageClass::kInput, ty.i32, nullptr,
+      Var("bar", ast::StorageClass::kInput, ty.i32(), nullptr,
           ast::VariableDecorationList{create<ast::LocationDecoration>(1)});
 
   td.RegisterVariableForTesting(foo_var);
   td.RegisterVariableForTesting(bar_var);
 
-  mod->AST().AddGlobalVariable(foo_var);
-  mod->AST().AddGlobalVariable(bar_var);
+  AST().AddGlobalVariable(foo_var);
+  AST().AddGlobalVariable(bar_var);
 
   auto body = ast::StatementList{
       create<ast::AssignmentStatement>(Expr("foo"), Expr("foo")),
       create<ast::AssignmentStatement>(Expr("bar"), Expr("bar")),
   };
   auto* func =
-      Func("main", ast::VariableList{}, ty.f32, body,
+      Func("main", ast::VariableList{}, ty.f32(), body,
            ast::FunctionDecorationList{
                create<ast::StageDecoration>(ast::PipelineStage::kCompute),
            });
 
-  mod->AST().Functions().Add(func);
+  AST().Functions().Add(func);
 
   ASSERT_TRUE(td.Determine()) << td.error();
 
@@ -277,30 +277,30 @@ TEST_F(MslGeneratorImplTest, Emit_Function_EntryPointData_Compute_Output) {
   // -> Error not allowed
 
   auto* foo_var =
-      Var("foo", ast::StorageClass::kOutput, ty.f32, nullptr,
+      Var("foo", ast::StorageClass::kOutput, ty.f32(), nullptr,
           ast::VariableDecorationList{create<ast::LocationDecoration>(0)});
 
   auto* bar_var =
-      Var("bar", ast::StorageClass::kOutput, ty.i32, nullptr,
+      Var("bar", ast::StorageClass::kOutput, ty.i32(), nullptr,
           ast::VariableDecorationList{create<ast::LocationDecoration>(1)});
 
   td.RegisterVariableForTesting(foo_var);
   td.RegisterVariableForTesting(bar_var);
 
-  mod->AST().AddGlobalVariable(foo_var);
-  mod->AST().AddGlobalVariable(bar_var);
+  AST().AddGlobalVariable(foo_var);
+  AST().AddGlobalVariable(bar_var);
 
   auto body = ast::StatementList{
       create<ast::AssignmentStatement>(Expr("foo"), Expr("foo")),
       create<ast::AssignmentStatement>(Expr("bar"), Expr("bar")),
   };
   auto* func =
-      Func("main", ast::VariableList{}, ty.f32, body,
+      Func("main", ast::VariableList{}, ty.f32(), body,
            ast::FunctionDecorationList{
                create<ast::StageDecoration>(ast::PipelineStage::kCompute),
            });
 
-  mod->AST().Functions().Add(func);
+  AST().Functions().Add(func);
 
   ASSERT_TRUE(td.Determine()) << td.error();
 
@@ -327,25 +327,25 @@ TEST_F(MslGeneratorImplTest, Emit_Function_EntryPointData_Builtins) {
               create<ast::BuiltinDecoration>(ast::Builtin::kFragCoord)});
 
   auto* depth_var =
-      Var("depth", ast::StorageClass::kOutput, ty.f32, nullptr,
+      Var("depth", ast::StorageClass::kOutput, ty.f32(), nullptr,
           ast::VariableDecorationList{
               create<ast::BuiltinDecoration>(ast::Builtin::kFragDepth)});
 
   td.RegisterVariableForTesting(coord_var);
   td.RegisterVariableForTesting(depth_var);
 
-  mod->AST().AddGlobalVariable(coord_var);
-  mod->AST().AddGlobalVariable(depth_var);
+  AST().AddGlobalVariable(coord_var);
+  AST().AddGlobalVariable(depth_var);
 
   auto body = ast::StatementList{create<ast::AssignmentStatement>(
       Expr("depth"), MemberAccessor("coord", "x"))};
   auto* func =
-      Func("main", ast::VariableList{}, ty.void_, body,
+      Func("main", ast::VariableList{}, ty.void_(), body,
            ast::FunctionDecorationList{
                create<ast::StageDecoration>(ast::PipelineStage::kFragment),
            });
 
-  mod->AST().Functions().Add(func);
+  AST().Functions().Add(func);
 
   ASSERT_TRUE(td.Determine()) << td.error();
 

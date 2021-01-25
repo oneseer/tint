@@ -212,6 +212,11 @@ class Function : public Castable<Function, Node> {
 /// A list of functions
 class FunctionList : public std::vector<Function*> {
  public:
+  /// Constructor
+  // FunctionList() = default;
+  /// Copy constructor
+  // FunctionList(const FunctionList&) = default;
+
   /// Appends f to the end of the list
   /// @param f the function to append to this list
   void Add(Function* f) { this->emplace_back(f); }

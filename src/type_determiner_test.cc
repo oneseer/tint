@@ -27,7 +27,6 @@
 #include "src/ast/block_statement.h"
 #include "src/ast/bool_literal.h"
 #include "src/ast/break_statement.h"
-#include "src/ast/builder.h"
 #include "src/ast/call_expression.h"
 #include "src/ast/call_statement.h"
 #include "src/ast/case_statement.h"
@@ -51,6 +50,7 @@
 #include "src/ast/uint_literal.h"
 #include "src/ast/unary_op_expression.h"
 #include "src/ast/variable_decl_statement.h"
+#include "src/program_builder.h"
 #include "src/type/alias_type.h"
 #include "src/type/array_type.h"
 #include "src/type/bool_type.h"
@@ -87,9 +87,9 @@ class FakeExpr : public ast::Expression {
   void to_str(std::ostream&, size_t) const override {}
 };
 
-class TypeDeterminerHelper : public ast::BuilderWithProgram {
+class TypeDeterminerHelper : public ProgramBuilder {
  public:
-  TypeDeterminerHelper() : td_(std::make_unique<TypeDeterminer>(program)) {}
+  TypeDeterminerHelper() : td_(std::make_unique<TypeDeterminer>(this)) {}
 
   TypeDeterminer* td() const { return td_.get(); }
 
@@ -145,7 +145,7 @@ TEST_F(TypeDeterminerTest, Stmt_Case) {
       create<ast::AssignmentStatement>(lhs, rhs),
   });
   ast::CaseSelectorList lit;
-  lit.push_back(create<ast::SintLiteral>(ty.i32, 3));
+  lit.push_back(create<ast::SintLiteral>(ty.i32(), 3));
   auto* cse = create<ast::CaseStatement>(lit, body);
 
   EXPECT_TRUE(td()->DetermineResultType(cse));
@@ -271,7 +271,7 @@ TEST_F(TypeDeterminerTest, Stmt_Switch) {
       create<ast::AssignmentStatement>(lhs, rhs),
   });
   ast::CaseSelectorList lit;
-  lit.push_back(create<ast::SintLiteral>(ty.i32, 3));
+  lit.push_back(create<ast::SintLiteral>(ty.i32(), 3));
 
   ast::CaseStatementList cases;
   cases.push_back(create<ast::CaseStatement>(lit, body));
@@ -290,9 +290,9 @@ TEST_F(TypeDeterminerTest, Stmt_Switch) {
 
 TEST_F(TypeDeterminerTest, Stmt_Call) {
   ast::VariableList params;
-  auto* func = Func("my_func", params, ty.f32, ast::StatementList{},
+  auto* func = Func("my_func", params, ty.f32(), ast::StatementList{},
                     ast::FunctionDecorationList{});
-  mod->AST().Functions().Add(func);
+  AST().Functions().Add(func);
 
   // Register the function
   EXPECT_TRUE(td()->Determine());
@@ -313,20 +313,20 @@ TEST_F(TypeDeterminerTest, Stmt_Call_undeclared) {
   auto* call_expr = Call("func");
   ast::VariableList params0;
 
-  auto* func_main = Func("main", params0, ty.f32,
+  auto* func_main = Func("main", params0, ty.f32(),
                          ast::StatementList{
                              create<ast::CallStatement>(call_expr),
                              create<ast::ReturnStatement>(),
                          },
                          ast::FunctionDecorationList{});
-  mod->AST().Functions().Add(func_main);
+  AST().Functions().Add(func_main);
 
-  auto* func = Func("func", params0, ty.f32,
+  auto* func = Func("func", params0, ty.f32(),
                     ast::StatementList{
                         create<ast::ReturnStatement>(),
                     },
                     ast::FunctionDecorationList{});
-  mod->AST().Functions().Add(func);
+  AST().Functions().Add(func);
 
   EXPECT_FALSE(td()->Determine()) << td()->error();
   EXPECT_EQ(td()->error(),
@@ -334,7 +334,7 @@ TEST_F(TypeDeterminerTest, Stmt_Call_undeclared) {
 }
 
 TEST_F(TypeDeterminerTest, Stmt_VariableDecl) {
-  auto* var = Var("my_var", ast::StorageClass::kNone, ty.i32, Expr(2),
+  auto* var = Var("my_var", ast::StorageClass::kNone, ty.i32(), Expr(2),
                   ast::VariableDecorationList{});
   auto* init = var->constructor();
 
@@ -346,11 +346,11 @@ TEST_F(TypeDeterminerTest, Stmt_VariableDecl) {
 }
 
 TEST_F(TypeDeterminerTest, Stmt_VariableDecl_ModuleScope) {
-  auto* var = Var("my_var", ast::StorageClass::kNone, ty.i32, Expr(2),
+  auto* var = Var("my_var", ast::StorageClass::kNone, ty.i32(), Expr(2),
                   ast::VariableDecorationList{});
   auto* init = var->constructor();
 
-  mod->AST().AddGlobalVariable(var);
+  AST().AddGlobalVariable(var);
 
   EXPECT_TRUE(td()->Determine());
   ASSERT_NE(init->result_type(), nullptr);
@@ -367,7 +367,7 @@ TEST_F(TypeDeterminerTest, Expr_Error_Unknown) {
 TEST_F(TypeDeterminerTest, Expr_ArrayAccessor_Array) {
   auto* idx = Expr(2);
   auto* var = Var("my_var", ast::StorageClass::kFunction, ty.array<f32, 3>());
-  mod->AST().AddGlobalVariable(var);
+  AST().AddGlobalVariable(var);
 
   EXPECT_TRUE(td()->Determine());
 
@@ -383,8 +383,7 @@ TEST_F(TypeDeterminerTest, Expr_ArrayAccessor_Array) {
 TEST_F(TypeDeterminerTest, Expr_ArrayAccessor_Alias_Array) {
   auto* aary = ty.alias("myarrty", ty.array<f32, 3>());
 
-  mod->AST().AddGlobalVariable(
-      Var("my_var", ast::StorageClass::kFunction, aary));
+  AST().AddGlobalVariable(Var("my_var", ast::StorageClass::kFunction, aary));
 
   EXPECT_TRUE(td()->Determine());
 
@@ -399,7 +398,7 @@ TEST_F(TypeDeterminerTest, Expr_ArrayAccessor_Alias_Array) {
 
 TEST_F(TypeDeterminerTest, Expr_ArrayAccessor_Array_Constant) {
   auto* var = Const("my_var", ast::StorageClass::kFunction, ty.array<f32, 3>());
-  mod->AST().AddGlobalVariable(var);
+  AST().AddGlobalVariable(var);
 
   EXPECT_TRUE(td()->Determine());
 
@@ -412,7 +411,7 @@ TEST_F(TypeDeterminerTest, Expr_ArrayAccessor_Array_Constant) {
 
 TEST_F(TypeDeterminerTest, Expr_ArrayAccessor_Matrix) {
   auto* var = Var("my_var", ast::StorageClass::kNone, ty.mat2x3<f32>());
-  mod->AST().AddGlobalVariable(var);
+  AST().AddGlobalVariable(var);
 
   EXPECT_TRUE(td()->Determine());
 
@@ -428,7 +427,7 @@ TEST_F(TypeDeterminerTest, Expr_ArrayAccessor_Matrix) {
 
 TEST_F(TypeDeterminerTest, Expr_ArrayAccessor_Matrix_BothDimensions) {
   auto* var = Var("my_var", ast::StorageClass::kNone, ty.mat2x3<f32>());
-  mod->AST().AddGlobalVariable(var);
+  AST().AddGlobalVariable(var);
 
   EXPECT_TRUE(td()->Determine());
 
@@ -444,7 +443,7 @@ TEST_F(TypeDeterminerTest, Expr_ArrayAccessor_Matrix_BothDimensions) {
 
 TEST_F(TypeDeterminerTest, Expr_ArrayAccessor_Vector) {
   auto* var = Var("my_var", ast::StorageClass::kNone, ty.vec3<f32>());
-  mod->AST().AddGlobalVariable(var);
+  AST().AddGlobalVariable(var);
 
   EXPECT_TRUE(td()->Determine());
 
@@ -458,9 +457,9 @@ TEST_F(TypeDeterminerTest, Expr_ArrayAccessor_Vector) {
 }
 
 TEST_F(TypeDeterminerTest, Expr_Bitcast) {
-  auto* bitcast = create<ast::BitcastExpression>(ty.f32, Expr("name"));
+  auto* bitcast = create<ast::BitcastExpression>(ty.f32(), Expr("name"));
 
-  auto* v = Var("name", ast::StorageClass::kPrivate, ty.f32);
+  auto* v = Var("name", ast::StorageClass::kPrivate, ty.f32());
   td()->RegisterVariableForTesting(v);
 
   EXPECT_TRUE(td()->DetermineResultType(bitcast));
@@ -470,9 +469,9 @@ TEST_F(TypeDeterminerTest, Expr_Bitcast) {
 
 TEST_F(TypeDeterminerTest, Expr_Call) {
   ast::VariableList params;
-  auto* func = Func("my_func", params, ty.f32, ast::StatementList{},
+  auto* func = Func("my_func", params, ty.f32(), ast::StatementList{},
                     ast::FunctionDecorationList{});
-  mod->AST().Functions().Add(func);
+  AST().Functions().Add(func);
 
   // Register the function
   EXPECT_TRUE(td()->Determine());
@@ -485,9 +484,9 @@ TEST_F(TypeDeterminerTest, Expr_Call) {
 
 TEST_F(TypeDeterminerTest, Expr_Call_WithParams) {
   ast::VariableList params;
-  auto* func = Func("my_func", params, ty.f32, ast::StatementList{},
+  auto* func = Func("my_func", params, ty.f32(), ast::StatementList{},
                     ast::FunctionDecorationList{});
-  mod->AST().Functions().Add(func);
+  AST().Functions().Add(func);
 
   // Register the function
   EXPECT_TRUE(td()->Determine());
@@ -512,9 +511,9 @@ TEST_F(TypeDeterminerTest, Expr_Call_Intrinsic) {
 }
 
 TEST_F(TypeDeterminerTest, Expr_Cast) {
-  auto* cast = Construct(ty.f32, "name");
+  auto* cast = Construct(ty.f32(), "name");
 
-  auto* v = Var("name", ast::StorageClass::kPrivate, ty.f32);
+  auto* v = Var("name", ast::StorageClass::kPrivate, ty.f32());
   td()->RegisterVariableForTesting(v);
 
   EXPECT_TRUE(td()->DetermineResultType(cast));
@@ -540,8 +539,8 @@ TEST_F(TypeDeterminerTest, Expr_Constructor_Type) {
 }
 
 TEST_F(TypeDeterminerTest, Expr_Identifier_GlobalVariable) {
-  auto* var = Var("my_var", ast::StorageClass::kNone, ty.f32);
-  mod->AST().AddGlobalVariable(var);
+  auto* var = Var("my_var", ast::StorageClass::kNone, ty.f32());
+  AST().AddGlobalVariable(var);
 
   EXPECT_TRUE(td()->Determine());
 
@@ -554,8 +553,7 @@ TEST_F(TypeDeterminerTest, Expr_Identifier_GlobalVariable) {
 }
 
 TEST_F(TypeDeterminerTest, Expr_Identifier_GlobalConstant) {
-  mod->AST().AddGlobalVariable(
-      Const("my_var", ast::StorageClass::kNone, ty.f32));
+  AST().AddGlobalVariable(Const("my_var", ast::StorageClass::kNone, ty.f32()));
 
   EXPECT_TRUE(td()->Determine());
 
@@ -568,9 +566,9 @@ TEST_F(TypeDeterminerTest, Expr_Identifier_GlobalConstant) {
 TEST_F(TypeDeterminerTest, Expr_Identifier_FunctionVariable_Const) {
   auto* my_var = Expr("my_var");
 
-  auto* var = Const("my_var", ast::StorageClass::kNone, ty.f32);
+  auto* var = Const("my_var", ast::StorageClass::kNone, ty.f32());
 
-  auto* f = Func("my_func", ast::VariableList{}, ty.f32,
+  auto* f = Func("my_func", ast::VariableList{}, ty.f32(),
                  ast::StatementList{
                      create<ast::VariableDeclStatement>(var),
                      create<ast::AssignmentStatement>(my_var, Expr("my_var")),
@@ -586,10 +584,10 @@ TEST_F(TypeDeterminerTest, Expr_Identifier_FunctionVariable_Const) {
 TEST_F(TypeDeterminerTest, Expr_Identifier_FunctionVariable) {
   auto* my_var = Expr("my_var");
 
-  auto* f = Func("my_func", ast::VariableList{}, ty.f32,
+  auto* f = Func("my_func", ast::VariableList{}, ty.f32(),
                  ast::StatementList{
                      create<ast::VariableDeclStatement>(
-                         Var("my_var", ast::StorageClass::kNone, ty.f32)),
+                         Var("my_var", ast::StorageClass::kNone, ty.f32())),
                      create<ast::AssignmentStatement>(my_var, Expr("my_var")),
                  },
                  ast::FunctionDecorationList{});
@@ -603,11 +601,11 @@ TEST_F(TypeDeterminerTest, Expr_Identifier_FunctionVariable) {
 }
 
 TEST_F(TypeDeterminerTest, Expr_Identifier_Function_Ptr) {
-  type::Pointer ptr(ty.f32, ast::StorageClass::kFunction);
+  type::Pointer ptr(ty.f32(), ast::StorageClass::kFunction);
 
   auto* my_var = Expr("my_var");
 
-  auto* f = Func("my_func", ast::VariableList{}, ty.f32,
+  auto* f = Func("my_func", ast::VariableList{}, ty.f32(),
                  ast::StatementList{
                      create<ast::VariableDeclStatement>(
                          Var("my_var", ast::StorageClass::kNone, &ptr)),
@@ -624,9 +622,9 @@ TEST_F(TypeDeterminerTest, Expr_Identifier_Function_Ptr) {
 }
 
 TEST_F(TypeDeterminerTest, Expr_Identifier_Function) {
-  auto* func = Func("my_func", ast::VariableList{}, ty.f32,
+  auto* func = Func("my_func", ast::VariableList{}, ty.f32(),
                     ast::StatementList{}, ast::FunctionDecorationList{});
-  mod->AST().Functions().Add(func);
+  AST().Functions().Add(func);
 
   // Register the function
   EXPECT_TRUE(td()->Determine());
@@ -643,20 +641,20 @@ TEST_F(TypeDeterminerTest, Expr_Identifier_Unknown) {
 }
 
 TEST_F(TypeDeterminerTest, Function_RegisterInputOutputVariables) {
-  auto* in_var = Var("in_var", ast::StorageClass::kInput, ty.f32);
-  auto* out_var = Var("out_var", ast::StorageClass::kOutput, ty.f32);
-  auto* sb_var = Var("sb_var", ast::StorageClass::kStorage, ty.f32);
-  auto* wg_var = Var("wg_var", ast::StorageClass::kWorkgroup, ty.f32);
-  auto* priv_var = Var("priv_var", ast::StorageClass::kPrivate, ty.f32);
+  auto* in_var = Var("in_var", ast::StorageClass::kInput, ty.f32());
+  auto* out_var = Var("out_var", ast::StorageClass::kOutput, ty.f32());
+  auto* sb_var = Var("sb_var", ast::StorageClass::kStorage, ty.f32());
+  auto* wg_var = Var("wg_var", ast::StorageClass::kWorkgroup, ty.f32());
+  auto* priv_var = Var("priv_var", ast::StorageClass::kPrivate, ty.f32());
 
-  mod->AST().AddGlobalVariable(in_var);
-  mod->AST().AddGlobalVariable(out_var);
-  mod->AST().AddGlobalVariable(sb_var);
-  mod->AST().AddGlobalVariable(wg_var);
-  mod->AST().AddGlobalVariable(priv_var);
+  AST().AddGlobalVariable(in_var);
+  AST().AddGlobalVariable(out_var);
+  AST().AddGlobalVariable(sb_var);
+  AST().AddGlobalVariable(wg_var);
+  AST().AddGlobalVariable(priv_var);
 
   auto* func = Func(
-      "my_func", ast::VariableList{}, ty.f32,
+      "my_func", ast::VariableList{}, ty.f32(),
       ast::StatementList{
           create<ast::AssignmentStatement>(Expr("out_var"), Expr("in_var")),
           create<ast::AssignmentStatement>(Expr("wg_var"), Expr("wg_var")),
@@ -665,7 +663,7 @@ TEST_F(TypeDeterminerTest, Function_RegisterInputOutputVariables) {
       },
       ast::FunctionDecorationList{});
 
-  mod->AST().Functions().Add(func);
+  AST().Functions().Add(func);
 
   // Register the function
   EXPECT_TRUE(td()->Determine());
@@ -680,20 +678,20 @@ TEST_F(TypeDeterminerTest, Function_RegisterInputOutputVariables) {
 }
 
 TEST_F(TypeDeterminerTest, Function_RegisterInputOutputVariables_SubFunction) {
-  auto* in_var = Var("in_var", ast::StorageClass::kInput, ty.f32);
-  auto* out_var = Var("out_var", ast::StorageClass::kOutput, ty.f32);
-  auto* sb_var = Var("sb_var", ast::StorageClass::kStorage, ty.f32);
-  auto* wg_var = Var("wg_var", ast::StorageClass::kWorkgroup, ty.f32);
-  auto* priv_var = Var("priv_var", ast::StorageClass::kPrivate, ty.f32);
+  auto* in_var = Var("in_var", ast::StorageClass::kInput, ty.f32());
+  auto* out_var = Var("out_var", ast::StorageClass::kOutput, ty.f32());
+  auto* sb_var = Var("sb_var", ast::StorageClass::kStorage, ty.f32());
+  auto* wg_var = Var("wg_var", ast::StorageClass::kWorkgroup, ty.f32());
+  auto* priv_var = Var("priv_var", ast::StorageClass::kPrivate, ty.f32());
 
-  mod->AST().AddGlobalVariable(in_var);
-  mod->AST().AddGlobalVariable(out_var);
-  mod->AST().AddGlobalVariable(sb_var);
-  mod->AST().AddGlobalVariable(wg_var);
-  mod->AST().AddGlobalVariable(priv_var);
+  AST().AddGlobalVariable(in_var);
+  AST().AddGlobalVariable(out_var);
+  AST().AddGlobalVariable(sb_var);
+  AST().AddGlobalVariable(wg_var);
+  AST().AddGlobalVariable(priv_var);
 
   auto* func = Func(
-      "my_func", ast::VariableList{}, ty.f32,
+      "my_func", ast::VariableList{}, ty.f32(),
       ast::StatementList{
           create<ast::AssignmentStatement>(Expr("out_var"), Expr("in_var")),
           create<ast::AssignmentStatement>(Expr("wg_var"), Expr("wg_var")),
@@ -702,16 +700,16 @@ TEST_F(TypeDeterminerTest, Function_RegisterInputOutputVariables_SubFunction) {
       },
       ast::FunctionDecorationList{});
 
-  mod->AST().Functions().Add(func);
+  AST().Functions().Add(func);
 
   auto* func2 = Func(
-      "func", ast::VariableList{}, ty.f32,
+      "func", ast::VariableList{}, ty.f32(),
       ast::StatementList{
           create<ast::AssignmentStatement>(Expr("out_var"), Call("my_func")),
       },
       ast::FunctionDecorationList{});
 
-  mod->AST().Functions().Add(func2);
+  AST().Functions().Add(func2);
 
   // Register the function
   EXPECT_TRUE(td()->Determine());
@@ -726,19 +724,19 @@ TEST_F(TypeDeterminerTest, Function_RegisterInputOutputVariables_SubFunction) {
 }
 
 TEST_F(TypeDeterminerTest, Function_NotRegisterFunctionVariable) {
-  auto* var = Var("in_var", ast::StorageClass::kFunction, ty.f32);
+  auto* var = Var("in_var", ast::StorageClass::kFunction, ty.f32());
 
   auto* func =
-      Func("my_func", ast::VariableList{}, ty.f32,
+      Func("my_func", ast::VariableList{}, ty.f32(),
            ast::StatementList{
                create<ast::VariableDeclStatement>(var),
                create<ast::AssignmentStatement>(Expr("var"), Expr(1.f)),
            },
            ast::FunctionDecorationList{});
 
-  mod->AST().Functions().Add(func);
+  AST().Functions().Add(func);
 
-  auto* v = Var("var", ast::StorageClass::kFunction, ty.f32);
+  auto* v = Var("var", ast::StorageClass::kFunction, ty.f32());
   td()->RegisterVariableForTesting(v);
 
   // Register the function
@@ -749,14 +747,14 @@ TEST_F(TypeDeterminerTest, Function_NotRegisterFunctionVariable) {
 
 TEST_F(TypeDeterminerTest, Expr_MemberAccessor_Struct) {
   auto* strct = create<ast::Struct>(
-      ast::StructMemberList{Member("first_member", ty.i32),
-                            Member("second_member", ty.f32)},
+      ast::StructMemberList{Member("first_member", ty.i32()),
+                            Member("second_member", ty.f32())},
       ast::StructDecorationList{});
 
   auto* st = ty.struct_("S", strct);
   auto* var = Var("my_struct", ast::StorageClass::kNone, st);
 
-  mod->AST().AddGlobalVariable(var);
+  AST().AddGlobalVariable(var);
 
   EXPECT_TRUE(td()->Determine());
 
@@ -771,15 +769,15 @@ TEST_F(TypeDeterminerTest, Expr_MemberAccessor_Struct) {
 
 TEST_F(TypeDeterminerTest, Expr_MemberAccessor_Struct_Alias) {
   auto* strct = create<ast::Struct>(
-      ast::StructMemberList{Member("first_member", ty.i32),
-                            Member("second_member", ty.f32)},
+      ast::StructMemberList{Member("first_member", ty.i32()),
+                            Member("second_member", ty.f32())},
       ast::StructDecorationList{});
 
   auto* st = ty.struct_("alias", strct);
   auto* alias = ty.alias("alias", st);
   auto* var = Var("my_struct", ast::StorageClass::kNone, alias);
 
-  mod->AST().AddGlobalVariable(var);
+  AST().AddGlobalVariable(var);
 
   EXPECT_TRUE(td()->Determine());
 
@@ -794,7 +792,7 @@ TEST_F(TypeDeterminerTest, Expr_MemberAccessor_Struct_Alias) {
 
 TEST_F(TypeDeterminerTest, Expr_MemberAccessor_VectorSwizzle) {
   auto* var = Var("my_vec", ast::StorageClass::kNone, ty.vec3<f32>());
-  mod->AST().AddGlobalVariable(var);
+  AST().AddGlobalVariable(var);
 
   EXPECT_TRUE(td()->Determine());
 
@@ -808,7 +806,7 @@ TEST_F(TypeDeterminerTest, Expr_MemberAccessor_VectorSwizzle) {
 
 TEST_F(TypeDeterminerTest, Expr_MemberAccessor_VectorSwizzle_SingleElement) {
   auto* var = Var("my_vec", ast::StorageClass::kNone, ty.vec3<f32>());
-  mod->AST().AddGlobalVariable(var);
+  AST().AddGlobalVariable(var);
 
   EXPECT_TRUE(td()->Determine());
 
@@ -858,7 +856,7 @@ TEST_F(TypeDeterminerTest, Expr_Accessor_MultiLevel) {
 
   auto* stA = ty.struct_("A", strctA);
   auto* var = Var("c", ast::StorageClass::kNone, stA);
-  mod->AST().AddGlobalVariable(var);
+  AST().AddGlobalVariable(var);
   EXPECT_TRUE(td()->Determine());
 
   auto* mem = MemberAccessor(
@@ -876,9 +874,9 @@ using Expr_Binary_BitwiseTest = TypeDeterminerTestWithParam<ast::BinaryOp>;
 TEST_P(Expr_Binary_BitwiseTest, Scalar) {
   auto op = GetParam();
 
-  auto* var = Var("val", ast::StorageClass::kNone, ty.i32);
+  auto* var = Var("val", ast::StorageClass::kNone, ty.i32());
 
-  mod->AST().AddGlobalVariable(var);
+  AST().AddGlobalVariable(var);
 
   ASSERT_TRUE(td()->Determine()) << td()->error();
 
@@ -894,7 +892,7 @@ TEST_P(Expr_Binary_BitwiseTest, Vector) {
 
   auto* var = Var("val", ast::StorageClass::kNone, ty.vec3<i32>());
 
-  mod->AST().AddGlobalVariable(var);
+  AST().AddGlobalVariable(var);
 
   ASSERT_TRUE(td()->Determine()) << td()->error();
 
@@ -922,9 +920,9 @@ using Expr_Binary_LogicalTest = TypeDeterminerTestWithParam<ast::BinaryOp>;
 TEST_P(Expr_Binary_LogicalTest, Scalar) {
   auto op = GetParam();
 
-  auto* var = Var("val", ast::StorageClass::kNone, ty.bool_);
+  auto* var = Var("val", ast::StorageClass::kNone, ty.bool_());
 
-  mod->AST().AddGlobalVariable(var);
+  AST().AddGlobalVariable(var);
 
   ASSERT_TRUE(td()->Determine()) << td()->error();
 
@@ -940,7 +938,7 @@ TEST_P(Expr_Binary_LogicalTest, Vector) {
 
   auto* var = Var("val", ast::StorageClass::kNone, ty.vec3<bool>());
 
-  mod->AST().AddGlobalVariable(var);
+  AST().AddGlobalVariable(var);
 
   ASSERT_TRUE(td()->Determine()) << td()->error();
 
@@ -962,9 +960,9 @@ using Expr_Binary_CompareTest = TypeDeterminerTestWithParam<ast::BinaryOp>;
 TEST_P(Expr_Binary_CompareTest, Scalar) {
   auto op = GetParam();
 
-  auto* var = Var("val", ast::StorageClass::kNone, ty.i32);
+  auto* var = Var("val", ast::StorageClass::kNone, ty.i32());
 
-  mod->AST().AddGlobalVariable(var);
+  AST().AddGlobalVariable(var);
 
   ASSERT_TRUE(td()->Determine()) << td()->error();
 
@@ -980,7 +978,7 @@ TEST_P(Expr_Binary_CompareTest, Vector) {
 
   auto* var = Var("val", ast::StorageClass::kNone, ty.vec3<i32>());
 
-  mod->AST().AddGlobalVariable(var);
+  AST().AddGlobalVariable(var);
 
   ASSERT_TRUE(td()->Determine()) << td()->error();
 
@@ -1003,9 +1001,9 @@ INSTANTIATE_TEST_SUITE_P(TypeDeterminerTest,
                                          ast::BinaryOp::kGreaterThanEqual));
 
 TEST_F(TypeDeterminerTest, Expr_Binary_Multiply_Scalar_Scalar) {
-  auto* var = Var("val", ast::StorageClass::kNone, ty.i32);
+  auto* var = Var("val", ast::StorageClass::kNone, ty.i32());
 
-  mod->AST().AddGlobalVariable(var);
+  AST().AddGlobalVariable(var);
 
   ASSERT_TRUE(td()->Determine()) << td()->error();
 
@@ -1017,10 +1015,10 @@ TEST_F(TypeDeterminerTest, Expr_Binary_Multiply_Scalar_Scalar) {
 }
 
 TEST_F(TypeDeterminerTest, Expr_Binary_Multiply_Vector_Scalar) {
-  auto* scalar = Var("scalar", ast::StorageClass::kNone, ty.f32);
+  auto* scalar = Var("scalar", ast::StorageClass::kNone, ty.f32());
   auto* vector = Var("vector", ast::StorageClass::kNone, ty.vec3<f32>());
-  mod->AST().AddGlobalVariable(scalar);
-  mod->AST().AddGlobalVariable(vector);
+  AST().AddGlobalVariable(scalar);
+  AST().AddGlobalVariable(vector);
 
   ASSERT_TRUE(td()->Determine()) << td()->error();
 
@@ -1034,10 +1032,10 @@ TEST_F(TypeDeterminerTest, Expr_Binary_Multiply_Vector_Scalar) {
 }
 
 TEST_F(TypeDeterminerTest, Expr_Binary_Multiply_Scalar_Vector) {
-  auto* scalar = Var("scalar", ast::StorageClass::kNone, ty.f32);
+  auto* scalar = Var("scalar", ast::StorageClass::kNone, ty.f32());
   auto* vector = Var("vector", ast::StorageClass::kNone, ty.vec3<f32>());
-  mod->AST().AddGlobalVariable(scalar);
-  mod->AST().AddGlobalVariable(vector);
+  AST().AddGlobalVariable(scalar);
+  AST().AddGlobalVariable(vector);
 
   ASSERT_TRUE(td()->Determine()) << td()->error();
 
@@ -1052,7 +1050,7 @@ TEST_F(TypeDeterminerTest, Expr_Binary_Multiply_Scalar_Vector) {
 
 TEST_F(TypeDeterminerTest, Expr_Binary_Multiply_Vector_Vector) {
   auto* vector = Var("vector", ast::StorageClass::kNone, ty.vec3<f32>());
-  mod->AST().AddGlobalVariable(vector);
+  AST().AddGlobalVariable(vector);
 
   ASSERT_TRUE(td()->Determine()) << td()->error();
 
@@ -1066,10 +1064,10 @@ TEST_F(TypeDeterminerTest, Expr_Binary_Multiply_Vector_Vector) {
 }
 
 TEST_F(TypeDeterminerTest, Expr_Binary_Multiply_Matrix_Scalar) {
-  auto* scalar = Var("scalar", ast::StorageClass::kNone, ty.f32);
+  auto* scalar = Var("scalar", ast::StorageClass::kNone, ty.f32());
   auto* matrix = Var("matrix", ast::StorageClass::kNone, ty.mat2x3<f32>());
-  mod->AST().AddGlobalVariable(scalar);
-  mod->AST().AddGlobalVariable(matrix);
+  AST().AddGlobalVariable(scalar);
+  AST().AddGlobalVariable(matrix);
 
   ASSERT_TRUE(td()->Determine()) << td()->error();
 
@@ -1086,10 +1084,10 @@ TEST_F(TypeDeterminerTest, Expr_Binary_Multiply_Matrix_Scalar) {
 }
 
 TEST_F(TypeDeterminerTest, Expr_Binary_Multiply_Scalar_Matrix) {
-  auto* scalar = Var("scalar", ast::StorageClass::kNone, ty.f32);
+  auto* scalar = Var("scalar", ast::StorageClass::kNone, ty.f32());
   auto* matrix = Var("matrix", ast::StorageClass::kNone, ty.mat2x3<f32>());
-  mod->AST().AddGlobalVariable(scalar);
-  mod->AST().AddGlobalVariable(matrix);
+  AST().AddGlobalVariable(scalar);
+  AST().AddGlobalVariable(matrix);
 
   ASSERT_TRUE(td()->Determine()) << td()->error();
 
@@ -1108,8 +1106,8 @@ TEST_F(TypeDeterminerTest, Expr_Binary_Multiply_Scalar_Matrix) {
 TEST_F(TypeDeterminerTest, Expr_Binary_Multiply_Matrix_Vector) {
   auto* vector = Var("vector", ast::StorageClass::kNone, ty.vec3<f32>());
   auto* matrix = Var("matrix", ast::StorageClass::kNone, ty.mat2x3<f32>());
-  mod->AST().AddGlobalVariable(vector);
-  mod->AST().AddGlobalVariable(matrix);
+  AST().AddGlobalVariable(vector);
+  AST().AddGlobalVariable(matrix);
 
   ASSERT_TRUE(td()->Determine()) << td()->error();
 
@@ -1125,8 +1123,8 @@ TEST_F(TypeDeterminerTest, Expr_Binary_Multiply_Matrix_Vector) {
 TEST_F(TypeDeterminerTest, Expr_Binary_Multiply_Vector_Matrix) {
   auto* vector = Var("vector", ast::StorageClass::kNone, ty.vec3<f32>());
   auto* matrix = Var("matrix", ast::StorageClass::kNone, ty.mat2x3<f32>());
-  mod->AST().AddGlobalVariable(vector);
-  mod->AST().AddGlobalVariable(matrix);
+  AST().AddGlobalVariable(vector);
+  AST().AddGlobalVariable(matrix);
 
   ASSERT_TRUE(td()->Determine()) << td()->error();
 
@@ -1142,8 +1140,8 @@ TEST_F(TypeDeterminerTest, Expr_Binary_Multiply_Vector_Matrix) {
 TEST_F(TypeDeterminerTest, Expr_Binary_Multiply_Matrix_Matrix) {
   auto* matrix1 = Var("mat3x4", ast::StorageClass::kNone, ty.mat3x4<f32>());
   auto* matrix2 = Var("mat4x3", ast::StorageClass::kNone, ty.mat4x3<f32>());
-  mod->AST().AddGlobalVariable(matrix1);
-  mod->AST().AddGlobalVariable(matrix2);
+  AST().AddGlobalVariable(matrix1);
+  AST().AddGlobalVariable(matrix2);
 
   ASSERT_TRUE(td()->Determine()) << td()->error();
 
@@ -1163,9 +1161,9 @@ using IntrinsicDerivativeTest = TypeDeterminerTestWithParam<std::string>;
 TEST_P(IntrinsicDerivativeTest, Scalar) {
   auto name = GetParam();
 
-  auto* var = Var("ident", ast::StorageClass::kNone, ty.f32);
+  auto* var = Var("ident", ast::StorageClass::kNone, ty.f32());
 
-  mod->AST().AddGlobalVariable(var);
+  AST().AddGlobalVariable(var);
 
   EXPECT_TRUE(td()->Determine());
 
@@ -1181,7 +1179,7 @@ TEST_P(IntrinsicDerivativeTest, Vector) {
 
   auto* var = Var("ident", ast::StorageClass::kNone, ty.vec4<f32>());
 
-  mod->AST().AddGlobalVariable(var);
+  AST().AddGlobalVariable(var);
 
   EXPECT_TRUE(td()->Determine());
 
@@ -1209,8 +1207,8 @@ TEST_P(IntrinsicDerivativeTest, ToomManyParams) {
 
   auto* var1 = Var("ident1", ast::StorageClass::kNone, ty.vec4<f32>());
   auto* var2 = Var("ident2", ast::StorageClass::kNone, ty.vec4<f32>());
-  mod->AST().AddGlobalVariable(var1);
-  mod->AST().AddGlobalVariable(var2);
+  AST().AddGlobalVariable(var1);
+  AST().AddGlobalVariable(var2);
 
   EXPECT_TRUE(td()->Determine());
 
@@ -1236,7 +1234,7 @@ TEST_P(Intrinsic, Test) {
 
   auto* var = Var("my_var", ast::StorageClass::kNone, ty.vec3<bool>());
 
-  mod->AST().AddGlobalVariable(var);
+  AST().AddGlobalVariable(var);
 
   auto* expr = Call(name, "my_var");
 
@@ -1257,7 +1255,7 @@ TEST_P(Intrinsic_FloatMethod, Vector) {
 
   auto* var = Var("my_var", ast::StorageClass::kNone, ty.vec3<f32>());
 
-  mod->AST().AddGlobalVariable(var);
+  AST().AddGlobalVariable(var);
 
   auto* expr = Call(name, "my_var");
 
@@ -1275,9 +1273,9 @@ TEST_P(Intrinsic_FloatMethod, Vector) {
 TEST_P(Intrinsic_FloatMethod, Scalar) {
   auto name = GetParam();
 
-  auto* var = Var("my_var", ast::StorageClass::kNone, ty.f32);
+  auto* var = Var("my_var", ast::StorageClass::kNone, ty.f32());
 
-  mod->AST().AddGlobalVariable(var);
+  AST().AddGlobalVariable(var);
 
   auto* expr = Call(name, "my_var");
 
@@ -1291,9 +1289,9 @@ TEST_P(Intrinsic_FloatMethod, Scalar) {
 TEST_P(Intrinsic_FloatMethod, MissingParam) {
   auto name = GetParam();
 
-  auto* var = Var("my_var", ast::StorageClass::kNone, ty.f32);
+  auto* var = Var("my_var", ast::StorageClass::kNone, ty.f32());
 
-  mod->AST().AddGlobalVariable(var);
+  AST().AddGlobalVariable(var);
 
   auto* expr = Call(name);
 
@@ -1306,9 +1304,9 @@ TEST_P(Intrinsic_FloatMethod, MissingParam) {
 TEST_P(Intrinsic_FloatMethod, TooManyParams) {
   auto name = GetParam();
 
-  auto* var = Var("my_var", ast::StorageClass::kNone, ty.f32);
+  auto* var = Var("my_var", ast::StorageClass::kNone, ty.f32());
 
-  mod->AST().AddGlobalVariable(var);
+  AST().AddGlobalVariable(var);
 
   auto* expr = Call(name, "my_var", "my_var");
 
@@ -1370,7 +1368,7 @@ class Intrinsic_TextureOperation
                       type::Type* type,
                       ast::ExpressionList* call_params) {
     auto* var = Var(name, ast::StorageClass::kNone, type);
-    mod->AST().AddGlobalVariable(var);
+    AST().AddGlobalVariable(var);
     call_params->push_back(Expr(name));
   }
 
@@ -1391,15 +1389,15 @@ TEST_P(Intrinsic_StorageTextureOperation, TextureLoadRo) {
   auto type = GetParam().type;
   auto format = GetParam().format;
 
-  auto* coords_type = get_coords_type(dim, ty.i32);
+  auto* coords_type = get_coords_type(dim, ty.i32());
 
-  type::Type* texture_type = mod->create<type::StorageTexture>(dim, format);
+  auto* texture_type = create<type::StorageTexture>(dim, format);
 
   ast::ExpressionList call_params;
 
   add_call_param("texture", texture_type, &call_params);
   add_call_param("coords", coords_type, &call_params);
-  add_call_param("lod", ty.i32, &call_params);
+  add_call_param("lod", ty.i32(), &call_params);
 
   auto* expr = Call("textureLoad", call_params);
 
@@ -1462,14 +1460,14 @@ TEST_P(Intrinsic_SampledTextureOperation, TextureLoadSampled) {
   auto type = GetParam().type;
 
   type::Type* s = subtype(type);
-  auto* coords_type = get_coords_type(dim, ty.i32);
+  auto* coords_type = get_coords_type(dim, ty.i32());
   auto* texture_type = create<type::SampledTexture>(dim, s);
 
   ast::ExpressionList call_params;
 
   add_call_param("texture", texture_type, &call_params);
   add_call_param("coords", coords_type, &call_params);
-  add_call_param("lod", ty.i32, &call_params);
+  add_call_param("lod", ty.i32(), &call_params);
 
   auto* expr = Call("textureLoad", call_params);
 
@@ -1502,7 +1500,7 @@ INSTANTIATE_TEST_SUITE_P(
 TEST_F(TypeDeterminerTest, Intrinsic_Dot) {
   auto* var = Var("my_var", ast::StorageClass::kNone, ty.vec3<f32>());
 
-  mod->AST().AddGlobalVariable(var);
+  AST().AddGlobalVariable(var);
 
   auto* expr = Call("dot", "my_var", "my_var");
 
@@ -1518,8 +1516,8 @@ TEST_F(TypeDeterminerTest, Intrinsic_Select) {
 
   auto* bool_var = Var(  // source
       "bool_var", ast::StorageClass::kNone, ty.vec3<bool>());
-  mod->AST().AddGlobalVariable(var);
-  mod->AST().AddGlobalVariable(bool_var);
+  AST().AddGlobalVariable(var);
+  AST().AddGlobalVariable(bool_var);
 
   auto* expr = Call("select", "my_var", "my_var", "bool_var");
 
@@ -1535,7 +1533,7 @@ TEST_F(TypeDeterminerTest, Intrinsic_Select) {
 TEST_F(TypeDeterminerTest, Intrinsic_Select_TooFewParams) {
   auto* var = Var("v", ast::StorageClass::kNone, ty.vec3<f32>());
 
-  mod->AST().AddGlobalVariable(var);
+  AST().AddGlobalVariable(var);
 
   auto* expr = Call("select", "v");
 
@@ -1549,7 +1547,7 @@ TEST_F(TypeDeterminerTest, Intrinsic_Select_TooFewParams) {
 TEST_F(TypeDeterminerTest, Intrinsic_Select_TooManyParams) {
   auto* var = Var("v", ast::StorageClass::kNone, ty.vec3<f32>());
 
-  mod->AST().AddGlobalVariable(var);
+  AST().AddGlobalVariable(var);
 
   auto* expr = Call("select", "v", "v", "v", "v");
 
@@ -1566,7 +1564,7 @@ TEST_P(UnaryOpExpressionTest, Expr_UnaryOp) {
 
   auto* var = Var("ident", ast::StorageClass::kNone, ty.vec4<f32>());
 
-  mod->AST().AddGlobalVariable(var);
+  AST().AddGlobalVariable(var);
 
   EXPECT_TRUE(td()->Determine());
 
@@ -1583,38 +1581,38 @@ INSTANTIATE_TEST_SUITE_P(TypeDeterminerTest,
                                          ast::UnaryOp::kNot));
 
 TEST_F(TypeDeterminerTest, StorageClass_SetsIfMissing) {
-  auto* var = Var("var", ast::StorageClass::kNone, ty.i32);
+  auto* var = Var("var", ast::StorageClass::kNone, ty.i32());
 
   auto* stmt = create<ast::VariableDeclStatement>(var);
-  auto* func = Func("func", ast::VariableList{}, ty.i32,
+  auto* func = Func("func", ast::VariableList{}, ty.i32(),
                     ast::StatementList{stmt}, ast::FunctionDecorationList{});
 
-  mod->AST().Functions().Add(func);
+  AST().Functions().Add(func);
 
   EXPECT_TRUE(td()->Determine()) << td()->error();
   EXPECT_EQ(var->storage_class(), ast::StorageClass::kFunction);
 }
 
 TEST_F(TypeDeterminerTest, StorageClass_DoesNotSetOnConst) {
-  auto* var = Const("var", ast::StorageClass::kNone, ty.i32);
+  auto* var = Const("var", ast::StorageClass::kNone, ty.i32());
   auto* stmt = create<ast::VariableDeclStatement>(var);
-  auto* func = Func("func", ast::VariableList{}, ty.i32,
+  auto* func = Func("func", ast::VariableList{}, ty.i32(),
                     ast::StatementList{stmt}, ast::FunctionDecorationList{});
 
-  mod->AST().Functions().Add(func);
+  AST().Functions().Add(func);
 
   EXPECT_TRUE(td()->Determine()) << td()->error();
   EXPECT_EQ(var->storage_class(), ast::StorageClass::kNone);
 }
 
 TEST_F(TypeDeterminerTest, StorageClass_NonFunctionClassError) {
-  auto* var = Var("var", ast::StorageClass::kWorkgroup, ty.i32);
+  auto* var = Var("var", ast::StorageClass::kWorkgroup, ty.i32());
 
   auto* stmt = create<ast::VariableDeclStatement>(var);
-  auto* func = Func("func", ast::VariableList{}, ty.i32,
+  auto* func = Func("func", ast::VariableList{}, ty.i32(),
                     ast::StatementList{stmt}, ast::FunctionDecorationList{});
 
-  mod->AST().Functions().Add(func);
+  AST().Functions().Add(func);
 
   EXPECT_FALSE(td()->Determine());
   EXPECT_EQ(td()->error(),
@@ -2652,7 +2650,7 @@ INSTANTIATE_TEST_SUITE_P(
 
 TEST_F(TypeDeterminerTest, ImportData_GLSL_Determinant) {
   auto* var = Var("var", ast::StorageClass::kFunction, ty.mat3x3<f32>());
-  mod->AST().AddGlobalVariable(var);
+  AST().AddGlobalVariable(var);
 
   ASSERT_TRUE(td()->Determine()) << td()->error();
 
@@ -2670,8 +2668,8 @@ using ImportData_Matrix_OneParam_Test =
 TEST_P(ImportData_Matrix_OneParam_Test, Error_Float) {
   auto param = GetParam();
 
-  auto* var = Var("var", ast::StorageClass::kFunction, ty.f32);
-  mod->AST().AddGlobalVariable(var);
+  auto* var = Var("var", ast::StorageClass::kFunction, ty.f32());
+  AST().AddGlobalVariable(var);
 
   ASSERT_TRUE(td()->Determine()) << td()->error();
 
@@ -2696,7 +2694,7 @@ TEST_P(ImportData_Matrix_OneParam_Test, TooManyParams) {
   auto param = GetParam();
 
   auto* var = Var("var", ast::StorageClass::kFunction, ty.mat3x3<f32>());
-  mod->AST().AddGlobalVariable(var);
+  AST().AddGlobalVariable(var);
 
   ASSERT_TRUE(td()->Determine()) << td()->error();
 
@@ -2725,24 +2723,24 @@ TEST_F(TypeDeterminerTest, Function_EntryPoints_StageDecoration) {
   // ep_2 -> {}
 
   ast::VariableList params;
-  auto* func_b = Func("b", params, ty.f32, ast::StatementList{},
+  auto* func_b = Func("b", params, ty.f32(), ast::StatementList{},
                       ast::FunctionDecorationList{});
   auto* func_c =
-      Func("c", params, ty.f32,
+      Func("c", params, ty.f32(),
            ast::StatementList{
                create<ast::AssignmentStatement>(Expr("second"), Call("b")),
            },
            ast::FunctionDecorationList{});
 
   auto* func_a =
-      Func("a", params, ty.f32,
+      Func("a", params, ty.f32(),
            ast::StatementList{
                create<ast::AssignmentStatement>(Expr("first"), Call("c")),
            },
            ast::FunctionDecorationList{});
 
   auto* ep_1 =
-      Func("ep_1", params, ty.f32,
+      Func("ep_1", params, ty.f32(),
            ast::StatementList{
                create<ast::AssignmentStatement>(Expr("call_a"), Call("a")),
                create<ast::AssignmentStatement>(Expr("call_b"), Call("b")),
@@ -2752,7 +2750,7 @@ TEST_F(TypeDeterminerTest, Function_EntryPoints_StageDecoration) {
            });
 
   auto* ep_2 =
-      Func("ep_2", params, ty.f32,
+      Func("ep_2", params, ty.f32(),
            ast::StatementList{
                create<ast::AssignmentStatement>(Expr("call_c"), Call("c")),
            },
@@ -2760,39 +2758,34 @@ TEST_F(TypeDeterminerTest, Function_EntryPoints_StageDecoration) {
                create<ast::StageDecoration>(ast::PipelineStage::kVertex),
            });
 
-  mod->AST().Functions().Add(func_b);
-  mod->AST().Functions().Add(func_c);
-  mod->AST().Functions().Add(func_a);
-  mod->AST().Functions().Add(ep_1);
-  mod->AST().Functions().Add(ep_2);
+  AST().Functions().Add(func_b);
+  AST().Functions().Add(func_c);
+  AST().Functions().Add(func_a);
+  AST().Functions().Add(ep_1);
+  AST().Functions().Add(ep_2);
 
-  mod->AST().AddGlobalVariable(
-      Var("first", ast::StorageClass::kPrivate, ty.f32));
-  mod->AST().AddGlobalVariable(
-      Var("second", ast::StorageClass::kPrivate, ty.f32));
-  mod->AST().AddGlobalVariable(
-      Var("call_a", ast::StorageClass::kPrivate, ty.f32));
-  mod->AST().AddGlobalVariable(
-      Var("call_b", ast::StorageClass::kPrivate, ty.f32));
-  mod->AST().AddGlobalVariable(
-      Var("call_c", ast::StorageClass::kPrivate, ty.f32));
+  AST().AddGlobalVariable(Var("first", ast::StorageClass::kPrivate, ty.f32()));
+  AST().AddGlobalVariable(Var("second", ast::StorageClass::kPrivate, ty.f32()));
+  AST().AddGlobalVariable(Var("call_a", ast::StorageClass::kPrivate, ty.f32()));
+  AST().AddGlobalVariable(Var("call_b", ast::StorageClass::kPrivate, ty.f32()));
+  AST().AddGlobalVariable(Var("call_c", ast::StorageClass::kPrivate, ty.f32()));
 
   // Register the functions and calculate the callers
   ASSERT_TRUE(td()->Determine()) << td()->error();
 
   const auto& b_eps = func_b->ancestor_entry_points();
   ASSERT_EQ(2u, b_eps.size());
-  EXPECT_EQ(mod->Symbols().Register("ep_1"), b_eps[0]);
-  EXPECT_EQ(mod->Symbols().Register("ep_2"), b_eps[1]);
+  EXPECT_EQ(Symbols().Register("ep_1"), b_eps[0]);
+  EXPECT_EQ(Symbols().Register("ep_2"), b_eps[1]);
 
   const auto& a_eps = func_a->ancestor_entry_points();
   ASSERT_EQ(1u, a_eps.size());
-  EXPECT_EQ(mod->Symbols().Register("ep_1"), a_eps[0]);
+  EXPECT_EQ(Symbols().Register("ep_1"), a_eps[0]);
 
   const auto& c_eps = func_c->ancestor_entry_points();
   ASSERT_EQ(2u, c_eps.size());
-  EXPECT_EQ(mod->Symbols().Register("ep_1"), c_eps[0]);
-  EXPECT_EQ(mod->Symbols().Register("ep_2"), c_eps[1]);
+  EXPECT_EQ(Symbols().Register("ep_1"), c_eps[0]);
+  EXPECT_EQ(Symbols().Register("ep_2"), c_eps[1]);
 
   EXPECT_TRUE(ep_1->ancestor_entry_points().empty());
   EXPECT_TRUE(ep_2->ancestor_entry_points().empty());
@@ -3137,7 +3130,7 @@ TEST_P(TypeDeterminerTextureIntrinsicTest, Call) {
         FAIL() << "invalid texture dimensions: " << param.texture_dimension;
       case type::TextureDimension::k1d:
       case type::TextureDimension::k1dArray:
-        EXPECT_EQ(call->result_type()->type_name(), ty.i32->type_name());
+        EXPECT_EQ(call->result_type()->type_name(), ty.i32()->type_name());
         break;
       case type::TextureDimension::k2d:
       case type::TextureDimension::k2dArray:
@@ -3152,13 +3145,13 @@ TEST_P(TypeDeterminerTextureIntrinsicTest, Call) {
         break;
     }
   } else if (std::string(param.function) == "textureNumLayers") {
-    EXPECT_EQ(call->result_type(), ty.i32);
+    EXPECT_EQ(call->result_type(), ty.i32());
   } else if (std::string(param.function) == "textureNumLevels") {
-    EXPECT_EQ(call->result_type(), ty.i32);
+    EXPECT_EQ(call->result_type(), ty.i32());
   } else if (std::string(param.function) == "textureNumSamples") {
-    EXPECT_EQ(call->result_type(), ty.i32);
+    EXPECT_EQ(call->result_type(), ty.i32());
   } else if (std::string(param.function) == "textureStore") {
-    EXPECT_EQ(call->result_type(), ty.void_);
+    EXPECT_EQ(call->result_type(), ty.void_());
   } else {
     switch (param.texture_kind) {
       case ast::intrinsic::test::TextureKind::kRegular:
@@ -3170,7 +3163,7 @@ TEST_P(TypeDeterminerTextureIntrinsicTest, Call) {
         break;
       }
       case ast::intrinsic::test::TextureKind::kDepth: {
-        EXPECT_EQ(call->result_type(), ty.f32);
+        EXPECT_EQ(call->result_type(), ty.f32());
         break;
       }
     }

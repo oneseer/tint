@@ -18,7 +18,7 @@
 
 #include "gtest/gtest.h"
 #include "src/ast/function.h"
-#include "src/program.h"
+#include "src/ast/module.h"
 #include "src/type/void_type.h"
 #include "src/writer/wgsl/test_helper.h"
 
@@ -30,9 +30,9 @@ namespace {
 using WgslGeneratorImplTest = TestHelper;
 
 TEST_F(WgslGeneratorImplTest, Generate) {
-  mod->AST().Functions().Add(Func("my_func", ast::VariableList{}, ty.void_,
-                                  ast::StatementList{},
-                                  ast::FunctionDecorationList{}));
+  AST().Functions().Add(Func("my_func", ast::VariableList{}, ty.void_(),
+                             ast::StatementList{},
+                             ast::FunctionDecorationList{}));
 
   GeneratorImpl& gen = Build();
 
