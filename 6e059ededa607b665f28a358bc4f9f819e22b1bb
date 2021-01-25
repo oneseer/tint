@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3fc7dc7_827e33fe",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 14
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-01-25T21:06:15Z",
+      "side": 1,
+      "message": "This probably shouldn\u0027t have 2 change id\u0027s",
+      "revId": "6e059ededa607b665f28a358bc4f9f819e22b1bb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "474097f3_9f52d850",
+        "filename": "fuzzers/tint_common_fuzzer.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-01-25T21:06:15Z",
+      "side": 1,
+      "message": "why not auto?",
+      "revId": "6e059ededa607b665f28a358bc4f9f819e22b1bb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40bdfbd3_d9cc693d",
+        "filename": "fuzzers/tint_common_fuzzer.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-01-25T21:06:15Z",
+      "side": 1,
+      "message": "This API has gotten a lot more painful. It feels like program should have an `IsValid`, why do I need to call that through `AST` ? Would I have to call is valid on other parts of the program?\n\nHaving to convert the program into something else and then using that in typedeterminer feels .... weird.\n\nAre we going to have to do the same conversion again for the transforms? Feels like we converted too soo.\n\nInstead of doing this, can we change the `parser` to return a ProgramBuilder. That way, we can just pass that same building from the parser, through typedetermination and then through the transforms without having to create throw away programs.\n\nWe then, after transforms, convert to a Program and use that for writing.",
+      "revId": "6e059ededa607b665f28a358bc4f9f819e22b1bb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
