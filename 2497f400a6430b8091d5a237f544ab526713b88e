@@ -51,6 +51,24 @@
       "parentUuid": "0732b3de_c45d2539",
       "revId": "2497f400a6430b8091d5a237f544ab526713b88e",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69356d78_7f44ee2f",
+        "filename": "src/ast/module.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-01-25T16:02:12Z",
+      "side": 1,
+      "message": "Wouldn\u0027t it have been easier to leave these here, add forwarding methods to Program and then update Dawn to use Program? Seems like a lot less churn?",
+      "parentUuid": "f31043fb_a025d591",
+      "revId": "2497f400a6430b8091d5a237f544ab526713b88e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
