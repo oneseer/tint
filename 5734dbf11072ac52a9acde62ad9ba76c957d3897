@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2169b6c8_dafe7a15",
+        "filename": "src/ast/module.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-01-25T18:16:37Z",
+      "side": 1,
+      "message": "nit: put this at the end, they typically show up there",
+      "revId": "5734dbf11072ac52a9acde62ad9ba76c957d3897",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcb86e1d_93fb7123",
+        "filename": "src/clone_context.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-01-25T18:16:37Z",
+      "side": 1,
+      "message": "dst is a `Program` not a `ProgramBuilder`",
+      "revId": "5734dbf11072ac52a9acde62ad9ba76c957d3897",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52ddb683_304d90ff",
+        "filename": "src/program.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-01-25T18:16:37Z",
+      "side": 1,
+      "message": "Why deprecate all of these? It makes all the callsites longer.",
+      "revId": "5734dbf11072ac52a9acde62ad9ba76c957d3897",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
