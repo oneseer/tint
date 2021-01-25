@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "193471a5_e9cdcf96",
+        "filename": "src/type_determiner.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-01-25T20:36:16Z",
+      "side": 1,
+      "message": "I\u0027m confused why this is needed? Couldn\u0027t we have just constructed a type determiner with the program and called determine?",
+      "revId": "b9669ce486c7ac6ea6624d9b2637cb3766b6c886",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
