@@ -50,8 +50,8 @@ class Manager {
   /// @return the pointer to the registered type
   template <typename T, typename... ARGS>
   T* Get(ARGS&&... args) {
-    // Note: We do not use std::forward here, as we may need to use the
-    // arguments again for the call to Create<T>() below.
+    // Note: We do not forward here, as moving may invalidate the arguments for
+    // Create<T> below.
     auto name = T(args...).type_name();
     auto it = by_name_.find(name);
     if (it != by_name_.end()) {
@@ -78,7 +78,7 @@ class Manager {
 
   /// Returns the type map
   /// @returns the mapping from name string to type.
-  const std::unordered_map<std::string, type::Type*>& types() const {
+  const std::unordered_map<std::string, type::Type*>& types() {
     return by_name_;
   }
 

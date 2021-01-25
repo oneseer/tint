@@ -18,7 +18,6 @@
 #include "src/ast/discard_statement.h"
 #include "src/ast/location_decoration.h"
 #include "src/ast/pipeline_stage.h"
-#include "src/ast/stage_decoration.h"
 #include "src/ast/test_helper.h"
 #include "src/ast/variable.h"
 #include "src/ast/workgroup_decoration.h"
@@ -36,7 +35,7 @@ TEST_F(FunctionTest, Creation) {
 
   auto* f = Func("func", params, ty.void_(), StatementList{},
                  FunctionDecorationList{});
-  EXPECT_EQ(f->symbol(), mod->Symbols().Register("func"));
+  EXPECT_EQ(f->symbol(), Symbols().Get("func"));
   ASSERT_EQ(f->params().size(), 1u);
   EXPECT_EQ(f->return_type(), ty.void_());
   EXPECT_EQ(f->params()[0], var);
@@ -151,7 +150,7 @@ TEST_F(FunctionTest, AddDuplicateEntryPoints) {
   auto* f = Func("func", VariableList{}, ty.void_(), StatementList{},
                  FunctionDecorationList{});
 
-  auto main_sym = mod->Symbols().Register("main");
+  auto main_sym = Symbols().Get("main");
   f->add_ancestor_entry_point(main_sym);
   ASSERT_EQ(1u, f->ancestor_entry_points().size());
   EXPECT_EQ(main_sym, f->ancestor_entry_points()[0]);
@@ -355,59 +354,6 @@ TEST_F(FunctionTest, WorkgroupSize) {
   EXPECT_EQ(x, 2u);
   EXPECT_EQ(y, 4u);
   EXPECT_EQ(z, 6u);
-}
-
-using FunctionListTest = TestHelper;
-
-TEST_F(FunctionListTest, FindSymbol) {
-  auto* func = Func("main", VariableList{}, ty.f32(), StatementList{},
-                    ast::FunctionDecorationList{});
-  FunctionList list;
-  list.Add(func);
-  EXPECT_EQ(func, list.Find(mod->Symbols().Register("main")));
-}
-
-TEST_F(FunctionListTest, FindSymbolMissing) {
-  FunctionList list;
-  EXPECT_EQ(nullptr, list.Find(mod->Symbols().Register("Missing")));
-}
-
-TEST_F(FunctionListTest, FindSymbolStage) {
-  auto* fs = Func("main", VariableList{}, ty.f32(), StatementList{},
-                  ast::FunctionDecorationList{
-                      create<ast::StageDecoration>(PipelineStage::kFragment),
-                  });
-  auto* vs = Func("main", VariableList{}, ty.f32(), StatementList{},
-                  ast::FunctionDecorationList{
-                      create<ast::StageDecoration>(PipelineStage::kVertex),
-                  });
-  FunctionList list;
-  list.Add(fs);
-  list.Add(vs);
-  EXPECT_EQ(
-      fs, list.Find(mod->Symbols().Register("main"), PipelineStage::kFragment));
-  EXPECT_EQ(vs,
-            list.Find(mod->Symbols().Register("main"), PipelineStage::kVertex));
-}
-
-TEST_F(FunctionListTest, FindSymbolStageMissing) {
-  FunctionList list;
-  list.Add(Func("main", VariableList{}, ty.f32(), StatementList{},
-                ast::FunctionDecorationList{
-                    create<ast::StageDecoration>(PipelineStage::kFragment),
-                }));
-  EXPECT_EQ(nullptr,
-            list.Find(mod->Symbols().Register("main"), PipelineStage::kVertex));
-}
-
-TEST_F(FunctionListTest, HasStage) {
-  FunctionList list;
-  list.Add(Func("main", VariableList{}, ty.f32(), StatementList{},
-                ast::FunctionDecorationList{
-                    create<ast::StageDecoration>(PipelineStage::kFragment),
-                }));
-  EXPECT_TRUE(list.HasStage(PipelineStage::kFragment));
-  EXPECT_FALSE(list.HasStage(PipelineStage::kVertex));
 }
 
 }  // namespace

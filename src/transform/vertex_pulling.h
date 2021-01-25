@@ -22,12 +22,15 @@
 
 #include "src/ast/expression.h"
 #include "src/ast/function.h"
+#include "src/ast/module.h"
 #include "src/ast/statement.h"
 #include "src/ast/variable.h"
-#include "src/program.h"
 #include "src/transform/transform.h"
 
 namespace tint {
+
+class ProgramBuilder;
+
 namespace transform {
 
 /// Describes the format of data in a vertex buffer
@@ -114,7 +117,7 @@ struct VertexBufferLayoutDescriptor {
 /// attributes
 using VertexStateDescriptor = std::vector<VertexBufferLayoutDescriptor>;
 
-/// Converts a program to use vertex pulling
+/// Converts a module to use vertex pulling
 ///
 /// Variables which accept vertex input are var<in> with a location decoration.
 /// This transform will convert those to be assigned from storage buffers
@@ -159,11 +162,11 @@ class VertexPulling : public Transform {
   /// @param number the group number we will use
   void SetPullingBufferBindingGroup(uint32_t number);
 
-  /// Runs the transform on `program`, returning the transformation result.
+  /// Runs the transform on `module`, returning the transformation result.
   /// @note Users of Tint should register the transform with transform manager
   /// and invoke its Run(), instead of directly calling the transform's Run().
-  /// Calling Run() directly does not perform program state cleanup operations.
-  /// @param program the source program to transform
+  /// Calling Run() directly does not perform module state cleanup operations.
+  /// @param program the source Program to transform
   /// @returns the transformation result
   Output Run(const Program* program) override;
 
@@ -183,7 +186,7 @@ class VertexPulling : public Transform {
   Config cfg;
 
   struct State {
-    State(CloneContext& ctx, const Config& c);
+    State(const Program* in, ProgramBuilder* out, const Config& c);
     explicit State(const State&);
     ~State();
 
@@ -263,7 +266,8 @@ class VertexPulling : public Transform {
     type::Type* GetI32Type() const;
     type::Type* GetF32Type() const;
 
-    CloneContext& ctx;
+    Program const* const in;
+    ProgramBuilder* const out;
     Config const cfg;
 
     /// LocationReplacement describes an ast::Variable replacement for a
