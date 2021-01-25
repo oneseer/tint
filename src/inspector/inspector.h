@@ -21,10 +21,10 @@
 #include <tuple>
 #include <vector>
 
+#include "src/ast/module.h"
 #include "src/ast/pipeline_stage.h"
 #include "src/inspector/entry_point.h"
 #include "src/inspector/scalar.h"
-#include "src/program.h"
 
 namespace tint {
 namespace inspector {
@@ -67,7 +67,7 @@ struct ResourceBinding {
   SampledKind sampled_kind;
 };
 
-/// Extracts information from a program
+/// Extracts information from a module
 class Inspector {
  public:
   /// Constructor
@@ -129,7 +129,7 @@ class Inspector {
       const std::string& entry_point);
 
  private:
-  const Program& program_;
+  const Program* program_;
   std::string error_;
 
   /// @param name name of the entry point to find

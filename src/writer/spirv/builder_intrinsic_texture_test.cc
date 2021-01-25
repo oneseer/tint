@@ -16,10 +16,10 @@
 
 #include "gmock/gmock.h"
 #include "spirv-tools/libspirv.hpp"
-#include "src/ast/builder.h"
 #include "src/ast/call_statement.h"
 #include "src/ast/intrinsic_texture_helper_test.h"
 #include "src/ast/stage_decoration.h"
+#include "src/program_builder.h"
 #include "src/type/depth_texture_type.h"
 #include "src/type/multisampled_texture_type.h"
 #include "src/type/sampled_texture_type.h"
@@ -4150,8 +4150,8 @@ TEST_P(IntrinsicTextureTest, Call) {
 TEST_P(IntrinsicTextureTest, ValidateSPIRV) {
   auto param = GetParam();
 
-  mod->AST().AddGlobalVariable(param.buildTextureVariable(this));
-  mod->AST().AddGlobalVariable(param.buildSamplerVariable(this));
+  AST().AddGlobalVariable(param.buildTextureVariable(this));
+  AST().AddGlobalVariable(param.buildSamplerVariable(this));
 
   auto* call =
       create<ast::CallExpression>(Expr(param.function), param.args(this));
@@ -4165,7 +4165,7 @@ TEST_P(IntrinsicTextureTest, ValidateSPIRV) {
                create<ast::StageDecoration>(ast::PipelineStage::kFragment),
            });
 
-  mod->AST().Functions().Add(main);
+  AST().Functions().Add(main);
 
   ASSERT_TRUE(td.Determine()) << td.error();
 

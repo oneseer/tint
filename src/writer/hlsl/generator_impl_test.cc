@@ -16,7 +16,7 @@
 
 #include "src/ast/function.h"
 #include "src/ast/identifier_expression.h"
-#include "src/program.h"
+#include "src/ast/module.h"
 #include "src/type/void_type.h"
 #include "src/writer/hlsl/test_helper.h"
 
@@ -30,7 +30,7 @@ using HlslGeneratorImplTest = TestHelper;
 TEST_F(HlslGeneratorImplTest, Generate) {
   auto* func = Func("my_func", ast::VariableList{}, ty.void_(),
                     ast::StatementList{}, ast::FunctionDecorationList{});
-  mod->AST().Functions().Add(func);
+  AST().Functions().Add(func);
 
   GeneratorImpl& gen = Build();
 
