@@ -34,6 +34,24 @@
       "parentUuid": "df1f2377_17bae41b",
       "revId": "24d9832ea1e72d6811d20bdc81b8c924a583db48",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69e9ea8d_e7952ccf",
+        "filename": "src/type/type_manager.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-01-25T20:50:48Z",
+      "side": 1,
+      "message": "Assert would work. I don\u0027t run under ASAN locally, so I wouldn\u0027t see the error when I added it. It would just show up randomly later when things got run on an ASAN bot (of which we don\u0027t have, I don\u0027t think)",
+      "parentUuid": "7d6720ca_92be95a4",
+      "revId": "24d9832ea1e72d6811d20bdc81b8c924a583db48",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
