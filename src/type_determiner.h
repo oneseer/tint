@@ -19,7 +19,8 @@
 #include <unordered_map>
 #include <vector>
 
-#include "src/program.h"
+#include "src/ast/module.h"
+#include "src/diagnostic/diagnostic.h"
 #include "src/scope_stack.h"
 #include "src/type/storage_texture_type.h"
 
@@ -43,14 +44,22 @@ class Variable;
 class TypeDeterminer {
  public:
   /// Constructor
-  /// @param program the program to update with typing information
-  explicit TypeDeterminer(Program* program);
+  /// @param builder the program builder
+  explicit TypeDeterminer(ProgramBuilder* builder);
 
   /// Destructor
   ~TypeDeterminer();
 
   /// @returns error messages from the type determiner
   const std::string& error() { return error_; }
+
+  /// Run the type determiner on `program`, replacing the Program with a new
+  /// program containing type information.
+  /// [TEMPORARY] - Exists for making incremental changes.
+  /// @param program a pointer to the program variable that will be read from
+  /// and assigned to
+  /// @returns a list of diagnostic messages
+  static diag::List Run(Program* program);
 
   /// @returns true if the type determiner was successful
   bool Determine();
@@ -128,7 +137,7 @@ class TypeDeterminer {
   bool DetermineMemberAccessor(ast::MemberAccessorExpression* expr);
   bool DetermineUnaryOp(ast::UnaryOpExpression* expr);
 
-  Program* program_;
+  ProgramBuilder* builder_;
   std::string error_;
   ScopeStack<ast::Variable*> variable_stack_;
   std::unordered_map<Symbol, ast::Function*> symbol_to_function_;

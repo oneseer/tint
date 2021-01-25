@@ -15,36 +15,35 @@
 #include "src/program.h"
 
 #include <sstream>
+#include <utility>
 
+#include "src/ast/module.h"
 #include "src/clone_context.h"
-#include "src/type/struct_type.h"
+#include "src/program_builder.h"
 
 namespace tint {
 
-Program::Program() : ast_(nodes_.Create<ast::Module>()) {}
+Program::Program() = default;
 
-Program::Program(Program&& rhs) = default;
+Program::Program(Program&&) = default;
 
-Program& Program::operator=(Program&& rhs) = default;
+Program::Program(ProgramBuilder&& builder)
+    : types_(std::move(builder.Types())),
+      nodes_(std::move(builder.Nodes())),
+      ast_(nodes_.Create<ast::Module>(Source{},
+                                      builder.AST().ConstructedTypes(),
+                                      builder.AST().Functions(),
+                                      builder.AST().GlobalVariables())),
+      symbols_(std::move(builder.Symbols())) {}
 
 Program::~Program() = default;
 
-Program Program::Clone() const {
-  Program out;
+Program& Program::operator=(Program&&) = default;
+
+ProgramBuilder Program::Clone() const {
+  ProgramBuilder out;
   CloneContext(&out, this).Clone();
   return out;
-}
-
-void Program::Clone(CloneContext* ctx) const {
-  for (auto* ty : AST().ConstructedTypes()) {
-    ctx->dst->AST().AddConstructedType(ctx->Clone(ty));
-  }
-  for (auto* var : AST().GlobalVariables()) {
-    ctx->dst->AST().AddGlobalVariable(ctx->Clone(var));
-  }
-  for (auto* func : AST().Functions()) {
-    ctx->dst->AST().Functions().Add(ctx->Clone(func));
-  }
 }
 
 bool Program::IsValid() const {
