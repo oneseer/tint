@@ -50,6 +50,24 @@
       "message": "Why deprecate all of these? It makes all the callsites longer.",
       "revId": "5734dbf11072ac52a9acde62ad9ba76c957d3897",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61599a73_cc56a8fb",
+        "filename": "src/program.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-01-25T18:35:52Z",
+      "side": 1,
+      "message": "Multiple reasons:\n\nI want to discourage passing of God structures everywhere. It makes tests pull in far more of the codebase than it needs to (e.g. Namer, Demangler, etc), which in turn makes refactoring a pain.\n\nThe longer callsites are just as fluent (e.g. program.Symbols().Get()), and if you find yourself typing it a lot, you can easily put the return value of `program.Symbols()` into a local with a short name.\n\nFinally, I don\u0027t like multiple ways of accessing the same data - especially when its a public interface (like this). A smaller public API is less maintenance.",
+      "parentUuid": "52ddb683_304d90ff",
+      "revId": "5734dbf11072ac52a9acde62ad9ba76c957d3897",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
