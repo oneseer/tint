@@ -18,6 +18,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "67ca9350_85f801bc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 14
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-01-25T21:35:19Z",
+      "side": 1,
+      "message": "Oh - that\u0027s special! The \u0027---\u0027 upsets the Change-Id script.\nRemoved and the ---",
+      "parentUuid": "a3fc7dc7_827e33fe",
+      "revId": "6e059ededa607b665f28a358bc4f9f819e22b1bb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "474097f3_9f52d850",
@@ -35,6 +53,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fea146bf_9232cea7",
+        "filename": "fuzzers/tint_common_fuzzer.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-01-25T21:35:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "474097f3_9f52d850",
+      "revId": "6e059ededa607b665f28a358bc4f9f819e22b1bb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "40bdfbd3_d9cc693d",
@@ -48,6 +84,24 @@
       "writtenOn": "2021-01-25T21:06:15Z",
       "side": 1,
       "message": "This API has gotten a lot more painful. It feels like program should have an `IsValid`, why do I need to call that through `AST` ? Would I have to call is valid on other parts of the program?\n\nHaving to convert the program into something else and then using that in typedeterminer feels .... weird.\n\nAre we going to have to do the same conversion again for the transforms? Feels like we converted too soo.\n\nInstead of doing this, can we change the `parser` to return a ProgramBuilder. That way, we can just pass that same building from the parser, through typedetermination and then through the transforms without having to create throw away programs.\n\nWe then, after transforms, convert to a Program and use that for writing.",
+      "revId": "6e059ededa607b665f28a358bc4f9f819e22b1bb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bab946f_a9bba64b",
+        "filename": "fuzzers/tint_common_fuzzer.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-01-25T21:35:19Z",
+      "side": 1,
+      "message": "\u003e This API has gotten a lot more painful\n\nThe API now forces you to consider mutability. Aside from the TypeDeterminer API, which is in flux, the public API really hasn\u0027t changed at all. See https://dawn-review.googlesource.com/c/dawn/+/38522 for all the required public changes.\n\n\u003e It feels like program should have an `IsValid`, why do I need to call that through `AST` ? \n\nProgram does have an IsValid(). The fact I wasn\u0027t using it in tint_common_fuzzer.cc (which I assume you\u0027re referring to) was a mistake. Now fixed.\n\n\u003e Instead of doing this, can we change the `parser` to return a ProgramBuilder\n\nThe various ParserImpls do have a method for returning a ProgramBuilder (used by tests), but this is not public, and I strongly believe it shouldn\u0027t be public. Why should the application want to mutate a tint Program?\nIf the argument is because of type determination, then I\u0027d argue that the parser should do this before returning the Program. A half-baked output object isn\u0027t a friendly API.\n\n\u003e That way, we can just pass that same building from the parser, through typedetermination and then through the transforms without having to create throw away programs.\n\nTransforms are (no question) public API, and what you\u0027re suggesting here is just as good as dropping this stack of changes and going back to passing the fully mutable ast::Modules around. If the public API returns and consumes mutable objects, then the application is free to mutate the object while tint is working with it. Based on the bugs I\u0027ve found and fixed, this is clearly easy to do. Add transforms working on thread in Dawn, and you\u0027ve got a very fragile public API.\nThe whole point of this refactoring was to keep in the public API entirely immutable - making it impossible for the external application to be fiddling with the state of the program object while they can be in used by another function.\n\nI don\u0027t object too much to having the Transform::Manager pass ProgramBuilders from one Transform to the next, but I suspect you\u0027d end up relying on CloneContext to do most of the heavy traversal and pointer fix-up anyway.\n\nI appreciate that cloning is heavy weight, and this is partly is why I started these changes with BlockAllocator. Keeping the memory compact and cache friendly will help alleviate a lot of this cost. If we find post-BlockAllocator-optimization that cloning is still too expensive, we can also start to consider reference-counting and copy-on-write for the parts of the Program that Transforms touch.",
+      "parentUuid": "40bdfbd3_d9cc693d",
       "revId": "6e059ededa607b665f28a358bc4f9f819e22b1bb",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
