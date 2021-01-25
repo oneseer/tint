@@ -52,6 +52,24 @@
       "parentUuid": "7d6720ca_92be95a4",
       "revId": "24d9832ea1e72d6811d20bdc81b8c924a583db48",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f5def44_297f65d1",
+        "filename": "src/type/type_manager.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-01-25T20:53:40Z",
+      "side": 1,
+      "message": "I always run with ASAN, and there are plenty of Chromium ASAN bots running (especially with the fuzzers). If you build with CMake, I\u0027d encourage you to enable TINT_ENABLE_ASAN anyway - it\u0027s saved my bacon a bunch of times.\n\n\u003e Or, alternatively, the wrapped manager should register itself with `inner`\n\nThere\u0027s one big problem with this - inner is immutable.",
+      "parentUuid": "69e9ea8d_e7952ccf",
+      "revId": "24d9832ea1e72d6811d20bdc81b8c924a583db48",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
