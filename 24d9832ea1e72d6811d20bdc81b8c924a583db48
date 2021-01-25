@@ -16,6 +16,24 @@
       "message": "Would this be safer as a pure Clone, where we also clone the `types_`? That removes the lifetime tying that\u0027s happening.\n\nOr, alternatively, the wrapped manager should register itself with `inner`, and clear the registration on destruction. Then `inner` can check if there are any registered wraps when it goes out of scope.",
       "revId": "24d9832ea1e72d6811d20bdc81b8c924a583db48",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d6720ca_92be95a4",
+        "filename": "src/type/type_manager.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-01-25T19:48:58Z",
+      "side": 1,
+      "message": "\u003e Would this be safer as a pure Clone, where we also clone the `types_`? That removes the lifetime tying that\u0027s happening.\n\nThis would duplicate the type pointers, likely making comparisons in the writers go wrong. You could clone the whole Program, but I\u0027m trying to avoid the most costly option here.\n\n\u003e Or, alternatively, the wrapped manager should register itself with `inner`, and clear the registration on destruction. Then `inner` can check if there are any registered wraps when it goes out of scope.\n\nWhat do you want to happen in this case? Assert? Seems just as good as using ASAN?",
+      "parentUuid": "df1f2377_17bae41b",
+      "revId": "24d9832ea1e72d6811d20bdc81b8c924a583db48",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
