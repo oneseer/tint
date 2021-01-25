@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "acc340259e024c50ec7d4836909f32d8b5782ea9",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e39d22e4_6163512b",
+        "filename": "src/inspector/inspector.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-01-25T15:13:21Z",
+      "side": 1,
+      "message": "Test?",
+      "revId": "acc340259e024c50ec7d4836909f32d8b5782ea9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
