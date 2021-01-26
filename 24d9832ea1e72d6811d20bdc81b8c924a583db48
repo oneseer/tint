@@ -106,6 +106,24 @@
       "parentUuid": "5ea928ac_3beffe4c",
       "revId": "24d9832ea1e72d6811d20bdc81b8c924a583db48",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40041d32_e9097237",
+        "filename": "src/type/type_manager.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-01-26T15:08:41Z",
+      "side": 1,
+      "message": "The fuzzer bots don\u0027t run on the CQ, which means something that could get caught in development will end up show up some at some point after the code is committed, and possibly rolled into downstream repos.",
+      "parentUuid": "4a7f0c26_5b401972",
+      "revId": "24d9832ea1e72d6811d20bdc81b8c924a583db48",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
