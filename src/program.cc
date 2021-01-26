@@ -20,6 +20,7 @@
 #include "src/ast/module.h"
 #include "src/clone_context.h"
 #include "src/program_builder.h"
+#include "src/type_determiner.h"
 
 namespace tint {
 
@@ -29,19 +30,27 @@ Program::Program(Program&& program)
     : types_(std::move(program.types_)),
       nodes_(std::move(program.nodes_)),
       ast_(std::move(program.ast_)),
-      symbols_(std::move(program.symbols_)) {
+      symbols_(std::move(program.symbols_)),
+      diagnostics_(std::move(program.diagnostics_)) {
   program.AssertNotMoved();
   program.moved_ = true;
 }
 
-Program::Program(ProgramBuilder&& builder)
-    : types_(std::move(builder.Types())),
-      nodes_(std::move(builder.Nodes())),
-      ast_(nodes_.Create<ast::Module>(Source{},
-                                      builder.AST().ConstructedTypes(),
-                                      builder.AST().Functions(),
-                                      builder.AST().GlobalVariables())),
-      symbols_(std::move(builder.Symbols())) {
+Program::Program(ProgramBuilder&& builder) {
+  if (builder.ResolveOnBuild()) {
+    TypeDeterminer td(&builder);
+    if (!td.Determine()) {
+      diagnostics_.add_error(td.error());
+    }
+  }
+
+  types_ = std::move(builder.Types());
+  nodes_ = std::move(builder.Nodes());
+  ast_ = nodes_.Create<ast::Module>(Source{}, builder.AST().ConstructedTypes(),
+                                    builder.AST().Functions(),
+                                    builder.AST().GlobalVariables());
+  symbols_ = std::move(builder.Symbols());
+  diagnostics_ = std::move(builder.Diagnostics());
   builder.MarkAsMoved();
 }
 
@@ -71,7 +80,7 @@ ProgramBuilder Program::CloneAsBuilder() const {
 
 bool Program::IsValid() const {
   AssertNotMoved();
-  return ast_->IsValid();
+  return !diagnostics_.contains_errors() && ast_->IsValid();
 }
 
 std::string Program::to_str() const {

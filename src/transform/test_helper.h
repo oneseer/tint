@@ -52,12 +52,9 @@ class TransformTest : public testing::Test {
     style.print_newline_at_end = false;
 
     auto program = parser.program();
-    {
-      auto diagnostics = TypeDeterminer::Run(&program);
-      if (diagnostics.contains_errors()) {
-        return "Type determination failed:\n" +
-               diag::Formatter(style).format(diagnostics);
-      }
+    if (program.Diagnostics().contains_errors()) {
+      return "Parsing failed:\n" +
+             diag::Formatter(style).format(program.Diagnostics());
     }
 
     {

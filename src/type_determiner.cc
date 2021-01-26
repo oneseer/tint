@@ -120,6 +120,10 @@ bool TypeDeterminer::Determine() {
   }
 
   for (auto* var : builder_->AST().GlobalVariables()) {
+    if (!var) {
+      return false;  // Malformed program
+    }
+
     variable_stack_.set_global(var->symbol(), var);
 
     if (var->has_constructor()) {
@@ -157,6 +161,10 @@ void TypeDeterminer::set_entry_points(const Symbol& fn_sym, Symbol ep_sym) {
 
 bool TypeDeterminer::DetermineFunctions(const ast::FunctionList& funcs) {
   for (auto* func : funcs) {
+    if (!func) {
+      return false;  // Malformed program
+    }
+
     if (!DetermineFunction(func)) {
       return false;
     }
