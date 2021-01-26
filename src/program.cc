@@ -36,15 +36,21 @@ Program::Program(Program&& program)
   program.moved_ = true;
 }
 
-Program::Program(ProgramBuilder&& builder)
-    : types_(std::move(builder.Types())),
-      nodes_(std::move(builder.Nodes())),
-      ast_(nodes_.Create<ast::Module>(Source{},
-                                      builder.AST().ConstructedTypes(),
-                                      builder.AST().Functions(),
-                                      builder.AST().GlobalVariables())),
-      symbols_(std::move(builder.Symbols())),
-      diagnostics_(std::move(builder.Diagnostics())) {
+Program::Program(ProgramBuilder&& builder) {
+  if (builder.ResolveOnBuild() && builder.IsValid()) {
+    TypeDeterminer td(&builder);
+    if (!td.Determine()) {
+      diagnostics_.add_error(td.error());
+    }
+  }
+
+  types_ = std::move(builder.Types());
+  nodes_ = std::move(builder.Nodes());
+  ast_ = nodes_.Create<ast::Module>(Source{}, builder.AST().ConstructedTypes(),
+                                    builder.AST().Functions(),
+                                    builder.AST().GlobalVariables());
+  symbols_ = std::move(builder.Symbols());
+  diagnostics_ = std::move(builder.Diagnostics());
   builder.MarkAsMoved();
 }
 
