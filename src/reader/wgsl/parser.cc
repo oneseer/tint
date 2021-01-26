@@ -17,6 +17,7 @@
 #include <utility>
 
 #include "src/reader/wgsl/parser_impl.h"
+#include "src/type_determiner.h"
 
 namespace tint {
 namespace reader {
@@ -30,7 +31,15 @@ Parser::~Parser() = default;
 bool Parser::Parse() {
   bool ret = impl_->Parse();
 
-  set_diagnostics(std::move(impl_->diagnostics()));
+  diag::List diagnostics = std::move(impl_->diagnostics());
+  if (!diagnostics.contains_errors()) {
+    TypeDeterminer td(&impl_->builder());
+    if (!td.Determine()) {
+      diagnostics.add_error(td.error());
+    }
+  }
+
+  set_diagnostics(diagnostics);
 
   return ret;
 }
