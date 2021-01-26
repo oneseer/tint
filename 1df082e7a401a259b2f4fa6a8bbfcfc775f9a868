@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c11a411_7ca95eeb",
+        "filename": "samples/main.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 496,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-01-26T21:55:12Z",
+      "side": 1,
+      "message": "program-\u003eIsValid will also check diagnostics, so can we remove this check, move the diag_formatter code into the IsValid and set some kind of error for when the program is not valid to cover the error on line 501?",
+      "revId": "1df082e7a401a259b2f4fa6a8bbfcfc775f9a868",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
