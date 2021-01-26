@@ -22,6 +22,30 @@
       },
       "revId": "b920389f6a52c28b5ad83168e6b1725815f1ebae",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60d13823_f323706c",
+        "filename": "src/reader/wgsl/parser_impl_storage_texture_type_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-01-26T21:43:35Z",
+      "side": 0,
+      "message": "Yes, when I added the new syntax I duplicated all the tests to make sure we tested both paths and renamed all the old ones. That way we have test coverage but removal is basically just deletes.",
+      "parentUuid": "df31e8d2_de7fa807",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 15
+      },
+      "revId": "b920389f6a52c28b5ad83168e6b1725815f1ebae",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
