@@ -88,6 +88,24 @@
       "parentUuid": "7f5def44_297f65d1",
       "revId": "24d9832ea1e72d6811d20bdc81b8c924a583db48",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a7f0c26_5b401972",
+        "filename": "src/type/type_manager.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-01-26T15:06:22Z",
+      "side": 1,
+      "message": "const_cast alone isn\u0027t a solution. If we\u0027re going to start mutating immutable objects like this, we\u0027ll need to introduce mutex locks around the wrapped-by lists, given that we intend for these immutable programs to be thread safe.\n\n\u003e or some kind of manager thingy.\n\nA manager of managers? Again, seems like it would need to involve mutex locks and whatnot.\n\n\u003e I\u0027m not even sure if the bots run with ASAN enabled\n\nI\u0027m 99% certain that the fuzzer bots do.",
+      "parentUuid": "5ea928ac_3beffe4c",
+      "revId": "24d9832ea1e72d6811d20bdc81b8c924a583db48",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
