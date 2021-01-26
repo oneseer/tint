@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7792c2c_3f6c49fc",
+        "filename": "src/clone_context.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-01-26T15:05:35Z",
+      "side": 1,
+      "message": "nit: add spaces around the class\nnil: // namespace ast",
+      "revId": "9208ae838d4cb63885856b12e6edeadeaaa3ff83",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "adbab8b1_d9552c68",
+        "filename": "src/program.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-01-26T15:05:35Z",
+      "side": 1,
+      "message": "nit blank lines\nnit: // module ast",
+      "revId": "9208ae838d4cb63885856b12e6edeadeaaa3ff83",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea571173_336cbaa4",
+        "filename": "src/program.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-01-26T15:05:35Z",
+      "side": 1,
+      "message": "I don\u0027t think move constructors need `explicit`",
+      "revId": "9208ae838d4cb63885856b12e6edeadeaaa3ff83",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1bd8b68_b654a8d3",
+        "filename": "src/program_builder.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-01-26T15:05:35Z",
+      "side": 1,
+      "message": "nit: 2021",
+      "revId": "9208ae838d4cb63885856b12e6edeadeaaa3ff83",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3df266f8_3416306d",
+        "filename": "src/program_builder.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-01-26T15:05:35Z",
+      "side": 1,
+      "message": "nit: remove blank line",
+      "revId": "9208ae838d4cb63885856b12e6edeadeaaa3ff83",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
