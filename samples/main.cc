@@ -502,13 +502,6 @@ int main(int argc, const char** argv) {
     return 1;
   }
 
-  auto diags = tint::TypeDeterminer::Run(&program);
-  if (diags.contains_errors()) {
-    std::cerr << "Type Determination: ";
-    diag_formatter.format(reader->diagnostics(), diag_printer.get());
-    return 1;
-  }
-
   if (options.dump_ast) {
     auto ast_str = program.to_str();
     if (options.demangle) {

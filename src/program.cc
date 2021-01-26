@@ -20,6 +20,7 @@
 #include "src/ast/module.h"
 #include "src/clone_context.h"
 #include "src/program_builder.h"
+#include "src/type_determiner.h"
 
 namespace tint {
 
@@ -34,14 +35,20 @@ Program::Program(Program&& program)
   program.moved_ = true;
 }
 
-Program::Program(ProgramBuilder&& builder)
-    : types_(std::move(builder.Types())),
-      nodes_(std::move(builder.Nodes())),
-      ast_(nodes_.Create<ast::Module>(Source{},
-                                      builder.AST().ConstructedTypes(),
-                                      builder.AST().Functions(),
-                                      builder.AST().GlobalVariables())),
-      symbols_(std::move(builder.Symbols())) {
+Program::Program(ProgramBuilder&& builder) {
+  if (builder.ResolveOnBuild()) {
+    TypeDeterminer td(&builder);
+    if (!td.Determine()) {
+      diagnostics_.add_error(td.error());
+    }
+  }
+
+  types_ = std::move(builder.Types());
+  nodes_ = std::move(builder.Nodes());
+  ast_ = nodes_.Create<ast::Module>(Source{}, builder.AST().ConstructedTypes(),
+                                    builder.AST().Functions(),
+                                    builder.AST().GlobalVariables());
+  symbols_ = std::move(builder.Symbols());
   builder.MarkAsMoved();
 }
 
