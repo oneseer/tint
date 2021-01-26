@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b59fd549_d33b2012",
+        "filename": "samples/main.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-01-26T21:40:23Z",
+      "side": 1,
+      "message": "Why doesn\u0027t this use the new Parse methods?",
+      "revId": "ba355e6d95496cd353d4baa81dac44e5a0762cfc",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af88e896_50ae4821",
+        "filename": "samples/main.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 500,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-01-26T21:40:23Z",
+      "side": 1,
+      "message": "Is this different from line 496?",
+      "revId": "ba355e6d95496cd353d4baa81dac44e5a0762cfc",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}

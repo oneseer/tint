@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "102db221_3a190c48",
+        "filename": "src/ast/module_clone_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-01-26T21:40:23Z",
+      "side": 0,
+      "message": "Why did this change?",
+      "revId": "c2972cfa6002cc52f327e3f55179e5aa439bc787",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
