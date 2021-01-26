@@ -18,6 +18,7 @@
 #include <string>
 
 #include "src/ast/function.h"
+#include "src/diagnostic/diagnostic.h"
 #include "src/symbol_table.h"
 #include "src/type/type_manager.h"
 
@@ -81,6 +82,12 @@ class Program {
     return symbols_;
   }
 
+  /// @returns a reference to the program's diagnostics
+  const diag::List& Diagnostics() const {
+    AssertNotMoved();
+    return diagnostics_;
+  }
+
   /// @return a deep copy of this program
   Program Clone() const;
 
@@ -103,6 +110,7 @@ class Program {
   ASTNodes nodes_;
   ast::Module* ast_;
   SymbolTable symbols_;
+  diag::List diagnostics_;
   bool moved_ = false;
 };
 
