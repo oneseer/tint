@@ -52,6 +52,11 @@ class TransformTest : public testing::Test {
     style.print_newline_at_end = false;
 
     auto program = parser.program();
+    if (program.Diagnostics().contains_errors()) {
+      return "Parsing failed:\n" +
+             diag::Formatter(style).format(program.Diagnostics());
+    }
+
     {
       auto diagnostics = TypeDeterminer::Run(&program);
       if (diagnostics.contains_errors()) {
