@@ -70,6 +70,24 @@
       "parentUuid": "69e9ea8d_e7952ccf",
       "revId": "24d9832ea1e72d6811d20bdc81b8c924a583db48",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ea928ac_3beffe4c",
+        "filename": "src/type/type_manager.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-01-26T14:36:49Z",
+      "side": 1,
+      "message": "Sure, everyone should run with ASAN, but everyone won\u0027t. I\u0027m not even sure if the bots run with ASAN enabled. So, having the code check for things outside of ASAN is a security valve I think we should keep.\n\nThis just seems like a place with a potentially big footgun where we could accidentally outlive inner.\n\nNot sure the best way to get around the immutability, `const_cast` or some kind of manager thingy.",
+      "parentUuid": "7f5def44_297f65d1",
+      "revId": "24d9832ea1e72d6811d20bdc81b8c924a583db48",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
