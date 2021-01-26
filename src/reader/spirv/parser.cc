@@ -17,6 +17,7 @@
 #include <utility>
 
 #include "src/reader/spirv/parser_impl.h"
+#include "src/type_determiner.h"
 
 namespace tint {
 namespace reader {
@@ -29,13 +30,22 @@ Parser::~Parser() = default;
 
 bool Parser::Parse() {
   const auto result = impl_->Parse();
+
+  diag::List diagnostics;
+
   auto err_msg = impl_->error();
   if (!err_msg.empty()) {
+    TypeDeterminer td(&impl_->builder());
+    if (!td.Determine()) {
+      diagnostics.add_error(td.error());
+    }
+  } else {
     // TODO(bclayton): Migrate spirv::ParserImpl to using diagnostics.
-    diag::List diagnostics;
     diagnostics.add_error(err_msg);
-    set_diagnostics(std::move(diagnostics));
   }
+
+  set_diagnostics(diagnostics);
+
   return result;
 }
 
