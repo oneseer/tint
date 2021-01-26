@@ -124,6 +124,24 @@
       "parentUuid": "4a7f0c26_5b401972",
       "revId": "24d9832ea1e72d6811d20bdc81b8c924a583db48",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82ec1b2e_337d9cfa",
+        "filename": "src/type/type_manager.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-01-26T15:20:57Z",
+      "side": 1,
+      "message": "Sure - but I question whether this is any more hazardous than having the Program* get destructed while it is in use - which given the limited use of Wrap() inside the writers, is about the only way that this hazard could happen. If you were to delete the Program while in use, you\u0027re going to have the same issue everywhere else.\n\nI\u0027d like to address your concerns here, but I don\u0027t have a good solution right now that doesn\u0027t involve a bag of hacks or mutexes and singletons. I can file a bug so we can keep this tracked?",
+      "parentUuid": "40041d32_e9097237",
+      "revId": "24d9832ea1e72d6811d20bdc81b8c924a583db48",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
