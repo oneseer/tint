@@ -160,6 +160,24 @@
       "parentUuid": "82ec1b2e_337d9cfa",
       "revId": "24d9832ea1e72d6811d20bdc81b8c924a583db48",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d71513b1_ab72fd48",
+        "filename": "src/type/type_manager.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-01-26T15:40:36Z",
+      "side": 1,
+      "message": "1. https://bugs.chromium.org/p/tint/issues/detail?id\u003d459\n2. https://bugs.chromium.org/p/tint/issues/detail?id\u003d460",
+      "parentUuid": "17ad0144_61dc8442",
+      "revId": "24d9832ea1e72d6811d20bdc81b8c924a583db48",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
