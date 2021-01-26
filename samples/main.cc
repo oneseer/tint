@@ -497,6 +497,10 @@ int main(int argc, const char** argv) {
     return 1;
   }
   auto program = reader->program();
+  if (program.Diagnostics().contains_errors()) {
+    diag_formatter.format(program.Diagnostics(), diag_printer.get());
+    return 1;
+  }
   if (!program.IsValid()) {
     std::cerr << "Invalid program generated..." << std::endl;
     return 1;
