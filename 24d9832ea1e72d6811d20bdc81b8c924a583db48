@@ -142,6 +142,24 @@
       "parentUuid": "40041d32_e9097237",
       "revId": "24d9832ea1e72d6811d20bdc81b8c924a583db48",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17ad0144_61dc8442",
+        "filename": "src/type/type_manager.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-01-26T15:29:25Z",
+      "side": 1,
+      "message": "Let\u0027s file 2 issues. 1. turn ASAN on for our CQ bots.  2. Investigate if we should dosomething here.\n\nIt\u0027s possible doing 1. will alleviate the issue as we\u0027d catch the problem in CQ and not post-commit.",
+      "parentUuid": "82ec1b2e_337d9cfa",
+      "revId": "24d9832ea1e72d6811d20bdc81b8c924a583db48",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
