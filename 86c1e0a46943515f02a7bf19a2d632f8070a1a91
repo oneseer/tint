@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c0ae385_06bd7f77",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-01-27T18:36:36Z",
+      "side": 1,
+      "message": "4 out of 25 bots are still on Win7, which is no longer supported in the rolled ahead builds. I will need to fix that before I can land this.",
+      "revId": "86c1e0a46943515f02a7bf19a2d632f8070a1a91",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
