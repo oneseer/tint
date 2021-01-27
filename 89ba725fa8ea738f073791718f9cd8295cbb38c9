@@ -16,6 +16,150 @@
       "message": "Would like Alan to look this one over, particularly as to the conclusions about not having to write outputs when a fragment is discarded.",
       "revId": "89ba725fa8ea738f073791718f9cd8295cbb38c9",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff1697b7_f4b77b1b",
+        "filename": "docs/spirv-reader-input-output-variables.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-01-27T15:10:50Z",
+      "side": 1,
+      "message": "\u003e \"migth\" is a possible misspelling of \"might\".\n\nPlease fix.",
+      "parentUuid": "4cd130fd_eee198ab",
+      "range": {
+        "startLine": 18,
+        "startChar": 57,
+        "endLine": 18,
+        "endChar": 62
+      },
+      "revId": "89ba725fa8ea738f073791718f9cd8295cbb38c9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "585d542a_88d62eeb",
+        "filename": "docs/spirv-reader-input-output-variables.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-01-27T15:10:50Z",
+      "side": 1,
+      "message": "\u003e \"coorespond\" is a possible misspelling of \"correspond\".\n\nPlease fix.",
+      "parentUuid": "e748f0da_45256a6f",
+      "range": {
+        "startLine": 38,
+        "startChar": 49,
+        "endLine": 38,
+        "endChar": 59
+      },
+      "revId": "89ba725fa8ea738f073791718f9cd8295cbb38c9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48b14594_db4bce78",
+        "filename": "docs/spirv-reader-input-output-variables.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-01-27T15:10:50Z",
+      "side": 1,
+      "message": "\u003e \"orginal\" is a possible misspelling of \"original\".\n\nPlease fix.",
+      "parentUuid": "dbdfccc1_5c3042a3",
+      "range": {
+        "startLine": 41,
+        "startChar": 20,
+        "endLine": 41,
+        "endChar": 27
+      },
+      "revId": "89ba725fa8ea738f073791718f9cd8295cbb38c9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd422e9e_630cf82e",
+        "filename": "docs/spirv-reader-input-output-variables.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-01-27T15:10:50Z",
+      "side": 1,
+      "message": "\u003e \"attachements\" is a possible misspelling of \"attachments\".\n\nPlease fix.",
+      "parentUuid": "f3dc54db_5f08d1bf",
+      "range": {
+        "startLine": 72,
+        "startChar": 27,
+        "endLine": 72,
+        "endChar": 39
+      },
+      "revId": "89ba725fa8ea738f073791718f9cd8295cbb38c9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1dc54e39_3beddaf9",
+        "filename": "docs/spirv-reader-input-output-variables.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-01-27T15:10:50Z",
+      "side": 1,
+      "message": "\u003e \"varibles\" is a possible misspelling of \"variables\".\n\nPlease fix.",
+      "parentUuid": "f13453f7_6f8ae721",
+      "range": {
+        "startLine": 106,
+        "startChar": 13,
+        "endLine": 106,
+        "endChar": 21
+      },
+      "revId": "89ba725fa8ea738f073791718f9cd8295cbb38c9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d47958f_d6ca1d6e",
+        "filename": "docs/spirv-reader-input-output-variables.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-01-27T15:10:50Z",
+      "side": 1,
+      "message": "\u003e \"fetaures\" is a possible misspelling of \"features\".\n\nPlease fix.",
+      "parentUuid": "19f93109_e00686ac",
+      "range": {
+        "startLine": 111,
+        "startChar": 41,
+        "endLine": 111,
+        "endChar": 49
+      },
+      "revId": "89ba725fa8ea738f073791718f9cd8295cbb38c9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
