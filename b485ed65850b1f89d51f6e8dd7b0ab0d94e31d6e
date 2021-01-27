@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03554259_eb0504d8",
+        "filename": "src/ast/node.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-01-27T21:20:47Z",
+      "side": 1,
+      "message": "This seems like it\u0027s making it harder to dump a node for debugging, but I\u0027m still not seeing the benefit of pulling it out of the expression nodes?",
+      "revId": "b485ed65850b1f89d51f6e8dd7b0ab0d94e31d6e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
