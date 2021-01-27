@@ -35,6 +35,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a73903bd_084ef39b",
+        "filename": "src/reader/wgsl/parser_impl_primary_expression_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-01-27T21:39:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af66b830_945f3d93",
+      "revId": "a391c5c3b13f17a3aeaedef480782f0a2db5272f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ef0efeff_c256efb6",
@@ -48,6 +66,24 @@
       "writtenOn": "2021-01-27T21:11:22Z",
       "side": 1,
       "message": "I\u0027d probably suggest breaking this into two tests, one for each of the blocks you have here.",
+      "revId": "a391c5c3b13f17a3aeaedef480782f0a2db5272f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb71e046_34a80e32",
+        "filename": "src/reader/wgsl/parser_impl_primary_expression_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-01-27T21:39:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef0efeff_c256efb6",
       "revId": "a391c5c3b13f17a3aeaedef480782f0a2db5272f",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
