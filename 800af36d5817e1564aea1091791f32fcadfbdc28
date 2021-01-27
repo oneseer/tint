@@ -18,6 +18,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cfc5d24_e715f498",
+        "filename": "samples/main.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 492,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-01-27T17:51:06Z",
+      "side": 1,
+      "message": "I think it\u0027s as right as it was before - the unique_ptr will always be assigned if a reader matches (just the Program inside may contain errors).\n\nThat said, I find this error message really unhelpful - I have misspelt the extension before and had then been headscratching what this error meant.",
+      "parentUuid": "c043f642_8fb6044d",
+      "revId": "800af36d5817e1564aea1091791f32fcadfbdc28",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bb87ad84_179dd582",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-01-27T14:15:18Z",
       "side": 1,
       "message": "is_valid_ should be assigned, no?",
+      "revId": "800af36d5817e1564aea1091791f32fcadfbdc28",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34935f02_6e76d0ed",
+        "filename": "src/program.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-01-27T17:51:06Z",
+      "side": 1,
+      "message": "Good spot. Fixed.",
+      "parentUuid": "bb87ad84_179dd582",
       "revId": "800af36d5817e1564aea1091791f32fcadfbdc28",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
