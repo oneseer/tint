@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1013f15_a711fab1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-01-27T15:02:44Z",
+      "side": 1,
+      "message": "Would like Alan to look this one over, particularly as to the conclusions about not having to write outputs when a fragment is discarded.",
+      "revId": "89ba725fa8ea738f073791718f9cd8295cbb38c9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
