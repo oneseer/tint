@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b681739_9a8db726",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-01-27T16:07:21Z",
+      "side": 1,
+      "message": "PTAL, this fixes gn/ninja builds for Mac as well as no longer needing use_system_xcode to be set.",
+      "revId": "e357e865751f20787bc2e7f7d9336c0b5e1e644f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
