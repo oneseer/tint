@@ -16,6 +16,24 @@
       "message": "This seems like it\u0027s making it harder to dump a node for debugging, but I\u0027m still not seeing the benefit of pulling it out of the expression nodes?",
       "revId": "b485ed65850b1f89d51f6e8dd7b0ab0d94e31d6e",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3c0d3e8_da71af23",
+        "filename": "src/ast/node.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-01-27T21:39:03Z",
+      "side": 1,
+      "message": "Last time we talked about this, I was under the impression you were happy to extract the semantic information out of the AST? Maybe I misunderstood you.\n\n\u003e but I\u0027m still not seeing the benefit of pulling it out of the expression nodes?\n\nThese are the final bits of mutable state in the AST. A `const Program*` passed into writers, validators, etc can still have these fields modified *anywhere* leading to hilarious latent, racy bugs.\n\nThe semantic nodes also give us a much nicer place to put more complex semantic info - intrinsic overload info, scope hierarchy info (built once instead of repeated AST-traversal with a ScopeStack), single semantic::Variable instances for all identifiers that reference it, etc.\n\nAll very useful stuff for introspection, and essential for building a language server.",
+      "parentUuid": "03554259_eb0504d8",
+      "revId": "b485ed65850b1f89d51f6e8dd7b0ab0d94e31d6e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
