@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c043f642_8fb6044d",
+        "filename": "samples/main.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 492,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-01-27T14:15:18Z",
+      "side": 1,
+      "message": "nit: We can do as a follow but I don\u0027t think this error is right anymore either.",
+      "revId": "800af36d5817e1564aea1091791f32fcadfbdc28",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb87ad84_179dd582",
+        "filename": "src/program.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-01-27T14:15:18Z",
+      "side": 1,
+      "message": "is_valid_ should be assigned, no?",
+      "revId": "800af36d5817e1564aea1091791f32fcadfbdc28",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
