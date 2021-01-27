@@ -488,6 +488,10 @@ class Builder {
   /// automatically.
   Operand result_op();
 
+  /// @returns the resolved type of the ast::Expression `expr`
+  /// @param expr the expression
+  type::Type* TypeOf(ast::Expression* expr) const;
+
   ProgramBuilder builder_;
   std::string error_;
   uint32_t next_id_ = 1;
