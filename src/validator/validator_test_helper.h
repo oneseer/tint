@@ -21,6 +21,7 @@
 #include <vector>
 
 #include "src/program_builder.h"
+#include "src/semantic/expression.h"
 #include "src/type/void_type.h"
 #include "src/type_determiner.h"
 #include "src/validator/validator_impl.h"
@@ -53,6 +54,13 @@ class ValidatorTestHelper : public ProgramBuilder {
   /// A handle to type_determiner
   /// @returns a pointer to the type_determiner object
   TypeDeterminer* td() const { return td_.get(); }
+
+  /// @returns the resolved type of the ast::Expression `expr`
+  /// @param expr the expression
+  type::Type* TypeOf(ast::Expression* expr) {
+    auto* sem = Sem().Get(expr);
+    return sem ? sem->Type() : nullptr;
+  }
 
   /// Inserts a variable into the current scope.
   /// @param var the variable to register.

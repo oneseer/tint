@@ -43,6 +43,7 @@
 #include "src/ast/unary_op_expression.h"
 #include "src/ast/variable_decl_statement.h"
 #include "src/program_builder.h"
+#include "src/semantic/expression.h"
 #include "src/type/array_type.h"
 #include "src/type/bool_type.h"
 #include "src/type/depth_texture_type.h"
@@ -288,8 +289,8 @@ bool TypeDeterminer::DetermineResultType(ast::Statement* stmt) {
     return DetermineResultType(v->variable()->constructor());
   }
 
-  set_error(stmt->source(),
-            "unknown statement type for type determination: " + stmt->str());
+  set_error(stmt->source(), "unknown statement type for type determination: " +
+                                stmt->str(builder_->Sem()));
   return false;
 }
 
@@ -306,6 +307,11 @@ bool TypeDeterminer::DetermineResultType(ast::Expression* expr) {
   // This is blindly called above, so in some cases the expression won't exist.
   if (!expr) {
     return true;
+  }
+
+  auto& sem = builder_->Sem();
+  if (sem.Get(expr)) {
+    return true;  // Already resolved
   }
 
   if (auto* a = expr->As<ast::ArrayAccessorExpression>()) {
@@ -346,7 +352,7 @@ bool TypeDeterminer::DetermineArrayAccessor(
     return false;
   }
 
-  auto* res = expr->array()->result_type();
+  auto* res = builder_->Sem().Get(expr->array())->Type();
   auto* parent_type = res->UnwrapAll();
   type::Type* ret = nullptr;
   if (auto* arr = parent_type->As<type::Array>()) {
@@ -373,7 +379,7 @@ bool TypeDeterminer::DetermineArrayAccessor(
       ret = builder_->create<type::Pointer>(ret, ast::StorageClass::kFunction);
     }
   }
-  expr->set_result_type(ret);
+  builder_->Sem().Add(expr, builder_->create<semantic::Expression>(ret));
 
   return true;
 }
@@ -382,7 +388,8 @@ bool TypeDeterminer::DetermineBitcast(ast::BitcastExpression* expr) {
   if (!DetermineResultType(expr->expr())) {
     return false;
   }
-  expr->set_result_type(expr->type());
+  builder_->Sem().Add(expr,
+                      builder_->create<semantic::Expression>(expr->type()));
   return true;
 }
 
@@ -420,12 +427,6 @@ bool TypeDeterminer::DetermineCall(ast::CallExpression* expr) {
           set_referenced_from_function_if_needed(var, false);
         }
       }
-
-      // An identifier with a single name is a function call, not an import
-      // lookup which we can handle with the regular identifier lookup.
-      if (!DetermineResultType(ident)) {
-        return false;
-      }
     }
   } else {
     if (!DetermineResultType(expr->func())) {
@@ -433,7 +434,10 @@ bool TypeDeterminer::DetermineCall(ast::CallExpression* expr) {
     }
   }
 
-  if (!expr->func()->result_type()) {
+  if (auto* func_sem = builder_->Sem().Get(expr->func())) {
+    builder_->Sem().Add(
+        expr, builder_->create<semantic::Expression>(func_sem->Type()));
+  } else {
     auto func_sym = expr->func()->As<ast::IdentifierExpression>()->symbol();
     set_error(expr->source(),
               "v-0005: function must be declared before use: '" +
@@ -441,7 +445,6 @@ bool TypeDeterminer::DetermineCall(ast::CallExpression* expr) {
     return false;
   }
 
-  expr->set_result_type(expr->func()->result_type());
   return true;
 }
 
@@ -521,6 +524,8 @@ constexpr const uint32_t kIntrinsicDataCount =
 
 bool TypeDeterminer::DetermineIntrinsic(ast::IdentifierExpression* ident,
                                         ast::CallExpression* expr) {
+  auto& sem = builder_->Sem();
+
   if (ast::intrinsic::IsDerivative(ident->intrinsic())) {
     if (expr->params().size() != 1) {
       set_error(expr->source(),
@@ -530,17 +535,19 @@ bool TypeDeterminer::DetermineIntrinsic(ast::IdentifierExpression* ident,
     }
 
     // The result type must be the same as the type of the parameter.
-    auto* param_type = expr->params()[0]->result_type()->UnwrapPtrIfNeeded();
-    expr->func()->set_result_type(param_type);
+    auto* param_type = sem.Get(expr->params()[0])->Type()->UnwrapPtrIfNeeded();
+    sem.Add(expr->func(), builder_->create<semantic::Expression>(param_type));
     return true;
   }
   if (ident->intrinsic() == ast::Intrinsic::kAny ||
       ident->intrinsic() == ast::Intrinsic::kAll) {
-    expr->func()->set_result_type(builder_->create<type::Bool>());
+    sem.Add(expr->func(), builder_->create<semantic::Expression>(
+                              builder_->create<type::Bool>()));
     return true;
   }
   if (ident->intrinsic() == ast::Intrinsic::kArrayLength) {
-    expr->func()->set_result_type(builder_->create<type::U32>());
+    sem.Add(expr->func(), builder_->create<semantic::Expression>(
+                              builder_->create<type::U32>()));
     return true;
   }
   if (ast::intrinsic::IsFloatClassificationIntrinsic(ident->intrinsic())) {
@@ -553,12 +560,13 @@ bool TypeDeterminer::DetermineIntrinsic(ast::IdentifierExpression* ident,
 
     auto* bool_type = builder_->create<type::Bool>();
 
-    auto* param_type = expr->params()[0]->result_type()->UnwrapPtrIfNeeded();
+    auto* param_type = sem.Get(expr->params()[0])->Type()->UnwrapPtrIfNeeded();
     if (auto* vec = param_type->As<type::Vector>()) {
-      expr->func()->set_result_type(
-          builder_->create<type::Vector>(bool_type, vec->size()));
+      sem.Add(expr->func(),
+              builder_->create<semantic::Expression>(
+                  builder_->create<type::Vector>(bool_type, vec->size())));
     } else {
-      expr->func()->set_result_type(bool_type);
+      sem.Add(expr->func(), builder_->create<semantic::Expression>(bool_type));
     }
     return true;
   }
@@ -566,14 +574,14 @@ bool TypeDeterminer::DetermineIntrinsic(ast::IdentifierExpression* ident,
     ast::intrinsic::TextureSignature::Parameters param;
 
     auto* texture_param = expr->params()[0];
-    if (!texture_param->result_type()->UnwrapAll()->Is<type::Texture>()) {
+    if (!sem.Get(texture_param)->Type()->UnwrapAll()->Is<type::Texture>()) {
       set_error(expr->source(),
                 "invalid first argument for " +
                     builder_->Symbols().NameFor(ident->symbol()));
       return false;
     }
     type::Texture* texture =
-        texture_param->result_type()->UnwrapAll()->As<type::Texture>();
+        sem.Get(texture_param)->Type()->UnwrapAll()->As<type::Texture>();
 
     bool is_array = type::IsTextureArray(texture->dim());
     bool is_multisampled = texture->Is<type::MultisampledTexture>();
@@ -744,12 +752,13 @@ bool TypeDeterminer::DetermineIntrinsic(ast::IdentifierExpression* ident,
         }
       }
     }
-    expr->func()->set_result_type(return_type);
+    sem.Add(expr->func(), builder_->create<semantic::Expression>(return_type));
 
     return true;
   }
   if (ident->intrinsic() == ast::Intrinsic::kDot) {
-    expr->func()->set_result_type(builder_->create<type::F32>());
+    sem.Add(expr->func(), builder_->create<semantic::Expression>(
+                              builder_->create<type::F32>()));
     return true;
   }
   if (ident->intrinsic() == ast::Intrinsic::kSelect) {
@@ -762,8 +771,8 @@ bool TypeDeterminer::DetermineIntrinsic(ast::IdentifierExpression* ident,
     }
 
     // The result type must be the same as the type of the parameter.
-    auto* param_type = expr->params()[0]->result_type()->UnwrapPtrIfNeeded();
-    expr->func()->set_result_type(param_type);
+    auto* param_type = sem.Get(expr->params()[0])->Type()->UnwrapPtrIfNeeded();
+    sem.Add(expr->func(), builder_->create<semantic::Expression>(param_type));
     return true;
   }
 
@@ -792,7 +801,7 @@ bool TypeDeterminer::DetermineIntrinsic(ast::IdentifierExpression* ident,
   std::vector<type::Type*> result_types;
   for (uint32_t i = 0; i < data->param_count; ++i) {
     result_types.push_back(
-        expr->params()[i]->result_type()->UnwrapPtrIfNeeded());
+        sem.Get(expr->params()[i])->Type()->UnwrapPtrIfNeeded());
 
     switch (data->data_type) {
       case IntrinsicDataType::kFloatOrIntScalarOrVector:
@@ -869,49 +878,58 @@ bool TypeDeterminer::DetermineIntrinsic(ast::IdentifierExpression* ident,
   // provided.
   if (ident->intrinsic() == ast::Intrinsic::kLength ||
       ident->intrinsic() == ast::Intrinsic::kDistance) {
-    expr->func()->set_result_type(
-        result_types[0]->is_float_scalar()
-            ? result_types[0]
-            : result_types[0]->As<type::Vector>()->type());
+    sem.Add(expr->func(),
+            builder_->create<semantic::Expression>(
+                result_types[0]->is_float_scalar()
+                    ? result_types[0]
+                    : result_types[0]->As<type::Vector>()->type()));
     return true;
   }
   // The determinant returns the component type of the columns
   if (ident->intrinsic() == ast::Intrinsic::kDeterminant) {
-    expr->func()->set_result_type(result_types[0]->As<type::Matrix>()->type());
+    sem.Add(expr->func(), builder_->create<semantic::Expression>(
+                              result_types[0]->As<type::Matrix>()->type()));
     return true;
   }
-  expr->func()->set_result_type(result_types[0]);
+  sem.Add(expr->func(),
+          builder_->create<semantic::Expression>(result_types[0]));
   return true;
 }
 
 bool TypeDeterminer::DetermineConstructor(ast::ConstructorExpression* expr) {
+  auto& sem = builder_->Sem();
+
   if (auto* ty = expr->As<ast::TypeConstructorExpression>()) {
     for (auto* value : ty->values()) {
       if (!DetermineResultType(value)) {
         return false;
       }
     }
-    expr->set_result_type(ty->type());
+    sem.Add(expr, builder_->create<semantic::Expression>(ty->type()));
   } else {
-    expr->set_result_type(
-        expr->As<ast::ScalarConstructorExpression>()->literal()->type());
+    auto* type =
+        expr->As<ast::ScalarConstructorExpression>()->literal()->type();
+    sem.Add(expr, builder_->create<semantic::Expression>(type));
   }
   return true;
 }
 
 bool TypeDeterminer::DetermineIdentifier(ast::IdentifierExpression* expr) {
+  auto& sem = builder_->Sem();
+
   auto symbol = expr->symbol();
   ast::Variable* var;
   if (variable_stack_.get(symbol, &var)) {
     // A constant is the type, but a variable is always a pointer so synthesize
     // the pointer around the variable type.
     if (var->is_const()) {
-      expr->set_result_type(var->type());
+      sem.Add(expr, builder_->create<semantic::Expression>(var->type()));
     } else if (var->type()->Is<type::Pointer>()) {
-      expr->set_result_type(var->type());
+      sem.Add(expr, builder_->create<semantic::Expression>(var->type()));
     } else {
-      expr->set_result_type(
-          builder_->create<type::Pointer>(var->type(), var->storage_class()));
+      sem.Add(expr, builder_->create<semantic::Expression>(
+                        builder_->create<type::Pointer>(var->type(),
+                                                        var->storage_class())));
     }
 
     set_referenced_from_function_if_needed(var, true);
@@ -920,7 +938,8 @@ bool TypeDeterminer::DetermineIdentifier(ast::IdentifierExpression* expr) {
 
   auto iter = symbol_to_function_.find(symbol);
   if (iter != symbol_to_function_.end()) {
-    expr->set_result_type(iter->second->return_type());
+    sem.Add(expr, builder_->create<semantic::Expression>(
+                      iter->second->return_type()));
     return true;
   }
 
@@ -1087,11 +1106,13 @@ bool TypeDeterminer::SetIntrinsicIfNeeded(ast::IdentifierExpression* ident) {
 
 bool TypeDeterminer::DetermineMemberAccessor(
     ast::MemberAccessorExpression* expr) {
+  auto& sem = builder_->Sem();
+
   if (!DetermineResultType(expr->structure())) {
     return false;
   }
 
-  auto* res = expr->structure()->result_type();
+  auto* res = sem.Get(expr->structure())->Type();
   auto* data_type = res->UnwrapPtrIfNeeded()->UnwrapIfNeeded();
 
   type::Type* ret = nullptr;
@@ -1143,12 +1164,14 @@ bool TypeDeterminer::DetermineMemberAccessor(
     return false;
   }
 
-  expr->set_result_type(ret);
+  sem.Add(expr, builder_->create<semantic::Expression>(ret));
 
   return true;
 }
 
 bool TypeDeterminer::DetermineBinary(ast::BinaryExpression* expr) {
+  auto& sem = builder_->Sem();
+
   if (!DetermineResultType(expr->lhs()) || !DetermineResultType(expr->rhs())) {
     return false;
   }
@@ -1157,7 +1180,8 @@ bool TypeDeterminer::DetermineBinary(ast::BinaryExpression* expr) {
   if (expr->IsAnd() || expr->IsOr() || expr->IsXor() || expr->IsShiftLeft() ||
       expr->IsShiftRight() || expr->IsAdd() || expr->IsSubtract() ||
       expr->IsDivide() || expr->IsModulo()) {
-    expr->set_result_type(expr->lhs()->result_type()->UnwrapPtrIfNeeded());
+    auto* type = sem.Get(expr->lhs())->Type()->UnwrapPtrIfNeeded();
+    sem.Add(expr, builder_->create<semantic::Expression>(type));
     return true;
   }
   // Result type is a scalar or vector of boolean type
@@ -1165,18 +1189,17 @@ bool TypeDeterminer::DetermineBinary(ast::BinaryExpression* expr) {
       expr->IsNotEqual() || expr->IsLessThan() || expr->IsGreaterThan() ||
       expr->IsLessThanEqual() || expr->IsGreaterThanEqual()) {
     auto* bool_type = builder_->create<type::Bool>();
-    auto* param_type = expr->lhs()->result_type()->UnwrapPtrIfNeeded();
+    auto* param_type = sem.Get(expr->lhs())->Type()->UnwrapPtrIfNeeded();
+    type::Type* result_type = bool_type;
     if (auto* vec = param_type->As<type::Vector>()) {
-      expr->set_result_type(
-          builder_->create<type::Vector>(bool_type, vec->size()));
-    } else {
-      expr->set_result_type(bool_type);
+      result_type = builder_->create<type::Vector>(bool_type, vec->size());
     }
+    sem.Add(expr, builder_->create<semantic::Expression>(result_type));
     return true;
   }
   if (expr->IsMultiply()) {
-    auto* lhs_type = expr->lhs()->result_type()->UnwrapPtrIfNeeded();
-    auto* rhs_type = expr->rhs()->result_type()->UnwrapPtrIfNeeded();
+    auto* lhs_type = sem.Get(expr->lhs())->Type()->UnwrapPtrIfNeeded();
+    auto* rhs_type = sem.Get(expr->rhs())->Type()->UnwrapPtrIfNeeded();
 
     // Note, the ordering here matters. The later checks depend on the prior
     // checks having been done.
@@ -1184,34 +1207,36 @@ bool TypeDeterminer::DetermineBinary(ast::BinaryExpression* expr) {
     auto* rhs_mat = rhs_type->As<type::Matrix>();
     auto* lhs_vec = lhs_type->As<type::Vector>();
     auto* rhs_vec = rhs_type->As<type::Vector>();
+    type::Type* result_type;
     if (lhs_mat && rhs_mat) {
-      expr->set_result_type(builder_->create<type::Matrix>(
-          lhs_mat->type(), lhs_mat->rows(), rhs_mat->columns()));
+      result_type = builder_->create<type::Matrix>(
+          lhs_mat->type(), lhs_mat->rows(), rhs_mat->columns());
     } else if (lhs_mat && rhs_vec) {
-      expr->set_result_type(
-          builder_->create<type::Vector>(lhs_mat->type(), lhs_mat->rows()));
+      result_type =
+          builder_->create<type::Vector>(lhs_mat->type(), lhs_mat->rows());
     } else if (lhs_vec && rhs_mat) {
-      expr->set_result_type(
-          builder_->create<type::Vector>(rhs_mat->type(), rhs_mat->columns()));
+      result_type =
+          builder_->create<type::Vector>(rhs_mat->type(), rhs_mat->columns());
     } else if (lhs_mat) {
       // matrix * scalar
-      expr->set_result_type(lhs_type);
+      result_type = lhs_type;
     } else if (rhs_mat) {
       // scalar * matrix
-      expr->set_result_type(rhs_type);
+      result_type = rhs_type;
     } else if (lhs_vec && rhs_vec) {
-      expr->set_result_type(lhs_type);
+      result_type = lhs_type;
     } else if (lhs_vec) {
       // Vector * scalar
-      expr->set_result_type(lhs_type);
+      result_type = lhs_type;
     } else if (rhs_vec) {
       // Scalar * vector
-      expr->set_result_type(rhs_type);
+      result_type = rhs_type;
     } else {
       // Scalar * Scalar
-      expr->set_result_type(lhs_type);
+      result_type = lhs_type;
     }
 
+    sem.Add(expr, builder_->create<semantic::Expression>(result_type));
     return true;
   }
 
@@ -1220,11 +1245,15 @@ bool TypeDeterminer::DetermineBinary(ast::BinaryExpression* expr) {
 }
 
 bool TypeDeterminer::DetermineUnaryOp(ast::UnaryOpExpression* expr) {
+  auto& sem = builder_->Sem();
+
   // Result type matches the parameter type.
   if (!DetermineResultType(expr->expr())) {
     return false;
   }
-  expr->set_result_type(expr->expr()->result_type()->UnwrapPtrIfNeeded());
+
+  auto* result_type = sem.Get(expr->expr())->Type()->UnwrapPtrIfNeeded();
+  sem.Add(expr, builder_->create<semantic::Expression>(result_type));
   return true;
 }
 

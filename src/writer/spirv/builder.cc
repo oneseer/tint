@@ -59,6 +59,7 @@
 #include "src/ast/variable.h"
 #include "src/ast/variable_decl_statement.h"
 #include "src/program.h"
+#include "src/semantic/expression.h"
 #include "src/type/access_control_type.h"
 #include "src/type/alias_type.h"
 #include "src/type/array_type.h"
@@ -289,9 +290,7 @@ Builder::AccessorInfo::AccessorInfo() : source_id(0), source_type(nullptr) {}
 Builder::AccessorInfo::~AccessorInfo() {}
 
 Builder::Builder(const Program* program)
-    : program_(program),
-      type_mgr_(type::Manager::Wrap(program->Types())),
-      scope_stack_({}) {}
+    : builder_(ProgramBuilder::Wrap(program)), scope_stack_({}) {}
 
 Builder::~Builder() = default;
 
@@ -302,13 +301,13 @@ bool Builder::Build() {
                     {Operand::Int(SpvAddressingModelLogical),
                      Operand::Int(SpvMemoryModelGLSL450)});
 
-  for (auto* var : program_->AST().GlobalVariables()) {
+  for (auto* var : builder_.AST().GlobalVariables()) {
     if (!GenerateGlobalVariable(var)) {
       return false;
     }
   }
 
-  for (auto* func : program_->AST().Functions()) {
+  for (auto* func : builder_.AST().Functions()) {
     if (!GenerateFunction(func)) {
       return false;
     }
@@ -319,6 +318,10 @@ bool Builder::Build() {
 
 Operand Builder::result_op() {
   return Operand::Int(next_id());
+}
+
+type::Type* Builder::TypeOf(ast::Expression* expr) const {
+  return builder_.Sem().Get(expr)->Type();
 }
 
 uint32_t Builder::total_size() const {
@@ -407,7 +410,8 @@ bool Builder::GenerateAssignStatement(ast::AssignmentStatement* assign) {
   }
 
   // If the thing we're assigning is a pointer then we must load it first.
-  rhs_id = GenerateLoadIfNeeded(assign->rhs()->result_type(), rhs_id);
+  auto* type = TypeOf(assign->rhs());
+  rhs_id = GenerateLoadIfNeeded(type, rhs_id);
 
   return GenerateStore(lhs_id, rhs_id);
 }
@@ -455,7 +459,7 @@ bool Builder::GenerateEntryPoint(ast::Function* func, uint32_t id) {
 
   OperandList operands = {
       Operand::Int(stage), Operand::Int(id),
-      Operand::String(program_->Symbols().NameFor(func->symbol()))};
+      Operand::String(builder_.Symbols().NameFor(func->symbol()))};
 
   for (const auto* var : func->referenced_module_variables()) {
     // For SPIR-V 1.3 we only output Input/output variables. If we update to
@@ -468,7 +472,7 @@ bool Builder::GenerateEntryPoint(ast::Function* func, uint32_t id) {
     uint32_t var_id;
     if (!scope_stack_.get(var->symbol(), &var_id)) {
       error_ = "unable to find ID for global variable: " +
-               program_->Symbols().NameFor(var->symbol());
+               builder_.Symbols().NameFor(var->symbol());
       return false;
     }
 
@@ -533,7 +537,7 @@ uint32_t Builder::GenerateExpression(ast::Expression* expr) {
     return GenerateUnaryOpExpression(u);
   }
 
-  error_ = "unknown expression type: " + expr->str();
+  error_ = "unknown expression type: " + expr->str(builder_.Sem());
   return 0;
 }
 
@@ -548,7 +552,7 @@ bool Builder::GenerateFunction(ast::Function* func) {
 
   push_debug(spv::Op::OpName,
              {Operand::Int(func_id),
-              Operand::String(program_->Symbols().NameFor(func->symbol()))});
+              Operand::String(builder_.Symbols().NameFor(func->symbol()))});
 
   auto ret_id = GenerateTypeIfNeeded(func->return_type());
   if (ret_id == 0) {
@@ -574,7 +578,7 @@ bool Builder::GenerateFunction(ast::Function* func) {
 
     push_debug(spv::Op::OpName,
                {Operand::Int(param_id),
-                Operand::String(program_->Symbols().NameFor(param->symbol()))});
+                Operand::String(builder_.Symbols().NameFor(param->symbol()))});
     params.push_back(Instruction{spv::Op::OpFunctionParameter,
                                  {Operand::Int(param_type_id), param_op}});
 
@@ -641,7 +645,8 @@ bool Builder::GenerateFunctionVariable(ast::Variable* var) {
     if (init_id == 0) {
       return false;
     }
-    init_id = GenerateLoadIfNeeded(var->constructor()->result_type(), init_id);
+    auto* type = TypeOf(var->constructor());
+    init_id = GenerateLoadIfNeeded(type, init_id);
   }
 
   if (var->is_const()) {
@@ -665,7 +670,7 @@ bool Builder::GenerateFunctionVariable(ast::Variable* var) {
 
   push_debug(spv::Op::OpName,
              {Operand::Int(var_id),
-              Operand::String(program_->Symbols().NameFor(var->symbol()))});
+              Operand::String(builder_.Symbols().NameFor(var->symbol()))});
 
   // TODO(dsinclair) We could detect if the constructor is fully const and emit
   // an initializer value for the variable instead of doing the OpLoad.
@@ -717,7 +722,7 @@ bool Builder::GenerateGlobalVariable(ast::Variable* var) {
     }
     push_debug(spv::Op::OpName,
                {Operand::Int(init_id),
-                Operand::String(program_->Symbols().NameFor(var->symbol()))});
+                Operand::String(builder_.Symbols().NameFor(var->symbol()))});
 
     scope_stack_.set_global(var->symbol(), init_id);
     spirv_id_to_variable_[init_id] = var;
@@ -739,7 +744,7 @@ bool Builder::GenerateGlobalVariable(ast::Variable* var) {
 
   push_debug(spv::Op::OpName,
              {Operand::Int(var_id),
-              Operand::String(program_->Symbols().NameFor(var->symbol()))});
+              Operand::String(builder_.Symbols().NameFor(var->symbol()))});
 
   OperandList ops = {Operand::Int(type_id), result,
                      Operand::Int(ConvertStorageClass(sc))};
@@ -845,7 +850,8 @@ bool Builder::GenerateArrayAccessor(ast::ArrayAccessorExpression* expr,
   if (idx_id == 0) {
     return 0;
   }
-  idx_id = GenerateLoadIfNeeded(expr->idx_expr()->result_type(), idx_id);
+  auto* type = TypeOf(expr->idx_expr());
+  idx_id = GenerateLoadIfNeeded(type, idx_id);
 
   // If the source is a pointer we access chain into it. We also access chain
   // into an array of non-scalar types.
@@ -853,12 +859,12 @@ bool Builder::GenerateArrayAccessor(ast::ArrayAccessorExpression* expr,
       (info->source_type->Is<type::Array>() &&
        !info->source_type->As<type::Array>()->type()->is_scalar())) {
     info->access_chain_indices.push_back(idx_id);
-    info->source_type = expr->result_type();
+    info->source_type = TypeOf(expr);
     return true;
   }
 
-  auto result_type_id = GenerateTypeIfNeeded(expr->result_type());
-  if (result_type_id == 0) {
+  auto Type_id = GenerateTypeIfNeeded(TypeOf(expr));
+  if (Type_id == 0) {
     return false;
   }
 
@@ -868,13 +874,13 @@ bool Builder::GenerateArrayAccessor(ast::ArrayAccessorExpression* expr,
 
   if (!push_function_inst(
           spv::Op::OpVectorExtractDynamic,
-          {Operand::Int(result_type_id), extract, Operand::Int(info->source_id),
+          {Operand::Int(Type_id), extract, Operand::Int(info->source_id),
            Operand::Int(idx_id)})) {
     return false;
   }
 
   info->source_id = extract_id;
-  info->source_type = expr->result_type();
+  info->source_type = TypeOf(expr);
 
   return true;
 }
@@ -882,7 +888,8 @@ bool Builder::GenerateArrayAccessor(ast::ArrayAccessorExpression* expr,
 bool Builder::GenerateMemberAccessor(ast::MemberAccessorExpression* expr,
                                      AccessorInfo* info) {
   auto* data_type =
-      expr->structure()->result_type()->UnwrapPtrIfNeeded()->UnwrapIfNeeded();
+      TypeOf(expr->structure())->UnwrapPtrIfNeeded()->UnwrapIfNeeded();
+  auto* expr_type = TypeOf(expr);
 
   // If the data_type is a structure we're accessing a member, if it's a
   // vector we're accessing a swizzle.
@@ -910,7 +917,7 @@ bool Builder::GenerateMemberAccessor(ast::MemberAccessorExpression* expr,
       return 0;
     }
     info->access_chain_indices.push_back(idx_id);
-    info->source_type = expr->result_type();
+    info->source_type = expr_type;
     return true;
   }
 
@@ -920,7 +927,7 @@ bool Builder::GenerateMemberAccessor(ast::MemberAccessorExpression* expr,
   }
 
   // TODO(dsinclair): Swizzle stuff
-  auto swiz = program_->Symbols().NameFor(expr->member()->symbol());
+  auto swiz = builder_.Symbols().NameFor(expr->member()->symbol());
   // Single element swizzle is either an access chain or a composite extract
   if (swiz.size() == 1) {
     auto val = IndexFromName(swiz[0]);
@@ -936,8 +943,8 @@ bool Builder::GenerateMemberAccessor(ast::MemberAccessorExpression* expr,
       }
       info->access_chain_indices.push_back(idx_id);
     } else {
-      auto result_type_id = GenerateTypeIfNeeded(expr->result_type());
-      if (result_type_id == 0) {
+      auto Type_id = GenerateTypeIfNeeded(expr_type);
+      if (Type_id == 0) {
         return 0;
       }
 
@@ -945,13 +952,13 @@ bool Builder::GenerateMemberAccessor(ast::MemberAccessorExpression* expr,
       auto extract_id = extract.to_i();
       if (!push_function_inst(
               spv::Op::OpCompositeExtract,
-              {Operand::Int(result_type_id), extract,
-               Operand::Int(info->source_id), Operand::Int(val)})) {
+              {Operand::Int(Type_id), extract, Operand::Int(info->source_id),
+               Operand::Int(val)})) {
         return false;
       }
 
       info->source_id = extract_id;
-      info->source_type = expr->result_type();
+      info->source_type = expr_type;
     }
     return true;
   }
@@ -962,14 +969,14 @@ bool Builder::GenerateMemberAccessor(ast::MemberAccessorExpression* expr,
   // Multi-item extract is a VectorShuffle. We have to emit any existing access
   // chain data, then load the access chain and shuffle that.
   if (!info->access_chain_indices.empty()) {
-    auto result_type_id = GenerateTypeIfNeeded(info->source_type);
-    if (result_type_id == 0) {
+    auto Type_id = GenerateTypeIfNeeded(info->source_type);
+    if (Type_id == 0) {
       return 0;
     }
     auto extract = result_op();
     auto extract_id = extract.to_i();
 
-    OperandList ops = {Operand::Int(result_type_id), extract,
+    OperandList ops = {Operand::Int(Type_id), extract,
                        Operand::Int(info->source_id)};
     for (auto id : info->access_chain_indices) {
       ops.push_back(Operand::Int(id));
@@ -979,13 +986,13 @@ bool Builder::GenerateMemberAccessor(ast::MemberAccessorExpression* expr,
       return false;
     }
 
-    info->source_id = GenerateLoadIfNeeded(expr->result_type(), extract_id);
-    info->source_type = expr->result_type()->UnwrapPtrIfNeeded();
+    info->source_id = GenerateLoadIfNeeded(expr_type, extract_id);
+    info->source_type = expr_type->UnwrapPtrIfNeeded();
     info->access_chain_indices.clear();
   }
 
-  auto result_type_id = GenerateTypeIfNeeded(expr->result_type());
-  if (result_type_id == 0) {
+  auto Type_id = GenerateTypeIfNeeded(expr_type);
+  if (Type_id == 0) {
     return false;
   }
 
@@ -994,7 +1001,7 @@ bool Builder::GenerateMemberAccessor(ast::MemberAccessorExpression* expr,
   auto result = result_op();
   auto result_id = result.to_i();
 
-  OperandList ops = {Operand::Int(result_type_id), result, Operand::Int(vec_id),
+  OperandList ops = {Operand::Int(Type_id), result, Operand::Int(vec_id),
                      Operand::Int(vec_id)};
 
   for (uint32_t i = 0; i < swiz.size(); ++i) {
@@ -1011,7 +1018,7 @@ bool Builder::GenerateMemberAccessor(ast::MemberAccessorExpression* expr,
     return false;
   }
   info->source_id = result_id;
-  info->source_type = expr->result_type();
+  info->source_type = expr_type;
 
   return true;
 }
@@ -1042,20 +1049,20 @@ uint32_t Builder::GenerateAccessorExpression(ast::Expression* expr) {
   if (info.source_id == 0) {
     return 0;
   }
-  info.source_type = source->result_type();
+  info.source_type = TypeOf(source);
 
   // If our initial access is into an array of non-scalar types, and that array
   // is not a pointer, then we need to load that array into a variable in order
   // to access chain into the array.
   if (auto* array = accessors[0]->As<ast::ArrayAccessorExpression>()) {
-    auto* ary_res_type = array->array()->result_type();
+    auto* ary_res_type = TypeOf(array->array());
 
     if (!ary_res_type->Is<type::Pointer>() &&
         (ary_res_type->Is<type::Array>() &&
          !ary_res_type->As<type::Array>()->type()->is_scalar())) {
       type::Pointer ptr(ary_res_type, ast::StorageClass::kFunction);
-      auto result_type_id = GenerateTypeIfNeeded(&ptr);
-      if (result_type_id == 0) {
+      auto Type_id = GenerateTypeIfNeeded(&ptr);
+      if (Type_id == 0) {
         return 0;
       }
 
@@ -1066,7 +1073,7 @@ uint32_t Builder::GenerateAccessorExpression(ast::Expression* expr) {
 
       // If we're access chaining into an array then we must be in a function
       push_function_var(
-          {Operand::Int(result_type_id), ary_result,
+          {Operand::Int(Type_id), ary_result,
            Operand::Int(ConvertStorageClass(ast::StorageClass::kFunction)),
            Operand::Int(init)});
 
@@ -1091,21 +1098,21 @@ uint32_t Builder::GenerateAccessorExpression(ast::Expression* expr) {
       }
 
     } else {
-      error_ = "invalid accessor in list: " + accessor->str();
+      error_ = "invalid accessor in list: " + accessor->str(builder_.Sem());
       return 0;
     }
   }
 
   if (!info.access_chain_indices.empty()) {
-    auto result_type_id = GenerateTypeIfNeeded(expr->result_type());
-    if (result_type_id == 0) {
+    auto Type_id = GenerateTypeIfNeeded(TypeOf(expr));
+    if (Type_id == 0) {
       return 0;
     }
 
     auto result = result_op();
     auto result_id = result.to_i();
 
-    OperandList ops = {Operand::Int(result_type_id), result,
+    OperandList ops = {Operand::Int(Type_id), result,
                        Operand::Int(info.source_id)};
     for (auto id : info.access_chain_indices) {
       ops.push_back(Operand::Int(id));
@@ -1128,7 +1135,7 @@ uint32_t Builder::GenerateIdentifierExpression(
   }
 
   error_ = "unable to find variable with identifier: " +
-           program_->Symbols().NameFor(expr->symbol());
+           builder_.Symbols().NameFor(expr->symbol());
   return 0;
 }
 
@@ -1155,16 +1162,16 @@ uint32_t Builder::GenerateUnaryOpExpression(ast::UnaryOpExpression* expr) {
   if (val_id == 0) {
     return 0;
   }
-  val_id = GenerateLoadIfNeeded(expr->expr()->result_type(), val_id);
+  val_id = GenerateLoadIfNeeded(TypeOf(expr->expr()), val_id);
 
-  auto type_id = GenerateTypeIfNeeded(expr->result_type());
+  auto type_id = GenerateTypeIfNeeded(TypeOf(expr));
   if (type_id == 0) {
     return 0;
   }
 
   spv::Op op = spv::Op::OpNop;
   if (expr->op() == ast::UnaryOp::kNegation) {
-    if (expr->result_type()->is_float_scalar_or_vector()) {
+    if (TypeOf(expr)->is_float_scalar_or_vector()) {
       op = spv::Op::OpFNegate;
     } else {
       op = spv::Op::OpSNegate;
@@ -1224,7 +1231,7 @@ bool Builder::is_constructor_const(ast::Expression* expr, bool is_global_init) {
   }
 
   auto* tc = constructor->As<ast::TypeConstructorExpression>();
-  auto* result_type = tc->type()->UnwrapAll();
+  auto* Type = tc->type()->UnwrapAll();
   for (size_t i = 0; i < tc->values().size(); ++i) {
     auto* e = tc->values()[i];
 
@@ -1243,7 +1250,7 @@ bool Builder::is_constructor_const(ast::Expression* expr, bool is_global_init) {
     }
 
     auto* sc = e->As<ast::ScalarConstructorExpression>();
-    if (result_type->Is<type::Vector>() && sc == nullptr) {
+    if (Type->Is<type::Vector>() && sc == nullptr) {
       return false;
     }
 
@@ -1252,7 +1259,7 @@ bool Builder::is_constructor_const(ast::Expression* expr, bool is_global_init) {
       continue;
     }
 
-    type::Type* subtype = result_type->UnwrapAll();
+    type::Type* subtype = Type->UnwrapAll();
     if (auto* vec = subtype->As<type::Vector>()) {
       subtype = vec->type()->UnwrapAll();
     } else if (auto* mat = subtype->As<type::Matrix>()) {
@@ -1262,7 +1269,7 @@ bool Builder::is_constructor_const(ast::Expression* expr, bool is_global_init) {
     } else if (auto* str = subtype->As<type::Struct>()) {
       subtype = str->impl()->members()[i]->type()->UnwrapAll();
     }
-    if (subtype != sc->result_type()->UnwrapAll()) {
+    if (subtype != TypeOf(sc)->UnwrapAll()) {
       return false;
     }
   }
@@ -1283,17 +1290,17 @@ uint32_t Builder::GenerateTypeConstructorExpression(
   std::ostringstream out;
   out << "__const";
 
-  auto* result_type = init->type()->UnwrapAll();
+  auto* Type = init->type()->UnwrapAll();
   bool constructor_is_const = is_constructor_const(init, is_global_init);
   if (has_error()) {
     return 0;
   }
 
-  bool can_cast_or_copy = result_type->is_scalar();
+  bool can_cast_or_copy = Type->is_scalar();
 
-  if (auto* res_vec = result_type->As<type::Vector>()) {
+  if (auto* res_vec = Type->As<type::Vector>()) {
     if (res_vec->type()->is_scalar()) {
-      auto* value_type = values[0]->result_type()->UnwrapAll();
+      auto* value_type = TypeOf(values[0])->UnwrapAll();
       if (auto* val_vec = value_type->As<type::Vector>()) {
         if (val_vec->type()->is_scalar()) {
           can_cast_or_copy = res_vec->size() == val_vec->size();
@@ -1303,7 +1310,7 @@ uint32_t Builder::GenerateTypeConstructorExpression(
   }
 
   if (can_cast_or_copy) {
-    return GenerateCastOrCopyOrPassthrough(result_type, values[0]);
+    return GenerateCastOrCopyOrPassthrough(Type, values[0]);
   }
 
   auto type_id = GenerateTypeIfNeeded(init->type());
@@ -1314,8 +1321,8 @@ uint32_t Builder::GenerateTypeConstructorExpression(
   bool result_is_constant_composite = constructor_is_const;
   bool result_is_spec_composite = false;
 
-  if (auto* vec = result_type->As<type::Vector>()) {
-    result_type = vec->type();
+  if (auto* vec = Type->As<type::Vector>()) {
+    Type = vec->type();
   }
 
   OperandList ops;
@@ -1326,18 +1333,18 @@ uint32_t Builder::GenerateTypeConstructorExpression(
           nullptr, e->As<ast::ConstructorExpression>(), is_global_init);
     } else {
       id = GenerateExpression(e);
-      id = GenerateLoadIfNeeded(e->result_type(), id);
+      id = GenerateLoadIfNeeded(TypeOf(e), id);
     }
     if (id == 0) {
       return 0;
     }
 
-    auto* value_type = e->result_type()->UnwrapPtrIfNeeded();
+    auto* value_type = TypeOf(e)->UnwrapPtrIfNeeded();
     // If the result and value types are the same we can just use the object.
     // If the result is not a vector then we should have validated that the
     // value type is a correctly sized vector so we can just use it directly.
-    if (result_type == value_type || result_type->Is<type::Matrix>() ||
-        result_type->Is<type::Array>() || result_type->Is<type::Struct>()) {
+    if (Type == value_type || Type->Is<type::Matrix>() ||
+        Type->Is<type::Array>() || Type->Is<type::Struct>()) {
       out << "_" << id;
 
       ops.push_back(Operand::Int(id));
@@ -1346,8 +1353,8 @@ uint32_t Builder::GenerateTypeConstructorExpression(
 
     // Both scalars, but not the same type so we need to generate a conversion
     // of the value.
-    if (value_type->is_scalar() && result_type->is_scalar()) {
-      id = GenerateCastOrCopyOrPassthrough(result_type, values[0]);
+    if (value_type->is_scalar() && Type->is_scalar()) {
+      id = GenerateCastOrCopyOrPassthrough(Type, values[0]);
       out << "_" << id;
       ops.push_back(Operand::Int(id));
       continue;
@@ -1438,8 +1445,8 @@ uint32_t Builder::GenerateCastOrCopyOrPassthrough(type::Type* to_type,
   auto result = result_op();
   auto result_id = result.to_i();
 
-  auto result_type_id = GenerateTypeIfNeeded(to_type);
-  if (result_type_id == 0) {
+  auto Type_id = GenerateTypeIfNeeded(to_type);
+  if (Type_id == 0) {
     return 0;
   }
 
@@ -1447,9 +1454,9 @@ uint32_t Builder::GenerateCastOrCopyOrPassthrough(type::Type* to_type,
   if (val_id == 0) {
     return 0;
   }
-  val_id = GenerateLoadIfNeeded(from_expr->result_type(), val_id);
+  val_id = GenerateLoadIfNeeded(TypeOf(from_expr), val_id);
 
-  auto* from_type = from_expr->result_type()->UnwrapPtrIfNeeded();
+  auto* from_type = TypeOf(from_expr)->UnwrapPtrIfNeeded();
 
   spv::Op op = spv::Op::OpNop;
   if ((from_type->Is<type::I32>() && to_type->Is<type::F32>()) ||
@@ -1488,7 +1495,7 @@ uint32_t Builder::GenerateCastOrCopyOrPassthrough(type::Type* to_type,
   }
 
   if (!push_function_inst(
-          op, {Operand::Int(result_type_id), result, Operand::Int(val_id)})) {
+          op, {Operand::Int(Type_id), result, Operand::Int(val_id)})) {
     return 0;
   }
 
@@ -1559,13 +1566,13 @@ uint32_t Builder::GenerateShortCircuitBinaryExpression(
   if (lhs_id == 0) {
     return false;
   }
-  lhs_id = GenerateLoadIfNeeded(expr->lhs()->result_type(), lhs_id);
+  lhs_id = GenerateLoadIfNeeded(TypeOf(expr->lhs()), lhs_id);
 
   // Get the ID of the basic block where control flow will diverge. It's the
   // last basic block generated for the left-hand-side of the operator.
   auto original_label_id = current_label_id_;
 
-  auto type_id = GenerateTypeIfNeeded(expr->result_type());
+  auto type_id = GenerateTypeIfNeeded(TypeOf(expr));
   if (type_id == 0) {
     return 0;
   }
@@ -1603,7 +1610,7 @@ uint32_t Builder::GenerateShortCircuitBinaryExpression(
   if (rhs_id == 0) {
     return 0;
   }
-  rhs_id = GenerateLoadIfNeeded(expr->rhs()->result_type(), rhs_id);
+  rhs_id = GenerateLoadIfNeeded(TypeOf(expr->rhs()), rhs_id);
 
   // Get the block ID of the last basic block generated for the right-hand-side
   // expression. That block will be an immediate predecessor to the merge block.
@@ -1640,26 +1647,26 @@ uint32_t Builder::GenerateBinaryExpression(ast::BinaryExpression* expr) {
   if (lhs_id == 0) {
     return 0;
   }
-  lhs_id = GenerateLoadIfNeeded(expr->lhs()->result_type(), lhs_id);
+  lhs_id = GenerateLoadIfNeeded(TypeOf(expr->lhs()), lhs_id);
 
   auto rhs_id = GenerateExpression(expr->rhs());
   if (rhs_id == 0) {
     return 0;
   }
-  rhs_id = GenerateLoadIfNeeded(expr->rhs()->result_type(), rhs_id);
+  rhs_id = GenerateLoadIfNeeded(TypeOf(expr->rhs()), rhs_id);
 
   auto result = result_op();
   auto result_id = result.to_i();
 
-  auto type_id = GenerateTypeIfNeeded(expr->result_type());
+  auto type_id = GenerateTypeIfNeeded(TypeOf(expr));
   if (type_id == 0) {
     return 0;
   }
 
   // Handle int and float and the vectors of those types. Other types
   // should have been rejected by validation.
-  auto* lhs_type = expr->lhs()->result_type()->UnwrapPtrIfNeeded();
-  auto* rhs_type = expr->rhs()->result_type()->UnwrapPtrIfNeeded();
+  auto* lhs_type = TypeOf(expr->lhs())->UnwrapPtrIfNeeded();
+  auto* rhs_type = TypeOf(expr->rhs())->UnwrapPtrIfNeeded();
   bool lhs_is_float_or_vec = lhs_type->is_float_scalar_or_vector();
   bool lhs_is_unsigned = lhs_type->is_unsigned_scalar_or_vector();
 
@@ -1808,7 +1815,7 @@ uint32_t Builder::GenerateCallExpression(ast::CallExpression* expr) {
     return GenerateIntrinsic(ident, expr);
   }
 
-  auto type_id = GenerateTypeIfNeeded(expr->func()->result_type());
+  auto type_id = GenerateTypeIfNeeded(TypeOf(expr->func()));
   if (type_id == 0) {
     return 0;
   }
@@ -1821,7 +1828,7 @@ uint32_t Builder::GenerateCallExpression(ast::CallExpression* expr) {
   auto func_id = func_symbol_to_id_[ident->symbol()];
   if (func_id == 0) {
     error_ = "unable to find called function: " +
-             program_->Symbols().NameFor(ident->symbol());
+             builder_.Symbols().NameFor(ident->symbol());
     return 0;
   }
   ops.push_back(Operand::Int(func_id));
@@ -1831,7 +1838,7 @@ uint32_t Builder::GenerateCallExpression(ast::CallExpression* expr) {
     if (id == 0) {
       return 0;
     }
-    id = GenerateLoadIfNeeded(param->result_type(), id);
+    id = GenerateLoadIfNeeded(TypeOf(param), id);
     ops.push_back(Operand::Int(id));
   }
 
@@ -1847,8 +1854,8 @@ uint32_t Builder::GenerateIntrinsic(ast::IdentifierExpression* ident,
   auto result = result_op();
   auto result_id = result.to_i();
 
-  auto result_type_id = GenerateTypeIfNeeded(call->result_type());
-  if (result_type_id == 0) {
+  auto Type_id = GenerateTypeIfNeeded(TypeOf(call));
+  if (Type_id == 0) {
     return 0;
   }
 
@@ -1864,14 +1871,13 @@ uint32_t Builder::GenerateIntrinsic(ast::IdentifierExpression* ident,
   }
 
   if (ast::intrinsic::IsTextureIntrinsic(intrinsic)) {
-    if (!GenerateTextureIntrinsic(ident, call, Operand::Int(result_type_id),
-                                  result)) {
+    if (!GenerateTextureIntrinsic(ident, call, Operand::Int(Type_id), result)) {
       return 0;
     }
     return result_id;
   }
 
-  OperandList params = {Operand::Int(result_type_id), result};
+  OperandList params = {Operand::Int(Type_id), result};
 
   spv::Op op = spv::Op::OpNop;
   if (intrinsic == ast::Intrinsic::kAny) {
@@ -1897,7 +1903,7 @@ uint32_t Builder::GenerateIntrinsic(ast::IdentifierExpression* ident,
     }
     params.push_back(Operand::Int(struct_id));
 
-    auto* type = accessor->structure()->result_type()->UnwrapAll();
+    auto* type = TypeOf(accessor->structure())->UnwrapAll();
     if (!type->Is<type::Struct>()) {
       error_ =
           "invalid type (" + type->type_name() + ") for runtime array length";
@@ -1950,10 +1956,9 @@ uint32_t Builder::GenerateIntrinsic(ast::IdentifierExpression* ident,
       return 0;
     }
     auto set_id = set_iter->second;
-    auto inst_id =
-        intrinsic_to_glsl_method(ident->result_type(), ident->intrinsic());
+    auto inst_id = intrinsic_to_glsl_method(TypeOf(ident), ident->intrinsic());
     if (inst_id == 0) {
-      error_ = "unknown method " + program_->Symbols().NameFor(ident->symbol());
+      error_ = "unknown method " + builder_.Symbols().NameFor(ident->symbol());
       return 0;
     }
 
@@ -1965,7 +1970,7 @@ uint32_t Builder::GenerateIntrinsic(ast::IdentifierExpression* ident,
 
   if (op == spv::Op::OpNop) {
     error_ = "unable to determine operator for: " +
-             program_->Symbols().NameFor(ident->symbol());
+             builder_.Symbols().NameFor(ident->symbol());
     return 0;
   }
 
@@ -1974,7 +1979,7 @@ uint32_t Builder::GenerateIntrinsic(ast::IdentifierExpression* ident,
     if (val_id == 0) {
       return false;
     }
-    val_id = GenerateLoadIfNeeded(p->result_type(), val_id);
+    val_id = GenerateLoadIfNeeded(TypeOf(p), val_id);
 
     params.emplace_back(Operand::Int(val_id));
   }
@@ -1988,7 +1993,7 @@ uint32_t Builder::GenerateIntrinsic(ast::IdentifierExpression* ident,
 
 bool Builder::GenerateTextureIntrinsic(ast::IdentifierExpression* ident,
                                        ast::CallExpression* call,
-                                       Operand result_type,
+                                       Operand Type,
                                        Operand result_id) {
   auto* sig = static_cast<const ast::intrinsic::TextureSignature*>(
       ident->intrinsic_signature());
@@ -1997,10 +2002,8 @@ bool Builder::GenerateTextureIntrinsic(ast::IdentifierExpression* ident,
   auto const kNotUsed = ast::intrinsic::TextureSignature::Parameters::kNotUsed;
 
   assert(pidx.texture != kNotUsed);
-  auto* texture_type = call->params()[pidx.texture]
-                           ->result_type()
-                           ->UnwrapAll()
-                           ->As<type::Texture>();
+  auto* texture_type =
+      TypeOf(call->params()[pidx.texture])->UnwrapAll()->As<type::Texture>();
 
   auto op = spv::Op::OpNop;
 
@@ -2010,7 +2013,7 @@ bool Builder::GenerateTextureIntrinsic(ast::IdentifierExpression* ident,
     if (val_id == 0) {
       return Operand::Int(0);
     }
-    val_id = GenerateLoadIfNeeded(p->result_type(), val_id);
+    val_id = GenerateLoadIfNeeded(TypeOf(p), val_id);
 
     return Operand::Int(val_id);
   };
@@ -2030,9 +2033,9 @@ bool Builder::GenerateTextureIntrinsic(ast::IdentifierExpression* ident,
   std::vector<ImageOperand> image_operands;
   image_operands.reserve(4);  // Enough to fit most parameter lists
 
-  // Appends `result_type` and `result_id` to `spirv_params`
-  auto append_result_type_and_id_to_spirv_params = [&]() {
-    spirv_params.emplace_back(std::move(result_type));
+  // Appends `Type` and `result_id` to `spirv_params`
+  auto append_Type_and_id_to_spirv_params = [&]() {
+    spirv_params.emplace_back(std::move(Type));
     spirv_params.emplace_back(std::move(result_id));
   };
 
@@ -2045,47 +2048,47 @@ bool Builder::GenerateTextureIntrinsic(ast::IdentifierExpression* ident,
   // depths return a single float scalar instead of a vector.
   //
   // If the texture is not a depth texture, then this function simply delegates
-  // to calling append_result_type_and_id_to_spirv_params().
-  auto append_result_type_and_id_to_spirv_params_for_read = [&]() {
+  // to calling append_Type_and_id_to_spirv_params().
+  auto append_Type_and_id_to_spirv_params_for_read = [&]() {
     if (texture_type->Is<type::DepthTexture>()) {
-      auto* f32 = type_mgr_.Get<type::F32>();
-      auto* spirv_result_type = type_mgr_.Get<type::Vector>(f32, 4);
+      auto* f32 = builder_.create<type::F32>();
+      auto* spirv_type = builder_.create<type::Vector>(f32, 4);
       auto spirv_result = result_op();
       post_emission = [=] {
         return push_function_inst(
             spv::Op::OpCompositeExtract,
-            {result_type, result_id, spirv_result, Operand::Int(0)});
+            {Type, result_id, spirv_result, Operand::Int(0)});
       };
-      auto spirv_result_type_id = GenerateTypeIfNeeded(spirv_result_type);
-      if (spirv_result_type_id == 0) {
+      auto spirv_type_id = GenerateTypeIfNeeded(spirv_type);
+      if (spirv_type_id == 0) {
         return false;
       }
-      spirv_params.emplace_back(Operand::Int(spirv_result_type_id));
+      spirv_params.emplace_back(Operand::Int(spirv_type_id));
       spirv_params.emplace_back(spirv_result);
       return true;
     }
 
-    append_result_type_and_id_to_spirv_params();
+    append_Type_and_id_to_spirv_params();
     return true;
   };
 
   // Appends a result type and id to `spirv_params`, by first swizzling the
   // result of the op with `swizzle`.
-  auto append_result_type_and_id_to_spirv_params_swizzled =
+  auto append_Type_and_id_to_spirv_params_swizzled =
       [&](uint32_t spirv_result_width, std::vector<uint32_t> swizzle) {
         if (swizzle.empty()) {
-          append_result_type_and_id_to_spirv_params();
+          append_Type_and_id_to_spirv_params();
         } else {
           // Assign post_emission to swizzle the result of the call to
           // OpImageQuerySize[Lod].
-          auto* element_type = ElementTypeOf(call->result_type());
+          auto* element_type = ElementTypeOf(TypeOf(call));
           auto spirv_result = result_op();
-          auto* spirv_result_type =
-              type_mgr_.Get<type::Vector>(element_type, spirv_result_width);
+          auto* spirv_type =
+              builder_.create<type::Vector>(element_type, spirv_result_width);
           if (swizzle.size() > 1) {
             post_emission = [=] {
               OperandList operands{
-                  result_type,
+                  Type,
                   result_id,
                   spirv_result,
                   spirv_result,
@@ -2097,16 +2100,16 @@ bool Builder::GenerateTextureIntrinsic(ast::IdentifierExpression* ident,
             };
           } else {
             post_emission = [=] {
-              return push_function_inst(spv::Op::OpCompositeExtract,
-                                        {result_type, result_id, spirv_result,
-                                         Operand::Int(swizzle[0])});
+              return push_function_inst(
+                  spv::Op::OpCompositeExtract,
+                  {Type, result_id, spirv_result, Operand::Int(swizzle[0])});
             };
           }
-          auto spirv_result_type_id = GenerateTypeIfNeeded(spirv_result_type);
-          if (spirv_result_type_id == 0) {
+          auto spirv_type_id = GenerateTypeIfNeeded(spirv_type);
+          if (spirv_type_id == 0) {
             return false;
           }
-          spirv_params.emplace_back(Operand::Int(spirv_result_type_id));
+          spirv_params.emplace_back(Operand::Int(spirv_type_id));
           spirv_params.emplace_back(spirv_result);
         }
         return true;
@@ -2118,18 +2121,13 @@ bool Builder::GenerateTextureIntrinsic(ast::IdentifierExpression* ident,
       auto* param_coords = call->params()[pidx.coords];
       auto* param_array_index = call->params()[pidx.array_index];
 
-      if (!AppendVector(param_coords, param_array_index,
-                        [&](ast::TypeConstructorExpression* packed) {
-                          auto param =
-                              GenerateTypeConstructorExpression(packed, false);
-                          if (param == 0) {
-                            return false;
-                          }
-                          spirv_params.emplace_back(Operand::Int(param));
-                          return true;
-                        })) {
+      auto* packed = AppendVector(&builder_, param_coords, param_array_index);
+      auto param = GenerateTypeConstructorExpression(packed, false);
+      if (param == 0) {
         return false;
       }
+      spirv_params.emplace_back(Operand::Int(param));
+      return true;
     } else {
       spirv_params.emplace_back(gen_param(pidx.coords));  // coordinates
     }
@@ -2186,8 +2184,7 @@ bool Builder::GenerateTextureIntrinsic(ast::IdentifierExpression* ident,
           break;
       }
 
-      if (!append_result_type_and_id_to_spirv_params_swizzled(spirv_dims,
-                                                              swizzle)) {
+      if (!append_Type_and_id_to_spirv_params_swizzled(spirv_dims, swizzle)) {
         return false;
       }
 
@@ -2199,7 +2196,7 @@ bool Builder::GenerateTextureIntrinsic(ast::IdentifierExpression* ident,
         op = spv::Op::OpImageQuerySizeLod;
         spirv_params.emplace_back(gen_param(pidx.level));
       } else {
-        ast::SintLiteral i32_0(Source{}, type_mgr_.Get<type::I32>(), 0);
+        ast::SintLiteral i32_0(Source{}, builder_.create<type::I32>(), 0);
         op = spv::Op::OpImageQuerySizeLod;
         spirv_params.emplace_back(
             Operand::Int(GenerateLiteralIfNeeded(nullptr, &i32_0)));
@@ -2223,8 +2220,8 @@ bool Builder::GenerateTextureIntrinsic(ast::IdentifierExpression* ident,
 
       // OpImageQuerySize[Lod] packs the array count as the last element of the
       // returned vector. Extract this.
-      if (!append_result_type_and_id_to_spirv_params_swizzled(
-              spirv_dims, {spirv_dims - 1})) {
+      if (!append_Type_and_id_to_spirv_params_swizzled(spirv_dims,
+                                                       {spirv_dims - 1})) {
         return false;
       }
 
@@ -2234,7 +2231,7 @@ bool Builder::GenerateTextureIntrinsic(ast::IdentifierExpression* ident,
           texture_type->Is<type::StorageTexture>()) {
         op = spv::Op::OpImageQuerySize;
       } else {
-        ast::SintLiteral i32_0(Source{}, type_mgr_.Get<type::I32>(), 0);
+        ast::SintLiteral i32_0(Source{}, builder_.create<type::I32>(), 0);
         op = spv::Op::OpImageQuerySizeLod;
         spirv_params.emplace_back(
             Operand::Int(GenerateLiteralIfNeeded(nullptr, &i32_0)));
@@ -2243,20 +2240,20 @@ bool Builder::GenerateTextureIntrinsic(ast::IdentifierExpression* ident,
     }
     case ast::Intrinsic::kTextureNumLevels: {
       op = spv::Op::OpImageQueryLevels;
-      append_result_type_and_id_to_spirv_params();
+      append_Type_and_id_to_spirv_params();
       spirv_params.emplace_back(gen_param(pidx.texture));
       break;
     }
     case ast::Intrinsic::kTextureNumSamples: {
       op = spv::Op::OpImageQuerySamples;
-      append_result_type_and_id_to_spirv_params();
+      append_Type_and_id_to_spirv_params();
       spirv_params.emplace_back(gen_param(pidx.texture));
       break;
     }
     case ast::Intrinsic::kTextureLoad: {
       op = texture_type->Is<type::StorageTexture>() ? spv::Op::OpImageRead
                                                     : spv::Op::OpImageFetch;
-      append_result_type_and_id_to_spirv_params_for_read();
+      append_Type_and_id_to_spirv_params_for_read();
       spirv_params.emplace_back(gen_param(pidx.texture));
       if (!append_coords_to_spirv_params()) {
         return false;
@@ -2285,7 +2282,7 @@ bool Builder::GenerateTextureIntrinsic(ast::IdentifierExpression* ident,
     }
     case ast::Intrinsic::kTextureSample: {
       op = spv::Op::OpImageSampleImplicitLod;
-      append_result_type_and_id_to_spirv_params_for_read();
+      append_Type_and_id_to_spirv_params_for_read();
       if (!append_image_and_coords_to_spirv_params()) {
         return false;
       }
@@ -2293,7 +2290,7 @@ bool Builder::GenerateTextureIntrinsic(ast::IdentifierExpression* ident,
     }
     case ast::Intrinsic::kTextureSampleBias: {
       op = spv::Op::OpImageSampleImplicitLod;
-      append_result_type_and_id_to_spirv_params_for_read();
+      append_Type_and_id_to_spirv_params_for_read();
       if (!append_image_and_coords_to_spirv_params()) {
         return false;
       }
@@ -2304,16 +2301,16 @@ bool Builder::GenerateTextureIntrinsic(ast::IdentifierExpression* ident,
     }
     case ast::Intrinsic::kTextureSampleLevel: {
       op = spv::Op::OpImageSampleExplicitLod;
-      append_result_type_and_id_to_spirv_params_for_read();
+      append_Type_and_id_to_spirv_params_for_read();
       if (!append_image_and_coords_to_spirv_params()) {
         return false;
       }
       assert(pidx.level != kNotUsed);
       auto level = Operand::Int(0);
-      if (call->params()[pidx.level]->result_type()->Is<type::I32>()) {
+      if (TypeOf(call->params()[pidx.level])->Is<type::I32>()) {
         // Depth textures have i32 parameters for the level, but SPIR-V expects
         // F32. Cast.
-        auto* f32 = type_mgr_.Get<type::F32>();
+        auto* f32 = builder_.create<type::F32>();
         ast::TypeConstructorExpression cast(Source{}, f32,
                                             {call->params()[pidx.level]});
         level = Operand::Int(GenerateExpression(&cast));
@@ -2328,7 +2325,7 @@ bool Builder::GenerateTextureIntrinsic(ast::IdentifierExpression* ident,
     }
     case ast::Intrinsic::kTextureSampleGrad: {
       op = spv::Op::OpImageSampleExplicitLod;
-      append_result_type_and_id_to_spirv_params_for_read();
+      append_Type_and_id_to_spirv_params_for_read();
       if (!append_image_and_coords_to_spirv_params()) {
         return false;
       }
@@ -2342,7 +2339,7 @@ bool Builder::GenerateTextureIntrinsic(ast::IdentifierExpression* ident,
     }
     case ast::Intrinsic::kTextureSampleCompare: {
       op = spv::Op::OpImageSampleDrefExplicitLod;
-      append_result_type_and_id_to_spirv_params();
+      append_Type_and_id_to_spirv_params();
       if (!append_image_and_coords_to_spirv_params()) {
         return false;
       }
@@ -2380,7 +2377,7 @@ bool Builder::GenerateTextureIntrinsic(ast::IdentifierExpression* ident,
 
   if (op == spv::Op::OpNop) {
     error_ = "unable to determine operator for: " +
-             program_->Symbols().NameFor(ident->symbol());
+             builder_.Symbols().NameFor(ident->symbol());
     return false;
   }
 
@@ -2425,8 +2422,8 @@ uint32_t Builder::GenerateBitcastExpression(ast::BitcastExpression* expr) {
   auto result = result_op();
   auto result_id = result.to_i();
 
-  auto result_type_id = GenerateTypeIfNeeded(expr->result_type());
-  if (result_type_id == 0) {
+  auto Type_id = GenerateTypeIfNeeded(TypeOf(expr));
+  if (Type_id == 0) {
     return 0;
   }
 
@@ -2434,22 +2431,22 @@ uint32_t Builder::GenerateBitcastExpression(ast::BitcastExpression* expr) {
   if (val_id == 0) {
     return 0;
   }
-  val_id = GenerateLoadIfNeeded(expr->expr()->result_type(), val_id);
+  val_id = GenerateLoadIfNeeded(TypeOf(expr->expr()), val_id);
 
   // Bitcast does not allow same types, just emit a CopyObject
-  auto* to_type = expr->result_type()->UnwrapPtrIfNeeded();
-  auto* from_type = expr->expr()->result_type()->UnwrapPtrIfNeeded();
+  auto* to_type = TypeOf(expr)->UnwrapPtrIfNeeded();
+  auto* from_type = TypeOf(expr->expr())->UnwrapPtrIfNeeded();
   if (to_type->type_name() == from_type->type_name()) {
     if (!push_function_inst(
             spv::Op::OpCopyObject,
-            {Operand::Int(result_type_id), result, Operand::Int(val_id)})) {
+            {Operand::Int(Type_id), result, Operand::Int(val_id)})) {
       return 0;
     }
     return result_id;
   }
 
-  if (!push_function_inst(spv::Op::OpBitcast, {Operand::Int(result_type_id),
-                                               result, Operand::Int(val_id)})) {
+  if (!push_function_inst(spv::Op::OpBitcast, {Operand::Int(Type_id), result,
+                                               Operand::Int(val_id)})) {
     return 0;
   }
 
@@ -2465,7 +2462,7 @@ bool Builder::GenerateConditionalBlock(
   if (cond_id == 0) {
     return false;
   }
-  cond_id = GenerateLoadIfNeeded(cond->result_type(), cond_id);
+  cond_id = GenerateLoadIfNeeded(TypeOf(cond), cond_id);
 
   auto merge_block = result_op();
   auto merge_block_id = merge_block.to_i();
@@ -2553,7 +2550,7 @@ bool Builder::GenerateSwitchStatement(ast::SwitchStatement* stmt) {
   if (cond_id == 0) {
     return false;
   }
-  cond_id = GenerateLoadIfNeeded(stmt->condition()->result_type(), cond_id);
+  cond_id = GenerateLoadIfNeeded(TypeOf(stmt->condition()), cond_id);
 
   auto default_block = result_op();
   auto default_block_id = default_block.to_i();
@@ -2649,7 +2646,7 @@ bool Builder::GenerateReturnStatement(ast::ReturnStatement* stmt) {
     if (val_id == 0) {
       return false;
     }
-    val_id = GenerateLoadIfNeeded(stmt->value()->result_type(), val_id);
+    val_id = GenerateLoadIfNeeded(TypeOf(stmt->value()), val_id);
     if (!push_function_inst(spv::Op::OpReturnValue, {Operand::Int(val_id)})) {
       return false;
     }
@@ -2763,7 +2760,7 @@ bool Builder::GenerateStatement(ast::Statement* stmt) {
     return GenerateVariableDeclStatement(v);
   }
 
-  error_ = "Unknown statement: " + stmt->str();
+  error_ = "Unknown statement: " + stmt->str(builder_.Sem());
   return false;
 }
 
@@ -3002,7 +2999,7 @@ bool Builder::GenerateStructType(type::Struct* struct_type,
     push_debug(
         spv::Op::OpName,
         {Operand::Int(struct_id),
-         Operand::String(program_->Symbols().NameFor(struct_type->symbol()))});
+         Operand::String(builder_.Symbols().NameFor(struct_type->symbol()))});
   }
 
   OperandList ops;
@@ -3045,7 +3042,7 @@ uint32_t Builder::GenerateStructMember(uint32_t struct_id,
                                        ast::StructMember* member) {
   push_debug(spv::Op::OpMemberName,
              {Operand::Int(struct_id), Operand::Int(idx),
-              Operand::String(program_->Symbols().NameFor(member->symbol()))});
+              Operand::String(builder_.Symbols().NameFor(member->symbol()))});
 
   bool has_layout = false;
   for (auto* deco : member->decorations()) {
