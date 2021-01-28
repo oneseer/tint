@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb2ecdad_0c27c139",
+        "filename": "src/validator/validator_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-01-28T21:30:14Z",
+      "side": 1,
+      "message": "Can we expose the `TypeOf` on program so we can reduce all of these and not have to copy the `TypeOf` method around everywhere?",
+      "revId": "e5c34c95f5fb0213036c6829baba264c43a26ab1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
