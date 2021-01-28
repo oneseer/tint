@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fac2d525_af74d909",
+        "filename": "src/ast/member_accessor_expression_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-01-28T21:15:00Z",
+      "side": 0,
+      "message": "This loses the part of the test which is verifying the indenting is actually running. Is that something we can add back so the results don\u0027t change?",
+      "revId": "7e2aafde347a1329721abfe24c32457eb8785cc6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
