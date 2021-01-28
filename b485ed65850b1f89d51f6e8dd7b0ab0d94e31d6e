@@ -52,6 +52,24 @@
       "parentUuid": "b3c0d3e8_da71af23",
       "revId": "b485ed65850b1f89d51f6e8dd7b0ab0d94e31d6e",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94299dcf_f59704b6",
+        "filename": "src/ast/node.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-01-28T20:59:20Z",
+      "side": 1,
+      "message": "Does this help with your concerns around the additional parameter?\nhttps://dawn-review.googlesource.com/c/tint/+/39342/",
+      "parentUuid": "4138f38d_bfa273f1",
+      "revId": "b485ed65850b1f89d51f6e8dd7b0ab0d94e31d6e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
