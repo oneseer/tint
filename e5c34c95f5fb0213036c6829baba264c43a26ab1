@@ -16,6 +16,24 @@
       "message": "Can we expose the `TypeOf` on program so we can reduce all of these and not have to copy the `TypeOf` method around everywhere?",
       "revId": "e5c34c95f5fb0213036c6829baba264c43a26ab1",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2031ff27_ffdeeeba",
+        "filename": "src/validator/validator_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-01-28T21:54:20Z",
+      "side": 1,
+      "message": "We can do, but I didn\u0027t because Program is a public interface, and I don\u0027t think this is something you\u0027d want to ever do with the public API. That said I\u0027ve already started throwing other helpers (str(ast::Node*), etc, so maybe I\u0027ve already lost this battle).",
+      "parentUuid": "eb2ecdad_0c27c139",
+      "revId": "e5c34c95f5fb0213036c6829baba264c43a26ab1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
