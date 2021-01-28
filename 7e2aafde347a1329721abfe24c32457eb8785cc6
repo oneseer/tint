@@ -16,6 +16,24 @@
       "message": "This loses the part of the test which is verifying the indenting is actually running. Is that something we can add back so the results don\u0027t change?",
       "revId": "7e2aafde347a1329721abfe24c32457eb8785cc6",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1c8a1e4_cf2d9876",
+        "filename": "src/ast/member_accessor_expression_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-01-28T21:19:47Z",
+      "side": 0,
+      "message": "Yes, I know, but it seems a whole bunch of the tests didn\u0027t check for this and given that this is purely testing debug code (used for testing), and indentation is aesthetic, I thought actually testing for the non-whitespace part of the output was the important part.\nI can add an optional indentation parameter if you feel strongly.",
+      "parentUuid": "fac2d525_af74d909",
+      "revId": "7e2aafde347a1329721abfe24c32457eb8785cc6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
