@@ -34,6 +34,24 @@
       "parentUuid": "03554259_eb0504d8",
       "revId": "b485ed65850b1f89d51f6e8dd7b0ab0d94e31d6e",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4138f38d_bfa273f1",
+        "filename": "src/ast/node.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-01-28T14:21:39Z",
+      "side": 1,
+      "message": "I\u0027m not against adding the semantic tree, I am against needing to add extra params everywhere which will make debugging harder.\n\nAll of these semantic fields should be `const` post TypeDeterminer I believe, and if not, we should make that true.\n\nIn that world, can we, when a node is created, we create it with a nullptr. During type determination, when we have a mutable program builder, build an immutable semantic info and assign to the node pointer.\n\nThen, post type determination everything becomes immutable but a node can just access it\u0027s semantic info instead of having to do another jump to get there.",
+      "parentUuid": "b3c0d3e8_da71af23",
+      "revId": "b485ed65850b1f89d51f6e8dd7b0ab0d94e31d6e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
