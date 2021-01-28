@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64482cae_cdee540d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-01-28T22:40:42Z",
+      "side": 1,
+      "message": "The special case for splitting \u003e\u003e and \u003e\u003d is done by adding an additional overload of expect_block() that takes a lambda for parsing the end token, which is then used by expect_lt_gt_block().\n\nI have another (arguably simpler?) solution that just does the special casing inside expect(), but this felt a little heavy-handed (though I couldn\u0027t think of any cases where it would break off the top of my head). If you\u0027d rather go that route instead then the CL is here:\nhttps://dawn-review.googlesource.com/c/tint/+/39362",
+      "revId": "b2d71aa2716b7eff89fb47131821eb7ad3bba127",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
