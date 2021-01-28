@@ -2319,18 +2319,15 @@ Maybe<ast::Expression*> ParserImpl::additive_expression() {
 Expect<ast::Expression*> ParserImpl::expect_shift_expr(ast::Expression* lhs) {
   auto t = peek();
   auto source = t.source();
-  auto t2 = peek(1);
 
   auto* name = "";
   ast::BinaryOp op = ast::BinaryOp::kNone;
-  if (t.IsLessThan() && t2.IsLessThan()) {
-    next();  // Consume the t peek
-    next();  // Consume the t2 peek
+  if (t.IsShiftLeft()) {
+    next();  // Consume the peek
     op = ast::BinaryOp::kShiftLeft;
     name = "<<";
-  } else if (t.IsGreaterThan() && t2.IsGreaterThan()) {
-    next();  // Consume the t peek
-    next();  // Consume the t2 peek
+  } else if (t.IsShiftRight()) {
+    next();  // Consume the peek
     op = ast::BinaryOp::kShiftRight;
     name = ">>";
   } else {
@@ -3069,6 +3066,16 @@ T ParserImpl::expect_block(Token::Type start,
                            Token::Type end,
                            const std::string& use,
                            F&& body) {
+  return expect_block(start, end, use, std::forward<F>(body),
+                      [&]() { return expect(use, end); });
+}
+
+template <typename F, typename E, typename T>
+T ParserImpl::expect_block(Token::Type start,
+                           Token::Type end,
+                           const std::string& use,
+                           F&& body,
+                           E&& parse_end) {
   if (!expect(use, start)) {
     return Failure::kErrored;
   }
@@ -3079,7 +3086,7 @@ T ParserImpl::expect_block(Token::Type start,
     if (res.errored)
       return Failure::kErrored;
 
-    if (!expect(use, end))
+    if (!parse_end())
       return Failure::kErrored;
 
     return res;
@@ -3100,8 +3107,29 @@ T ParserImpl::expect_brace_block(const std::string& use, F&& body) {
 
 template <typename F, typename T>
 T ParserImpl::expect_lt_gt_block(const std::string& use, F&& body) {
+  auto parse_end = [&]() {
+    // Special case to split `>>` and `>=` tokens.
+    auto t = peek();
+    if (t.IsShiftRight() || t.IsGreaterThanEqual()) {
+      next();
+
+      // Push the second character to the token queue.
+      auto source = t.source();
+      source.range.begin.column++;
+      if (t.IsShiftRight())
+        token_queue_.push_front(Token(Token::Type::kGreaterThan, source));
+      else if (t.IsGreaterThanEqual())
+        token_queue_.push_front(Token(Token::Type::kEqual, source));
+
+      synchronized_ = true;
+      return true;
+    }
+
+    return expect(use, Token::Type::kGreaterThan);
+  };
+
   return expect_block(Token::Type::kLessThan, Token::Type::kGreaterThan, use,
-                      std::forward<F>(body));
+                      std::forward<F>(body), parse_end);
 }
 
 template <typename F, typename T>

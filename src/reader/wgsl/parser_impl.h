@@ -711,6 +711,28 @@ class ParserImpl {
                  Token::Type end,
                  const std::string& use,
                  F&& body);
+  /// Parses a lexical block starting with the token `start` and ending with
+  /// the token `end`. `body` is called to parse the lexical block body
+  /// between the `start` and `end` tokens. `parse_end` is called to parse the
+  /// end token. If the `start` or `end` tokens are not matched
+  /// then an error is generated and a zero-initialized `T` is returned. If
+  /// `body` raises an error while parsing then a zero-initialized `T` is
+  /// returned.
+  /// @param start the token that begins the lexical block
+  /// @param end the token that ends the lexical block
+  /// @param use a description of what was being parsed if an error was raised
+  /// @param body a function or lambda that is called to parse the lexical block
+  /// body, with the signature: `Expect<Result>()` or `Maybe<Result>()`.
+  /// @param parse_end a function or lambda that is called to parse the end
+  /// token, with the signature: `bool()`, returning true on success.
+  /// @return the value returned by `body` if no errors are raised, otherwise
+  /// an Expect with error state.
+  template <typename F, typename E, typename T = ReturnType<F>>
+  T expect_block(Token::Type start,
+                 Token::Type end,
+                 const std::string& use,
+                 F&& body,
+                 E&& parse_end);
   /// A convenience function that calls expect_block() passing
   /// `Token::Type::kParenLeft` and `Token::Type::kParenRight` for the `start`
   /// and `end` arguments, respectively.
