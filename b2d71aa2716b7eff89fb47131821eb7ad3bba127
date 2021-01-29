@@ -63,6 +63,30 @@
       },
       "revId": "b2d71aa2716b7eff89fb47131821eb7ad3bba127",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19d54f04_ed8062c1",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3129,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-01-29T16:18:37Z",
+      "side": 1,
+      "message": "\u003e I had some reservations about whether this might cause unintended matches in certain cases\n\nI think if you did, this would be unavoidable ambiguity with the grammar. Using \u003c\u003e\u0027s for brackets always makes this stuff fun.\n\nI\u0027ll take a quick look at the other change. Thanks!",
+      "parentUuid": "204f3dc9_12734918",
+      "range": {
+        "startLine": 3110,
+        "startChar": 2,
+        "endLine": 3129,
+        "endChar": 4
+      },
+      "revId": "b2d71aa2716b7eff89fb47131821eb7ad3bba127",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
