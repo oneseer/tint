@@ -52,6 +52,24 @@
       "parentUuid": "2031ff27_ffdeeeba",
       "revId": "e5c34c95f5fb0213036c6829baba264c43a26ab1",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d18ffe05_d33fb257",
+        "filename": "src/validator/validator_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-01-29T10:22:31Z",
+      "side": 1,
+      "message": "Done.\nI\u0027ve kept helpers in the places where we\u0027d have to otherwise write program_-\u003eTypeOf() or builder_.TypeOf(), just to keep down the noise.",
+      "parentUuid": "d6ecd230_b57d7039",
+      "revId": "e5c34c95f5fb0213036c6829baba264c43a26ab1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
