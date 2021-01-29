@@ -16,6 +16,29 @@
       "message": "The special case for splitting \u003e\u003e and \u003e\u003d is done by adding an additional overload of expect_block() that takes a lambda for parsing the end token, which is then used by expect_lt_gt_block().\n\nI have another (arguably simpler?) solution that just does the special casing inside expect(), but this felt a little heavy-handed (though I couldn\u0027t think of any cases where it would break off the top of my head). If you\u0027d rather go that route instead then the CL is here:\nhttps://dawn-review.googlesource.com/c/tint/+/39362",
       "revId": "b2d71aa2716b7eff89fb47131821eb7ad3bba127",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69f927e5_82c46e5c",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3129,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-01-29T13:25:22Z",
+      "side": 1,
+      "message": "Would it not be cleaner and generally safer to put this in `match()` and fix up the places that don\u0027t use match() to do so?\nI have concerns about expect_lt_gt_block() handling the \u0027\u003e\u003e\u0027 and \u0027\u003e\u003d\u0027 cases, but match() and friends not.",
+      "range": {
+        "startLine": 3110,
+        "startChar": 2,
+        "endLine": 3129,
+        "endChar": 4
+      },
+      "revId": "b2d71aa2716b7eff89fb47131821eb7ad3bba127",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
