@@ -33,6 +33,24 @@
       "message": "This TODO seems weird, should be be \u0027invalid in WebGPU\u0027 or WGSL? Why would it be valid in vulkan but invalid in SPIR-V?",
       "revId": "8696a8673ac5bac067a9b4142a10f3d1162ff3d2",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03ba002f_bd9857b6",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4411,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-02-01T19:28:15Z",
+      "side": 1,
+      "message": "Whoops. I meant to write invalid in WGSL.\nI already filed https://bugs.chromium.org/p/tint/issues/detail?id\u003d467\u0026q\u003dspirvreader\u0026can\u003d2 to track the larger issue.",
+      "parentUuid": "0633dd7a_650d7cde",
+      "revId": "8696a8673ac5bac067a9b4142a10f3d1162ff3d2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
