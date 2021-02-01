@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "287b3cea_8cf47258",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4388,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-01T18:18:16Z",
+      "side": 1,
+      "message": "FYI: With the merge of ast::Module into ProgramBuilder, you now can now use all those helpers:\n\n  builder_.Call(\"textureDimensions\", GetImageExpression(inst));\n\netc.",
+      "range": {
+        "startLine": 4385,
+        "startChar": 0,
+        "endLine": 4388,
+        "endChar": 80
+      },
+      "revId": "9610f60498270ba06a5200109062b4399d7f127c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
