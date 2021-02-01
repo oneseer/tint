@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cf31c4c_ecb6ca5c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-01T14:39:41Z",
+      "side": 1,
+      "message": "lgtm w/ nit + build fix.",
+      "revId": "585ff963ace44471ae2c88a4953073802af1eed0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e83165db_6bae84ac",
+        "filename": "src/CMakeLists.txt",
+        "patchSetId": 6
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-01T14:39:41Z",
+      "side": 1,
+      "message": "This also needs to go into BUILD.gn",
+      "revId": "585ff963ace44471ae2c88a4953073802af1eed0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c8f25ca_71038e53",
+        "filename": "src/validator/validator_impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-01T14:39:41Z",
+      "side": 1,
+      "message": "nit: Anonymous namespaces got at the top of the file.",
+      "revId": "585ff963ace44471ae2c88a4953073802af1eed0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
