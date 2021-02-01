@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bb2da01_745a34c6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-01T20:49:23Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "bccb11e17ae5817c84e28aa81b6f4c953ca18f69",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4aab2ee6_52f3b8d8",
+        "filename": "src/writer/hlsl/generator_impl_intrinsic_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-01T20:49:23Z",
+      "side": 1,
+      "message": "Can this test be removed now?",
+      "revId": "bccb11e17ae5817c84e28aa81b6f4c953ca18f69",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
