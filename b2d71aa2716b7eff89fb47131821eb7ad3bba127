@@ -111,6 +111,30 @@
       },
       "revId": "b2d71aa2716b7eff89fb47131821eb7ad3bba127",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "358fbcc7_390c392f",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3129,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-02-01T17:12:29Z",
+      "side": 1,
+      "message": "No, I\u0027m fine with landing the other change instead.",
+      "parentUuid": "c0a97dcf_b78ae647",
+      "range": {
+        "startLine": 3110,
+        "startChar": 2,
+        "endLine": 3129,
+        "endChar": 4
+      },
+      "revId": "b2d71aa2716b7eff89fb47131821eb7ad3bba127",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
