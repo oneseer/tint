@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3ecfd7d_0dc44dd3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-01T14:44:51Z",
+      "side": 1,
+      "message": "This patch seems a lot simpler to me, which makes it preferred in my books, heh.",
+      "revId": "ab1ec17b4dc221b5420d01d0e242ab104e735077",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59aa69c6_066afe0b",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2317,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-01T14:44:51Z",
+      "side": 1,
+      "message": "nit: Update these to SHIFT_LEFT and SHIFT_RIGHT",
+      "revId": "ab1ec17b4dc221b5420d01d0e242ab104e735077",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
