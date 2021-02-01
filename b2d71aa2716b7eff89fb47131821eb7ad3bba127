@@ -87,6 +87,30 @@
       },
       "revId": "b2d71aa2716b7eff89fb47131821eb7ad3bba127",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0a97dcf_b78ae647",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3129,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-01T14:45:21Z",
+      "side": 1,
+      "message": "The other change seems like a much easier way to handle this. Any reason to prefer this one?",
+      "parentUuid": "19d54f04_ed8062c1",
+      "range": {
+        "startLine": 3110,
+        "startChar": 2,
+        "endLine": 3129,
+        "endChar": 4
+      },
+      "revId": "b2d71aa2716b7eff89fb47131821eb7ad3bba127",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
