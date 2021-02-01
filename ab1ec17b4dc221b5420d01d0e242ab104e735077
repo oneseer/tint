@@ -33,6 +33,24 @@
       "message": "nit: Update these to SHIFT_LEFT and SHIFT_RIGHT",
       "revId": "ab1ec17b4dc221b5420d01d0e242ab104e735077",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfac36b5_a81c0d03",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2317,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-02-01T17:42:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59aa69c6_066afe0b",
+      "revId": "ab1ec17b4dc221b5420d01d0e242ab104e735077",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
