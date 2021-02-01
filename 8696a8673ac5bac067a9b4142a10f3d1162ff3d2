@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0754b71e_421e2855",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-01T18:26:13Z",
+      "side": 1,
+      "message": "lgtm w/ nit.",
+      "revId": "8696a8673ac5bac067a9b4142a10f3d1162ff3d2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0633dd7a_650d7cde",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4411,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-01T18:26:13Z",
+      "side": 1,
+      "message": "This TODO seems weird, should be be \u0027invalid in WebGPU\u0027 or WGSL? Why would it be valid in vulkan but invalid in SPIR-V?",
+      "revId": "8696a8673ac5bac067a9b4142a10f3d1162ff3d2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
