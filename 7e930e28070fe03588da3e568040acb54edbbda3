@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8f6dc1d_1131bd74",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-02-02T22:57:44Z",
+      "side": 1,
+      "message": "Without this patch you can get rid of the ScopeStack in the type determiner and all tests still pass. The second of these new tests fails if you try to do that.",
+      "revId": "7e930e28070fe03588da3e568040acb54edbbda3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
