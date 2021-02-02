@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8dc3430_5f7f82ce",
+        "filename": "src/ast/variable.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-02T15:00:53Z",
+      "side": 1,
+      "message": "This should have a default of kNone.",
+      "revId": "431aa1f8c373530aeea665fe473240b95febbb68",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8d8a9d3_20dfb209",
+        "filename": "src/inspector/inspector.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-02T15:00:53Z",
+      "side": 1,
+      "message": "Why does this end up with the semantic info instead of the variable?",
+      "revId": "431aa1f8c373530aeea665fe473240b95febbb68",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
