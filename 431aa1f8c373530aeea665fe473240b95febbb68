@@ -18,6 +18,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "37dc68b3_a45904cd",
+        "filename": "src/ast/variable.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-02T17:58:45Z",
+      "side": 1,
+      "message": "Should have been const (and therefore needs an initial value)\nFixed.",
+      "parentUuid": "d8dc3430_5f7f82ce",
+      "revId": "431aa1f8c373530aeea665fe473240b95febbb68",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a8d8a9d3_20dfb209",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-02-02T15:00:53Z",
       "side": 1,
       "message": "Why does this end up with the semantic info instead of the variable?",
+      "revId": "431aa1f8c373530aeea665fe473240b95febbb68",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a6d3193_1910eed5",
+        "filename": "src/inspector/inspector.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-02T17:58:45Z",
+      "side": 1,
+      "message": "As many of the uses use the StorageClass() method, and this reduces the amount of map lookups (sem -\u003e ast is just a pointer indirection).\nWe\u0027ll likely want to keep semantic to semantic references as a general rule for this reason.",
+      "parentUuid": "a8d8a9d3_20dfb209",
       "revId": "431aa1f8c373530aeea665fe473240b95febbb68",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
