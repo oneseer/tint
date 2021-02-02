@@ -1083,6 +1083,22 @@ TEST_F(ParserImplErrorTest, GlobalDeclVarVectorMissingType) {
          "             ^\n");
 }
 
+TEST_F(ParserImplErrorTest, GlobalDeclSamplerExplicitStorageClass) {
+  EXPECT(
+      "var<uniform> x : sampler;",
+      "test.wgsl:1:5 error: sampler variables must not have a storage class\n"
+      "var<uniform> x : sampler;\n"
+      "    ^^^^^^^\n");
+}
+
+TEST_F(ParserImplErrorTest, GlobalDeclTextureExplicitStorageClass) {
+  EXPECT(
+      "var<uniform> x : texture_1d<f32>;",
+      "test.wgsl:1:5 error: texture variables must not have a storage class\n"
+      "var<uniform> x : texture_1d<f32>;\n"
+      "    ^^^^^^^\n");
+}
+
 TEST_F(ParserImplErrorTest, IfStmtMissingLParen) {
   EXPECT("fn f() -> void { if true) {} }",
          "test.wgsl:1:21 error: expected '('\n"
