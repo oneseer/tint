@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "886f2147_367f366f",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-02T14:35:58Z",
+      "side": 1,
+      "message": "I usually try to add the wgsl parser code last, so we don\u0027t parse code we can\u0027t output.",
+      "revId": "998a2588e4b9dd1a4acb202aadf60b0a9bc5cccd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
