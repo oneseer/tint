@@ -16,6 +16,23 @@
       "message": "Please let me know if the new behavior makes sense and if there are any additional tests I should add. Thanks!",
       "revId": "e9aaf97e17e9850f282548a0c9b169159df80592",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c76bd44_0326d328",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002271
+      },
+      "writtenOn": "2021-02-03T11:46:35Z",
+      "side": 1,
+      "message": "Currently this CL doesn\u0027t correctly generate an OpAccessChain instruction when a matrix is indexed with a non-literal. For an expression like `m1[vertex.x]` now generates an OpAccessChain but no OpLoad and spirv-val generates this error:\n\n  error: line 76: The Result Type of OpAccessChain \u003cid\u003e \u002747[%47]\u0027 must be OpTypePointer. Found OpTypeVector.\n    %47 \u003d OpAccessChain %v2float %36 %46\n\nSo I still need to figure out how to make the result type a pointer type in GenerateArrayAccessor.\n",
+      "revId": "e9aaf97e17e9850f282548a0c9b169159df80592",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
