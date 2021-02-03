@@ -34,6 +34,24 @@
       "parentUuid": "683c8877_ae9d08a2",
       "revId": "760482cfb096292c2d8258a5c8b78974f8989069",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b16050c4_5edbf8e5",
+        "filename": "src/type_determiner.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1218,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-02-03T15:42:13Z",
+      "side": 1,
+      "message": "I haven\u0027t looked at the later change, but I trust the later change will land too.",
+      "parentUuid": "c0412660_a61a9270",
+      "revId": "760482cfb096292c2d8258a5c8b78974f8989069",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
