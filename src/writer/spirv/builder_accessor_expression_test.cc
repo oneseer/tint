@@ -647,14 +647,12 @@ TEST_F(BuilderTest, MemberAccessor_Array_of_Swizzle) {
   b.push_function(Function{});
   ASSERT_TRUE(b.GenerateFunctionVariable(var)) << b.error();
 
-  EXPECT_EQ(b.GenerateAccessorExpression(expr), 10u);
+  EXPECT_EQ(b.GenerateAccessorExpression(expr), 8u);
 
   EXPECT_EQ(DumpInstructions(b.types()), R"(%4 = OpTypeFloat 32
 %3 = OpTypeVector %4 3
 %2 = OpTypePointer Function %3
 %5 = OpConstantNull %3
-%8 = OpTypeInt 32 1
-%9 = OpConstant %8 1
 )");
   EXPECT_EQ(DumpInstructions(b.functions()[0].variables()),
             R"(%1 = OpVariable %2 Function %5
@@ -662,7 +660,7 @@ TEST_F(BuilderTest, MemberAccessor_Array_of_Swizzle) {
   EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()),
             R"(%6 = OpLoad %3 %1
 %7 = OpVectorShuffle %3 %6 %6 1 0 2
-%10 = OpVectorExtractDynamic %4 %7 %9
+%8 = OpCompositeExtract %4 %7 1
 )");
 }
 
@@ -766,7 +764,7 @@ TEST_F(BuilderTest, Accessor_Array_Of_Vec) {
 
   b.push_function(Function{});
   ASSERT_TRUE(b.GenerateFunctionVariable(var)) << b.error();
-  EXPECT_EQ(b.GenerateAccessorExpression(expr), 18u) << b.error();
+  EXPECT_EQ(b.GenerateAccessorExpression(expr), 17u) << b.error();
 
   EXPECT_EQ(DumpInstructions(b.types()), R"(%3 = OpTypeFloat 32
 %2 = OpTypeVector %3 2
@@ -782,15 +780,14 @@ TEST_F(BuilderTest, Accessor_Array_Of_Vec) {
 %12 = OpConstantComposite %1 %8 %10 %11
 %13 = OpTypePointer Function %1
 %15 = OpConstantNull %1
-%16 = OpConstant %4 1
-%17 = OpTypePointer Function %2
+%16 = OpTypePointer Function %2
 )");
   EXPECT_EQ(DumpInstructions(b.functions()[0].variables()),
             R"(%14 = OpVariable %13 Function %15
 )");
   EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()),
             R"(OpStore %14 %12
-%18 = OpAccessChain %17 %14 %16
+%17 = OpCompositeExtract %16 %14 1
 )");
 }
 
@@ -811,19 +808,119 @@ TEST_F(BuilderTest, Accessor_Const_Vec) {
 
   b.push_function(Function{});
   ASSERT_TRUE(b.GenerateFunctionVariable(var)) << b.error();
-  EXPECT_EQ(b.GenerateAccessorExpression(expr), 8u) << b.error();
+  EXPECT_EQ(b.GenerateAccessorExpression(expr), 6u) << b.error();
 
   EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeFloat 32
 %1 = OpTypeVector %2 2
 %3 = OpConstant %2 0
 %4 = OpConstant %2 0.5
 %5 = OpConstantComposite %1 %3 %4
-%6 = OpTypeInt 32 0
-%7 = OpConstant %6 1
 )");
   EXPECT_EQ(DumpInstructions(b.functions()[0].variables()), "");
   EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()),
-            R"(%8 = OpVectorExtractDynamic %2 %5 %7
+            R"(%6 = OpCompositeExtract %2 %5 1
+)");
+}
+
+TEST_F(BuilderTest, Accessor_Const_Vec_Non_Literal_Index) {
+  // const pos : vec2<f32> = vec2<f32>(0.0, 0.5);
+  // idx : i32;
+  // pos[idx]
+
+  auto* pos = Const("pos", ast::StorageClass::kFunction, ty.vec3<f32>(),
+                    vec2<f32>(0.0f, 0.5f), {});
+  auto* idx = Var("idx", ast::StorageClass::kFunction, ty.i32());
+  auto* expr = IndexAccessor("pos", "idx");
+
+  td.RegisterVariableForTesting(pos);
+  td.RegisterVariableForTesting(idx);
+  ASSERT_TRUE(td.DetermineResultType(pos->constructor())) << td.error();
+  ASSERT_TRUE(td.DetermineResultType(expr)) << td.error();
+
+  spirv::Builder& b = Build();
+  b.push_function(Function{});
+  ASSERT_TRUE(b.GenerateFunctionVariable(pos)) << b.error();
+  ASSERT_TRUE(b.GenerateFunctionVariable(idx)) << b.error();
+
+  EXPECT_EQ(b.GenerateAccessorExpression(expr), 11u);
+  EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeFloat 32
+%1 = OpTypeVector %2 2
+%3 = OpConstant %2 0
+%4 = OpConstant %2 0.5
+%5 = OpConstantComposite %1 %3 %4
+%8 = OpTypeInt 32 1
+%7 = OpTypePointer Function %8
+%9 = OpConstantNull %8
+)");
+  EXPECT_EQ(DumpInstructions(b.functions()[0].variables()),
+            "%6 = OpVariable %7 Function %9\n");
+  EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()),
+            R"(%10 = OpLoad %8 %6
+%11 = OpVectorExtractDynamic %2 %5 %10
+)");
+}
+
+TEST_F(BuilderTest, Accessor_Const_Mat) {
+  // const t : mat2x2<f32> = mat2x2<f32>();
+  // t[1]
+
+  auto* var = Const("t", ast::StorageClass::kPrivate, ty.mat2x2<f32>(),
+                    mat2x2<f32>(), {});
+  auto* expr = IndexAccessor("t", 1u);
+
+  td.RegisterVariableForTesting(var);
+  ASSERT_TRUE(td.DetermineResultType(var->constructor())) << td.error();
+  ASSERT_TRUE(td.DetermineResultType(expr)) << td.error();
+
+  spirv::Builder& b = Build();
+  b.push_function(Function{});
+  ASSERT_TRUE(b.GenerateFunctionVariable(var)) << b.error();
+  EXPECT_EQ(b.GenerateAccessorExpression(expr), 5u) << b.error();
+
+  EXPECT_EQ(DumpInstructions(b.types()), R"(%3 = OpTypeFloat 32
+%2 = OpTypeVector %3 2
+%1 = OpTypeMatrix %2 2
+%4 = OpConstantNull %1
+)");
+  EXPECT_EQ(DumpInstructions(b.functions()[0].variables()), "");
+  EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()),
+            "%5 = OpCompositeExtract %2 %4 1\n");
+}
+
+TEST_F(BuilderTest, Accessor_Const_Mat_Non_Literal_Index) {
+  // const t : mat2x2<f32> = mat2x2<f32>();
+  // idx : i32
+  // t[idx]
+
+  auto* var = Const("t", ast::StorageClass::kPrivate, ty.mat2x2<f32>(),
+                    mat2x2<f32>(), {});
+  auto* idx = Var("idx", ast::StorageClass::kFunction, ty.i32());
+  auto* expr = IndexAccessor("t", "idx");
+
+  td.RegisterVariableForTesting(var);
+  td.RegisterVariableForTesting(idx);
+  ASSERT_TRUE(td.DetermineResultType(var->constructor())) << td.error();
+  ASSERT_TRUE(td.DetermineResultType(expr)) << td.error();
+
+  spirv::Builder& b = Build();
+  b.push_function(Function{});
+  ASSERT_TRUE(b.GenerateFunctionVariable(var)) << b.error();
+  ASSERT_TRUE(b.GenerateFunctionVariable(idx)) << b.error();
+  EXPECT_EQ(b.GenerateAccessorExpression(expr), 10u) << b.error();
+
+  EXPECT_EQ(DumpInstructions(b.types()), R"(%3 = OpTypeFloat 32
+%2 = OpTypeVector %3 2
+%1 = OpTypeMatrix %2 2
+%4 = OpConstantNull %1
+%7 = OpTypeInt 32 1
+%6 = OpTypePointer Function %7
+%8 = OpConstantNull %7
+)");
+  EXPECT_EQ(DumpInstructions(b.functions()[0].variables()),
+            "%5 = OpVariable %6 Function %8\n");
+  EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()),
+            R"(%9 = OpLoad %7 %5
+%10 = OpAccessChain %2 %4 %9
 )");
 }
 

@@ -842,42 +842,86 @@ bool Builder::GenerateGlobalVariable(ast::Variable* var) {
 
 bool Builder::GenerateArrayAccessor(ast::ArrayAccessorExpression* expr,
                                     AccessorInfo* info) {
-  auto idx_id = GenerateExpression(expr->idx_expr());
-  if (idx_id == 0) {
-    return 0;
+  // If the index is a scalar integer literal and the accessor is acting on a
+  // an allowed composite type, then OpCompositeExtract can be used to access
+  // the data using a literal index.
+  auto* scalar = expr->idx_expr()->As<ast::ScalarConstructorExpression>();
+  if (scalar && (info->source_type->Is<type::Array>() ||
+                 info->source_type->Is<type::Vector>() ||
+                 info->source_type->Is<type::Matrix>())) {
+    // Only positive integer indices are allowed.
+    uint32_t index;
+    if (auto* ul = scalar->literal()->As<ast::UintLiteral>()) {
+      index = ul->value();
+    } else if (auto* sl = scalar->literal()->As<ast::SintLiteral>()) {
+      int32_t val = sl->value();
+      if (val < 0) {
+        error_ = "Unexpected Negative integer literal in array accessor";
+        return false;
+      }
+      index = sl->value();
+    } else {
+      error_ = "Unexpected scalar type as index in array accessor";
+      return false;
+    }
+
+    auto result_type_id = GenerateTypeIfNeeded(TypeOf(expr));
+    if (result_type_id == 0) {
+      return false;
+    }
+
+    // TODO(armansito): Do bounds checking on `index` based on the size of the
+    // source type?
+
+    auto extract = result_op();
+    if (!push_function_inst(
+            spv::Op::OpCompositeExtract,
+            {Operand::Int(result_type_id), extract,
+             Operand::Int(info->source_id), Operand::Int(index)})) {
+      return false;
+    }
+
+    info->source_id = extract.to_i();
+  } else {
+    auto idx_id = GenerateExpression(expr->idx_expr());
+    if (idx_id == 0) {
+      return false;
+    }
+    auto* type = TypeOf(expr->idx_expr());
+    idx_id = GenerateLoadIfNeeded(type, idx_id);
+
+    // Use the dedicated instruction for dynamic access with vectors.
+    if (info->source_type->Is<type::Vector>()) {
+      auto result_type_id = GenerateTypeIfNeeded(TypeOf(expr));
+      if (result_type_id == 0) {
+        return false;
+      }
+
+      auto extract = result_op();
+      if (!push_function_inst(
+              spv::Op::OpVectorExtractDynamic,
+              {Operand::Int(result_type_id), extract,
+               Operand::Int(info->source_id), Operand::Int(idx_id)})) {
+        return false;
+      }
+
+      info->source_id = extract.to_i();
+    } else {
+      // For all other types use access chain.
+      if (!info->source_type->Is<type::Pointer>() &&
+          !info->source_type->Is<type::Array>() &&
+          !info->source_type->Is<type::Matrix>()) {
+        error_ = "Unexpected source type for array accessor";
+        return false;
+      }
+
+      info->access_chain_indices.push_back(idx_id);
+      info->source_type = TypeOf(expr);
+      return true;
+    }
   }
-  auto* type = TypeOf(expr->idx_expr());
-  idx_id = GenerateLoadIfNeeded(type, idx_id);
 
-  // If the source is a pointer we access chain into it. We also access chain
-  // into an array of non-scalar types.
-  if (info->source_type->Is<type::Pointer>() ||
-      (info->source_type->Is<type::Array>() &&
-       !info->source_type->As<type::Array>()->type()->is_scalar())) {
-    info->access_chain_indices.push_back(idx_id);
-    info->source_type = TypeOf(expr);
-    return true;
-  }
-
-  auto result_type_id = GenerateTypeIfNeeded(TypeOf(expr));
-  if (result_type_id == 0) {
-    return false;
-  }
-
-  // We don't have a pointer, so we have to extract value from the vector
-  auto extract = result_op();
-  auto extract_id = extract.to_i();
-
-  if (!push_function_inst(
-          spv::Op::OpVectorExtractDynamic,
-          {Operand::Int(result_type_id), extract, Operand::Int(info->source_id),
-           Operand::Int(idx_id)})) {
-    return false;
-  }
-
-  info->source_id = extract_id;
   info->source_type = TypeOf(expr);
-
   return true;
 }
 
