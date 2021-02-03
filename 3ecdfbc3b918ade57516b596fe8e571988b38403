@@ -16,6 +16,24 @@
       "message": "this is a handy data structure.\nLLVM has one.\nFor future refactor, it would be nice to pull this out for general use.",
       "revId": "3ecdfbc3b918ade57516b596fe8e571988b38403",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76c958be_8856b3e8",
+        "filename": "src/type_determiner.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-03T16:34:53Z",
+      "side": 1,
+      "message": "Yes, I was thinking the same thing. I didn\u0027t put it anywhere else as we don\u0027t really have a utils directory. Can look at moving this out as another change.",
+      "parentUuid": "83b74999_40f4db79",
+      "revId": "3ecdfbc3b918ade57516b596fe8e571988b38403",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
