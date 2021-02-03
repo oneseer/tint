@@ -39,7 +39,7 @@ enum class ParamType {
 };
 
 struct IntrinsicData {
-  semantic::Intrinsic intrinsic;
+  semantic::IntrinsicType intrinsic;
   ParamType type;
   const char* msl_name;
 };
@@ -60,97 +60,100 @@ inline std::ostream& operator<<(std::ostream& out, IntrinsicData data) {
   return out;
 }
 
-ast::CallExpression* GenerateCall(semantic::Intrinsic intrinsic,
+ast::CallExpression* GenerateCall(semantic::IntrinsicType intrinsic,
                                   ParamType type,
                                   ProgramBuilder* builder) {
   std::string name;
   std::ostringstream str(name);
   str << intrinsic;
   switch (intrinsic) {
-    case semantic::Intrinsic::kAcos:
-    case semantic::Intrinsic::kAsin:
-    case semantic::Intrinsic::kAtan:
-    case semantic::Intrinsic::kCeil:
-    case semantic::Intrinsic::kCos:
-    case semantic::Intrinsic::kCosh:
-    case semantic::Intrinsic::kDpdx:
-    case semantic::Intrinsic::kDpdxCoarse:
-    case semantic::Intrinsic::kDpdxFine:
-    case semantic::Intrinsic::kDpdy:
-    case semantic::Intrinsic::kDpdyCoarse:
-    case semantic::Intrinsic::kDpdyFine:
-    case semantic::Intrinsic::kExp:
-    case semantic::Intrinsic::kExp2:
-    case semantic::Intrinsic::kFloor:
-    case semantic::Intrinsic::kFract:
-    case semantic::Intrinsic::kFwidth:
-    case semantic::Intrinsic::kFwidthCoarse:
-    case semantic::Intrinsic::kFwidthFine:
-    case semantic::Intrinsic::kInverseSqrt:
-    case semantic::Intrinsic::kIsFinite:
-    case semantic::Intrinsic::kIsInf:
-    case semantic::Intrinsic::kIsNan:
-    case semantic::Intrinsic::kIsNormal:
-    case semantic::Intrinsic::kLdexp:
-    case semantic::Intrinsic::kLength:
-    case semantic::Intrinsic::kLog:
-    case semantic::Intrinsic::kLog2:
-    case semantic::Intrinsic::kNormalize:
-    case semantic::Intrinsic::kPack4x8Snorm:
-    case semantic::Intrinsic::kPack4x8Unorm:
-    case semantic::Intrinsic::kReflect:
-    case semantic::Intrinsic::kRound:
-    case semantic::Intrinsic::kSin:
-    case semantic::Intrinsic::kSinh:
-    case semantic::Intrinsic::kSqrt:
-    case semantic::Intrinsic::kTan:
-    case semantic::Intrinsic::kTanh:
-    case semantic::Intrinsic::kTrunc:
-    case semantic::Intrinsic::kSign:
-      return builder->Call(str.str(), "f1");
-    case semantic::Intrinsic::kAtan2:
-    case semantic::Intrinsic::kCross:
-    case semantic::Intrinsic::kDot:
-    case semantic::Intrinsic::kDistance:
-    case semantic::Intrinsic::kPow:
-    case semantic::Intrinsic::kStep:
-      return builder->Call(str.str(), "f1", "f2");
-    case semantic::Intrinsic::kFma:
-    case semantic::Intrinsic::kMix:
-    case semantic::Intrinsic::kFaceForward:
-    case semantic::Intrinsic::kSmoothStep:
-      return builder->Call(str.str(), "f1", "f2", "f3");
-    case semantic::Intrinsic::kAll:
-    case semantic::Intrinsic::kAny:
-      return builder->Call(str.str(), "b1");
-    case semantic::Intrinsic::kAbs:
+    case semantic::IntrinsicType::kAcos:
+    case semantic::IntrinsicType::kAsin:
+    case semantic::IntrinsicType::kAtan:
+    case semantic::IntrinsicType::kCeil:
+    case semantic::IntrinsicType::kCos:
+    case semantic::IntrinsicType::kCosh:
+    case semantic::IntrinsicType::kDpdx:
+    case semantic::IntrinsicType::kDpdxCoarse:
+    case semantic::IntrinsicType::kDpdxFine:
+    case semantic::IntrinsicType::kDpdy:
+    case semantic::IntrinsicType::kDpdyCoarse:
+    case semantic::IntrinsicType::kDpdyFine:
+    case semantic::IntrinsicType::kExp:
+    case semantic::IntrinsicType::kExp2:
+    case semantic::IntrinsicType::kFloor:
+    case semantic::IntrinsicType::kFract:
+    case semantic::IntrinsicType::kFwidth:
+    case semantic::IntrinsicType::kFwidthCoarse:
+    case semantic::IntrinsicType::kFwidthFine:
+    case semantic::IntrinsicType::kInverseSqrt:
+    case semantic::IntrinsicType::kIsFinite:
+    case semantic::IntrinsicType::kIsInf:
+    case semantic::IntrinsicType::kIsNan:
+    case semantic::IntrinsicType::kIsNormal:
+    case semantic::IntrinsicType::kLength:
+    case semantic::IntrinsicType::kLog:
+    case semantic::IntrinsicType::kLog2:
+    case semantic::IntrinsicType::kNormalize:
+    case semantic::IntrinsicType::kRound:
+    case semantic::IntrinsicType::kSin:
+    case semantic::IntrinsicType::kSinh:
+    case semantic::IntrinsicType::kSqrt:
+    case semantic::IntrinsicType::kTan:
+    case semantic::IntrinsicType::kTanh:
+    case semantic::IntrinsicType::kTrunc:
+    case semantic::IntrinsicType::kSign:
+      return builder->Call(str.str(), "f2");
+    case semantic::IntrinsicType::kLdexp:
+      return builder->Call(str.str(), "f2", "u2");
+    case semantic::IntrinsicType::kAtan2:
+    case semantic::IntrinsicType::kDot:
+    case semantic::IntrinsicType::kDistance:
+    case semantic::IntrinsicType::kPow:
+    case semantic::IntrinsicType::kReflect:
+    case semantic::IntrinsicType::kStep:
+      return builder->Call(str.str(), "f2", "f2");
+    case semantic::IntrinsicType::kCross:
+      return builder->Call(str.str(), "f3", "f3");
+    case semantic::IntrinsicType::kFma:
+    case semantic::IntrinsicType::kMix:
+    case semantic::IntrinsicType::kFaceForward:
+    case semantic::IntrinsicType::kSmoothStep:
+      return builder->Call(str.str(), "f2", "f2", "f2");
+    case semantic::IntrinsicType::kAll:
+    case semantic::IntrinsicType::kAny:
+      return builder->Call(str.str(), "b2");
+    case semantic::IntrinsicType::kAbs:
       if (type == ParamType::kF32) {
-        return builder->Call(str.str(), "f1");
+        return builder->Call(str.str(), "f2");
       } else {
-        return builder->Call(str.str(), "u1");
+        return builder->Call(str.str(), "u2");
       }
-    case semantic::Intrinsic::kCountOneBits:
-    case semantic::Intrinsic::kReverseBits:
-      return builder->Call(str.str(), "u1");
-    case semantic::Intrinsic::kMax:
-    case semantic::Intrinsic::kMin:
+    case semantic::IntrinsicType::kCountOneBits:
+    case semantic::IntrinsicType::kReverseBits:
+      return builder->Call(str.str(), "u2");
+    case semantic::IntrinsicType::kMax:
+    case semantic::IntrinsicType::kMin:
       if (type == ParamType::kF32) {
-        return builder->Call(str.str(), "f1", "f2");
+        return builder->Call(str.str(), "f2", "f2");
       } else {
-        return builder->Call(str.str(), "u1", "u2");
+        return builder->Call(str.str(), "u2", "u2");
       }
-    case semantic::Intrinsic::kClamp:
+    case semantic::IntrinsicType::kClamp:
       if (type == ParamType::kF32) {
-        return builder->Call(str.str(), "f1", "f2", "f3");
+        return builder->Call(str.str(), "f2", "f2", "f2");
       } else {
-        return builder->Call(str.str(), "u1", "u2", "u3");
+        return builder->Call(str.str(), "u2", "u2", "u2");
       }
-    case semantic::Intrinsic::kSelect:
-      return builder->Call(str.str(), "f1", "f2", "b1");
-    case semantic::Intrinsic::kDeterminant:
-      return builder->Call(str.str(), "m1");
-    case semantic::Intrinsic::kPack2x16Snorm:
-    case semantic::Intrinsic::kPack2x16Unorm:
+    case semantic::IntrinsicType::kSelect:
+      return builder->Call(str.str(), "f2", "f2", "b2");
+    case semantic::IntrinsicType::kDeterminant:
+      return builder->Call(str.str(), "m2x2");
+    case semantic::IntrinsicType::kPack2x16Snorm:
+    case semantic::IntrinsicType::kPack2x16Unorm:
+      return builder->Call(str.str(), "f2");
+    case semantic::IntrinsicType::kPack4x8Snorm:
+    case semantic::IntrinsicType::kPack4x8Unorm:
       return builder->Call(str.str(), "f4");
     default:
       break;
@@ -166,21 +169,20 @@ TEST_P(MslIntrinsicTest, Emit) {
   ASSERT_NE(nullptr, call) << "Unhandled intrinsic";
   WrapInFunction(call);
 
-  Global("f1", ast::StorageClass::kFunction, ty.vec2<float>());
   Global("f2", ast::StorageClass::kFunction, ty.vec2<float>());
-  Global("f3", ast::StorageClass::kFunction, ty.vec2<float>());
-  Global("f4", ast::StorageClass::kFunction, ty.vec2<float>());
-  Global("u1", ast::StorageClass::kFunction, ty.vec2<unsigned int>());
+  Global("f3", ast::StorageClass::kFunction, ty.vec3<float>());
+  Global("f4", ast::StorageClass::kFunction, ty.vec4<float>());
   Global("u2", ast::StorageClass::kFunction, ty.vec2<unsigned int>());
-  Global("u3", ast::StorageClass::kFunction, ty.vec2<unsigned int>());
-  Global("b1", ast::StorageClass::kFunction, ty.vec2<bool>());
-  Global("m1", ast::StorageClass::kFunction, ty.mat2x2<float>());
+  Global("b2", ast::StorageClass::kFunction, ty.vec2<bool>());
+  Global("m2x2", ast::StorageClass::kFunction, ty.mat2x2<float>());
 
   GeneratorImpl& gen = Build();
 
   auto* sem = program->Sem().Get(call);
   ASSERT_NE(sem, nullptr);
-  auto* intrinsic = sem->As<semantic::IntrinsicCall>();
+  auto* target = sem->Target();
+  ASSERT_NE(target, nullptr);
+  auto* intrinsic = target->As<semantic::Intrinsic>();
   ASSERT_NE(intrinsic, nullptr);
 
   EXPECT_EQ(gen.generate_builtin_name(intrinsic), param.msl_name);
@@ -189,124 +191,135 @@ INSTANTIATE_TEST_SUITE_P(
     MslGeneratorImplTest,
     MslIntrinsicTest,
     testing::Values(
-        IntrinsicData{semantic::Intrinsic::kAbs, ParamType::kF32,
+        IntrinsicData{semantic::IntrinsicType::kAbs, ParamType::kF32,
                       "metal::fabs"},
-        IntrinsicData{semantic::Intrinsic::kAbs, ParamType::kU32, "metal::abs"},
-        IntrinsicData{semantic::Intrinsic::kAcos, ParamType::kF32,
+        IntrinsicData{semantic::IntrinsicType::kAbs, ParamType::kU32,
+                      "metal::abs"},
+        IntrinsicData{semantic::IntrinsicType::kAcos, ParamType::kF32,
                       "metal::acos"},
-        IntrinsicData{semantic::Intrinsic::kAll, ParamType::kBool,
+        IntrinsicData{semantic::IntrinsicType::kAll, ParamType::kBool,
                       "metal::all"},
-        IntrinsicData{semantic::Intrinsic::kAny, ParamType::kBool,
+        IntrinsicData{semantic::IntrinsicType::kAny, ParamType::kBool,
                       "metal::any"},
-        IntrinsicData{semantic::Intrinsic::kAsin, ParamType::kF32,
+        IntrinsicData{semantic::IntrinsicType::kAsin, ParamType::kF32,
                       "metal::asin"},
-        IntrinsicData{semantic::Intrinsic::kAtan, ParamType::kF32,
+        IntrinsicData{semantic::IntrinsicType::kAtan, ParamType::kF32,
                       "metal::atan"},
-        IntrinsicData{semantic::Intrinsic::kAtan2, ParamType::kF32,
+        IntrinsicData{semantic::IntrinsicType::kAtan2, ParamType::kF32,
                       "metal::atan2"},
-        IntrinsicData{semantic::Intrinsic::kCeil, ParamType::kF32,
+        IntrinsicData{semantic::IntrinsicType::kCeil, ParamType::kF32,
                       "metal::ceil"},
-        IntrinsicData{semantic::Intrinsic::kClamp, ParamType::kF32,
+        IntrinsicData{semantic::IntrinsicType::kClamp, ParamType::kF32,
                       "metal::clamp"},
-        IntrinsicData{semantic::Intrinsic::kClamp, ParamType::kU32,
+        IntrinsicData{semantic::IntrinsicType::kClamp, ParamType::kU32,
                       "metal::clamp"},
-        IntrinsicData{semantic::Intrinsic::kCos, ParamType::kF32, "metal::cos"},
-        IntrinsicData{semantic::Intrinsic::kCosh, ParamType::kF32,
+        IntrinsicData{semantic::IntrinsicType::kCos, ParamType::kF32,
+                      "metal::cos"},
+        IntrinsicData{semantic::IntrinsicType::kCosh, ParamType::kF32,
                       "metal::cosh"},
-        IntrinsicData{semantic::Intrinsic::kCountOneBits, ParamType::kU32,
+        IntrinsicData{semantic::IntrinsicType::kCountOneBits, ParamType::kU32,
                       "metal::popcount"},
-        IntrinsicData{semantic::Intrinsic::kCross, ParamType::kF32,
+        IntrinsicData{semantic::IntrinsicType::kCross, ParamType::kF32,
                       "metal::cross"},
-        IntrinsicData{semantic::Intrinsic::kDeterminant, ParamType::kF32,
+        IntrinsicData{semantic::IntrinsicType::kDeterminant, ParamType::kF32,
                       "metal::determinant"},
-        IntrinsicData{semantic::Intrinsic::kDistance, ParamType::kF32,
+        IntrinsicData{semantic::IntrinsicType::kDistance, ParamType::kF32,
                       "metal::distance"},
-        IntrinsicData{semantic::Intrinsic::kDot, ParamType::kF32, "metal::dot"},
-        IntrinsicData{semantic::Intrinsic::kDpdx, ParamType::kF32,
+        IntrinsicData{semantic::IntrinsicType::kDot, ParamType::kF32,
+                      "metal::dot"},
+        IntrinsicData{semantic::IntrinsicType::kDpdx, ParamType::kF32,
                       "metal::dfdx"},
-        IntrinsicData{semantic::Intrinsic::kDpdxCoarse, ParamType::kF32,
+        IntrinsicData{semantic::IntrinsicType::kDpdxCoarse, ParamType::kF32,
                       "metal::dfdx"},
-        IntrinsicData{semantic::Intrinsic::kDpdxFine, ParamType::kF32,
+        IntrinsicData{semantic::IntrinsicType::kDpdxFine, ParamType::kF32,
                       "metal::dfdx"},
-        IntrinsicData{semantic::Intrinsic::kDpdy, ParamType::kF32,
+        IntrinsicData{semantic::IntrinsicType::kDpdy, ParamType::kF32,
                       "metal::dfdy"},
-        IntrinsicData{semantic::Intrinsic::kDpdyCoarse, ParamType::kF32,
+        IntrinsicData{semantic::IntrinsicType::kDpdyCoarse, ParamType::kF32,
                       "metal::dfdy"},
-        IntrinsicData{semantic::Intrinsic::kDpdyFine, ParamType::kF32,
+        IntrinsicData{semantic::IntrinsicType::kDpdyFine, ParamType::kF32,
                       "metal::dfdy"},
-        IntrinsicData{semantic::Intrinsic::kExp, ParamType::kF32, "metal::exp"},
-        IntrinsicData{semantic::Intrinsic::kExp2, ParamType::kF32,
+        IntrinsicData{semantic::IntrinsicType::kExp, ParamType::kF32,
+                      "metal::exp"},
+        IntrinsicData{semantic::IntrinsicType::kExp2, ParamType::kF32,
                       "metal::exp2"},
-        IntrinsicData{semantic::Intrinsic::kFaceForward, ParamType::kF32,
+        IntrinsicData{semantic::IntrinsicType::kFaceForward, ParamType::kF32,
                       "metal::faceforward"},
-        IntrinsicData{semantic::Intrinsic::kFloor, ParamType::kF32,
+        IntrinsicData{semantic::IntrinsicType::kFloor, ParamType::kF32,
                       "metal::floor"},
-        IntrinsicData{semantic::Intrinsic::kFma, ParamType::kF32, "metal::fma"},
-        IntrinsicData{semantic::Intrinsic::kFract, ParamType::kF32,
+        IntrinsicData{semantic::IntrinsicType::kFma, ParamType::kF32,
+                      "metal::fma"},
+        IntrinsicData{semantic::IntrinsicType::kFract, ParamType::kF32,
                       "metal::fract"},
-        IntrinsicData{semantic::Intrinsic::kFwidth, ParamType::kF32,
+        IntrinsicData{semantic::IntrinsicType::kFwidth, ParamType::kF32,
                       "metal::fwidth"},
-        IntrinsicData{semantic::Intrinsic::kFwidthCoarse, ParamType::kF32,
+        IntrinsicData{semantic::IntrinsicType::kFwidthCoarse, ParamType::kF32,
                       "metal::fwidth"},
-        IntrinsicData{semantic::Intrinsic::kFwidthFine, ParamType::kF32,
+        IntrinsicData{semantic::IntrinsicType::kFwidthFine, ParamType::kF32,
                       "metal::fwidth"},
-        IntrinsicData{semantic::Intrinsic::kInverseSqrt, ParamType::kF32,
+        IntrinsicData{semantic::IntrinsicType::kInverseSqrt, ParamType::kF32,
                       "metal::rsqrt"},
-        IntrinsicData{semantic::Intrinsic::kIsFinite, ParamType::kF32,
+        IntrinsicData{semantic::IntrinsicType::kIsFinite, ParamType::kF32,
                       "metal::isfinite"},
-        IntrinsicData{semantic::Intrinsic::kIsInf, ParamType::kF32,
+        IntrinsicData{semantic::IntrinsicType::kIsInf, ParamType::kF32,
                       "metal::isinf"},
-        IntrinsicData{semantic::Intrinsic::kIsNan, ParamType::kF32,
+        IntrinsicData{semantic::IntrinsicType::kIsNan, ParamType::kF32,
                       "metal::isnan"},
-        IntrinsicData{semantic::Intrinsic::kIsNormal, ParamType::kF32,
+        IntrinsicData{semantic::IntrinsicType::kIsNormal, ParamType::kF32,
                       "metal::isnormal"},
-        IntrinsicData{semantic::Intrinsic::kLdexp, ParamType::kF32,
+        IntrinsicData{semantic::IntrinsicType::kLdexp, ParamType::kF32,
                       "metal::ldexp"},
-        IntrinsicData{semantic::Intrinsic::kLength, ParamType::kF32,
+        IntrinsicData{semantic::IntrinsicType::kLength, ParamType::kF32,
                       "metal::length"},
-        IntrinsicData{semantic::Intrinsic::kLog, ParamType::kF32, "metal::log"},
-        IntrinsicData{semantic::Intrinsic::kLog2, ParamType::kF32,
+        IntrinsicData{semantic::IntrinsicType::kLog, ParamType::kF32,
+                      "metal::log"},
+        IntrinsicData{semantic::IntrinsicType::kLog2, ParamType::kF32,
                       "metal::log2"},
-        IntrinsicData{semantic::Intrinsic::kMax, ParamType::kF32,
+        IntrinsicData{semantic::IntrinsicType::kMax, ParamType::kF32,
                       "metal::fmax"},
-        IntrinsicData{semantic::Intrinsic::kMax, ParamType::kU32, "metal::max"},
-        IntrinsicData{semantic::Intrinsic::kMin, ParamType::kF32,
+        IntrinsicData{semantic::IntrinsicType::kMax, ParamType::kU32,
+                      "metal::max"},
+        IntrinsicData{semantic::IntrinsicType::kMin, ParamType::kF32,
                       "metal::fmin"},
-        IntrinsicData{semantic::Intrinsic::kMin, ParamType::kU32, "metal::min"},
-        IntrinsicData{semantic::Intrinsic::kNormalize, ParamType::kF32,
+        IntrinsicData{semantic::IntrinsicType::kMin, ParamType::kU32,
+                      "metal::min"},
+        IntrinsicData{semantic::IntrinsicType::kNormalize, ParamType::kF32,
                       "metal::normalize"},
-        IntrinsicData{semantic::Intrinsic::kPack4x8Snorm, ParamType::kF32,
+        IntrinsicData{semantic::IntrinsicType::kPack4x8Snorm, ParamType::kF32,
                       "metal::pack_float_to_snorm4x8"},
-        IntrinsicData{semantic::Intrinsic::kPack4x8Unorm, ParamType::kF32,
+        IntrinsicData{semantic::IntrinsicType::kPack4x8Unorm, ParamType::kF32,
                       "metal::pack_float_to_unorm4x8"},
-        IntrinsicData{semantic::Intrinsic::kPack2x16Snorm, ParamType::kF32,
+        IntrinsicData{semantic::IntrinsicType::kPack2x16Snorm, ParamType::kF32,
                       "metal::pack_float_to_snorm2x16"},
-        IntrinsicData{semantic::Intrinsic::kPack2x16Unorm, ParamType::kF32,
+        IntrinsicData{semantic::IntrinsicType::kPack2x16Unorm, ParamType::kF32,
                       "metal::pack_float_to_unorm2x16"},
-        IntrinsicData{semantic::Intrinsic::kPow, ParamType::kF32, "metal::pow"},
-        IntrinsicData{semantic::Intrinsic::kReflect, ParamType::kF32,
+        IntrinsicData{semantic::IntrinsicType::kPow, ParamType::kF32,
+                      "metal::pow"},
+        IntrinsicData{semantic::IntrinsicType::kReflect, ParamType::kF32,
                       "metal::reflect"},
-        IntrinsicData{semantic::Intrinsic::kReverseBits, ParamType::kU32,
+        IntrinsicData{semantic::IntrinsicType::kReverseBits, ParamType::kU32,
                       "metal::reverse_bits"},
-        IntrinsicData{semantic::Intrinsic::kRound, ParamType::kU32,
+        IntrinsicData{semantic::IntrinsicType::kRound, ParamType::kU32,
                       "metal::round"},
-        IntrinsicData{semantic::Intrinsic::kSelect, ParamType::kF32,
+        IntrinsicData{semantic::IntrinsicType::kSelect, ParamType::kF32,
                       "metal::select"},
-        IntrinsicData{semantic::Intrinsic::kSign, ParamType::kF32,
+        IntrinsicData{semantic::IntrinsicType::kSign, ParamType::kF32,
                       "metal::sign"},
-        IntrinsicData{semantic::Intrinsic::kSin, ParamType::kF32, "metal::sin"},
-        IntrinsicData{semantic::Intrinsic::kSinh, ParamType::kF32,
+        IntrinsicData{semantic::IntrinsicType::kSin, ParamType::kF32,
+                      "metal::sin"},
+        IntrinsicData{semantic::IntrinsicType::kSinh, ParamType::kF32,
                       "metal::sinh"},
-        IntrinsicData{semantic::Intrinsic::kSmoothStep, ParamType::kF32,
+        IntrinsicData{semantic::IntrinsicType::kSmoothStep, ParamType::kF32,
                       "metal::smoothstep"},
-        IntrinsicData{semantic::Intrinsic::kSqrt, ParamType::kF32,
+        IntrinsicData{semantic::IntrinsicType::kSqrt, ParamType::kF32,
                       "metal::sqrt"},
-        IntrinsicData{semantic::Intrinsic::kStep, ParamType::kF32,
+        IntrinsicData{semantic::IntrinsicType::kStep, ParamType::kF32,
                       "metal::step"},
-        IntrinsicData{semantic::Intrinsic::kTan, ParamType::kF32, "metal::tan"},
-        IntrinsicData{semantic::Intrinsic::kTanh, ParamType::kF32,
+        IntrinsicData{semantic::IntrinsicType::kTan, ParamType::kF32,
+                      "metal::tan"},
+        IntrinsicData{semantic::IntrinsicType::kTanh, ParamType::kF32,
                       "metal::tanh"},
-        IntrinsicData{semantic::Intrinsic::kTrunc, ParamType::kF32,
+        IntrinsicData{semantic::IntrinsicType::kTrunc, ParamType::kF32,
                       "metal::trunc"}));
 
 TEST_F(MslGeneratorImplTest, Intrinsic_Call) {

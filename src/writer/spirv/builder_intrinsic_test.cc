@@ -16,6 +16,7 @@
 
 #include "gtest/gtest.h"
 #include "src/ast/call_expression.h"
+#include "src/ast/call_statement.h"
 #include "src/ast/float_literal.h"
 #include "src/ast/identifier_expression.h"
 #include "src/ast/intrinsic_texture_helper_test.h"
@@ -1278,6 +1279,57 @@ OpFunctionEnd
 INSTANTIATE_TEST_SUITE_P(IntrinsicBuilderTest,
                          Intrinsic_Builtin_ThreeParam_Uint_Test,
                          testing::Values(IntrinsicData{"clamp", "UClamp"}));
+
+using Intrinsic_Builtin_F32_In_Out =
+    IntrinsicBuilderTestWithParam<IntrinsicData>;
+TEST_P(Intrinsic_Builtin_F32_In_Out,
+       DISABLED_Call_Vector) {  // TODO(bclayton): Fix in progress
+  auto param = GetParam();
+
+  auto* out = Var("out", ast::StorageClass::kFunction, ty.vec2<f32>());
+  auto* expr = Call(param.name, vec2<f32>(1.0f, 2.0f), "out");
+  Func("a_func", ast::VariableList{}, ty.void_(),
+       ast::StatementList{
+           create<ast::VariableDeclStatement>(out),
+           create<ast::CallStatement>(expr),
+       },
+       ast::FunctionDecorationList{});
+
+  spirv::Builder& b = Build();
+
+  ASSERT_TRUE(b.Build()) << b.error();
+  auto got = DumpBuilder(b);
+  auto expect = R"(OpCapability Shader
+%11 = OpExtInstImport "GLSL.std.450"
+OpMemoryModel Logical GLSL450
+OpName %3 "a_func"
+OpName %5 "out"
+%2 = OpTypeVoid
+%1 = OpTypeFunction %2
+%8 = OpTypeFloat 32
+%7 = OpTypeVector %8 2
+%6 = OpTypePointer Function %7
+%9 = OpConstantNull %7
+%12 = OpConstant %8 1
+%13 = OpConstant %8 2
+%14 = OpConstantComposite %7 %12 %13
+%3 = OpFunction %2 None %1
+%4 = OpLabel
+%5 = OpVariable %6 Function %9
+%15 = OpLoad %7 %5
+%10 = OpExtInst %7 %11 )" +
+                param.op + R"( %14 %15
+OpReturn
+OpFunctionEnd
+)";
+
+  EXPECT_EQ(expect, got);
+
+  Validate(b);
+}
+INSTANTIATE_TEST_SUITE_P(IntrinsicBuilderTest,
+                         Intrinsic_Builtin_F32_In_Out,
+                         testing::Values(IntrinsicData{"modf", "Modf"}));
 
 TEST_F(IntrinsicBuilderTest, Call_Determinant) {
   auto* var = Global("var", ast::StorageClass::kPrivate, ty.mat3x3<f32>());

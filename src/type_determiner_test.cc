@@ -75,6 +75,8 @@
 namespace tint {
 namespace {
 
+using IntrinsicType = semantic::IntrinsicType;
+
 class FakeStmt : public ast::Statement {
  public:
   explicit FakeStmt(Source source) : ast::Statement(source) {}
@@ -1254,9 +1256,11 @@ TEST_P(IntrinsicDerivativeTest, MissingParam) {
 
   EXPECT_FALSE(td()->Determine());
 
-  EXPECT_EQ(td()->error(),
-            "missing parameter 0 required for type determination in builtin " +
-                std::string(name));
+  EXPECT_EQ(td()->error(), "no matching call to " + name +
+                               "()\n\n"
+                               "2 candidate functions:\n  " +
+                               name + "(f32) -> f32\n  " + name +
+                               "(vecN<f32>) -> vecN<f32>\n");
 }
 
 INSTANTIATE_TEST_SUITE_P(TypeDeterminerTest,
@@ -1330,7 +1334,11 @@ TEST_P(Intrinsic_FloatMethod, MissingParam) {
 
   EXPECT_FALSE(td()->Determine());
 
-  EXPECT_EQ(td()->error(), "incorrect number of parameters for " + name);
+  EXPECT_EQ(td()->error(), "no matching call to " + name +
+                               "()\n\n"
+                               "2 candidate functions:\n  " +
+                               name + "(f32) -> bool\n  " + name +
+                               "(vecN<f32>) -> vecN<bool>\n");
 }
 
 TEST_P(Intrinsic_FloatMethod, TooManyParams) {
@@ -1343,7 +1351,11 @@ TEST_P(Intrinsic_FloatMethod, TooManyParams) {
 
   EXPECT_FALSE(td()->Determine());
 
-  EXPECT_EQ(td()->error(), "incorrect number of parameters for " + name);
+  EXPECT_EQ(td()->error(), "no matching call to " + name +
+                               "(f32, f32)\n\n"
+                               "2 candidate functions:\n  " +
+                               name + "(f32) -> bool\n  " + name +
+                               "(vecN<f32>) -> vecN<bool>\n");
 }
 INSTANTIATE_TEST_SUITE_P(
     TypeDeterminerTest,
@@ -1555,9 +1567,13 @@ TEST_F(TypeDeterminerTest, Intrinsic_Select_NoParams) {
 
   EXPECT_FALSE(td()->Determine());
 
-  EXPECT_EQ(
-      td()->error(),
-      "missing parameter 0 required for type determination in builtin select");
+  EXPECT_EQ(td()->error(),
+            R"(no matching call to select()
+
+2 candidate functions:
+  select(T, T, bool) -> T  where: T is scalar
+  select(vecN<T>, vecN<T>, vecN<bool>) -> vecN<T>  where: T is scalar
+)");
 }
 
 using UnaryOpExpressionTest = TypeDeterminerTestWithParam<ast::UnaryOp>;
@@ -1618,7 +1634,7 @@ TEST_F(TypeDeterminerTest, StorageClass_NonFunctionClassError) {
 
 struct IntrinsicData {
   const char* name;
-  semantic::Intrinsic intrinsic;
+  IntrinsicType intrinsic;
 };
 inline std::ostream& operator<<(std::ostream& out, IntrinsicData data) {
   out << data.name;
@@ -1628,103 +1644,99 @@ using IntrinsicDataTest = TypeDeterminerTestWithParam<IntrinsicData>;
 TEST_P(IntrinsicDataTest, Lookup) {
   auto param = GetParam();
 
-  EXPECT_EQ(TypeDeterminer::MatchIntrinsic(param.name), param.intrinsic);
+  EXPECT_EQ(TypeDeterminer::MatchIntrinsicType(param.name), param.intrinsic);
 }
 INSTANTIATE_TEST_SUITE_P(
     TypeDeterminerTest,
     IntrinsicDataTest,
     testing::Values(
-        IntrinsicData{"abs", semantic::Intrinsic::kAbs},
-        IntrinsicData{"acos", semantic::Intrinsic::kAcos},
-        IntrinsicData{"all", semantic::Intrinsic::kAll},
-        IntrinsicData{"any", semantic::Intrinsic::kAny},
-        IntrinsicData{"arrayLength", semantic::Intrinsic::kArrayLength},
-        IntrinsicData{"asin", semantic::Intrinsic::kAsin},
-        IntrinsicData{"atan", semantic::Intrinsic::kAtan},
-        IntrinsicData{"atan2", semantic::Intrinsic::kAtan2},
-        IntrinsicData{"ceil", semantic::Intrinsic::kCeil},
-        IntrinsicData{"clamp", semantic::Intrinsic::kClamp},
-        IntrinsicData{"cos", semantic::Intrinsic::kCos},
-        IntrinsicData{"cosh", semantic::Intrinsic::kCosh},
-        IntrinsicData{"countOneBits", semantic::Intrinsic::kCountOneBits},
-        IntrinsicData{"cross", semantic::Intrinsic::kCross},
-        IntrinsicData{"determinant", semantic::Intrinsic::kDeterminant},
-        IntrinsicData{"distance", semantic::Intrinsic::kDistance},
-        IntrinsicData{"dot", semantic::Intrinsic::kDot},
-        IntrinsicData{"dpdx", semantic::Intrinsic::kDpdx},
-        IntrinsicData{"dpdxCoarse", semantic::Intrinsic::kDpdxCoarse},
-        IntrinsicData{"dpdxFine", semantic::Intrinsic::kDpdxFine},
-        IntrinsicData{"dpdy", semantic::Intrinsic::kDpdy},
-        IntrinsicData{"dpdyCoarse", semantic::Intrinsic::kDpdyCoarse},
-        IntrinsicData{"dpdyFine", semantic::Intrinsic::kDpdyFine},
-        IntrinsicData{"exp", semantic::Intrinsic::kExp},
-        IntrinsicData{"exp2", semantic::Intrinsic::kExp2},
-        IntrinsicData{"faceForward", semantic::Intrinsic::kFaceForward},
-        IntrinsicData{"floor", semantic::Intrinsic::kFloor},
-        IntrinsicData{"fma", semantic::Intrinsic::kFma},
-        IntrinsicData{"fract", semantic::Intrinsic::kFract},
-        IntrinsicData{"frexp", semantic::Intrinsic::kFrexp},
-        IntrinsicData{"fwidth", semantic::Intrinsic::kFwidth},
-        IntrinsicData{"fwidthCoarse", semantic::Intrinsic::kFwidthCoarse},
-        IntrinsicData{"fwidthFine", semantic::Intrinsic::kFwidthFine},
-        IntrinsicData{"inverseSqrt", semantic::Intrinsic::kInverseSqrt},
-        IntrinsicData{"isFinite", semantic::Intrinsic::kIsFinite},
-        IntrinsicData{"isInf", semantic::Intrinsic::kIsInf},
-        IntrinsicData{"isNan", semantic::Intrinsic::kIsNan},
-        IntrinsicData{"isNormal", semantic::Intrinsic::kIsNormal},
-        IntrinsicData{"ldexp", semantic::Intrinsic::kLdexp},
-        IntrinsicData{"length", semantic::Intrinsic::kLength},
-        IntrinsicData{"log", semantic::Intrinsic::kLog},
-        IntrinsicData{"log2", semantic::Intrinsic::kLog2},
-        IntrinsicData{"max", semantic::Intrinsic::kMax},
-        IntrinsicData{"min", semantic::Intrinsic::kMin},
-        IntrinsicData{"mix", semantic::Intrinsic::kMix},
-        IntrinsicData{"modf", semantic::Intrinsic::kModf},
-        IntrinsicData{"normalize", semantic::Intrinsic::kNormalize},
-        IntrinsicData{"pow", semantic::Intrinsic::kPow},
-        IntrinsicData{"reflect", semantic::Intrinsic::kReflect},
-        IntrinsicData{"reverseBits", semantic::Intrinsic::kReverseBits},
-        IntrinsicData{"round", semantic::Intrinsic::kRound},
-        IntrinsicData{"select", semantic::Intrinsic::kSelect},
-        IntrinsicData{"sign", semantic::Intrinsic::kSign},
-        IntrinsicData{"sin", semantic::Intrinsic::kSin},
-        IntrinsicData{"sinh", semantic::Intrinsic::kSinh},
-        IntrinsicData{"smoothStep", semantic::Intrinsic::kSmoothStep},
-        IntrinsicData{"sqrt", semantic::Intrinsic::kSqrt},
-        IntrinsicData{"step", semantic::Intrinsic::kStep},
-        IntrinsicData{"tan", semantic::Intrinsic::kTan},
-        IntrinsicData{"tanh", semantic::Intrinsic::kTanh},
-        IntrinsicData{"textureDimensions",
-                      semantic::Intrinsic::kTextureDimensions},
-        IntrinsicData{"textureLoad", semantic::Intrinsic::kTextureLoad},
-        IntrinsicData{"textureNumLayers",
-                      semantic::Intrinsic::kTextureNumLayers},
-        IntrinsicData{"textureNumLevels",
-                      semantic::Intrinsic::kTextureNumLevels},
-        IntrinsicData{"textureNumSamples",
-                      semantic::Intrinsic::kTextureNumSamples},
-        IntrinsicData{"textureSample", semantic::Intrinsic::kTextureSample},
-        IntrinsicData{"textureSampleBias",
-                      semantic::Intrinsic::kTextureSampleBias},
+        IntrinsicData{"abs", IntrinsicType::kAbs},
+        IntrinsicData{"acos", IntrinsicType::kAcos},
+        IntrinsicData{"all", IntrinsicType::kAll},
+        IntrinsicData{"any", IntrinsicType::kAny},
+        IntrinsicData{"arrayLength", IntrinsicType::kArrayLength},
+        IntrinsicData{"asin", IntrinsicType::kAsin},
+        IntrinsicData{"atan", IntrinsicType::kAtan},
+        IntrinsicData{"atan2", IntrinsicType::kAtan2},
+        IntrinsicData{"ceil", IntrinsicType::kCeil},
+        IntrinsicData{"clamp", IntrinsicType::kClamp},
+        IntrinsicData{"cos", IntrinsicType::kCos},
+        IntrinsicData{"cosh", IntrinsicType::kCosh},
+        IntrinsicData{"countOneBits", IntrinsicType::kCountOneBits},
+        IntrinsicData{"cross", IntrinsicType::kCross},
+        IntrinsicData{"determinant", IntrinsicType::kDeterminant},
+        IntrinsicData{"distance", IntrinsicType::kDistance},
+        IntrinsicData{"dot", IntrinsicType::kDot},
+        IntrinsicData{"dpdx", IntrinsicType::kDpdx},
+        IntrinsicData{"dpdxCoarse", IntrinsicType::kDpdxCoarse},
+        IntrinsicData{"dpdxFine", IntrinsicType::kDpdxFine},
+        IntrinsicData{"dpdy", IntrinsicType::kDpdy},
+        IntrinsicData{"dpdyCoarse", IntrinsicType::kDpdyCoarse},
+        IntrinsicData{"dpdyFine", IntrinsicType::kDpdyFine},
+        IntrinsicData{"exp", IntrinsicType::kExp},
+        IntrinsicData{"exp2", IntrinsicType::kExp2},
+        IntrinsicData{"faceForward", IntrinsicType::kFaceForward},
+        IntrinsicData{"floor", IntrinsicType::kFloor},
+        IntrinsicData{"fma", IntrinsicType::kFma},
+        IntrinsicData{"fract", IntrinsicType::kFract},
+        IntrinsicData{"frexp", IntrinsicType::kFrexp},
+        IntrinsicData{"fwidth", IntrinsicType::kFwidth},
+        IntrinsicData{"fwidthCoarse", IntrinsicType::kFwidthCoarse},
+        IntrinsicData{"fwidthFine", IntrinsicType::kFwidthFine},
+        IntrinsicData{"inverseSqrt", IntrinsicType::kInverseSqrt},
+        IntrinsicData{"isFinite", IntrinsicType::kIsFinite},
+        IntrinsicData{"isInf", IntrinsicType::kIsInf},
+        IntrinsicData{"isNan", IntrinsicType::kIsNan},
+        IntrinsicData{"isNormal", IntrinsicType::kIsNormal},
+        IntrinsicData{"ldexp", IntrinsicType::kLdexp},
+        IntrinsicData{"length", IntrinsicType::kLength},
+        IntrinsicData{"log", IntrinsicType::kLog},
+        IntrinsicData{"log2", IntrinsicType::kLog2},
+        IntrinsicData{"max", IntrinsicType::kMax},
+        IntrinsicData{"min", IntrinsicType::kMin},
+        IntrinsicData{"mix", IntrinsicType::kMix},
+        IntrinsicData{"modf", IntrinsicType::kModf},
+        IntrinsicData{"normalize", IntrinsicType::kNormalize},
+        IntrinsicData{"pow", IntrinsicType::kPow},
+        IntrinsicData{"reflect", IntrinsicType::kReflect},
+        IntrinsicData{"reverseBits", IntrinsicType::kReverseBits},
+        IntrinsicData{"round", IntrinsicType::kRound},
+        IntrinsicData{"select", IntrinsicType::kSelect},
+        IntrinsicData{"sign", IntrinsicType::kSign},
+        IntrinsicData{"sin", IntrinsicType::kSin},
+        IntrinsicData{"sinh", IntrinsicType::kSinh},
+        IntrinsicData{"smoothStep", IntrinsicType::kSmoothStep},
+        IntrinsicData{"sqrt", IntrinsicType::kSqrt},
+        IntrinsicData{"step", IntrinsicType::kStep},
+        IntrinsicData{"tan", IntrinsicType::kTan},
+        IntrinsicData{"tanh", IntrinsicType::kTanh},
+        IntrinsicData{"textureDimensions", IntrinsicType::kTextureDimensions},
+        IntrinsicData{"textureLoad", IntrinsicType::kTextureLoad},
+        IntrinsicData{"textureNumLayers", IntrinsicType::kTextureNumLayers},
+        IntrinsicData{"textureNumLevels", IntrinsicType::kTextureNumLevels},
+        IntrinsicData{"textureNumSamples", IntrinsicType::kTextureNumSamples},
+        IntrinsicData{"textureSample", IntrinsicType::kTextureSample},
+        IntrinsicData{"textureSampleBias", IntrinsicType::kTextureSampleBias},
         IntrinsicData{"textureSampleCompare",
-                      semantic::Intrinsic::kTextureSampleCompare},
-        IntrinsicData{"textureSampleGrad",
-                      semantic::Intrinsic::kTextureSampleGrad},
-        IntrinsicData{"textureSampleLevel",
-                      semantic::Intrinsic::kTextureSampleLevel},
-        IntrinsicData{"trunc", semantic::Intrinsic::kTrunc}));
+                      IntrinsicType::kTextureSampleCompare},
+        IntrinsicData{"textureSampleGrad", IntrinsicType::kTextureSampleGrad},
+        IntrinsicData{"textureSampleLevel", IntrinsicType::kTextureSampleLevel},
+        IntrinsicData{"trunc", IntrinsicType::kTrunc}));
 
 TEST_F(TypeDeterminerTest, MatchIntrinsicNoMatch) {
-  EXPECT_EQ(TypeDeterminer::MatchIntrinsic("not_intrinsic"),
-            semantic::Intrinsic::kNone);
+  EXPECT_EQ(TypeDeterminer::MatchIntrinsicType("not_intrinsic"),
+            IntrinsicType::kNone);
 }
 
 using ImportData_DataPackingTest = TypeDeterminerTestWithParam<IntrinsicData>;
 TEST_P(ImportData_DataPackingTest, InferType) {
   auto param = GetParam();
 
-  auto* ident = Expr(param.name);
-  auto* call = Call(ident);
+  bool pack4 = param.intrinsic == IntrinsicType::kPack4x8Snorm ||
+               param.intrinsic == IntrinsicType::kPack4x8Unorm;
+
+  auto* call = pack4 ? Call(param.name, vec4<f32>(1.f, 2.f, 3.f, 4.f))
+                     : Call(param.name, vec2<f32>(1.f, 2.f));
   WrapInFunction(call);
 
   EXPECT_TRUE(td()->Determine()) << td()->error();
@@ -1736,18 +1748,17 @@ INSTANTIATE_TEST_SUITE_P(
     TypeDeterminerTest,
     ImportData_DataPackingTest,
     testing::Values(
-        IntrinsicData{"pack4x8snorm", semantic::Intrinsic::kPack4x8Snorm},
-        IntrinsicData{"pack4x8unorm", semantic::Intrinsic::kPack4x8Unorm},
-        IntrinsicData{"pack2x16snorm", semantic::Intrinsic::kPack2x16Snorm},
-        IntrinsicData{"pack2x16unorm", semantic::Intrinsic::kPack2x16Unorm},
-        IntrinsicData{"pack2x16float", semantic::Intrinsic::kPack2x16Float}));
+        IntrinsicData{"pack4x8snorm", IntrinsicType::kPack4x8Snorm},
+        IntrinsicData{"pack4x8unorm", IntrinsicType::kPack4x8Unorm},
+        IntrinsicData{"pack2x16snorm", IntrinsicType::kPack2x16Snorm},
+        IntrinsicData{"pack2x16unorm", IntrinsicType::kPack2x16Unorm},
+        IntrinsicData{"pack2x16float", IntrinsicType::kPack2x16Float}));
 
 using ImportData_SingleParamTest = TypeDeterminerTestWithParam<IntrinsicData>;
 TEST_P(ImportData_SingleParamTest, Scalar) {
   auto param = GetParam();
 
-  auto* ident = Expr(param.name);
-  auto* call = Call(ident, 1.f);
+  auto* call = Call(param.name, 1.f);
   WrapInFunction(call);
 
   EXPECT_TRUE(td()->Determine()) << td()->error();
@@ -1759,8 +1770,7 @@ TEST_P(ImportData_SingleParamTest, Scalar) {
 TEST_P(ImportData_SingleParamTest, Vector) {
   auto param = GetParam();
 
-  auto* ident = Expr(param.name);
-  auto* call = Call(ident, vec3<f32>(1.0f, 1.0f, 3.0f));
+  auto* call = Call(param.name, vec3<f32>(1.0f, 1.0f, 3.0f));
   WrapInFunction(call);
 
   EXPECT_TRUE(td()->Determine()) << td()->error();
@@ -1778,45 +1788,45 @@ TEST_P(ImportData_SingleParamTest, Error_NoParams) {
 
   EXPECT_FALSE(td()->Determine());
 
-  EXPECT_EQ(td()->error(),
-            "missing parameter 0 required for type determination in builtin " +
-                std::string(param.name));
+  EXPECT_EQ(td()->error(), "no matching call to " + std::string(param.name) +
+                               "()\n\n"
+                               "2 candidate functions:\n  " +
+                               std::string(param.name) + "(f32) -> f32\n  " +
+                               std::string(param.name) +
+                               "(vecN<f32>) -> vecN<f32>\n");
 }
 
 INSTANTIATE_TEST_SUITE_P(
     TypeDeterminerTest,
     ImportData_SingleParamTest,
-    testing::Values(IntrinsicData{"acos", semantic::Intrinsic::kAcos},
-                    IntrinsicData{"asin", semantic::Intrinsic::kAsin},
-                    IntrinsicData{"atan", semantic::Intrinsic::kAtan},
-                    IntrinsicData{"ceil", semantic::Intrinsic::kCeil},
-                    IntrinsicData{"cos", semantic::Intrinsic::kCos},
-                    IntrinsicData{"cosh", semantic::Intrinsic::kCosh},
-                    IntrinsicData{"exp", semantic::Intrinsic::kExp},
-                    IntrinsicData{"exp2", semantic::Intrinsic::kExp2},
-                    IntrinsicData{"floor", semantic::Intrinsic::kFloor},
-                    IntrinsicData{"fract", semantic::Intrinsic::kFract},
-                    IntrinsicData{"inverseSqrt",
-                                  semantic::Intrinsic::kInverseSqrt},
-                    IntrinsicData{"log", semantic::Intrinsic::kLog},
-                    IntrinsicData{"log2", semantic::Intrinsic::kLog2},
-                    IntrinsicData{"normalize", semantic::Intrinsic::kNormalize},
-                    IntrinsicData{"round", semantic::Intrinsic::kRound},
-                    IntrinsicData{"sign", semantic::Intrinsic::kSign},
-                    IntrinsicData{"sin", semantic::Intrinsic::kSin},
-                    IntrinsicData{"sinh", semantic::Intrinsic::kSinh},
-                    IntrinsicData{"sqrt", semantic::Intrinsic::kSqrt},
-                    IntrinsicData{"tan", semantic::Intrinsic::kTan},
-                    IntrinsicData{"tanh", semantic::Intrinsic::kTanh},
-                    IntrinsicData{"trunc", semantic::Intrinsic::kTrunc}));
+    testing::Values(IntrinsicData{"acos", IntrinsicType::kAcos},
+                    IntrinsicData{"asin", IntrinsicType::kAsin},
+                    IntrinsicData{"atan", IntrinsicType::kAtan},
+                    IntrinsicData{"ceil", IntrinsicType::kCeil},
+                    IntrinsicData{"cos", IntrinsicType::kCos},
+                    IntrinsicData{"cosh", IntrinsicType::kCosh},
+                    IntrinsicData{"exp", IntrinsicType::kExp},
+                    IntrinsicData{"exp2", IntrinsicType::kExp2},
+                    IntrinsicData{"floor", IntrinsicType::kFloor},
+                    IntrinsicData{"fract", IntrinsicType::kFract},
+                    IntrinsicData{"inverseSqrt", IntrinsicType::kInverseSqrt},
+                    IntrinsicData{"log", IntrinsicType::kLog},
+                    IntrinsicData{"log2", IntrinsicType::kLog2},
+                    IntrinsicData{"round", IntrinsicType::kRound},
+                    IntrinsicData{"sign", IntrinsicType::kSign},
+                    IntrinsicData{"sin", IntrinsicType::kSin},
+                    IntrinsicData{"sinh", IntrinsicType::kSinh},
+                    IntrinsicData{"sqrt", IntrinsicType::kSqrt},
+                    IntrinsicData{"tan", IntrinsicType::kTan},
+                    IntrinsicData{"tanh", IntrinsicType::kTanh},
+                    IntrinsicData{"trunc", IntrinsicType::kTrunc}));
 
 using ImportData_SingleParam_FloatOrInt_Test =
     TypeDeterminerTestWithParam<IntrinsicData>;
 TEST_P(ImportData_SingleParam_FloatOrInt_Test, Float_Scalar) {
   auto param = GetParam();
 
-  auto* ident = Expr(param.name);
-  auto* call = Call(ident, 1.f);
+  auto* call = Call(param.name, 1.f);
   WrapInFunction(call);
 
   EXPECT_TRUE(td()->Determine()) << td()->error();
@@ -1828,8 +1838,7 @@ TEST_P(ImportData_SingleParam_FloatOrInt_Test, Float_Scalar) {
 TEST_P(ImportData_SingleParam_FloatOrInt_Test, Float_Vector) {
   auto param = GetParam();
 
-  auto* ident = Expr(param.name);
-  auto* call = Call(ident, vec3<f32>(1.0f, 1.0f, 3.0f));
+  auto* call = Call(param.name, vec3<f32>(1.0f, 1.0f, 3.0f));
   WrapInFunction(call);
 
   EXPECT_TRUE(td()->Determine()) << td()->error();
@@ -1842,8 +1851,7 @@ TEST_P(ImportData_SingleParam_FloatOrInt_Test, Float_Vector) {
 TEST_P(ImportData_SingleParam_FloatOrInt_Test, Sint_Scalar) {
   auto param = GetParam();
 
-  auto* ident = Expr(param.name);
-  auto* call = Call(ident, -1);
+  auto* call = Call(param.name, -1);
   WrapInFunction(call);
 
   EXPECT_TRUE(td()->Determine()) << td()->error();
@@ -1863,8 +1871,7 @@ TEST_P(ImportData_SingleParam_FloatOrInt_Test, Sint_Vector) {
   ast::ExpressionList params;
   params.push_back(vec3<i32>(vals));
 
-  auto* ident = Expr(param.name);
-  auto* call = Call(ident, params);
+  auto* call = Call(param.name, params);
   WrapInFunction(call);
 
   EXPECT_TRUE(td()->Determine()) << td()->error();
@@ -1880,8 +1887,7 @@ TEST_P(ImportData_SingleParam_FloatOrInt_Test, Uint_Scalar) {
   ast::ExpressionList params;
   params.push_back(Expr(1u));
 
-  auto* ident = Expr(param.name);
-  auto* call = Call(ident, params);
+  auto* call = Call(param.name, params);
   WrapInFunction(call);
 
   EXPECT_TRUE(td()->Determine()) << td()->error();
@@ -1893,8 +1899,7 @@ TEST_P(ImportData_SingleParam_FloatOrInt_Test, Uint_Scalar) {
 TEST_P(ImportData_SingleParam_FloatOrInt_Test, Uint_Vector) {
   auto param = GetParam();
 
-  auto* ident = Expr(param.name);
-  auto* call = Call(ident, vec3<u32>(1u, 1u, 3u));
+  auto* call = Call(param.name, vec3<u32>(1u, 1u, 3u));
   WrapInFunction(call);
 
   EXPECT_TRUE(td()->Determine()) << td()->error();
@@ -1913,19 +1918,22 @@ TEST_P(ImportData_SingleParam_FloatOrInt_Test, Error_NoParams) {
   EXPECT_FALSE(td()->Determine());
 
   EXPECT_EQ(td()->error(),
-            "missing parameter 0 required for type determination in builtin " +
-                std::string(param.name));
+            "no matching call to " + std::string(param.name) +
+                "()\n\n"
+                "2 candidate functions:\n  " +
+                std::string(param.name) +
+                "(T) -> T  where: T is f32, i32 or u32\n  " +
+                std::string(param.name) +
+                "(vecN<T>) -> vecN<T>  where: T is f32, i32 or u32\n");
 }
 
 INSTANTIATE_TEST_SUITE_P(TypeDeterminerTest,
                          ImportData_SingleParam_FloatOrInt_Test,
-                         testing::Values(IntrinsicData{
-                             "abs", semantic::Intrinsic::kAbs}));
+                         testing::Values(IntrinsicData{"abs",
+                                                       IntrinsicType::kAbs}));
 
 TEST_F(TypeDeterminerTest, ImportData_Length_Scalar) {
-  auto* ident = Expr("length");
-
-  auto* call = Call(ident, 1.f);
+  auto* call = Call("length", 1.f);
   WrapInFunction(call);
 
   EXPECT_TRUE(td()->Determine()) << td()->error();
@@ -1938,9 +1946,7 @@ TEST_F(TypeDeterminerTest, ImportData_Length_FloatVector) {
   ast::ExpressionList params;
   params.push_back(vec3<f32>(1.0f, 1.0f, 3.0f));
 
-  auto* ident = Expr("length");
-
-  auto* call = Call(ident, params);
+  auto* call = Call("length", params);
   WrapInFunction(call);
 
   EXPECT_TRUE(td()->Determine()) << td()->error();
@@ -1953,8 +1959,7 @@ using ImportData_TwoParamTest = TypeDeterminerTestWithParam<IntrinsicData>;
 TEST_P(ImportData_TwoParamTest, Scalar) {
   auto param = GetParam();
 
-  auto* ident = Expr(param.name);
-  auto* call = Call(ident, 1.f, 1.f);
+  auto* call = Call(param.name, 1.f, 1.f);
   WrapInFunction(call);
 
   EXPECT_TRUE(td()->Determine()) << td()->error();
@@ -1985,22 +1990,24 @@ TEST_P(ImportData_TwoParamTest, Error_NoParams) {
 
   EXPECT_FALSE(td()->Determine());
 
-  EXPECT_EQ(td()->error(),
-            "missing parameter 0 required for type determination in builtin " +
-                std::string(param.name));
+  EXPECT_EQ(td()->error(), "no matching call to " + std::string(param.name) +
+                               "()\n\n"
+                               "2 candidate functions:\n  " +
+                               std::string(param.name) +
+                               "(f32, f32) -> f32\n  " +
+                               std::string(param.name) +
+                               "(vecN<f32>, vecN<f32>) -> vecN<f32>\n");
 }
 INSTANTIATE_TEST_SUITE_P(
     TypeDeterminerTest,
     ImportData_TwoParamTest,
-    testing::Values(IntrinsicData{"atan2", semantic::Intrinsic::kAtan2},
-                    IntrinsicData{"pow", semantic::Intrinsic::kPow},
-                    IntrinsicData{"step", semantic::Intrinsic::kStep},
-                    IntrinsicData{"reflect", semantic::Intrinsic::kReflect}));
+    testing::Values(IntrinsicData{"atan2", IntrinsicType::kAtan2},
+                    IntrinsicData{"pow", IntrinsicType::kPow},
+                    IntrinsicData{"step", IntrinsicType::kStep},
+                    IntrinsicData{"reflect", IntrinsicType::kReflect}));
 
 TEST_F(TypeDeterminerTest, ImportData_Distance_Scalar) {
-  auto* ident = Expr("distance");
-
-  auto* call = Call(ident, 1.f, 1.f);
+  auto* call = Call("distance", 1.f, 1.f);
   WrapInFunction(call);
 
   EXPECT_TRUE(td()->Determine()) << td()->error();
@@ -2010,10 +2017,8 @@ TEST_F(TypeDeterminerTest, ImportData_Distance_Scalar) {
 }
 
 TEST_F(TypeDeterminerTest, ImportData_Distance_Vector) {
-  auto* ident = Expr("distance");
-
-  auto* call =
-      Call(ident, vec3<f32>(1.0f, 1.0f, 3.0f), vec3<f32>(1.0f, 1.0f, 3.0f));
+  auto* call = Call("distance", vec3<f32>(1.0f, 1.0f, 3.0f),
+                    vec3<f32>(1.0f, 1.0f, 3.0f));
   WrapInFunction(call);
 
   EXPECT_TRUE(td()->Determine()) << td()->error();
@@ -2023,10 +2028,8 @@ TEST_F(TypeDeterminerTest, ImportData_Distance_Vector) {
 }
 
 TEST_F(TypeDeterminerTest, ImportData_Cross) {
-  auto* ident = Expr("cross");
-
   auto* call =
-      Call(ident, vec3<f32>(1.0f, 1.0f, 3.0f), vec3<f32>(1.0f, 1.0f, 3.0f));
+      Call("cross", vec3<f32>(1.0f, 1.0f, 3.0f), vec3<f32>(1.0f, 1.0f, 3.0f));
   WrapInFunction(call);
 
   EXPECT_TRUE(td()->Determine()) << td()->error();
@@ -2036,10 +2039,21 @@ TEST_F(TypeDeterminerTest, ImportData_Cross) {
   EXPECT_EQ(TypeOf(call)->As<type::Vector>()->size(), 3u);
 }
 
-TEST_F(TypeDeterminerTest, ImportData_Cross_AutoType) {
-  auto* ident = Expr("cross");
+TEST_F(TypeDeterminerTest, ImportData_Cross_NoArgs) {
+  auto* call = Call("cross");
+  WrapInFunction(call);
 
-  auto* call = Call(ident);
+  EXPECT_FALSE(td()->Determine());
+
+  EXPECT_EQ(td()->error(), R"(no matching call to cross()
+
+1 candidate function:
+  cross(vec3<f32>, vec3<f32>) -> vec3<f32>
+)");
+}
+
+TEST_F(TypeDeterminerTest, ImportData_Normalize) {
+  auto* call = Call("normalize", vec3<f32>(1.0f, 1.0f, 3.0f));
   WrapInFunction(call);
 
   EXPECT_TRUE(td()->Determine()) << td()->error();
@@ -2047,14 +2061,26 @@ TEST_F(TypeDeterminerTest, ImportData_Cross_AutoType) {
   ASSERT_NE(TypeOf(call), nullptr);
   EXPECT_TRUE(TypeOf(call)->is_float_vector());
   EXPECT_EQ(TypeOf(call)->As<type::Vector>()->size(), 3u);
+}
+
+TEST_F(TypeDeterminerTest, ImportData_Normalize_NoArgs) {
+  auto* call = Call("normalize");
+  WrapInFunction(call);
+
+  EXPECT_FALSE(td()->Determine());
+
+  EXPECT_EQ(td()->error(), R"(no matching call to normalize()
+
+1 candidate function:
+  normalize(vecN<f32>) -> vecN<f32>
+)");
 }
 
 using ImportData_ThreeParamTest = TypeDeterminerTestWithParam<IntrinsicData>;
 TEST_P(ImportData_ThreeParamTest, Scalar) {
   auto param = GetParam();
 
-  auto* ident = Expr(param.name);
-  auto* call = Call(ident, 1.f, 1.f, 1.f);
+  auto* call = Call(param.name, 1.f, 1.f, 1.f);
   WrapInFunction(call);
 
   EXPECT_TRUE(td()->Determine()) << td()->error();
@@ -2066,8 +2092,7 @@ TEST_P(ImportData_ThreeParamTest, Scalar) {
 TEST_P(ImportData_ThreeParamTest, Vector) {
   auto param = GetParam();
 
-  auto* ident = Expr(param.name);
-  auto* call = Call(ident, vec3<f32>(1.0f, 1.0f, 3.0f),
+  auto* call = Call(param.name, vec3<f32>(1.0f, 1.0f, 3.0f),
                     vec3<f32>(1.0f, 1.0f, 3.0f), vec3<f32>(1.0f, 1.0f, 3.0f));
   WrapInFunction(call);
 
@@ -2086,26 +2111,28 @@ TEST_P(ImportData_ThreeParamTest, Error_NoParams) {
   EXPECT_FALSE(td()->Determine());
 
   EXPECT_EQ(td()->error(),
-            "missing parameter 0 required for type determination in builtin " +
-                std::string(param.name));
+            "no matching call to " + std::string(param.name) +
+                "()\n\n"
+                "2 candidate functions:\n  " +
+                std::string(param.name) + "(f32, f32, f32) -> f32\n  " +
+                std::string(param.name) +
+                "(vecN<f32>, vecN<f32>, vecN<f32>) -> vecN<f32>\n");
 }
 
 INSTANTIATE_TEST_SUITE_P(
     TypeDeterminerTest,
     ImportData_ThreeParamTest,
-    testing::Values(
-        IntrinsicData{"mix", semantic::Intrinsic::kMix},
-        IntrinsicData{"smoothStep", semantic::Intrinsic::kSmoothStep},
-        IntrinsicData{"fma", semantic::Intrinsic::kFma},
-        IntrinsicData{"faceForward", semantic::Intrinsic::kFaceForward}));
+    testing::Values(IntrinsicData{"mix", IntrinsicType::kMix},
+                    IntrinsicData{"smoothStep", IntrinsicType::kSmoothStep},
+                    IntrinsicData{"fma", IntrinsicType::kFma},
+                    IntrinsicData{"faceForward", IntrinsicType::kFaceForward}));
 
 using ImportData_ThreeParam_FloatOrInt_Test =
     TypeDeterminerTestWithParam<IntrinsicData>;
 TEST_P(ImportData_ThreeParam_FloatOrInt_Test, Float_Scalar) {
   auto param = GetParam();
 
-  auto* ident = Expr(param.name);
-  auto* call = Call(ident, 1.f, 1.f, 1.f);
+  auto* call = Call(param.name, 1.f, 1.f, 1.f);
   WrapInFunction(call);
 
   EXPECT_TRUE(td()->Determine()) << td()->error();
@@ -2117,8 +2144,7 @@ TEST_P(ImportData_ThreeParam_FloatOrInt_Test, Float_Scalar) {
 TEST_P(ImportData_ThreeParam_FloatOrInt_Test, Float_Vector) {
   auto param = GetParam();
 
-  auto* ident = Expr(param.name);
-  auto* call = Call(ident, vec3<f32>(1.0f, 1.0f, 3.0f),
+  auto* call = Call(param.name, vec3<f32>(1.0f, 1.0f, 3.0f),
                     vec3<f32>(1.0f, 1.0f, 3.0f), vec3<f32>(1.0f, 1.0f, 3.0f));
   WrapInFunction(call);
 
@@ -2132,8 +2158,7 @@ TEST_P(ImportData_ThreeParam_FloatOrInt_Test, Float_Vector) {
 TEST_P(ImportData_ThreeParam_FloatOrInt_Test, Sint_Scalar) {
   auto param = GetParam();
 
-  auto* ident = Expr(param.name);
-  auto* call = Call(ident, 1, 1, 1);
+  auto* call = Call(param.name, 1, 1, 1);
   WrapInFunction(call);
 
   EXPECT_TRUE(td()->Determine()) << td()->error();
@@ -2160,8 +2185,7 @@ TEST_P(ImportData_ThreeParam_FloatOrInt_Test, Sint_Vector) {
 TEST_P(ImportData_ThreeParam_FloatOrInt_Test, Uint_Scalar) {
   auto param = GetParam();
 
-  auto* ident = Expr(param.name);
-  auto* call = Call(ident, 1u, 1u, 1u);
+  auto* call = Call(param.name, 1u, 1u, 1u);
   WrapInFunction(call);
 
   EXPECT_TRUE(td()->Determine()) << td()->error();
@@ -2173,8 +2197,7 @@ TEST_P(ImportData_ThreeParam_FloatOrInt_Test, Uint_Scalar) {
 TEST_P(ImportData_ThreeParam_FloatOrInt_Test, Uint_Vector) {
   auto param = GetParam();
 
-  auto* ident = Expr(param.name);
-  auto* call = Call(ident, vec3<u32>(1u, 1u, 3u), vec3<u32>(1u, 1u, 3u),
+  auto* call = Call(param.name, vec3<u32>(1u, 1u, 3u), vec3<u32>(1u, 1u, 3u),
                     vec3<u32>(1u, 1u, 3u));
   WrapInFunction(call);
 
@@ -2194,22 +2217,27 @@ TEST_P(ImportData_ThreeParam_FloatOrInt_Test, Error_NoParams) {
   EXPECT_FALSE(td()->Determine());
 
   EXPECT_EQ(td()->error(),
-            "missing parameter 0 required for type determination in builtin " +
-                std::string(param.name));
+            "no matching call to " + std::string(param.name) +
+                "()\n\n"
+                "2 candidate functions:\n  " +
+                std::string(param.name) +
+                "(T, T, T) -> T  where: T is f32, i32 or u32\n  " +
+                std::string(param.name) +
+                "(vecN<T>, vecN<T>, vecN<T>) -> vecN<T>  where: T is f32, i32 "
+                "or u32\n");
 }
 
 INSTANTIATE_TEST_SUITE_P(TypeDeterminerTest,
                          ImportData_ThreeParam_FloatOrInt_Test,
-                         testing::Values(IntrinsicData{
-                             "clamp", semantic::Intrinsic::kClamp}));
+                         testing::Values(IntrinsicData{"clamp",
+                                                       IntrinsicType::kClamp}));
 
 using ImportData_Int_SingleParamTest =
     TypeDeterminerTestWithParam<IntrinsicData>;
 TEST_P(ImportData_Int_SingleParamTest, Scalar) {
   auto param = GetParam();
 
-  auto* ident = Expr(param.name);
-  auto* call = Call(ident, 1);
+  auto* call = Call(param.name, 1);
   WrapInFunction(call);
 
   EXPECT_TRUE(td()->Determine()) << td()->error();
@@ -2221,8 +2249,7 @@ TEST_P(ImportData_Int_SingleParamTest, Scalar) {
 TEST_P(ImportData_Int_SingleParamTest, Vector) {
   auto param = GetParam();
 
-  auto* ident = Expr(param.name);
-  auto* call = Call(ident, vec3<i32>(1, 1, 3));
+  auto* call = Call(param.name, vec3<i32>(1, 1, 3));
   WrapInFunction(call);
 
   EXPECT_TRUE(td()->Determine()) << td()->error();
@@ -2241,24 +2268,27 @@ TEST_P(ImportData_Int_SingleParamTest, Error_NoParams) {
   EXPECT_FALSE(td()->Determine());
 
   EXPECT_EQ(td()->error(),
-            "missing parameter 0 required for type determination in builtin " +
-                std::string(param.name));
+            "no matching call to " + std::string(param.name) +
+                "()\n\n"
+                "2 candidate functions:\n  " +
+                std::string(param.name) +
+                "(T) -> T  where: T is i32 or u32\n  " +
+                std::string(param.name) +
+                "(vecN<T>) -> vecN<T>  where: T is i32 or u32\n");
 }
 
 INSTANTIATE_TEST_SUITE_P(
     TypeDeterminerTest,
     ImportData_Int_SingleParamTest,
-    testing::Values(
-        IntrinsicData{"countOneBits", semantic::Intrinsic::kCountOneBits},
-        IntrinsicData{"reverseBits", semantic::Intrinsic::kReverseBits}));
+    testing::Values(IntrinsicData{"countOneBits", IntrinsicType::kCountOneBits},
+                    IntrinsicData{"reverseBits", IntrinsicType::kReverseBits}));
 
 using ImportData_FloatOrInt_TwoParamTest =
     TypeDeterminerTestWithParam<IntrinsicData>;
 TEST_P(ImportData_FloatOrInt_TwoParamTest, Scalar_Signed) {
   auto param = GetParam();
 
-  auto* ident = Expr(param.name);
-  auto* call = Call(ident, 1, 1);
+  auto* call = Call(param.name, 1, 1);
   WrapInFunction(call);
 
   EXPECT_TRUE(td()->Determine()) << td()->error();
@@ -2270,8 +2300,7 @@ TEST_P(ImportData_FloatOrInt_TwoParamTest, Scalar_Signed) {
 TEST_P(ImportData_FloatOrInt_TwoParamTest, Scalar_Unsigned) {
   auto param = GetParam();
 
-  auto* ident = Expr(param.name);
-  auto* call = Call(ident, 1u, 1u);
+  auto* call = Call(param.name, 1u, 1u);
   WrapInFunction(call);
 
   EXPECT_TRUE(td()->Determine()) << td()->error();
@@ -2283,8 +2312,7 @@ TEST_P(ImportData_FloatOrInt_TwoParamTest, Scalar_Unsigned) {
 TEST_P(ImportData_FloatOrInt_TwoParamTest, Scalar_Float) {
   auto param = GetParam();
 
-  auto* ident = Expr(param.name);
-  auto* call = Call(ident, 1.0f, 1.0f);
+  auto* call = Call(param.name, 1.0f, 1.0f);
   WrapInFunction(call);
 
   EXPECT_TRUE(td()->Determine()) << td()->error();
@@ -2296,8 +2324,7 @@ TEST_P(ImportData_FloatOrInt_TwoParamTest, Scalar_Float) {
 TEST_P(ImportData_FloatOrInt_TwoParamTest, Vector_Signed) {
   auto param = GetParam();
 
-  auto* ident = Expr(param.name);
-  auto* call = Call(ident, vec3<i32>(1, 1, 3), vec3<i32>(1, 1, 3));
+  auto* call = Call(param.name, vec3<i32>(1, 1, 3), vec3<i32>(1, 1, 3));
   WrapInFunction(call);
 
   EXPECT_TRUE(td()->Determine()) << td()->error();
@@ -2310,8 +2337,7 @@ TEST_P(ImportData_FloatOrInt_TwoParamTest, Vector_Signed) {
 TEST_P(ImportData_FloatOrInt_TwoParamTest, Vector_Unsigned) {
   auto param = GetParam();
 
-  auto* ident = Expr(param.name);
-  auto* call = Call(ident, vec3<u32>(1u, 1u, 3u), vec3<u32>(1u, 1u, 3u));
+  auto* call = Call(param.name, vec3<u32>(1u, 1u, 3u), vec3<u32>(1u, 1u, 3u));
   WrapInFunction(call);
 
   EXPECT_TRUE(td()->Determine()) << td()->error();
@@ -2324,8 +2350,8 @@ TEST_P(ImportData_FloatOrInt_TwoParamTest, Vector_Unsigned) {
 TEST_P(ImportData_FloatOrInt_TwoParamTest, Vector_Float) {
   auto param = GetParam();
 
-  auto* ident = Expr(param.name);
-  auto* call = Call(ident, vec3<f32>(1.f, 1.f, 3.f), vec3<f32>(1.f, 1.f, 3.f));
+  auto* call =
+      Call(param.name, vec3<f32>(1.f, 1.f, 3.f), vec3<f32>(1.f, 1.f, 3.f));
   WrapInFunction(call);
 
   EXPECT_TRUE(td()->Determine()) << td()->error();
@@ -2344,22 +2370,25 @@ TEST_P(ImportData_FloatOrInt_TwoParamTest, Error_NoParams) {
   EXPECT_FALSE(td()->Determine());
 
   EXPECT_EQ(td()->error(),
-            "missing parameter 0 required for type determination in builtin " +
-                std::string(param.name));
+            "no matching call to " + std::string(param.name) +
+                "()\n\n"
+                "2 candidate functions:\n  " +
+                std::string(param.name) +
+                "(T, T) -> T  where: T is f32, i32 or u32\n  " +
+                std::string(param.name) +
+                "(vecN<T>, vecN<T>) -> vecN<T>  where: T is f32, i32 or u32\n");
 }
 
 INSTANTIATE_TEST_SUITE_P(
     TypeDeterminerTest,
     ImportData_FloatOrInt_TwoParamTest,
-    testing::Values(IntrinsicData{"min", semantic::Intrinsic::kMin},
-                    IntrinsicData{"max", semantic::Intrinsic::kMax}));
+    testing::Values(IntrinsicData{"min", IntrinsicType::kMin},
+                    IntrinsicData{"max", IntrinsicType::kMax}));
 
 TEST_F(TypeDeterminerTest, ImportData_GLSL_Determinant) {
   Global("var", ast::StorageClass::kFunction, ty.mat3x3<f32>());
 
-  auto* ident = Expr("determinant");
-
-  auto* call = Call(ident, "var");
+  auto* call = Call("determinant", "var");
   WrapInFunction(call);
 
   EXPECT_TRUE(td()->Determine()) << td()->error();
@@ -2377,16 +2406,21 @@ TEST_P(ImportData_Matrix_OneParam_Test, NoParams) {
   auto* call = Call(param.name);
   WrapInFunction(call);
 
-  EXPECT_TRUE(td()->Determine()) << td()->error();
+  EXPECT_FALSE(td()->Determine());
 
   EXPECT_TRUE(TypeOf(call)->Is<type::F32>());
+  EXPECT_EQ(td()->error(),
+            "no matching call to " + std::string(param.name) + R"(()
+
+1 candidate function:
+  determinant(maxNxN<f32>) -> f32
+)");
 }
 
 INSTANTIATE_TEST_SUITE_P(TypeDeterminerTest,
                          ImportData_Matrix_OneParam_Test,
                          testing::Values(IntrinsicData{
-                             "determinant",
-                             semantic::Intrinsic::kDeterminant}));
+                             "determinant", IntrinsicType::kDeterminant}));
 
 TEST_F(TypeDeterminerTest, Function_EntryPoints_StageDecoration) {
   // fn b() {}
@@ -2483,42 +2517,15 @@ INSTANTIATE_TEST_SUITE_P(
     testing::ValuesIn(ast::intrinsic::test::TextureOverloadCase::ValidCases()));
 
 std::string to_str(const std::string& function,
-                   const semantic::TextureIntrinsicCall::Parameters& params) {
-  struct Parameter {
-    size_t idx;
-    std::string name;
-  };
-  std::vector<Parameter> list;
-  auto maybe_add_param = [&list](size_t idx, const char* name) {
-    if (idx !=
-        semantic::TextureIntrinsicCall::Parameters::Parameters::kNotUsed) {
-      list.emplace_back(Parameter{idx, name});
-    }
-  };
-  maybe_add_param(params.idx.array_index, "array_index");
-  maybe_add_param(params.idx.bias, "bias");
-  maybe_add_param(params.idx.coords, "coords");
-  maybe_add_param(params.idx.depth_ref, "depth_ref");
-  maybe_add_param(params.idx.ddx, "ddx");
-  maybe_add_param(params.idx.ddy, "ddy");
-  maybe_add_param(params.idx.level, "level");
-  maybe_add_param(params.idx.offset, "offset");
-  maybe_add_param(params.idx.sampler, "sampler");
-  maybe_add_param(params.idx.sample_index, "sample_index");
-  maybe_add_param(params.idx.texture, "texture");
-  maybe_add_param(params.idx.value, "value");
-  std::sort(
-      list.begin(), list.end(),
-      [](const Parameter& a, const Parameter& b) { return a.idx < b.idx; });
-
+                   const semantic::Parameters& params) {
   std::stringstream out;
   out << function << "(";
   bool first = true;
-  for (auto& param : list) {
+  for (auto& param : params) {
     if (!first) {
       out << ", ";
     }
-    out << param.name;
+    out << semantic::str(param.usage);
     first = false;
   }
   out << ")";
@@ -2851,12 +2858,12 @@ TEST_P(TypeDeterminerTextureIntrinsicTest, Call) {
     }
   }
 
-  auto* sem = Sem().Get(call);
-  ASSERT_NE(sem, nullptr);
-  auto* intrinsic = sem->As<semantic::TextureIntrinsicCall>();
-  ASSERT_NE(intrinsic, nullptr);
+  auto* call_sem = Sem().Get(call);
+  ASSERT_NE(call_sem, nullptr);
+  auto* target = call_sem->Target();
+  ASSERT_NE(target, nullptr);
 
-  auto got = ::tint::to_str(param.function, intrinsic->Params());
+  auto got = ::tint::to_str(param.function, target->Parameters());
   auto* expected = expected_texture_overload(param.overload);
   EXPECT_EQ(got, expected);
 }

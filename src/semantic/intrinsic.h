@@ -17,10 +17,12 @@
 
 #include <ostream>
 
+#include "src/semantic/call_target.h"
+
 namespace tint {
 namespace semantic {
 
-enum class Intrinsic {
+enum class IntrinsicType {
   kNone = -1,
 
   kAbs,
@@ -102,52 +104,95 @@ enum class Intrinsic {
   kTrunc
 };
 
-/// Emits the name of the intrinsic function. The spelling,
-/// including case, matches the name in the WGSL spec.
-std::ostream& operator<<(std::ostream& out, Intrinsic i);
-
-namespace intrinsic {
+/// @returns the name of the intrinsic function type. The spelling, including
+/// case, matches the name in the WGSL spec.
+const char* str(IntrinsicType i);
 
 /// Determines if the given `i` is a coarse derivative
-/// @param i the intrinsic
+/// @param i the intrinsic type
 /// @returns true if the given derivative is coarse.
-bool IsCoarseDerivative(Intrinsic i);
+bool IsCoarseDerivative(IntrinsicType i);
 
 /// Determines if the given `i` is a fine derivative
-/// @param i the intrinsic
+/// @param i the intrinsic type
 /// @returns true if the given derivative is fine.
-bool IsFineDerivative(Intrinsic i);
+bool IsFineDerivative(IntrinsicType i);
 
 /// Determine if the given `i` is a derivative intrinsic
-/// @param i the intrinsic
+/// @param i the intrinsic type
 /// @returns true if the given `i` is a derivative intrinsic
-bool IsDerivative(Intrinsic i);
+bool IsDerivative(IntrinsicType i);
 
 /// Determines if the given `i` is a float classification intrinsic
-/// @param i the intrinsic
+/// @param i the intrinsic type
 /// @returns true if the given `i` is a float intrinsic
-bool IsFloatClassificationIntrinsic(Intrinsic i);
+bool IsFloatClassification(IntrinsicType i);
 
 /// Determines if the given `i` is a texture operation intrinsic
-/// @param i the intrinsic
+/// @param i the intrinsic type
 /// @returns true if the given `i` is a texture operation intrinsic
-bool IsTextureIntrinsic(Intrinsic i);
+bool IsTexture(IntrinsicType i);
 
 /// Determines if the given `i` is a image query intrinsic
-/// @param i the intrinsic
+/// @param i the intrinsic type
 /// @returns true if the given `i` is a image query intrinsic
-bool IsImageQueryIntrinsic(Intrinsic i);
+bool IsImageQuery(IntrinsicType i);
 
 /// Determines if the given `i` is a data packing intrinsic
 /// @param i the intrinsic
 /// @returns true if the given `i` is a data packing intrinsic
-bool IsDataPackingIntrinsic(Intrinsic i);
+bool IsDataPacking(IntrinsicType i);
 
-/// @returns the name of the intrinsic function. The spelling, including case,
+/// Intrinsic holds the semantic information for an intrinsic function.
+class Intrinsic : public Castable<Intrinsic, CallTarget> {
+ public:
+  /// Constructor
+  /// @param type the intrinsic type
+  /// @param return_type the return type for the intrinsic call
+  /// @param parameters the paramters for the intrinsic overload
+  Intrinsic(IntrinsicType type,
+            type::Type* return_type,
+            const semantic::Parameters& parameters);
+
+  /// Destructor
+  ~Intrinsic() override;
+
+  /// @return the type of the intrinsic
+  IntrinsicType Type() const { return type_; }
+
+  /// @returns the name of the intrinsic function type. The spelling, including
+  /// case, matches the name in the WGSL spec.
+  const char* str() const;
+
+  /// @returns true if intrinsic is a coarse derivative intrinsic
+  bool IsCoarseDerivative() const;
+
+  /// @returns true if intrinsic is a fine a derivative intrinsic
+  bool IsFineDerivative() const;
+
+  /// @returns true if intrinsic is a derivative intrinsic
+  bool IsDerivative() const;
+
+  /// @returns true if intrinsic is a float intrinsic
+  bool IsFloatClassification() const;
+
+  /// @returns true if intrinsic is a texture operation intrinsic
+  bool IsTexture() const;
+
+  /// @returns true if intrinsic is a image query intrinsic
+  bool IsImageQuery() const;
+
+  /// @returns true if intrinsic is a data packing intrinsic
+  bool IsDataPacking() const;
+
+ private:
+  IntrinsicType const type_;
+};
+
+/// Emits the name of the intrinsic function type. The spelling, including case,
 /// matches the name in the WGSL spec.
-const char* str(Intrinsic i);
+std::ostream& operator<<(std::ostream& out, IntrinsicType i);
 
-}  // namespace intrinsic
 }  // namespace semantic
 }  // namespace tint
 

@@ -542,22 +542,22 @@ bool GeneratorImpl::EmitCall(std::ostream& pre,
     return 0;
   }
 
-  auto* call_sem = builder_.Sem().Get(expr);
-  if (auto* sem = call_sem->As<semantic::TextureIntrinsicCall>()) {
-    return EmitTextureCall(pre, out, expr, sem);
-  }
-  if (auto* sem = call_sem->As<semantic::IntrinsicCall>()) {
+  auto* call = builder_.Sem().Get(expr);
+  if (auto* intrinsic = call->Target()->As<semantic::Intrinsic>()) {
+    if (intrinsic->IsTexture()) {
+      return EmitTextureCall(pre, out, expr, intrinsic);
+    }
     const auto& params = expr->params();
-    if (sem->intrinsic() == semantic::Intrinsic::kSelect) {
+    if (intrinsic->Type() == semantic::IntrinsicType::kSelect) {
       error_ = "select not supported in HLSL backend yet";
       return false;
-    } else if (sem->intrinsic() == semantic::Intrinsic::kIsNormal) {
+    } else if (intrinsic->Type() == semantic::IntrinsicType::kIsNormal) {
       error_ = "is_normal not supported in HLSL backend yet";
       return false;
-    } else if (semantic::intrinsic::IsDataPackingIntrinsic(sem->intrinsic())) {
-      return EmitDataPackingCall(pre, out, expr);
+    } else if (intrinsic->IsDataPacking()) {
+      return EmitDataPackingCall(pre, out, expr, intrinsic);
     }
-    auto name = generate_builtin_name(sem);
+    auto name = generate_builtin_name(intrinsic);
     if (name.empty()) {
       return false;
     }
@@ -638,9 +638,8 @@ bool GeneratorImpl::EmitCall(std::ostream& pre,
 
 bool GeneratorImpl::EmitDataPackingCall(std::ostream& pre,
                                         std::ostream& out,
-                                        ast::CallExpression* expr) {
-  auto* ident = builder_.Sem().Get(expr)->As<semantic::IntrinsicCall>();
-
+                                        ast::CallExpression* expr,
+                                        const semantic::Intrinsic* intrinsic) {
   auto* param = expr->params()[0];
   auto tmp_name = generate_name(kTempNamePrefix);
   std::ostringstream expr_out;
@@ -650,21 +649,21 @@ bool GeneratorImpl::EmitDataPackingCall(std::ostream& pre,
   uint32_t dims = 2;
   bool is_signed = false;
   uint32_t scale = 65535;
-  if (ident->intrinsic() == semantic::Intrinsic::kPack4x8Snorm ||
-      ident->intrinsic() == semantic::Intrinsic::kPack4x8Unorm) {
+  if (intrinsic->Type() == semantic::IntrinsicType::kPack4x8Snorm ||
+      intrinsic->Type() == semantic::IntrinsicType::kPack4x8Unorm) {
     dims = 4;
     scale = 255;
   }
-  if (ident->intrinsic() == semantic::Intrinsic::kPack4x8Snorm ||
-      ident->intrinsic() == semantic::Intrinsic::kPack2x16Snorm) {
+  if (intrinsic->Type() == semantic::IntrinsicType::kPack4x8Snorm ||
+      intrinsic->Type() == semantic::IntrinsicType::kPack2x16Snorm) {
     is_signed = true;
     scale = (scale - 1) / 2;
   }
-  switch (ident->intrinsic()) {
-    case semantic::Intrinsic::kPack4x8Snorm:
-    case semantic::Intrinsic::kPack4x8Unorm:
-    case semantic::Intrinsic::kPack2x16Snorm:
-    case semantic::Intrinsic::kPack2x16Unorm:
+  switch (intrinsic->Type()) {
+    case semantic::IntrinsicType::kPack4x8Snorm:
+    case semantic::IntrinsicType::kPack4x8Unorm:
+    case semantic::IntrinsicType::kPack2x16Snorm:
+    case semantic::IntrinsicType::kPack2x16Unorm:
       pre << (is_signed ? "" : "u") << "int" << dims << " " << tmp_name << " = "
           << (is_signed ? "" : "u") << "int" << dims << "(round(clamp("
           << expr_out.str() << ", " << (is_signed ? "-1.0" : "0.0")
@@ -683,7 +682,7 @@ bool GeneratorImpl::EmitDataPackingCall(std::ostream& pre,
       }
       out << ")";
       break;
-    case semantic::Intrinsic::kPack2x16Float:
+    case semantic::IntrinsicType::kPack2x16Float:
       pre << "uint2 " << tmp_name << " = f32tof16(" << expr_out.str() << ");\n";
       out << "(" << tmp_name << ".x | " << tmp_name << ".y << 16)";
       break;
@@ -698,28 +697,35 @@ bool GeneratorImpl::EmitDataPackingCall(std::ostream& pre,
 bool GeneratorImpl::EmitTextureCall(std::ostream& pre,
                                     std::ostream& out,
                                     ast::CallExpression* expr,
-                                    const semantic::TextureIntrinsicCall* sem) {
-  auto* ident = expr->func()->As<ast::IdentifierExpression>();
+                                    const semantic::Intrinsic* intrinsic) {
+  using Usage = semantic::Parameter::Usage;
 
-  auto params = expr->params();
-  auto& pidx = sem->Params().idx;
-  auto const kNotUsed = semantic::TextureIntrinsicCall::Parameters::kNotUsed;
+  auto parameters = intrinsic->Parameters();
+  auto arguments = expr->params();
 
-  auto* texture = params[pidx.texture];
+  // Returns the argument with the given usage
+  auto arg = [&](Usage usage) {
+    int idx = parameters.IndexOf(usage);
+    return (idx >= 0) ? arguments[idx] : nullptr;
+  };
+
+  auto* texture = arg(Usage::kTexture);
+  assert(texture);
+
   auto* texture_type = TypeOf(texture)->UnwrapAll()->As<type::Texture>();
 
-  switch (sem->intrinsic()) {
-    case semantic::Intrinsic::kTextureDimensions:
-    case semantic::Intrinsic::kTextureNumLayers:
-    case semantic::Intrinsic::kTextureNumLevels:
-    case semantic::Intrinsic::kTextureNumSamples: {
+  switch (intrinsic->Type()) {
+    case semantic::IntrinsicType::kTextureDimensions:
+    case semantic::IntrinsicType::kTextureNumLayers:
+    case semantic::IntrinsicType::kTextureNumLevels:
+    case semantic::IntrinsicType::kTextureNumSamples: {
       // All of these intrinsics use the GetDimensions() method on the texture
       int num_dimensions = 0;
       const char* swizzle = "";
       bool add_mip_level_in = false;
 
-      switch (sem->intrinsic()) {
-        case semantic::Intrinsic::kTextureDimensions:
+      switch (intrinsic->Type()) {
+        case semantic::IntrinsicType::kTextureDimensions:
           switch (texture_type->dim()) {
             case type::TextureDimension::kNone:
               error_ = "texture dimension is kNone";
@@ -755,7 +761,7 @@ bool GeneratorImpl::EmitTextureCall(std::ostream& pre,
               break;
           }
           break;
-        case semantic::Intrinsic::kTextureNumLayers:
+        case semantic::IntrinsicType::kTextureNumLayers:
           switch (texture_type->dim()) {
             default:
               error_ = "texture dimension is not arrayed";
@@ -771,7 +777,7 @@ bool GeneratorImpl::EmitTextureCall(std::ostream& pre,
               break;
           }
           break;
-        case semantic::Intrinsic::kTextureNumLevels:
+        case semantic::IntrinsicType::kTextureNumLevels:
           add_mip_level_in = true;
           switch (texture_type->dim()) {
             default:
@@ -790,7 +796,7 @@ bool GeneratorImpl::EmitTextureCall(std::ostream& pre,
               break;
           }
           break;
-        case semantic::Intrinsic::kTextureNumSamples:
+        case semantic::IntrinsicType::kTextureNumSamples:
           switch (texture_type->dim()) {
             default:
               error_ = "texture dimension does not support multisampling";
@@ -823,8 +829,11 @@ bool GeneratorImpl::EmitTextureCall(std::ostream& pre,
         return false;
       }
       pre << ".GetDimensions(";
-      if (pidx.level != kNotUsed) {
-        pre << pidx.level << ", ";
+      if (auto* level = arg(Usage::kLevel)) {
+        if (!EmitExpression(pre, pre, level)) {
+          return false;
+        }
+        pre << ", ";
       } else if (add_mip_level_in) {
         pre << "0, ";
       }
@@ -859,44 +868,45 @@ bool GeneratorImpl::EmitTextureCall(std::ostream& pre,
 
   bool pack_mip_in_coords = false;
 
-  switch (sem->intrinsic()) {
-    case semantic::Intrinsic::kTextureSample:
+  switch (intrinsic->Type()) {
+    case semantic::IntrinsicType::kTextureSample:
       out << ".Sample(";
       break;
-    case semantic::Intrinsic::kTextureSampleBias:
+    case semantic::IntrinsicType::kTextureSampleBias:
       out << ".SampleBias(";
       break;
-    case semantic::Intrinsic::kTextureSampleLevel:
+    case semantic::IntrinsicType::kTextureSampleLevel:
       out << ".SampleLevel(";
       break;
-    case semantic::Intrinsic::kTextureSampleGrad:
+    case semantic::IntrinsicType::kTextureSampleGrad:
       out << ".SampleGrad(";
       break;
-    case semantic::Intrinsic::kTextureSampleCompare:
+    case semantic::IntrinsicType::kTextureSampleCompare:
       out << ".SampleCmp(";
       break;
-    case semantic::Intrinsic::kTextureLoad:
+    case semantic::IntrinsicType::kTextureLoad:
       out << ".Load(";
       if (!texture_type->Is<type::StorageTexture>()) {
         pack_mip_in_coords = true;
       }
       break;
-    case semantic::Intrinsic::kTextureStore:
+    case semantic::IntrinsicType::kTextureStore:
       out << "[";
       break;
     default:
       error_ = "Internal compiler error: Unhandled texture intrinsic '" +
-               builder_.Symbols().NameFor(ident->symbol()) + "'";
+               std::string(intrinsic->str()) + "'";
       return false;
   }
 
-  if (pidx.sampler != kNotUsed) {
-    if (!EmitExpression(pre, out, params[pidx.sampler]))
+  if (auto* sampler = arg(Usage::kSampler)) {
+    if (!EmitExpression(pre, out, sampler))
       return false;
     out << ", ";
   }
 
-  auto* param_coords = params[pidx.coords];
+  auto* param_coords = arg(Usage::kCoords);
+  assert(param_coords);
 
   auto emit_vector_appended_with_i32_zero = [&](tint::ast::Expression* vector) {
     auto* i32 = builder_.create<type::I32>();
@@ -906,10 +916,9 @@ bool GeneratorImpl::EmitTextureCall(std::ostream& pre,
     return EmitExpression(pre, out, packed);
   };
 
-  if (pidx.array_index != kNotUsed) {
+  if (auto* array_index = arg(Usage::kArrayIndex)) {
     // Array index needs to be appended to the coordinates.
-    auto* param_array_index = params[pidx.array_index];
-    auto* packed = AppendVector(&builder_, param_coords, param_array_index);
+    auto* packed = AppendVector(&builder_, param_coords, array_index);
     if (pack_mip_in_coords) {
       if (!emit_vector_appended_with_i32_zero(packed)) {
         return false;
@@ -928,18 +937,18 @@ bool GeneratorImpl::EmitTextureCall(std::ostream& pre,
       return false;
   }
 
-  for (auto idx : {pidx.depth_ref, pidx.bias, pidx.level, pidx.ddx, pidx.ddy,
-                   pidx.sample_index, pidx.offset}) {
-    if (idx != kNotUsed) {
+  for (auto usage : {Usage::kDepthRef, Usage::kBias, Usage::kLevel, Usage::kDdx,
+                     Usage::kDdy, Usage::kSampleIndex, Usage::kOffset}) {
+    if (auto* e = arg(usage)) {
       out << ", ";
-      if (!EmitExpression(pre, out, params[idx]))
+      if (!EmitExpression(pre, out, e))
         return false;
     }
   }
 
-  if (sem->intrinsic() == semantic::Intrinsic::kTextureStore) {
+  if (intrinsic->Type() == semantic::IntrinsicType::kTextureStore) {
     out << "] = ";
-    if (!EmitExpression(pre, out, params[pidx.value]))
+    if (!EmitExpression(pre, out, arg(Usage::kValue)))
       return false;
   } else {
     out << ")";
@@ -949,102 +958,101 @@ bool GeneratorImpl::EmitTextureCall(std::ostream& pre,
 }  // namespace hlsl
 
 std::string GeneratorImpl::generate_builtin_name(
-    const semantic::IntrinsicCall* call) {
+    const semantic::Intrinsic* intrinsic) {
   std::string out;
-  switch (call->intrinsic()) {
-    case semantic::Intrinsic::kAcos:
-    case semantic::Intrinsic::kAny:
-    case semantic::Intrinsic::kAll:
-    case semantic::Intrinsic::kAsin:
-    case semantic::Intrinsic::kAtan:
-    case semantic::Intrinsic::kAtan2:
-    case semantic::Intrinsic::kCeil:
-    case semantic::Intrinsic::kCos:
-    case semantic::Intrinsic::kCosh:
-    case semantic::Intrinsic::kCross:
-    case semantic::Intrinsic::kDeterminant:
-    case semantic::Intrinsic::kDistance:
-    case semantic::Intrinsic::kDot:
-    case semantic::Intrinsic::kExp:
-    case semantic::Intrinsic::kExp2:
-    case semantic::Intrinsic::kFloor:
-    case semantic::Intrinsic::kFma:
-    case semantic::Intrinsic::kLdexp:
-    case semantic::Intrinsic::kLength:
-    case semantic::Intrinsic::kLog:
-    case semantic::Intrinsic::kLog2:
-    case semantic::Intrinsic::kNormalize:
-    case semantic::Intrinsic::kPow:
-    case semantic::Intrinsic::kReflect:
-    case semantic::Intrinsic::kRound:
-    case semantic::Intrinsic::kSin:
-    case semantic::Intrinsic::kSinh:
-    case semantic::Intrinsic::kSqrt:
-    case semantic::Intrinsic::kStep:
-    case semantic::Intrinsic::kTan:
-    case semantic::Intrinsic::kTanh:
-    case semantic::Intrinsic::kTrunc:
-    case semantic::Intrinsic::kMix:
-    case semantic::Intrinsic::kSign:
-    case semantic::Intrinsic::kAbs:
-    case semantic::Intrinsic::kMax:
-    case semantic::Intrinsic::kMin:
-    case semantic::Intrinsic::kClamp:
-      out = semantic::intrinsic::str(call->intrinsic());
+  switch (intrinsic->Type()) {
+    case semantic::IntrinsicType::kAcos:
+    case semantic::IntrinsicType::kAny:
+    case semantic::IntrinsicType::kAll:
+    case semantic::IntrinsicType::kAsin:
+    case semantic::IntrinsicType::kAtan:
+    case semantic::IntrinsicType::kAtan2:
+    case semantic::IntrinsicType::kCeil:
+    case semantic::IntrinsicType::kCos:
+    case semantic::IntrinsicType::kCosh:
+    case semantic::IntrinsicType::kCross:
+    case semantic::IntrinsicType::kDeterminant:
+    case semantic::IntrinsicType::kDistance:
+    case semantic::IntrinsicType::kDot:
+    case semantic::IntrinsicType::kExp:
+    case semantic::IntrinsicType::kExp2:
+    case semantic::IntrinsicType::kFloor:
+    case semantic::IntrinsicType::kFma:
+    case semantic::IntrinsicType::kLdexp:
+    case semantic::IntrinsicType::kLength:
+    case semantic::IntrinsicType::kLog:
+    case semantic::IntrinsicType::kLog2:
+    case semantic::IntrinsicType::kNormalize:
+    case semantic::IntrinsicType::kPow:
+    case semantic::IntrinsicType::kReflect:
+    case semantic::IntrinsicType::kRound:
+    case semantic::IntrinsicType::kSin:
+    case semantic::IntrinsicType::kSinh:
+    case semantic::IntrinsicType::kSqrt:
+    case semantic::IntrinsicType::kStep:
+    case semantic::IntrinsicType::kTan:
+    case semantic::IntrinsicType::kTanh:
+    case semantic::IntrinsicType::kTrunc:
+    case semantic::IntrinsicType::kMix:
+    case semantic::IntrinsicType::kSign:
+    case semantic::IntrinsicType::kAbs:
+    case semantic::IntrinsicType::kMax:
+    case semantic::IntrinsicType::kMin:
+    case semantic::IntrinsicType::kClamp:
+      out = intrinsic->str();
       break;
-    case semantic::Intrinsic::kCountOneBits:
+    case semantic::IntrinsicType::kCountOneBits:
       out = "countbits";
       break;
-    case semantic::Intrinsic::kDpdx:
+    case semantic::IntrinsicType::kDpdx:
       out = "ddx";
       break;
-    case semantic::Intrinsic::kDpdxCoarse:
+    case semantic::IntrinsicType::kDpdxCoarse:
       out = "ddx_coarse";
       break;
-    case semantic::Intrinsic::kDpdxFine:
+    case semantic::IntrinsicType::kDpdxFine:
       out = "ddx_fine";
       break;
-    case semantic::Intrinsic::kDpdy:
+    case semantic::IntrinsicType::kDpdy:
       out = "ddy";
       break;
-    case semantic::Intrinsic::kDpdyCoarse:
+    case semantic::IntrinsicType::kDpdyCoarse:
       out = "ddy_coarse";
       break;
-    case semantic::Intrinsic::kDpdyFine:
+    case semantic::IntrinsicType::kDpdyFine:
       out = "ddy_fine";
       break;
-    case semantic::Intrinsic::kFaceForward:
+    case semantic::IntrinsicType::kFaceForward:
       out = "faceforward";
       break;
-    case semantic::Intrinsic::kFract:
+    case semantic::IntrinsicType::kFract:
       out = "frac";
       break;
-    case semantic::Intrinsic::kFwidth:
-    case semantic::Intrinsic::kFwidthCoarse:
-    case semantic::Intrinsic::kFwidthFine:
+    case semantic::IntrinsicType::kFwidth:
+    case semantic::IntrinsicType::kFwidthCoarse:
+    case semantic::IntrinsicType::kFwidthFine:
       out = "fwidth";
       break;
-    case semantic::Intrinsic::kInverseSqrt:
+    case semantic::IntrinsicType::kInverseSqrt:
       out = "rsqrt";
       break;
-    case semantic::Intrinsic::kIsFinite:
+    case semantic::IntrinsicType::kIsFinite:
       out = "isfinite";
       break;
-    case semantic::Intrinsic::kIsInf:
+    case semantic::IntrinsicType::kIsInf:
       out = "isinf";
       break;
-    case semantic::Intrinsic::kIsNan:
+    case semantic::IntrinsicType::kIsNan:
       out = "isnan";
       break;
-    case semantic::Intrinsic::kReverseBits:
+    case semantic::IntrinsicType::kReverseBits:
       out = "reversebits";
       break;
-    case semantic::Intrinsic::kSmoothStep:
+    case semantic::IntrinsicType::kSmoothStep:
       out = "smoothstep";
       break;
     default:
-      error_ = "Unknown builtin method: " +
-               std::string(semantic::intrinsic::str(call->intrinsic()));
+      error_ = "Unknown builtin method: " + std::string(intrinsic->str());
       return "";
   }
 
