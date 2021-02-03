@@ -169,6 +169,8 @@ set(TINT_LIB_SRCS
   clone_context.h
   demangler.cc
   demangler.h;
+  intrinsic_table.cc
+  intrinsic_table.h
   diagnostic/diagnostic.cc
   diagnostic/diagnostic.h
   diagnostic/formatter.cc

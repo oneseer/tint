@@ -24,6 +24,7 @@
 #include "src/diagnostic/diagnostic.h"
 #include "src/program_builder.h"
 #include "src/scope_stack.h"
+#include "src/semantic/intrinsic.h"
 #include "src/type/storage_texture_type.h"
 
 namespace tint {
@@ -66,10 +67,10 @@ class TypeDeterminer {
   /// @returns true if the type determiner was successful
   bool Determine();
 
-  /// @param name the function name to try and match as an intrinsic.
-  /// @return the semantic::Intrinsic for the given name. If `name` does not
+  /// @param name the function name to try and match as an intrinsic type.
+  /// @return the semantic::IntrinsicType for the given name. If `name` does not
   /// match an intrinsic, returns semantic::Intrinsic::kNone
-  static semantic::Intrinsic MatchIntrinsic(const std::string& name);
+  static semantic::IntrinsicType MatchIntrinsicType(const std::string& name);
 
  private:
   template <typename T>
@@ -177,7 +178,7 @@ class TypeDeterminer {
   bool DetermineConstructor(ast::ConstructorExpression* expr);
   bool DetermineIdentifier(ast::IdentifierExpression* expr);
   bool DetermineIntrinsicCall(ast::CallExpression* call,
-                              semantic::Intrinsic intrinsic);
+                              semantic::IntrinsicType intrinsic_type);
   bool DetermineMemberAccessor(ast::MemberAccessorExpression* expr);
   bool DetermineUnaryOp(ast::UnaryOpExpression* expr);
 

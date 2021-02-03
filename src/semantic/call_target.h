@@ -32,24 +32,70 @@ namespace semantic {
 
 /// Parameter describes a single parameter of a call target
 struct Parameter {
+  enum class Usage {
+    kNone,
+    kArrayIndex,
+    kBias,
+    kCoords,
+    kDepthRef,
+    kDdx,
+    kDdy,
+    kLevel,
+    kOffset,
+    kSampler,
+    kSampleIndex,
+    kTexture,
+    kValue,
+  };
+
   /// Parameter type
-  type::Type* type;
+  type::Type* const type;
+  /// Parameter usage
+  Usage const usage = Usage::kNone;
 };
 
-using Parameters = std::vector<Parameter>;
+/// @returns a string representation of the given parameter usage.
+const char* str(Parameter::Usage usage);
+
+class Parameters : public std::vector<Parameter> {
+ public:
+  /// Constructor
+  Parameters();
+
+  /// Constructor
+  /// @param parameters the parameters
+  explicit Parameters(std::initializer_list<Parameter> parameters);
+
+  /// Copy constructor
+  /// @param rhs the Parameters to copy into this
+  Parameters(const Parameters& rhs);
+
+  /// Destructor
+  ~Parameters();
+
+  /// @returns the index of the parameter with the given usage, or -1 if no
+  /// parameter with the given usage exists.
+  int IndexOf(Parameter::Usage) const;
+};
 
 /// CallTarget is the base for callable functions
 class CallTarget : public Castable<CallTarget, Node> {
  public:
   /// Constructor
+  /// @param return_type the return type of the call target
   /// @param parameters the parameters for the call target
-  explicit CallTarget(const semantic::Parameters& parameters);
+  explicit CallTarget(type::Type* return_type,
+                      const semantic::Parameters& parameters);
+
+  /// @return the return type of the call target
+  type::Type* ReturnType() const { return return_type_; }
 
   /// @return the parameters of the call target
   const Parameters& Parameters() const { return parameters_; }
 
  private:
-  semantic::Parameters parameters_;
+  type::Type* const return_type_;
+  semantic::Parameters const parameters_;
 };
 
 }  // namespace semantic

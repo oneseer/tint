@@ -355,6 +355,8 @@ source_set("libtint_core_src") {
     "src/clone_context.h",
     "src/demangler.cc",
     "src/demangler.h",
+    "src/intrinsic_table.cc",
+    "src/intrinsic_table.h",
     "src/diagnostic/diagnostic.cc",
     "src/diagnostic/diagnostic.h",
     "src/diagnostic/formatter.cc",
