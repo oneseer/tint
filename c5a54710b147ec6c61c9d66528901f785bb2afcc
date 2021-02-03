@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "138fbee0_5d8804e4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-02-03T16:00:33Z",
+      "side": 1,
+      "message": "Overall this is a big readability improvement.",
+      "revId": "c5a54710b147ec6c61c9d66528901f785bb2afcc",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b12e7b44_e7fe8ab1",
+        "filename": "src/program_builder.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 980,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-02-03T16:00:33Z",
+      "side": 1,
+      "message": "Would have preferred to add \"ForTest\" to the names of these methods.\nI know the comments are \"This used by tests...\" but that\u0027s pretty weak tea.\n\nSome are most definitely not usable in a production flow.",
+      "revId": "c5a54710b147ec6c61c9d66528901f785bb2afcc",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "405c3091_d0b51d87",
+        "filename": "src/writer/spirv/test_helper.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-02-03T16:00:33Z",
+      "side": 1,
+      "message": "Huh.  Interesting technique for wrapping a gtest ASSERT so you can use it in a function that returns void... I\u0027ll have to remember that.",
+      "revId": "c5a54710b147ec6c61c9d66528901f785bb2afcc",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
