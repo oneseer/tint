@@ -15,6 +15,8 @@
 #ifndef SRC_SEMANTIC_CALL_H_
 #define SRC_SEMANTIC_CALL_H_
 
+#include <vector>
+
 #include "src/semantic/expression.h"
 #include "src/semantic/intrinsic.h"
 
@@ -31,6 +33,12 @@ class Call : public Castable<Call, Expression> {
 
   /// Destructor
   ~Call() override;
+
+  /// @return the parameter types
+  const std::vector<type::Type*>& Parameters() const;
+
+ private:
+  std::vector<type::Type*> parameters_;
 };
 
 /// IntrinsicCall holds semantic information for ast::CallExpression nodes that
