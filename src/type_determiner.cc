@@ -66,6 +66,8 @@
 
 namespace tint {
 
+using IntrinsicType = semantic::IntrinsicType;
+
 TypeDeterminer::TypeDeterminer(ProgramBuilder* builder) : builder_(builder) {}
 
 TypeDeterminer::~TypeDeterminer() = default;
@@ -414,9 +416,9 @@ bool TypeDeterminer::DetermineCall(ast::CallExpression* call) {
 
   auto name = builder_->Symbols().NameFor(ident->symbol());
 
-  auto intrinsic = MatchIntrinsic(name);
-  if (intrinsic != semantic::Intrinsic::kNone) {
-    if (!DetermineIntrinsicCall(call, intrinsic)) {
+  auto intrinsic_type = MatchIntrinsicType(name);
+  if (intrinsic_type != IntrinsicType::kNone) {
+    if (!DetermineIntrinsicCall(call, intrinsic_type)) {
       return false;
     }
   } else {
@@ -464,7 +466,7 @@ enum class IntrinsicDataType {
 };
 
 struct IntrinsicData {
-  semantic::Intrinsic intrinsic;
+  IntrinsicType intrinsic;
   IntrinsicDataType result_type;
   uint8_t result_vector_width;
   uint8_t param_for_result_type;
@@ -473,64 +475,63 @@ struct IntrinsicData {
 // Note, this isn't all the intrinsics. Some are handled specially before
 // we get to the generic code. See the DetermineIntrinsic code below.
 constexpr const IntrinsicData kIntrinsicData[] = {
-    {semantic::Intrinsic::kAbs, IntrinsicDataType::kDependent, 0, 0},
-    {semantic::Intrinsic::kAcos, IntrinsicDataType::kDependent, 0, 0},
-    {semantic::Intrinsic::kAll, IntrinsicDataType::kBool, 1, 0},
-    {semantic::Intrinsic::kAny, IntrinsicDataType::kBool, 1, 0},
-    {semantic::Intrinsic::kArrayLength, IntrinsicDataType::kUnsignedInteger, 1,
-     0},
-    {semantic::Intrinsic::kAsin, IntrinsicDataType::kDependent, 0, 0},
-    {semantic::Intrinsic::kAtan, IntrinsicDataType::kDependent, 0, 0},
-    {semantic::Intrinsic::kAtan2, IntrinsicDataType::kDependent, 0, 0},
-    {semantic::Intrinsic::kCeil, IntrinsicDataType::kDependent, 0, 0},
-    {semantic::Intrinsic::kClamp, IntrinsicDataType::kDependent, 0, 0},
-    {semantic::Intrinsic::kCos, IntrinsicDataType::kDependent, 0, 0},
-    {semantic::Intrinsic::kCosh, IntrinsicDataType::kDependent, 0, 0},
-    {semantic::Intrinsic::kCountOneBits, IntrinsicDataType::kDependent, 0, 0},
-    {semantic::Intrinsic::kCross, IntrinsicDataType::kFloat, 3, 0},
-    {semantic::Intrinsic::kDeterminant, IntrinsicDataType::kFloat, 1, 0},
-    {semantic::Intrinsic::kDistance, IntrinsicDataType::kFloat, 1, 0},
-    {semantic::Intrinsic::kDpdx, IntrinsicDataType::kDependent, 0, 0},
-    {semantic::Intrinsic::kDpdxCoarse, IntrinsicDataType::kDependent, 0, 0},
-    {semantic::Intrinsic::kDpdxFine, IntrinsicDataType::kDependent, 0, 0},
-    {semantic::Intrinsic::kDpdy, IntrinsicDataType::kDependent, 0, 0},
-    {semantic::Intrinsic::kDpdyCoarse, IntrinsicDataType::kDependent, 0, 0},
-    {semantic::Intrinsic::kDpdyFine, IntrinsicDataType::kDependent, 0, 0},
-    {semantic::Intrinsic::kDot, IntrinsicDataType::kFloat, 1, 0},
-    {semantic::Intrinsic::kExp, IntrinsicDataType::kDependent, 0, 0},
-    {semantic::Intrinsic::kExp2, IntrinsicDataType::kDependent, 0, 0},
-    {semantic::Intrinsic::kFaceForward, IntrinsicDataType::kDependent, 0, 0},
-    {semantic::Intrinsic::kFloor, IntrinsicDataType::kDependent, 0, 0},
-    {semantic::Intrinsic::kFwidth, IntrinsicDataType::kDependent, 0, 0},
-    {semantic::Intrinsic::kFwidthCoarse, IntrinsicDataType::kDependent, 0, 0},
-    {semantic::Intrinsic::kFwidthFine, IntrinsicDataType::kDependent, 0, 0},
-    {semantic::Intrinsic::kFma, IntrinsicDataType::kDependent, 0, 0},
-    {semantic::Intrinsic::kFract, IntrinsicDataType::kDependent, 0, 0},
-    {semantic::Intrinsic::kFrexp, IntrinsicDataType::kDependent, 0, 0},
-    {semantic::Intrinsic::kInverseSqrt, IntrinsicDataType::kDependent, 0, 0},
-    {semantic::Intrinsic::kLdexp, IntrinsicDataType::kDependent, 0, 0},
-    {semantic::Intrinsic::kLength, IntrinsicDataType::kFloat, 1, 0},
-    {semantic::Intrinsic::kLog, IntrinsicDataType::kDependent, 0, 0},
-    {semantic::Intrinsic::kLog2, IntrinsicDataType::kDependent, 0, 0},
-    {semantic::Intrinsic::kMax, IntrinsicDataType::kDependent, 0, 0},
-    {semantic::Intrinsic::kMin, IntrinsicDataType::kDependent, 0, 0},
-    {semantic::Intrinsic::kMix, IntrinsicDataType::kDependent, 0, 0},
-    {semantic::Intrinsic::kModf, IntrinsicDataType::kDependent, 0, 0},
-    {semantic::Intrinsic::kNormalize, IntrinsicDataType::kDependent, 0, 0},
-    {semantic::Intrinsic::kPow, IntrinsicDataType::kDependent, 0, 0},
-    {semantic::Intrinsic::kReflect, IntrinsicDataType::kDependent, 0, 0},
-    {semantic::Intrinsic::kReverseBits, IntrinsicDataType::kDependent, 0, 0},
-    {semantic::Intrinsic::kRound, IntrinsicDataType::kDependent, 0, 0},
-    {semantic::Intrinsic::kSelect, IntrinsicDataType::kDependent, 0, 0},
-    {semantic::Intrinsic::kSign, IntrinsicDataType::kDependent, 0, 0},
-    {semantic::Intrinsic::kSin, IntrinsicDataType::kDependent, 0, 0},
-    {semantic::Intrinsic::kSinh, IntrinsicDataType::kDependent, 0, 0},
-    {semantic::Intrinsic::kSmoothStep, IntrinsicDataType::kDependent, 0, 0},
-    {semantic::Intrinsic::kSqrt, IntrinsicDataType::kDependent, 0, 0},
-    {semantic::Intrinsic::kStep, IntrinsicDataType::kDependent, 0, 0},
-    {semantic::Intrinsic::kTan, IntrinsicDataType::kDependent, 0, 0},
-    {semantic::Intrinsic::kTanh, IntrinsicDataType::kDependent, 0, 0},
-    {semantic::Intrinsic::kTrunc, IntrinsicDataType::kDependent, 0, 0},
+    {IntrinsicType::kAbs, IntrinsicDataType::kDependent, 0, 0},
+    {IntrinsicType::kAcos, IntrinsicDataType::kDependent, 0, 0},
+    {IntrinsicType::kAll, IntrinsicDataType::kBool, 1, 0},
+    {IntrinsicType::kAny, IntrinsicDataType::kBool, 1, 0},
+    {IntrinsicType::kArrayLength, IntrinsicDataType::kUnsignedInteger, 1, 0},
+    {IntrinsicType::kAsin, IntrinsicDataType::kDependent, 0, 0},
+    {IntrinsicType::kAtan, IntrinsicDataType::kDependent, 0, 0},
+    {IntrinsicType::kAtan2, IntrinsicDataType::kDependent, 0, 0},
+    {IntrinsicType::kCeil, IntrinsicDataType::kDependent, 0, 0},
+    {IntrinsicType::kClamp, IntrinsicDataType::kDependent, 0, 0},
+    {IntrinsicType::kCos, IntrinsicDataType::kDependent, 0, 0},
+    {IntrinsicType::kCosh, IntrinsicDataType::kDependent, 0, 0},
+    {IntrinsicType::kCountOneBits, IntrinsicDataType::kDependent, 0, 0},
+    {IntrinsicType::kCross, IntrinsicDataType::kFloat, 3, 0},
+    {IntrinsicType::kDeterminant, IntrinsicDataType::kFloat, 1, 0},
+    {IntrinsicType::kDistance, IntrinsicDataType::kFloat, 1, 0},
+    {IntrinsicType::kDpdx, IntrinsicDataType::kDependent, 0, 0},
+    {IntrinsicType::kDpdxCoarse, IntrinsicDataType::kDependent, 0, 0},
+    {IntrinsicType::kDpdxFine, IntrinsicDataType::kDependent, 0, 0},
+    {IntrinsicType::kDpdy, IntrinsicDataType::kDependent, 0, 0},
+    {IntrinsicType::kDpdyCoarse, IntrinsicDataType::kDependent, 0, 0},
+    {IntrinsicType::kDpdyFine, IntrinsicDataType::kDependent, 0, 0},
+    {IntrinsicType::kDot, IntrinsicDataType::kFloat, 1, 0},
+    {IntrinsicType::kExp, IntrinsicDataType::kDependent, 0, 0},
+    {IntrinsicType::kExp2, IntrinsicDataType::kDependent, 0, 0},
+    {IntrinsicType::kFaceForward, IntrinsicDataType::kDependent, 0, 0},
+    {IntrinsicType::kFloor, IntrinsicDataType::kDependent, 0, 0},
+    {IntrinsicType::kFwidth, IntrinsicDataType::kDependent, 0, 0},
+    {IntrinsicType::kFwidthCoarse, IntrinsicDataType::kDependent, 0, 0},
+    {IntrinsicType::kFwidthFine, IntrinsicDataType::kDependent, 0, 0},
+    {IntrinsicType::kFma, IntrinsicDataType::kDependent, 0, 0},
+    {IntrinsicType::kFract, IntrinsicDataType::kDependent, 0, 0},
+    {IntrinsicType::kFrexp, IntrinsicDataType::kDependent, 0, 0},
+    {IntrinsicType::kInverseSqrt, IntrinsicDataType::kDependent, 0, 0},
+    {IntrinsicType::kLdexp, IntrinsicDataType::kDependent, 0, 0},
+    {IntrinsicType::kLength, IntrinsicDataType::kFloat, 1, 0},
+    {IntrinsicType::kLog, IntrinsicDataType::kDependent, 0, 0},
+    {IntrinsicType::kLog2, IntrinsicDataType::kDependent, 0, 0},
+    {IntrinsicType::kMax, IntrinsicDataType::kDependent, 0, 0},
+    {IntrinsicType::kMin, IntrinsicDataType::kDependent, 0, 0},
+    {IntrinsicType::kMix, IntrinsicDataType::kDependent, 0, 0},
+    {IntrinsicType::kModf, IntrinsicDataType::kDependent, 0, 0},
+    {IntrinsicType::kNormalize, IntrinsicDataType::kDependent, 0, 0},
+    {IntrinsicType::kPow, IntrinsicDataType::kDependent, 0, 0},
+    {IntrinsicType::kReflect, IntrinsicDataType::kDependent, 0, 0},
+    {IntrinsicType::kReverseBits, IntrinsicDataType::kDependent, 0, 0},
+    {IntrinsicType::kRound, IntrinsicDataType::kDependent, 0, 0},
+    {IntrinsicType::kSelect, IntrinsicDataType::kDependent, 0, 0},
+    {IntrinsicType::kSign, IntrinsicDataType::kDependent, 0, 0},
+    {IntrinsicType::kSin, IntrinsicDataType::kDependent, 0, 0},
+    {IntrinsicType::kSinh, IntrinsicDataType::kDependent, 0, 0},
+    {IntrinsicType::kSmoothStep, IntrinsicDataType::kDependent, 0, 0},
+    {IntrinsicType::kSqrt, IntrinsicDataType::kDependent, 0, 0},
+    {IntrinsicType::kStep, IntrinsicDataType::kDependent, 0, 0},
+    {IntrinsicType::kTan, IntrinsicDataType::kDependent, 0, 0},
+    {IntrinsicType::kTanh, IntrinsicDataType::kDependent, 0, 0},
+    {IntrinsicType::kTrunc, IntrinsicDataType::kDependent, 0, 0},
 };
 
 constexpr const uint32_t kIntrinsicDataCount =
@@ -538,15 +539,21 @@ constexpr const uint32_t kIntrinsicDataCount =
 
 }  // namespace
 
-bool TypeDeterminer::DetermineIntrinsicCall(ast::CallExpression* call,
-                                            semantic::Intrinsic intrinsic) {
-  auto create_sem = [&](type::Type* result) {
-    auto* sem = builder_->create<semantic::IntrinsicCall>(result, intrinsic);
-    builder_->Sem().Add(call, sem);
+bool TypeDeterminer::DetermineIntrinsicCall(
+    ast::CallExpression* call,
+    semantic::IntrinsicType intrinsic_type) {
+  using Parameter = semantic::Parameter;
+  using Parameters = semantic::Parameters;
+  using Usage = Parameter::Usage;
+
+  auto create = [&](type::Type* return_type, const Parameters& parameters) {
+    auto* intrinsic = builder_->create<semantic::Intrinsic>(
+        intrinsic_type, return_type, parameters);
+    builder_->Sem().Add(call, builder_->create<semantic::Call>(intrinsic));
   };
 
-  std::string name = semantic::intrinsic::str(intrinsic);
-  if (semantic::intrinsic::IsFloatClassificationIntrinsic(intrinsic)) {
+  std::string name = semantic::str(intrinsic_type);
+  if (semantic::IsFloatClassification(intrinsic_type)) {
     if (call->params().size() != 1) {
       set_error(call->source(), "incorrect number of parameters for " + name);
       return false;
@@ -556,16 +563,20 @@ bool TypeDeterminer::DetermineIntrinsicCall(ast::CallExpression* call,
 
     auto* param_type = TypeOf(call->params()[0])->UnwrapPtrIfNeeded();
     if (auto* vec = param_type->As<type::Vector>()) {
-      create_sem(builder_->create<type::Vector>(bool_type, vec->size()));
+      create(builder_->create<type::Vector>(bool_type, vec->size()),
+             Parameters{{param_type}});
     } else {
-      create_sem(bool_type);
+      create(bool_type, semantic::Parameters{{param_type}});
     }
     return true;
   }
-  if (semantic::intrinsic::IsTextureIntrinsic(intrinsic)) {
-    semantic::TextureIntrinsicCall::Parameters param;
 
-    auto* texture_param = call->params()[0];
+  if (semantic::IsTexture(intrinsic_type)) {
+    Parameters params;
+
+    auto& ty = builder_->ty;
+    auto args = call->params();
+    auto* texture_param = args[0];
     if (!TypeOf(texture_param)->UnwrapAll()->Is<type::Texture>()) {
       set_error(call->source(), "invalid first argument for " + name);
       return false;
@@ -575,119 +586,126 @@ bool TypeDeterminer::DetermineIntrinsicCall(ast::CallExpression* call,
 
     bool is_array = type::IsTextureArray(texture->dim());
     bool is_multisampled = texture->Is<type::MultisampledTexture>();
-    switch (intrinsic) {
-      case semantic::Intrinsic::kTextureDimensions:
-        param.idx.texture = param.count++;
-        if (call->params().size() > param.count) {
-          param.idx.level = param.count++;
+    switch (intrinsic_type) {
+      case IntrinsicType::kTextureDimensions:
+        params.emplace_back(Parameter{texture, Usage::kTexture});
+        if (args.size() > params.size()) {
+          params.emplace_back(Parameter{ty.i32(), Usage::kLevel});
         }
         break;
-      case semantic::Intrinsic::kTextureNumLayers:
-      case semantic::Intrinsic::kTextureNumLevels:
-      case semantic::Intrinsic::kTextureNumSamples:
-        param.idx.texture = param.count++;
+      case IntrinsicType::kTextureNumLayers:
+      case IntrinsicType::kTextureNumLevels:
+      case IntrinsicType::kTextureNumSamples:
+        params.emplace_back(Parameter{texture, Usage::kTexture});
         break;
-      case semantic::Intrinsic::kTextureLoad:
-        param.idx.texture = param.count++;
-        param.idx.coords = param.count++;
+      case IntrinsicType::kTextureLoad:
+        params.emplace_back(Parameter{texture, Usage::kTexture});
+        params.emplace_back(Parameter{TypeOf(args[1]), Usage::kCoords});
         if (is_array) {
-          param.idx.array_index = param.count++;
+          params.emplace_back(Parameter{ty.i32(), Usage::kArrayIndex});
         }
-        if (call->params().size() > param.count) {
+        if (args.size() > params.size()) {
           if (is_multisampled) {
-            param.idx.sample_index = param.count++;
+            params.emplace_back(Parameter{ty.i32(), Usage::kSampleIndex});
           } else {
-            param.idx.level = param.count++;
+            params.emplace_back(Parameter{ty.i32(), Usage::kLevel});
           }
         }
         break;
-      case semantic::Intrinsic::kTextureSample:
-        param.idx.texture = param.count++;
-        param.idx.sampler = param.count++;
-        param.idx.coords = param.count++;
+      case IntrinsicType::kTextureSample:
+        params.emplace_back(Parameter{texture, Usage::kTexture});
+        params.emplace_back(Parameter{TypeOf(args[1]), Usage::kSampler});
+        params.emplace_back(Parameter{TypeOf(args[2]), Usage::kCoords});
         if (is_array) {
-          param.idx.array_index = param.count++;
+          params.emplace_back(Parameter{ty.i32(), Usage::kArrayIndex});
         }
-        if (call->params().size() > param.count) {
-          param.idx.offset = param.count++;
+        if (args.size() > params.size()) {
+          params.emplace_back(
+              Parameter{TypeOf(args[params.size()]), Usage::kOffset});
         }
         break;
-      case semantic::Intrinsic::kTextureSampleBias:
-        param.idx.texture = param.count++;
-        param.idx.sampler = param.count++;
-        param.idx.coords = param.count++;
+      case IntrinsicType::kTextureSampleBias:
+        params.emplace_back(Parameter{texture, Usage::kTexture});
+        params.emplace_back(Parameter{TypeOf(args[1]), Usage::kSampler});
+        params.emplace_back(Parameter{TypeOf(args[2]), Usage::kCoords});
         if (is_array) {
-          param.idx.array_index = param.count++;
+          params.emplace_back(Parameter{ty.i32(), Usage::kArrayIndex});
         }
-        param.idx.bias = param.count++;
-        if (call->params().size() > param.count) {
-          param.idx.offset = param.count++;
+        params.emplace_back(Parameter{ty.f32(), Usage::kCoords});
+        if (args.size() > params.size()) {
+          params.emplace_back(
+              Parameter{TypeOf(args[params.size()]), Usage::kOffset});
         }
         break;
-      case semantic::Intrinsic::kTextureSampleLevel:
-        param.idx.texture = param.count++;
-        param.idx.sampler = param.count++;
-        param.idx.coords = param.count++;
+      case IntrinsicType::kTextureSampleLevel:
+        params.emplace_back(Parameter{texture, Usage::kTexture});
+        params.emplace_back(Parameter{TypeOf(args[1]), Usage::kSampler});
+        params.emplace_back(Parameter{TypeOf(args[2]), Usage::kCoords});
         if (is_array) {
-          param.idx.array_index = param.count++;
+          params.emplace_back(Parameter{ty.i32(), Usage::kArrayIndex});
         }
-        param.idx.level = param.count++;
-        if (call->params().size() > param.count) {
-          param.idx.offset = param.count++;
+        params.emplace_back(Parameter{ty.i32(), Usage::kLevel});
+        if (args.size() > params.size()) {
+          params.emplace_back(
+              Parameter{TypeOf(args[params.size()]), Usage::kOffset});
         }
         break;
-      case semantic::Intrinsic::kTextureSampleCompare:
-        param.idx.texture = param.count++;
-        param.idx.sampler = param.count++;
-        param.idx.coords = param.count++;
+      case IntrinsicType::kTextureSampleCompare:
+        params.emplace_back(Parameter{texture, Usage::kTexture});
+        params.emplace_back(Parameter{TypeOf(args[1]), Usage::kSampler});
+        params.emplace_back(Parameter{TypeOf(args[2]), Usage::kCoords});
         if (is_array) {
-          param.idx.array_index = param.count++;
+          params.emplace_back(Parameter{ty.i32(), Usage::kArrayIndex});
         }
-        param.idx.depth_ref = param.count++;
-        if (call->params().size() > param.count) {
-          param.idx.offset = param.count++;
+        params.emplace_back(Parameter{ty.f32(), Usage::kDepthRef});
+        if (args.size() > params.size()) {
+          params.emplace_back(
+              Parameter{TypeOf(args[params.size()]), Usage::kOffset});
         }
         break;
-      case semantic::Intrinsic::kTextureSampleGrad:
-        param.idx.texture = param.count++;
-        param.idx.sampler = param.count++;
-        param.idx.coords = param.count++;
+      case IntrinsicType::kTextureSampleGrad:
+        params.emplace_back(Parameter{texture, Usage::kTexture});
+        params.emplace_back(Parameter{TypeOf(args[1]), Usage::kSampler});
+        params.emplace_back(Parameter{TypeOf(args[2]), Usage::kCoords});
         if (is_array) {
-          param.idx.array_index = param.count++;
+          params.emplace_back(Parameter{ty.i32(), Usage::kArrayIndex});
         }
-        param.idx.ddx = param.count++;
-        param.idx.ddy = param.count++;
-        if (call->params().size() > param.count) {
-          param.idx.offset = param.count++;
+        params.emplace_back(
+            Parameter{TypeOf(args[params.size()]), Usage::kDdx});
+        params.emplace_back(
+            Parameter{TypeOf(args[params.size()]), Usage::kDdy});
+        if (args.size() > params.size()) {
+          params.emplace_back(
+              Parameter{TypeOf(args[params.size()]), Usage::kOffset});
         }
         break;
-      case semantic::Intrinsic::kTextureStore:
-        param.idx.texture = param.count++;
-        param.idx.coords = param.count++;
+      case IntrinsicType::kTextureStore:
+        params.emplace_back(Parameter{texture, Usage::kTexture});
+        params.emplace_back(Parameter{TypeOf(args[1]), Usage::kCoords});
         if (is_array) {
-          param.idx.array_index = param.count++;
+          params.emplace_back(Parameter{ty.i32(), Usage::kArrayIndex});
         }
-        param.idx.value = param.count++;
+        params.emplace_back(
+            Parameter{TypeOf(args[params.size()]), Usage::kValue});
         break;
       default:
         set_error(call->source(),
-                  "Internal compiler error: Unreachable intrinsic " +
-                      std::to_string(static_cast<int>(intrinsic)));
+                  "Internal compiler error: Unreachable intrinsic " + name);
         return false;
     }
 
-    if (call->params().size() != param.count) {
-      set_error(call->source(),
-                "incorrect number of parameters for " + name + ", got " +
-                    std::to_string(call->params().size()) + " and expected " +
-                    std::to_string(param.count));
+    if (args.size() != params.size()) {
+      set_error(call->source(), "incorrect number of arguments for " + name +
+                                    ", got " + std::to_string(args.size()) +
+                                    " and expected " +
+                                    std::to_string(params.size()));
       return false;
     }
 
     // Set the function return type
     type::Type* return_type = nullptr;
-    switch (intrinsic) {
-      case semantic::Intrinsic::kTextureDimensions: {
+    switch (intrinsic_type) {
+      case IntrinsicType::kTextureDimensions: {
         auto* i32 = builder_->create<type::I32>();
         switch (texture->dim()) {
           default:
@@ -709,12 +727,12 @@ bool TypeDeterminer::DetermineIntrinsicCall(ast::CallExpression* call,
         }
         break;
       }
-      case semantic::Intrinsic::kTextureNumLayers:
-      case semantic::Intrinsic::kTextureNumLevels:
-      case semantic::Intrinsic::kTextureNumSamples:
+      case IntrinsicType::kTextureNumLayers:
+      case IntrinsicType::kTextureNumLevels:
+      case IntrinsicType::kTextureNumSamples:
         return_type = builder_->create<type::I32>();
         break;
-      case semantic::Intrinsic::kTextureStore:
+      case IntrinsicType::kTextureStore:
         return_type = builder_->create<type::Void>();
         break;
       default: {
@@ -739,16 +757,14 @@ bool TypeDeterminer::DetermineIntrinsicCall(ast::CallExpression* call,
       }
     }
 
-    auto* sem = builder_->create<semantic::TextureIntrinsicCall>(
-        return_type, intrinsic, param);
-    builder_->Sem().Add(call, sem);
+    create(return_type, params);
 
     return true;
   }
 
   const IntrinsicData* data = nullptr;
   for (uint32_t i = 0; i < kIntrinsicDataCount; ++i) {
-    if (intrinsic == kIntrinsicData[i].intrinsic) {
+    if (intrinsic_type == kIntrinsicData[i].intrinsic) {
       data = &kIntrinsicData[i];
       break;
     }
@@ -766,7 +782,7 @@ bool TypeDeterminer::DetermineIntrinsicCall(ast::CallExpression* call,
                     " required for type determination in builtin " + name);
       return false;
     }
-    create_sem(TypeOf(call->params()[param_idx])->UnwrapPtrIfNeeded());
+    create(TypeOf(call->params()[param_idx])->UnwrapPtrIfNeeded());
   } else {
     // The result type is not dependent on the parameter types.
     type::Type* type = nullptr;
@@ -791,7 +807,7 @@ bool TypeDeterminer::DetermineIntrinsicCall(ast::CallExpression* call,
     if (data->result_vector_width > 1) {
       type = builder_->create<type::Vector>(type, data->result_vector_width);
     }
-    create_sem(type);
+    create(type);
   }
 
   return true;
@@ -838,7 +854,7 @@ bool TypeDeterminer::DetermineIdentifier(ast::IdentifierExpression* expr) {
   }
 
   std::string name = builder_->Symbols().NameFor(symbol);
-  if (MatchIntrinsic(name) != semantic::Intrinsic::kNone) {
+  if (MatchIntrinsicType(name) != IntrinsicType::kNone) {
     // Identifier is to an intrinsic function, which has no type (currently).
     return true;
   }
@@ -848,153 +864,153 @@ bool TypeDeterminer::DetermineIdentifier(ast::IdentifierExpression* expr) {
   return false;
 }
 
-semantic::Intrinsic TypeDeterminer::MatchIntrinsic(const std::string& name) {
+IntrinsicType TypeDeterminer::MatchIntrinsicType(const std::string& name) {
   if (name == "abs") {
-    return semantic::Intrinsic::kAbs;
+    return IntrinsicType::kAbs;
   } else if (name == "acos") {
-    return semantic::Intrinsic::kAcos;
+    return IntrinsicType::kAcos;
   } else if (name == "all") {
-    return semantic::Intrinsic::kAll;
+    return IntrinsicType::kAll;
   } else if (name == "any") {
-    return semantic::Intrinsic::kAny;
+    return IntrinsicType::kAny;
   } else if (name == "arrayLength") {
-    return semantic::Intrinsic::kArrayLength;
+    return IntrinsicType::kArrayLength;
   } else if (name == "asin") {
-    return semantic::Intrinsic::kAsin;
+    return IntrinsicType::kAsin;
   } else if (name == "atan") {
-    return semantic::Intrinsic::kAtan;
+    return IntrinsicType::kAtan;
   } else if (name == "atan2") {
-    return semantic::Intrinsic::kAtan2;
+    return IntrinsicType::kAtan2;
   } else if (name == "ceil") {
-    return semantic::Intrinsic::kCeil;
+    return IntrinsicType::kCeil;
   } else if (name == "clamp") {
-    return semantic::Intrinsic::kClamp;
+    return IntrinsicType::kClamp;
   } else if (name == "cos") {
-    return semantic::Intrinsic::kCos;
+    return IntrinsicType::kCos;
   } else if (name == "cosh") {
-    return semantic::Intrinsic::kCosh;
+    return IntrinsicType::kCosh;
   } else if (name == "countOneBits") {
-    return semantic::Intrinsic::kCountOneBits;
+    return IntrinsicType::kCountOneBits;
   } else if (name == "cross") {
-    return semantic::Intrinsic::kCross;
+    return IntrinsicType::kCross;
   } else if (name == "determinant") {
-    return semantic::Intrinsic::kDeterminant;
+    return IntrinsicType::kDeterminant;
   } else if (name == "distance") {
-    return semantic::Intrinsic::kDistance;
+    return IntrinsicType::kDistance;
   } else if (name == "dot") {
-    return semantic::Intrinsic::kDot;
+    return IntrinsicType::kDot;
   } else if (name == "dpdx") {
-    return semantic::Intrinsic::kDpdx;
+    return IntrinsicType::kDpdx;
   } else if (name == "dpdxCoarse") {
-    return semantic::Intrinsic::kDpdxCoarse;
+    return IntrinsicType::kDpdxCoarse;
   } else if (name == "dpdxFine") {
-    return semantic::Intrinsic::kDpdxFine;
+    return IntrinsicType::kDpdxFine;
   } else if (name == "dpdy") {
-    return semantic::Intrinsic::kDpdy;
+    return IntrinsicType::kDpdy;
   } else if (name == "dpdyCoarse") {
-    return semantic::Intrinsic::kDpdyCoarse;
+    return IntrinsicType::kDpdyCoarse;
   } else if (name == "dpdyFine") {
-    return semantic::Intrinsic::kDpdyFine;
+    return IntrinsicType::kDpdyFine;
   } else if (name == "exp") {
-    return semantic::Intrinsic::kExp;
+    return IntrinsicType::kExp;
   } else if (name == "exp2") {
-    return semantic::Intrinsic::kExp2;
+    return IntrinsicType::kExp2;
   } else if (name == "faceForward") {
-    return semantic::Intrinsic::kFaceForward;
+    return IntrinsicType::kFaceForward;
   } else if (name == "floor") {
-    return semantic::Intrinsic::kFloor;
+    return IntrinsicType::kFloor;
   } else if (name == "fma") {
-    return semantic::Intrinsic::kFma;
+    return IntrinsicType::kFma;
   } else if (name == "fract") {
-    return semantic::Intrinsic::kFract;
+    return IntrinsicType::kFract;
   } else if (name == "frexp") {
-    return semantic::Intrinsic::kFrexp;
+    return IntrinsicType::kFrexp;
   } else if (name == "fwidth") {
-    return semantic::Intrinsic::kFwidth;
+    return IntrinsicType::kFwidth;
   } else if (name == "fwidthCoarse") {
-    return semantic::Intrinsic::kFwidthCoarse;
+    return IntrinsicType::kFwidthCoarse;
   } else if (name == "fwidthFine") {
-    return semantic::Intrinsic::kFwidthFine;
+    return IntrinsicType::kFwidthFine;
   } else if (name == "inverseSqrt") {
-    return semantic::Intrinsic::kInverseSqrt;
+    return IntrinsicType::kInverseSqrt;
   } else if (name == "isFinite") {
-    return semantic::Intrinsic::kIsFinite;
+    return IntrinsicType::kIsFinite;
   } else if (name == "isInf") {
-    return semantic::Intrinsic::kIsInf;
+    return IntrinsicType::kIsInf;
   } else if (name == "isNan") {
-    return semantic::Intrinsic::kIsNan;
+    return IntrinsicType::kIsNan;
   } else if (name == "isNormal") {
-    return semantic::Intrinsic::kIsNormal;
+    return IntrinsicType::kIsNormal;
   } else if (name == "ldexp") {
-    return semantic::Intrinsic::kLdexp;
+    return IntrinsicType::kLdexp;
   } else if (name == "length") {
-    return semantic::Intrinsic::kLength;
+    return IntrinsicType::kLength;
   } else if (name == "log") {
-    return semantic::Intrinsic::kLog;
+    return IntrinsicType::kLog;
   } else if (name == "log2") {
-    return semantic::Intrinsic::kLog2;
+    return IntrinsicType::kLog2;
   } else if (name == "max") {
-    return semantic::Intrinsic::kMax;
+    return IntrinsicType::kMax;
   } else if (name == "min") {
-    return semantic::Intrinsic::kMin;
+    return IntrinsicType::kMin;
   } else if (name == "mix") {
-    return semantic::Intrinsic::kMix;
+    return IntrinsicType::kMix;
   } else if (name == "modf") {
-    return semantic::Intrinsic::kModf;
+    return IntrinsicType::kModf;
   } else if (name == "normalize") {
-    return semantic::Intrinsic::kNormalize;
+    return IntrinsicType::kNormalize;
   } else if (name == "pow") {
-    return semantic::Intrinsic::kPow;
+    return IntrinsicType::kPow;
   } else if (name == "reflect") {
-    return semantic::Intrinsic::kReflect;
+    return IntrinsicType::kReflect;
   } else if (name == "reverseBits") {
-    return semantic::Intrinsic::kReverseBits;
+    return IntrinsicType::kReverseBits;
   } else if (name == "round") {
-    return semantic::Intrinsic::kRound;
+    return IntrinsicType::kRound;
   } else if (name == "select") {
-    return semantic::Intrinsic::kSelect;
+    return IntrinsicType::kSelect;
   } else if (name == "sign") {
-    return semantic::Intrinsic::kSign;
+    return IntrinsicType::kSign;
   } else if (name == "sin") {
-    return semantic::Intrinsic::kSin;
+    return IntrinsicType::kSin;
   } else if (name == "sinh") {
-    return semantic::Intrinsic::kSinh;
+    return IntrinsicType::kSinh;
   } else if (name == "smoothStep") {
-    return semantic::Intrinsic::kSmoothStep;
+    return IntrinsicType::kSmoothStep;
   } else if (name == "sqrt") {
-    return semantic::Intrinsic::kSqrt;
+    return IntrinsicType::kSqrt;
   } else if (name == "step") {
-    return semantic::Intrinsic::kStep;
+    return IntrinsicType::kStep;
   } else if (name == "tan") {
-    return semantic::Intrinsic::kTan;
+    return IntrinsicType::kTan;
   } else if (name == "tanh") {
-    return semantic::Intrinsic::kTanh;
+    return IntrinsicType::kTanh;
   } else if (name == "textureDimensions") {
-    return semantic::Intrinsic::kTextureDimensions;
+    return IntrinsicType::kTextureDimensions;
   } else if (name == "textureNumLayers") {
-    return semantic::Intrinsic::kTextureNumLayers;
+    return IntrinsicType::kTextureNumLayers;
   } else if (name == "textureNumLevels") {
-    return semantic::Intrinsic::kTextureNumLevels;
+    return IntrinsicType::kTextureNumLevels;
   } else if (name == "textureNumSamples") {
-    return semantic::Intrinsic::kTextureNumSamples;
+    return IntrinsicType::kTextureNumSamples;
   } else if (name == "textureLoad") {
-    return semantic::Intrinsic::kTextureLoad;
+    return IntrinsicType::kTextureLoad;
   } else if (name == "textureStore") {
-    return semantic::Intrinsic::kTextureStore;
+    return IntrinsicType::kTextureStore;
   } else if (name == "textureSample") {
-    return semantic::Intrinsic::kTextureSample;
+    return IntrinsicType::kTextureSample;
   } else if (name == "textureSampleBias") {
-    return semantic::Intrinsic::kTextureSampleBias;
+    return IntrinsicType::kTextureSampleBias;
   } else if (name == "textureSampleCompare") {
-    return semantic::Intrinsic::kTextureSampleCompare;
+    return IntrinsicType::kTextureSampleCompare;
   } else if (name == "textureSampleGrad") {
-    return semantic::Intrinsic::kTextureSampleGrad;
+    return IntrinsicType::kTextureSampleGrad;
   } else if (name == "textureSampleLevel") {
-    return semantic::Intrinsic::kTextureSampleLevel;
+    return IntrinsicType::kTextureSampleLevel;
   } else if (name == "trunc") {
-    return semantic::Intrinsic::kTrunc;
+    return IntrinsicType::kTrunc;
   }
-  return semantic::Intrinsic::kNone;
+  return IntrinsicType::kNone;
 }
 
 bool TypeDeterminer::DetermineMemberAccessor(
