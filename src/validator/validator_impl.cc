@@ -518,15 +518,20 @@ bool ValidatorImpl::ValidateDeclStatement(
     const ast::VariableDeclStatement* decl) {
   auto symbol = decl->variable()->symbol();
   bool is_global = false;
-  if (variable_stack_.get(symbol, nullptr, &is_global)) {
+  ast::Variable* previous;
+  if (variable_stack_.get(symbol, &previous, &is_global)) {
     const char* error_code = "v-0014";
     if (is_global) {
       error_code = "v-0013";
     }
-    add_error(
-        decl->source(), error_code,
-        "redeclared identifier '" + program_->Symbols().NameFor(symbol) + "'");
-    return false;
+    if (previous->source().range.begin <
+            decl->variable()->source().range.begin ||
+        !is_global) {
+      add_error(decl->source(), error_code,
+                "redeclared identifier '" +
+                    program_->Symbols().NameFor(symbol) + "'");
+      return false;
+    }
   }
   // TODO(dneto): Check type compatibility of the initializer.
   //  - if it's non-constant, then is storable or can be dereferenced to be
@@ -994,8 +999,10 @@ bool ValidatorImpl::ValidateExpression(const ast::Expression* expr) {
 }
 
 bool ValidatorImpl::ValidateIdentifier(const ast::IdentifierExpression* ident) {
+  bool is_global = false;
   ast::Variable* var;
-  if (!variable_stack_.get(ident->symbol(), &var)) {
+  if (!variable_stack_.get(ident->symbol(), &var, &is_global) ||
+      (is_global && ident->source().range.begin < var->source().range.begin)) {
     add_error(ident->source(), "v-0006",
               "'" + program_->Symbols().NameFor(ident->symbol()) +
                   "' is not declared");

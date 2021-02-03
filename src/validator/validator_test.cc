@@ -429,6 +429,8 @@ TEST_F(ValidatorTest, UsingUndefinedVariableGlobalVariable_Fail) {
   // fn my_func() -> f32 {
   //   not_global_var = 3.14f;
   // }
+
+  SetSource(Source{Source::Location{10, 34}});
   Global("global_var", ast::StorageClass::kPrivate, ty.f32(), Expr(2.1f),
          ast::VariableDecorationList{});
 
@@ -449,6 +451,34 @@ TEST_F(ValidatorTest, UsingUndefinedVariableGlobalVariable_Fail) {
   EXPECT_EQ(v.error(), "12:34 v-0006: 'not_global_var' is not declared");
 }
 
+TEST_F(ValidatorTest, UsingUndefinedVariableGlobalVariableAfter_Fail) {
+  // fn my_func() -> void {
+  //   global_var = 3.14f;
+  // }
+  // var global_var: f32 = 2.1;
+
+  SetSource(Source{Source::Location{12, 34}});
+  auto* lhs = Expr("global_var");
+  auto* rhs = Expr(3.14f);
+
+  Func("my_func", ast::VariableList{}, ty.void_(),
+       ast::StatementList{
+           create<ast::AssignmentStatement>(Source{Source::Location{12, 34}},
+                                            lhs, rhs),
+       },
+       ast::FunctionDecorationList{
+           create<ast::StageDecoration>(ast::PipelineStage::kVertex)});
+
+  SetSource(Source{Source::Location{14, 34}});
+  Global("global_var", ast::StorageClass::kPrivate, ty.f32(), Expr(2.1f),
+         ast::VariableDecorationList{});
+
+  ValidatorImpl& v = Build();
+
+  EXPECT_FALSE(v.Validate());
+  EXPECT_EQ(v.error(), "12:34 v-0006: 'global_var' is not declared");
+}
+
 TEST_F(ValidatorTest, UsingUndefinedVariableGlobalVariable_Pass) {
   // var global_var: f32 = 2.1;
   // fn my_func() -> void {
@@ -456,9 +486,11 @@ TEST_F(ValidatorTest, UsingUndefinedVariableGlobalVariable_Pass) {
   //   return;
   // }
 
+  SetSource(Source{Source::Location{12, 34}});
   Global("global_var", ast::StorageClass::kPrivate, ty.f32(), Expr(2.1f),
          ast::VariableDecorationList{});
 
+  SetSource(Source{Source::Location{14, 34}});
   Func("my_func", ast::VariableList{}, ty.void_(),
        ast::StatementList{
            create<ast::AssignmentStatement>(Source{Source::Location{12, 34}},
@@ -639,6 +671,33 @@ TEST_F(ValidatorTest, AssignToConstant_Fail) {
   EXPECT_EQ(v.error(), "12:34 v-0021: cannot re-assign a constant: 'a'");
 }
 
+TEST_F(ValidatorTest, GlobalVariableFunctionVariableNotUnique_Pass) {
+  // fn my_func -> void {
+  //   var a: f32 = 2.0;
+  // }
+  // var a: f32 = 2.1;
+
+  SetSource(Source{Source::Location{12, 34}});
+  auto* var = Var("a", ast::StorageClass::kNone, ty.f32(), Expr(2.0f),
+                  ast::VariableDecorationList{});
+
+  Func("my_func", ast::VariableList{}, ty.void_(),
+       ast::StatementList{
+           create<ast::VariableDeclStatement>(Source{Source::Location{12, 34}},
+                                              var),
+       },
+       ast::FunctionDecorationList{
+           create<ast::StageDecoration>(ast::PipelineStage::kVertex)});
+
+  SetSource(Source{Source::Location{14, 34}});
+  Global("a", ast::StorageClass::kPrivate, ty.f32(), Expr(2.1f),
+         ast::VariableDecorationList{});
+
+  ValidatorImpl& v = Build();
+
+  EXPECT_TRUE(v.Validate()) << v.error();
+}
+
 TEST_F(ValidatorTest, GlobalVariableFunctionVariableNotUnique_Fail) {
   // var a: f32 = 2.1;
   // fn my_func -> void {
@@ -646,9 +705,11 @@ TEST_F(ValidatorTest, GlobalVariableFunctionVariableNotUnique_Fail) {
   //   return 0;
   // }
 
+  SetSource(Source{Source::Location{12, 34}});
   Global("a", ast::StorageClass::kPrivate, ty.f32(), Expr(2.1f),
          ast::VariableDecorationList{});
 
+  SetSource(Source{Source::Location{14, 34}});
   auto* var = Var("a", ast::StorageClass::kNone, ty.f32(), Expr(2.0f),
                   ast::VariableDecorationList{});
 
@@ -665,7 +726,7 @@ TEST_F(ValidatorTest, GlobalVariableFunctionVariableNotUnique_Fail) {
   EXPECT_EQ(v.error(), "12:34 v-0013: redeclared identifier 'a'");
 }
 
-TEST_F(ValidatorTest, RedeclaredIndentifier_Fail) {
+TEST_F(ValidatorTest, RedeclaredIdentifier_Fail) {
   // fn my_func() -> void {
   //  var a :i32 = 2;
   //  var a :f21 = 2.0;

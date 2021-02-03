@@ -50,6 +50,18 @@ class Source {
     size_t line = 0;
     /// the 1-based column number. 0 represents no column information.
     size_t column = 0;
+
+    /// Less than operator
+    /// @param o the other location
+    /// @return true iff `this` comes before `o`
+    bool operator<(const Location& o) const {
+      if (line < o.line)
+        return true;
+      else if (line == o.line && column < o.column)
+        return true;
+      else
+        return false;
+    }
   };
 
   /// Range holds a Location interval described by [begin, end).
