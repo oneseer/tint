@@ -16,6 +16,24 @@
       "message": "Why expose subtype as a constructor parameter?\nDerive it internally from during construction.",
       "revId": "94bd0a5f2ad948d4703acfbf2470c4afbed2eb2c",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "801a6367_c137eebf",
+        "filename": "src/type/storage_texture_type.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-03T16:23:15Z",
+      "side": 1,
+      "message": "Because we need a type builder.",
+      "parentUuid": "fa4c2773_3154b920",
+      "revId": "94bd0a5f2ad948d4703acfbf2470c4afbed2eb2c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
