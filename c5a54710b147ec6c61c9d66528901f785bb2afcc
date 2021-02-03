@@ -35,6 +35,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c3b9b16_e7ebfefb",
+        "filename": "src/program_builder.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 980,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-03T16:49:56Z",
+      "side": 1,
+      "message": "I considered this, but I thought the name would then become tediously long to type. I\u0027m not keen on adding friction for writing tests.\nI\u0027m wondering if perhaps a better solution is to add a ProgramBuilderForTest class that derives from ProgramBuilder with test-only methods.\nWill add to my TODO list of cleanups.",
+      "parentUuid": "b12e7b44_e7fe8ab1",
+      "revId": "c5a54710b147ec6c61c9d66528901f785bb2afcc",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "405c3091_d0b51d87",
@@ -48,6 +66,24 @@
       "writtenOn": "2021-02-03T16:00:33Z",
       "side": 1,
       "message": "Huh.  Interesting technique for wrapping a gtest ASSERT so you can use it in a function that returns void... I\u0027ll have to remember that.",
+      "revId": "c5a54710b147ec6c61c9d66528901f785bb2afcc",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13cc1131_26df8729",
+        "filename": "src/writer/spirv/test_helper.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-03T16:49:56Z",
+      "side": 1,
+      "message": "It unfortunately doesn\u0027t abort like ASSERT should, but it does fail the test and print the error messsage.",
+      "parentUuid": "405c3091_d0b51d87",
       "revId": "c5a54710b147ec6c61c9d66528901f785bb2afcc",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
