@@ -42,7 +42,7 @@ enum class ParamType {
 };
 
 struct IntrinsicData {
-  IntrinsicType intrinsic;
+  semantic::IntrinsicType intrinsic;
   ParamType type;
   const char* hlsl_name;
 };
@@ -63,7 +63,7 @@ inline std::ostream& operator<<(std::ostream& out, IntrinsicData data) {
   return out;
 }
 
-ast::CallExpression* GenerateCall(IntrinsicType intrinsic,
+ast::CallExpression* GenerateCall(semantic::IntrinsicType intrinsic,
                                   ParamType type,
                                   ProgramBuilder* builder) {
   std::string name;
@@ -175,7 +175,9 @@ TEST_P(HlslIntrinsicTest, Emit) {
 
   auto* sem = program->Sem().Get(call);
   ASSERT_NE(sem, nullptr);
-  auto* intrinsic = sem->As<semantic::IntrinsicCall>();
+  auto* target = sem->Target();
+  ASSERT_NE(target, nullptr);
+  auto* intrinsic = target->As<semantic::Intrinsic>();
   ASSERT_NE(intrinsic, nullptr);
 
   EXPECT_EQ(gen.generate_builtin_name(intrinsic), param.hlsl_name);
