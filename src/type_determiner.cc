@@ -528,6 +528,11 @@ constexpr const IntrinsicData kIntrinsicData[] = {
     {ast::Intrinsic::kMix, IntrinsicDataType::kDependent, 0, 0},
     {ast::Intrinsic::kModf, IntrinsicDataType::kDependent, 0, 0},
     {ast::Intrinsic::kNormalize, IntrinsicDataType::kDependent, 0, 0},
+    {ast::Intrinsic::kPack4x8Snorm, IntrinsicDataType::kUnsignedInteger, 1, 0},
+    {ast::Intrinsic::kPack4x8Unorm, IntrinsicDataType::kUnsignedInteger, 1, 0},
+    {ast::Intrinsic::kPack2x16Snorm, IntrinsicDataType::kUnsignedInteger, 1, 0},
+    {ast::Intrinsic::kPack2x16Unorm, IntrinsicDataType::kUnsignedInteger, 1, 0},
+    {ast::Intrinsic::kPack2x16Float, IntrinsicDataType::kUnsignedInteger, 1, 0},
     {ast::Intrinsic::kPow, IntrinsicDataType::kDependent, 0, 0},
     {ast::Intrinsic::kReflect, IntrinsicDataType::kDependent, 0, 0},
     {ast::Intrinsic::kReverseBits, IntrinsicDataType::kDependent, 0, 0},
@@ -957,6 +962,16 @@ bool TypeDeterminer::SetIntrinsicIfNeeded(ast::IdentifierExpression* ident) {
     ident->set_intrinsic(ast::Intrinsic::kModf);
   } else if (name == "normalize") {
     ident->set_intrinsic(ast::Intrinsic::kNormalize);
+  } else if (name == "pack4x8snorm") {
+    ident->set_intrinsic(ast::Intrinsic::kPack4x8Snorm);
+  } else if (name == "pack4x8unorm") {
+    ident->set_intrinsic(ast::Intrinsic::kPack4x8Unorm);
+  } else if (name == "pack2x16snorm") {
+    ident->set_intrinsic(ast::Intrinsic::kPack2x16Snorm);
+  } else if (name == "pack2x16unorm") {
+    ident->set_intrinsic(ast::Intrinsic::kPack2x16Unorm);
+  } else if (name == "pack2x16float") {
+    ident->set_intrinsic(ast::Intrinsic::kPack2x16Float);
   } else if (name == "pow") {
     ident->set_intrinsic(ast::Intrinsic::kPow);
   } else if (name == "reflect") {

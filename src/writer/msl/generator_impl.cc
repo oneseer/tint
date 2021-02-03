@@ -446,6 +446,15 @@ bool GeneratorImpl::EmitCall(ast::CallExpression* expr) {
     if (ast::intrinsic::IsTextureIntrinsic(ident->intrinsic())) {
       return EmitTextureCall(expr);
     }
+    if (ident->intrinsic() == ast::Intrinsic::kPack2x16Float) {
+      make_indent();
+      out_ << "as_type<uint>(half2(";
+      if (!EmitExpression(expr->params()[0])) {
+        return false;
+      }
+      out_ << "))";
+      return true;
+    }
     auto name = generate_builtin_name(ident);
     if (name.empty()) {
       return false;
@@ -859,6 +868,18 @@ std::string GeneratorImpl::generate_builtin_name(
       } else {
         out += "min";
       }
+      break;
+    case ast::Intrinsic::kPack4x8Snorm:
+      out += "pack_float_to_snorm4x8";
+      break;
+    case ast::Intrinsic::kPack4x8Unorm:
+      out += "pack_float_to_unorm4x8";
+      break;
+    case ast::Intrinsic::kPack2x16Snorm:
+      out += "pack_float_to_snorm2x16";
+      break;
+    case ast::Intrinsic::kPack2x16Unorm:
+      out += "pack_float_to_unorm2x16";
       break;
     case ast::Intrinsic::kFaceForward:
       out += "faceforward";

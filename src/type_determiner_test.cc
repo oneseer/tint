@@ -1620,6 +1620,29 @@ TEST_F(TypeDeterminerTest, IntrinsicNotSetIfNotMatched) {
   EXPECT_FALSE(ident->IsIntrinsic());
 }
 
+using ImportData_DataPackingTest = TypeDeterminerTestWithParam<IntrinsicData>;
+TEST_P(ImportData_DataPackingTest, InferType) {
+  auto param = GetParam();
+
+  auto* ident = Expr(param.name);
+  auto* call = Call(ident);
+  WrapInFunction(call);
+
+  EXPECT_TRUE(td()->Determine()) << td()->error();
+  ASSERT_NE(TypeOf(ident), nullptr);
+  EXPECT_TRUE(TypeOf(ident)->Is<type::U32>());
+}
+
+INSTANTIATE_TEST_SUITE_P(
+    TypeDeterminerTest,
+    ImportData_DataPackingTest,
+    testing::Values(
+        IntrinsicData{"pack4x8snorm", ast::Intrinsic::kPack4x8Snorm},
+        IntrinsicData{"pack4x8unorm", ast::Intrinsic::kPack4x8Unorm},
+        IntrinsicData{"pack2x16snorm", ast::Intrinsic::kPack2x16Snorm},
+        IntrinsicData{"pack2x16unorm", ast::Intrinsic::kPack2x16Unorm},
+        IntrinsicData{"pack2x16float", ast::Intrinsic::kPack2x16Float}));
+
 using ImportData_SingleParamTest = TypeDeterminerTestWithParam<IntrinsicData>;
 TEST_P(ImportData_SingleParamTest, Scalar) {
   auto param = GetParam();

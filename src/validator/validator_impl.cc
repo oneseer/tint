@@ -145,6 +145,16 @@ constexpr const IntrinsicData kIntrinsicData[] = {
     {ast::Intrinsic::kModf, 2, IntrinsicDataType::kFloatScalarOrVector, 0,
      true},
     {ast::Intrinsic::kNormalize, 1, IntrinsicDataType::kFloatVector, 0, true},
+    {ast::Intrinsic::kPack4x8Snorm, 1, IntrinsicDataType::kFloatVector, 4,
+     false},
+    {ast::Intrinsic::kPack4x8Unorm, 1, IntrinsicDataType::kFloatVector, 4,
+     false},
+    {ast::Intrinsic::kPack2x16Snorm, 1, IntrinsicDataType::kFloatVector, 2,
+     false},
+    {ast::Intrinsic::kPack2x16Unorm, 1, IntrinsicDataType::kFloatVector, 2,
+     false},
+    {ast::Intrinsic::kPack2x16Float, 1, IntrinsicDataType::kFloatVector, 2,
+     false},
     {ast::Intrinsic::kPow, 2, IntrinsicDataType::kFloatScalarOrVector, 0, true},
     {ast::Intrinsic::kReflect, 2, IntrinsicDataType::kFloatScalarOrVector, 0,
      true},
@@ -846,6 +856,15 @@ bool ValidatorImpl::ValidateCallExpr(const ast::CallExpression* expr) {
             if (!IsValidType(program_->TypeOf(expr->func()), expr->source(),
                              builtin, IntrinsicDataType::kFloatScalar, 0,
                              this)) {
+              return false;
+            }
+          }
+
+          if (ast::intrinsic::IsDataPackingIntrinsic(data->intrinsic)) {
+            if (!program_->TypeOf(expr->func())->Is<type::U32>()) {
+              add_error(expr->source(),
+                        "incorrect type for " + builtin +
+                            ". Result type must be an unsigned int scalar");
               return false;
             }
           }

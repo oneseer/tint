@@ -164,6 +164,21 @@ std::ostream& operator<<(std::ostream& out, Intrinsic i) {
     case Intrinsic::kNormalize:
       out << "normalize";
       return out;
+    case Intrinsic::kPack4x8Snorm:
+      out << "pack4x8snorm";
+      return out;
+    case Intrinsic::kPack4x8Unorm:
+      out << "pack4x8unorm";
+      return out;
+    case Intrinsic::kPack2x16Snorm:
+      out << "pack2x16snorm";
+      return out;
+    case Intrinsic::kPack2x16Unorm:
+      out << "pack2x16unorm";
+      return out;
+    case Intrinsic::kPack2x16Float:
+      out << "pack2x16float";
+      return out;
     case Intrinsic::kPow:
       out << "pow";
       return out;
@@ -287,6 +302,12 @@ bool IsImageQueryIntrinsic(Intrinsic i) {
          i == Intrinsic::kTextureNumLayers ||
          i == Intrinsic::kTextureNumLevels ||
          i == Intrinsic::kTextureNumSamples;
+}
+
+bool IsDataPackingIntrinsic(Intrinsic i) {
+  return i == Intrinsic::kPack4x8Snorm || i == Intrinsic::kPack4x8Unorm ||
+         i == Intrinsic::kPack2x16Snorm || i == Intrinsic::kPack2x16Unorm ||
+         i == Intrinsic::kPack2x16Float;
 }
 
 }  // namespace intrinsic

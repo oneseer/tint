@@ -247,6 +247,16 @@ uint32_t intrinsic_to_glsl_method(type::Type* type, ast::Intrinsic intrinsic) {
       return GLSLstd450Modf;
     case ast::Intrinsic::kNormalize:
       return GLSLstd450Normalize;
+    case ast::Intrinsic::kPack4x8Snorm:
+      return GLSLstd450PackSnorm4x8;
+    case ast::Intrinsic::kPack4x8Unorm:
+      return GLSLstd450PackUnorm4x8;
+    case ast::Intrinsic::kPack2x16Snorm:
+      return GLSLstd450PackSnorm2x16;
+    case ast::Intrinsic::kPack2x16Unorm:
+      return GLSLstd450PackUnorm2x16;
+    case ast::Intrinsic::kPack2x16Float:
+      return GLSLstd450PackHalf2x16;
     case ast::Intrinsic::kPow:
       return GLSLstd450Pow;
     case ast::Intrinsic::kReflect:

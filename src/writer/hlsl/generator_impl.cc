@@ -552,6 +552,9 @@ bool GeneratorImpl::EmitCall(std::ostream& pre,
       if (ast::intrinsic::IsTextureIntrinsic(ident->intrinsic())) {
         return EmitTextureCall(pre, out, expr);
       }
+      if (ast::intrinsic::IsDataPackingIntrinsic(ident->intrinsic())) {
+        return EmitDataPackingCall(pre, out, expr);
+      }
       auto name = generate_builtin_name(ident);
       if (name.empty()) {
         return false;
@@ -628,6 +631,65 @@ bool GeneratorImpl::EmitCall(std::ostream& pre,
   }
 
   out << ")";
+
+  return true;
+}
+
+bool GeneratorImpl::EmitDataPackingCall(std::ostream& pre,
+                                        std::ostream& out,
+                                        ast::CallExpression* expr) {
+  auto* ident = expr->func()->As<ast::IdentifierExpression>();
+
+  auto* param = expr->params()[0];
+  auto tmp_name = generate_name(kTempNamePrefix);
+  std::ostringstream expr_out;
+  if (!EmitExpression(pre, expr_out, param)) {
+    return false;
+  }
+  uint32_t dims = 2;
+  bool is_signed = false;
+  uint32_t scale = 65535;
+  if (ident->intrinsic() == ast::Intrinsic::kPack4x8Snorm ||
+      ident->intrinsic() == ast::Intrinsic::kPack4x8Unorm) {
+    dims = 4;
+    scale = 255;
+  }
+  if (ident->intrinsic() == ast::Intrinsic::kPack4x8Snorm ||
+      ident->intrinsic() == ast::Intrinsic::kPack2x16Snorm) {
+    is_signed = true;
+    scale = (scale - 1) / 2;
+  }
+  switch (ident->intrinsic()) {
+    case ast::Intrinsic::kPack4x8Snorm:
+    case ast::Intrinsic::kPack4x8Unorm:
+    case ast::Intrinsic::kPack2x16Snorm:
+    case ast::Intrinsic::kPack2x16Unorm:
+      pre << (is_signed ? "" : "u") << "int" << dims << " " << tmp_name << " = "
+          << (is_signed ? "" : "u") << "int" << dims << "(round(clamp("
+          << expr_out.str() << ", " << (is_signed ? "-1.0" : "0.0")
+          << ", 1.0) * " << scale << ".0))";
+      if (is_signed) {
+        pre << " & " << (dims == 4 ? "0xff" : "0xffff");
+      }
+      pre << ";\n";
+      if (is_signed) {
+        out << "asuint";
+      }
+      out << "(";
+      out << tmp_name << ".x | " << tmp_name << ".y << " << (32 / dims);
+      if (dims == 4) {
+        out << " | " << tmp_name << ".z << 16 | " << tmp_name << ".w << 24";
+      }
+      out << ")";
+      break;
+    case ast::Intrinsic::kPack2x16Float:
+      pre << "uint2 " << tmp_name << " = f32tof16(" << expr_out.str() << ");\n";
+      out << "(" << tmp_name << ".x | " << tmp_name << ".y << 16)";
+      break;
+    default:
+      error_ = "Internal error: unhandled data packing intrinsic";
+      return false;
+  }
 
   return true;
 }
@@ -1506,11 +1568,12 @@ bool GeneratorImpl::EmitEntryPointData(
       return false;
     }
 
-    if (ac->IsReadWrite()) {
+    if (!ac->IsReadOnly()) {
       out << "RW";
     }
     out << "ByteAddressBuffer " << builder_.Symbols().NameFor(decl->symbol())
-        << " : register(u" << binding->value() << ");" << std::endl;
+        << " : register(" << (ac->IsReadOnly() ? "t" : "u") << binding->value()
+        << ");" << std::endl;
     emitted_storagebuffer = true;
   }
   if (emitted_storagebuffer) {

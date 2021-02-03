@@ -95,6 +95,8 @@ ast::CallExpression* GenerateCall(ast::Intrinsic intrinsic,
     case ast::Intrinsic::kLog:
     case ast::Intrinsic::kLog2:
     case ast::Intrinsic::kNormalize:
+    case ast::Intrinsic::kPack4x8Snorm:
+    case ast::Intrinsic::kPack4x8Unorm:
     case ast::Intrinsic::kReflect:
     case ast::Intrinsic::kRound:
     case ast::Intrinsic::kSin:
@@ -146,6 +148,9 @@ ast::CallExpression* GenerateCall(ast::Intrinsic intrinsic,
       return builder->Call(str.str(), "f1", "f2", "b1");
     case ast::Intrinsic::kDeterminant:
       return builder->Call(str.str(), "m1");
+    case ast::Intrinsic::kPack2x16Snorm:
+    case ast::Intrinsic::kPack2x16Unorm:
+      return builder->Call(str.str(), "f4");
     default:
       break;
   }
@@ -163,6 +168,7 @@ TEST_P(MslIntrinsicTest, Emit) {
   Global("f1", ast::StorageClass::kFunction, ty.vec2<float>());
   Global("f2", ast::StorageClass::kFunction, ty.vec2<float>());
   Global("f3", ast::StorageClass::kFunction, ty.vec2<float>());
+  Global("f4", ast::StorageClass::kFunction, ty.vec2<float>());
   Global("u1", ast::StorageClass::kFunction, ty.vec2<unsigned int>());
   Global("u2", ast::StorageClass::kFunction, ty.vec2<unsigned int>());
   Global("u3", ast::StorageClass::kFunction, ty.vec2<unsigned int>());
@@ -242,6 +248,14 @@ INSTANTIATE_TEST_SUITE_P(
         IntrinsicData{ast::Intrinsic::kMin, ParamType::kU32, "metal::min"},
         IntrinsicData{ast::Intrinsic::kNormalize, ParamType::kF32,
                       "metal::normalize"},
+        IntrinsicData{ast::Intrinsic::kPack4x8Snorm, ParamType::kF32,
+                      "metal::pack_float_to_snorm4x8"},
+        IntrinsicData{ast::Intrinsic::kPack4x8Unorm, ParamType::kF32,
+                      "metal::pack_float_to_unorm4x8"},
+        IntrinsicData{ast::Intrinsic::kPack2x16Snorm, ParamType::kF32,
+                      "metal::pack_float_to_snorm2x16"},
+        IntrinsicData{ast::Intrinsic::kPack2x16Unorm, ParamType::kF32,
+                      "metal::pack_float_to_unorm2x16"},
         IntrinsicData{ast::Intrinsic::kPow, ParamType::kF32, "metal::pow"},
         IntrinsicData{ast::Intrinsic::kReflect, ParamType::kF32,
                       "metal::reflect"},
@@ -274,6 +288,18 @@ TEST_F(MslGeneratorImplTest, Intrinsic_Call) {
   gen.increment_indent();
   ASSERT_TRUE(gen.EmitExpression(call)) << gen.error();
   EXPECT_EQ(gen.result(), "  metal::dot(param1, param2)");
+}
+
+TEST_F(MslGeneratorImplTest, Pack2x16Float) {
+  auto* call = Call("pack2x16float", "p1");
+  Global("p1", ast::StorageClass::kFunction, ty.vec2<f32>());
+  WrapInFunction(call);
+
+  GeneratorImpl& gen = Build();
+
+  gen.increment_indent();
+  ASSERT_TRUE(gen.EmitExpression(call)) << gen.error();
+  EXPECT_EQ(gen.result(), "  as_type<uint>(half2(p1))");
 }
 
 }  // namespace
