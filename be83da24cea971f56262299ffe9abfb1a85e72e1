@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4845ad0e_6f0af7a3",
+        "filename": "src/ast/identifier_expression.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-02-03T19:46:18Z",
+      "side": 1,
+      "message": "I guess this will be moved in a later CL.",
+      "revId": "be83da24cea971f56262299ffe9abfb1a85e72e1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
