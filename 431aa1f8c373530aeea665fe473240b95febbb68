@@ -90,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "22fdb0a6_84d45502",
+        "filename": "src/semantic/type_mappings.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-03T17:06:21Z",
+      "side": 1,
+      "message": "I don\u0027t disagree, but it seems like the most robust way to provide a sensible way to map AST to Semantic nodes without a whole bunch of common and tedious casting. Suggestions welcome.",
+      "parentUuid": "4125f147_5255cc32",
+      "revId": "431aa1f8c373530aeea665fe473240b95febbb68",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8e7aee30_4ca3fc98",
         "filename": "src/type_determiner.cc",
         "patchSetId": 1
@@ -101,6 +119,24 @@
       "writtenOn": "2021-02-03T16:15:37Z",
       "side": 1,
       "message": "nit: Would have appreciated the \"even if resolving failed\" comment up here.\nSomething like \"Wrap the main code in a lambda so that we always create semantic nodes even in case of failure\".\n\nAlternatively, break it out into a Determine(), and DetermineInternal()",
+      "revId": "431aa1f8c373530aeea665fe473240b95febbb68",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb066428_228ecfd2",
+        "filename": "src/type_determiner.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-03T17:06:21Z",
+      "side": 1,
+      "message": "Good spot. Yes, I was hesitant to break this into a separate function while all the other DetermineXXX() functions were public. That\u0027s no longer the case, so done.",
+      "parentUuid": "8e7aee30_4ca3fc98",
       "revId": "431aa1f8c373530aeea665fe473240b95febbb68",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
