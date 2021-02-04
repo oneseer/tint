@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c134ac3_447e47b9",
+        "filename": "src/reader/wgsl/parser_impl_error_msg_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1086,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-04T16:05:42Z",
+      "side": 1,
+      "message": "We actually need to support both formats until we can roll this out through Dawn, CTS and Austins examples.",
+      "revId": "6972df65cf7448a546bda7c7bc9907d8e4d1c13d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
