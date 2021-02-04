@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67cfe3dc_dd21def0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-04T15:32:17Z",
+      "side": 1,
+      "message": "In the second case, an identifier declared after a function which uses it, that\u0027s an error as it has to be defined before usage.\n\nFor the first, that\u0027s an interesting one. @dneto how should we handle this, should we consider globals live after they\u0027re declared, or do they pop to the top of the module?",
+      "revId": "28665ffdccfe401c2b8a976e2e3391a7c3ada05d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
