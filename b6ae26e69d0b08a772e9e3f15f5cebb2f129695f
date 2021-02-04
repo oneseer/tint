@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "789a8c26_3d631db1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-04T16:03:49Z",
+      "side": 1,
+      "message": "lgtm w/ nit.",
+      "revId": "b6ae26e69d0b08a772e9e3f15f5cebb2f129695f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8dadc22c_714ce492",
+        "filename": "src/reader/spirv/parser_impl_module_var_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2968,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-04T16:03:49Z",
+      "side": 1,
+      "message": "\u003e \"paramater\" is a possible misspelling of \"parameter\".\n\nPlease fix.",
+      "parentUuid": "a56a025d_aeeac761",
+      "range": {
+        "startLine": 2968,
+        "startChar": 63,
+        "endLine": 2968,
+        "endChar": 72
+      },
+      "revId": "b6ae26e69d0b08a772e9e3f15f5cebb2f129695f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
