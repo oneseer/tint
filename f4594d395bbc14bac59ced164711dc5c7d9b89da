@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1160cf4f_687246c8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-04T15:52:22Z",
+      "side": 1,
+      "message": "lgtm w/ nit.",
+      "revId": "f4594d395bbc14bac59ced164711dc5c7d9b89da",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cde03630_9fb08a6c",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 557,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-04T15:52:22Z",
+      "side": 1,
+      "message": "This can probably just be an `else if` statement before the `else` since it returns",
+      "revId": "f4594d395bbc14bac59ced164711dc5c7d9b89da",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
