@@ -16,6 +16,70 @@
       "message": "In the second case, an identifier declared after a function which uses it, that\u0027s an error as it has to be defined before usage.\n\nFor the first, that\u0027s an interesting one. @dneto how should we handle this, should we consider globals live after they\u0027re declared, or do they pop to the top of the module?",
       "revId": "28665ffdccfe401c2b8a976e2e3391a7c3ada05d",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "642be235_c19a463e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-02-04T20:56:53Z",
+      "side": 1,
+      "message": "A global is available only after declaration. That\u0027s the intent and should be captured by this statement.\n\nhttps://gpuweb.github.io/gpuweb/wgsl.html#module-scope-variables \n\n\"\"\"\nA variable or constant declared outside a function is at module scope. The name is available for use immediately after its declaration statement, until the end of the program.\n\"\"\"\n\nMore generally, scoping  https://gpuweb.github.io/gpuweb/wgsl.html#scoping says\n\n\"\"\"\nA declaration introduces a name, given by an identifier token. Scoping is the set of rules determining where that name may be used, in relation to the position of the declaration in the program. If a name may be used at a particular point in the program, then we say it is in scope.\n\n...\n\nA declaration must not introduce a name when that name is already in scope at the start of the declaration. That is, shadow names are not allowed in WGSL\n\"\"\"\n\n(Although now that I read it we should say that a WGSL program is invalid if it uses a name when it\u0027s not in scope.)",
+      "parentUuid": "67cfe3dc_dd21def0",
+      "revId": "28665ffdccfe401c2b8a976e2e3391a7c3ada05d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6d97f61_eb13ec9b",
+        "filename": "src/source.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-02-04T20:56:53Z",
+      "side": 1,
+      "message": "My personal preference would be to avoid operator overloading. \nI\u0027d call these \"Precedes\"",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 19
+      },
+      "revId": "28665ffdccfe401c2b8a976e2e3391a7c3ada05d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ca5d25b_5ffc2c9d",
+        "filename": "src/validator/validator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 528,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-02-04T20:56:53Z",
+      "side": 1,
+      "message": "Normally I\u0027d use parentheses.",
+      "range": {
+        "startLine": 527,
+        "startChar": 8,
+        "endLine": 528,
+        "endChar": 51
+      },
+      "revId": "28665ffdccfe401c2b8a976e2e3391a7c3ada05d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
