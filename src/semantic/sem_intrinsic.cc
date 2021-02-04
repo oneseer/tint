@@ -14,15 +14,19 @@
 
 #include "src/semantic/intrinsic.h"
 
+TINT_INSTANTIATE_CLASS_ID(tint::semantic::Intrinsic);
+
 namespace tint {
 namespace semantic {
 
 std::ostream& operator<<(std::ostream& out, IntrinsicType i) {
-  out << intrinsic::str(i);
+  out << str(i);
   return out;
 }
 
-namespace intrinsic {
+const char* Intrinsic::str() const {
+  return semantic::str(type_);
+}
 
 const char* str(IntrinsicType i) {
   /// The emitted name matches the spelling in the WGSL spec.
@@ -204,13 +208,13 @@ bool IsDerivative(IntrinsicType i) {
          IsFineDerivative(i);
 }
 
-bool IsFloatClassificationIntrinsic(IntrinsicType i) {
+bool IsFloatClassification(IntrinsicType i) {
   return i == IntrinsicType::kIsFinite || i == IntrinsicType::kIsInf ||
          i == IntrinsicType::kIsNan || i == IntrinsicType::kIsNormal;
 }
 
-bool IsTextureIntrinsic(IntrinsicType i) {
-  return IsImageQueryIntrinsic(i) || i == IntrinsicType::kTextureLoad ||
+bool IsTexture(IntrinsicType i) {
+  return IsImageQuery(i) || i == IntrinsicType::kTextureLoad ||
          i == IntrinsicType::kTextureSample ||
          i == IntrinsicType::kTextureSampleLevel ||
          i == IntrinsicType::kTextureSampleBias ||
@@ -219,14 +223,14 @@ bool IsTextureIntrinsic(IntrinsicType i) {
          i == IntrinsicType::kTextureStore;
 }
 
-bool IsImageQueryIntrinsic(IntrinsicType i) {
-  return i == semantic::IntrinsicType::kTextureDimensions ||
+bool IsImageQuery(IntrinsicType i) {
+  return i == IntrinsicType::kTextureDimensions ||
          i == IntrinsicType::kTextureNumLayers ||
          i == IntrinsicType::kTextureNumLevels ||
          i == IntrinsicType::kTextureNumSamples;
 }
 
-bool IsDataPackingIntrinsic(IntrinsicType i) {
+bool IsDataPacking(IntrinsicType i) {
   return i == IntrinsicType::kPack4x8Snorm ||
          i == IntrinsicType::kPack4x8Unorm ||
          i == IntrinsicType::kPack2x16Snorm ||
@@ -234,6 +238,40 @@ bool IsDataPackingIntrinsic(IntrinsicType i) {
          i == IntrinsicType::kPack2x16Float;
 }
 
-}  // namespace intrinsic
+Intrinsic::Intrinsic(IntrinsicType type,
+                     type::Type* return_type,
+                     const semantic::Parameters& parameters)
+    : Base(return_type, parameters), type_(type) {}
+
+Intrinsic::~Intrinsic() = default;
+
+bool Intrinsic::IsCoarseDerivative() const {
+  return semantic::IsCoarseDerivative(type_);
+}
+
+bool Intrinsic::IsFineDerivative() const {
+  return semantic::IsFineDerivative(type_);
+}
+
+bool Intrinsic::IsDerivative() const {
+  return semantic::IsDerivative(type_);
+}
+
+bool Intrinsic::IsFloatClassification() const {
+  return semantic::IsFloatClassification(type_);
+}
+
+bool Intrinsic::IsTexture() const {
+  return semantic::IsTexture(type_);
+}
+
+bool Intrinsic::IsImageQuery() const {
+  return semantic::IsImageQuery(type_);
+}
+
+bool Intrinsic::IsDataPacking() const {
+  return semantic::IsDataPacking(type_);
+}
+
 }  // namespace semantic
 }  // namespace tint
