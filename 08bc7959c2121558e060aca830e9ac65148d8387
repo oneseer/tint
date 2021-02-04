@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b131b9dc_ecb392f4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-02-04T15:49:28Z",
+      "side": 1,
+      "message": "Nice update.",
+      "revId": "08bc7959c2121558e060aca830e9ac65148d8387",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3feb9d7_a2112290",
+        "filename": "docs/arch.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-02-04T15:49:28Z",
+      "side": 1,
+      "message": "nit:  Seems redundant?\nI think you can only have a diamond dependency if there is sharing.",
+      "range": {
+        "startLine": 98,
+        "startChar": 27,
+        "endLine": 99,
+        "endChar": 4
+      },
+      "revId": "08bc7959c2121558e060aca830e9ac65148d8387",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b87197ae_1d3d838e",
+        "filename": "docs/arch.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-02-04T15:49:28Z",
+      "side": 1,
+      "message": "I think this isn\u0027t true because of aliases.\nSuggest:\n\n\nEach `type::Type` node **uniquely** represents a particular spelling of a WGSL type\nwithin the program, so you can compare `type::Type*` pointers to check for equivalence\nof type expressions.\nFor example, there is only one type::Type node for the WGSL i32 type, no matter how many\ntimes it is mentioned in the source program.\nHowever, if MyI32 is a type alias for i32, then they will have two different type nodes.",
+      "range": {
+        "startLine": 113,
+        "startChar": 49,
+        "endLine": 115,
+        "endChar": 9
+      },
+      "revId": "08bc7959c2121558e060aca830e9ac65148d8387",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e9a73cf_873c31a1",
+        "filename": "docs/arch.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-02-04T15:49:28Z",
+      "side": 1,
+      "message": "\"static validity as specified by the WGSL language\".\n\n(E.g. we can\u0027t check runtime things like general out of bounds).\n\nSee also https://github.com/gpuweb/gpuweb/issues/1241 \"Spell out when an implementation must reject a shader module\".",
+      "range": {
+        "startLine": 174,
+        "startChar": 39,
+        "endLine": 174,
+        "endChar": 59
+      },
+      "revId": "08bc7959c2121558e060aca830e9ac65148d8387",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f656acb_dcb5ae56",
+        "filename": "docs/arch.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-02-04T15:49:28Z",
+      "side": 1,
+      "message": "\"the transform must guarantee that the output program is also valid.\"\n\n(It\u0027s an obligation on the transform; it isn\u0027t guaranteed by itself)",
+      "range": {
+        "startLine": 197,
+        "startChar": 52,
+        "endLine": 198,
+        "endChar": 31
+      },
+      "revId": "08bc7959c2121558e060aca830e9ac65148d8387",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
