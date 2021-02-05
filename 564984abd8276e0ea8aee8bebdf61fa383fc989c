@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3ae6110_c59cfa1f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002266
+      },
+      "writtenOn": "2021-02-05T14:10:10Z",
+      "side": 1,
+      "message": "Thanks for fixing ldexp and reflect. Do the writers\u0027 versions of Build() should perform validation? I know not all intrinsics are validated currently.",
+      "revId": "564984abd8276e0ea8aee8bebdf61fa383fc989c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15e57c90_909def8e",
+        "filename": "src/type_determiner_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1724,
+      "author": {
+        "id": 1002266
+      },
+      "writtenOn": "2021-02-05T14:10:10Z",
+      "side": 1,
+      "message": "This was intentional. The type doesn\u0027t depend on the parameters and the spec states that the name can be used for nothing else. Given the goal of the type determiner, it doesn\u0027t need to care whether the builtin was called correctly. The validator should check whether the builtin is used correctly.",
+      "revId": "564984abd8276e0ea8aee8bebdf61fa383fc989c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
