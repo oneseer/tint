@@ -16,6 +16,24 @@
       "message": "Hesitating to put this on the CQ because I thought we wanted support first in the backends.",
       "revId": "4f6c3b5b05ef463c72adf269b81efcd35d3650af",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b97c55c_73f0e716",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-02-05T21:31:59Z",
+      "side": 1,
+      "message": "WGSL is already done and I have patches up for review for MSL and HLSL.\n\nThe SPIR-V backend has TODOs for this currently tagged as belonging to you, but I can take a look at doing them instead if you like?",
+      "parentUuid": "905d7b62_b630cbfa",
+      "revId": "4f6c3b5b05ef463c72adf269b81efcd35d3650af",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
