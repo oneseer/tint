@@ -24,6 +24,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8e48e46_72a3a7d6",
+        "filename": "docs/arch.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-05T21:51:16Z",
+      "side": 1,
+      "message": "\u003e Type determination is run by the `ProgramBuilder` so the produced `Program` will have had all the needed semantic information.\n\nNot really true. It\u0027s run by the constructor of the `Program`. Reworded that bit, took your suggestion for the rest.",
+      "parentUuid": "c1e25ac9_3f0682f2",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 73
+      },
+      "revId": "4e744281f4946cbba994c2af58458dde89aa54c3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b66c25ce_86a742a8",
@@ -37,6 +61,24 @@
       "writtenOn": "2021-02-04T14:29:46Z",
       "side": 1,
       "message": "s/in a higher/at a higher",
+      "revId": "4e744281f4946cbba994c2af58458dde89aa54c3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aef5ec3f_b045849c",
+        "filename": "docs/arch.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-05T21:51:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b66c25ce_86a742a8",
       "revId": "4e744281f4946cbba994c2af58458dde89aa54c3",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -58,6 +100,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "efd87de9_c0a6d53d",
+        "filename": "docs/arch.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-05T21:51:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da626599_a28caea7",
+      "revId": "4e744281f4946cbba994c2af58458dde89aa54c3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5b830d67_41e40142",
@@ -71,6 +131,24 @@
       "writtenOn": "2021-02-04T14:29:46Z",
       "side": 1,
       "message": "I think \u0027variables used by a each function\u0027 needs clarification. This makes me thing it\u0027s either the params or the internal variables.\n\n`and the module scoped variables used by each function.` maybe?",
+      "revId": "4e744281f4946cbba994c2af58458dde89aa54c3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d4992b7_53e6f07e",
+        "filename": "docs/arch.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-05T21:51:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b830d67_41e40142",
       "revId": "4e744281f4946cbba994c2af58458dde89aa54c3",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -98,6 +176,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f9146f8_0b5c02ee",
+        "filename": "docs/arch.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-05T21:51:16Z",
+      "side": 1,
+      "message": "Again, the Program calls the TypeDeterminer, not the builder. Reworded.",
+      "parentUuid": "c5d7b4c4_5793a3b3",
+      "range": {
+        "startLine": 124,
+        "startChar": 0,
+        "endLine": 125,
+        "endChar": 17
+      },
+      "revId": "4e744281f4946cbba994c2af58458dde89aa54c3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "35a71f61_b99a9523",
@@ -111,6 +213,24 @@
       "writtenOn": "2021-02-04T14:29:46Z",
       "side": 1,
       "message": "nit: `Reader`s",
+      "revId": "4e744281f4946cbba994c2af58458dde89aa54c3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36b5ae48_a9db331a",
+        "filename": "docs/arch.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-05T21:51:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35a71f61_b99a9523",
       "revId": "4e744281f4946cbba994c2af58458dde89aa54c3",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -132,6 +252,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebd18e6a_e50c1ca5",
+        "filename": "docs/arch.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-05T21:51:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "80b3cb35_37652069",
+      "revId": "4e744281f4946cbba994c2af58458dde89aa54c3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a90ffcf0_f8e77110",
@@ -145,6 +283,30 @@
       "writtenOn": "2021-02-04T14:29:46Z",
       "side": 1,
       "message": "The `ProgramBuilder` will automatically run the `TypeDeterminer` to analyze the AST and type information and create a `Program`s semantic information.",
+      "range": {
+        "startLine": 148,
+        "startChar": 0,
+        "endLine": 150,
+        "endChar": 33
+      },
+      "revId": "4e744281f4946cbba994c2af58458dde89aa54c3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c8d446b_47d46985",
+        "filename": "docs/arch.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-05T21:51:16Z",
+      "side": 1,
+      "message": "Reworded.",
+      "parentUuid": "a90ffcf0_f8e77110",
       "range": {
         "startLine": 148,
         "startChar": 0,
@@ -180,6 +342,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1ca4c356_33c98af6",
+        "filename": "docs/arch.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-05T21:51:16Z",
+      "side": 1,
+      "message": "I\u0027d like to keep it - I believe Dawn is not always running the validator, and I feel this should be stressed.",
+      "parentUuid": "7cc9bac2_bcae451c",
+      "range": {
+        "startLine": 154,
+        "startChar": 24,
+        "endLine": 156,
+        "endChar": 67
+      },
+      "revId": "4e744281f4946cbba994c2af58458dde89aa54c3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f9bbb98c_852b83cc",
         "filename": "docs/arch.md",
         "patchSetId": 2
@@ -191,6 +377,24 @@
       "writtenOn": "2021-02-04T14:29:46Z",
       "side": 1,
       "message": "maybe: holds an immutable version of the information from the `ProgramBuilder`",
+      "revId": "4e744281f4946cbba994c2af58458dde89aa54c3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6e9046d_d8c9302c",
+        "filename": "docs/arch.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-05T21:51:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9bbb98c_852b83cc",
       "revId": "4e744281f4946cbba994c2af58458dde89aa54c3",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -208,6 +412,24 @@
       "writtenOn": "2021-02-04T14:29:46Z",
       "side": 1,
       "message": "This should probably mention that transforms are run through the TransformManager. Does the type determiner run between each transform? Is a program built and destroyed if we run multiple transforms?",
+      "revId": "4e744281f4946cbba994c2af58458dde89aa54c3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6513fc91_6ec2bdd0",
+        "filename": "docs/arch.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-05T21:51:16Z",
+      "side": 1,
+      "message": "The transform::Manager is currently a glorified for-loop.\n\n\u003e Does the type determiner run between each transform? Is a program built and destroyed if we run multiple transforms?\n\nYes and yes.\n\nThe transforms we currently have expect semantic information generated from the TypeDeterminer, and the immutable nature of the AST make in-place edits near impossible.\n\nI might have another pass on the transforms to see if I can optimize this. Until then I don\u0027t think there\u0027s much point changing the docs.",
+      "parentUuid": "20e499a9_34ac5320",
       "revId": "4e744281f4946cbba994c2af58458dde89aa54c3",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }

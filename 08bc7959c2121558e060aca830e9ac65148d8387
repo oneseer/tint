@@ -41,6 +41,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "775d1fb6_d79c7042",
+        "filename": "docs/arch.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-05T21:51:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e3feb9d7_a2112290",
+      "range": {
+        "startLine": 98,
+        "startChar": 27,
+        "endLine": 99,
+        "endChar": 4
+      },
+      "revId": "08bc7959c2121558e060aca830e9ac65148d8387",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b87197ae_1d3d838e",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-02-04T15:49:28Z",
       "side": 1,
       "message": "I think this isn\u0027t true because of aliases.\nSuggest:\n\n\nEach `type::Type` node **uniquely** represents a particular spelling of a WGSL type\nwithin the program, so you can compare `type::Type*` pointers to check for equivalence\nof type expressions.\nFor example, there is only one type::Type node for the WGSL i32 type, no matter how many\ntimes it is mentioned in the source program.\nHowever, if MyI32 is a type alias for i32, then they will have two different type nodes.",
+      "range": {
+        "startLine": 113,
+        "startChar": 49,
+        "endLine": 115,
+        "endChar": 9
+      },
+      "revId": "08bc7959c2121558e060aca830e9ac65148d8387",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1de46f8_49de7d0f",
+        "filename": "docs/arch.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-05T21:51:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b87197ae_1d3d838e",
       "range": {
         "startLine": 113,
         "startChar": 49,
@@ -87,6 +135,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fefa10fb_d7a4832c",
+        "filename": "docs/arch.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-05T21:51:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e9a73cf_873c31a1",
+      "range": {
+        "startLine": 174,
+        "startChar": 39,
+        "endLine": 174,
+        "endChar": 59
+      },
+      "revId": "08bc7959c2121558e060aca830e9ac65148d8387",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8f656acb_dcb5ae56",
@@ -100,6 +172,30 @@
       "writtenOn": "2021-02-04T15:49:28Z",
       "side": 1,
       "message": "\"the transform must guarantee that the output program is also valid.\"\n\n(It\u0027s an obligation on the transform; it isn\u0027t guaranteed by itself)",
+      "range": {
+        "startLine": 197,
+        "startChar": 52,
+        "endLine": 198,
+        "endChar": 31
+      },
+      "revId": "08bc7959c2121558e060aca830e9ac65148d8387",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f72f1d11_a56826bb",
+        "filename": "docs/arch.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-05T21:51:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f656acb_dcb5ae56",
       "range": {
         "startLine": 197,
         "startChar": 52,
