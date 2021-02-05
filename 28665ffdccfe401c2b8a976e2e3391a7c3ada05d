@@ -91,6 +91,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "349dd1c9_80c63b48",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-02-05T21:43:22Z",
+      "side": 1,
+      "message": "\u003e Global-level declaration order is the real PITA as globals, types and functions are binned separately with no way to inspect relative ordering.\n\nYes, that\u0027s the case that I was talking about (within a block is already working fine). e.g.\n\n```\nfn main() -\u003e void{\n  x \u003d 4.0;\n}\nvar x : f32;\n```\n\nI was just saying that monotonic declaration order wouldn\u0027t be enough to catch this error, because \"x \u003d 4.0\" isn\u0027t a declaration, so you wouldn\u0027t know if it came before or after the global.\n\nBut now that I\u0027ve written that, I guess you\u0027d just need to look at whether the function that contains the identifier expression comes before the global. So yeah, ignore me, this should work fine (assuming you can get at the containing function from an expression within it).",
+      "parentUuid": "b47d4d1a_ad674f2d",
+      "revId": "28665ffdccfe401c2b8a976e2e3391a7c3ada05d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e6d97f61_eb13ec9b",
         "filename": "src/source.h",
         "patchSetId": 1
