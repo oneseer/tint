@@ -33,6 +33,24 @@
       "message": "This was intentional. The type doesn\u0027t depend on the parameters and the spec states that the name can be used for nothing else. Given the goal of the type determiner, it doesn\u0027t need to care whether the builtin was called correctly. The validator should check whether the builtin is used correctly.",
       "revId": "564984abd8276e0ea8aee8bebdf61fa383fc989c",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ed83e8e_c515d504",
+        "filename": "src/type_determiner_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1724,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-05T14:23:51Z",
+      "side": 1,
+      "message": "As I\u0027ve discussed, I want to change this behavior for overload resolution.\n\nSplitting overload resolve responsibilities between the TypeDeterminer and Validator gives us very little gain and with an increasing amount of very similar code to maintain.\nWriting tests that exercises invalid ASTs is a waste of effort, especially as nothing can use the Program in this broken state.\n\nLet me finish up the IntrinsicTable change, and I\u0027ll schedule a meeting for us to talk this through next week.",
+      "parentUuid": "15e57c90_909def8e",
+      "revId": "564984abd8276e0ea8aee8bebdf61fa383fc989c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
