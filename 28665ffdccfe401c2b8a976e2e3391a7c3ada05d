@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4364d522_a44883b2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-02-05T21:00:08Z",
+      "side": 1,
+      "message": "Declaration order is good enough for the \"redeclared identifier\" cases, but doesn\u0027t help with the \"identifier used before being declared\" case. Unless we used a more generic \"statement order\" rather than just declaration order?\n\nAn alternative solution would be to move validation of this particular class of errors into the WGSL parser, by giving it a ScopeStack to track lexical scoping properly. I skimped out on doing this previously since it\u0027s not strictly necessary to correctly parse valid programs, but it shouldn\u0027t be that much work.",
+      "parentUuid": "725ff33c_232a94b5",
+      "revId": "28665ffdccfe401c2b8a976e2e3391a7c3ada05d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e6d97f61_eb13ec9b",
         "filename": "src/source.h",
         "patchSetId": 1
