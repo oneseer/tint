@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fd0d965_265cd633",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-05T16:51:02Z",
+      "side": 1,
+      "message": "This is pretty well tested with the existing use by TypeDeterminer, but I\u0027ll add more specific unit tests if/when I\u0027m confident this is going to land.",
+      "revId": "bcc8ad8e26d530fbc944a5454e23445629b5e2f0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
