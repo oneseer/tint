@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b47d4d1a_ad674f2d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-05T21:26:37Z",
+      "side": 1,
+      "message": "\u003e Declaration order is good enough for the \"redeclared identifier\" cases, but doesn\u0027t help with the \"identifier used before being declared\" case. Unless we used a more generic \"statement order\" rather than just declaration order?\n\nI was under the impression that variables within a BlockStatement wasn\u0027t a problem as you were walking the AST for each function anyway. Global-level declaration order is the real PITA as globals, types and functions are binned separately with no way to inspect relative ordering.\n\nWhat am I missing?",
+      "parentUuid": "4364d522_a44883b2",
+      "revId": "28665ffdccfe401c2b8a976e2e3391a7c3ada05d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e6d97f61_eb13ec9b",
         "filename": "src/source.h",
         "patchSetId": 1
