@@ -162,6 +162,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "01528772_1a58d589",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-05T22:40:10Z",
+      "side": 1,
+      "message": "I thought it might. Thanks for checking.\n\nIn which case we\u0027ll probably want to also maintain a std::vector\u003cCastableBase*\u003e in ast::Module so we can easily iterate over the root objects in declaration order. \n\nThe WGSL writer can then obj-\u003eIs\u003cT\u003e() them to dispatch to the right method.\n\nIf you choose to go with this path, I can follow up with the necessary WGSL writer fixes.",
+      "parentUuid": "9ace2875_c6b5318a",
+      "revId": "28665ffdccfe401c2b8a976e2e3391a7c3ada05d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e6d97f61_eb13ec9b",
         "filename": "src/source.h",
         "patchSetId": 1
