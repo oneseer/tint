@@ -2495,11 +2495,11 @@ INSTANTIATE_TEST_SUITE_P(
           })"}}));
 
 INSTANTIATE_TEST_SUITE_P(
+    DISABLED_ImageSampleDrefExplicitLod,
+    SpvParserTest_SampledImageAccessTest,
     // crbug.com/tint/482
     // Disabled pending the outcome of
     // https://github.com/gpuweb/gpuweb/issues/1319
-    DISABLED_ImageSampleDrefExplicitLod,
-    SpvParserTest_SampledImageAccessTest,
     ::testing::Values(
         // depth 2D
         // depth 2D offset
