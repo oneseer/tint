@@ -36,6 +36,23 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "725ff33c_232a94b5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-05T20:50:39Z",
+      "side": 1,
+      "message": "I\u0027d be a little bit cautious of using Source locations for validating declaration order.\nhttps://bugs.chromium.org/p/tint/issues/detail?id\u003d396 tracks that not all nodes currently have a correct Source.\n\nIf we were to one day support a preprocessor with #define or #line, the Source location may not have any relevance to declaration order.\n\nI consider Source useful for diagnostic messages, but wouldn\u0027t put too much faith in them for core validation logic.\n\nMaybe the most robust solution would be to have a monotonic declaration order added to ast::Module. Whenever a new global variable, function or constructed-type is added, the order of each is recorded (possibly in an unordered_map\u003cCastableBase*, int\u003e field). If you were to do this, we\u0027d have to remove the non-const ast::Module::Functions() method, and replace that with ast::Module::AddFunction(). Looks like a simple refactor.\n\n",
+      "revId": "28665ffdccfe401c2b8a976e2e3391a7c3ada05d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e6d97f61_eb13ec9b",
