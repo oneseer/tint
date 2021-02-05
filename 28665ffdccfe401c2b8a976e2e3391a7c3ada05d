@@ -109,6 +109,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a6d04d45_d22c64be",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-05T21:54:26Z",
+      "side": 1,
+      "message": "\u003e But now that I\u0027ve written that, I guess you\u0027d just need to look at whether the function that contains the identifier expression comes before the global.\n\nYup - exactly.\n\n\u003e assuming you can get at the containing function from an expression within it\n\nThe Validator is walking the AST. It can remember what function it is inside (if it isn\u0027t already)",
+      "parentUuid": "349dd1c9_80c63b48",
+      "revId": "28665ffdccfe401c2b8a976e2e3391a7c3ada05d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e6d97f61_eb13ec9b",
         "filename": "src/source.h",
         "patchSetId": 1
