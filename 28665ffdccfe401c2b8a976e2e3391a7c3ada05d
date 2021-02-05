@@ -125,6 +125,23 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "519fd8d5_b47ecb29",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-05T22:02:32Z",
+      "side": 1,
+      "message": "Having said all this, the fact that the writers have no way of knowing global:function:type declaration order, it seems like the whole validation rule around top-level declarations is a bit funky.\nI\u0027m now going to have to check what the WGSL writer does - does it recursively emit each global:function:type declaration before its usage? Clearly wouldn\u0027t preserve the order it was parsed (wgsl -\u003e wgsl)\nicky",
+      "revId": "28665ffdccfe401c2b8a976e2e3391a7c3ada05d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e6d97f61_eb13ec9b",
