@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ce54c22_fd26859d",
+        "filename": "src/type_determiner_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1797,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-08T18:21:54Z",
+      "side": 0,
+      "message": "Why was normalize removed?",
+      "revId": "99064831619c6e1e7e4d2a942a0af118ffcf3a95",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23b1d281_e8d44ab1",
+        "filename": "src/writer/hlsl/generator_impl_import_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-08T18:21:54Z",
+      "side": 0,
+      "message": "Why was normalize removed?",
+      "revId": "99064831619c6e1e7e4d2a942a0af118ffcf3a95",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
