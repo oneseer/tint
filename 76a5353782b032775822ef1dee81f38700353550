@@ -18,6 +18,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c9cc8cc_74977dac",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-08T20:58:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d60c95fa_5b67170f",
+      "revId": "76a5353782b032775822ef1dee81f38700353550",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c9aa0f59_63e49ea9",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-02-08T20:30:42Z",
       "side": 1,
       "message": "This should probably be a TODO with a bug filed.",
+      "revId": "76a5353782b032775822ef1dee81f38700353550",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f27c3e0_291a8d1a",
+        "filename": "src/intrinsic_table.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-08T20:58:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c9aa0f59_63e49ea9",
       "revId": "76a5353782b032775822ef1dee81f38700353550",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -54,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6a347eef_cd78cbc8",
+        "filename": "src/intrinsic_table.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 812,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-08T20:58:18Z",
+      "side": 1,
+      "message": "Ack. Okay if I do this as a followup change?",
+      "parentUuid": "a596a3e1_18d586dd",
+      "revId": "76a5353782b032775822ef1dee81f38700353550",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "39b1a4d6_f213a4a2",
         "filename": "src/intrinsic_table.cc",
         "patchSetId": 5
@@ -65,6 +119,24 @@
       "writtenOn": "2021-02-08T20:30:42Z",
       "side": 1,
       "message": "nit: intended to call",
+      "revId": "76a5353782b032775822ef1dee81f38700353550",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae5ab43d_fd65da3b",
+        "filename": "src/intrinsic_table.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 850,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-08T20:58:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39b1a4d6_f213a4a2",
       "revId": "76a5353782b032775822ef1dee81f38700353550",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -82,6 +154,24 @@
       "writtenOn": "2021-02-08T20:30:42Z",
       "side": 1,
       "message": "Can this be a TODO with a bug filed?",
+      "revId": "76a5353782b032775822ef1dee81f38700353550",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94383b6b_72461853",
+        "filename": "src/type_determiner.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 670,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-08T20:58:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99f73c5d_b6ad49b7",
       "revId": "76a5353782b032775822ef1dee81f38700353550",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
