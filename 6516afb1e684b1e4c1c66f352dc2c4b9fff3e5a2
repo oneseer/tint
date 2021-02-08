@@ -16,6 +16,24 @@
       "message": "This is a lot easier to see the chunks that matter by comparing just the types and instructions instead of the entire dump.",
       "revId": "6516afb1e684b1e4c1c66f352dc2c4b9fff3e5a2",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b465a0ca_1596ec03",
+        "filename": "src/writer/spirv/builder_intrinsic_test.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1435,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-08T20:57:49Z",
+      "side": 1,
+      "message": "A handful of reasons why I did this:\n• I cannot Validate just the types and instructions.\n• Validation may fail for the bits between the types and instructions.\n• The entire dump includes OpName which I find useful for mapping back to the AST.\n• If the validation does go bang, it nice to compare the error to the entire dump.\n• I find it much nicer to have one GTEST diff than two when the output is not expected.",
+      "parentUuid": "c37c5a31_c139f3c8",
+      "revId": "6516afb1e684b1e4c1c66f352dc2c4b9fff3e5a2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
