@@ -474,6 +474,24 @@
       "parentUuid": "6513fc91_6ec2bdd0",
       "revId": "4e744281f4946cbba994c2af58458dde89aa54c3",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b05a5938_77f09e51",
+        "filename": "docs/arch.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-08T15:22:15Z",
+      "side": 1,
+      "message": "The transform::Manager doesn\u0027t do anything special any more. transform::Manager is actually an implementation of transform::Transform - its only purpose right now is to group together transforms into a single callable thing.\n\n\u003e Listing that it will run the type determiner between transforms also lets you know the pre-condition for your transform.\n\nIt doesn\u0027t run type determiner any more. Building a program runs the type determiner.\n\n\u003e All types will be there when you start.\n\nAll types are there when you start, as the interface for a transform is that it takes a Program and returns a Program. It is impossible for there to be any missing information on input or output.",
+      "parentUuid": "c46cb8a6_5c6371d8",
+      "revId": "4e744281f4946cbba994c2af58458dde89aa54c3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
