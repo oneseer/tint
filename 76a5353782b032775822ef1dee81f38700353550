@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d60c95fa_5b67170f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-08T20:30:42Z",
+      "side": 1,
+      "message": "IntrinsicTable\n\nimplementing",
+      "revId": "76a5353782b032775822ef1dee81f38700353550",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9aa0f59_63e49ea9",
+        "filename": "src/intrinsic_table.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-08T20:30:42Z",
+      "side": 1,
+      "message": "This should probably be a TODO with a bug filed.",
+      "revId": "76a5353782b032775822ef1dee81f38700353550",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a596a3e1_18d586dd",
+        "filename": "src/intrinsic_table.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 812,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-08T20:30:42Z",
+      "side": 1,
+      "message": "Feel free to add a `type::Type::FriendlyName` which does this.",
+      "revId": "76a5353782b032775822ef1dee81f38700353550",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39b1a4d6_f213a4a2",
+        "filename": "src/intrinsic_table.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 850,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-08T20:30:42Z",
+      "side": 1,
+      "message": "nit: intended to call",
+      "revId": "76a5353782b032775822ef1dee81f38700353550",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99f73c5d_b6ad49b7",
+        "filename": "src/type_determiner.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 670,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-08T20:30:42Z",
+      "side": 1,
+      "message": "Can this be a TODO with a bug filed?",
+      "revId": "76a5353782b032775822ef1dee81f38700353550",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
