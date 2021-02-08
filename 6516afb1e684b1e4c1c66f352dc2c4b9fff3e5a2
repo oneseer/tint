@@ -34,6 +34,24 @@
       "parentUuid": "c37c5a31_c139f3c8",
       "revId": "6516afb1e684b1e4c1c66f352dc2c4b9fff3e5a2",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89338291_ae7b6d80",
+        "filename": "src/writer/spirv/builder_intrinsic_test.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1435,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-08T21:44:12Z",
+      "side": 1,
+      "message": "I believe the dump methods aren\u0027t destructive, so you should still be able to dump and run validation. There is a lot of visual noise in here which really hides what the test is testing is my concern.",
+      "parentUuid": "b465a0ca_1596ec03",
+      "revId": "6516afb1e684b1e4c1c66f352dc2c4b9fff3e5a2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
