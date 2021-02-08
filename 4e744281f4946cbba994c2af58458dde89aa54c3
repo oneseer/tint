@@ -366,6 +366,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "861a017f_7d070c3a",
+        "filename": "docs/arch.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-08T15:08:26Z",
+      "side": 1,
+      "message": "That sounds like a Dawn but which should be fixed.",
+      "parentUuid": "1ca4c356_33c98af6",
+      "range": {
+        "startLine": 154,
+        "startChar": 24,
+        "endLine": 156,
+        "endChar": 67
+      },
+      "revId": "4e744281f4946cbba994c2af58458dde89aa54c3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f9bbb98c_852b83cc",
         "filename": "docs/arch.md",
         "patchSetId": 2
@@ -430,6 +454,24 @@
       "side": 1,
       "message": "The transform::Manager is currently a glorified for-loop.\n\n\u003e Does the type determiner run between each transform? Is a program built and destroyed if we run multiple transforms?\n\nYes and yes.\n\nThe transforms we currently have expect semantic information generated from the TypeDeterminer, and the immutable nature of the AST make in-place edits near impossible.\n\nI might have another pass on the transforms to see if I can optimize this. Until then I don\u0027t think there\u0027s much point changing the docs.",
       "parentUuid": "20e499a9_34ac5320",
+      "revId": "4e744281f4946cbba994c2af58458dde89aa54c3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c46cb8a6_5c6371d8",
+        "filename": "docs/arch.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-08T15:08:26Z",
+      "side": 1,
+      "message": "Right, it maybe a glorified for-loop but it\u0027s worth mentioning that that\u0027s how transforms are run. They should never be run outside the transform manager. Listing that it will run the type determiner between transforms also lets you know the pre-condition for your transform. All types will be there when you start.",
+      "parentUuid": "6513fc91_6ec2bdd0",
       "revId": "4e744281f4946cbba994c2af58458dde89aa54c3",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
