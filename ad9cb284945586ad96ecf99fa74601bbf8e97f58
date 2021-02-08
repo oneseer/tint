@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30527fab_7b8811ba",
+        "filename": "src/semantic/intrinsic.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-08T18:34:09Z",
+      "side": 0,
+      "message": "Why did we lose the namespace?",
+      "revId": "ad9cb284945586ad96ecf99fa74601bbf8e97f58",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}

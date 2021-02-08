@@ -1,0 +1,157 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c558966_c9451c48",
+        "filename": "src/semantic/call_target.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-08T18:34:09Z",
+      "side": 1,
+      "message": "This is all texture specific, should this be TextureUsage?",
+      "revId": "e497bf6645a771d5e99e56ed184f8249f684678d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "166d2895_0246a0e9",
+        "filename": "src/semantic/call_target.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-08T18:34:09Z",
+      "side": 1,
+      "message": "Why not operator\u003c\u003c? Having floating `str` methods seems odd.",
+      "revId": "e497bf6645a771d5e99e56ed184f8249f684678d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3230a596_8d8472c3",
+        "filename": "src/semantic/call_target.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-08T18:34:09Z",
+      "side": 1,
+      "message": "What\u0027s the point instead of just using a vector?",
+      "revId": "e497bf6645a771d5e99e56ed184f8249f684678d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bf3c153_49ccff03",
+        "filename": "src/semantic/call_target.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-08T18:34:09Z",
+      "side": 1,
+      "message": "explicit no longer needed.",
+      "revId": "e497bf6645a771d5e99e56ed184f8249f684678d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d92a6bb4_a822afa1",
+        "filename": "src/semantic/intrinsic.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-08T18:34:09Z",
+      "side": 1,
+      "message": "Why change from operator\u003c\u003c?",
+      "revId": "e497bf6645a771d5e99e56ed184f8249f684678d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0307140f_6a7921ba",
+        "filename": "src/semantic/intrinsic.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-08T18:34:09Z",
+      "side": 1,
+      "message": "Can we just get rid of all these if they exist in the class below as well?",
+      "revId": "e497bf6645a771d5e99e56ed184f8249f684678d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea75c670_f84634e3",
+        "filename": "src/semantic/sem_intrinsic.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-08T18:34:09Z",
+      "side": 1,
+      "message": "These names lose a lot of context when the Intrinsic is removed from the end.",
+      "revId": "e497bf6645a771d5e99e56ed184f8249f684678d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "edfaa1e1_d2b99663",
+        "filename": "src/type_determiner.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 550,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-08T18:34:09Z",
+      "side": 1,
+      "message": "Let\u0027s remove these using statements, they aren\u0027t used consistently below and just hide the context.",
+      "revId": "e497bf6645a771d5e99e56ed184f8249f684678d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "291e619b_31a2099d",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1898,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-08T18:34:09Z",
+      "side": 1,
+      "message": "Making this a switch just makes it longer without any benefit.",
+      "revId": "e497bf6645a771d5e99e56ed184f8249f684678d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
