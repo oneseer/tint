@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c37c5a31_c139f3c8",
+        "filename": "src/writer/spirv/builder_intrinsic_test.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1435,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-08T20:43:23Z",
+      "side": 1,
+      "message": "This is a lot easier to see the chunks that matter by comparing just the types and instructions instead of the entire dump.",
+      "revId": "6516afb1e684b1e4c1c66f352dc2c4b9fff3e5a2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
