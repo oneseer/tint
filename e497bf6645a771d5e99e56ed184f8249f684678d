@@ -108,6 +108,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d1361bb8_83bd7373",
+        "filename": "src/semantic/call_target.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-08T20:46:02Z",
+      "side": 1,
+      "message": "IndexOf seems like a simple helper that doesn\u0027t require a subclass?",
+      "parentUuid": "030c0346_8fba9f28",
+      "revId": "e497bf6645a771d5e99e56ed184f8249f684678d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0bf3c153_49ccff03",
         "filename": "src/semantic/call_target.h",
         "patchSetId": 2
@@ -242,6 +260,24 @@
       "side": 1,
       "message": "They only accept an IntrinsicType parameter, so I\u0027m not sure how much context is lost.\nI removed them as they just end up stuttering:\n\n semantic:;IsImageQueryIntrinsic(intrinsic_type)\n\nvs:\n\n semantic:;IsImageQuery(intrinsic_type)",
       "parentUuid": "ea75c670_f84634e3",
+      "revId": "e497bf6645a771d5e99e56ed184f8249f684678d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a842a650_4acffe55",
+        "filename": "src/semantic/sem_intrinsic.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-08T20:46:02Z",
+      "side": 1,
+      "message": "Unless you have `semantic::IsImageQueryIntrinsic(type)`. It just happens you named the variable `intrinsic_type`.",
+      "parentUuid": "2161b98f_3509c250",
       "revId": "e497bf6645a771d5e99e56ed184f8249f684678d",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
