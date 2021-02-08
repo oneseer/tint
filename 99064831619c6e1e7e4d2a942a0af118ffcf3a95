@@ -18,6 +18,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcd87941_08885525",
+        "filename": "src/type_determiner_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1797,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-08T19:05:51Z",
+      "side": 0,
+      "message": "Because normalize does not have a scalar overload, which this set of parameterized tests try to call.\nAdded a standalone test for normalize.",
+      "parentUuid": "1ce54c22_fd26859d",
+      "revId": "99064831619c6e1e7e4d2a942a0af118ffcf3a95",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "23b1d281_e8d44ab1",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-02-08T18:21:54Z",
       "side": 0,
       "message": "Why was normalize removed?",
+      "revId": "99064831619c6e1e7e4d2a942a0af118ffcf3a95",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbfad4a5_1b0047b8",
+        "filename": "src/writer/hlsl/generator_impl_import_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-08T19:05:51Z",
+      "side": 0,
+      "message": "Ditto",
+      "parentUuid": "23b1d281_e8d44ab1",
       "revId": "99064831619c6e1e7e4d2a942a0af118ffcf3a95",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
