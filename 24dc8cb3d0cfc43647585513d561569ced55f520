@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42d1b25f_e37dd328",
+        "filename": "src/validator/validator_type_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2021-02-08T16:00:30Z",
+      "side": 1,
+      "message": "could you also change v-0031 to v-0015?",
+      "revId": "24dc8cb3d0cfc43647585513d561569ced55f520",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
