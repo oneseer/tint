@@ -40,6 +40,12 @@ std::string MultisampledTexture::type_name() const {
   return out.str();
 }
 
+std::string MultisampledTexture::FriendlyName() const {
+  std::ostringstream out;
+  out << "texture_multisampled_" << dim();
+  return out.str();
+}
+
 MultisampledTexture* MultisampledTexture::Clone(CloneContext* ctx) const {
   return ctx->dst->create<MultisampledTexture>(dim(), ctx->Clone(type_));
 }

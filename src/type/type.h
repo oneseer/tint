@@ -42,6 +42,12 @@ class Type : public Castable<Type> {
   /// @return the newly cloned type
   virtual Type* Clone(CloneContext* ctx) const = 0;
 
+  /// @returns the name for this type that closely resembles how it would be
+  /// declared in WGSL.
+  /// @note: Unlike type_name() there are no guarantees that two different types
+  /// would not have the same friendly name.
+  virtual std::string FriendlyName() const = 0;
+
   /// @returns the name for this type. The type name is unique over all types.
   virtual std::string type_name() const = 0;
 

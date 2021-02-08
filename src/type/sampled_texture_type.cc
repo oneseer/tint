@@ -40,6 +40,12 @@ std::string SampledTexture::type_name() const {
   return out.str();
 }
 
+std::string SampledTexture::FriendlyName() const {
+  std::ostringstream out;
+  out << "texture_" << dim();
+  return out.str();
+}
+
 SampledTexture* SampledTexture::Clone(CloneContext* ctx) const {
   return ctx->dst->create<SampledTexture>(dim(), ctx->Clone(type_));
 }

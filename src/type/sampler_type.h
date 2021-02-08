@@ -51,6 +51,10 @@ class Sampler : public Castable<Sampler, Type> {
   /// @returns the name for this type
   std::string type_name() const override;
 
+  /// @returns the name for this type that closely resembles how it would be
+  /// declared in WGSL.
+  std::string FriendlyName() const override;
+
   /// Clones this type and all transitive types using the `CloneContext` `ctx`.
   /// @param ctx the clone context
   /// @return the newly cloned type

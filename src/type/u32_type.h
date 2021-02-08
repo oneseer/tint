@@ -34,6 +34,10 @@ class U32 : public Castable<U32, Type> {
   /// @returns the name for th type
   std::string type_name() const override;
 
+  /// @returns the name for this type that closely resembles how it would be
+  /// declared in WGSL.
+  std::string FriendlyName() const override;
+
   /// @param mem_layout type of memory layout to use in calculation.
   /// @returns minimum size required for this type, in bytes.
   ///          0 for non-host shareable types.

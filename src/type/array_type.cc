@@ -95,6 +95,22 @@ std::string Array::type_name() const {
   return type_name;
 }
 
+std::string Array::FriendlyName() const {
+  std::ostringstream out;
+
+  if (has_array_stride()) {
+    out << "[[stride(" << array_stride() << "]] ";
+  }
+
+  out << "array<" << subtype_->FriendlyName();
+
+  if (!IsRuntimeArray()) {
+    out << ", " << size_;
+  }
+
+  return out.str();
+}
+
 Array* Array::Clone(CloneContext* ctx) const {
   return ctx->dst->create<Array>(ctx->Clone(subtype_), size_,
                                  ctx->Clone(decorations()));
