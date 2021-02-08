@@ -16,6 +16,24 @@
       "message": "Why did we lose the namespace?",
       "revId": "ad9cb284945586ad96ecf99fa74601bbf8e97f58",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "268f2b7a_84b63340",
+        "filename": "src/semantic/intrinsic.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-08T19:23:01Z",
+      "side": 0,
+      "message": "I didn\u0027t feel it was necessary. There\u0027s no ambiguity here.",
+      "parentUuid": "30527fab_7b8811ba",
+      "revId": "ad9cb284945586ad96ecf99fa74601bbf8e97f58",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }

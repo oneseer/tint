@@ -18,6 +18,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "46c6ff2f_557422b7",
+        "filename": "src/semantic/call_target.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-08T19:23:01Z",
+      "side": 1,
+      "message": "All texture specific right now, but there\u0027s no reason why we can\u0027t have non-texture uses.\nThese also serve the purpose of adding a name to the parameter when the overload doesn\u0027t match. \nFor that reason alone, we might want to add a whole lot more.",
+      "parentUuid": "5c558966_c9451c48",
+      "revId": "e497bf6645a771d5e99e56ed184f8249f684678d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "166d2895_0246a0e9",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-02-08T18:34:09Z",
       "side": 1,
       "message": "Why not operator\u003c\u003c? Having floating `str` methods seems odd.",
+      "revId": "e497bf6645a771d5e99e56ed184f8249f684678d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ba58920_fa3fefdc",
+        "filename": "src/semantic/call_target.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-08T19:23:01Z",
+      "side": 1,
+      "message": "Most of the uses I had didn\u0027t have an existing stringstream. Given that this a straight enum to const-string mapping, this seemed like the most versatile and performant option.",
+      "parentUuid": "166d2895_0246a0e9",
       "revId": "e497bf6645a771d5e99e56ed184f8249f684678d",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -52,6 +88,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "030c0346_8fba9f28",
+        "filename": "src/semantic/call_target.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-08T19:23:01Z",
+      "side": 1,
+      "message": "IndexOf()",
+      "parentUuid": "3230a596_8d8472c3",
+      "revId": "e497bf6645a771d5e99e56ed184f8249f684678d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0bf3c153_49ccff03",
@@ -65,6 +119,24 @@
       "writtenOn": "2021-02-08T18:34:09Z",
       "side": 1,
       "message": "explicit no longer needed.",
+      "revId": "e497bf6645a771d5e99e56ed184f8249f684678d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3dc0bdeb_849d2c04",
+        "filename": "src/semantic/call_target.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-08T19:23:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0bf3c153_49ccff03",
       "revId": "e497bf6645a771d5e99e56ed184f8249f684678d",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -88,6 +160,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e06571e2_5b396408",
+        "filename": "src/semantic/intrinsic.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-08T19:23:01Z",
+      "side": 1,
+      "message": "Same answer as before - it\u0027s a static integer to pointer mapping, and most uses didn\u0027t use a stringstream.",
+      "parentUuid": "d92a6bb4_a822afa1",
+      "revId": "e497bf6645a771d5e99e56ed184f8249f684678d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0307140f_6a7921ba",
         "filename": "src/semantic/intrinsic.h",
         "patchSetId": 2
@@ -99,6 +189,24 @@
       "writtenOn": "2021-02-08T18:34:09Z",
       "side": 1,
       "message": "Can we just get rid of all these if they exist in the class below as well?",
+      "revId": "e497bf6645a771d5e99e56ed184f8249f684678d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c0aec90_680563dd",
+        "filename": "src/semantic/intrinsic.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-08T19:23:01Z",
+      "side": 1,
+      "message": "Not really - there are places where we have a IntrinsicType and not an Intrinsic.\nWe could remove the ones from Intrinsic, but they\u0027re for convenience (intrinsic-\u003eIsTexture() vs semantic::IsTexture(intrinsic-\u003etype()).",
+      "parentUuid": "0307140f_6a7921ba",
       "revId": "e497bf6645a771d5e99e56ed184f8249f684678d",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -122,6 +230,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2161b98f_3509c250",
+        "filename": "src/semantic/sem_intrinsic.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-08T19:23:01Z",
+      "side": 1,
+      "message": "They only accept an IntrinsicType parameter, so I\u0027m not sure how much context is lost.\nI removed them as they just end up stuttering:\n\n semantic:;IsImageQueryIntrinsic(intrinsic_type)\n\nvs:\n\n semantic:;IsImageQuery(intrinsic_type)",
+      "parentUuid": "ea75c670_f84634e3",
+      "revId": "e497bf6645a771d5e99e56ed184f8249f684678d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "edfaa1e1_d2b99663",
         "filename": "src/type_determiner.cc",
         "patchSetId": 2
@@ -139,6 +265,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e3e5929b_d07365bb",
+        "filename": "src/type_determiner.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 550,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-08T19:23:01Z",
+      "side": 1,
+      "message": "They\u0027re removed a few CLs up:\nhttps://dawn-review.googlesource.com/c/tint/+/40507/6",
+      "parentUuid": "edfaa1e1_d2b99663",
+      "revId": "e497bf6645a771d5e99e56ed184f8249f684678d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "291e619b_31a2099d",
         "filename": "src/writer/spirv/builder.cc",
         "patchSetId": 2
@@ -150,6 +294,24 @@
       "writtenOn": "2021-02-08T18:34:09Z",
       "side": 1,
       "message": "Making this a switch just makes it longer without any benefit.",
+      "revId": "e497bf6645a771d5e99e56ed184f8249f684678d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06614f0f_c912aa0a",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1898,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-08T19:23:01Z",
+      "side": 1,
+      "message": "The benefit is easier readability, IMO.\nA chain of if-else statements like this *might* contain a conditional on something that isn\u0027t the common value. I\u0027d have to pass my eyes over all the statements to be sure.\nAlso unlike if-else chains, I find it more reassuring to know there isn\u0027t a dropped \u0027else\u0027 somewhere that will completely change the control flow.\nFinally, I\u0027m fractionally more confident the compiler will do a better job with a basic switch than hoping it will fold an if-else chain into something equivalent.",
+      "parentUuid": "291e619b_31a2099d",
       "revId": "e497bf6645a771d5e99e56ed184f8249f684678d",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
