@@ -68,6 +68,23 @@
       "message": "Still LGTM",
       "revId": "b58c0e9d054c1ce8b4967f7ca916eec7d0126aad",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27ad2675_c3aaa915",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2021-02-09T17:35:46Z",
+      "side": 1,
+      "message": "Should this be CQ+2?",
+      "revId": "b58c0e9d054c1ce8b4967f7ca916eec7d0126aad",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
