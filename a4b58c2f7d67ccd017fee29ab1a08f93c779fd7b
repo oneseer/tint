@@ -18,6 +18,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cdbe72d_b6d95504",
+        "filename": "src/ast/module.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-02-09T21:16:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3e3725a_8c650a5f",
+      "revId": "a4b58c2f7d67ccd017fee29ab1a08f93c779fd7b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "72090488_47cafabe",
@@ -41,6 +59,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "18ef2129_c05ee446",
+        "filename": "src/ast/module.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-02-09T21:16:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "72090488_47cafabe",
+      "range": {
+        "startLine": 39,
+        "startChar": 76,
+        "endLine": 39,
+        "endChar": 77
+      },
+      "revId": "a4b58c2f7d67ccd017fee29ab1a08f93c779fd7b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5bc507eb_d2a05566",
@@ -54,6 +96,30 @@
       "writtenOn": "2021-02-09T20:45:03Z",
       "side": 1,
       "message": "Clearly I didn\u0027t do it before, but this should probably be std::move()d",
+      "range": {
+        "startLine": 60,
+        "startChar": 40,
+        "endLine": 60,
+        "endChar": 74
+      },
+      "revId": "a4b58c2f7d67ccd017fee29ab1a08f93c779fd7b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fff6fe7e_d8e6c5a1",
+        "filename": "src/program.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-02-09T21:16:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5bc507eb_d2a05566",
       "range": {
         "startLine": 60,
         "startChar": 40,
