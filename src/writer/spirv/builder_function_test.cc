@@ -302,21 +302,21 @@ OpDecorate %1 DescriptorSet 0
 %5 = OpTypeFunction %6
 %9 = OpTypeInt 32 0
 %10 = OpConstant %9 0
-%11 = OpTypePointer StorageBuffer %4
+%12 = OpTypePointer StorageBuffer %4
 %15 = OpTypePointer Function %4
 %16 = OpConstantNull %4
 %7 = OpFunction %6 None %5
 %8 = OpLabel
 %14 = OpVariable %15 Function %16
-%12 = OpAccessChain %11 %1 %10
-%13 = OpLoad %4 %12
+%11 = OpAccessChain %12 %1 %10
+%13 = OpLoad %4 %11
 OpStore %14 %13
 OpReturn
 OpFunctionEnd
 %17 = OpFunction %6 None %5
 %18 = OpLabel
 %21 = OpVariable %15 Function %16
-%19 = OpAccessChain %11 %1 %10
+%19 = OpAccessChain %12 %1 %10
 %20 = OpLoad %4 %19
 OpStore %21 %20
 OpReturn

@@ -222,13 +222,13 @@ TEST_F(BuilderTest, Assign_StructMember) {
 %1 = OpVariable %2 Function
 %5 = OpTypeInt 32 0
 %6 = OpConstant %5 1
-%7 = OpTypePointer Function %4
+%8 = OpTypePointer Function %4
 %9 = OpConstant %4 4
 )");
 
   EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()),
-            R"(%8 = OpAccessChain %7 %1 %6
-OpStore %8 %9
+            R"(%7 = OpAccessChain %8 %1 %6
+OpStore %7 %9
 )");
 }
 
@@ -290,13 +290,13 @@ TEST_F(BuilderTest, Assign_Vector_MemberByName) {
 %1 = OpVariable %2 Output %5
 %6 = OpTypeInt 32 0
 %7 = OpConstant %6 1
-%8 = OpTypePointer Output %4
+%9 = OpTypePointer Output %4
 %10 = OpConstant %4 1
 )");
 
   EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()),
-            R"(%9 = OpAccessChain %8 %1 %7
-OpStore %9 %10
+            R"(%8 = OpAccessChain %9 %1 %7
+OpStore %8 %10
 )");
 }
 
@@ -326,13 +326,13 @@ TEST_F(BuilderTest, Assign_Vector_MemberByIndex) {
 %1 = OpVariable %2 Output %5
 %6 = OpTypeInt 32 1
 %7 = OpConstant %6 1
-%8 = OpTypePointer Output %4
+%9 = OpTypePointer Output %4
 %10 = OpConstant %4 1
 )");
 
   EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()),
-            R"(%9 = OpAccessChain %8 %1 %7
-OpStore %9 %10
+            R"(%8 = OpAccessChain %9 %1 %7
+OpStore %8 %10
 )");
 }
 
