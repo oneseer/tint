@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3fb56030_ca94b5bb",
+        "filename": "src/writer/wgsl/generator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-09T20:55:34Z",
+      "side": 1,
+      "message": "nit: skips assignment to last_decl. You could move the loop body out to another function to reduce control flow complexity here.",
+      "range": {
+        "startLine": 107,
+        "startChar": 10,
+        "endLine": 107,
+        "endChar": 19
+      },
+      "revId": "5860d9f3177f8ad727d55f20ea7a4a955329efcf",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
