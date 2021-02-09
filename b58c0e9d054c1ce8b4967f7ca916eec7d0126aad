@@ -16,6 +16,23 @@
       "message": "Tests added.",
       "revId": "b58c0e9d054c1ce8b4967f7ca916eec7d0126aad",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1413b004_dc0c6c68",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2021-02-09T13:25:37Z",
+      "side": 1,
+      "message": "Still LGTM",
+      "revId": "b58c0e9d054c1ce8b4967f7ca916eec7d0126aad",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
