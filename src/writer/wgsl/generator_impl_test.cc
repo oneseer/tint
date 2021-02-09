@@ -38,7 +38,6 @@ TEST_F(WgslGeneratorImplTest, Generate) {
   ASSERT_TRUE(gen.Generate()) << gen.error();
   EXPECT_EQ(gen.result(), R"(fn my_func() -> void {
 }
-
 )");
 }
 
