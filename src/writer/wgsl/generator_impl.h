@@ -57,9 +57,10 @@ class GeneratorImpl : public TextGenerator {
   explicit GeneratorImpl(const Program* program);
   ~GeneratorImpl();
 
-  /// Generates the result data
+  /// Generates the result data, optionally restricted to a single entry point
+  /// @param entry optional entry point to target
   /// @returns true on successful generation; false otherwise
-  bool Generate();
+  bool Generate(const ast::Function* entry = nullptr);
 
   /// Generates a single entry point
   /// @param stage the pipeline stage
