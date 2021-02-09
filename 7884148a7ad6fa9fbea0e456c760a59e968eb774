@@ -22,6 +22,30 @@
       },
       "revId": "7884148a7ad6fa9fbea0e456c760a59e968eb774",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52b791c4_c8c56e2d",
+        "filename": "src/validator/validator_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-02-09T21:15:04Z",
+      "side": 1,
+      "message": "Good point. I removed the explicit node source and kept SetSource though, since the line number in the error message is based on the expression, not the assignment.",
+      "parentUuid": "df79865e_c4dcf704",
+      "range": {
+        "startLine": 456,
+        "startChar": 2,
+        "endLine": 456,
+        "endChar": 46
+      },
+      "revId": "7884148a7ad6fa9fbea0e456c760a59e968eb774",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
