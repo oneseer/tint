@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df79865e_c4dcf704",
+        "filename": "src/validator/validator_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-09T20:52:26Z",
+      "side": 1,
+      "message": "We\u0027re mixing use of SetSource() and explicit AST node sources below. As you\u0027ve already gone explicit on a node, I\u0027d remove this.",
+      "range": {
+        "startLine": 456,
+        "startChar": 2,
+        "endLine": 456,
+        "endChar": 46
+      },
+      "revId": "7884148a7ad6fa9fbea0e456c760a59e968eb774",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
