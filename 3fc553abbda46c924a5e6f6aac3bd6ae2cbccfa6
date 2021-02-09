@@ -16,6 +16,23 @@
       "message": "Specifically did not add validation as I expect it will disappear soon due to intrinsic table.",
       "revId": "3fc553abbda46c924a5e6f6aac3bd6ae2cbccfa6",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1858ffe7_4e7cf7c0",
+        "filename": "src/writer/msl/generator_impl_intrinsic_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-09T20:52:52Z",
+      "side": 1,
+      "message": "I\u0027m guessing this should be `metal::float2(as_type\u003cmetal::half2\u003e(p1))`.\n\n(Same for the pack example above). Or, we should emit a using namespace metal; if that\u0027s the direction we went to go.",
+      "revId": "3fc553abbda46c924a5e6f6aac3bd6ae2cbccfa6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
