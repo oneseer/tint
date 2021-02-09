@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ea8e1ef_2028db6a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-09T14:24:31Z",
+      "side": 1,
+      "message": "Why are these constructed at the end? You should know everything you need to construct them as you see them?\n\nIt seems like the better solution would be to construct the Call expressions as you need them instead of leaving nullptrs to be backfilled later?",
+      "revId": "b58c0e9d054c1ce8b4967f7ca916eec7d0126aad",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "d658a9ea_83f2d48e",
