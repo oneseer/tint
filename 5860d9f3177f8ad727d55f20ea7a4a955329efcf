@@ -22,6 +22,30 @@
       },
       "revId": "5860d9f3177f8ad727d55f20ea7a4a955329efcf",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b6c19b1_4d8f94a6",
+        "filename": "src/writer/wgsl/generator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-02-09T21:52:27Z",
+      "side": 1,
+      "message": "This was intended behavior - I should have the called it `last_emitted_decl`. But I\u0027ve now removed this logic for grouping similar declarations together in favor of a simpler \"empty line after everything\" approach.",
+      "parentUuid": "3fb56030_ca94b5bb",
+      "range": {
+        "startLine": 107,
+        "startChar": 10,
+        "endLine": 107,
+        "endChar": 19
+      },
+      "revId": "5860d9f3177f8ad727d55f20ea7a4a955329efcf",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
