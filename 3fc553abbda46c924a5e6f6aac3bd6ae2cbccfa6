@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ab6c01b_2a40b876",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002266
+      },
+      "writtenOn": "2021-02-09T20:40:34Z",
+      "side": 1,
+      "message": "Specifically did not add validation as I expect it will disappear soon due to intrinsic table.",
+      "revId": "3fc553abbda46c924a5e6f6aac3bd6ae2cbccfa6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
