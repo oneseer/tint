@@ -16,6 +16,7 @@
 #define SRC_WRITER_SPIRV_BUILDER_H_
 
 #include <functional>
+#include <memory>
 #include <string>
 #include <unordered_map>
 #include <unordered_set>
@@ -69,23 +70,166 @@ namespace spirv {
 /// Builder class to create SPIR-V instructions from a module.
 class Builder {
  public:
-  /// Contains information for generating accessor chains
-  struct AccessorInfo {
-    AccessorInfo();
+  /// Contains information for generating nested WGSL accessor expressions, both
+  /// MemberAccessor and ArrayAccessor. In SPIR-V, these will map to both
+  /// pointer-based expressions and composite value decompositions.
+  class AccessorInfo {
+   public:
+    AccessorInfo(Builder* builder, uint32_t source_id, type::Type* source_type);
     ~AccessorInfo();
 
-    /// The ID of the current chain source. The chain source may change as we
+    /// SPIR-V has two kinds of operations for chain access into composites
+    /// using multiple indices in a single instructions:
+    ///
+    ///  * OpCompositeExtract, which consumes a value and static indices defined
+    ///    with literals and returns result value.
+    ///
+    ///  * OpAccessChain, which consumes a pointer and dynamic indices and
+    ///    returns a pointer to the result.
+    ///
+    /// IndexKind determines which operation needs to be used when decomposing a
+    /// composite value purely based on the kind of indices. This distinction
+    /// does not apply when the root expression of a chain accessor has a
+    /// pointer type where OpAccessChain is always used regardless of the
+    /// index kind.
+    ///
+    /// An IndexKind is calculated by Builder for a given accessor chain only
+    /// until the next vector swizzle, which requires a vector to be passed by
+    /// value to OpVectorShuffle. Builder will treat such cases as multiple
+    /// chains (see examples below).
+    ///
+    /// There is special treatment when accessing a single component of a Vector
+    /// value that is not already part of a multi-component chain using
+    /// IndexKind::kDynamic, which can use OpVectorExtractDynamic in SPIR-V.
+    ///
+    ///
+    /// Examples:
+    ///
+    ///   // 1. The root is a pointer.
+    ///   var m : mat2x2<f32> = ...;
+    ///   m[0][0];  // Use OpAccessChain despite literal indices.
+    ///
+    ///   // 2. The root is not a pointer.
+    ///   const m : mat2x2<f32> = ...;
+    ///   m[0][0];  // Use OpCompositeExtract
+    ///
+    ///   // 3. The root is not a pointer but an index is determined at runtime.
+    ///   const m : mat2x2<f32> = ...;
+    ///   m[0][i];  // First store `m` in a temporary pointer variable, then
+    ///             // use OpAccessChain
+    ///
+    ///   // 4. The root is a vector value with a runtime index.
+    ///   const v : vec2<f32> = ...;
+    ///   v[i];  // Use OpVectorExtractDynamic
+    ///
+    ///   // 5. A swizzle splits the chain into two.
+    ///   const a : array<mat2x2<f32>, N> = ...;
+    ///   a[0][0].yx[i];  // OpCompositeExtract a vector, use OpVectorShuffle,
+    ///                   // then use OpVectorExtractDynamic on the vector.
+    ///
+    ///   // 6. A swizzle in a chain with a pointer root.
+    ///   var a : array<mat2x2<f32>, N> = ...;
+    ///   a[0][0].yx[i];  // OpAccessChain a vector pointer, OpLoad the vector
+    ///                   // value use OpVectorShuffle, then use
+    ///                   // OpVectorExtractDynamic on the vector.
+    enum class IndexKind {
+      kStatic,
+      kDynamic,
+    };
+
+    /// Represents a currently active chain operation that can be accessed
+    struct Chain {
+      explicit Chain(IndexKind k);
+      ~Chain();
+
+      const IndexKind kind;
+      std::vector<uint32_t> indices;
+    };
+
+    /// The ID of the chain source. The chain source may change as we
     /// evaluate the access chain. The chain source always points to the ID
-    /// which we will use to evaluate the current set of accessors. This maybe
-    /// the original variable, or maybe an intermediary if we had to evaulate
+    /// which we will use to evaluate the current set of accessors. This may be
+    /// the original variable, or may be an intermediary if we had to evaluate
     /// the access chain early (in the case of a swizzle of an access chain).
-    uint32_t source_id;
+    uint32_t source_id() const { return source_id_; }
+
     /// The type of the current chain source. This type matches the deduced
     /// result_type of the current source defined above.
-    type::Type* source_type;
-    /// A list of access chain indices to emit. Note, we _only_ have access
-    /// chain indices if the source is pointer.
-    std::vector<uint32_t> access_chain_indices;
+    type::Type* current_type() const { return current_type_; }
+
+    /// Returns the expected type of the next access chain based on
+    /// indices. This value is calculated and assigned by the owning Builder.
+    IndexKind kind_of_next_index_sequence() const {
+      return kind_of_next_index_sequence_;
+    }
+    void set_kind_of_next_index_sequence(IndexKind t) {
+      kind_of_next_index_sequence_ = t;
+    }
+
+    // Returns true if currently processing an access chain.
+    bool in_chain() const { return current_chain_ != nullptr; }
+
+    // Returns true if currently processing a dynamic (i.e. pointer) access
+    // chain.
+    bool in_pointer_chain() const {
+      return current_chain_ && current_chain_->kind == IndexKind::kDynamic;
+    }
+
+    // Returns true if currently processing a static (i.e. by value) access
+    // chain.
+    bool in_value_chain() const {
+      return current_chain_ && current_chain_->kind == IndexKind::kStatic;
+    }
+
+    // Assign a new source type and ID. This cannot be called while a chain is
+    // in progress.
+    void UpdateSource(uint32_t id, type::Type* type);
+
+    // Add a new index to the current chain and update the source type to the
+    // next type obtained by accessing `index`. When this returns, `source_id`
+    // will continue referring to the first value in the chain and differ
+    // from source_type() until the chain is emitted.
+    //
+    // `index` can be either a literal index value if the current chain
+    // index type is IndexKind::kStatic or the ID of a variable holding the
+    // index value if index type is IndexKind::kDynamic. A kStatic index can not
+    // be used in the same chain as a kDynamic index.
+    // TODO(armansito): Use the type system to enforce this?
+    void AppendToChain(uint32_t index, type::Type* next);
+
+    // Instantiate a new Chain state for an expression with multiple accessors
+    // to decompose the value represented by `source_id()` using either
+    // OpAccessChain or OpCompositeExtract based on `index_kind`. `index_kind`
+    // is expected to be IndexKind::kDynamic if at least one of the accessors
+    // contains a runtime-determined index.
+    //
+    // 1. If `index_kind` is IndexKind::kDynamic and `current_type()` (i.e. the
+    // type determined for `source_id()` is NOT a pointer, then this method
+    // first stores the value of `source_id()` in a function-scope pointer.
+    //
+    // 2. If `current_type()` is a pointer, then the instantiated chain always
+    // has IndexKind::kDynamic, since we always use OpAccessChain when the
+    // source is a pointer.
+    bool BeginChain(IndexKind index_kind);
+
+    // Terminate the current chain by either using OpAccessChain or
+    // OpCompositeExtract based on the IndexKind it was insantiated with, using
+    // `result` as the "result ID".
+    bool EndChain(Operand result);
+
+   private:
+    // The Builder that created and owns this instance.
+    Builder* builder_;
+
+    uint32_t source_id_;
+    type::Type* current_type_;
+
+    IndexKind kind_of_next_index_sequence_;
+
+    /// Contains information about the current chain sequence if more than one
+    /// index can be accessed in a single instruction. If present, then the
+    /// currently evaluated accessor should join the chain.
+    std::unique_ptr<Chain> current_chain_;
   };
 
   /// Constructor
@@ -489,6 +633,18 @@ class Builder {
   /// @returns true if the constructor is constant
   bool is_constructor_const(ast::Expression* expr, bool is_global_init);
 
+  /// Stores the index type used to obtain the result identified by `id`
+  /// following an accessor chain expression. OpAccessChain may require
+  /// storing the source value in a temporary local variable (of pointer type)
+  /// first; this function makes it possible to query if this is the case when
+  /// this cannot be determined solely based on the AST and semantic
+  /// type information.
+  ///
+  /// @param id The ID of the result of an accessor chain (see `AccessorInfo`
+  //  above)
+  //  @param type The index type used to obtain `id`
+  void StoreChainResultType(uint32_t id, AccessorInfo::IndexKind type);
+
  private:
   /// @returns an Operand with a new result ID in it. Increments the next_id_
   /// automatically.
@@ -499,6 +655,47 @@ class Builder {
   type::Type* TypeOf(ast::Expression* expr) const {
     return builder_.TypeOf(expr);
   }
+
+  // Generates a function-scope pointer variable and stores the given `value_id`
+  // into the variable at the current point in the program. Returns the ID of
+  // the variable.
+  //
+  // Use this function if a value MUST be stored in local pointer before
+  // accessing it, which is necessary in certain cases (such as member access
+  // chains of temporary constructed values).
+  //
+  // @param value_type the type of the value of which we want to bind to a
+  // pointer.
+  // @param value_id ID of the value that should be stored in the pointer.
+  // @returns the ID of the new variable. Returns 0 on error.
+  uint32_t GeneratePointerBinding(type::Type* value_type, uint32_t value_id);
+
+  // Helper function to generate a pointer type of the given value type if
+  // necessary.
+  // @param value_type the type to generate a pointer type for
+  // @returns ID of the generated pointer type
+  uint32_t GeneratePointerTypeForValue(type::Type* value_type);
+
+  // Returns the index kind of the next sequence of accessors based on whether
+  // they can be represented with a compile-time literal index. All member
+  // accessor expressions (except vector swizzle) and integer literal indices
+  // are considered to be IndexKind::kStatic.
+  //
+  // Returns IndexKind::kDynamic if the value of at least one index in the
+  // sequence must be determined at runtime.
+  //
+  // Since a vector swizzle (which can be a part of a chain) requires the source
+  // vector by value it is possible for it to interrupt a sequence. Hence,
+  // this method only processes a sequence until a swizzle, after which a new
+  // sequence is expected to begin. See Builder::GenerateMemberAccessor.
+  //
+  // @param iter iterator to the start of the accessor chain sequence
+  // @param end iterator to the end of the accessor chain sequence
+  // @return the IndexKind allowed for the given accessor chain sequence
+  // until the first multi-component swizzle.
+  AccessorInfo::IndexKind KindOfNextIndexSequence(
+      std::vector<ast::Expression*>::const_iterator iter,
+      std::vector<ast::Expression*>::const_iterator end);
 
   ProgramBuilder builder_;
   std::string error_;
@@ -526,6 +723,11 @@ class Builder {
   std::vector<uint32_t> merge_stack_;
   std::vector<uint32_t> continue_stack_;
   std::unordered_set<uint32_t> capability_set_;
+
+  // Mapping from a variable ID (whose type is a pointer but is a value type
+  // in the AST) to the IndexKind. This is typically for values that are
+  // stored in a function-local pointer to use with OpAccessChain.
+  std::unordered_map<uint32_t, AccessorInfo::IndexKind> chain_result_types_;
 };
 
 }  // namespace spirv

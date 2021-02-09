@@ -705,14 +705,14 @@ OpDecorate %6 BuiltIn SampleMask
 %9 = OpTypeFunction %10
 %13 = OpTypeInt 32 1
 %14 = OpConstant %13 0
-%15 = OpTypePointer Output %4
-%17 = OpTypePointer Input %4
+%16 = OpTypePointer Output %4
+%18 = OpTypePointer Input %4
 %11 = OpFunction %10 None %9
 %12 = OpLabel
-%16 = OpAccessChain %15 %6 %14
-%18 = OpAccessChain %17 %1 %14
-%19 = OpLoad %4 %18
-OpStore %16 %19
+%15 = OpAccessChain %16 %6 %14
+%17 = OpAccessChain %18 %1 %14
+%19 = OpLoad %4 %17
+OpStore %15 %19
 OpReturn
 OpFunctionEnd
 )");

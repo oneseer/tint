@@ -309,11 +309,132 @@ type::Type* ElementTypeOf(type::Type* ty) {
   return ty;
 }
 
+// Returns true if the `idx_expr` is a scalar constructor expression with
+// a valid integer literal value and stores the value in `out_index`.
+// Returns false if a value cannot be obtained, in which case the value of
+// `out_index` is undefined.
+bool GetLiteralIndex(const ast::Expression* idx_expr, uint32_t* out_index) {
+  assert(idx_expr != nullptr);
+  assert(out_index != nullptr);
+
+  const auto* scalar = idx_expr->As<ast::ScalarConstructorExpression>();
+  if (!scalar) {
+    return false;
+  }
+
+  if (const auto* ul = scalar->literal()->As<ast::UintLiteral>()) {
+    *out_index = ul->value();
+  } else if (const auto* sl = scalar->literal()->As<ast::SintLiteral>()) {
+    int32_t val = sl->value();
+    if (val < 0) {
+      return false;
+    }
+    *out_index = val;
+  } else {
+    return false;
+  }
+
+  return true;
+}
+
 }  // namespace
 
-Builder::AccessorInfo::AccessorInfo() : source_id(0), source_type(nullptr) {}
+Builder::AccessorInfo::AccessorInfo(Builder* builder,
+                                    uint32_t source_id,
+                                    type::Type* source_type)
+    : builder_(builder),
+      source_id_(source_id),
+      current_type_(source_type),
+      kind_of_next_index_sequence_(IndexKind::kStatic) {
+  assert(builder_ != nullptr);
+  assert(current_type_ != nullptr);
+}
 
 Builder::AccessorInfo::~AccessorInfo() {}
+
+void Builder::AccessorInfo::UpdateSource(uint32_t id, type::Type* type) {
+  assert(id != 0);
+  assert(type != nullptr);
+  assert(!in_chain());
+
+  source_id_ = id;
+  current_type_ = type;
+}
+
+void Builder::AccessorInfo::AppendToChain(uint32_t index, type::Type* next) {
+  assert(next != nullptr);
+  assert(in_chain());
+
+  current_chain_->indices.push_back(index);
+  current_type_ = next;
+}
+
+bool Builder::AccessorInfo::BeginChain(IndexKind index_kind) {
+  assert(!in_chain());
+
+  // Create a local pointer variable and store the source value in it if
+  // OpAccessChain needs to be used.
+  if (index_kind == IndexKind::kDynamic &&
+      !current_type_->Is<type::Pointer>()) {
+    auto id = builder_->GeneratePointerBinding(current_type_, source_id_);
+    if (id == 0) {
+      return false;
+    }
+
+    source_id_ = id;
+  } else if (current_type_->Is<type::Pointer>()) {
+    // Fall back to using OpAccessChain over OpCompositeExtract if the indices
+    // are all literals but the source type is a pointer.
+    index_kind = IndexKind::kDynamic;
+  }
+
+  current_chain_ = std::make_unique<AccessorInfo::Chain>(index_kind);
+  return true;
+}
+
+bool Builder::AccessorInfo::EndChain(Operand result) {
+  assert(in_chain());
+  assert(!current_chain_->indices.empty());
+
+  uint32_t result_type_id = 0;
+
+  // If we're in a dynamic access chain but the source type is not a pointer,
+  // then this is a pointer that we created in BeginChain(). Make sure that the
+  // return type is a pointer (which is not reflected in the AST).
+  if (!in_pointer_chain()) {
+    result_type_id = builder_->GenerateTypeIfNeeded(current_type_->UnwrapAll());
+  } else if (!current_type_->Is<type::Pointer>()) {
+    result_type_id = builder_->GeneratePointerTypeForValue(current_type_);
+  } else {
+    result_type_id = builder_->GenerateTypeIfNeeded(current_type_);
+  }
+  if (result_type_id == 0) {
+    return false;
+  }
+
+  spv::Op op =
+      in_pointer_chain() ? spv::Op::OpAccessChain : spv::Op::OpCompositeExtract;
+  OperandList operands = {Operand::Int(result_type_id), result,
+                          Operand::Int(source_id_)};
+  for (auto id : current_chain_->indices) {
+    operands.push_back(Operand::Int(id));
+  }
+
+  if (!builder_->push_function_inst(op, operands)) {
+    return false;
+  }
+
+  builder_->StoreChainResultType(result.to_i(), current_chain_->kind);
+
+  current_chain_ = nullptr;
+  source_id_ = result.to_i();
+
+  return true;
+}
+
+Builder::AccessorInfo::Chain::Chain(IndexKind k) : kind(k) {}
+
+Builder::AccessorInfo::Chain::~Chain() = default;
 
 Builder::Builder(const Program* program)
     : builder_(ProgramBuilder::Wrap(program)), scope_stack_({}) {}
@@ -872,41 +993,80 @@ bool Builder::GenerateGlobalVariable(ast::Variable* var) {
 
 bool Builder::GenerateArrayAccessor(ast::ArrayAccessorExpression* expr,
                                     AccessorInfo* info) {
-  auto idx_id = GenerateExpression(expr->idx_expr());
-  if (idx_id == 0) {
-    return 0;
-  }
-  auto* type = TypeOf(expr->idx_expr());
-  idx_id = GenerateLoadIfNeeded(type, idx_id);
+  uint32_t idx_value = 0;
+  const bool can_use_literal_index =
+      info->in_value_chain() || (!info->current_type()->Is<type::Pointer>() &&
+                                 !info->in_pointer_chain() &&
+                                 info->kind_of_next_index_sequence() ==
+                                     AccessorInfo::IndexKind::kStatic &&
+                                 GetLiteralIndex(expr->idx_expr(), &idx_value));
 
-  // If the source is a pointer we access chain into it. We also access chain
-  // into an array of non-scalar types.
-  if (info->source_type->Is<type::Pointer>() ||
-      (info->source_type->Is<type::Array>() &&
-       !info->source_type->As<type::Array>()->type()->is_scalar())) {
-    info->access_chain_indices.push_back(idx_id);
-    info->source_type = TypeOf(expr);
+  // If a literal index cannot be used then the index must be stored in
+  // a variable.
+  uint32_t idx_id = 0;
+  if (!can_use_literal_index) {
+    idx_id = GenerateExpression(expr->idx_expr());
+    if (idx_id == 0) {
+      return false;
+    }
+    idx_id = GenerateLoadIfNeeded(TypeOf(expr->idx_expr()), idx_id);
+  }
+
+  if (info->in_chain()) {
+    if (can_use_literal_index) {
+      info->AppendToChain(idx_value, TypeOf(expr));
+    } else {
+      assert(info->in_pointer_chain());
+      info->AppendToChain(idx_id, TypeOf(expr));
+    }
     return true;
   }
 
-  auto result_type_id = GenerateTypeIfNeeded(TypeOf(expr));
-  if (result_type_id == 0) {
+  // If we have a vector by value and we don't currently have a literal index,
+  // use OpVectorExtractDynamic. No need to consider starting a new access
+  // chain here, since a vector yields a scalar, which cannot be further indexed
+  // into.
+  if (info->current_type()->Is<type::Vector>() && !can_use_literal_index) {
+    assert(idx_id != 0);
+
+    auto result_type_id = GenerateTypeIfNeeded(TypeOf(expr));
+    if (result_type_id == 0) {
+      return false;
+    }
+
+    auto result = result_op();
+    if (!push_function_inst(
+            spv::Op::OpVectorExtractDynamic,
+            {Operand::Int(result_type_id), result,
+             Operand::Int(info->source_id()), Operand::Int(idx_id)})) {
+      return false;
+    }
+
+    info->UpdateSource(result.to_i(), TypeOf(expr));
+    return true;
+  }
+
+  if (!info->current_type()->Is<type::Pointer>() &&
+      !info->current_type()->Is<type::Array>() &&
+      !info->current_type()->Is<type::Matrix>() &&
+      !info->current_type()->Is<type::Vector>()) {
+    error_ = "Unexpected source type for array accessor";
     return false;
   }
 
-  // We don't have a pointer, so we have to extract value from the vector
-  auto extract = result_op();
-  auto extract_id = extract.to_i();
-
-  if (!push_function_inst(
-          spv::Op::OpVectorExtractDynamic,
-          {Operand::Int(result_type_id), extract, Operand::Int(info->source_id),
-           Operand::Int(idx_id)})) {
-    return false;
+  // We need to start a new chain to access a pointer or a matrix.
+  if (can_use_literal_index) {
+    if (!info->BeginChain(AccessorInfo::IndexKind::kStatic)) {
+      return false;
+    }
+    info->AppendToChain(idx_value, TypeOf(expr));
+  } else {
+    assert(idx_id != 0);
+    if (!info->BeginChain(AccessorInfo::IndexKind::kDynamic)) {
+      return false;
+    }
+    info->AppendToChain(idx_id, TypeOf(expr));
   }
-
-  info->source_id = extract_id;
-  info->source_type = TypeOf(expr);
 
   return true;
 }
@@ -917,15 +1077,25 @@ bool Builder::GenerateMemberAccessor(ast::MemberAccessorExpression* expr,
       TypeOf(expr->structure())->UnwrapPtrIfNeeded()->UnwrapIfNeeded();
   auto* expr_type = TypeOf(expr);
 
+  const bool can_use_literal_index =
+      info->in_value_chain() ||
+      (!info->current_type()->Is<type::Pointer>() &&
+       !info->in_pointer_chain() &&
+       info->kind_of_next_index_sequence() == AccessorInfo::IndexKind::kStatic);
+
   // If the data_type is a structure we're accessing a member, if it's a
   // vector we're accessing a swizzle.
   if (data_type->Is<type::Struct>()) {
-    if (!info->source_type->Is<type::Pointer>()) {
-      error_ =
-          "Attempting to access a struct member on a non-pointer. Something is "
-          "wrong";
-      return false;
+    // Always access a struct via OpAccessChain or OpCompositeExtract
+    if (!info->in_chain()) {
+      if (!info->BeginChain(can_use_literal_index
+                                ? AccessorInfo::IndexKind::kStatic
+                                : AccessorInfo::IndexKind::kDynamic)) {
+        return false;
+      }
     }
+
+    assert(info->in_chain());
 
     auto* strct = data_type->As<type::Struct>()->impl();
     auto symbol = expr->member()->symbol();
@@ -938,12 +1108,16 @@ bool Builder::GenerateMemberAccessor(ast::MemberAccessorExpression* expr,
       }
     }
 
+    if (!info->in_pointer_chain()) {
+      info->AppendToChain(i, TypeOf(expr));
+      return true;
+    }
+
     auto idx_id = GenerateU32Literal(i);
     if (idx_id == 0) {
-      return 0;
+      return false;
     }
-    info->access_chain_indices.push_back(idx_id);
-    info->source_type = expr_type;
+    info->AppendToChain(idx_id, TypeOf(expr));
     return true;
   }
 
@@ -956,65 +1130,73 @@ bool Builder::GenerateMemberAccessor(ast::MemberAccessorExpression* expr,
   auto swiz = builder_.Symbols().NameFor(expr->member()->symbol());
   // Single element swizzle is either an access chain or a composite extract
   if (swiz.size() == 1) {
-    auto val = IndexFromName(swiz[0]);
-    if (val == std::numeric_limits<uint32_t>::max()) {
+    uint32_t idx_value = IndexFromName(swiz[0]);
+    if (idx_value == std::numeric_limits<uint32_t>::max()) {
       error_ = "invalid swizzle name: " + swiz;
       return false;
     }
 
-    if (info->source_type->Is<type::Pointer>()) {
-      auto idx_id = GenerateU32Literal(val);
+    uint32_t idx_id = 0;
+    if (!can_use_literal_index) {
+      idx_id = GenerateU32Literal(idx_value);
       if (idx_id == 0) {
-        return 0;
-      }
-      info->access_chain_indices.push_back(idx_id);
-    } else {
-      auto result_type_id = GenerateTypeIfNeeded(expr_type);
-      if (result_type_id == 0) {
-        return 0;
-      }
-
-      auto extract = result_op();
-      auto extract_id = extract.to_i();
-      if (!push_function_inst(
-              spv::Op::OpCompositeExtract,
-              {Operand::Int(result_type_id), extract,
-               Operand::Int(info->source_id), Operand::Int(val)})) {
         return false;
       }
 
-      info->source_id = extract_id;
-      info->source_type = expr_type;
+      if (!info->in_chain() && !info->current_type()->Is<type::Pointer>()) {
+        auto result_type_id = GenerateTypeIfNeeded(expr_type);
+        if (result_type_id == 0) {
+          return false;
+        }
+
+        auto result = result_op();
+        if (!push_function_inst(
+                spv::Op::OpVectorExtractDynamic,
+                {Operand::Int(result_type_id), result,
+                 Operand::Int(info->source_id()), Operand::Int(idx_id)})) {
+          return false;
+        }
+
+        info->UpdateSource(result.to_i(), TypeOf(expr));
+        return true;
+      }
     }
+
+    // Either initiate composite extract or add to the existing chain. No need
+    // to consider starting a new dynamic access chain since a vector yields a
+    // scalar, which cannot be further indexed into. We already handled the
+    // dynamic access above (with OpVectorExtractDynamic).
+    if (!info->in_chain()) {
+      if (!info->BeginChain(can_use_literal_index
+                                ? AccessorInfo::IndexKind::kStatic
+                                : AccessorInfo::IndexKind::kDynamic)) {
+        return false;
+      }
+    }
+
+    assert(info->in_chain());
+
+    // Use the literal index if we're already in a literal chain. Otherwise use
+    // the variable holding the index if a literal index cannot be used.
+    info->AppendToChain(
+        idx_id != 0 && info->in_pointer_chain() ? idx_id : idx_value,
+        expr_type);
     return true;
   }
 
-  // Store the type away as it may change if we run the access chain
-  auto* incoming_type = info->source_type;
-
   // Multi-item extract is a VectorShuffle. We have to emit any existing access
   // chain data, then load the access chain and shuffle that.
-  if (!info->access_chain_indices.empty()) {
-    auto result_type_id = GenerateTypeIfNeeded(info->source_type);
-    if (result_type_id == 0) {
-      return 0;
-    }
-    auto extract = result_op();
-    auto extract_id = extract.to_i();
-
-    OperandList ops = {Operand::Int(result_type_id), extract,
-                       Operand::Int(info->source_id)};
-    for (auto id : info->access_chain_indices) {
-      ops.push_back(Operand::Int(id));
-    }
-
-    if (!push_function_inst(spv::Op::OpAccessChain, ops)) {
+  uint32_t vec_id = 0;
+  if (info->in_chain()) {
+    auto result = result_op();
+    if (!info->EndChain(result)) {
       return false;
     }
 
-    info->source_id = GenerateLoadIfNeeded(expr_type, extract_id);
-    info->source_type = expr_type->UnwrapPtrIfNeeded();
-    info->access_chain_indices.clear();
+    vec_id = GenerateLoadIfNeeded(expr_type, result.to_i());
+    info->UpdateSource(vec_id, data_type);
+  } else {
+    vec_id = GenerateLoadIfNeeded(info->current_type(), info->source_id());
   }
 
   auto result_type_id = GenerateTypeIfNeeded(expr_type);
@@ -1022,11 +1204,7 @@ bool Builder::GenerateMemberAccessor(ast::MemberAccessorExpression* expr,
     return false;
   }
 
-  auto vec_id = GenerateLoadIfNeeded(incoming_type, info->source_id);
-
   auto result = result_op();
-  auto result_id = result.to_i();
-
   OperandList ops = {Operand::Int(result_type_id), result, Operand::Int(vec_id),
                      Operand::Int(vec_id)};
 
@@ -1043,9 +1221,8 @@ bool Builder::GenerateMemberAccessor(ast::MemberAccessorExpression* expr,
   if (!push_function_inst(spv::Op::OpVectorShuffle, ops)) {
     return false;
   }
-  info->source_id = result_id;
-  info->source_type = expr_type;
 
+  info->UpdateSource(result.to_i(), expr_type);
   return true;
 }
 
@@ -1070,87 +1247,45 @@ uint32_t Builder::GenerateAccessorExpression(ast::Expression* expr) {
     }
   }
 
-  AccessorInfo info;
-  info.source_id = GenerateExpression(source);
-  if (info.source_id == 0) {
+  auto source_id = GenerateExpression(source);
+  if (source_id == 0) {
     return 0;
   }
-  info.source_type = TypeOf(source);
 
-  // If our initial access is into an array of non-scalar types, and that array
-  // is not a pointer, then we need to load that array into a variable in order
-  // to access chain into the array.
-  if (auto* array = accessors[0]->As<ast::ArrayAccessorExpression>()) {
-    auto* ary_res_type = TypeOf(array->array());
+  AccessorInfo info(this, source_id, TypeOf(source));
+  info.set_kind_of_next_index_sequence(
+      KindOfNextIndexSequence(accessors.begin(), accessors.end()));
 
-    if (!ary_res_type->Is<type::Pointer>() &&
-        (ary_res_type->Is<type::Array>() &&
-         !ary_res_type->As<type::Array>()->type()->is_scalar())) {
-      type::Pointer ptr(ary_res_type, ast::StorageClass::kFunction);
-      auto result_type_id = GenerateTypeIfNeeded(&ptr);
-      if (result_type_id == 0) {
-        return 0;
-      }
+  for (auto iter = accessors.begin(); iter != accessors.end(); ++iter) {
+    auto* accessor = *iter;
 
-      auto ary_result = result_op();
-
-      ast::NullLiteral nl(Source{}, ary_res_type);
-      auto init = GenerateLiteralIfNeeded(nullptr, &nl);
-
-      // If we're access chaining into an array then we must be in a function
-      push_function_var(
-          {Operand::Int(result_type_id), ary_result,
-           Operand::Int(ConvertStorageClass(ast::StorageClass::kFunction)),
-           Operand::Int(init)});
-
-      if (!push_function_inst(spv::Op::OpStore,
-                              {ary_result, Operand::Int(info.source_id)})) {
-        return false;
-      }
-
-      info.source_id = ary_result.to_i();
-    }
-  }
-
-  std::vector<uint32_t> access_chain_indices;
-  for (auto* accessor : accessors) {
     if (auto* array = accessor->As<ast::ArrayAccessorExpression>()) {
       if (!GenerateArrayAccessor(array, &info)) {
         return 0;
       }
     } else if (auto* member = accessor->As<ast::MemberAccessorExpression>()) {
+      bool was_in_chain = info.in_chain();
       if (!GenerateMemberAccessor(member, &info)) {
         return 0;
       }
 
+      // Recalculate static access possibility if a previous chain was
+      // terminated due to a swizzle.
+      if (was_in_chain && !info.in_chain()) {
+        info.set_kind_of_next_index_sequence(
+            KindOfNextIndexSequence(iter + 1, accessors.end()));
+      }
     } else {
       error_ = "invalid accessor in list: " + builder_.str(accessor);
       return 0;
     }
   }
 
-  if (!info.access_chain_indices.empty()) {
-    auto result_type_id = GenerateTypeIfNeeded(TypeOf(expr));
-    if (result_type_id == 0) {
-      return 0;
-    }
-
-    auto result = result_op();
-    auto result_id = result.to_i();
-
-    OperandList ops = {Operand::Int(result_type_id), result,
-                       Operand::Int(info.source_id)};
-    for (auto id : info.access_chain_indices) {
-      ops.push_back(Operand::Int(id));
-    }
-
-    if (!push_function_inst(spv::Op::OpAccessChain, ops)) {
-      return false;
-    }
-    info.source_id = result_id;
+  if (info.in_chain() && !info.EndChain(result_op())) {
+    return 0;
   }
 
-  return info.source_id;
+  return info.source_id();
 }
 
 uint32_t Builder::GenerateIdentifierExpression(
@@ -1166,11 +1301,31 @@ uint32_t Builder::GenerateIdentifierExpression(
 }
 
 uint32_t Builder::GenerateLoadIfNeeded(type::Type* type, uint32_t id) {
-  if (!type->Is<type::Pointer>()) {
+  uint32_t type_id = 0;
+
+  // If the given variable ID was the result of a an access chain (either
+  // OpAccessChain or OpCompositeExtract) then `type` may not reflect its true
+  // type (if, e.g. a temporary pointer variable had to be created).
+  auto iter = chain_result_types_.find(id);
+  if (iter != chain_result_types_.end()) {
+    // OpLoad is not necessary since the variable holds a value.
+    if (iter->second == AccessorInfo::IndexKind::kStatic) {
+      return id;
+    }
+
+    // OpLoad is necessary even if `type` is not a pointer, since it was the
+    // result of an OpAccessChain.
+    if (type->Is<type::Pointer>()) {
+      type_id = GenerateTypeIfNeeded(type->UnwrapPtrIfNeeded());
+    } else {
+      type_id = GenerateTypeIfNeeded(type);
+    }
+  } else if (type->Is<type::Pointer>()) {
+    type_id = GenerateTypeIfNeeded(type->UnwrapPtrIfNeeded());
+  } else {
     return id;
   }
 
-  auto type_id = GenerateTypeIfNeeded(type->UnwrapPtrIfNeeded());
   auto result = result_op();
   auto result_id = result.to_i();
   if (!push_function_inst(spv::Op::OpLoad,
@@ -1300,6 +1455,11 @@ bool Builder::is_constructor_const(ast::Expression* expr, bool is_global_init) {
     }
   }
   return true;
+}
+
+void Builder::StoreChainResultType(uint32_t id, AccessorInfo::IndexKind type) {
+  assert(chain_result_types_.find(id) == chain_result_types_.end());
+  chain_result_types_[id] = type;
 }
 
 uint32_t Builder::GenerateTypeConstructorExpression(
@@ -3146,6 +3306,72 @@ bool Builder::GenerateVectorType(type::Vector* vec, const Operand& result) {
   push_type(spv::Op::OpTypeVector,
             {result, Operand::Int(type_id), Operand::Int(vec->size())});
   return true;
+}
+
+uint32_t Builder::GeneratePointerBinding(type::Type* value_type,
+                                         uint32_t value_id) {
+  // Don't allow declaring a pointer for a pointer.
+  if (value_type->Is<type::Pointer>()) {
+    error_ = "cannot store a pointer in another pointer";
+    return 0;
+  }
+
+  auto result = result_op();
+  uint32_t result_type_id = GeneratePointerTypeForValue(value_type);
+  if (result_type_id == 0) {
+    return 0;
+  }
+
+  ast::NullLiteral nl(Source{}, value_type);
+  auto init = GenerateLiteralIfNeeded(nullptr, &nl);
+  push_function_var(
+      {Operand::Int(result_type_id), result,
+       Operand::Int(ConvertStorageClass(ast::StorageClass::kFunction)),
+       Operand::Int(init)});
+
+  if (!push_function_inst(spv::Op::OpStore, {result, Operand::Int(value_id)})) {
+    return 0;
+  }
+
+  return result.to_i();
+}
+
+uint32_t Builder::GeneratePointerTypeForValue(type::Type* value_type) {
+  if (value_type->Is<type::Pointer>()) {
+    error_ = "cannot generate a pointer to pointer type";
+    return 0;
+  }
+
+  type::Pointer ptr(value_type, ast::StorageClass::kFunction);
+  return GenerateTypeIfNeeded(&ptr);
+}
+
+Builder::AccessorInfo::IndexKind Builder::KindOfNextIndexSequence(
+    std::vector<ast::Expression*>::const_iterator iter,
+    std::vector<ast::Expression*>::const_iterator end) {
+  // The index type is determined purely based on the access expressions and
+  // not the expression types themselves. It is possible to access by value
+  // (i.e. OpCompositeExtract) even if the AST contains pointer types, as
+  // long as the _first_ source expression is not a pointer and all
+  // accessors are via a literal array index or member expression.
+  for (; iter != end; ++iter) {
+    const auto* expr = *iter;
+    if (auto* array = expr->As<ast::ArrayAccessorExpression>()) {
+      // If the next index we visit is not from a static literal, then
+      // we have to access using a pointer.
+      if (!array->idx_expr()->Is<ast::ScalarConstructorExpression>()) {
+        return Builder::AccessorInfo::IndexKind::kDynamic;
+      }
+    } else if (auto* member = expr->As<ast::MemberAccessorExpression>()) {
+      auto* data_type =
+          TypeOf(member->structure())->UnwrapPtrIfNeeded()->UnwrapIfNeeded();
+      if (data_type->Is<type::Vector>() &&
+          builder_.Symbols().NameFor(member->member()->symbol()).size() > 1) {
+        break;
+      }
+    }
+  }
+  return Builder::AccessorInfo::IndexKind::kStatic;
 }
 
 SpvStorageClass Builder::ConvertStorageClass(ast::StorageClass klass) const {
