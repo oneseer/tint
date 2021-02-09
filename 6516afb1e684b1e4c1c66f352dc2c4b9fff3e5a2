@@ -52,6 +52,24 @@
       "parentUuid": "b465a0ca_1596ec03",
       "revId": "6516afb1e684b1e4c1c66f352dc2c4b9fff3e5a2",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1758a323_df0f7fc9",
+        "filename": "src/writer/spirv/builder_intrinsic_test.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1435,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-09T17:20:29Z",
+      "side": 1,
+      "message": "Done.\nNote that I tried to do the same with some similar dump-all tests and the DumpInstructions() disassembly call failed because of some inter-instruction dependencies that didn\u0027t get emitted. Seems like we\u0027ll need to emit more Ext instructions or something.",
+      "parentUuid": "89338291_ae7b6d80",
+      "revId": "6516afb1e684b1e4c1c66f352dc2c4b9fff3e5a2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
