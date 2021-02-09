@@ -23,6 +23,7 @@
 #include "src/block_allocator.h"
 #include "src/program_builder.h"
 #include "src/semantic/intrinsic.h"
+#include "src/type/access_control_type.h"
 #include "src/type/depth_texture_type.h"
 #include "src/type/f32_type.h"
 #include "src/type/multisampled_texture_type.h"
@@ -94,6 +95,11 @@ class Matcher {
   /// Match may add to, or compare against the open types and numbers in state.
   /// @returns true if the argument type is as expected.
   virtual bool Match(MatchState& state, type::Type* argument_type) const = 0;
+
+  /// @return true if the matcher is expecting a pointer. If this method returns
+  /// false and the argument is a pointer type, then the argument should be
+  /// dereferenced before calling.
+  virtual bool ExpectsPointer() const { return false; }
 
   /// @return a string representation of the matcher. Used for printing error
   /// messages when no overload is found.
@@ -263,7 +269,7 @@ class OpenSizeVecBuilder : public Builder {
       : size_(size), element_builder_(element_builder) {}
 
   bool Match(MatchState& state, type::Type* ty) const override {
-    if (auto* vec = ty->UnwrapAll()->As<type::Vector>()) {
+    if (auto* vec = ty->As<type::Vector>()) {
       if (!MatchOpenNumber(state, size_, vec->size())) {
         return false;
       }
@@ -295,7 +301,7 @@ class VecBuilder : public Builder {
       : size_(size), element_builder_(element_builder) {}
 
   bool Match(MatchState& state, type::Type* ty) const override {
-    if (auto* vec = ty->UnwrapAll()->As<type::Vector>()) {
+    if (auto* vec = ty->As<type::Vector>()) {
       if (vec->size() == size_) {
         return element_builder_->Match(state, vec->type());
       }
@@ -327,7 +333,7 @@ class OpenSizeMatBuilder : public Builder {
       : columns_(columns), rows_(rows), element_builder_(element_builder) {}
 
   bool Match(MatchState& state, type::Type* ty) const override {
-    if (auto* mat = ty->UnwrapAll()->As<type::Matrix>()) {
+    if (auto* mat = ty->As<type::Matrix>()) {
       if (!MatchOpenNumber(state, columns_, mat->columns())) {
         return false;
       }
@@ -367,17 +373,15 @@ class PtrBuilder : public Builder {
     if (auto* ptr = ty->As<type::Pointer>()) {
       return element_builder_->Match(state, ptr->type());
     }
-    // TODO(bclayton): https://crbug.com/tint/486
-    // TypeDeterminer currently folds away the pointers on expressions.
-    // We'll need to fix this to ensure that pointer parameters are not fed
-    // non-pointer arguments, but for now just accept them.
-    return element_builder_->Match(state, ty);
+    return false;
   }
 
   type::Type* Build(BuildState& state) const override {
     auto* el = element_builder_->Build(state);
     return state.ty_mgr.Get<type::Pointer>(el, ast::StorageClass::kNone);
   }
+
+  bool ExpectsPointer() const override { return true; }
 
   std::string str() const override {
     return "ptr<" + element_builder_->str() + ">";
@@ -521,6 +525,14 @@ class StorageTextureBuilder : public Builder {
         channel_format_(channel_format) {}
 
   bool Match(MatchState& state, type::Type* ty) const override {
+    if (auto* ac = ty->As<type::AccessControl>()) {
+      // If we have an storage texture argument that's got an access control
+      // type wrapped around it, accept it. Signatures that don't include an
+      // access control imply any access. Example:
+      //   textureDimensions(t : texture_storage_1d<F>) -> i32
+      ty = ac->type();
+    }
+
     if (auto* tex = ty->As<type::StorageTexture>()) {
       if (MatchOpenNumber(state, texel_format_,
                           static_cast<uint32_t>(tex->image_format()))) {
@@ -580,6 +592,38 @@ class SamplerBuilder : public Builder {
 
  private:
   type::SamplerKind const kind_;
+};
+
+/// AccessControlBuilder is a Matcher / Builder for AccessControl types
+class AccessControlBuilder : public Builder {
+ public:
+  explicit AccessControlBuilder(ast::AccessControl access_control,
+                                Builder* type)
+      : access_control_(access_control), type_(type) {}
+
+  bool Match(MatchState& state, type::Type* ty) const override {
+    if (auto* ac = ty->As<type::AccessControl>()) {
+      if (ac->access_control() == access_control_) {
+        return type_->Match(state, ty);
+      }
+    }
+    return false;
+  }
+
+  type::Type* Build(BuildState& state) const override {
+    auto* ty = type_->Build(state);
+    return state.ty_mgr.Get<type::AccessControl>(access_control_, ty);
+  }
+
+  std::string str() const override {
+    std::stringstream ss;
+    ss << "[[access(" << access_control_ << ")]] " << type_->str();
+    return ss.str();
+  }
+
+ private:
+  ast::AccessControl const access_control_;
+  Builder* const type_;
 };
 
 /// Impl is the private implementation of the IntrinsicTable interface.
@@ -715,6 +759,12 @@ class Impl : public IntrinsicTable {
   /// @returns a Matcher / Builder that matches a sampler type
   Builder* sampler(type::SamplerKind kind) {
     return matcher_allocator_.Create<SamplerBuilder>(kind);
+  }
+
+  /// @returns a Matcher / Builder that matches an access control type
+  Builder* access_control(ast::AccessControl access_control, Builder* type) {
+    return matcher_allocator_.Create<AccessControlBuilder>(access_control,
+                                                           type);
   }
 
   /// Registers an overload with the given intrinsic type, return type Matcher /
@@ -1039,6 +1089,26 @@ Impl::Impl() {
       storage_texture(Dim::k2dArray, OpenNumber::F, OpenType::T);
   auto* tex_storage_3d_FT =
       storage_texture(Dim::k3d, OpenNumber::F, OpenType::T);
+  auto* tex_storage_ro_1d_FT =
+      access_control(ast::AccessControl::kReadOnly, tex_storage_1d_FT);
+  auto* tex_storage_ro_1d_array_FT =
+      access_control(ast::AccessControl::kReadOnly, tex_storage_1d_array_FT);
+  auto* tex_storage_ro_2d_FT =
+      access_control(ast::AccessControl::kReadOnly, tex_storage_2d_FT);
+  auto* tex_storage_ro_2d_array_FT =
+      access_control(ast::AccessControl::kReadOnly, tex_storage_2d_array_FT);
+  auto* tex_storage_ro_3d_FT =
+      access_control(ast::AccessControl::kReadOnly, tex_storage_3d_FT);
+  auto* tex_storage_wo_1d_FT =
+      access_control(ast::AccessControl::kWriteOnly, tex_storage_1d_FT);
+  auto* tex_storage_wo_1d_array_FT =
+      access_control(ast::AccessControl::kWriteOnly, tex_storage_1d_array_FT);
+  auto* tex_storage_wo_2d_FT =
+      access_control(ast::AccessControl::kWriteOnly, tex_storage_2d_FT);
+  auto* tex_storage_wo_2d_array_FT =
+      access_control(ast::AccessControl::kWriteOnly, tex_storage_2d_array_FT);
+  auto* tex_storage_wo_3d_FT =
+      access_control(ast::AccessControl::kWriteOnly, tex_storage_3d_FT);
   auto* sampler = this->sampler(type::SamplerKind::kSampler);
   auto* sampler_comparison =
       this->sampler(type::SamplerKind::kComparisonSampler);
@@ -1165,14 +1235,12 @@ Impl::Impl() {
   Register(I::kTextureSampleLevel, f32,          {{t, tex_depth_cube},      {s, sampler}, {coords, vec3_f32},                     {level, i32},                     }); // NOLINT
   Register(I::kTextureSampleLevel, f32,          {{t, tex_depth_cube_array},{s, sampler}, {coords, vec3_f32}, {array_index, i32}, {level, i32},                     }); // NOLINT
 
-  // TODO(bclayton): Check for [[access(write)]]
-  Register(I::kTextureStore, void_, {{t, tex_storage_1d_FT},      {coords, i32},                          {value, vec4_T}, }); // NOLINT
-  Register(I::kTextureStore, void_, {{t, tex_storage_1d_array_FT},{coords, i32},      {array_index, i32}, {value, vec4_T}, }); // NOLINT
-  Register(I::kTextureStore, void_, {{t, tex_storage_2d_FT},      {coords, vec2_i32},                     {value, vec4_T}, }); // NOLINT
-  Register(I::kTextureStore, void_, {{t, tex_storage_2d_array_FT},{coords, vec2_i32}, {array_index, i32}, {value, vec4_T}, }); // NOLINT
-  Register(I::kTextureStore, void_, {{t, tex_storage_3d_FT},      {coords, vec3_i32},                     {value, vec4_T}, }); // NOLINT
+  Register(I::kTextureStore, void_, {{t, tex_storage_wo_1d_FT},      {coords, i32},                          {value, vec4_T}, }); // NOLINT
+  Register(I::kTextureStore, void_, {{t, tex_storage_wo_1d_array_FT},{coords, i32},      {array_index, i32}, {value, vec4_T}, }); // NOLINT
+  Register(I::kTextureStore, void_, {{t, tex_storage_wo_2d_FT},      {coords, vec2_i32},                     {value, vec4_T}, }); // NOLINT
+  Register(I::kTextureStore, void_, {{t, tex_storage_wo_2d_array_FT},{coords, vec2_i32}, {array_index, i32}, {value, vec4_T}, }); // NOLINT
+  Register(I::kTextureStore, void_, {{t, tex_storage_wo_3d_FT},      {coords, vec3_i32},                     {value, vec4_T}, }); // NOLINT
 
-  // TODO(bclayton): Check for [[access(read)]]
   Register(I::kTextureLoad, vec4_T, {{t, tex_2d_T},               {coords, vec2_i32},                      {level, i32},                      }); // NOLINT
   Register(I::kTextureLoad, vec4_T, {{t, tex_2d_array_T},         {coords, vec2_i32}, {array_index, i32},  {level, i32},                      }); // NOLINT
   Register(I::kTextureLoad, vec4_T, {{t, tex_3d_T},               {coords, vec3_i32},                      {level, i32},                      }); // NOLINT
@@ -1180,11 +1248,11 @@ Impl::Impl() {
   Register(I::kTextureLoad, vec4_T, {{t, tex_ms_2d_array_T},      {coords, vec2_i32}, {array_index, i32},                {sample_index, i32}, }); // NOLINT
   Register(I::kTextureLoad, f32,    {{t, tex_depth_2d},           {coords, vec2_i32},                      {level, i32},                      }); // NOLINT
   Register(I::kTextureLoad, f32,    {{t, tex_depth_2d_array},     {coords, vec2_i32}, {array_index, i32},  {level, i32},                      }); // NOLINT
-  Register(I::kTextureLoad, vec4_T, {{t, tex_storage_1d_FT},      {coords, i32},                                                              }); // NOLINT
-  Register(I::kTextureLoad, vec4_T, {{t, tex_storage_1d_array_FT},{coords, i32},      {array_index, i32},                                     }); // NOLINT
-  Register(I::kTextureLoad, vec4_T, {{t, tex_storage_2d_FT},      {coords, vec2_i32},                                                         }); // NOLINT
-  Register(I::kTextureLoad, vec4_T, {{t, tex_storage_2d_array_FT},{coords, vec2_i32}, {array_index, i32},                                     }); // NOLINT
-  Register(I::kTextureLoad, vec4_T, {{t, tex_storage_3d_FT},      {coords, vec3_i32},                                                         }); // NOLINT
+  Register(I::kTextureLoad, vec4_T, {{t, tex_storage_ro_1d_FT},      {coords, i32},                                                              }); // NOLINT
+  Register(I::kTextureLoad, vec4_T, {{t, tex_storage_ro_1d_array_FT},{coords, i32},      {array_index, i32},                                     }); // NOLINT
+  Register(I::kTextureLoad, vec4_T, {{t, tex_storage_ro_2d_FT},      {coords, vec2_i32},                                                         }); // NOLINT
+  Register(I::kTextureLoad, vec4_T, {{t, tex_storage_ro_2d_array_FT},{coords, vec2_i32}, {array_index, i32},                                     }); // NOLINT
+  Register(I::kTextureLoad, vec4_T, {{t, tex_storage_ro_3d_FT},      {coords, vec3_i32},                                                         }); // NOLINT
 
   // TODO(bclayton): Update the rest of tint to reflect the spec changes made in
   // https://github.com/gpuweb/gpuweb/pull/1301:
@@ -1282,7 +1350,7 @@ IntrinsicTable::Result Impl::Lookup(
         ss << ", ";
       }
       first = false;
-      ss << arg->UnwrapAll()->FriendlyName(builder.Symbols());
+      ss << arg->FriendlyName(builder.Symbols());
     }
   }
   ss << ")" << std::endl;
@@ -1322,13 +1390,21 @@ semantic::Intrinsic* Impl::Overload::Match(ProgramBuilder& builder,
   auto count = std::min(parameters.size(), args.size());
   for (size_t i = 0; i < count; i++) {
     assert(args[i]);
-    auto* arg_ty = args[i]->UnwrapAll();
-    if (!parameters[i].matcher->Match(matcher_state, arg_ty)) {
-      matched = false;
-      continue;
+    auto* arg_ty = args[i];
+    if (auto* ptr = arg_ty->As<type::Pointer>()) {
+      if (!parameters[i].matcher->ExpectsPointer()) {
+        // Argument is a pointer, but the matcher isn't expecting one.
+        // Perform an implicit dereference.
+        arg_ty = ptr->type();
+      }
     }
-    // Weight correct parameter matches more than exact number of arguments
-    match_score += 2;
+    if (parameters[i].matcher->Match(matcher_state, arg_ty)) {
+      // A correct parameter match is scored higher than number of parameters to
+      // arguments.
+      match_score += 2;
+    } else {
+      matched = false;
+    }
   }
   if (!matched) {
     return nullptr;
