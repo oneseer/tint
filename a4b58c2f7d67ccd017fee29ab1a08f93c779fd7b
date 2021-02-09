@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72090488_47cafabe",
+        "filename": "src/ast/module.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-09T20:45:03Z",
+      "side": 1,
+      "message": "... in the order they were declared in the source program.",
+      "range": {
+        "startLine": 39,
+        "startChar": 76,
+        "endLine": 39,
+        "endChar": 77
+      },
+      "revId": "a4b58c2f7d67ccd017fee29ab1a08f93c779fd7b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bc507eb_d2a05566",
+        "filename": "src/program.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-09T20:45:03Z",
+      "side": 1,
+      "message": "Clearly I didn\u0027t do it before, but this should probably be std::move()d",
+      "range": {
+        "startLine": 60,
+        "startChar": 40,
+        "endLine": 60,
+        "endChar": 74
+      },
+      "revId": "a4b58c2f7d67ccd017fee29ab1a08f93c779fd7b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
