@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "746b8701_52773b0b",
+        "filename": "src/intrinsic_table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-09T21:05:02Z",
+      "side": 1,
+      "message": "Humm. Good spot. I didn\u0027t consider aliases.\nWill fix.",
+      "parentUuid": "5bf2fb5b_b5853249",
+      "revId": "2641386e50d160ce4dd61b2015302714ef114904",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ee9a9b82_dd216792",
         "filename": "src/intrinsic_table.cc",
         "patchSetId": 2
@@ -31,6 +49,24 @@
       "writtenOn": "2021-02-09T20:59:48Z",
       "side": 1,
       "message": "What about aliases? Those probably need to be unwrapped",
+      "revId": "2641386e50d160ce4dd61b2015302714ef114904",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83ed1548_d01f0a4b",
+        "filename": "src/intrinsic_table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 528,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-09T21:05:02Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ee9a9b82_dd216792",
       "revId": "2641386e50d160ce4dd61b2015302714ef114904",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -48,6 +84,24 @@
       "writtenOn": "2021-02-09T20:59:48Z",
       "side": 1,
       "message": "There are a lot of these, isn\u0027t this going to generate a lot of allocations each time we create the intrinsic table?",
+      "revId": "2641386e50d160ce4dd61b2015302714ef114904",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5afb0ca_7a316264",
+        "filename": "src/intrinsic_table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1082,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-09T21:05:02Z",
+      "side": 1,
+      "message": "They\u0027re allocated once for the IntrinsicTable, out of a BlockAllocator. If / when we start to see heap allocation performance problems, I\u0027ll work on optimizing BlockAllocator which will benefit parsing, program building, the transforms and this.",
+      "parentUuid": "1ea6718d_7ba76f66",
       "revId": "2641386e50d160ce4dd61b2015302714ef114904",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
