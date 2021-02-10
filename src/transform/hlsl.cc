@@ -26,8 +26,31 @@ Hlsl::~Hlsl() = default;
 
 Transform::Output Hlsl::Run(const Program* in) {
   ProgramBuilder out;
-  CloneContext(&out, in).Clone();
+  CloneContext(&out, in)
+      .ReplaceAll([this](CloneContext* ctx,
+                         ast::TypeConstructorExpression* expr) -> ast::Node* {
+        if (auto* sem_expr = ctx->src->Sem().Get(expr)) {
+          if (sem_expr->Type()->Is<type::Array>()) {
+            /// Hoist array initializers to a module-scoped private constant.
+            return PromoteArrayInitializerToConstGlobal(ctx, expr, sem_expr);
+          }
+        }
+        return nullptr;  // Just clone expr
+      })
+      .Clone();
+
   return Output{Program(std::move(out))};
+}
+
+ast::Expression* Hlsl::PromoteArrayInitializerToConstGlobal(
+    CloneContext* ctx,
+    ast::TypeConstructorExpression* ast_expr,
+    const semantic::Expression* sem_expr) {
+  auto symbol = ctx->dst->Symbols().New();
+  ctx->dst->Global(symbol, ast::StorageClass::kPrivate,
+                   ctx->Clone(sem_expr->Type()),
+                   ctx->CloneWithoutTransform(ast_expr));
+  return ctx->dst->Expr(symbol);
 }
 
 }  // namespace transform
