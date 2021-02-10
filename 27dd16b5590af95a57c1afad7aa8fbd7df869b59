@@ -1,0 +1,346 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bf1f91a_d50c7880",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-10T15:29:45Z",
+      "side": 1,
+      "message": "This seems like a bug, why would we have to change the index type?",
+      "revId": "27dd16b5590af95a57c1afad7aa8fbd7df869b59",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2ff721c_7a660e38",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-10T15:29:45Z",
+      "side": 1,
+      "message": "\u003e Add #include \u003cmemory\u003e for make_unique\u003c\u003e\n\u003e Note: This check is known to produce false positives, (e.g. for types used only in function overrides). (confidence 4/5).\n\u003e To disable, add: // NOLINT(build/include_what_you_use)\n\nPlease fix.",
+      "parentUuid": "95b30060_0a08f38b",
+      "revId": "27dd16b5590af95a57c1afad7aa8fbd7df869b59",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50100237_99b85f12",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-10T15:29:45Z",
+      "side": 1,
+      "message": "If we fixed the type determiner type this should also fall away, no?",
+      "revId": "27dd16b5590af95a57c1afad7aa8fbd7df869b59",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c88dafa5_8a0ba5a6",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 436,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-10T15:29:45Z",
+      "side": 1,
+      "message": "nit: \u003d default; instead of {}",
+      "revId": "27dd16b5590af95a57c1afad7aa8fbd7df869b59",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d2acf2b_2643cd6f",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1084,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-10T15:29:45Z",
+      "side": 1,
+      "message": "What happened to the error in the case where we got a non-pointer by accident?",
+      "revId": "27dd16b5590af95a57c1afad7aa8fbd7df869b59",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca706c2f_1344cf28",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1299,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-10T15:29:45Z",
+      "side": 1,
+      "message": "This feels like it should shift into the type determiner so we have the right type and don\u0027t have to do this magic here.",
+      "revId": "27dd16b5590af95a57c1afad7aa8fbd7df869b59",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33729b49_ad4227b0",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3304,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-10T15:29:45Z",
+      "side": 1,
+      "message": "This should probably just set the error and return 0.",
+      "revId": "27dd16b5590af95a57c1afad7aa8fbd7df869b59",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b9aa50f_a2584010",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3330,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-10T15:29:45Z",
+      "side": 1,
+      "message": "Both of these can just set the error and return 0.",
+      "revId": "27dd16b5590af95a57c1afad7aa8fbd7df869b59",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c6d5457_5861339b",
+        "filename": "src/writer/spirv/builder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-10T15:29:45Z",
+      "side": 1,
+      "message": "Explicit not needed as there is more then 1 param.",
+      "revId": "27dd16b5590af95a57c1afad7aa8fbd7df869b59",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2643bc8a_496f035a",
+        "filename": "src/writer/spirv/builder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-10T15:29:45Z",
+      "side": 1,
+      "message": "I\u0027m assuming `kStatic` referrs to the `OpCompositeExtract` comment above? Can you make that connection explicit somewhere? (The access chain almost does by saying `dynamic`)",
+      "revId": "27dd16b5590af95a57c1afad7aa8fbd7df869b59",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3cf00eef_98a4acac",
+        "filename": "src/writer/spirv/builder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-10T15:29:45Z",
+      "side": 1,
+      "message": "`current_chain_ !\u003d nullptr` is a bit clearer then `!!`",
+      "revId": "27dd16b5590af95a57c1afad7aa8fbd7df869b59",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1797d2a_8e088d57",
+        "filename": "src/writer/spirv/builder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-10T15:29:45Z",
+      "side": 1,
+      "message": "I don\u0027t understand this comment. \u0027Source_id will always differ from source_type\u0027 as they\u0027re different things. Does this mean the source type will not be the type that the source_id variable referrs too? If so, what type is it? Should it no longer be called source?",
+      "revId": "27dd16b5590af95a57c1afad7aa8fbd7df869b59",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26e60f65_99b4886f",
+        "filename": "src/writer/spirv/builder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-10T15:29:45Z",
+      "side": 1,
+      "message": "s/Two different kinds of values must not be intermixed/A kStatic index can not be used in the same chain as a kDynamic index/ ?",
+      "revId": "27dd16b5590af95a57c1afad7aa8fbd7df869b59",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f160f9c_ce46b18d",
+        "filename": "src/writer/spirv/builder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-10T15:29:45Z",
+      "side": 1,
+      "message": "\u003e Add #include \u003cmemory\u003e for unique_ptr\u003c\u003e\n\u003e Note: This check is known to produce false positives, (e.g. for types used only in function overrides). (confidence 4/5).\n\u003e To disable, add: // NOLINT(build/include_what_you_use)\n\nPlease fix.",
+      "parentUuid": "cb21c751_09d37204",
+      "revId": "27dd16b5590af95a57c1afad7aa8fbd7df869b59",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c777ce98_b09f768d",
+        "filename": "src/writer/spirv/builder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 569,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-10T15:29:45Z",
+      "side": 1,
+      "message": "nit: Need a doc comment",
+      "revId": "27dd16b5590af95a57c1afad7aa8fbd7df869b59",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99aeb596_92d49eba",
+        "filename": "src/writer/spirv/builder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 587,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-10T15:29:45Z",
+      "side": 1,
+      "message": "`member access chains of temporary constructed values`.\n\nNot all member access chains require this pointer to be created, only in certain cases where we can\u0027t just OpAccessChain the whole thing.",
+      "revId": "27dd16b5590af95a57c1afad7aa8fbd7df869b59",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61648886_590c7c47",
+        "filename": "src/writer/spirv/builder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 589,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-10T15:29:45Z",
+      "side": 1,
+      "message": "nit: Put the @return after the @params",
+      "revId": "27dd16b5590af95a57c1afad7aa8fbd7df869b59",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df6a416b_50de64ed",
+        "filename": "src/writer/spirv/builder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 595,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-10T15:29:45Z",
+      "side": 1,
+      "message": "nit: needs a doc comment",
+      "revId": "27dd16b5590af95a57c1afad7aa8fbd7df869b59",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82c0e328_69360fca",
+        "filename": "src/writer/spirv/builder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 605,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-10T15:29:45Z",
+      "side": 1,
+      "message": "nit: param comments and return comment",
+      "revId": "27dd16b5590af95a57c1afad7aa8fbd7df869b59",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2e2b49e_0bc3db7c",
+        "filename": "test/access_chains.wgsl",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-10T15:29:45Z",
+      "side": 1,
+      "message": "Can these get turned into builder unit tests for the member and array accessors?",
+      "revId": "27dd16b5590af95a57c1afad7aa8fbd7df869b59",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
