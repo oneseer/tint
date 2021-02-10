@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cdd8562_58706549",
+        "filename": "src/symbol_table.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-10T20:47:12Z",
+      "side": 1,
+      "message": "This change seems unrelated.",
+      "revId": "d35fbfab29e3a8ffd2c1287ef5bae89bb4fb0be7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
