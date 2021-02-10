@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c9f119a_c3f08423",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-10T20:48:43Z",
+      "side": 1,
+      "message": "What\u0027s the usecase for this, why do we want blank symbols?",
+      "revId": "d35fbfab29e3a8ffd2c1287ef5bae89bb4fb0be7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8cdd8562_58706549",
