@@ -36,6 +36,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8989576_29e5256d",
+        "filename": "src/intrinsic_table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-10T16:17:17Z",
+      "side": 1,
+      "message": "Done. Added lots of tests.",
+      "parentUuid": "746b8701_52773b0b",
+      "revId": "2641386e50d160ce4dd61b2015302714ef114904",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ee9a9b82_dd216792",
@@ -119,6 +137,24 @@
       "writtenOn": "2021-02-09T20:59:48Z",
       "side": 1,
       "message": "Where did the ptr come from in this case? I wouldn\u0027t think of var as a ptr.",
+      "revId": "2641386e50d160ce4dd61b2015302714ef114904",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f92c530_1a54a54b",
+        "filename": "src/type_determiner_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1389,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-10T16:17:17Z",
+      "side": 1,
+      "message": "The expression type of a variable identifier is a pointer. I agree it looks a bit weird, but at the same time, it makes a lot more sense for the error message when you pass a r-value to modf and frexp:\n\n  modf(1.0, 2.0);\n\n  error: 2:5: no matching call to modf(f32, f32)\n\n  2 candidate functions:\n    modf(f32, ptr\u003cf32\u003e) -\u003e f32\n    modf(vecN\u003cf32\u003e, ptr\u003cvecN\u003cf32\u003e\u003e) -\u003e vecN\u003cf32\u003e\n\nI hope we can change modf and frexp to return structures instead of having pointer parameters. If we can do that, then we can kill pointers from the IntrinsicTable, and we can simply the error messages.\nUntil then, I think this is better than faking the argument type.",
+      "parentUuid": "ab68c59c_ee3029f4",
       "revId": "2641386e50d160ce4dd61b2015302714ef114904",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
