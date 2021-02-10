@@ -16,6 +16,24 @@
       "message": "What does the lambda do?",
       "revId": "1714ee43969104ac1c2589999ef7420ecceeaf17",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d6bc46c_820dba49",
+        "filename": "src/validator/validator_test_helper.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-10T21:09:42Z",
+      "side": 1,
+      "message": "ASSERT_TRUE attempts to return false on failure (also failing the test)\nAs the outer function has a ValidatorImpl return type, this results in a compilation error.\nThis is a pattern used by all the TestHelpers for all the writers. Pretty standard workaround for gtest.",
+      "parentUuid": "174cca1c_3cef45dc",
+      "revId": "1714ee43969104ac1c2589999ef7420ecceeaf17",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }

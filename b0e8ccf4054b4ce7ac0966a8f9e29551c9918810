@@ -16,6 +16,24 @@
       "message": "Instead of removing this test, can we make it valid?",
       "revId": "b0e8ccf4054b4ce7ac0966a8f9e29551c9918810",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2dd373cd_c522db59",
+        "filename": "src/validator/validator_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-10T21:09:42Z",
+      "side": 0,
+      "message": "Not really. The type determinator errors if an identifier cannot be resolved. This test is exercising this very case, and there\u0027s already an existing test for this in type_determiner_test.cc (although dubiously only tested as a call target - but the actual logic behaves for any unresolvable identifier - will fix as a separate change).",
+      "parentUuid": "f6a0e797_57556333",
+      "revId": "b0e8ccf4054b4ce7ac0966a8f9e29551c9918810",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
