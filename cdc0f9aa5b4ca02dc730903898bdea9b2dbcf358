@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b4cb833_1f9d1ebe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-10T20:42:58Z",
+      "side": 1,
+      "message": "lgtm w/ nit.",
+      "revId": "cdc0f9aa5b4ca02dc730903898bdea9b2dbcf358",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6ee180f_256c17ea",
+        "filename": "src/intrinsic_table.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-10T20:42:58Z",
+      "side": 1,
+      "message": "Let\u0027s move this into an `UnwrapAliasIfNeeded()` in `src/type.h` similar to `UnwrapPtrIfNeeded()`",
+      "revId": "cdc0f9aa5b4ca02dc730903898bdea9b2dbcf358",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
