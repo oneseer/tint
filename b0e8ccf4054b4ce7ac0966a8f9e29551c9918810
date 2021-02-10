@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6a0e797_57556333",
+        "filename": "src/validator/validator_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-10T20:46:06Z",
+      "side": 0,
+      "message": "Instead of removing this test, can we make it valid?",
+      "revId": "b0e8ccf4054b4ce7ac0966a8f9e29551c9918810",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}

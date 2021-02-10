@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "174cca1c_3cef45dc",
+        "filename": "src/validator/validator_test_helper.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-10T20:46:06Z",
+      "side": 1,
+      "message": "What does the lambda do?",
+      "revId": "1714ee43969104ac1c2589999ef7420ecceeaf17",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
