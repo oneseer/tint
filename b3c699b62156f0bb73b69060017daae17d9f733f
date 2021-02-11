@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "177cdad8_3d7742ba",
+        "filename": "src/ast/module.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-11T15:17:46Z",
+      "side": 1,
+      "message": "Not all types are constructed types, I think this is pushing too much?",
+      "revId": "b3c699b62156f0bb73b69060017daae17d9f733f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aae73026_d91db968",
+        "filename": "src/ast/module_clone_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-11T15:17:46Z",
+      "side": 1,
+      "message": "Where did all these come from?",
+      "revId": "b3c699b62156f0bb73b69060017daae17d9f733f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
