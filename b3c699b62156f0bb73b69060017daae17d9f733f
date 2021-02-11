@@ -38,6 +38,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "df80a79c_43be82ec",
+        "filename": "src/ast/module.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-02-11T16:03:13Z",
+      "side": 1,
+      "message": "Any reason not to use `AddFunction()`?\nSame for the types/variables.",
+      "range": {
+        "startLine": 108,
+        "startChar": 1,
+        "endLine": 109,
+        "endChar": 43
+      },
+      "revId": "b3c699b62156f0bb73b69060017daae17d9f733f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "aae73026_d91db968",
         "filename": "src/ast/module_clone_test.cc",
         "patchSetId": 3
