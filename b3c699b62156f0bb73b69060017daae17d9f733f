@@ -18,6 +18,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "df688432_0b1fba8f",
+        "filename": "src/ast/module.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-11T15:48:22Z",
+      "side": 1,
+      "message": "This is iterating over the new global_declarations_ vector - types in here are constructed types.",
+      "parentUuid": "177cdad8_3d7742ba",
+      "revId": "b3c699b62156f0bb73b69060017daae17d9f733f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aae73026_d91db968",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-02-11T15:17:46Z",
       "side": 1,
       "message": "Where did all these come from?",
+      "revId": "b3c699b62156f0bb73b69060017daae17d9f733f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5d264b7_cd41572d",
+        "filename": "src/ast/module_clone_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-11T15:48:22Z",
+      "side": 1,
+      "message": "From me. It interleaves the 3 global declaration types (global vars, type decls, functions) to ensure that cloning preserves the ordering, and it doesn\u0027t pass just because the output ordering happens to match the source ordering.",
+      "parentUuid": "aae73026_d91db968",
       "revId": "b3c699b62156f0bb73b69060017daae17d9f733f",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
