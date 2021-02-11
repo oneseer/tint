@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "302ef4e6_edd6575c",
+        "filename": "src/transform/hlsl.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-11T15:23:09Z",
+      "side": 1,
+      "message": "How do we know we don\u0027t want to run any transforms on this AST? Seems like it would be safer to run them?",
+      "revId": "fe64f492838d3b74bc6e248ef1da74f6b6cdc9f5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b0f491c_ad373165",
+        "filename": "src/transform/hlsl_test.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-11T15:23:09Z",
+      "side": 1,
+      "message": "2021",
+      "revId": "fe64f492838d3b74bc6e248ef1da74f6b6cdc9f5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "158aad56_72cf1204",
+        "filename": "src/transform/hlsl_test.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-11T15:23:09Z",
+      "side": 1,
+      "message": "Has this renamed the symbol or is still called `coord`? We have to rename the symbol everywhere as, what happens if I have a function which also has a `coord` param? With this change we\u0027ll get a shadow which shouldn\u0027t happen.",
+      "revId": "fe64f492838d3b74bc6e248ef1da74f6b6cdc9f5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9901828e_070f120a",
+        "filename": "src/writer/hlsl/generator_impl_sanitizer_tests.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-11T15:23:09Z",
+      "side": 1,
+      "message": "Isn\u0027t this basically a duplicate of the transform test above? Is this just checking that the transforms run before the tests run?",
+      "revId": "fe64f492838d3b74bc6e248ef1da74f6b6cdc9f5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63de5ed5_48ce7e89",
+        "filename": "src/writer/hlsl/test_helper.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-11T15:23:09Z",
+      "side": 1,
+      "message": "nit: s/sanitizer/transformer",
+      "revId": "fe64f492838d3b74bc6e248ef1da74f6b6cdc9f5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "657f025e_127bc2f2",
+        "filename": "src/writer/hlsl/test_helper.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-11T15:23:09Z",
+      "side": 1,
+      "message": "nit: s/SanitizeAndBuild/TransformAndBuild",
+      "revId": "fe64f492838d3b74bc6e248ef1da74f6b6cdc9f5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
