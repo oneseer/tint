@@ -56,6 +56,9 @@ class TransformTest : public testing::Test {
       return diag::Formatter(style).format(program.Diagnostics());
     }
 
+    printf("Source symbols:\n");
+    program.Symbols().Dump();
+
     {
       Manager manager;
       for (auto& transform : transforms) {
@@ -69,6 +72,9 @@ class TransformTest : public testing::Test {
       }
       program = std::move(result.program);
     }
+
+    printf("Transformed symbols:\n");
+    program.Symbols().Dump();
 
     writer::wgsl::Generator generator(&program);
     if (!generator.Generate()) {

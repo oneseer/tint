@@ -63,4 +63,10 @@ Symbol SymbolTable::New() {
   return Symbol(next_symbol_++);
 }
 
+void SymbolTable::Dump() const {
+  for (uint32_t i = 0; i < next_symbol_; i++) {
+    printf("%d: %s\n", static_cast<int>(i), NameFor(Symbol(i)).c_str());
+  }
+}
+
 }  // namespace tint

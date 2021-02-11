@@ -61,6 +61,8 @@ class SymbolTable {
   /// @returns a new, unnamed symbol
   Symbol New();
 
+  void Dump() const;
+
  private:
   // The value to be associated to the next registered symbol table entry.
   uint32_t next_symbol_ = 1;
