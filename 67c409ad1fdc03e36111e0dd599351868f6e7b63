@@ -16,6 +16,92 @@
       "message": "PTAL",
       "revId": "67c409ad1fdc03e36111e0dd599351868f6e7b63",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "188ca45c_953c931b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-11T20:43:32Z",
+      "side": 1,
+      "message": "A few nits.",
+      "revId": "67c409ad1fdc03e36111e0dd599351868f6e7b63",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff961c09_a84caf81",
+        "filename": "src/inspector/inspector.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-11T20:43:32Z",
+      "side": 1,
+      "message": "nit: I find this a little odd in that you can\u0027t only filter write_only. Even more weird that this means something slightly different to GetStorageTextureResourceBindingsImpl()\n\nMaybe add a new enumerator?\n\nany, read_only, write_only?",
+      "range": {
+        "startLine": 171,
+        "startChar": 2,
+        "endLine": 172,
+        "endChar": 39
+      },
+      "revId": "67c409ad1fdc03e36111e0dd599351868f6e7b63",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06babfd2_ca3f91f9",
+        "filename": "src/inspector/inspector_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 657,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-11T20:43:32Z",
+      "side": 1,
+      "message": "type::StorageTexture::SubtypeFor()",
+      "range": {
+        "startLine": 604,
+        "startChar": 2,
+        "endLine": 657,
+        "endChar": 3
+      },
+      "revId": "67c409ad1fdc03e36111e0dd599351868f6e7b63",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9288090b_7da1bdc4",
+        "filename": "src/inspector/inspector_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2599,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-11T20:43:32Z",
+      "side": 1,
+      "message": "ty.vec2\u003ci32\u003e()",
+      "range": {
+        "startLine": 2599,
+        "startChar": 17,
+        "endLine": 2599,
+        "endChar": 39
+      },
+      "revId": "67c409ad1fdc03e36111e0dd599351868f6e7b63",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
