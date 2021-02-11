@@ -33,7 +33,7 @@ TEST_F(HlslSanitizerTest, PromoteArrayInitializerToConstGlobal) {
   Func("main", ast::VariableList{}, ty.void_(),
        ast::StatementList{
            create<ast::VariableDeclStatement>(
-               Var("pos", ast::StorageClass::kFunction, ty.i32())),
+               Var("pos", ty.i32(), ast::StorageClass::kFunction)),
            create<ast::AssignmentStatement>(Expr("pos"),
                                             array<i32, 4>(1, 2, 3, 4)),
        },
