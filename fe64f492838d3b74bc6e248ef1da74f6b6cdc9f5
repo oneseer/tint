@@ -90,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d85cfc86_f6ff986f",
+        "filename": "src/transform/hlsl_test.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-11T16:01:32Z",
+      "side": 1,
+      "message": "Right you took:\n\n```\nfn a() {\n  const coord b : f32;\n}\n\nfn c() {\n  const coord b : i32;\n}\n\nfn d() {\n   var b : i32;\n}\n```\n\nand produced:\n\n```\nconst coord b : f32;\nconst coord b: i32;\n\nfn a() {\n}\nfn c() {\n}\nfn d() {\n  var b : i32;\n}\n```\n\nwhich won\u0027t work. If 2 functions have the same hoisted const they\u0027ll conflict and you\u0027ve introduced a shadow variable where one didn\u0027t exist before.\n\nYou\u0027ll have to rename the const\u0027s as you hoist them.",
+      "parentUuid": "fccd7623_70c59159",
+      "revId": "fe64f492838d3b74bc6e248ef1da74f6b6cdc9f5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9901828e_070f120a",
         "filename": "src/writer/hlsl/generator_impl_sanitizer_tests.cc",
         "patchSetId": 9
