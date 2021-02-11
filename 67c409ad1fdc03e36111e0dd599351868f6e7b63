@@ -106,6 +106,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc3bd470_d9ffdd0d",
+        "filename": "src/inspector/inspector.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-02-11T21:17:19Z",
+      "side": 1,
+      "message": "Updated the comment to clarify that true \u003d read only, and false \u003d write only",
+      "parentUuid": "981f4a16_b78e199c",
+      "range": {
+        "startLine": 171,
+        "startChar": 2,
+        "endLine": 172,
+        "endChar": 39
+      },
+      "revId": "67c409ad1fdc03e36111e0dd599351868f6e7b63",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "06babfd2_ca3f91f9",
@@ -129,6 +153,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa31701f_b57b172d",
+        "filename": "src/inspector/inspector_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 657,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-02-11T21:17:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06babfd2_ca3f91f9",
+      "range": {
+        "startLine": 604,
+        "startChar": 2,
+        "endLine": 657,
+        "endChar": 3
+      },
+      "revId": "67c409ad1fdc03e36111e0dd599351868f6e7b63",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9288090b_7da1bdc4",
@@ -142,6 +190,30 @@
       "writtenOn": "2021-02-11T20:43:32Z",
       "side": 1,
       "message": "ty.vec2\u003ci32\u003e()",
+      "range": {
+        "startLine": 2599,
+        "startChar": 17,
+        "endLine": 2599,
+        "endChar": 39
+      },
+      "revId": "67c409ad1fdc03e36111e0dd599351868f6e7b63",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "909febf2_9cea2976",
+        "filename": "src/inspector/inspector_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2599,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-02-11T21:17:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9288090b_7da1bdc4",
       "range": {
         "startLine": 2599,
         "startChar": 17,
