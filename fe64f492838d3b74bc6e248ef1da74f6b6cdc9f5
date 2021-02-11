@@ -144,6 +144,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "32256de6_e44fce38",
+        "filename": "src/transform/hlsl_test.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-11T16:18:53Z",
+      "side": 1,
+      "message": "\u003e Looks like I\u0027ll need to hoist to a temporary local instead, declared just before the usage.\n\nHumm. Thinking about this more, I\u0027m not even sure that I can hoist it to an HLSL static if the element expressions aren\u0027t all const_expr. Damn, we might need to do per-element assignment here.",
+      "parentUuid": "23f028ce_f7a4fa81",
+      "revId": "fe64f492838d3b74bc6e248ef1da74f6b6cdc9f5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9901828e_070f120a",
         "filename": "src/writer/hlsl/generator_impl_sanitizer_tests.cc",
         "patchSetId": 9
