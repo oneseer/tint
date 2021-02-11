@@ -158,6 +158,29 @@ class CloneContext {
   ///
   /// @param v the vector to clone
   /// @return the cloned vector
+  template <typename T>
+  std::vector<T*> Clone(const std::vector<T*>& v) {
+    std::vector<T*> out;
+    out.reserve(v.size());
+    for (auto& el : v) {
+      auto it = insert_before_.find(el);
+      if (it != insert_before_.end()) {
+        for (auto insert : it->second) {
+          out.emplace_back(CheckedCast<T>(insert));
+        }
+      }
+      out.emplace_back(Clone(el));
+    }
+    return out;
+  }
+
+  /// Clones each of the elements of the vector `v` into the ProgramBuilder
+  /// #dst.
+  ///
+  /// All the elements of the vector `v` must be owned by the Program #src.
+  ///
+  /// @param v the vector to clone
+  /// @return the cloned vector
   ast::FunctionList Clone(const ast::FunctionList& v);
 
   /// ReplaceAll() registers `replacer` to be called whenever the Clone() method
@@ -219,6 +242,19 @@ class CloneContext {
     return *this;
   }
 
+  /// Inserts `object` before `before` whenever a vector containing `object` is
+  /// cloned.
+  /// @param before a pointer to the object in #src
+  /// @param object a pointer to the object in #dst that will be inserted before
+  /// any occurrence of `before`
+  /// @returns this CloneContext so calls can be chained
+  template <typename BEFORE, typename OBJECT>
+  CloneContext& InsertBefore(BEFORE* before, OBJECT* object) {
+    auto& list = insert_before_[before];
+    list.emplace_back(object);
+    return *this;
+  }
+
   /// Clone performs the clone of the entire Program #src to #dst.
   void Clone();
 
@@ -267,6 +303,7 @@ class CloneContext {
   }
 
   std::unordered_map<CastableBase*, CastableBase*> cloned_;
+  std::unordered_map<CastableBase*, std::vector<CastableBase*>> insert_before_;
   std::vector<Transform> transforms_;
 };
 
