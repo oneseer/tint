@@ -162,6 +162,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "619a8e9d_d113c789",
+        "filename": "src/transform/hlsl_test.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-11T16:26:22Z",
+      "side": 1,
+      "message": "Doesn\u0027t appear to require static / const. phew.\nWill rework this CL to hoist to local.",
+      "parentUuid": "32256de6_e44fce38",
+      "revId": "fe64f492838d3b74bc6e248ef1da74f6b6cdc9f5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9901828e_070f120a",
         "filename": "src/writer/hlsl/generator_impl_sanitizer_tests.cc",
         "patchSetId": 9
