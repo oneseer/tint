@@ -178,6 +178,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "117b163f_45dbf023",
+        "filename": "src/transform/hlsl_test.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-11T20:48:51Z",
+      "side": 1,
+      "message": "Ready to review again.",
+      "parentUuid": "619a8e9d_d113c789",
+      "revId": "fe64f492838d3b74bc6e248ef1da74f6b6cdc9f5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9901828e_070f120a",
