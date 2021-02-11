@@ -18,6 +18,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e81d4b8e_0f808b91",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-11T14:29:37Z",
+      "side": 1,
+      "message": "Answering my own question, this could probably be used in the various places we call generate_name in the writers. When they\u0027re able to write into the symbol table, generating unnamed symbols should give us unique names without having to do any extra checking.",
+      "parentUuid": "9c9f119a_c3f08423",
+      "revId": "d35fbfab29e3a8ffd2c1287ef5bae89bb4fb0be7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8cdd8562_58706549",
