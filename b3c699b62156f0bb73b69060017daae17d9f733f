@@ -59,6 +59,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b54bb5a_f623579c",
+        "filename": "src/ast/module.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-11T16:17:10Z",
+      "side": 1,
+      "message": "Nope. Good shout. Done.",
+      "parentUuid": "df80a79c_43be82ec",
+      "range": {
+        "startLine": 108,
+        "startChar": 1,
+        "endLine": 109,
+        "endChar": 43
+      },
+      "revId": "b3c699b62156f0bb73b69060017daae17d9f733f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aae73026_d91db968",
