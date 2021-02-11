@@ -18,6 +18,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b88008b6_ef4d77e3",
+        "filename": "src/transform/hlsl.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-11T15:57:43Z",
+      "side": 1,
+      "message": "Because ast_expr is _the node_ being cloned right now. Calling ctx-\u003eClone() on this will re-enter the ReplaceAll() callback, causing a stack overflow.",
+      "parentUuid": "302ef4e6_edd6575c",
+      "revId": "fe64f492838d3b74bc6e248ef1da74f6b6cdc9f5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6b0f491c_ad373165",
@@ -52,6 +70,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fccd7623_70c59159",
+        "filename": "src/transform/hlsl_test.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-11T15:57:43Z",
+      "side": 1,
+      "message": "It\u0027s simply taken the inline array constructor array\u003cvec2\u003cf32\u003e, 3\u003e(...) bit, shoved that into a global const.\nThe \u0027coord\u0027 part of the ast is the same, we\u0027ve just replaced the inlined array with the global const.",
+      "parentUuid": "158aad56_72cf1204",
+      "revId": "fe64f492838d3b74bc6e248ef1da74f6b6cdc9f5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9901828e_070f120a",
@@ -65,6 +101,24 @@
       "writtenOn": "2021-02-11T15:23:09Z",
       "side": 1,
       "message": "Isn\u0027t this basically a duplicate of the transform test above? Is this just checking that the transforms run before the tests run?",
+      "revId": "fe64f492838d3b74bc6e248ef1da74f6b6cdc9f5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "275db654_bbd328ff",
+        "filename": "src/writer/hlsl/generator_impl_sanitizer_tests.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-11T15:57:43Z",
+      "side": 1,
+      "message": "\u003e Isn\u0027t this basically a duplicate of the transform test above?\n\nYes, sort of.\n\n\u003e Is this just checking that the transforms run before the tests run?\n\nI wanted to add a test to check the HLSL also looks right. As the writer and transform::HLSL transform evolves, there might be bugs introduced that breaks this particular sanitizer rule.\n\nI also want to try adding Validate() call at the bottom to check the HLSL is compilable with DXC (if the executable is found). I\u0027m manually checking this stuff with DXC, by hand - it\u0027s easy for this to slip and break.",
+      "parentUuid": "9901828e_070f120a",
       "revId": "fe64f492838d3b74bc6e248ef1da74f6b6cdc9f5",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
