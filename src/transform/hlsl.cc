@@ -50,7 +50,6 @@ ast::Expression* Hlsl::PromoteArrayInitializerToConstGlobal(
     const semantic::Expression* sem_expr) {
   auto symbol = ctx->dst->Symbols().New();
   ctx->dst->GlobalConst(symbol, ctx->Clone(sem_expr->Type()),
-                        ast::StorageClass::kPrivate,
                         ctx->CloneWithoutTransform(ast_expr));
   return ctx->dst->Expr(symbol);
 }
