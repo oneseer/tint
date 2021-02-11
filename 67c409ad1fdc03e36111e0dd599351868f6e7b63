@@ -82,6 +82,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "981f4a16_b78e199c",
+        "filename": "src/inspector/inspector.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-11T20:50:22Z",
+      "side": 1,
+      "message": "Yeah, just a nit. It just caught me off guard while reading.",
+      "parentUuid": "03a14250_d45d88c8",
+      "range": {
+        "startLine": 171,
+        "startChar": 2,
+        "endLine": 172,
+        "endChar": 39
+      },
+      "revId": "67c409ad1fdc03e36111e0dd599351868f6e7b63",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "06babfd2_ca3f91f9",
