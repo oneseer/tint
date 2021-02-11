@@ -91,20 +91,30 @@ bool Module::IsValid() const {
 }
 
 Module* Module::Clone(CloneContext* ctx) const {
-  std::vector<CastableBase*> global_decls;
-  for (auto* decl : global_declarations_) {
+  auto* out = ctx->dst->create<Module>();
+  out->Copy(ctx, this);
+  return out;
+}
+
+void Module::Copy(CloneContext* ctx, const Module* src) {
+  for (auto* decl : src->global_declarations_) {
     assert(decl);
     if (auto* ty = decl->As<type::Type>()) {
-      global_decls.push_back(ctx->Clone(ty));
+      ty = ctx->Clone(ty);
+      constructed_types_.push_back(ty);
+      global_declarations_.push_back(ty);
     } else if (auto* func = decl->As<Function>()) {
-      global_decls.push_back(ctx->Clone(func));
+      func = ctx->Clone(func);
+      functions_.push_back(func);
+      global_declarations_.push_back(func);
     } else if (auto* var = decl->As<Variable>()) {
-      global_decls.push_back(ctx->Clone(var));
+      var = ctx->Clone(var);
+      global_variables_.push_back(var);
+      global_declarations_.push_back(var);
     } else {
       assert(false /* unreachable */);
     }
   }
-  return ctx->dst->create<Module>(global_decls);
 }
 
 void Module::to_str(const semantic::Info& sem,
