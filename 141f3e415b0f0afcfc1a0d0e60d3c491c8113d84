@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62c90d97_b785528e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-02-12T19:17:49Z",
+      "side": 1,
+      "message": "My only concern is this ties the Tint library to requiring filesystem support in the runtime.",
+      "revId": "141f3e415b0f0afcfc1a0d0e60d3c491c8113d84",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebc0cc27_f25a9ffb",
+        "filename": "src/debug.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-02-12T19:17:49Z",
+      "side": 1,
+      "message": "Doesn\u0027t this tie the library form of tint to requiring file IO in the runtime?\n\nThat could hinder porting, e.g. to an embedded system.  I don\u0027t know if this is of concern.",
+      "range": {
+        "startLine": 46,
+        "startChar": 45,
+        "endLine": 46,
+        "endChar": 52
+      },
+      "revId": "141f3e415b0f0afcfc1a0d0e60d3c491c8113d84",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
