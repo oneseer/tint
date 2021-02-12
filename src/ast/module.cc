@@ -18,6 +18,7 @@
 #include <string>
 #include <utility>
 
+#include "src/debug.h"
 #include "src/program_builder.h"
 #include "src/type/alias_type.h"
 #include "src/type/struct_type.h"
@@ -43,7 +44,7 @@ Module::Module(const Source& source, std::vector<CastableBase*> global_decls)
     } else if (auto* var = decl->As<Variable>()) {
       global_variables_.push_back(var);
     } else {
-      assert(false /* unreachable */);
+      TINT_UNREACHABLE();
     }
   }
 }
@@ -106,7 +107,7 @@ void Module::Copy(CloneContext* ctx, const Module* src) {
     } else if (auto* var = decl->As<Variable>()) {
       AddGlobalVariable(ctx->Clone(var));
     } else {
-      assert(false /* unreachable */);
+      TINT_UNREACHABLE_DIAG(ctx->dst->Diagnostics());
     }
   }
 }
