@@ -95,14 +95,15 @@ class TypeDeterminer {
     std::unordered_set<T> set;
   };
 
-  /// Structure holding semantic information about a function.
-  /// Used to build the semantic::Function nodes at the end of resolving.
+  /// Structure holding semantic information about a variable.
+  /// Used to build the semantic::Variable nodes at the end of resolving.
   struct VariableInfo {
     explicit VariableInfo(ast::Variable* decl);
     ~VariableInfo();
 
     ast::Variable* const declaration;
     ast::StorageClass storage_class;
+    std::vector<ast::IdentifierExpression*> users;
   };
 
   /// Structure holding semantic information about a function.

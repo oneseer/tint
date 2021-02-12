@@ -541,6 +541,7 @@ bool TypeDeterminer::DetermineIdentifier(ast::IdentifierExpression* expr) {
                                                     var->storage_class));
     }
 
+    var->users.push_back(expr);
     set_referenced_from_function_if_needed(var, true);
     return true;
   }
@@ -909,8 +910,8 @@ void TypeDeterminer::CreateSemanticNodes() const {
   for (auto it : variable_to_info_) {
     auto* var = it.first;
     auto* info = it.second;
-    sem.Add(var,
-            builder_->create<semantic::Variable>(var, info->storage_class));
+    sem.Add(var, builder_->create<semantic::Variable>(var, info->storage_class,
+                                                      std::move(info->users)));
   }
 
   auto remap_vars = [&sem](const std::vector<VariableInfo*>& in) {
