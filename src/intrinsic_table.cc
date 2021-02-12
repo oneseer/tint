@@ -21,6 +21,7 @@
 #include <utility>
 
 #include "src/block_allocator.h"
+#include "src/debug.h"
 #include "src/program_builder.h"
 #include "src/semantic/intrinsic.h"
 #include "src/type/access_control_type.h"
@@ -660,9 +661,6 @@ class Impl : public IntrinsicTable {
 
   /// A single overload definition.
   struct Overload {
-    /// @returns a human readable string representation of the overload
-    std::string str() const;
-
     /// Attempts to match this overload given the IntrinsicType and argument
     /// types. If a match is made, the build intrinsic is returned, otherwise
     /// `match_score` is assigned a score of how closely the overload matched
@@ -1288,12 +1286,13 @@ Impl::Impl() {
   // clang-format on
 }
 
-std::string Impl::Overload::str() const {
+/// @returns a human readable string representation of the overload
+std::string str(const Impl::Overload& overload) {
   std::stringstream ss;
-  ss << type << "(";
+  ss << overload.type << "(";
   {
     bool first = true;
-    for (auto param : parameters) {
+    for (auto param : overload.parameters) {
       if (!first) {
         ss << ", ";
       }
@@ -1305,15 +1304,15 @@ std::string Impl::Overload::str() const {
     }
   }
   ss << ") -> ";
-  ss << return_type->str();
+  ss << overload.return_type->str();
 
-  if (!open_type_matchers.empty()) {
+  if (!overload.open_type_matchers.empty()) {
     ss << "  where: ";
 
     for (uint32_t i = 0; i < static_cast<uint32_t>(OpenType::Count); i++) {
       auto open_type = static_cast<OpenType>(i);
-      auto it = open_type_matchers.find(open_type);
-      if (it != open_type_matchers.end()) {
+      auto it = overload.open_type_matchers.find(open_type);
+      if (it != overload.open_type_matchers.end()) {
         if (i > 0) {
           ss << ", ";
         }
@@ -1321,6 +1320,28 @@ std::string Impl::Overload::str() const {
       }
     }
   }
+  return ss.str();
+}
+
+/// @return a string representing a call to an intrinsic with the given argument
+/// types.
+std::string CallSignature(ProgramBuilder& builder,
+                          semantic::IntrinsicType type,
+                          const std::vector<type::Type*>& args) {
+  std::stringstream ss;
+  ss << semantic::str(type) << "(";
+  {
+    bool first = true;
+    for (auto* arg : args) {
+      if (!first) {
+        ss << ", ";
+      }
+      first = false;
+      ss << arg->FriendlyName(builder.Symbols());
+    }
+  }
+  ss << ")";
+
   return ss.str();
 }
 
@@ -1357,25 +1378,16 @@ IntrinsicTable::Result Impl::Lookup(
 
   // Generate an error message
   std::stringstream ss;
-  ss << "no matching call to " << semantic::str(type) << "(";
-  {
-    bool first = true;
-    for (auto* arg : args) {
-      if (!first) {
-        ss << ", ";
-      }
-      first = false;
-      ss << arg->FriendlyName(builder.Symbols());
-    }
-  }
-  ss << ")" << std::endl;
+
+  ss << "no matching call to " << CallSignature(builder, type, args)
+     << std::endl;
 
   if (!candidates.empty()) {
     ss << std::endl;
     ss << candidates.size() << " candidate function"
        << (candidates.size() > 1 ? "s:" : ":") << std::endl;
     for (auto& candidate : candidates) {
-      ss << "  " << candidate.overload->str() << std::endl;
+      ss << "  " << str(*candidate.overload) << std::endl;
     }
   }
 
@@ -1433,14 +1445,18 @@ semantic::Intrinsic* Impl::Overload::Match(ProgramBuilder& builder,
     if (type_it == matcher_state.open_types.end()) {
       // We have an overload that claims to have matched, but didn't actually
       // resolve the open type. This is a bug that needs fixing.
-      assert(false);
+      TINT_ICE("IntrinsicTable overload matched for " +
+               CallSignature(builder, intrinsic, args) +
+               ", but didn't resolve the open type " + str(open_type));
       return nullptr;
     }
     auto* resolved_type = type_it->second;
     if (resolved_type == nullptr) {
       // We have an overload that claims to have matched, but has a nullptr
       // resolved open type. This is a bug that needs fixing.
-      assert(false);
+      TINT_ICE("IntrinsicTable overload matched for " +
+               CallSignature(builder, intrinsic, args) + ", but open type " +
+               str(open_type) + " is nullptr");
       return nullptr;
     }
     if (!matcher->Match(matcher_state, resolved_type)) {

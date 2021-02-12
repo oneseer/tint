@@ -44,6 +44,7 @@
 #include "src/ast/unary_op_expression.h"
 #include "src/ast/variable.h"
 #include "src/ast/variable_decl_statement.h"
+#include "src/debug.h"
 #include "src/program_builder.h"
 #include "src/semantic/call.h"
 #include "src/semantic/expression.h"
@@ -429,7 +430,7 @@ bool GeneratorImpl::EmitBinary(std::ostream& pre,
     case ast::BinaryOp::kLogicalAnd:
     case ast::BinaryOp::kLogicalOr: {
       // These are both handled above.
-      assert(false);
+      TINT_UNREACHABLE();
       return false;
     }
     case ast::BinaryOp::kEqual:
