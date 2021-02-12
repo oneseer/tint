@@ -16,6 +16,23 @@
       "message": "As requested: https://dawn-review.googlesource.com/c/tint/+/39902/3/src/type_determiner.h#132",
       "revId": "1e106d6721dbde0e3a66ff45d6ddd15765426d1c",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "635479ee_b070ff8c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-02-12T18:37:41Z",
+      "side": 1,
+      "message": "nit: I\u0027m wary of \"utils\".  That\u0027s \"misc\".\nI would prefer \"adt\" for abstract data type.  LLVM has lib/ADT for this kind of thing.\nBut that kind of wordsmithing can be done elsewhere after group discussion",
+      "revId": "1e106d6721dbde0e3a66ff45d6ddd15765426d1c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
