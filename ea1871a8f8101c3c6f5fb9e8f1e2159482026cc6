@@ -74,6 +74,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "e59a0ab7_f1e13f3b",
+        "filename": "src/semantic/variable.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-02-12T23:22:57Z",
+      "side": 1,
+      "message": "Makes sense.\n\nLatest patch set changes the User list to be a vector of semantic::Expression*.",
+      "parentUuid": "80034927_e9b4c496",
+      "range": {
+        "startLine": 47,
+        "startChar": 32,
+        "endLine": 47,
+        "endChar": 35
+      },
+      "revId": "ea1871a8f8101c3c6f5fb9e8f1e2159482026cc6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "eaf60f55_8395cad8",
         "filename": "src/semantic/variable.h",
         "patchSetId": 1
