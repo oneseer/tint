@@ -26,9 +26,12 @@ class MemberAccessorExpression
     : public Castable<MemberAccessorExpression, Expression> {
  public:
   /// Constructor
+  /// @param ast the AST node
   /// @param type the resolved type of the expression
   /// @param is_swizzle true if this member access is for a vector swizzle
-  MemberAccessorExpression(type::Type* type, bool is_swizzle);
+  MemberAccessorExpression(ast::Expression* ast,
+                           type::Type* type,
+                           bool is_swizzle);
 
   /// @return true if this member access is for a vector swizzle
   bool IsSwizzle() const { return is_swizzle_; }

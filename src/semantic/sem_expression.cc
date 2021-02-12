@@ -21,7 +21,8 @@ TINT_INSTANTIATE_CLASS_ID(tint::semantic::Expression);
 namespace tint {
 namespace semantic {
 
-Expression::Expression(type::Type* type) : type_(type->UnwrapIfNeeded()) {}
+Expression::Expression(ast::Expression* ast, type::Type* type)
+    : definition_(ast), type_(type->UnwrapIfNeeded()) {}
 
 }  // namespace semantic
 }  // namespace tint

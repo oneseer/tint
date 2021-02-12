@@ -26,8 +26,9 @@ namespace semantic {
 class Call : public Castable<Call, Expression> {
  public:
   /// Constructor
+  /// @param ast the AST node
   /// @param target the call target
-  explicit Call(const CallTarget* target);
+  explicit Call(ast::Expression* ast, const CallTarget* target);
 
   /// Destructor
   ~Call() override;

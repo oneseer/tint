@@ -19,9 +19,10 @@ TINT_INSTANTIATE_CLASS_ID(tint::semantic::MemberAccessorExpression);
 namespace tint {
 namespace semantic {
 
-MemberAccessorExpression::MemberAccessorExpression(type::Type* type,
+MemberAccessorExpression::MemberAccessorExpression(ast::Expression* ast,
+                                                   type::Type* type,
                                                    bool is_swizzle)
-    : Base(type), is_swizzle_(is_swizzle) {}
+    : Base(ast, type), is_swizzle_(is_swizzle) {}
 
 }  // namespace semantic
 }  // namespace tint

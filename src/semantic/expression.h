@@ -15,6 +15,7 @@
 #ifndef SRC_SEMANTIC_EXPRESSION_H_
 #define SRC_SEMANTIC_EXPRESSION_H_
 
+#include "src/ast/expression.h"
 #include "src/semantic/node.h"
 
 namespace tint {
@@ -32,13 +33,18 @@ namespace semantic {
 class Expression : public Castable<Expression, Node> {
  public:
   /// Constructor
+  /// @param ast the AST node
   /// @param type the resolved type of the expression
-  explicit Expression(type::Type* type);
+  explicit Expression(ast::Expression* ast, type::Type* type);
 
   /// @return the resolved type of the expression
   type::Type* Type() const { return type_; }
 
+  /// @returns the AST node
+  ast::Expression* Definition() const { return definition_; }
+
  private:
+  ast::Expression* definition_;
   type::Type* const type_;
 };
 
