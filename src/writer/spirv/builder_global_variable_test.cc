@@ -24,6 +24,7 @@
 #include "src/ast/group_decoration.h"
 #include "src/ast/location_decoration.h"
 #include "src/ast/scalar_constructor_expression.h"
+#include "src/ast/stage_decoration.h"
 #include "src/ast/storage_class.h"
 #include "src/ast/struct.h"
 #include "src/ast/type_constructor_expression.h"
@@ -401,7 +402,10 @@ INSTANTIATE_TEST_SUITE_P(
         BuiltinData{ast::Builtin::kLocalInvocationIndex,
                     SpvBuiltInLocalInvocationIndex},
         BuiltinData{ast::Builtin::kGlobalInvocationId,
-                    SpvBuiltInGlobalInvocationId}));
+                    SpvBuiltInGlobalInvocationId},
+        BuiltinData{ast::Builtin::kSampleIndex, SpvBuiltInSampleId},
+        BuiltinData{ast::Builtin::kSampleMaskIn, SpvBuiltInSampleMask},
+        BuiltinData{ast::Builtin::kSampleMaskOut, SpvBuiltInSampleMask}));
 
 TEST_F(BuilderTest, GlobalVar_DeclReadOnly) {
   // struct A {
@@ -626,6 +630,80 @@ OpDecorate %5 NonReadable
 %1 = OpVariable %2 UniformConstant
 %6 = OpTypePointer UniformConstant %3
 %5 = OpVariable %6 UniformConstant
+)");
+}
+
+TEST_F(BuilderTest, SampleIndex) {
+  auto* var =
+      Global("sample_index", ast::StorageClass::kInput, ty.u32(), nullptr,
+             ast::VariableDecorationList{
+                 create<ast::BuiltinDecoration>(ast::Builtin::kSampleIndex),
+             });
+
+  spirv::Builder& b = Build();
+
+  EXPECT_TRUE(b.GenerateGlobalVariable(var)) << b.error();
+  EXPECT_EQ(DumpInstructions(b.capabilities()),
+            "OpCapability SampleRateShading\n");
+}
+
+TEST_F(BuilderTest, SampleMask) {
+  // [[builtin(sample_mask_in)]] var<in> mask_in : u32;
+  // [[builtin(sample_mask_out)]] var<out> mask_out : u32;
+  // [[stage(fragment)]]
+  // fn main() -> void {
+  //   mask_out = mask_in;
+  // }
+
+  Global("mask_in", ast::StorageClass::kInput, ty.u32(), nullptr,
+         ast::VariableDecorationList{
+             create<ast::BuiltinDecoration>(ast::Builtin::kSampleMaskIn),
+         });
+  Global("mask_out", ast::StorageClass::kOutput, ty.u32(), nullptr,
+         ast::VariableDecorationList{
+             create<ast::BuiltinDecoration>(ast::Builtin::kSampleMaskOut),
+         });
+  Func("main", ast::VariableList{}, ty.void_(),
+       ast::StatementList{
+           create<ast::AssignmentStatement>(Expr("mask_out"), Expr("mask_in")),
+       },
+       ast::FunctionDecorationList{
+           create<ast::StageDecoration>(ast::PipelineStage::kCompute),
+       });
+
+  spirv::Builder& b = SanitizeAndBuild();
+
+  ASSERT_TRUE(b.Build());
+  EXPECT_EQ(DumpBuilder(b), R"(OpCapability Shader
+OpMemoryModel Logical GLSL450
+OpEntryPoint GLCompute %11 "main" %6 %1
+OpExecutionMode %11 LocalSize 1 1 1
+OpName %1 "mask_in"
+OpName %6 "mask_out"
+OpName %11 "main"
+OpDecorate %1 BuiltIn SampleMask
+OpDecorate %6 BuiltIn SampleMask
+%4 = OpTypeInt 32 0
+%5 = OpConstant %4 1
+%3 = OpTypeArray %4 %5
+%2 = OpTypePointer Input %3
+%1 = OpVariable %2 Input
+%7 = OpTypePointer Output %3
+%8 = OpConstantNull %3
+%6 = OpVariable %7 Output %8
+%10 = OpTypeVoid
+%9 = OpTypeFunction %10
+%13 = OpConstant %4 0
+%14 = OpTypePointer Output %4
+%16 = OpTypePointer Input %4
+%11 = OpFunction %10 None %9
+%12 = OpLabel
+%15 = OpAccessChain %14 %6 %13
+%17 = OpAccessChain %16 %1 %13
+%18 = OpLoad %4 %17
+OpStore %15 %18
+OpReturn
+OpFunctionEnd
 )");
 }
 
