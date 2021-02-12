@@ -58,6 +58,7 @@
 #include "src/ast/variable.h"
 #include "src/ast/variable_decl_statement.h"
 #include "src/ast/workgroup_decoration.h"
+#include "src/debug.h"
 #include "src/program.h"
 #include "src/semantic/function.h"
 #include "src/semantic/variable.h"
@@ -120,7 +121,7 @@ bool GeneratorImpl::Generate(const ast::Function* entry) {
         return false;
       }
     } else {
-      assert(false /* unreachable */);
+      TINT_UNREACHABLE();
     }
 
     if (decl != program_->AST().GlobalDeclarations().back()) {

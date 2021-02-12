@@ -167,8 +167,10 @@ set(TINT_LIB_SRCS
   castable.h
   clone_context.cc
   clone_context.h
+  debug.cc
+  debug.h
   demangler.cc
-  demangler.h;
+  demangler.h
   intrinsic_table.cc
   intrinsic_table.h
   diagnostic/diagnostic.cc
@@ -462,6 +464,7 @@ if(${TINT_BUILD_TESTS})
     block_allocator_test.cc
     castable_test.cc
     clone_context_test.cc
+    debug_test.cc
     demangler_test.cc
     diagnostic/formatter_test.cc
     diagnostic/printer_test.cc
