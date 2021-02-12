@@ -48,6 +48,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "80034927_e9b4c496",
+        "filename": "src/semantic/variable.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-12T22:18:20Z",
+      "side": 1,
+      "message": "\u003e Makes sense. Should this be done generically in semantic::Node?\n\nI don\u0027t think so.\nNot all semantic nodes have a single AST node you can use as a declaration. For example semantic::Intrinsic holds information about a resolved intrinsic overload. This is part of the WGSL language, but does not have a declaration in the source program.",
+      "parentUuid": "5465261e_882609b0",
+      "range": {
+        "startLine": 47,
+        "startChar": 32,
+        "endLine": 47,
+        "endChar": 35
+      },
+      "revId": "ea1871a8f8101c3c6f5fb9e8f1e2159482026cc6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "eaf60f55_8395cad8",
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "Yeah I was sort of following LLVM naming, where a \"User\" is the thing that is doing the using, and a \"Use\" is the edge between a User and the thing that it is using. But I\u0027m not too fussed either way.",
       "parentUuid": "eaf60f55_8395cad8",
+      "range": {
+        "startLine": 59,
+        "startChar": 49,
+        "endLine": 59,
+        "endChar": 54
+      },
+      "revId": "ea1871a8f8101c3c6f5fb9e8f1e2159482026cc6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55bff83a_d4691750",
+        "filename": "src/semantic/variable.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-12T22:18:20Z",
+      "side": 1,
+      "message": "Fair point. I can live with this.",
+      "parentUuid": "519bcb7e_51823de2",
       "range": {
         "startLine": 59,
         "startChar": 49,
