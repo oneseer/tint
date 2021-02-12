@@ -105,6 +105,20 @@ class TypeDeterminerHelper : public ProgramBuilder {
 
   TypeDeterminer* td() const { return td_.get(); }
 
+  bool CheckVarUsers(ast::Variable* var,
+                     std::vector<ast::Expression*>&& expected_users) {
+    auto& var_users = Sem().Get(var)->Users();
+    if (var_users.size() != expected_users.size()) {
+      return false;
+    }
+    for (size_t i = 0; i < var_users.size(); i++) {
+      if (var_users[i]->Declaration() != expected_users[i]) {
+        return false;
+      }
+    }
+    return true;
+  }
+
  private:
   std::unique_ptr<TypeDeterminer> td_;
 };
@@ -438,6 +452,8 @@ TEST_F(TypeDeterminerTest, Stmt_VariableDecl_OuterScopeAfterInnerScope) {
   EXPECT_TRUE(TypeOf(bar_i32_init)->UnwrapAll()->Is<type::I32>());
   ASSERT_NE(TypeOf(bar_f32_init), nullptr);
   EXPECT_TRUE(TypeOf(bar_f32_init)->UnwrapAll()->Is<type::F32>());
+  EXPECT_TRUE(CheckVarUsers(foo_i32, {bar_i32->constructor()}));
+  EXPECT_TRUE(CheckVarUsers(foo_f32, {bar_f32->constructor()}));
 }
 
 TEST_F(TypeDeterminerTest, Stmt_VariableDecl_ModuleScopeAfterFunctionScope) {
@@ -480,6 +496,8 @@ TEST_F(TypeDeterminerTest, Stmt_VariableDecl_ModuleScopeAfterFunctionScope) {
   EXPECT_TRUE(TypeOf(fn_i32_init)->Is<type::I32>());
   ASSERT_NE(TypeOf(fn_f32_init), nullptr);
   EXPECT_TRUE(TypeOf(fn_f32_init)->UnwrapAll()->Is<type::F32>());
+  EXPECT_TRUE(CheckVarUsers(fn_i32, {}));
+  EXPECT_TRUE(CheckVarUsers(mod_f32, {fn_f32->constructor()}));
 }
 
 TEST_F(TypeDeterminerTest, Expr_Error_Unknown) {
@@ -683,7 +701,7 @@ TEST_F(TypeDeterminerTest, Expr_Constructor_Type) {
 }
 
 TEST_F(TypeDeterminerTest, Expr_Identifier_GlobalVariable) {
-  Global("my_var", ast::StorageClass::kNone, ty.f32());
+  auto* my_var = Global("my_var", ast::StorageClass::kNone, ty.f32());
 
   auto* ident = Expr("my_var");
   WrapInFunction(ident);
@@ -693,10 +711,11 @@ TEST_F(TypeDeterminerTest, Expr_Identifier_GlobalVariable) {
   ASSERT_NE(TypeOf(ident), nullptr);
   EXPECT_TRUE(TypeOf(ident)->Is<type::Pointer>());
   EXPECT_TRUE(TypeOf(ident)->As<type::Pointer>()->type()->Is<type::F32>());
+  EXPECT_TRUE(CheckVarUsers(my_var, {ident}));
 }
 
 TEST_F(TypeDeterminerTest, Expr_Identifier_GlobalConstant) {
-  GlobalConst("my_var", ast::StorageClass::kNone, ty.f32());
+  auto* my_var = GlobalConst("my_var", ast::StorageClass::kNone, ty.f32());
 
   auto* ident = Expr("my_var");
   WrapInFunction(ident);
@@ -705,17 +724,18 @@ TEST_F(TypeDeterminerTest, Expr_Identifier_GlobalConstant) {
 
   ASSERT_NE(TypeOf(ident), nullptr);
   EXPECT_TRUE(TypeOf(ident)->Is<type::F32>());
+  EXPECT_TRUE(CheckVarUsers(my_var, {ident}));
 }
 
 TEST_F(TypeDeterminerTest, Expr_Identifier_FunctionVariable_Const) {
   auto* my_var = Expr("my_var");
 
-  auto* var = Const("my_var", ast::StorageClass::kNone, ty.f32());
+  auto* var = Const("my_var", ast::StorageClass::kNone, ty.f32(), Expr(1.f));
 
   Func("my_func", ast::VariableList{}, ty.f32(),
        ast::StatementList{
            create<ast::VariableDeclStatement>(var),
-           create<ast::AssignmentStatement>(my_var, Expr("my_var")),
+           create<ast::ReturnStatement>(my_var),
        },
        ast::FunctionDecorationList{});
 
@@ -723,24 +743,31 @@ TEST_F(TypeDeterminerTest, Expr_Identifier_FunctionVariable_Const) {
 
   ASSERT_NE(TypeOf(my_var), nullptr);
   EXPECT_TRUE(TypeOf(my_var)->Is<type::F32>());
+  EXPECT_TRUE(CheckVarUsers(var, {my_var}));
 }
 
 TEST_F(TypeDeterminerTest, Expr_Identifier_FunctionVariable) {
-  auto* my_var = Expr("my_var");
+  auto* lhs = Expr("my_var");
+  auto* rhs = Expr("my_var");
+
+  auto* var = Var("my_var", ast::StorageClass::kNone, ty.f32());
 
   Func("my_func", ast::VariableList{}, ty.f32(),
        ast::StatementList{
-           create<ast::VariableDeclStatement>(
-               Var("my_var", ast::StorageClass::kNone, ty.f32())),
-           create<ast::AssignmentStatement>(my_var, Expr("my_var")),
+           create<ast::VariableDeclStatement>(var),
+           create<ast::AssignmentStatement>(lhs, rhs),
        },
        ast::FunctionDecorationList{});
 
   EXPECT_TRUE(td()->Determine()) << td()->error();
 
-  ASSERT_NE(TypeOf(my_var), nullptr);
-  EXPECT_TRUE(TypeOf(my_var)->Is<type::Pointer>());
-  EXPECT_TRUE(TypeOf(my_var)->As<type::Pointer>()->type()->Is<type::F32>());
+  ASSERT_NE(TypeOf(lhs), nullptr);
+  EXPECT_TRUE(TypeOf(lhs)->Is<type::Pointer>());
+  EXPECT_TRUE(TypeOf(lhs)->As<type::Pointer>()->type()->Is<type::F32>());
+  ASSERT_NE(TypeOf(rhs), nullptr);
+  EXPECT_TRUE(TypeOf(rhs)->Is<type::Pointer>());
+  EXPECT_TRUE(TypeOf(rhs)->As<type::Pointer>()->type()->Is<type::F32>());
+  EXPECT_TRUE(CheckVarUsers(var, {lhs, rhs}));
 }
 
 TEST_F(TypeDeterminerTest, Expr_Identifier_Function_Ptr) {
