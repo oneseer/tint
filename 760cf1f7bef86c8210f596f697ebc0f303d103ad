@@ -16,6 +16,24 @@
       "message": "Unless I\u0027m missing it, I don\u0027t see any test coverage for CallExpression?\n\nOtherwise looks good.",
       "revId": "760cf1f7bef86c8210f596f697ebc0f303d103ad",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e2ce3bf_a976cd15",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-12T16:08:55Z",
+      "side": 1,
+      "message": "True, but was not introduced in this change. Let me add it as a follow-up.",
+      "parentUuid": "17df8e4e_1d860261",
+      "revId": "760cf1f7bef86c8210f596f697ebc0f303d103ad",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
