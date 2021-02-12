@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "465ab9fc_05e20a6a",
+        "filename": "src/semantic/variable.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-12T21:39:26Z",
+      "side": 1,
+      "message": "I\u0027ve been trying to keep node references from semantic nodes *to* semantic nodes.\nThe reason being performance:\n sem -\u003e ast is a pointer indirection\n ast -\u003e sem is a map lookup\n\nIn other words, it\u0027s more expensive to obtain the semantic node from the AST node, than it is to call Definition() on the semantic node.\n\nI do appreciate this makes the immutable construction logic in TypeDeterminer more fiddly",
+      "range": {
+        "startLine": 47,
+        "startChar": 32,
+        "endLine": 47,
+        "endChar": 35
+      },
+      "revId": "ea1871a8f8101c3c6f5fb9e8f1e2159482026cc6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eaf60f55_8395cad8",
+        "filename": "src/semantic/variable.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-12T21:39:26Z",
+      "side": 1,
+      "message": "nit: I\u0027m more familiar with Uses() for this. I took a look at llvm, and of course it has both.\nFeel free to ignore. I\u0027m sure I can change my muscle memory in time. :-)",
+      "range": {
+        "startLine": 59,
+        "startChar": 49,
+        "endLine": 59,
+        "endChar": 54
+      },
+      "revId": "ea1871a8f8101c3c6f5fb9e8f1e2159482026cc6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
