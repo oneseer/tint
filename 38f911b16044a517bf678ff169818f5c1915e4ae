@@ -18,6 +18,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7a37cf5_ab970e08",
+        "filename": "src/clone_context.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-12T17:51:46Z",
+      "side": 1,
+      "message": "Yes - very good spot. Rebase screwup. Fixed.",
+      "parentUuid": "ec9c4efe_6b9ac5ca",
+      "revId": "38f911b16044a517bf678ff169818f5c1915e4ae",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "02dd29b4_646a1864",
@@ -35,6 +53,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "675357ce_24a3068f",
+        "filename": "src/transform/hlsl.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-12T17:51:46Z",
+      "side": 1,
+      "message": "Good spot. Left over from the previous iteration.",
+      "parentUuid": "02dd29b4_646a1864",
+      "revId": "38f911b16044a517bf678ff169818f5c1915e4ae",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "134d9340_093b39bf",
@@ -48,6 +84,24 @@
       "writtenOn": "2021-02-12T16:42:49Z",
       "side": 1,
       "message": "How do we ensure that these identifiers that we are adding do not clash with existing symbols in the users code (as unlikely as that would be)? Do we need to add a `__` prefix and get the WGSL spec to state that these are reserved identifiers?",
+      "revId": "38f911b16044a517bf678ff169818f5c1915e4ae",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "779ae1a2_f8d4605a",
+        "filename": "src/transform/hlsl_test.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-12T17:51:46Z",
+      "side": 1,
+      "message": "That\u0027s likely a problem for the namer.\nFiled a bug so this is properly tested when the namer work is done:\nhttps://bugs.chromium.org/p/tint/issues/detail?id\u003d500",
+      "parentUuid": "134d9340_093b39bf",
       "revId": "38f911b16044a517bf678ff169818f5c1915e4ae",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
