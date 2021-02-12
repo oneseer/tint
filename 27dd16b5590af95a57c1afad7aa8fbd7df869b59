@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "07ab4505_8bf4d1d5",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1002271
+      },
+      "writtenOn": "2021-02-12T10:28:30Z",
+      "side": 1,
+      "message": "It is currently possible for BeginChain to get called with IndexType::kStatic if the accessor expression consists of literal indices and member accessors even if the source type is a pointer. In that case, this falls back to the dynamic type so that OpAccessChain is used instead of OpCompositeExtract regardless of the indices.\n\nI added a comment in the next patch set to clarify this but let me know if this logic could be cleaner.",
+      "parentUuid": "0bf1f91a_d50c7880",
+      "revId": "27dd16b5590af95a57c1afad7aa8fbd7df869b59",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d2ff721c_7a660e38",
         "filename": "src/writer/spirv/builder.cc",
         "patchSetId": 2
@@ -32,6 +50,24 @@
       "side": 1,
       "message": "\u003e Add #include \u003cmemory\u003e for make_unique\u003c\u003e\n\u003e Note: This check is known to produce false positives, (e.g. for types used only in function overrides). (confidence 4/5).\n\u003e To disable, add: // NOLINT(build/include_what_you_use)\n\nPlease fix.",
       "parentUuid": "95b30060_0a08f38b",
+      "revId": "27dd16b5590af95a57c1afad7aa8fbd7df869b59",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7f713f0_373fa756",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1002271
+      },
+      "writtenOn": "2021-02-12T10:28:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2ff721c_7a660e38",
       "revId": "27dd16b5590af95a57c1afad7aa8fbd7df869b59",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -70,6 +106,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1f417be_07ec0d6a",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 436,
+      "author": {
+        "id": 1002271
+      },
+      "writtenOn": "2021-02-12T10:28:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c88dafa5_8a0ba5a6",
+      "revId": "27dd16b5590af95a57c1afad7aa8fbd7df869b59",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5d2acf2b_2643cd6f",
@@ -83,6 +137,24 @@
       "writtenOn": "2021-02-10T15:29:45Z",
       "side": 1,
       "message": "What happened to the error in the case where we got a non-pointer by accident?",
+      "revId": "27dd16b5590af95a57c1afad7aa8fbd7df869b59",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfea4b80_66518f6a",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1084,
+      "author": {
+        "id": 1002271
+      },
+      "writtenOn": "2021-02-12T10:28:30Z",
+      "side": 1,
+      "message": "I believe this is no longer an error, since this now supports accessing the members of a struct by value using OpCompositeExtract, e.g. if the struct is a temporary value or const. AFAICT this is a valid case and the generated SPIR-V is also valid (see structMemberAccessChain() in test/accessor_chains.wgsl for an example).",
+      "parentUuid": "5d2acf2b_2643cd6f",
       "revId": "27dd16b5590af95a57c1afad7aa8fbd7df869b59",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -106,6 +178,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9461b98d_34b0c282",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1299,
+      "author": {
+        "id": 1002271
+      },
+      "writtenOn": "2021-02-12T10:28:30Z",
+      "side": 1,
+      "message": "IIUC this won\u0027t be necessary if this is done in the type determiner as you suggest. I haven\u0027t yet looked into how that will work but I\u0027m happy to either investigate and roll that into this CL or clean this up in a follow up after I look at bclayton@\u0027s CLs (in which I believe he did something similar). It\u0027ll probably take me a few days to investigate that approach.",
+      "parentUuid": "ca706c2f_1344cf28",
+      "revId": "27dd16b5590af95a57c1afad7aa8fbd7df869b59",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "33729b49_ad4227b0",
         "filename": "src/writer/spirv/builder.cc",
         "patchSetId": 2
@@ -117,6 +207,24 @@
       "writtenOn": "2021-02-10T15:29:45Z",
       "side": 1,
       "message": "This should probably just set the error and return 0.",
+      "revId": "27dd16b5590af95a57c1afad7aa8fbd7df869b59",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b9108d6_39d7c3a3",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3304,
+      "author": {
+        "id": 1002271
+      },
+      "writtenOn": "2021-02-12T10:28:30Z",
+      "side": 1,
+      "message": "Since this is a private method, I decided to treat it as a programming error to call this function on a pointer value, so unless there is a bug this should be impossible trigger on external input. I think this makes things a bit easier to debug but please let me know if you prefer otherwise.",
+      "parentUuid": "33729b49_ad4227b0",
       "revId": "27dd16b5590af95a57c1afad7aa8fbd7df869b59",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -140,6 +248,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "df7e1941_81484c90",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3330,
+      "author": {
+        "id": 1002271
+      },
+      "writtenOn": "2021-02-12T10:28:30Z",
+      "side": 1,
+      "message": "Like above, since this is a private method, I decided to treat these as programming errors, so unless there is a bug this should be impossible trigger on external input. I think this makes things a bit easier to debug but please let me know if you prefer otherwise.",
+      "parentUuid": "7b9aa50f_a2584010",
+      "revId": "27dd16b5590af95a57c1afad7aa8fbd7df869b59",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7c6d5457_5861339b",
         "filename": "src/writer/spirv/builder.h",
         "patchSetId": 2
@@ -151,6 +277,24 @@
       "writtenOn": "2021-02-10T15:29:45Z",
       "side": 1,
       "message": "Explicit not needed as there is more then 1 param.",
+      "revId": "27dd16b5590af95a57c1afad7aa8fbd7df869b59",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6414f813_a5dbddd8",
+        "filename": "src/writer/spirv/builder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1002271
+      },
+      "writtenOn": "2021-02-12T10:28:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7c6d5457_5861339b",
       "revId": "27dd16b5590af95a57c1afad7aa8fbd7df869b59",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -172,6 +316,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "55b1524f_41501c30",
+        "filename": "src/writer/spirv/builder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1002271
+      },
+      "writtenOn": "2021-02-12T10:28:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2643bc8a_496f035a",
+      "revId": "27dd16b5590af95a57c1afad7aa8fbd7df869b59",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3cf00eef_98a4acac",
@@ -185,6 +347,24 @@
       "writtenOn": "2021-02-10T15:29:45Z",
       "side": 1,
       "message": "`current_chain_ !\u003d nullptr` is a bit clearer then `!!`",
+      "revId": "27dd16b5590af95a57c1afad7aa8fbd7df869b59",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "996e89e2_37a19750",
+        "filename": "src/writer/spirv/builder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1002271
+      },
+      "writtenOn": "2021-02-12T10:28:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3cf00eef_98a4acac",
       "revId": "27dd16b5590af95a57c1afad7aa8fbd7df869b59",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -208,6 +388,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "aff752ed_3b96efcb",
+        "filename": "src/writer/spirv/builder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1002271
+      },
+      "writtenOn": "2021-02-12T10:28:30Z",
+      "side": 1,
+      "message": "In the chain case, source_id and source_type indeed end up referring to different variables, as source_type refers to the next thing being accessed while source_id refers to the original variable. This happened to be the existing behavior before I touched the code, so I kept it.\n\nMaybe it would be clearer to separate these as source_type has slightly different semantics based on whether a chain is in progress. Renamed this to \"current_type\".",
+      "parentUuid": "b1797d2a_8e088d57",
+      "revId": "27dd16b5590af95a57c1afad7aa8fbd7df869b59",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "26e60f65_99b4886f",
         "filename": "src/writer/spirv/builder.h",
         "patchSetId": 2
@@ -219,6 +417,24 @@
       "writtenOn": "2021-02-10T15:29:45Z",
       "side": 1,
       "message": "s/Two different kinds of values must not be intermixed/A kStatic index can not be used in the same chain as a kDynamic index/ ?",
+      "revId": "27dd16b5590af95a57c1afad7aa8fbd7df869b59",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc8dfb97_e17604f6",
+        "filename": "src/writer/spirv/builder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1002271
+      },
+      "writtenOn": "2021-02-12T10:28:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "26e60f65_99b4886f",
       "revId": "27dd16b5590af95a57c1afad7aa8fbd7df869b59",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -241,6 +457,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "11a8b04f_5200ec4d",
+        "filename": "src/writer/spirv/builder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1002271
+      },
+      "writtenOn": "2021-02-12T10:28:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f160f9c_ce46b18d",
+      "revId": "27dd16b5590af95a57c1afad7aa8fbd7df869b59",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c777ce98_b09f768d",
@@ -254,6 +488,24 @@
       "writtenOn": "2021-02-10T15:29:45Z",
       "side": 1,
       "message": "nit: Need a doc comment",
+      "revId": "27dd16b5590af95a57c1afad7aa8fbd7df869b59",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "edfb68f5_d63a0847",
+        "filename": "src/writer/spirv/builder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 569,
+      "author": {
+        "id": 1002271
+      },
+      "writtenOn": "2021-02-12T10:28:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c777ce98_b09f768d",
       "revId": "27dd16b5590af95a57c1afad7aa8fbd7df869b59",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -275,6 +527,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "db98c864_82d69c87",
+        "filename": "src/writer/spirv/builder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 587,
+      "author": {
+        "id": 1002271
+      },
+      "writtenOn": "2021-02-12T10:28:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99aeb596_92d49eba",
+      "revId": "27dd16b5590af95a57c1afad7aa8fbd7df869b59",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "61648886_590c7c47",
@@ -288,6 +558,24 @@
       "writtenOn": "2021-02-10T15:29:45Z",
       "side": 1,
       "message": "nit: Put the @return after the @params",
+      "revId": "27dd16b5590af95a57c1afad7aa8fbd7df869b59",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ab90658_7cf4506d",
+        "filename": "src/writer/spirv/builder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 589,
+      "author": {
+        "id": 1002271
+      },
+      "writtenOn": "2021-02-12T10:28:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61648886_590c7c47",
       "revId": "27dd16b5590af95a57c1afad7aa8fbd7df869b59",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -309,6 +597,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "99972bf0_f47fbf07",
+        "filename": "src/writer/spirv/builder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 595,
+      "author": {
+        "id": 1002271
+      },
+      "writtenOn": "2021-02-12T10:28:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df6a416b_50de64ed",
+      "revId": "27dd16b5590af95a57c1afad7aa8fbd7df869b59",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "82c0e328_69360fca",
@@ -326,6 +632,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9410b6d7_a6c395c9",
+        "filename": "src/writer/spirv/builder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 605,
+      "author": {
+        "id": 1002271
+      },
+      "writtenOn": "2021-02-12T10:28:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "82c0e328_69360fca",
+      "revId": "27dd16b5590af95a57c1afad7aa8fbd7df869b59",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f2e2b49e_0bc3db7c",
@@ -339,6 +663,24 @@
       "writtenOn": "2021-02-10T15:29:45Z",
       "side": 1,
       "message": "Can these get turned into builder unit tests for the member and array accessors?",
+      "revId": "27dd16b5590af95a57c1afad7aa8fbd7df869b59",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68da6df6_557fac00",
+        "filename": "test/access_chains.wgsl",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1002271
+      },
+      "writtenOn": "2021-02-12T10:28:30Z",
+      "side": 1,
+      "message": "That was the plan 😊. Done.",
+      "parentUuid": "f2e2b49e_0bc3db7c",
       "revId": "27dd16b5590af95a57c1afad7aa8fbd7df869b59",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
