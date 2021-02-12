@@ -33,6 +33,24 @@
       "message": "nit: I\u0027m wary of \"utils\".  That\u0027s \"misc\".\nI would prefer \"adt\" for abstract data type.  LLVM has lib/ADT for this kind of thing.\nBut that kind of wordsmithing can be done elsewhere after group discussion",
       "revId": "1e106d6721dbde0e3a66ff45d6ddd15765426d1c",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5206873f_372b207f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-12T18:41:50Z",
+      "side": 1,
+      "message": "I actually wanted utils, because I do have some other misc things I\u0027d like to put in here.\n\nI\u0027m not sure \u0027adt\u0027 is that widely understood - it\u0027s certainly not an acronym that immediately recognised (and I\u0027ve been developing LLVM for a decade now!)\n\nPerhaps if we had more containers like things we want to put in here? I guess BlockAllocator could be considered one.\n\nLet\u0027s see what Dan thinks.",
+      "parentUuid": "635479ee_b070ff8c",
+      "revId": "1e106d6721dbde0e3a66ff45d6ddd15765426d1c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
