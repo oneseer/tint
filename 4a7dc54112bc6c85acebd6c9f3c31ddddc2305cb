@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f4babeb_e6c9105e",
+        "filename": "src/semantic/expression.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-13T00:11:48Z",
+      "side": 1,
+      "message": "This is called Declaration() for semantic::Variable and semantic::Statement (in my in-review change)\nWe should be consistent - although maybe Definition() is a better name for all these?",
+      "range": {
+        "startLine": 44,
+        "startChar": 19,
+        "endLine": 44,
+        "endChar": 29
+      },
+      "revId": "4a7dc54112bc6c85acebd6c9f3c31ddddc2305cb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7528d600_cd9adb2e",
+        "filename": "src/type_determiner.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 923,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-13T00:11:48Z",
+      "side": 1,
+      "message": "nit: map lookup done (unnecessarily) twice here",
+      "range": {
+        "startLine": 923,
+        "startChar": 26,
+        "endLine": 923,
+        "endChar": 29
+      },
+      "revId": "4a7dc54112bc6c85acebd6c9f3c31ddddc2305cb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
