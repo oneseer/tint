@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "321717e5_ad30aa76",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-02-15T20:24:01Z",
+      "side": 1,
+      "message": "Fixes the bug where `arr[arr[0]]` is not parsed because two `]` tokens are interpreted as a single `]]` token.",
+      "revId": "77dd8437cf91c468b01abacd27431169772f6043",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
