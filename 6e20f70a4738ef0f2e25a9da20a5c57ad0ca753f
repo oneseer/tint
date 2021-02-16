@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcabc0c9_d3c40347",
+        "filename": "src/transform/hlsl.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-16T18:33:54Z",
+      "side": 1,
+      "message": "What does it mean if there is no semantic expression for this initializer?",
+      "revId": "6e20f70a4738ef0f2e25a9da20a5c57ad0ca753f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
