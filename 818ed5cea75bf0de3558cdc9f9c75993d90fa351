@@ -16,6 +16,24 @@
       "message": "This change seems unrelated?",
       "revId": "818ed5cea75bf0de3558cdc9f9c75993d90fa351",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04ef41c4_72695555",
+        "filename": "src/writer/wgsl/test_helper.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-02-16T14:34:28Z",
+      "side": 1,
+      "message": "No, `program` is now needed as a public field (just like the other backend test helpers) since I use it in the `WgslBuiltinConversionTest` that is added in this patch.",
+      "parentUuid": "c801357e_c6b51091",
+      "revId": "818ed5cea75bf0de3558cdc9f9c75993d90fa351",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
