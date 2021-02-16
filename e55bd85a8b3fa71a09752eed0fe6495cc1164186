@@ -36,6 +36,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5ba2b56_3a131255",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-16T22:21:06Z",
+      "side": 1,
+      "message": "\u003e Do we have a use for this outside the type determiner?\n\nNot yet, but the existing usage might get moved to the semantic nodes if we are to make them mutable at builder time.\n\nAt least here they can be cleanly tested independent of usage.",
+      "parentUuid": "0074e2b8_68f30f58",
+      "revId": "e55bd85a8b3fa71a09752eed0fe6495cc1164186",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f4ad8a3b_b0b3587e",
