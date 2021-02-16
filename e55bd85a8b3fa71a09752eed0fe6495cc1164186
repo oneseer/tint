@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d47f79b4_2efbbd09",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-16T18:39:59Z",
+      "side": 1,
+      "message": "Do we have a use for this outside the type determiner?\n\nI\u0027m fine with the `utils` naming, Chrome would call it `base` but good not to conflict. I\u0027ve never heard `adt` before.",
+      "revId": "e55bd85a8b3fa71a09752eed0fe6495cc1164186",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4ad8a3b_b0b3587e",
+        "filename": "src/utils/unique_vector.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-16T18:39:59Z",
+      "side": 1,
+      "message": "nit: 2021",
+      "revId": "e55bd85a8b3fa71a09752eed0fe6495cc1164186",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
