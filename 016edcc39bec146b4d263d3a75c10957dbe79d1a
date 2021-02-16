@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8de954a9_c0a406b5",
+        "filename": "src/clone_context.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-16T18:25:18Z",
+      "side": 1,
+      "message": "Can we change this to failing the clone instead of undefined behaviour?",
+      "revId": "016edcc39bec146b4d263d3a75c10957dbe79d1a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
