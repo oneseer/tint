@@ -16,6 +16,24 @@
       "message": "Can we add a test for the thing that was overflowing in the attached bug?",
       "revId": "e7d1eac93e94bb1ec1be30f59cd718db13d6000c",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0aa14966_aca8cbc2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-16T22:18:01Z",
+      "side": 1,
+      "message": "The associated bug is a random garbage spew of different nested things. I didn\u0027t think we\u0027d want to embed a multi-KB string into a standalone test. Especially as any part of the grammar in the string could change, breaking the expected output.\n\nI started working on a cleaner simpler test, and found it was almost identical to the const_expr test. There\u0027s no specific nested sequence that was special in the bug, so I\u0027m not sure what another test should really look like. \n\nI personally think we should just depend on the fuzzers to do their job for this sort of thing.",
+      "parentUuid": "3fd24757_adec0079",
+      "revId": "e7d1eac93e94bb1ec1be30f59cd718db13d6000c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }

@@ -16,6 +16,24 @@
       "message": "Is this assertion still justified? I have no idea but now I suspect it might not be.",
       "revId": "e837c6d48a51e94f62185273e81a3993cbe4e75d",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bca7c4d_7f23b2c6",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3174,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-16T22:18:01Z",
+      "side": 1,
+      "message": "I think it is. It\u0027s just a sanity check that the sync_tokens_ stack hasn\u0027t gone out of sync with the call stack",
+      "parentUuid": "fdf3fd1f_78dac79f",
+      "revId": "e837c6d48a51e94f62185273e81a3993cbe4e75d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
