@@ -111,6 +111,30 @@
       },
       "revId": "141f3e415b0f0afcfc1a0d0e60d3c491c8113d84",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cea62983_377cc107",
+        "filename": "src/debug.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-16T14:25:45Z",
+      "side": 1,
+      "message": "Either a callback, or just returning a diagnostic list which is already supported by the embedders I believe.",
+      "parentUuid": "83921109_79784b69",
+      "range": {
+        "startLine": 46,
+        "startChar": 45,
+        "endLine": 46,
+        "endChar": 52
+      },
+      "revId": "141f3e415b0f0afcfc1a0d0e60d3c491c8113d84",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
