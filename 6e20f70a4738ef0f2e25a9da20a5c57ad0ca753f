@@ -88,6 +88,24 @@
       "parentUuid": "8526ed6b_ee7fb249",
       "revId": "6e20f70a4738ef0f2e25a9da20a5c57ad0ca753f",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9506f53_818ab0b3",
+        "filename": "src/transform/hlsl.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-16T21:57:47Z",
+      "side": 1,
+      "message": "Done in https://dawn-review.googlesource.com/c/tint/+/41620.",
+      "parentUuid": "332654df_aa2a7e72",
+      "revId": "6e20f70a4738ef0f2e25a9da20a5c57ad0ca753f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
