@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9182968c_fe707f8a",
+        "filename": "src/transform/spirv_test.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-16T18:20:13Z",
+      "side": 1,
+      "message": "I believe you want just 0 not 0u here. So you need to replace with a signed value. (The WGSL index operation takes a signed value \u003e\u003d 0).",
+      "revId": "56c068c0261c3fa1ad794702ebe239289e8cf83a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea5a21df_5c151069",
+        "filename": "src/writer/spirv/builder_global_variable_test.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 647,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-16T18:20:13Z",
+      "side": 1,
+      "message": "Should this test also verify that the sample index variable is present? (Or should the test be renamed to make it clear it\u0027s just looking for the capability?)",
+      "revId": "56c068c0261c3fa1ad794702ebe239289e8cf83a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f86977c1_7c7140c4",
+        "filename": "src/writer/spirv/builder_global_variable_test.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 656,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-16T18:20:13Z",
+      "side": 1,
+      "message": "You may want to add to the comment what the sanitizer will generate to make it easier to map to the generated SPIR-V.",
+      "revId": "56c068c0261c3fa1ad794702ebe239289e8cf83a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
