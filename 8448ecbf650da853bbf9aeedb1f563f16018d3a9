@@ -16,6 +16,24 @@
       "message": "I\u0027m confused, doesn\u0027t this delete all the intrinsic validation checks?",
       "revId": "8448ecbf650da853bbf9aeedb1f563f16018d3a9",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "601afcc7_3e58e655",
+        "filename": "src/validator/validator_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-16T18:41:38Z",
+      "side": 1,
+      "message": "I\u0027m referring to non-overload checks like bounds checking on offset, ensuring the function is legal to call from the given entry point, etc.",
+      "parentUuid": "21efa81c_126e322f",
+      "revId": "8448ecbf650da853bbf9aeedb1f563f16018d3a9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
