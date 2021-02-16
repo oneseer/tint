@@ -70,6 +70,24 @@
       "parentUuid": "73fcd922_1347aaf1",
       "revId": "6e20f70a4738ef0f2e25a9da20a5c57ad0ca753f",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "332654df_aa2a7e72",
+        "filename": "src/transform/hlsl.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-16T21:03:51Z",
+      "side": 1,
+      "message": "My concern here is that the if will fail, and we\u0027ll get weird results down the line without any notification. If this is check by validation can can\u0027t fail, then we shouldn\u0027t have the `if` in the first place.\n\nIf it can fail, so we need the `if`, then there should be an else to tell us what\u0027s going on.",
+      "parentUuid": "8526ed6b_ee7fb249",
+      "revId": "6e20f70a4738ef0f2e25a9da20a5c57ad0ca753f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
