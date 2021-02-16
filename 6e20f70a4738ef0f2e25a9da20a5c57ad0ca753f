@@ -34,6 +34,24 @@
       "parentUuid": "bcabc0c9_d3c40347",
       "revId": "6e20f70a4738ef0f2e25a9da20a5c57ad0ca753f",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73fcd922_1347aaf1",
+        "filename": "src/transform/hlsl.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-16T20:44:44Z",
+      "side": 1,
+      "message": "Can we add a todo to have this return an error in that case?",
+      "parentUuid": "0f5dedc7_1bb7dd76",
+      "revId": "6e20f70a4738ef0f2e25a9da20a5c57ad0ca753f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
