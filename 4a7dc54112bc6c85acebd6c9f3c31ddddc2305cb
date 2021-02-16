@@ -18,6 +18,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "15a6f4c2_47b7f4a3",
+        "filename": "src/semantic/expression.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-02-16T15:12:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f038a761_6c90d117",
+      "revId": "4a7dc54112bc6c85acebd6c9f3c31ddddc2305cb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f4babeb_e6c9105e",
@@ -31,6 +49,30 @@
       "writtenOn": "2021-02-13T00:11:48Z",
       "side": 1,
       "message": "This is called Declaration() for semantic::Variable and semantic::Statement (in my in-review change)\nWe should be consistent - although maybe Definition() is a better name for all these?",
+      "range": {
+        "startLine": 44,
+        "startChar": 19,
+        "endLine": 44,
+        "endChar": 29
+      },
+      "revId": "4a7dc54112bc6c85acebd6c9f3c31ddddc2305cb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7af6c9b_ba159715",
+        "filename": "src/semantic/expression.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-02-16T15:12:21Z",
+      "side": 1,
+      "message": "Agree on being consistent. I\u0027ve renamed to `Declaration` just to avoid more bike-shedding on this patch, happy for everything to be renamed later if we decide to.",
+      "parentUuid": "6f4babeb_e6c9105e",
       "range": {
         "startLine": 44,
         "startChar": 19,
@@ -58,6 +100,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1cb9b48_6fd151fc",
+        "filename": "src/type_determiner.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 919,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-02-16T15:12:21Z",
+      "side": 1,
+      "message": "expr_types_ (renamed to expr_info_ in one of Ben\u0027s pending patches) holds the semantic info for an expression prior to the expression\u0027s semantic node being created. The assert was checking that the expression we are about create a semantic node for was visited by the TypeDeterminer, but this seems unnecessary so I\u0027ve now removed it.",
+      "parentUuid": "c5c598c9_54d284d6",
+      "revId": "4a7dc54112bc6c85acebd6c9f3c31ddddc2305cb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7528d600_cd9adb2e",
@@ -71,6 +131,30 @@
       "writtenOn": "2021-02-13T00:11:48Z",
       "side": 1,
       "message": "nit: map lookup done (unnecessarily) twice here",
+      "range": {
+        "startLine": 923,
+        "startChar": 26,
+        "endLine": 923,
+        "endChar": 29
+      },
+      "revId": "4a7dc54112bc6c85acebd6c9f3c31ddddc2305cb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71eac7f6_c2cb8e2e",
+        "filename": "src/type_determiner.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 923,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-02-16T15:12:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7528d600_cd9adb2e",
       "range": {
         "startLine": 923,
         "startChar": 26,
