@@ -16,6 +16,24 @@
       "message": "Can we change this to failing the clone instead of undefined behaviour?",
       "revId": "016edcc39bec146b4d263d3a75c10957dbe79d1a",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be8b65ea_864728d8",
+        "filename": "src/clone_context.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-16T20:01:49Z",
+      "side": 1,
+      "message": "Yes, I can do, but this UB is not new with this change.\n\nCan I try addressing this as part of https://dawn-review.googlesource.com/c/tint/+/41620?\n\nAdding in error handling to this and other places is going to be a big undertaking, and there\u0027s a lot of code stacked on this change.",
+      "parentUuid": "8de954a9_c0a406b5",
+      "revId": "016edcc39bec146b4d263d3a75c10957dbe79d1a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
