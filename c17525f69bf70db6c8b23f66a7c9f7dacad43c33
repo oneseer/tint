@@ -16,6 +16,91 @@
       "message": "Apologies in advance for the XL CL! The bulk of the diff is in the unit tests.",
       "revId": "c17525f69bf70db6c8b23f66a7c9f7dacad43c33",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd75129c_36731cd5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-16T21:16:57Z",
+      "side": 1,
+      "message": "lgtm. I\u0027d like dneto to give it a look over for the SPIR-V stuffs and, as mentioned in chat, would like to know if the type determiner should be returning a pointer for the matrix rows instead of a vector (we can fix as a followup, but would like to know if there is a bug here before landing).",
+      "revId": "c17525f69bf70db6c8b23f66a7c9f7dacad43c33",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5649d1a5_6fbaa651",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3315,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-16T21:16:57Z",
+      "side": 1,
+      "message": "Can this set the error and return 0?",
+      "revId": "c17525f69bf70db6c8b23f66a7c9f7dacad43c33",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6af74a42_37948f5d",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3339,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-16T21:16:57Z",
+      "side": 1,
+      "message": "ditto for these",
+      "revId": "c17525f69bf70db6c8b23f66a7c9f7dacad43c33",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6cc7a64_feaddb7a",
+        "filename": "test/accessor_chains.wgsl",
+        "patchSetId": 6
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-16T21:16:57Z",
+      "side": 1,
+      "message": "nit: s/set/group",
+      "revId": "c17525f69bf70db6c8b23f66a7c9f7dacad43c33",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d0855ac_a4879a35",
+        "filename": "test/matrix_addition.wgsl",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-16T21:16:57Z",
+      "side": 1,
+      "message": "nit: s/set/group",
+      "revId": "c17525f69bf70db6c8b23f66a7c9f7dacad43c33",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
