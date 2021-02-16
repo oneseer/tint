@@ -1,0 +1,68 @@
+// Copyright 2021 The Tint Authors.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+#ifndef SRC_UTILS_COMMAND_H_
+#define SRC_UTILS_COMMAND_H_
+
+#include <string>
+
+namespace tint {
+
+/// Command is a helper used by tests for executing a process with a number of
+/// arguments, collecting and returning the process's stdout and stderr strings.
+class Command {
+ public:
+  /// Output holds the output of the process
+  struct Output {
+    /// stdout from the process
+    std::string out;
+    /// stderr from the process
+    std::string err;
+    /// process error code
+    int error_code = 0;
+  };
+
+  /// Constructor
+  /// @param path path to the executable
+  Command(const std::string& path);
+
+  /// @return true if the program was found
+  bool Found() const { return !path_.empty(); }
+
+  /// Invokes the command with the given argument strings, blocking until the
+  /// process has returned.
+  /// @param args the string arguments to pass to the process
+  /// @returns the process output
+  template <typename... ARGS>
+  Output operator()(ARGS... args) const {
+    return Exec({std::forward<ARGS>(args)...});
+  }
+
+  /// Exec invokes the command with the given argument strings, blocking until
+  /// the process has returned.
+  /// @param args the string arguments to pass to the process
+  /// @returns the process output
+  Output Exec(std::initializer_list<std::string> args) const;
+
+  /// @param input the input data to pipe to the process's stdin
+  void SetInput(std::string input) { input_ = input; }
+
+ private:
+  std::string const path_;
+  std::string input_;
+};
+
+}  // namespace tint
+
+#endif  //  SRC_UTILS_COMMAND_H_

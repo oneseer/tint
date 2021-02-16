@@ -872,6 +872,10 @@ source_set("tint_unittests_core_src") {
     "src/type/u32_type_test.cc",
     "src/type/vector_type_test.cc",
     "src/type_determiner_test.cc",
+    "src/utils/command_test.cc",
+    "src/utils/command.h",
+    "src/utils/tmpfile_test.cc",
+    "src/utils/tmpfile.h",
     "src/utils/unique_vector_test.cc",
     "src/validator/validator_builtins_test.cc",
     "src/validator/validator_control_block_test.cc",
@@ -881,6 +885,17 @@ source_set("tint_unittests_core_src") {
     "src/validator/validator_test_helper.h",
     "src/writer/float_to_string_test.cc",
   ]
+
+  if (is_linux) {
+    sources += [ "src/utils/command_linux.cc" ];
+    sources += [ "src/utils/tmpfile_linux.cc" ];
+  } else if (is_win) {
+    sources += [ "src/utils/command_windows.cc" ];
+    sources += [ "src/utils/tmpfile_windows.cc" ];
+  } else {
+    sources += [ "src/utils/command_other.cc" ];
+    sources += [ "src/utils/tmpfile_other.cc" ];
+  }
 
   configs += [
     ":tint_common_config",
@@ -1247,6 +1262,7 @@ source_set("tint_unittests_hlsl_writer_src") {
     "src/writer/hlsl/generator_impl_unary_op_test.cc",
     "src/writer/hlsl/generator_impl_variable_decl_statement_test.cc",
     "src/writer/hlsl/namer_test.cc",
+    "src/writer/hlsl/test_helper.cc",
     "src/writer/hlsl/test_helper.h",
   ]
 
