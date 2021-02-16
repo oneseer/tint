@@ -18,6 +18,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "66c33647_ce96ccb9",
+        "filename": "src/transform/spirv_test.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-02-16T19:52:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9182968c_fe707f8a",
+      "revId": "56c068c0261c3fa1ad794702ebe239289e8cf83a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ea5a21df_5c151069",
@@ -35,6 +53,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "08d34791_24fa3ef7",
+        "filename": "src/writer/spirv/builder_global_variable_test.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 647,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-02-16T19:52:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea5a21df_5c151069",
+      "revId": "56c068c0261c3fa1ad794702ebe239289e8cf83a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f86977c1_7c7140c4",
@@ -48,6 +84,24 @@
       "writtenOn": "2021-02-16T18:20:13Z",
       "side": 1,
       "message": "You may want to add to the comment what the sanitizer will generate to make it easier to map to the generated SPIR-V.",
+      "revId": "56c068c0261c3fa1ad794702ebe239289e8cf83a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5385c5a_8a14c69b",
+        "filename": "src/writer/spirv/builder_global_variable_test.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 656,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-02-16T19:52:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f86977c1_7c7140c4",
       "revId": "56c068c0261c3fa1ad794702ebe239289e8cf83a",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
