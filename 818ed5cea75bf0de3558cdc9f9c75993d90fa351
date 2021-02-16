@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c801357e_c6b51091",
+        "filename": "src/writer/wgsl/test_helper.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-16T14:24:39Z",
+      "side": 1,
+      "message": "This change seems unrelated?",
+      "revId": "818ed5cea75bf0de3558cdc9f9c75993d90fa351",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
