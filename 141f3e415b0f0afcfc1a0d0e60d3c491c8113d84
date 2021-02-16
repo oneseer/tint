@@ -39,6 +39,30 @@
       },
       "revId": "141f3e415b0f0afcfc1a0d0e60d3c491c8113d84",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee5cc5ac_068a8bae",
+        "filename": "src/debug.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-16T13:26:36Z",
+      "side": 1,
+      "message": "True, but is very easy to disable with a preprocessor macro or a FILE* setter if we ever encounter this.\nRight now I just want to stop the trend of `assert(false)` which gives no information about what\u0027s gone wrong.",
+      "parentUuid": "ebc0cc27_f25a9ffb",
+      "range": {
+        "startLine": 46,
+        "startChar": 45,
+        "endLine": 46,
+        "endChar": 52
+      },
+      "revId": "141f3e415b0f0afcfc1a0d0e60d3c491c8113d84",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
