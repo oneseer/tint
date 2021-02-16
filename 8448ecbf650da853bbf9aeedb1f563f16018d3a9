@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21efa81c_126e322f",
+        "filename": "src/validator/validator_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-16T18:37:13Z",
+      "side": 1,
+      "message": "I\u0027m confused, doesn\u0027t this delete all the intrinsic validation checks?",
+      "revId": "8448ecbf650da853bbf9aeedb1f563f16018d3a9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
