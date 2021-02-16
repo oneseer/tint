@@ -31,7 +31,7 @@ TEST(DebugTest, Unreachable) {
   diag::List diagnostics;
   EXPECT_DEATH_IF_SUPPORTED(
       TINT_UNREACHABLE(diagnostics),
-      "debug_test.cc:33 internal compiler error: TINT_UNREACHABLE");
+      R"(debug_test.cc:\d+ internal compiler error: TINT_UNREACHABLE)");
 
 #pragma clang diagnostic pop
 #else
@@ -40,7 +40,8 @@ TEST(DebugTest, Unreachable) {
   TINT_UNREACHABLE(diagnostics);
   ASSERT_THAT(
       diagnostics.str(),
-      HasSubstr("debug_test.cc:40 internal compiler error: TINT_UNREACHABLE"));
+      HasSubstr(
+          R"(debug_test.cc:\d+ internal compiler error: TINT_UNREACHABLE)"));
 
 #endif  // NDEBUG
 }
