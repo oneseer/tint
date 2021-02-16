@@ -497,6 +497,10 @@ if(${TINT_BUILD_TESTS})
     type/type_manager_test.cc
     type/u32_type_test.cc
     type/vector_type_test.cc
+    utils/command_test.cc
+    utils/command.h
+    utils/tmpfile_test.cc
+    utils/tmpfile.h
     utils/unique_vector_test.cc
     validator/validator_builtins_test.cc
     validator/validator_control_block_test.cc
@@ -507,6 +511,17 @@ if(${TINT_BUILD_TESTS})
     validator/validator_test_helper.h
     writer/float_to_string_test.cc
   )
+
+  if(UNIX)
+    list(APPEND TINT_TEST_SRCS utils/command_linux.cc)
+    list(APPEND TINT_TEST_SRCS utils/tmpfile_linux.cc)
+  elseif(WIN32)
+    list(APPEND TINT_TEST_SRCS utils/command_windows.cc)
+    list(APPEND TINT_TEST_SRCS utils/tmpfile_windows.cc)
+  else()
+    list(APPEND TINT_TEST_SRCS utils/command_other.cc)
+    list(APPEND TINT_TEST_SRCS utils/tmpfile_other.cc)
+  endif()
 
   if(${TINT_BUILD_SPV_READER})
     list(APPEND TINT_TEST_SRCS
@@ -770,6 +785,7 @@ if(${TINT_BUILD_TESTS})
       writer/hlsl/generator_impl_unary_op_test.cc
       writer/hlsl/generator_impl_variable_decl_statement_test.cc
       writer/hlsl/namer_test.cc
+      writer/hlsl/test_helper.cc
       writer/hlsl/test_helper.h
     )
   endif()
