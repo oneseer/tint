@@ -87,6 +87,30 @@
       },
       "revId": "141f3e415b0f0afcfc1a0d0e60d3c491c8113d84",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83921109_79784b69",
+        "filename": "src/debug.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-16T14:24:29Z",
+      "side": 1,
+      "message": "\u003e Please don\u0027t do that. The lib should not be doing any IO. It should all go back to the embedder. If you want to change the asserts, change them to returned diagnostic messages that the embedder deals with.\n\nVia a registered callback?\n\n\u003e I think we\u0027re getting too many asserts as it is, I\u0027m wondering how many of them should become failed returns.\n\nI agree, but there are plenty of places here that would need quite significant reworking to give back a diagnostic list.\n\nI\u0027ll take another look at the places where these are called.",
+      "parentUuid": "22924155_9cf0b98c",
+      "range": {
+        "startLine": 46,
+        "startChar": 45,
+        "endLine": 46,
+        "endChar": 52
+      },
+      "revId": "141f3e415b0f0afcfc1a0d0e60d3c491c8113d84",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
