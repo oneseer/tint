@@ -16,6 +16,24 @@
       "message": "What happens if I\u0027d done something like:\n\n```\nfn foo(mask: u32) -\u003e u32 {\n  return mask;\n}\n[[builtin(sample_mask_in)]] var\u003cin\u003e mask_in : u32;\nfn main() {\n  foo(mask_in);\n}\n```\n\nWill this update the parameters of the function? What about places we\u0027ve assigned the mask too?",
       "revId": "8d0cfaebcea94e3723fef4f86e39d573fb5b903a",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1053b8a_b8ddc047",
+        "filename": "src/transform/spirv.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-02-16T15:17:26Z",
+      "side": 1,
+      "message": "The function signature stays the same, and the expression at the callsite changes to `foo(mask_in[0u])`. Assignments are already handled too - the assignment statements are changed to `mask_out[0u] \u003d \u003cblah\u003e`. I\u0027ve added another test with some function calls to give better coverage.",
+      "parentUuid": "4831861b_a8528894",
+      "revId": "8d0cfaebcea94e3723fef4f86e39d573fb5b903a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
