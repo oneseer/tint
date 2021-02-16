@@ -135,6 +135,30 @@
       },
       "revId": "141f3e415b0f0afcfc1a0d0e60d3c491c8113d84",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0482c52d_86773946",
+        "filename": "src/debug.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-16T21:57:28Z",
+      "side": 1,
+      "message": "Done both as I\u0027m certain that tests will not always check the diagnostics.\nThere\u0027s also the odd place that really do not have anywhere to put the ICE error.",
+      "parentUuid": "cea62983_377cc107",
+      "range": {
+        "startLine": 46,
+        "startChar": 45,
+        "endLine": 46,
+        "endChar": 52
+      },
+      "revId": "141f3e415b0f0afcfc1a0d0e60d3c491c8113d84",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
