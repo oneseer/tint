@@ -52,6 +52,24 @@
       "parentUuid": "0f5dedc7_1bb7dd76",
       "revId": "6e20f70a4738ef0f2e25a9da20a5c57ad0ca753f",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8526ed6b_ee7fb249",
+        "filename": "src/transform/hlsl.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-16T20:59:21Z",
+      "side": 1,
+      "message": "Do we really want to add validation to non-validator consumers of programs?\nWhen I started on the project, I added similar sanity checks to writers, and I thought you had said in earlier reviews that this was undesirable as the Validator should be the only thing actually validating.",
+      "parentUuid": "73fcd922_1347aaf1",
+      "revId": "6e20f70a4738ef0f2e25a9da20a5c57ad0ca753f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
