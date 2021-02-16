@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6b15624_0ff4ad3c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-16T18:28:31Z",
+      "side": 1,
+      "message": "lgtm w/ comment.",
+      "revId": "349efd2fb3bd31df337c1e53544d6277527e8ac6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "718ca5b8_cc0ac180",
+        "filename": "src/clone_context.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-16T18:28:31Z",
+      "side": 1,
+      "message": "This doesn\u0027t include any of the inserted before elements in the size.",
+      "revId": "349efd2fb3bd31df337c1e53544d6277527e8ac6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
