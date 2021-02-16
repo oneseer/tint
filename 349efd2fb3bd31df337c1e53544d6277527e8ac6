@@ -33,6 +33,24 @@
       "message": "This doesn\u0027t include any of the inserted before elements in the size.",
       "revId": "349efd2fb3bd31df337c1e53544d6277527e8ac6",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7607fe01_540fda70",
+        "filename": "src/clone_context.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-16T18:33:55Z",
+      "side": 1,
+      "message": "Indeed. There\u0027s no way to know what this is going to be unless you actually perform the loop twice. The common case is no insertion, so this seems reasonable.",
+      "parentUuid": "718ca5b8_cc0ac180",
+      "revId": "349efd2fb3bd31df337c1e53544d6277527e8ac6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
