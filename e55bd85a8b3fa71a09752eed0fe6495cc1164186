@@ -18,6 +18,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0074e2b8_68f30f58",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-02-16T22:10:54Z",
+      "side": 1,
+      "message": "ADT \u003d Abstract Data Type\nOr, a data structure building block that the standard library doesn\u0027t give you but could be used in multiple places.",
+      "parentUuid": "d47f79b4_2efbbd09",
+      "revId": "e55bd85a8b3fa71a09752eed0fe6495cc1164186",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f4ad8a3b_b0b3587e",
