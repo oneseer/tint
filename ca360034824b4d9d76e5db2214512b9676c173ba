@@ -35,6 +35,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "88bc2924_0e58c53a",
+        "filename": "src/clone_context.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-16T13:09:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e21c94b_fcdbff59",
+      "revId": "ca360034824b4d9d76e5db2214512b9676c173ba",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5ccc5aeb_eb407262",
@@ -52,6 +70,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1abcd6d2_c724e982",
+        "filename": "src/clone_context.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-16T13:09:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ccc5aeb_eb407262",
+      "revId": "ca360034824b4d9d76e5db2214512b9676c173ba",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "97aba451_d1208b4b",
@@ -65,6 +101,24 @@
       "writtenOn": "2021-02-12T19:11:00Z",
       "side": 1,
       "message": "nit: I\u0027d like to see a comment *here* about what this is, particularly which object owns which part. \n\n(IMHO it\u0027s more important that data are documented rather than methods. But method documenting is the accepted guidance. That makes documenting the data even more important.)",
+      "revId": "ca360034824b4d9d76e5db2214512b9676c173ba",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af84a425_0f273f75",
+        "filename": "src/clone_context.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-16T13:09:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97aba451_d1208b4b",
       "revId": "ca360034824b4d9d76e5db2214512b9676c173ba",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
