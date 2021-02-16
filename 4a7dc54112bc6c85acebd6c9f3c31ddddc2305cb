@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f038a761_6c90d117",
+        "filename": "src/semantic/expression.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-16T14:32:41Z",
+      "side": 1,
+      "message": "Can we rename the ast param to something like \u0027declaration\u0027 and then make this `@param declaration the AST node which declares this expression`\n\nMakes it clearer what the node represents.",
+      "revId": "4a7dc54112bc6c85acebd6c9f3c31ddddc2305cb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6f4babeb_e6c9105e",
         "filename": "src/semantic/expression.h",
         "patchSetId": 2
@@ -20,6 +37,23 @@
         "endLine": 44,
         "endChar": 29
       },
+      "revId": "4a7dc54112bc6c85acebd6c9f3c31ddddc2305cb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5c598c9_54d284d6",
+        "filename": "src/type_determiner.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 919,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-16T14:32:41Z",
+      "side": 1,
+      "message": "What is expr_types_? What does this assert actually check?",
       "revId": "4a7dc54112bc6c85acebd6c9f3c31ddddc2305cb",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
