@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a47f51f4_70430ef2",
+        "filename": "docs/spirv-input-output-variables.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002266
+      },
+      "writtenOn": "2021-02-17T15:31:39Z",
+      "side": 1,
+      "message": "would are -\u003e are",
+      "revId": "cb390dba0517737137fb37221195299dda37fa5e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "feec3b19_075a5136",
+        "filename": "docs/spirv-input-output-variables.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1002266
+      },
+      "writtenOn": "2021-02-17T15:31:39Z",
+      "side": 1,
+      "message": "might be -\u003e are",
+      "revId": "cb390dba0517737137fb37221195299dda37fa5e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09088478_76689110",
+        "filename": "docs/spirv-input-output-variables.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1002266
+      },
+      "writtenOn": "2021-02-17T15:31:39Z",
+      "side": 1,
+      "message": "The WGSL change was accepted so maybe update this language.",
+      "revId": "cb390dba0517737137fb37221195299dda37fa5e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4759f88_8eff0866",
+        "filename": "docs/spirv-input-output-variables.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1002266
+      },
+      "writtenOn": "2021-02-17T15:31:39Z",
+      "side": 1,
+      "message": "In SPIR-V, Output variables are allowed to have an initializer. You should specify how this will be handled.",
+      "revId": "cb390dba0517737137fb37221195299dda37fa5e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "764873a9_81f0af6c",
+        "filename": "docs/spirv-input-output-variables.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1002266
+      },
+      "writtenOn": "2021-02-17T15:31:39Z",
+      "side": 1,
+      "message": "pseudo-out",
+      "revId": "cb390dba0517737137fb37221195299dda37fa5e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e78e9c5_e3b67d49",
+        "filename": "docs/spirv-input-output-variables.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1002266
+      },
+      "writtenOn": "2021-02-17T15:31:39Z",
+      "side": 1,
+      "message": "I expect you\u0027ll have to break down struct inputs. Certainly for the builtins at least.",
+      "revId": "cb390dba0517737137fb37221195299dda37fa5e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
