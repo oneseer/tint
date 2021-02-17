@@ -588,6 +588,9 @@ bool ParserImpl::ParseInternalModuleExceptFunctions() {
   if (!RegisterUserAndStructMemberNames()) {
     return false;
   }
+  if (!RegisterWorkgroupSizeBuiltin()) {
+    return false;
+  }
   if (!RegisterEntryPoints()) {
     return false;
   }
@@ -699,21 +702,127 @@ bool ParserImpl::IsValidIdentifier(const std::string& str) {
   return true;
 }
 
+bool ParserImpl::RegisterWorkgroupSizeBuiltin() {
+  WorkgroupSizeInfo& info = workgroup_size_builtin_;
+  for (const spvtools::opt::Instruction& inst : module_->annotations()) {
+    if (inst.opcode() != SpvOpDecorate) {
+      continue;
+    }
+    if (inst.GetSingleWordInOperand(1) != SpvDecorationBuiltIn) {
+      continue;
+    }
+    if (inst.GetSingleWordInOperand(2) != SpvBuiltInWorkgroupSize) {
+      continue;
+    }
+    info.id = inst.GetSingleWordInOperand(0);
+  }
+  if (info.id == 0) {
+    return true;
+  }
+  // Gather the values.
+  const spvtools::opt::Instruction* composite_def =
+      def_use_mgr_->GetDef(info.id);
+  if (!composite_def) {
+    return Fail() << "Invalid WorkgroupSize builtin value";
+  }
+  if ((composite_def->opcode() != SpvOpSpecConstantComposite &&
+       composite_def->opcode() != SpvOpConstantComposite) ||
+      (composite_def->NumInOperands() != 3)) {
+    return Fail() << "Invalid WorkgroupSize builtin.  Expected 3-element "
+                     "OpSpecConstantComposite or OpConstantComposite:  "
+                  << composite_def->PrettyPrint();
+  }
+  info.type_id = composite_def->type_id();
+
+  /// Sets the ID and value of the index'th member of the composite constant.
+  /// Returns false and emits a diagnostic on error.
+  auto set_param = [this, composite_def](uint32_t* id_ptr, uint32_t* type_ptr,
+                                         uint32_t* value_ptr,
+                                         int index) -> bool {
+    const auto id = composite_def->GetSingleWordInOperand(index);
+    const auto* def = def_use_mgr_->GetDef(id);
+    if (!def ||
+        (def->opcode() != SpvOpSpecConstant &&
+         def->opcode() != SpvOpConstant) ||
+        (def->NumInOperands() != 1)) {
+      return Fail() << "invalid component " << index << " of workgroupsize "
+                    << (def ? def->PrettyPrint()
+                            : std::string("no definition"));
+    }
+    auto* type = type_mgr_->GetType(def->type_id());
+    if (!type || !type->AsInteger()) {
+      return Fail() << "invalid type for component " << index
+                    << " of workgroupsize: " << def->PrettyPrint();
+    }
+    auto* int_type = type->AsInteger();
+    if (int_type->width() != 32) {
+      return Fail() << "expected component " << index
+                    << " to be a 32-bit integer: " << def->PrettyPrint();
+    }
+    *id_ptr = id;
+    *type_ptr = def->type_id();
+    // Use the default value of a spec constant.
+    *value_ptr = def->GetSingleWordInOperand(0);
+    return true;
+  };
+
+  return set_param(&info.x_id, &info.x_type_id, &info.x_value, 0) &&
+         set_param(&info.y_id, &info.y_type_id, &info.y_value, 1) &&
+         set_param(&info.z_id, &info.z_type_id, &info.z_value, 2);
+}
+
 bool ParserImpl::RegisterEntryPoints() {
+  // Mapping from entry point ID to GridSize computed from LocalSize
+  // decorations.
+  std::unordered_map<uint32_t, GridSize> local_size;
+  for (const spvtools::opt::Instruction& inst : module_->execution_modes()) {
+    auto mode = static_cast<SpvExecutionMode>(inst.GetSingleWordInOperand(1));
+    if (mode == SpvExecutionModeLocalSize) {
+      if (inst.NumInOperands() != 5) {
+        // This won't even get past SPIR-V binary parsing.
+        return Fail() << "invalid LocalSize execution mode: "
+                      << inst.PrettyPrint();
+      }
+      uint32_t function_id = inst.GetSingleWordInOperand(0);
+      local_size[function_id] = GridSize{inst.GetSingleWordInOperand(2),
+                                         inst.GetSingleWordInOperand(3),
+                                         inst.GetSingleWordInOperand(4)};
+    }
+  }
+
   for (const spvtools::opt::Instruction& entry_point :
        module_->entry_points()) {
     const auto stage = SpvExecutionModel(entry_point.GetSingleWordInOperand(0));
     const uint32_t function_id = entry_point.GetSingleWordInOperand(1);
     const std::string ep_name = entry_point.GetOperand(2).AsString();
 
-    EntryPointInfo info{ep_name, enum_converter_.ToPipelineStage(stage)};
     if (!IsValidIdentifier(ep_name)) {
       return Fail() << "entry point name is not a valid WGSL identifier: "
                     << ep_name;
     }
 
+    EntryPointInfo info;
+    info.name = ep_name;
+    info.stage = enum_converter_.ToPipelineStage(stage);
+    if (info.stage == ast::PipelineStage::kCompute) {
+      if (workgroup_size_builtin_.id) {
+        // Store the default values.
+        // WGSL doesn't currently allow specializing these.
+        // https://github.com/gpuweb/gpuweb/issues/1442
+        info.workgroup_size = GridSize{workgroup_size_builtin_.x_value,
+                                       workgroup_size_builtin_.y_value,
+                                       workgroup_size_builtin_.z_value};
+      } else {
+        info.workgroup_size = local_size[function_id];
+        auto where = local_size.find(function_id);
+        if (where != local_size.end()) {
+          info.workgroup_size = where->second;
+        }
+      }
+    }
     function_to_ep_info_[function_id].push_back(info);
   }
+
   // The enum conversion could have failed, so return the existing status value.
   return success_;
 }
@@ -1374,10 +1483,61 @@ ast::Variable* ParserImpl::MakeVariable(
                                decorations);  // decorations
 }
 
+bool ParserImpl::CanMakeConstantExpression(uint32_t id) {
+  if ((id == workgroup_size_builtin_.id) ||
+      (id == workgroup_size_builtin_.x_id) ||
+      (id == workgroup_size_builtin_.y_id) ||
+      (id == workgroup_size_builtin_.z_id)) {
+    return true;
+  }
+  const auto* inst = def_use_mgr_->GetDef(id);
+  if (!inst) {
+    return false;
+  }
+  if (inst->opcode() == SpvOpUndef) {
+    return true;
+  }
+  return nullptr != constant_mgr_->FindDeclaredConstant(id);
+}
+
 TypedExpression ParserImpl::MakeConstantExpression(uint32_t id) {
   if (!success_) {
     return {};
   }
+
+  // Handle the special cases for workgroup sizing.
+  if (id == workgroup_size_builtin_.id) {
+    auto x = MakeConstantExpression(workgroup_size_builtin_.x_id);
+    auto y = MakeConstantExpression(workgroup_size_builtin_.y_id);
+    auto z = MakeConstantExpression(workgroup_size_builtin_.z_id);
+    // This might be the only use of the vector type, and so it might not
+    // be registered. Create it specially.
+    auto* ast_type = create<type::Vector>(x.type, 3);
+    return {ast_type, create<ast::TypeConstructorExpression>(
+                          Source{}, ast_type,
+                          ast::ExpressionList{x.expr, y.expr, z.expr})};
+  } else if (id == workgroup_size_builtin_.x_id) {
+    return MakeConstantExpressionForSpirvConstant(
+        Source{}, ConvertType(workgroup_size_builtin_.x_type_id),
+        constant_mgr_->GetConstant(
+            type_mgr_->GetType(workgroup_size_builtin_.x_type_id),
+            {workgroup_size_builtin_.x_value}));
+  } else if (id == workgroup_size_builtin_.y_id) {
+    return MakeConstantExpressionForSpirvConstant(
+        Source{}, ConvertType(workgroup_size_builtin_.y_type_id),
+        constant_mgr_->GetConstant(
+            type_mgr_->GetType(workgroup_size_builtin_.y_type_id),
+            {workgroup_size_builtin_.y_value}));
+  } else if (id == workgroup_size_builtin_.z_id) {
+    return MakeConstantExpressionForSpirvConstant(
+        Source{}, ConvertType(workgroup_size_builtin_.z_type_id),
+        constant_mgr_->GetConstant(
+            type_mgr_->GetType(workgroup_size_builtin_.z_type_id),
+            {workgroup_size_builtin_.z_value}));
+  }
+
+  // Handle the general case where a constant is already registered
+  // with the SPIR-V optimizer's analysis framework.
   const auto* inst = def_use_mgr_->GetDef(id);
   if (inst == nullptr) {
     Fail() << "ID " << id << " is not a registered instruction";
@@ -1401,6 +1561,14 @@ TypedExpression ParserImpl::MakeConstantExpression(uint32_t id) {
   }
 
   auto source = GetSourceForInst(inst);
+  return MakeConstantExpressionForSpirvConstant(source, original_ast_type,
+                                                spirv_const);
+}
+
+TypedExpression ParserImpl::MakeConstantExpressionForSpirvConstant(
+    Source source,
+    type::Type* original_ast_type,
+    const spvtools::opt::analysis::Constant* spirv_const) {
   auto* ast_type = original_ast_type->UnwrapIfNeeded();
 
   // TODO(dneto): Note: NullConstant for int, uint, float map to a regular 0.
@@ -1464,8 +1632,7 @@ TypedExpression ParserImpl::MakeConstantExpression(uint32_t id) {
   if (spirv_null_const != nullptr) {
     return {original_ast_type, MakeNullValue(original_ast_type)};
   }
-  Fail() << "Unhandled constant type " << inst->type_id() << " for value ID "
-         << id;
+  Fail() << "Unhandled constant type " << original_ast_type->type_name();
   return {};
 }
 
@@ -2240,6 +2407,10 @@ const spvtools::opt::Instruction* ParserImpl::GetInstructionForTest(
     uint32_t id) const {
   return def_use_mgr_ ? def_use_mgr_->GetDef(id) : nullptr;
 }
+
+WorkgroupSizeInfo::WorkgroupSizeInfo() = default;
+
+WorkgroupSizeInfo::~WorkgroupSizeInfo() = default;
 
 }  // namespace spirv
 }  // namespace reader
