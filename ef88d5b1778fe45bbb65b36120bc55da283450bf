@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03d12ec6_973df2cf",
+        "filename": "samples/main.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-17T14:57:14Z",
+      "side": 1,
+      "message": "I think we can just exit here? If we\u0027ve hit an internal compiler error, I don\u0027t think there is anything the samples app can do to recover is there?",
+      "revId": "ef88d5b1778fe45bbb65b36120bc55da283450bf",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c07fc772_107693b9",
+        "filename": "src/ast/module.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-17T14:57:14Z",
+      "side": 1,
+      "message": "Should we push a diagnostic for \"unknown global declaration type: \u003cfoo\u003e\"?",
+      "revId": "ef88d5b1778fe45bbb65b36120bc55da283450bf",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ced7782_222921df",
+        "filename": "src/ast/module.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-17T14:57:14Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "ef88d5b1778fe45bbb65b36120bc55da283450bf",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08850fa5_24125de4",
+        "filename": "src/test_main.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-17T14:57:14Z",
+      "side": 1,
+      "message": "Is there something we can do to fail the test if the tests were built in release mode?",
+      "revId": "ef88d5b1778fe45bbb65b36120bc55da283450bf",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "363de3de_a4441cc3",
+        "filename": "src/transform/hlsl.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-17T14:57:14Z",
+      "side": 1,
+      "message": "Should this have a return? Otherwise we\u0027re going to keep going in release, no?",
+      "revId": "ef88d5b1778fe45bbb65b36120bc55da283450bf",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c7c708e_8b90d6b0",
+        "filename": "src/validator/validator_impl.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-17T14:57:14Z",
+      "side": 1,
+      "message": "Return false?",
+      "revId": "ef88d5b1778fe45bbb65b36120bc55da283450bf",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "479906b6_576e088b",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2413,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-17T14:57:14Z",
+      "side": 1,
+      "message": "Should this be returning false?",
+      "revId": "ef88d5b1778fe45bbb65b36120bc55da283450bf",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3c58f76_962bea37",
+        "filename": "src/writer/wgsl/generator_impl.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-17T14:57:14Z",
+      "side": 1,
+      "message": "return?",
+      "revId": "ef88d5b1778fe45bbb65b36120bc55da283450bf",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
