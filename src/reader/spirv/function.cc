@@ -58,6 +58,7 @@
 #include "src/ast/unary_op_expression.h"
 #include "src/ast/variable.h"
 #include "src/ast/variable_decl_statement.h"
+#include "src/ast/workgroup_decoration.h"
 #include "src/reader/spirv/construct.h"
 #include "src/reader/spirv/fail_stream.h"
 #include "src/reader/spirv/parser_impl.h"
@@ -948,6 +949,13 @@ bool FunctionEmitter::ParseFunctionDeclaration(FunctionDeclaration* decl) {
   ast::FunctionDecorationList decos;
   if (ep_info_ != nullptr) {
     decos.emplace_back(create<ast::StageDecoration>(Source{}, ep_info_->stage));
+    if (ep_info_->stage == ast::PipelineStage::kCompute) {
+      auto& size = ep_info_->workgroup_size;
+      if (size.x != 0 && size.y != 0 && size.z != 0) {
+        decos.emplace_back(
+            create<ast::WorkgroupDecoration>(Source{}, size.x, size.y, size.z));
+      }
+    }
   }
 
   decl->name = name;
@@ -2003,6 +2011,9 @@ bool FunctionEmitter::EmitFunctionVariables() {
       constructor =
           parser_impl_.MakeConstantExpression(inst.GetSingleWordInOperand(1))
               .expr;
+      if (!constructor) {
+        return false;
+      }
     }
     auto* var = parser_impl_.MakeVariable(
         inst.result_id(), ast::StorageClass::kFunction, var_store_type, false,
@@ -2074,8 +2085,7 @@ TypedExpression FunctionEmitter::MakeExpression(uint32_t id) {
     singly_used_values_.erase(id);
     return expr;
   }
-  const auto* spirv_constant = constant_mgr_->FindDeclaredConstant(id);
-  if (spirv_constant) {
+  if (parser_impl_.CanMakeConstantExpression(id)) {
     return parser_impl_.MakeConstantExpression(id);
   }
   const auto* inst = def_use_mgr_->GetDef(id);
