@@ -3,6 +3,57 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3800bcd3_2a066fa1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-17T15:46:46Z",
+      "side": 1,
+      "message": "nit: HLSL-style -\u003e WGSL-style",
+      "revId": "cb390dba0517737137fb37221195299dda37fa5e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6cc2edd_63a8afd6",
+        "filename": "docs/spirv-input-output-variables.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-17T15:46:46Z",
+      "side": 1,
+      "message": "nit: s/like in HLSL/similar to HLSL/ ?  (Just in case we deviate from HLSL, want to make it clear we aren\u0027t strictly following HLSL)",
+      "revId": "cb390dba0517737137fb37221195299dda37fa5e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74d87202_d2611f41",
+        "filename": "docs/spirv-input-output-variables.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-17T15:46:46Z",
+      "side": 1,
+      "message": "For both these points, should they mention something like `or in structs passed as the entry point argument` ? Or something that mentions they can be in the param list or in a struct?",
+      "revId": "cb390dba0517737137fb37221195299dda37fa5e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a47f51f4_70430ef2",
         "filename": "docs/spirv-input-output-variables.md",
         "patchSetId": 6
@@ -54,6 +105,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "922a84f5_236bc213",
+        "filename": "docs/spirv-input-output-variables.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-17T15:46:46Z",
+      "side": 1,
+      "message": "The change was accepted so just `A translation scheme from SPIR-V to WGSL is as follows:`",
+      "revId": "cb390dba0517737137fb37221195299dda37fa5e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d4759f88_8eff0866",
         "filename": "docs/spirv-input-output-variables.md",
         "patchSetId": 6
@@ -88,6 +156,91 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2443cb34_363096b8",
+        "filename": "docs/spirv-input-output-variables.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-17T15:46:46Z",
+      "side": 1,
+      "message": "Is there any concern that the additional copying will have noticeable perf? I\u0027d assume not since these are mostly small bits of data?",
+      "revId": "cb390dba0517737137fb37221195299dda37fa5e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4d5bfbb_92396892",
+        "filename": "docs/spirv-input-output-variables.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-17T15:46:46Z",
+      "side": 1,
+      "message": "If you used fenced code blocks I think you can get syntax highlighting here:\n\n```glsl\n..\n```",
+      "revId": "cb390dba0517737137fb37221195299dda37fa5e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d562cb5_0ef5994e",
+        "filename": "docs/spirv-input-output-variables.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-17T15:46:46Z",
+      "side": 1,
+      "message": "(WGSL formats pretty well as `groovy`, heh)",
+      "revId": "cb390dba0517737137fb37221195299dda37fa5e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a6840db_d97db4ee",
+        "filename": "docs/spirv-input-output-variables.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-17T15:46:46Z",
+      "side": 1,
+      "message": "Why not call it `main` to match the original entry point name?",
+      "revId": "cb390dba0517737137fb37221195299dda37fa5e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00ffb809_cd8d3143",
+        "filename": "docs/spirv-input-output-variables.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-17T15:46:46Z",
+      "side": 1,
+      "message": "Do we need to worry about DemoteToHelper? Does it have the same semantics?",
+      "revId": "cb390dba0517737137fb37221195299dda37fa5e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7e78e9c5_e3b67d49",
         "filename": "docs/spirv-input-output-variables.md",
         "patchSetId": 6
@@ -99,6 +252,40 @@
       "writtenOn": "2021-02-17T15:31:39Z",
       "side": 1,
       "message": "I expect you\u0027ll have to break down struct inputs. Certainly for the builtins at least.",
+      "revId": "cb390dba0517737137fb37221195299dda37fa5e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35291d44_716bcff2",
+        "filename": "docs/spirv-input-output-variables.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-17T15:46:46Z",
+      "side": 1,
+      "message": "nit: s/ot/to",
+      "revId": "cb390dba0517737137fb37221195299dda37fa5e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "766c93e6_beb9ed54",
+        "filename": "docs/spirv-input-output-variables.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-17T15:46:46Z",
+      "side": 1,
+      "message": "nit: s/will automatically/will be automatically\n\nWhen you say \u0027by the system\u0027 which system do you mean, like, they should be injecting the initializer here, or WebGPU will do it before calling the shader?",
       "revId": "cb390dba0517737137fb37221195299dda37fa5e",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
