@@ -18,6 +18,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "436597d7_d7865658",
+        "filename": "samples/main.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-17T16:58:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03d12ec6_973df2cf",
+      "revId": "ef88d5b1778fe45bbb65b36120bc55da283450bf",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c07fc772_107693b9",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-02-17T14:57:14Z",
       "side": 1,
       "message": "Should we push a diagnostic for \"unknown global declaration type: \u003cfoo\u003e\"?",
+      "revId": "ef88d5b1778fe45bbb65b36120bc55da283450bf",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7154865c_eac36257",
+        "filename": "src/ast/module.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-17T16:58:15Z",
+      "side": 1,
+      "message": "We don\u0027t currently have a way of querying the actual type (would be nice though!)\nAdded a static string instead.",
+      "parentUuid": "c07fc772_107693b9",
       "revId": "ef88d5b1778fe45bbb65b36120bc55da283450bf",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -52,6 +88,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4311130_4426b53a",
+        "filename": "src/ast/module.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-17T16:58:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ced7782_222921df",
+      "revId": "ef88d5b1778fe45bbb65b36120bc55da283450bf",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "08850fa5_24125de4",
@@ -65,6 +119,24 @@
       "writtenOn": "2021-02-17T14:57:14Z",
       "side": 1,
       "message": "Is there something we can do to fail the test if the tests were built in release mode?",
+      "revId": "ef88d5b1778fe45bbb65b36120bc55da283450bf",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab227a3c_f4d7108e",
+        "filename": "src/test_main.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-17T16:58:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08850fa5_24125de4",
       "revId": "ef88d5b1778fe45bbb65b36120bc55da283450bf",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -86,6 +158,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "08d05d58_e6597a33",
+        "filename": "src/transform/hlsl.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-17T16:58:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "363de3de_a4441cc3",
+      "revId": "ef88d5b1778fe45bbb65b36120bc55da283450bf",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5c7c708e_8b90d6b0",
@@ -99,6 +189,24 @@
       "writtenOn": "2021-02-17T14:57:14Z",
       "side": 1,
       "message": "Return false?",
+      "revId": "ef88d5b1778fe45bbb65b36120bc55da283450bf",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "285a5ff7_dfcc7c1f",
+        "filename": "src/validator/validator_impl.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-17T16:58:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c7c708e_8b90d6b0",
       "revId": "ef88d5b1778fe45bbb65b36120bc55da283450bf",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -120,6 +228,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c907e486_db3408a8",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2413,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-17T16:58:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "479906b6_576e088b",
+      "revId": "ef88d5b1778fe45bbb65b36120bc55da283450bf",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d3c58f76_962bea37",
@@ -133,6 +259,24 @@
       "writtenOn": "2021-02-17T14:57:14Z",
       "side": 1,
       "message": "return?",
+      "revId": "ef88d5b1778fe45bbb65b36120bc55da283450bf",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "212b7a90_ac3ee940",
+        "filename": "src/writer/wgsl/generator_impl.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-17T16:58:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3c58f76_962bea37",
       "revId": "ef88d5b1778fe45bbb65b36120bc55da283450bf",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
