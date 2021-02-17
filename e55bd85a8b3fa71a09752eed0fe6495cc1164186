@@ -69,6 +69,24 @@
       "message": "nit: 2021",
       "revId": "e55bd85a8b3fa71a09752eed0fe6495cc1164186",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7ab14b8_84d0b0f8",
+        "filename": "src/utils/unique_vector.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-17T12:45:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4ad8a3b_b0b3587e",
+      "revId": "e55bd85a8b3fa71a09752eed0fe6495cc1164186",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
