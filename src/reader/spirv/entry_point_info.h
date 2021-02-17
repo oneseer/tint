@@ -23,12 +23,25 @@ namespace tint {
 namespace reader {
 namespace spirv {
 
+/// The size of an integer-coordinate grid, in the x, y, and z dimensions.
+struct GridSize {
+  uint32_t x = 0;
+  uint32_t y = 0;
+  uint32_t z = 0;
+};
+
 /// Entry point information for a function
 struct EntryPointInfo {
   /// The entry point name
   std::string name;
   /// The entry point stage
   ast::PipelineStage stage = ast::PipelineStage::kNone;
+
+  /// If this is a compute shader, this is the workgroup size in the x, y,
+  /// and z dimensions set via LocalSize, or via the composite value
+  /// decorated as the WorkgroupSize BuiltIn.  The WorkgroupSize builtin
+  /// takes priority.
+  GridSize workgroup_size;
 };
 
 }  // namespace spirv
