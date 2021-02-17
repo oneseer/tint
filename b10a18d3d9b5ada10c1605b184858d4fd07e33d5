@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66c4b3ea_19e2f7c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-02-17T22:14:32Z",
+      "side": 1,
+      "message": "I filed https://github.com/gpuweb/gpuweb/issues/1442 to generalize WGSL to allow specialization.\nFor now it falls back to use the default values of WorkgroupSize",
+      "revId": "b10a18d3d9b5ada10c1605b184858d4fd07e33d5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
