@@ -13,7 +13,7 @@ vars = {
   'googletest_revision': 'b7d472f1225c5a64943821d8483fecb469d3f382',
   'gpuweb_cts_revision': 'dea8ed8c2bbcac4155fd5e7fb0ed2200b93043d2',
   'spirv_headers_revision': 'bcf55210f13a4fa3c3d0963b509ff1070e434c79',
-  'spirv_tools_revision': '4f498774db5250c05fbdd8f24912ab2938401c00',
+  'spirv_tools_revision': 'edb8399b0ff374595911e9d69002e504c24ad937',
   'testing_revision': '2691851e49de541c3fe42fa8692ddcdee938162f',
 }
 
