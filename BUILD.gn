@@ -846,7 +846,6 @@ source_set("tint_unittests_core_src") {
     "src/scope_stack_test.cc",
     "src/symbol_table_test.cc",
     "src/symbol_test.cc",
-    "src/test_main.cc",
     "src/traits_test.cc",
     "src/transform/bound_array_accessors_test.cc",
     "src/transform/emit_vertex_point_size_test.cc",
@@ -906,6 +905,9 @@ source_set("tint_unittests_core_src") {
   if (build_with_chromium) {
     configs -= [ "//build/config/compiler:chromium_code" ]
     configs += [ "//build/config/compiler:no_chromium_code" ]
+  } else {
+    # chromium provides its own test main
+    sources += [ "src/test_main.cc" ]
   }
 
   testonly = true
