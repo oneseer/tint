@@ -18,6 +18,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c403c4d9_66ceb123",
+        "filename": "BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 887,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-18T14:47:54Z",
+      "side": 1,
+      "message": "Not building for mac was an oversight. Good spot. Done.",
+      "parentUuid": "efdf9138_75e9a478",
+      "revId": "4174e5d578d5182414e255a0037edeee9247e37a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eef96d80_08d039fe",
@@ -35,6 +53,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "597b28e4_ba971bfe",
+        "filename": "src/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 514,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-18T14:47:54Z",
+      "side": 1,
+      "message": "tmpfile_posix. Done.",
+      "parentUuid": "eef96d80_08d039fe",
+      "revId": "4174e5d578d5182414e255a0037edeee9247e37a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6e1a31cf_d0ce0954",
@@ -48,6 +84,24 @@
       "writtenOn": "2021-02-18T14:20:49Z",
       "side": 1,
       "message": "This should be in the util namespace",
+      "revId": "4174e5d578d5182414e255a0037edeee9247e37a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cf8e9d6_9c333db9",
+        "filename": "src/utils/tmpfile.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-18T14:47:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e1a31cf_d0ce0954",
       "revId": "4174e5d578d5182414e255a0037edeee9247e37a",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
