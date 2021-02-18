@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dda2287c_b818500e",
+        "filename": "src/reader/wgsl/lexer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-18T21:29:29Z",
+      "side": 1,
+      "message": "Lexer has to have file content in order to parse... the content.\nNot sure if the assert is that valuable - it\u0027ll explode either way.\nI\u0027d also have to write some hacks in order to evaluate the assert() before dereferencing in the initializer.",
+      "parentUuid": "b26a1c52_8a829286",
+      "revId": "85381ead196d9feda98fbe3f552b73a58b89442c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f8570cfa_9a92c430",
         "filename": "src/source.h",
         "patchSetId": 2
