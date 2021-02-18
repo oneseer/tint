@@ -16,6 +16,24 @@
       "message": "This seems unused?",
       "revId": "b1780f665527492b7b8f8e455ed0a52a66915cb6",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "529c3eb4_03c279f1",
+        "filename": "src/utils/command_windows.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-18T15:22:55Z",
+      "side": 1,
+      "message": "Yup, thanks. Had already fixed this once:\nhttps://dawn-review.googlesource.com/c/tint/+/41942/1..4\n\nAnd then overwrote the change by switching machines. Sigh.",
+      "parentUuid": "30b2a36d_b3a176a6",
+      "revId": "b1780f665527492b7b8f8e455ed0a52a66915cb6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
