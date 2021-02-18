@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3dab73b_8a9d4218",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000032
+      },
+      "writtenOn": "2021-02-18T21:14:55Z",
+      "side": 1,
+      "message": "LGTM to my knowledge",
+      "revId": "85381ead196d9feda98fbe3f552b73a58b89442c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8570cfa_9a92c430",
+        "filename": "src/source.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000032
+      },
+      "writtenOn": "2021-02-18T21:14:55Z",
+      "side": 1,
+      "message": "we might want to roll our own std::string_view eventually if we don\u0027t want to store the content twice.",
+      "range": {
+        "startLine": 42,
+        "startChar": 2,
+        "endLine": 43,
+        "endChar": 41
+      },
+      "revId": "85381ead196d9feda98fbe3f552b73a58b89442c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
