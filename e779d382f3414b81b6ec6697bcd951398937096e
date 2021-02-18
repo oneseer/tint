@@ -34,6 +34,57 @@
       "parentUuid": "360763c0_5d9f8c3d",
       "revId": "e779d382f3414b81b6ec6697bcd951398937096e",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be192459_a3641f50",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-18T14:30:24Z",
+      "side": 1,
+      "message": "@cwallex, is {vpc}s_6_0 the right level for the HLSL we\u0027re generating or should it be lower?",
+      "revId": "e779d382f3414b81b6ec6697bcd951398937096e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa064fef_511eabfa",
+        "filename": "src/writer/hlsl/test_helper.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-18T14:30:24Z",
+      "side": 1,
+      "message": "The inspector has a `std::vector\u003cEntryPoint\u003e GetEntryPoints();` method, can that be used here?",
+      "revId": "e779d382f3414b81b6ec6697bcd951398937096e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0f386b7_868b16cc",
+        "filename": "src/writer/hlsl/test_helper.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-18T14:30:24Z",
+      "side": 1,
+      "message": "@cwallez, are we level 6.0 in HLSL world?",
+      "revId": "e779d382f3414b81b6ec6697bcd951398937096e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
