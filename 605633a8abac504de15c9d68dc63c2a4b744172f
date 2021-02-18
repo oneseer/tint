@@ -16,6 +16,23 @@
       "message": "LGTM",
       "revId": "605633a8abac504de15c9d68dc63c2a4b744172f",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a879d3f_1012f35d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-18T20:00:10Z",
+      "side": 1,
+      "message": "Confirmed locally this fixes Chromium",
+      "revId": "605633a8abac504de15c9d68dc63c2a4b744172f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
