@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5af1a3ba_2c3013f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-18T19:21:39Z",
+      "side": 1,
+      "message": "Maybe. Not entirely sure what the benefit is in this case.\n\nTo be honest I really want to kill this filth with fire. It all stems from a Source::File being created and not being owned by the diagnostic list. I\u0027m probably going to have to rework the Source interface so this doesn\u0027t need to be passed around as raw pointers.",
+      "parentUuid": "0c514e6a_0c47d74d",
+      "revId": "b08876978743f8f5e6d69042934111f4c1765e73",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c0299009_fd1258a9",
         "filename": "BUILD.gn",
         "patchSetId": 3
@@ -31,6 +49,30 @@
       "writtenOn": "2021-02-18T19:07:39Z",
       "side": 1,
       "message": "What about changing something here instead?",
+      "range": {
+        "startLine": 765,
+        "startChar": 0,
+        "endLine": 771,
+        "endChar": 1
+      },
+      "revId": "b08876978743f8f5e6d69042934111f4c1765e73",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03dab01f_04962cc6",
+        "filename": "BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 771,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-18T19:21:39Z",
+      "side": 1,
+      "message": "Better?",
+      "parentUuid": "c0299009_fd1258a9",
       "range": {
         "startLine": 765,
         "startChar": 0,
