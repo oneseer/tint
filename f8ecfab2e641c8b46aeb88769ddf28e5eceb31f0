@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1d55eb0_14e51c6a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-18T20:39:58Z",
+      "side": 1,
+      "message": "Thank you for this!",
+      "revId": "f8ecfab2e641c8b46aeb88769ddf28e5eceb31f0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8e77374_e0719133",
+        "filename": "src/inspector/inspector.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-18T20:39:58Z",
+      "side": 1,
+      "message": "nit: you might need a \n\n  return ResourceBinding::TextureDimension::kNone;\n\nhere for compilers that aren\u0027t so hot on their control flow.",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 85,
+        "endChar": 1
+      },
+      "revId": "f8ecfab2e641c8b46aeb88769ddf28e5eceb31f0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
