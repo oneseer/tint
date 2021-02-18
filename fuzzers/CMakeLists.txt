@@ -70,3 +70,11 @@ endif()
 if (${TINT_BUILD_WGSL_READER} AND ${TINT_BUILD_WGSL_WRITER})
   add_tint_fuzzer(tint_ast_clone_fuzzer)
 endif()
+
+if (${TINT_BUILD_SPIRV_TOOLS_FUZZER})
+  add_tint_fuzzer(tint_spirv_tools_fuzzer)
+  target_include_directories(tint_spirv_tools_fuzzer PRIVATE
+          ${spirv-tools_SOURCE_DIR}
+          ${spirv-tools_BINARY_DIR})
+  target_compile_definitions(tint_spirv_tools_fuzzer PUBLIC CUSTOM_MUTATOR)
+endif()
