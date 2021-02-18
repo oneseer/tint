@@ -13,6 +13,7 @@
 // limitations under the License.
 
 #include "fuzzers/tint_common_fuzzer.h"
+#include "src/diagnostic/formatter.h"
 
 #include <memory>
 #include <string>
@@ -72,12 +73,14 @@ int CommonFuzzer::Run(const uint8_t* data, size_t size) {
   }
 
   if (!program.IsValid()) {
-    return 0;
+    errors_ = diag::Formatter().format(program.Diagnostics());
+    return 1;
   }
 
   Validator v;
   if (!v.Validate(&program)) {
-    return 0;
+    errors_ = v.error();
+    return 1;
   }
 
   if (inspector_enabled_) {
@@ -85,59 +88,69 @@ int CommonFuzzer::Run(const uint8_t* data, size_t size) {
 
     auto entry_points = inspector.GetEntryPoints();
     if (inspector.has_error()) {
-      return 0;
+      errors_ = inspector.error();
+      return 1;
     }
 
     for (auto& ep : entry_points) {
       auto remapped_name = inspector.GetRemappedNameForEntryPoint(ep.name);
       if (inspector.has_error()) {
-        return 0;
+        errors_ = inspector.error();
+        return 1;
       }
 
       auto constant_ids = inspector.GetConstantIDs();
       if (inspector.has_error()) {
-        return 0;
+        errors_ = inspector.error();
+        return 1;
       }
 
       auto uniform_bindings =
           inspector.GetUniformBufferResourceBindings(ep.name);
       if (inspector.has_error()) {
-        return 0;
+        errors_ = inspector.error();
+        return 1;
       }
 
       auto storage_bindings =
           inspector.GetStorageBufferResourceBindings(ep.name);
       if (inspector.has_error()) {
-        return 0;
+        errors_ = inspector.error();
+        return 1;
       }
 
       auto readonly_bindings =
           inspector.GetReadOnlyStorageBufferResourceBindings(ep.name);
       if (inspector.has_error()) {
-        return 0;
+        errors_ = inspector.error();
+        return 1;
       }
 
       auto sampler_bindings = inspector.GetSamplerResourceBindings(ep.name);
       if (inspector.has_error()) {
-        return 0;
+        errors_ = inspector.error();
+        return 1;
       }
 
       auto comparison_sampler_bindings =
           inspector.GetComparisonSamplerResourceBindings(ep.name);
       if (inspector.has_error()) {
-        return 0;
+        errors_ = inspector.error();
+        return 1;
       }
 
       auto sampled_texture_bindings =
           inspector.GetSampledTextureResourceBindings(ep.name);
       if (inspector.has_error()) {
-        return 0;
+        errors_ = inspector.error();
+        return 1;
       }
 
       auto multisampled_texture_bindings =
           inspector.GetMultisampledTextureResourceBindings(ep.name);
       if (inspector.has_error()) {
-        return 0;
+        errors_ = inspector.error();
+        return 1;
       }
     }
   }
@@ -145,44 +158,50 @@ int CommonFuzzer::Run(const uint8_t* data, size_t size) {
   if (transform_manager_) {
     auto out = transform_manager_->Run(&program);
     if (!out.program.IsValid()) {
-      return 0;
+      errors_ = diag::Formatter().format(out.program.Diagnostics());
+      return 1;
     }
 
     program = std::move(out.program);
   }
 
-  std::unique_ptr<writer::Writer> writer;
-
   switch (output_) {
     case OutputFormat::kWGSL:
 #if TINT_BUILD_WGSL_WRITER
-      writer = std::make_unique<writer::wgsl::Generator>(&program);
+      writer_ = std::make_unique<writer::wgsl::Generator>(&program);
 #endif  // TINT_BUILD_WGSL_WRITER
       break;
     case OutputFormat::kSpv:
 #if TINT_BUILD_SPV_WRITER
-      writer = std::make_unique<writer::spirv::Generator>(&program);
+      writer_ = std::make_unique<writer::spirv::Generator>(&program);
 #endif  // TINT_BUILD_SPV_WRITER
       break;
     case OutputFormat::kHLSL:
 #if TINT_BUILD_HLSL_WRITER
-      writer = std::make_unique<writer::hlsl::Generator>(&program);
+      writer_ = std::make_unique<writer::hlsl::Generator>(&program);
 #endif  // TINT_BUILD_HLSL_WRITER
       break;
     case OutputFormat::kMSL:
 #if TINT_BUILD_MSL_WRITER
-      writer = std::make_unique<writer::msl::Generator>(&program);
+      writer_ = std::make_unique<writer::msl::Generator>(&program);
 #endif  // TINT_BUILD_MSL_WRITER
       break;
     case OutputFormat::kNone:
       break;
   }
 
-  if (writer) {
-    writer->Generate();
+  if (writer_) {
+    if (!writer_->Generate()) {
+      errors_ = writer_->error();
+      return 1;
+    }
   }
 
   return 0;
+}
+
+const writer::Writer* CommonFuzzer::GetWriter() const {
+  return writer_.get();
 }
 
 }  // namespace fuzzers
