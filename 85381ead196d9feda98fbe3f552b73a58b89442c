@@ -35,6 +35,23 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd4c4b6c_492a6ccc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-18T21:34:18Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "85381ead196d9feda98fbe3f552b73a58b89442c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b26a1c52_8a829286",
@@ -66,6 +83,24 @@
       "side": 1,
       "message": "Lexer has to have file content in order to parse... the content.\nNot sure if the assert is that valuable - it\u0027ll explode either way.\nI\u0027d also have to write some hacks in order to evaluate the assert() before dereferencing in the initializer.",
       "parentUuid": "b26a1c52_8a829286",
+      "revId": "85381ead196d9feda98fbe3f552b73a58b89442c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf609453_0974d104",
+        "filename": "src/reader/wgsl/lexer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-18T21:34:18Z",
+      "side": 1,
+      "message": "fair enough, skip this suggestion.",
+      "parentUuid": "dda2287c_b818500e",
       "revId": "85381ead196d9feda98fbe3f552b73a58b89442c",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
