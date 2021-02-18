@@ -16,6 +16,10 @@ function(tint_spvtools_compile_options TARGET)
   # We'll use the optimizer for its nice SPIR-V in-memory representation
   target_link_libraries(${TARGET} SPIRV-Tools-opt SPIRV-Tools)
 
+  if (${TINT_BUILD_SPIRV_TOOLS_FUZZER})
+    target_link_libraries(${TARGET} SPIRV-Tools-fuzz)
+  endif()
+
   # We'll be cheating: using internal interfaces to the SPIRV-Tools
   # optimizer.
   target_include_directories(${TARGET} PRIVATE
