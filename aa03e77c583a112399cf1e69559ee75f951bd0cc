@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e479576_011fe8a9",
+        "filename": "BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 889,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-18T14:26:36Z",
+      "side": 1,
+      "message": "osx?",
+      "revId": "aa03e77c583a112399cf1e69559ee75f951bd0cc",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef9bb34b_d2e28d1f",
+        "filename": "BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 890,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-18T14:26:36Z",
+      "side": 1,
+      "message": "command_unix ?",
+      "revId": "aa03e77c583a112399cf1e69559ee75f951bd0cc",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "334ee6f5_928af923",
+        "filename": "src/utils/command.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-18T14:26:36Z",
+      "side": 1,
+      "message": "namespace utils?",
+      "revId": "aa03e77c583a112399cf1e69559ee75f951bd0cc",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efb2e216_d7d1cee5",
+        "filename": "src/utils/command.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-18T14:26:36Z",
+      "side": 1,
+      "message": "nit: const std::string\u0026 input?",
+      "revId": "aa03e77c583a112399cf1e69559ee75f951bd0cc",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87e1dc7e_02c01908",
+        "filename": "src/utils/command_linux.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-18T14:26:36Z",
+      "side": 1,
+      "message": "Any reason to leave this in File and not just move up to the anonymous namespace?",
+      "revId": "aa03e77c583a112399cf1e69559ee75f951bd0cc",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
