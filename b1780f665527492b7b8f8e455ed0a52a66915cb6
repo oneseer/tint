@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30b2a36d_b3a176a6",
+        "filename": "src/utils/command_windows.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-18T15:11:40Z",
+      "side": 1,
+      "message": "This seems unused?",
+      "revId": "b1780f665527492b7b8f8e455ed0a52a66915cb6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
