@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efdf9138_75e9a478",
+        "filename": "BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 887,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-18T14:20:49Z",
+      "side": 1,
+      "message": "Does this mean that OSX won\u0027t be built with GN, but the cmake uses UNIX so it will?",
+      "revId": "4174e5d578d5182414e255a0037edeee9247e37a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eef96d80_08d039fe",
+        "filename": "src/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 514,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-18T14:20:49Z",
+      "side": 1,
+      "message": "Should this be `tmpfile_linux` or `tmpfile_unix`?",
+      "revId": "4174e5d578d5182414e255a0037edeee9247e37a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e1a31cf_d0ce0954",
+        "filename": "src/utils/tmpfile.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-18T14:20:49Z",
+      "side": 1,
+      "message": "This should be in the util namespace",
+      "revId": "4174e5d578d5182414e255a0037edeee9247e37a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
