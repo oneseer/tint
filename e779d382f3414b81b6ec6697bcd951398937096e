@@ -53,6 +53,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc53ff0e_13b01ac5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-18T14:51:43Z",
+      "side": 1,
+      "message": "The version of DXC installed on my machine reports no versions less than 6_0.\nHLSL is supposed to be backwards compatible, so we should be able to verify 5_1 shaders. There is the risk of false positives (the emitted shader contains 6+ features), but I\u0027m not sure what I can do about that.",
+      "parentUuid": "be192459_a3641f50",
+      "revId": "e779d382f3414b81b6ec6697bcd951398937096e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fa064fef_511eabfa",
@@ -66,6 +84,24 @@
       "writtenOn": "2021-02-18T14:30:24Z",
       "side": 1,
       "message": "The inspector has a `std::vector\u003cEntryPoint\u003e GetEntryPoints();` method, can that be used here?",
+      "revId": "e779d382f3414b81b6ec6697bcd951398937096e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd5e6434_497c3f4b",
+        "filename": "src/writer/hlsl/test_helper.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-18T14:51:43Z",
+      "side": 1,
+      "message": "Would involve pulling in the inspector. Seems excessive given that this the functionality is achieved with two lines.",
+      "parentUuid": "fa064fef_511eabfa",
       "revId": "e779d382f3414b81b6ec6697bcd951398937096e",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -101,6 +137,24 @@
       "side": 1,
       "message": "We are 5_1 for base WebGPU.",
       "parentUuid": "f0f386b7_868b16cc",
+      "revId": "e779d382f3414b81b6ec6697bcd951398937096e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9df33a69_721788d4",
+        "filename": "src/writer/hlsl/test_helper.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-18T14:51:43Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a50db0a5_92bc100c",
       "revId": "e779d382f3414b81b6ec6697bcd951398937096e",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
