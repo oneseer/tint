@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "360763c0_5d9f8c3d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002266
+      },
+      "writtenOn": "2021-02-18T14:07:41Z",
+      "side": 1,
+      "message": "I\u0027m concerned that this is optional. That means test failures aren\u0027t deterministic. Will the bots guaranteed to run this?",
+      "revId": "e779d382f3414b81b6ec6697bcd951398937096e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
