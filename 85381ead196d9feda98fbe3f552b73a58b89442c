@@ -18,6 +18,40 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "07f7daca_0988ddbf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-18T21:25:31Z",
+      "side": 1,
+      "message": "lgtm w/ suggestion",
+      "revId": "85381ead196d9feda98fbe3f552b73a58b89442c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b26a1c52_8a829286",
+        "filename": "src/reader/wgsl/lexer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-18T21:25:31Z",
+      "side": 1,
+      "message": "Can content be null? if so this could be an issue. It looks like no, so maybe we need an assert to check?",
+      "revId": "85381ead196d9feda98fbe3f552b73a58b89442c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f8570cfa_9a92c430",
