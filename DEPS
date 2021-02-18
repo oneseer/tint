@@ -12,8 +12,8 @@ vars = {
   'cpplint_revision': '305ac8725a166ed42e3f5dd3f80d6de2cf840ef1',
   'googletest_revision': 'f3ef7e173fd0853069f16c4b5afc7e80a350604b',
   'gpuweb_cts_revision': 'd836e71f29a606a428c6dca9a205fd61fa7a4ed8',
-  'spirv_headers_revision': '75b30a659c8a4979104986652c54cc421fc51129',
-  'spirv_tools_revision': 'cfa1dadb1e62312655531de3cb97cecb0b21a737',
+  'spirv_headers_revision': 'bcf55210f13a4fa3c3d0963b509ff1070e434c79',
+  'spirv_tools_revision': 'edb8399b0ff374595911e9d69002e504c24ad937',
   'testing_revision': '2691851e49de541c3fe42fa8692ddcdee938162f',
 }
 
