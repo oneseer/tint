@@ -39,6 +39,30 @@
       },
       "revId": "85381ead196d9feda98fbe3f552b73a58b89442c",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1a706c2_7a2c3a53",
+        "filename": "src/source.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-18T21:20:54Z",
+      "side": 1,
+      "message": "Ack. I think that\u0027s a drop in the ocean in terms of memory optimization we can do. Baby steps.",
+      "parentUuid": "f8570cfa_9a92c430",
+      "range": {
+        "startLine": 42,
+        "startChar": 2,
+        "endLine": 43,
+        "endChar": 41
+      },
+      "revId": "85381ead196d9feda98fbe3f552b73a58b89442c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
