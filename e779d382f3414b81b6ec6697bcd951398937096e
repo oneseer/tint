@@ -16,6 +16,24 @@
       "message": "I\u0027m concerned that this is optional. That means test failures aren\u0027t deterministic. Will the bots guaranteed to run this?",
       "revId": "e779d382f3414b81b6ec6697bcd951398937096e",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c0ca48d_0fd3fd06",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-18T14:13:18Z",
+      "side": 1,
+      "message": "\u003e I\u0027m concerned that this is optional. That means test failures aren\u0027t deterministic.\n\nYes, it bothers me too.\nI\u0027ll likely end up adding a command line flag to the tint unittests to enable this verification, and fail if the program isn\u0027t found on path.\n\n\u003e Will the bots guaranteed to run this?\n\nThat\u0027s the plan.\nI need to investigate how to get DXC and the MSL compiler onto the CQ bots.\ncwallez has some experience about putting binary files in bucket that CQ bots have access to. I need to follow up with him.",
+      "parentUuid": "360763c0_5d9f8c3d",
+      "revId": "e779d382f3414b81b6ec6697bcd951398937096e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
