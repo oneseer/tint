@@ -85,6 +85,24 @@
       "message": "@cwallez, are we level 6.0 in HLSL world?",
       "revId": "e779d382f3414b81b6ec6697bcd951398937096e",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a50db0a5_92bc100c",
+        "filename": "src/writer/hlsl/test_helper.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2021-02-18T14:33:48Z",
+      "side": 1,
+      "message": "We are 5_1 for base WebGPU.",
+      "parentUuid": "f0f386b7_868b16cc",
+      "revId": "e779d382f3414b81b6ec6697bcd951398937096e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
