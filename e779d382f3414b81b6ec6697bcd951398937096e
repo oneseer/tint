@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "279fb29e_0a943831",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-18T15:13:24Z",
+      "side": 1,
+      "message": "`dxc.exe, a command-line tool that can compile HLSL programs for shader model 6.0 or higher`\n\nDoh, @cwallez, what does this mean for WebGPU? Do we have to use FXC instead of DXC?",
+      "parentUuid": "dc53ff0e_13b01ac5",
+      "revId": "e779d382f3414b81b6ec6697bcd951398937096e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fa064fef_511eabfa",
         "filename": "src/writer/hlsl/test_helper.cc",
         "patchSetId": 3
