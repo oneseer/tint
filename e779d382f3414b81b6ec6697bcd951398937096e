@@ -91,6 +91,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2d6222b5_00136855",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2021-02-18T15:15:38Z",
+      "side": 1,
+      "message": "We have to use FXC in some places anyway because not all drivers understand DXIL and only FXC can produce DXBC. It should be fine to test 5_1 through 6_0 as a proxy since 6_0 only adds more functions and types AFAIK.",
+      "parentUuid": "279fb29e_0a943831",
+      "revId": "e779d382f3414b81b6ec6697bcd951398937096e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fa064fef_511eabfa",
         "filename": "src/writer/hlsl/test_helper.cc",
         "patchSetId": 3
