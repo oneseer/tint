@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "485724a8_c8d71920",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 904,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-18T16:00:21Z",
+      "side": 1,
+      "message": "So, we set the swizzle above, but if this has a `level_arg` we re-write the swizzle? Why not just set it correctly above?",
+      "revId": "95e6c063083279da7cf1e0c03754058009d3341c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
