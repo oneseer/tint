@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "77d3ef81_f9e12bdb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-18T16:12:00Z",
+      "side": 1,
+      "message": "lgtm w/ added comment",
+      "revId": "95e6c063083279da7cf1e0c03754058009d3341c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "485724a8_c8d71920",
@@ -32,6 +49,24 @@
       "side": 1,
       "message": "It adds complexity to everything above just for inserting a dummy variable.\n\n\u003e So, we set the swizzle above, but if this has a `level_arg` we re-write the swizzle? \n\nNot quite, we only construct a swizzle if there previously wasn\u0027t a swizzle set. If you don\u0027t have a swizzle set, then the expression evaluates to the whole variable, which will be one element larger than expected.",
       "parentUuid": "485724a8_c8d71920",
+      "revId": "95e6c063083279da7cf1e0c03754058009d3341c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68615171_5239f7a4",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 904,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-18T16:12:00Z",
+      "side": 1,
+      "message": "Can you put the last half of that sentence here in a comment as I wouldn\u0027t have caught that. If I was paying more attention I would have caught the swizzle.empty, heh.",
+      "parentUuid": "a6ffc4f8_582eafd0",
       "revId": "95e6c063083279da7cf1e0c03754058009d3341c",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
