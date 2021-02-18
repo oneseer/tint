@@ -18,6 +18,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e8b7a7c_a655541f",
+        "filename": "BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 889,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-18T14:49:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e479576_011fe8a9",
+      "revId": "aa03e77c583a112399cf1e69559ee75f951bd0cc",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ef9bb34b_d2e28d1f",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-02-18T14:26:36Z",
       "side": 1,
       "message": "command_unix ?",
+      "revId": "aa03e77c583a112399cf1e69559ee75f951bd0cc",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51a09130_41b54faa",
+        "filename": "BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 890,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-18T14:49:23Z",
+      "side": 1,
+      "message": "posix. Done",
+      "parentUuid": "ef9bb34b_d2e28d1f",
       "revId": "aa03e77c583a112399cf1e69559ee75f951bd0cc",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -52,6 +88,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "52e99f9a_25c24b69",
+        "filename": "src/utils/command.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-18T14:49:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "334ee6f5_928af923",
+      "revId": "aa03e77c583a112399cf1e69559ee75f951bd0cc",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "efb2e216_d7d1cee5",
@@ -69,6 +123,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbfc8663_1c7294ef",
+        "filename": "src/utils/command.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-18T14:49:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "efb2e216_d7d1cee5",
+      "revId": "aa03e77c583a112399cf1e69559ee75f951bd0cc",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "87e1dc7e_02c01908",
@@ -82,6 +154,24 @@
       "writtenOn": "2021-02-18T14:26:36Z",
       "side": 1,
       "message": "Any reason to leave this in File and not just move up to the anonymous namespace?",
+      "revId": "aa03e77c583a112399cf1e69559ee75f951bd0cc",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b82e5d0_78432c3f",
+        "filename": "src/utils/command_linux.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-18T14:49:23Z",
+      "side": 1,
+      "message": "It\u0027s private scope, so I see no reason for polluting the whole file\u0027s scope with it.",
+      "parentUuid": "87e1dc7e_02c01908",
       "revId": "aa03e77c583a112399cf1e69559ee75f951bd0cc",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
