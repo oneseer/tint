@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "122f8601_13e0a8d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-18T15:29:46Z",
+      "side": 1,
+      "message": "\u003e error: \u0027tmpnam\u0027 is deprecated\n\nSigh. Lets try again...",
+      "revId": "bdbffaecf6db569bde55d47c63457352b1f892f2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
