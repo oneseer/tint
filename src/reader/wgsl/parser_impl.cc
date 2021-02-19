@@ -3162,6 +3162,10 @@ T ParserImpl::expect_lt_gt_block(const std::string& use, F&& body) {
 template <typename F, typename T>
 T ParserImpl::sync(Token::Type tok, F&& body) {
   if (sync_depth_ >= kMaxSyncDepth) {
+    // We've hit a maximum parser recursive depth. We can't call into body(),
+    // so we can't make forward progress. Add and error, and flag we're
+    // desynchronized.
+    synchronized_ = false;
     return add_error(peek(), "maximum parser recursive depth reached");
   }
 
