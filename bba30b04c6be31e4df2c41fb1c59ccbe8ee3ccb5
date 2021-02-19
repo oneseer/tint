@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d7aae40_7e2b9d43",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-02-19T22:07:31Z",
+      "side": 1,
+      "message": "Updated patchset coming up.",
+      "revId": "bba30b04c6be31e4df2c41fb1c59ccbe8ee3ccb5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "76376e7b_6032b121",
@@ -14,6 +31,47 @@
       "writtenOn": "2021-02-18T13:50:48Z",
       "side": 1,
       "message": "You could drop this if you\u0027ve validated the SPIR-V.",
+      "revId": "bba30b04c6be31e4df2c41fb1c59ccbe8ee3ccb5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e7c617e_aa0f787e",
+        "filename": "src/reader/spirv/parser_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 728,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-02-19T22:07:31Z",
+      "side": 1,
+      "message": "It could be OpConstantNull. Which would be dumb, but I think it passes current SPIRV-Tools validation.\nI\u0027ll add a comment about this.",
+      "parentUuid": "76376e7b_6032b121",
+      "revId": "bba30b04c6be31e4df2c41fb1c59ccbe8ee3ccb5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92eaab13_5c25cf05",
+        "filename": "src/reader/spirv/parser_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 730,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-02-19T22:07:31Z",
+      "side": 1,
+      "message": "Can remove this check for 3 components since that\u0027s validated.",
+      "range": {
+        "startLine": 730,
+        "startChar": 6,
+        "endLine": 730,
+        "endChar": 43
+      },
       "revId": "bba30b04c6be31e4df2c41fb1c59ccbe8ee3ccb5",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -37,6 +95,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8b3c958a_9513893c",
+        "filename": "src/reader/spirv/parser_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 745,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-02-19T22:07:31Z",
+      "side": 1,
+      "message": "yes.  I\u0027ll note that.",
+      "parentUuid": "7dd2aa44_c3e2f2d6",
+      "revId": "bba30b04c6be31e4df2c41fb1c59ccbe8ee3ccb5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "422c13f4_63151af7",
         "filename": "src/reader/spirv/parser_impl.h",
         "patchSetId": 3
@@ -48,6 +124,24 @@
       "writtenOn": "2021-02-18T13:50:48Z",
       "side": 1,
       "message": "OpConstantComposite (and OpSpecConstantComposite) requires that the top level members match the types of the element. So all three elements must be of the same type.\n\n```\nResult Type must be a composite type, whose top-level members/elements/components/columns have the same type as the types of the Constituents. The ordering must be the same between the top-level types in Result Type and the Constituents.\n```",
+      "revId": "bba30b04c6be31e4df2c41fb1c59ccbe8ee3ccb5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6493e4b_385ff5e4",
+        "filename": "src/reader/spirv/parser_impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-02-19T22:07:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "422c13f4_63151af7",
       "revId": "bba30b04c6be31e4df2c41fb1c59ccbe8ee3ccb5",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -65,6 +159,24 @@
       "writtenOn": "2021-02-18T13:50:48Z",
       "side": 1,
       "message": "Worth a test with a mix of OpConstant and OpSpecConstant as the elements.",
+      "revId": "bba30b04c6be31e4df2c41fb1c59ccbe8ee3ccb5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c00d2b6_4223da4f",
+        "filename": "src/reader/spirv/parser_impl_function_decl_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-02-19T22:07:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5977d5a7_8adbc9b6",
       "revId": "bba30b04c6be31e4df2c41fb1c59ccbe8ee3ccb5",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
