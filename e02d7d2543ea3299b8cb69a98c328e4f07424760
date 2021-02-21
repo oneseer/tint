@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d064877_1c090879",
+        "filename": "docs/style_guide.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-21T19:30:58Z",
+      "side": 1,
+      "message": "How does one use exceptions for RTTI? Is this \u0027for\u0027 supposed to be \u0027or\u0027?\n\nMight be worth mentioning we have our own dynamic_cast with Castable:\n\n  Do not use RTTI. Use [tint::Castable::As\u003cT\u003e()](https://source.chromium.org/chromium/chromium/src/+/master:third_party/tint/src/src/castable.h) for dynamic down-casting.",
+      "range": {
+        "startLine": 13,
+        "startChar": 28,
+        "endLine": 13,
+        "endChar": 31
+      },
+      "revId": "e02d7d2543ea3299b8cb69a98c328e4f07424760",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9297899b_44f3ab68",
+        "filename": "docs/style_guide.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-21T19:30:58Z",
+      "side": 1,
+      "message": "[a diagnostic](https://source.chromium.org/chromium/chromium/src/+/master:third_party/tint/src/src/diagnostic/diagnostic.h)",
+      "range": {
+        "startLine": 15,
+        "startChar": 45,
+        "endLine": 15,
+        "endChar": 57
+      },
+      "revId": "e02d7d2543ea3299b8cb69a98c328e4f07424760",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3198e1a_7b38517d",
+        "filename": "docs/style_guide.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-21T19:30:58Z",
+      "side": 1,
+      "message": "Code that should not be reachable should call the [`TINT_UNREACHABLE()`](https://source.chromium.org/chromium/chromium/src/+/master:third_party/tint/src/src/debug.h) macro, and other internal error conditions should call the [`TINT_ICE()`](https://source.chromium.org/chromium/chromium/src/+/master:third_party/tint/src/src/debug.h) macro.",
+      "revId": "e02d7d2543ea3299b8cb69a98c328e4f07424760",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0557b94b_bf4f82b9",
+        "filename": "docs/style_guide.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-21T19:30:58Z",
+      "side": 1,
+      "message": "Does it? The CMakeLists.txt file claims C++14, and that\u0027s what I\u0027ve been assuming.\n\nhttps://source.chromium.org/chromium/chromium/src/+/master:third_party/tint/src/CMakeLists.txt;l\u003d21;bpv\u003d0;bpt\u003d0",
+      "range": {
+        "startLine": 24,
+        "startChar": 14,
+        "endLine": 24,
+        "endChar": 19
+      },
+      "revId": "e02d7d2543ea3299b8cb69a98c328e4f07424760",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb093b1a_89bc00db",
+        "filename": "docs/style_guide.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-21T19:30:58Z",
+      "side": 1,
+      "message": "I believe the CQ bots only test against Chromium\u0027s Clang. I frequently locally test against gcc 9, MSVC 2019.\nI don\u0027t think its unreasonable to expect these three to work. Would be nice if we could get presubmits to check all three.",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 62
+      },
+      "revId": "e02d7d2543ea3299b8cb69a98c328e4f07424760",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
