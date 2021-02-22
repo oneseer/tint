@@ -176,6 +176,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d6431149_0366cb19",
+        "filename": "docs/style_guide.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-02-22T22:38:21Z",
+      "side": 1,
+      "message": "s/redability/readability/",
+      "range": {
+        "startLine": 43,
+        "startChar": 36,
+        "endLine": 43,
+        "endChar": 46
+      },
+      "revId": "e02d7d2543ea3299b8cb69a98c328e4f07424760",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "efa8f1b2_917aa66e",
         "filename": "docs/style_guide.md",
         "patchSetId": 3
