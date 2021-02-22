@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dba68b81_d89134b4",
+        "filename": "docs/style_guide.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-22T15:50:27Z",
+      "side": 1,
+      "message": "`git cl upload` also runs the linter",
+      "revId": "e02d7d2543ea3299b8cb69a98c328e4f07424760",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7d064877_1c090879",
         "filename": "docs/style_guide.md",
         "patchSetId": 3
@@ -89,6 +106,53 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bf4d5a62_afa88509",
+        "filename": "docs/style_guide.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-22T15:50:27Z",
+      "side": 1,
+      "message": "C++14 is what we\u0027re current set too as that\u0027s where Chromium is.",
+      "parentUuid": "0557b94b_bf4f82b9",
+      "range": {
+        "startLine": 24,
+        "startChar": 14,
+        "endLine": 24,
+        "endChar": 19
+      },
+      "revId": "e02d7d2543ea3299b8cb69a98c328e4f07424760",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6de9929b_11196a1c",
+        "filename": "docs/style_guide.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-22T15:50:27Z",
+      "side": 1,
+      "message": "I\u0027m not sure if I\u0027d make this claim. It would be better to say that Tint uses the Chromium build system and will stay synchronized with that system.\n\nIf you want to support old compilers you\u0027re going to have to setup a second set of bots outside of the chromium CQ as the CQ can only build with what Chromium builds with. (Also why we have no gcc bots)",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 66
+      },
+      "revId": "e02d7d2543ea3299b8cb69a98c328e4f07424760",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "eb093b1a_89bc00db",
         "filename": "docs/style_guide.md",
         "patchSetId": 3
@@ -105,6 +169,30 @@
         "startChar": 0,
         "endLine": 34,
         "endChar": 62
+      },
+      "revId": "e02d7d2543ea3299b8cb69a98c328e4f07424760",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efa8f1b2_917aa66e",
+        "filename": "docs/style_guide.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-22T15:50:27Z",
+      "side": 1,
+      "message": "\u003e Found empty line(s) at the end of the file\n\nPlease fix.",
+      "parentUuid": "00c37551_5b005572",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 0
       },
       "revId": "e02d7d2543ea3299b8cb69a98c328e4f07424760",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
