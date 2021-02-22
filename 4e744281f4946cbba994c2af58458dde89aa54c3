@@ -528,6 +528,24 @@
       "parentUuid": "13a25724_2a0f4ea7",
       "revId": "4e744281f4946cbba994c2af58458dde89aa54c3",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26ac6d68_cba89f5f",
+        "filename": "docs/arch.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-22T16:23:49Z",
+      "side": 1,
+      "message": "If that\u0027s the case, you should update the transforms as some of the `Run` methods state:\n\n```\n  /// @note Users of Tint should register the transform with transform manager\n  /// and invoke its Run(), instead of directly calling the transform\u0027s Run().\n  /// Calling Run() directly does not perform program state cleanup operations\n```",
+      "parentUuid": "b7fb8763_adbaa07c",
+      "revId": "4e744281f4946cbba994c2af58458dde89aa54c3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
