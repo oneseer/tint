@@ -493,5 +493,13 @@ TEST_F(IntrinsicTableTest, OverloadOrderByMatchingParameter) {
 )");
 }
 
+TEST_F(IntrinsicTableTest, MismatchNoArguments) {
+  for (int i = 0; i < static_cast<int>(IntrinsicType::kCount); i++) {
+    auto intrinsic = static_cast<IntrinsicType>(i);
+    auto result = table->Lookup(*this, intrinsic, {}, Source{});
+    ASSERT_TRUE(result.diagnostics.contains_errors());
+  }
+}
+
 }  // namespace
 }  // namespace tint

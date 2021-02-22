@@ -107,6 +107,8 @@ enum class IntrinsicType {
   kUnpack2x16Snorm,
   kUnpack2x16Unorm,
   kUnpack2x16Float,
+
+  kCount,
 };
 
 /// @returns the name of the intrinsic function type. The spelling, including
