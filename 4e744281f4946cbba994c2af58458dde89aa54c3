@@ -510,6 +510,24 @@
       "parentUuid": "b05a5938_77f09e51",
       "revId": "4e744281f4946cbba994c2af58458dde89aa54c3",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7fb8763_adbaa07c",
+        "filename": "docs/arch.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-22T16:21:17Z",
+      "side": 1,
+      "message": "\u003e Sorry, listing that type determiner will have run. I don\u0027t really care who runs it, just that I know, if I create 2 transforms and put them in the transform manager that the 2nd transform will have fully setup types.\n\n\nAdded a sentence to make this explicit.\n\n\u003e Even if transform manager is just a transform, it\u0027s still how transforms should be run and we should talk about it.\n\nThat\u0027s the bit I\u0027m no longer sure about. I don\u0027t see a clear reason why we do need to run through a transform::Manager with the current state of the code. If, at a later date, we find a reason why running with a Manager is required, then we shall update this document.",
+      "parentUuid": "13a25724_2a0f4ea7",
+      "revId": "4e744281f4946cbba994c2af58458dde89aa54c3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
