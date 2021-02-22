@@ -52,6 +52,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b9aa566_0890fcf5",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3315,
+      "author": {
+        "id": 1002271
+      },
+      "writtenOn": "2021-02-22T19:43:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5649d1a5_6fbaa651",
+      "revId": "c17525f69bf70db6c8b23f66a7c9f7dacad43c33",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6af74a42_37948f5d",
@@ -65,6 +83,24 @@
       "writtenOn": "2021-02-16T21:16:57Z",
       "side": 1,
       "message": "ditto for these",
+      "revId": "c17525f69bf70db6c8b23f66a7c9f7dacad43c33",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2500f216_458d26cf",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3339,
+      "author": {
+        "id": 1002271
+      },
+      "writtenOn": "2021-02-22T19:43:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6af74a42_37948f5d",
       "revId": "c17525f69bf70db6c8b23f66a7c9f7dacad43c33",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -86,6 +122,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "09c196c9_fbc83e0b",
+        "filename": "test/accessor_chains.wgsl",
+        "patchSetId": 6
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1002271
+      },
+      "writtenOn": "2021-02-22T19:43:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b6cc7a64_feaddb7a",
+      "revId": "c17525f69bf70db6c8b23f66a7c9f7dacad43c33",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8d0855ac_a4879a35",
@@ -99,6 +153,24 @@
       "writtenOn": "2021-02-16T21:16:57Z",
       "side": 1,
       "message": "nit: s/set/group",
+      "revId": "c17525f69bf70db6c8b23f66a7c9f7dacad43c33",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27ba0dc8_0241bc71",
+        "filename": "test/matrix_addition.wgsl",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1002271
+      },
+      "writtenOn": "2021-02-22T19:43:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d0855ac_a4879a35",
       "revId": "c17525f69bf70db6c8b23f66a7c9f7dacad43c33",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
