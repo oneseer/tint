@@ -546,6 +546,24 @@
       "parentUuid": "b7fb8763_adbaa07c",
       "revId": "4e744281f4946cbba994c2af58458dde89aa54c3",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29a09a99_4a5901aa",
+        "filename": "docs/arch.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-22T16:25:23Z",
+      "side": 1,
+      "message": "Yes. I intend to soon, along with pulling the side-band info into a separate output.",
+      "parentUuid": "26ac6d68_cba89f5f",
+      "revId": "4e744281f4946cbba994c2af58458dde89aa54c3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
