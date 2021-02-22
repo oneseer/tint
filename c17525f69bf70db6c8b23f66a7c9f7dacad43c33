@@ -35,6 +35,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba2f78bd_bd6b8347",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002271
+      },
+      "writtenOn": "2021-02-22T20:30:00Z",
+      "side": 1,
+      "message": "Hi Dan, I just summarized the discussion here: https://bugs.chromium.org/p/tint/issues/detail?id\u003d514. Let me know if this accurately captures the situation.",
+      "parentUuid": "bd75129c_36731cd5",
+      "revId": "c17525f69bf70db6c8b23f66a7c9f7dacad43c33",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5649d1a5_6fbaa651",
