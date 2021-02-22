@@ -33,6 +33,7 @@ const char* str(IntrinsicType i) {
   /// including case.
   switch (i) {
     case IntrinsicType::kNone:
+    case IntrinsicType::kCount:
       return "<not-an-intrinsic>";
     case IntrinsicType::kAbs:
       return "abs";
