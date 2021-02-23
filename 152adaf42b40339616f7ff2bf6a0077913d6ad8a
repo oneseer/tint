@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "152adaf42b40339616f7ff2bf6a0077913d6ad8a",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cef6aae_d1c696de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-02-23T21:04:29Z",
+      "side": 1,
+      "message": "Suprisingly this doesn\u0027t break any of the dawn tests, which kinda make sense in retrospect, since 1D array was never defined in the API, so it is unlikely anything would depend on it.",
+      "revId": "152adaf42b40339616f7ff2bf6a0077913d6ad8a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
