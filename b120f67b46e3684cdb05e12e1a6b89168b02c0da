@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2dac66d3_216d106e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-23T21:47:00Z",
+      "side": 1,
+      "message": "This title is a bit misleading. Maybe `Error if a callable ident is not found in a call expression` ?\n\nWas initially confused that this was making un-called functions illegal.",
+      "revId": "b120f67b46e3684cdb05e12e1a6b89168b02c0da",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f17d5359_b8fd2018",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-23T21:47:00Z",
+      "side": 1,
+      "message": "Maybe expand this to make the solution clearer?\n\n`The identifiers used in call expressions will be handled through the DetermineCallExpression, identifiers that are used outside a call expression, but match a function or intrinsic name, will now generate an error instead of silently passing type determination without any semantic information attached.`",
+      "revId": "b120f67b46e3684cdb05e12e1a6b89168b02c0da",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efb7dcf7_9a7db5e9",
+        "filename": "src/semantic/intrinsic.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-23T21:47:00Z",
+      "side": 1,
+      "message": "Maybe `kLastIntrinsicMarker` as Count could reasonably be considered an intrinsic name.",
+      "revId": "b120f67b46e3684cdb05e12e1a6b89168b02c0da",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
