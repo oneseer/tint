@@ -22,28 +22,36 @@
 
 namespace tint {
 
-/// Helper macro to instantiate the ClassID for `CLASS`.
-#define TINT_INSTANTIATE_CLASS_ID(CLASS) \
-  template <>                            \
-  const char ::tint::ClassID::Unique<CLASS>::token = 0
+class ClassID;
+
+/// Helper macro to instantiate the TypeInfo<T> template for `CLASS`.
+#define TINT_INSTANTIATE_CLASS_ID(CLASS)                \
+  template <>                                           \
+  const tint::ClassID tint::TypeInfo<CLASS>::class_id { \
+    tint::ClassID::New()                                \
+  }
+
+/// TypeInfo holds type information for the type T.
+/// TINT_INSTANTIATE_CLASS_ID() must be defined in a .cpp file for each type
+/// `T`.
+template <typename T>
+struct TypeInfo {
+  static const ClassID class_id;
+};
 
 /// ClassID represents a unique, comparable identifier for a C++ type.
 class ClassID {
- private:
-  /// Helper template that holds a single static field, which is used by Of()
-  /// to obtain a unique identifier by taking the field's address.
-  template <typename T>
-  struct Unique {
-    static const char token;
-  };
-
  public:
+  /// @returns a new and unique ClassID
+  static ClassID New() {
+    static uintptr_t next(0);
+    return ClassID(next++);
+  }
+
   /// @returns the unique ClassID for the type T.
   template <typename T>
   static ClassID Of() {
-    // Take the address of a static variable to produce a unique identifier for
-    // the type T.
-    return ClassID{reinterpret_cast<uintptr_t>(&Unique<T>::token)};
+    return TypeInfo<T>::class_id;
   }
 
   /// Equality operator
