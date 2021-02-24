@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cf0ee0f_4b65448d",
+        "filename": "src/validator/validator_function_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-24T21:38:20Z",
+      "side": 0,
+      "message": "These can no longer be reached as the type determiner errors out.",
+      "revId": "eb496d0a4d516615c9d544a6eaf7d4bc80958bc3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
