@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "74b72fb4_fb0360ce",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-02-25T19:02:12Z",
+      "side": 1,
+      "message": "Reading this I\u0027m confused. If the root is a pointer then there has to be a load somewhere to produce the composite value, and then a composite extract from it.\nI\u0027ll have to see what the implementation is doing.",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 11
+      },
+      "revId": "c17525f69bf70db6c8b23f66a7c9f7dacad43c33",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "fda17303_d8d2279c",
@@ -55,6 +78,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9a5f1a26_62b3ffd9",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-02-25T19:02:12Z",
+      "side": 1,
+      "message": "The code is already covered in cases like this.\nThis comment is extra noise.  This is better tracked by an issue, especially since either moving to C++17 or adding a dependency on Abseil would be a big deal for the project (and limit current deployability).",
+      "range": {
+        "startLine": 315,
+        "startChar": 0,
+        "endLine": 317,
+        "endChar": 26
+      },
+      "revId": "c17525f69bf70db6c8b23f66a7c9f7dacad43c33",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5649d1a5_6fbaa651",
         "filename": "src/writer/spirv/builder.cc",
         "patchSetId": 6
@@ -83,6 +129,24 @@
       "writtenOn": "2021-02-22T19:43:15Z",
       "side": 1,
       "message": "Done",
+      "parentUuid": "5649d1a5_6fbaa651",
+      "revId": "c17525f69bf70db6c8b23f66a7c9f7dacad43c33",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97ae5581_7e3f4245",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3315,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-02-25T19:02:12Z",
+      "side": 1,
+      "message": "Better: generate a diagnostic and return 0.",
       "parentUuid": "5649d1a5_6fbaa651",
       "revId": "c17525f69bf70db6c8b23f66a7c9f7dacad43c33",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
@@ -119,6 +183,299 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "6af74a42_37948f5d",
+      "revId": "c17525f69bf70db6c8b23f66a7c9f7dacad43c33",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0bf838d_1ebd0ba5",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3339,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-02-25T19:02:12Z",
+      "side": 1,
+      "message": "Agreed: generate a diagnostic and return 0.",
+      "parentUuid": "6af74a42_37948f5d",
+      "revId": "c17525f69bf70db6c8b23f66a7c9f7dacad43c33",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db7771a1_2819ec28",
+        "filename": "src/writer/spirv/builder.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-02-25T19:02:12Z",
+      "side": 1,
+      "message": "Pre-existing issue:  Suggest saying:\n\nContains information for generating nested WGSL accessor expressions, both\nMemberAccessor and ArrayAccessor.\nIn SPIR-V, these will map to both pointer-based expressions,\nand composite value decompositions.",
+      "range": {
+        "startLine": 73,
+        "startChar": 42,
+        "endLine": 73,
+        "endChar": 57
+      },
+      "revId": "c17525f69bf70db6c8b23f66a7c9f7dacad43c33",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ccd842e1_f009bb93",
+        "filename": "src/writer/spirv/builder.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-02-25T19:02:12Z",
+      "side": 1,
+      "message": "I\u0027m surprised this is the distinction we need.\nI would have thought that the pointer vs. non-pointer was the key difference.\n\nIt may also be worth mentioning that VectorExtractDynamic may be generated from a WGSL ArrayAccessorExpression. But that is a single-index case that is handled internally (at least in the old code).  It is probably worth mentioning here to give a complete picture.",
+      "revId": "c17525f69bf70db6c8b23f66a7c9f7dacad43c33",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e47e5035_5b436315",
+        "filename": "src/writer/spirv/builder.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-02-25T19:02:12Z",
+      "side": 1,
+      "message": "This isn\u0027t a \"type\" in either SPIR-V or WGSL.\nI\u0027d recommend using \"kind\" instead, so this would be IndexKind",
+      "range": {
+        "startLine": 87,
+        "startChar": 15,
+        "endLine": 87,
+        "endChar": 24
+      },
+      "revId": "c17525f69bf70db6c8b23f66a7c9f7dacad43c33",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af6575ae_aecafbeb",
+        "filename": "src/writer/spirv/builder.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-02-25T19:02:12Z",
+      "side": 1,
+      "message": "I would rename this to \"kind\" to match IndexKind.",
+      "range": {
+        "startLine": 97,
+        "startChar": 22,
+        "endLine": 97,
+        "endChar": 26
+      },
+      "revId": "c17525f69bf70db6c8b23f66a7c9f7dacad43c33",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46c2ab75_348cbe10",
+        "filename": "src/writer/spirv/builder.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-02-25T19:02:12Z",
+      "side": 1,
+      "message": "\"evaluate\"",
+      "range": {
+        "startLine": 104,
+        "startChar": 70,
+        "endLine": 104,
+        "endChar": 78
+      },
+      "revId": "c17525f69bf70db6c8b23f66a7c9f7dacad43c33",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f7c9423_64a1c31a",
+        "filename": "src/writer/spirv/builder.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-02-25T19:02:12Z",
+      "side": 1,
+      "message": "Is the name right?  It\u0027s returning an index type, not an AST type or SPIR-V type.\n\nAlso, what does \"next\" mean in this context?  I guess it means the kind you would get after you append the next index to the chain.",
+      "range": {
+        "startLine": 111,
+        "startChar": 0,
+        "endLine": 113,
+        "endChar": 77
+      },
+      "revId": "c17525f69bf70db6c8b23f66a7c9f7dacad43c33",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eddb0992_b3d6cb78",
+        "filename": "src/writer/spirv/builder.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-02-25T19:02:12Z",
+      "side": 1,
+      "message": "Needs a method comment.",
+      "revId": "c17525f69bf70db6c8b23f66a7c9f7dacad43c33",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a0d5360_0767e16e",
+        "filename": "src/writer/spirv/builder.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-02-25T19:02:12Z",
+      "side": 1,
+      "message": "Needs a method comment.",
+      "revId": "c17525f69bf70db6c8b23f66a7c9f7dacad43c33",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "292237bb_9e4c9da4",
+        "filename": "src/writer/spirv/builder.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 597,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-02-25T19:02:12Z",
+      "side": 1,
+      "message": "I\u0027d probably drop the \"pointer\" part here because that\u0027s implied by SPIR-V variables.\n\n// Generates a new function-scope variable, and a store of the given `value_id`\n// into the variable, at the current point in the program.  Returns the ID of the\n// variable.",
+      "range": {
+        "startLine": 597,
+        "startChar": 32,
+        "endLine": 597,
+        "endChar": 39
+      },
+      "revId": "c17525f69bf70db6c8b23f66a7c9f7dacad43c33",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58698cf6_2120b9de",
+        "filename": "src/writer/spirv/builder.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 616,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-02-25T19:02:12Z",
+      "side": 1,
+      "message": "s/type/kind/ through the method name, result type and comment.",
+      "revId": "c17525f69bf70db6c8b23f66a7c9f7dacad43c33",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbb4b6b1_278ca8f8",
+        "filename": "src/writer/spirv/builder.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 622,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-02-25T19:02:12Z",
+      "side": 1,
+      "message": "A vector can only contain scalars (in both SPIR-V and WGSL).  So I\u0027m confused why this would be an interruption rather than forcibly at the end.",
+      "range": {
+        "startLine": 621,
+        "startChar": 0,
+        "endLine": 622,
+        "endChar": 67
+      },
+      "revId": "c17525f69bf70db6c8b23f66a7c9f7dacad43c33",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f9f1672_229e3288",
+        "filename": "src/writer/spirv/builder.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 660,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-02-25T19:02:12Z",
+      "side": 1,
+      "message": "It maps to an IndexType (IndexKind), not an ID.",
+      "range": {
+        "startLine": 660,
+        "startChar": 24,
+        "endLine": 660,
+        "endChar": 39
+      },
+      "revId": "c17525f69bf70db6c8b23f66a7c9f7dacad43c33",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4eada8f3_8e7e1a29",
+        "filename": "src/writer/spirv/builder.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 660,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-02-25T19:02:12Z",
+      "side": 1,
+      "message": "If it\u0027s always a value type in the AST, then that\u0027s a bug in type determination.\nPlan of record is describe at https://github.com/gpuweb/gpuweb/pull/1368, where most primitively, the type of a \u0027var\u0027 variable reference is pointer-to-the-store-type (in the right storage class).",
+      "range": {
+        "startLine": 659,
+        "startChar": 33,
+        "endLine": 660,
+        "endChar": 15
+      },
       "revId": "c17525f69bf70db6c8b23f66a7c9f7dacad43c33",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },

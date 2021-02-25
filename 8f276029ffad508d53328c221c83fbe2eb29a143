@@ -16,6 +16,23 @@
       "message": "Bug looks good, thank you. I\u0027d like @dneto to finish his review on the SPIR-V parts of this before we land. It makes more stuff work then before so I think this is the right thing to do at the moment, we may have to re-visit later depending on the ptr/ref discussion happening in the community group.",
       "revId": "8f276029ffad508d53328c221c83fbe2eb29a143",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6850634_1aa6fa40",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-02-25T19:02:12Z",
+      "side": 1,
+      "message": "Sorry for the delay.\nI\u0027ve read through the header change thoroughly.  It confused me because it wasn\u0027t what I had expected.  I\u0027m sending now because there is some actionable feedback (like replacing \"type\" by \"kind\") but I\u0027m not finished revieweing.",
+      "revId": "8f276029ffad508d53328c221c83fbe2eb29a143",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
