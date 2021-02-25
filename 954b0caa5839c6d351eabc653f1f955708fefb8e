@@ -24,6 +24,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "9eaa5479_f2486660",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-25T20:40:07Z",
+      "side": 1,
+      "message": "It is, but we haven\u0027t applied it everywhere, so for the matrix conversion in the linked bug the `metal::` is missing. Instead of trying to track down all the places we\u0027re missing `metal::` it seems simpler to just bring it into scope. (This also matches how I see most metal shaders written in that they have a using statement at the top.",
+      "parentUuid": "8157d0fb_7dc3320e",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 38
+      },
+      "revId": "954b0caa5839c6d351eabc653f1f955708fefb8e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "c7ef5527_26de57f3",
