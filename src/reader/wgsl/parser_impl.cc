@@ -1617,6 +1617,13 @@ Maybe<ast::VariableDeclStatement*> ParserImpl::variable_stmt() {
       return add_error(peek(), "missing constructor for variable declaration");
 
     constructor = constructor_expr.value;
+
+    if (auto sce = constructor->As<ast::ScalarConstructorExpression>()) {
+      if (sce->literal()->type() != decl->type) {
+        return add_error(
+            peek(), "constructor expression type does not match variable type");
+      }
+    }
   }
 
   auto* var =
