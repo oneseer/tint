@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0229921f_c19bb1a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2021-02-25T13:13:33Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "7accc85cc0377a72be7c6c2410c833b82ed1f32c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d3c4977_d792dad4",
+        "filename": "src/castable.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2021-02-25T13:13:33Z",
+      "side": 1,
+      "message": "Isn\u0027t the reinterpret_cast still going to be done in at static initialization here? If the linux cmake build is happy then I think it\u0027s ok.",
+      "revId": "7accc85cc0377a72be7c6c2410c833b82ed1f32c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
