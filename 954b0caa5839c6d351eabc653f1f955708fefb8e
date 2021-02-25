@@ -48,6 +48,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1510b53_4a7b83ae",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-25T20:43:32Z",
+      "side": 1,
+      "message": "I\u0027m slightly concerned that this will cause collisions with user-symbols vs metal namespace symbols when we want to disable the renamer (debugger case).\n\nI guess we can solve this if / when this becomes a problem.",
+      "parentUuid": "9eaa5479_f2486660",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 38
+      },
+      "revId": "954b0caa5839c6d351eabc653f1f955708fefb8e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "c7ef5527_26de57f3",
