@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8dfc559b_b5df473e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-25T14:13:43Z",
+      "side": 1,
+      "message": "Bug looks good, thank you. I\u0027d like @dneto to finish his review on the SPIR-V parts of this before we land. It makes more stuff work then before so I think this is the right thing to do at the moment, we may have to re-visit later depending on the ptr/ref discussion happening in the community group.",
+      "revId": "8f276029ffad508d53328c221c83fbe2eb29a143",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
