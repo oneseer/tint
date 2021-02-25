@@ -72,6 +72,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "c428f3f2_a6e2f0cf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-25T20:46:34Z",
+      "side": 1,
+      "message": "So, I don\u0027t think you should be able to disable this part of the namer. There are two things namer should do, renamings and mangling.\n\nIn the mangle case, the output looks nothing like the input. We\u0027re stopping user strings moving through the system.\n\nIn the first case, we rename things like `main` to `tint_main` in metal for safety. The namer will have to have a list (which it does now) to rename things like `double` to the safe words. So, we should always do the collision renaming, even in the \u0027unsafe\u0027 namer. The safety is from user injected strings.",
+      "parentUuid": "a1510b53_4a7b83ae",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 38
+      },
+      "revId": "954b0caa5839c6d351eabc653f1f955708fefb8e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "c7ef5527_26de57f3",
