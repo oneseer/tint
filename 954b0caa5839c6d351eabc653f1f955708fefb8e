@@ -98,6 +98,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "080f634e_80ef3a95",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-25T20:50:27Z",
+      "side": 1,
+      "message": "If that\u0027s the case, then the battle to preserve names for debug info has been lost. I\u0027m not saying this is a bad thing - just that we probably should rule name-preservation as being a feature consideration.\nStill +2.",
+      "parentUuid": "c428f3f2_a6e2f0cf",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 38
+      },
+      "revId": "954b0caa5839c6d351eabc653f1f955708fefb8e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "c7ef5527_26de57f3",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
