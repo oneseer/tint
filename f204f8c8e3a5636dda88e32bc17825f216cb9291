@@ -68,6 +68,24 @@
       "message": "So, usually the question is, can we do this so we support both paths? Then we can roll Dawn and start converting the old usages. Makes the code messier in the short term but keeps things running.",
       "revId": "f204f8c8e3a5636dda88e32bc17825f216cb9291",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82079fbe_5864fa68",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-02-25T15:47:08Z",
+      "side": 1,
+      "message": "I think all that needs to be done to support both paths is adding 1D with levels. So breaking this up into two patches is relatively straight forward, patch #1 adds 1D w/ levels, which can be rolled into Dawn. Once all of the non-level usages are removed, a second patch can be landed to remove them.\n\nI am going to abandon this patch and create a new one that adds 1D w/ levels.",
+      "parentUuid": "93b940b1_c8e6c032",
+      "revId": "f204f8c8e3a5636dda88e32bc17825f216cb9291",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
