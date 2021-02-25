@@ -51,6 +51,23 @@
       "parentUuid": "c29fc793_9e07057b",
       "revId": "f204f8c8e3a5636dda88e32bc17825f216cb9291",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93b940b1_c8e6c032",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-25T15:29:17Z",
+      "side": 1,
+      "message": "So, usually the question is, can we do this so we support both paths? Then we can roll Dawn and start converting the old usages. Makes the code messier in the short term but keeps things running.",
+      "revId": "f204f8c8e3a5636dda88e32bc17825f216cb9291",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
