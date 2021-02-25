@@ -14,6 +14,8 @@
 
 #include "src/reader/wgsl/parser.h"
 
+#include <string>
+
 #include "gtest/gtest.h"
 
 #include "src/ast/module.h"
@@ -64,6 +66,32 @@ fn main() ->  {  // missing return type
               ^
 
 )");
+}
+
+TEST_F(ParserTest, HandlesMismatchedTypeScalarConstructor) {
+  Source::File good("good.wgsl", R"(
+[[stage(vertex)]]
+fn main() -> void {
+var u : u32 = 0u;
+return;
+})");
+
+  Source::File bad("bad.wgsl", R"(
+[[stage(vertex)]]
+fn main() -> void {
+var u : u32 = 0;
+return;
+})");
+
+  auto program = Parse(&good);
+  auto errs = diag::Formatter().format(program.Diagnostics());
+  ASSERT_TRUE(program.IsValid()) << errs;
+
+  program = Parse(&bad);
+  errs = diag::Formatter().format(program.Diagnostics());
+  ASSERT_FALSE(program.IsValid()) << errs;
+  EXPECT_TRUE(errs.find("error: constructor expression type does not match "
+                        "variable type") != std::string::npos);
 }
 
 }  // namespace
