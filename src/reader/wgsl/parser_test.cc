@@ -66,6 +66,34 @@ fn main() ->  {  // missing return type
 )");
 }
 
+TEST_F(ParserTest, HandlesMismatchedTypeScalarConstructor) {
+  Source::File good("good.wgsl", R"(
+  [[stage(vertex)]]
+  fn main() -> void {
+    var u : u32 = 0u;
+    return;
+  }
+})");
+
+  Source::File bad("bad.wgsl", R"(
+  [[stage(vertex)]]
+  fn main() -> void {
+    var u : u32 = 0;
+    return;
+  }
+})");
+
+  auto program = Parse(&good);
+  auto errs = diag::Formatter().format(program.Diagnostics());
+  ASSERT_TRUE(program.IsValid()) << errs;
+
+  auto program = Parse(&bad);
+  auto errs = diag::Formatter().format(program.Diagnostics());
+  ASSERT_FALSE(program.IsValid()) << errs;
+  EXPECT_TRUE(errs.find("error: constructor expression type does not match "
+                        "variable type") != std::string::npos);
+}
+
 }  // namespace
 }  // namespace wgsl
 }  // namespace reader
