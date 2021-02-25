@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7ef5527_26de57f3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-02-25T20:15:47Z",
+      "side": 1,
+      "message": "PTAL. This lets the MSL compile, but the test in the associated bug will fail when enabling tint generation because of the mis-match between entry point and remapped name.",
+      "revId": "954b0caa5839c6d351eabc653f1f955708fefb8e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
