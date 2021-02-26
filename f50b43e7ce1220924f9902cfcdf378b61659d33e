@@ -39,6 +39,30 @@
       },
       "revId": "f50b43e7ce1220924f9902cfcdf378b61659d33e",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89698010_daa4a79b",
+        "filename": "src/type_determiner.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 940,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-02-26T16:16:04Z",
+      "side": 1,
+      "message": "Okay, but this should really be added to the linter 😊\n\n\u003e\u003e In this case you could fold into the if: if (auto* ctor \u003d ) { ...\n\nI could, but I\u0027m of the don\u0027t add indentation for no reason camp. The less whitespace to the left of code, the better IMHO. In this case, there\u0027s no \"else\", so there\u0027s no reason to indent Also, checking conditions at the top of a function and returning early makes clear the preconditions of the function, which I think is good practice.",
+      "parentUuid": "d57f6e69_c17bf2da",
+      "range": {
+        "startLine": 939,
+        "startChar": 2,
+        "endLine": 940,
+        "endChar": 16
+      },
+      "revId": "f50b43e7ce1220924f9902cfcdf378b61659d33e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
