@@ -33,6 +33,23 @@
       "message": "As mentioned in the issue, I think the problem was because we were using SPIRV-Tools\u0027 robustness pass and not Tint\u0027s\n\nhttps://dawn.googlesource.com/dawn/+/refs/heads/main/src/dawn_native/ShaderModule.cpp#1148\n\nBut, more tests are great, so LGTM",
       "revId": "d4532cf3fc9a0c067fb59bdcd9ffe8b3bc2344f5",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9acd85cb_db5d9641",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-26T18:51:37Z",
+      "side": 1,
+      "message": "Feel free to +2. No need to wait on another reviewer here.",
+      "revId": "d4532cf3fc9a0c067fb59bdcd9ffe8b3bc2344f5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
