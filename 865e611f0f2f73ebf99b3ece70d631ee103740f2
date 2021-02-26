@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "29b336d4_3229a94a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-26T11:24:27Z",
+      "side": 1,
+      "message": "Looking good! Some nits.",
+      "revId": "865e611f0f2f73ebf99b3ece70d631ee103740f2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eeb83f06_6cb9b8ad",
@@ -18,6 +35,47 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6923c819_8959513d",
+        "filename": "src/ast/module_clone_test.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-26T11:24:27Z",
+      "side": 1,
+      "message": "👍",
+      "parentUuid": "eeb83f06_6cb9b8ad",
+      "revId": "865e611f0f2f73ebf99b3ece70d631ee103740f2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "616ec91f_5da502d6",
+        "filename": "src/type_determiner.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-26T11:24:27Z",
+      "side": 1,
+      "message": "nit: we usually do the cast at the callsite and have the function take the cast pointer. Avoids functions starting with an `if(!cast) { return }`, and also helps identify places where we\u0027re doing the same cast multiple times that can be folded together.",
+      "range": {
+        "startLine": 193,
+        "startChar": 4,
+        "endLine": 195,
+        "endChar": 5
+      },
+      "revId": "865e611f0f2f73ebf99b3ece70d631ee103740f2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "da242ab5_c1c9ff3e",
@@ -31,6 +89,47 @@
       "writtenOn": "2021-02-26T02:56:47Z",
       "side": 1,
       "message": "Had to add the unwrap alias here as my original change failed \"ValidateControlBlockTest.SwitchCaseAlias_Pass\" which effectively does:\n\n  // type MyInt \u003d u32;\n  // var v: MyInt;\n  // switch(v){\n  //   default: {}\n  // }\n\nSo v\u0027s type did not match MyInt\u0027s type without unwrapping.",
+      "revId": "865e611f0f2f73ebf99b3ece70d631ee103740f2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "361f830b_894a4576",
+        "filename": "src/type_determiner.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 943,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-26T11:24:27Z",
+      "side": 1,
+      "message": "Good catch. Would be good to have a test case for this.",
+      "parentUuid": "da242ab5_c1c9ff3e",
+      "revId": "865e611f0f2f73ebf99b3ece70d631ee103740f2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be8937ef_4d34a887",
+        "filename": "src/type_determiner_test.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-26T11:24:27Z",
+      "side": 1,
+      "message": "There are two ways to add a Source into the ast node:\n\n(1) Use the create\u003cT\u003e() methods - this is overloaded to take an optional Source as the first argument.\n(2) Use ProgramBuilder::SetSource() - this sets the implicit source for all future calls to create\u003cT\u003e().\n\nFor validation cases like this, it would be nice to have an explicit source on the *single* ast node that\u0027s used to emit the error (otherwise the test might be checking the source of the wrong node).\nThere\u0027s a lack of overloads like Var() that take a source, so you can either uninline the logic of the call (which is what we\u0027ve been doing elsewhere), or add a new overload.",
+      "range": {
+        "startLine": 419,
+        "startChar": 2,
+        "endLine": 422,
+        "endChar": 0
+      },
       "revId": "865e611f0f2f73ebf99b3ece70d631ee103740f2",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
