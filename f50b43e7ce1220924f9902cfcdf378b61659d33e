@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee6733d8_54d7241a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-26T15:45:11Z",
+      "side": 1,
+      "message": "Looking good! one nit.",
+      "revId": "f50b43e7ce1220924f9902cfcdf378b61659d33e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d57f6e69_c17bf2da",
+        "filename": "src/type_determiner.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 940,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-26T15:45:11Z",
+      "side": 1,
+      "message": "nit: Use brackets even for single line statements, please.\nIn this case you could fold into the if: if (auto* ctor \u003d ) { ...",
+      "range": {
+        "startLine": 939,
+        "startChar": 2,
+        "endLine": 940,
+        "endChar": 16
+      },
+      "revId": "f50b43e7ce1220924f9902cfcdf378b61659d33e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
