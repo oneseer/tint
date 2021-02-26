@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a69e85e6_5e1365ab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-26T22:48:51Z",
+      "side": 1,
+      "message": "I\u0027ll check binary size delta before submitting.",
+      "revId": "b962abdcc3f7208f864abd8a590e5c7006abc7e2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
