@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eeb83f06_6cb9b8ad",
+        "filename": "src/ast/module_clone_test.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-02-26T02:56:47Z",
+      "side": 1,
+      "message": "This change found this bug.",
+      "revId": "865e611f0f2f73ebf99b3ece70d631ee103740f2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da242ab5_c1c9ff3e",
+        "filename": "src/type_determiner.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 943,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-02-26T02:56:47Z",
+      "side": 1,
+      "message": "Had to add the unwrap alias here as my original change failed \"ValidateControlBlockTest.SwitchCaseAlias_Pass\" which effectively does:\n\n  // type MyInt \u003d u32;\n  // var v: MyInt;\n  // switch(v){\n  //   default: {}\n  // }\n\nSo v\u0027s type did not match MyInt\u0027s type without unwrapping.",
+      "revId": "865e611f0f2f73ebf99b3ece70d631ee103740f2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "128d64d9_ca724712",
+        "filename": "src/validator/validator_test.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 795,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-02-26T02:56:47Z",
+      "side": 1,
+      "message": "This change found this bug.",
+      "revId": "865e611f0f2f73ebf99b3ece70d631ee103740f2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
