@@ -48,7 +48,18 @@ class Cloneable : public Castable<Cloneable> {
 
 /// CloneContext holds the state used while cloning AST nodes and types.
 class CloneContext {
+  /// ParamTypeIsPtrOf<F, T>::value is true iff the first parameter of
+  /// F is a pointer of (or derives from) type T.
+  template <typename F, typename T>
+  using ParamTypeIsPtrOf = traits::IsTypeOrDerived<
+      typename std::remove_pointer<traits::ParamTypeT<F, 0>>::type,
+      T>;
+
  public:
+  /// SymbolTransform is a function that takes a symbol and returns a new
+  /// symbol.
+  using SymbolTransform = std::function<Symbol(Symbol)>;
+
   /// Constructor
   /// @param to the target ProgramBuilder to clone into
   /// @param from the source Program to clone from
@@ -225,13 +236,26 @@ class CloneContext {
   ///        `T* (T*)`, where `T` derives from Cloneable
   /// @returns this CloneContext so calls can be chained
   template <typename F>
-  CloneContext& ReplaceAll(F&& replacer) {
+  traits::EnableIf<ParamTypeIsPtrOf<F, Cloneable>::value, CloneContext>&
+  ReplaceAll(F&& replacer) {
     using TPtr = traits::ParamTypeT<F, 0>;
     using T = typename std::remove_pointer<TPtr>::type;
     transforms_.emplace_back([=](Cloneable* in) {
       auto* in_as_t = in->As<T>();
       return in_as_t != nullptr ? replacer(in_as_t) : nullptr;
     });
+    return *this;
+  }
+
+  /// ReplaceAll() registers `replacer` to be called whenever the Clone() method
+  /// is called with a Symbol.
+  /// The returned symbol of `replacer` will be used as the replacement for
+  /// all references to the symbol that's being cloned. This returned Symbol
+  /// must be owned by the Program #dst.
+  /// @param replacer a function the signature `Symbol(Symbol)`.
+  /// @returns this CloneContext so calls can be chained
+  CloneContext& ReplaceAll(const SymbolTransform& replacer) {
+    symbol_transform_ = replacer;
     return *this;
   }
 
@@ -276,7 +300,7 @@ class CloneContext {
   Program const* const src;
 
  private:
-  using Transform = std::function<Cloneable*(Cloneable*)>;
+  using CloneableTransform = std::function<Cloneable*(Cloneable*)>;
 
   CloneContext(const CloneContext&) = delete;
   CloneContext& operator=(const CloneContext&) = delete;
@@ -329,8 +353,11 @@ class CloneContext {
   /// into the target vector/ before cloning and inserting the map-key.
   std::unordered_map<Cloneable*, CloneableList> insert_before_;
 
-  /// Transform functions registered with ReplaceAll()
-  std::vector<Transform> transforms_;
+  /// Cloneable transform functions registered with ReplaceAll()
+  std::vector<CloneableTransform> transforms_;
+
+  /// Symbol transform registered with ReplaceAll()
+  SymbolTransform symbol_transform_;
 };
 
 }  // namespace tint

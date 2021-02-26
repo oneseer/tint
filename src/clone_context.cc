@@ -28,6 +28,9 @@ CloneContext::CloneContext(ProgramBuilder* to, Program const* from)
 CloneContext::~CloneContext() = default;
 
 Symbol CloneContext::Clone(const Symbol& s) const {
+  if (symbol_transform_) {
+    return symbol_transform_(s);
+  }
   return dst->Symbols().Register(src->Symbols().NameFor(s));
 }
 
