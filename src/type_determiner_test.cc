@@ -415,6 +415,20 @@ TEST_F(TypeDeterminerTest, Stmt_VariableDecl) {
   EXPECT_TRUE(TypeOf(init)->Is<type::I32>());
 }
 
+TEST_F(TypeDeterminerTest, Stmt_VariableDecl_MismatchedTypeScalarConstructor) {
+  u32 unsigned_value = 2u;  // Type does not match variable type
+  auto* var =
+      Var("my_var", ty.i32(), ast::StorageClass::kNone, Expr(unsigned_value));
+
+  auto* decl = create<ast::VariableDeclStatement>(var);
+  WrapInFunction(decl);
+
+  EXPECT_FALSE(td()->Determine());
+  EXPECT_EQ(
+      td()->error(),
+      R"(error: constructor expression type does not match variable type)");
+}
+
 TEST_F(TypeDeterminerTest, Stmt_VariableDecl_ModuleScope) {
   auto* init = Expr(2);
   Global("my_var", ty.i32(), ast::StorageClass::kNone, init);
