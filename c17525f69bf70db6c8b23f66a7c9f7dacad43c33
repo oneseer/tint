@@ -24,6 +24,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b73e809_85ba032b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1002271
+      },
+      "writtenOn": "2021-02-26T19:17:05Z",
+      "side": 1,
+      "message": "If the root is a pointer then the code always uses OpAccessChain and the expression results in a pointer which can then be obtained via OpLoad during the evaluation of the next expression in the tree, if necessary. So the code in this CL defers the OpLoad in that case.\n\nOne could imagine first doing an OpLoad and then using OpCompositeExtract if all the indices are literals and the root is a pointer but I opted to defer the OpLoad in that case. I think the only cost in deferring the OpLoad is declaring a bunch of OpConstant\u0027s to then pass to OpAccessChain.\n\nIt seemed simpler continue with pointers in that case which also makes more sense in assignment expressions where the lhs has a pointer root (like a[0] \u003d 5; where `a` is a var) and you\u0027d want to end up with a OpStore into a pointer in that case. WDYT?",
+      "parentUuid": "74b72fb4_fb0360ce",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 11
+      },
+      "revId": "c17525f69bf70db6c8b23f66a7c9f7dacad43c33",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "fda17303_d8d2279c",
@@ -99,6 +123,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ccd57fdf_41b6a568",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1002271
+      },
+      "writtenOn": "2021-02-26T19:17:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a5f1a26_62b3ffd9",
+      "range": {
+        "startLine": 315,
+        "startChar": 0,
+        "endLine": 317,
+        "endChar": 26
+      },
+      "revId": "c17525f69bf70db6c8b23f66a7c9f7dacad43c33",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5649d1a5_6fbaa651",
@@ -148,6 +196,24 @@
       "side": 1,
       "message": "Better: generate a diagnostic and return 0.",
       "parentUuid": "5649d1a5_6fbaa651",
+      "revId": "c17525f69bf70db6c8b23f66a7c9f7dacad43c33",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92ba47a5_b5ca8691",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3315,
+      "author": {
+        "id": 1002271
+      },
+      "writtenOn": "2021-02-26T19:17:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97ae5581_7e3f4245",
       "revId": "c17525f69bf70db6c8b23f66a7c9f7dacad43c33",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -205,6 +271,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "05104e0d_8509b529",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3339,
+      "author": {
+        "id": 1002271
+      },
+      "writtenOn": "2021-02-26T19:17:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0bf838d_1ebd0ba5",
+      "revId": "c17525f69bf70db6c8b23f66a7c9f7dacad43c33",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "db7771a1_2819ec28",
@@ -218,6 +302,30 @@
       "writtenOn": "2021-02-25T19:02:12Z",
       "side": 1,
       "message": "Pre-existing issue:  Suggest saying:\n\nContains information for generating nested WGSL accessor expressions, both\nMemberAccessor and ArrayAccessor.\nIn SPIR-V, these will map to both pointer-based expressions,\nand composite value decompositions.",
+      "range": {
+        "startLine": 73,
+        "startChar": 42,
+        "endLine": 73,
+        "endChar": 57
+      },
+      "revId": "c17525f69bf70db6c8b23f66a7c9f7dacad43c33",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "afa98858_8a644f58",
+        "filename": "src/writer/spirv/builder.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1002271
+      },
+      "writtenOn": "2021-02-26T19:17:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db7771a1_2819ec28",
       "range": {
         "startLine": 73,
         "startChar": 42,
@@ -247,6 +355,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "14d3c202_3f1a2c3f",
+        "filename": "src/writer/spirv/builder.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1002271
+      },
+      "writtenOn": "2021-02-26T19:17:05Z",
+      "side": 1,
+      "message": "I rephrased this. The distinction is actually two level, that is pointer vs non-pointer first and then for non-pointers it\u0027s based on the index. PTAL at the latest patch set.",
+      "parentUuid": "ccd842e1_f009bb93",
+      "revId": "c17525f69bf70db6c8b23f66a7c9f7dacad43c33",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e47e5035_5b436315",
         "filename": "src/writer/spirv/builder.h",
         "patchSetId": 6
@@ -258,6 +384,30 @@
       "writtenOn": "2021-02-25T19:02:12Z",
       "side": 1,
       "message": "This isn\u0027t a \"type\" in either SPIR-V or WGSL.\nI\u0027d recommend using \"kind\" instead, so this would be IndexKind",
+      "range": {
+        "startLine": 87,
+        "startChar": 15,
+        "endLine": 87,
+        "endChar": 24
+      },
+      "revId": "c17525f69bf70db6c8b23f66a7c9f7dacad43c33",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d15cd3c_f73cd4ad",
+        "filename": "src/writer/spirv/builder.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1002271
+      },
+      "writtenOn": "2021-02-26T19:17:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e47e5035_5b436315",
       "range": {
         "startLine": 87,
         "startChar": 15,
@@ -291,6 +441,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "577ced89_f015f7bb",
+        "filename": "src/writer/spirv/builder.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1002271
+      },
+      "writtenOn": "2021-02-26T19:17:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af6575ae_aecafbeb",
+      "range": {
+        "startLine": 97,
+        "startChar": 22,
+        "endLine": 97,
+        "endChar": 26
+      },
+      "revId": "c17525f69bf70db6c8b23f66a7c9f7dacad43c33",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "46c2ab75_348cbe10",
@@ -304,6 +478,30 @@
       "writtenOn": "2021-02-25T19:02:12Z",
       "side": 1,
       "message": "\"evaluate\"",
+      "range": {
+        "startLine": 104,
+        "startChar": 70,
+        "endLine": 104,
+        "endChar": 78
+      },
+      "revId": "c17525f69bf70db6c8b23f66a7c9f7dacad43c33",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "518280a7_d36a295f",
+        "filename": "src/writer/spirv/builder.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1002271
+      },
+      "writtenOn": "2021-02-26T19:17:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46c2ab75_348cbe10",
       "range": {
         "startLine": 104,
         "startChar": 70,
@@ -339,6 +537,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "75651d1a_0f768001",
+        "filename": "src/writer/spirv/builder.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1002271
+      },
+      "writtenOn": "2021-02-26T19:17:05Z",
+      "side": 1,
+      "message": "The naming is a bit confusing. This basically contains the index kind of the \"next chain\" to be evaluated in the current expression until the next vector swizzle, after which a new chain can begin. This is because I logically treated the following:\n\n  var a : array\u003cmat2x2\u003cf32\u003e, N\u003e \u003d ...;\n  a[0][0].yx[i];\n\nas two \"chains\", even though a swizzle always yields a vector and vectors only contain scalars, so the second part is not really a chain.\n\n\"Next\" here really means, \"the index kind of the next sequence of accessors until the first swizzle\" as computed by calling TypeOfNextAccessChain. Maybe a better name for this is kind_of_next_access_chain()?",
+      "parentUuid": "2f7c9423_64a1c31a",
+      "range": {
+        "startLine": 111,
+        "startChar": 0,
+        "endLine": 113,
+        "endChar": 77
+      },
+      "revId": "c17525f69bf70db6c8b23f66a7c9f7dacad43c33",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "eddb0992_b3d6cb78",
         "filename": "src/writer/spirv/builder.h",
         "patchSetId": 6
@@ -350,6 +572,24 @@
       "writtenOn": "2021-02-25T19:02:12Z",
       "side": 1,
       "message": "Needs a method comment.",
+      "revId": "c17525f69bf70db6c8b23f66a7c9f7dacad43c33",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2a879f5_515c3391",
+        "filename": "src/writer/spirv/builder.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1002271
+      },
+      "writtenOn": "2021-02-26T19:17:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eddb0992_b3d6cb78",
       "revId": "c17525f69bf70db6c8b23f66a7c9f7dacad43c33",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -367,6 +607,24 @@
       "writtenOn": "2021-02-25T19:02:12Z",
       "side": 1,
       "message": "Needs a method comment.",
+      "revId": "c17525f69bf70db6c8b23f66a7c9f7dacad43c33",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c9d715e_bd84ff26",
+        "filename": "src/writer/spirv/builder.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1002271
+      },
+      "writtenOn": "2021-02-26T19:17:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a0d5360_0767e16e",
       "revId": "c17525f69bf70db6c8b23f66a7c9f7dacad43c33",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -396,6 +654,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5b47046d_b3af580b",
+        "filename": "src/writer/spirv/builder.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 597,
+      "author": {
+        "id": 1002271
+      },
+      "writtenOn": "2021-02-26T19:17:05Z",
+      "side": 1,
+      "message": "When creating the function variable, the \"result type ID\" could technically be a non-pointer type, no? Is that implied by SPIR-V or is that what we\u0027re assuming because this is WGSL? This method still takes care to use a type ID that is a OpTypePointer so I wanted to be explicit in the comments.\n\nI\u0027m happy to change this either way if you disagree.",
+      "parentUuid": "292237bb_9e4c9da4",
+      "range": {
+        "startLine": 597,
+        "startChar": 32,
+        "endLine": 597,
+        "endChar": 39
+      },
+      "revId": "c17525f69bf70db6c8b23f66a7c9f7dacad43c33",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "58698cf6_2120b9de",
         "filename": "src/writer/spirv/builder.h",
         "patchSetId": 6
@@ -407,6 +689,24 @@
       "writtenOn": "2021-02-25T19:02:12Z",
       "side": 1,
       "message": "s/type/kind/ through the method name, result type and comment.",
+      "revId": "c17525f69bf70db6c8b23f66a7c9f7dacad43c33",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f29afc1c_d7086a7b",
+        "filename": "src/writer/spirv/builder.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 616,
+      "author": {
+        "id": 1002271
+      },
+      "writtenOn": "2021-02-26T19:17:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58698cf6_2120b9de",
       "revId": "c17525f69bf70db6c8b23f66a7c9f7dacad43c33",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -424,6 +724,30 @@
       "writtenOn": "2021-02-25T19:02:12Z",
       "side": 1,
       "message": "A vector can only contain scalars (in both SPIR-V and WGSL).  So I\u0027m confused why this would be an interruption rather than forcibly at the end.",
+      "range": {
+        "startLine": 621,
+        "startChar": 0,
+        "endLine": 622,
+        "endChar": 67
+      },
+      "revId": "c17525f69bf70db6c8b23f66a7c9f7dacad43c33",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ae4090e_37823a08",
+        "filename": "src/writer/spirv/builder.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 622,
+      "author": {
+        "id": 1002271
+      },
+      "writtenOn": "2021-02-26T19:17:05Z",
+      "side": 1,
+      "message": "True and the code handles this case as \"not a chain\", but this method is also used to determine the kind of index in the sequence that follows a swizzle as well. Maybe this case could be represented as \"IndexKind::kNone\" but I chose to keep things more uniform.\n\nI think the term \"chain\" is what makes this confusing, since this function purely computes the IndexKind from a given sequence of accessors regardless of how many accessors there are in the sequence, which is then used for chains as well as non-chain cases (for example whether to use OpVectorExtractDynamic or OpCompositeExtract for a simple vector access).\n\nI renamed this method to \"KindOfNextIndexSequence\", which more accurately conveys what it\u0027s used for. Let me know if this could use further clarification.",
+      "parentUuid": "cbb4b6b1_278ca8f8",
       "range": {
         "startLine": 621,
         "startChar": 0,
@@ -470,6 +794,54 @@
       "writtenOn": "2021-02-25T19:02:12Z",
       "side": 1,
       "message": "If it\u0027s always a value type in the AST, then that\u0027s a bug in type determination.\nPlan of record is describe at https://github.com/gpuweb/gpuweb/pull/1368, where most primitively, the type of a \u0027var\u0027 variable reference is pointer-to-the-store-type (in the right storage class).",
+      "range": {
+        "startLine": 659,
+        "startChar": 33,
+        "endLine": 660,
+        "endChar": 15
+      },
+      "revId": "c17525f69bf70db6c8b23f66a7c9f7dacad43c33",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "398b0d3d_289b588b",
+        "filename": "src/writer/spirv/builder.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 660,
+      "author": {
+        "id": 1002271
+      },
+      "writtenOn": "2021-02-26T19:17:05Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "5f9f1672_229e3288",
+      "range": {
+        "startLine": 660,
+        "startChar": 24,
+        "endLine": 660,
+        "endChar": 39
+      },
+      "revId": "c17525f69bf70db6c8b23f66a7c9f7dacad43c33",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9dc60386_70d59085",
+        "filename": "src/writer/spirv/builder.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 660,
+      "author": {
+        "id": 1002271
+      },
+      "writtenOn": "2021-02-26T19:17:05Z",
+      "side": 1,
+      "message": "For \"var\" the AST looks as expected but for when the root type of an accessor expression is not a pointer BUT we had to generate a temporary pointer to store it in, then that case is not reflected in the AST currently (I\u0027m assuming the transform::* stuff that we\u0027ve been discussing in https://bugs.chromium.org/p/tint/issues/detail?id\u003d514 might change this?). So if we end up creating a \"var\" variable as a transform before the writer runs, then this map, StoreChainResultType, GeneratePointerBinding, etc. will no longer be necessary.\n\nIs there an issue that I can reference from here in a TODO to clean this up once that\u0027s supported?",
+      "parentUuid": "4eada8f3_8e7e1a29",
       "range": {
         "startLine": 659,
         "startChar": 33,

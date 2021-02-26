@@ -91,6 +91,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bdb1a16f_30c7ae37",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1002271
+      },
+      "writtenOn": "2021-02-26T19:17:05Z",
+      "side": 1,
+      "message": "That is correct, or at least if a transform step took care of inserting a temporary pointer variable (as suggested in the https://bugs.chromium.org/p/tint/issues/detail?id\u003d514 discussion), then most of this would become unnecessary.",
+      "parentUuid": "50100237_99b85f12",
+      "revId": "27dd16b5590af95a57c1afad7aa8fbd7df869b59",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c88dafa5_8a0ba5a6",
         "filename": "src/writer/spirv/builder.cc",
         "patchSetId": 2
