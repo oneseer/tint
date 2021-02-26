@@ -76,6 +76,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6f24d0c_7143647f",
+        "filename": "src/type_determiner.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-02-26T15:41:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "616ec91f_5da502d6",
+      "range": {
+        "startLine": 193,
+        "startChar": 4,
+        "endLine": 195,
+        "endChar": 5
+      },
+      "revId": "865e611f0f2f73ebf99b3ece70d631ee103740f2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "da242ab5_c1c9ff3e",
@@ -111,6 +135,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba870ce6_73f7108a",
+        "filename": "src/type_determiner.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 943,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-02-26T15:41:19Z",
+      "side": 1,
+      "message": "I added two more tests: Stmt_VariableDecl_Alias and Stmt_VariableDecl_MismatchedTypeScalarConstructor_Alias",
+      "parentUuid": "361f830b_894a4576",
+      "revId": "865e611f0f2f73ebf99b3ece70d631ee103740f2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "be8937ef_4d34a887",
@@ -124,6 +166,30 @@
       "writtenOn": "2021-02-26T11:24:27Z",
       "side": 1,
       "message": "There are two ways to add a Source into the ast node:\n\n(1) Use the create\u003cT\u003e() methods - this is overloaded to take an optional Source as the first argument.\n(2) Use ProgramBuilder::SetSource() - this sets the implicit source for all future calls to create\u003cT\u003e().\n\nFor validation cases like this, it would be nice to have an explicit source on the *single* ast node that\u0027s used to emit the error (otherwise the test might be checking the source of the wrong node).\nThere\u0027s a lack of overloads like Var() that take a source, so you can either uninline the logic of the call (which is what we\u0027ve been doing elsewhere), or add a new overload.",
+      "range": {
+        "startLine": 419,
+        "startChar": 2,
+        "endLine": 422,
+        "endChar": 0
+      },
+      "revId": "865e611f0f2f73ebf99b3ece70d631ee103740f2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad9da59f_6a25b97d",
+        "filename": "src/type_determiner_test.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-02-26T15:41:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be8937ef_4d34a887",
       "range": {
         "startLine": 419,
         "startChar": 2,
