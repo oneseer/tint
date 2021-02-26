@@ -190,6 +190,10 @@ bool TypeDeterminer::DetermineFunction(ast::Function* func) {
 
 bool TypeDeterminer::DetermineStatements(const ast::BlockStatement* stmts) {
   for (auto* stmt : *stmts) {
+    if (!ValidateVariableConstructor(stmt)) {
+      return false;
+    }
+
     if (!DetermineVariableStorageClass(stmt)) {
       return false;
     }
@@ -923,6 +927,27 @@ bool TypeDeterminer::DetermineUnaryOp(ast::UnaryOpExpression* expr) {
 
   auto* result_type = TypeOf(expr->expr())->UnwrapPtrIfNeeded();
   SetType(expr, result_type);
+  return true;
+}
+
+bool TypeDeterminer::ValidateVariableConstructor(const ast::Statement* stmt) {
+  auto* decl = stmt->As<ast::VariableDeclStatement>();
+  if (!decl)
+    return true;
+
+  auto* ctor = decl->variable()->constructor();
+  if (!ctor)
+    return true;
+
+  if (auto* sce = ctor->As<ast::ScalarConstructorExpression>()) {
+    if (sce->literal()->type() != decl->variable()->type()) {
+      diagnostics_.add_error(
+          "constructor expression type does not match variable type",
+          stmt->source());
+      return false;
+    }
+  }
+
   return true;
 }
 
