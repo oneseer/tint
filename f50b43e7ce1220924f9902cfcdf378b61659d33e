@@ -63,6 +63,30 @@
       },
       "revId": "f50b43e7ce1220924f9902cfcdf378b61659d33e",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92b78476_c925ca62",
+        "filename": "src/type_determiner.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 940,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-26T16:39:23Z",
+      "side": 1,
+      "message": "Ack. This is fine.",
+      "parentUuid": "89698010_daa4a79b",
+      "range": {
+        "startLine": 939,
+        "startChar": 2,
+        "endLine": 940,
+        "endChar": 16
+      },
+      "revId": "f50b43e7ce1220924f9902cfcdf378b61659d33e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
