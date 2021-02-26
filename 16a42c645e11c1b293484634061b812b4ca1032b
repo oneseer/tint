@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e895e410_9b56d090",
+        "filename": "src/type_determiner.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 937,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-26T16:38:29Z",
+      "side": 1,
+      "message": "Please remove. I\u0027m attempting to remove all asserts from the project.\n\nIn places where there\u0027s a real possibility of an internal error, use TINT_ICE or TINT_UNREACHABLE. These fail tests, abort in the tint sample executable, but produce diagnostic errors for the library cases.",
+      "range": {
+        "startLine": 937,
+        "startChar": 2,
+        "endLine": 937,
+        "endChar": 15
+      },
+      "revId": "16a42c645e11c1b293484634061b812b4ca1032b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
