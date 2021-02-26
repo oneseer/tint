@@ -149,6 +149,24 @@
       "message": "This change found this bug.",
       "revId": "865e611f0f2f73ebf99b3ece70d631ee103740f2",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9775b03_684f708b",
+        "filename": "src/validator/validator_test.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 795,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-26T11:24:50Z",
+      "side": 1,
+      "message": "👍",
+      "parentUuid": "128d64d9_ca724712",
+      "revId": "865e611f0f2f73ebf99b3ece70d631ee103740f2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
