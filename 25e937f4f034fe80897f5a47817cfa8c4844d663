@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c7ce992_ca4a0e95",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-26T18:19:55Z",
+      "side": 1,
+      "message": "James - very much related to our chat about unnecessary clones.\nThe symbols here are the only thing that changes, the rest of the AST and semantic tree remain untouched.\nThis is an example of a transform that could easily be merged with another. ",
+      "revId": "25e937f4f034fe80897f5a47817cfa8c4844d663",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
