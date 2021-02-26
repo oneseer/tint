@@ -16,6 +16,23 @@
       "message": "Trying to reproduce the bug in 521 - but with no luck?",
       "revId": "d4532cf3fc9a0c067fb59bdcd9ffe8b3bc2344f5",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4903207c_fbc59433",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000032
+      },
+      "writtenOn": "2021-02-26T18:49:24Z",
+      "side": 1,
+      "message": "As mentioned in the issue, I think the problem was because we were using SPIRV-Tools\u0027 robustness pass and not Tint\u0027s\n\nhttps://dawn.googlesource.com/dawn/+/refs/heads/main/src/dawn_native/ShaderModule.cpp#1148\n\nBut, more tests are great, so LGTM",
+      "revId": "d4532cf3fc9a0c067fb59bdcd9ffe8b3bc2344f5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
