@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f2847e24_573a5ee7",
+        "filename": "src/clone_context.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-26T19:55:07Z",
+      "side": 1,
+      "message": "It\u0027s rather specific usage.",
+      "parentUuid": "bf6a608e_c84f916f",
+      "revId": "e97f5c9b3890f587ad413bd94776f93171024dc9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "268e06c7_9499f143",
         "filename": "src/clone_context.h",
         "patchSetId": 3
@@ -31,6 +49,24 @@
       "writtenOn": "2021-02-26T19:48:10Z",
       "side": 1,
       "message": "It strikes me that this is a little different from the other Replace* methods, in that there can only ever be one active SymbolTransform. It might be clearer if this was instead named `SetSymbolTranform()`. Or at least, a comment update to clarify that registering a SymbolTransform will remove any previously registered SymbolTransform.",
+      "revId": "e97f5c9b3890f587ad413bd94776f93171024dc9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d46a780b_9c94ae12",
+        "filename": "src/clone_context.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-26T19:55:07Z",
+      "side": 1,
+      "message": "You\u0027re right.\nAnd in the world where we want to merge multiple transforms with the same CloneContext, the current behavior of ReplaceAll(\u003cClonable\u003e) is asking for trouble where two transforms could register the same handler.\nLet me follow up with some TINT_ICE()s that verify the same handler isn\u0027t registered twice for the same type.",
+      "parentUuid": "268e06c7_9499f143",
       "revId": "e97f5c9b3890f587ad413bd94776f93171024dc9",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
