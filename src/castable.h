@@ -26,7 +26,7 @@ template <typename T>
 struct TypeInfoOf;
 
 /// Helper macro to instantiate the TypeInfo<T> template for `CLASS`.
-#define TINT_INSTANTIATE_CLASS_ID(CLASS)               \
+#define TINT_INSTANTIATE_TYPEINFO(CLASS)               \
   template <>                                          \
   const tint::TypeInfo tint::TypeInfoOf<CLASS>::info { \
     &tint::TypeInfoOf<CLASS::TrueBase>::info, #CLASS,  \
@@ -52,7 +52,7 @@ struct TypeInfo {
 };
 
 /// TypeInfoOf contains a single TypeInfo field for the type T.
-/// TINT_INSTANTIATE_CLASS_ID() must be defined in a .cpp file for each type
+/// TINT_INSTANTIATE_TYPEINFO() must be defined in a .cpp file for each type
 /// `T`.
 template <typename T>
 struct TypeInfoOf {
