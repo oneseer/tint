@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf6a608e_c84f916f",
+        "filename": "src/clone_context.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-02-26T19:48:10Z",
+      "side": 1,
+      "message": "Is there a reason not to put this in `traits.h` too?",
+      "revId": "e97f5c9b3890f587ad413bd94776f93171024dc9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "268e06c7_9499f143",
+        "filename": "src/clone_context.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-02-26T19:48:10Z",
+      "side": 1,
+      "message": "It strikes me that this is a little different from the other Replace* methods, in that there can only ever be one active SymbolTransform. It might be clearer if this was instead named `SetSymbolTranform()`. Or at least, a comment update to clarify that registering a SymbolTransform will remove any previously registered SymbolTransform.",
+      "revId": "e97f5c9b3890f587ad413bd94776f93171024dc9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
