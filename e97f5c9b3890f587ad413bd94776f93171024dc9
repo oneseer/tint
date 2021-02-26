@@ -69,6 +69,24 @@
       "parentUuid": "268e06c7_9499f143",
       "revId": "e97f5c9b3890f587ad413bd94776f93171024dc9",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "897cf1e7_7812b35c",
+        "filename": "src/clone_context.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-02-26T22:18:27Z",
+      "side": 1,
+      "message": "Well, that was harder to do than I was anticipating - but the end result is a nicer RTTI system: https://dawn-review.googlesource.com/c/tint/+/42920\n\nWill wait for CQ to turn green before adding reviews on the base changes.",
+      "parentUuid": "d46a780b_9c94ae12",
+      "revId": "e97f5c9b3890f587ad413bd94776f93171024dc9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
