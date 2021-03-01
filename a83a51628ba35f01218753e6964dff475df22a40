@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ef037a0_8601ab18",
+        "filename": "src/clone_context_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-03-01T22:13:08Z",
+      "side": 1,
+      "message": "Probably worth adding a test for setting the SymbolTransform twice too, since it\u0027s a different code path.",
+      "revId": "a83a51628ba35f01218753e6964dff475df22a40",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
