@@ -16,6 +16,24 @@
       "message": "These remappings now exist outside of the program. So, does that mean we expect Dawn to hold onto this hash and pass it into the inspector? This seems like something we should be maintaining inside the Program so downstream doesn\u0027t need to worry about it.",
       "revId": "04cfe4f4074a6ae2323c60c86e9c6606a9c643f3",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c3b438d_363b82ac",
+        "filename": "src/transform/renamer_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-01T15:12:58Z",
+      "side": 1,
+      "message": "Almost.\nI was considering having the inspector only deal with the renamed symbols, so no, you wouldn\u0027t pass it to the inspector, but yes, Dawn would have to hold on to the remapping and explicitly remap the symbols.\n\nI\u0027ll think about the pros and cons of automagic here.",
+      "parentUuid": "0091740c_a7d3188f",
+      "revId": "04cfe4f4074a6ae2323c60c86e9c6606a9c643f3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
