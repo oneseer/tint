@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0091740c_a7d3188f",
+        "filename": "src/transform/renamer_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2021-03-01T15:10:42Z",
+      "side": 1,
+      "message": "These remappings now exist outside of the program. So, does that mean we expect Dawn to hold onto this hash and pass it into the inspector? This seems like something we should be maintaining inside the Program so downstream doesn\u0027t need to worry about it.",
+      "revId": "04cfe4f4074a6ae2323c60c86e9c6606a9c643f3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
