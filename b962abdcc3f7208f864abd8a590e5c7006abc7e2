@@ -16,6 +16,57 @@
       "message": "I\u0027ll check binary size delta before submitting.",
       "revId": "b962abdcc3f7208f864abd8a590e5c7006abc7e2",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "892e4566_2d6fcecb",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-03-01T18:48:11Z",
+      "side": 1,
+      "message": "This is because we define the instance of TypeInfoOf\u003c\u003e::info in cpp files, right? And we do this to avoid the multi-instancing problems when using DLLs?",
+      "revId": "b962abdcc3f7208f864abd8a590e5c7006abc7e2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed29164c_030446a8",
+        "filename": "src/castable.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-03-01T18:48:11Z",
+      "side": 1,
+      "message": "I noticed that in most places, you use TypeInfoOf\u003cT\u003e::info directly below, and in one place, you use TypeInfo::Of\u003cT\u003e(). I think it\u0027s confusing to have two ways to do the same thing, so perhaps remove this helper, or make it so that TypeInfoOf\u003cT\u003e::info is only visible to this function.",
+      "revId": "b962abdcc3f7208f864abd8a590e5c7006abc7e2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "378715a5_e5846198",
+        "filename": "src/castable.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-03-01T18:48:11Z",
+      "side": 1,
+      "message": "This is a shame. I found it weird the first time I saw that \"Base \u003d Castable\", although I understand why it\u0027s so. But now we have TrueBase, which is too bad because the CRTP trickiness is leaking out. I don\u0027t really have an alternative, though, so I guess it\u0027s fine.",
+      "revId": "b962abdcc3f7208f864abd8a590e5c7006abc7e2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
