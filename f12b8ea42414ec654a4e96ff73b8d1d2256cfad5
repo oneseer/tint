@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "389bf8cd_2351a5e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-03-01T16:45:36Z",
+      "side": 1,
+      "message": "Should allow us to clean up other similar use-cases, like this one that Arman pointed out in chat: https://dawn-review.googlesource.com/c/tint/+/41341/8/src/writer/spirv/builder.cc#328",
+      "revId": "f12b8ea42414ec654a4e96ff73b8d1d2256cfad5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
