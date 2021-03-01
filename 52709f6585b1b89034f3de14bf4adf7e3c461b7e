@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "036e6ba1_b5a5fda3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-03-01T18:58:09Z",
+      "side": 1,
+      "message": "PTAL, this is the remove half of the textureLoad patch I broke up last week.\n\nhttps://dawn-review.googlesource.com/c/dawn/+/42704 contains the changes I identified that were needed in Dawn. CTS and Austin\u0027s samples do not use textureLoad without level from what I can tell, so don\u0027t need modification.",
+      "revId": "52709f6585b1b89034f3de14bf4adf7e3c461b7e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
