@@ -53,6 +53,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aab76c0e_6e2a25d4",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-03-02T02:51:36Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1e41f852_8206c8ee",
+      "revId": "b962abdcc3f7208f864abd8a590e5c7006abc7e2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ed29164c_030446a8",
@@ -90,6 +108,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "739e7647_d24e8fc9",
+        "filename": "src/castable.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-03-02T02:51:36Z",
+      "side": 1,
+      "message": "How about rename the current TypeInfoOf class to TypeInfoOf_imp, and alias TypeInfoOf\u003cT\u003e to TypeInfoOf_impl\u003cT\u003e::info, as in:\n\ntemplate \u003ctypename T\u003e\nusing TypeInfoOf \u003d TypeInfoOf_impl\u003cT\u003e::info;\n\nThis way we can use TypeInfoOf\u003cT\u003e everywhere, and it\u0027s more fluent.\n\nAs I said, having multiple ways to do the same thing isn\u0027t great. Would be nice to settle on one.",
+      "parentUuid": "a9004329_3e5da06f",
+      "revId": "b962abdcc3f7208f864abd8a590e5c7006abc7e2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "378715a5_e5846198",
         "filename": "src/castable.h",
         "patchSetId": 1
@@ -119,6 +155,24 @@
       "side": 1,
       "message": "Yeah. I don\u0027t like this at all. Maybe it should be called Super or something.",
       "parentUuid": "378715a5_e5846198",
+      "revId": "b962abdcc3f7208f864abd8a590e5c7006abc7e2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74b1111e_b77fdaac",
+        "filename": "src/castable.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-03-02T02:51:36Z",
+      "side": 1,
+      "message": "I think Super would be worse, honestly. Another non-perfect option is to do like:\n\nusing CtorBase \u003d Castable;\nusing Base \u003d BASE;\n\nThen contructors use CtorBase to init parent. Not awesome either, though. I think what you have now is the best we can do, especially since it\u0027s only used by the macro.",
+      "parentUuid": "37661a9c_3748cc84",
       "revId": "b962abdcc3f7208f864abd8a590e5c7006abc7e2",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
