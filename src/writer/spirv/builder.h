@@ -236,8 +236,10 @@ class Builder {
   bool GenerateAssignStatement(ast::AssignmentStatement* assign);
   /// Generates a block statement
   /// @param stmt the statement to generate
+  /// @param scoped whether to push/pop a variable scope
   /// @returns true if the statement was successfully generated
-  bool GenerateBlockStatement(const ast::BlockStatement* stmt);
+  bool GenerateBlockStatement(const ast::BlockStatement* stmt,
+                              bool scoped = true);
   /// Generates a break statement
   /// @param stmt the statement to generate
   /// @returns true if the statement was successfully generated

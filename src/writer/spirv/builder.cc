@@ -1817,14 +1817,20 @@ uint32_t Builder::GenerateBinaryExpression(ast::BinaryExpression* expr) {
   return result_id;
 }
 
-bool Builder::GenerateBlockStatement(const ast::BlockStatement* stmt) {
-  scope_stack_.push_scope();
+bool Builder::GenerateBlockStatement(const ast::BlockStatement* stmt,
+                                     bool scoped) {
+  if (scoped) {
+    scope_stack_.push_scope();
+  }
   for (auto* block_stmt : *stmt) {
     if (!GenerateStatement(block_stmt)) {
       return false;
     }
   }
-  scope_stack_.pop_scope();
+
+  if (scoped) {
+    scope_stack_.pop_scope();
+  }
 
   return true;
 }
@@ -2743,7 +2749,13 @@ bool Builder::GenerateLoopStatement(ast::LoopStatement* stmt) {
   if (!GenerateLabel(body_block_id)) {
     return false;
   }
-  if (!GenerateBlockStatement(stmt->body())) {
+
+  // We need variables from the body to be visible in the continuing block, so
+  // manage scope outside of GenerateBlockStatement.
+  const bool genBlockScoped = false;
+  scope_stack_.push_scope();
+
+  if (!GenerateBlockStatement(stmt->body(), genBlockScoped)) {
     return false;
   }
 
@@ -2758,9 +2770,12 @@ bool Builder::GenerateLoopStatement(ast::LoopStatement* stmt) {
   if (!GenerateLabel(continue_block_id)) {
     return false;
   }
-  if (!GenerateBlockStatement(stmt->continuing())) {
+  if (!GenerateBlockStatement(stmt->continuing(), genBlockScoped)) {
     return false;
   }
+
+  scope_stack_.pop_scope();
+
   if (!push_function_inst(spv::Op::OpBranch, {Operand::Int(loop_header_id)})) {
     return false;
   }
