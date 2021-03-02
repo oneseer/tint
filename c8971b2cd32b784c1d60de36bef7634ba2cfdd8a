@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc50354e_9ab0ce78",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2755,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-02T20:56:11Z",
+      "side": 1,
+      "message": "nit: snake_case",
+      "range": {
+        "startLine": 2755,
+        "startChar": 13,
+        "endLine": 2755,
+        "endChar": 27
+      },
+      "revId": "c8971b2cd32b784c1d60de36bef7634ba2cfdd8a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
