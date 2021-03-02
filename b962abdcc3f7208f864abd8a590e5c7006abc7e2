@@ -124,6 +124,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "496c2742_c7a874c4",
+        "filename": "src/castable.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-02T11:39:06Z",
+      "side": 1,
+      "message": "Put TypeInfoOf into a detail namespace. Switched everything else to using TypeInfo::Of\u003cT\u003e()",
+      "parentUuid": "739e7647_d24e8fc9",
+      "revId": "b962abdcc3f7208f864abd8a590e5c7006abc7e2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "378715a5_e5846198",
@@ -173,6 +191,24 @@
       "side": 1,
       "message": "I think Super would be worse, honestly. Another non-perfect option is to do like:\n\nusing CtorBase \u003d Castable;\nusing Base \u003d BASE;\n\nThen contructors use CtorBase to init parent. Not awesome either, though. I think what you have now is the best we can do, especially since it\u0027s only used by the macro.",
       "parentUuid": "37661a9c_3748cc84",
+      "revId": "b962abdcc3f7208f864abd8a590e5c7006abc7e2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "551be2b0_3436b36c",
+        "filename": "src/castable.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-02T11:39:06Z",
+      "side": 1,
+      "message": "Okay. Leaving as is.",
+      "parentUuid": "74b1111e_b77fdaac",
       "revId": "b962abdcc3f7208f864abd8a590e5c7006abc7e2",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
