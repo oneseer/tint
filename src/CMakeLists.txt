@@ -140,8 +140,12 @@ set(TINT_LIB_SRCS
   ast/struct_member.h
   ast/struct_member_decoration.cc
   ast/struct_member_decoration.h
+  ast/struct_member_align_decoration.cc
+  ast/struct_member_align_decoration.h
   ast/struct_member_offset_decoration.cc
   ast/struct_member_offset_decoration.h
+  ast/struct_member_size_decoration.cc
+  ast/struct_member_size_decoration.h
   ast/switch_statement.cc
   ast/switch_statement.h
   ast/type_constructor_expression.cc
@@ -208,6 +212,7 @@ set(TINT_LIB_SRCS
   semantic/sem_intrinsic.cc
   semantic/sem_node.cc
   semantic/sem_statement.cc
+  semantic/sem_struct.cc
   semantic/sem_variable.cc
   semantic/type_mappings.h
   source.cc
@@ -449,7 +454,9 @@ if(${TINT_BUILD_TESTS})
     ast/sint_literal_test.cc
     ast/stage_decoration_test.cc
     ast/stride_decoration_test.cc
+    ast/struct_member_align_decoration_test.cc
     ast/struct_member_offset_decoration_test.cc
+    ast/struct_member_size_decoration_test.cc
     ast/struct_member_test.cc
     ast/struct_test.cc
     ast/switch_statement_test.cc
@@ -474,6 +481,7 @@ if(${TINT_BUILD_TESTS})
     resolver/resolver_test_helper.cc
     resolver/resolver_test_helper.h
     resolver/resolver_test.cc
+    resolver/struct_layout_test.cc
     resolver/validation_test.cc
     scope_stack_test.cc
     semantic/sem_intrinsic_test.cc
