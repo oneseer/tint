@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "92cefa168c2710339409811bb69fb842b1a113de",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcd0fedc_5ee241a4",
+        "filename": "src/inspector/inspector.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-02T21:21:15Z",
+      "side": 1,
+      "message": "How is this different from `resource_type \u003d\u003d kDepthTexture`?\nIs it even used?",
+      "range": {
+        "startLine": 125,
+        "startChar": 7,
+        "endLine": 125,
+        "endChar": 15
+      },
+      "revId": "92cefa168c2710339409811bb69fb842b1a113de",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
