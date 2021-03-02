@@ -27,6 +27,9 @@
 #include "src/ast/if_statement.h"
 #include "src/ast/loop_statement.h"
 #include "src/ast/return_statement.h"
+#include "src/ast/struct_member_align_decoration.h"
+#include "src/ast/struct_member_offset_decoration.h"
+#include "src/ast/struct_member_size_decoration.h"
 #include "src/ast/switch_statement.h"
 #include "src/ast/unary_op_expression.h"
 #include "src/ast/variable_decl_statement.h"
@@ -34,6 +37,7 @@
 #include "src/semantic/function.h"
 #include "src/semantic/member_accessor_expression.h"
 #include "src/semantic/statement.h"
+#include "src/semantic/struct.h"
 #include "src/semantic/variable.h"
 
 namespace tint {
@@ -57,6 +61,11 @@ class ScopedAssignment {
   T& ref_;
   T old_value_;
 };
+
+template <typename T>
+T RoundUp(T alignment, T value) {
+  return ((value + alignment - 1) / alignment) * alignment;
+}
 
 }  // namespace
 
@@ -99,6 +108,14 @@ bool Resolver::Resolve() {
 }
 
 bool Resolver::ResolveInternal() {
+  for (auto* ty : builder_->AST().ConstructedTypes()) {
+    if (auto* str = ty->As<type::Struct>()) {
+      if (!Structure(str->impl())) {
+        return false;
+      }
+    }
+  }
+
   for (auto* var : builder_->AST().GlobalVariables()) {
     variable_stack_.set_global(var->symbol(), CreateVariableInfo(var));
 
@@ -944,6 +961,113 @@ void Resolver::CreateSemanticNodes() const {
     sem.Add(expr, builder_->create<semantic::Expression>(expr, info.type,
                                                          info.statement));
   }
+}
+
+Resolver::AlignAndSize Resolver::DefaultAlignAndSize(type::Type* ty) {
+  static constexpr uint32_t vector_size[] = {
+      /*vec2*/ 8,
+      /*vec3*/ 12,
+      /*vec4*/ 16,
+  };
+  static constexpr uint32_t vector_align[] = {
+      /*vec2*/ 8,
+      /*vec3*/ 16,
+      /*vec4*/ 16,
+  };
+
+  ty = ty->UnwrapAliasIfNeeded();
+  if (ty->is_scalar()) {
+    return {4, 4};
+  } else if (auto* vec = ty->As<type::Vector>()) {
+    if (vec->size() < 2 || vec->size() > 4) {
+      TINT_UNREACHABLE(diagnostics_)
+          << "Invalid vector size: vec" << vec->size();
+      return {0, 0};
+    }
+    return {vector_align[vec->size() - 2], vector_size[vec->size() - 2]};
+  } else if (auto* mat = ty->As<type::Matrix>()) {
+    if (mat->columns() < 2 || mat->columns() > 4 || mat->rows() < 2 ||
+        mat->rows() > 4) {
+      TINT_UNREACHABLE(diagnostics_)
+          << "Invalid matrix size: mat" << mat->columns() << "x" << mat->rows();
+      return {0, 0};
+    }
+    return {vector_align[mat->rows() - 2],
+            vector_align[mat->rows() - 2] * mat->columns()};
+  } else if (auto* s = ty->As<type::Struct>()) {
+    auto* sem_struct = builder_->Sem().Get(s->impl());
+    if (!sem_struct) {
+      TINT_ICE(diagnostics_)
+          << "Structure " << s->type_name() << " has no semantic info";
+      return {0, 0};
+    }
+    return {sem_struct->Align(), sem_struct->Size()};
+  } else if (auto* arr = ty->As<type::Array>()) {
+    auto el = DefaultAlignAndSize(arr->type());
+    return {el.align, el.size * arr->size()};
+  }
+  TINT_UNREACHABLE(diagnostics_) << "Invalid type " << ty->TypeInfo().name;
+  return {0, 0};
+}
+
+bool Resolver::Structure(ast::Struct* str) {
+  semantic::StructMemberList sem_members;
+  sem_members.reserve(str->members().size());
+
+  uint32_t struct_size = 0;
+  uint32_t struct_align = 0;
+
+  for (auto* member : str->members()) {
+    auto ty_def = DefaultAlignAndSize(member->type());
+    uint32_t offset = struct_size;
+    uint32_t align = ty_def.align;
+    uint32_t size = ty_def.size;
+
+    for (auto* deco : member->decorations()) {
+      if (auto* o = deco->As<ast::StructMemberOffsetDecoration>()) {
+        // [DEPRECATED]
+        if (o->offset() < struct_size) {
+          diagnostics_.add_error("offsets must be in ascending order",
+                                 o->source());
+          return false;
+        }
+        offset = o->offset();
+        align = 1;
+      } else if (auto* a = deco->As<ast::StructMemberAlignDecoration>()) {
+        if (a->align() <= 0) {
+          diagnostics_.add_error("align value must be a positive integer",
+                                 a->source());
+          return false;
+        }
+        align = a->align();
+      } else if (auto* s = deco->As<ast::StructMemberSizeDecoration>()) {
+        if (s->size() < size) {
+          diagnostics_.add_error(
+              "size must be at least as big as the type's size (" +
+                  std::to_string(size) + ")",
+              s->source());
+          return false;
+        }
+        size = s->size();
+      }
+    }
+
+    offset = RoundUp(align, offset);
+
+    auto* sem_member =
+        builder_->create<semantic::StructMember>(member, offset, size);
+    builder_->Sem().Add(member, sem_member);
+    sem_members.emplace_back(sem_member);
+
+    struct_size = offset + size;
+    struct_align = std::max(struct_align, align);
+  }
+
+  auto* sem_str = builder_->create<semantic::Struct>(
+      str, std::move(sem_members), struct_align, struct_size);
+  builder_->Sem().Add(str, sem_str);
+
+  return true;
 }
 
 Resolver::VariableInfo::VariableInfo(ast::Variable* decl)

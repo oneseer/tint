@@ -21,6 +21,9 @@
 #include "src/ast/fallthrough_statement.h"
 #include "src/ast/stage_decoration.h"
 #include "src/ast/struct_block_decoration.h"
+#include "src/ast/struct_member_align_decoration.h"
+#include "src/ast/struct_member_offset_decoration.h"
+#include "src/ast/struct_member_size_decoration.h"
 #include "src/ast/unary_op_expression.h"
 #include "src/ast/workgroup_decoration.h"
 #include "src/reader/wgsl/lexer.h"
@@ -104,7 +107,9 @@ const char kBuiltinDecoration[] = "builtin";
 const char kConstantIdDecoration[] = "constant_id";
 const char kGroupDecoration[] = "group";
 const char kLocationDecoration[] = "location";
-const char kOffsetDecoration[] = "offset";
+const char kOffsetDecoration[] = "offset";  // DEPRECATED
+const char kSizeDecoration[] = "size";
+const char kAlignDecoration[] = "align";
 const char kSetDecoration[] = "set";
 const char kStageDecoration[] = "stage";
 const char kStrideDecoration[] = "stride";
@@ -118,7 +123,8 @@ bool is_decoration(Token t) {
   return s == kAccessDecoration || s == kBindingDecoration ||
          s == kBlockDecoration || s == kBuiltinDecoration ||
          s == kConstantIdDecoration || s == kLocationDecoration ||
-         s == kOffsetDecoration || s == kSetDecoration ||
+         s == kOffsetDecoration || s == kSizeDecoration ||
+         s == kAlignDecoration || s == kSetDecoration ||
          s == kGroupDecoration || s == kStageDecoration ||
          s == kStrideDecoration || s == kWorkgroupSizeDecoration;
 }
@@ -2930,6 +2936,28 @@ Maybe<ast::Decoration*> ParserImpl::decoration() {
         return Failure::kErrored;
 
       return create<ast::StructMemberOffsetDecoration>(t.source(), val.value);
+    });
+  }
+
+  if (s == kSizeDecoration) {
+    const char* use = "size decoration";
+    return expect_paren_block(use, [&]() -> Result {
+      auto val = expect_positive_sint(use);
+      if (val.errored)
+        return Failure::kErrored;
+
+      return create<ast::StructMemberSizeDecoration>(t.source(), val.value);
+    });
+  }
+
+  if (s == kAlignDecoration) {
+    const char* use = "align decoration";
+    return expect_paren_block(use, [&]() -> Result {
+      auto val = expect_positive_sint(use);
+      if (val.errored)
+        return Failure::kErrored;
+
+      return create<ast::StructMemberAlignDecoration>(t.source(), val.value);
     });
   }
 
