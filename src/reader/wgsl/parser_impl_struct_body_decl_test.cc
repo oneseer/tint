@@ -47,13 +47,13 @@ TEST_F(ParserImplTest, StructBodyDecl_ParsesEmpty) {
 TEST_F(ParserImplTest, StructBodyDecl_InvalidMember) {
   auto p = parser(R"(
 {
-  [[offset(nan)]] a : i32;
+  [[size(nan)]] a : i32;
 })");
   auto m = p->expect_struct_body_decl();
   ASSERT_TRUE(p->has_error());
   ASSERT_TRUE(m.errored);
   EXPECT_EQ(p->error(),
-            "3:12: expected signed integer literal for offset decoration");
+            "3:10: expected signed integer literal for size decoration");
 }
 
 TEST_F(ParserImplTest, StructBodyDecl_MissingClosingBracket) {
