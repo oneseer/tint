@@ -37,6 +37,10 @@
 
 namespace tint {
 
+namespace ast {
+class LoopStatement;
+}
+
 /// Determines if the program is complete and valid
 class ValidatorImpl {
  public:
@@ -90,8 +94,9 @@ class ValidatorImpl {
   bool ValidateParameter(const ast::Variable* param);
   /// Validates a block of statements
   /// @param block the statements to check
+  /// @param scoped whether to push/pop a variable scope
   /// @returns true if the validation was successful
-  bool ValidateStatements(const ast::BlockStatement* block);
+  bool ValidateStatements(const ast::BlockStatement* block, bool scoped = true);
   /// Validates a statement
   /// @param stmt the statement to check
   /// @returns true if the validation was successful
@@ -129,20 +134,25 @@ class ValidatorImpl {
   bool ValidateCallExpr(const ast::CallExpression* expr);
   /// Validates switch statements
   /// @param s the switch statement to check
-  /// @returns true if the valdiation was successful
+  /// @returns true if the validation was successful
   bool ValidateSwitch(const ast::SwitchStatement* s);
   /// Validates case statements
   /// @param c the case statement to check
-  /// @returns true if the valdiation was successful
+  /// @returns true if the validation was successful
   bool ValidateCase(const ast::CaseStatement* c);
+  /// Validates loop statements
+  /// @param l the loop statement to check
+  /// @returns true if the validation was successful
+  bool ValidateLoop(const ast::LoopStatement* l);
+
   /// Validates entry points
   /// @param funcs the functions to check
-  /// @returns true if the valdiation was successful
+  /// @returns true if the validation was successful
   bool ValidateEntryPoint(const ast::FunctionList& funcs);
 
   /// Validates a constructed type
   /// @param type the type to check
-  /// @returns true if the valdiation was successful
+  /// @returns true if the validation was successful
   bool ValidateConstructedType(const type::Type* type);
 
   /// Returns true if the given type is storable. This uses and
