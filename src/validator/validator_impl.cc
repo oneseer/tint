@@ -22,6 +22,7 @@
 #include "src/ast/fallthrough_statement.h"
 #include "src/ast/function.h"
 #include "src/ast/int_literal.h"
+#include "src/ast/loop_statement.h"
 #include "src/ast/module.h"
 #include "src/ast/sint_literal.h"
 #include "src/ast/stage_decoration.h"
@@ -267,20 +268,25 @@ bool ValidatorImpl::ValidateReturnStatement(const ast::ReturnStatement* ret) {
   return true;
 }
 
-bool ValidatorImpl::ValidateStatements(const ast::BlockStatement* block) {
+bool ValidatorImpl::ValidateStatements(const ast::BlockStatement* block,
+                                       bool scoped) {
   if (!block) {
     return false;
   }
 
   bool is_valid = true;
-  variable_stack_.push_scope();
+  if (scoped) {
+    variable_stack_.push_scope();
+  }
   for (auto* stmt : *block) {
     if (!ValidateStatement(stmt)) {
       is_valid = false;
       break;
     }
   }
-  variable_stack_.pop_scope();
+  if (scoped) {
+    variable_stack_.pop_scope();
+  }
 
   return is_valid;
 }
@@ -341,6 +347,9 @@ bool ValidatorImpl::ValidateStatement(const ast::Statement* stmt) {
   }
   if (auto* c = stmt->As<ast::CaseStatement>()) {
     return ValidateCase(c);
+  }
+  if (auto* l = stmt->As<ast::LoopStatement>()) {
+    return ValidateLoop(l);
   }
   if (auto* b = stmt->As<ast::BlockStatement>()) {
     return ValidateStatements(b);
@@ -419,6 +428,19 @@ bool ValidatorImpl::ValidateCase(const ast::CaseStatement* c) {
     return false;
   }
   return true;
+}
+
+bool ValidatorImpl::ValidateLoop(const ast::LoopStatement* l) {
+  // We need variables from the body to be visible in the continuing block, so
+  // manage scope outside of ValidateStatements.
+  const bool validate_statements_scoped = false;
+  variable_stack_.push_scope();
+
+  auto result = ValidateStatements(l->body(), validate_statements_scoped) &&
+                ValidateStatements(l->continuing(), validate_statements_scoped);
+
+  variable_stack_.pop_scope();
+  return result;
 }
 
 bool ValidatorImpl::ValidateCallExpr(const ast::CallExpression* expr) {

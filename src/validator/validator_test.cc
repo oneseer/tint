@@ -989,5 +989,29 @@ TEST_F(ValidatorTest, IsStorable_Struct_SomeMembersNonStorable) {
   EXPECT_FALSE(v.IsStorable(s_ty));
 }
 
+TEST_F(ValidatorTest, Loop_Continuing_AccessBodyVar) {
+  // loop {
+  //     var x: i32 = 12;
+  //
+  //     continuing {
+  //         var y : i32 : = x;
+  //     }
+  // }
+  auto* body_x = Var("x", ty.i32(), ast::StorageClass::kNone, Expr(12));
+
+  auto* body = create<ast::BlockStatement>(
+      ast::StatementList{create<ast::VariableDeclStatement>(body_x)});
+
+  auto* continuing_y = Var("y", ty.i32(), ast::StorageClass::kNone, Expr("x"));
+
+  auto* continuing = create<ast::BlockStatement>(ast::StatementList{
+      create<ast::VariableDeclStatement>(continuing_y),
+  });
+  auto* loop_stmt = create<ast::LoopStatement>(body, continuing);
+
+  ValidatorImpl& v = Build();
+  EXPECT_TRUE(v.ValidateStatement(loop_stmt)) << v.error();
+}
+
 }  // namespace
 }  // namespace tint
