@@ -109,6 +109,12 @@ class TypeDeterminer {
     semantic::Statement* statement;
   };
 
+  /// Structure for holdings an alignment and size value.
+  struct AlignAndSize {
+    uint32_t align = 0;
+    uint32_t size = 0;
+  };
+
   /// Determines type information for the program, without creating final the
   /// semantic nodes.
   /// @returns true if the determination was successful
@@ -174,6 +180,10 @@ class TypeDeterminer {
                               semantic::IntrinsicType intrinsic_type);
   bool DetermineMemberAccessor(ast::MemberAccessorExpression* expr);
   bool DetermineUnaryOp(ast::UnaryOpExpression* expr);
+
+  AlignAndSize DefaultAlignAndSize(type::Type* ty);
+
+  bool LayoutStructure(ast::Struct* str);
 
   bool ValidateVariableDeclStatement(const ast::VariableDeclStatement* stmt);
 

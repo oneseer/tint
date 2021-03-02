@@ -50,7 +50,9 @@
 #include "src/ast/stride_decoration.h"
 #include "src/ast/struct.h"
 #include "src/ast/struct_member.h"
+#include "src/ast/struct_member_align_decoration.h"
 #include "src/ast/struct_member_offset_decoration.h"
+#include "src/ast/struct_member_size_decoration.h"
 #include "src/ast/switch_statement.h"
 #include "src/ast/type_constructor_expression.h"
 #include "src/ast/uint_literal.h"
@@ -528,9 +530,17 @@ bool GeneratorImpl::EmitStructType(const type::Struct* str) {
       make_indent();
 
       // TODO(dsinclair): Split this out when we have more then one
-      auto* offset = deco->As<ast::StructMemberOffsetDecoration>();
-      assert(offset != nullptr);
-      out_ << "[[offset(" << offset->offset() << ")]]" << std::endl;
+      if (auto* offset = deco->As<ast::StructMemberOffsetDecoration>()) {
+        out_ << "[[offset(" << offset->offset() << ")]]" << std::endl;
+      } else if (auto* size = deco->As<ast::StructMemberSizeDecoration>()) {
+        out_ << "[[size(" << size->size() << ")]]" << std::endl;
+      } else if (auto* align = deco->As<ast::StructMemberAlignDecoration>()) {
+        out_ << "[[align(" << align->align() << ")]]" << std::endl;
+      } else {
+        TINT_UNREACHABLE(diagnostics_)
+            << "Unexpected structure member decoration type "
+            << deco->TypeInfo().name;
+      }
     }
     make_indent();
     out_ << program_->Symbols().NameFor(mem->symbol()) << " : ";
