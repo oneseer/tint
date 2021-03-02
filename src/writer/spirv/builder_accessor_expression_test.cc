@@ -219,12 +219,10 @@ TEST_F(BuilderTest, MemberAccessor) {
   // var ident : my_struct
   // ident.b
 
-  auto* s = create<ast::Struct>(
-      ast::StructMemberList{Member("a", ty.f32()), Member("b", ty.f32())},
-      ast::StructDecorationList{});
+  auto* s =
+      Structure("my_struct", {Member("a", ty.f32()), Member("b", ty.f32())});
 
-  auto* s_type = ty.struct_("my_struct", s);
-  auto* var = Global("ident", s_type, ast::StorageClass::kFunction);
+  auto* var = Global("ident", s, ast::StorageClass::kFunction);
 
   auto* expr = MemberAccessor("ident", "b");
   WrapInFunction(expr);
@@ -262,15 +260,10 @@ TEST_F(BuilderTest, MemberAccessor_Nested) {
   //
   // var ident : my_struct
   // ident.inner.a
-  auto* inner_struct = ty.struct_(
-      "Inner", create<ast::Struct>(ast::StructMemberList{Member("a", ty.f32()),
-                                                         Member("b", ty.f32())},
-                                   ast::StructDecorationList{}));
+  auto* inner_struct =
+      Structure("Inner", {Member("a", ty.f32()), Member("b", ty.f32())});
 
-  auto* s_type = ty.struct_(
-      "my_struct",
-      create<ast::Struct>(ast::StructMemberList{Member("inner", inner_struct)},
-                          ast::StructDecorationList{}));
+  auto* s_type = Structure("my_struct", {Member("inner", inner_struct)});
 
   auto* var = Global("ident", s_type, ast::StorageClass::kFunction);
   auto* expr = MemberAccessor(MemberAccessor("ident", "inner"), "a");
@@ -311,16 +304,11 @@ TEST_F(BuilderTest, MemberAccessor_Nested_WithAlias) {
   //
   // var ident : my_struct
   // ident.inner.a
-  auto* inner_struct = ty.struct_(
-      "Inner", create<ast::Struct>(ast::StructMemberList{Member("a", ty.f32()),
-                                                         Member("b", ty.f32())},
-                                   ast::StructDecorationList{}));
+  auto* inner_struct =
+      Structure("Inner", {Member("a", ty.f32()), Member("b", ty.f32())});
 
   auto* alias = ty.alias("Inner", inner_struct);
-  auto* s_type = ty.struct_(
-      "Outer",
-      create<ast::Struct>(ast::StructMemberList{Member("inner", alias)},
-                          ast::StructDecorationList{}));
+  auto* s_type = Structure("Outer", {Member("inner", alias)});
 
   auto* var = Global("ident", s_type, ast::StorageClass::kFunction);
   auto* expr = MemberAccessor(MemberAccessor("ident", "inner"), "a");
@@ -360,15 +348,10 @@ TEST_F(BuilderTest, MemberAccessor_Nested_Assignment_LHS) {
   //
   // var ident : my_struct
   // ident.inner.a = 2.0f;
-  auto* inner_struct = ty.struct_(
-      "Inner", create<ast::Struct>(ast::StructMemberList{Member("a", ty.f32()),
-                                                         Member("b", ty.f32())},
-                                   ast::StructDecorationList{}));
+  auto* inner_struct =
+      Structure("Inner", {Member("a", ty.f32()), Member("b", ty.f32())});
 
-  auto* s_type = ty.struct_(
-      "my_struct",
-      create<ast::Struct>(ast::StructMemberList{Member("inner", inner_struct)},
-                          ast::StructDecorationList{}));
+  auto* s_type = Structure("my_struct", {Member("inner", inner_struct)});
 
   auto* var = Global("ident", s_type, ast::StorageClass::kFunction);
   auto* expr = create<ast::AssignmentStatement>(
@@ -412,15 +395,10 @@ TEST_F(BuilderTest, MemberAccessor_Nested_Assignment_RHS) {
   // var ident : my_struct
   // var store : f32 = ident.inner.a
 
-  auto* inner_struct = ty.struct_(
-      "Inner", create<ast::Struct>(ast::StructMemberList{Member("a", ty.f32()),
-                                                         Member("b", ty.f32())},
-                                   ast::StructDecorationList{}));
+  auto* inner_struct =
+      Structure("Inner", {Member("a", ty.f32()), Member("b", ty.f32())});
 
-  auto* s_type = ty.struct_(
-      "my_struct",
-      create<ast::Struct>(ast::StructMemberList{Member("inner", inner_struct)},
-                          ast::StructDecorationList{}));
+  auto* s_type = Structure("my_struct", {Member("inner", inner_struct)});
 
   auto* var = Global("ident", s_type, ast::StorageClass::kFunction);
   auto* store = Global("store", ty.f32(), ast::StorageClass::kFunction);
@@ -625,18 +603,11 @@ TEST_F(BuilderTest, Accessor_Mixed_ArrayAndMember) {
   // var index : array<A, 2>
   // index[0].foo[2].bar.baz.yx
 
-  auto* s =
-      create<ast::Struct>(ast::StructMemberList{Member("baz", ty.vec3<f32>())},
-                          ast::StructDecorationList{});
-  auto* c_type = ty.struct_("C", s);
+  auto* c_type = Structure("C", {Member("baz", ty.vec3<f32>())});
 
-  s = create<ast::Struct>(ast::StructMemberList{Member("bar", c_type)},
-                          ast::StructDecorationList{});
-  auto* b_type = ty.struct_("B", s);
+  auto* b_type = Structure("B", {Member("bar", c_type)});
   type::Array b_ary_type(b_type, 3, ast::ArrayDecorationList{});
-  s = create<ast::Struct>(ast::StructMemberList{Member("foo", &b_ary_type)},
-                          ast::StructDecorationList{});
-  auto* a_type = ty.struct_("A", s);
+  auto* a_type = Structure("A", {Member("foo", &b_ary_type)});
 
   type::Array a_ary_type(a_type, 2, ast::ArrayDecorationList{});
   auto* var = Global("index", &a_ary_type, ast::StorageClass::kFunction);

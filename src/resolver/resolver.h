@@ -44,6 +44,9 @@ class Variable;
 namespace semantic {
 class Statement;
 }  // namespace semantic
+namespace type {
+class Struct;
+}  // namespace type
 
 namespace resolver {
 
@@ -137,44 +140,15 @@ class Resolver {
     size_t first_continue = kNoContinue;
   };
 
+  /// Structure for holdings an alignment and size value.
+  struct AlignAndSize {
+    uint32_t align = 0;
+    uint32_t size = 0;
+  };
+
   /// Resolves the program, without creating final the semantic nodes.
   /// @returns true on success, false on error
   bool ResolveInternal();
-
-  /// Resolves functions
-  /// @param funcs the functions to check
-  /// @returns true on success, false on error
-  bool Functions(const ast::FunctionList& funcs);
-  /// Resolves a function. Requires all dependency
-  /// (callee) functions to have DetermineFunction() called on them first.
-  /// @param func the function to check
-  /// @returns true on success, false on error
-  bool Function(ast::Function* func);
-  /// Resolves a block statement
-  /// @param stmt the block statement
-  /// @returns true if determination was successful
-  bool BlockStatement(const ast::BlockStatement* stmt);
-  /// Resolves the list of statements
-  /// @param stmts the statements to resolve
-  /// @returns true on success, false on error
-  bool Statements(const ast::StatementList& stmts);
-  /// Resolves a statement
-  /// @param stmt the statement to check
-  /// @returns true on success, false on error
-  bool Statement(ast::Statement* stmt);
-  /// Resolves an expression list
-  /// @param list the expression list to check
-  /// @returns true on success, false on error
-  bool Expressions(const ast::ExpressionList& list);
-  /// Resolves an expression
-  /// @param expr the expression to check
-  /// @returns true on success, false on error
-  bool Expression(ast::Expression* expr);
-  /// Resolves the storage class for variables. This assumes that it is only
-  /// called for things in function scope, not module scope.
-  /// @param stmt the statement to check
-  /// @returns false on error
-  bool VariableStorageClass(ast::Statement* stmt);
 
   /// Creates the nodes and adds them to the semantic::Info mappings of the
   /// ProgramBuilder.
@@ -195,20 +169,33 @@ class Resolver {
 
   void set_referenced_from_function_if_needed(VariableInfo* var, bool local);
 
-  bool ArrayAccessor(ast::ArrayAccessorExpression* expr);
-  bool Binary(ast::BinaryExpression* expr);
-  bool Bitcast(ast::BitcastExpression* expr);
-  bool Call(ast::CallExpression* expr);
-  bool CaseStatement(ast::CaseStatement* stmt);
-  bool Constructor(ast::ConstructorExpression* expr);
-  bool Identifier(ast::IdentifierExpression* expr);
-  bool IfStatement(ast::IfStatement* stmt);
-  bool IntrinsicCall(ast::CallExpression* call,
-                     semantic::IntrinsicType intrinsic_type);
-  bool MemberAccessor(ast::MemberAccessorExpression* expr);
-  bool UnaryOp(ast::UnaryOpExpression* expr);
+  // AST and Type traversal methods
+  // Each return true on success, false on failure.
+  bool ArrayAccessor(ast::ArrayAccessorExpression*);
+  bool Binary(ast::BinaryExpression*);
+  bool Bitcast(ast::BitcastExpression*);
+  bool BlockStatement(const ast::BlockStatement*);
+  bool Call(ast::CallExpression*);
+  bool CaseStatement(ast::CaseStatement*);
+  bool Constructor(ast::ConstructorExpression*);
+  bool Expression(ast::Expression*);
+  bool Expressions(const ast::ExpressionList&);
+  bool Function(ast::Function*);
+  bool Functions(const ast::FunctionList&);
+  bool Identifier(ast::IdentifierExpression*);
+  bool IfStatement(ast::IfStatement*);
+  bool IntrinsicCall(ast::CallExpression*, semantic::IntrinsicType);
+  bool MemberAccessor(ast::MemberAccessorExpression*);
+  bool Statement(ast::Statement*);
+  bool Statements(const ast::StatementList&);
+  bool Structure(ast::Struct*);
+  bool Structure(type::Struct*);
+  bool Type(type::Type*);
+  bool UnaryOp(ast::UnaryOpExpression*);
+  bool VariableDeclStatement(const ast::VariableDeclStatement*);
+  bool VariableStorageClass(ast::Statement*);
 
-  bool VariableDeclStatement(const ast::VariableDeclStatement* stmt);
+  AlignAndSize DefaultAlignAndSize(type::Type* ty);
 
   VariableInfo* CreateVariableInfo(ast::Variable*);
 

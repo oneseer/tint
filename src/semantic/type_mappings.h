@@ -19,21 +19,24 @@ namespace tint {
 
 // Forward declarations
 namespace ast {
-
 class CallExpression;
 class Expression;
 class Function;
 class MemberAccessorExpression;
+class Struct;
+class StructMember;
 class Variable;
-
 }  // namespace ast
 
 namespace semantic {
 
+// Forward declarations
 class Call;
 class Expression;
 class Function;
 class MemberAccessorExpression;
+class Struct;
+class StructMember;
 class Variable;
 
 /// TypeMappings is a struct that holds dummy `operator()` methods that's used
@@ -43,12 +46,13 @@ class Variable;
 /// return type based on the argument type.
 struct TypeMappings {
   //! @cond Doxygen_Suppress
-  semantic::Expression* operator()(ast::Expression*);
-  semantic::Function* operator()(ast::Function*);
-  semantic::Variable* operator()(ast::Variable*);
-  semantic::Call* operator()(ast::CallExpression*);
-  semantic::MemberAccessorExpression* operator()(
-      ast::MemberAccessorExpression*);
+  Call* operator()(ast::CallExpression*);
+  Expression* operator()(ast::Expression*);
+  Function* operator()(ast::Function*);
+  MemberAccessorExpression* operator()(ast::MemberAccessorExpression*);
+  Struct* operator()(ast::Struct*);
+  StructMember* operator()(ast::StructMember*);
+  Variable* operator()(ast::Variable*);
   //! @endcond
 };
 

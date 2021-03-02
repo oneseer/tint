@@ -15,6 +15,7 @@
 #include "src/ast/access_decoration.h"
 #include "src/ast/constant_id_decoration.h"
 #include "src/ast/stage_decoration.h"
+#include "src/ast/struct_member_decoration.h"
 #include "src/ast/test_helper.h"
 #include "src/ast/workgroup_decoration.h"
 
@@ -52,7 +53,9 @@ TEST_F(DecorationTest, Kinds) {
   EXPECT_EQ(WorkgroupDecoration::Kind, DecorationKind::kFunction);
   EXPECT_EQ(StructDecoration::Kind, DecorationKind::kStruct);
   EXPECT_EQ(StructMemberDecoration::Kind, DecorationKind::kStructMember);
+  EXPECT_EQ(StructMemberAlignDecoration::Kind, DecorationKind::kStructMember);
   EXPECT_EQ(StructMemberOffsetDecoration::Kind, DecorationKind::kStructMember);
+  EXPECT_EQ(StructMemberSizeDecoration::Kind, DecorationKind::kStructMember);
   EXPECT_EQ(TypeDecoration::Kind, DecorationKind::kType);
   EXPECT_EQ(AccessDecoration::Kind, DecorationKind::kType);
   EXPECT_EQ(VariableDecoration::Kind, DecorationKind::kVariable);
