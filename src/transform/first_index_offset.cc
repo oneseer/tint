@@ -204,26 +204,20 @@ uint32_t FirstIndexOffset::GetFirstInstanceOffset() {
 
 ast::Variable* FirstIndexOffset::AddUniformBuffer(ProgramBuilder* dst) {
   auto* u32_type = dst->create<type::U32>();
-  ast::StructMemberList members;
   uint32_t offset = 0;
+  ast::StructMemberList members;
   if (has_vertex_index_) {
-    ast::StructMemberDecorationList member_dec;
-    member_dec.push_back(
-        dst->create<ast::StructMemberOffsetDecoration>(Source{}, offset));
     members.push_back(dst->create<ast::StructMember>(
         Source{}, dst->Symbols().Register(kFirstVertexName), u32_type,
-        std::move(member_dec)));
+        ast::StructMemberDecorationList{}));
     vertex_index_offset_ = offset;
     offset += 4;
   }
 
   if (has_instance_index_) {
-    ast::StructMemberDecorationList member_dec;
-    member_dec.push_back(
-        dst->create<ast::StructMemberOffsetDecoration>(Source{}, offset));
     members.push_back(dst->create<ast::StructMember>(
         Source{}, dst->Symbols().Register(kFirstInstanceName), u32_type,
-        std::move(member_dec)));
+        ast::StructMemberDecorationList{}));
     instance_index_offset_ = offset;
     offset += 4;
   }

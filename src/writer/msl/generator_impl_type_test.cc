@@ -190,12 +190,10 @@ TEST_F(MslGeneratorImplTest, DISABLED_EmitType_Pointer) {
 }
 
 TEST_F(MslGeneratorImplTest, EmitType_Struct) {
-  auto* str = create<ast::Struct>(
-      ast::StructMemberList{Member("a", ty.i32()),
-                            Member("b", ty.f32(), {MemberOffset(4)})},
-      ast::StructDecorationList{});
-
-  auto* s = ty.struct_("S", str);
+  auto* s = Structure("S", {
+                               Member("a", ty.i32()),
+                               Member("b", ty.f32(), {MemberOffset(4)}),
+                           });
 
   GeneratorImpl& gen = Build();
 
@@ -204,12 +202,10 @@ TEST_F(MslGeneratorImplTest, EmitType_Struct) {
 }
 
 TEST_F(MslGeneratorImplTest, EmitType_StructDecl) {
-  auto* str = create<ast::Struct>(
-      ast::StructMemberList{Member("a", ty.i32()),
-                            Member("b", ty.f32(), {MemberOffset(4)})},
-      ast::StructDecorationList{});
-
-  auto* s = ty.struct_("S", str);
+  auto* s = Structure("S", {
+                               Member("a", ty.i32()),
+                               Member("b", ty.f32(), {MemberOffset(4)}),
+                           });
 
   GeneratorImpl& gen = Build();
 
@@ -222,15 +218,11 @@ TEST_F(MslGeneratorImplTest, EmitType_StructDecl) {
 }
 
 TEST_F(MslGeneratorImplTest, EmitType_Struct_InjectPadding) {
-  auto* str = create<ast::Struct>(
-      ast::StructMemberList{
-          Member("a", ty.i32(), {MemberOffset(4)}),
-          Member("b", ty.f32(), {MemberOffset(32)}),
-          Member("c", ty.f32(), {MemberOffset(128)}),
-      },
-      ast::StructDecorationList{});
-
-  auto* s = ty.struct_("S", str);
+  auto* s = Structure("S", {
+                               Member("a", ty.i32(), {MemberOffset(4)}),
+                               Member("b", ty.f32(), {MemberOffset(32)}),
+                               Member("c", ty.f32(), {MemberOffset(128)}),
+                           });
 
   GeneratorImpl& gen = Build();
 
@@ -247,12 +239,10 @@ TEST_F(MslGeneratorImplTest, EmitType_Struct_InjectPadding) {
 }
 
 TEST_F(MslGeneratorImplTest, EmitType_Struct_NameCollision) {
-  auto* str =
-      create<ast::Struct>(ast::StructMemberList{Member("main", ty.i32()),
-                                                Member("float", ty.f32())},
-                          ast::StructDecorationList{});
-
-  auto* s = ty.struct_("S", str);
+  auto* s = Structure("S", {
+                               Member("main", ty.i32()),
+                               Member("float", ty.f32()),
+                           });
 
   GeneratorImpl& gen = Build();
 
@@ -266,14 +256,12 @@ TEST_F(MslGeneratorImplTest, EmitType_Struct_NameCollision) {
 
 // TODO(dsinclair): How to translate [[block]]
 TEST_F(MslGeneratorImplTest, DISABLED_EmitType_Struct_WithDecoration) {
-  ast::StructDecorationList decos;
-  decos.push_back(create<ast::StructBlockDecoration>());
-  auto* str = create<ast::Struct>(
-      ast::StructMemberList{Member("a", ty.i32()),
-                            Member("b", ty.f32(), {MemberOffset(4)})},
-      decos);
-
-  auto* s = ty.struct_("S", str);
+  auto* s = Structure("S",
+                      {
+                          Member("a", ty.i32()),
+                          Member("b", ty.f32(), {MemberOffset(4)}),
+                      },
+                      {create<ast::StructBlockDecoration>()});
 
   GeneratorImpl& gen = Build();
 
