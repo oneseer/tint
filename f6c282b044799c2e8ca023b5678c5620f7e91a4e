@@ -16,6 +16,75 @@
       "message": "Similar to parent change, but this time in Validator. This is some groundwork for the next CL on the stack.",
       "revId": "f6c282b044799c2e8ca023b5678c5620f7e91a4e",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0c05a84_80c5478e",
+        "filename": "src/validator/validator_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 997,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-03T13:32:38Z",
+      "side": 1,
+      "message": "nit: var y : i32 \u003d x;",
+      "range": {
+        "startLine": 997,
+        "startChar": 13,
+        "endLine": 997,
+        "endChar": 25
+      },
+      "revId": "f6c282b044799c2e8ca023b5678c5620f7e91a4e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b825d4a0_74a03636",
+        "filename": "src/validator/validator_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1003,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-03T13:32:38Z",
+      "side": 1,
+      "message": "While this resolves to VariableDecl statement, I probably wouldn\u0027t use this here - it just obfuscates the code. WrapIn[Statement|Function]() is intended to make an AST subtree reachable from the program root, and the internal implementation should not be considered stable.\nI\u0027d be happy for a Decl(ast::Variable*) helper in ProgramBuilder, as that\u0027s what you seem to be using it for.",
+      "range": {
+        "startLine": 1003,
+        "startChar": 53,
+        "endLine": 1003,
+        "endChar": 68
+      },
+      "revId": "f6c282b044799c2e8ca023b5678c5620f7e91a4e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c114f24_bf64f7e6",
+        "filename": "src/validator/validator_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1013,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-03T13:32:38Z",
+      "side": 1,
+      "message": "Remove?",
+      "range": {
+        "startLine": 1013,
+        "startChar": 2,
+        "endLine": 1013,
+        "endChar": 54
+      },
+      "revId": "f6c282b044799c2e8ca023b5678c5620f7e91a4e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
