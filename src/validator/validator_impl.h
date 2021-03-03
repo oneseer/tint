@@ -172,6 +172,7 @@ class ValidatorImpl {
   diag::List diags_;
   ScopeStack<const ast::Variable*> variable_stack_;
   ScopeStack<const ast::Function*> function_stack_;
+  ScopeStack<const ast::Expression*> expression_stack_;
   ast::Function* current_function_ = nullptr;
 };
 

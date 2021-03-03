@@ -15,12 +15,15 @@
 #include "src/validator/validator_impl.h"
 
 #include <cassert>
+#include <functional>
 #include <unordered_set>
 #include <utility>
 
 #include "src/ast/call_statement.h"
+#include "src/ast/continue_statement.h"
 #include "src/ast/fallthrough_statement.h"
 #include "src/ast/function.h"
+#include "src/ast/if_statement.h"
 #include "src/ast/int_literal.h"
 #include "src/ast/loop_statement.h"
 #include "src/ast/module.h"
@@ -49,6 +52,57 @@
 #include "src/type/void_type.h"
 
 namespace tint {
+
+namespace {
+
+namespace detail {
+template <typename Pred>
+void GetChildStatementsIf(const ast::Statement* stmt,
+                          std::vector<const ast::Statement*>& result,
+                          const Pred& pred) {
+  if (!stmt) {
+    return;
+  }
+
+  if (pred(stmt)) {
+    // TODO(amaiorano): don't add root statement
+    result.push_back(stmt);
+  }
+
+  if (auto* s = stmt->As<ast::IfStatement>()) {
+    GetChildStatementsIf(s->body(), result, pred);
+    for (auto* i : s->else_statements()) {
+      GetChildStatementsIf(i->body(), result, pred);
+    }
+  }
+  if (auto* s = stmt->As<ast::SwitchStatement>()) {
+    for (auto* i : s->body()) {
+      GetChildStatementsIf(i, result, pred);
+    }
+  } else if (auto* s = stmt->As<ast::CaseStatement>()) {
+    GetChildStatementsIf(s->body(), result, pred);
+  } else if (auto* s = stmt->As<ast::LoopStatement>()) {
+    GetChildStatementsIf(s->body(), result, pred);
+    GetChildStatementsIf(s->continuing(), result, pred);
+  } else if (auto* s = stmt->As<ast::BlockStatement>()) {
+    for (auto* i : *s) {
+      GetChildStatementsIf(i, result, pred);
+    }
+  }
+}
+}  // namespace detail
+
+// Performs a preorder traversal of the statement hierarchy starting at stmt,
+// returning vector of all statements for which pred(curr_stmt) returns true.
+template <typename Pred>
+std::vector<const ast::Statement*> GetChildStatementsIf(
+    const ast::Statement* stmt,
+    const Pred& pred) {
+  std::vector<const ast::Statement*> result;
+  detail::GetChildStatementsIf(stmt, result, pred);
+  return result;
+}
+}  // namespace
 
 ValidatorImpl::ValidatorImpl(const Program* program) : program_(program) {}
 
@@ -436,11 +490,63 @@ bool ValidatorImpl::ValidateLoop(const ast::LoopStatement* l) {
   const bool validate_statements_scoped = false;
   variable_stack_.push_scope();
 
-  auto result = ValidateStatements(l->body(), validate_statements_scoped) &&
-                ValidateStatements(l->continuing(), validate_statements_scoped);
+  if (!ValidateStatements(l->body(), validate_statements_scoped)) {
+    return false;
+  }
 
+  // Collect expressions from the continuing block to validate that variables
+  // therein refer to reachable declarations from the body.
+  expression_stack_.push_scope();
+
+  if (!ValidateStatements(l->continuing(), validate_statements_scoped)) {
+    return false;
+  }
+
+  // Validate that the continuing block does not bypass any variables that are
+  // declared after a continue statement in the body. Because the continue
+  // statement could be within flow control far from the variable declaration
+  // being bypassed, we need to look at the body's full statement hierarchy to
+  // find the first continue statement. We then look at whether any subsequent
+  // variable declarations are used by expressions from the continuing block.
+  {
+    const auto body_stmts =
+        GetChildStatementsIf(l->body(), [](const ast::Statement* s) {
+          return s->As<ast::ContinueStatement>() ||
+                 s->As<ast::VariableDeclStatement>();
+        });
+
+    auto continue_stmt_iter = std::find_if(
+        body_stmts.begin(), body_stmts.end(), [](const ast::Statement* stmt) {
+          return stmt->As<ast::ContinueStatement>();
+        });
+
+    if (continue_stmt_iter != body_stmts.end()) {
+      for (auto iter = continue_stmt_iter; iter != body_stmts.end(); ++iter) {
+        if (auto var_decl = (*iter)->As<ast::VariableDeclStatement>()) {
+          if (!var_decl->variable()) {
+            continue;
+          }
+
+          auto var_sym = var_decl->variable()->symbol();
+          const ast::Expression* expr;
+          if (expression_stack_.get(var_sym, &expr)) {
+            // TODO(amaiorano): Add note to display location of continue
+            // statement
+            add_error(expr->source(),
+                      "continue statement bypasses declaration of '" +
+                          program_->Symbols().NameFor(var_sym) +
+                          "' in continuing block");
+
+            return false;
+          }
+        }
+      }
+    }
+  }
+
+  expression_stack_.pop_scope();
   variable_stack_.pop_scope();
-  return result;
+  return true;
 }
 
 bool ValidatorImpl::ValidateCallExpr(const ast::CallExpression* expr) {
@@ -448,6 +554,12 @@ bool ValidatorImpl::ValidateCallExpr(const ast::CallExpression* expr) {
     // TODO(sarahM0): Here and other Validate.*: figure out whether return
     // false or true
     return false;
+  }
+
+  for (auto* p : expr->params()) {
+    if (auto* i = p->As<ast::IdentifierExpression>()) {
+      expression_stack_.set(i->symbol(), i);
+    }
   }
 
   auto* call = program_->Sem().Get(expr);
@@ -568,6 +680,8 @@ bool ValidatorImpl::ValidateExpression(const ast::Expression* expr) {
 }
 
 bool ValidatorImpl::ValidateIdentifier(const ast::IdentifierExpression* ident) {
+  expression_stack_.set(ident->symbol(), ident);
+
   const ast::Variable* var;
   if (!variable_stack_.get(ident->symbol(), &var)) {
     add_error(ident->source(), "v-0006",
