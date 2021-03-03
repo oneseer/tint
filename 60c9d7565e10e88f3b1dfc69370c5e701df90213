@@ -52,6 +52,24 @@
       "parentUuid": "0f6bb8aa_38548508",
       "revId": "60c9d7565e10e88f3b1dfc69370c5e701df90213",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fda1900c_ba65a9b0",
+        "filename": "src/writer/spirv/builder.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-03-03T21:21:32Z",
+      "side": 1,
+      "message": "Yeah, I know, I did two bad things: use a bool param, and make it a default. /me walks away in shame ;)",
+      "parentUuid": "59f2eb4f_1921d31a",
+      "revId": "60c9d7565e10e88f3b1dfc69370c5e701df90213",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
