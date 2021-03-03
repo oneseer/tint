@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "adf941fb_29fcd6de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-03T16:22:59Z",
+      "side": 1,
+      "message": "Need some better comments, that\u0027s all.",
+      "revId": "a159ad914c705b683889bddd19b48fe0cfaf1d2c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c0545d4_7e6a8da0",
+        "filename": "src/type_determiner.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-03T16:22:59Z",
+      "side": 1,
+      "message": "This only works if the calls are processed bottom-up.  This should have a comment saying so.\n\nSo there might be a subtle hidden dependence that we\u0027re analysing/annotating the module in physical-text ordering.  And further that Apple is proposing allowing module-scope declarations in any order.\n\nSo, this needs a comment here.  We probably also need to update the method comment for TypeDeterminer::DetermineCall to describe the requirement that callees be \"determined\" (or resolved), before their callers.",
+      "range": {
+        "startLine": 438,
+        "startChar": 0,
+        "endLine": 440,
+        "endChar": 7
+      },
+      "revId": "a159ad914c705b683889bddd19b48fe0cfaf1d2c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc21dc5b_2e88e89c",
+        "filename": "src/type_determiner.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-03T16:22:59Z",
+      "side": 1,
+      "message": "Is this the list of functions that call this function (ancestors)?\nOr the list of functions this function calls (descendants)",
+      "revId": "a159ad914c705b683889bddd19b48fe0cfaf1d2c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65336d39_623f4ead",
+        "filename": "src/type_determiner_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3284,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-03T16:22:59Z",
+      "side": 1,
+      "message": "nice",
+      "revId": "a159ad914c705b683889bddd19b48fe0cfaf1d2c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
