@@ -41,6 +41,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "45cb4177_35a03d9b",
+        "filename": "src/type_determiner.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-03T18:49:30Z",
+      "side": 1,
+      "message": "Added a comment, here and on the function as requested. However, there are a whole lot of assumptions about declaration order \u003d\u003d dependency order in the TD and validator. If apple\u0027s proposal lands, there\u0027s a lot more than just this that\u0027ll need to be updated.",
+      "parentUuid": "6c0545d4_7e6a8da0",
+      "range": {
+        "startLine": 438,
+        "startChar": 0,
+        "endLine": 440,
+        "endChar": 7
+      },
+      "revId": "a159ad914c705b683889bddd19b48fe0cfaf1d2c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cc21dc5b_2e88e89c",
@@ -58,6 +82,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c567ec99_6ecd4353",
+        "filename": "src/type_determiner.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-03T18:49:30Z",
+      "side": 1,
+      "message": "Added comment.",
+      "parentUuid": "cc21dc5b_2e88e89c",
+      "revId": "a159ad914c705b683889bddd19b48fe0cfaf1d2c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "65336d39_623f4ead",
@@ -71,6 +113,24 @@
       "writtenOn": "2021-03-03T16:22:59Z",
       "side": 1,
       "message": "nice",
+      "revId": "a159ad914c705b683889bddd19b48fe0cfaf1d2c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de932a0a_6a14c3c6",
+        "filename": "src/type_determiner_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3284,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-03T18:49:30Z",
+      "side": 1,
+      "message": "Thanks,",
+      "parentUuid": "65336d39_623f4ead",
       "revId": "a159ad914c705b683889bddd19b48fe0cfaf1d2c",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
