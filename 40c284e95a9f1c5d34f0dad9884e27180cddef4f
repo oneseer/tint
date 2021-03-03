@@ -1,0 +1,22 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce498ec7_40a72b21",
+        "filename": "src/writer/spirv/builder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-03T22:25:11Z",
+      "side": 1,
+      "message": "\u003e Add #include \u003cmemory\u003e for unique_ptr\u003c\u003e\n\u003e Note: This check is known to produce false positives, (e.g. for types used only in function overrides). (confidence 4/5).\n\u003e To disable, add: // NOLINT(build/include_what_you_use)\n\nPlease fix.",
+      "parentUuid": "bea51884_18f87405",
+      "revId": "40c284e95a9f1c5d34f0dad9884e27180cddef4f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}

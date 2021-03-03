@@ -424,6 +424,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b4f3467a_80ecf934",
+        "filename": "src/writer/spirv/builder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-03T22:25:11Z",
+      "side": 1,
+      "message": "The comment is still not clear, even after renaming the member to current_type_.\n\n\nI bet things would be better if the members were clearly documented. (Pre-existing issue, I know.)\n\nDown below, I think its like this:\n\n  // The SPIR-V ID of the object at the base of the accessors. The chains index\n  // into the referenced object.\n  uint32_t source_id;\n\n(and if that\u0027s true, then maybe it should be base_id ?)\n\n  // The WGSL type of the object corresponding to starting at the source_id\n  // object and applying the indices in all the chains recorded so far.\n  type::Type* current_type_;\n\n\nThen with those data definitions in place, we get something much simpler:\n\n// Adds a new index to the current chain.\n// @param index the index to apply. If the current chain is kStatic then the index is interpreted as a literal index value.  If the current chain is kDynamic then the index is the SPIR-V ID for the index value.\n// @param type the WGSL type that will result by starting with the source_id object, then applying all currently recorded indices, and then applying the new `index`.",
+      "parentUuid": "aff752ed_3b96efcb",
+      "revId": "27dd16b5590af95a57c1afad7aa8fbd7df869b59",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "26e60f65_99b4886f",
         "filename": "src/writer/spirv/builder.h",
         "patchSetId": 2

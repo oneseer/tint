@@ -561,6 +561,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4678bc10_f8dedc01",
+        "filename": "src/writer/spirv/builder.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-03T22:25:11Z",
+      "side": 1,
+      "message": "Ok, I recommend changing \"access chain\" here to plain \"chain\".\nThat\u0027s because \"access chain\" is too strongly suggestive of OpAccessChain, and it reads like this is steering us down that path.\nAlso \"Chain\" is a defined term, from the struct definition above.\nSo this method would be \"kind_of_next_chain\".\nIt\u0027s kind of a lookahead?\n\nI suggest adding your example to the comments, and writing down what cases it implies. e.g:\n\nIn this example:\n     var a: array\u003cmat2x2\u003cf32\u003e,10\u003e \u003d ...;\n     a[0][1].yx[i]; \n\nA first chain would be of kind kDynamic (because of pointer base), and then  the kind_of_next_index_sequence_ would be set to ???? in preparation for building a\nsecond chain of of kind kDynamic.\n\n?? I think.  I can\u0027t tell.",
+      "parentUuid": "75651d1a_0f768001",
+      "range": {
+        "startLine": 111,
+        "startChar": 0,
+        "endLine": 113,
+        "endChar": 77
+      },
+      "revId": "c17525f69bf70db6c8b23f66a7c9f7dacad43c33",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "eddb0992_b3d6cb78",
         "filename": "src/writer/spirv/builder.h",
         "patchSetId": 6

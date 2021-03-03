@@ -20,6 +20,171 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a144c318_bf7cf1f9",
+        "filename": "src/writer/spirv/builder.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-03T22:25:11Z",
+      "side": 1,
+      "message": "The comment doesn\u0027t say which one kStatic indicates, and which ones kDynamic indicates.  As a code reader I shouldn\u0027t have to guess.\nThe examples are great, but they don\u0027t say so either.\n\nSuggest inserting some text after the first sentence, like this:\n\n    \nIndexKind determines which operation needs to be used when decomposing a\ncomposite value purely based on the kind of indices.  \nSPIR-V instructions such as OpCompositeExtract that use literal indices are indicated by IndexKind::kStatic. \nOther SPIR-V instructions like OpAccessChain can use runtime-computed indices, and are indicated by IndexKind::kDynamic.",
+      "revId": "68fbbd0f0917caca26a1b171f33fccf208690808",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fcc4e772_6e04b786",
+        "filename": "src/writer/spirv/builder.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-03T22:25:11Z",
+      "side": 1,
+      "message": "Do you mean multi-letter swizzle here? If so then say so.\n(Unfortunately I\u0027ve seen some folks talk about a single-letter accessor as a \"swizzle\" so it\u0027s best to be explicit.)",
+      "range": {
+        "startLine": 97,
+        "startChar": 23,
+        "endLine": 98,
+        "endChar": 33
+      },
+      "revId": "68fbbd0f0917caca26a1b171f33fccf208690808",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3332da5b_9d5f3bd6",
+        "filename": "src/writer/spirv/builder.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-03T22:25:11Z",
+      "side": 1,
+      "message": "These examples are great.  They motivate and explain the whole AccessorInfo class, so I suggest moving it up to the class comment.\nFor each example, say how it maps to an AccessorInfo.\nE.g. the first one is a single AccessorInfo with one chain of kDynamic kind.",
+      "revId": "68fbbd0f0917caca26a1b171f33fccf208690808",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a4513bb_0033e823",
+        "filename": "src/writer/spirv/builder.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-03T22:25:11Z",
+      "side": 1,
+      "message": "AccessorInfo with one chain of kStatic kind.",
+      "revId": "68fbbd0f0917caca26a1b171f33fccf208690808",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f338e528_ccbb2397",
+        "filename": "src/writer/spirv/builder.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-03T22:25:11Z",
+      "side": 1,
+      "message": "So is this AccessorInfo one chain or two?",
+      "revId": "68fbbd0f0917caca26a1b171f33fccf208690808",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75b0c1b9_000c6984",
+        "filename": "src/writer/spirv/builder.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-03T22:25:11Z",
+      "side": 1,
+      "message": "I would guess one AccessorInfo with one Chain of kDynamic kind.  ?",
+      "revId": "68fbbd0f0917caca26a1b171f33fccf208690808",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0472a4c7_90f79651",
+        "filename": "src/writer/spirv/builder.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-03T22:25:11Z",
+      "side": 1,
+      "message": "Nice example.  I had not thought of this.",
+      "revId": "68fbbd0f0917caca26a1b171f33fccf208690808",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f54d254f_b7304e74",
+        "filename": "src/writer/spirv/builder.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-03T22:25:11Z",
+      "side": 1,
+      "message": "So one AccessorInfo with:\n first chain of kDynamic (because base is a pointer), with two indices 0 0 to get to the pointer-to-vector\n second chain is kDynamic for the i index.\n\nHow is the shuffle represented?",
+      "revId": "68fbbd0f0917caca26a1b171f33fccf208690808",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c61fa307_3c32e8e7",
+        "filename": "src/writer/spirv/builder.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-03T22:25:11Z",
+      "side": 1,
+      "message": "\"the SPIR-V ID of a value\"\n\nI think?",
+      "range": {
+        "startLine": 194,
+        "startChar": 47,
+        "endLine": 194,
+        "endChar": 63
+      },
+      "revId": "68fbbd0f0917caca26a1b171f33fccf208690808",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "20ff598f_109fca99",
         "filename": "src/writer/spirv/builder.h",
         "patchSetId": 9
@@ -37,6 +202,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "04e931ec_17e7431b",
+        "filename": "src/writer/spirv/builder.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-03T22:25:11Z",
+      "side": 1,
+      "message": "\"instantiated\"",
+      "range": {
+        "startLine": 216,
+        "startChar": 56,
+        "endLine": 216,
+        "endChar": 67
+      },
+      "revId": "68fbbd0f0917caca26a1b171f33fccf208690808",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "762f100a_81cde650",
         "filename": "src/writer/spirv/builder.h",
         "patchSetId": 9
@@ -48,6 +236,46 @@
       "writtenOn": "2021-03-03T21:29:04Z",
       "side": 1,
       "message": "Needs a Doxygen comment for the parameter and result.\nWhat does result true mean?",
+      "revId": "68fbbd0f0917caca26a1b171f33fccf208690808",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52c01803_ab9662ae",
+        "filename": "src/writer/spirv/builder.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-03T22:25:11Z",
+      "side": 1,
+      "message": "Could we get by with a plain Chain and then see if has an empty index set?",
+      "revId": "68fbbd0f0917caca26a1b171f33fccf208690808",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5cb2ad3_1bd0035c",
+        "filename": "src/writer/spirv/builder.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 636,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-03T22:25:11Z",
+      "side": 1,
+      "message": "\"Store\" is a defined term in SPIR-V (OpStore), but this is a different usage.\nRecommend \"Record\" instead.",
+      "range": {
+        "startLine": 636,
+        "startChar": 6,
+        "endLine": 636,
+        "endChar": 12
+      },
       "revId": "68fbbd0f0917caca26a1b171f33fccf208690808",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
