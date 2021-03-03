@@ -65,6 +65,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6888e323_2bab199f",
+        "filename": "src/type_determiner.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-03T19:34:07Z",
+      "side": 1,
+      "message": "Yep.  This one is particularly subtle though. Thanks for making the chang.",
+      "parentUuid": "45cb4177_35a03d9b",
+      "range": {
+        "startLine": 438,
+        "startChar": 0,
+        "endLine": 440,
+        "endChar": 7
+      },
+      "revId": "a159ad914c705b683889bddd19b48fe0cfaf1d2c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cc21dc5b_2e88e89c",
