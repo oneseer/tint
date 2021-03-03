@@ -34,6 +34,24 @@
       "parentUuid": "c9403e97_2181b0b3",
       "revId": "60c9d7565e10e88f3b1dfc69370c5e701df90213",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59f2eb4f_1921d31a",
+        "filename": "src/writer/spirv/builder.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-03T21:19:39Z",
+      "side": 1,
+      "message": "Two functions is better.\nThe second, less common function will be used in just the one context; and it has a longer name.\nI find boolean function parameters are often awkward; I consider them a bit of a code smell.",
+      "parentUuid": "0f6bb8aa_38548508",
+      "revId": "60c9d7565e10e88f3b1dfc69370c5e701df90213",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
