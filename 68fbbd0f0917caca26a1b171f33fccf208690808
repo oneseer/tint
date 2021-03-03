@@ -35,6 +35,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "26bb1d8e_adf05eeb",
+        "filename": "src/writer/spirv/builder.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1002271
+      },
+      "writtenOn": "2021-03-03T23:51:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a144c318_bf7cf1f9",
+      "revId": "68fbbd0f0917caca26a1b171f33fccf208690808",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fcc4e772_6e04b786",
@@ -48,6 +66,30 @@
       "writtenOn": "2021-03-03T22:25:11Z",
       "side": 1,
       "message": "Do you mean multi-letter swizzle here? If so then say so.\n(Unfortunately I\u0027ve seen some folks talk about a single-letter accessor as a \"swizzle\" so it\u0027s best to be explicit.)",
+      "range": {
+        "startLine": 97,
+        "startChar": 23,
+        "endLine": 98,
+        "endChar": 33
+      },
+      "revId": "68fbbd0f0917caca26a1b171f33fccf208690808",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f3dbd62_7548123e",
+        "filename": "src/writer/spirv/builder.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1002271
+      },
+      "writtenOn": "2021-03-03T23:51:47Z",
+      "side": 1,
+      "message": "Indeed, I confuse myself with this too. Done.",
+      "parentUuid": "fcc4e772_6e04b786",
       "range": {
         "startLine": 97,
         "startChar": 23,
@@ -75,6 +117,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8342d8d_21de5342",
+        "filename": "src/writer/spirv/builder.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1002271
+      },
+      "writtenOn": "2021-03-03T23:51:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3332da5b_9d5f3bd6",
+      "revId": "68fbbd0f0917caca26a1b171f33fccf208690808",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6a4513bb_0033e823",
@@ -88,6 +148,24 @@
       "writtenOn": "2021-03-03T22:25:11Z",
       "side": 1,
       "message": "AccessorInfo with one chain of kStatic kind.",
+      "revId": "68fbbd0f0917caca26a1b171f33fccf208690808",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45dded89_32097add",
+        "filename": "src/writer/spirv/builder.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1002271
+      },
+      "writtenOn": "2021-03-03T23:51:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a4513bb_0033e823",
       "revId": "68fbbd0f0917caca26a1b171f33fccf208690808",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -109,6 +187,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3c02891_364a4fd7",
+        "filename": "src/writer/spirv/builder.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1002271
+      },
+      "writtenOn": "2021-03-03T23:51:47Z",
+      "side": 1,
+      "message": "Done. This is AccessorInfo with one Chain of type IndexType::kDynamic.",
+      "parentUuid": "f338e528_ccbb2397",
+      "revId": "68fbbd0f0917caca26a1b171f33fccf208690808",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "75b0c1b9_000c6984",
@@ -122,6 +218,24 @@
       "writtenOn": "2021-03-03T22:25:11Z",
       "side": 1,
       "message": "I would guess one AccessorInfo with one Chain of kDynamic kind.  ?",
+      "revId": "68fbbd0f0917caca26a1b171f33fccf208690808",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e71af3f5_9fa334a9",
+        "filename": "src/writer/spirv/builder.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1002271
+      },
+      "writtenOn": "2021-03-03T23:51:47Z",
+      "side": 1,
+      "message": "In this case there is one AccessorInfo with no Chain. When the AccessorInfo gets initialized it will first walk over all the indices (in this case there is only one) and set \"kind_of_next_index_sequence()\" to IndexType::kDynamic. However when Builder::GenerateArrayAccessor looks at the expression it will emit OpVectorExtractDynamic without creating a chain because there is no need to (i.e. we know that a vector always yields a scalar and we *assume* that the chain doesn\u0027t contain any other accessors for this since we expect an expression like v[i][j] would not have passed compilation/validation).",
+      "parentUuid": "75b0c1b9_000c6984",
       "revId": "68fbbd0f0917caca26a1b171f33fccf208690808",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -143,6 +257,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6bdf232f_917f23db",
+        "filename": "src/writer/spirv/builder.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1002271
+      },
+      "writtenOn": "2021-03-03T23:51:47Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0472a4c7_90f79651",
+      "revId": "68fbbd0f0917caca26a1b171f33fccf208690808",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f54d254f_b7304e74",
@@ -160,6 +292,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e855c1b_02e68da9",
+        "filename": "src/writer/spirv/builder.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1002271
+      },
+      "writtenOn": "2021-03-03T23:51:47Z",
+      "side": 1,
+      "message": "1. First chain of kDynamic (because base is a pointer), with two indices 0 0 to get to the pointer-to-vector.\n2. OpLoad followed by OpVectorShuffle to get a vector value\n3. kind_of_next_index_sequence() gets reset to IndexKind::kDynamic for the i index.\n4. OpVectorExtractDynamic gets emitted without creating a Chain, as in the example above.\n\nIn short, an AccessorInfo::Chain is only instantiated when we know we are going to use specifically OpAccessChain or OpCompositeExtract. I added two more examples to illustrate the different combinations (there are even more permutations of accessors but I\u0027d rather refer you to test/accessor_chains.wgsl for those 😊)",
+      "parentUuid": "f54d254f_b7304e74",
+      "revId": "68fbbd0f0917caca26a1b171f33fccf208690808",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c61fa307_3c32e8e7",
@@ -173,6 +323,30 @@
       "writtenOn": "2021-03-03T22:25:11Z",
       "side": 1,
       "message": "\"the SPIR-V ID of a value\"\n\nI think?",
+      "range": {
+        "startLine": 194,
+        "startChar": 47,
+        "endLine": 194,
+        "endChar": 63
+      },
+      "revId": "68fbbd0f0917caca26a1b171f33fccf208690808",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7608c280_5c603408",
+        "filename": "src/writer/spirv/builder.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1002271
+      },
+      "writtenOn": "2021-03-03T23:51:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c61fa307_3c32e8e7",
       "range": {
         "startLine": 194,
         "startChar": 47,
@@ -241,6 +415,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d31971ac_f757348c",
+        "filename": "src/writer/spirv/builder.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1002271
+      },
+      "writtenOn": "2021-03-03T23:51:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "04e931ec_17e7431b",
+      "range": {
+        "startLine": 216,
+        "startChar": 56,
+        "endLine": 216,
+        "endChar": 67
+      },
+      "revId": "68fbbd0f0917caca26a1b171f33fccf208690808",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "762f100a_81cde650",
@@ -295,6 +493,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4225fdf2_1f5fec25",
+        "filename": "src/writer/spirv/builder.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1002271
+      },
+      "writtenOn": "2021-03-03T23:51:47Z",
+      "side": 1,
+      "message": "TBH I don\u0027t like the ambiguity of a Chain being present having two meanings based on its state. Granted, I don\u0027t like the unnecessary heap allocation here and would have much preferred to use something like `std::optional\u003cChain\u003e`. I\u0027m kind of abusing std::unique_ptr here for that purpose but at least the semantics of a Chain being persent/not present are clear (i.e. is a Chain with no indices a partially initialized Chain or no Chain?)\n\nIf you strongly prefer that this be stored by value then I\u0027d be happy to make that change.",
+      "parentUuid": "52c01803_ab9662ae",
+      "revId": "68fbbd0f0917caca26a1b171f33fccf208690808",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d5cb2ad3_1bd0035c",
         "filename": "src/writer/spirv/builder.h",
         "patchSetId": 9
@@ -306,6 +522,30 @@
       "writtenOn": "2021-03-03T22:25:11Z",
       "side": 1,
       "message": "\"Store\" is a defined term in SPIR-V (OpStore), but this is a different usage.\nRecommend \"Record\" instead.",
+      "range": {
+        "startLine": 636,
+        "startChar": 6,
+        "endLine": 636,
+        "endChar": 12
+      },
+      "revId": "68fbbd0f0917caca26a1b171f33fccf208690808",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc910931_c8aeda23",
+        "filename": "src/writer/spirv/builder.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 636,
+      "author": {
+        "id": 1002271
+      },
+      "writtenOn": "2021-03-03T23:51:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d5cb2ad3_1bd0035c",
       "range": {
         "startLine": 636,
         "startChar": 6,

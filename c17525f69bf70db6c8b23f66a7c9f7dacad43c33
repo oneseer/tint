@@ -585,6 +585,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1c472988_4e20df25",
+        "filename": "src/writer/spirv/builder.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1002271
+      },
+      "writtenOn": "2021-03-03T23:51:47Z",
+      "side": 1,
+      "message": "\u003e Ok, I recommend changing \"access chain\" here to plain \"chain\".\n\u003e That\u0027s because \"access chain\" is too strongly suggestive of OpAccessChain, and it reads like this is steering us down that path.\n\u003e Also \"Chain\" is a defined term, from the struct definition above.\n\u003e So this method would be \"kind_of_next_chain\".\n\u003e It\u0027s kind of a lookahead?\n\nIndeed, this purely looks ahead at the indices and tells whether any of them is runtime-determined. I renamed this to \"kind_of_next_index_sequence\" instead because this only determines the kind of indices and not necessarily the kind or even the later construction of a Chain. So \"chain\" and \"access chain\" were both confusing.\n\n\u003e \n\u003e I suggest adding your example to the comments, and writing down what cases it implies. e.g:\n\u003e \n\u003e In this example:\n\u003e      var a: array\u003cmat2x2\u003cf32\u003e,10\u003e \u003d ...;\n\u003e      a[0][1].yx[i]; \n\u003e \n\u003e A first chain would be of kind kDynamic (because of pointer base), and then  the kind_of_next_index_sequence_ would be set to ???? in preparation for building a\n\u003e second chain of of kind kDynamic.\n\u003e \n\u003e ?? I think.  I can\u0027t tell.\n\nDone.\n\nIn this case the kind_of_next_index_sequence will be first set to kStatic because the indices are literals until the multi-element swizzle *although* when the AccessorInfo::Chain gets created in BeginChain() it will use IndexKind::kDynamic because the source is a pointer. After the shuffle, we\u0027ll look ahead again and set kind_of_next_index_sequence to IndexKind::kDynamic, even though no Chain will get created. \n\nThis is still important because kind_of_next_index_sequence is still used to determine whether to use OpVectorExtractDynamic or OpCompositeExtract on the final vector even though it\u0027s not used for a Chain. So in the following:\n\n   var a: array\u003cmat2x2\u003cf32\u003e,10\u003e \u003d ...;\n   a[0][1].yx[0]; \n\nThere would be first a Chain(IndexKind::kStatic), then OpVectorShuffle, then Chain(IndexKind::kStatic) again.\n\nBuilderTest_Accessor.Matrix_Value_AccessChain_LiteralIndexAndSwizzleAndLiteralIndex test exercises this case.\n\nP.S.: Part of me now wants to rename AccessorInfo::Chain to something else since it is not always used for a \"chain\" per se. I\u0027ve been using the term \"Chain\" to loosely refer to the two SPIR-V instructions (OpAccessChain and OpCompositeExtract) that can take multiple indices and we instantiate this object now whenever we want to use either one of these instructions, even if we only have one index. The only common thing about them is that they have a list of indices.",
+      "parentUuid": "4678bc10_f8dedc01",
+      "range": {
+        "startLine": 111,
+        "startChar": 0,
+        "endLine": 113,
+        "endChar": 77
+      },
+      "revId": "c17525f69bf70db6c8b23f66a7c9f7dacad43c33",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "eddb0992_b3d6cb78",
         "filename": "src/writer/spirv/builder.h",
         "patchSetId": 6

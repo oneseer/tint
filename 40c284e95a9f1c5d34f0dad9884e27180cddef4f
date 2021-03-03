@@ -17,6 +17,24 @@
       "parentUuid": "bea51884_18f87405",
       "revId": "40c284e95a9f1c5d34f0dad9884e27180cddef4f",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63702491_953fb0b4",
+        "filename": "src/writer/spirv/builder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1002271
+      },
+      "writtenOn": "2021-03-03T23:51:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce498ec7_40a72b21",
+      "revId": "40c284e95a9f1c5d34f0dad9884e27180cddef4f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }

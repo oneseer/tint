@@ -442,6 +442,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3d09d39c_2931ff89",
+        "filename": "src/writer/spirv/builder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1002271
+      },
+      "writtenOn": "2021-03-03T23:51:47Z",
+      "side": 1,
+      "message": "\u003e The comment is still not clear, even after renaming the member to current_type_.\n\u003e \n\u003e \n\u003e I bet things would be better if the members were clearly documented. (Pre-existing issue, I know.)\n\u003e \n\u003e Down below, I think its like this:\n\u003e \n\u003e   // The SPIR-V ID of the object at the base of the accessors. The chains index\n\u003e   // into the referenced object.\n\u003e   uint32_t source_id;\n\u003e \n\u003e (and if that\u0027s true, then maybe it should be base_id ?)\n\u003e \n\u003e   // The WGSL type of the object corresponding to starting at the source_id\n\u003e   // object and applying the indices in all the chains recorded so far.\n\u003e   type::Type* current_type_;\n\u003e \n\u003e \n\u003e Then with those data definitions in place, we get something much simpler:\n\u003e \n\u003e // Adds a new index to the current chain.\n\u003e // @param index the index to apply. If the current chain is kStatic then the index is interpreted as a literal index value.  If the current chain is kDynamic then the index is the SPIR-V ID for the index value.\n\u003e // @param type the WGSL type that will result by starting with the source_id object, then applying all currently recorded indices, and then applying the new `index`.\n\nDone. `base_id` and `source_id` aren\u0027t all that different IMO but I can rename this if you feel strongly that it will add clarity.",
+      "parentUuid": "b4f3467a_80ecf934",
+      "revId": "27dd16b5590af95a57c1afad7aa8fbd7df869b59",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "26e60f65_99b4886f",
         "filename": "src/writer/spirv/builder.h",
         "patchSetId": 2
