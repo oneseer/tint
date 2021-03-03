@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9021334_de7a08c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-03-03T05:33:06Z",
+      "side": 1,
+      "message": "Similar to parent change, but this time in Validator. This is some groundwork for the next CL on the stack.",
+      "revId": "f6c282b044799c2e8ca023b5678c5620f7e91a4e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
