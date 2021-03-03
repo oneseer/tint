@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9403e97_2181b0b3",
+        "filename": "src/writer/spirv/builder.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-03T21:12:36Z",
+      "side": 1,
+      "message": "Do you mean:   push a new scope on entry to the block statement, and pop that scope upon exit?\n\nIt\u0027s ambiguous otherwise.\n\n(But in fact, I\u0027m confused about when you would *not*.  I\u0027ll have to read the .cc file)\nOk, I\u0027m back now.  I see why there\u0027s a disconnect.   The \"continuing\" block is a sibling to the body.  But in WGSL the continuing block is nested inside.\n\n\n\nI find the boolean argument harder to read than necessary.\nPlease make two methods instead:\n\nGenerateBlockStatementWithoutScoping\n - this does the loop over contained statements\n\nGenerateBlockStatement\n - this does the scope push/pop around a call to GenerateBlockStatementWithoutScoping.",
+      "revId": "60c9d7565e10e88f3b1dfc69370c5e701df90213",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
