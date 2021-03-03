@@ -1015,5 +1015,77 @@ TEST_F(ValidatorTest, Loop_Continuing_AccessBodyVar) {
   EXPECT_TRUE(v.ValidateStatement(loop_stmt)) << v.error();
 }
 
+TEST_F(ValidatorTest, Loop_Continuing_AccessBypassedBodyVar) {
+  // loop {
+  //     continue;
+  //     var x: i32 = 12;
+  //
+  //     continuing {
+  //         var y : = x;
+  //     }
+  // }
+  auto* continue_stmt = create<ast::ContinueStatement>();
+  auto* body_x = Var("x", ty.i32(), ast::StorageClass::kNone, Expr(12));
+
+  auto* body = create<ast::BlockStatement>(ast::StatementList{
+      continue_stmt,
+      WrapInStatement(body_x),
+  });
+
+  auto* continuing_y = Var("y", ty.i32(), ast::StorageClass::kNone, Expr("x"));
+
+  auto* continuing = create<ast::BlockStatement>(ast::StatementList{
+      WrapInStatement(continuing_y),
+  });
+  auto* loop_stmt = create<ast::LoopStatement>(body, continuing);
+  WrapInFunction(loop_stmt);
+
+  ValidatorImpl& v = Build();
+  EXPECT_FALSE(v.ValidateStatement(loop_stmt)) << v.error();
+  EXPECT_EQ(
+      v.error(),
+      "continue statement bypasses declaration of 'x' in continuing block");
+}
+
+TEST_F(ValidatorTest, Loop_Continuing_AccessBypassedBodyVarNestedContinue) {
+  // loop {
+  //     if (true) {
+  //         continue;
+  //     }
+  //     var x: i32 = 12;
+  //
+  //     continuing {
+  //         var y : = x;
+  //     }
+  // }
+  auto* continue_stmt = create<ast::ContinueStatement>();
+
+  auto* if_stmt = create<ast::IfStatement>(
+      Expr(true),
+      create<ast::BlockStatement>(ast::StatementList{continue_stmt}),
+      ast::ElseStatementList{});
+
+  auto* body_x = Var("x", ty.i32(), ast::StorageClass::kNone, Expr(12));
+
+  auto* body = create<ast::BlockStatement>(ast::StatementList{
+      if_stmt,
+      WrapInStatement(body_x),
+  });
+
+  auto* continuing_y = Var("y", ty.i32(), ast::StorageClass::kNone, Expr("x"));
+
+  auto* continuing = create<ast::BlockStatement>(ast::StatementList{
+      WrapInStatement(continuing_y),
+  });
+  auto* loop_stmt = create<ast::LoopStatement>(body, continuing);
+  WrapInFunction(loop_stmt);
+
+  ValidatorImpl& v = Build();
+  EXPECT_FALSE(v.ValidateStatement(loop_stmt)) << v.error();
+  EXPECT_EQ(
+      v.error(),
+      "continue statement bypasses declaration of 'x' in continuing block");
+}
+
 }  // namespace
 }  // namespace tint
