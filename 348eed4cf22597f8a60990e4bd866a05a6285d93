@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09623fcc_a2fc934f",
+        "filename": "src/validator/validator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-03T13:44:07Z",
+      "side": 1,
+      "message": "nit: Already in an anonymous scope of a cc file. Slightly excessive",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 18
+      },
+      "revId": "348eed4cf22597f8a60990e4bd866a05a6285d93",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a40ed7a3_c2a07e5e",
+        "filename": "src/validator/validator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-03T13:44:07Z",
+      "side": 1,
+      "message": "You\u0027ve written an AST traversal here. While it looks necessary to do and currently correct, I am worried about the fragility of this code over time. Say we introduce a new AST node that holds a BlockStatement, nothing here will break, and if we forget to update this we\u0027re going to miss a whole load of validation cases.\n\nThis is one of the compelling reasons why I think the Validation should be moved into the TD - TD already has to traverse all the AST nodes in order to evaluate the expression types. Maintaining two sets of AST traversal algorithms is doubling the maintenance risk.\n\nFolding the logic together could be done as a followup.",
+      "range": {
+        "startLine": 60,
+        "startChar": 5,
+        "endLine": 60,
+        "endChar": 25
+      },
+      "revId": "348eed4cf22597f8a60990e4bd866a05a6285d93",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80a64a0f_bc7573ae",
+        "filename": "src/validator/validator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-03T13:44:07Z",
+      "side": 1,
+      "message": "Would need to check again, but based on my research in marl, I *think* there\u0027s more chance of inlining the predicate with Pred\u0026\u0026",
+      "range": {
+        "startLine": 62,
+        "startChar": 26,
+        "endLine": 62,
+        "endChar": 38
+      },
+      "revId": "348eed4cf22597f8a60990e4bd866a05a6285d93",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a486c099_9cdb1c70",
+        "filename": "src/validator/validator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-03T13:44:07Z",
+      "side": 1,
+      "message": "else if?",
+      "range": {
+        "startLine": 78,
+        "startChar": 2,
+        "endLine": 78,
+        "endChar": 4
+      },
+      "revId": "348eed4cf22597f8a60990e4bd866a05a6285d93",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
