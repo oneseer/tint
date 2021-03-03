@@ -16,6 +16,63 @@
       "message": "Gentle ping 😊",
       "revId": "68fbbd0f0917caca26a1b171f33fccf208690808",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20ff598f_109fca99",
+        "filename": "src/writer/spirv/builder.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-03T21:29:04Z",
+      "side": 1,
+      "message": "Needs Doxygen comments for the parameter and the result.\nAlso: what does the result true mean?",
+      "revId": "68fbbd0f0917caca26a1b171f33fccf208690808",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "762f100a_81cde650",
+        "filename": "src/writer/spirv/builder.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-03T21:29:04Z",
+      "side": 1,
+      "message": "Needs a Doxygen comment for the parameter and result.\nWhat does result true mean?",
+      "revId": "68fbbd0f0917caca26a1b171f33fccf208690808",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ef59353_1005ca71",
+        "filename": "src/writer/spirv/builder.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 688,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-03T21:29:04Z",
+      "side": 1,
+      "message": "Swizzle is sometimes used ambiguously. We can be more flexible if it\u0027s a single-letter accessor such as .x etc:\n\nA  .w access on pointer-to-vector  *can* be done as an access chain on the pointer, with index 3. (ok, ID that is an OpConstant for 3.).\n\nYou don\u0027t need to do the vector load followed by OpCompositeExtract.\n\nSo I\u0027d like to see this comment clarified.  In the *multi-letter* swizzle case, you have to operate on the vector value (and then do a shuffle on that vector value result).\nBut in single-letter case you can keep using an access chain if you\u0027re already on one.",
+      "range": {
+        "startLine": 687,
+        "startChar": 0,
+        "endLine": 688,
+        "endChar": 24
+      },
+      "revId": "68fbbd0f0917caca26a1b171f33fccf208690808",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
