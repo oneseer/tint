@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "414e3ec6_59b3d295",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-03-03T22:21:27Z",
+      "side": 1,
+      "message": "Presumably the Renamer needs to be the very last transform to have proper effect (inc. after any backend-specific sanitizing transforms)? Just wondering how we properly communicate this requirement to users. I guess similar to how we communicate the need to run the sanitizing transforms before invoking generation.",
+      "revId": "8fc5ad2119f27cbeddcdeef5362480f8884fde55",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
