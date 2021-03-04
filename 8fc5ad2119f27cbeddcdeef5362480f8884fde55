@@ -16,6 +16,24 @@
       "message": "Presumably the Renamer needs to be the very last transform to have proper effect (inc. after any backend-specific sanitizing transforms)? Just wondering how we properly communicate this requirement to users. I guess similar to how we communicate the need to run the sanitizing transforms before invoking generation.",
       "revId": "8fc5ad2119f27cbeddcdeef5362480f8884fde55",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93ca108a_ec983586",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-04T10:11:19Z",
+      "side": 1,
+      "message": "\u003e Presumably the Renamer needs to be the very last transform to have proper effect (inc. after any backend-specific sanitizing transforms)? \n\nI don\u0027t think it needs to. This transform is taking unsafe names authored in the source, and replacing them with safe substitutions. I\u0027m not aware of any transforms that generate *meaningful* symbols - in fact I\u0027d argue that they should be generating anonymous symbols.\n\nImportant symbols (like entry point names, globals etc) shouldn\u0027t be having their name adjusted by the existing transforms, so I\u0027d expect relative order of the Renamer to be mostly irrelevant.\n\nWith that said, I\u0027m going to try plumbing this into Dawn today, so I might find myself eating these words.",
+      "parentUuid": "414e3ec6_59b3d295",
+      "revId": "8fc5ad2119f27cbeddcdeef5362480f8884fde55",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
