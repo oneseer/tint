@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1daad783_3e8f3089",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-04T10:05:03Z",
+      "side": 1,
+      "message": "\u003e \"flage\" is a possible misspelling of \"flags\" or \"flag\".\n\nPlease fix.",
+      "parentUuid": "d0fe8aab_608815a9",
+      "range": {
+        "startLine": 9,
+        "startChar": 9,
+        "endLine": 9,
+        "endChar": 14
+      },
+      "revId": "a060626bbb60a4cd3968abb3e11568f13315741b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
