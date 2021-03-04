@@ -41,6 +41,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "79ab8470_4b295dc1",
+        "filename": "src/writer/msl/generator_impl_function_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-04T22:43:59Z",
+      "side": 1,
+      "message": "Good spot. Done",
+      "parentUuid": "a8a2b56a_ebccaf1e",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 100,
+        "endChar": 1
+      },
+      "revId": "360439af92bd957e6f87a2fc0a1e6b914cbf9123",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d7c6848a_c2ff3102",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-03-04T22:22:10Z",
       "side": 1,
       "message": "Can this whole test just be deleted now?",
+      "range": {
+        "startLine": 764,
+        "startChar": 0,
+        "endLine": 782,
+        "endChar": 1
+      },
+      "revId": "360439af92bd957e6f87a2fc0a1e6b914cbf9123",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1d4ac44_f976e1d8",
+        "filename": "src/writer/msl/generator_impl_function_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 782,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-04T22:43:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7c6848a_c2ff3102",
       "range": {
         "startLine": 764,
         "startChar": 0,
