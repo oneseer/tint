@@ -1,0 +1,163 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0ff6289_8094ac73",
+        "filename": "src/transform/msl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-03-04T22:07:37Z",
+      "side": 1,
+      "message": "Dup extern.",
+      "revId": "3c895146ea81a1fcf547701432ce35f2e39da550",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb65831a_d362a5dd",
+        "filename": "src/transform/msl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-03-04T22:07:37Z",
+      "side": 1,
+      "message": "Dup inline.",
+      "revId": "3c895146ea81a1fcf547701432ce35f2e39da550",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02870e3f_9eaa65db",
+        "filename": "src/transform/msl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-03-04T22:07:37Z",
+      "side": 1,
+      "message": "Dup mutable.",
+      "revId": "3c895146ea81a1fcf547701432ce35f2e39da550",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd6afd9c_854afb79",
+        "filename": "src/transform/msl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-03-04T22:07:37Z",
+      "side": 1,
+      "message": "Dup virtual.",
+      "revId": "3c895146ea81a1fcf547701432ce35f2e39da550",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f99ce474_2d9023b1",
+        "filename": "src/transform/msl_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-03-04T22:07:37Z",
+      "side": 1,
+      "message": "dup extern",
+      "revId": "3c895146ea81a1fcf547701432ce35f2e39da550",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f3a7246_1974b90c",
+        "filename": "src/transform/msl_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-03-04T22:07:37Z",
+      "side": 1,
+      "message": "dup inline",
+      "revId": "3c895146ea81a1fcf547701432ce35f2e39da550",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9af129f_4f29dcde",
+        "filename": "src/transform/msl_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-03-04T22:07:37Z",
+      "side": 1,
+      "message": "dup mutable",
+      "revId": "3c895146ea81a1fcf547701432ce35f2e39da550",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b415d454_28b52ff0",
+        "filename": "src/transform/msl_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-03-04T22:07:37Z",
+      "side": 1,
+      "message": "dup virtual",
+      "revId": "3c895146ea81a1fcf547701432ce35f2e39da550",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "220c3229_7d297467",
+        "filename": "src/transform/transform.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-03-04T22:07:37Z",
+      "side": 1,
+      "message": "Could use a `std::unordered_map` instead of an ordered array to avoid the binary search here?",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 5
+      },
+      "revId": "3c895146ea81a1fcf547701432ce35f2e39da550",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
