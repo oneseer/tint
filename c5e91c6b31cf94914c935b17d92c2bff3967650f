@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a99c1c3d_1c50fea5",
+        "filename": "src/transform/renamer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-03-04T17:18:28Z",
+      "side": 1,
+      "message": "This now means there\u0027s a whole bunch of variable/parameter/type names that will not get renamed at all (e.g. `arg`, `grab`, `distance`, etc). Isn\u0027t that a potential problem?\n\nI\u0027m wondering if it be more robust for this transform to instead walk the AST and build up the `remappings` map based on the declarations it encounters (which would automatically ignore swizzles and intrinsics). Then just use this map inside the symbol transform.",
+      "revId": "c5e91c6b31cf94914c935b17d92c2bff3967650f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
