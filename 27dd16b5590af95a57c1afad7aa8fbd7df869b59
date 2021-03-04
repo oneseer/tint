@@ -109,6 +109,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b112ca47_e9ff7e45",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-04T01:53:29Z",
+      "side": 1,
+      "message": "I think this can also happen for indexing into a matrix value.  ??\n\n     var varm : mat2x2\u003cf32\u003e;\n     const m : mat2x2\u003cf32\u003e \u003d varm;\n     const i : i32 \u003d call();\n     const f :f32 \u003d m[i][i];",
+      "parentUuid": "bdb1a16f_30c7ae37",
+      "revId": "27dd16b5590af95a57c1afad7aa8fbd7df869b59",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c88dafa5_8a0ba5a6",
         "filename": "src/writer/spirv/builder.cc",
         "patchSetId": 2
@@ -208,6 +226,24 @@
       "side": 1,
       "message": "IIUC this won\u0027t be necessary if this is done in the type determiner as you suggest. I haven\u0027t yet looked into how that will work but I\u0027m happy to either investigate and roll that into this CL or clean this up in a follow up after I look at bclayton@\u0027s CLs (in which I believe he did something similar). It\u0027ll probably take me a few days to investigate that approach.",
       "parentUuid": "ca706c2f_1344cf28",
+      "revId": "27dd16b5590af95a57c1afad7aa8fbd7df869b59",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "240759a9_69e25884",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1299,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-04T01:53:29Z",
+      "side": 1,
+      "message": "Yeah, let\u0027s fix the type determiner first, so we can avoid this.",
+      "parentUuid": "9461b98d_34b0c282",
       "revId": "27dd16b5590af95a57c1afad7aa8fbd7df869b59",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },

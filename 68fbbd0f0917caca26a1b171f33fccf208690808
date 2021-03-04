@@ -20,6 +20,46 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7f3698d0_998226c3",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-04T01:53:29Z",
+      "side": 1,
+      "message": "suggest \"in which case *out_index is not modified.\"",
+      "range": {
+        "startLine": 315,
+        "startChar": 15,
+        "endLine": 315,
+        "endChar": 27
+      },
+      "revId": "68fbbd0f0917caca26a1b171f33fccf208690808",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b17b35e3_9d5d60da",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-04T01:53:29Z",
+      "side": 1,
+      "message": "nit: Get in the habit of making doxygen comments even for hidden methods.",
+      "revId": "68fbbd0f0917caca26a1b171f33fccf208690808",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a144c318_bf7cf1f9",
         "filename": "src/writer/spirv/builder.h",
         "patchSetId": 9

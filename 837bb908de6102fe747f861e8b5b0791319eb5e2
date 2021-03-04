@@ -16,6 +16,178 @@
       "message": "Thank you very much for the thorough review, David. PTAL at Patch Set 11",
       "revId": "837bb908de6102fe747f861e8b5b0791319eb5e2",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "102abe66_e06ae206",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-04T01:53:29Z",
+      "side": 1,
+      "message": "I\u0027m understanding this a lot better.\nSending for another round of updates.",
+      "revId": "837bb908de6102fe747f861e8b5b0791319eb5e2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "904047f5_1d60867f",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-04T01:53:29Z",
+      "side": 1,
+      "message": "Why does this not have -\u003eUnwrapAll(), in symmetry with the first case at line 405?",
+      "range": {
+        "startLine": 409,
+        "startChar": 52,
+        "endLine": 409,
+        "endChar": 65
+      },
+      "revId": "837bb908de6102fe747f861e8b5b0791319eb5e2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd1466fa_73f54215",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-04T01:53:29Z",
+      "side": 1,
+      "message": "Can this be rewritten as:\n  if (in_pointer_chain() \u0026\u0026 !current_type-\u003eIs\u003ctype::Pointer\u003e()) {\n     // A fresh variable will be created.\n     result_type_id \u003d builder_-\u003eGeneratePointerTypeForValue(current_type_);\n  } else {\n     result_type_id \u003d builder_-\u003eGenerateTypeIfNeeded(current_type_-\u003eUnwrapAll());\n  }\n\n\nAnd in the create-a-pointer case, where do we create the variable?\nOr is this covering for the type determiner bug crbug.com/tint/514 ?",
+      "range": {
+        "startLine": 404,
+        "startChar": 1,
+        "endLine": 411,
+        "endChar": 0
+      },
+      "revId": "837bb908de6102fe747f861e8b5b0791319eb5e2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78c71a76_18e34a27",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1002,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-04T01:53:29Z",
+      "side": 1,
+      "message": "This is really hard to read.\nI suggest breaking it up into meaningful predicates.",
+      "range": {
+        "startLine": 998,
+        "startChar": 0,
+        "endLine": 1002,
+        "endChar": 80
+      },
+      "revId": "837bb908de6102fe747f861e8b5b0791319eb5e2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c8e9141_1aee77ef",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 3326,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-04T01:53:29Z",
+      "side": 1,
+      "message": "nit: Generating the initializer is optional because the code will always store into the variable before loading from it.\nOn the other hand, this way is easier to see that it\u0027s safe.",
+      "range": {
+        "startLine": 3326,
+        "startChar": 2,
+        "endLine": 3326,
+        "endChar": 52
+      },
+      "revId": "837bb908de6102fe747f861e8b5b0791319eb5e2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c59b5b7_1d7dde5d",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 3329,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-04T01:53:29Z",
+      "side": 1,
+      "message": "nit: can use spv::StorageClass::Function from spirv.hpp.",
+      "range": {
+        "startLine": 3329,
+        "startChar": 20,
+        "endLine": 3329,
+        "endChar": 69
+      },
+      "revId": "837bb908de6102fe747f861e8b5b0791319eb5e2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20dca9c2_f417d6c5",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 3364,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-04T01:53:29Z",
+      "side": 1,
+      "message": "It seems to me this match the conditions for GetLiteralIndex.\nSo, for example, if the index has negative literal value, it should also result in kDynamic because that\u0027s what\u0027s going to happen when generating the ArrayAccessor.",
+      "range": {
+        "startLine": 3362,
+        "startChar": 0,
+        "endLine": 3364,
+        "endChar": 7
+      },
+      "revId": "837bb908de6102fe747f861e8b5b0791319eb5e2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c668ba4f_606e33c4",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 3366,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-04T01:53:29Z",
+      "side": 1,
+      "message": "nit: probably worth a comment here:\n\n// Cut off the search at a multi-letter swizzle of a vector.",
+      "revId": "837bb908de6102fe747f861e8b5b0791319eb5e2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }

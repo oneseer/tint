@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f99b6973_90ef491a",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-04T01:53:29Z",
+      "side": 1,
+      "message": "nit: It\u0027s slightly simpler if you do it in a different order:\n\nif ((current_type_-\u003eIs\u003ctype::Pointer\u003e()) {\n  // Always use an access chain to index into a pointer.\n  index_kind \u003d IndexKind::kDynamic;\n} else if (index_kind \u003d\u003d IndexKind::kDynamic) {\n  // The program will use a dynamic index, but the base type is not a pointer.\n  // Enable use of an OpAccessChain by making a local variable, initialized\n  // by the current value, and then index into the variable.\n  auto id \u003d ...\n}",
+      "range": {
+        "startLine": 377,
+        "startChar": 1,
+        "endLine": 389,
+        "endChar": 3
+      },
+      "revId": "ca13df85224337f457d23b2e7d64fbb294ff14b1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ba1ac1d_77f5433a",
+        "filename": "src/writer/spirv/builder.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 693,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-04T01:53:29Z",
+      "side": 1,
+      "message": "... in the Function storage class ...",
+      "revId": "ca13df85224337f457d23b2e7d64fbb294ff14b1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cdb09ea_17694db5",
+        "filename": "src/writer/spirv/builder.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 699,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-04T01:53:29Z",
+      "side": 1,
+      "message": "Much better comment. Thanks!",
+      "revId": "ca13df85224337f457d23b2e7d64fbb294ff14b1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
