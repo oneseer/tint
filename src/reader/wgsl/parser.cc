@@ -23,6 +23,8 @@ namespace reader {
 namespace wgsl {
 
 Program Parse(Source::File const* file) {
+  printf("***\n%s\n***\n", file->content.data.c_str());
+
   ParserImpl parser(file);
   parser.Parse();
   ProgramBuilder builder = std::move(parser.builder());
