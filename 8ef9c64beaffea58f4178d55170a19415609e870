@@ -87,6 +87,30 @@
       },
       "revId": "8ef9c64beaffea58f4178d55170a19415609e870",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "699934c2_1d5177e9",
+        "filename": "src/transform/renamer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-04T23:35:48Z",
+      "side": 1,
+      "message": "Thanks for answering my questions.\n\n\u003e Yes, good point. I do have to keep reminding myself that `ReplaceAll()` isn\u0027t actually doing the replacement.\n\nYeah, the intention was that the call reads \u0027fluently\u0027\n\n  ctx.ReplaceAll([\u0026](blah*) -\u003e blah* { ...\n\n\u003d\n\n  \"context, replace all these blahs with these blahs\"\n\nBut it also looks like it should do it there and then, which isn\u0027t cool.\nI\u0027m crap at naming things. Better suggestions very welcome",
+      "parentUuid": "45c48e65_35d45571",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 3
+      },
+      "revId": "8ef9c64beaffea58f4178d55170a19415609e870",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
