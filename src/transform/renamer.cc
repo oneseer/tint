@@ -18,11 +18,42 @@
 #include <utility>
 
 #include "src/program_builder.h"
+#include "src/semantic/intrinsic.h"
 
 TINT_INSTANTIATE_TYPEINFO(tint::transform::Renamer::Data);
 
 namespace tint {
 namespace transform {
+namespace {
+
+bool IsSwizzleLike(const std::string& name) {
+  if (name.size() > 4) {
+    return false;
+  }
+  bool all_xyzw = true;
+  bool all_rgba = true;
+  for (char c : name) {
+    switch (c) {
+      case 'x':
+      case 'y':
+      case 'z':
+      case 'w':
+        all_rgba = false;
+        break;
+      case 'r':
+      case 'g':
+      case 'b':
+      case 'a':
+        all_xyzw = false;
+        break;
+      default:
+        return false;
+    }
+  }
+  return all_rgba || all_xyzw;
+}
+
+}  // namespace
 
 Renamer::Data::Data(Remappings&& r) : remappings(std::move(r)) {}
 
@@ -46,7 +77,17 @@ Transform::Output Renamer::Run(const Program* in) {
     case Method::kMonotonic:
       ctx.ReplaceAll([&](Symbol sym) {
         auto str_in = in->Symbols().NameFor(sym);
-        auto str_out = "_tint_" + std::to_string(sym.value());
+        if (IsSwizzleLike(str_in) || semantic::ParseIntrinsicType(str_in) !=
+                                         semantic::IntrinsicType::kNone) {
+          return out.Symbols().Register(str_in);
+        }
+
+        auto it = remappings.find(str_in);
+        if (it != remappings.end()) {
+          return out.Symbols().Get(it->second);
+        }
+
+        auto str_out = "_tint_" + std::to_string(remappings.size() + 1);
         remappings.emplace(str_in, str_out);
         return out.Symbols().Register(str_out);
       });
