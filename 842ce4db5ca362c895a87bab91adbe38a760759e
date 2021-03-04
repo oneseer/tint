@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19cb9c1d_d3f3a9f5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-04T19:37:21Z",
+      "side": 1,
+      "message": "I don\u0027t really understand how synchronized_ works.\nOtherwise, this looks great.\n",
+      "revId": "842ce4db5ca362c895a87bab91adbe38a760759e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
