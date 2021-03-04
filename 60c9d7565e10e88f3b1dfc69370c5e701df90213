@@ -70,6 +70,24 @@
       "parentUuid": "59f2eb4f_1921d31a",
       "revId": "60c9d7565e10e88f3b1dfc69370c5e701df90213",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f2a1a18_d318195e",
+        "filename": "src/writer/spirv/builder.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-04T14:31:38Z",
+      "side": 1,
+      "message": "No shame.  I\u0027ve done the same!\nI\u0027m just telling you what I\u0027d like to see instead, and I don\u0027t think it\u0027s too onerous to do the nicer way.",
+      "parentUuid": "fda1900c_ba65a9b0",
+      "revId": "60c9d7565e10e88f3b1dfc69370c5e701df90213",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
