@@ -63,6 +63,30 @@
       },
       "revId": "8ef9c64beaffea58f4178d55170a19415609e870",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45c48e65_35d45571",
+        "filename": "src/transform/renamer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-03-04T23:25:58Z",
+      "side": 1,
+      "message": "\u003e If we added a new AST node, how would be guarantee that this code is kept in sync? As this logic is mostly for security [...]\n\nFair point, I hadn\u0027t considered that aspect.\n\n\n\u003e So that\u0027s at least 4 types we need to add special casing for instead of the two?\n\nYes. I guess my vision of \"simpler\" was mainly just that it\u0027d just be three lines of code for each of those special cases, e.g.\n```\nif (auto *var \u003d node-\u003eAs\u003cast::Variable\u003e()) {\n  remappings.emplace(var-\u003esymbol().to_str(), rename(var-\u003esymbol()));\n}\n```\nBut this isn\u0027t really as big a deal as I originally thought, and now that I check it doesn\u0027t really work for the type declarations as they don\u0027t store Symbols.\n\n\n\u003e I want to make sure you don\u0027t think the two calls to ctx.ReplaceAll() are two full passes\n\nYes, good point. I do have to keep reminding myself that `ReplaceAll()` isn\u0027t actually doing the replacement.\n\n\nSo in summary, ignore me, submit this, and thanks for taking the time to consider and respond.",
+      "parentUuid": "23d7432f_0d02f4d2",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 3
+      },
+      "revId": "8ef9c64beaffea58f4178d55170a19415609e870",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
