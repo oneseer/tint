@@ -16,6 +16,24 @@
       "message": "I don\u0027t really understand how synchronized_ works.\nOtherwise, this looks great.\n",
       "revId": "842ce4db5ca362c895a87bab91adbe38a760759e",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b03c96fe_09398cf6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-04T19:48:42Z",
+      "side": 1,
+      "message": "This is all to do with supporting multiple errors in a single parse.\n\nsynchronized_ is a flag that says whether the parser is confident the scanner is in sync with the parser. When we hit a parser error, synchronized_ becomes false, and the logic around sync() attempts to resynchronize the parser based on a synchronization token (usually an end bracket, a semicolon, etc) by scanning and possibly jumping ahead by a small window. This scan-forward-on-error is critical to prevent a single error turning into an error for every token that follows.\n\nThe important aspect of all this is that while synchronized_ remains true, forward progress of the parser can be made. In the logic of these function, we\u0027d expect any error to immediately return out of the loop and function, but there have been a few places in the past where we\u0027ve used while(true) and have ended up in an infinite loop as the body was trying to resynchronize and failing. I\u0027m now defensive about any while(true) loops, and prefer to always check the synchronized_ state.",
+      "parentUuid": "19cb9c1d_d3f3a9f5",
+      "revId": "842ce4db5ca362c895a87bab91adbe38a760759e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
