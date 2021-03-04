@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01f2c7e0_d463aefa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-03-04T21:20:04Z",
+      "side": 1,
+      "message": "Proposed a potential alternative for consideration, but this approach works fine as is and I don\u0027t want to hold it up unnecessarily (i.e. feel free to ignore and land).",
+      "revId": "8ef9c64beaffea58f4178d55170a19415609e870",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89515a38_4a9728e4",
+        "filename": "src/transform/renamer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-03-04T21:20:04Z",
+      "side": 1,
+      "message": "This works fine, but I kinda feel like it\u0027d be simpler to instead generate the list of remappings that *should* be done, rather than the exceptions. You\u0027re already looping over all the AST nodes, so just check for Variable/Function/StructMember and add those names to `remappings`. Also needs everything in `in-\u003eAST().GetConstructedTypes()`. Then the transform itself is just a map lookup (and doesn\u0027t need the second pass to undo the preserved symbols).",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 3
+      },
+      "revId": "8ef9c64beaffea58f4178d55170a19415609e870",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
