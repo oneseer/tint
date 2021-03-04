@@ -39,6 +39,30 @@
       },
       "revId": "8ef9c64beaffea58f4178d55170a19415609e870",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23d7432f_0d02f4d2",
+        "filename": "src/transform/renamer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-04T22:53:16Z",
+      "side": 1,
+      "message": "I\u0027m not sure I follow, as my understanding of what your proposing seems more complex and error-prone.\n\n\u003e it\u0027d be simpler to instead generate the list of remappings that *should* be done, rather than the exceptions\n\nSo we\u0027d have an explicit type check for each and every AST type that holds a symbol? If we added a new AST node, how would be guarantee that this code is kept in sync? As this logic is mostly for security, this seems far more error prone, and so dangerous.\n\n\u003e You\u0027re already looping over all the AST nodes, so just check for Variable/Function/StructMember and add those names to `remappings`. Also needs everything in `in-\u003eAST().GetConstructedTypes()`.\n\nSo that\u0027s at least 4 types we need to add special casing for instead of the two?\n\n\u003e Then the transform itself is just a map lookup \n\nSo you\u0027d be calling Register() instead of RegisterAll() for each AST substitution?\n\n\u003e (and doesn\u0027t need the second pass to undo the preserved symbols).\n\nThere are two passes here - this for loop and ctx.Clone(). I want to make sure you don\u0027t think the two calls to ctx.ReplaceAll() are two full passes - these calls just register callback handlers for a single AST pass in ctx.Clone().",
+      "parentUuid": "89515a38_4a9728e4",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 3
+      },
+      "revId": "8ef9c64beaffea58f4178d55170a19415609e870",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
