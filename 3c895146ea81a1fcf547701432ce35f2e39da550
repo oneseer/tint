@@ -18,6 +18,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c030fe4d_bc061c81",
+        "filename": "src/transform/msl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-04T22:43:42Z",
+      "side": 1,
+      "message": "Good spot. Copypasta from the old msl implementation.\nDone",
+      "parentUuid": "a0ff6289_8094ac73",
+      "revId": "3c895146ea81a1fcf547701432ce35f2e39da550",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bb65831a_d362a5dd",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-03-04T22:07:37Z",
       "side": 1,
       "message": "Dup inline.",
+      "revId": "3c895146ea81a1fcf547701432ce35f2e39da550",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58424555_329a40aa",
+        "filename": "src/transform/msl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-04T22:43:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb65831a_d362a5dd",
       "revId": "3c895146ea81a1fcf547701432ce35f2e39da550",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -52,6 +88,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff7b83c6_bd963a24",
+        "filename": "src/transform/msl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-04T22:43:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02870e3f_9eaa65db",
+      "revId": "3c895146ea81a1fcf547701432ce35f2e39da550",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dd6afd9c_854afb79",
@@ -65,6 +119,24 @@
       "writtenOn": "2021-03-04T22:07:37Z",
       "side": 1,
       "message": "Dup virtual.",
+      "revId": "3c895146ea81a1fcf547701432ce35f2e39da550",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b9d6648_ab512ecf",
+        "filename": "src/transform/msl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-04T22:43:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd6afd9c_854afb79",
       "revId": "3c895146ea81a1fcf547701432ce35f2e39da550",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -86,6 +158,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c3b778a_4ea8af04",
+        "filename": "src/transform/msl_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-04T22:43:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f99ce474_2d9023b1",
+      "revId": "3c895146ea81a1fcf547701432ce35f2e39da550",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4f3a7246_1974b90c",
@@ -99,6 +189,24 @@
       "writtenOn": "2021-03-04T22:07:37Z",
       "side": 1,
       "message": "dup inline",
+      "revId": "3c895146ea81a1fcf547701432ce35f2e39da550",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "309a2861_5fbfb94d",
+        "filename": "src/transform/msl_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-04T22:43:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f3a7246_1974b90c",
       "revId": "3c895146ea81a1fcf547701432ce35f2e39da550",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -120,6 +228,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "875fd94b_a988256b",
+        "filename": "src/transform/msl_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-04T22:43:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c9af129f_4f29dcde",
+      "revId": "3c895146ea81a1fcf547701432ce35f2e39da550",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b415d454_28b52ff0",
@@ -137,6 +263,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "316305ab_3dcfe2c1",
+        "filename": "src/transform/msl_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-04T22:43:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b415d454_28b52ff0",
+      "revId": "3c895146ea81a1fcf547701432ce35f2e39da550",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "220c3229_7d297467",
@@ -150,6 +294,30 @@
       "writtenOn": "2021-03-04T22:07:37Z",
       "side": 1,
       "message": "Could use a `std::unordered_map` instead of an ordered array to avoid the binary search here?",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 5
+      },
+      "revId": "3c895146ea81a1fcf547701432ce35f2e39da550",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b942b76_af697cc2",
+        "filename": "src/transform/transform.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-04T22:43:42Z",
+      "side": 1,
+      "message": "Could do, but we\u0027d need to capture a copy in the lambda. After the construct and copy, I\u0027m guessing the performance difference here would be negligible.",
+      "parentUuid": "220c3229_7d297467",
       "range": {
         "startLine": 73,
         "startChar": 0,
