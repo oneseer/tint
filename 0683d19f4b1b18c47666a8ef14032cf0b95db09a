@@ -16,6 +16,63 @@
       "message": "Antonio - I\u0027m happy to hold off landing this until you\u0027ve landed your WIP changes.",
       "revId": "0683d19f4b1b18c47666a8ef14032cf0b95db09a",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25fb9680_1b1baa23",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-05T19:12:44Z",
+      "side": 1,
+      "message": "Should the code be in a tint::resolve namespace?",
+      "revId": "0683d19f4b1b18c47666a8ef14032cf0b95db09a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe4b3add_e5926c07",
+        "filename": "docs/arch.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-05T19:12:44Z",
+      "side": 1,
+      "message": "nit: Suggest \"resolution\" instead.",
+      "range": {
+        "startLine": 72,
+        "startChar": 56,
+        "endLine": 72,
+        "endChar": 66
+      },
+      "revId": "0683d19f4b1b18c47666a8ef14032cf0b95db09a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35b90daa_6695a4fa",
+        "filename": "src/resolver/resolver.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-05T19:12:44Z",
+      "side": 1,
+      "message": "nit:  I presume it\u0027s intentional that there is no tint::resolve namespace.?\nI thought the pattern was that when code sinks into a subdirectory, that it gets that directory\u0027s name as an enclosing namespace.",
+      "revId": "0683d19f4b1b18c47666a8ef14032cf0b95db09a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }

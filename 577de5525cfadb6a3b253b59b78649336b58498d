@@ -22,6 +22,30 @@
       },
       "revId": "577de5525cfadb6a3b253b59b78649336b58498d",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e75c523_e515d64a",
+        "filename": "src/validator/validator_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-05T19:12:44Z",
+      "side": 0,
+      "message": "ack.",
+      "parentUuid": "2664ed9d_30f3ab78",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 120,
+        "endChar": 0
+      },
+      "revId": "577de5525cfadb6a3b253b59b78649336b58498d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
