@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e76c28bd_33d61177",
+        "filename": "src/type_determiner.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-08T19:56:11Z",
+      "side": 1,
+      "message": "Please keep with common pattern of `return false` for error, and continuation flow being success. Just keeps the control flow consistent, which reduces mental burden.",
+      "range": {
+        "startLine": 331,
+        "startChar": 8,
+        "endLine": 331,
+        "endChar": 20
+      },
+      "revId": "c160490d9ddb66e5a158e3a6f6f3f797583e559b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82573069_7081e2e9",
+        "filename": "src/type_determiner.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-08T19:56:11Z",
+      "side": 1,
+      "message": "Comment describing what this is, please. And perhaps a brief one-liner for each method",
+      "range": {
+        "startLine": 112,
+        "startChar": 2,
+        "endLine": 112,
+        "endChar": 20
+      },
+      "revId": "c160490d9ddb66e5a158e3a6f6f3f797583e559b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "282510d9_6c733dd2",
+        "filename": "src/type_determiner.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-08T19:56:11Z",
+      "side": 1,
+      "message": "Please describe that this is an index on decls (IIRC?)\nMaybe extract out the ~0 to a constant (we use the kConstant style) for kNoContinue.",
+      "range": {
+        "startLine": 137,
+        "startChar": 7,
+        "endLine": 137,
+        "endChar": 24
+      },
+      "revId": "c160490d9ddb66e5a158e3a6f6f3f797583e559b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29d24e86_cca0cd11",
+        "filename": "src/type_determiner.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-08T19:56:11Z",
+      "side": 1,
+      "message": "Add a comment for consistency\u0027s sake (for now). I get why you\u0027re hesitant to add it, but I\u0027d like it to be all or nothing.",
+      "range": {
+        "startLine": 158,
+        "startChar": 2,
+        "endLine": 158,
+        "endChar": 30
+      },
+      "revId": "c160490d9ddb66e5a158e3a6f6f3f797583e559b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b44140e1_42e13a59",
+        "filename": "src/type_determiner_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-08T19:56:11Z",
+      "side": 1,
+      "message": "Please can we have some Source tests in here too?",
+      "range": {
+        "startLine": 334,
+        "startChar": 12,
+        "endLine": 334,
+        "endChar": 19
+      },
+      "revId": "c160490d9ddb66e5a158e3a6f6f3f797583e559b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b03b5218_91770a39",
+        "filename": "src/type_determiner_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-08T19:56:11Z",
+      "side": 1,
+      "message": "übernit: space before and after :",
+      "range": {
+        "startLine": 342,
+        "startChar": 9,
+        "endLine": 342,
+        "endChar": 19
+      },
+      "revId": "c160490d9ddb66e5a158e3a6f6f3f797583e559b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0e4193d_1300c193",
+        "filename": "src/type_determiner_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-08T19:56:11Z",
+      "side": 1,
+      "message": "Lovely!",
+      "range": {
+        "startLine": 375,
+        "startChar": 15,
+        "endLine": 375,
+        "endChar": 28
+      },
+      "revId": "c160490d9ddb66e5a158e3a6f6f3f797583e559b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
