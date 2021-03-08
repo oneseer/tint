@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c70af190_d0313b18",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-08T23:01:50Z",
+      "side": 1,
+      "message": "Looking great. Thanks!",
+      "revId": "df5d2ee1a80fd576f0a0a1ae66447e9142251cd4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e4c848c_ca3ad746",
+        "filename": "src/type_determiner.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 628,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-08T23:01:50Z",
+      "side": 1,
+      "message": "no chance this can be nullptr, right? (doesn\u0027t look like it)",
+      "range": {
+        "startLine": 628,
+        "startChar": 12,
+        "endLine": 628,
+        "endChar": 22
+      },
+      "revId": "df5d2ee1a80fd576f0a0a1ae66447e9142251cd4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b52f0aa6_c934e10e",
+        "filename": "src/type_determiner_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-08T23:01:50Z",
+      "side": 1,
+      "message": "We don\u0027t have a test that checks a continue after `var z` is okay. Can be added as a followup.",
+      "range": {
+        "startLine": 314,
+        "startChar": 0,
+        "endLine": 337,
+        "endChar": 1
+      },
+      "revId": "df5d2ee1a80fd576f0a0a1ae66447e9142251cd4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
