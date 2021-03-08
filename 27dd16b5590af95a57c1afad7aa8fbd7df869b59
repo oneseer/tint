@@ -127,6 +127,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d70d1682_17747233",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1002271
+      },
+      "writtenOn": "2021-03-08T06:37:24Z",
+      "side": 1,
+      "message": "Yes, it can, since the runtime indices would make this a dynamic chain. Note that in that case, AccessorInfo::BeginChain() will have already created a temporary ID of type pointer that references the matrix value. This code makes sure that the result ID of the emitted OpAccessChain is in fact a pointer and not a value (since the AST would still hold a value for the f32 in that case).",
+      "parentUuid": "b112ca47_e9ff7e45",
+      "revId": "27dd16b5590af95a57c1afad7aa8fbd7df869b59",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c88dafa5_8a0ba5a6",
         "filename": "src/writer/spirv/builder.cc",
         "patchSetId": 2

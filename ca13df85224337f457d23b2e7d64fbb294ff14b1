@@ -24,6 +24,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e39cc94_93a978b9",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1002271
+      },
+      "writtenOn": "2021-03-08T06:37:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f99b6973_90ef491a",
+      "range": {
+        "startLine": 377,
+        "startChar": 1,
+        "endLine": 389,
+        "endChar": 3
+      },
+      "revId": "ca13df85224337f457d23b2e7d64fbb294ff14b1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1ba1ac1d_77f5433a",
@@ -37,6 +61,24 @@
       "writtenOn": "2021-03-04T01:53:29Z",
       "side": 1,
       "message": "... in the Function storage class ...",
+      "revId": "ca13df85224337f457d23b2e7d64fbb294ff14b1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6f80b17_517a1039",
+        "filename": "src/writer/spirv/builder.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 693,
+      "author": {
+        "id": 1002271
+      },
+      "writtenOn": "2021-03-08T06:37:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ba1ac1d_77f5433a",
       "revId": "ca13df85224337f457d23b2e7d64fbb294ff14b1",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },

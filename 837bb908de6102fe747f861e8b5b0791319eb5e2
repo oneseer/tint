@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5f048a61_eb4a4fdd",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1002271
+      },
+      "writtenOn": "2021-03-08T06:37:24Z",
+      "side": 1,
+      "message": "This doesn\u0027t have it, because in this branch we want the result type ID to be a pointer. `in_pointer_chain() \u003d\u003d true` means that we are going to use OpAccessChain, so we don\u0027t and in this branch we know our current type is a pointer already, so we don\u0027t want to unwrap it. This is indeed for crbug.com/tint/514  as you recognized below.\n\nRoughly, this is the logic:\n\n   if (!in_pointer_chain()) {\n      We are going to use OpCompositeExtract. Here we use UnwrapAll because\n      `current_type_` can be a pointer here even though we already know the source\n      type is not a pointer, due to crbug.com/tint/514.\n   } else if (!current_type_-\u003eIs\u003ctype::Pointer\u003e()) {\n      We know we are going to use OpAccessChain but the current type is not a\n      pointer. This can only happen if we originally had a value type that we\n      stored in a pointer in AccessorInfo::BeginChain(), so we synthesize a\n      pointer type for the Result Type ID.\n   } else {\n      We are going to use OpAccessChain and the source type was already a pointer,\n      so current_type_ can be used for Result Type ID.\n   }\n\nI hope that make sense. The UnwrapAll discrepancy is really covering for crbug.com/tint/514. I added comments here to clarify this and added a TODO referencing the bug to simplify this logic when the type determiner is fixed.",
+      "parentUuid": "904047f5_1d60867f",
+      "range": {
+        "startLine": 409,
+        "startChar": 52,
+        "endLine": 409,
+        "endChar": 65
+      },
+      "revId": "837bb908de6102fe747f861e8b5b0791319eb5e2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cd1466fa_73f54215",
         "filename": "src/writer/spirv/builder.cc",
         "patchSetId": 11
@@ -71,6 +95,30 @@
       "writtenOn": "2021-03-04T01:53:29Z",
       "side": 1,
       "message": "Can this be rewritten as:\n  if (in_pointer_chain() \u0026\u0026 !current_type-\u003eIs\u003ctype::Pointer\u003e()) {\n     // A fresh variable will be created.\n     result_type_id \u003d builder_-\u003eGeneratePointerTypeForValue(current_type_);\n  } else {\n     result_type_id \u003d builder_-\u003eGenerateTypeIfNeeded(current_type_-\u003eUnwrapAll());\n  }\n\n\nAnd in the create-a-pointer case, where do we create the variable?\nOr is this covering for the type determiner bug crbug.com/tint/514 ?",
+      "range": {
+        "startLine": 404,
+        "startChar": 1,
+        "endLine": 411,
+        "endChar": 0
+      },
+      "revId": "837bb908de6102fe747f861e8b5b0791319eb5e2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc54cfd3_6c34fd70",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1002271
+      },
+      "writtenOn": "2021-03-08T06:37:24Z",
+      "side": 1,
+      "message": "\u003e Can this be rewritten as:\n\u003e   if (in_pointer_chain() \u0026\u0026 !current_type-\u003eIs\u003ctype::Pointer\u003e()) {\n\u003e      // A fresh variable will be created.\n\u003e      result_type_id \u003d builder_-\u003eGeneratePointerTypeForValue(current_type_);\n\u003e   } else {\n\u003e      result_type_id \u003d builder_-\u003eGenerateTypeIfNeeded(current_type_-\u003eUnwrapAll());\n\u003e   }\n\u003e \n\u003e \n\u003e Or is this covering for the type determiner bug crbug.com/tint/514 ?\n\nYes, this is covering for crbug.com/tint/514. See my comment right above that explains the nuance between the different branches.\n\n\u003e And in the create-a-pointer case, where do we create the variable?\n\nThe variable is created in AccessorInfo::BeginChain(), where it calls `builder_-\u003eGeneratePointerBinding()` in line 379.",
+      "parentUuid": "cd1466fa_73f54215",
       "range": {
         "startLine": 404,
         "startChar": 1,
@@ -104,6 +152,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d026cfdd_71bacbd1",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1002,
+      "author": {
+        "id": 1002271
+      },
+      "writtenOn": "2021-03-08T06:37:24Z",
+      "side": 1,
+      "message": "Done. There was actually a bug here related to short-circuiting (`idx_value` could be left unassigned as 0 when it shouldn\u0027t), I fixed that and added test coverage for it.",
+      "parentUuid": "78c71a76_18e34a27",
+      "range": {
+        "startLine": 998,
+        "startChar": 0,
+        "endLine": 1002,
+        "endChar": 80
+      },
+      "revId": "837bb908de6102fe747f861e8b5b0791319eb5e2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2c8e9141_1aee77ef",
@@ -127,6 +199,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6ea39c0_6bc81c45",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 3326,
+      "author": {
+        "id": 1002271
+      },
+      "writtenOn": "2021-03-08T06:37:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c8e9141_1aee77ef",
+      "range": {
+        "startLine": 3326,
+        "startChar": 2,
+        "endLine": 3326,
+        "endChar": 52
+      },
+      "revId": "837bb908de6102fe747f861e8b5b0791319eb5e2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8c59b5b7_1d7dde5d",
@@ -140,6 +236,30 @@
       "writtenOn": "2021-03-04T01:53:29Z",
       "side": 1,
       "message": "nit: can use spv::StorageClass::Function from spirv.hpp.",
+      "range": {
+        "startLine": 3329,
+        "startChar": 20,
+        "endLine": 3329,
+        "endChar": 69
+      },
+      "revId": "837bb908de6102fe747f861e8b5b0791319eb5e2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4fd9cbe_60fdea9e",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 3329,
+      "author": {
+        "id": 1002271
+      },
+      "writtenOn": "2021-03-08T06:37:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c59b5b7_1d7dde5d",
       "range": {
         "startLine": 3329,
         "startChar": 20,
@@ -175,6 +295,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "804b1fcc_285648b9",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 3364,
+      "author": {
+        "id": 1002271
+      },
+      "writtenOn": "2021-03-08T06:37:24Z",
+      "side": 1,
+      "message": "Good catch! Given that an out-of-bound index is expected to get clamped within the composite\u0027s bounds, do you think a negative index here should result in an error instead?",
+      "parentUuid": "20dca9c2_f417d6c5",
+      "range": {
+        "startLine": 3362,
+        "startChar": 0,
+        "endLine": 3364,
+        "endChar": 7
+      },
+      "revId": "837bb908de6102fe747f861e8b5b0791319eb5e2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c668ba4f_606e33c4",
         "filename": "src/writer/spirv/builder.cc",
         "patchSetId": 11
@@ -186,6 +330,24 @@
       "writtenOn": "2021-03-04T01:53:29Z",
       "side": 1,
       "message": "nit: probably worth a comment here:\n\n// Cut off the search at a multi-letter swizzle of a vector.",
+      "revId": "837bb908de6102fe747f861e8b5b0791319eb5e2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2850616f_68d8f4c6",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 3366,
+      "author": {
+        "id": 1002271
+      },
+      "writtenOn": "2021-03-08T06:37:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c668ba4f_606e33c4",
       "revId": "837bb908de6102fe747f861e8b5b0791319eb5e2",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
