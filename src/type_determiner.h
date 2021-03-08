@@ -109,6 +109,38 @@ class TypeDeterminer {
     semantic::Statement* statement;
   };
 
+  struct BlockInfo {
+    enum class Type { Generic, Loop, LoopContinuing };
+
+    BlockInfo(Type type, BlockInfo* parent, const ast::BlockStatement* block);
+    ~BlockInfo();
+
+    template <typename Pred>
+    BlockInfo* FindFirstParent(Pred&& pred) {
+      BlockInfo* curr = this;
+      while (curr && !pred(curr)) {
+        curr = curr->parent;
+      }
+      return curr;
+    }
+
+    BlockInfo* FindFirstParent(BlockInfo::Type type) {
+      return FindFirstParent(
+          [type](auto* block_info) { return block_info->type == type; });
+    }
+
+    const Type type;
+    BlockInfo* parent;
+    const ast::BlockStatement* block;
+    std::vector<const ast::Variable*> decls;
+
+    // Specific to loops
+    size_t first_continue = size_t(~0);
+  };
+  std::unordered_map<const ast::BlockStatement*, BlockInfo*> block_to_info_;
+  BlockAllocator<BlockInfo> block_infos_;
+  BlockInfo* current_block_ = nullptr;
+
   /// Determines type information for the program, without creating final the
   /// semantic nodes.
   /// @returns true if the determination was successful
@@ -122,10 +154,13 @@ class TypeDeterminer {
   /// @param func the function to check
   /// @returns true if the determination was successful
   bool DetermineFunction(ast::Function* func);
+
+  bool DetermineBlockStatement(const ast::BlockStatement* stmt);
+
   /// Determines type information for a set of statements
   /// @param stmts the statements to check
   /// @returns true if the determination was successful
-  bool DetermineStatements(const ast::BlockStatement* stmts);
+  bool DetermineStatements(const ast::StatementList& stmts);
   /// Determines type information for a statement
   /// @param stmt the statement to check
   /// @returns true if the determination was successful
