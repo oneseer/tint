@@ -76,6 +76,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0234e2cb_b00ada9b",
+        "filename": "docs/arch.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-08T16:07:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe4b3add_e5926c07",
+      "range": {
+        "startLine": 72,
+        "startChar": 56,
+        "endLine": 72,
+        "endChar": 66
+      },
+      "revId": "0683d19f4b1b18c47666a8ef14032cf0b95db09a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "35b90daa_6695a4fa",
@@ -89,6 +113,24 @@
       "writtenOn": "2021-03-05T19:12:44Z",
       "side": 1,
       "message": "nit:  I presume it\u0027s intentional that there is no tint::resolve namespace.?\nI thought the pattern was that when code sinks into a subdirectory, that it gets that directory\u0027s name as an enclosing namespace.",
+      "revId": "0683d19f4b1b18c47666a8ef14032cf0b95db09a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b672004f_dfc47240",
+        "filename": "src/resolver/resolver.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-08T16:07:56Z",
+      "side": 1,
+      "message": "I considered it, but decided the namespace served little to no purpose. It contains a single class, that would have the same name as the namespace, resulting in pointless stuttering.\nThis is non-public so if we find we want to add a namespace at a later date, its no biggie.",
+      "parentUuid": "35b90daa_6695a4fa",
       "revId": "0683d19f4b1b18c47666a8ef14032cf0b95db09a",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
