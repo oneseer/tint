@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6d2d16e_8e296199",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-03-08T14:10:19Z",
+      "side": 1,
+      "message": "For tracking, I think you should put the rationale in this review into a new tint issue.",
+      "revId": "b6a631ef0b4c973f3ea2cd2dc6bbe4b810980a99",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "50509036_956cea2c",
@@ -31,6 +48,23 @@
       "writtenOn": "2021-03-08T12:56:47Z",
       "side": 1,
       "message": "Nice!",
+      "revId": "b6a631ef0b4c973f3ea2cd2dc6bbe4b810980a99",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b1882d5_b191262e",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-03-08T14:10:19Z",
+      "side": 1,
+      "message": "Curious why you\u0027d have to set it to \u00271\u0027 here, when it\u0027s already a truthy value for CMake?",
       "revId": "b6a631ef0b4c973f3ea2cd2dc6bbe4b810980a99",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
