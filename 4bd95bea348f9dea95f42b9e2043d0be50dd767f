@@ -33,6 +33,24 @@
       "message": "James - have we got Copybara setup yet? This is likely going to need an exclusion rule.",
       "revId": "4bd95bea348f9dea95f42b9e2043d0be50dd767f",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e625e93_1ea00132",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-03-08T16:02:00Z",
+      "side": 1,
+      "message": "It\u0027s not registered as an automated service yet. I\u0027ll make a note to add an exclusion rule for this before we do so (or before we do another manual import).",
+      "parentUuid": "f84cb794_28f7eab1",
+      "revId": "4bd95bea348f9dea95f42b9e2043d0be50dd767f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
