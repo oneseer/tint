@@ -2758,8 +2758,10 @@ bool Builder::GenerateLoopStatement(ast::LoopStatement* stmt) {
   if (!GenerateLabel(continue_block_id)) {
     return false;
   }
-  if (!GenerateBlockStatement(stmt->continuing())) {
-    return false;
+  if (stmt->has_continuing()) {
+    if (!GenerateBlockStatement(stmt->continuing())) {
+      return false;
+    }
   }
   if (!push_function_inst(spv::Op::OpBranch, {Operand::Int(loop_header_id)})) {
     return false;
