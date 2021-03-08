@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "cd18a589_e0fe6c0c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-08T14:32:58Z",
+      "side": 1,
+      "message": "The rationale is in the CL description. If someone is looking through git history they have all the rational I\u0027d end up putting in a bug. Duplicating this information seems entirely redundant to me.",
+      "parentUuid": "c6d2d16e_8e296199",
+      "revId": "b6a631ef0b4c973f3ea2cd2dc6bbe4b810980a99",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "50509036_956cea2c",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -65,6 +83,24 @@
       "writtenOn": "2021-03-08T14:10:19Z",
       "side": 1,
       "message": "Curious why you\u0027d have to set it to \u00271\u0027 here, when it\u0027s already a truthy value for CMake?",
+      "revId": "b6a631ef0b4c973f3ea2cd2dc6bbe4b810980a99",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36d09a6b_056666ef",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-08T14:32:58Z",
+      "side": 1,
+      "message": "Having random strings in the place of a boolean is just gross.",
+      "parentUuid": "6b1882d5_b191262e",
       "revId": "b6a631ef0b4c973f3ea2cd2dc6bbe4b810980a99",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
