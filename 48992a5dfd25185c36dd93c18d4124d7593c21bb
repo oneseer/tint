@@ -16,6 +16,24 @@
       "message": "This is great! Have been going nuts watching ~131 files compile every time I touch a header.\n\nWould be good to document the tool you wrote to do this. Also, we need to consider how to avoid this in the future, either via tooling (IWYU) and/or education. For the latter, we should document this on our g3docs at the very least, and share it teamwide.",
       "revId": "48992a5dfd25185c36dd93c18d4124d7593c21bb",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fe57c52_c8417665",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-08T14:12:04Z",
+      "side": 1,
+      "message": "\u003e Would be good to document the tool you wrote to do this\n\nSee the next change up: https://dawn-review.googlesource.com/c/tint/+/43885\n\n\u003e Also, we need to consider how to avoid this in the future, either via tooling (IWYU) and/or education. For the latter, we should document this on our g3docs at the very least, and share it teamwide.\n\nSure. Having the tool checked in is a good start. Hopefully we won\u0027t have to run it too often. This was a one-off-special given the amount of refactoring that\u0027s been going on lately.",
+      "parentUuid": "93eb3107_91641808",
+      "revId": "48992a5dfd25185c36dd93c18d4124d7593c21bb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
