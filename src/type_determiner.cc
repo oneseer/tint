@@ -269,8 +269,13 @@ bool TypeDeterminer::DetermineResultType(ast::Statement* stmt) {
     return true;
   }
   if (auto* l = stmt->As<ast::LoopStatement>()) {
-    return DetermineStatements(l->body()) &&
-           DetermineStatements(l->continuing());
+    if (!DetermineStatements(l->body())) {
+      return false;
+    }
+    if (l->has_continuing() && !DetermineStatements(l->continuing())) {
+      return false;
+    }
+    return true;
   }
   if (auto* r = stmt->As<ast::ReturnStatement>()) {
     return DetermineResultType(r->value());
