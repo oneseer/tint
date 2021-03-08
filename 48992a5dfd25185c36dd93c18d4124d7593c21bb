@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93eb3107_91641808",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-03-08T14:07:14Z",
+      "side": 1,
+      "message": "This is great! Have been going nuts watching ~131 files compile every time I touch a header.\n\nWould be good to document the tool you wrote to do this. Also, we need to consider how to avoid this in the future, either via tooling (IWYU) and/or education. For the latter, we should document this on our g3docs at the very least, and share it teamwide.",
+      "revId": "48992a5dfd25185c36dd93c18d4124d7593c21bb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
