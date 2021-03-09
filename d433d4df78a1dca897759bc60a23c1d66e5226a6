@@ -24,6 +24,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fd10227_f86621b0",
+        "filename": "src/castable.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-03-09T20:09:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff4ed864_24589d0d",
+      "range": {
+        "startLine": 22,
+        "startChar": 8,
+        "endLine": 22,
+        "endChar": 38
+      },
+      "revId": "d433d4df78a1dca897759bc60a23c1d66e5226a6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3a464f23_ef9c4b70",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-03-09T19:23:52Z",
       "side": 1,
       "message": "Just inline this?",
+      "range": {
+        "startLine": 52,
+        "startChar": 2,
+        "endLine": 52,
+        "endChar": 39
+      },
+      "revId": "d433d4df78a1dca897759bc60a23c1d66e5226a6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aba9139b_72970b16",
+        "filename": "src/castable.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-03-09T20:09:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a464f23_ef9c4b70",
       "range": {
         "startLine": 52,
         "startChar": 2,

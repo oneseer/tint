@@ -122,6 +122,24 @@
       "parentUuid": "4eac7a61_9d38bb93",
       "revId": "32b9a5a02d50d01c60917e590f8d2c414ced56b3",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30209a0d_f578511d",
+        "filename": "src/castable.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-03-09T20:09:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19a686ae_8ac083fc",
+      "revId": "32b9a5a02d50d01c60917e590f8d2c414ced56b3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
