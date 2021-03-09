@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "054ebc11_3c9021ee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-09T14:51:02Z",
+      "side": 1,
+      "message": "At first I was concerned about asserts in Chrome code.\n(Dan tended to instead code defensievely against them.)\n\nI see from discussion on https://bugs.chromium.org/p/tint/issues/detail?id\u003d597 that TINT_ICE has hooks to redirect error reporting.  So I\u0027m satisifed on the architectural point.\n\nI still need to look at the code detail here.",
+      "revId": "6aa9801891d25d65546acb83e101c14601e9cdfc",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
