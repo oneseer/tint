@@ -32,7 +32,7 @@ TEST_F(ModuleTest, ToStrEmitsPreambleAndPostamble) {
 
 TEST_F(ModuleTest, LookupFunction) {
   auto* func = Func("main", VariableList{}, ty.f32(), StatementList{},
-                    ast::FunctionDecorationList{});
+                    ast::DecorationList{});
 
   Program program(std::move(*this));
   EXPECT_EQ(func,
@@ -99,7 +99,7 @@ TEST_F(ModuleTest, IsValid_Struct_EmptyName) {
 
 TEST_F(ModuleTest, IsValid_Function) {
   Func("main", VariableList(), ty.f32(), StatementList{},
-       ast::FunctionDecorationList{});
+       ast::DecorationList{});
 
   Program program(std::move(*this));
   EXPECT_TRUE(program.AST().IsValid());
@@ -112,8 +112,7 @@ TEST_F(ModuleTest, IsValid_Null_Function) {
 }
 
 TEST_F(ModuleTest, IsValid_Invalid_Function) {
-  Func("main", VariableList{}, nullptr, StatementList{},
-       ast::FunctionDecorationList{});
+  Func("main", VariableList{}, nullptr, StatementList{}, ast::DecorationList{});
 
   Program program(std::move(*this));
   EXPECT_FALSE(program.AST().IsValid());

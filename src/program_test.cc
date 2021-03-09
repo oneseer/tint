@@ -98,7 +98,7 @@ TEST_F(ProgramTest, IsValid_Struct_EmptyName) {
 
 TEST_F(ProgramTest, IsValid_Function) {
   Func("main", ast::VariableList(), ty.f32(), ast::StatementList{},
-       ast::FunctionDecorationList{});
+       ast::DecorationList{});
 
   Program program(std::move(*this));
   EXPECT_TRUE(program.IsValid());
@@ -113,7 +113,7 @@ TEST_F(ProgramTest, IsValid_Null_Function) {
 
 TEST_F(ProgramTest, IsValid_Invalid_Function) {
   Func("main", ast::VariableList{}, nullptr, ast::StatementList{},
-       ast::FunctionDecorationList{});
+       ast::DecorationList{});
 
   Program program(std::move(*this));
   EXPECT_FALSE(program.IsValid());
@@ -124,7 +124,7 @@ TEST_F(ProgramTest, IsValid_Invalid_UnknownVar) {
        ast::StatementList{
            create<ast::ReturnStatement>(Expr("unknown_ident")),
        },
-       ast::FunctionDecorationList{});
+       ast::DecorationList{});
 
   Program program(std::move(*this));
   EXPECT_FALSE(program.IsValid());
