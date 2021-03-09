@@ -17,6 +17,23 @@
 
 #include <utility>
 
+#if defined(__clang__)
+/// Temporarily disable certain warnings when using Castable API
+#define TINT_CASTABLE_PUSH_DISABLE_WARNINGS() \
+  _Pragma("clang diagnostic push")            \
+      _Pragma("clang diagnostic ignored \"-Wundefined-var-template\"")
+
+/// Restore disabled warnings
+#define TINT_CASTABLE_POP_DISABLE_WARNINGS() _Pragma("clang diagnostic pop")
+#else
+/// Temporarily disable certain warnings when using Castable API
+#define TINT_CASTABLE_PUSH_DISABLE_WARNINGS()
+/// Restore disabled warnings
+#define TINT_CASTABLE_POP_DISABLE_WARNINGS()
+#endif
+
+TINT_CASTABLE_PUSH_DISABLE_WARNINGS()
+
 namespace tint {
 
 namespace detail {
@@ -25,11 +42,15 @@ struct TypeInfoOf;
 }  // namespace detail
 
 /// Helper macro to instantiate the TypeInfo<T> template for `CLASS`.
+// clang-format off
 #define TINT_INSTANTIATE_TYPEINFO(CLASS)                       \
+  TINT_CASTABLE_PUSH_DISABLE_WARNINGS()                        \
   template <>                                                  \
   const tint::TypeInfo tint::detail::TypeInfoOf<CLASS>::info { \
-    &tint::detail::TypeInfoOf<CLASS::TrueBase>::info, #CLASS,  \
-  }
+      &tint::detail::TypeInfoOf<CLASS::TrueBase>::info,        \
+      #CLASS,                                                  \
+  } TINT_CASTABLE_POP_DISABLE_WARNINGS()
+// clang-format on
 
 /// TypeInfo holds type information for a Castable type.
 struct TypeInfo {
@@ -196,5 +217,7 @@ inline TO* As(FROM* obj) {
 }
 
 }  // namespace tint
+
+TINT_CASTABLE_POP_DISABLE_WARNINGS()
 
 #endif  // SRC_CASTABLE_H_
