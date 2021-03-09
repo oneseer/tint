@@ -45,6 +45,8 @@ namespace semantic {
 class Statement;
 }  // namespace semantic
 
+namespace resolver {
+
 /// Resolves types for all items in the given tint program
 class Resolver {
  public:
