@@ -17,6 +17,21 @@
 
 #include <utility>
 
+#if defined(__clang__)
+/// Temporarily disable certain warnings when using Castable API
+#define CASTABLE_PUSH_DISABLE_WARNINGS() \
+  _Pragma("clang diagnostic push")       \
+      _Pragma("clang diagnostic ignored \"-Wundefined-var-template\"")
+
+/// Restore disabled warnings
+#define CASTABLE_POP_DISABLE_WARNINGS() _Pragma("clang diagnostic pop")
+#else
+/// Temporarily disable certain warnings when using Castable API
+#define CASTABLE_PUSH_DISABLE_WARNINGS()
+/// Restore disabled warnings
+#define CASTABLE_POP_DISABLE_WARNINGS()
+#endif
+
 namespace tint {
 
 namespace detail {
@@ -24,12 +39,18 @@ template <typename T>
 struct TypeInfoOf;
 }  // namespace detail
 
-/// Helper macro to instantiate the TypeInfo<T> template for `CLASS`.
-#define TINT_INSTANTIATE_TYPEINFO(CLASS)                       \
+/// Macro impl for TINT_INSTANTIATE_TYPEINFO
+#define TINT_INSTANTIATE_TYPEINFO_IMPL(CLASS)                  \
   template <>                                                  \
   const tint::TypeInfo tint::detail::TypeInfoOf<CLASS>::info { \
     &tint::detail::TypeInfoOf<CLASS::TrueBase>::info, #CLASS,  \
   }
+
+/// Helper macro to instantiate the TypeInfo<T> template for `CLASS`.
+#define TINT_INSTANTIATE_TYPEINFO(CLASS) \
+  CASTABLE_PUSH_DISABLE_WARNINGS()       \
+  TINT_INSTANTIATE_TYPEINFO_IMPL(CLASS)  \
+  CASTABLE_POP_DISABLE_WARNINGS()
 
 /// TypeInfo holds type information for a Castable type.
 struct TypeInfo {
@@ -43,11 +64,13 @@ struct TypeInfo {
   /// class with the given TypeInfo.
   bool Is(const tint::TypeInfo& type) const;
 
+  CASTABLE_PUSH_DISABLE_WARNINGS()
   /// @returns the static TypeInfo for the type T
   template <typename T>
   static const TypeInfo& Of() {
     return detail::TypeInfoOf<T>::info;
   }
+  CASTABLE_POP_DISABLE_WARNINGS()
 };
 
 namespace detail {
