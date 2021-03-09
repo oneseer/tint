@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3bf56aca_83e9ea3c",
+        "filename": "src/castable.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-03-09T19:26:20Z",
+      "side": 1,
+      "message": "If I combine them together, clang-format refuses to add the space between \"...::info\" and \"{\", which then fails presubmits... hmm, am wondering if it\u0027s because I\u0027m using the wrong clang-format?",
+      "parentUuid": "920996b4_029e609c",
+      "revId": "32b9a5a02d50d01c60917e590f8d2c414ced56b3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4db62219_b60d7331",
         "filename": "src/castable.h",
         "patchSetId": 1
