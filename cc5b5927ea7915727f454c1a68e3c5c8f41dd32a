@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a09e8d1_530ae4fc",
+        "filename": "src/castable.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-09T20:12:41Z",
+      "side": 1,
+      "message": "nit: I\u0027d just remove the comments here. They\u0027re not true, and you don\u0027t have to look far to see what they actually mean.",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 64
+      },
+      "revId": "cc5b5927ea7915727f454c1a68e3c5c8f41dd32a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8042e3b2_a09bf884",
+        "filename": "src/castable.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-09T20:12:41Z",
+      "side": 1,
+      "message": "Is this because you don\u0027t have a `;` after TINT_CASTABLE_PUSH_DISABLE_WARNINGS()?\n\nCorentin found a hack to require these using static_assert():\n\nhttps://github.com/KhronosGroup/SPIRV-Tools/pull/4164/files",
+      "range": {
+        "startLine": 45,
+        "startChar": 3,
+        "endLine": 45,
+        "endChar": 19
+      },
+      "revId": "cc5b5927ea7915727f454c1a68e3c5c8f41dd32a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
