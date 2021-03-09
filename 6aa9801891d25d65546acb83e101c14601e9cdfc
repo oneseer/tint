@@ -34,6 +34,29 @@
       "parentUuid": "054ebc11_3c9021ee",
       "revId": "6aa9801891d25d65546acb83e101c14601e9cdfc",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f7c8e0a_21367e77",
+        "filename": "src/ast/identifier_expression.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-09T23:08:48Z",
+      "side": 1,
+      "message": "I saw this in passing.  Is there an opportunity for always-valid symbol?  I\u0027m sure you\u0027re ahead of me though.\n\nNo request to change.",
+      "range": {
+        "startLine": 26,
+        "startChar": 14,
+        "endLine": 26,
+        "endChar": 27
+      },
+      "revId": "6aa9801891d25d65546acb83e101c14601e9cdfc",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }

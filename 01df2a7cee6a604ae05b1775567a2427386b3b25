@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd345593_7dbbe677",
+        "filename": "src/ast/struct.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-09T23:08:48Z",
+      "side": 0,
+      "message": "I guess checking decorations was missed here...",
+      "revId": "01df2a7cee6a604ae05b1775567a2427386b3b25",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
