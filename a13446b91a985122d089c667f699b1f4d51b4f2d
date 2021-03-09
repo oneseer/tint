@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59191c8d_eb8f2e59",
+        "filename": "tools/lint",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-09T22:58:05Z",
+      "side": 1,
+      "message": "This assumes POSIX command line tools.\nWon\u0027t work on Windows base install?\n\nSuggest guarding this.",
+      "revId": "a13446b91a985122d089c667f699b1f4d51b4f2d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08f4e853_85c39773",
+        "filename": "tools/lint",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-09T22:58:05Z",
+      "side": 1,
+      "message": "nit: Maybe file a bug to google/styleguide to suggest parallelizing cpplint.py itself?\n\nLike Python is competent enough to do the parallelization.",
+      "revId": "a13446b91a985122d089c667f699b1f4d51b4f2d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
