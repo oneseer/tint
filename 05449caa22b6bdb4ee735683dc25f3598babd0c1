@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60687a49_27ef9748",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-09T11:04:47Z",
+      "side": 1,
+      "message": "Addresses my own comment: https://dawn-review.googlesource.com/c/tint/+/44120/5/src/type_determiner_test.cc#337",
+      "revId": "05449caa22b6bdb4ee735683dc25f3598babd0c1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
