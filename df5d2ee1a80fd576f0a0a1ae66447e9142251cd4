@@ -62,6 +62,30 @@
       },
       "revId": "df5d2ee1a80fd576f0a0a1ae66447e9142251cd4",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70cb0204_40a87529",
+        "filename": "src/type_determiner_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-09T11:04:03Z",
+      "side": 1,
+      "message": "https://dawn-review.googlesource.com/c/tint/+/44050",
+      "parentUuid": "b52f0aa6_c934e10e",
+      "range": {
+        "startLine": 314,
+        "startChar": 0,
+        "endLine": 337,
+        "endChar": 1
+      },
+      "revId": "df5d2ee1a80fd576f0a0a1ae66447e9142251cd4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
