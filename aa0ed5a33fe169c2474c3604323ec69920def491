@@ -1,0 +1,164 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77309203_0f0ac42c",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-03-09T14:18:07Z",
+      "side": 1,
+      "message": "If you want, you can do these two searches in one pass using the FindFirstParent that takes a callback.",
+      "range": {
+        "startLine": 218,
+        "startChar": 8,
+        "endLine": 219,
+        "endChar": 70
+      },
+      "revId": "aa0ed5a33fe169c2474c3604323ec69920def491",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98d3f6ae_35f07a9c",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-03-09T14:18:07Z",
+      "side": 1,
+      "message": "Since you added a CaseStatement() function, I suppose we should add a LoopStatement() function for this code here - as a subsequent change, though, to make the diff easier to understand.",
+      "revId": "aa0ed5a33fe169c2474c3604323ec69920def491",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e77694e_642231ef",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-03-09T14:18:07Z",
+      "side": 1,
+      "message": "Are we using a different clang-format?",
+      "revId": "aa0ed5a33fe169c2474c3604323ec69920def491",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7278133_5418892f",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 950,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-03-09T14:18:07Z",
+      "side": 1,
+      "message": "I like this idea!",
+      "revId": "aa0ed5a33fe169c2474c3604323ec69920def491",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8863a909_d6435abe",
+        "filename": "src/resolver/resolver.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-03-09T14:18:07Z",
+      "side": 1,
+      "message": "I realize that the block member isn\u0027t used, so we can probably just remove this. Otherwise, why not keep it as is, and for CaseStatement, pass in CaseStatement::body()? I say this because currently for LoopStatement, we don\u0027t pass in the LoopStatement instance as the node, but rather the BlockStatements for the body and continuing respectively. With this, we have a weird inconsistency.\n\nThis isn\u0027t the \"construct\" we had originally, and that I removed. If we want to add that, then it would make sense to have this Node* param as \"construct\" and pass in the right thing everywhere.",
+      "range": {
+        "startLine": 111,
+        "startChar": 44,
+        "endLine": 111,
+        "endChar": 65
+      },
+      "revId": "aa0ed5a33fe169c2474c3604323ec69920def491",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "807de1f9_51834a76",
+        "filename": "src/resolver/resolver.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-03-09T14:18:07Z",
+      "side": 1,
+      "message": "This project seems to prefer \"West const\", just looking around in this file. Seems weird to me to suddenly change it here.",
+      "revId": "aa0ed5a33fe169c2474c3604323ec69920def491",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34aa87a8_7d92d191",
+        "filename": "src/resolver/resolver.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-03-09T14:18:07Z",
+      "side": 1,
+      "message": "This is good, missed that.",
+      "range": {
+        "startLine": 129,
+        "startChar": 15,
+        "endLine": 129,
+        "endChar": 20
+      },
+      "revId": "aa0ed5a33fe169c2474c3604323ec69920def491",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b4d3e7e_48ea22ed",
+        "filename": "src/resolver/resolver.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-03-09T14:18:07Z",
+      "side": 1,
+      "message": "Is the # intentional? There are 3 instances in this comment block.",
+      "range": {
+        "startLine": 224,
+        "startChar": 6,
+        "endLine": 224,
+        "endChar": 7
+      },
+      "revId": "aa0ed5a33fe169c2474c3604323ec69920def491",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
