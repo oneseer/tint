@@ -65,6 +65,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd3e46b5_e74bb79d",
+        "filename": "src/type_determiner.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 628,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-09T13:47:19Z",
+      "side": 1,
+      "message": "A TINT_ICE(), as there\u0027s a diagnostic list accessible to us.\nI think this is fine as is.",
+      "parentUuid": "963512ec_4e4f36cf",
+      "range": {
+        "startLine": 628,
+        "startChar": 12,
+        "endLine": 628,
+        "endChar": 22
+      },
+      "revId": "df5d2ee1a80fd576f0a0a1ae66447e9142251cd4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b52f0aa6_c934e10e",
