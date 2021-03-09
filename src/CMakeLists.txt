@@ -470,8 +470,10 @@ if(${TINT_BUILD_TESTS})
     inspector/inspector_test.cc
     intrinsic_table_test.cc
     program_test.cc
+    resolver/intrinsic_test.cc
     resolver/resolver_test.cc
     resolver/test_helper.h
+    resolver/validation_test.cc
     semantic/sem_intrinsic_test.cc
     scope_stack_test.cc
     symbol_table_test.cc
