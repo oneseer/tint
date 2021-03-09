@@ -24,6 +24,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f66955d_05ea2b04",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-09T14:30:27Z",
+      "side": 1,
+      "message": "Ack. Performance is not an issue here, and I think this is more readable.",
+      "parentUuid": "77309203_0f0ac42c",
+      "range": {
+        "startLine": 218,
+        "startChar": 8,
+        "endLine": 219,
+        "endChar": 70
+      },
+      "revId": "aa0ed5a33fe169c2474c3604323ec69920def491",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "98d3f6ae_35f07a9c",
@@ -37,6 +61,24 @@
       "writtenOn": "2021-03-09T14:18:07Z",
       "side": 1,
       "message": "Since you added a CaseStatement() function, I suppose we should add a LoopStatement() function for this code here - as a subsequent change, though, to make the diff easier to understand.",
+      "revId": "aa0ed5a33fe169c2474c3604323ec69920def491",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d345cce5_4585cfab",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-09T14:30:27Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "98d3f6ae_35f07a9c",
       "revId": "aa0ed5a33fe169c2474c3604323ec69920def491",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -58,6 +100,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "092cae25_17c40480",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-09T14:30:27Z",
+      "side": 1,
+      "message": "No. I had missed a bracket, formatted-on-save, had all the comments word wrap, then undid it. Apparently my undoing fixed a spurious newline.",
+      "parentUuid": "2e77694e_642231ef",
+      "revId": "aa0ed5a33fe169c2474c3604323ec69920def491",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a7278133_5418892f",
@@ -71,6 +131,24 @@
       "writtenOn": "2021-03-09T14:18:07Z",
       "side": 1,
       "message": "I like this idea!",
+      "revId": "aa0ed5a33fe169c2474c3604323ec69920def491",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eba42730_b1cec6a6",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 950,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-09T14:30:27Z",
+      "side": 1,
+      "message": "Thanks!",
+      "parentUuid": "a7278133_5418892f",
       "revId": "aa0ed5a33fe169c2474c3604323ec69920def491",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -98,6 +176,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e68ee623_16862d71",
+        "filename": "src/resolver/resolver.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-09T14:30:27Z",
+      "side": 1,
+      "message": "Removed.",
+      "parentUuid": "8863a909_d6435abe",
+      "range": {
+        "startLine": 111,
+        "startChar": 44,
+        "endLine": 111,
+        "endChar": 65
+      },
+      "revId": "aa0ed5a33fe169c2474c3604323ec69920def491",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "807de1f9_51834a76",
@@ -111,6 +213,24 @@
       "writtenOn": "2021-03-09T14:18:07Z",
       "side": 1,
       "message": "This project seems to prefer \"West const\", just looking around in this file. Seems weird to me to suddenly change it here.",
+      "revId": "aa0ed5a33fe169c2474c3604323ec69920def491",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfe102b2_ae6669e7",
+        "filename": "src/resolver/resolver.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-09T14:30:27Z",
+      "side": 1,
+      "message": "I\u0027m slowly migrating code to const on the RHS. Its the only way my brain can cope with const-pointer vs const-pointee",
+      "parentUuid": "807de1f9_51834a76",
       "revId": "aa0ed5a33fe169c2474c3604323ec69920def491",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -138,6 +258,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "212f629c_4d8ad2a6",
+        "filename": "src/resolver/resolver.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-09T14:30:27Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "34aa87a8_7d92d191",
+      "range": {
+        "startLine": 129,
+        "startChar": 15,
+        "endLine": 129,
+        "endChar": 20
+      },
+      "revId": "aa0ed5a33fe169c2474c3604323ec69920def491",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3b4d3e7e_48ea22ed",
@@ -151,6 +295,30 @@
       "writtenOn": "2021-03-09T14:18:07Z",
       "side": 1,
       "message": "Is the # intentional? There are 3 instances in this comment block.",
+      "range": {
+        "startLine": 224,
+        "startChar": 6,
+        "endLine": 224,
+        "endChar": 7
+      },
+      "revId": "aa0ed5a33fe169c2474c3604323ec69920def491",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a7961c8_f784fa0f",
+        "filename": "src/resolver/resolver.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-09T14:30:27Z",
+      "side": 1,
+      "message": "Yes. Refers to a member.",
+      "parentUuid": "3b4d3e7e_48ea22ed",
       "range": {
         "startLine": 224,
         "startChar": 6,
