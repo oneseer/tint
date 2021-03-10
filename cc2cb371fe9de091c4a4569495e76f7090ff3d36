@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2be9814_850c5e2f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-10T22:49:15Z",
+      "side": 1,
+      "message": "+2 with some nits that are entirely not your fault.",
+      "revId": "cc2cb371fe9de091c4a4569495e76f7090ff3d36",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a80e92e6_d6b9ea49",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1270,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-10T22:49:15Z",
+      "side": 1,
+      "message": "übernit: I\u0027d prefer it if we always used {}, even for single-statement blocks. I know this is just moved code, but would be nice to fix up.",
+      "range": {
+        "startLine": 1270,
+        "startChar": 4,
+        "endLine": 1270,
+        "endChar": 31
+      },
+      "revId": "cc2cb371fe9de091c4a4569495e76f7090ff3d36",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2bbca386_8c5f4975",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1273,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-10T22:49:15Z",
+      "side": 1,
+      "message": "Again, I see this has just been moved, but please change this to:\n\n  while (synchronized_) {\n\nSee https://dawn-review.googlesource.com/c/tint/+/43940/5#message-26d40ff27f972c44e5948da86617c3142d3b7ef7 for why.",
+      "range": {
+        "startLine": 1273,
+        "startChar": 2,
+        "endLine": 1273,
+        "endChar": 11
+      },
+      "revId": "cc2cb371fe9de091c4a4569495e76f7090ff3d36",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}

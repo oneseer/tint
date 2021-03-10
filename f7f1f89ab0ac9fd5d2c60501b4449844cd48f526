@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c0b0188_17a15ba9",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1353,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-10T22:49:15Z",
+      "side": 1,
+      "message": "\u003e \"intially\" is a possible misspelling of \"initially\".\n\nPlease fix.",
+      "parentUuid": "d20a30ce_5e42c335",
+      "range": {
+        "startLine": 1353,
+        "startChar": 35,
+        "endLine": 1353,
+        "endChar": 43
+      },
+      "revId": "f7f1f89ab0ac9fd5d2c60501b4449844cd48f526",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
