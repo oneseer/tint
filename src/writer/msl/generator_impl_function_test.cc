@@ -93,36 +93,38 @@ fragment void main() {
 }
 
 TEST_F(MslGeneratorImplTest, Emit_Decoration_EntryPoint_NoReturn_InOut) {
-  Global("foo", ty.f32(), ast::StorageClass::kInput, nullptr,
-         ast::DecorationList{create<ast::LocationDecoration>(0)});
+  auto* foo_in = Var("foo", ty.f32(), ast::StorageClass::kNone, nullptr,
+                     ast::DecorationList{create<ast::LocationDecoration>(0)});
 
+  // TODO(jrprice): Make this the return value when supported.
   Global("bar", ty.f32(), ast::StorageClass::kOutput, nullptr,
          ast::DecorationList{create<ast::LocationDecoration>(1)});
 
-  Func("main", ast::VariableList{}, ty.void_(),
+  Func("main", ast::VariableList{foo_in}, ty.void_(),
        ast::StatementList{
            create<ast::AssignmentStatement>(Expr("bar"), Expr("foo")),
            /* no explicit return */},
        ast::DecorationList{
            create<ast::StageDecoration>(ast::PipelineStage::kFragment)});
 
-  GeneratorImpl& gen = Build();
+  GeneratorImpl& gen = SanitizeAndBuild();
 
   ASSERT_TRUE(gen.Generate()) << gen.error();
   EXPECT_EQ(gen.result(), R"(#include <metal_stdlib>
 
 using namespace metal;
-struct main_in {
-  float foo [[user(locn0)]];
+struct tint_symbol_2 {
+  float tint_symbol_1 [[user(locn0)]];
 };
 
-struct main_out {
+struct _tint_main_out {
   float bar [[color(1)]];
 };
 
-fragment main_out main(main_in _tint_in [[stage_in]]) {
-  main_out _tint_out = {};
-  _tint_out.bar = _tint_in.foo;
+fragment _tint_main_out _tint_main(tint_symbol_2 tint_symbol_3 [[stage_in]]) {
+  _tint_main_out _tint_out = {};
+  const float tint_symbol_4 = tint_symbol_3.tint_symbol_1;
+  _tint_out.bar = tint_symbol_4;
   return _tint_out;
 }
 
@@ -130,9 +132,10 @@ fragment main_out main(main_in _tint_in [[stage_in]]) {
 }
 
 TEST_F(MslGeneratorImplTest, Emit_Decoration_EntryPoint_WithInOutVars) {
-  Global("foo", ty.f32(), ast::StorageClass::kInput, nullptr,
-         ast::DecorationList{create<ast::LocationDecoration>(0)});
+  auto* foo_in = Var("foo", ty.f32(), ast::StorageClass::kNone, nullptr,
+                     ast::DecorationList{create<ast::LocationDecoration>(0)});
 
+  // TODO(jrprice): Make this the return value when supported.
   Global("bar", ty.f32(), ast::StorageClass::kOutput, nullptr,
          ast::DecorationList{create<ast::LocationDecoration>(1)});
 
@@ -140,27 +143,28 @@ TEST_F(MslGeneratorImplTest, Emit_Decoration_EntryPoint_WithInOutVars) {
       create<ast::AssignmentStatement>(Expr("bar"), Expr("foo")),
       create<ast::ReturnStatement>(),
   };
-  Func("frag_main", ast::VariableList{}, ty.void_(), body,
+  Func("frag_main", ast::VariableList{foo_in}, ty.void_(), body,
        ast::DecorationList{
            create<ast::StageDecoration>(ast::PipelineStage::kFragment)});
 
-  GeneratorImpl& gen = Build();
+  GeneratorImpl& gen = SanitizeAndBuild();
 
   ASSERT_TRUE(gen.Generate()) << gen.error();
   EXPECT_EQ(gen.result(), R"(#include <metal_stdlib>
 
 using namespace metal;
-struct frag_main_in {
-  float foo [[user(locn0)]];
+struct tint_symbol_2 {
+  float tint_symbol_1 [[user(locn0)]];
 };
 
 struct frag_main_out {
   float bar [[color(1)]];
 };
 
-fragment frag_main_out frag_main(frag_main_in _tint_in [[stage_in]]) {
+fragment frag_main_out frag_main(tint_symbol_2 tint_symbol_3 [[stage_in]]) {
   frag_main_out _tint_out = {};
-  _tint_out.bar = _tint_in.foo;
+  const float tint_symbol_4 = tint_symbol_3.tint_symbol_1;
+  _tint_out.bar = tint_symbol_4;
   return _tint_out;
 }
 
@@ -168,10 +172,11 @@ fragment frag_main_out frag_main(frag_main_in _tint_in [[stage_in]]) {
 }
 
 TEST_F(MslGeneratorImplTest, Emit_Decoration_EntryPoint_WithInOut_Builtins) {
-  Global("coord", ty.vec4<f32>(), ast::StorageClass::kInput, nullptr,
-         ast::DecorationList{
-             create<ast::BuiltinDecoration>(ast::Builtin::kFragCoord)});
+  auto* coord_in = Var("coord", ty.vec4<f32>(), ast::StorageClass::kNone, nullptr,
+                    ast::DecorationList{create<ast::BuiltinDecoration>(
+                        ast::Builtin::kFragCoord)});
 
+  // TODO(jrprice): Make this the return value when supported.
   Global("depth", ty.f32(), ast::StorageClass::kOutput, nullptr,
          ast::DecorationList{
              create<ast::BuiltinDecoration>(ast::Builtin::kFragDepth)});
@@ -182,12 +187,12 @@ TEST_F(MslGeneratorImplTest, Emit_Decoration_EntryPoint_WithInOut_Builtins) {
       create<ast::ReturnStatement>(),
   };
 
-  Func("frag_main", ast::VariableList{}, ty.void_(), body,
+  Func("frag_main", ast::VariableList{coord_in}, ty.void_(), body,
        ast::DecorationList{
            create<ast::StageDecoration>(ast::PipelineStage::kFragment),
        });
 
-  GeneratorImpl& gen = Build();
+  GeneratorImpl& gen = SanitizeAndBuild();
 
   ASSERT_TRUE(gen.Generate()) << gen.error();
   EXPECT_EQ(gen.result(), R"(#include <metal_stdlib>
