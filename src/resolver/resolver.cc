@@ -752,8 +752,208 @@ bool Resolver::MemberAccessor(ast::MemberAccessorExpression* expr) {
   return true;
 }
 
+bool Resolver::ValidateBinary(ast::BinaryExpression* expr) {
+  auto IsArithmetic = [](ast::BinaryExpression* e) {
+    switch (e->op()) {
+      case ast::BinaryOp::kAdd:
+      case ast::BinaryOp::kSubtract:
+      case ast::BinaryOp::kMultiply:
+      case ast::BinaryOp::kDivide:
+      case ast::BinaryOp::kModulo:
+        return true;
+      default:
+        return false;
+    }
+  };
+
+  auto IsComparison = [](ast::BinaryExpression* e) {
+    switch (e->op()) {
+      case ast::BinaryOp::kEqual:
+      case ast::BinaryOp::kNotEqual:
+      case ast::BinaryOp::kLessThan:
+      case ast::BinaryOp::kLessThanEqual:
+      case ast::BinaryOp::kGreaterThan:
+      case ast::BinaryOp::kGreaterThanEqual:
+        return true;
+      default:
+        return false;
+    }
+  };
+
+  auto IsBitwise = [](ast::BinaryExpression* e) {
+    switch (e->op()) {
+      case ast::BinaryOp::kAnd:
+      case ast::BinaryOp::kOr:
+      case ast::BinaryOp::kXor:
+        return true;
+      default:
+        return false;
+    }
+  };
+
+  auto IsBitshift = [](ast::BinaryExpression* e) {
+    switch (e->op()) {
+      case ast::BinaryOp::kShiftLeft:
+      case ast::BinaryOp::kShiftRight:
+        return true;
+      default:
+        return false;
+    }
+  };
+
+  auto* lhs_type = TypeOf(expr->lhs())->UnwrapPtrIfNeeded();
+  auto* rhs_type = TypeOf(expr->rhs())->UnwrapPtrIfNeeded();
+
+  auto* lhs_vec = lhs_type->As<type::Vector>();
+  auto* lhs_vec_type = lhs_vec ? lhs_vec->type() : nullptr;
+  auto* rhs_vec = rhs_type->As<type::Vector>();
+  auto* rhs_vec_type = rhs_vec ? rhs_vec->type() : nullptr;
+
+  const bool matching_types = lhs_type == rhs_type;
+  const bool matching_vec_types =
+      lhs_vec_type && rhs_vec_type && (lhs_vec_type == rhs_vec_type);
+
+  // Binary logical expressions
+  if (expr->IsLogicalAnd() || expr->IsLogicalOr()) {
+    if (matching_types && lhs_type->Is<type::Bool>()) {
+      return true;
+    }
+  }
+  if (expr->IsOr() || expr->IsAnd()) {
+    if (matching_types && lhs_type->Is<type::Bool>()) {
+      return true;
+    }
+    if (matching_types && lhs_vec_type && lhs_vec_type->Is<type::Bool>()) {
+      return true;
+    }
+  }
+
+  // Arithmetic expressions
+  if (IsArithmetic(expr)) {
+    // Binary arithmetic expressions over scalars
+    if (matching_types &&
+        lhs_type->IsAnyOf<type::I32, type::F32, type::U32>()) {
+      return true;
+    }
+
+    // Binary arithmetic expressions over vectors
+    if (matching_types && lhs_vec_type &&
+        lhs_vec_type->IsAnyOf<type::I32, type::F32, type::U32>()) {
+      return true;
+    }
+  }
+
+  // Binary arithmetic expressions with mixed scalar, vector, and matrix
+  // operands
+  if (expr->IsMultiply()) {
+    // Multiplication of a vector and a scalar
+    if (lhs_type->Is<type::F32>() && rhs_vec_type &&
+        rhs_vec_type->Is<type::F32>()) {
+      return true;
+    }
+    if (lhs_vec_type && lhs_vec_type->Is<type::F32>() &&
+        rhs_type->Is<type::F32>()) {
+      return true;
+    }
+
+    auto* lhs_mat = lhs_type->As<type::Matrix>();
+    auto* lhs_mat_type = lhs_mat ? lhs_mat->type() : nullptr;
+    auto* rhs_mat = rhs_type->As<type::Matrix>();
+    auto* rhs_mat_type = rhs_mat ? rhs_mat->type() : nullptr;
+
+    // Multiplication of a matrix and a scalar
+    if (lhs_type->Is<type::F32>() && rhs_mat_type &&
+        rhs_mat_type->Is<type::F32>()) {
+      return true;
+    }
+    if (lhs_mat_type && lhs_mat_type->Is<type::F32>() &&
+        rhs_type->Is<type::F32>()) {
+      return true;
+    }
+
+    // Vector times matrix
+    if (lhs_vec_type && lhs_vec_type->Is<type::F32>() && rhs_mat_type &&
+        rhs_mat_type->Is<type::F32>()) {
+      return true;
+    }
+
+    // Matrix times vector
+    if (lhs_mat_type && lhs_mat_type->Is<type::F32>() && rhs_vec_type &&
+        rhs_vec_type->Is<type::F32>()) {
+      return true;
+    }
+
+    // Matrix times matrix
+    if (lhs_mat_type && lhs_mat_type->Is<type::F32>() && rhs_mat_type &&
+        rhs_mat_type->Is<type::F32>()) {
+      return true;
+    }
+  }
+
+  // Comparison expressions
+  if (IsComparison(expr)) {
+    if (matching_types) {
+      // Special case for bools: only == and !=
+      if (lhs_type->Is<type::Bool>() &&
+          (expr->IsEqual() || expr->IsNotEqual())) {
+        return true;
+      }
+
+      // For the rest, we can compare i32, u32, and f32
+      if (lhs_type->IsAnyOf<type::I32, type::U32, type::F32>()) {
+        return true;
+      }
+    }
+
+    // Same for vectors
+    if (matching_vec_types) {
+      if (lhs_vec_type->Is<type::Bool>() &&
+          (expr->IsEqual() || expr->IsNotEqual())) {
+        return true;
+      }
+
+      if (lhs_vec_type->IsAnyOf<type::I32, type::U32, type::F32>()) {
+        return true;
+      }
+    }
+  }
+
+  // Binary bitwise operations
+  if (IsBitwise(expr)) {
+    if (matching_types && lhs_type->IsAnyOf<type::I32, type::U32>()) {
+      return true;
+    }
+  }
+
+  // Bit shift expressions
+  if (IsBitshift(expr)) {
+    // Type validation rules are the same for left or right shift, despite
+    // differences in computation rules (i.e. right shift can be arithmetic or
+    // logical depending on lhs type).
+
+    if (lhs_type->IsAnyOf<type::I32, type::U32>() &&
+        rhs_type->Is<type::U32>()) {
+      return true;
+    }
+
+    if (lhs_vec_type && lhs_vec_type->IsAnyOf<type::I32, type::U32>() &&
+        rhs_vec_type && rhs_vec_type->Is<type::U32>()) {
+      return true;
+    }
+  }
+
+  diagnostics_.add_error(
+      "Binary expression operand types are invalid for this operation",
+      expr->source());
+  return false;
+}
+
 bool Resolver::Binary(ast::BinaryExpression* expr) {
   if (!Expression(expr->lhs()) || !Expression(expr->rhs())) {
+    return false;
+  }
+
+  if (!ValidateBinary(expr)) {
     return false;
   }
 
@@ -769,9 +969,17 @@ bool Resolver::Binary(ast::BinaryExpression* expr) {
       expr->IsNotEqual() || expr->IsLessThan() || expr->IsGreaterThan() ||
       expr->IsLessThanEqual() || expr->IsGreaterThanEqual()) {
     auto* bool_type = builder_->create<type::Bool>();
-    auto* param_type = TypeOf(expr->lhs())->UnwrapPtrIfNeeded();
+    auto* lhs_type = TypeOf(expr->lhs())->UnwrapPtrIfNeeded();
+
+    // auto* rhs_type = TypeOf(expr->rhs())->UnwrapPtrIfNeeded();
+    // if (lhs_type != rhs_type) {
+    //  diagnostics_.add_error("Type mismatch for binary expression",
+    //                         expr->source());
+    //  return false;
+    //}
+
     type::Type* result_type = bool_type;
-    if (auto* vec = param_type->As<type::Vector>()) {
+    if (auto* vec = lhs_type->As<type::Vector>()) {
       result_type = builder_->create<type::Vector>(bool_type, vec->size());
     }
     SetType(expr, result_type);
@@ -789,12 +997,15 @@ bool Resolver::Binary(ast::BinaryExpression* expr) {
     auto* rhs_vec = rhs_type->As<type::Vector>();
     type::Type* result_type;
     if (lhs_mat && rhs_mat) {
+      // matrix * matrix
       result_type = builder_->create<type::Matrix>(
           lhs_mat->type(), lhs_mat->rows(), rhs_mat->columns());
     } else if (lhs_mat && rhs_vec) {
+      // matrix * vector
       result_type =
           builder_->create<type::Vector>(lhs_mat->type(), lhs_mat->rows());
     } else if (lhs_vec && rhs_mat) {
+      // vector * matrix
       result_type =
           builder_->create<type::Vector>(rhs_mat->type(), rhs_mat->columns());
     } else if (lhs_mat) {
