@@ -35,6 +35,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "970e2f62_3a2796c3",
+        "filename": "src/resolver/resolver_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-03-10T11:16:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed0c73c2_041581f7",
+      "revId": "05449caa22b6bdb4ee735683dc25f3598babd0c1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "06a9c5da_55de0e16",
@@ -48,6 +66,30 @@
       "writtenOn": "2021-03-09T13:46:54Z",
       "side": 1,
       "message": "This should not say it bypasses z decl.",
+      "range": {
+        "startLine": 341,
+        "startChar": 19,
+        "endLine": 341,
+        "endChar": 37
+      },
+      "revId": "05449caa22b6bdb4ee735683dc25f3598babd0c1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecc07d6a_dcc261b4",
+        "filename": "src/resolver/resolver_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-03-10T11:16:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06a9c5da_55de0e16",
       "range": {
         "startLine": 341,
         "startChar": 19,
