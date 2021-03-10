@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "35fe1ae0_82464c19",
+        "filename": "tools/lint",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-03-10T11:15:07Z",
+      "side": 1,
+      "message": "I\u0027m not sure I really understand. This is a bash file, and always has been.\nWith no-extension Windows won\u0027t even know what program to shell to execute it, so any logic in here wouldn\u0027t solve this issue.\n\nWSL might be able to execute this, but I don\u0027t think we\u0027ve put any effort into supporting WSL?\n\nI could write a batch file, but that\u0027s not what this CL is trying to address.",
+      "parentUuid": "59191c8d_eb8f2e59",
+      "revId": "a13446b91a985122d089c667f699b1f4d51b4f2d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "08f4e853_85c39773",
         "filename": "tools/lint",
         "patchSetId": 1
@@ -31,6 +49,24 @@
       "writtenOn": "2021-03-09T22:58:05Z",
       "side": 1,
       "message": "nit: Maybe file a bug to google/styleguide to suggest parallelizing cpplint.py itself?\n\nLike Python is competent enough to do the parallelization.",
+      "revId": "a13446b91a985122d089c667f699b1f4d51b4f2d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84b17f04_28068bbd",
+        "filename": "tools/lint",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-03-10T11:15:07Z",
+      "side": 1,
+      "message": "They\u0027re not keen on supporting it:\nhttps://github.com/cpplint/cpplint/issues/129",
+      "parentUuid": "08f4e853_85c39773",
       "revId": "a13446b91a985122d089c667f699b1f4d51b4f2d",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
