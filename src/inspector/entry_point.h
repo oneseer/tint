@@ -24,6 +24,13 @@
 namespace tint {
 namespace inspector {
 
+enum class ComponentType {
+  kUnknown = -1,
+  kFloat,
+  kUInt,
+  kSInt,
+};
+
 /// Reflection data about an entry point input or output.
 typedef struct {
   /// Name of the variable in the shader.
@@ -33,6 +40,8 @@ typedef struct {
   /// Value of Location Decoration, only valid if |has_location_decoration| is
   /// true.
   uint32_t location_decoration;
+  /// Scalar type that the variable is composed of.
+  ComponentType component_type;
 } StageVariable;
 
 /// Reflection data for an entry point in the shader.
