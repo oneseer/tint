@@ -196,6 +196,7 @@ class Resolver {
   void set_referenced_from_function_if_needed(VariableInfo* var, bool local);
 
   bool ArrayAccessor(ast::ArrayAccessorExpression* expr);
+  bool ValidateBinary(ast::BinaryExpression* expr);
   bool Binary(ast::BinaryExpression* expr);
   bool Bitcast(ast::BitcastExpression* expr);
   bool Call(ast::CallExpression* expr);
