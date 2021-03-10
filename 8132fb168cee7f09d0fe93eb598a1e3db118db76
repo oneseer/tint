@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aebb0982_dcc9f48a",
+        "filename": "src/transform/spirv.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-10T23:03:41Z",
+      "side": 1,
+      "message": "Argh. Dual cloning isn\u0027t nice. It doesn\u0027t look too horrific to combine HandleEntryPointIOTypes and HandleSampleMaskBuiltins in a single pass (I think you can structure it in a way so that they\u0027re separated by methods, but only having one set of CloneContext calls). Please can add a TODO to attempt to combine these, even if it\u0027s post OT?",
+      "range": {
+        "startLine": 35,
+        "startChar": 2,
+        "endLine": 35,
+        "endChar": 30
+      },
+      "revId": "8132fb168cee7f09d0fe93eb598a1e3db118db76",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
