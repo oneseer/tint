@@ -22,6 +22,30 @@
       },
       "revId": "8132fb168cee7f09d0fe93eb598a1e3db118db76",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d9c7cfe_69e59b13",
+        "filename": "src/transform/spirv.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-03-10T23:20:48Z",
+      "side": 1,
+      "message": "Yeah, I forgot to ask you if there was a nicer way of doing the extra clone.\n\nI added the TODO.",
+      "parentUuid": "aebb0982_dcc9f48a",
+      "range": {
+        "startLine": 35,
+        "startChar": 2,
+        "endLine": 35,
+        "endChar": 30
+      },
+      "revId": "8132fb168cee7f09d0fe93eb598a1e3db118db76",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
