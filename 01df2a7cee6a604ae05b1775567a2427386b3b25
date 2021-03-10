@@ -16,6 +16,24 @@
       "message": "I guess checking decorations was missed here...",
       "revId": "01df2a7cee6a604ae05b1775567a2427386b3b25",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a55469d1_c8a1fb1d",
+        "filename": "src/ast/struct.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-03-10T11:04:41Z",
+      "side": 0,
+      "message": "Yup. The requirement of all parent nodes to check their children was extremely bug prone.",
+      "parentUuid": "bd345593_7dbbe677",
+      "revId": "01df2a7cee6a604ae05b1775567a2427386b3b25",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
