@@ -41,6 +41,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8500ff1_3f2c297b",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1270,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-03-10T22:56:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a80e92e6_d6b9ea49",
+      "range": {
+        "startLine": 1270,
+        "startChar": 4,
+        "endLine": 1270,
+        "endChar": 31
+      },
+      "revId": "cc2cb371fe9de091c4a4569495e76f7090ff3d36",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2bbca386_8c5f4975",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-03-10T22:49:15Z",
       "side": 1,
       "message": "Again, I see this has just been moved, but please change this to:\n\n  while (synchronized_) {\n\nSee https://dawn-review.googlesource.com/c/tint/+/43940/5#message-26d40ff27f972c44e5948da86617c3142d3b7ef7 for why.",
+      "range": {
+        "startLine": 1273,
+        "startChar": 2,
+        "endLine": 1273,
+        "endChar": 11
+      },
+      "revId": "cc2cb371fe9de091c4a4569495e76f7090ff3d36",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4aa4d07f_7d8a75fd",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1273,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-03-10T22:56:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2bbca386_8c5f4975",
       "range": {
         "startLine": 1273,
         "startChar": 2,
