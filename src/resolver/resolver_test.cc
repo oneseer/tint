@@ -1002,6 +1002,8 @@ TEST_P(Expr_Binary_LogicalTest, Scalar) {
   EXPECT_TRUE(TypeOf(expr)->Is<type::Bool>());
 }
 
+// TODO(amaiorano): This test was invalid, you can't vec<bool> && vec<bool>, but
+// you can vec<bool> & vec<bool>
 TEST_P(Expr_Binary_LogicalTest, Vector) {
   auto op = GetParam();
 
@@ -1018,8 +1020,236 @@ TEST_P(Expr_Binary_LogicalTest, Vector) {
 }
 INSTANTIATE_TEST_SUITE_P(ResolverTest,
                          Expr_Binary_LogicalTest,
-                         testing::Values(ast::BinaryOp::kLogicalAnd,
-                                         ast::BinaryOp::kLogicalOr));
+                         testing::Values(ast::BinaryOp::kAnd,
+                                         ast::BinaryOp::kOr));
+
+namespace ExprBinaryTest {
+
+struct Params {
+  ast::BinaryOp op;
+  std::function<type::Type*(ProgramBuilder::TypesBuilder const&)>
+      create_lhs_type;
+  std::function<type::Type*(ProgramBuilder::TypesBuilder const&)>
+      create_rhs_type;
+  bool valid;
+};
+using Expr_Binary_Test = ResolverTestWithParam<Params>;
+TEST_P(Expr_Binary_Test, All) {
+  auto& params = GetParam();
+
+  auto* lhs_type = params.create_lhs_type(ty);
+  auto* rhs_type = params.create_rhs_type(ty);
+
+  SCOPED_TRACE(testing::Message()
+               << lhs_type->FriendlyName(Symbols()) << " " << params.op << " "
+               << rhs_type->FriendlyName(Symbols()));
+
+  Global("lhs", lhs_type, ast::StorageClass::kNone);
+  Global("rhs", rhs_type, ast::StorageClass::kNone);
+
+  auto* expr =
+      create<ast::BinaryExpression>(params.op, Expr("lhs"), Expr("rhs"));
+  WrapInFunction(expr);
+
+  if (params.valid) {
+    ASSERT_TRUE(r()->Resolve()) << r()->error();
+    ASSERT_NE(TypeOf(expr), nullptr);
+
+    // TODO(amaiorano): do we want to validate result type here?
+    // ASSERT_TRUE(TypeOf(expr) == lhs_type);
+
+    if (auto* vec = TypeOf(expr)->As<type::Vector>()) {
+      // TODO(amaiorano): no, only for logical... split tests?
+      // EXPECT_TRUE(vec->type()->Is<type::Bool>());
+
+      // TODO(amaiorano): don't need this
+      // EXPECT_EQ(TypeOf(expr)->As<type::Vector>()->size(), 3u);
+    }
+  } else {
+    ASSERT_FALSE(r()->Resolve()) << r()->error();
+    // TODO(amaiorano): validate error msg with source
+  }
+}
+auto ty_bool_(const ProgramBuilder::TypesBuilder& ty) {
+  return ty.bool_();
+}
+auto ty_i32(const ProgramBuilder::TypesBuilder& ty) {
+  return ty.i32();
+}
+auto ty_u32(const ProgramBuilder::TypesBuilder& ty) {
+  return ty.u32();
+}
+auto ty_f32(const ProgramBuilder::TypesBuilder& ty) {
+  return ty.f32();
+}
+
+template <typename T>
+auto ty_vec3(const ProgramBuilder::TypesBuilder& ty) {
+  return ty.vec3<T>();
+}
+
+template <typename T>
+auto ty_mat3x3(const ProgramBuilder::TypesBuilder& ty) {
+  return ty.mat3x3<T>();
+}
+
+using i32 = ProgramBuilder::i32;
+using u32 = ProgramBuilder::u32;
+using f32 = ProgramBuilder::f32;
+
+INSTANTIATE_TEST_SUITE_P(
+    ResolverTest,
+    Expr_Binary_Test,
+    testing::Values(
+
+        // Logical expressions
+        // https://gpuweb.github.io/gpuweb/wgsl.html#logical-expr
+
+        // Binary logical expressions
+        Params{ast::BinaryOp::kLogicalAnd, ty_bool_, ty_bool_, true},
+        Params{ast::BinaryOp::kLogicalOr, ty_bool_, ty_bool_, true},
+
+        Params{ast::BinaryOp::kAnd, ty_bool_, ty_bool_, true},
+        Params{ast::BinaryOp::kOr, ty_bool_, ty_bool_, true},
+        Params{ast::BinaryOp::kAnd, ty_vec3<bool>, ty_vec3<bool>, true},
+        Params{ast::BinaryOp::kOr, ty_vec3<bool>, ty_vec3<bool>, true},
+
+        // Arithmetic expressions
+        // https://gpuweb.github.io/gpuweb/wgsl.html#arithmetic-expr
+
+        // Binary arithmetic expressions over scalars
+        Params{ast::BinaryOp::kAdd, ty_i32, ty_i32, true},
+        Params{ast::BinaryOp::kSubtract, ty_i32, ty_i32, true},
+        Params{ast::BinaryOp::kMultiply, ty_i32, ty_i32, true},
+        Params{ast::BinaryOp::kDivide, ty_i32, ty_i32, true},
+        Params{ast::BinaryOp::kModulo, ty_i32, ty_i32, true},
+
+        Params{ast::BinaryOp::kAdd, ty_u32, ty_u32, true},
+        Params{ast::BinaryOp::kSubtract, ty_u32, ty_u32, true},
+        Params{ast::BinaryOp::kMultiply, ty_u32, ty_u32, true},
+        Params{ast::BinaryOp::kDivide, ty_u32, ty_u32, true},
+        Params{ast::BinaryOp::kModulo, ty_u32, ty_u32, true},
+
+        Params{ast::BinaryOp::kAdd, ty_f32, ty_f32, true},
+        Params{ast::BinaryOp::kSubtract, ty_f32, ty_f32, true},
+        Params{ast::BinaryOp::kMultiply, ty_f32, ty_f32, true},
+        Params{ast::BinaryOp::kDivide, ty_f32, ty_f32, true},
+        Params{ast::BinaryOp::kModulo, ty_f32, ty_f32, true},
+
+        // Binary arithmetic expressions over vectors
+        Params{ast::BinaryOp::kAdd, ty_vec3<i32>, ty_vec3<i32>, true},
+        Params{ast::BinaryOp::kSubtract, ty_vec3<i32>, ty_vec3<i32>, true},
+        Params{ast::BinaryOp::kMultiply, ty_vec3<i32>, ty_vec3<i32>, true},
+        Params{ast::BinaryOp::kDivide, ty_vec3<i32>, ty_vec3<i32>, true},
+        Params{ast::BinaryOp::kModulo, ty_vec3<i32>, ty_vec3<i32>, true},
+
+        Params{ast::BinaryOp::kAdd, ty_vec3<u32>, ty_vec3<u32>, true},
+        Params{ast::BinaryOp::kSubtract, ty_vec3<u32>, ty_vec3<u32>, true},
+        Params{ast::BinaryOp::kMultiply, ty_vec3<u32>, ty_vec3<u32>, true},
+        Params{ast::BinaryOp::kDivide, ty_vec3<u32>, ty_vec3<u32>, true},
+        Params{ast::BinaryOp::kModulo, ty_vec3<u32>, ty_vec3<u32>, true},
+
+        Params{ast::BinaryOp::kAdd, ty_vec3<f32>, ty_vec3<f32>, true},
+        Params{ast::BinaryOp::kSubtract, ty_vec3<f32>, ty_vec3<f32>, true},
+        Params{ast::BinaryOp::kMultiply, ty_vec3<f32>, ty_vec3<f32>, true},
+        Params{ast::BinaryOp::kDivide, ty_vec3<f32>, ty_vec3<f32>, true},
+        Params{ast::BinaryOp::kModulo, ty_vec3<f32>, ty_vec3<f32>, true},
+
+        // Binary arithmetic expressions with mixed scalar, vector, and matrix
+        // operands
+        Params{ast::BinaryOp::kMultiply, ty_vec3<f32>, ty_f32, true},
+        Params{ast::BinaryOp::kMultiply, ty_f32, ty_vec3<f32>, true},
+
+        Params{ast::BinaryOp::kMultiply, ty_mat3x3<f32>, ty_f32, true},
+        Params{ast::BinaryOp::kMultiply, ty_f32, ty_mat3x3<f32>, true},
+
+        Params{ast::BinaryOp::kMultiply, ty_vec3<f32>, ty_mat3x3<f32>, true},
+        Params{ast::BinaryOp::kMultiply, ty_mat3x3<f32>, ty_vec3<f32>, true},
+        Params{ast::BinaryOp::kMultiply, ty_mat3x3<f32>, ty_mat3x3<f32>, true},
+
+        // Comparison expressions
+        // https://gpuweb.github.io/gpuweb/wgsl.html#comparison-expr
+
+        // Comparisons over scalars
+        Params{ast::BinaryOp::kEqual, ty_bool_, ty_bool_, true},
+        Params{ast::BinaryOp::kNotEqual, ty_bool_, ty_bool_, true},
+
+        Params{ast::BinaryOp::kEqual, ty_i32, ty_i32, true},
+        Params{ast::BinaryOp::kNotEqual, ty_i32, ty_i32, true},
+        Params{ast::BinaryOp::kLessThan, ty_i32, ty_i32, true},
+        Params{ast::BinaryOp::kLessThanEqual, ty_i32, ty_i32, true},
+        Params{ast::BinaryOp::kGreaterThan, ty_i32, ty_i32, true},
+        Params{ast::BinaryOp::kGreaterThanEqual, ty_i32, ty_i32, true},
+
+        Params{ast::BinaryOp::kEqual, ty_u32, ty_u32, true},
+        Params{ast::BinaryOp::kNotEqual, ty_u32, ty_u32, true},
+        Params{ast::BinaryOp::kLessThan, ty_u32, ty_u32, true},
+        Params{ast::BinaryOp::kLessThanEqual, ty_u32, ty_u32, true},
+        Params{ast::BinaryOp::kGreaterThan, ty_u32, ty_u32, true},
+        Params{ast::BinaryOp::kGreaterThanEqual, ty_u32, ty_u32, true},
+
+        Params{ast::BinaryOp::kEqual, ty_f32, ty_f32, true},
+        Params{ast::BinaryOp::kNotEqual, ty_f32, ty_f32, true},
+        Params{ast::BinaryOp::kLessThan, ty_f32, ty_f32, true},
+        Params{ast::BinaryOp::kLessThanEqual, ty_f32, ty_f32, true},
+        Params{ast::BinaryOp::kGreaterThan, ty_f32, ty_f32, true},
+        Params{ast::BinaryOp::kGreaterThanEqual, ty_f32, ty_f32, true},
+
+        // Comparisons over vectors
+        Params{ast::BinaryOp::kEqual, ty_vec3<bool>, ty_vec3<bool>, true},
+        Params{ast::BinaryOp::kNotEqual, ty_vec3<bool>, ty_vec3<bool>, true},
+
+        Params{ast::BinaryOp::kEqual, ty_vec3<i32>, ty_vec3<i32>, true},
+        Params{ast::BinaryOp::kNotEqual, ty_vec3<i32>, ty_vec3<i32>, true},
+        Params{ast::BinaryOp::kLessThan, ty_vec3<i32>, ty_vec3<i32>, true},
+        Params{ast::BinaryOp::kLessThanEqual, ty_vec3<i32>, ty_vec3<i32>, true},
+        Params{ast::BinaryOp::kGreaterThan, ty_vec3<i32>, ty_vec3<i32>, true},
+        Params{ast::BinaryOp::kGreaterThanEqual, ty_vec3<i32>, ty_vec3<i32>,
+               true},
+
+        Params{ast::BinaryOp::kEqual, ty_vec3<u32>, ty_vec3<u32>, true},
+        Params{ast::BinaryOp::kNotEqual, ty_vec3<u32>, ty_vec3<u32>, true},
+        Params{ast::BinaryOp::kLessThan, ty_vec3<u32>, ty_vec3<u32>, true},
+        Params{ast::BinaryOp::kLessThanEqual, ty_vec3<u32>, ty_vec3<u32>, true},
+        Params{ast::BinaryOp::kGreaterThan, ty_vec3<u32>, ty_vec3<u32>, true},
+        Params{ast::BinaryOp::kGreaterThanEqual, ty_vec3<u32>, ty_vec3<u32>,
+               true},
+
+        Params{ast::BinaryOp::kEqual, ty_vec3<f32>, ty_vec3<f32>, true},
+        Params{ast::BinaryOp::kNotEqual, ty_vec3<f32>, ty_vec3<f32>, true},
+        Params{ast::BinaryOp::kLessThan, ty_vec3<f32>, ty_vec3<f32>, true},
+        Params{ast::BinaryOp::kLessThanEqual, ty_vec3<f32>, ty_vec3<f32>, true},
+        Params{ast::BinaryOp::kGreaterThan, ty_vec3<f32>, ty_vec3<f32>, true},
+        Params{ast::BinaryOp::kGreaterThanEqual, ty_vec3<f32>, ty_vec3<f32>,
+               true},
+
+        // Bit expressions
+        // https://gpuweb.github.io/gpuweb/wgsl.html#bit-expr
+
+        // Binary bitwise operations
+        Params{ast::BinaryOp::kOr, ty_i32, ty_i32, true},
+        Params{ast::BinaryOp::kAnd, ty_i32, ty_i32, true},
+        Params{ast::BinaryOp::kXor, ty_i32, ty_i32, true},
+
+        Params{ast::BinaryOp::kOr, ty_u32, ty_u32, true},
+        Params{ast::BinaryOp::kAnd, ty_u32, ty_u32, true},
+        Params{ast::BinaryOp::kXor, ty_u32, ty_u32, true},
+
+        // Bit shift expressions
+        Params{ast::BinaryOp::kShiftLeft, ty_i32, ty_u32, true},
+        Params{ast::BinaryOp::kShiftLeft, ty_vec3<i32>, ty_vec3<u32>, true},
+
+        Params{ast::BinaryOp::kShiftLeft, ty_u32, ty_u32, true},
+        Params{ast::BinaryOp::kShiftLeft, ty_vec3<u32>, ty_vec3<u32>, true},
+
+        Params{ast::BinaryOp::kShiftRight, ty_i32, ty_u32, true},
+        Params{ast::BinaryOp::kShiftRight, ty_vec3<i32>, ty_vec3<u32>, true},
+
+        Params{ast::BinaryOp::kShiftRight, ty_u32, ty_u32, true},
+        Params{ast::BinaryOp::kShiftRight, ty_vec3<u32>, ty_vec3<u32>, true}
+
+        ));
+}  // namespace ExprBinaryTest
 
 using Expr_Binary_CompareTest = ResolverTestWithParam<ast::BinaryOp>;
 TEST_P(Expr_Binary_CompareTest, Scalar) {
@@ -1049,14 +1279,6 @@ TEST_P(Expr_Binary_CompareTest, Vector) {
   EXPECT_TRUE(TypeOf(expr)->As<type::Vector>()->type()->Is<type::Bool>());
   EXPECT_EQ(TypeOf(expr)->As<type::Vector>()->size(), 3u);
 }
-INSTANTIATE_TEST_SUITE_P(ResolverTest,
-                         Expr_Binary_CompareTest,
-                         testing::Values(ast::BinaryOp::kEqual,
-                                         ast::BinaryOp::kNotEqual,
-                                         ast::BinaryOp::kLessThan,
-                                         ast::BinaryOp::kGreaterThan,
-                                         ast::BinaryOp::kLessThanEqual,
-                                         ast::BinaryOp::kGreaterThanEqual));
 
 TEST_F(ResolverTest, Expr_Binary_Multiply_Scalar_Scalar) {
   Global("val", ty.i32(), ast::StorageClass::kNone);
