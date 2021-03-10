@@ -84,6 +84,10 @@ struct TypeInfoOf {
   static const TypeInfo info;
 };
 
+/// IsAnyOf<Types...>::Exec(CastableBase*) returns true if CastableBase* is any
+/// of the input Types.
+template <typename Type, typename... Rest>
+struct IsAnyOf;
 }  // namespace detail
 
 /// CastableBase is the base class for all Castable objects.
@@ -191,6 +195,13 @@ class Castable : public BASE {
     return TypeInfo().Is(TypeInfo::Of<TO>());
   }
 
+  /// @returns true if this object is of, or derives from any of the `TO`
+  /// classes.
+  template <typename... TO>
+  inline bool IsAnyOf() const {
+    return detail::IsAnyOf<TO...>::Exec(this);
+  }
+
   /// @returns this object dynamically cast to the type `TO` or `nullptr` if
   /// this object does not derive from `TO`.
   template <typename TO>
@@ -217,6 +228,19 @@ inline TO* As(FROM* obj) {
   }
   return obj->template As<TO>();
 }
+
+namespace detail {
+template <typename Type, typename... Rest>
+struct IsAnyOf {
+  static bool Exec(CastableBase const* const type) {
+    return type->Is<Type>() || IsAnyOf<Rest...>::Exec(type);
+  }
+};
+template <typename Type>
+struct IsAnyOf<Type> {
+  static bool Exec(CastableBase const* const type) { return type->Is<Type>(); }
+};
+}  // namespace detail
 
 }  // namespace tint
 
