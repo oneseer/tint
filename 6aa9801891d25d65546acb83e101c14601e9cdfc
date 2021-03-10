@@ -57,6 +57,30 @@
       },
       "revId": "6aa9801891d25d65546acb83e101c14601e9cdfc",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00c6cf2b_e0b38825",
+        "filename": "src/ast/identifier_expression.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-10T09:48:24Z",
+      "side": 1,
+      "message": "Maybe. It would probably require removing the no-arg constructor of Symbol, which might complicate some code.\nNot a bad idea. I\u0027ll take a look into it.",
+      "parentUuid": "4f7c8e0a_21367e77",
+      "range": {
+        "startLine": 26,
+        "startChar": 14,
+        "endLine": 26,
+        "endChar": 27
+      },
+      "revId": "6aa9801891d25d65546acb83e101c14601e9cdfc",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
