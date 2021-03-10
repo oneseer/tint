@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "033412e5_44949173",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-03-10T19:18:09Z",
+      "side": 1,
+      "message": "I\u0027ve noticed that arrays do not consider [[stride]], so this needs more work.",
+      "revId": "f6f0bb4849db10fd3e1f6d6e854ff98277e6cb9f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
