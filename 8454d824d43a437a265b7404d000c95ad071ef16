@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e99021cf_ed8d71a3",
+        "filename": "src/transform/vertex_pulling_test.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-10T16:12:33Z",
+      "side": 0,
+      "message": "... and this is the payoff.  :-)",
+      "revId": "8454d824d43a437a265b7404d000c95ad071ef16",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}

@@ -16,6 +16,564 @@
       "message": "Confirmed Dawn compiles and passes with this change.",
       "revId": "e9f52914ec846ea9ec0c9428cfecbba7838c1689",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "661172ab_f101cca5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-10T16:12:33Z",
+      "side": 1,
+      "message": "Thanks!\nThis is a massive amount of work, and a nice usability win for WGSL authors.",
+      "revId": "e9f52914ec846ea9ec0c9428cfecbba7838c1689",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "988134c2_bce12153",
+        "filename": "src/inspector/inspector.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-10T16:12:33Z",
+      "side": 1,
+      "message": "nit: pre-existing issue: I\u0027m not sure what \"if defined\" means here... \nHow do you know if a uint32_t is defined. \nI guess there\u0027s some context I\u0027m missing.",
+      "revId": "e9f52914ec846ea9ec0c9428cfecbba7838c1689",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82c544e4_fe8eaeeb",
+        "filename": "src/inspector/inspector_test.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1618,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-10T16:12:33Z",
+      "side": 1,
+      "message": "nit: Maybe add a comment that this uniform buffer is invalid in baseline WGSL.\n \nIn this example the baseline uniform buffer violates the restrictions on array stride being a multiple of 16, and the array alignment being a multiple of 16.\nBut the inspector doesn\u0027t care, and that\u0027s fine.\nIt\u0027s on the shader author to add the necessary annotations to meet the constraints.",
+      "revId": "e9f52914ec846ea9ec0c9428cfecbba7838c1689",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3a8629d_ae4f3a6b",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-10T16:12:33Z",
+      "side": 1,
+      "message": "nit: prefer these in alphabetical order.",
+      "revId": "e9f52914ec846ea9ec0c9428cfecbba7838c1689",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89289bba_deb6c9a4",
+        "filename": "src/reader/wgsl/parser_impl_error_msg_test.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 707,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-10T16:12:33Z",
+      "side": 1,
+      "message": "Please test the align case.",
+      "revId": "e9f52914ec846ea9ec0c9428cfecbba7838c1689",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a756ee30_bd951c41",
+        "filename": "src/reader/wgsl/parser_impl_struct_body_decl_test.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-10T16:12:33Z",
+      "side": 1,
+      "message": "Please test align",
+      "revId": "e9f52914ec846ea9ec0c9428cfecbba7838c1689",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8def9eef_7a2bda2e",
+        "filename": "src/reader/wgsl/parser_impl_struct_member_decoration_decl_test.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-10T16:12:33Z",
+      "side": 1,
+      "message": "Please test align",
+      "revId": "e9f52914ec846ea9ec0c9428cfecbba7838c1689",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "047ac74e_93fa62ca",
+        "filename": "src/reader/wgsl/parser_impl_struct_member_test.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-10T16:12:33Z",
+      "side": 1,
+      "message": "Keep this as \"offset\". Mark this test as for a DEPRECATED feature.",
+      "range": {
+        "startLine": 49,
+        "startChar": 21,
+        "endLine": 49,
+        "endChar": 25
+      },
+      "revId": "e9f52914ec846ea9ec0c9428cfecbba7838c1689",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b591f032_dd9a414d",
+        "filename": "src/reader/wgsl/parser_impl_struct_member_test.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-10T16:12:33Z",
+      "side": 1,
+      "message": "Keep these as Offset.",
+      "range": {
+        "startLine": 67,
+        "startChar": 55,
+        "endLine": 67,
+        "endChar": 60
+      },
+      "revId": "e9f52914ec846ea9ec0c9428cfecbba7838c1689",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20dd9d09_105c786b",
+        "filename": "src/reader/wgsl/parser_impl_struct_member_test.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-10T16:12:33Z",
+      "side": 1,
+      "message": "Please test align like this tests size",
+      "revId": "e9f52914ec846ea9ec0c9428cfecbba7838c1689",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04f02f5f_996c00ac",
+        "filename": "src/reader/wgsl/parser_impl_struct_member_test.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-10T16:12:33Z",
+      "side": 1,
+      "message": "...ParsesWithDecoration_Size",
+      "range": {
+        "startLine": 77,
+        "startChar": 56,
+        "endLine": 77,
+        "endChar": 58
+      },
+      "revId": "e9f52914ec846ea9ec0c9428cfecbba7838c1689",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "978eaf8e_8cee2f93",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-10T16:12:33Z",
+      "side": 1,
+      "message": "nit: add comment: // Assumes that alignment is positive.",
+      "revId": "e9f52914ec846ea9ec0c9428cfecbba7838c1689",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "add332d9_13f738f6",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 992,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-10T16:12:33Z",
+      "side": 1,
+      "message": "This will also capture the bool case. That\u0027s ok, even though bool is not permitted in host-shareable.",
+      "revId": "e9f52914ec846ea9ec0c9428cfecbba7838c1689",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0730a42_02f2d9db",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 995,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-10T16:12:33Z",
+      "side": 1,
+      "message": "This assumes resolution has already checked that vector sizes must be 2,3,4",
+      "revId": "e9f52914ec846ea9ec0c9428cfecbba7838c1689",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4927b15f_369b6b0c",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1003,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-10T16:12:33Z",
+      "side": 1,
+      "message": "Similar:  Assumes matrix dimensions have already have been checked.",
+      "revId": "e9f52914ec846ea9ec0c9428cfecbba7838c1689",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ead12070_3ebc33c6",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1019,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-10T16:12:33Z",
+      "side": 1,
+      "message": "In the AST, size is zero to indicate a runtime array.  (and sized arrays must have size at least 1.)\n\nMust do the equivalent of std::max(1, arr-\u003esize()) here.  WebGPU has a requirement that runtime sized arrays must have at least one element, so that we can use index clamping to safely keep indices in bounds.   This affects the \"min buffer size\" in the inspector code, which is simplified/deleted.\n\nThis needs tests too.",
+      "range": {
+        "startLine": 1019,
+        "startChar": 22,
+        "endLine": 1019,
+        "endChar": 43
+      },
+      "revId": "e9f52914ec846ea9ec0c9428cfecbba7838c1689",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e149a8a_a9831f31",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1044,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-10T16:12:33Z",
+      "side": 1,
+      "message": "Needs comment: \n\nCompute the effective size and alignment of each field, and the overall size of the structure.  For size, use the size attribute if provided, otherwise use the default size for the type. For alignment, use the alignment attribute if provided, otherwise use the default alignment for the member type.\nThis issue an error if a basic rule is violated. But some validation is deferred, e.g. checking whether a structure can be used for a uniform buffer. (?)\n\n(I think that\u0027s right? You check.)",
+      "revId": "e9f52914ec846ea9ec0c9428cfecbba7838c1689",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dae200a0_89041b9a",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1045,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-10T16:12:33Z",
+      "side": 1,
+      "message": "This is the nicest version of this algorithm that I\u0027ve seen.  The *SINGLE* algorithm helps a lot. Also, separation of *validation* out is a good idea.\n\nThe SPIRV-Tools validator has to deal with at least 3 overlapping rule sets.",
+      "revId": "e9f52914ec846ea9ec0c9428cfecbba7838c1689",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e811401_ad61d9c9",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1088,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-10T16:12:33Z",
+      "side": 1,
+      "message": "Please add a comment:\n   // This works because lignments must be a power of two.\n   // TODO(dneto): https://github.com/gpuweb/gpuweb/issues/1503\n\nThis assumes the provided alignments are powers of two.\nReally you want least-common-multiple.\n\nI suggest we update WGSL to require alignments to be a power of two.\nLLVM has this restriction: \"An explicit alignment may be specified for a global, which must be a power of 2.\"\n\nI filed https://github.com/gpuweb/gpuweb/issues/1503",
+      "range": {
+        "startLine": 1088,
+        "startChar": 20,
+        "endLine": 1088,
+        "endChar": 48
+      },
+      "revId": "e9f52914ec846ea9ec0c9428cfecbba7838c1689",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0b0617c_fbf49a15",
+        "filename": "src/resolver/resolver.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-10T16:12:33Z",
+      "side": 1,
+      "message": "Should say that each of these returns true on success, false on failure.",
+      "revId": "e9f52914ec846ea9ec0c9428cfecbba7838c1689",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfb72356_8b59d783",
+        "filename": "src/resolver/struct_layout_test.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-10T16:12:33Z",
+      "side": 1,
+      "message": "should be 36 probably.",
+      "range": {
+        "startLine": 79,
+        "startChar": 25,
+        "endLine": 79,
+        "endChar": 28
+      },
+      "revId": "e9f52914ec846ea9ec0c9428cfecbba7838c1689",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b58dd0a_f7662b46",
+        "filename": "src/resolver/struct_layout_test.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-10T16:12:33Z",
+      "side": 1,
+      "message": "Should be 4.  Runtime sized arrays must have at least one element.",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 41
+      },
+      "revId": "e9f52914ec846ea9ec0c9428cfecbba7838c1689",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61af9bba_4f78fa2e",
+        "filename": "src/resolver/struct_layout_test.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-10T16:12:33Z",
+      "side": 1,
+      "message": "Good",
+      "revId": "e9f52914ec846ea9ec0c9428cfecbba7838c1689",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d522534_f77f7632",
+        "filename": "src/resolver/struct_layout_test.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-10T16:12:33Z",
+      "side": 1,
+      "message": "Good",
+      "revId": "e9f52914ec846ea9ec0c9428cfecbba7838c1689",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9de55a1b_fa2470de",
+        "filename": "src/writer/hlsl/generator_impl_type_test.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-10T16:12:33Z",
+      "side": 1,
+      "message": "Hmm.  I think int8_t scalar type is not valid HLSL. Sorry for letting that through in the first place.\nSince WGSL only has 32-bit types, the algorithm is to make an array of uints instead (and assert that the number of bytes is a multiple of 4).\n\nI\u0027d like that addressed in this CL or a followup CL. (your choice)",
+      "range": {
+        "startLine": 210,
+        "startChar": 2,
+        "endLine": 210,
+        "endChar": 9
+      },
+      "revId": "e9f52914ec846ea9ec0c9428cfecbba7838c1689",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f365d45_dc51d435",
+        "filename": "src/writer/hlsl/generator_impl_type_test.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-10T16:12:33Z",
+      "side": 1,
+      "message": "Need test coverage for vector, matrix, and array.",
+      "revId": "e9f52914ec846ea9ec0c9428cfecbba7838c1689",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f3ad280_a94d4197",
+        "filename": "src/writer/msl/generator_impl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1962,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-10T16:12:33Z",
+      "side": 1,
+      "message": "make offset const.",
+      "revId": "e9f52914ec846ea9ec0c9428cfecbba7838c1689",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffdb9f2b_e6a9a6b5",
+        "filename": "src/writer/msl/generator_impl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1980,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-10T16:12:33Z",
+      "side": 1,
+      "message": "There are several unhandled cases:  vector, matrix, array.\n\nI guess this means we\u0027re also missing test coverage for those things in buffers.",
+      "revId": "e9f52914ec846ea9ec0c9428cfecbba7838c1689",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5cdaf3a_5f2d3f44",
+        "filename": "src/writer/msl/generator_impl_type_test.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-10T16:12:33Z",
+      "side": 1,
+      "message": "Need coverage for vector, matrix, and array.",
+      "revId": "e9f52914ec846ea9ec0c9428cfecbba7838c1689",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca1607be_dbf8b62f",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3059,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-10T16:12:33Z",
+      "side": 1,
+      "message": "Suggest comment and TODO:\n\nThis will generate layout annotations for *all* structs, whether or not they are used in host-shareable variables.\nThis is officially ok in SPIR-V 1.0 through 1.3.  So I\u0027m ok keeping this.\n\nIf/when we migrate to using SPIR-V 1.4 we\u0027ll have to only generate the layout info for structs used for certain storage classes.",
+      "revId": "e9f52914ec846ea9ec0c9428cfecbba7838c1689",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
