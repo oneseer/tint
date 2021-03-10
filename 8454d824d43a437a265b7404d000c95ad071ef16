@@ -16,6 +16,24 @@
       "message": "... and this is the payoff.  :-)",
       "revId": "8454d824d43a437a265b7404d000c95ad071ef16",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21ba88c1_ad59535b",
+        "filename": "src/transform/vertex_pulling_test.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-03-10T17:29:59Z",
+      "side": 0,
+      "message": "This is the real payoff:\nhttps://dawn-review.googlesource.com/c/dawn/+/44280",
+      "parentUuid": "e99021cf_ed8d71a3",
+      "revId": "8454d824d43a437a265b7404d000c95ad071ef16",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }

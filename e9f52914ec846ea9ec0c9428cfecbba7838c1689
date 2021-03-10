@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "27a7d542_503e7dbf",
+        "filename": "src/inspector/inspector.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-03-10T17:29:59Z",
+      "side": 1,
+      "message": "I\u0027m not entirely sure either, TBH. Ryan, should we just remove \u0027if defined\u0027?",
+      "parentUuid": "988134c2_bce12153",
+      "revId": "e9f52914ec846ea9ec0c9428cfecbba7838c1689",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "82c544e4_fe8eaeeb",
         "filename": "src/inspector/inspector_test.cc",
         "patchSetId": 7
@@ -65,6 +83,24 @@
       "writtenOn": "2021-03-10T16:12:33Z",
       "side": 1,
       "message": "nit: Maybe add a comment that this uniform buffer is invalid in baseline WGSL.\n \nIn this example the baseline uniform buffer violates the restrictions on array stride being a multiple of 16, and the array alignment being a multiple of 16.\nBut the inspector doesn\u0027t care, and that\u0027s fine.\nIt\u0027s on the shader author to add the necessary annotations to meet the constraints.",
+      "revId": "e9f52914ec846ea9ec0c9428cfecbba7838c1689",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f9053d3_67d1314e",
+        "filename": "src/inspector/inspector_test.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1618,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-03-10T17:29:59Z",
+      "side": 1,
+      "message": "Created crbug.com/tint/628, added comment.",
+      "parentUuid": "82c544e4_fe8eaeeb",
       "revId": "e9f52914ec846ea9ec0c9428cfecbba7838c1689",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -86,6 +122,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb6266bb_53e030ef",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-03-10T17:29:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a3a8629d_ae4f3a6b",
+      "revId": "e9f52914ec846ea9ec0c9428cfecbba7838c1689",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "89289bba_deb6c9a4",
@@ -99,6 +153,24 @@
       "writtenOn": "2021-03-10T16:12:33Z",
       "side": 1,
       "message": "Please test the align case.",
+      "revId": "e9f52914ec846ea9ec0c9428cfecbba7838c1689",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4153b35d_b8a78765",
+        "filename": "src/reader/wgsl/parser_impl_error_msg_test.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 707,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-03-10T17:29:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89289bba_deb6c9a4",
       "revId": "e9f52914ec846ea9ec0c9428cfecbba7838c1689",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -120,6 +192,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "92cfa533_6f8c62dd",
+        "filename": "src/reader/wgsl/parser_impl_struct_body_decl_test.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-03-10T17:29:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a756ee30_bd951c41",
+      "revId": "e9f52914ec846ea9ec0c9428cfecbba7838c1689",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8def9eef_7a2bda2e",
@@ -137,6 +227,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "509d4ffd_53841807",
+        "filename": "src/reader/wgsl/parser_impl_struct_member_decoration_decl_test.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-03-10T17:29:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8def9eef_7a2bda2e",
+      "revId": "e9f52914ec846ea9ec0c9428cfecbba7838c1689",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "047ac74e_93fa62ca",
@@ -150,6 +258,30 @@
       "writtenOn": "2021-03-10T16:12:33Z",
       "side": 1,
       "message": "Keep this as \"offset\". Mark this test as for a DEPRECATED feature.",
+      "range": {
+        "startLine": 49,
+        "startChar": 21,
+        "endLine": 49,
+        "endChar": 25
+      },
+      "revId": "e9f52914ec846ea9ec0c9428cfecbba7838c1689",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b56192b1_0da754bc",
+        "filename": "src/reader/wgsl/parser_impl_struct_member_test.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-03-10T17:29:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "047ac74e_93fa62ca",
       "range": {
         "startLine": 49,
         "startChar": 21,
@@ -183,6 +315,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d503afc_c5dbaa7d",
+        "filename": "src/reader/wgsl/parser_impl_struct_member_test.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-03-10T17:29:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b591f032_dd9a414d",
+      "range": {
+        "startLine": 67,
+        "startChar": 55,
+        "endLine": 67,
+        "endChar": 60
+      },
+      "revId": "e9f52914ec846ea9ec0c9428cfecbba7838c1689",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "20dd9d09_105c786b",
@@ -196,6 +352,24 @@
       "writtenOn": "2021-03-10T16:12:33Z",
       "side": 1,
       "message": "Please test align like this tests size",
+      "revId": "e9f52914ec846ea9ec0c9428cfecbba7838c1689",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd7d344f_c7f65f0b",
+        "filename": "src/reader/wgsl/parser_impl_struct_member_test.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-03-10T17:29:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20dd9d09_105c786b",
       "revId": "e9f52914ec846ea9ec0c9428cfecbba7838c1689",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -223,6 +397,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "31d661b3_7350d267",
+        "filename": "src/reader/wgsl/parser_impl_struct_member_test.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-03-10T17:29:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "04f02f5f_996c00ac",
+      "range": {
+        "startLine": 77,
+        "startChar": 56,
+        "endLine": 77,
+        "endChar": 58
+      },
+      "revId": "e9f52914ec846ea9ec0c9428cfecbba7838c1689",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "978eaf8e_8cee2f93",
@@ -236,6 +434,24 @@
       "writtenOn": "2021-03-10T16:12:33Z",
       "side": 1,
       "message": "nit: add comment: // Assumes that alignment is positive.",
+      "revId": "e9f52914ec846ea9ec0c9428cfecbba7838c1689",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e7dd1c6_75428a4e",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-03-10T17:29:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "978eaf8e_8cee2f93",
       "revId": "e9f52914ec846ea9ec0c9428cfecbba7838c1689",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -257,6 +473,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcab813c_8b87c3b1",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 992,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-03-10T17:29:59Z",
+      "side": 1,
+      "message": "Good spot. Added comment.",
+      "parentUuid": "add332d9_13f738f6",
+      "revId": "e9f52914ec846ea9ec0c9428cfecbba7838c1689",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a0730a42_02f2d9db",
@@ -274,6 +508,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "77e900cb_07daa4f9",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 995,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-03-10T17:29:59Z",
+      "side": 1,
+      "message": "Indeed. There\u0027s bugs open for validating this.",
+      "parentUuid": "a0730a42_02f2d9db",
+      "revId": "e9f52914ec846ea9ec0c9428cfecbba7838c1689",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4927b15f_369b6b0c",
@@ -287,6 +539,24 @@
       "writtenOn": "2021-03-10T16:12:33Z",
       "side": 1,
       "message": "Similar:  Assumes matrix dimensions have already have been checked.",
+      "revId": "e9f52914ec846ea9ec0c9428cfecbba7838c1689",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76c91fc1_0b33849e",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1003,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-03-10T17:29:59Z",
+      "side": 1,
+      "message": "Yup, work for this is tracked.",
+      "parentUuid": "4927b15f_369b6b0c",
       "revId": "e9f52914ec846ea9ec0c9428cfecbba7838c1689",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -314,6 +584,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "35419444_758cce1e",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1019,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-03-10T17:29:59Z",
+      "side": 1,
+      "message": "Good catch. Done and done.",
+      "parentUuid": "ead12070_3ebc33c6",
+      "range": {
+        "startLine": 1019,
+        "startChar": 22,
+        "endLine": 1019,
+        "endChar": 43
+      },
+      "revId": "e9f52914ec846ea9ec0c9428cfecbba7838c1689",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1e149a8a_a9831f31",
@@ -331,6 +625,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad10c57f_caa88a60",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1044,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-03-10T17:29:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e149a8a_a9831f31",
+      "revId": "e9f52914ec846ea9ec0c9428cfecbba7838c1689",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dae200a0_89041b9a",
@@ -344,6 +656,24 @@
       "writtenOn": "2021-03-10T16:12:33Z",
       "side": 1,
       "message": "This is the nicest version of this algorithm that I\u0027ve seen.  The *SINGLE* algorithm helps a lot. Also, separation of *validation* out is a good idea.\n\nThe SPIRV-Tools validator has to deal with at least 3 overlapping rule sets.",
+      "revId": "e9f52914ec846ea9ec0c9428cfecbba7838c1689",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87b02e45_ea9b5245",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1045,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-03-10T17:29:59Z",
+      "side": 1,
+      "message": "Thanks!",
+      "parentUuid": "dae200a0_89041b9a",
       "revId": "e9f52914ec846ea9ec0c9428cfecbba7838c1689",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -371,6 +701,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbe97b92_2e44ef79",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1088,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-03-10T17:29:59Z",
+      "side": 1,
+      "message": "Good spot. I\u0027ve just implemented the POT requirement.\nYou\u0027re right that it requires this to work correctly, and I don\u0027t expect your PR to be rejected.",
+      "parentUuid": "6e811401_ad61d9c9",
+      "range": {
+        "startLine": 1088,
+        "startChar": 20,
+        "endLine": 1088,
+        "endChar": 48
+      },
+      "revId": "e9f52914ec846ea9ec0c9428cfecbba7838c1689",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a0b0617c_fbf49a15",
@@ -388,6 +742,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa5db295_969463a0",
+        "filename": "src/resolver/resolver.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-03-10T17:29:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a0b0617c_fbf49a15",
+      "revId": "e9f52914ec846ea9ec0c9428cfecbba7838c1689",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dfb72356_8b59d783",
@@ -401,6 +773,30 @@
       "writtenOn": "2021-03-10T16:12:33Z",
       "side": 1,
       "message": "should be 36 probably.",
+      "range": {
+        "startLine": 79,
+        "startChar": 25,
+        "endLine": 79,
+        "endChar": 28
+      },
+      "revId": "e9f52914ec846ea9ec0c9428cfecbba7838c1689",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3128439_924b7139",
+        "filename": "src/resolver/struct_layout_test.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-03-10T17:29:59Z",
+      "side": 1,
+      "message": "Yup. Done.",
+      "parentUuid": "dfb72356_8b59d783",
       "range": {
         "startLine": 79,
         "startChar": 25,
@@ -436,6 +832,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "5c5430dd_daf1bb96",
+        "filename": "src/resolver/struct_layout_test.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-03-10T17:29:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b58dd0a_f7662b46",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 41
+      },
+      "revId": "e9f52914ec846ea9ec0c9428cfecbba7838c1689",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "61af9bba_4f78fa2e",
         "filename": "src/resolver/struct_layout_test.cc",
         "patchSetId": 7
@@ -447,6 +867,24 @@
       "writtenOn": "2021-03-10T16:12:33Z",
       "side": 1,
       "message": "Good",
+      "revId": "e9f52914ec846ea9ec0c9428cfecbba7838c1689",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e459580d_b6421fdd",
+        "filename": "src/resolver/struct_layout_test.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-03-10T17:29:59Z",
+      "side": 1,
+      "message": "Okay? :)",
+      "parentUuid": "61af9bba_4f78fa2e",
       "revId": "e9f52914ec846ea9ec0c9428cfecbba7838c1689",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -491,6 +929,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3eda9b3a_d28a51eb",
+        "filename": "src/writer/hlsl/generator_impl_type_test.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-03-10T17:29:59Z",
+      "side": 1,
+      "message": "Ack. This test is (and always was) disabled as the HLSL backend needs a lot of love. This change is big enough as it is.\nIt *will* be addressed when we get around to getting the HLSL up to scratch.",
+      "parentUuid": "9de55a1b_fa2470de",
+      "range": {
+        "startLine": 210,
+        "startChar": 2,
+        "endLine": 210,
+        "endChar": 9
+      },
+      "revId": "e9f52914ec846ea9ec0c9428cfecbba7838c1689",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1f365d45_dc51d435",
@@ -504,6 +966,24 @@
       "writtenOn": "2021-03-10T16:12:33Z",
       "side": 1,
       "message": "Need test coverage for vector, matrix, and array.",
+      "revId": "e9f52914ec846ea9ec0c9428cfecbba7838c1689",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab5735c6_3375dd5f",
+        "filename": "src/writer/hlsl/generator_impl_type_test.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-03-10T17:29:59Z",
+      "side": 1,
+      "message": "Added TODOs. I\u0027m not adding new functionality to the backends in this change.",
+      "parentUuid": "1f365d45_dc51d435",
       "revId": "e9f52914ec846ea9ec0c9428cfecbba7838c1689",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -525,6 +1005,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c137c8c_506679b7",
+        "filename": "src/writer/msl/generator_impl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1962,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-03-10T17:29:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f3ad280_a94d4197",
+      "revId": "e9f52914ec846ea9ec0c9428cfecbba7838c1689",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ffdb9f2b_e6a9a6b5",
@@ -538,6 +1036,24 @@
       "writtenOn": "2021-03-10T16:12:33Z",
       "side": 1,
       "message": "There are several unhandled cases:  vector, matrix, array.\n\nI guess this means we\u0027re also missing test coverage for those things in buffers.",
+      "revId": "e9f52914ec846ea9ec0c9428cfecbba7838c1689",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "942452e5_42970e5b",
+        "filename": "src/writer/msl/generator_impl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1980,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-03-10T17:29:59Z",
+      "side": 1,
+      "message": "Yup. As I said above, these backends need a lot of love. They\u0027re completely disabled by Dawn. Barely anything generates correctly. The TINT_UNREACHABLE() will alert us to cases we\u0027re missing when combined with the fuzzers.\nThis will get expanded and fixed once we start to focus on getting these backends up and running (next on my personal TODO list).\n\nI didn\u0027t attempt to tackle these as it involves digging through the MSL spec to determine the MSL layout rules. I\u0027d like to implement this at the same time as writing Dawn tests to actually check that layouts behave as expected.\n\nAdded a TODO all the same.",
+      "parentUuid": "ffdb9f2b_e6a9a6b5",
       "revId": "e9f52914ec846ea9ec0c9428cfecbba7838c1689",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -559,6 +1075,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0883136a_0b10a79c",
+        "filename": "src/writer/msl/generator_impl_type_test.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-03-10T17:29:59Z",
+      "side": 1,
+      "message": "Added TODOs.",
+      "parentUuid": "b5cdaf3a_5f2d3f44",
+      "revId": "e9f52914ec846ea9ec0c9428cfecbba7838c1689",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ca1607be_dbf8b62f",
@@ -572,6 +1106,24 @@
       "writtenOn": "2021-03-10T16:12:33Z",
       "side": 1,
       "message": "Suggest comment and TODO:\n\nThis will generate layout annotations for *all* structs, whether or not they are used in host-shareable variables.\nThis is officially ok in SPIR-V 1.0 through 1.3.  So I\u0027m ok keeping this.\n\nIf/when we migrate to using SPIR-V 1.4 we\u0027ll have to only generate the layout info for structs used for certain storage classes.",
+      "revId": "e9f52914ec846ea9ec0c9428cfecbba7838c1689",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11657bab_2d962484",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3059,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-03-10T17:29:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca1607be_dbf8b62f",
       "revId": "e9f52914ec846ea9ec0c9428cfecbba7838c1689",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
