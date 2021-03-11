@@ -286,6 +286,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b1697604_6b974a77",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1299,
+      "author": {
+        "id": 1002271
+      },
+      "writtenOn": "2021-03-11T19:52:26Z",
+      "side": 1,
+      "message": "Given the churn in how pointers should behave, I\u0027m going to context switch now and focus on other WGSL tasks before revisiting crbug.com/tint/514.\n\nIn the meantime, we could land this as it is and I\u0027ll promise to remove the hacks in a follow up after crbug.com/tint/514 or I\u0027ll put this off and deal with rebases in the future. I\u0027m happy to go either way.",
+      "parentUuid": "0fc32dee_6f09614b",
+      "revId": "27dd16b5590af95a57c1afad7aa8fbd7df869b59",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "33729b49_ad4227b0",
         "filename": "src/writer/spirv/builder.cc",
         "patchSetId": 2
