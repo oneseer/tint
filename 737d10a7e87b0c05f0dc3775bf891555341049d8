@@ -1,0 +1,176 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f944e258_e430b4c2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-11T21:37:19Z",
+      "side": 1,
+      "message": "Good stuff!",
+      "revId": "737d10a7e87b0c05f0dc3775bf891555341049d8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc002426_fac0e13c",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 567,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-11T21:37:19Z",
+      "side": 1,
+      "message": "nit: This function is already pretty large, and is only going to grow. Please consider adding a VectorConstructor() method with this block as its body.",
+      "range": {
+        "startLine": 567,
+        "startChar": 4,
+        "endLine": 567,
+        "endChar": 53
+      },
+      "revId": "737d10a7e87b0c05f0dc3775bf891555341049d8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9656b561_578cc4be",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 568,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-11T21:37:19Z",
+      "side": 1,
+      "message": "Please can we call this el_ty? vec_ty had me thinking it was the vector type.",
+      "range": {
+        "startLine": 568,
+        "startChar": 18,
+        "endLine": 568,
+        "endChar": 26
+      },
+      "revId": "737d10a7e87b0c05f0dc3775bf891555341049d8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa2090ec_2eef162e",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 571,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-11T21:37:19Z",
+      "side": 1,
+      "message": "UnwrapAll(), to handle aliases. Please add a test for aliases.",
+      "range": {
+        "startLine": 571,
+        "startChar": 48,
+        "endLine": 571,
+        "endChar": 65
+      },
+      "revId": "737d10a7e87b0c05f0dc3775bf891555341049d8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cdcf13e7_59720034",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 586,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-11T21:37:19Z",
+      "side": 1,
+      "message": "value_el_type",
+      "range": {
+        "startLine": 586,
+        "startChar": 22,
+        "endLine": 586,
+        "endChar": 36
+      },
+      "revId": "737d10a7e87b0c05f0dc3775bf891555341049d8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2059e24d_18b98860",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 629,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-11T21:37:19Z",
+      "side": 1,
+      "message": "Don\u0027t use assert(). Use TINT_ICE() (search around for examples)",
+      "range": {
+        "startLine": 629,
+        "startChar": 8,
+        "endLine": 629,
+        "endChar": 14
+      },
+      "revId": "737d10a7e87b0c05f0dc3775bf891555341049d8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6d5d019_3ded08b1",
+        "filename": "src/resolver/resolver_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 582,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-11T21:37:19Z",
+      "side": 1,
+      "message": "Please move these validation tests to resolver/validation_test.cc.",
+      "revId": "737d10a7e87b0c05f0dc3775bf891555341049d8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71633cc9_1c104596",
+        "filename": "src/resolver/resolver_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-11T21:37:19Z",
+      "side": 1,
+      "message": "Please also check the error message, including the error source. This will require adding a Source to the particular AST node that\u0027s used for the error message, and you might need to add an overload to ProgramBuilder to accept this source as the first argument.\n\nSearch for `Source{{12,34}}` for examples where we already do this.",
+      "range": {
+        "startLine": 588,
+        "startChar": 0,
+        "endLine": 588,
+        "endChar": 1
+      },
+      "revId": "737d10a7e87b0c05f0dc3775bf891555341049d8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
