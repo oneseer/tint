@@ -174,36 +174,6 @@ class Castable : public BASE {
   const tint::TypeInfo& TypeInfo() const override {
     return TypeInfo::Of<CLASS>();
   }
-
-  /// @returns true if this object is of, or derives from the class `TO`
-  template <typename TO>
-  inline bool Is() const {
-    using FROM = Castable;
-    constexpr const bool downcast = std::is_base_of<FROM, TO>::value;
-    constexpr const bool upcast = std::is_base_of<TO, FROM>::value;
-    constexpr const bool nocast = std::is_same<FROM, TO>::value;
-    static_assert(upcast || downcast || nocast, "impossible cast");
-
-    if (upcast || nocast) {
-      return true;
-    }
-
-    return TypeInfo().Is(TypeInfo::Of<TO>());
-  }
-
-  /// @returns this object dynamically cast to the type `TO` or `nullptr` if
-  /// this object does not derive from `TO`.
-  template <typename TO>
-  inline TO* As() {
-    return Is<TO>() ? static_cast<TO*>(this) : nullptr;
-  }
-
-  /// @returns this object dynamically cast to the type `TO` or `nullptr` if
-  /// this object does not derive from `TO`.
-  template <typename TO>
-  inline const TO* As() const {
-    return Is<TO>() ? static_cast<const TO*>(this) : nullptr;
-  }
 };
 
 /// As() dynamically casts `obj` to the target type `TO`.
