@@ -1,0 +1,215 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "246479db_cefe10b5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-11T03:37:41Z",
+      "side": 1,
+      "message": "I think array of strided array is genuinely incorrectly calculated.\nAlso, missing some test coverage.\n",
+      "revId": "78b307d89caaa2286b26e1c6db7782d5ac4df92b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ca263b8_b36a88b9",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1026,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-11T03:37:41Z",
+      "side": 1,
+      "message": "nit: This could be more readable at usage point if you made index 2 match the value for vec 2.\nSo put 2 dummy entries at the stat so you never have to subtract 2.",
+      "revId": "78b307d89caaa2286b26e1c6db7782d5ac4df92b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf17b16e_b13225cf",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1058,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-11T03:37:41Z",
+      "side": 1,
+      "message": "The - 2 is always a bit mysterious, and it happens a lot.",
+      "range": {
+        "startLine": 1058,
+        "startChar": 37,
+        "endLine": 1058,
+        "endChar": 40
+      },
+      "revId": "78b307d89caaa2286b26e1c6db7782d5ac4df92b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ce8c069_48ed25fe",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1102,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-11T03:37:41Z",
+      "side": 1,
+      "message": "The max with 1 deserves a comment:  \n// WebGPU requires runtime arrays have at least one element, but the AST records an element count of 0 for it.",
+      "revId": "78b307d89caaa2286b26e1c6db7782d5ac4df92b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "433080f2_48c9b35a",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1122,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-11T03:37:41Z",
+      "side": 1,
+      "message": "What if the element itself is an array?\n\nA case that can happen is:\n\ntype A \u003d[[stride(16)]] array\u003ci32,2\u003e;\ntype B \u003d array\u003cA, 12\u003e;\n\n\nI think this code doesn\u0027t handle that B array.  It will miss seeing the stride on the inner array A.",
+      "revId": "78b307d89caaa2286b26e1c6db7782d5ac4df92b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2fd6a32_a0615f4e",
+        "filename": "src/resolver/struct_layout_test.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-11T03:37:41Z",
+      "side": 1,
+      "message": "good",
+      "revId": "78b307d89caaa2286b26e1c6db7782d5ac4df92b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "846e3678_80f7ff59",
+        "filename": "src/resolver/struct_layout_test.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-11T03:37:41Z",
+      "side": 1,
+      "message": "good",
+      "revId": "78b307d89caaa2286b26e1c6db7782d5ac4df92b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44e348c3_191375f0",
+        "filename": "src/resolver/struct_layout_test.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-11T03:37:41Z",
+      "side": 1,
+      "message": "Needs a test for an array of struct. (Otherwise coverage is lacking)\nNeeds a test for an array of a strided array. (othewrise coverage is lacking)",
+      "revId": "78b307d89caaa2286b26e1c6db7782d5ac4df92b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc44bce6_60471f4b",
+        "filename": "src/semantic/struct.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-11T03:37:41Z",
+      "side": 1,
+      "message": "This isn\u0027t the default.\nIt\u0027s given the stride, including taking care of the stride attribute.",
+      "range": {
+        "startLine": 47,
+        "startChar": 23,
+        "endLine": 47,
+        "endChar": 30
+      },
+      "revId": "78b307d89caaa2286b26e1c6db7782d5ac4df92b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08c06ee2_ab53753e",
+        "filename": "src/semantic/struct.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-11T03:37:41Z",
+      "side": 1,
+      "message": "I don\u0027t think it gets the default.\nIt\u0027s the effective byte alignment.",
+      "range": {
+        "startLine": 63,
+        "startChar": 15,
+        "endLine": 63,
+        "endChar": 25
+      },
+      "revId": "78b307d89caaa2286b26e1c6db7782d5ac4df92b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0da2879b_d17ea6c6",
+        "filename": "src/semantic/struct.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-11T03:37:41Z",
+      "side": 1,
+      "message": "effective",
+      "range": {
+        "startLine": 69,
+        "startChar": 19,
+        "endLine": 69,
+        "endChar": 26
+      },
+      "revId": "78b307d89caaa2286b26e1c6db7782d5ac4df92b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
