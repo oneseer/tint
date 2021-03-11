@@ -73,6 +73,26 @@ TEST(CastableBase, Is) {
   ASSERT_TRUE(gecko->Is<Reptile>());
 }
 
+TEST(CastableBase, IsWithPredicate) {
+  std::unique_ptr<CastableBase> frog = std::make_unique<Frog>();
+  std::unique_ptr<CastableBase> bear = std::make_unique<Bear>();
+  std::unique_ptr<CastableBase> gecko = std::make_unique<Gecko>();
+
+  ASSERT_TRUE(
+      (frog->Is<Animal>([](const Animal* a) { return a->Is<Frog>(); })));
+  ASSERT_TRUE(
+      (bear->Is<Animal>([](const Animal* a) { return a->Is<Bear>(); })));
+  ASSERT_TRUE(
+      (gecko->Is<Animal>([](const Animal* a) { return a->Is<Gecko>(); })));
+
+  ASSERT_FALSE(
+      (frog->Is<Animal>([](const Animal* a) { return a->Is<Bear>(); })));
+  ASSERT_FALSE(
+      (bear->Is<Animal>([](const Animal* a) { return a->Is<Gecko>(); })));
+  ASSERT_FALSE(
+      (gecko->Is<Animal>([](const Animal* a) { return a->Is<Frog>(); })));
+}
+
 TEST(CastableBase, IsAnyOf) {
   std::unique_ptr<CastableBase> frog = std::make_unique<Frog>();
   std::unique_ptr<CastableBase> bear = std::make_unique<Bear>();
