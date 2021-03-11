@@ -201,6 +201,7 @@ class Resolver {
   bool Call(ast::CallExpression* expr);
   bool CaseStatement(ast::CaseStatement* stmt);
   bool Constructor(ast::ConstructorExpression* expr);
+  bool VectorConstructor(ast::TypeConstructorExpression* expr);
   bool Identifier(ast::IdentifierExpression* expr);
   bool IfStatement(ast::IfStatement* stmt);
   bool IntrinsicCall(ast::CallExpression* call,
