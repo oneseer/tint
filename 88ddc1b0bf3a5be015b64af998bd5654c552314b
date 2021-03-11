@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d755f44_67ddac57",
+        "filename": "src/castable.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-11T19:58:57Z",
+      "side": 1,
+      "message": "For the reasons described on the base change, I think this should be templated so that the static checks can be performed by T::Is\u003c\u003e()",
+      "range": {
+        "startLine": 208,
+        "startChar": 19,
+        "endLine": 208,
+        "endChar": 44
+      },
+      "revId": "88ddc1b0bf3a5be015b64af998bd5654c552314b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
