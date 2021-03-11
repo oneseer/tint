@@ -201,6 +201,8 @@ class Resolver {
   bool Call(ast::CallExpression* expr);
   bool CaseStatement(ast::CaseStatement* stmt);
   bool Constructor(ast::ConstructorExpression* expr);
+  bool VectorConstructor(const type::Vector& vec_type,
+                         const ast::ExpressionList& values);
   bool Identifier(ast::IdentifierExpression* expr);
   bool IfStatement(ast::IfStatement* stmt);
   bool IntrinsicCall(ast::CallExpression* call,
@@ -215,6 +217,13 @@ class Resolver {
   /// @returns the resolved type of the ast::Expression `expr`
   /// @param expr the expression
   type::Type* TypeOf(ast::Expression* expr);
+
+  /// @returns the the resolved type of the ast::Expression `expr` with pointer
+  /// specifiers and aliases removed, or nullptr if the type has not been
+  /// determined yet. This is equivalend to calling `TypeOf(expr)->UnwrapAll()`
+  /// with error checking.
+  /// @param expr the expression
+  type::Type* TypeOfUnwrapAll(ast::Expression* expr);
 
   /// Creates a semantic::Expression node with the resolved type `type`, and
   /// assigns this semantic node to the expression `expr`.
