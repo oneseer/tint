@@ -41,6 +41,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ce8cc2e_174a3892",
+        "filename": "src/inspector/entry_point.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-03-11T15:47:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a7029ce_e3435099",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 24
+      },
+      "revId": "b7c51ab06cf85d30cd43250f128ddbc66983ca77",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8da3eb29_eb983de0",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-03-10T22:31:04Z",
       "side": 1,
       "message": "What\u0027s the purpose of the C-style struct declarations? Why not just \n`struct StageVariable {` ?\nAre we planning to remove the namespace lines for C usage or something?",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 14
+      },
+      "revId": "b7c51ab06cf85d30cd43250f128ddbc66983ca77",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c59f1d89_a250a777",
+        "filename": "src/inspector/entry_point.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-03-11T15:47:05Z",
+      "side": 1,
+      "message": "Not to my knowledge, probably written this way out of habit.",
+      "parentUuid": "8da3eb29_eb983de0",
       "range": {
         "startLine": 35,
         "startChar": 0,
