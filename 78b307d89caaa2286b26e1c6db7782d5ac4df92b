@@ -18,6 +18,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d670a8f_6fa51a29",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-03-11T09:41:50Z",
+      "side": 1,
+      "message": "\u003e I think array of strided array is genuinely incorrectly calculated\n\nIt was correct, but there was redundant logic in there that would confuse a reader, which has now been removed. More tests added.",
+      "parentUuid": "246479db_cefe10b5",
+      "revId": "78b307d89caaa2286b26e1c6db7782d5ac4df92b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2ca263b8_b36a88b9",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-03-11T03:37:41Z",
       "side": 1,
       "message": "nit: This could be more readable at usage point if you made index 2 match the value for vec 2.\nSo put 2 dummy entries at the stat so you never have to subtract 2.",
+      "revId": "78b307d89caaa2286b26e1c6db7782d5ac4df92b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c8b5d5b_65d04458",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1026,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-03-11T09:41:50Z",
+      "side": 1,
+      "message": "I had it this way originally, but then I found having the 0 size and 1 size in here actually more confusing. However, I don\u0027t feel particularly strongly, so done.",
+      "parentUuid": "2ca263b8_b36a88b9",
       "revId": "78b307d89caaa2286b26e1c6db7782d5ac4df92b",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -58,6 +94,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c530d9f_25c94aba",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1058,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-03-11T09:41:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf17b16e_b13225cf",
+      "range": {
+        "startLine": 1058,
+        "startChar": 37,
+        "endLine": 1058,
+        "endChar": 40
+      },
+      "revId": "78b307d89caaa2286b26e1c6db7782d5ac4df92b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2ce8c069_48ed25fe",
@@ -71,6 +131,24 @@
       "writtenOn": "2021-03-11T03:37:41Z",
       "side": 1,
       "message": "The max with 1 deserves a comment:  \n// WebGPU requires runtime arrays have at least one element, but the AST records an element count of 0 for it.",
+      "revId": "78b307d89caaa2286b26e1c6db7782d5ac4df92b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "258706ee_c62d7662",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1102,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-03-11T09:41:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ce8c069_48ed25fe",
       "revId": "78b307d89caaa2286b26e1c6db7782d5ac4df92b",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -92,6 +170,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e76c5a37_a14b08b5",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1122,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-03-11T09:41:50Z",
+      "side": 1,
+      "message": "The code is correct, as DefaultAlignAndSize() now handles arrays.\n\nHowever, your comment pointed out to me that this is now entirely pointless:\n\n  if (auto* str \u003d el_ty-\u003eAs\u003ctype::Struct\u003e()) {\n    if (auto* sem \u003d Structure(str)) {\n      return create_semantic(RoundUp(sem-\u003eAlign(), sem-\u003eSize()));\n    }\n    return nullptr;\n  }\n\nAs it is also handled by DefaultAlignAndSize(), so removed. Thanks.",
+      "parentUuid": "433080f2_48c9b35a",
+      "revId": "78b307d89caaa2286b26e1c6db7782d5ac4df92b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c2fd6a32_a0615f4e",
@@ -105,6 +201,24 @@
       "writtenOn": "2021-03-11T03:37:41Z",
       "side": 1,
       "message": "good",
+      "revId": "78b307d89caaa2286b26e1c6db7782d5ac4df92b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5407bc5_8e248260",
+        "filename": "src/resolver/struct_layout_test.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-03-11T09:41:50Z",
+      "side": 1,
+      "message": "You keep on saying \u0027good\u0027, which is nice, but I don\u0027t know why. 😊",
+      "parentUuid": "c2fd6a32_a0615f4e",
       "revId": "78b307d89caaa2286b26e1c6db7782d5ac4df92b",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -126,6 +240,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9407119_fc2d9676",
+        "filename": "src/resolver/struct_layout_test.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-03-11T09:41:50Z",
+      "side": 1,
+      "message": "Ack?",
+      "parentUuid": "846e3678_80f7ff59",
+      "revId": "78b307d89caaa2286b26e1c6db7782d5ac4df92b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "44e348c3_191375f0",
@@ -143,6 +275,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce965e7e_808782e5",
+        "filename": "src/resolver/struct_layout_test.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-03-11T09:41:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44e348c3_191375f0",
+      "revId": "78b307d89caaa2286b26e1c6db7782d5ac4df92b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cc44bce6_60471f4b",
@@ -156,6 +306,30 @@
       "writtenOn": "2021-03-11T03:37:41Z",
       "side": 1,
       "message": "This isn\u0027t the default.\nIt\u0027s given the stride, including taking care of the stride attribute.",
+      "range": {
+        "startLine": 47,
+        "startChar": 23,
+        "endLine": 47,
+        "endChar": 30
+      },
+      "revId": "78b307d89caaa2286b26e1c6db7782d5ac4df92b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae469612_2bc7d4a1",
+        "filename": "src/semantic/struct.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-03-11T09:41:50Z",
+      "side": 1,
+      "message": "It\u0027s the default, as much as u32 has a default alignment of 4, which can be overridden by [[align(n)]] when applied on a structure member.\n\nIt\u0027s clear we have different mental terminology around this, so I\u0027ve just dropped the use of \u0027default\u0027 from these headers. The getters all have the @note comments that should remove any foot-guns around this.",
+      "parentUuid": "cc44bce6_60471f4b",
       "range": {
         "startLine": 47,
         "startChar": 23,
@@ -189,6 +363,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f986ba5f_11c8357b",
+        "filename": "src/semantic/struct.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-03-11T09:41:50Z",
+      "side": 1,
+      "message": "Removed.",
+      "parentUuid": "08c06ee2_ab53753e",
+      "range": {
+        "startLine": 63,
+        "startChar": 15,
+        "endLine": 63,
+        "endChar": 25
+      },
+      "revId": "78b307d89caaa2286b26e1c6db7782d5ac4df92b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0da2879b_d17ea6c6",
@@ -202,6 +400,30 @@
       "writtenOn": "2021-03-11T03:37:41Z",
       "side": 1,
       "message": "effective",
+      "range": {
+        "startLine": 69,
+        "startChar": 19,
+        "endLine": 69,
+        "endChar": 26
+      },
+      "revId": "78b307d89caaa2286b26e1c6db7782d5ac4df92b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cf1fa1d_7b2a4d18",
+        "filename": "src/semantic/struct.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-03-11T09:41:50Z",
+      "side": 1,
+      "message": "Removed.",
+      "parentUuid": "0da2879b_d17ea6c6",
       "range": {
         "startLine": 69,
         "startChar": 19,
