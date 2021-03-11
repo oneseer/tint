@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a1c6806_347a0d22",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-03-11T19:54:17Z",
+      "side": 1,
+      "message": "This one\u0027s optional. If you don\u0027t like it, it\u0027s fine. We have another way of doing this using As\u003c\u003e to cast to a type, then calling functions on it.",
+      "revId": "10550db413a62ad49d315c99ddf871432a085c06",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
