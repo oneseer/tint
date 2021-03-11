@@ -86,27 +86,23 @@ struct TypeInfoOf {
 
 }  // namespace detail
 
-/// CastableBase is the base class for all Castable objects.
-/// It is not encouraged to directly derive from CastableBase without using the
-/// Castable helper template.
-/// @see Castable
-class CastableBase {
- public:
-  /// Copy constructor
-  CastableBase(const CastableBase&) = default;
+/// CastableImpl is a mixin implemented by CastableBase and Castable to avoid
+/// duplicating these functions in both classes. It provides an implementation
+/// of the main casting member functions. Derived classes are expected to
+/// bring these into their class with a using declaration.
+template <typename CLASS>
+class CastableImpl {
+ private:
+  /// @returns the TypeInfo of the CLASS object
+  const tint::TypeInfo& TypeInfo() const {
+    return static_cast<const CLASS*>(this)->TypeInfo();
+  }
 
-  /// Move constructor
-  CastableBase(CastableBase&&) = default;
-
-  virtual ~CastableBase() = default;
-
-  /// @returns the TypeInfo of the object
-  virtual const tint::TypeInfo& TypeInfo() const = 0;
-
+ protected:
   /// @returns true if this object is of, or derives from the class `TO`
   template <typename TO>
   inline bool Is() const {
-    using FROM = CastableBase;
+    using FROM = CLASS;
     constexpr const bool downcast = std::is_base_of<FROM, TO>::value;
     constexpr const bool upcast = std::is_base_of<TO, FROM>::value;
     constexpr const bool nocast = std::is_same<FROM, TO>::value;
@@ -132,6 +128,27 @@ class CastableBase {
   inline const TO* As() const {
     return Is<TO>() ? static_cast<const TO*>(this) : nullptr;
   }
+};
+
+/// CastableBase is the base class for all Castable objects.
+/// It is not encouraged to directly derive from CastableBase without using the
+/// Castable helper template.
+/// @see Castable
+class CastableBase : public CastableImpl<CastableBase> {
+ public:
+  /// Copy constructor
+  CastableBase(const CastableBase&) = default;
+
+  /// Move constructor
+  CastableBase(CastableBase&&) = default;
+
+  virtual ~CastableBase() = default;
+
+  /// @returns the TypeInfo of the object
+  virtual const tint::TypeInfo& TypeInfo() const = 0;
+
+  using CastableImpl<CastableBase>::Is;
+  using CastableImpl<CastableBase>::As;
 
  protected:
   CastableBase() = default;
@@ -157,7 +174,7 @@ class CastableBase {
 /// }
 /// ```
 template <typename CLASS, typename BASE = CastableBase>
-class Castable : public BASE {
+class Castable : public BASE, public CastableImpl<Castable<CLASS, BASE>> {
  public:
   // Inherit the `BASE` class constructors.
   using BASE::BASE;
@@ -175,35 +192,8 @@ class Castable : public BASE {
     return TypeInfo::Of<CLASS>();
   }
 
-  /// @returns true if this object is of, or derives from the class `TO`
-  template <typename TO>
-  inline bool Is() const {
-    using FROM = Castable;
-    constexpr const bool downcast = std::is_base_of<FROM, TO>::value;
-    constexpr const bool upcast = std::is_base_of<TO, FROM>::value;
-    constexpr const bool nocast = std::is_same<FROM, TO>::value;
-    static_assert(upcast || downcast || nocast, "impossible cast");
-
-    if (upcast || nocast) {
-      return true;
-    }
-
-    return TypeInfo().Is(TypeInfo::Of<TO>());
-  }
-
-  /// @returns this object dynamically cast to the type `TO` or `nullptr` if
-  /// this object does not derive from `TO`.
-  template <typename TO>
-  inline TO* As() {
-    return Is<TO>() ? static_cast<TO*>(this) : nullptr;
-  }
-
-  /// @returns this object dynamically cast to the type `TO` or `nullptr` if
-  /// this object does not derive from `TO`.
-  template <typename TO>
-  inline const TO* As() const {
-    return Is<TO>() ? static_cast<const TO*>(this) : nullptr;
-  }
+  using CastableImpl<Castable<CLASS, BASE>>::Is;
+  using CastableImpl<Castable<CLASS, BASE>>::As;
 };
 
 /// As() dynamically casts `obj` to the target type `TO`.
