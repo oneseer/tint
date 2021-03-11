@@ -62,6 +62,30 @@
       },
       "revId": "2e4d96a52083e8e92e126e3d2f6454e0bcc68458",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82711bac_87e3c592",
+        "filename": "src/validator/validator_impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-03-11T17:38:17Z",
+      "side": 1,
+      "message": "Ack. I was trying to minimize code changes on top of the already large refactoring, and some of these checks were much easier to work into the existing validator code (e.g. the entry point checks below).\n\nI don\u0027t think this added code makes it any more difficult to move everything here over to the resolver (this whole function will need to be moved pretty much verbatim anyway).",
+      "parentUuid": "92b4b98f_512d5ccb",
+      "range": {
+        "startLine": 116,
+        "startChar": 0,
+        "endLine": 144,
+        "endChar": 5
+      },
+      "revId": "2e4d96a52083e8e92e126e3d2f6454e0bcc68458",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
