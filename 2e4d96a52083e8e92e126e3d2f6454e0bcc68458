@@ -16,6 +16,52 @@
       "message": "These are the following files that were not just mechanical changes:\nsrc/ast/decoration.cc\nsrc/ast/decoration.h\nsrc/reader/wgsl/parser_impl.cc\nsrc/reader/wgsl/parser_impl_error_resync_test.cc\nsrc/validator/validator_impl.cc\nsrc/validator/validator_decoration_test.cc\n",
       "revId": "2e4d96a52083e8e92e126e3d2f6454e0bcc68458",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "461a9e43_20ae1981",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2810,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-03-11T09:56:52Z",
+      "side": 1,
+      "message": "Good catch.",
+      "range": {
+        "startLine": 2810,
+        "startChar": 7,
+        "endLine": 2810,
+        "endChar": 66
+      },
+      "revId": "2e4d96a52083e8e92e126e3d2f6454e0bcc68458",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92b4b98f_512d5ccb",
+        "filename": "src/validator/validator_impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-03-11T09:56:52Z",
+      "side": 1,
+      "message": "I would have preferred this to have been implemented in the Resolver as I want to delete this class.",
+      "range": {
+        "startLine": 116,
+        "startChar": 0,
+        "endLine": 144,
+        "endChar": 5
+      },
+      "revId": "2e4d96a52083e8e92e126e3d2f6454e0bcc68458",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
