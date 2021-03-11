@@ -268,6 +268,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0fc32dee_6f09614b",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1299,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-11T03:42:11Z",
+      "side": 1,
+      "message": "This still applies.  The type determiner should be fixed so this won\u0027t be needed.",
+      "parentUuid": "240759a9_69e25884",
+      "revId": "27dd16b5590af95a57c1afad7aa8fbd7df869b59",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "33729b49_ad4227b0",
         "filename": "src/writer/spirv/builder.cc",
         "patchSetId": 2
