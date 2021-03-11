@@ -145,6 +145,72 @@ fn main() -> void {
   EXPECT_EQ(expect, str(got));
 }
 
+TEST_F(HlslTest, HandleEntryPointIOTypes_Parameters) {
+  auto* src = R"(
+[[stage(fragment)]]
+fn frag_main([[builtin(frag_coord)]] coord : vec4<f32>,
+             [[location(1)]] loc1 : f32,
+             [[location(2)]] loc2 : vec4<u32>) -> void {
+  var col : f32 = (coord.x * loc1);
+}
+)";
+
+  auto* expect = R"(
+struct tint_symbol_4 {
+  [[builtin(frag_coord)]]
+  tint_symbol_1 : vec4<f32>;
+  [[location(1)]]
+  tint_symbol_2 : f32;
+  [[location(2)]]
+  tint_symbol_3 : vec4<u32>;
+};
+
+[[stage(fragment)]]
+fn frag_main(tint_symbol_5 : tint_symbol_4) -> void {
+  const tint_symbol_6 : vec4<f32> = tint_symbol_5.tint_symbol_1;
+  const tint_symbol_7 : f32 = tint_symbol_5.tint_symbol_2;
+  const tint_symbol_8 : vec4<u32> = tint_symbol_5.tint_symbol_3;
+  var col : f32 = (tint_symbol_6.x * tint_symbol_7);
+}
+)";
+
+  auto got = Transform<Hlsl>(src);
+
+  EXPECT_EQ(expect, str(got));
+}
+
+TEST_F(HlslTest, HandleEntryPointIOTypes_Parameters_EmptyBody) {
+  auto* src = R"(
+[[stage(fragment)]]
+fn frag_main([[builtin(frag_coord)]] coord : vec4<f32>,
+             [[location(1)]] loc1 : f32,
+             [[location(2)]] loc2 : vec4<u32>) -> void {
+}
+)";
+
+  auto* expect = R"(
+struct tint_symbol_4 {
+  [[builtin(frag_coord)]]
+  tint_symbol_1 : vec4<f32>;
+  [[location(1)]]
+  tint_symbol_2 : f32;
+  [[location(2)]]
+  tint_symbol_3 : vec4<u32>;
+};
+
+[[stage(fragment)]]
+fn frag_main(tint_symbol_5 : tint_symbol_4) -> void {
+  const tint_symbol_6 : vec4<f32> = tint_symbol_5.tint_symbol_1;
+  const tint_symbol_7 : f32 = tint_symbol_5.tint_symbol_2;
+  const tint_symbol_8 : vec4<u32> = tint_symbol_5.tint_symbol_3;
+}
+)";
+
+  auto got = Transform<Hlsl>(src);
+
+  EXPECT_EQ(expect, str(got));
+}
+
 }  // namespace
 }  // namespace transform
 }  // namespace tint
