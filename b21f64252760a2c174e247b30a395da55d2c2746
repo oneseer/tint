@@ -24,6 +24,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bae08af4_5ffb0037",
+        "filename": "src/transform/msl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-03-11T17:41:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94d8a4d0_a550486c",
+      "range": {
+        "startLine": 365,
+        "startChar": 23,
+        "endLine": 365,
+        "endChar": 45
+      },
+      "revId": "b21f64252760a2c174e247b30a395da55d2c2746",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "94863001_ee47aefa",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-03-11T10:05:52Z",
       "side": 1,
       "message": "You might as well just build the BlockStatement by hand instead of relying on Clone() and InsertBefore(). I\u0027m guessing you\u0027ll need to do this to fix the no-statement case anyway.",
+      "range": {
+        "startLine": 378,
+        "startChar": 40,
+        "endLine": 378,
+        "endChar": 63
+      },
+      "revId": "b21f64252760a2c174e247b30a395da55d2c2746",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d2de961_313c686a",
+        "filename": "src/transform/msl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-03-11T17:41:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94863001_ee47aefa",
       "range": {
         "startLine": 378,
         "startChar": 40,
