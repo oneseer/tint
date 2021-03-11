@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6146486_889c85e4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-03-11T00:41:02Z",
+      "side": 1,
+      "message": "These are the following files that were not just mechanical changes:\nsrc/ast/decoration.cc\nsrc/ast/decoration.h\nsrc/reader/wgsl/parser_impl.cc\nsrc/reader/wgsl/parser_impl_error_resync_test.cc\nsrc/validator/validator_impl.cc\nsrc/validator/validator_decoration_test.cc\n",
+      "revId": "2e4d96a52083e8e92e126e3d2f6454e0bcc68458",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
