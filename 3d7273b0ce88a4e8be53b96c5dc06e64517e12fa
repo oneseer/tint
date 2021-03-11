@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0969542_8f9ee94a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-03-11T22:32:06Z",
+      "side": 1,
+      "message": "As per our discussion, moved the dupe code into a mixin using CRTP.",
+      "revId": "3d7273b0ce88a4e8be53b96c5dc06e64517e12fa",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
