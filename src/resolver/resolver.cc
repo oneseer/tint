@@ -560,6 +560,89 @@ bool Resolver::Constructor(ast::ConstructorExpression* expr) {
       }
     }
     SetType(expr, ty->type());
+
+    // Now that the argument types have been determined, make sure that they
+    // obey the constructor type rules laid out in
+    // https://gpuweb.github.io/gpuweb/wgsl.html#type-constructor-expr.
+    if (auto* vec = ty->type()->As<type::Vector>()) {
+      type::Type* vec_type = vec->type();
+      size_t value_cardinality_sum = 0;
+      for (auto* value : ty->values()) {
+        type::Type* value_type = TypeOf(value)->UnwrapPtrIfNeeded();
+
+        if (value_type->is_scalar()) {
+          if (vec_type != value_type) {
+            diagnostics_.add_error(
+                "type in vector constructor does not match vector type: "
+                "expected '" +
+                    vec_type->FriendlyName(builder_->Symbols()) + "', found '" +
+                    value_type->FriendlyName(builder_->Symbols()) + "'",
+                value->source());
+            return false;
+          }
+
+          value_cardinality_sum++;
+        } else if (auto* value_vec = value_type->As<type::Vector>()) {
+          type::Type* value_vec_type = value_vec->type();
+          // A mismatch of vector type parameter T is only an error if multiple
+          // arguments are present. A single argument constructor constitutes a
+          // type conversion expression.
+          // NOTE: A conversion expression from a vec<bool> to any other vecN<T>
+          // is disallowed (see
+          // https://gpuweb.github.io/gpuweb/wgsl.html#conversion-expr).
+          if (vec_type != value_vec_type &&
+              (ty->values().size() > 1u || value_vec->is_bool_vector())) {
+            diagnostics_.add_error(
+                "type in vector constructor does not match vector type: "
+                "expected '" +
+                    vec_type->FriendlyName(builder_->Symbols()) + "', found '" +
+                    value_vec_type->FriendlyName(builder_->Symbols()) + "'",
+                value->source());
+            return false;
+          }
+
+          if (value_vec->size() > vec->size()) {
+            diagnostics_.add_error(
+                "'" + vec->FriendlyName(builder_->Symbols()) +
+                    "' cannot be constructed with a '" +
+                    value_vec->FriendlyName(builder_->Symbols()) +
+                    "' as argument",
+                value->source());
+            return false;
+          }
+
+          value_cardinality_sum += value_vec->size();
+        } else {
+          // A vector constructor can only accept vectors and scalars.
+          diagnostics_.add_error(
+              "expected vector or scalar type in vector constructor; found: " +
+                  value_type->FriendlyName(builder_->Symbols()),
+              value->source());
+          return false;
+        }
+      }
+
+      // A correct vector constructor must either be a zero-value expression
+      // or the number of components of all constructor arguments must add up
+      // to the vector cardinality.
+      if (value_cardinality_sum > 0 && value_cardinality_sum != vec->size()) {
+        assert(!ty->values().empty());
+        const Source& values_start = ty->values()[0]->source();
+        const Source& values_end =
+            ty->values()[ty->values().size() - 1]->source();
+        const Source src(
+            Source::Range(values_start.range.begin, values_end.range.end),
+            values_start.file_path, values_start.file_content);
+        std::string msg(value_cardinality_sum < vec->size() ? "few" : "many");
+        diagnostics_.add_error("too " + msg + " arguments in '" +
+                                   vec->FriendlyName(builder_->Symbols()) +
+                                   "' constructor",
+                               src);
+        return false;
+      }
+    }
+    // TODO(crbug.com/tint/633): Validate matrix constructor
+    // TODO(crbug.com/tint/634): Validate array constructor
   } else {
     SetType(expr,
             expr->As<ast::ScalarConstructorExpression>()->literal()->type());
