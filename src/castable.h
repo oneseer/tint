@@ -84,6 +84,9 @@ struct TypeInfoOf {
   static const TypeInfo info;
 };
 
+template <typename TO_FIRST, typename... TO_REST>
+struct IsAnyOf;
+
 }  // namespace detail
 
 /// CastableBase is the base class for all Castable objects.
@@ -117,6 +120,13 @@ class CastableBase {
     }
 
     return TypeInfo().Is(TypeInfo::Of<TO>());
+  }
+
+  /// @returns true if this object is of, or derives from any of the `TO`
+  /// classes.
+  template <typename... TO>
+  inline bool IsAnyOf() const {
+    return detail::IsAnyOf<TO...>::Exec(this);
   }
 
   /// @returns this object dynamically cast to the type `TO` or `nullptr` if
@@ -187,6 +197,27 @@ inline TO* As(FROM* obj) {
   }
   return obj->template As<TO>();
 }
+
+namespace detail {
+/// Helper for Castable::IsAnyOf
+template <typename TO_FIRST, typename... TO_REST>
+struct IsAnyOf {
+  /// @param type castable type to test
+  /// @returns true if `type` is of, or derives from any of `[TO_FIRST,
+  /// ...TO_REST]`
+  static bool Exec(CastableBase const* const type) {
+    return type->Is<TO_FIRST>() || IsAnyOf<TO_REST...>::Exec(type);
+  }
+};
+/// Terminal specialization
+template <typename TO>
+struct IsAnyOf<TO> {
+  /// @param type castable type to test
+  /// @returns true if `type` is of, or derives from any of `[TO_FIRST,
+  /// @returns true if type is of, or derives from TO
+  static bool Exec(CastableBase const* const type) { return type->Is<TO>(); }
+};
+}  // namespace detail
 
 }  // namespace tint
 
