@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "892fc25d_de31ab34",
+        "filename": "src/castable.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-11T19:55:28Z",
+      "side": 0,
+      "message": "This is important for detecting impossible casts. It also optimizes for the no-cast case.",
+      "range": {
+        "startLine": 181,
+        "startChar": 0,
+        "endLine": 189,
+        "endChar": 5
+      },
+      "revId": "7e17bfbfd9280bb5a98cd3d498a75b36eb853049",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
