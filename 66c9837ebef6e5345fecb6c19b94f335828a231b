@@ -35,6 +35,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "473fcd92_ed83d34c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2021-03-12T14:16:51Z",
+      "side": 1,
+      "message": "Thanks for the review.\n\nI\u0027m a bit worried about merge conflicts that are always really painful to deal with when doing this type of change, but if we can iterate + land on Monday that should be a small enough window.",
+      "parentUuid": "d17a05a5_d953bf87",
+      "revId": "66c9837ebef6e5345fecb6c19b94f335828a231b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a8268be4_5557c2de",
@@ -48,6 +66,24 @@
       "writtenOn": "2021-03-12T14:04:45Z",
       "side": 1,
       "message": "Please put back the comments:\n\n # Fuzzers - Libfuzzer based fuzzing targets for Chromium\n # To run the fuzzers outside of Chromium, use the CMake based builds.",
+      "revId": "66c9837ebef6e5345fecb6c19b94f335828a231b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7e337f5_09e0146d",
+        "filename": "fuzzers/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2021-03-12T14:16:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a8268be4_5557c2de",
       "revId": "66c9837ebef6e5345fecb6c19b94f335828a231b",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
