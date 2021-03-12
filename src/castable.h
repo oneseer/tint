@@ -118,6 +118,26 @@ class CastableImpl {
     return TypeInfo().Is(TypeInfo::Of<TO>());
   }
 
+  /// @returns true if this object is of, or derives from the class `TO` and
+  /// pred(const TO*) returns true
+  /// @param pred predicate function with signature `bool(const TO*)` called iff
+  /// object is of, or derives from the class `TO`.
+  template <typename TO, typename Pred>
+  inline bool Is(Pred&& pred) const {
+    using FROM = CLASS;
+    constexpr const bool downcast = std::is_base_of<FROM, TO>::value;
+    constexpr const bool upcast = std::is_base_of<TO, FROM>::value;
+    constexpr const bool nocast = std::is_same<FROM, TO>::value;
+    static_assert(upcast || downcast || nocast, "impossible cast");
+
+    if (upcast || nocast) {
+      return true;
+    }
+
+    return (TypeInfo().Is(TypeInfo::Of<TO>()) &&
+            pred(static_cast<const TO*>(this)));
+  }
+
   /// @returns true if this object is of, or derives from any of the `TO`
   /// classes.
   template <typename... TO>
