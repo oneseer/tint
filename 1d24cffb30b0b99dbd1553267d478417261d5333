@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06bdbc25_752460b2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-12T16:40:35Z",
+      "side": 1,
+      "message": "+1 - will check on monday for executable size diffs.",
+      "revId": "1d24cffb30b0b99dbd1553267d478417261d5333",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e1b5847_76e6f562",
+        "filename": "src/castable.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-12T16:40:35Z",
+      "side": 1,
+      "message": "Now looking at the code, I\u0027m now left wondering if:\n\n template \u003ctypename TO\u003e inline bool Is() const { return detail::Is\u003cCLASS, TO\u003e(); }\n template \u003ctypename TO\u003e inline TO*  As() const { return detail::As\u003cCLASS, As\u003e(); }\n\nIsn\u0027t cleaner, less code, and less likely to cause executable bloat.",
+      "range": {
+        "startLine": 195,
+        "startChar": 0,
+        "endLine": 196,
+        "endChar": 48
+      },
+      "revId": "1d24cffb30b0b99dbd1553267d478417261d5333",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
