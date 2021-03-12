@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5080c59_156b845f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2021-03-12T13:43:59Z",
+      "side": 1,
+      "message": "PTAL! The new files are just copy-pasted with path fixups except one thing noted in a comment.",
+      "revId": "66c9837ebef6e5345fecb6c19b94f335828a231b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc868879_48a41edf",
+        "filename": "test/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2021-03-12T13:43:59Z",
+      "side": 1,
+      "message": "Added this to remove some duplicate code between the source_sets below.",
+      "revId": "66c9837ebef6e5345fecb6c19b94f335828a231b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
