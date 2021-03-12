@@ -22,6 +22,30 @@
       },
       "revId": "6f047d1e66a8ed4efb7bb56d305ac9ccc2b4889a",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7de33a40_c1d3d82e",
+        "filename": "src/transform/hlsl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-03-12T20:21:34Z",
+      "side": 1,
+      "message": "You\u0027re right, we\u0027re leaking the cloned parameters when nothing changes. I\u0027ve fixed this and added a test for the \"nothing changed\" case, although the test wouldn\u0027t actually have caught the leak.\n\nWill follow up with a similar fix for the MSL transform.",
+      "parentUuid": "97494d62_21545c65",
+      "range": {
+        "startLine": 181,
+        "startChar": 6,
+        "endLine": 182,
+        "endChar": 15
+      },
+      "revId": "6f047d1e66a8ed4efb7bb56d305ac9ccc2b4889a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
