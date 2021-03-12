@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97494d62_21545c65",
+        "filename": "src/transform/hlsl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-12T16:17:26Z",
+      "side": 1,
+      "message": "Is this right? What if we just populated new_parameters?\nIf this is broken, please add a test for this case.",
+      "range": {
+        "startLine": 181,
+        "startChar": 6,
+        "endLine": 182,
+        "endChar": 15
+      },
+      "revId": "6f047d1e66a8ed4efb7bb56d305ac9ccc2b4889a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
