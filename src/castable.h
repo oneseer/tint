@@ -84,6 +84,9 @@ struct TypeInfoOf {
   static const TypeInfo info;
 };
 
+template <typename TO_FIRST, typename... TO_REST>
+struct IsAnyOf;
+
 }  // namespace detail
 
 /// CastableImpl is a mixin implemented by CastableBase and Castable to avoid
@@ -113,6 +116,13 @@ class CastableImpl {
     }
 
     return TypeInfo().Is(TypeInfo::Of<TO>());
+  }
+
+  /// @returns true if this object is of, or derives from any of the `TO`
+  /// classes.
+  template <typename... TO>
+  inline bool IsAnyOf() const {
+    return detail::IsAnyOf<TO...>::Exec(static_cast<const CLASS*>(this));
   }
 
   /// @returns this object dynamically cast to the type `TO` or `nullptr` if
@@ -148,6 +158,7 @@ class CastableBase : public CastableImpl<CastableBase> {
   virtual const tint::TypeInfo& TypeInfo() const = 0;
 
   using CastableImpl<CastableBase>::Is;
+  using CastableImpl<CastableBase>::IsAnyOf;
   using CastableImpl<CastableBase>::As;
 
  protected:
@@ -193,6 +204,7 @@ class Castable : public BASE, public CastableImpl<Castable<CLASS, BASE>> {
   }
 
   using CastableImpl<Castable<CLASS, BASE>>::Is;
+  using CastableImpl<Castable<CLASS, BASE>>::IsAnyOf;
   using CastableImpl<Castable<CLASS, BASE>>::As;
 };
 
@@ -207,6 +219,31 @@ inline TO* As(FROM* obj) {
   }
   return obj->template As<TO>();
 }
+
+namespace detail {
+/// Helper for Castable::IsAnyOf
+template <typename TO_FIRST, typename... TO_REST>
+struct IsAnyOf {
+  /// @param type castable type to test
+  /// @returns true if `type` is of, or derives from any of `[TO_FIRST,
+  /// ...TO_REST]`
+  template <typename T>
+  static bool Exec(T const* const type) {
+    return type->template Is<TO_FIRST>() || IsAnyOf<TO_REST...>::Exec(type);
+  }
+};
+/// Terminal specialization
+template <typename TO>
+struct IsAnyOf<TO> {
+  /// @param type castable type to test
+  /// @returns true if `type` is of, or derives from any of `[TO_FIRST,
+  /// @returns true if type is of, or derives from TO
+  template <typename T>
+  static bool Exec(T const* const type) {
+    return type->template Is<TO>();
+  }
+};
+}  // namespace detail
 
 }  // namespace tint
 
