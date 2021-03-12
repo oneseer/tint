@@ -41,6 +41,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e903a68a_f2d215cc",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 645,
+      "author": {
+        "id": 1002271
+      },
+      "writtenOn": "2021-03-12T19:25:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9887765d_3b533eb2",
+      "range": {
+        "startLine": 645,
+        "startChar": 4,
+        "endLine": 645,
+        "endChar": 15
+      },
+      "revId": "d7adf749ba60a2e955d9fedc5e36694bf7e63244",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5b3ed6de_3380c2bc",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-03-12T17:10:25Z",
       "side": 1,
       "message": "Please put this on the explicit AST node you are using as the source of the error.\nBy using SetSource() all AST nodes will have the same source, so we\u0027re no longer testing that the error is in the right place.",
+      "range": {
+        "startLine": 541,
+        "startChar": 2,
+        "endLine": 541,
+        "endChar": 40
+      },
+      "revId": "d7adf749ba60a2e955d9fedc5e36694bf7e63244",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f42a406a_e8b23cc6",
+        "filename": "src/resolver/validation_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 541,
+      "author": {
+        "id": 1002271
+      },
+      "writtenOn": "2021-03-12T19:25:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b3ed6de_3380c2bc",
       "range": {
         "startLine": 541,
         "startChar": 2,
