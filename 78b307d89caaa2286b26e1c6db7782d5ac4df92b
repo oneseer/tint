@@ -188,6 +188,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f69293a_80d01429",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1122,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-12T18:30:50Z",
+      "side": 1,
+      "message": "Ah, even better.\n\nStriving for parallel structure saves the day.  :-)",
+      "parentUuid": "e76c5a37_a14b08b5",
+      "revId": "78b307d89caaa2286b26e1c6db7782d5ac4df92b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c2fd6a32_a0615f4e",
@@ -219,6 +237,24 @@
       "side": 1,
       "message": "You keep on saying \u0027good\u0027, which is nice, but I don\u0027t know why. 😊",
       "parentUuid": "c2fd6a32_a0615f4e",
+      "revId": "78b307d89caaa2286b26e1c6db7782d5ac4df92b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e9b847c_81619698",
+        "filename": "src/resolver/struct_layout_test.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-12T18:30:50Z",
+      "side": 1,
+      "message": "I write that when there\u0027s a subtle / important case, and the test case is well constructed and wanted to acknowledge that it\u0027s a good case.  \n\nNormally, while I read feature code changes, I mentally make note of what cases should be tested.  When I missed something in that mental list but the CL author covered it, and it was a subtle thing, then I\u0027ll often write \"good\".\n\nPresence or absence of a \"good\" from me is nothing to be concerned about.",
+      "parentUuid": "e5407bc5_8e248260",
       "revId": "78b307d89caaa2286b26e1c6db7782d5ac4df92b",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -330,6 +366,30 @@
       "side": 1,
       "message": "It\u0027s the default, as much as u32 has a default alignment of 4, which can be overridden by [[align(n)]] when applied on a structure member.\n\nIt\u0027s clear we have different mental terminology around this, so I\u0027ve just dropped the use of \u0027default\u0027 from these headers. The getters all have the @note comments that should remove any foot-guns around this.",
       "parentUuid": "cc44bce6_60471f4b",
+      "range": {
+        "startLine": 47,
+        "startChar": 23,
+        "endLine": 47,
+        "endChar": 30
+      },
+      "revId": "78b307d89caaa2286b26e1c6db7782d5ac4df92b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6099658_9ae32d98",
+        "filename": "src/semantic/struct.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-12T18:30:50Z",
+      "side": 1,
+      "message": "Ah.\nWhen I was reading \"default\", I was thinking that things that override the default are attributes applied to the things *inside* this struct.\nBut it seems you\u0027re thinking the overrides occur when using this struct in an outer context.  So the difference is whether the \"defaulting\" is looking inward or outward.\n\nMaybe I\u0027d write \n\n\"the byte alignment of the structure, ignoring outside context\".\nor \"the byte alignment of the structure, ignoring externally applied attributes\"\n\nBut that\u0027s a nit.   Up to you whether to change.",
+      "parentUuid": "ae469612_2bc7d4a1",
       "range": {
         "startLine": 47,
         "startChar": 23,
