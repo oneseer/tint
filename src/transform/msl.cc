@@ -322,7 +322,7 @@ void Msl::HandleEntryPointIOTypes(CloneContext& ctx) const {
       }
 
       auto* deco = param->decorations()[0];
-      if (auto* builtin = deco->As<ast::BuiltinDecoration>()) {
+      if (deco->Is<ast::BuiltinDecoration>()) {
         // Keep any builtin-decorated parameters unchanged.
         new_parameters.push_back(ctx.Clone(param));
       } else if (auto* loc = deco->As<ast::LocationDecoration>()) {

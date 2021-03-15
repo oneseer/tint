@@ -55,7 +55,7 @@ fn _tint_main() -> void {
 }
 )";
 
-  auto got = Transform<Msl>(src);
+  auto got = Run<Msl>(src);
 
   EXPECT_EQ(expect, str(got));
 }
@@ -79,7 +79,7 @@ fn _tint_main() -> void {
 }
 )";
 
-  auto got = Transform<Msl>(src);
+  auto got = Run<Msl>(src);
 
   EXPECT_EQ(expect, str(got));
 }
@@ -354,7 +354,7 @@ fn frag_main([[builtin(frag_coord)]] coord : vec4<f32>, tint_symbol_5 : tint_sym
 }
 )";
 
-  auto got = Transform<Msl>(src);
+  auto got = Run<Msl>(src);
 
   EXPECT_EQ(expect, str(got));
 }
@@ -383,7 +383,7 @@ fn frag_main([[builtin(frag_coord)]] coord : vec4<f32>, tint_symbol_5 : tint_sym
 }
 )";
 
-  auto got = Transform<Msl>(src);
+  auto got = Run<Msl>(src);
 
   EXPECT_EQ(expect, str(got));
 }
