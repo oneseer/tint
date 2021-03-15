@@ -1157,7 +1157,8 @@ const semantic::Struct* Resolver::Structure(type::Struct* str) {
 
     for (auto* deco : member->decorations()) {
       if (auto* o = deco->As<ast::StructMemberOffsetDecoration>()) {
-        // [DEPRECATED]
+        // Offset decorations are not part of the WGSL spec, but are emitted by
+        // the SPIR-V reader.
         if (o->offset() < struct_size) {
           diagnostics_.add_error("offsets must be in ascending order",
                                  o->source());
