@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "966bdc75_03645146",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-15T19:38:24Z",
+      "side": 1,
+      "message": "I created https://dawn-review.googlesource.com/c/tint/+/44781 at the same time as you.\nI think mine has a better description, but you can land either.",
+      "revId": "e7e20e68984b04193a40542cc2845fc6c9dfa445",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
