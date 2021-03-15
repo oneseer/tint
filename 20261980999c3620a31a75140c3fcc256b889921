@@ -80,6 +80,30 @@
       },
       "revId": "20261980999c3620a31a75140c3fcc256b889921",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6df4ff72_89756ed6",
+        "filename": "src/castable.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-15T15:58:01Z",
+      "side": 1,
+      "message": "Yup. I did always find that a bit odd (std::hash, etc). Just wondered as you\u0027ve previously expressed preferences for keeping STD-idiomatic.\nI\u0027m happy the way it is. +2",
+      "parentUuid": "60db7e8d_98fd3dd6",
+      "range": {
+        "startLine": 251,
+        "startChar": 2,
+        "endLine": 251,
+        "endChar": 18
+      },
+      "revId": "20261980999c3620a31a75140c3fcc256b889921",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
