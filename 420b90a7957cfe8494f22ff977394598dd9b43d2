@@ -59,6 +59,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "208de051_c0486ae9",
+        "filename": "src/writer/wgsl/generator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-03-15T18:08:02Z",
+      "side": 1,
+      "message": "Fixed with the prefix James suggested.",
+      "parentUuid": "b39e75da_7ebc8bc2",
+      "range": {
+        "startLine": 510,
+        "startChar": 12,
+        "endLine": 510,
+        "endChar": 18
+      },
+      "revId": "420b90a7957cfe8494f22ff977394598dd9b43d2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "529a83e8_75fc240b",
@@ -107,6 +131,30 @@
       "writtenOn": "2021-03-15T18:02:49Z",
       "side": 1,
       "message": "If [[offset]] will be supported in the AST, then how do we make sure its content doesn\u0027t get lost?\nWith this implementation, a flow SPIR-V -\u003e AST -\u003e WGSL will lose non-default offsets.",
+      "range": {
+        "startLine": 616,
+        "startChar": 2,
+        "endLine": 616,
+        "endChar": 73
+      },
+      "revId": "420b90a7957cfe8494f22ff977394598dd9b43d2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fee2949_297efb4d",
+        "filename": "src/writer/wgsl/generator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 616,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-03-15T18:08:02Z",
+      "side": 1,
+      "message": "I\u0027m not sure I follow. Non-default offsets are replaced with padding fields.",
+      "parentUuid": "badccf4b_aeb56dc4",
       "range": {
         "startLine": 616,
         "startChar": 2,
