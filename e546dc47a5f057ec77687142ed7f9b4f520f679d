@@ -215,6 +215,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f49621e7_1f86c13d",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 592,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-15T19:05:46Z",
+      "side": 1,
+      "message": "\u003e I\u0027m inclined to have at least some type of assertion here since this function relies on its caller to have determined the types of all of the constructor values before the code reaches here.\n\nThis type of reliant behaviour is everywhere in this class, and I\u0027d be hesitant to litter the entire file with assertions that should never be reachable. The chromium fuzzers are very good, and have historically caught this sort of bug within a day or two of it landing.\n\nI\u0027d suggest removing.",
+      "parentUuid": "c7afc4e4_df67ca9b",
+      "range": {
+        "startLine": 592,
+        "startChar": 6,
+        "endLine": 592,
+        "endChar": 83
+      },
+      "revId": "e546dc47a5f057ec77687142ed7f9b4f520f679d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c801b72b_81bc0ff5",
         "filename": "src/resolver/resolver.cc",
         "patchSetId": 5
@@ -297,6 +321,30 @@
       "side": 1,
       "message": "Done. After changing the error message below following your suggestion, I think that\u0027s more clear and this isn\u0027t necessary.",
       "parentUuid": "2c100e61_96a3c1dd",
+      "range": {
+        "startLine": 626,
+        "startChar": 0,
+        "endLine": 633,
+        "endChar": 7
+      },
+      "revId": "e546dc47a5f057ec77687142ed7f9b4f520f679d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb022356_9a8c225c",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 633,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-15T19:05:46Z",
+      "side": 1,
+      "message": "Cool, thanks!",
+      "parentUuid": "823c2e38_d70d85ba",
       "range": {
         "startLine": 626,
         "startChar": 0,
