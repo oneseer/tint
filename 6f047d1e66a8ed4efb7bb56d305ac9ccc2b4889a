@@ -46,6 +46,30 @@
       },
       "revId": "6f047d1e66a8ed4efb7bb56d305ac9ccc2b4889a",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ee941a9_ce69625f",
+        "filename": "src/transform/hlsl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-15T09:45:31Z",
+      "side": 1,
+      "message": "Awesome. Thanks.",
+      "parentUuid": "7de33a40_c1d3d82e",
+      "range": {
+        "startLine": 181,
+        "startChar": 6,
+        "endLine": 182,
+        "endChar": 15
+      },
+      "revId": "6f047d1e66a8ed4efb7bb56d305ac9ccc2b4889a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }

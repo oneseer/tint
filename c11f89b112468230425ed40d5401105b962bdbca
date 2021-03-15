@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae89d91a_a4b415b2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-15T09:45:31Z",
+      "side": 1,
+      "message": "Please can we have a brief explanation on why this is necessary for historical reasons? Explaining *why* is more important than *what*, as the latter is already covered by the diff.\n\nAlso, is there a bug we can associate with this?",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 69
+      },
+      "revId": "c11f89b112468230425ed40d5401105b962bdbca",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
