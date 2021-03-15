@@ -88,6 +88,24 @@
       "parentUuid": "31b0c5ff_506bb53f",
       "revId": "aac173b6947e29c5b265369abb2c8464fd266cb7",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e7343d8_13e352f8",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1168,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-03-15T19:18:59Z",
+      "side": 1,
+      "message": "\u003e My concern is that I assume/expect that we\u0027ll have tools that generate an AST directly (e.g. a third party front end)\n\nAh, okay - this is a usage case that I have never really considered. Fair enough.\nDone.",
+      "parentUuid": "587cd359_29437b73",
+      "revId": "aac173b6947e29c5b265369abb2c8464fd266cb7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
