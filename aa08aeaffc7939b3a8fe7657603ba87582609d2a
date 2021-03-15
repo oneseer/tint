@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15883a8e_ba2728f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-15T19:49:23Z",
+      "side": 1,
+      "message": "Ooops.\nHave to rebase on top of https://dawn-review.googlesource.com/c/tint/+/44800",
+      "revId": "aa08aeaffc7939b3a8fe7657603ba87582609d2a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
