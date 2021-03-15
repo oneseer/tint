@@ -16,6 +16,23 @@
       "message": "Leaving dneto to approve after the remaining open comment is resolved/clarified.",
       "revId": "b64555c9f05120f5cb9616534eef0db3e2424c24",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15af60ad_e6dff0b2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-15T19:06:37Z",
+      "side": 1,
+      "message": "Filed a followup issue about underscore-starting names.",
+      "revId": "b64555c9f05120f5cb9616534eef0db3e2424c24",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }

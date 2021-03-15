@@ -119,6 +119,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e2652aa_801c4aa8",
+        "filename": "src/writer/wgsl/generator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-15T19:06:37Z",
+      "side": 1,
+      "message": "Hm. A WGSL identifier is not allowed to start with an underscore.\nI filed https://bugs.chromium.org/p/tint/issues/detail?id\u003d640 to fix this later.",
+      "parentUuid": "208de051_c0486ae9",
+      "range": {
+        "startLine": 510,
+        "startChar": 12,
+        "endLine": 510,
+        "endChar": 18
+      },
+      "revId": "420b90a7957cfe8494f22ff977394598dd9b43d2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "529a83e8_75fc240b",
@@ -201,6 +225,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0172e911_d6327af2",
+        "filename": "src/writer/wgsl/generator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 616,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-15T19:06:37Z",
+      "side": 1,
+      "message": "Ah. That\u0027s subtle, but I think it works.",
+      "parentUuid": "6fee2949_297efb4d",
+      "range": {
+        "startLine": 616,
+        "startChar": 2,
+        "endLine": 616,
+        "endChar": 73
+      },
+      "revId": "420b90a7957cfe8494f22ff977394598dd9b43d2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2ae308f4_a3be89e4",
@@ -232,6 +280,24 @@
       "side": 1,
       "message": "Embarrassing. Done",
       "parentUuid": "2ae308f4_a3be89e4",
+      "revId": "420b90a7957cfe8494f22ff977394598dd9b43d2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43a3f036_c6f276fe",
+        "filename": "src/writer/wgsl/generator_impl_type_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-15T19:06:37Z",
+      "side": 1,
+      "message": "Not embarrassing.  This is why we have code reviews.  :-)",
+      "parentUuid": "5fec1b2a_8e72b0b1",
       "revId": "420b90a7957cfe8494f22ff977394598dd9b43d2",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
