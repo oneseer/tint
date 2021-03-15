@@ -16,6 +16,24 @@
       "message": "Now that offsets will not be deprecated, it\u0027s important to avoid surprises.\nThere is an ordering dependency between align and offset attributes, because they both set \u0027align\u0027.\nPlease make the me order-independent.",
       "revId": "aac173b6947e29c5b265369abb2c8464fd266cb7",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c079a8ab_5e24cf22",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1168,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-15T15:21:46Z",
+      "side": 1,
+      "message": "There will be no generators that create both an align and offset decorations.\nThe WGSL reader will only create align / size decorations.\nThe SPIR-V reader only creates offset decorations.\n\nDuring the short interim, WGSL does accept both, but this should be fixed in the matter of days. I\u0027d also argue that not-overriding align here is *more* surprising:\n\n  [[align(8), offset(4)]]\n\nWould you really expect the offset to become 8?\n\nIf in the future we re-introduce offset into the WGSL spec, this should certainly fall foul of a validation error.",
+      "parentUuid": "828a9d21_3dc95ff2",
+      "revId": "aac173b6947e29c5b265369abb2c8464fd266cb7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
