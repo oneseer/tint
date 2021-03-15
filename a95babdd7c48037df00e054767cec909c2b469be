@@ -1,0 +1,130 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a27a915_c23d8194",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-15T11:33:17Z",
+      "side": 1,
+      "message": "Looking really nice! A few suggestions.",
+      "revId": "a95babdd7c48037df00e054767cec909c2b469be",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4dfefb80_5b835e19",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 802,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-15T11:33:17Z",
+      "side": 1,
+      "message": "I\u0027d add these as helper methods on ast::BinaryExpression - there\u0027s already a bunch there.\nSee third_party/tint/src/src/ast/binary_expression.h",
+      "range": {
+        "startLine": 756,
+        "startChar": 0,
+        "endLine": 802,
+        "endChar": 4
+      },
+      "revId": "a95babdd7c48037df00e054767cec909c2b469be",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d412b022_73aa1b58",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 803,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-15T11:33:17Z",
+      "side": 1,
+      "message": "Feel free to declare some aliases to reduce the type:: noise in this method:\n\n using F32 \u003d type::F32\n using I32 \u003d type::I32\n using U32 \u003d type::U32\n using Matrix \u003d type::Matrix\n using Vector \u003d type::Vector\n\nI think this will help with some of the line wrapping and readability",
+      "revId": "a95babdd7c48037df00e054767cec909c2b469be",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6dc7e033_805a2cfb",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 808,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-15T11:33:17Z",
+      "side": 1,
+      "message": "I find the type() method on these composite types really confusing. Please name the local lhs_vec_elem_type. I\u0027ll try and rename these methods when I get a chance.",
+      "range": {
+        "startLine": 808,
+        "startChar": 8,
+        "endLine": 808,
+        "endChar": 20
+      },
+      "revId": "a95babdd7c48037df00e054767cec909c2b469be",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80f9a5ad_16ca57df",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 810,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-15T11:33:17Z",
+      "side": 1,
+      "message": "rhs_vec_elem_type",
+      "range": {
+        "startLine": 810,
+        "startChar": 8,
+        "endLine": 810,
+        "endChar": 20
+      },
+      "revId": "a95babdd7c48037df00e054767cec909c2b469be",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97b10ddc_70080941",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 813,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-15T11:33:17Z",
+      "side": 1,
+      "message": "matching_vec_elem_types",
+      "range": {
+        "startLine": 813,
+        "startChar": 13,
+        "endLine": 813,
+        "endChar": 31
+      },
+      "revId": "a95babdd7c48037df00e054767cec909c2b469be",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
