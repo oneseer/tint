@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57edfb23_b0da7742",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-03-15T11:07:33Z",
+      "side": 1,
+      "message": "Makes no size difference to non-debug build. As predicted, adds a bit to the debug build, but we\u0027re talking ~0.1%\n\n      rel-opt -\u003e stripped || rel-opt-dbg -\u003e stripped\n base 3719392    3065872  || 98625648       2955296\n with 3719392    3065872  || 98753472       2955296\n\nAmusingly, stripping the debug build is smaller than stripping the rel-opt build (!?)",
+      "revId": "b4f6adafa3cd9b83d1cb5a92f075a214eb3ec3c7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
