@@ -16,6 +16,23 @@
       "message": "I\u0027d +2 if this were not marked as WIP.",
       "revId": "f7dc8fb9ad4e141204b8027c463067ba1ec85ff7",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c2e7488_7bba8e6e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-15T19:12:01Z",
+      "side": 1,
+      "message": "Oh look my +1 made it non-WIP.  So +2 now.",
+      "revId": "f7dc8fb9ad4e141204b8027c463067ba1ec85ff7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
