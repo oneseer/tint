@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68e2f876_45b9c377",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 567,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-15T09:32:55Z",
+      "side": 1,
+      "message": "The pattern we use is:\n\n  if (auto* vec_ctor \u003d type_ctor-\u003etype()-\u003eAs\u003ctype::Vector\u003e()) {\n    return VectorConstructor(vec_ctor);\n  }",
+      "range": {
+        "startLine": 567,
+        "startChar": 8,
+        "endLine": 567,
+        "endChar": 45
+      },
+      "revId": "e546dc47a5f057ec77687142ed7f9b4f520f679d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c93a24af_cf3f2b15",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 585,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-15T09:32:55Z",
+      "side": 1,
+      "message": "... then all this disappears",
+      "range": {
+        "startLine": 581,
+        "startChar": 0,
+        "endLine": 585,
+        "endChar": 3
+      },
+      "revId": "e546dc47a5f057ec77687142ed7f9b4f520f679d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "657304ff_a234deb7",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 587,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-15T09:32:55Z",
+      "side": 1,
+      "message": "I think you need to unwrap this too. Please add test.",
+      "range": {
+        "startLine": 587,
+        "startChar": 14,
+        "endLine": 587,
+        "endChar": 37
+      },
+      "revId": "e546dc47a5f057ec77687142ed7f9b4f520f679d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3fd07b67_da3eb85c",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 592,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-15T09:32:55Z",
+      "side": 1,
+      "message": "I don\u0027t think this is reachable. TypeOf(value) will return nullptr if there\u0027s no semantic info for the expression, and then you\u0027ll immediately hit a null-pointer-dereference with UnwrapAll().\nMaybe add a TypeOfUnwrapAll() helper? That\u0027ll either return the unwrapped type, or nullptr?",
+      "range": {
+        "startLine": 592,
+        "startChar": 6,
+        "endLine": 592,
+        "endChar": 83
+      },
+      "revId": "e546dc47a5f057ec77687142ed7f9b4f520f679d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c801b72b_81bc0ff5",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-15T09:32:55Z",
+      "side": 1,
+      "message": "I think this also needs unwrapping. Please add test.",
+      "range": {
+        "startLine": 608,
+        "startChar": 18,
+        "endLine": 608,
+        "endChar": 53
+      },
+      "revId": "e546dc47a5f057ec77687142ed7f9b4f520f679d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c100e61_96a3c1dd",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 633,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-15T09:32:55Z",
+      "side": 1,
+      "message": "Is this check necessary? The value_cardinality_sum check at the end looks like it handles this case, and would still produce a sensible error message.",
+      "range": {
+        "startLine": 626,
+        "startChar": 0,
+        "endLine": 633,
+        "endChar": 7
+      },
+      "revId": "e546dc47a5f057ec77687142ed7f9b4f520f679d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eefdb6a2_38a0191f",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 661,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-15T09:32:55Z",
+      "side": 1,
+      "message": "This is only technically correct in the case of all arguments being scalars, no?\n\nMaybe an error message along the lines of:\n\n  \"Attempted to construct a vecN with M components\"\n\nMight be more precise.",
+      "range": {
+        "startLine": 661,
+        "startChar": 44,
+        "endLine": 661,
+        "endChar": 53
+      },
+      "revId": "e546dc47a5f057ec77687142ed7f9b4f520f679d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
