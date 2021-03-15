@@ -167,6 +167,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c5dbb37_e49e6f19",
+        "filename": "src/writer/wgsl/generator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-03-15T20:14:24Z",
+      "side": 1,
+      "message": "This was bothering me, so I\u0027ve added some additional logic to generate a valid, legal identifier.\nPTAL.\n\nYour bug is still valid as the tint transforms can still generate invalid symbols that should go through this new method.",
+      "parentUuid": "0c183f68_de0358fd",
+      "range": {
+        "startLine": 510,
+        "startChar": 12,
+        "endLine": 510,
+        "endChar": 18
+      },
+      "revId": "420b90a7957cfe8494f22ff977394598dd9b43d2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "529a83e8_75fc240b",
