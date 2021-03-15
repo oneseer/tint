@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "201e8d80_67fc66af",
+        "filename": "src/castable.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-15T11:12:06Z",
+      "side": 1,
+      "message": "nit:\n\n // Forward declaration",
+      "revId": "6cebd4bfa3bddfe0ff01d062356aaf993c5f0534",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
