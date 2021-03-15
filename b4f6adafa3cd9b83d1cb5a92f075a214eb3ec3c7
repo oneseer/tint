@@ -39,6 +39,30 @@
       },
       "revId": "b4f6adafa3cd9b83d1cb5a92f075a214eb3ec3c7",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ad0faaf_89b6b2c9",
+        "filename": "src/castable.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-03-15T15:14:14Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f03760e7_63b61cd5",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 100,
+        "endChar": 0
+      },
+      "revId": "b4f6adafa3cd9b83d1cb5a92f075a214eb3ec3c7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
