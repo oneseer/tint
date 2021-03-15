@@ -237,6 +237,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e79fccf5_cb2a5c13",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 592,
+      "author": {
+        "id": 1002271
+      },
+      "writtenOn": "2021-03-15T19:27:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f49621e7_1f86c13d",
+      "range": {
+        "startLine": 592,
+        "startChar": 6,
+        "endLine": 592,
+        "endChar": 83
+      },
+      "revId": "e546dc47a5f057ec77687142ed7f9b4f520f679d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c801b72b_81bc0ff5",
