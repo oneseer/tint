@@ -56,6 +56,30 @@
       },
       "revId": "20261980999c3620a31a75140c3fcc256b889921",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60db7e8d_98fd3dd6",
+        "filename": "src/castable.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-03-15T15:44:44Z",
+      "side": 1,
+      "message": "To use operator(), you need to instantiate the class, so the usage would go from:\n\n    return detail::IsAnyOf\u003cTO...\u003e::Exec(this);\n\nto:\n\n    return detail::IsAnyOf\u003cTO...\u003e{}(this);\n\nWe could do this if you like.",
+      "parentUuid": "09c3e8da_e1b9cc14",
+      "range": {
+        "startLine": 251,
+        "startChar": 2,
+        "endLine": 251,
+        "endChar": 18
+      },
+      "revId": "20261980999c3620a31a75140c3fcc256b889921",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
