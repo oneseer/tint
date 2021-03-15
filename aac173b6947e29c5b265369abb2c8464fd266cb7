@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "828a9d21_3dc95ff2",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1168,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-15T15:07:50Z",
+      "side": 1,
+      "message": "Now that offsets will not be deprecated, it\u0027s important to avoid surprises.\nThere is an ordering dependency between align and offset attributes, because they both set \u0027align\u0027.\nPlease make the me order-independent.",
+      "revId": "aac173b6947e29c5b265369abb2c8464fd266cb7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
