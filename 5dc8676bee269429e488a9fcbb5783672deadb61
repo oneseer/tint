@@ -22,6 +22,30 @@
       },
       "revId": "5dc8676bee269429e488a9fcbb5783672deadb61",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed7e2017_eed3647a",
+        "filename": "src/castable_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-03-15T19:03:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "514321b4_c35212e6",
+      "range": {
+        "startLine": 82,
+        "startChar": 46,
+        "endLine": 82,
+        "endChar": 67
+      },
+      "revId": "5dc8676bee269429e488a9fcbb5783672deadb61",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
