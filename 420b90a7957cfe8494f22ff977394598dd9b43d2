@@ -83,6 +83,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "216976ca_7d9a535d",
+        "filename": "src/writer/wgsl/generator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-03-15T18:14:23Z",
+      "side": 1,
+      "message": "\u003e we\u0027re then inventing the synthetic padding members in at the Resolver stage\n\nI was actually suggesting that the resolver could increase the `size` decorations as necessary to avoid the need for padding members altogether. Though actually that same logic could be implemented in the SPIR-V reader and then we don\u0027t need to keep `ast::StructMemberOffsetDecoration` at all?\n\nBut the approach here is already written and works fine (modulo the future type size issue), so no action needed here.",
+      "parentUuid": "9d8e9a62_7366e366",
+      "revId": "420b90a7957cfe8494f22ff977394598dd9b43d2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "529a83e8_75fc240b",

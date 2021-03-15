@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39ca595e_c24c19c6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-03-15T18:14:23Z",
+      "side": 1,
+      "message": "Leaving dneto to approve after the remaining open comment is resolved/clarified.",
+      "revId": "b64555c9f05120f5cb9616534eef0db3e2424c24",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
