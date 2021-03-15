@@ -41,6 +41,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6672c5dd_bf284f0d",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 802,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-03-15T21:01:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4dfefb80_5b835e19",
+      "range": {
+        "startLine": 756,
+        "startChar": 0,
+        "endLine": 802,
+        "endChar": 4
+      },
+      "revId": "a95babdd7c48037df00e054767cec909c2b469be",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d412b022_73aa1b58",
@@ -58,6 +82,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cf200f6_78179084",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 803,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-03-15T21:01:09Z",
+      "side": 1,
+      "message": "Great idea!",
+      "parentUuid": "d412b022_73aa1b58",
+      "revId": "a95babdd7c48037df00e054767cec909c2b469be",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6dc7e033_805a2cfb",
@@ -71,6 +113,30 @@
       "writtenOn": "2021-03-15T11:33:17Z",
       "side": 1,
       "message": "I find the type() method on these composite types really confusing. Please name the local lhs_vec_elem_type. I\u0027ll try and rename these methods when I get a chance.",
+      "range": {
+        "startLine": 808,
+        "startChar": 8,
+        "endLine": 808,
+        "endChar": 20
+      },
+      "revId": "a95babdd7c48037df00e054767cec909c2b469be",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ee68e5d_5163e294",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 808,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-03-15T21:01:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6dc7e033_805a2cfb",
       "range": {
         "startLine": 808,
         "startChar": 8,
@@ -104,6 +170,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6eb955d9_f76a8ad0",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 810,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-03-15T21:01:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "80f9a5ad_16ca57df",
+      "range": {
+        "startLine": 810,
+        "startChar": 8,
+        "endLine": 810,
+        "endChar": 20
+      },
+      "revId": "a95babdd7c48037df00e054767cec909c2b469be",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "97b10ddc_70080941",
@@ -117,6 +207,30 @@
       "writtenOn": "2021-03-15T11:33:17Z",
       "side": 1,
       "message": "matching_vec_elem_types",
+      "range": {
+        "startLine": 813,
+        "startChar": 13,
+        "endLine": 813,
+        "endChar": 31
+      },
+      "revId": "a95babdd7c48037df00e054767cec909c2b469be",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf42dbea_10b50b84",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 813,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-03-15T21:01:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97b10ddc_70080941",
       "range": {
         "startLine": 813,
         "startChar": 13,
