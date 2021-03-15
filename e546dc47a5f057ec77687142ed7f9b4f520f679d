@@ -95,6 +95,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5d7adbfb_d0d862e7",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 592,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-15T11:18:30Z",
+      "side": 1,
+      "message": "Actually, I\u0027d just remove this check. It\u0027s the Resolver\u0027s responsibility to construct the semantic info for the AST node. If this is missing, it\u0027s a bug in the Resolver, as the Resolver didn\u0027t abort by bubbling up `return false`.\nThis should be caught by the fuzzers.",
+      "parentUuid": "3fd07b67_da3eb85c",
+      "range": {
+        "startLine": 592,
+        "startChar": 6,
+        "endLine": 592,
+        "endChar": 83
+      },
+      "revId": "e546dc47a5f057ec77687142ed7f9b4f520f679d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c801b72b_81bc0ff5",
         "filename": "src/resolver/resolver.cc",
         "patchSetId": 5
