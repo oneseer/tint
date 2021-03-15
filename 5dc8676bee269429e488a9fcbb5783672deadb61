@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "514321b4_c35212e6",
+        "filename": "src/castable_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-15T18:38:12Z",
+      "side": 1,
+      "message": "I think this is a little unnecessarily complicated.\n\n ASSERT_TRUE((frog-\u003eIs\u003cAnimal\u003e([](const Animal* a) { return true; })));\n ASSERT_FALSE((frog-\u003eIs\u003cAnimal\u003e([](const Animal* a) { return false; })));\n\nIs sufficient to test the output of the predicate dictates the outcome of Is()",
+      "range": {
+        "startLine": 82,
+        "startChar": 46,
+        "endLine": 82,
+        "endChar": 67
+      },
+      "revId": "5dc8676bee269429e488a9fcbb5783672deadb61",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}

@@ -46,6 +46,30 @@
       },
       "revId": "9ea2c899dee5f25cdbe54f672503d99545803c2b",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ee91c24_27874195",
+        "filename": "src/castable.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-15T18:38:12Z",
+      "side": 1,
+      "message": "I still don\u0027t see tests checking that the predicate wasn\u0027t called.\nI was thinking of a predicate that contained a FAIL() call or something.",
+      "parentUuid": "93f81027_f2bbbdff",
+      "range": {
+        "startLine": 133,
+        "startChar": 0,
+        "endLine": 135,
+        "endChar": 5
+      },
+      "revId": "9ea2c899dee5f25cdbe54f672503d99545803c2b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
