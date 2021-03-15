@@ -16,6 +16,92 @@
       "message": "How\u0027s this?",
       "revId": "15ab61ead3e2387c812f83c7dfe69c6a13f4b246",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea8868bd_9ce59dcb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-15T15:24:50Z",
+      "side": 1,
+      "message": "Yup, much nicer. Thank you.",
+      "revId": "15ab61ead3e2387c812f83c7dfe69c6a13f4b246",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7dc1fb2_efba3b5e",
+        "filename": "src/castable.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-15T15:24:50Z",
+      "side": 1,
+      "message": "Also include the nullptr rule.",
+      "range": {
+        "startLine": 88,
+        "startChar": 4,
+        "endLine": 88,
+        "endChar": 12
+      },
+      "revId": "15ab61ead3e2387c812f83c7dfe69c6a13f4b246",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ed1fc3a_29b32e2f",
+        "filename": "src/castable.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-15T15:24:50Z",
+      "side": 1,
+      "message": "nit: I\u0027ve been encouraging the use of backticks when referring to a parameter.",
+      "range": {
+        "startLine": 88,
+        "startChar": 21,
+        "endLine": 88,
+        "endChar": 24
+      },
+      "revId": "15ab61ead3e2387c812f83c7dfe69c6a13f4b246",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e174d08e_3f8734d6",
+        "filename": "src/castable.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-15T15:24:50Z",
+      "side": 1,
+      "message": "Should come before the test above.",
+      "range": {
+        "startLine": 101,
+        "startChar": 0,
+        "endLine": 103,
+        "endChar": 3
+      },
+      "revId": "15ab61ead3e2387c812f83c7dfe69c6a13f4b246",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
