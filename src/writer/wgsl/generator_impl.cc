@@ -31,6 +31,7 @@
 #include "src/ast/variable_decl_statement.h"
 #include "src/ast/workgroup_decoration.h"
 #include "src/semantic/function.h"
+#include "src/semantic/struct.h"
 #include "src/semantic/variable.h"
 #include "src/type/access_control_type.h"
 #include "src/type/alias_type.h"
@@ -46,6 +47,7 @@
 #include "src/type/u32_type.h"
 #include "src/type/vector_type.h"
 #include "src/type/void_type.h"
+#include "src/utils/math.h"
 #include "src/writer/float_to_string.h"
 
 namespace tint {
@@ -503,11 +505,43 @@ bool GeneratorImpl::EmitStructType(const type::Struct* str) {
   out_ << "struct " << program_->Symbols().NameFor(str->symbol()) << " {"
        << std::endl;
 
+  uint32_t pad_count = 0;
+  auto add_padding = [&](uint32_t size) {
+    make_indent();
+    out_ << "[[size(" << size << ")]]" << std::endl;
+    make_indent();
+    // Note: u32 is the smallest primitive we currently support. When WGSL
+    // supports smaller types, this will need to be updated.
+    out_ << "_tint_pad_" << pad_count << " : u32;" << std::endl;
+    pad_count++;
+  };
+
   increment_indent();
+  uint32_t offset = 0;
   for (auto* mem : impl->members()) {
-    if (!mem->decorations().empty()) {
+    auto* mem_sem = program_->Sem().Get(mem);
+
+    offset = utils::RoundUp(mem_sem->Align(), offset);
+    if (uint32_t padding = mem_sem->Offset() - offset) {
+      add_padding(padding);
+      offset += padding;
+    }
+    offset += mem_sem->Size();
+
+    // Offset decorations no longer exist in the WGSL spec, but are emitted
+    // by the SPIR-V reader and are consumed by the Resolver(). These should not
+    // be emitted, but instead struct padding fields should be emitted.
+    ast::DecorationList decorations_sanitized;
+    decorations_sanitized.reserve(mem->decorations().size());
+    for (auto* deco : mem->decorations()) {
+      if (!deco->Is<ast::StructMemberOffsetDecoration>()) {
+        decorations_sanitized.emplace_back(deco);
+      }
+    }
+
+    if (!decorations_sanitized.empty()) {
       make_indent();
-      if (!EmitDecorations(mem->decorations())) {
+      if (!EmitDecorations(decorations_sanitized)) {
         return false;
       }
       out_ << std::endl;
@@ -585,14 +619,13 @@ bool GeneratorImpl::EmitDecorations(const ast::DecorationList& decos) {
       out_ << "builtin(" << builtin->value() << ")";
     } else if (auto* constant = deco->As<ast::ConstantIdDecoration>()) {
       out_ << "constant_id(" << constant->value() << ")";
-    } else if (auto* offset = deco->As<ast::StructMemberOffsetDecoration>()) {
-      out_ << "offset(" << offset->offset() << ")";
     } else if (auto* size = deco->As<ast::StructMemberSizeDecoration>()) {
-      out_ << "[[size(" << size->size() << ")]]" << std::endl;
+      out_ << "size(" << size->size() << ")";
     } else if (auto* align = deco->As<ast::StructMemberAlignDecoration>()) {
-      out_ << "[[align(" << align->align() << ")]]" << std::endl;
+      out_ << "align(" << align->align() << ")";
     } else {
-      diagnostics_.add_error("unknown variable decoration");
+      TINT_ICE(diagnostics_)
+          << "Unsupported decoration '" << deco->TypeInfo().name << "'";
       return false;
     }
   }
