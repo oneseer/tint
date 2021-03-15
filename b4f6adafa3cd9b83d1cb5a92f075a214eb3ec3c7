@@ -16,6 +16,29 @@
       "message": "Makes no size difference to non-debug build. As predicted, adds a bit to the debug build, but we\u0027re talking ~0.1%\n\n      rel-opt -\u003e stripped || rel-opt-dbg -\u003e stripped\n base 3719392    3065872  || 98625648       2955296\n with 3719392    3065872  || 98753472       2955296\n\nAmusingly, stripping the debug build is smaller than stripping the rel-opt build (!?)",
       "revId": "b4f6adafa3cd9b83d1cb5a92f075a214eb3ec3c7",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f03760e7_63b61cd5",
+        "filename": "src/castable.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-15T11:10:52Z",
+      "side": 1,
+      "message": "Given that you\u0027ve had to implement this on Castable anyway, I\u0027m not sure if this serves any purpose - and actually just complicates things a bit.",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 100,
+        "endChar": 0
+      },
+      "revId": "b4f6adafa3cd9b83d1cb5a92f075a214eb3ec3c7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
