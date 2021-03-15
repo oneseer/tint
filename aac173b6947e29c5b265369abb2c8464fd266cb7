@@ -70,6 +70,24 @@
       "parentUuid": "758420e3_f70d6bc2",
       "revId": "aac173b6947e29c5b265369abb2c8464fd266cb7",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "587cd359_29437b73",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1168,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-15T19:10:12Z",
+      "side": 1,
+      "message": "Ok, then the resolver should error out if offset is used with either of (align, size).\n\nMy concern is that I assume/expect that we\u0027ll have tools that generate an AST directly (e.g. a third party front end), and the Resolver becomes our defense against bad but well-formed input (because it incorporates the validation logic).",
+      "parentUuid": "31b0c5ff_506bb53f",
+      "revId": "aac173b6947e29c5b265369abb2c8464fd266cb7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
