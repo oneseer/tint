@@ -16,6 +16,24 @@
       "message": "Looks great. Thank you for the changes and your patience with me 😊",
       "revId": "3dc14ad7aa03fd6da30c25d27e8e7246fcc5b949",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ebf1495_4f0e8d76",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-03-15T16:01:20Z",
+      "side": 1,
+      "message": "I\u0027m always for writing better code 😊. Thanks for your input, this looks way better!",
+      "parentUuid": "984b629e_b3649b6f",
+      "revId": "3dc14ad7aa03fd6da30c25d27e8e7246fcc5b949",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
