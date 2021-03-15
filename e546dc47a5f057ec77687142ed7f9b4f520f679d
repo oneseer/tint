@@ -24,6 +24,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "64d66bbf_4b233157",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 567,
+      "author": {
+        "id": 1002271
+      },
+      "writtenOn": "2021-03-15T18:11:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68e2f876_45b9c377",
+      "range": {
+        "startLine": 567,
+        "startChar": 8,
+        "endLine": 567,
+        "endChar": 45
+      },
+      "revId": "e546dc47a5f057ec77687142ed7f9b4f520f679d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c93a24af_cf3f2b15",
@@ -47,6 +71,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc5db12b_425b6749",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 585,
+      "author": {
+        "id": 1002271
+      },
+      "writtenOn": "2021-03-15T18:11:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c93a24af_cf3f2b15",
+      "range": {
+        "startLine": 581,
+        "startChar": 0,
+        "endLine": 585,
+        "endChar": 3
+      },
+      "revId": "e546dc47a5f057ec77687142ed7f9b4f520f679d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "657304ff_a234deb7",
@@ -60,6 +108,30 @@
       "writtenOn": "2021-03-15T09:32:55Z",
       "side": 1,
       "message": "I think you need to unwrap this too. Please add test.",
+      "range": {
+        "startLine": 587,
+        "startChar": 14,
+        "endLine": 587,
+        "endChar": 37
+      },
+      "revId": "e546dc47a5f057ec77687142ed7f9b4f520f679d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8865392_c053620d",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 587,
+      "author": {
+        "id": 1002271
+      },
+      "writtenOn": "2021-03-15T18:11:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "657304ff_a234deb7",
       "range": {
         "startLine": 587,
         "startChar": 14,
@@ -119,6 +191,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c7afc4e4_df67ca9b",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 592,
+      "author": {
+        "id": 1002271
+      },
+      "writtenOn": "2021-03-15T18:11:56Z",
+      "side": 1,
+      "message": "Ah, good catch. I\u0027m inclined to have at least some type of assertion here since this function relies on its caller to have determined the types of all of the constructor values before the code reaches here. I wanted this to be defensive, since code can get moved around by future developers and an assertion here helps catch any violations of that invariant cleanly and quickly (it also explicitly documents the invariant).\n\nFor now I went with the TypeOfUnwrapAll() approach. If you still think this is overkill then let me know and I\u0027ll remove the assertions.",
+      "parentUuid": "5d7adbfb_d0d862e7",
+      "range": {
+        "startLine": 592,
+        "startChar": 6,
+        "endLine": 592,
+        "endChar": 83
+      },
+      "revId": "e546dc47a5f057ec77687142ed7f9b4f520f679d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c801b72b_81bc0ff5",
         "filename": "src/resolver/resolver.cc",
         "patchSetId": 5
@@ -130,6 +226,30 @@
       "writtenOn": "2021-03-15T09:32:55Z",
       "side": 1,
       "message": "I think this also needs unwrapping. Please add test.",
+      "range": {
+        "startLine": 608,
+        "startChar": 18,
+        "endLine": 608,
+        "endChar": 53
+      },
+      "revId": "e546dc47a5f057ec77687142ed7f9b4f520f679d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8df812ad_bbdfdc1a",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1002271
+      },
+      "writtenOn": "2021-03-15T18:11:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c801b72b_81bc0ff5",
       "range": {
         "startLine": 608,
         "startChar": 18,
@@ -165,6 +285,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "823c2e38_d70d85ba",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 633,
+      "author": {
+        "id": 1002271
+      },
+      "writtenOn": "2021-03-15T18:11:56Z",
+      "side": 1,
+      "message": "Done. After changing the error message below following your suggestion, I think that\u0027s more clear and this isn\u0027t necessary.",
+      "parentUuid": "2c100e61_96a3c1dd",
+      "range": {
+        "startLine": 626,
+        "startChar": 0,
+        "endLine": 633,
+        "endChar": 7
+      },
+      "revId": "e546dc47a5f057ec77687142ed7f9b4f520f679d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "eefdb6a2_38a0191f",
         "filename": "src/resolver/resolver.cc",
         "patchSetId": 5
@@ -176,6 +320,30 @@
       "writtenOn": "2021-03-15T09:32:55Z",
       "side": 1,
       "message": "This is only technically correct in the case of all arguments being scalars, no?\n\nMaybe an error message along the lines of:\n\n  \"Attempted to construct a vecN with M components\"\n\nMight be more precise.",
+      "range": {
+        "startLine": 661,
+        "startChar": 44,
+        "endLine": 661,
+        "endChar": 53
+      },
+      "revId": "e546dc47a5f057ec77687142ed7f9b4f520f679d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7047716_b4b2184d",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 661,
+      "author": {
+        "id": 1002271
+      },
+      "writtenOn": "2021-03-15T18:11:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eefdb6a2_38a0191f",
       "range": {
         "startLine": 661,
         "startChar": 44,
