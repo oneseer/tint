@@ -143,6 +143,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c183f68_de0358fd",
+        "filename": "src/writer/wgsl/generator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-15T19:08:51Z",
+      "side": 1,
+      "message": "Humm. Yeah, a good point. Perhaps we should be using anonymous symbols here and elsewhere, and handle these specially in the WGSL writer.",
+      "parentUuid": "9e2652aa_801c4aa8",
+      "range": {
+        "startLine": 510,
+        "startChar": 12,
+        "endLine": 510,
+        "endChar": 18
+      },
+      "revId": "420b90a7957cfe8494f22ff977394598dd9b43d2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "529a83e8_75fc240b",
