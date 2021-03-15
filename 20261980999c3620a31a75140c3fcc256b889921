@@ -104,6 +104,30 @@
       },
       "revId": "20261980999c3620a31a75140c3fcc256b889921",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "baf93bba_490ed2d4",
+        "filename": "src/castable.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-03-15T15:58:15Z",
+      "side": 1,
+      "message": "I tried it and am not a fan. It adds to the confusion when reading the code.",
+      "parentUuid": "60db7e8d_98fd3dd6",
+      "range": {
+        "startLine": 251,
+        "startChar": 2,
+        "endLine": 251,
+        "endChar": 18
+      },
+      "revId": "20261980999c3620a31a75140c3fcc256b889921",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
