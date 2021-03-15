@@ -10,10 +10,10 @@ vars = {
   'buildtools_revision': 'e3db55b4639f2a331af6f3708ca1fbd22322aac3',
   'clang_revision': 'eb5ab41f3801e2085208204fd71a490573d72dfd',
   'cpplint_revision': '305ac8725a166ed42e3f5dd3f80d6de2cf840ef1',
-  'googletest_revision': 'f3ef7e173fd0853069f16c4b5afc7e80a350604b',
-  'gpuweb_cts_revision': 'd836e71f29a606a428c6dca9a205fd61fa7a4ed8',
-  'spirv_headers_revision': '75b30a659c8a4979104986652c54cc421fc51129',
-  'spirv_tools_revision': 'cfa1dadb1e62312655531de3cb97cecb0b21a737',
+  'googletest_revision': 'e8512bc38c4c0060858c3306b0660a3f126aee30',
+  'gpuweb_cts_revision': '24074a989202ff1cb17659450b5b757c6f8d991c',
+  'spirv_headers_revision': 'bcf55210f13a4fa3c3d0963b509ff1070e434c79',
+  'spirv_tools_revision': '478754c00537be985442a976a1b3a8704a18641a',
   'testing_revision': '2691851e49de541c3fe42fa8692ddcdee938162f',
 }
 
