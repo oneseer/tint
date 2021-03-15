@@ -52,6 +52,24 @@
       "parentUuid": "c079a8ab_5e24cf22",
       "revId": "aac173b6947e29c5b265369abb2c8464fd266cb7",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31b0c5ff_506bb53f",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1168,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-03-15T18:18:27Z",
+      "side": 1,
+      "message": "But... why?\nThis is illegal. Even if we reintroduced support for [[offset(n)]] in the WGSL spec, this should still be illegal as it is ambiguous. As it currently stands the last decoration takes alignment precedence. In the world of undefined behaviour, this seems just as sensible as what you\u0027re proposing.\nI could add logic to handle this, but it\u0027ll soon be chaff that should serve no purpose.",
+      "parentUuid": "758420e3_f70d6bc2",
+      "revId": "aac173b6947e29c5b265369abb2c8464fd266cb7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
