@@ -101,6 +101,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "241feb62_b9b8d451",
+        "filename": "src/writer/wgsl/generator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-03-15T18:30:40Z",
+      "side": 1,
+      "message": "I see. So the WGSL output would just emit [[size(n)]] decorations instead. We could do. I went with this approach instead as it matches the approach taken with the MSL writer.\n\nMSL doesn\u0027t have [[size(n)]], and so needs to emit padding, like this. The however, the data types are different, so there\u0027s not much consolidation that can be done between these two.",
+      "parentUuid": "216976ca_7d9a535d",
+      "revId": "420b90a7957cfe8494f22ff977394598dd9b43d2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "529a83e8_75fc240b",
