@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9d8e9a62_7366e366",
+        "filename": "src/writer/wgsl/generator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-03-15T18:02:39Z",
+      "side": 1,
+      "message": "\u003e A more future proof (though somewhat icky) approach would be...\n\nThe trouble with this is that we\u0027re then inventing the synthetic padding members in at the Resolver stage. This then breaks the 1:1 mapping of AST member to semantic member, complicating the code a bit. The HLSL backend also doesn\u0027t care about this padding - it simply indexes on a buffer object.\n\n\u003e Also the name of this padding member should probably be prefixed with `_tint_` to avoid potential clashes.\n\nGood catch. Done.",
+      "parentUuid": "c1a21496_387171db",
+      "revId": "420b90a7957cfe8494f22ff977394598dd9b43d2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "529a83e8_75fc240b",
         "filename": "src/writer/wgsl/generator_impl.cc",
         "patchSetId": 2
@@ -31,6 +49,24 @@
       "writtenOn": "2021-03-15T17:24:23Z",
       "side": 1,
       "message": "I think this also needs to take into account the size of the padding that was added? See comment on test below.",
+      "revId": "420b90a7957cfe8494f22ff977394598dd9b43d2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1213d0d_4fe68d85",
+        "filename": "src/writer/wgsl/generator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 523,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-03-15T18:02:39Z",
+      "side": 1,
+      "message": "Right you are. Written blurry eyed, first thing Monday morning, before my first coffee. Thanks!",
+      "parentUuid": "529a83e8_75fc240b",
       "revId": "420b90a7957cfe8494f22ff977394598dd9b43d2",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -48,6 +84,24 @@
       "writtenOn": "2021-03-15T17:24:23Z",
       "side": 1,
       "message": "This doesn\u0027t look right. Once you\u0027ve added `pad_0`, this second bit of padding is already starting at offset(12), so you\u0027re pushing `b` out to `offset(24)` instead of `offset(16)`.",
+      "revId": "420b90a7957cfe8494f22ff977394598dd9b43d2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fec1b2a_8e72b0b1",
+        "filename": "src/writer/wgsl/generator_impl_type_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-03-15T18:02:39Z",
+      "side": 1,
+      "message": "Embarrassing. Done",
+      "parentUuid": "2ae308f4_a3be89e4",
       "revId": "420b90a7957cfe8494f22ff977394598dd9b43d2",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
