@@ -34,6 +34,24 @@
       "parentUuid": "828a9d21_3dc95ff2",
       "revId": "aac173b6947e29c5b265369abb2c8464fd266cb7",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "758420e3_f70d6bc2",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1168,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-15T18:06:33Z",
+      "side": 1,
+      "message": "Right, but make sure\n\n  [[offset(4), align(8)]] is the same as\n  [[align(8), offset(4)]]\n\nregardless of what member it\u0027s on.\n\n struct {\n   a : i32;\n   [[offset(4), align(8)]] b: i32;   // placed at 8\n   c : i32; // current code places this at 12\n}\n\nvs\n\n struct {\n   a : i32;\n   [[align(8), offset(4)]] b: i32; // places at 4\n   c : i32;  // current code places this at 8\n}",
+      "parentUuid": "c079a8ab_5e24cf22",
+      "revId": "aac173b6947e29c5b265369abb2c8464fd266cb7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
