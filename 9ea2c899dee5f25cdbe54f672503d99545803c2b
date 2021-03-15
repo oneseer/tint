@@ -22,6 +22,30 @@
       },
       "revId": "9ea2c899dee5f25cdbe54f672503d99545803c2b",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93f81027_f2bbbdff",
+        "filename": "src/castable.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-03-15T18:20:28Z",
+      "side": 1,
+      "message": "Thank you for this. Discovered that it didn\u0027t make sense to skip the predicate call if no-cast or up-cast. Instead, we now make sure to skip the call to TypeInfo()... but always call the predicate. Added tests to make sure predicate is always called in all three cases.",
+      "parentUuid": "4a504dc0_4c21e56b",
+      "range": {
+        "startLine": 133,
+        "startChar": 0,
+        "endLine": 135,
+        "endChar": 5
+      },
+      "revId": "9ea2c899dee5f25cdbe54f672503d99545803c2b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
