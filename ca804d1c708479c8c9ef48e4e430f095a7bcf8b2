@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c786f1c1_966e128e",
+        "filename": "src/resolver/resolver_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 840,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-16T09:29:18Z",
+      "side": 1,
+      "message": "This will fail when we finally get around to implementing crbug.com/tint/65.\nI suggest putting the first return in an if statement. Antonio added ProgramBuilder helpers, so I this can be done easily with: `If(Expr(true), Block(ret_1))`",
+      "range": {
+        "startLine": 839,
+        "startChar": 0,
+        "endLine": 840,
+        "endChar": 32
+      },
+      "revId": "ca804d1c708479c8c9ef48e4e430f095a7bcf8b2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bea4cc0c_0c0423e8",
+        "filename": "src/transform/spirv.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-16T09:29:18Z",
+      "side": 1,
+      "message": "I think you need some Unwraps in here. Please can we have some tests for alias types?",
+      "range": {
+        "startLine": 132,
+        "startChar": 15,
+        "endLine": 132,
+        "endChar": 30
+      },
+      "revId": "ca804d1c708479c8c9ef48e4e430f095a7bcf8b2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
