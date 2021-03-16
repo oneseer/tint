@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d290e7a_fcb585a3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-16T21:21:34Z",
+      "side": 1,
+      "message": "Updating to newer SPIRV-Tools which includes support for SPV_KHR_linkonce_odr and SPV_KHR_expect_assume, which were added to SPIRV-Headers.",
+      "revId": "9ad8d20eba49f3c8c88f0f1cbfcea1076b2a831b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
