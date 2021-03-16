@@ -16,6 +16,24 @@
       "message": "I fixed this in the VSCode extension:\n\nhttps://github.com/KhronosGroup/SPIRV-Tools/commit/d28186db93d80812943d43143b016f28bf49ada1#diff-db8c93cc3568dde2fac57fdf61036ea7e2f12dbe932bed3e8b40383808c3f0da",
       "revId": "c66ebacaf1134b431a9af95d265951f225b2beb1",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26e7d9a9_57b7905f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-03-16T17:09:09Z",
+      "side": 1,
+      "message": "Great!",
+      "parentUuid": "2a3bcc9f_2aff1f94",
+      "revId": "c66ebacaf1134b431a9af95d265951f225b2beb1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
