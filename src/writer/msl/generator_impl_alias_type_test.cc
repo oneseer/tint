@@ -41,8 +41,8 @@ TEST_F(MslGeneratorImplTest, EmitConstructedType_Struct) {
 
   ASSERT_TRUE(gen.EmitConstructedType(s)) << gen.error();
   EXPECT_EQ(gen.result(), R"(struct a {
-  float a;
-  int b;
+  /* 0x0000 */ float a;
+  /* 0x0004 */ int b;
 };
 )");
 }
