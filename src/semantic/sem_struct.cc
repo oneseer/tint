@@ -23,8 +23,13 @@ namespace semantic {
 Struct::Struct(type::Struct* type,
                StructMemberList members,
                uint32_t align,
-               uint32_t size)
-    : type_(type), members_(std::move(members)), align_(align), size_(size) {}
+               uint32_t size,
+               std::unordered_set<ast::StorageClass> storage_class_usage)
+    : type_(type),
+      members_(std::move(members)),
+      align_(align),
+      size_(size),
+      storage_class_usage_(std::move(storage_class_usage)) {}
 
 Struct::~Struct() = default;
 
