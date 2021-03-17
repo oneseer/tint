@@ -231,7 +231,9 @@ class InspectorHelper : public ProgramBuilder {
   std::tuple<type::Struct*, type::AccessControl*> MakeStorageBufferTypes(
       const std::string& name,
       std::vector<type::Type*> member_types) {
-    auto* struct_type = MakeStructType(name, member_types, false);
+    bool is_block = member_types.back()->Is<type::Array>(
+        [](auto&& a) { return a->IsRuntimeArray(); });
+    auto* struct_type = MakeStructType(name, member_types, is_block);
     auto* access_type = create<type::AccessControl>(
         ast::AccessControl::kReadWrite, struct_type);
     return {struct_type, std::move(access_type)};
@@ -246,7 +248,9 @@ class InspectorHelper : public ProgramBuilder {
   std::tuple<type::Struct*, type::AccessControl*>
   MakeReadOnlyStorageBufferTypes(const std::string& name,
                                  std::vector<type::Type*> member_types) {
-    auto* struct_type = MakeStructType(name, member_types, false);
+    bool is_block = member_types.back()->Is<type::Array>(
+        [](auto&& a) { return a->IsRuntimeArray(); });
+    auto* struct_type = MakeStructType(name, member_types, is_block);
     auto* access_type =
         create<type::AccessControl>(ast::AccessControl::kReadOnly, struct_type);
     return {struct_type, std::move(access_type)};
