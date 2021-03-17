@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9be7b035_07eebe04",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-17T11:45:41Z",
+      "side": 1,
+      "message": "Note that not all of them do actually compile with Tint!\nhttps://dawn-review.googlesource.com/c/tint/+/44864 fixes a bunch of TINT_ICE\u0027s in the MSL backend hit by these.",
+      "revId": "ec19f1a420d6d9d82170023c0c1371681502ec4f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
