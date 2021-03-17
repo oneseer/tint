@@ -93,6 +93,30 @@
       },
       "revId": "ca804d1c708479c8c9ef48e4e430f095a7bcf8b2",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e7430ac_0334feb9",
+        "filename": "src/transform/spirv.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-17T09:26:55Z",
+      "side": 1,
+      "message": "Ack. Thanks",
+      "parentUuid": "1b58a3fe_e29ba4b8",
+      "range": {
+        "startLine": 132,
+        "startChar": 15,
+        "endLine": 132,
+        "endChar": 30
+      },
+      "revId": "ca804d1c708479c8c9ef48e4e430f095a7bcf8b2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
