@@ -34,6 +34,24 @@
       "parentUuid": "130cc767_f9e8f035",
       "revId": "7108e976b6cbfc217691b9793f514bb0ba6ff3d8",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fddc6203_861621d5",
+        "filename": "kokoro/linux/docker.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-03-17T13:51:40Z",
+      "side": 1,
+      "message": "Well, the cost will keep going up. One thought I had, though, is that if Kokoro already makes sure to shallow clone, then this clone itself will also be shallow, so it\u0027s probably fine.",
+      "parentUuid": "1854f8ca_01c45c94",
+      "revId": "7108e976b6cbfc217691b9793f514bb0ba6ff3d8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
