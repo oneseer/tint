@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be17e4d6_f22d4e1d",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 615,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-17T09:45:53Z",
+      "side": 1,
+      "message": "minor nit (and I should have spotted it for VectorConstructor):\nFor better or worse, we always pass AST nodes by pointer in this project. I get that a const-ref is a hint that the argument cannot be null, but I\u0027d prefer we keep consistent. If this is something we want to do, we should switch everything.",
+      "range": {
+        "startLine": 615,
+        "startChar": 31,
+        "endLine": 615,
+        "endChar": 32
+      },
+      "revId": "b72e957d1aa7c8b3ad62fb19b214cd68d83fbfe4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "067975f2_c0585ea8",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 709,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-17T09:45:53Z",
+      "side": 1,
+      "message": "nice",
+      "range": {
+        "startLine": 707,
+        "startChar": 4,
+        "endLine": 709,
+        "endChar": 59
+      },
+      "revId": "b72e957d1aa7c8b3ad62fb19b214cd68d83fbfe4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66c21dbd_95ef4dbf",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 712,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-17T09:45:53Z",
+      "side": 1,
+      "message": "\"vecN\u003cT\u003e arguments\"\n\nwould help a confused developer when trying to construct a matrix with scalars.",
+      "range": {
+        "startLine": 712,
+        "startChar": 14,
+        "endLine": 712,
+        "endChar": 23
+      },
+      "revId": "b72e957d1aa7c8b3ad62fb19b214cd68d83fbfe4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9ea367f_46b87770",
+        "filename": "src/resolver/validation_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1694,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-17T09:45:53Z",
+      "side": 1,
+      "message": "`34 + i*2` would also test the Source span logic (here and below)",
+      "range": {
+        "startLine": 1694,
+        "startChar": 20,
+        "endLine": 1694,
+        "endChar": 22
+      },
+      "revId": "b72e957d1aa7c8b3ad62fb19b214cd68d83fbfe4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fce90bfe_3a3ad285",
+        "filename": "src/resolver/validation_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1698,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-17T09:45:53Z",
+      "side": 1,
+      "message": "Needed? (here and below)",
+      "range": {
+        "startLine": 1698,
+        "startChar": 6,
+        "endLine": 1698,
+        "endChar": 23
+      },
+      "revId": "b72e957d1aa7c8b3ad62fb19b214cd68d83fbfe4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3174c795_29b53b80",
+        "filename": "src/resolver/validation_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2005,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-17T09:45:53Z",
+      "side": 1,
+      "message": "Weren\u0027t designated initializers introduced in C++20?\nTint is C++14.",
+      "range": {
+        "startLine": 2005,
+        "startChar": 37,
+        "endLine": 2005,
+        "endChar": 42
+      },
+      "revId": "b72e957d1aa7c8b3ad62fb19b214cd68d83fbfe4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
