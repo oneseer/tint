@@ -540,11 +540,11 @@ std::vector<ResourceBinding> Inspector::GetStorageBufferResourceBindingsImpl(
     auto binding_info = rsv.second;
 
     auto* ac_type = decl->type()->As<type::AccessControl>();
-    if (ac_type == nullptr) {
+    if (read_only && ac_type == nullptr) {
       continue;
     }
 
-    if (read_only != ac_type->IsReadOnly()) {
+    if (ac_type && read_only != ac_type->IsReadOnly()) {
       continue;
     }
 
