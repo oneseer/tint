@@ -16,6 +16,24 @@
       "message": "Note: I realize I\u0027m missing tests here for reachable-by-parameter and reachable-by-return-type, both important for what James is working on.",
       "revId": "f072bbf221f8a5c623b62143b28d6d96f3257a06",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1190866_b7536c73",
+        "filename": "src/resolver/struct_storage_class_use_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-17T21:17:24Z",
+      "side": 1,
+      "message": "Humm, having said this, parameters and return types don\u0027t actually have anywhere to put the storage class, so maybe ignore me?",
+      "parentUuid": "1e2c1b0c_f143fff8",
+      "revId": "f072bbf221f8a5c623b62143b28d6d96f3257a06",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
