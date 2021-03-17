@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8287435e_be6f8395",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-03-17T13:50:10Z",
+      "side": 1,
+      "message": "Cool idea :)",
+      "revId": "73ef84615cca4dc15aa54bb430ef59cc0fe8fd55",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "381ed92f_87630e3e",
+        "filename": "src/writer/msl/generator_impl_type_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-03-17T13:50:10Z",
+      "side": 1,
+      "message": "Once we upgrade to C++17 and beyond, this comment will lie. Perhaps \"Tint supports C++14\"?",
+      "range": {
+        "startLine": 293,
+        "startChar": 5,
+        "endLine": 293,
+        "endChar": 29
+      },
+      "revId": "73ef84615cca4dc15aa54bb430ef59cc0fe8fd55",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
