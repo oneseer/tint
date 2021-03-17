@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4ed35c9_8bed886e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-17T21:29:23Z",
+      "side": 1,
+      "message": "Nits: \n- some pre-existing issues with the validation code.  I made sure there were issues to track them\n- WGSL rule is content of buffers must be \"host-shareable\". Either fix now, or defer to later CL.\n- wording update to the \"it\u0027s not host-shareable\" message.",
+      "revId": "9c2b88a2a6a6057891524fed8ba8bb7277586340",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}

@@ -3,6 +3,103 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4cf289ce_5d6656c4",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1087,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-17T21:29:23Z",
+      "side": 1,
+      "message": "pre-existing problem:  This is really limiting.  Should be any storable type....\n\nI filed https://bugs.chromium.org/p/tint/issues/detail?id\u003d655 for the general validation.\n\nNeed only an ack. No change requested.",
+      "range": {
+        "startLine": 1087,
+        "startChar": 20,
+        "endLine": 1087,
+        "endChar": 64
+      },
+      "revId": "f072bbf221f8a5c623b62143b28d6d96f3257a06",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19d25a99_e3972b5f",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1111,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-17T21:29:23Z",
+      "side": 1,
+      "message": "Should accommodate module-scope variable declarations too.\nI see https://bugs.chromium.org/p/tint/issues/detail?id\u003d60 is \"Validate module scoped variables have a storage class\" which is close enough.\n\nNeed only an ack. No change requested.",
+      "revId": "f072bbf221f8a5c623b62143b28d6d96f3257a06",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fd53d52_47e9ddcf",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1460,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-17T21:29:23Z",
+      "side": 1,
+      "message": "nit: would call this used_for_buffer",
+      "revId": "f072bbf221f8a5c623b62143b28d6d96f3257a06",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a3b8e80_d4233ee0",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1473,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-17T21:29:23Z",
+      "side": 1,
+      "message": "Type must be host-shareable.  There\u0027s probably already a helper for that.\n\nnit: Either fix now, or defer to a later CL.",
+      "revId": "f072bbf221f8a5c623b62143b28d6d96f3257a06",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4291ed61_e2c0c920",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1480,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-17T21:29:23Z",
+      "side": 1,
+      "message": "Recommend:  \"which contains a member that is of host-shareable type: \"\n\nnit: Either fix now, or defer to later CL.",
+      "range": {
+        "startLine": 1480,
+        "startChar": 34,
+        "endLine": 1480,
+        "endChar": 46
+      },
+      "revId": "f072bbf221f8a5c623b62143b28d6d96f3257a06",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1e2c1b0c_f143fff8",
         "filename": "src/resolver/struct_storage_class_use_test.cc",
         "patchSetId": 3
@@ -32,6 +129,24 @@
       "side": 1,
       "message": "Humm, having said this, parameters and return types don\u0027t actually have anywhere to put the storage class, so maybe ignore me?",
       "parentUuid": "1e2c1b0c_f143fff8",
+      "revId": "f072bbf221f8a5c623b62143b28d6d96f3257a06",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5d1968a_f9dacf60",
+        "filename": "src/resolver/struct_storage_class_use_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-17T21:29:23Z",
+      "side": 1,
+      "message": "I briefly thought about pointer-to-BLAH needing to trace down into BLAH.\nBut we don\u0027t need to because pointers are not storable.  Yay.",
+      "parentUuid": "a1190866_b7536c73",
       "revId": "f072bbf221f8a5c623b62143b28d6d96f3257a06",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
