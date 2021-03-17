@@ -16,6 +16,24 @@
       "message": "Please add a bool and bool-vector cases.",
       "revId": "ffcc20e39f0ba37ebca12c834c02175124531c35",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f6ad8ce_7115d5e2",
+        "filename": "src/writer/msl/generator_impl_type_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-17T18:05:42Z",
+      "side": 1,
+      "message": "Bool isn\u0027t a storage type, is it?",
+      "parentUuid": "2fde1ee0_cb7513fa",
+      "revId": "ffcc20e39f0ba37ebca12c834c02175124531c35",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
