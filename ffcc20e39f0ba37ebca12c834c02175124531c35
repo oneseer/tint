@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fde1ee0_cb7513fa",
+        "filename": "src/writer/msl/generator_impl_type_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-17T18:04:37Z",
+      "side": 1,
+      "message": "Please add a bool and bool-vector cases.",
+      "revId": "ffcc20e39f0ba37ebca12c834c02175124531c35",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
