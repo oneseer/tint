@@ -16,6 +16,24 @@
       "message": "Can speed this up with \"--depth\u003d1 --shallow-submodules\"",
       "revId": "7108e976b6cbfc217691b9793f514bb0ba6ff3d8",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1854f8ca_01c45c94",
+        "filename": "kokoro/linux/docker.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-17T13:48:41Z",
+      "side": 1,
+      "message": "It\u0027s a local disk repo to local disk repo clone. Performance is negligible.",
+      "parentUuid": "130cc767_f9e8f035",
+      "revId": "7108e976b6cbfc217691b9793f514bb0ba6ff3d8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
