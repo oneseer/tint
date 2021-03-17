@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1331718_c8df13b0",
+        "filename": "test/test-all.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-03-17T14:48:59Z",
+      "side": 1,
+      "message": "nit: could you add a documenting comment stating what the script is intended to do? Something as simple \"Checks that all the .wgsl test files actually compile with tint\" from the CL description would work.",
+      "revId": "b7def265aa7daba2ebef6534d580938f913eb18e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
