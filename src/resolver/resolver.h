@@ -179,6 +179,8 @@ class Resolver {
   bool Constructor(ast::ConstructorExpression*);
   bool VectorConstructor(const type::Vector& vec_type,
                          const ast::ExpressionList& values);
+  bool MatrixConstructor(const type::Matrix& matrix_type,
+                         const ast::ExpressionList& values);
   bool Expression(ast::Expression*);
   bool Expressions(const ast::ExpressionList&);
   bool Function(ast::Function*);
