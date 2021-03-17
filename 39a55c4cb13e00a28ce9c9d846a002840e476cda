@@ -1,0 +1,130 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e3bed0c_d1c4b1a9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-17T18:02:07Z",
+      "side": 1,
+      "message": "Need to support bools, I think. That\u0027s because the layout is applied to all non-opaque types, including those not used for host-shared variables.",
+      "revId": "39a55c4cb13e00a28ce9c9d846a002840e476cda",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90365a86_b9289b12",
+        "filename": "src/writer/msl/generator_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2018,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-17T18:02:07Z",
+      "side": 1,
+      "message": "The leading underscore makes this a reserved identifier in C++14 (from which MSL derives).\nInstead, generate a name that is known to be different from all the other struct member names.\n\nI filed https://bugs.chromium.org/p/tint/issues/detail?id\u003d654 for followup.",
+      "range": {
+        "startLine": 2018,
+        "startChar": 20,
+        "endLine": 2018,
+        "endChar": 31
+      },
+      "revId": "39a55c4cb13e00a28ce9c9d846a002840e476cda",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9caf3809_30cab58c",
+        "filename": "src/writer/msl/generator_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2075,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-17T18:02:07Z",
+      "side": 1,
+      "message": "FYI:  MSL uses Clang, and Clang offers __attribute__((packed)).  \nThat\u0027s an escape valve for us if we really need it down the road.\nBut I expect we will not.",
+      "range": {
+        "startLine": 2075,
+        "startChar": 1,
+        "endLine": 2075,
+        "endChar": 40
+      },
+      "revId": "39a55c4cb13e00a28ce9c9d846a002840e476cda",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d9e76c9_3dfd5a9b",
+        "filename": "src/writer/msl/generator_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2202,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-17T18:02:07Z",
+      "side": 1,
+      "message": "Also need an answer for bool.  Since this is being called for non-opaque types that are not host-shareable.",
+      "range": {
+        "startLine": 2202,
+        "startChar": 32,
+        "endLine": 2202,
+        "endChar": 54
+      },
+      "revId": "39a55c4cb13e00a28ce9c9d846a002840e476cda",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43bfc593_b1016cf8",
+        "filename": "src/writer/msl/generator_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2213,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-17T18:02:07Z",
+      "side": 1,
+      "message": "If this is used for vector types that are not host-shareable, then we need an answer for vector-of-bool too.\n\nbool2  {2,2}\nbool3  {4,4}\nbool4  {4,4}",
+      "range": {
+        "startLine": 2213,
+        "startChar": 38,
+        "endLine": 2213,
+        "endChar": 62
+      },
+      "revId": "39a55c4cb13e00a28ce9c9d846a002840e476cda",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ecd1954a_5d72f600",
+        "filename": "src/writer/msl/generator_impl_type_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-17T18:02:07Z",
+      "side": 1,
+      "message": "Need test for bool, bool-vectors",
+      "revId": "39a55c4cb13e00a28ce9c9d846a002840e476cda",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
