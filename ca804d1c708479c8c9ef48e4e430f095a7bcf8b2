@@ -24,6 +24,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bc00262_af16b5f2",
+        "filename": "src/resolver/resolver_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 840,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-03-17T03:39:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c786f1c1_966e128e",
+      "range": {
+        "startLine": 839,
+        "startChar": 0,
+        "endLine": 840,
+        "endChar": 32
+      },
+      "revId": "ca804d1c708479c8c9ef48e4e430f095a7bcf8b2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bea4cc0c_0c0423e8",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-03-16T09:29:18Z",
       "side": 1,
       "message": "I think you need some Unwraps in here. Please can we have some tests for alias types?",
+      "range": {
+        "startLine": 132,
+        "startChar": 15,
+        "endLine": 132,
+        "endChar": 30
+      },
+      "revId": "ca804d1c708479c8c9ef48e4e430f095a7bcf8b2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b58a3fe_e29ba4b8",
+        "filename": "src/transform/spirv.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-03-17T03:39:39Z",
+      "side": 1,
+      "message": "Added tests and unwrapped the case below, though this particular doesn\u0027t need an unwrap since you cannot alias void.",
+      "parentUuid": "bea4cc0c_0c0423e8",
       "range": {
         "startLine": 132,
         "startChar": 15,
