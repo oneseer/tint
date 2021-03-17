@@ -34,6 +34,24 @@
       "parentUuid": "2fde1ee0_cb7513fa",
       "revId": "ffcc20e39f0ba37ebca12c834c02175124531c35",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3bdf75b_b61b4bc8",
+        "filename": "src/writer/msl/generator_impl_type_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-17T21:37:34Z",
+      "side": 1,
+      "message": "Bool is storable, but not host-shareable.\nSo it\u0027s not needed to check here, now that the parent CL only emits layout for host-sharable.",
+      "parentUuid": "3f6ad8ce_7115d5e2",
+      "revId": "ffcc20e39f0ba37ebca12c834c02175124531c35",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
