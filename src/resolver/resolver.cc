@@ -151,6 +151,11 @@ bool Resolver::ResolveInternal() {
         return false;
       }
     }
+
+    if (!ApplyStorageClassUsageToType(var->declared_storage_class(),
+                                      var->type())) {
+      return false;
+    }
   }
 
   if (!Functions(builder_->AST().Functions())) {
@@ -1078,18 +1083,18 @@ bool Resolver::VariableDeclStatement(const ast::VariableDeclStatement* stmt) {
   if (auto* ctor = stmt->variable()->constructor()) {
     if (!Expression(ctor)) {
       return false;
-  }
-  if (auto* sce = ctor->As<ast::ScalarConstructorExpression>()) {
-    auto* lhs_type = stmt->variable()->type()->UnwrapAliasIfNeeded();
-    auto* rhs_type = sce->literal()->type()->UnwrapAliasIfNeeded();
-
-    if (lhs_type != rhs_type) {
-      diagnostics_.add_error(
-          "constructor expression type does not match variable type",
-          stmt->source());
-      return false;
     }
-  }
+    if (auto* sce = ctor->As<ast::ScalarConstructorExpression>()) {
+      auto* lhs_type = stmt->variable()->type()->UnwrapAliasIfNeeded();
+      auto* rhs_type = sce->literal()->type()->UnwrapAliasIfNeeded();
+
+      if (lhs_type != rhs_type) {
+        diagnostics_.add_error(
+            "constructor expression type does not match variable type",
+            stmt->source());
+        return false;
+      }
+    }
   }
 
   auto* var = stmt->variable();
@@ -1109,6 +1114,10 @@ bool Resolver::VariableDeclStatement(const ast::VariableDeclStatement* stmt) {
       }
       info->storage_class = ast::StorageClass::kFunction;
     }
+  }
+
+  if (!ApplyStorageClassUsageToType(info->storage_class, var->type())) {
+    return false;
   }
 
   return true;
@@ -1223,9 +1232,9 @@ void Resolver::CreateSemanticNodes() const {
   for (auto it : struct_info_) {
     auto* str = it.first;
     auto* info = it.second;
-    builder_->Sem().Add(
-        str, builder_->create<semantic::Struct>(str, std::move(info->members),
-                                                info->align, info->size));
+    builder_->Sem().Add(str, builder_->create<semantic::Struct>(
+                                 str, std::move(info->members), info->align,
+                                 info->size, info->storage_class_usage));
   }
 }
 
@@ -1442,6 +1451,48 @@ Resolver::StructInfo* Resolver::Structure(type::Struct* str) {
   info->size = struct_size;
   struct_info_.emplace(str, info);
   return info;
+}
+
+bool Resolver::ApplyStorageClassUsageToType(ast::StorageClass sc,
+                                            type::Type* ty) {
+  ty = ty->UnwrapAliasIfNeeded();
+
+  bool used_for_storage =
+      sc == ast::StorageClass::kUniform || sc == ast::StorageClass::kStorage;
+
+  if (auto* str = ty->As<type::Struct>()) {
+    auto* info = Structure(str);
+    if (!info) {
+      return false;
+    }
+    if (info->storage_class_usage.count(sc)) {
+      return true;  // Already applied
+    }
+    info->storage_class_usage.emplace(sc);
+    for (auto* member : str->impl()->members()) {
+      // TODO(amaiorano): Determine what can be used in storage / uniform
+      // buffers
+      bool can_be_used_for_storage = true;
+      if (used_for_storage && !can_be_used_for_storage) {
+        std::stringstream err;
+        err << "Structure '" << str->FriendlyName(builder_->Symbols())
+            << "' is used by storage class " << sc
+            << " which contains a non-storable member type "
+            << member->type()->FriendlyName(builder_->Symbols());
+        diagnostics_.add_error(err.str(), member->source());
+        return false;
+      }
+      if (!ApplyStorageClassUsageToType(sc, member->type())) {
+        return false;
+      }
+    }
+  }
+
+  if (auto* arr = ty->As<type::Array>()) {
+    return ApplyStorageClassUsageToType(sc, arr->type());
+  }
+
+  return true;
 }
 
 template <typename F>

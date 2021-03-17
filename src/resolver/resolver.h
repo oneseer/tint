@@ -18,6 +18,7 @@
 #include <memory>
 #include <string>
 #include <unordered_map>
+#include <unordered_set>
 #include <vector>
 
 #include "src/intrinsic_table.h"
@@ -123,6 +124,7 @@ class Resolver {
     std::vector<semantic::StructMember*> members;
     uint32_t align = 0;
     uint32_t size = 0;
+    std::unordered_set<ast::StorageClass> storage_class_usage;
   };
 
   /// Structure holding semantic information about a block (i.e. scope), such as
@@ -214,6 +216,12 @@ class Resolver {
   /// @returns the StructInfo for the structure `str`, building it if it hasn't
   /// been constructed already. If an error is raised, nullptr is returned.
   StructInfo* Structure(type::Struct* str);
+
+  /// Records the storage class usage for the given type, and any transient
+  /// dependencies of the type. Validates that the type can be used for the
+  /// given storage class, erroring if it cannot.
+  /// @returns true on success, false on error
+  bool ApplyStorageClassUsageToType(ast::StorageClass, type::Type*);
 
   /// @param align the output default alignment in bytes for the type `ty`
   /// @param size the output default size in bytes for the type `ty`
