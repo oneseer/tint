@@ -200,50 +200,10 @@ bool Resolver::BlockStatement(const ast::BlockStatement* stmt) {
 
 bool Resolver::Statements(const ast::StatementList& stmts) {
   for (auto* stmt : stmts) {
-    if (auto* decl = stmt->As<ast::VariableDeclStatement>()) {
-      if (!VariableDeclStatement(decl)) {
-        return false;
-      }
-    }
-
-    if (!VariableStorageClass(stmt)) {
-      return false;
-    }
-
     if (!Statement(stmt)) {
       return false;
     }
   }
-  return true;
-}
-
-bool Resolver::VariableStorageClass(ast::Statement* stmt) {
-  auto* var_decl = stmt->As<ast::VariableDeclStatement>();
-  if (var_decl == nullptr) {
-    return true;
-  }
-
-  auto* var = var_decl->variable();
-
-  auto* info = CreateVariableInfo(var);
-  variable_to_info_.emplace(var, info);
-
-  // Nothing to do for const
-  if (var->is_const()) {
-    return true;
-  }
-
-  if (info->storage_class == ast::StorageClass::kFunction) {
-    return true;
-  }
-
-  if (info->storage_class != ast::StorageClass::kNone) {
-    diagnostics_.add_error("function variable has a non-function storage class",
-                           stmt->source());
-    return false;
-  }
-
-  info->storage_class = ast::StorageClass::kFunction;
   return true;
 }
 
@@ -336,10 +296,7 @@ bool Resolver::Statement(ast::Statement* stmt) {
     return true;
   }
   if (auto* v = stmt->As<ast::VariableDeclStatement>()) {
-    variable_stack_.set(v->variable()->symbol(),
-                        variable_to_info_.at(v->variable()));
-    current_block_->decls.push_back(v->variable());
-    return Expression(v->variable()->constructor());
+    return VariableDeclStatement(v);
   }
 
   diagnostics_.add_error(
@@ -1118,11 +1075,10 @@ bool Resolver::UnaryOp(ast::UnaryOpExpression* expr) {
 }
 
 bool Resolver::VariableDeclStatement(const ast::VariableDeclStatement* stmt) {
-  auto* ctor = stmt->variable()->constructor();
-  if (!ctor) {
-    return true;
+  if (auto* ctor = stmt->variable()->constructor()) {
+    if (!Expression(ctor)) {
+      return false;
   }
-
   if (auto* sce = ctor->As<ast::ScalarConstructorExpression>()) {
     auto* lhs_type = stmt->variable()->type()->UnwrapAliasIfNeeded();
     auto* rhs_type = sce->literal()->type()->UnwrapAliasIfNeeded();
@@ -1132,6 +1088,26 @@ bool Resolver::VariableDeclStatement(const ast::VariableDeclStatement* stmt) {
           "constructor expression type does not match variable type",
           stmt->source());
       return false;
+    }
+  }
+  }
+
+  auto* var = stmt->variable();
+
+  auto* info = CreateVariableInfo(var);
+  variable_to_info_.emplace(var, info);
+  variable_stack_.set(var->symbol(), info);
+  current_block_->decls.push_back(var);
+
+  if (!var->is_const()) {
+    if (info->storage_class != ast::StorageClass::kFunction) {
+      if (info->storage_class != ast::StorageClass::kNone) {
+        diagnostics_.add_error(
+            "function variable has a non-function storage class",
+            stmt->source());
+        return false;
+      }
+      info->storage_class = ast::StorageClass::kFunction;
     }
   }
 
