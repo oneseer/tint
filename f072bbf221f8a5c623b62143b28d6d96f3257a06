@@ -24,6 +24,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "40fb86dc_645c04db",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1087,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-17T21:39:52Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4cf289ce_5d6656c4",
+      "range": {
+        "startLine": 1087,
+        "startChar": 20,
+        "endLine": 1087,
+        "endChar": 64
+      },
+      "revId": "f072bbf221f8a5c623b62143b28d6d96f3257a06",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "19d25a99_e3972b5f",
@@ -37,6 +61,24 @@
       "writtenOn": "2021-03-17T21:29:23Z",
       "side": 1,
       "message": "Should accommodate module-scope variable declarations too.\nI see https://bugs.chromium.org/p/tint/issues/detail?id\u003d60 is \"Validate module scoped variables have a storage class\" which is close enough.\n\nNeed only an ack. No change requested.",
+      "revId": "f072bbf221f8a5c623b62143b28d6d96f3257a06",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d073252_47a2000d",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1111,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-17T21:39:52Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "19d25a99_e3972b5f",
       "revId": "f072bbf221f8a5c623b62143b28d6d96f3257a06",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -58,6 +100,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d32e59c1_a04ea1bd",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1460,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-17T21:39:52Z",
+      "side": 1,
+      "message": "Replaced with ast::IsHostSharable()",
+      "parentUuid": "2fd53d52_47e9ddcf",
+      "revId": "f072bbf221f8a5c623b62143b28d6d96f3257a06",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7a3b8e80_d4233ee0",
@@ -75,6 +135,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "97a2be79_cf7aa016",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1473,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-17T21:39:52Z",
+      "side": 1,
+      "message": "Not that I saw. One for Antonio.",
+      "parentUuid": "7a3b8e80_d4233ee0",
+      "revId": "f072bbf221f8a5c623b62143b28d6d96f3257a06",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4291ed61_e2c0c920",
@@ -88,6 +166,30 @@
       "writtenOn": "2021-03-17T21:29:23Z",
       "side": 1,
       "message": "Recommend:  \"which contains a member that is of host-shareable type: \"\n\nnit: Either fix now, or defer to later CL.",
+      "range": {
+        "startLine": 1480,
+        "startChar": 34,
+        "endLine": 1480,
+        "endChar": 46
+      },
+      "revId": "f072bbf221f8a5c623b62143b28d6d96f3257a06",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fa7d4e0_80a5d2b4",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1480,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-17T21:39:52Z",
+      "side": 1,
+      "message": "Done (non-host-sharable)",
+      "parentUuid": "4291ed61_e2c0c920",
       "range": {
         "startLine": 1480,
         "startChar": 34,
