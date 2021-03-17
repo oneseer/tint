@@ -304,6 +304,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a9fe85b1_d8f50d03",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1299,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-17T21:44:05Z",
+      "side": 1,
+      "message": "Yes, that\u0027s a good choice to switch focus.\n\nLet\u0027s hold off landing this.\nIt has a merge conflict now anyway.\n\nYou\u0027ve done the hard part:  Sorting out the algorithm. Thanks!",
+      "parentUuid": "b1697604_6b974a77",
+      "revId": "27dd16b5590af95a57c1afad7aa8fbd7df869b59",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "33729b49_ad4227b0",
         "filename": "src/writer/spirv/builder.cc",
         "patchSetId": 2
