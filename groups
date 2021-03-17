@@ -8,3 +8,5 @@ cria:project-tint-committers    	cria/project-tint-committers
 cria:project-tint-tryjobs-access	cria/project-tint-tryjobs-access
 cria:service-account-cq         	cria/service-account-cq
 global:Change-Owner             	Change Owner
+mdb:kokoro                      	mdb/kokoro
+mdb:kokoro-dedicated            	mdb/kokoro-dedicated
