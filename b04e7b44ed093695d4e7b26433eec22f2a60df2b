@@ -16,6 +16,29 @@
       "message": "Some minor changes since the last review. PTAL.",
       "revId": "b04e7b44ed093695d4e7b26433eec22f2a60df2b",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9cc5d23f_ba12df97",
+        "filename": "test/test-all.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-17T18:10:55Z",
+      "side": 1,
+      "message": ".... Right. This *disables* any early exit-on-error behaviour.",
+      "range": {
+        "startLine": 43,
+        "startChar": 3,
+        "endLine": 43,
+        "endChar": 10
+      },
+      "revId": "b04e7b44ed093695d4e7b26433eec22f2a60df2b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
