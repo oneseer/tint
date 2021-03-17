@@ -135,6 +135,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0d8dc83_f01bb701",
+        "filename": "src/writer/msl/generator_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2202,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-17T21:31:01Z",
+      "side": 1,
+      "message": "Updated so that this function is only ever called if the structure is used by variables of the kStorage or kUniform storage class.\nIf it is used by those storage classes, they must not contain bools as they\u0027re not host-sharable. This will be validated by the Resolver.",
+      "parentUuid": "8a6b2b99_f84109bc",
+      "range": {
+        "startLine": 2202,
+        "startChar": 32,
+        "endLine": 2202,
+        "endChar": 54
+      },
+      "revId": "39a55c4cb13e00a28ce9c9d846a002840e476cda",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c7d7d9f6_27541607",
@@ -148,6 +172,24 @@
       "writtenOn": "2021-03-17T18:06:00Z",
       "side": 1,
       "message": "Maybe worth an assert/TINT_UNIMPLEMENTED to check that these are the 32-bit types? I assuming we\u0027ll support f16 \"soon\", and having hard errors to catch those cases may help avoid some WTFs down the line.",
+      "revId": "39a55c4cb13e00a28ce9c9d846a002840e476cda",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f7acd2c_15fd69af",
+        "filename": "src/writer/msl/generator_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2205,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-17T21:31:01Z",
+      "side": 1,
+      "message": "Good idea. I\u0027ll instead just check for the I32 / U32 types.",
+      "parentUuid": "c7d7d9f6_27541607",
       "revId": "39a55c4cb13e00a28ce9c9d846a002840e476cda",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -175,6 +217,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f58a256_a3d64741",
+        "filename": "src/writer/msl/generator_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2213,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-17T21:31:01Z",
+      "side": 1,
+      "message": "Once validation is in place, this is unreachable.",
+      "parentUuid": "43bfc593_b1016cf8",
+      "range": {
+        "startLine": 2213,
+        "startChar": 38,
+        "endLine": 2213,
+        "endChar": 62
+      },
+      "revId": "39a55c4cb13e00a28ce9c9d846a002840e476cda",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ecd1954a_5d72f600",
@@ -188,6 +254,24 @@
       "writtenOn": "2021-03-17T18:02:07Z",
       "side": 1,
       "message": "Need test for bool, bool-vectors",
+      "revId": "39a55c4cb13e00a28ce9c9d846a002840e476cda",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98b67d7c_4e2a3702",
+        "filename": "src/writer/msl/generator_impl_type_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-17T21:31:01Z",
+      "side": 1,
+      "message": "Once validation is in place, this is unreachable.",
+      "parentUuid": "ecd1954a_5d72f600",
       "revId": "39a55c4cb13e00a28ce9c9d846a002840e476cda",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
