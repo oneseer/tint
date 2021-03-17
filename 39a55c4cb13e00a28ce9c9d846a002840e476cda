@@ -159,6 +159,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcd1abdf_d50271eb",
+        "filename": "src/writer/msl/generator_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2202,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-17T21:36:34Z",
+      "side": 1,
+      "message": "Ack\n\nThat\u0027s even nicer.  And unlocks the ability to only emit layout in SPIR-V for types that are actually used for buffers.",
+      "parentUuid": "8a6b2b99_f84109bc",
+      "range": {
+        "startLine": 2202,
+        "startChar": 32,
+        "endLine": 2202,
+        "endChar": 54
+      },
+      "revId": "39a55c4cb13e00a28ce9c9d846a002840e476cda",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c7d7d9f6_27541607",
@@ -190,6 +214,24 @@
       "side": 1,
       "message": "Good idea. I\u0027ll instead just check for the I32 / U32 types.",
       "parentUuid": "c7d7d9f6_27541607",
+      "revId": "39a55c4cb13e00a28ce9c9d846a002840e476cda",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "edba2e2b_d3e36af5",
+        "filename": "src/writer/msl/generator_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2205,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-17T21:36:34Z",
+      "side": 1,
+      "message": "and f32",
+      "parentUuid": "7f7acd2c_15fd69af",
       "revId": "39a55c4cb13e00a28ce9c9d846a002840e476cda",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
