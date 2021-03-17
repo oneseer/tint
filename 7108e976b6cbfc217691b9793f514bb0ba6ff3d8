@@ -52,6 +52,24 @@
       "parentUuid": "1854f8ca_01c45c94",
       "revId": "7108e976b6cbfc217691b9793f514bb0ba6ff3d8",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f7e4ad3_ce13d0fe",
+        "filename": "kokoro/linux/docker.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-17T13:57:31Z",
+      "side": 1,
+      "message": "\u003e if Kokoro already makes sure to shallow clone\n\nI don\u0027t think it does. Anyway, let\u0027s land as is, and then we can look at optimizations if necessary.",
+      "parentUuid": "fddc6203_861621d5",
+      "revId": "7108e976b6cbfc217691b9793f514bb0ba6ff3d8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
