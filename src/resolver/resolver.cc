@@ -611,7 +611,9 @@ bool Resolver::Constructor(ast::ConstructorExpression* expr) {
     if (auto* vec_type = type_ctor->type()->As<type::Vector>()) {
       return VectorConstructor(*vec_type, type_ctor->values());
     }
-    // TODO(crbug.com/tint/633): Validate matrix constructor
+    if (auto* mat_type = type_ctor->type()->As<type::Matrix>()) {
+      return MatrixConstructor(*mat_type, type_ctor->values());
+    }
     // TODO(crbug.com/tint/634): Validate array constructor
   } else if (auto* scalar_ctor = expr->As<ast::ScalarConstructorExpression>()) {
     SetType(expr, scalar_ctor->literal()->type());
@@ -689,6 +691,48 @@ bool Resolver::VectorConstructor(const type::Vector& vec_type,
         src);
     return false;
   }
+  return true;
+}
+
+bool Resolver::MatrixConstructor(const type::Matrix& matrix_type,
+                                 const ast::ExpressionList& values) {
+  // Zero Value expression
+  if (values.empty()) {
+    return true;
+  }
+
+  if (matrix_type.columns() != values.size()) {
+    const Source& values_start = values[0]->source();
+    const Source& values_end = values[values.size() - 1]->source();
+    const Source src(
+        Source::Range(values_start.range.begin, values_end.range.end),
+        values_start.file_path, values_start.file_content);
+    diagnostics_.add_error(
+        "expected " + std::to_string(matrix_type.columns()) +
+            " arguments in '" + matrix_type.FriendlyName(builder_->Symbols()) +
+            "' constructor, found " + std::to_string(values.size()),
+        src);
+    return false;
+  }
+
+  type::Type* elem_type = matrix_type.type()->UnwrapAll();
+  for (auto* value : values) {
+    type::Type* value_type = TypeOf(value)->UnwrapAll();
+    auto* value_vec = value_type->As<type::Vector>();
+
+    if (!value_vec || value_vec->size() != matrix_type.rows() ||
+        elem_type != value_vec->type()->UnwrapAll()) {
+      diagnostics_.add_error(
+          "expected argument type 'vec" + std::to_string(matrix_type.rows()) +
+              "<" + elem_type->FriendlyName(builder_->Symbols()) + ">' in '" +
+              matrix_type.FriendlyName(builder_->Symbols()) +
+              "' constructor, found '" +
+              value_type->FriendlyName(builder_->Symbols()) + "'",
+          value->source());
+      return false;
+    }
+  }
+
   return true;
 }
 
