@@ -39,6 +39,30 @@
       },
       "revId": "3cb2b0b84d01d45ae035b00b87ede9a86b3e4fd5",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c8527f5_5662fae3",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1251,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-17T21:16:10Z",
+      "side": 1,
+      "message": "CreateSemanticNodes() (this function) is the last thing to be called for Resolver::Resolve().",
+      "parentUuid": "a7128c22_2518765b",
+      "range": {
+        "startLine": 1251,
+        "startChar": 53,
+        "endLine": 1251,
+        "endChar": 77
+      },
+      "revId": "3cb2b0b84d01d45ae035b00b87ede9a86b3e4fd5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
