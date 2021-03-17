@@ -17,8 +17,10 @@
 
 #include <stdint.h>
 
+#include <unordered_set>
 #include <vector>
 
+#include "src/ast/storage_class.h"
 #include "src/semantic/node.h"
 
 namespace tint {
@@ -46,10 +48,12 @@ class Struct : public Castable<Struct, Node> {
   /// @param members the structure members
   /// @param align the byte alignment of the structure
   /// @param size the byte size of the structure
+  /// @param storage_class_usage a set of all the storage class usages
   Struct(type::Struct* type,
          StructMemberList members,
          uint32_t align,
-         uint32_t size);
+         uint32_t size,
+         std::unordered_set<ast::StorageClass> storage_class_usage);
 
   /// Destructor
   ~Struct() override;
@@ -72,11 +76,23 @@ class Struct : public Castable<Struct, Node> {
   /// decoration.
   uint32_t Size() const { return size_; }
 
+  /// @returns the set of storage class uses of this structure
+  const std::unordered_set<ast::StorageClass>& StorageClassUsage() const {
+    return storage_class_usage_;
+  }
+
+  /// @param usage the ast::StorageClass usage type to query
+  /// @returns true iff this structure has been used as the given storage class
+  bool UsedAs(ast::StorageClass usage) const {
+    return storage_class_usage_.count(usage) > 0;
+  }
+
  private:
   type::Struct* const type_;
   StructMemberList const members_;
   uint32_t const align_;
   uint32_t const size_;
+  std::unordered_set<ast::StorageClass> const storage_class_usage_;
 };
 
 /// StructMember holds the semantic information for structure members.
