@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30a8f3a7_8585aac3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-03-17T17:57:46Z",
+      "side": 1,
+      "message": "Overall lgtm, there probably should be inspector tests added to check that |size_no_padding| is doing what we expect.",
+      "revId": "8f77dc49f9d8e3be8f3ec1bfc3c672ada480b5ae",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
