@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "c40cabc1_7d2b3a9f",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 615,
+      "author": {
+        "id": 1002271
+      },
+      "writtenOn": "2021-03-17T17:58:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be17e4d6_f22d4e1d",
+      "range": {
+        "startLine": 615,
+        "startChar": 31,
+        "endLine": 615,
+        "endChar": 32
+      },
+      "revId": "b72e957d1aa7c8b3ad62fb19b214cd68d83fbfe4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "067975f2_c0585ea8",
         "filename": "src/resolver/resolver.cc",
         "patchSetId": 2
@@ -70,6 +94,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "79ab3e24_d930e736",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 712,
+      "author": {
+        "id": 1002271
+      },
+      "writtenOn": "2021-03-17T17:58:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66c21dbd_95ef4dbf",
+      "range": {
+        "startLine": 712,
+        "startChar": 14,
+        "endLine": 712,
+        "endChar": 23
+      },
+      "revId": "b72e957d1aa7c8b3ad62fb19b214cd68d83fbfe4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f9ea367f_46b87770",
@@ -83,6 +131,30 @@
       "writtenOn": "2021-03-17T09:45:53Z",
       "side": 1,
       "message": "`34 + i*2` would also test the Source span logic (here and below)",
+      "range": {
+        "startLine": 1694,
+        "startChar": 20,
+        "endLine": 1694,
+        "endChar": 22
+      },
+      "revId": "b72e957d1aa7c8b3ad62fb19b214cd68d83fbfe4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f50129fe_bc830f08",
+        "filename": "src/resolver/validation_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1694,
+      "author": {
+        "id": 1002271
+      },
+      "writtenOn": "2021-03-17T17:58:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9ea367f_46b87770",
       "range": {
         "startLine": 1694,
         "startChar": 20,
@@ -116,6 +188,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "47a96129_1f261a68",
+        "filename": "src/resolver/validation_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1698,
+      "author": {
+        "id": 1002271
+      },
+      "writtenOn": "2021-03-17T17:58:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fce90bfe_3a3ad285",
+      "range": {
+        "startLine": 1698,
+        "startChar": 6,
+        "endLine": 1698,
+        "endChar": 23
+      },
+      "revId": "b72e957d1aa7c8b3ad62fb19b214cd68d83fbfe4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3174c795_29b53b80",
@@ -129,6 +225,30 @@
       "writtenOn": "2021-03-17T09:45:53Z",
       "side": 1,
       "message": "Weren\u0027t designated initializers introduced in C++20?\nTint is C++14.",
+      "range": {
+        "startLine": 2005,
+        "startChar": 37,
+        "endLine": 2005,
+        "endChar": 42
+      },
+      "revId": "b72e957d1aa7c8b3ad62fb19b214cd68d83fbfe4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f37efc07_542ee7cb",
+        "filename": "src/resolver/validation_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2005,
+      "author": {
+        "id": 1002271
+      },
+      "writtenOn": "2021-03-17T17:58:33Z",
+      "side": 1,
+      "message": "Yes, this wasn\u0027t standardized until C++20 and I think what I have here works because gcc and clang have both supported this via extensions since C++11. I\u0027ll fix this and make it compliant to avoid any potential toolchain issues.",
+      "parentUuid": "3174c795_29b53b80",
       "range": {
         "startLine": 2005,
         "startChar": 37,
