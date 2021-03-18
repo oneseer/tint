@@ -70,6 +70,41 @@
       "parentUuid": "5a6df121_96b705e1",
       "revId": "c52601fca2002188ba9be4d34b8745f8c696e109",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9088afee_324ea6db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-18T18:05:17Z",
+      "side": 1,
+      "message": "Abandoning this.  Don\u0027t upgrade doxygen until the spurious warning is no longer issued.\n",
+      "revId": "c52601fca2002188ba9be4d34b8745f8c696e109",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c6e519d_3184732b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-18T18:05:17Z",
+      "side": 1,
+      "message": "Ok. I\u0027ll abandon this.\nI found https://github.com/doxygen/doxygen/issues/7727 which is the fix in 1.8.19 https://www.doxygen.nl/manual/changelog.html \n\nBut looks like there was a regression.",
+      "parentUuid": "7a0689c2_c356b20a",
+      "revId": "c52601fca2002188ba9be4d34b8745f8c696e109",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
