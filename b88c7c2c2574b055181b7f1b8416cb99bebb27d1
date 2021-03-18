@@ -18,6 +18,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "23b9de68_d2a73663",
+        "filename": "src/resolver/host_sharable_validation_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-03-18T17:02:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2803646_d7804ad8",
+      "revId": "b88c7c2c2574b055181b7f1b8416cb99bebb27d1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5fcc47c9_7d48a2da",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-03-18T16:39:42Z",
       "side": 1,
       "message": "Need a test for vector-of-bool.  That should be rejected.",
+      "revId": "b88c7c2c2574b055181b7f1b8416cb99bebb27d1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c4310d2_98f8b83f",
+        "filename": "src/resolver/is_host_sharable_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-03-18T17:02:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5fcc47c9_7d48a2da",
       "revId": "b88c7c2c2574b055181b7f1b8416cb99bebb27d1",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -52,6 +88,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "34c36113_9cc2b3b6",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-03-18T17:02:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "376b3361_2cad8605",
+      "revId": "b88c7c2c2574b055181b7f1b8416cb99bebb27d1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d68db7f6_5779a62e",
@@ -69,6 +123,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "34e5c39f_89c7dd39",
+        "filename": "src/resolver/resolver.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-03-18T17:02:24Z",
+      "side": 1,
+      "message": "https://dawn-review.googlesource.com/c/tint/+/45283\nDone as a followup change to keep the diffs down.",
+      "parentUuid": "d68db7f6_5779a62e",
+      "revId": "b88c7c2c2574b055181b7f1b8416cb99bebb27d1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "030da41c_f7ab03e8",
@@ -82,6 +154,24 @@
       "writtenOn": "2021-03-18T16:39:42Z",
       "side": 1,
       "message": "nit: missing doxygen comments\n\nRecommend fixing this later, as this file has many other cases of missing doxygen comments.",
+      "revId": "b88c7c2c2574b055181b7f1b8416cb99bebb27d1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a422cdf3_8fa0942b",
+        "filename": "src/resolver/resolver.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-03-18T17:02:24Z",
+      "side": 1,
+      "message": "Doxygen doesn\u0027t actually look at private members. Added as it isn\u0027t really obvious what \u0027usage\u0027 means in this case.",
+      "parentUuid": "030da41c_f7ab03e8",
       "revId": "b88c7c2c2574b055181b7f1b8416cb99bebb27d1",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
