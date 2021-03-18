@@ -96,8 +96,9 @@ INSTANTIATE_TEST_SUITE_P(
         IntrinsicData{"sign", IntrinsicType::kSign},
         IntrinsicData{"sin", IntrinsicType::kSin},
         IntrinsicData{"sinh", IntrinsicType::kSinh},
-        IntrinsicData{"smoothStep", IntrinsicType::kSmoothStep},
+        IntrinsicData{"storageBarrier", IntrinsicType::kStorageBarrier},
         IntrinsicData{"sqrt", IntrinsicType::kSqrt},
+        IntrinsicData{"smoothStep", IntrinsicType::kSmoothStep},
         IntrinsicData{"step", IntrinsicType::kStep},
         IntrinsicData{"tan", IntrinsicType::kTan},
         IntrinsicData{"tanh", IntrinsicType::kTanh},
@@ -112,7 +113,13 @@ INSTANTIATE_TEST_SUITE_P(
                       IntrinsicType::kTextureSampleCompare},
         IntrinsicData{"textureSampleGrad", IntrinsicType::kTextureSampleGrad},
         IntrinsicData{"textureSampleLevel", IntrinsicType::kTextureSampleLevel},
-        IntrinsicData{"trunc", IntrinsicType::kTrunc}));
+        IntrinsicData{"trunc", IntrinsicType::kTrunc},
+        IntrinsicData{"unpack2x16float", IntrinsicType::kUnpack2x16Float},
+        IntrinsicData{"unpack2x16snorm", IntrinsicType::kUnpack2x16Snorm},
+        IntrinsicData{"unpack2x16unorm", IntrinsicType::kUnpack2x16Unorm},
+        IntrinsicData{"unpack4x8snorm", IntrinsicType::kUnpack4x8Snorm},
+        IntrinsicData{"unpack4x8unorm", IntrinsicType::kUnpack4x8Unorm},
+        IntrinsicData{"workgroupBarrier", IntrinsicType::kWorkgroupBarrier}));
 
 TEST_F(IntrinsicTypeTest, ParseNoMatch) {
   EXPECT_EQ(ParseIntrinsicType("not_intrinsic"), IntrinsicType::kNone);
