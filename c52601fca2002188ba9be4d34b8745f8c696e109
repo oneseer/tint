@@ -34,6 +34,24 @@
       "parentUuid": "5495bd02_7fceb570",
       "revId": "c52601fca2002188ba9be4d34b8745f8c696e109",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a6df121_96b705e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-18T17:29:39Z",
+      "side": 1,
+      "message": "And now I have to remember where I tried this....\n\nOk, this is what I get with 1.9.1:\n\n[4/437] Generating API documentation\nwarning: Tag \u0027COLS_IN_ALPHA_INDEX\u0027 at line 1087 of file \u0027/build/tint/Doxyfile\u0027 has become obsolete.\n         To avoid this warning please remove this line from your configuration file or upgrade it using \"doxygen -u\"\nsrc/type/access_control_type.cc:24: warning: no matching file member found for \ntint::type::AccessControl::AccessControl(ast::AccessControl access, Type *subtype)\nPossible candidates:\nsrc/ast/access_control.h \n\nsrc/type/access_control_type.cc:30: warning: no matching file member found for \ntint::type::AccessControl::AccessControl(AccessControl \u0026\u0026)\nPossible candidates:\nsrc/ast/access_control.h \n\nsrc/type/access_control_type.cc:32: warning: documented symbol \u0027tint::type::AccessControl::~AccessControl\u0027 was not declared or defined.\nsrc/type/access_control_type.cc:34: warning: documented symbol \u0027std::string tint::type::AccessControl::type_name\u0027 was not declared or defined.\nsrc/type/access_control_type.cc:50: warning: documented symbol \u0027std::string tint::type::AccessControl::FriendlyName\u0027 was not declared or defined.\n\n\nI fiddle with the source for about 10 minutes and couldn\u0027t make these problems go away.  So maybe it\u0027s that 1.9.1 is bad and we should abandon this.\nI\u0027m fine with that.",
+      "parentUuid": "05179315_58dcf083",
+      "revId": "c52601fca2002188ba9be4d34b8745f8c696e109",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
