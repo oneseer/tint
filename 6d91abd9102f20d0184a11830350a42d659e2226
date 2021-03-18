@@ -39,6 +39,30 @@
       },
       "revId": "6d91abd9102f20d0184a11830350a42d659e2226",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e16e2710_0433fe59",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-18T17:58:00Z",
+      "side": 1,
+      "message": "Good catch. Done.",
+      "parentUuid": "815d5780_3fb03b60",
+      "range": {
+        "startLine": 142,
+        "startChar": 12,
+        "endLine": 142,
+        "endChar": 15
+      },
+      "revId": "6d91abd9102f20d0184a11830350a42d659e2226",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
