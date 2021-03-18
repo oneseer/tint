@@ -16,6 +16,24 @@
       "message": "I expect access control only to appear on block-decorated struct, or a storage texture type.\n\nBut that\u0027s an ambiguity in the spec, I suppose.\n\nBasically, I\u0027m unhappy about how attributes combine with types. I think the spec is handwaving a little too much for my taste.\nI filed spec issue https://github.com/gpuweb/gpuweb/issues/1534\n\nNo problem with this CL.",
       "revId": "d2dab8c6a7748b3774b91fc4fe1ddd11f2260e6c",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "448ffd58_aa32b36a",
+        "filename": "src/resolver/is_storeable_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-18T16:30:30Z",
+      "side": 1,
+      "message": "Ack. I agree with everything you\u0027ve said, but this at least keeps things symmetrical with IsHostSharable in the next set of changes.",
+      "parentUuid": "8e669c69_33a7989e",
+      "revId": "d2dab8c6a7748b3774b91fc4fe1ddd11f2260e6c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
