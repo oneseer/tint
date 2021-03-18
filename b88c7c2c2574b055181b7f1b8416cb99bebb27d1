@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2803646_d7804ad8",
+        "filename": "src/resolver/host_sharable_validation_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-18T16:39:42Z",
+      "side": 1,
+      "message": "Bonus:  a case that passes?\n\nNeed test case for vector-of bool.",
+      "revId": "b88c7c2c2574b055181b7f1b8416cb99bebb27d1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fcc47c9_7d48a2da",
+        "filename": "src/resolver/is_host_sharable_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-18T16:39:42Z",
+      "side": 1,
+      "message": "Need a test for vector-of-bool.  That should be rejected.",
+      "revId": "b88c7c2c2574b055181b7f1b8416cb99bebb27d1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "376b3361_2cad8605",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-18T16:39:42Z",
+      "side": 1,
+      "message": "The vector is host-shareable only if its component type is host-sharable.\n\nThis lets through vec2\u003cbool\u003e when it should not.",
+      "revId": "b88c7c2c2574b055181b7f1b8416cb99bebb27d1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d68db7f6_5779a62e",
+        "filename": "src/resolver/resolver.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-18T16:39:42Z",
+      "side": 1,
+      "message": "nit: Spelling for the \"shareable\" part of \"IsHostShareable\". \n\nI filed crbug.com/tint/660 for fixing the remaining cases in the Tint codebase.",
+      "revId": "b88c7c2c2574b055181b7f1b8416cb99bebb27d1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "030da41c_f7ab03e8",
+        "filename": "src/resolver/resolver.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-18T16:39:42Z",
+      "side": 1,
+      "message": "nit: missing doxygen comments\n\nRecommend fixing this later, as this file has many other cases of missing doxygen comments.",
+      "revId": "b88c7c2c2574b055181b7f1b8416cb99bebb27d1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
