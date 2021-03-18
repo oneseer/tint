@@ -467,6 +467,7 @@ if(${TINT_BUILD_TESTS})
     inspector/inspector_test.cc
     intrinsic_table_test.cc
     program_test.cc
+    resolver/assignment_validation_test.cc
     resolver/host_shareable_validation_test.cc
     resolver/intrinsic_test.cc
     resolver/is_host_shareable_test.cc
