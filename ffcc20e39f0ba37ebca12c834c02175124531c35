@@ -52,6 +52,24 @@
       "parentUuid": "3f6ad8ce_7115d5e2",
       "revId": "ffcc20e39f0ba37ebca12c834c02175124531c35",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0f2972f_7718eaaf",
+        "filename": "src/writer/msl/generator_impl_type_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-03-18T09:37:31Z",
+      "side": 1,
+      "message": "Yup, thanks. I appeared to have got \u0027storable\u0027 mixed with host-shareable yesterday.\nNeed to get better with my terminology.",
+      "parentUuid": "f3bdf75b_b61b4bc8",
+      "revId": "ffcc20e39f0ba37ebca12c834c02175124531c35",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
