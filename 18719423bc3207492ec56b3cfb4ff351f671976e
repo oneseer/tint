@@ -24,6 +24,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a618d862_65bbc7ec",
+        "filename": "src/inspector/inspector_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-03-18T13:36:34Z",
+      "side": 1,
+      "message": "It shouldn\u0027t be dubious. Basically, the rule is that we need a [[block]] attribute on a struct if it contains a dynamically sized array. These must be the last member (hence the back() call), and have a size of 0 for dynamically sized. I was actually quite pleased that I could use the new predicate form of Is\u003c\u003e 😊\n\nI\u0027ve added a StructRequiresBlockAttribute helper that should make this clearer. Note that MakeUniformBufferType() passes in \u0027true\u0027 to MakeStructType, so determining this value in MakeStorageBufferTypes() makes sense to me.\n\nWe could also add another bool arg, as you suggest, but then I wonder how much clearer that is for us in the code that calls it. We need to pass \u0027true\u0027 when the last arg is a 0-sized array.",
+      "parentUuid": "c67858c6_b133df05",
+      "range": {
+        "startLine": 234,
+        "startChar": 4,
+        "endLine": 235,
+        "endChar": 54
+      },
+      "revId": "18719423bc3207492ec56b3cfb4ff351f671976e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4cb8c55f_06b562a7",
@@ -41,6 +65,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcf00d36_d2d0a1a8",
+        "filename": "src/resolver/decoration_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-03-18T13:36:34Z",
+      "side": 1,
+      "message": "I think it\u0027s fine, we can move all resolver decoration tests to this file, both validation and non-validation.",
+      "parentUuid": "4cb8c55f_06b562a7",
+      "revId": "18719423bc3207492ec56b3cfb4ff351f671976e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8fc3027f_6eb7d64b",
@@ -54,6 +96,30 @@
       "writtenOn": "2021-03-17T21:45:53Z",
       "side": 1,
       "message": "Please can we prefix all Resolver tests with Resolver?\nJust helps identify what subsystem we\u0027re in when looking through the test lists.",
+      "range": {
+        "startLine": 90,
+        "startChar": 7,
+        "endLine": 90,
+        "endChar": 12
+      },
+      "revId": "18719423bc3207492ec56b3cfb4ff351f671976e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34805b70_95ff5b4c",
+        "filename": "src/resolver/decoration_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-03-18T13:36:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8fc3027f_6eb7d64b",
       "range": {
         "startLine": 90,
         "startChar": 7,
