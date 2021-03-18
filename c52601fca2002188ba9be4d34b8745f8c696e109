@@ -52,6 +52,24 @@
       "parentUuid": "05179315_58dcf083",
       "revId": "c52601fca2002188ba9be4d34b8745f8c696e109",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a0689c2_c356b20a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-03-18T17:30:54Z",
+      "side": 1,
+      "message": "Yes, those AccessControl warnings were the same ones I fought with, version by version, until I finally got to 1.8.18.",
+      "parentUuid": "5a6df121_96b705e1",
+      "revId": "c52601fca2002188ba9be4d34b8745f8c696e109",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
