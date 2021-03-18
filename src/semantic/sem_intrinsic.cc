@@ -329,6 +329,8 @@ const char* str(IntrinsicType i) {
       return "sqrt";
     case IntrinsicType::kStep:
       return "step";
+    case IntrinsicType::kStorageBarrier:
+      return "storageBarrier";
     case IntrinsicType::kTan:
       return "tan";
     case IntrinsicType::kTanh:
@@ -357,16 +359,18 @@ const char* str(IntrinsicType i) {
       return "textureStore";
     case IntrinsicType::kTrunc:
       return "trunc";
-    case IntrinsicType::kUnpack4x8Snorm:
-      return "unpack4x8snorm";
-    case IntrinsicType::kUnpack4x8Unorm:
-      return "unpack4x8unorm";
-    case IntrinsicType::kUnpack2x16Snorm:
-      return "unpack2x16snorm";
-    case IntrinsicType::kUnpack2x16Unorm:
-      return "unpack2x16unorm";
     case IntrinsicType::kUnpack2x16Float:
-      return "unpack2x16float";
+      return "unpack2x16Float";
+    case IntrinsicType::kUnpack2x16Snorm:
+      return "unpack2x16Snorm";
+    case IntrinsicType::kUnpack2x16Unorm:
+      return "unpack2x16Unorm";
+    case IntrinsicType::kUnpack4x8Snorm:
+      return "unpack4x8Snorm";
+    case IntrinsicType::kUnpack4x8Unorm:
+      return "unpack4x8Unorm";
+    case IntrinsicType::kWorkgroupBarrier:
+      return "workgroupBarrier";
   }
   return "<unknown>";
 }

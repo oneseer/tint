@@ -105,6 +105,8 @@ ast::CallExpression* GenerateCall(IntrinsicType intrinsic,
     case IntrinsicType::kReflect:
     case IntrinsicType::kStep:
       return builder->Call(str.str(), "f2", "f2");
+    case IntrinsicType::kStorageBarrier:
+      return builder->Call(str.str());
     case IntrinsicType::kCross:
       return builder->Call(str.str(), "f3", "f3");
     case IntrinsicType::kFma:
@@ -152,6 +154,8 @@ ast::CallExpression* GenerateCall(IntrinsicType intrinsic,
     case IntrinsicType::kUnpack2x16Snorm:
     case IntrinsicType::kUnpack2x16Unorm:
       return builder->Call(str.str(), "u1");
+    case IntrinsicType::kWorkgroupBarrier:
+      return builder->Call(str.str());
     default:
       break;
   }
