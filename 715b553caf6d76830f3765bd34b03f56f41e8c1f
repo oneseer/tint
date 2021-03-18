@@ -1,0 +1,129 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4728bfa_34392265",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-18T17:03:56Z",
+      "side": 1,
+      "message": "Should compare the store type of the LHS to the unwrapAll of the RHS.\n\nI updated the text of crbug.com/tint/659 with the more precise rule.",
+      "revId": "715b553caf6d76830f3765bd34b03f56f41e8c1f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fee8f333_24868eef",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-18T17:03:56Z",
+      "side": 1,
+      "message": "That\u0027s not quite right.  See comment above.",
+      "revId": "715b553caf6d76830f3765bd34b03f56f41e8c1f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab7fe8c7_6b80b6c3",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-18T17:03:56Z",
+      "side": 1,
+      "message": "Recommend wording:\n\ncannot assign a value of type ... to a variable storing type ....",
+      "revId": "715b553caf6d76830f3765bd34b03f56f41e8c1f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4698082_d53016d2",
+        "filename": "src/resolver/resolver.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-18T17:03:56Z",
+      "side": 1,
+      "message": "Technically, it\u0027s the *store type* of the type of the object on the LHS.\n\nThis holds both with current rules as described more fully in https://github.com/gpuweb/gpuweb/pull/1368  \nand with the coming \"ref/ptr\" split.",
+      "range": {
+        "startLine": 80,
+        "startChar": 32,
+        "endLine": 80,
+        "endChar": 43
+      },
+      "revId": "715b553caf6d76830f3765bd34b03f56f41e8c1f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1360736b_a7ab5050",
+        "filename": "src/resolver/resolver.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-18T17:03:56Z",
+      "side": 1,
+      "message": "Prefer IsValidAssignment.\n\nThe police won\u0027t come after you for violating the rule. :-)",
+      "revId": "715b553caf6d76830f3765bd34b03f56f41e8c1f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cd3ca26_f6d3b4c6",
+        "filename": "src/resolver/validation_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-18T17:03:56Z",
+      "side": 1,
+      "message": "Recommend wording:\n\nvariable storing type \u0027i32\u0027 ....",
+      "revId": "715b553caf6d76830f3765bd34b03f56f41e8c1f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c2344c8_3362bc98",
+        "filename": "src/validator/validator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 542,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-18T17:03:56Z",
+      "side": 1,
+      "message": "I\u0027m tempted to suggest leave a comment saying LHS/RHS type validation is done in the resolver.\nYour choice here.",
+      "revId": "715b553caf6d76830f3765bd34b03f56f41e8c1f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}

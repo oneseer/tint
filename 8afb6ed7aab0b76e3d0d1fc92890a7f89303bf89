@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a465e463_3c9be1c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-18T17:03:56Z",
+      "side": 1,
+      "message": "Please update naming and message wording as suggested.\n\nAs for the details of the LHS/RHS type matching check, I\u0027m satisifed that this is closer to reality, and that further fixes are traced in crbug.com/tint/659.\n\nSo we can land this when wording/spelling have been updated.",
+      "revId": "8afb6ed7aab0b76e3d0d1fc92890a7f89303bf89",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
