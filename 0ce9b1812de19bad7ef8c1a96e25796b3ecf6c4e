@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24da7ed7_374f93e2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-03-18T23:45:46Z",
+      "side": 1,
+      "message": "\u003e Patch Set 1: -Code-Review\n\u003e \n\u003e This change is ready for review.\n\nIgnore the accidental Code Review + 2 button click 😎",
+      "revId": "0ce9b1812de19bad7ef8c1a96e25796b3ecf6c4e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
