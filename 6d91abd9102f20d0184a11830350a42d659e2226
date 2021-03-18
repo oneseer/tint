@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4313503_5e1ada09",
+        "filename": "src/resolver/host_sharable_validation_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-18T17:25:48Z",
+      "side": 1,
+      "message": "Nice.  I hadn\u0027t noticed this level of detail before. This is fantastic.",
+      "revId": "6d91abd9102f20d0184a11830350a42d659e2226",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "815d5780_3fb03b60",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-18T17:25:48Z",
+      "side": 1,
+      "message": "nit: suggest \"mat\" instead",
+      "range": {
+        "startLine": 142,
+        "startChar": 12,
+        "endLine": 142,
+        "endChar": 15
+      },
+      "revId": "6d91abd9102f20d0184a11830350a42d659e2226",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
