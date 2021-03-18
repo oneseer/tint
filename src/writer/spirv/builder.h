@@ -358,6 +358,15 @@ class Builder {
                                 const semantic::Intrinsic* intrinsic,
                                 spirv::Operand result_type,
                                 spirv::Operand result_id);
+  /// Generates a control barrier statement.
+  /// @param intrinsic the semantic information for the barrier intrinsic
+  /// @param result_type result type operand of the barrier instruction
+  /// @param result_id result identifier operand of the barrier instruction
+  /// parameters
+  /// @returns true on success
+  bool GenerateControlBarrierIntrinsic(const semantic::Intrinsic* intrinsic,
+                                       Operand result_type,
+                                       Operand result_id);
   /// Generates a sampled image
   /// @param texture_type the texture type
   /// @param texture_operand the texture operand
