@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "65cbcc44_2b354676",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-03-18T18:56:26Z",
+      "side": 1,
+      "message": "It\u0027s not entirely clear to me what the fundamental difference is in what you\u0027re asking for and what\u0027s currently implemented.\nI think there\u0027s a bit of confusion that in this implementation the lhs is already the dereferenced type (the store type). The RHS is the expression type (possibly non-dereferenced), which is a bit weird.\n\nI\u0027ve added a comment that this definitely needs more work once pointers are pinned down.",
+      "parentUuid": "b4728bfa_34392265",
+      "revId": "715b553caf6d76830f3765bd34b03f56f41e8c1f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fee8f333_24868eef",
         "filename": "src/resolver/resolver.cc",
         "patchSetId": 2
@@ -31,6 +49,24 @@
       "writtenOn": "2021-03-18T17:03:56Z",
       "side": 1,
       "message": "That\u0027s not quite right.  See comment above.",
+      "revId": "715b553caf6d76830f3765bd34b03f56f41e8c1f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43d4d7b3_54371ce3",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-03-18T18:56:26Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "fee8f333_24868eef",
       "revId": "715b553caf6d76830f3765bd34b03f56f41e8c1f",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -48,6 +84,24 @@
       "writtenOn": "2021-03-18T17:03:56Z",
       "side": 1,
       "message": "Recommend wording:\n\ncannot assign a value of type ... to a variable storing type ....",
+      "revId": "715b553caf6d76830f3765bd34b03f56f41e8c1f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e6f18f2_ef06e1d8",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-03-18T18:56:26Z",
+      "side": 1,
+      "message": "Gone with \"to a variable of type\" as \"storing type\" sounds at least to me like the variable can hold a type value.",
+      "parentUuid": "ab7fe8c7_6b80b6c3",
       "revId": "715b553caf6d76830f3765bd34b03f56f41e8c1f",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -75,6 +129,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7428c3d8_6c72b77d",
+        "filename": "src/resolver/resolver.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-03-18T18:56:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d4698082_d53016d2",
+      "range": {
+        "startLine": 80,
+        "startChar": 32,
+        "endLine": 80,
+        "endChar": 43
+      },
+      "revId": "715b553caf6d76830f3765bd34b03f56f41e8c1f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1360736b_a7ab5050",
@@ -88,6 +166,24 @@
       "writtenOn": "2021-03-18T17:03:56Z",
       "side": 1,
       "message": "Prefer IsValidAssignment.\n\nThe police won\u0027t come after you for violating the rule. :-)",
+      "revId": "715b553caf6d76830f3765bd34b03f56f41e8c1f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40d04b94_a7903b73",
+        "filename": "src/resolver/resolver.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-03-18T18:56:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1360736b_a7ab5050",
       "revId": "715b553caf6d76830f3765bd34b03f56f41e8c1f",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
