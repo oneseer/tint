@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "922f8a16_fddcb526",
+        "filename": "src/resolver/is_host_shareable_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-18T17:05:31Z",
+      "side": 1,
+      "message": "Kind of amazing gerrit didn\u0027t pick this up as just a rename.\nMaybe too many lines changed at once. :-)",
+      "revId": "d3e42597db76a0e9b53322a187b5642ee37d5126",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
