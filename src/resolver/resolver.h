@@ -70,8 +70,12 @@ class Resolver {
   bool Resolve();
 
   /// @param type the given type
-  /// @returns true if the given type is storable.
+  /// @returns true if the given type is storable
   static bool IsStorable(type::Type* type);
+
+  /// @param type the given type
+  /// @returns true if the given type is host-sharable
+  static bool IsHostSharable(type::Type* type);
 
  private:
   /// Structure holding semantic information about a variable.
@@ -222,7 +226,9 @@ class Resolver {
   /// dependencies of the type. Validates that the type can be used for the
   /// given storage class, erroring if it cannot.
   /// @returns true on success, false on error
-  bool ApplyStorageClassUsageToType(ast::StorageClass, type::Type*);
+  bool ApplyStorageClassUsageToType(ast::StorageClass,
+                                    type::Type*,
+                                    Source usage);
 
   /// @param align the output default alignment in bytes for the type `ty`
   /// @param size the output default size in bytes for the type `ty`
