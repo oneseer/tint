@@ -36,6 +36,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1114a70_2790b561",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-18T20:22:29Z",
+      "side": 1,
+      "message": "Ah, well then the updated method comment in the header is a good and necessary change.  Thanks for the TODO comment here.",
+      "parentUuid": "65cbcc44_2b354676",
+      "revId": "715b553caf6d76830f3765bd34b03f56f41e8c1f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fee8f333_24868eef",
@@ -102,6 +120,24 @@
       "side": 1,
       "message": "Gone with \"to a variable of type\" as \"storing type\" sounds at least to me like the variable can hold a type value.",
       "parentUuid": "ab7fe8c7_6b80b6c3",
+      "revId": "715b553caf6d76830f3765bd34b03f56f41e8c1f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08b69b93_a1608daf",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-18T20:22:29Z",
+      "side": 1,
+      "message": "I\u0027m probably the only nerd who will slice this one that finely.  So I\u0027m ok with this for now.",
+      "parentUuid": "4e6f18f2_ef06e1d8",
       "revId": "715b553caf6d76830f3765bd34b03f56f41e8c1f",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
