@@ -210,6 +210,8 @@ class Resolver {
                          const ast::ExpressionList& values);
   bool Expression(ast::Expression*);
   bool Expressions(const ast::ExpressionList&);
+  bool ValidateParameter(const ast::Variable* param);
+  bool ValidateFunction(const ast::Function* func);
   bool Function(ast::Function*);
   bool Functions(const ast::FunctionList&);
   bool Identifier(ast::IdentifierExpression*);
@@ -286,7 +288,7 @@ class Resolver {
   BlockInfo* current_block_ = nullptr;
   ScopeStack<VariableInfo*> variable_stack_;
   std::unordered_map<Symbol, FunctionInfo*> symbol_to_function_;
-  std::unordered_map<ast::Function*, FunctionInfo*> function_to_info_;
+  std::unordered_map<const ast::Function*, FunctionInfo*> function_to_info_;
   std::unordered_map<ast::Variable*, VariableInfo*> variable_to_info_;
   std::unordered_map<ast::CallExpression*, FunctionCallInfo> function_calls_;
   std::unordered_map<ast::Expression*, ExpressionInfo> expr_info_;
