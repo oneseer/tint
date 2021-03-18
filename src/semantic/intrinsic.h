@@ -88,6 +88,7 @@ enum class IntrinsicType {
   kSmoothStep,
   kSqrt,
   kStep,
+  kStorageBarrier,
   kTan,
   kTanh,
   kTextureDimensions,
@@ -107,6 +108,7 @@ enum class IntrinsicType {
   kUnpack2x16Unorm,
   kUnpack4x8Snorm,
   kUnpack4x8Unorm,
+  kWorkgroupBarrier,
 };
 
 /// Matches the IntrisicType by name
