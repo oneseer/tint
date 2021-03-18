@@ -48,6 +48,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "807f00eb_3b1b94e4",
+        "filename": "src/inspector/inspector_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-18T15:21:16Z",
+      "side": 1,
+      "message": "Looks better, thank you.",
+      "parentUuid": "a618d862_65bbc7ec",
+      "range": {
+        "startLine": 234,
+        "startChar": 4,
+        "endLine": 235,
+        "endChar": 54
+      },
+      "revId": "18719423bc3207492ec56b3cfb4ff351f671976e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4cb8c55f_06b562a7",
@@ -79,6 +103,24 @@
       "side": 1,
       "message": "I think it\u0027s fine, we can move all resolver decoration tests to this file, both validation and non-validation.",
       "parentUuid": "4cb8c55f_06b562a7",
+      "revId": "18719423bc3207492ec56b3cfb4ff351f671976e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa29d563_8d308a6d",
+        "filename": "src/resolver/decoration_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-18T15:21:16Z",
+      "side": 1,
+      "message": "I thought given our earlier discussion where you were keen on moving validation out of the resolver.cc, you\u0027d be keen on this.\n\nTake a look at the pattern I\u0027ve been using in my other changes:\nhttps://dawn-review.googlesource.com/c/tint/+/45245\n\nI like this as it keeps all the error message stuff in one file, specific to the particular validation logic involved.",
+      "parentUuid": "bcf00d36_d2d0a1a8",
       "revId": "18719423bc3207492ec56b3cfb4ff351f671976e",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -120,6 +162,30 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "8fc3027f_6eb7d64b",
+      "range": {
+        "startLine": 90,
+        "startChar": 7,
+        "endLine": 90,
+        "endChar": 12
+      },
+      "revId": "18719423bc3207492ec56b3cfb4ff351f671976e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97dc7b46_8445c1a7",
+        "filename": "src/resolver/decoration_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-18T15:21:16Z",
+      "side": 1,
+      "message": "Thanks.",
+      "parentUuid": "34805b70_95ff5b4c",
       "range": {
         "startLine": 90,
         "startChar": 7,
