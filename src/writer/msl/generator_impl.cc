@@ -664,8 +664,9 @@ bool GeneratorImpl::EmitTextureCall(ast::CallExpression* expr,
 
 std::string GeneratorImpl::generate_builtin_name(
     const semantic::Intrinsic* intrinsic) {
-  std::string out = "";
   switch (intrinsic->Type()) {
+    case semantic::IntrinsicType::kNone:
+      break;
     case semantic::IntrinsicType::kAcos:
     case semantic::IntrinsicType::kAll:
     case semantic::IntrinsicType::kAny:
@@ -702,104 +703,103 @@ std::string GeneratorImpl::generate_builtin_name(
     case semantic::IntrinsicType::kTrunc:
     case semantic::IntrinsicType::kSign:
     case semantic::IntrinsicType::kClamp:
-      out += intrinsic->str();
-      break;
+      return intrinsic->str();
     case semantic::IntrinsicType::kAbs:
       if (intrinsic->ReturnType()->is_float_scalar_or_vector()) {
-        out += "fabs";
+        return "fabs";
       } else {
-        out += "abs";
+        return "abs";
       }
-      break;
     case semantic::IntrinsicType::kCountOneBits:
-      out += "popcount";
-      break;
+      return "popcount";
     case semantic::IntrinsicType::kDpdx:
     case semantic::IntrinsicType::kDpdxCoarse:
     case semantic::IntrinsicType::kDpdxFine:
-      out += "dfdx";
-      break;
+      return "dfdx";
     case semantic::IntrinsicType::kDpdy:
     case semantic::IntrinsicType::kDpdyCoarse:
     case semantic::IntrinsicType::kDpdyFine:
-      out += "dfdy";
-      break;
+      return "dfdy";
     case semantic::IntrinsicType::kFwidth:
     case semantic::IntrinsicType::kFwidthCoarse:
     case semantic::IntrinsicType::kFwidthFine:
-      out += "fwidth";
-      break;
+      return "fwidth";
     case semantic::IntrinsicType::kIsFinite:
-      out += "isfinite";
-      break;
+      return "isfinite";
     case semantic::IntrinsicType::kIsInf:
-      out += "isinf";
-      break;
+      return "isinf";
     case semantic::IntrinsicType::kIsNan:
-      out += "isnan";
-      break;
+      return "isnan";
     case semantic::IntrinsicType::kIsNormal:
-      out += "isnormal";
-      break;
+      return "isnormal";
     case semantic::IntrinsicType::kMax:
       if (intrinsic->ReturnType()->is_float_scalar_or_vector()) {
-        out += "fmax";
+        return "fmax";
       } else {
-        out += "max";
+        return "max";
       }
-      break;
     case semantic::IntrinsicType::kMin:
       if (intrinsic->ReturnType()->is_float_scalar_or_vector()) {
-        out += "fmin";
+        return "fmin";
       } else {
-        out += "min";
+        return "min";
       }
-      break;
     case semantic::IntrinsicType::kFaceForward:
-      out += "faceforward";
-      break;
+      return "faceforward";
     case semantic::IntrinsicType::kPack4x8Snorm:
-      out += "pack_float_to_snorm4x8";
-      break;
+      return "pack_float_to_snorm4x8";
     case semantic::IntrinsicType::kPack4x8Unorm:
-      out += "pack_float_to_unorm4x8";
-      break;
+      return "pack_float_to_unorm4x8";
     case semantic::IntrinsicType::kPack2x16Snorm:
-      out += "pack_float_to_snorm2x16";
-      break;
+      return "pack_float_to_snorm2x16";
     case semantic::IntrinsicType::kPack2x16Unorm:
-      out += "pack_float_to_unorm2x16";
-      break;
+      return "pack_float_to_unorm2x16";
     case semantic::IntrinsicType::kReverseBits:
-      out += "reverse_bits";
-      break;
+      return "reverse_bits";
     case semantic::IntrinsicType::kRound:
-      out += "rint";
-      break;
+      return "rint";
     case semantic::IntrinsicType::kSmoothStep:
-      out += "smoothstep";
-      break;
+      return "smoothstep";
     case semantic::IntrinsicType::kInverseSqrt:
-      out += "rsqrt";
-      break;
+      return "rsqrt";
     case semantic::IntrinsicType::kUnpack4x8Snorm:
-      out += "unpack_snorm4x8_to_float";
-      break;
+      return "unpack_snorm4x8_to_float";
     case semantic::IntrinsicType::kUnpack4x8Unorm:
-      out += "unpack_unorm4x8_to_float";
-      break;
+      return "unpack_unorm4x8_to_float";
     case semantic::IntrinsicType::kUnpack2x16Snorm:
-      out += "unpack_snorm2x16_to_float";
-      break;
+      return "unpack_snorm2x16_to_float";
     case semantic::IntrinsicType::kUnpack2x16Unorm:
-      out += "unpack_unorm2x16_to_float";
+      return "unpack_unorm2x16_to_float";
+    case semantic::IntrinsicType::kStorageBarrier:
+    case semantic::IntrinsicType::kWorkgroupBarrier:
+      return "threadgroup_barrier";
+
+    case semantic::IntrinsicType::kTextureDimensions:
+    case semantic::IntrinsicType::kTextureLoad:
+    case semantic::IntrinsicType::kTextureNumLayers:
+    case semantic::IntrinsicType::kTextureNumLevels:
+    case semantic::IntrinsicType::kTextureNumSamples:
+    case semantic::IntrinsicType::kTextureSample:
+    case semantic::IntrinsicType::kTextureSampleBias:
+    case semantic::IntrinsicType::kTextureSampleCompare:
+    case semantic::IntrinsicType::kTextureSampleGrad:
+    case semantic::IntrinsicType::kTextureSampleLevel:
+    case semantic::IntrinsicType::kTextureStore:
+      TINT_UNIMPLEMENTED(diagnostics_) << "generate_builtin_name() should not "
+                                          "be called for texture intrinsics";
       break;
-    default:
-      diagnostics_.add_error("Unknown import method: " +
-                             std::string(intrinsic->str()));
-      return "";
+
+    case semantic::IntrinsicType::kArrayLength:
+    case semantic::IntrinsicType::kFrexp:
+    case semantic::IntrinsicType::kModf:
+    case semantic::IntrinsicType::kPack2x16Float:
+    case semantic::IntrinsicType::kUnpack2x16Float:
+      TINT_UNIMPLEMENTED(diagnostics_)
+          << "Unimplemented intrinsic" << intrinsic->str();
+      break;
   }
-  return out;
+  TINT_UNREACHABLE(diagnostics_) << "Unhandled intrinsic" << intrinsic->str();
+  return "";
 }
 
 bool GeneratorImpl::EmitCase(ast::CaseStatement* stmt) {
