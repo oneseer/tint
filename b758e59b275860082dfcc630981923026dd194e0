@@ -16,6 +16,24 @@
       "message": "Sad that this wasn\u0027t caught by msvc with the same warning enabled :/",
       "revId": "b758e59b275860082dfcc630981923026dd194e0",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7f4bb37_dc82cc9f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-18T20:04:11Z",
+      "side": 1,
+      "message": "Yup. But not sad that kokoro caught it!",
+      "parentUuid": "5fbfeed5_fbb92e63",
+      "revId": "b758e59b275860082dfcc630981923026dd194e0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
