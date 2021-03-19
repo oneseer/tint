@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2ff4c9c_7e407034",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-19T18:29:55Z",
+      "side": 1,
+      "message": "[non-actionable]: Once we\u0027re properly traversing into the full AST and type tree, we can probably remove this. Array() lazily builds the array semantic information, and so long as it is reached, order doesn\u0027t matter. I don\u0027t think we do always reach the types yet, though.",
+      "range": {
+        "startLine": 176,
+        "startChar": 0,
+        "endLine": 184,
+        "endChar": 3
+      },
+      "revId": "f4aeae1237cab8188b0e9d9da1513bf69a5fdb70",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
