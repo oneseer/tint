@@ -550,6 +550,7 @@ source_set("libtint_spv_writer_src") {
     "writer/spirv/binary_writer.h",
     "writer/spirv/builder.cc",
     "writer/spirv/builder.h",
+    "writer/spirv/constant.h",
     "writer/spirv/function.cc",
     "writer/spirv/function.h",
     "writer/spirv/generator.cc",
