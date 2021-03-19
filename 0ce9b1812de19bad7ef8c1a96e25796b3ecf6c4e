@@ -58,6 +58,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "834242af_303d6df1",
+        "filename": "src/program_builder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1039,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-03-19T13:36:17Z",
+      "side": 1,
+      "message": "I don\u0027t know, I mean we are forced already to use create\u003c\u003e, which forwards, so we already have to look up constructor args most of the time. I agree that it\u0027s annoying, but it feels like a maintenance burden to have to duplicate constructors, especially since we always have one overload that takes a Source, and one that doesn\u0027t.\n\nIDEs should hopefully support showing us the forwarded args someday:\n\nVS: https://developercommunity.visualstudio.com/t/cc-intellisense-forward-parameter-suggestion-when/1184443\n\nCode: https://github.com/microsoft/vscode-cpptools/issues/6121",
+      "parentUuid": "bbfb40e6_dd1dbc15",
+      "range": {
+        "startLine": 1039,
+        "startChar": 31,
+        "endLine": 1039,
+        "endChar": 45
+      },
+      "revId": "0ce9b1812de19bad7ef8c1a96e25796b3ecf6c4e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7d22583b_de54b9d7",
@@ -81,6 +105,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "f95605e7_148fdc5b",
+        "filename": "src/resolver/resolver.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-03-19T13:36:17Z",
+      "side": 1,
+      "message": "Ah yes, I only just rebased my changes on top of the one where you did that. I\u0027ll move.",
+      "parentUuid": "7d22583b_de54b9d7",
+      "range": {
+        "startLine": 213,
+        "startChar": 0,
+        "endLine": 215,
+        "endChar": 0
+      },
+      "revId": "0ce9b1812de19bad7ef8c1a96e25796b3ecf6c4e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "6654d797_c45915c7",
@@ -94,6 +142,30 @@
       "writtenOn": "2021-03-19T09:56:48Z",
       "side": 1,
       "message": "no action: This isn\u0027t going to validate soon!",
+      "range": {
+        "startLine": 1331,
+        "startChar": 0,
+        "endLine": 1332,
+        "endChar": 75
+      },
+      "revId": "0ce9b1812de19bad7ef8c1a96e25796b3ecf6c4e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0cfe697_bdf845c1",
+        "filename": "src/resolver/resolver_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1332,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-03-19T13:36:17Z",
+      "side": 1,
+      "message": "What\u0027s wrong with it? Sorry, am not seeing it.",
+      "parentUuid": "6654d797_c45915c7",
       "range": {
         "startLine": 1331,
         "startChar": 0,
