@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca6e40aa_79b2b15e",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-03-19T17:45:14Z",
+      "side": 1,
+      "message": "Oops, will remove this.",
+      "revId": "6db10fcec2fb963d7e113bf657e74a835e5a7287",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
