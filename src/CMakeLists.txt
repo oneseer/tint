@@ -335,6 +335,7 @@ if(${TINT_BUILD_SPV_WRITER})
     writer/spirv/binary_writer.h
     writer/spirv/builder.cc
     writer/spirv/builder.h
+    writer/spirv/constant.h
     writer/spirv/function.cc
     writer/spirv/function.h
     writer/spirv/generator.cc
@@ -675,6 +676,7 @@ if(${TINT_BUILD_TESTS})
       writer/spirv/builder_test.cc
       writer/spirv/builder_type_test.cc
       writer/spirv/builder_unary_op_expression_test.cc
+      writer/spirv/constant_test.cc
       writer/spirv/instruction_test.cc
       writer/spirv/operand_test.cc
       writer/spirv/spv_dump.cc
