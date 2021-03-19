@@ -3,6 +3,80 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4cd47300_3b398cdd",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 4150,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-19T19:02:08Z",
+      "side": 1,
+      "message": "slick\n\nAlso, I just checked the SPIR-V validator to make sure it verified the scope is valid, including being a 32-bit int constant.",
+      "revId": "9bb86c666248a3a5f2cbb5d53d01a67821918465",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0036b12c_0d412c93",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 4158,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-19T19:02:08Z",
+      "side": 1,
+      "message": "nit: Suggest enhancing the message to say what was expected.\n\nunsupported control barrier execution scope: expected Workgroup (2), got: ...",
+      "revId": "9bb86c666248a3a5f2cbb5d53d01a67821918465",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "980a219c_e92b556d",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 4167,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-19T19:02:08Z",
+      "side": 1,
+      "message": "the inequality looks dodgy to me.\n\nI think it should be if (memory !\u003d SpvScopeWorkgroup)\n\nI\u0027d like Alan\u0027s opinion.",
+      "range": {
+        "startLine": 4167,
+        "startChar": 8,
+        "endLine": 4167,
+        "endChar": 34
+      },
+      "revId": "9bb86c666248a3a5f2cbb5d53d01a67821918465",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26f81404_59ef3f80",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 4175,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-19T19:02:08Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "9bb86c666248a3a5f2cbb5d53d01a67821918465",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1e429fe5_b1acf330",
         "filename": "src/writer/msl/generator_impl.cc",
         "patchSetId": 9
