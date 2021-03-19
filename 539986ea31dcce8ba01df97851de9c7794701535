@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b78e4f1_6caa6432",
+        "filename": "src/writer/spirv/constant.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-19T18:29:55Z",
+      "side": 1,
+      "message": "Recommend ScalarConstant\n\nSPIR-V has a term \"constant instruction\" meaning one of the instructions call OpConstant* or OpSpecConstant*\nSo that encompasses composite constants too, which goes beyond what\u0027s here.",
+      "revId": "539986ea31dcce8ba01df97851de9c7794701535",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c0853d2_ef0fd480",
+        "filename": "src/writer/spirv/constant.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-19T18:29:55Z",
+      "side": 1,
+      "message": "This can be undefined behavior because this is reading the value as type which is not the same as the last type of the value stored there.\nYou have to use a memcopy or go through a pointer-to-char to do the reinterptetation.",
+      "revId": "539986ea31dcce8ba01df97851de9c7794701535",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4716fa50_33d4fa8b",
+        "filename": "src/writer/spirv/constant.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-19T18:29:55Z",
+      "side": 1,
+      "message": "nitpicky: would recommend taking the bottom 2 bits of this, and then or\u0027ing it with the u32 value shifted left by 2 bits.",
+      "revId": "539986ea31dcce8ba01df97851de9c7794701535",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
