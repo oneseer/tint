@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46486a30_e9961c71",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 641,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-03-19T21:56:01Z",
+      "side": 0,
+      "message": "Looks like you had already removed the code in Validator that you mention here. Let\u0027s remove this.",
+      "revId": "957549516db4613006a77ff8328fa37022cddc41",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
