@@ -131,6 +131,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "b96faf8e_2981c586",
+        "filename": "src/resolver/resolver.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-03-19T13:41:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f95605e7_148fdc5b",
+      "range": {
+        "startLine": 213,
+        "startChar": 0,
+        "endLine": 215,
+        "endChar": 0
+      },
+      "revId": "0ce9b1812de19bad7ef8c1a96e25796b3ecf6c4e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "6654d797_c45915c7",
         "filename": "src/resolver/resolver_test.cc",
         "patchSetId": 1
