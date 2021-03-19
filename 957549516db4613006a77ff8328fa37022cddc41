@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2082cf1d_3d2ccb6a",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1727,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-03-19T19:03:37Z",
+      "side": 1,
+      "message": "I plan to get rid of variable_stack and make use of BlockInfo instead. For now, though, we need this to scope block variables.",
+      "revId": "957549516db4613006a77ff8328fa37022cddc41",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
