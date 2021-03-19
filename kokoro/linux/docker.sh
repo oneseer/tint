@@ -52,12 +52,7 @@ cd ${SRC_DIR}
 git clone ${ORIGINAL_SRC_DIR} .
 
 status "Fetching depot_tools"
-# TODO(bclayton): Add depot_tools to the docker image
-mkdir -p /tmp/depot_tools
-curl https://storage.googleapis.com/chrome-infra/depot_tools.zip -o /tmp/depot_tools.zip
-unzip /tmp/depot_tools.zip -d /tmp/depot_tools
-rm /tmp/depot_tools.zip
-export PATH="/tmp/depot_tools:$PATH"
+using depot_tools
 
 status "Fetching dependencies"
 cp standalone.gclient .gclient
