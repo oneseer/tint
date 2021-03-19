@@ -24,6 +24,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6b27c00_6563282c",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3021,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-19T18:47:47Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b5585771_04e92ab5",
+      "range": {
+        "startLine": 3021,
+        "startChar": 18,
+        "endLine": 3021,
+        "endChar": 71
+      },
+      "revId": "539986ea31dcce8ba01df97851de9c7794701535",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7b78e4f1_6caa6432",

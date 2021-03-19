@@ -22,6 +22,30 @@
       },
       "revId": "1b51be56f01e475a7b0811d631d5647f1c7514fa",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "862bebb9_f92ce841",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2958,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-19T18:47:47Z",
+      "side": 0,
+      "message": "Yes, it was unpleasant enough for me to drop everything and make this change.",
+      "parentUuid": "053d538d_0b0ce8a6",
+      "range": {
+        "startLine": 2958,
+        "startChar": 18,
+        "endLine": 2958,
+        "endChar": 49
+      },
+      "revId": "1b51be56f01e475a7b0811d631d5647f1c7514fa",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
