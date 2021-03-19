@@ -18,6 +18,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c62e4060_7bc4d897",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 4150,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-19T19:36:24Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4cd47300_3b398cdd",
+      "revId": "9bb86c666248a3a5f2cbb5d53d01a67821918465",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0036b12c_0d412c93",
@@ -35,6 +53,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b723f2e_abc4433c",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 4158,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-19T19:36:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0036b12c_0d412c93",
+      "revId": "9bb86c666248a3a5f2cbb5d53d01a67821918465",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "980a219c_e92b556d",
@@ -48,6 +84,30 @@
       "writtenOn": "2021-03-19T19:02:08Z",
       "side": 1,
       "message": "the inequality looks dodgy to me.\n\nI think it should be if (memory !\u003d SpvScopeWorkgroup)\n\nI\u0027d like Alan\u0027s opinion.",
+      "range": {
+        "startLine": 4167,
+        "startChar": 8,
+        "endLine": 4167,
+        "endChar": 34
+      },
+      "revId": "9bb86c666248a3a5f2cbb5d53d01a67821918465",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93c24570_b72185f0",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 4167,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-19T19:36:24Z",
+      "side": 1,
+      "message": "I was under the impression that barrier scopes were hierarchical, so a device-scoped barrier included workgroup-scope, but not the other way around.",
+      "parentUuid": "980a219c_e92b556d",
       "range": {
         "startLine": 4167,
         "startChar": 8,
