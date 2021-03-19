@@ -16,6 +16,92 @@
       "message": "\u003e Patch Set 1: -Code-Review\n\u003e \n\u003e This change is ready for review.\n\nIgnore the accidental Code Review + 2 button click 😎",
       "revId": "0ce9b1812de19bad7ef8c1a96e25796b3ecf6c4e",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01dc7dc6_aee790b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-19T09:56:48Z",
+      "side": 1,
+      "message": "Looks great, thank you.\n\nA couple of nits that can be addressed now or later.",
+      "revId": "0ce9b1812de19bad7ef8c1a96e25796b3ecf6c4e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbfb40e6_dd1dbc15",
+        "filename": "src/program_builder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1039,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-19T09:56:48Z",
+      "side": 1,
+      "message": "nit: There\u0027s only two possible arguments to the constructor. I\u0027d prefer this overloaded so IDEs can actually offer parameter guidance. I\u0027m getting increasingly annoyed by the Global() methods (I added) that forward to Var(), as they make inferring parameter overload and order a real PITA.\n\nHappy to do as a followup.",
+      "range": {
+        "startLine": 1039,
+        "startChar": 31,
+        "endLine": 1039,
+        "endChar": 45
+      },
+      "revId": "0ce9b1812de19bad7ef8c1a96e25796b3ecf6c4e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d22583b_de54b9d7",
+        "filename": "src/resolver/resolver.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-19T09:56:48Z",
+      "side": 1,
+      "message": "nit: I created a new ValidateXXX() group below. These should probably sit there.",
+      "range": {
+        "startLine": 213,
+        "startChar": 0,
+        "endLine": 215,
+        "endChar": 0
+      },
+      "revId": "0ce9b1812de19bad7ef8c1a96e25796b3ecf6c4e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6654d797_c45915c7",
+        "filename": "src/resolver/resolver_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1332,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-19T09:56:48Z",
+      "side": 1,
+      "message": "no action: This isn\u0027t going to validate soon!",
+      "range": {
+        "startLine": 1331,
+        "startChar": 0,
+        "endLine": 1332,
+        "endChar": 75
+      },
+      "revId": "0ce9b1812de19bad7ef8c1a96e25796b3ecf6c4e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
