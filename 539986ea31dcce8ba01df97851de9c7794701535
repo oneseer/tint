@@ -41,6 +41,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "06101e68_2c2660db",
+        "filename": "src/writer/spirv/constant.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-19T18:42:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b78e4f1_6caa6432",
+      "revId": "539986ea31dcce8ba01df97851de9c7794701535",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3c0853d2_ef0fd480",
@@ -60,6 +78,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "54289650_34e6474e",
+        "filename": "src/writer/spirv/constant.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-19T18:42:09Z",
+      "side": 1,
+      "message": "That\u0027s why I clear the whole union on construction.\nYes, you could fiddle with the value in horrible ways, but that\u0027s on you.\n\nIf you feel really strongly, I\u0027ll make the whole thing immutable, but this will likely require a whole lot more constructors.",
+      "parentUuid": "3c0853d2_ef0fd480",
+      "revId": "539986ea31dcce8ba01df97851de9c7794701535",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4716fa50_33d4fa8b",
         "filename": "src/writer/spirv/constant.h",
         "patchSetId": 3
@@ -71,6 +107,24 @@
       "writtenOn": "2021-03-19T18:29:55Z",
       "side": 1,
       "message": "nitpicky: would recommend taking the bottom 2 bits of this, and then or\u0027ing it with the u32 value shifted left by 2 bits.",
+      "revId": "539986ea31dcce8ba01df97851de9c7794701535",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b97c2cac_45fdf6d7",
+        "filename": "src/writer/spirv/constant.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-19T18:42:09Z",
+      "side": 1,
+      "message": "Yes, that is nitpicky 😊\nDone.",
+      "parentUuid": "4716fa50_33d4fa8b",
       "revId": "539986ea31dcce8ba01df97851de9c7794701535",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
