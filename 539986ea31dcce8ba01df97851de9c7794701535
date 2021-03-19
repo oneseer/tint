@@ -120,6 +120,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "15ba55d9_bbc0865b",
+        "filename": "src/writer/spirv/constant.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-19T19:15:01Z",
+      "side": 1,
+      "message": "It\u0027s still undefined behaviour, excercised lke this:\n- create a ScalarConstant.  It\u0027s cleared via u64 field.\n- in GenerateConstantIfNeeded, for f32 case, sets the value.f32 field, so now the locations are \u0027float\u0027 type.\n- then a SPIR-V Id is generated for it and the mapping from ScalarConstant to that Id is stored in const_to_id_.\n   - The hasher is called, even in the f32 case, but uses the bits via a read via the i32 path. That\u0027s where you get the undefined behaviour.  \n\nShould instead read the bits via a read via ptr-to-char, or via memcpy. Both paths sanitize the loads, according to C++ spec.\nSee https://github.com/KhronosGroup/SPIRV-Tools/blob/master/source/util/bitutils.h#L28",
+      "parentUuid": "54289650_34e6474e",
+      "revId": "539986ea31dcce8ba01df97851de9c7794701535",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4716fa50_33d4fa8b",
         "filename": "src/writer/spirv/constant.h",
         "patchSetId": 3
