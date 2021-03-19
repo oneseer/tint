@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "053d538d_0b0ce8a6",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2958,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-19T18:37:16Z",
+      "side": 0,
+      "message": "This threw me a bit.\nIn SPIR-V a literal is not an ID.\nBut this really is using \"Literal\" to mean the WGSL literal, which maps to a SPIR-V ID for a constant. \nWell I\u0027m glad this is disappearing.",
+      "range": {
+        "startLine": 2958,
+        "startChar": 18,
+        "endLine": 2958,
+        "endChar": 49
+      },
+      "revId": "1b51be56f01e475a7b0811d631d5647f1c7514fa",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
