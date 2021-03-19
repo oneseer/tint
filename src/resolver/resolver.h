@@ -139,38 +139,11 @@ class Resolver {
     std::unordered_set<ast::StorageClass> storage_class_usage;
   };
 
-  /// Structure holding semantic information about a block (i.e. scope), such as
-  /// parent block and variables declared in the block.
-  /// Used to validate variable scoping rules.
-  struct BlockInfo {
-    enum class Type { kGeneric, kLoop, kLoopContinuing, kSwitchCase };
-
-    BlockInfo(Type type, BlockInfo* parent);
-    ~BlockInfo();
-
-    template <typename Pred>
-    BlockInfo* FindFirstParent(Pred&& pred) {
-      BlockInfo* curr = this;
-      while (curr && !pred(curr)) {
-        curr = curr->parent;
-      }
-      return curr;
-    }
-
-    BlockInfo* FindFirstParent(BlockInfo::Type ty) {
-      return FindFirstParent(
-          [ty](auto* block_info) { return block_info->type == ty; });
-    }
-
-    Type const type;
-    BlockInfo* const parent;
-    std::vector<const ast::Variable*> decls;
-
-    // first_continue is set to the index of the first variable in decls
-    // declared after the first continue statement in a loop block, if any.
-    constexpr static size_t kNoContinue = size_t(~0);
-    size_t first_continue = kNoContinue;
-  };
+  /// Forward declaration
+  struct BlockInfo;
+  
+  /// Type of BlockInfo
+  enum class BlockInfoType { kGeneric, kLoop, kLoopContinuing, kSwitchCase };
 
   /// Resolves the program, without creating final the semantic nodes.
   /// @returns true on success, false on error
@@ -269,7 +242,7 @@ class Resolver {
   /// its parent, assigns this to #current_block_, and then calls `callback`.
   /// The original #current_block_ is restored on exit.
   template <typename F>
-  bool BlockScope(BlockInfo::Type type, F&& callback);
+  bool BlockScope(BlockInfoType type, F&& callback);
 
   /// Returns a human-readable string representation of the vector type name
   /// with the given parameters.

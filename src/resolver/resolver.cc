@@ -78,11 +78,43 @@ Resolver::Resolver(ProgramBuilder* builder)
 
 Resolver::~Resolver() = default;
 
-Resolver::BlockInfo::BlockInfo(Resolver::BlockInfo::Type ty,
-                               Resolver::BlockInfo* p)
-    : type(ty), parent(p) {}
+/// Structure holding semantic information about a block (i.e. scope), such as
+/// parent block and variables declared in the block.
+/// Used to validate variable scoping rules.
+struct Resolver::BlockInfo {
+  BlockInfo(BlockInfoType ty, BlockInfo* p) : type(ty), parent(p) {}
 
-Resolver::BlockInfo::~BlockInfo() = default;
+  //void AddDecl(Symbol symbol, ast::Variable* 
+
+  template <typename Pred>
+  BlockInfo* FindFirstParent(Pred&& pred) {
+    BlockInfo* curr = this;
+    while (curr && !pred(curr)) {
+      curr = curr->parent;
+    }
+    return curr;
+  }
+
+  BlockInfo* FindFirstParent(BlockInfoType ty) {
+    return FindFirstParent(
+        [ty](auto* block_info) { return block_info->type == ty; });
+  }
+
+  BlockInfoType const type;
+  BlockInfo* const parent;
+  struct Decl {
+      Symbol symbol;
+      const ast::Variable* variable;
+      VariableInfo info;
+  };
+  std::vector<Decl> decls;
+  //std::vector<std::unordered_map<Symbol, ast::Variable*>> decls;
+
+  // first_continue is set to the index of the first variable in decls
+  // declared after the first continue statement in a loop block, if any.
+  constexpr static size_t kNoContinue = size_t(~0);
+  size_t first_continue = kNoContinue;
+};
 
 void Resolver::set_referenced_from_function_if_needed(VariableInfo* var,
                                                       bool local) {
@@ -303,7 +335,7 @@ bool Resolver::Function(ast::Function* func) {
 }
 
 bool Resolver::BlockStatement(const ast::BlockStatement* stmt) {
-  return BlockScope(BlockInfo::Type::kGeneric,
+  return BlockScope(BlockInfoType::kGeneric,
                     [&] { return Statements(stmt->list()); });
 }
 
@@ -344,8 +376,8 @@ bool Resolver::Statement(ast::Statement* stmt) {
     return BlockStatement(b);
   }
   if (stmt->Is<ast::BreakStatement>()) {
-    if (!current_block_->FindFirstParent(BlockInfo::Type::kLoop) &&
-        !current_block_->FindFirstParent(BlockInfo::Type::kSwitchCase)) {
+    if (!current_block_->FindFirstParent(BlockInfoType::kLoop) &&
+        !current_block_->FindFirstParent(BlockInfoType::kSwitchCase)) {
       diagnostics_.add_error("break statement must be in a loop or switch case",
                              stmt->source());
       return false;
@@ -361,7 +393,7 @@ bool Resolver::Statement(ast::Statement* stmt) {
   if (stmt->Is<ast::ContinueStatement>()) {
     // Set if we've hit the first continue statement in our parent loop
     if (auto* loop_block =
-            current_block_->FindFirstParent(BlockInfo::Type::kLoop)) {
+            current_block_->FindFirstParent(BlockInfoType::kLoop)) {
       if (loop_block->first_continue == size_t(~0)) {
         loop_block->first_continue = loop_block->decls.size();
       }
@@ -390,13 +422,13 @@ bool Resolver::Statement(ast::Statement* stmt) {
     // these would make their BlockInfo siblings as in the AST, but we want the
     // body BlockInfo to parent the continuing BlockInfo for semantics and
     // validation. Also, we need to set their types differently.
-    return BlockScope(BlockInfo::Type::kLoop, [&] {
+    return BlockScope(BlockInfoType::kLoop, [&] {
       if (!Statements(l->body()->list())) {
         return false;
       }
 
       if (l->has_continuing()) {
-        if (!BlockScope(BlockInfo::Type::kLoopContinuing,
+        if (!BlockScope(BlockInfoType::kLoopContinuing,
                         [&] { return Statements(l->continuing()->list()); })) {
           return false;
         }
@@ -431,7 +463,7 @@ bool Resolver::Statement(ast::Statement* stmt) {
 }
 
 bool Resolver::CaseStatement(ast::CaseStatement* stmt) {
-  return BlockScope(BlockInfo::Type::kSwitchCase,
+  return BlockScope(BlockInfoType::kSwitchCase,
                     [&] { return Statements(stmt->body()->list()); });
 }
 
@@ -836,9 +868,9 @@ bool Resolver::Identifier(ast::IdentifierExpression* expr) {
     // refer to a variable that is bypassed by a continue statement in the
     // loop's body block.
     if (auto* continuing_block =
-            current_block_->FindFirstParent(BlockInfo::Type::kLoopContinuing)) {
+            current_block_->FindFirstParent(BlockInfoType::kLoopContinuing)) {
       auto* loop_block =
-          continuing_block->FindFirstParent(BlockInfo::Type::kLoop);
+          continuing_block->FindFirstParent(BlockInfoType::kLoop);
       if (loop_block->first_continue != size_t(~0)) {
         auto& decls = loop_block->decls;
         // If our identifier is in loop_block->decls, make sure its index is
@@ -1721,7 +1753,7 @@ bool Resolver::ApplyStorageClassUsageToType(ast::StorageClass sc,
 }
 
 template <typename F>
-bool Resolver::BlockScope(BlockInfo::Type type, F&& callback) {
+bool Resolver::BlockScope(BlockInfoType type, F&& callback) {
   BlockInfo block_info(type, current_block_);
   ScopedAssignment<BlockInfo*> sa(current_block_, &block_info);
   variable_stack_.push_scope();
