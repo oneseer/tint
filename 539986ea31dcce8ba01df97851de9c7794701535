@@ -136,6 +136,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6273b268_c276e084",
+        "filename": "src/writer/spirv/constant.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-03-19T19:31:17Z",
+      "side": 1,
+      "message": "Ah, I see. Sorry I misunderstood you before.\n\nYes, I vaguely remember this rule, but in the past have pretty much ignored it like the rest of the human population. C++ is so broken.\n\nDone.",
+      "parentUuid": "15ba55d9_bbc0865b",
+      "revId": "539986ea31dcce8ba01df97851de9c7794701535",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4716fa50_33d4fa8b",
