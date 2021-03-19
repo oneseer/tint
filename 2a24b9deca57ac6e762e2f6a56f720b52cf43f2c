@@ -70,6 +70,30 @@
       },
       "revId": "2a24b9deca57ac6e762e2f6a56f720b52cf43f2c",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ad38533_cc190653",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-03-19T14:11:07Z",
+      "side": 1,
+      "message": "Yeah, it was. I was just asking why you were mentioning this in the commit message. Sorry for the confusion.",
+      "parentUuid": "230f83cd_393dafd6",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 79
+      },
+      "revId": "2a24b9deca57ac6e762e2f6a56f720b52cf43f2c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
