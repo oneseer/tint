@@ -22,6 +22,23 @@
       },
       "revId": "684461fd55169b05a54f4ee9b3d5e0c72e133b6d",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8be93762_2a681f03",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-22T16:58:10Z",
+      "side": 1,
+      "message": "I can run the tint_unittests without this nullptr dereference firing. How are you reproducing this?",
+      "revId": "684461fd55169b05a54f4ee9b3d5e0c72e133b6d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
