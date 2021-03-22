@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5069ed14_25b5f4c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-03-22T20:49:43Z",
+      "side": 1,
+      "message": "That mac failure appears to be unrelated to my CL, probably a bad/missing roll.",
+      "revId": "b5a1571abf9ea1e2aaf61c5bffc9dc77752153db",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
