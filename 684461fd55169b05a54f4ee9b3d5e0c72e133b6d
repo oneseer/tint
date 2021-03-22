@@ -75,6 +75,24 @@
       "parentUuid": "aedb2538_f3454cea",
       "revId": "684461fd55169b05a54f4ee9b3d5e0c72e133b6d",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddfeda21_2846dfed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-22T17:10:49Z",
+      "side": 1,
+      "message": "I think I see what\u0027s going on:\n\nhttps://source.chromium.org/chromium/chromium/src/+/master:third_party/tint/src/src/resolver/resolver.h;l\u003d152-158\n\ncurr is nullptr, and so current_block_-\u003eFindFirstParent() is returning nullptr. I guess google3 is extra picky about this being nullptr.",
+      "parentUuid": "af1eb0cd_5e7defdc",
+      "revId": "684461fd55169b05a54f4ee9b3d5e0c72e133b6d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
