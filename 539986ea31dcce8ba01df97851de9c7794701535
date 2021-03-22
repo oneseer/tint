@@ -172,6 +172,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e941d57a_83595b35",
+        "filename": "src/writer/spirv/constant.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-22T14:38:32Z",
+      "side": 1,
+      "message": "Understood. This sort of code is so common, I cannot actually believe gcc, msvc or clang actually produces broken code without the memcpy, unless you enable some very \u0027unconventional\u0027 flags.\n\nAnyway, a spec is a spec. Done.",
+      "parentUuid": "d7d9ca39_5e2ca3a2",
+      "revId": "539986ea31dcce8ba01df97851de9c7794701535",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4716fa50_33d4fa8b",
