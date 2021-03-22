@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2cd733f5_125ae489",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-22T14:25:54Z",
+      "side": 1,
+      "message": "One nit, otherwise LGTM.",
+      "revId": "5ca97c5782dd17f3ffbca1611c9db8cfe83442b4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e546abd_ba19b035",
+        "filename": "src/validator/validator_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-22T14:25:54Z",
+      "side": 1,
+      "message": "TINT_UNREACHABLE",
+      "range": {
+        "startLine": 415,
+        "startChar": 4,
+        "endLine": 415,
+        "endChar": 12
+      },
+      "revId": "5ca97c5782dd17f3ffbca1611c9db8cfe83442b4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a6f0ffb_032d34b7",
+        "filename": "src/validator/validator_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-22T14:25:54Z",
+      "side": 1,
+      "message": "Then you can drop this bit of the message",
+      "range": {
+        "startLine": 416,
+        "startChar": 12,
+        "endLine": 416,
+        "endChar": 32
+      },
+      "revId": "5ca97c5782dd17f3ffbca1611c9db8cfe83442b4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
