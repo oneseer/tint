@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2f175d7_01c2d5c0",
+        "filename": "src/validator/validator_function_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-22T09:16:15Z",
+      "side": 1,
+      "message": "Please can we also have a test for `const baz : f32 \u003d bar`?",
+      "range": {
+        "startLine": 230,
+        "startChar": 0,
+        "endLine": 247,
+        "endChar": 1
+      },
+      "revId": "09c1d6a905b568f2f2a09cdb6107c2c1e4a597b7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
