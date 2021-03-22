@@ -93,6 +93,24 @@
       "parentUuid": "af1eb0cd_5e7defdc",
       "revId": "684461fd55169b05a54f4ee9b3d5e0c72e133b6d",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f94da7af_3c04ea17",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-03-22T17:19:14Z",
+      "side": 1,
+      "message": "Yes, that must be it, Ben. It\u0027s UB to call a member function on nullptr, but that doesn\u0027t mean it won\u0027t work. I wonder what exactly makes the google3 build crash on this.",
+      "parentUuid": "ddfeda21_2846dfed",
+      "revId": "684461fd55169b05a54f4ee9b3d5e0c72e133b6d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
