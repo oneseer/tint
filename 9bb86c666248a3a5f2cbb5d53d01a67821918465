@@ -144,6 +144,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b94fd3f7_b39daec3",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 4167,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-22T14:51:41Z",
+      "side": 1,
+      "message": "So, the code should not use integer less-than or greater-than tests.",
+      "parentUuid": "3e0a5eb7_7bcfd4d5",
+      "range": {
+        "startLine": 4167,
+        "startChar": 8,
+        "endLine": 4167,
+        "endChar": 34
+      },
+      "revId": "9bb86c666248a3a5f2cbb5d53d01a67821918465",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "26f81404_59ef3f80",
         "filename": "src/reader/spirv/function.cc",
         "patchSetId": 9
