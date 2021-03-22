@@ -16,6 +16,23 @@
       "message": "That mac failure appears to be unrelated to my CL, probably a bad/missing roll.",
       "revId": "b5a1571abf9ea1e2aaf61c5bffc9dc77752153db",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c460578c_30dfae97",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-22T20:55:21Z",
+      "side": 1,
+      "message": "Uh, the mac-dbg failure is what I was seeing earlier on the spirv-headers, spirv-tools rolls.\n\nI wonder if there is a dependency problem, because the error is that a generated file used to build spirv-tools c++ code is not caught up to the changes in spirv-headers that should be  in-tree.",
+      "revId": "b5a1571abf9ea1e2aaf61c5bffc9dc77752153db",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
