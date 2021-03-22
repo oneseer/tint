@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67f8ea8d_7699cd4b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-22T14:52:46Z",
+      "side": 1,
+      "message": "This has failed a couple of times on the Mac bots.\nI have regenerated the roll, and tested locally on my mac with gn builds for both debug and release.\nSo I think it\u0027s worth a shot trying the bots again.",
+      "revId": "e2bbfd49f2799108244ccfc2ac4604e586d14058",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
