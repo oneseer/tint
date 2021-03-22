@@ -120,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3e0a5eb7_7bcfd4d5",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 4167,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-22T14:50:49Z",
+      "side": 1,
+      "message": "That\u0027s true for execution scopes.\nFor memory scopes, they are talking about storage classes, and hence disjoint sets of memory locations.\nSo it isn\u0027t an inclusion hierarchy.\n\nAlso in both cases, the inequality is a shortcut of how the enums are ordered.  But we might later get enums values that higher numeric value but sit in a different spot in the execution hierarchy.  E.g. for Vulkan memory model we added QueueFamily execution scope, which is between workgroup and device.  But QueueFamily has higher enum value than both the others.",
+      "parentUuid": "93c24570_b72185f0",
+      "range": {
+        "startLine": 4167,
+        "startChar": 8,
+        "endLine": 4167,
+        "endChar": 34
+      },
+      "revId": "9bb86c666248a3a5f2cbb5d53d01a67821918465",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "26f81404_59ef3f80",
         "filename": "src/reader/spirv/function.cc",
         "patchSetId": 9
