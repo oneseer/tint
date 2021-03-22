@@ -39,6 +39,24 @@
       "message": "I can run the tint_unittests without this nullptr dereference firing. How are you reproducing this?",
       "revId": "684461fd55169b05a54f4ee9b3d5e0c72e133b6d",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aedb2538_f3454cea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-03-22T17:01:48Z",
+      "side": 1,
+      "message": "So can I (locally), but it crashes in google3.\nWe\u0027re definitely hitting the nullptr deref codepath. You can put this before the code in question (prior to this CL):\n```\nif (current_block_ \u003d\u003d nullptr) {\n  TINT_ICE(diagnostics_) \u003c\u003c \"blah\";\n}\n```\nand the ICE fires for 5-10 tests.\n\nI suspect some UB compiler optimizations are masking the problem, but I\u0027d hope that an ASAN build would still catch it.",
+      "parentUuid": "8be93762_2a681f03",
+      "revId": "684461fd55169b05a54f4ee9b3d5e0c72e133b6d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
