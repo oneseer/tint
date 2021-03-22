@@ -24,6 +24,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbb696ff_1a0654cc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-03-22T15:16:58Z",
+      "side": 1,
+      "message": "I made changes to: Dawn\u0027s tests + samples, WebGPU CTS, Austin\u0027s samples.\nI also checked Blink, but couldn\u0027t see anything that needed changing for this.\n\nSee row 32 of go/wgsl-changes (WGSL tab). I was told that this is the set of things we need to get migrated for a WGSL change before we can remove support for old syntax.",
+      "parentUuid": "2543e8c0_aac4fd37",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 49
+      },
+      "revId": "92fd3e0c967ea2e682b938a3518d4bf2d923d4af",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "02d293e5_bf90515d",
