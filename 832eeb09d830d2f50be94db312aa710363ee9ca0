@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91859577_13131773",
+        "filename": "src/resolver/function_validation_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-22T17:50:55Z",
+      "side": 1,
+      "message": "As a followup, please can we have these error messages use FriendlyName() instead of type_name()?",
+      "range": {
+        "startLine": 140,
+        "startChar": 36,
+        "endLine": 140,
+        "endChar": 41
+      },
+      "revId": "832eeb09d830d2f50be94db312aa710363ee9ca0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
