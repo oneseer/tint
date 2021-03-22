@@ -258,6 +258,24 @@
       "parentUuid": "1e429fe5_b1acf330",
       "revId": "9bb86c666248a3a5f2cbb5d53d01a67821918465",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "841cbc66_e6688330",
+        "filename": "src/writer/msl/generator_impl.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-22T19:06:10Z",
+      "side": 1,
+      "message": "I filed https://github.com/gpuweb/gpuweb/issues/1547 to ask Apple, via Myles",
+      "parentUuid": "cb4e6e44_395c8dd0",
+      "revId": "9bb86c666248a3a5f2cbb5d53d01a67821918465",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
