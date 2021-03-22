@@ -50,6 +50,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "0d686605_4831db53",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-22T15:18:36Z",
+      "side": 1,
+      "message": "Brilliant, thanks!",
+      "parentUuid": "fbb696ff_1a0654cc",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 49
+      },
+      "revId": "92fd3e0c967ea2e682b938a3518d4bf2d923d4af",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "02d293e5_bf90515d",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
