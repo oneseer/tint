@@ -41,6 +41,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5b2b911_940f5793",
+        "filename": "src/validator/validator_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-03-22T17:29:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e546abd_ba19b035",
+      "range": {
+        "startLine": 415,
+        "startChar": 4,
+        "endLine": 415,
+        "endChar": 12
+      },
+      "revId": "5ca97c5782dd17f3ffbca1611c9db8cfe83442b4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4a6f0ffb_032d34b7",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-03-22T14:25:54Z",
       "side": 1,
       "message": "Then you can drop this bit of the message",
+      "range": {
+        "startLine": 416,
+        "startChar": 12,
+        "endLine": 416,
+        "endChar": 32
+      },
+      "revId": "5ca97c5782dd17f3ffbca1611c9db8cfe83442b4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "543da758_5be1772c",
+        "filename": "src/validator/validator_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-03-22T17:29:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a6f0ffb_032d34b7",
       "range": {
         "startLine": 416,
         "startChar": 12,
