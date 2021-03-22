@@ -240,6 +240,24 @@
       "message": "I don\u0027t think MSL supports combined barriers, FYI.",
       "revId": "9bb86c666248a3a5f2cbb5d53d01a67821918465",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb4e6e44_395c8dd0",
+        "filename": "src/writer/msl/generator_impl.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-22T19:00:50Z",
+      "side": 1,
+      "message": "It\u0027s not clear from the MSL spec.\nIt says mem_flags is a bitfield.\nIt doesn\u0027t say if they can be combined.\n\nMy baseline assumption is that it\u0027s just like OpenCL C, which does allow you to combine.  In fact, correct operation of OpenCL 2.0 (that has a own memory model), usually requires that you combine the local and global mem fence flags in order to get the ordering you expect. That\u0027s because the global-happens-before and local-happens-before orderings are *separately defined*, and only join when you do a memory barrier with *both* bits.  This was a subtle thing caught before 2.0 release.\n\nI\u0027ll ask Apple about it.",
+      "parentUuid": "1e429fe5_b1acf330",
+      "revId": "9bb86c666248a3a5f2cbb5d53d01a67821918465",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
