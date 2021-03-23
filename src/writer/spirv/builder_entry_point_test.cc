@@ -1,4 +1,4 @@
-// Copyright 2020 The Tint Authors.
+// Copyright 2021 The Tint Authors.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -129,11 +129,13 @@ TEST_F(BuilderTest, EntryPoint_ReturnValue) {
   // Output storage class, and the return statements are replaced with stores.
   EXPECT_EQ(DumpBuilder(b), R"(OpCapability Shader
 OpMemoryModel Logical GLSL450
-OpEntryPoint Fragment %10 "frag_main" %1 %4
-OpExecutionMode %10 OriginUpperLeft
+OpEntryPoint Fragment %15 "frag_main" %1 %4
+OpExecutionMode %15 OriginUpperLeft
 OpName %1 "tint_symbol_1"
-OpName %4 "tint_symbol_2"
-OpName %10 "frag_main"
+OpName %4 "tint_symbol_3"
+OpName %10 "tint_symbol_4"
+OpName %11 "tint_symbol_2"
+OpName %15 "frag_main"
 OpDecorate %1 Location 0
 OpDecorate %4 Location 0
 %3 = OpTypeInt 32 0
@@ -144,22 +146,30 @@ OpDecorate %4 Location 0
 %7 = OpConstantNull %6
 %4 = OpVariable %5 Output %7
 %9 = OpTypeVoid
-%8 = OpTypeFunction %9
-%13 = OpConstant %3 10
-%15 = OpTypeBool
-%18 = OpConstant %6 0.5
-%19 = OpConstant %6 1
+%8 = OpTypeFunction %9 %6
+%14 = OpTypeFunction %9
+%18 = OpConstant %3 10
+%20 = OpTypeBool
+%24 = OpConstant %6 0.5
+%26 = OpConstant %6 1
 %10 = OpFunction %9 None %8
-%11 = OpLabel
-%12 = OpLoad %3 %1
-%14 = OpUGreaterThan %15 %12 %13
-OpSelectionMerge %16 None
-OpBranchConditional %14 %17 %16
-%17 = OpLabel
-OpStore %4 %18
+%11 = OpFunctionParameter %6
+%12 = OpLabel
+%13 = OpLoad %6 %11
+OpStore %4 %13
 OpReturn
+OpFunctionEnd
+%15 = OpFunction %9 None %14
 %16 = OpLabel
-OpStore %4 %19
+%17 = OpLoad %3 %1
+%19 = OpUGreaterThan %20 %17 %18
+OpSelectionMerge %21 None
+OpBranchConditional %19 %22 %21
+%22 = OpLabel
+%23 = OpFunctionCall %9 %10 %24
+OpReturn
+%21 = OpLabel
+%25 = OpFunctionCall %9 %10 %26
 OpReturn
 OpFunctionEnd
 )");
