@@ -1663,6 +1663,8 @@ bool Resolver::ValidateReturn(const ast::ReturnStatement* ret) {
     return false;
   }
 
+  // touch
+
   return true;
 }
 
