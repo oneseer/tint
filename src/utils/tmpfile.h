@@ -28,7 +28,10 @@ class TmpFile {
   /// Constructor.
   /// Creates a new temporary file which can be written to.
   /// The temporary file will be automatically deleted on destruction.
-  TmpFile();
+  /// @param extenion optional file extension to use with the file. The file
+  /// have no extension by default.
+  static constexpr size_t kMaxExtensionLength = 6;
+  explicit TmpFile(std::string extension = "");
 
   /// Destructor.
   /// Deletes the temporary file.

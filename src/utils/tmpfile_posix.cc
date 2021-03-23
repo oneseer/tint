@@ -14,6 +14,8 @@
 
 #include "src/utils/tmpfile.h"
 
+#include <cassert>
+#include <iostream>
 #include <unistd.h>
 
 namespace tint {
@@ -21,9 +23,14 @@ namespace utils {
 
 namespace {
 
-std::string TmpFilePath() {
-  char name[] = "tint_XXXXXX";
-  int file = mkstemp(name);
+std::string TmpFilePath(std::string ext) {
+  assert(ext.length() <= TmpFile::kMaxExtensionLength);
+
+  const char* name_fmt = "tint_XXXXXX%s";
+  char name[strlen(name_fmt) + TmpFile::kMaxExtensionLength];
+  sprintf(name, name_fmt, ext.c_str());
+
+  int file = mkstemps(name, ext.length());
   if (file != -1) {
     close(file);
     return name;
@@ -33,7 +40,7 @@ std::string TmpFilePath() {
 
 }  // namespace
 
-TmpFile::TmpFile() : path_(TmpFilePath()) {}
+TmpFile::TmpFile(std::string extension) : path_(TmpFilePath(std::move(extension))) {}
 
 TmpFile::~TmpFile() {
   if (!path_.empty()) {
