@@ -21,9 +21,9 @@ namespace utils {
 
 namespace {
 
-std::string TmpFilePath() {
-  char name[] = "tint_XXXXXX";
-  int file = mkstemp(name);
+std::string TmpFilePath(std::string ext) {
+  std::string name = "tint_XXXXXX" + ext;
+  int file = mkstemps(&name[0], ext.length());
   if (file != -1) {
     close(file);
     return name;
@@ -33,7 +33,8 @@ std::string TmpFilePath() {
 
 }  // namespace
 
-TmpFile::TmpFile() : path_(TmpFilePath()) {}
+TmpFile::TmpFile(std::string extension)
+    : path_(TmpFilePath(std::move(extension))) {}
 
 TmpFile::~TmpFile() {
   if (!path_.empty()) {
