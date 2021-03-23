@@ -66,6 +66,25 @@ TEST(TmpFileTest, WriteReadAppendDelete) {
   ASSERT_FALSE(file);
 }
 
+TEST(TmpFileTest, FileExtension) {
+  constexpr char kExt[] = ".foo";
+  std::string path;
+  {
+    TmpFile tmp(kExt);
+    if (!tmp) {
+      GTEST_SKIP() << "Unable create a temporary file";
+    }
+    path = tmp.Path();
+  }
+
+  ASSERT_GT(path.length(), strlen(kExt));
+  EXPECT_EQ(kExt, path.substr(path.length() - strlen(kExt)));
+
+  // Check the file has been deleted when it fell out of scope
+  std::ifstream file(path);
+  ASSERT_FALSE(file);
+}
+
 }  // namespace
 }  // namespace utils
 }  // namespace tint

@@ -22,9 +22,14 @@ namespace utils {
 
 namespace {
 
-std::string TmpFilePath() {
-  char name[L_tmpnam];
+std::string TmpFilePath(std::string ext) {
+  char name[L_tmpnam + ext.length()];
   if (tmpnam_s(name, L_tmpnam - 1) == 0) {
+    if (!ext.empty()) {
+      const size_t name_len = strlen(name);
+      strncpy(name + name_len, ext.c_str(), ext.length());
+      name[name_len + ext.length()] = '\0';
+    }
     return name;
   }
   return "";
@@ -32,7 +37,7 @@ std::string TmpFilePath() {
 
 }  // namespace
 
-TmpFile::TmpFile() : path_(TmpFilePath()) {}
+TmpFile::TmpFile(std::string ext) : path_(TmpFilePath(std::move(ext))) {}
 
 TmpFile::~TmpFile() {
   if (!path_.empty()) {
