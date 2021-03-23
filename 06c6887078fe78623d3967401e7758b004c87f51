@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06676716_69513584",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-03-23T20:21:07Z",
+      "side": 1,
+      "message": "I should probably add a clang-cl Kokoro build too to avoid these breakages!",
+      "revId": "06c6887078fe78623d3967401e7758b004c87f51",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
