@@ -159,6 +159,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6dbf4115_404381e3",
+        "filename": "src/transform/spirv.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-03-24T16:35:56Z",
+      "side": 1,
+      "message": "Made another minor tweak here to fix a crash with nested structs with an empty function body. Tweaked the test case to catch it.",
+      "parentUuid": "4e8d21b3_ae691f19",
+      "range": {
+        "startLine": 264,
+        "startChar": 2,
+        "endLine": 264,
+        "endChar": 31
+      },
+      "revId": "4b8c167c9a14c73e737c72791922b5db8d9deb79",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "60862757_2b629139",
