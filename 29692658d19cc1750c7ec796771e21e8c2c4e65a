@@ -93,6 +93,30 @@
       },
       "revId": "29692658d19cc1750c7ec796771e21e8c2c4e65a",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a5a0b4a_2ffbb761",
+        "filename": "test/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2021-03-24T12:20:44Z",
+      "side": 1,
+      "message": "It probably works in the CMake build but not in GN. Adding this config works, but I think it should just dep on libtint since it uses it.",
+      "parentUuid": "bb2b50a0_d7590efb",
+      "range": {
+        "startLine": 90,
+        "startChar": 4,
+        "endLine": 90,
+        "endChar": 43
+      },
+      "revId": "29692658d19cc1750c7ec796771e21e8c2c4e65a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
