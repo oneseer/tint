@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ece2805_594e69b5",
+        "filename": "src/utils/tmpfile.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-24T09:34:46Z",
+      "side": 1,
+      "message": "extension",
+      "range": {
+        "startLine": 31,
+        "startChar": 13,
+        "endLine": 31,
+        "endChar": 21
+      },
+      "revId": "52667e68df257d74dc6b9b7a40a6b01039af14dd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5b0d2e3_385560ca",
+        "filename": "src/utils/tmpfile_posix.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-24T09:34:46Z",
+      "side": 1,
+      "message": "As discussed, Variable Length Arrays are a C99 feature, not available in C++. I\u0027d just keep the mkstemp() logic as it was, then use std::string to append the extension. This is not high-performance code.",
+      "range": {
+        "startLine": 28,
+        "startChar": 2,
+        "endLine": 28,
+        "endChar": 45
+      },
+      "revId": "52667e68df257d74dc6b9b7a40a6b01039af14dd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef9bae7e_4e668423",
+        "filename": "src/utils/tmpfile_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-24T09:34:46Z",
+      "side": 1,
+      "message": "nit: The API for TmpFile is C++ (std::string). Why have we dropped down to C APIs here?",
+      "range": {
+        "startLine": 80,
+        "startChar": 2,
+        "endLine": 80,
+        "endChar": 41
+      },
+      "revId": "52667e68df257d74dc6b9b7a40a6b01039af14dd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9abea835_88cc65d0",
+        "filename": "src/utils/tmpfile_windows.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-24T09:34:46Z",
+      "side": 1,
+      "message": "Ditto.",
+      "range": {
+        "startLine": 26,
+        "startChar": 11,
+        "endLine": 26,
+        "endChar": 36
+      },
+      "revId": "52667e68df257d74dc6b9b7a40a6b01039af14dd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
