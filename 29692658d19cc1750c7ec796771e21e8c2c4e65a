@@ -24,6 +24,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "39d81409_980f5021",
+        "filename": "src/test_main.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-24T09:39:33Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c4a0006d_8f1fd1dd",
+      "range": {
+        "startLine": 100,
+        "startChar": 1,
+        "endLine": 100,
+        "endChar": 25
+      },
+      "revId": "29692658d19cc1750c7ec796771e21e8c2c4e65a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0adbf725_9788c08a",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-03-23T21:53:13Z",
       "side": 1,
       "message": "cwallez@: Let me know if this is the right thing to do here. I couldn\u0027t figure out another way to set the TINT_BUILD_MSL_WRITER define in the unit tests. I believe this still honors the comment above since `build_with_chromium` is false in this branch, however I may have missed something.",
+      "range": {
+        "startLine": 90,
+        "startChar": 4,
+        "endLine": 90,
+        "endChar": 43
+      },
+      "revId": "29692658d19cc1750c7ec796771e21e8c2c4e65a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb2b50a0_d7590efb",
+        "filename": "test/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-24T09:39:33Z",
+      "side": 1,
+      "message": "Haven\u0027t we already got a solution for this with the HLSL writer / tests?",
+      "parentUuid": "0adbf725_9788c08a",
       "range": {
         "startLine": 90,
         "startChar": 4,
