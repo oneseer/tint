@@ -107,9 +107,10 @@ void Spirv::HandleEntryPointIOTypes(CloneContext& ctx) const {
     auto* sem_func = ctx.src->Sem().Get(func);
 
     for (auto* param : func->params()) {
+      auto* type = ctx.src->Sem().Get(param)->Type();
       // TODO(jrprice): Handle structures by moving the declaration and
       // construction to the function body.
-      if (param->type()->Is<type::Struct>()) {
+      if (type->Is<type::Struct>()) {
         TINT_UNIMPLEMENTED(ctx.dst->Diagnostics())
             << "structures as entry point parameters are not yet supported";
         continue;
@@ -118,9 +119,9 @@ void Spirv::HandleEntryPointIOTypes(CloneContext& ctx) const {
       // Create a new symbol for the global variable.
       auto var_symbol = ctx.dst->Symbols().New();
       // Create the global variable.
-      auto* var = ctx.dst->Var(var_symbol, ctx.Clone(param->type()),
-                               ast::StorageClass::kInput, nullptr,
-                               ctx.Clone(param->decorations()));
+      auto* var =
+          ctx.dst->Var(var_symbol, ctx.Clone(type), ast::StorageClass::kInput,
+                       nullptr, ctx.Clone(param->decorations()));
       ctx.InsertBefore(func, var);
 
       // Replace all uses of the function parameter with the global variable.

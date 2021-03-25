@@ -326,9 +326,10 @@ void Msl::HandleEntryPointIOTypes(CloneContext& ctx) const {
         continue;
       } else if (auto* loc = deco->As<ast::LocationDecoration>()) {
         // Create a struct member with the location decoration.
-        struct_members.push_back(ctx.dst->Member(
-            ctx.src->Symbols().NameFor(param->symbol()),
-            ctx.Clone(param->type()), ast::DecorationList{ctx.Clone(loc)}));
+        struct_members.push_back(
+            ctx.dst->Member(ctx.src->Symbols().NameFor(param->symbol()),
+                            ctx.Clone(ctx.src->Sem().Get(param)->Type()),
+                            ast::DecorationList{ctx.Clone(loc)}));
       } else {
         TINT_ICE(ctx.dst->Diagnostics())
             << "Unsupported entry point parameter decoration";
@@ -368,9 +369,9 @@ void Msl::HandleEntryPointIOTypes(CloneContext& ctx) const {
       // Create a function-scope const to replace the parameter.
       // Initialize it with the value extracted from the struct parameter.
       auto func_const_symbol = ctx.dst->Symbols().Register(name);
-      auto* func_const =
-          ctx.dst->Const(func_const_symbol, ctx.Clone(param->type()),
-                         ctx.dst->MemberAccessor(struct_param_symbol, name));
+      auto* func_const = ctx.dst->Const(
+          func_const_symbol, ctx.Clone(ctx.src->Sem().Get(param)->Type()),
+          ctx.dst->MemberAccessor(struct_param_symbol, name));
 
       new_body.push_back(ctx.dst->WrapInStatement(func_const));
 
