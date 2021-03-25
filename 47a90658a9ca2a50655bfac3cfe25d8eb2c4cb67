@@ -33,6 +33,23 @@
       "message": "+1 from me. I\u0027d like dneto to review this though.",
       "revId": "47a90658a9ca2a50655bfac3cfe25d8eb2c4cb67",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4619a5f_42a1ce67",
+        "filename": "src/writer/spirv/builder_accessor_expression_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-03-25T19:35:04Z",
+      "side": 1,
+      "message": "Yep.  And any good optimizer could fold these together, but that\u0027s not needed.\n\n\nIn fact we could have structured the access chain logic like that, and greatly simplified https://dawn-review.googlesource.com/c/tint/+/41341",
+      "revId": "47a90658a9ca2a50655bfac3cfe25d8eb2c4cb67",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
