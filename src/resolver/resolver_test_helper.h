@@ -77,6 +77,45 @@ template <typename T>
 class ResolverTestWithParam : public TestHelper,
                               public testing::TestWithParam<T> {};
 
+inline type::Type* ty_bool_(const ProgramBuilder::TypesBuilder& ty) {
+  return ty.bool_();
+}
+inline type::Type* ty_i32(const ProgramBuilder::TypesBuilder& ty) {
+  return ty.i32();
+}
+inline type::Type* ty_u32(const ProgramBuilder::TypesBuilder& ty) {
+  return ty.u32();
+}
+inline type::Type* ty_f32(const ProgramBuilder::TypesBuilder& ty) {
+  return ty.f32();
+}
+
+template <typename T>
+type::Type* ty_vec3(const ProgramBuilder::TypesBuilder& ty) {
+  return ty.vec3<T>();
+}
+
+template <typename T>
+type::Type* ty_mat3x3(const ProgramBuilder::TypesBuilder& ty) {
+  return ty.mat3x3<T>();
+}
+
+using create_type_func_ptr =
+    type::Type* (*)(const ProgramBuilder::TypesBuilder& ty);
+
+static constexpr create_type_func_ptr all_create_type_funcs[] = {
+    ty_bool_,
+    ty_u32,
+    ty_i32,
+    ty_f32,
+    ty_vec3<bool>,
+    ty_vec3<ProgramBuilder::i32>,
+    ty_vec3<ProgramBuilder::u32>,
+    ty_vec3<ProgramBuilder::f32>,
+    ty_mat3x3<ProgramBuilder::i32>,
+    ty_mat3x3<ProgramBuilder::u32>,
+    ty_mat3x3<ProgramBuilder::f32>};
+
 }  // namespace resolver
 }  // namespace tint
 
