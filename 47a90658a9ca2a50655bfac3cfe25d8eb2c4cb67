@@ -16,6 +16,23 @@
       "message": "There\u0027s some overlap with Arman\u0027s generalized chained accessor change:\nhttps://dawn-review.googlesource.com/c/tint/+/41341\n\nThis change is needed to fixup entry point IO handling (see next patch). It looks like Arman\u0027s patch has stalled, and hopefully wouldn\u0027t be too hard to rebase onto this.",
       "revId": "47a90658a9ca2a50655bfac3cfe25d8eb2c4cb67",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "336bdf82_69177929",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-25T11:36:31Z",
+      "side": 1,
+      "message": "+1 from me. I\u0027d like dneto to review this though.",
+      "revId": "47a90658a9ca2a50655bfac3cfe25d8eb2c4cb67",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
