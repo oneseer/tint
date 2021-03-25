@@ -213,6 +213,8 @@ set(TINT_LIB_SRCS
   traits.h
   transform/emit_vertex_point_size.cc
   transform/emit_vertex_point_size.h
+  transform/binding_remapper.cc
+  transform/binding_remapper.h
   transform/bound_array_accessors.cc
   transform/bound_array_accessors.h
   transform/first_index_offset.cc

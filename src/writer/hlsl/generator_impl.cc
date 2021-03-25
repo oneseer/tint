@@ -28,7 +28,9 @@
 #include "src/semantic/struct.h"
 #include "src/semantic/variable.h"
 #include "src/type/access_control_type.h"
+#include "src/type/depth_texture_type.h"
 #include "src/type/multisampled_texture_type.h"
+#include "src/type/sampled_texture_type.h"
 #include "src/type/storage_texture_type.h"
 #include "src/writer/append_vector.h"
 #include "src/writer/float_to_string.h"
@@ -753,6 +755,8 @@ bool GeneratorImpl::EmitTextureCall(std::ostream& pre,
   auto* texture = arg(Usage::kTexture);
   assert(texture);
 
+  auto* access =
+      TypeOf(texture)->UnwrapAliasIfNeeded()->As<type::AccessControl>();
   auto* texture_type = TypeOf(texture)->UnwrapAll()->As<type::Texture>();
 
   switch (intrinsic->Type()) {
@@ -951,11 +955,12 @@ bool GeneratorImpl::EmitTextureCall(std::ostream& pre,
       out << ".SampleGrad(";
       break;
     case semantic::IntrinsicType::kTextureSampleCompare:
-      out << ".SampleCmp(";
+      out << ".SampleCmpLevelZero(";
       break;
     case semantic::IntrinsicType::kTextureLoad:
       out << ".Load(";
-      if (!texture_type->Is<type::StorageTexture>()) {
+      if (!access || access->IsReadOnly() ||
+          !texture_type->Is<type::StorageTexture>()) {
         pack_mip_in_coords = true;
       }
       break;
@@ -1593,13 +1598,19 @@ bool GeneratorImpl::EmitEntryPointData(
           builder_.Symbols().NameFor(decl->symbol()));
       return false;
     }
-    // auto* set = data.second.set;
+    auto* group = data.second.group;
+    if (group == nullptr) {
+      diagnostics_.add_error("unable to find group information for uniform: " +
+                             builder_.Symbols().NameFor(decl->symbol()));
+      return false;
+    }
 
     auto* type = decl->type()->UnwrapIfNeeded();
     if (auto* strct = type->As<type::Struct>()) {
       out << "ConstantBuffer<" << builder_.Symbols().NameFor(strct->symbol())
           << "> " << builder_.Symbols().NameFor(decl->symbol())
-          << " : register(b" << binding->value() << ");" << std::endl;
+          << " : register(b" << binding->value() << ", space" << group->value()
+          << ");" << std::endl;
     } else {
       // TODO(dsinclair): There is outstanding spec work to require all uniform
       // buffers to be [[block]] decorated, which means structs. This is
@@ -1637,18 +1648,20 @@ bool GeneratorImpl::EmitEntryPointData(
       continue;  // Global already emitted
     }
 
-    auto* binding = data.second.binding;
+    auto bindinfo = data.second;
     auto* ac = decl->type()->As<type::AccessControl>();
     if (ac == nullptr) {
       diagnostics_.add_error("access control type required for storage buffer");
       return false;
     }
 
-    if (!ac->IsReadOnly()) {
+    bool read_only = ac->IsReadOnly();
+    if (!read_only) {
       out << "RW";
     }
     out << "ByteAddressBuffer " << builder_.Symbols().NameFor(decl->symbol())
-        << " : register(" << (ac->IsReadOnly() ? "t" : "u") << binding->value()
+        << " : register(" << (read_only ? "t" : "u")
+        << bindinfo.binding->value() << ", space" << bindinfo.group->value()
         << ");" << std::endl;
     emitted_storagebuffer = true;
   }
@@ -1767,8 +1780,7 @@ bool GeneratorImpl::EmitEntryPointData(
       auto* decl = var->Declaration();
 
       auto* unwrapped_type = decl->type()->UnwrapAll();
-      if (!unwrapped_type->Is<type::Texture>() &&
-          !unwrapped_type->Is<type::Sampler>()) {
+      if (!unwrapped_type->IsAnyOf<type::Texture, type::Sampler>()) {
         continue;  // Not interested in this type
       }
 
@@ -1779,8 +1791,30 @@ bool GeneratorImpl::EmitEntryPointData(
       if (!EmitType(out, decl->type(), "")) {
         return false;
       }
-      out << " " << namer_.NameFor(builder_.Symbols().NameFor(decl->symbol()))
-          << ";" << std::endl;
+      out << " " << namer_.NameFor(builder_.Symbols().NameFor(decl->symbol()));
+
+      const char* register_space = nullptr;
+
+      if (unwrapped_type->Is<type::Texture>()) {
+        register_space = "t";
+        if (unwrapped_type->Is<type::StorageTexture>()) {
+          if (auto* ac = decl->type()
+                             ->UnwrapAliasIfNeeded()
+                             ->As<type::AccessControl>()) {
+            if (!ac->IsReadOnly()) {
+              register_space = "u";
+            }
+          }
+        }
+      }
+
+      if (register_space) {
+        auto bi = semantic::Function::GetBindingAndGroup(var);
+        out << " : register(" << register_space << bi.binding->value()
+            << ", space" << bi.group->value() << ")";
+      }
+
+      out << ";" << std::endl;
 
       add_newline = true;
     }
@@ -1883,8 +1917,8 @@ bool GeneratorImpl::EmitEntryPointFunction(std::ostream& out,
 
   if (has_outdata) {
     make_indent(out);
-    out << outdata->second.struct_name << " " << outdata->second.var_name << ";"
-        << std::endl;
+    out << outdata->second.struct_name << " " << outdata->second.var_name
+        << " = (" << outdata->second.struct_name << ")0;" << std::endl;
   }
 
   generating_entry_point_ = true;
@@ -2168,6 +2202,12 @@ bool GeneratorImpl::EmitStorageBufferAccessor(std::ostream& pre,
     access_method += std::to_string(mat->rows());
   }
 
+  struct Paren {
+    std::ostream& s_;
+    Paren(std::ostream& s) : s_(s) { s << "("; }
+    ~Paren() { s_ << ")"; }
+  };
+
   // If we aren't storing then we need to put in the outer cast.
   if (!is_store) {
     if (result_type->is_float_scalar_or_vector() ||
@@ -2177,6 +2217,10 @@ bool GeneratorImpl::EmitStorageBufferAccessor(std::ostream& pre,
       out << "asint(";
     } else if (result_type->is_unsigned_scalar_or_vector()) {
       out << "asuint(";
+    } else {
+      TINT_ICE(diagnostics_) << "Unsupported type "
+                             << result_type->FriendlyName(builder_.Symbols());
+      return false;
     }
   }
 
@@ -2192,8 +2236,8 @@ bool GeneratorImpl::EmitStorageBufferAccessor(std::ostream& pre,
   }
 
   if (auto* mat = result_type->As<type::Matrix>()) {
-    // TODO(dsinclair): This is assuming 4 byte elements. Will need to be fixed
-    // if we get matrixes of f16 or f64.
+    // TODO(dsinclair): This is assuming 4 byte elements. Will need to be
+    // fixed if we get matrixes of f16 or f64.
     uint32_t stride = mat->rows() == 2 ? 8 : 16;
 
     if (is_store) {
@@ -2221,8 +2265,8 @@ bool GeneratorImpl::EmitStorageBufferAccessor(std::ostream& pre,
       return true;
     }
 
-    out << "uint" << mat->rows() << "x" << mat->columns() << "(";
-
+    out << "uint" << mat->rows() << "x" << mat->columns();
+    Paren p(out);
     for (uint32_t i = 0; i < mat->columns(); i++) {
       if (i != 0) {
         out << ", ";
@@ -2231,29 +2275,22 @@ bool GeneratorImpl::EmitStorageBufferAccessor(std::ostream& pre,
       out << buffer_name << "." << access_method << "(" << idx << " + "
           << (i * stride) << ")";
     }
-
-    // Close the matrix type and outer cast
-    out << "))";
-
-    return true;
   }
 
-  out << buffer_name << "." << access_method << "(" << idx;
+  out << buffer_name << "." << access_method;
+  Paren p(out);
+  out << idx;
   if (is_store) {
-    out << ", asuint(";
+    out << ", asuint";
+    Paren p2(out);
     if (!EmitExpression(pre, out, rhs)) {
       return false;
     }
-    out << ")";
   }
 
-  out << ")";
-
-  // Close the outer cast.
   if (!is_store) {
     out << ")";
   }
-
   return true;
 }
 
@@ -2436,10 +2473,9 @@ bool GeneratorImpl::EmitSwitch(std::ostream& out, ast::SwitchStatement* stmt) {
 bool GeneratorImpl::EmitType(std::ostream& out,
                              type::Type* type,
                              const std::string& name) {
-  // HLSL doesn't have the read/write only markings so just unwrap the access
-  // control type.
-  if (auto* ac = type->As<type::AccessControl>()) {
-    return EmitType(out, ac->type(), name);
+  auto* access = type->As<type::AccessControl>();
+  if (access) {
+    type = access->type();
   }
 
   if (auto* alias = type->As<type::Alias>()) {
@@ -2493,7 +2529,9 @@ bool GeneratorImpl::EmitType(std::ostream& out,
     out << builder_.Symbols().NameFor(str->symbol());
   } else if (auto* tex = type->As<type::Texture>()) {
     if (tex->Is<type::StorageTexture>()) {
-      out << "RW";
+      if (access && !access->IsReadOnly()) {
+        out << "RW";
+      }
     }
     out << "Texture";
 

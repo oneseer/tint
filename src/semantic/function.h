@@ -45,6 +45,9 @@ class Function : public Castable<Function, CallTarget> {
     ast::BindingDecoration* binding = nullptr;
     /// The group decoration
     ast::GroupDecoration* group = nullptr;
+
+    /// @returns true if binding and group are both not null
+    inline operator bool() const { return binding && group; }
   };
 
   /// A vector of [Variable*, BindingInfo] pairs
@@ -68,6 +71,11 @@ class Function : public Castable<Function, CallTarget> {
 
   /// @returns the ast::Function declaration
   ast::Function* Declaration() const { return declaration_; }
+
+  /// @param var the variable to inspect for decorations
+  /// @return the binding and group decorations on the given variable.
+  /// Validation ensures that both are non-null or both are nullptr.
+  static BindingInfo GetBindingAndGroup(const Variable* var);
 
   /// Note: If this function calls other functions, the return will also include
   /// all of the referenced variables from the callees.

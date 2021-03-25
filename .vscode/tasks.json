@@ -17,22 +17,24 @@
                 "isDefault": true
             },
             "type": "shell",
-            "command": "sh",
             "osx": {
+                "command": "sh",
                 "args": [
                     "-c",
                     "cmake --build . && echo Done"
                 ]
             },
             "linux": {
+                "command": "sh",
                 "args": [
                     "-c",
                     "cmake --build . && echo Done"
                 ]
             },
             "windows": {
+                "command": "cmd",
                 "args": [
-                    "-c",
+                    "/C",
                     "cmake --build . && echo Done"
                 ]
             },
