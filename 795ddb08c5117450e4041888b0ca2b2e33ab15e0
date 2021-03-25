@@ -41,6 +41,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d56384f_7be94275",
+        "filename": "src/ast/function.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-03-25T21:21:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "57c1e4ea_51c52918",
+      "range": {
+        "startLine": 130,
+        "startChar": 4,
+        "endLine": 130,
+        "endChar": 40
+      },
+      "revId": "795ddb08c5117450e4041888b0ca2b2e33ab15e0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1f1b6432_e102b841",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-03-25T20:20:28Z",
       "side": 1,
       "message": "declared_type",
+      "range": {
+        "startLine": 29,
+        "startChar": 31,
+        "endLine": 29,
+        "endChar": 35
+      },
+      "revId": "795ddb08c5117450e4041888b0ca2b2e33ab15e0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1e99973_db95a670",
+        "filename": "src/ast/variable.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-03-25T21:21:39Z",
+      "side": 1,
+      "message": "Done. Also renamed \u0027sc\u0027.",
+      "parentUuid": "1f1b6432_e102b841",
       "range": {
         "startLine": 29,
         "startChar": 31,
@@ -104,6 +152,48 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e4e8763_3268c347",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1226,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-03-25T21:21:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aeb9416c_925eaf6f",
+      "revId": "795ddb08c5117450e4041888b0ca2b2e33ab15e0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8484041_46d1e57e",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1226,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-03-25T21:21:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e65ddabd_3fb5105b",
+      "range": {
+        "startLine": 1226,
+        "startChar": 2,
+        "endLine": 1226,
+        "endChar": 42
+      },
+      "revId": "795ddb08c5117450e4041888b0ca2b2e33ab15e0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b3342f6e_97b04e24",
@@ -127,6 +217,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "217cd890_494e6393",
+        "filename": "src/transform/msl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-03-25T21:21:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3342f6e_97b04e24",
+      "range": {
+        "startLine": 330,
+        "startChar": 27,
+        "endLine": 332,
+        "endChar": 66
+      },
+      "revId": "795ddb08c5117450e4041888b0ca2b2e33ab15e0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "674d1cdd_761c8941",
@@ -140,6 +254,30 @@
       "writtenOn": "2021-03-25T20:20:28Z",
       "side": 1,
       "message": "ditto",
+      "range": {
+        "startLine": 372,
+        "startChar": 6,
+        "endLine": 374,
+        "endChar": 62
+      },
+      "revId": "795ddb08c5117450e4041888b0ca2b2e33ab15e0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e48a84e_c41603a7",
+        "filename": "src/transform/msl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-03-25T21:21:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "674d1cdd_761c8941",
       "range": {
         "startLine": 372,
         "startChar": 6,
