@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d22759c9_b837d8b2",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1791,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-03-26T19:59:29Z",
+      "side": 1,
+      "message": "There was no test for this case, so I added ResolverAssignmentValidationTest.AssignFromPointer_Fail for this.",
+      "revId": "282ab8dbec605f9455bbcce9d12ffa9d4b44601b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "777cdc23_cddeb2ed",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1801,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-03-26T19:59:29Z",
+      "side": 1,
+      "message": "There was not test for this case, either, but I can\u0027t figure out how to write one to exercise this code. The only way I can see to get a lhs of an assignment that\u0027s not a pointer is to make it a constant, which is handled by the special case just above. Putting any other invalid type fails the IsValidAssignment() test above.",
+      "revId": "282ab8dbec605f9455bbcce9d12ffa9d4b44601b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
