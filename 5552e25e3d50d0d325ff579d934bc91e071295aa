@@ -16,6 +16,24 @@
       "message": "What\u0027s the reason that `binding` and `group` are still constructor arguments rather than passed via the `DataMap`?",
       "revId": "5552e25e3d50d0d325ff579d934bc91e071295aa",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b652bf0e_67b8e050",
+        "filename": "src/transform/first_index_offset.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-29T20:27:45Z",
+      "side": 1,
+      "message": "This is currently used in Dawn and I need to migrate the API. Just haven\u0027t got around to it yet.",
+      "parentUuid": "0ec0e872_4ff0c53f",
+      "revId": "5552e25e3d50d0d325ff579d934bc91e071295aa",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
