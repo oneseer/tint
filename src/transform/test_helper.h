@@ -83,17 +83,6 @@ class TransformTestBase : public BASE {
     return Run(std::move(in), std::make_unique<TRANSFORM>(), std::move(data));
   }
 
-  /// Transforms and returns the WGSL source `in`, transformed using
-  /// a transform of type `TRANSFORM`.
-  /// @param in the input WGSL source
-  /// @param args the TRANSFORM constructor arguments
-  /// @return the transformed output
-  template <typename TRANSFORM, typename... ARGS>
-  Transform::Output Run(std::string in, ARGS&&... args) {
-    return Run(std::move(in),
-               std::make_unique<TRANSFORM>(std::forward<ARGS>(args)...));
-  }
-
   /// @param output the output of the transform
   /// @returns the output program as a WGSL string, or an error string if the
   /// program is not valid.
