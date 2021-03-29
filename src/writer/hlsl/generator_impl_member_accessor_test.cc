@@ -197,7 +197,7 @@ TEST_F(HlslGeneratorImplTest_MemberAccessor,
   ASSERT_TRUE(gen.EmitExpression(pre, out, expr)) << gen.error();
   EXPECT_EQ(result(),
             "asfloat(uint2x3(data.Load2(8 + 0), data.Load2(8 + 8), "
-            "data.Load2(8 + 16)))");
+            "data.Load2(8 + 16))");
 }
 
 TEST_F(HlslGeneratorImplTest_MemberAccessor,
@@ -227,7 +227,7 @@ TEST_F(HlslGeneratorImplTest_MemberAccessor,
 
   ASSERT_TRUE(gen.EmitExpression(pre, out, expr)) << gen.error();
   EXPECT_EQ(result(),
-            "asfloat(uint3x2(data.Load3(16 + 0), data.Load3(16 + 16)))");
+            "asfloat(uint3x2(data.Load3(16 + 0), data.Load3(16 + 16))");
 }
 
 TEST_F(
@@ -258,7 +258,7 @@ TEST_F(
   ASSERT_TRUE(gen.EmitExpression(pre, out, expr)) << gen.error();
   EXPECT_EQ(result(),
             "asfloat(uint3x3(data.Load3(0 + 0), data.Load3(0 + 16), "
-            "data.Load3(0 + 32)))");
+            "data.Load3(0 + 32))");
 }
 
 TEST_F(HlslGeneratorImplTest_MemberAccessor,
