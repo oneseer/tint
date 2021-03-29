@@ -35,6 +35,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e07959a7_65892c14",
+        "filename": "src/utils/hash.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-29T14:38:04Z",
+      "side": 1,
+      "message": "Removed. It had no relevance to tint, and is in a detail namespace.",
+      "parentUuid": "5d23f112_a99e514e",
+      "revId": "00f4dc0d67d51819646ed50f1a7426b9928bba89",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e573792c_61f8d925",
@@ -48,6 +66,24 @@
       "writtenOn": "2021-03-29T14:16:26Z",
       "side": 1,
       "message": "This might cause warnings on 32 bit compiles.",
+      "revId": "00f4dc0d67d51819646ed50f1a7426b9928bba89",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f67e8656_a915a337",
+        "filename": "src/utils/hash.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-29T14:38:04Z",
+      "side": 1,
+      "message": "You\u0027re right. MSVC is really awkward with this warning. I\u0027ve checked this solution seems to shut it up.",
+      "parentUuid": "e573792c_61f8d925",
       "revId": "00f4dc0d67d51819646ed50f1a7426b9928bba89",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
