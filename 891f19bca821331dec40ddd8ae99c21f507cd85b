@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "632e75b8_b0b80e77",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2021-03-29T12:52:10Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "891f19bca821331dec40ddd8ae99c21f507cd85b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4b1bdf9_8d694249",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1592,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2021-03-29T12:52:10Z",
+      "side": 1,
+      "message": "nit: Maybe there could be a helper function for these. (It could be used by textures too.)",
+      "range": {
+        "startLine": 1591,
+        "startChar": 17,
+        "endLine": 1592,
+        "endChar": 49
+      },
+      "revId": "891f19bca821331dec40ddd8ae99c21f507cd85b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
