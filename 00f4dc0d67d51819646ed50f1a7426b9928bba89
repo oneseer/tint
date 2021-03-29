@@ -86,6 +86,24 @@
       "parentUuid": "e573792c_61f8d925",
       "revId": "00f4dc0d67d51819646ed50f1a7426b9928bba89",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bec7f7e3_30da339d",
+        "filename": "src/utils/hash.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1001736
+      },
+      "writtenOn": "2021-03-29T14:44:19Z",
+      "side": 1,
+      "message": "Sigh... so this passed with compiler explorer and MSVC, but apparently not with our bots. yay.",
+      "parentUuid": "f67e8656_a915a337",
+      "revId": "00f4dc0d67d51819646ed50f1a7426b9928bba89",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
