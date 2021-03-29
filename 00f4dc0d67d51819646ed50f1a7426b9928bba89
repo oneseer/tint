@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0171611f_16f0e8c5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2021-03-29T14:16:26Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "00f4dc0d67d51819646ed50f1a7426b9928bba89",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d23f112_a99e514e",
+        "filename": "src/utils/hash.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2021-03-29T14:16:26Z",
+      "side": 1,
+      "message": "nit: formatting is weird.",
+      "revId": "00f4dc0d67d51819646ed50f1a7426b9928bba89",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e573792c_61f8d925",
+        "filename": "src/utils/hash.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2021-03-29T14:16:26Z",
+      "side": 1,
+      "message": "This might cause warnings on 32 bit compiles.",
+      "revId": "00f4dc0d67d51819646ed50f1a7426b9928bba89",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
