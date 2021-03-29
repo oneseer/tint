@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c30c7fe_6eb3b4e7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2021-03-29T13:02:12Z",
+      "side": 1,
+      "message": "Do you have a reference to why this is the case? I don\u0027t think anything prevents it in the API side so we might be missing validation there.",
+      "range": {
+        "startLine": 9,
+        "startChar": 58,
+        "endLine": 9,
+        "endChar": 107
+      },
+      "revId": "e187d839be8ff6f839041c593447276f28e475bb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3971021a_0be96746",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 962,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2021-03-29T13:02:12Z",
+      "side": 1,
+      "message": "This condition seems like it might be incorrect: it is false only for sampleable textures with an access qualifier that\u0027s not read_only. So never?\n\nAlso why can\u0027t we use storage textures at a mip level?",
+      "revId": "e187d839be8ff6f839041c593447276f28e475bb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92845c19_ac1baf19",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1780,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2021-03-29T13:02:12Z",
+      "side": 1,
+      "message": "The emissions of registers for textures doesn\u0027t seem covered by tests.",
+      "revId": "e187d839be8ff6f839041c593447276f28e475bb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9791005_b1e0359d",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1795,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2021-03-29T13:02:12Z",
+      "side": 1,
+      "message": "nit: if unwrapped_type-\u003eIs\u003ctype::Sampler\u003e register_space \u003d \u0027s\u0027, but that can be in a diffferent CL.",
+      "revId": "e187d839be8ff6f839041c593447276f28e475bb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
