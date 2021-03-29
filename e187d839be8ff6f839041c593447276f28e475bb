@@ -24,6 +24,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b21a0a7f_28d25b23",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-03-29T17:58:19Z",
+      "side": 1,
+      "message": "This is just nonsense. Reverted these changes for now.\nWe\u0027ll have to figure out how to deal with those Dawn tests that call SampleCmp in a compute shader.",
+      "parentUuid": "1c30c7fe_6eb3b4e7",
+      "range": {
+        "startLine": 9,
+        "startChar": 58,
+        "endLine": 9,
+        "endChar": 107
+      },
+      "revId": "e187d839be8ff6f839041c593447276f28e475bb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3971021a_0be96746",
@@ -37,6 +61,24 @@
       "writtenOn": "2021-03-29T13:02:12Z",
       "side": 1,
       "message": "This condition seems like it might be incorrect: it is false only for sampleable textures with an access qualifier that\u0027s not read_only. So never?\n\nAlso why can\u0027t we use storage textures at a mip level?",
+      "revId": "e187d839be8ff6f839041c593447276f28e475bb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fe53c1d_691af149",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 962,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-03-29T17:58:19Z",
+      "side": 1,
+      "message": "\u003e This condition seems like it might be incorrect: it is false only for sampleable textures with an access qualifier that\u0027s not read_only. So never?\n\nIt was attempting to cover the case of read-write storage textures, but we don\u0027t currently support them, so I agree, removed.\n\n\u003e Also why can\u0027t we use storage textures at a mip level?\n\nThey\u0027re not supported in WGSL.\nhttps://gpuweb.github.io/gpuweb/wgsl.html#textureload\n\nI think I derived this rule from: https://github.com/gpuweb/gpuweb/pull/1032\n\nWill try and figure out why they\u0027re not supported.",
+      "parentUuid": "3971021a_0be96746",
       "revId": "e187d839be8ff6f839041c593447276f28e475bb",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -58,6 +100,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "23f6f2fc_5535c7c2",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1780,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-03-29T17:58:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "92845c19_ac1baf19",
+      "revId": "e187d839be8ff6f839041c593447276f28e475bb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d9791005_b1e0359d",
@@ -71,6 +131,24 @@
       "writtenOn": "2021-03-29T13:02:12Z",
       "side": 1,
       "message": "nit: if unwrapped_type-\u003eIs\u003ctype::Sampler\u003e register_space \u003d \u0027s\u0027, but that can be in a diffferent CL.",
+      "revId": "e187d839be8ff6f839041c593447276f28e475bb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b41aceba_48e8a366",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1795,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-03-29T17:58:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d9791005_b1e0359d",
       "revId": "e187d839be8ff6f839041c593447276f28e475bb",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
