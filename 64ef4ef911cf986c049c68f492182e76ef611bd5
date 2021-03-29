@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40e988b0_d41b6c92",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2021-03-29T12:50:13Z",
+      "side": 1,
+      "message": "Logic LGTM, but I don\u0027t know the Tint idioms that well though.",
+      "revId": "64ef4ef911cf986c049c68f492182e76ef611bd5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6150189_189a7fbb",
+        "filename": "src/transform/binding_point.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2021-03-29T12:50:13Z",
+      "side": 1,
+      "message": "AFAIK this shift technically UB on 32 bit architectures, can we have a simple HashCombine like in Dawn\u0027s HashUtils for example?",
+      "revId": "64ef4ef911cf986c049c68f492182e76ef611bd5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a3ad6ef_52bb4a1c",
+        "filename": "src/transform/binding_remapper.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2021-03-29T12:50:13Z",
+      "side": 1,
+      "message": "Just to make sure I understand, in Tint [[access(read)]] MyType is representend as AccessControl\u003cRead, MyType\u003e? Note for this CL, but isn\u0027t there a concern that the tree can become more and more nested as we add other types of decorations?",
+      "revId": "64ef4ef911cf986c049c68f492182e76ef611bd5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
