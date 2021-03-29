@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ec0e872_4ff0c53f",
+        "filename": "src/transform/first_index_offset.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-03-29T20:25:38Z",
+      "side": 1,
+      "message": "What\u0027s the reason that `binding` and `group` are still constructor arguments rather than passed via the `DataMap`?",
+      "revId": "5552e25e3d50d0d325ff579d934bc91e071295aa",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
