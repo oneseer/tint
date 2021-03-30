@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13726ecd_22a30b67",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1804,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2021-03-30T15:06:59Z",
+      "side": 1,
+      "message": "nit: now this isn\u0027t covered by tests. That\u0027s the last comment :)",
+      "revId": "cd3647844dbeabcc0f5d35742c8224bb6958a003",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}

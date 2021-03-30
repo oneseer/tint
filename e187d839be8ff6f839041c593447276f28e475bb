@@ -101,6 +101,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "01800273_55c25685",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 962,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2021-03-30T15:06:59Z",
+      "side": 1,
+      "message": "Ok, seems fine for now to match WGSL but I\u0027m 90% sure that WGSL should allow selecting the level for textureLoad/Store of storage textures.",
+      "parentUuid": "8b56c67d_26727156",
+      "revId": "e187d839be8ff6f839041c593447276f28e475bb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "92845c19_ac1baf19",
