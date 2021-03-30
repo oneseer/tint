@@ -47,6 +47,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "02a90b82_7b19fccf",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-03-30T18:36:45Z",
+      "side": 1,
+      "message": "Done. Yes, sorry, bad copy-paste from the version that\u0027s in ValidatorImpl.cc.",
+      "parentUuid": "6b8f4393_c4d1c723",
+      "range": {
+        "startLine": 132,
+        "startChar": 0,
+        "endLine": 132,
+        "endChar": 37
+      },
+      "revId": "282ab8dbec605f9455bbcce9d12ffa9d4b44601b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d22759c9_b837d8b2",
@@ -113,6 +137,24 @@
       "side": 1,
       "message": "I\u0027d be inclined to replace it with a TINT_UNREACHABLE() then, and add a comment with what you\u0027ve said here.",
       "parentUuid": "777cdc23_cddeb2ed",
+      "revId": "282ab8dbec605f9455bbcce9d12ffa9d4b44601b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7323cf7_517ed062",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1801,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-03-30T18:36:45Z",
+      "side": 1,
+      "message": "Well, I was wrong. There is a case, and it\u0027s already covered by one of the tests that I just must have missed. Basically, if you try to assign to a literal of the right type, then we do reach here. Test is ResolverAssignmentValidationTest.AssignToScalar_Fail.",
+      "parentUuid": "2184dd42_70eadf7c",
       "revId": "282ab8dbec605f9455bbcce9d12ffa9d4b44601b",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
