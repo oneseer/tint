@@ -83,6 +83,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b56c67d_26727156",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 962,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-30T08:52:25Z",
+      "side": 1,
+      "message": "Started a discussion in tint chat.",
+      "parentUuid": "1fe53c1d_691af149",
+      "revId": "e187d839be8ff6f839041c593447276f28e475bb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "92845c19_ac1baf19",
