@@ -1,6 +1,52 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "40d1fb53_1a81125f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-30T09:07:26Z",
+      "side": 1,
+      "message": "Compiler Error C2872: \u0027Move assignment\u0027 ambiguous symbol.\nCould mean:\n\u0027Move-assignment validation\u0027 \n\u0027Move assignment-validation\u0027",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 15
+      },
+      "revId": "282ab8dbec605f9455bbcce9d12ffa9d4b44601b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b8f4393_c4d1c723",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-30T09:07:26Z",
+      "side": 1,
+      "message": "Isn\u0027t this unreachable? \u0027type \u003d type-\u003eUnwrapIfNeeded();\u0027 unwraps aliases.",
+      "range": {
+        "startLine": 132,
+        "startChar": 0,
+        "endLine": 132,
+        "endChar": 37
+      },
+      "revId": "282ab8dbec605f9455bbcce9d12ffa9d4b44601b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d22759c9_b837d8b2",
@@ -18,6 +64,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b609ceb_1264fe4f",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1791,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-30T09:07:26Z",
+      "side": 1,
+      "message": "Ack. Thanks.",
+      "parentUuid": "d22759c9_b837d8b2",
+      "revId": "282ab8dbec605f9455bbcce9d12ffa9d4b44601b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "777cdc23_cddeb2ed",
@@ -31,6 +95,24 @@
       "writtenOn": "2021-03-26T19:59:29Z",
       "side": 1,
       "message": "There was not test for this case, either, but I can\u0027t figure out how to write one to exercise this code. The only way I can see to get a lhs of an assignment that\u0027s not a pointer is to make it a constant, which is handled by the special case just above. Putting any other invalid type fails the IsValidAssignment() test above.",
+      "revId": "282ab8dbec605f9455bbcce9d12ffa9d4b44601b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2184dd42_70eadf7c",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1801,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-30T09:07:26Z",
+      "side": 1,
+      "message": "I\u0027d be inclined to replace it with a TINT_UNREACHABLE() then, and add a comment with what you\u0027ve said here.",
+      "parentUuid": "777cdc23_cddeb2ed",
       "revId": "282ab8dbec605f9455bbcce9d12ffa9d4b44601b",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
