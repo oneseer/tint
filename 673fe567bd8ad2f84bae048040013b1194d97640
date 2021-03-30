@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6532d3ee_0bf2129e",
+        "filename": "src/resolver/struct_pipeline_stage_use_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-30T23:09:28Z",
+      "side": 1,
+      "message": "übernit: feel free to omit the list types here and for ast::StatementList.\nI think the tests format nicer without them, and given the body of the {}, I don\u0027t think there\u0027s much ambiguity when reading the code.",
+      "range": {
+        "startLine": 33,
+        "startChar": 19,
+        "endLine": 33,
+        "endChar": 38
+      },
+      "revId": "673fe567bd8ad2f84bae048040013b1194d97640",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f988be2_0d580844",
+        "filename": "src/semantic/struct.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-30T23:09:28Z",
+      "side": 1,
+      "message": "I\u0027m wondering if it might be nicer to have this as:\n\n  struct PipelineStageUsage {\n     bool as_input \u003d false;\n     bool as_output \u003d false;\n  };\n\nand then...",
+      "range": {
+        "startLine": 44,
+        "startChar": 11,
+        "endLine": 44,
+        "endChar": 29
+      },
+      "revId": "673fe567bd8ad2f84bae048040013b1194d97640",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "540285e2_b746fd91",
+        "filename": "src/semantic/struct.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-30T23:09:28Z",
+      "side": 1,
+      "message": "...have this as:\n\n  std::unordered_map\u003cast::PipelineStage, PipelineStageUsage\u003e pipeline_stage_uses\n\nthat way you can do simple lookups for determining whether the structure is used by pipeline X (not just as I/O), as well as for this usage.",
+      "range": {
+        "startLine": 71,
+        "startChar": 9,
+        "endLine": 71,
+        "endChar": 67
+      },
+      "revId": "673fe567bd8ad2f84bae048040013b1194d97640",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
