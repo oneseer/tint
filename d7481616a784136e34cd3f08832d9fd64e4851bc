@@ -16,6 +16,24 @@
       "message": "I\u0027m confused - this doesn\u0027t look like enough closing parentheses anymore. Where\u0027s the one to close `asfloat(`?",
       "revId": "d7481616a784136e34cd3f08832d9fd64e4851bc",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e07faa0e_e53c7df8",
+        "filename": "src/writer/hlsl/generator_impl_member_accessor_test.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-03-30T09:52:06Z",
+      "side": 1,
+      "message": "And clearly I cannot count! Fixed.",
+      "parentUuid": "f153e131_58bbddf1",
+      "revId": "d7481616a784136e34cd3f08832d9fd64e4851bc",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
