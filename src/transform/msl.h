@@ -36,7 +36,7 @@ class Msl : public Transform {
   Output Run(const Program* program, const DataMap& data = {}) override;
 
  private:
-  /// Hoist location-decorated entry point parameters out to struct members.
+  /// Hoist entry point return values and parameters out to struct members.
   void HandleEntryPointIOTypes(CloneContext& ctx) const;
 };
 

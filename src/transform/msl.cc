@@ -20,6 +20,7 @@
 #include <vector>
 
 #include "src/program_builder.h"
+#include "src/semantic/function.h"
 #include "src/semantic/variable.h"
 
 namespace tint {
@@ -270,131 +271,254 @@ Transform::Output Msl::Run(const Program* in, const DataMap&) {
   ProgramBuilder out;
   CloneContext ctx(&out, in);
   RenameReservedKeywords(&ctx, kReservedKeywords);
-  HandleEntryPointIOTypes(ctx);
   ctx.Clone();
 
-  return Output{Program(std::move(out))};
+  // TODO(jrprice): Look into combining these transforms into a single clone.
+  Program tmp(std::move(out));
+
+  ProgramBuilder out2;
+  CloneContext ctx2(&out2, &tmp);
+  HandleEntryPointIOTypes(ctx2);
+  ctx2.Clone();
+
+  return Output{Program(std::move(out2))};
 }
 
 void Msl::HandleEntryPointIOTypes(CloneContext& ctx) const {
-  // Collect location-decorated entry point parameters into a struct.
-  // Insert function-scope const declarations to replace those parameters.
+  // Strip entry point IO attributes from struct declarations, and create new
+  // attributed structs on for each entry point. Collect entry point
+  // parameters into a struct. Insert function-scope const declarations to
+  // replace those parameters. Reconstruct return values using the attributed
+  // struct type at each return statement.
   //
   // Before:
   // ```
+  // struct Locations{
+  //   [[location(1)]] loc1 : f32;
+  //   [[location(2)]] loc2 : vec4<u32>;
+  //};
+  //
   // [[stage(fragment)]]
   // fn frag_main([[builtin(frag_coord)]] coord : vec4<f32>,
-  //              [[location(1)]] loc1 : f32,
-  //              [[location(2)]] loc2 : vec4<u32>) -> void {
-  //   var col : f32 = (coord.x * loc1);
+  //              locations : Locations) -> [[location(0)]] f32 {
+  //   var col : f32 = (coord.x * locations.loc1);
+  //   return col;
   // }
   // ```
   //
   // After:
   // ```
+  // struct Locations{
+  //   loc1 : f32;
+  //   loc2 : vec4<u32>;
+  //};
+  //
   // struct frag_main_in {
+  //   [[builtin(frag_coord)]] coord : vec4<f32>;
   //   [[location(1)]] loc1 : f32;
   //   [[location(2)]] loc2 : vec4<u32>
   // };
-
+  //
+  // struct frag_main_out {
+  //   [[location(0)]] loc0 : f32;
+  // };
+  //
   // [[stage(fragment)]]
-  // fn frag_main([[builtin(frag_coord)]] coord : vec4<f32>,
-  //              in : frag_main_in) -> void {
-  //   const loc1 : f32 = in.loc1;
-  //   const loc2 : vec4<u32> = in.loc2;
-  //   var col : f32 = (coord.x * loc1);
+  // fn frag_main(in : frag_main_in) -> frag_main_out {
+  //   const coord = in.coord;
+  //   const locations = Locations(in.loc1, in.loc2);
+  //   var col : f32 = (coord.x * locations.loc1);
+  //   var retval : frag_main_out;
+  //   retval.loc0 = col;
+  //   return retval;
   // }
   // ```
+
+  // Strip entry point IO decorations from struct declarations.
+  // TODO(jrprice): This code is duplicated with the SPIR-V transform.
+  for (auto* ty : ctx.src->AST().ConstructedTypes()) {
+    if (auto* struct_ty = ty->As<type::Struct>()) {
+      // Build new list of struct members without entry point IO decorations.
+      ast::StructMemberList new_struct_members;
+      for (auto* member : struct_ty->impl()->members()) {
+        ast::DecorationList new_decorations = RemoveDecorations(
+            &ctx, member->decorations(), [](const ast::Decoration* deco) {
+              return deco
+                  ->IsAnyOf<ast::BuiltinDecoration, ast::LocationDecoration>();
+            });
+        new_struct_members.push_back(
+            ctx.dst->Member(ctx.src->Symbols().NameFor(member->symbol()),
+                            ctx.Clone(member->type()), new_decorations));
+      }
+
+      // Redeclare the struct.
+      auto* new_struct = ctx.dst->create<type::Struct>(
+          ctx.Clone(struct_ty->symbol()),
+          ctx.dst->create<ast::Struct>(
+              new_struct_members, ctx.Clone(struct_ty->impl()->decorations())));
+      ctx.Replace(struct_ty, new_struct);
+    }
+  }
 
   for (auto* func : ctx.src->AST().Functions()) {
     if (!func->IsEntryPoint()) {
       continue;
     }
 
-    // Find location-decorated parameters and build a struct to hold them.
-    ast::StructMemberList struct_members;
-    std::unordered_set<ast::Variable*> builtins;
-    for (auto* param : func->params()) {
-      // TODO(jrprice): Handle structs (collate members into a single struct).
-      if (param->decorations().size() != 1) {
-        TINT_ICE(ctx.dst->Diagnostics()) << "Unsupported entry point parameter";
-      }
-
-      auto* deco = param->decorations()[0];
-      if (deco->Is<ast::BuiltinDecoration>()) {
-        // Keep any builtin-decorated parameters unchanged.
-        builtins.insert(param);
-        continue;
-      } else if (auto* loc = deco->As<ast::LocationDecoration>()) {
-        // Create a struct member with the location decoration.
-        std::string name = ctx.src->Symbols().NameFor(param->symbol());
-        auto* type = ctx.Clone(ctx.src->Sem().Get(param)->Type());
-        struct_members.push_back(
-            ctx.dst->Member(name, type, ast::DecorationList{ctx.Clone(loc)}));
-      } else {
-        TINT_ICE(ctx.dst->Diagnostics())
-            << "Unsupported entry point parameter decoration";
-      }
-    }
-
-    if (struct_members.empty()) {
-      // Nothing to do.
-      continue;
-    }
-
     ast::VariableList new_parameters;
-    ast::StatementList new_body;
 
-    // Create a struct type to hold all of the user-defined input parameters.
-    auto* in_struct = ctx.dst->create<type::Struct>(
-        ctx.dst->Symbols().New(),
-        ctx.dst->create<ast::Struct>(struct_members, ast::DecorationList{}));
-    ctx.InsertBefore(func, in_struct);
+    if (!func->params().empty()) {
+      // Collect all parameters and build a list of new struct members.
+      auto struct_param_symbol = ctx.dst->Symbols().New();
+      ast::StructMemberList new_struct_members;
+      for (auto* param : func->params()) {
+        auto param_name = ctx.src->Symbols().NameFor(param->symbol());
+        auto* param_ty = ctx.src->Sem().Get(param)->Type();
 
-    // Create a new function parameter using this struct type.
-    auto struct_param_symbol = ctx.dst->Symbols().New();
-    auto* struct_param =
-        ctx.dst->Var(struct_param_symbol, in_struct, ast::StorageClass::kNone);
-    new_parameters.push_back(struct_param);
+        auto func_const_symbol = ctx.dst->Symbols().Register(param_name);
+        ast::Expression* func_const_initializer = nullptr;
 
-    // Replace the original parameters with function-scope constants.
-    for (auto* param : func->params()) {
-      if (builtins.count(param)) {
-        // Keep any builtin-decorated parameters unchanged.
-        new_parameters.push_back(ctx.Clone(param));
-        continue;
+        if (auto* struct_ty =
+                param_ty->UnwrapAliasIfNeeded()->As<type::Struct>()) {
+          // Pull out all struct members and build initializer list.
+          ast::ExpressionList init_values;
+          for (auto* member : struct_ty->impl()->members()) {
+            if (member->type()->UnwrapAliasIfNeeded()->Is<type::Struct>()) {
+              TINT_ICE(ctx.dst->Diagnostics())
+                  << "nested entry point IO structure";
+            }
+
+            ast::DecorationList new_decorations = RemoveDecorations(
+                &ctx, member->decorations(), [](const ast::Decoration* deco) {
+                  return !deco->IsAnyOf<ast::BuiltinDecoration,
+                                        ast::LocationDecoration>();
+                });
+            auto member_name = ctx.src->Symbols().NameFor(member->symbol());
+            new_struct_members.push_back(ctx.dst->Member(
+                member_name, ctx.Clone(member->type()), new_decorations));
+            init_values.push_back(
+                ctx.dst->MemberAccessor(struct_param_symbol, member_name));
+          }
+
+          func_const_initializer =
+              ctx.dst->Construct(ctx.Clone(param_ty), init_values);
+        } else {
+          ast::DecorationList new_decorations = RemoveDecorations(
+              &ctx, param->decorations(), [](const ast::Decoration* deco) {
+                return !deco->IsAnyOf<ast::BuiltinDecoration,
+                                      ast::LocationDecoration>();
+              });
+          new_struct_members.push_back(ctx.dst->Member(
+              param_name, ctx.Clone(param_ty), new_decorations));
+          func_const_initializer =
+              ctx.dst->MemberAccessor(struct_param_symbol, param_name);
+        }
+
+        if (func->body()->empty()) {
+          // Don't generate a function-scope const if the function is empty.
+          continue;
+        }
+
+        // Create a function-scope const to replace the parameter.
+        // Initialize it with the value extracted from the struct parameter.
+        auto* func_const = ctx.dst->Const(
+            func_const_symbol, ctx.Clone(param_ty), func_const_initializer);
+        ctx.InsertBefore(*func->body()->begin(),
+                         ctx.dst->WrapInStatement(func_const));
+
+        // Replace all uses of the function parameter with the function const.
+        for (auto* user : ctx.src->Sem().Get(param)->Users()) {
+          ctx.Replace<ast::Expression>(user->Declaration(),
+                                       ctx.dst->Expr(func_const_symbol));
+        }
       }
 
-      auto name = ctx.src->Symbols().NameFor(param->symbol());
+      // Create a struct type to hold all of the user-defined input parameters.
+      auto* in_struct = ctx.dst->create<type::Struct>(
+          ctx.dst->Symbols().New(),
+          ctx.dst->create<ast::Struct>(new_struct_members,
+                                       ast::DecorationList{}));
+      ctx.InsertBefore(func, in_struct);
 
-      // Create a function-scope const to replace the parameter.
-      // Initialize it with the value extracted from the struct parameter.
-      auto func_const_symbol = ctx.dst->Symbols().Register(name);
-      auto* type = ctx.Clone(ctx.src->Sem().Get(param)->Type());
-      auto* constructor = ctx.dst->MemberAccessor(struct_param_symbol, name);
-      auto* func_const = ctx.dst->Const(func_const_symbol, type, constructor);
-
-      new_body.push_back(ctx.dst->WrapInStatement(func_const));
-
-      // Replace all uses of the function parameter with the function const.
-      for (auto* user : ctx.src->Sem().Get(param)->Users()) {
-        ctx.Replace<ast::Expression>(user->Declaration(),
-                                     ctx.dst->Expr(func_const_symbol));
-      }
+      // Create a new function parameter using this struct type.
+      auto* struct_param = ctx.dst->Var(struct_param_symbol, in_struct,
+                                        ast::StorageClass::kNone);
+      new_parameters.push_back(struct_param);
     }
 
-    // Copy over the rest of the function body unchanged.
-    for (auto* stmt : func->body()->list()) {
-      new_body.push_back(ctx.Clone(stmt));
+    // Handle return type.
+    auto* ret_type = func->return_type()->UnwrapAliasIfNeeded();
+    type::Type* new_ret_type;
+    if (ret_type->Is<type::Void>()) {
+      new_ret_type = ctx.dst->ty.void_();
+    } else {
+      ast::StructMemberList new_struct_members;
+
+      if (auto* struct_ty = ret_type->As<type::Struct>()) {
+        // Rebuild struct with only the entry point IO attributes.
+        for (auto* member : struct_ty->impl()->members()) {
+          if (member->type()->UnwrapAliasIfNeeded()->Is<type::Struct>()) {
+            TINT_ICE(ctx.dst->Diagnostics())
+                << "nested entry point IO structure";
+          }
+          ast::DecorationList new_decorations = RemoveDecorations(
+              &ctx, member->decorations(), [](const ast::Decoration* deco) {
+                return !deco->IsAnyOf<ast::BuiltinDecoration,
+                                      ast::LocationDecoration>();
+              });
+          auto member_name = ctx.src->Symbols().NameFor(member->symbol());
+          new_struct_members.push_back(ctx.dst->Member(
+              member_name, ctx.Clone(member->type()), new_decorations));
+        }
+      } else {
+        new_struct_members.push_back(
+            ctx.dst->Member("value", ctx.Clone(ret_type),
+                            ctx.Clone(func->return_type_decorations())));
+      }
+
+      auto* out_struct = ctx.dst->create<type::Struct>(
+          ctx.dst->Symbols().New(),
+          ctx.dst->create<ast::Struct>(new_struct_members,
+                                       ast::DecorationList{}));
+      ctx.InsertBefore(func, out_struct);
+      new_ret_type = out_struct;
+
+      // Replace all return statements.
+      auto* sem_func = ctx.src->Sem().Get(func);
+      for (auto* ret : sem_func->ReturnStatements()) {
+        // Reconstruct the return value using the newly created struct.
+        auto* new_ret_value = ctx.Clone(ret->value());
+        ast::ExpressionList ret_values;
+        if (auto* struct_ty = ret_type->As<type::Struct>()) {
+          if (!ret->value()->Is<ast::IdentifierExpression>()) {
+            // Create a const to hold the return value expression to avoid
+            // re-evaluating it multiple times.
+            auto temp = ctx.dst->Symbols().New();
+            auto* temp_var = ctx.dst->Decl(
+                ctx.dst->Const(temp, ctx.Clone(ret_type), new_ret_value));
+            ctx.InsertBefore(ret, temp_var);
+            new_ret_value = ctx.dst->Expr(temp);
+          }
+
+          for (auto* member : struct_ty->impl()->members()) {
+            ret_values.push_back(ctx.dst->MemberAccessor(
+                new_ret_value, ctx.Clone(member->symbol())));
+          }
+        } else {
+          ret_values.push_back(new_ret_value);
+        }
+
+        auto* new_ret = ctx.dst->create<ast::ReturnStatement>(
+            ctx.dst->Construct(new_ret_type, ret_values));
+        ctx.Replace(ret, new_ret);
+      }
     }
 
     // Rewrite the function header with the new parameters.
     auto* new_func = ctx.dst->create<ast::Function>(
-        func->source(), ctx.Clone(func->symbol()), new_parameters,
-        ctx.Clone(func->return_type()),
-        ctx.dst->create<ast::BlockStatement>(new_body),
-        ctx.Clone(func->decorations()),
-        ctx.Clone(func->return_type_decorations()));
+        func->source(), ctx.Clone(func->symbol()), new_parameters, new_ret_type,
+        ctx.Clone(func->body()), ctx.Clone(func->decorations()),
+        ast::DecorationList{});
     ctx.Replace(func, new_func);
   }
 }
