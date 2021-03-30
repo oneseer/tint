@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab9a8dbd_f083ccd6",
+        "filename": "src/program_builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-30T20:02:34Z",
+      "side": 1,
+      "message": "I\u0027d use Symbols().New() for an anonymous symbol. What you have will break if you use this twice.",
+      "range": {
+        "startLine": 131,
+        "startChar": 18,
+        "endLine": 131,
+        "endChar": 41
+      },
+      "revId": "a2b32bfecf34fe7f6f52f215722460bd75ef753b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
