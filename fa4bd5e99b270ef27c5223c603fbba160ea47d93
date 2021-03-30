@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "733cb47d_e90d817e",
+        "filename": "src/program_builder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 638,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-03-30T14:13:30Z",
+      "side": 1,
+      "message": "Yes, I know, I struggled with this one both issues: name and the casting of an int value.\n\nFor the casting, initially it 0-initialized, but then I added the init arg so that I could use it for InferTypeTest_FromArithmeticExpression and have it create a non-zero type multipled by a non-zero type. But in fact, we don\u0027t really care about the values, so I could just remove the initial arg value if it\u0027s too weird.\n\nAs for the name, I struggled with it too. I was thinking about how in GLSL, vec4(1) will create a vec4 filled with 1s. I couldn\u0027t find what this is called as a concept. Splat? But MakeValueFilledWith would work for me.",
+      "parentUuid": "7e6e4541_3fc29998",
+      "range": {
+        "startLine": 638,
+        "startChar": 30,
+        "endLine": 638,
+        "endChar": 46
+      },
+      "revId": "fa4bd5e99b270ef27c5223c603fbba160ea47d93",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6ee51a0c_7a3138fc",
         "filename": "src/resolver/resolver.cc",
         "patchSetId": 1
