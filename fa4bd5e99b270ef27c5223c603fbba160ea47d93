@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e6e4541_3fc29998",
+        "filename": "src/program_builder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 638,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-30T08:59:12Z",
+      "side": 1,
+      "message": "There\u0027s something about this method that doesn\u0027t quite settle well with me.\n\nI think mostly it\u0027s that \"default construction\" is not in the WGSL spec, although it could seemingly be added at any moment, and you\u0027ve made up some arbitrary rules. This method sits in between others that directly map to a WGSL construct, while this one is just a bit \u0027special\u0027.\n\nThe handling of [bool, i32, u32, f32] is the same as Construct\u003cT\u003e(val), but the latter is more explicit that it\u0027s a cast.\n\nThe handling of [vecN, matNxM] is just a bit weird in that we\u0027re handing in ints that are statically cast (not WGSL cast) to the element type.\n\nMaybe all of my concerns would be alleviated if this had a different name. \"MakeValueFilledWith\" or something would be better.",
+      "range": {
+        "startLine": 638,
+        "startChar": 30,
+        "endLine": 638,
+        "endChar": 46
+      },
+      "revId": "fa4bd5e99b270ef27c5223c603fbba160ea47d93",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ee51a0c_7a3138fc",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1217,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-30T08:59:12Z",
+      "side": 1,
+      "message": "I don\u0027t think this is correct.\nIdentifiers to variables are (currently) of a pointer type, which are automatically dereferenced in a number of places. Things like literals are non-pointers. The variable cannot be both. Please determine the type of a variable _with explicit type_, and ensure that the type of x is the same for `var x \u003d 1;` and `var i \u003d 1; var x \u003d i`.\n\nNote: All of this is about to be properly defined with https://github.com/gpuweb/gpuweb/pull/1569, which introduces the \u0027ref\u0027 type.\nWorth a read.",
+      "range": {
+        "startLine": 1215,
+        "startChar": 4,
+        "endLine": 1217,
+        "endChar": 5
+      },
+      "revId": "fa4bd5e99b270ef27c5223c603fbba160ea47d93",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7cb4fbb_9f5620ca",
+        "filename": "src/resolver/resolver_test_helper.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-30T08:59:12Z",
+      "side": 1,
+      "message": "I was thinking you could replace this with:\n\nusing create_type_func_ptr \u003d std::function\u003cType*(ProgramBuilder::TypesBuilder*)\u003e;\n\ninline std::vector\u003ccreate_type_func_ptr\u003e all_create_type_funcs() {\n  return {\n      \u0026ProgramBuilder::TypesBuilder::Of\u003cbool\u003e,\n      \u0026ProgramBuilder::TypesBuilder::Of\u003cProgramBuilder::u32\u003e,\n      \u0026ProgramBuilder::TypesBuilder::Of\u003cProgramBuilder::i32\u003e,\n      \u0026ProgramBuilder::TypesBuilder::Of\u003cProgramBuilder::f32\u003e,\n      ...\n  };\n}\n\nBut it starts to diverge quite quickly due to chrome\u0027s requirements about no exit-time destructors, etc.",
+      "range": {
+        "startLine": 106,
+        "startChar": 0,
+        "endLine": 117,
+        "endChar": 36
+      },
+      "revId": "fa4bd5e99b270ef27c5223c603fbba160ea47d93",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
