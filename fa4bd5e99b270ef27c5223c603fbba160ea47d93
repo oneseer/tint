@@ -92,6 +92,30 @@
       },
       "revId": "fa4bd5e99b270ef27c5223c603fbba160ea47d93",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10165420_52b711c4",
+        "filename": "src/resolver/resolver_test_helper.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-03-30T14:21:26Z",
+      "side": 1,
+      "message": "When I first wrote this for Binary Expression validation, I had started with std::functions, but the problem is that I need to compare them (see Expr_Binary_Test_Invalid where I do `if (params.create_rhs_type \u003d\u003d create_type_func) {`), and you can\u0027t compare std::function (no operator\u003d\u003d). There are ways to do it, but it\u0027s not pretty (see https://stackoverflow.com/questions/20833453/comparing-stdfunctions-for-equality).\n\nSo in the end, I went with the simplest approach: function pointers. Your idea of using the TypeBuilder::Of\u003c\u003e functions, though, is not something I thought about. Maybe I could use member function pointers (I already have to pass in the TypeBuilder to my functions). I\u0027ll leave this for now, but will consider it for the future.",
+      "parentUuid": "d7cb4fbb_9f5620ca",
+      "range": {
+        "startLine": 106,
+        "startChar": 0,
+        "endLine": 117,
+        "endChar": 36
+      },
+      "revId": "fa4bd5e99b270ef27c5223c603fbba160ea47d93",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
