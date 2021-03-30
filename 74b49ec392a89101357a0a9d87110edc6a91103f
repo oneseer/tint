@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23cdf9e1_9325963b",
+        "filename": "src/program_builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-03-30T18:13:27Z",
+      "side": 1,
+      "message": "Since you last reviewed, I added test cases for aliases, and had to update this function to support them. You\u0027ll notice that I use \u0027type\u0027 (which may be an alias), when constructing the ConstructorExpressions.",
+      "revId": "74b49ec392a89101357a0a9d87110edc6a91103f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}

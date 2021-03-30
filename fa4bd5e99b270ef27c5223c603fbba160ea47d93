@@ -48,6 +48,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c8e58e0_2a462102",
+        "filename": "src/program_builder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 638,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-03-30T18:13:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "733cb47d_e90d817e",
+      "range": {
+        "startLine": 638,
+        "startChar": 30,
+        "endLine": 638,
+        "endChar": 46
+      },
+      "revId": "fa4bd5e99b270ef27c5223c603fbba160ea47d93",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6ee51a0c_7a3138fc",
@@ -61,6 +85,30 @@
       "writtenOn": "2021-03-30T08:59:12Z",
       "side": 1,
       "message": "I don\u0027t think this is correct.\nIdentifiers to variables are (currently) of a pointer type, which are automatically dereferenced in a number of places. Things like literals are non-pointers. The variable cannot be both. Please determine the type of a variable _with explicit type_, and ensure that the type of x is the same for `var x \u003d 1;` and `var i \u003d 1; var x \u003d i`.\n\nNote: All of this is about to be properly defined with https://github.com/gpuweb/gpuweb/pull/1569, which introduces the \u0027ref\u0027 type.\nWorth a read.",
+      "range": {
+        "startLine": 1215,
+        "startChar": 4,
+        "endLine": 1217,
+        "endChar": 5
+      },
+      "revId": "fa4bd5e99b270ef27c5223c603fbba160ea47d93",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cbfe84d_c2bbb7af",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1217,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-03-30T18:13:27Z",
+      "side": 1,
+      "message": "Done. You\u0027re right that the semantic type of an identifier expression is a pointer, while literals are not. This worked out fine in the end because Resolver::Identifier() handles both cases and always turns it into a pointer for the semantic type (semantic::Variable::type). However, it makes more sense for us to store the unwrapped pointer type in VariableInfo here, so I did that.\n\nAs a result of this comment, I also went ahead and added a simple test (ResolverTypeConstructorValidationTest.InferTypeTest_Simple). I also added more cases for aliased types, and had to update ConstructValueFilledWith to correctly support them.",
+      "parentUuid": "6ee51a0c_7a3138fc",
       "range": {
         "startLine": 1215,
         "startChar": 4,
