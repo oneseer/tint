@@ -22,6 +22,30 @@
       },
       "revId": "a2b32bfecf34fe7f6f52f215722460bd75ef753b",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cfdc804_9ff0ed35",
+        "filename": "src/program_builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-03-30T21:00:39Z",
+      "side": 1,
+      "message": "Funny you should say that, but I actually had this with a static counter I was appending. Then I thought you would for sure tell me it\u0027s overkill, lol.",
+      "parentUuid": "ab9a8dbd_f083ccd6",
+      "range": {
+        "startLine": 131,
+        "startChar": 18,
+        "endLine": 131,
+        "endChar": 41
+      },
+      "revId": "a2b32bfecf34fe7f6f52f215722460bd75ef753b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
