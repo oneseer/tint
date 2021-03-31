@@ -24,6 +24,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b04839b9_1a85f71d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-03-31T17:52:45Z",
+      "side": 1,
+      "message": "Oops. I use a plugin to wrap these, and I need to make sure there are LFs between each point.",
+      "parentUuid": "2e763625_8aacd7a1",
+      "range": {
+        "startLine": 9,
+        "startChar": 49,
+        "endLine": 9,
+        "endChar": 51
+      },
+      "revId": "8a938ad25185ff7c5e020eb7af9508ed9d5075b5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d6bc310d_041d62c9",
@@ -72,6 +96,30 @@
       "writtenOn": "2021-03-31T17:35:58Z",
       "side": 1,
       "message": "nice!",
+      "range": {
+        "startLine": 1193,
+        "startChar": 2,
+        "endLine": 1199,
+        "endChar": 3
+      },
+      "revId": "8a938ad25185ff7c5e020eb7af9508ed9d5075b5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "842e80f8_bdd01a32",
+        "filename": "src/resolver/resolver_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1199,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-03-31T17:52:45Z",
+      "side": 1,
+      "message": "Thanks!",
+      "parentUuid": "176802f0_dcf2680b",
       "range": {
         "startLine": 1193,
         "startChar": 2,
