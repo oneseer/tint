@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1105f932_c38ca91e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-03-31T19:11:05Z",
+      "side": 1,
+      "message": "Good step in the right direction, but needs a little more work to handle aliases with on element types as per discussion on chat:\n```\nvar x : vec4\u003cf32\u003e;\nvar y : vec4\u003cmyf32\u003e;\nvar z : vec4\u003cf32\u003e \u003d x + y;\n```",
+      "revId": "fedc6da125848af862ceddb5772c175072d0a4f3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
