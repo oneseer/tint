@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "681ad3ff_603f30d3",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 501,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-31T18:18:35Z",
+      "side": 1,
+      "message": "Done.\n\n\u003e Orthogonally, do you think we can solve this problem by making ElseStatement derive from BlockStatement?\n\nNot sure that really helps. ElseStatement contains a condition and a block. It\u0027s symmetrical to an if-statement, so really, I think it would be nicer if the IfStatement had a single `IfStatement* else` field that can be chained.",
+      "parentUuid": "9ef24468_738da3c8",
+      "range": {
+        "startLine": 501,
+        "startChar": 57,
+        "endLine": 501,
+        "endChar": 64
+      },
+      "revId": "54d69529f54a565d3c13604cbc7216ee2db4bcf1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "b2fa160c_895bd9fa",
         "filename": "src/resolver/resolver_test_helper.h",
         "patchSetId": 1
@@ -60,6 +84,24 @@
       "writtenOn": "2021-03-31T17:43:45Z",
       "side": 1,
       "message": "Cool. I assume this is how you found out that ElseStatement had no block?",
+      "revId": "54d69529f54a565d3c13604cbc7216ee2db4bcf1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4866496a_a01736f0",
+        "filename": "src/semantic/sem_statement.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-31T18:18:35Z",
+      "side": 1,
+      "message": "No, but it would have done! 😄",
+      "parentUuid": "9135ccd6_fb3f1952",
       "revId": "54d69529f54a565d3c13604cbc7216ee2db4bcf1",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
