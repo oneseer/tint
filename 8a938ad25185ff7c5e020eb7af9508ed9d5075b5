@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6bc310d_041d62c9",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1123,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-03-31T17:23:32Z",
+      "side": 1,
+      "message": "I considered making this UnwrapAll() as in the other cases, but it\u0027s not necessary. Here, we set the type of the expr to that of the lhs, so if it\u0027s an alias, the resulting expression will have the alias type as well. If that\u0027s weird/unexpected, I can UnwrapAll() here as well.",
+      "revId": "8a938ad25185ff7c5e020eb7af9508ed9d5075b5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3515dcf2_8359167c",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1820,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-03-31T17:23:32Z",
+      "side": 1,
+      "message": "Without the UnwrapAll() fix above, we were returning 0 here, and there was no error being output, so I added this.",
+      "revId": "8a938ad25185ff7c5e020eb7af9508ed9d5075b5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
