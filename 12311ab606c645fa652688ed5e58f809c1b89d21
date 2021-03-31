@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a005161c_f43b8f0f",
+        "filename": "src/transform/canonicalize_entry_point_io.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-31T16:57:28Z",
+      "side": 1,
+      "message": "IIRC, this will cause an unused parameter error on one of the compilers.",
+      "range": {
+        "startLine": 30,
+        "startChar": 63,
+        "endLine": 30,
+        "endChar": 70
+      },
+      "revId": "12311ab606c645fa652688ed5e58f809c1b89d21",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "485354e2_3d427c77",
+        "filename": "src/transform/canonicalize_entry_point_io.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-31T16:57:28Z",
+      "side": 1,
+      "message": "It\u0027s probably safer to go with UnwrapAll() here.",
+      "range": {
+        "startLine": 83,
+        "startChar": 32,
+        "endLine": 83,
+        "endChar": 51
+      },
+      "revId": "12311ab606c645fa652688ed5e58f809c1b89d21",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
