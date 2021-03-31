@@ -24,6 +24,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ed10a35_4c2ba0c8",
+        "filename": "src/transform/canonicalize_entry_point_io.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-03-31T17:19:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a005161c_f43b8f0f",
+      "range": {
+        "startLine": 30,
+        "startChar": 63,
+        "endLine": 30,
+        "endChar": 70
+      },
+      "revId": "12311ab606c645fa652688ed5e58f809c1b89d21",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "485354e2_3d427c77",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-03-31T16:57:28Z",
       "side": 1,
       "message": "It\u0027s probably safer to go with UnwrapAll() here.",
+      "range": {
+        "startLine": 83,
+        "startChar": 32,
+        "endLine": 83,
+        "endChar": 51
+      },
+      "revId": "12311ab606c645fa652688ed5e58f809c1b89d21",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1cbb480_4d2bb63f",
+        "filename": "src/transform/canonicalize_entry_point_io.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-03-31T17:19:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "485354e2_3d427c77",
       "range": {
         "startLine": 83,
         "startChar": 32,
