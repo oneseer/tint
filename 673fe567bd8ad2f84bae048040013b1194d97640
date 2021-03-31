@@ -24,6 +24,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "23fb5319_ab6dd431",
+        "filename": "src/resolver/struct_pipeline_stage_use_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-03-31T14:27:03Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "6532d3ee_0bf2129e",
+      "range": {
+        "startLine": 33,
+        "startChar": 19,
+        "endLine": 33,
+        "endChar": 38
+      },
+      "revId": "673fe567bd8ad2f84bae048040013b1194d97640",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9f988be2_0d580844",
@@ -108,6 +132,30 @@
       "side": 1,
       "message": "It turns out I need something very similar for dealing with arrayLength() for HLSL.\nWhat I actually need is a map of transitive uses by entry point. This is more complex to calculate than what you have here, so I\u0027m happy to land this as-is, and I\u0027ll see if it\u0027s worth merging this functionality.",
       "parentUuid": "540285e2_b746fd91",
+      "range": {
+        "startLine": 71,
+        "startChar": 9,
+        "endLine": 71,
+        "endChar": 67
+      },
+      "revId": "673fe567bd8ad2f84bae048040013b1194d97640",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b11ceab8_6c822a3f",
+        "filename": "src/semantic/struct.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-03-31T14:27:03Z",
+      "side": 1,
+      "message": "SGTM.",
+      "parentUuid": "b74e9c2d_3db0bc3c",
       "range": {
         "startLine": 71,
         "startChar": 9,
