@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9eaec53d_632cd169",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 979,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-03-31T23:00:52Z",
+      "side": 1,
+      "message": "I\u0027ve decided to do this in a separate change. It\u0027s more than just matching sizes for vectors and matrices. I\u0027ve created https://bugs.chromium.org/p/tint/issues/detail?id\u003d698.",
+      "parentUuid": "7f4af329_5b570875",
+      "range": {
+        "startLine": 979,
+        "startChar": 6,
+        "endLine": 979,
+        "endChar": 42
+      },
+      "revId": "c9b70b314c2d629a937c9c8c8fb94edb483d0248",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "197fd2a7_15bea4ab",
         "filename": "src/resolver/resolver.cc",
         "patchSetId": 4
