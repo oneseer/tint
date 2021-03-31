@@ -16,6 +16,24 @@
       "message": "Nice. I assume the rule is: use TINT_ICE when Diagnostics is available, otherwise use TINT_ASSERT? We may want to communicate this. Starting to feel that having a coding standards page for Tint would be useful.",
       "revId": "546b3cb8cfaf1f658faa01db008c97ca2c5b4598",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05b3d970_94276980",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-31T18:21:09Z",
+      "side": 1,
+      "message": "\u003e I assume the rule is: use TINT_ICE when Diagnostics is available, otherwise use TINT_ASSERT? \n\nYes. See the documentation on TINT_ASSERT\n\n\u003e Starting to feel that having a coding standards page for Tint would be useful.\n\nYou mean like this one that\u0027s been in review for a few months?\n\nhttps://dawn-review.googlesource.com/c/tint/+/42200\n\n:)",
+      "parentUuid": "7aa0e4f8_b88a8c6a",
+      "revId": "546b3cb8cfaf1f658faa01db008c97ca2c5b4598",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
