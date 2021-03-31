@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "299953db_173aaddc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-03-31T23:05:10Z",
+      "side": 1,
+      "message": "You can also do:\nFixed: tint:696\n(which is an issue for the HLSL validation not being run)",
+      "revId": "f10e93a974a944c9262d030beaf508dc1c4b789b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
