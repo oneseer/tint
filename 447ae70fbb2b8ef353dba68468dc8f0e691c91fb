@@ -51,6 +51,24 @@
       "parentUuid": "efee8d24_0ca32ab7",
       "revId": "447ae70fbb2b8ef353dba68468dc8f0e691c91fb",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbd86244_88c7c3c7",
+        "filename": "src/clone_context.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-03-31T20:06:55Z",
+      "side": 1,
+      "message": "Good point. This is fine to land.",
+      "parentUuid": "7520e3b8_0f785014",
+      "revId": "447ae70fbb2b8ef353dba68468dc8f0e691c91fb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
