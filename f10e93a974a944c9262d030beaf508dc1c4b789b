@@ -16,6 +16,24 @@
       "message": "You can also do:\nFixed: tint:696\n(which is an issue for the HLSL validation not being run)",
       "revId": "f10e93a974a944c9262d030beaf508dc1c4b789b",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4956ff15_a9ba6f0d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1002271
+      },
+      "writtenOn": "2021-03-31T23:50:32Z",
+      "side": 1,
+      "message": "Oh neat! Done.\n\nI only tested this on macOS by running `tint_unittests --validate-hlsl` does indeed execute the HLSL validation code. On macOS it fails with \"DXC executable not found\" (as expected) whereas before the flag was NOP.",
+      "parentUuid": "299953db_173aaddc",
+      "revId": "f10e93a974a944c9262d030beaf508dc1c4b789b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
