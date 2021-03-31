@@ -1882,9 +1882,14 @@ bool GeneratorImpl::EmitEntryPointFunction(std::ostream& out,
   auto outdata = ep_sym_to_out_data_.find(current_ep_sym_);
   bool has_outdata = outdata != ep_sym_to_out_data_.end();
   if (has_outdata) {
+    // TODO(jrprice): Remove this when we no longer support outputs as globals.
+    if (!func->return_type()->Is<type::Void>()) {
+      TINT_ICE(diagnostics_) << "Mixing module-scope variables and return "
+                                "types for shader outputs";
+    }
     out << outdata->second.struct_name;
   } else {
-    out << "void";
+    out << func->return_type()->FriendlyName(builder_.Symbols());
   }
   // TODO(dsinclair): This should output the remapped name
   out << " " << namer_.NameFor(builder_.Symbols().NameFor(current_ep_sym_))
@@ -2367,13 +2372,7 @@ bool GeneratorImpl::EmitMemberAccessor(std::ostream& pre,
 bool GeneratorImpl::EmitReturn(std::ostream& out, ast::ReturnStatement* stmt) {
   make_indent(out);
 
-  if (generating_entry_point_) {
-    out << "return";
-    auto outdata = ep_sym_to_out_data_.find(current_ep_sym_);
-    if (outdata != ep_sym_to_out_data_.end()) {
-      out << " " << outdata->second.var_name;
-    }
-  } else if (stmt->has_value()) {
+  if (stmt->has_value()) {
     std::ostringstream pre;
     std::ostringstream ret_out;
     if (!EmitExpression(pre, ret_out, stmt->value())) {
@@ -2381,6 +2380,13 @@ bool GeneratorImpl::EmitReturn(std::ostream& out, ast::ReturnStatement* stmt) {
     }
     out << pre.str();
     out << "return " << ret_out.str();
+  } else if (generating_entry_point_) {
+    // TODO(jrprice): Remove this else block (and generating_entry_point_)
+    out << "return";
+    auto outdata = ep_sym_to_out_data_.find(current_ep_sym_);
+    if (outdata != ep_sym_to_out_data_.end()) {
+      out << " " << outdata->second.var_name;
+    }
   } else {
     out << "return";
   }
@@ -2650,7 +2656,27 @@ bool GeneratorImpl::EmitStructType(std::ostream& out,
 
     for (auto* deco : mem->decorations()) {
       if (auto* location = deco->As<ast::LocationDecoration>()) {
-        out << " : TEXCOORD" << location->value();
+        auto& pipeline_stage_uses =
+            builder_.Sem().Get(str)->PipelineStageUses();
+        if (pipeline_stage_uses.size() != 1) {
+          TINT_ICE(diagnostics_) << "invalid entry point IO struct uses";
+        }
+
+        if (pipeline_stage_uses.count(
+                semantic::PipelineStageUsage::kVertexInput)) {
+          out << " : TEXCOORD" + std::to_string(location->value());
+        } else if (pipeline_stage_uses.count(
+                       semantic::PipelineStageUsage::kVertexOutput)) {
+          out << " : TEXCOORD" + std::to_string(location->value());
+        } else if (pipeline_stage_uses.count(
+                       semantic::PipelineStageUsage::kFragmentInput)) {
+          out << " : TEXCOORD" + std::to_string(location->value());
+        } else if (pipeline_stage_uses.count(
+                       semantic::PipelineStageUsage::kFragmentOutput)) {
+          out << " : SV_Target" + std::to_string(location->value());
+        } else {
+          TINT_ICE(diagnostics_) << "invalid use of location decoration";
+        }
       } else if (auto* builtin = deco->As<ast::BuiltinDecoration>()) {
         auto attr = builtin_to_attribute(builtin->value());
         if (attr.empty()) {
