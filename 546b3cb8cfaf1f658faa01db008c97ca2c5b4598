@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7aa0e4f8_b88a8c6a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-03-31T17:46:22Z",
+      "side": 1,
+      "message": "Nice. I assume the rule is: use TINT_ICE when Diagnostics is available, otherwise use TINT_ASSERT? We may want to communicate this. Starting to feel that having a coding standards page for Tint would be useful.",
+      "revId": "546b3cb8cfaf1f658faa01db008c97ca2c5b4598",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
