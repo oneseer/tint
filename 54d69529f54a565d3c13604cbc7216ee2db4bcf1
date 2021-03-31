@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ef24468_738da3c8",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 501,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-03-31T17:43:45Z",
+      "side": 1,
+      "message": "It took me a long time to understand what this change was about, until I realized that you\u0027re passing nullptr as the block here, even with the comment. I think it would be helpful to add:\n\nconstexpr ast::Block* block \u003d nullptr;\n\n... and pass that in? Or maybe call it \u0027no_block\u0027.\n\nOrthogonally, do you think we can solve this problem by making ElseStatement derive from BlockStatement?",
+      "range": {
+        "startLine": 501,
+        "startChar": 57,
+        "endLine": 501,
+        "endChar": 64
+      },
+      "revId": "54d69529f54a565d3c13604cbc7216ee2db4bcf1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2fa160c_895bd9fa",
+        "filename": "src/resolver/resolver_test_helper.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-03-31T17:43:45Z",
+      "side": 1,
+      "message": "Very cool.",
+      "range": {
+        "startLine": 56,
+        "startChar": 29,
+        "endLine": 56,
+        "endChar": 36
+      },
+      "revId": "54d69529f54a565d3c13604cbc7216ee2db4bcf1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9135ccd6_fb3f1952",
+        "filename": "src/semantic/sem_statement.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-03-31T17:43:45Z",
+      "side": 1,
+      "message": "Cool. I assume this is how you found out that ElseStatement had no block?",
+      "revId": "54d69529f54a565d3c13604cbc7216ee2db4bcf1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
