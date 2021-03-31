@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e371be84_4c9bf668",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1885,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-31T17:11:56Z",
+      "side": 1,
+      "message": "TODO(crbug.com/tint/xxx)",
+      "range": {
+        "startLine": 1885,
+        "startChar": 7,
+        "endLine": 1885,
+        "endChar": 22
+      },
+      "revId": "1f9f498560172c42c1c07e342d6f341afe7e38b5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c92913d7_2f404b9d",
+        "filename": "src/writer/hlsl/generator_impl_function_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 548,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-31T17:11:56Z",
+      "side": 1,
+      "message": "TODO(crbug.com/tint/xxx) and below",
+      "range": {
+        "startLine": 548,
+        "startChar": 3,
+        "endLine": 548,
+        "endChar": 17
+      },
+      "revId": "1f9f498560172c42c1c07e342d6f341afe7e38b5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
