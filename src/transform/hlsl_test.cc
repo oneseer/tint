@@ -22,6 +22,214 @@ namespace {
 
 using HlslTest = TransformTest;
 
+TEST_F(HlslTest, PatchRuntimeArrayLengths_Basic) {
+  auto* src = R"(
+[[block]]
+struct SB {
+  x : i32;
+  arr : array<i32>;
+};
+
+var<storage> sb : SB;
+
+[[stage(vertex)]]
+fn main() -> void {
+  var len : u32 = arrayLength(sb.arr);
+}
+)";
+
+  auto* expect = R"(
+fn _tint_hlsl_intrinsic_get_dimensions() -> void {
+}
+
+[[block]]
+struct SB {
+  x : i32;
+  arr : array<i32>;
+};
+
+var<storage> sb : SB;
+
+[[stage(vertex)]]
+fn main() -> void {
+  var tint_symbol_2 : u32 = 0u;
+  _tint_hlsl_intrinsic_get_dimensions(sb, tint_symbol_2);
+  var tint_symbol_4 : u32 = ((tint_symbol_2 - 4u) / 4u);
+  var len : u32 = tint_symbol_4;
+}
+)";
+
+  auto got = Run<Hlsl>(src);
+
+  EXPECT_EQ(expect, str(got));
+}
+
+TEST_F(HlslTest, PatchRuntimeArrayLengths_WithStride) {
+  auto* src = R"(
+[[block]]
+struct SB {
+  x : i32;
+  y : f32;
+  arr : [[stride(64)]] array<i32>;
+};
+
+var<storage> sb : SB;
+
+[[stage(vertex)]]
+fn main() -> void {
+  var len : u32 = arrayLength(sb.arr);
+}
+)";
+
+  auto* expect = R"(
+fn _tint_hlsl_intrinsic_get_dimensions() -> void {
+}
+
+[[block]]
+struct SB {
+  x : i32;
+  y : f32;
+  arr : [[stride(64)]] array<i32>;
+};
+
+var<storage> sb : SB;
+
+[[stage(vertex)]]
+fn main() -> void {
+  var tint_symbol_2 : u32 = 0u;
+  _tint_hlsl_intrinsic_get_dimensions(sb, tint_symbol_2);
+  var tint_symbol_4 : u32 = ((tint_symbol_2 - 8u) / 64u);
+  var len : u32 = tint_symbol_4;
+}
+)";
+
+  auto got = Run<Hlsl>(src);
+
+  EXPECT_EQ(expect, str(got));
+}
+
+TEST_F(HlslTest, PatchRuntimeArrayLengths_Nested) {
+  auto* src = R"(
+[[block]]
+struct SB {
+  x : i32;
+  arr : array<i32>;
+};
+
+var<storage> sb : SB;
+
+[[stage(vertex)]]
+fn main() -> void {
+  if (true) {
+    var len : u32 = arrayLength(sb.arr);
+  } else {
+    if (true) {
+      var len : u32 = arrayLength(sb.arr);
+    }
+  }
+}
+)";
+
+  auto* expect = R"(
+fn _tint_hlsl_intrinsic_get_dimensions() -> void {
+}
+
+[[block]]
+struct SB {
+  x : i32;
+  arr : array<i32>;
+};
+
+var<storage> sb : SB;
+
+[[stage(vertex)]]
+fn main() -> void {
+  if (true) {
+    var tint_symbol_2 : u32 = 0u;
+    _tint_hlsl_intrinsic_get_dimensions(sb, tint_symbol_2);
+    var tint_symbol_4 : u32 = ((tint_symbol_2 - 4u) / 4u);
+    var len : u32 = tint_symbol_4;
+  } else {
+    if (true) {
+      var tint_symbol_5 : u32 = 0u;
+      _tint_hlsl_intrinsic_get_dimensions(sb, tint_symbol_5);
+      var tint_symbol_6 : u32 = ((tint_symbol_5 - 4u) / 4u);
+      var len : u32 = tint_symbol_6;
+    }
+  }
+}
+)";
+
+  auto got = Run<Hlsl>(src);
+
+  EXPECT_EQ(expect, str(got));
+}
+
+TEST_F(HlslTest, PatchRuntimeArrayLengths_MultipleStorageBuffers) {
+  auto* src = R"(
+[[block]]
+struct SB1 {
+  x : i32;
+  arr1 : array<i32>;
+};
+
+[[block]]
+struct SB2 {
+  x : i32;
+  arr2 : array<vec4<f32>>;
+};
+
+var<storage> sb1 : SB1;
+
+var<storage> sb2 : SB2;
+
+[[stage(vertex)]]
+fn main() -> void {
+  var len1 : u32 = arrayLength(sb1.arr1);
+  var len2 : u32 = arrayLength(sb2.arr2);
+  var x : u32 = (len1 + len2);
+}
+)";
+
+  auto* expect = R"(
+fn _tint_hlsl_intrinsic_get_dimensions() -> void {
+}
+
+[[block]]
+struct SB1 {
+  x : i32;
+  arr1 : array<i32>;
+};
+
+[[block]]
+struct SB2 {
+  x : i32;
+  arr2 : array<vec4<f32>>;
+};
+
+var<storage> sb1 : SB1;
+
+var<storage> sb2 : SB2;
+
+[[stage(vertex)]]
+fn main() -> void {
+  var tint_symbol_2 : u32 = 0u;
+  _tint_hlsl_intrinsic_get_dimensions(sb1, tint_symbol_2);
+  var tint_symbol_4 : u32 = ((tint_symbol_2 - 4u) / 4u);
+  var tint_symbol_5 : u32 = 0u;
+  _tint_hlsl_intrinsic_get_dimensions(sb2, tint_symbol_5);
+  var tint_symbol_7 : u32 = ((tint_symbol_5 - 16u) / 16u);
+  var len1 : u32 = tint_symbol_4;
+  var len2 : u32 = tint_symbol_7;
+  var x : u32 = (len1 + len2);
+}
+)";
+
+  auto got = Run<Hlsl>(src);
+
+  EXPECT_EQ(expect, str(got));
+}
+
 TEST_F(HlslTest, PromoteArrayInitializerToConstVar_Basic) {
   auto* src = R"(
 [[stage(vertex)]]
