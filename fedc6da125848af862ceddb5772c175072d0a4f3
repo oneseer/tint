@@ -18,6 +18,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "33d1fb24_add837d5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-03-31T21:18:03Z",
+      "side": 1,
+      "message": "Thank you, James. This has been fixed in the latest patch.",
+      "parentUuid": "1105f932_c38ca91e",
+      "revId": "fedc6da125848af862ceddb5772c175072d0a4f3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7fffc4a6_15454f79",
@@ -55,6 +73,30 @@
       "side": 1,
       "message": "Yeah, was thinking that. Wanted to make sure this passed Kokoro first.",
       "parentUuid": "7fffc4a6_15454f79",
+      "range": {
+        "startLine": 170,
+        "startChar": 8,
+        "endLine": 170,
+        "endChar": 35
+      },
+      "revId": "fedc6da125848af862ceddb5772c175072d0a4f3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23460a00_e7790462",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-03-31T21:18:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "40ca7a38_670cec40",
       "range": {
         "startLine": 170,
         "startChar": 8,
