@@ -16,6 +16,29 @@
       "message": "Good step in the right direction, but needs a little more work to handle aliases with on element types as per discussion on chat:\n```\nvar x : vec4\u003cf32\u003e;\nvar y : vec4\u003cmyf32\u003e;\nvar z : vec4\u003cf32\u003e \u003d x + y;\n```",
       "revId": "fedc6da125848af862ceddb5772c175072d0a4f3",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fffc4a6_15454f79",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-03-31T19:31:01Z",
+      "side": 1,
+      "message": "Please move out to a separate CL",
+      "range": {
+        "startLine": 170,
+        "startChar": 8,
+        "endLine": 170,
+        "endChar": 35
+      },
+      "revId": "fedc6da125848af862ceddb5772c175072d0a4f3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
