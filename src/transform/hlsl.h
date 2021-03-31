@@ -29,6 +29,14 @@ namespace transform {
 /// behavior.
 class Hlsl : public Transform {
  public:
+  /// Name of a internal, synthetic function that is translated into HLSL
+  /// GetDimensions() member function by the HLSL writer.
+  /// kIntrinsicGetDimensions takes two parameters:
+  ///   `kIntrinsicGetDimensions(X, Y)`
+  /// The HLSL writer transforms this into:
+  ///   `X.GetDimensions(Y)`
+  static const char* kIntrinsicGetDimensions;
+
   /// Constructor
   Hlsl();
   ~Hlsl() override;
@@ -40,6 +48,11 @@ class Hlsl : public Transform {
   Output Run(const Program* program, const DataMap& data = {}) override;
 
  private:
+  /// Calculates runtime-sized array length of the RWByteAddressBuffer storage
+  /// buffer, stores this is a private global variable, and replaces all calls
+  /// to arrayLength() with these constants.
+  void PatchRuntimeArrayLengths(CloneContext& ctx) const;
+
   /// Hoists the array initializer to a constant variable, declared just before
   /// the array usage statement.
   /// See crbug.com/tint/406 for more details
