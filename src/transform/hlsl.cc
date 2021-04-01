@@ -20,44 +20,72 @@
 #include "src/ast/call_statement.h"
 #include "src/ast/variable_decl_statement.h"
 #include "src/program_builder.h"
+#include "src/semantic/array.h"
 #include "src/semantic/call.h"
 #include "src/semantic/expression.h"
 #include "src/semantic/function.h"
+#include "src/semantic/member_accessor_expression.h"
 #include "src/semantic/statement.h"
 #include "src/semantic/struct.h"
 #include "src/semantic/variable.h"
+#include "src/transform/simplify_storage_access.h"
 #include "src/utils/hash.h"
+
+TINT_INSTANTIATE_TYPEINFO(tint::transform::Hlsl::Intrinsic);
 
 namespace tint {
 namespace transform {
 
-const char* Hlsl::kIntrinsicGetDimensions =
-    "_tint_hlsl_intrinsic_get_dimensions";
+Hlsl::Intrinsic::Intrinsic(Type ty) : type(ty) {}
+Hlsl::Intrinsic::~Intrinsic() = default;
+std::string Hlsl::Intrinsic::Name() const {
+  switch (type) {
+    case kGetDimensions:
+      return "hlsl_intrinsic_get_dimensions";
+  }
+  return "";
+}
+
+Hlsl::Intrinsic* Hlsl::Intrinsic::Clone(CloneContext* ctx) const {
+  return ctx->dst->ASTNodes().Create<Hlsl::Intrinsic>(type);
+}
 
 Hlsl::Hlsl() = default;
 Hlsl::~Hlsl() = default;
 
-Transform::Output Hlsl::Run(const Program* in, const DataMap&) {
-  ProgramBuilder out;
-  CloneContext ctx(&out, in);
+Transform::Output Hlsl::Run(const Program* in, const DataMap& data) {
+  auto out = SimplifyStorageAccess().Run(in, data);
+  if (!out.program.IsValid()) {
+    return out;
+  }
+
+  ProgramBuilder builder;
+  CloneContext ctx(&builder, &out.program);
   PatchRuntimeArrayLengths(ctx);
   PromoteArrayInitializerToConstVar(ctx);
   ctx.Clone();
-  return Output{Program(std::move(out))};
+  return Output{Program(std::move(builder))};
 }
 
 void Hlsl::PatchRuntimeArrayLengths(CloneContext& ctx) const {
   auto& sem = ctx.src->Sem();
 
-  // maybe_emit_get_dimensions_intrinsic() emits the synthetic
-  // kIntrinsicGetDimensions function that is ignored by the HLSL writer, but
-  // keeps validation happy. This is only emitted once for the entrie program.
-  bool emitted_get_dimensions_intrinsic = false;
+  // maybe_emit_get_dimensions_intrinsic() emits the function decorated with
+  // Intrinsic::kGetDimensions that is ignored by the HLSL writer, but keeps
+  // validation happy. This is only emitted once for the entrie program.
+  Symbol get_dimensions_intrinsic;
   auto maybe_emit_get_dimensions_intrinsic = [&] {
-    if (!emitted_get_dimensions_intrinsic) {
-      emitted_get_dimensions_intrinsic = true;
-      ctx.dst->Func(kIntrinsicGetDimensions, {}, ctx.dst->ty.void_(), {});
+    if (!get_dimensions_intrinsic.IsValid()) {
+      get_dimensions_intrinsic = ctx.dst->Symbols().New();
+      auto* func = ctx.dst->create<ast::Function>(
+          get_dimensions_intrinsic, ast::VariableList{}, ctx.dst->ty.void_(),
+          nullptr,
+          ast::DecorationList{
+              ctx.dst->ASTNodes().Create<Intrinsic>(Intrinsic::kGetDimensions)},
+          ast::DecorationList{});
+      ctx.dst->AST().AddFunction(func);
     }
+    return get_dimensions_intrinsic;
   };
 
   // ArrayUsage describes a runtime array usage.
@@ -85,8 +113,8 @@ void Hlsl::PatchRuntimeArrayLengths(CloneContext& ctx) const {
         if (intrinsic->Type() == semantic::IntrinsicType::kArrayLength) {
           // We're dealing with an arrayLength() call
 
-          // Generate the kIntrinsicGetDimensions if we haven't already
-          maybe_emit_get_dimensions_intrinsic();
+          // Generate Intrinsic::kGetDimensions if we haven't already
+          auto get_dimensions = maybe_emit_get_dimensions_intrinsic();
 
           // https://gpuweb.github.io/gpuweb/wgsl.html#array-types states:
           //
@@ -157,10 +185,10 @@ void Hlsl::PatchRuntimeArrayLengths(CloneContext& ctx) const {
             // Call storage_buffer.GetDimensions(get_dimensions_result)
             auto* call_get_dims =
                 ctx.dst->create<ast::CallStatement>(ctx.dst->Call(
-                    // kIntrinsicGetDimensions(X, ARGS...) is
+                    // Intrinsic::kGetDimensions(X, ARGS...) is
                     // translated to:
                     //  X.GetDimensions(ARGS..) by the writer
-                    kIntrinsicGetDimensions, ctx.Clone(storage_buffer_expr),
+                    get_dimensions, ctx.Clone(storage_buffer_expr),
                     get_dimensions_result->variable()->symbol()));
 
             // Calculate actual array length

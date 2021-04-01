@@ -698,6 +698,20 @@ int main(int argc, const char** argv) {
     }
   }
 
+  {
+    auto p = transform_manager.Run(program.get());
+    tint::writer::wgsl::Generator w(&p.program);
+    if (!w.Generate()) {
+      std::cerr << "Failed to generate: " << w.error() << std::endl;
+      return 1;
+    }
+    auto output = w.result();
+    if (options.demangle) {
+      output = tint::Demangler().Demangle(program->Symbols(), output);
+    }
+    printf("\n***** Post transform *****\n: %s\n", output.c_str());
+  }
+
   switch (options.format) {
 #if TINT_BUILD_SPV_WRITER
     case Format::kSpirv:
@@ -763,6 +777,19 @@ int main(int argc, const char** argv) {
       }
     }
     std::cout << std::string(80, '-') << std::endl;
+  }
+
+  {
+    tint::writer::wgsl::Generator w(program.get());
+    if (!w.Generate()) {
+      std::cerr << "Failed to generate: " << w.error() << std::endl;
+      return 1;
+    }
+    auto output = w.result();
+    if (options.demangle) {
+      output = tint::Demangler().Demangle(program->Symbols(), output);
+    }
+    printf("\n***** Post sanitize *****\n: %s\n", output.c_str());
   }
 
   std::unique_ptr<tint::writer::Writer> writer;

@@ -39,8 +39,8 @@ fn main() -> void {
 )";
 
   auto* expect = R"(
-fn _tint_hlsl_intrinsic_get_dimensions() -> void {
-}
+[[internal(hlsl_intrinsic_get_dimensions)]]
+fn tint_symbol_1() -> void
 
 [[block]]
 struct SB {
@@ -53,7 +53,7 @@ var<storage> sb : SB;
 [[stage(vertex)]]
 fn main() -> void {
   var tint_symbol_2 : u32 = 0u;
-  _tint_hlsl_intrinsic_get_dimensions(sb, tint_symbol_2);
+  tint_symbol_1(sb, tint_symbol_2);
   var tint_symbol_4 : u32 = ((tint_symbol_2 - 4u) / 4u);
   var len : u32 = tint_symbol_4;
 }
@@ -82,8 +82,8 @@ fn main() -> void {
 )";
 
   auto* expect = R"(
-fn _tint_hlsl_intrinsic_get_dimensions() -> void {
-}
+[[internal(hlsl_intrinsic_get_dimensions)]]
+fn tint_symbol_1() -> void
 
 [[block]]
 struct SB {
@@ -97,7 +97,7 @@ var<storage> sb : SB;
 [[stage(vertex)]]
 fn main() -> void {
   var tint_symbol_2 : u32 = 0u;
-  _tint_hlsl_intrinsic_get_dimensions(sb, tint_symbol_2);
+  tint_symbol_1(sb, tint_symbol_2);
   var tint_symbol_4 : u32 = ((tint_symbol_2 - 8u) / 64u);
   var len : u32 = tint_symbol_4;
 }
@@ -131,8 +131,8 @@ fn main() -> void {
 )";
 
   auto* expect = R"(
-fn _tint_hlsl_intrinsic_get_dimensions() -> void {
-}
+[[internal(hlsl_intrinsic_get_dimensions)]]
+fn tint_symbol_1() -> void
 
 [[block]]
 struct SB {
@@ -146,13 +146,13 @@ var<storage> sb : SB;
 fn main() -> void {
   if (true) {
     var tint_symbol_2 : u32 = 0u;
-    _tint_hlsl_intrinsic_get_dimensions(sb, tint_symbol_2);
+    tint_symbol_1(sb, tint_symbol_2);
     var tint_symbol_4 : u32 = ((tint_symbol_2 - 4u) / 4u);
     var len : u32 = tint_symbol_4;
   } else {
     if (true) {
       var tint_symbol_5 : u32 = 0u;
-      _tint_hlsl_intrinsic_get_dimensions(sb, tint_symbol_5);
+      tint_symbol_1(sb, tint_symbol_5);
       var tint_symbol_6 : u32 = ((tint_symbol_5 - 4u) / 4u);
       var len : u32 = tint_symbol_6;
     }
@@ -192,8 +192,8 @@ fn main() -> void {
 )";
 
   auto* expect = R"(
-fn _tint_hlsl_intrinsic_get_dimensions() -> void {
-}
+[[internal(hlsl_intrinsic_get_dimensions)]]
+fn tint_symbol_1() -> void
 
 [[block]]
 struct SB1 {
@@ -214,10 +214,10 @@ var<storage> sb2 : SB2;
 [[stage(vertex)]]
 fn main() -> void {
   var tint_symbol_2 : u32 = 0u;
-  _tint_hlsl_intrinsic_get_dimensions(sb1, tint_symbol_2);
+  tint_symbol_1(sb1, tint_symbol_2);
   var tint_symbol_4 : u32 = ((tint_symbol_2 - 4u) / 4u);
   var tint_symbol_5 : u32 = 0u;
-  _tint_hlsl_intrinsic_get_dimensions(sb2, tint_symbol_5);
+  tint_symbol_1(sb2, tint_symbol_5);
   var tint_symbol_7 : u32 = ((tint_symbol_5 - 16u) / 16u);
   var len1 : u32 = tint_symbol_4;
   var len2 : u32 = tint_symbol_7;
