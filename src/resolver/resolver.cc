@@ -247,9 +247,125 @@ bool Resolver::ValidateFunction(const ast::Function* func) {
     return false;
   }
 
+  // Use a lambda to validate the entry point decorations for a type.
+  // External state is used to track which builtins and locations have already
+  // been seen, in order to catch conflicts.
+  std::unordered_set<ast::Builtin> builtins;
+  std::unordered_set<uint32_t> locations;
+  // Inner lambda that is applied to a type and all of its members.
+  auto validate_entry_point_decorations_inner =
+      [&](const ast::DecorationList& decos, type::Type* ty, Source source,
+          std::string inout) {
+        std::stringstream err;
+
+        // Scan decorations for pipeline IO attributes.
+        // Check for overlap with attributes that have been seen previously.
+        Source pipeline_io_attribute_source;
+        bool has_pipeline_io_attribute = false;
+        for (auto* deco : decos) {
+          if (auto* builtin = deco->As<ast::BuiltinDecoration>()) {
+            if (has_pipeline_io_attribute) {
+              diagnostics_.add_error("multiple entry point IO attributes",
+                                     deco->source());
+              return false;
+            }
+            has_pipeline_io_attribute = true;
+            pipeline_io_attribute_source = deco->source();
+
+            if (builtins.count(builtin->value())) {
+              err << "builtin(" << builtin->value()
+                  << ") attribute appears multiple times as pipeline " << inout;
+              diagnostics_.add_error(err.str(), func->source());
+              return false;
+            }
+            builtins.emplace(builtin->value());
+
+          } else if (auto* location = deco->As<ast::LocationDecoration>()) {
+            if (has_pipeline_io_attribute) {
+              diagnostics_.add_error("multiple entry point IO attributes",
+                                     deco->source());
+              return false;
+            }
+            has_pipeline_io_attribute = true;
+            pipeline_io_attribute_source = deco->source();
+
+            if (locations.count(location->value())) {
+              err << "location(" << location->value()
+                  << ") attribute appears multiple times as pipeline " << inout;
+              diagnostics_.add_error(err.str(), func->source());
+              return false;
+            }
+            locations.emplace(location->value());
+          }
+        }
+
+        // Check that we saw a pipeline IO attribute iff we need one.
+        if (auto* struct_ty = ty->UnwrapAliasIfNeeded()->As<type::Struct>()) {
+          if (has_pipeline_io_attribute) {
+            diagnostics_.add_error(
+                "entry point IO attributes must not be used on structures",
+                pipeline_io_attribute_source);
+            return false;
+          }
+        } else {
+          if (!has_pipeline_io_attribute) {
+            diagnostics_.add_error("missing entry point IO attribute", source);
+            return false;
+          }
+        }
+
+        return true;
+      };
+
+  // Outer lambda for validating the entry point decorations for a type.
+  auto validate_entry_point_decorations = [&](const ast::DecorationList& decos,
+                                              type::Type* ty, Source source,
+                                              std::string inout) {
+    // Validate the decorations for the type.
+    if (!validate_entry_point_decorations_inner(decos, ty, source, inout)) {
+      return false;
+    }
+
+    if (auto* struct_ty = ty->UnwrapAliasIfNeeded()->As<type::Struct>()) {
+      // Validate the decorations for each struct members, and also check for
+      // invalid member types.
+      for (auto* member : struct_ty->impl()->members()) {
+        auto* member_ty = member->type()->UnwrapAliasIfNeeded();
+        if (member_ty->Is<type::Struct>()) {
+          diagnostics_.add_error(
+              "entry point IO types cannot contain nested structures",
+              member->source());
+          return false;
+        } else if (auto* arr = member_ty->As<type::Array>()) {
+          if (arr->IsRuntimeArray()) {
+            diagnostics_.add_error(
+                "entry point IO types cannot contain runtime arrays",
+                member->source());
+            return false;
+          }
+        }
+
+        if (!validate_entry_point_decorations_inner(
+                member->decorations(), member_ty, member->source(), inout)) {
+          return false;
+        }
+      }
+    }
+
+    return true;
+  };
+
   for (auto* param : func->params()) {
     if (!ValidateParameter(param)) {
       return false;
+    }
+
+    if (func->IsEntryPoint()) {
+      if (!validate_entry_point_decorations(param->decorations(),
+                                            param->declared_type(),
+                                            param->source(), "input")) {
+        return false;
+      }
     }
   }
 
@@ -263,11 +379,20 @@ bool Resolver::ValidateFunction(const ast::Function* func) {
     }
 
     for (auto* deco : func->return_type_decorations()) {
-      if (!(deco->Is<ast::BuiltinDecoration>() ||
-            deco->Is<ast::LocationDecoration>())) {
+      if (!deco->IsAnyOf<ast::BuiltinDecoration, ast::LocationDecoration>()) {
         diagnostics_.add_error(
             "decoration is not valid for function return types",
             deco->source());
+        return false;
+      }
+    }
+
+    if (func->IsEntryPoint()) {
+      builtins.clear();
+      locations.clear();
+      if (!validate_entry_point_decorations(func->return_type_decorations(),
+                                            func->return_type(), func->source(),
+                                            "output")) {
         return false;
       }
     }
