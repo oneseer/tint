@@ -15,6 +15,7 @@
 #ifndef SRC_TRANSFORM_HLSL_H_
 #define SRC_TRANSFORM_HLSL_H_
 
+#include "src/ast/internal_decoration.h"
 #include "src/transform/transform.h"
 
 namespace tint {
@@ -29,13 +30,29 @@ namespace transform {
 /// behavior.
 class Hlsl : public Transform {
  public:
-  /// Name of a internal, synthetic function that is translated into HLSL
-  /// GetDimensions() member function by the HLSL writer.
-  /// kIntrinsicGetDimensions takes two parameters:
-  ///   `kIntrinsicGetDimensions(X, Y)`
-  /// The HLSL writer transforms this into:
-  ///   `X.GetDimensions(Y)`
-  static const char* kIntrinsicGetDimensions;
+  class Intrinsic : public Castable<Intrinsic, ast::InternalDecoration> {
+   public:
+    enum Type {
+      /// `intrinsic_get_dimensions(X, Y)` -> `X.GetDimensions(Y)`
+      kGetDimensions,
+    };
+
+    /// Constructor
+    explicit Intrinsic(Type ty);
+    /// Destructor
+    ~Intrinsic() override;
+
+    /// @return a short decription of the internal decoration which will be
+    /// displayed as `[[internal(<name>)]]`
+    std::string Name() const override;
+
+    /// Performs a deep clone of this object using the CloneContext `ctx`.
+    /// @param ctx the clone context
+    /// @return the newly cloned object
+    Intrinsic* Clone(CloneContext* ctx) const override;
+
+    Type const type;
+  };
 
   /// Constructor
   Hlsl();

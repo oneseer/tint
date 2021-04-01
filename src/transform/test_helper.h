@@ -92,6 +92,10 @@ class TransformTestBase : public BASE {
 
     if (!output.program.IsValid()) {
       return diag::Formatter(style).format(output.program.Diagnostics());
+      // std::stringstream ss;
+      // ss << output.program.to_str() << std::endl;
+      // ss << diag::Formatter(style).format(output.program.Diagnostics());
+      // return ss.str();
     }
 
     writer::wgsl::Generator generator(&output.program);

@@ -96,6 +96,8 @@ set(TINT_LIB_SRCS
   ast/if_statement.h
   ast/int_literal.cc
   ast/int_literal.h
+  ast/internal_decoration.cc
+  ast/internal_decoration.h
   ast/literal.cc
   ast/literal.h
   ast/location_decoration.cc
@@ -226,6 +228,10 @@ set(TINT_LIB_SRCS
   transform/manager.h
   transform/renamer.cc
   transform/renamer.h
+  transform/piecewise_construct.cc
+  transform/piecewise_construct.h
+  transform/simplify_storage_access.cc
+  transform/simplify_storage_access.h
   transform/transform.cc
   transform/transform.h
   transform/vertex_pulling.cc
@@ -737,6 +743,8 @@ if(${TINT_BUILD_TESTS})
       transform/emit_vertex_point_size_test.cc
       transform/first_index_offset_test.cc
       transform/renamer_test.cc
+      transform/piecewise_construct_test.cc
+      transform/simplify_storage_access_test.cc
       transform/test_helper.h
       transform/vertex_pulling_test.cc
     )

@@ -1066,12 +1066,13 @@ class ProgramBuilder {
   /// @param type the struct member type
   /// @param decorations the optional struct member decorations
   /// @returns the struct member pointer
+  template <typename NAME>
   ast::StructMember* Member(const Source& source,
-                            const std::string& name,
+                            NAME&& name,
                             type::Type* type,
                             ast::DecorationList decorations = {}) {
-    return create<ast::StructMember>(source, Symbols().Register(name), type,
-                                     std::move(decorations));
+    return create<ast::StructMember>(source, Sym(std::forward<NAME>(name)),
+                                     type, std::move(decorations));
   }
 
   /// Creates a ast::StructMember
@@ -1079,11 +1080,12 @@ class ProgramBuilder {
   /// @param type the struct member type
   /// @param decorations the optional struct member decorations
   /// @returns the struct member pointer
-  ast::StructMember* Member(const std::string& name,
+  template <typename NAME>
+  ast::StructMember* Member(NAME&& name,
                             type::Type* type,
                             ast::DecorationList decorations = {}) {
-    return create<ast::StructMember>(source_, Symbols().Register(name), type,
-                                     std::move(decorations));
+    return create<ast::StructMember>(source_, Sym(std::forward<NAME>(name)),
+                                     type, std::move(decorations));
   }
 
   /// Creates a ast::StructMember with the given byte offset
@@ -1091,11 +1093,10 @@ class ProgramBuilder {
   /// @param name the struct member name
   /// @param type the struct member type
   /// @returns the struct member pointer
-  ast::StructMember* Member(uint32_t offset,
-                            const std::string& name,
-                            type::Type* type) {
+  template <typename NAME>
+  ast::StructMember* Member(uint32_t offset, NAME&& name, type::Type* type) {
     return create<ast::StructMember>(
-        source_, Symbols().Register(name), type,
+        source_, Sym(std::forward<NAME>(name)), type,
         ast::DecorationList{
             create<ast::StructMemberOffsetDecoration>(offset),
         });
