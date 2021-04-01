@@ -38,7 +38,7 @@ namespace semantic {
 class StructMember;
 
 /// A vector of StructMember pointers.
-using StructMemberList = std::vector<StructMember*>;
+using StructMemberList = std::vector<const StructMember*>;
 
 /// Metadata to capture how a structure is used in a shader module.
 enum class PipelineStageUsage {
@@ -78,6 +78,9 @@ class Struct : public Castable<Struct, Node> {
 
   /// @returns the members of the structure
   const StructMemberList& Members() const { return members_; }
+
+  /// @returns the member with the given name, or nullptr if it was not found.
+  const StructMember* FindMember(Symbol name) const;
 
   /// @returns the byte alignment of the structure
   /// @note this may differ from the alignment of a structure member of this
