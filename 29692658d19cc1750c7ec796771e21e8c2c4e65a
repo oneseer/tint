@@ -141,6 +141,30 @@
       },
       "revId": "29692658d19cc1750c7ec796771e21e8c2c4e65a",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfd1ef6d_c1ab7db1",
+        "filename": "test/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2021-04-01T08:25:54Z",
+      "side": 1,
+      "message": "In build systems like GN / Blaze you generally want to link against the all the targets that \"own\" the headers you\u0027re including in your files. (at least transitively link to it). Blaze enforces that through it\u0027s virtual file system but GN only has \"gn check\" that we might not be running on CQ for Tint.\n\nI think it\u0027s better to link against libtint because libtint_core_src seems more like an implementation detail of the libtint target.",
+      "parentUuid": "936dcee8_f6b0abb4",
+      "range": {
+        "startLine": 90,
+        "startChar": 4,
+        "endLine": 90,
+        "endChar": 43
+      },
+      "revId": "29692658d19cc1750c7ec796771e21e8c2c4e65a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
