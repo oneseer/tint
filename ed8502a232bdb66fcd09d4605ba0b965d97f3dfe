@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9084325b_524ec2d5",
+        "filename": "src/writer/spirv/builder_block_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-04-01T20:55:07Z",
+      "side": 1,
+      "message": "Not sure if there\u0027s another way to implement this test now that we don\u0027t allow this.",
+      "revId": "ed8502a232bdb66fcd09d4605ba0b965d97f3dfe",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}

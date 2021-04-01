@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41853df9_77bcb2ab",
+        "filename": "src/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-04-01T20:55:07Z",
+      "side": 0,
+      "message": "Note that this file wasn\u0027t in BUILD.gn, so we haven\u0027t been running these tests on the bots.",
+      "revId": "1fe1a5e6418a316bb96869606ca426593af9f9d7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
