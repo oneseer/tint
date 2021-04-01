@@ -106,10 +106,12 @@ class TestHelperBase : public BODY, public ProgramBuilder {
         std::make_unique<tint::transform::CanonicalizeEntryPointIO>());
     transform_manager.append(std::make_unique<tint::transform::Hlsl>());
     auto result = transform_manager.Run(program.get());
-    [&]() {
-      ASSERT_TRUE(result.program.IsValid())
-          << formatter.format(result.program.Diagnostics());
-    }();
+    if (!result.program.IsValid()) {
+      [&]() {
+        FAIL() << formatter.format(result.program.Diagnostics()) << std::endl
+               << result.program.to_str() << std::endl;
+      }();
+    }
     *program = std::move(result.program);
     gen_ = std::make_unique<GeneratorImpl>(program.get());
     return *gen_;

@@ -15,6 +15,7 @@
 #ifndef SRC_TRANSFORM_HLSL_H_
 #define SRC_TRANSFORM_HLSL_H_
 
+#include "src/ast/internal_decoration.h"
 #include "src/transform/transform.h"
 
 namespace tint {
@@ -29,13 +30,55 @@ namespace transform {
 /// behavior.
 class Hlsl : public Transform {
  public:
-  /// Name of a internal, synthetic function that is translated into HLSL
-  /// GetDimensions() member function by the HLSL writer.
-  /// kIntrinsicGetDimensions takes two parameters:
-  ///   `kIntrinsicGetDimensions(X, Y)`
-  /// The HLSL writer transforms this into:
-  ///   `X.GetDimensions(Y)`
-  static const char* kIntrinsicGetDimensions;
+  class Intrinsic : public Castable<Intrinsic, ast::InternalDecoration> {
+   public:
+    enum Type {
+      /// `intrinsic_get_dimensions(X, Y)` -> `X.GetDimensions(Y)`
+      kGetDimensions,
+
+      kLoadU32,
+      kLoadF32,
+      kLoadI32,
+      kLoadVec2U32,
+      kLoadVec2F32,
+      kLoadVec2I32,
+      kLoadVec3U32,
+      kLoadVec3F32,
+      kLoadVec3I32,
+      kLoadVec4U32,
+      kLoadVec4F32,
+      kLoadVec4I32,
+
+      kStoreU32,
+      kStoreF32,
+      kStoreI32,
+      kStoreVec2U32,
+      kStoreVec2F32,
+      kStoreVec2I32,
+      kStoreVec3U32,
+      kStoreVec3F32,
+      kStoreVec3I32,
+      kStoreVec4U32,
+      kStoreVec4F32,
+      kStoreVec4I32,
+    };
+
+    /// Constructor
+    explicit Intrinsic(Type ty);
+    /// Destructor
+    ~Intrinsic() override;
+
+    /// @return a short decription of the internal decoration which will be
+    /// displayed as `[[internal(<name>)]]`
+    std::string Name() const override;
+
+    /// Performs a deep clone of this object using the CloneContext `ctx`.
+    /// @param ctx the clone context
+    /// @return the newly cloned object
+    Intrinsic* Clone(CloneContext* ctx) const override;
+
+    Type const type;
+  };
 
   /// Constructor
   Hlsl();
@@ -48,10 +91,18 @@ class Hlsl : public Transform {
   Output Run(const Program* program, const DataMap& data = {}) override;
 
  private:
+  Intrinsic* IntrinsicLoadFor(ProgramBuilder* builder, type::Type* ty) const;
+  Intrinsic* IntrinsicStoreFor(ProgramBuilder* builder, type::Type* ty) const;
+
   /// Calculates runtime-sized array length of the RWByteAddressBuffer storage
   /// buffer, stores this is a private global variable, and replaces all calls
   /// to arrayLength() with these constants.
   void PatchRuntimeArrayLengths(CloneContext& ctx) const;
+
+  /// Replaces loads and stores of composite types (struct, array) from storage
+  /// buffers with calls to helper functions that perform these operations using
+  /// simple primitive loads and stores.
+  void SimplifyStorageAccess(CloneContext& ctx) const;
 
   /// Hoists the array initializer to a constant variable, declared just before
   /// the array usage statement.

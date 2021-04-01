@@ -73,6 +73,16 @@ class Module : public Castable<Module, Node> {
     return constructed_types_;
   }
 
+  /// @returns the constructed type that declares the type ty.
+  type::Type* DeclarationOf(type::Type* ty) const {
+    for (auto* ct : constructed_types_) {
+      if (ct->UnwrapAll() == ty->UnwrapAll()) {
+        return ct;
+      }
+    }
+    return nullptr;
+  }
+
   /// Add a function to the Builder
   /// @param func the function to add
   void AddFunction(ast::Function* func) {
