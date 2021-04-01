@@ -16,6 +16,23 @@
       "message": "This should be ready now. PTAL.",
       "revId": "9f7458d9ecbf5e35beabb8e04241aef535770659",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90f76f73_e032de02",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-01T08:05:56Z",
+      "side": 1,
+      "message": "+1 from me, James for +2",
+      "revId": "9f7458d9ecbf5e35beabb8e04241aef535770659",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
