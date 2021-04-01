@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7c4b350_96dd9dc1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-04-01T22:04:34Z",
+      "side": 1,
+      "message": "A little clunky, but it was tricky to get useful error messages without having a ton of code duplication.",
+      "revId": "e65f0c2048f0912ecf18d5139ff3d44c297eaf06",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
