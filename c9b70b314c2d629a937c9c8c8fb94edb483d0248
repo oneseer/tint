@@ -65,6 +65,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbbb622f_97226aaf",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 981,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-04-01T14:34:41Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "197fd2a7_15bea4ab",
+      "revId": "c9b70b314c2d629a937c9c8c8fb94edb483d0248",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d34a3cfa_e0a374c1",
@@ -82,6 +100,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "20ca8113_712bec1c",
+        "filename": "src/resolver/resolver_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1192,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-04-01T14:34:41Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d34a3cfa_e0a374c1",
+      "revId": "c9b70b314c2d629a937c9c8c8fb94edb483d0248",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "28fbfff6_915e8120",
@@ -95,6 +131,24 @@
       "writtenOn": "2021-03-31T21:18:03Z",
       "side": 1,
       "message": "Note that I had to disable the result_type check because it\u0027s difficult to determine the expected result type for binary operations with aliases as subtypes for vec and mat - at least the way I\u0027m doing it here. Once we have a way to retrieve the canonical type, I can bring this back.",
+      "revId": "c9b70b314c2d629a937c9c8c8fb94edb483d0248",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2976151e_a9412ad5",
+        "filename": "src/resolver/resolver_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1228,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-04-01T14:34:41Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "28fbfff6_915e8120",
       "revId": "c9b70b314c2d629a937c9c8c8fb94edb483d0248",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
