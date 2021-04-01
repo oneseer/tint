@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f46acb44_91b9c17f",
+        "filename": "src/resolver/resolver_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1342,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-01T19:33:34Z",
+      "side": 1,
+      "message": "now you\u0027re just showing off.",
+      "range": {
+        "startLine": 1339,
+        "startChar": 0,
+        "endLine": 1342,
+        "endChar": 50
+      },
+      "revId": "2662a7e5379262a03cbc769cce3970f8eda4571f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
