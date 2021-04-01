@@ -16,6 +16,161 @@
       "message": "A little clunky, but it was tricky to get useful error messages without having a ton of code duplication.",
       "revId": "e65f0c2048f0912ecf18d5139ff3d44c297eaf06",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65216bab_d8cfd38b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-01T22:22:54Z",
+      "side": 1,
+      "message": "Looks great. Just a whole bunch of suggestions to improve the error messages and tests.",
+      "revId": "e65f0c2048f0912ecf18d5139ff3d44c297eaf06",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7edc220e_c410bd9c",
+        "filename": "src/resolver/entry_point_validation_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-01T22:22:54Z",
+      "side": 1,
+      "message": "Can we please add to the tests some Source locations on the specific bit of AST used for the error messages?",
+      "range": {
+        "startLine": 62,
+        "startChar": 27,
+        "endLine": 62,
+        "endChar": 32
+      },
+      "revId": "e65f0c2048f0912ecf18d5139ff3d44c297eaf06",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2675b89_fb15929b",
+        "filename": "src/resolver/entry_point_validation_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-01T22:22:54Z",
+      "side": 1,
+      "message": "Would be really nice to list the IO attributes here.",
+      "range": {
+        "startLine": 77,
+        "startChar": 68,
+        "endLine": 77,
+        "endChar": 69
+      },
+      "revId": "e65f0c2048f0912ecf18d5139ff3d44c297eaf06",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e44bc395_5b17b16a",
+        "filename": "src/resolver/entry_point_validation_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-01T22:22:54Z",
+      "side": 1,
+      "message": "This test especially would benefit with a source",
+      "range": {
+        "startLine": 155,
+        "startChar": 27,
+        "endLine": 155,
+        "endChar": 32
+      },
+      "revId": "e65f0c2048f0912ecf18d5139ff3d44c297eaf06",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f542b9e3_24c217fd",
+        "filename": "src/resolver/entry_point_validation_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-01T22:22:54Z",
+      "side": 1,
+      "message": "Once you start having errors being raised on members of a structure, due to the usage by a function, I think it\u0027d handy to give a \u0027back trace\u0027. Example here:\n\nhttps://source.chromium.org/chromium/chromium/src/+/master:third_party/tint/src/src/resolver/host_shareable_validation_test.cc;l\u003d57",
+      "range": {
+        "startLine": 178,
+        "startChar": 13,
+        "endLine": 178,
+        "endChar": 18
+      },
+      "revId": "e65f0c2048f0912ecf18d5139ff3d44c297eaf06",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f366ac0_3d3a2aff",
+        "filename": "src/resolver/entry_point_validation_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-01T22:22:54Z",
+      "side": 1,
+      "message": "I think \"runtime sized arrays\" is a bit more precise",
+      "range": {
+        "startLine": 199,
+        "startChar": 56,
+        "endLine": 199,
+        "endChar": 70
+      },
+      "revId": "e65f0c2048f0912ecf18d5139ff3d44c297eaf06",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47d9846c_a4af11f0",
+        "filename": "src/resolver/entry_point_validation_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-01T22:22:54Z",
+      "side": 1,
+      "message": "After reading the error, I was expecting this to be on the actual structure type.\n\nMaybe \u0027structure parameters\u0027?",
+      "range": {
+        "startLine": 308,
+        "startChar": 66,
+        "endLine": 308,
+        "endChar": 76
+      },
+      "revId": "e65f0c2048f0912ecf18d5139ff3d44c297eaf06",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
