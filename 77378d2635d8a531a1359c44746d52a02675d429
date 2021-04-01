@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2bdd0c98_3f0359e8",
+        "filename": "src/transform/spirv.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-01T22:06:19Z",
+      "side": 1,
+      "message": "nit: dneto rightfully pointed out that trailing underscores might be illegal for MSL as it\u0027s C++ based. Not a blocker as the renamer currently uses them everywhere.",
+      "range": {
+        "startLine": 243,
+        "startChar": 7,
+        "endLine": 243,
+        "endChar": 31
+      },
+      "revId": "77378d2635d8a531a1359c44746d52a02675d429",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
