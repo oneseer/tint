@@ -224,18 +224,22 @@ bool Resolver::ResolveInternal() {
   return true;
 }
 
-bool Resolver::ValidateParameter(const ast::Variable* param) {
-  auto* type = variable_to_info_[param]->type;
+bool Resolver::ValidateVariable(const ast::Variable* var) {
+  auto* type = var->declared_type();
   if (auto* r = type->UnwrapAll()->As<type::Array>()) {
     if (r->IsRuntimeArray()) {
       diagnostics_.add_error(
           "v-0015",
           "runtime arrays may only appear as the last member of a struct",
-          param->source());
+          var->source());
       return false;
     }
   }
   return true;
+}
+
+bool Resolver::ValidateParameter(const ast::Variable* param) {
+  return ValidateVariable(param);
 }
 
 bool Resolver::ValidateFunction(const ast::Function* func) {
@@ -1277,6 +1281,20 @@ bool Resolver::UnaryOp(ast::UnaryOpExpression* expr) {
 bool Resolver::VariableDeclStatement(const ast::VariableDeclStatement* stmt) {
   ast::Variable* var = stmt->variable();
   type::Type* type = var->declared_type();
+
+  bool is_global = false;
+  if (variable_stack_.get(var->symbol(), nullptr, &is_global)) {
+    const char* error_code = is_global ? "v-0013" : "v-0014";
+    diagnostics_.add_error(error_code,
+                           "redeclared identifier '" +
+                               builder_->Symbols().NameFor(var->symbol()) + "'",
+                           stmt->source());
+    return false;
+  }
+
+  if (!ValidateVariable(var)) {
+    return false;
+  }
 
   if (auto* ctor = stmt->variable()->constructor()) {
     if (!Expression(ctor)) {
