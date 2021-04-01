@@ -1,0 +1,175 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30a19621_f63f0930",
+        "filename": "src/transform/hlsl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-04-01T15:39:26Z",
+      "side": 1,
+      "message": "Doesn\u0027t this function need to have parameters?\nLooking at the generated WGSL in the tests, I\u0027d expect the validator to (eventually) complain that you\u0027re passing the wrong number of arguments when you call this function.\nNot sure how you\u0027d deal with the struct argument though. Might need to generate a different intrinsic function for each struct, which is yuck.",
+      "revId": "da2c3bf34c8b9d57a83425b67bd58a913cb29815",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c1dd85e_539fd005",
+        "filename": "src/transform/hlsl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-04-01T15:39:26Z",
+      "side": 1,
+      "message": "Just `storage_buffer_type-\u003eTypeInfo().name`?",
+      "range": {
+        "startLine": 120,
+        "startChar": 0,
+        "endLine": 124,
+        "endChar": 29
+      },
+      "revId": "da2c3bf34c8b9d57a83425b67bd58a913cb29815",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8aabd6b_3d352afe",
+        "filename": "src/transform/hlsl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-04-01T15:39:26Z",
+      "side": 1,
+      "message": "Nit: Could use WrapInStatement()",
+      "revId": "da2c3bf34c8b9d57a83425b67bd58a913cb29815",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ce5a2a9_125baa7b",
+        "filename": "src/transform/hlsl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-04-01T15:39:26Z",
+      "side": 1,
+      "message": "Nit: Could use WrapInStatement()",
+      "revId": "da2c3bf34c8b9d57a83425b67bd58a913cb29815",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f18f3e0_e28ba49a",
+        "filename": "src/transform/hlsl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-04-01T15:39:26Z",
+      "side": 1,
+      "message": "Also, this could be a `Const`.",
+      "range": {
+        "startLine": 174,
+        "startChar": 69,
+        "endLine": 174,
+        "endChar": 72
+      },
+      "revId": "da2c3bf34c8b9d57a83425b67bd58a913cb29815",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd04ebef_98a8d7f8",
+        "filename": "src/transform/hlsl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-04-01T15:39:26Z",
+      "side": 1,
+      "message": "Nit: \"of *an* internal\"",
+      "revId": "da2c3bf34c8b9d57a83425b67bd58a913cb29815",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "806b2a10_ffd00fd6",
+        "filename": "src/transform/hlsl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-04-01T15:39:26Z",
+      "side": 1,
+      "message": "Nit: \"stores this *in* a\"",
+      "revId": "da2c3bf34c8b9d57a83425b67bd58a913cb29815",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c251174_e98519ee",
+        "filename": "src/transform/hlsl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-04-01T15:39:26Z",
+      "side": 1,
+      "message": "Nit: \"private global variable\" -\u003e looking at the code, it appears to be using a function-scope variable?",
+      "range": {
+        "startLine": 52,
+        "startChar": 31,
+        "endLine": 52,
+        "endChar": 54
+      },
+      "revId": "da2c3bf34c8b9d57a83425b67bd58a913cb29815",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8ba9a86_ece5eabd",
+        "filename": "src/transform/hlsl_test.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-04-01T15:39:26Z",
+      "side": 1,
+      "message": "Missing a test case for calling `arrayLength()` multiple times in the same block?",
+      "revId": "da2c3bf34c8b9d57a83425b67bd58a913cb29815",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
