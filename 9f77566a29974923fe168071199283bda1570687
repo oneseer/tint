@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6746b0f_2ae5e33d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002271
+      },
+      "writtenOn": "2021-04-02T19:27:49Z",
+      "side": 1,
+      "message": "Looks like the kokoro presubmit ran on Patch Set 5. Patch set 6 has the fix.",
+      "revId": "9f77566a29974923fe168071199283bda1570687",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2e5743fe_8cb06beb",
