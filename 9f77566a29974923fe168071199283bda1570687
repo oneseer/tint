@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e5743fe_8cb06beb",
+        "filename": "src/utils/tmpfile_posix.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1002271
+      },
+      "writtenOn": "2021-04-02T18:44:15Z",
+      "side": 1,
+      "message": "bclayton@: Please let me know if this looks good. I added this in response to an error from kokoro about the size_t-\u003eint conversion in mkstemps.",
+      "range": {
+        "startLine": 32,
+        "startChar": 1,
+        "endLine": 34,
+        "endChar": 64
+      },
+      "revId": "9f77566a29974923fe168071199283bda1570687",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
