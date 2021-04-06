@@ -14,28 +14,219 @@
 
 #include "src/transform/hlsl.h"
 
+#include <string>
+#include <unordered_map>
 #include <utility>
 
+#include "src/ast/call_statement.h"
 #include "src/ast/stage_decoration.h"
 #include "src/ast/variable_decl_statement.h"
 #include "src/program_builder.h"
+#include "src/semantic/array.h"
+#include "src/semantic/call.h"
 #include "src/semantic/expression.h"
+#include "src/semantic/function.h"
+#include "src/semantic/member_accessor_expression.h"
 #include "src/semantic/statement.h"
+#include "src/semantic/struct.h"
 #include "src/semantic/variable.h"
+#include "src/transform/manager.h"
+#include "src/transform/simplify_storage_access.h"
+#include "src/utils/hash.h"
+
+TINT_INSTANTIATE_TYPEINFO(tint::transform::Hlsl::Intrinsic);
 
 namespace tint {
 namespace transform {
 
+Hlsl::Intrinsic::Intrinsic(Type ty) : type(ty) {}
+Hlsl::Intrinsic::~Intrinsic() = default;
+std::string Hlsl::Intrinsic::Name() const {
+  switch (type) {
+    case kGetDimensions:
+      return "hlsl_intrinsic_get_dimensions";
+  }
+  return "";
+}
+
+Hlsl::Intrinsic* Hlsl::Intrinsic::Clone(CloneContext* ctx) const {
+  return ctx->dst->ASTNodes().Create<Hlsl::Intrinsic>(type);
+}
+
 Hlsl::Hlsl() = default;
 Hlsl::~Hlsl() = default;
 
-Transform::Output Hlsl::Run(const Program* in, const DataMap&) {
-  ProgramBuilder out;
-  CloneContext ctx(&out, in);
+Transform::Output Hlsl::Run(const Program* in, const DataMap& data) {
+  auto out = SimplifyStorageAccess().Run(in, data);
+  if (!out.program.IsValid()) {
+    return out;
+  }
+
+  ProgramBuilder builder;
+  CloneContext ctx(&builder, &out.program);
+  PatchRuntimeArrayLengths(ctx);
   PromoteInitializersToConstVar(ctx);
   AddEmptyEntryPoint(ctx);
   ctx.Clone();
-  return Output{Program(std::move(out))};
+  return Output{Program(std::move(builder))};
+}
+
+void Hlsl::PatchRuntimeArrayLengths(CloneContext& ctx) const {
+  auto& sem = ctx.src->Sem();
+
+  // maybe_emit_get_dimensions_intrinsic() emits the function decorated with
+  // Intrinsic::kGetDimensions that is ignored by the HLSL writer, but keeps
+  // validation happy. This is only emitted once for the entrie program.
+  Symbol get_dimensions_intrinsic;
+  auto maybe_emit_get_dimensions_intrinsic = [&] {
+    if (!get_dimensions_intrinsic.IsValid()) {
+      get_dimensions_intrinsic = ctx.dst->Symbols().New();
+      auto* func = ctx.dst->create<ast::Function>(
+          get_dimensions_intrinsic, ast::VariableList{}, ctx.dst->ty.void_(),
+          nullptr,
+          ast::DecorationList{
+              ctx.dst->ASTNodes().Create<Intrinsic>(Intrinsic::kGetDimensions)},
+          ast::DecorationList{});
+      ctx.dst->AST().AddFunction(func);
+    }
+    return get_dimensions_intrinsic;
+  };
+
+  // ArrayUsage describes a runtime array usage.
+  // It is used as a key by the array_length_by_usage map.
+  struct ArrayUsage {
+    ast::BlockStatement const* const block;
+    ast::Expression const* const expr;
+    bool operator==(const ArrayUsage& rhs) const {
+      return block == rhs.block && expr == rhs.expr;
+    }
+    struct Hasher {
+      inline std::size_t operator()(const ArrayUsage& u) const {
+        return utils::Hash(u.block, u.expr);
+      }
+    };
+  };
+  std::unordered_map<ArrayUsage, Symbol, ArrayUsage::Hasher>
+      array_length_by_usage;
+
+  // Find all the arrayLength() calls...
+  for (auto* node : ctx.src->ASTNodes().Objects()) {
+    if (auto* call_expr = node->As<ast::CallExpression>()) {
+      auto* call = sem.Get(call_expr);
+      if (auto* intrinsic = call->Target()->As<semantic::Intrinsic>()) {
+        if (intrinsic->Type() == semantic::IntrinsicType::kArrayLength) {
+          // We're dealing with an arrayLength() call
+
+          // Generate Intrinsic::kGetDimensions if we haven't already
+          auto get_dimensions = maybe_emit_get_dimensions_intrinsic();
+
+          // https://gpuweb.github.io/gpuweb/wgsl.html#array-types states:
+          //
+          // * The last member of the structure type defining the store type for
+          //   a variable in the storage storage class may be a runtime-sized
+          //   array.
+          // * A runtime-sized array must not be used as the store type or
+          //   contained within a store type in any other cases.
+          // * The type of an expression must not be a runtime-sized array type.
+          //   arrayLength()
+          //
+          // We can assume that the arrayLength() call has a single argument of
+          // the form: arrayLength(X.Y) where X is an expression that resolves
+          // to the storage buffer structure, and Y is the runtime sized array.
+          auto* array_expr = call_expr->params()[0];
+          auto* accessor = array_expr->As<ast::MemberAccessorExpression>();
+          if (!accessor) {
+            TINT_ICE(ctx.dst->Diagnostics())
+                << "arrayLength() expected ast::MemberAccessorExpression, got "
+                << array_expr->TypeInfo().name;
+            return;
+          }
+          auto* storage_buffer_expr = accessor->structure();
+          auto* storage_buffer_type = sem.Get(storage_buffer_expr)
+                                          ->Type()
+                                          ->UnwrapAll()
+                                          ->As<type::Struct>();
+          if (!storage_buffer_type) {
+            TINT_ICE(ctx.dst->Diagnostics())
+                << "arrayLength(X.Y) expected X to be type::Struct, got "
+                << sem.Get(storage_buffer_expr)
+                       ->Type()
+                       ->UnwrapAll()
+                       ->TypeInfo()
+                       .name;
+            return;
+          }
+
+          // Find the current statement block
+          auto* block = call->Stmt()->Block();
+          if (!block) {
+            TINT_ICE(ctx.dst->Diagnostics())
+                << "arrayLength() statement is outside a BlockStatement ";
+            return;
+          }
+
+          // Check to see if we've calculated the array length for this array in
+          // this statement block already
+          ArrayUsage usage{block, storage_buffer_expr};
+          auto& array_length = array_length_by_usage[usage];
+          if (!array_length.IsValid()) {
+            // First time this array length is used for this block.
+            // Let's calculate it.
+
+            // Semantic info for the storage buffer structure
+            auto* storage_buffer_type_sem =
+                ctx.src->Sem().Get(storage_buffer_type);
+            // Semantic info for the runtime array structure member
+            auto* array_member_sem = storage_buffer_type_sem->Members().back();
+
+            // Construct the variable that'll hold the result of
+            // RWByteAddressBuffer.GetDimensions()
+            auto* get_dimensions_result =
+                ctx.dst->create<ast::VariableDeclStatement>(ctx.dst->Var(
+                    ctx.dst->Symbols().New(), ctx.dst->ty.u32(),
+                    ast::StorageClass::kFunction, ctx.dst->Expr(0u)));
+
+            // Call storage_buffer.GetDimensions(get_dimensions_result)
+            auto* call_get_dims =
+                ctx.dst->create<ast::CallStatement>(ctx.dst->Call(
+                    // Intrinsic::kGetDimensions(X, ARGS...) is
+                    // translated to:
+                    //  X.GetDimensions(ARGS..) by the writer
+                    get_dimensions, ctx.Clone(storage_buffer_expr),
+                    get_dimensions_result->variable()->symbol()));
+
+            // Calculate actual array length
+            //                total_storage_buffer_size - array_offset
+            // array_length = ----------------------------------------
+            //                             array_stride
+            array_length = ctx.dst->Symbols().New();
+            uint32_t array_offset = array_member_sem->Offset();
+            uint32_t array_stride = array_member_sem->Size();
+            auto* array_length_var =
+                ctx.dst->create<ast::VariableDeclStatement>(ctx.dst->Var(
+                    array_length, ctx.dst->ty.u32(),
+                    ast::StorageClass::kFunction,
+                    ctx.dst->Div(
+                        ctx.dst->Sub(
+                            get_dimensions_result->variable()->symbol(),
+                            array_offset),
+                        array_stride)));
+
+            // Insert the array length calculations at the top of the block
+            ctx.InsertBefore(block->statements(), *block->begin(),
+                             get_dimensions_result);
+            ctx.InsertBefore(block->statements(), *block->begin(),
+                             call_get_dims);
+            ctx.InsertBefore(block->statements(), *block->begin(),
+                             array_length_var);
+          }
+
+          // Replace the call to arrayLength() with the array length variable
+          ctx.Replace(call_expr, ctx.dst->Expr(array_length));
+        }
+      }
+    }
+  }
 }
 
 void Hlsl::PromoteInitializersToConstVar(CloneContext& ctx) const {

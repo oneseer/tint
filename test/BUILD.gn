@@ -198,6 +198,7 @@ source_set("tint_unittests_core_src") {
     "../src/transform/emit_vertex_point_size_test.cc",
     "../src/transform/first_index_offset_test.cc",
     "../src/transform/renamer_test.cc",
+    "../src/transform/simplify_storage_access_test.cc",
     "../src/transform/test_helper.h",
     "../src/transform/vertex_pulling_test.cc",
     "../src/type/access_control_type_test.cc",
