@@ -517,6 +517,7 @@ if(${TINT_BUILD_TESTS})
     type/vector_type_test.cc
     utils/command_test.cc
     utils/command.h
+    utils/get_or_create_test.cc
     utils/hash_test.cc
     utils/math_test.cc
     utils/tmpfile_test.cc
