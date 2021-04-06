@@ -18,6 +18,47 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d11ee82b_aa1fde92",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-06T13:36:56Z",
+      "side": 1,
+      "message": "The Kokoro failure is real. You\u0027re missing a \u003climits\u003e include.",
+      "parentUuid": "f6746b0f_2ae5e33d",
+      "revId": "9f77566a29974923fe168071199283bda1570687",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf44d6db_3003d6a6",
+        "filename": "src/utils/tmpfile_posix.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-06T13:36:56Z",
+      "side": 1,
+      "message": "Note that TINT_ASSERT will not return on failure. Given that this is just used in test code, I\u0027m not particularly concerned here.",
+      "range": {
+        "startLine": 32,
+        "startChar": 2,
+        "endLine": 32,
+        "endChar": 13
+      },
+      "revId": "9f77566a29974923fe168071199283bda1570687",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2e5743fe_8cb06beb",
@@ -31,6 +72,30 @@
       "writtenOn": "2021-04-02T18:44:15Z",
       "side": 1,
       "message": "bclayton@: Please let me know if this looks good. I added this in response to an error from kokoro about the size_t-\u003eint conversion in mkstemps.",
+      "range": {
+        "startLine": 32,
+        "startChar": 1,
+        "endLine": 34,
+        "endChar": 64
+      },
+      "revId": "9f77566a29974923fe168071199283bda1570687",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53a69836_41269751",
+        "filename": "src/utils/tmpfile_posix.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-06T13:36:56Z",
+      "side": 1,
+      "message": "LGTM",
+      "parentUuid": "2e5743fe_8cb06beb",
       "range": {
         "startLine": 32,
         "startChar": 1,
