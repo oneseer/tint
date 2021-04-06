@@ -43,6 +43,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "2ca09459_c9eb1dd8",
+        "filename": "src/resolver/entry_point_validation_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-04-06T15:12:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "93429395_b66e473a",
+      "range": {
+        "startLine": 34,
+        "startChar": 7,
+        "endLine": 34,
+        "endChar": 39
+      },
+      "revId": "72c396e91d48424c8e4f41ab11de9992298dcad9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "0ca35291_174a3e2c",
         "filename": "src/resolver/entry_point_validation_test.cc",
         "patchSetId": 2
@@ -54,6 +78,30 @@
       "writtenOn": "2021-04-06T14:18:31Z",
       "side": 1,
       "message": "These can be shortened with \"Return(1.0f)\".",
+      "range": {
+        "startLine": 35,
+        "startChar": 8,
+        "endLine": 35,
+        "endChar": 48
+      },
+      "revId": "72c396e91d48424c8e4f41ab11de9992298dcad9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b36d9110_3622044f",
+        "filename": "src/resolver/entry_point_validation_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-04-06T15:12:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ca35291_174a3e2c",
       "range": {
         "startLine": 35,
         "startChar": 8,
@@ -87,6 +135,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ff99710_3e917502",
+        "filename": "src/resolver/entry_point_validation_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-04-06T15:12:12Z",
+      "side": 1,
+      "message": "Agreed, done.",
+      "parentUuid": "ff3f2e33_6b2bd86d",
+      "range": {
+        "startLine": 36,
+        "startChar": 8,
+        "endLine": 36,
+        "endChar": 65
+      },
+      "revId": "72c396e91d48424c8e4f41ab11de9992298dcad9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "01814ac0_5ce61e4f",
@@ -104,6 +176,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "65d27b3c_be26f811",
+        "filename": "src/resolver/entry_point_validation_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-04-06T15:12:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01814ac0_5ce61e4f",
+      "revId": "72c396e91d48424c8e4f41ab11de9992298dcad9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7ad43c44_5d064c15",
@@ -117,6 +207,24 @@
       "writtenOn": "2021-04-06T14:18:31Z",
       "side": 1,
       "message": "Same as above.",
+      "revId": "72c396e91d48424c8e4f41ab11de9992298dcad9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5990147_8f7ff6a3",
+        "filename": "src/resolver/entry_point_validation_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-04-06T15:12:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ad43c44_5d064c15",
       "revId": "72c396e91d48424c8e4f41ab11de9992298dcad9",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -156,6 +264,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "73371782_d3cb168b",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-04-06T15:12:12Z",
+      "side": 1,
+      "message": "Pulled entry point validation logic out into a separate ValidateEntryPoint() as discussed.",
+      "parentUuid": "1d7fc293_fc422e4c",
+      "revId": "72c396e91d48424c8e4f41ab11de9992298dcad9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1a7a74f0_4ae3170c",
@@ -173,6 +299,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "11fac6df_1492f0b0",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-04-06T15:12:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a7a74f0_4ae3170c",
+      "revId": "72c396e91d48424c8e4f41ab11de9992298dcad9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b43bfb76_f5b3b39f",
@@ -186,6 +330,24 @@
       "writtenOn": "2021-04-06T14:18:31Z",
       "side": 1,
       "message": "Two \u0027if\u0027s can be combined into one. Same for below if `builtins` and `locations` is moved into validate_entry_point_decorations().",
+      "revId": "72c396e91d48424c8e4f41ab11de9992298dcad9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a0364aa_dbfa9960",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-04-06T15:12:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b43bfb76_f5b3b39f",
       "revId": "72c396e91d48424c8e4f41ab11de9992298dcad9",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
