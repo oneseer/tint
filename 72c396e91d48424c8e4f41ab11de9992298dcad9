@@ -138,6 +138,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d7fc293_fc422e4c",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-04-06T14:56:42Z",
+      "side": 1,
+      "message": "As per our chat, I didn\u0027t realize that validate_entry_point_decorations() was being called for all params, and that the state needs to remain persistent across. Let\u0027s leave this as is.",
+      "parentUuid": "a3254ffa_af189f72",
+      "revId": "72c396e91d48424c8e4f41ab11de9992298dcad9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1a7a74f0_4ae3170c",
