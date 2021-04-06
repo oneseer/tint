@@ -133,7 +133,9 @@ struct tint_symbol_3 {
 
 tint_symbol_3 frag_main(tint_symbol_1 tint_symbol_6) {
   const float foo = tint_symbol_6.foo;
-  return tint_symbol_3(foo);
+  tint_symbol_3 tint_symbol_7;
+  tint_symbol_7.value = foo;
+  return tint_symbol_7;
 }
 
 )");
@@ -166,7 +168,9 @@ struct tint_symbol_3 {
 
 tint_symbol_3 frag_main(tint_symbol_1 tint_symbol_6) {
   const float4 coord = tint_symbol_6.coord;
-  return tint_symbol_3(coord.x);
+  tint_symbol_3 tint_symbol_7;
+  tint_symbol_7.value = coord.x;
+  return tint_symbol_7;
 }
 
 )");
@@ -217,18 +221,27 @@ struct tint_symbol_4 {
   float col1 : TEXCOORD1;
   float col2 : TEXCOORD2;
 };
-struct tint_symbol_7 {
+struct tint_symbol_9 {
   float col1 : TEXCOORD1;
   float col2 : TEXCOORD2;
 };
 
 tint_symbol_4 vert_main() {
-  const Interface tint_symbol_6 = Interface(0.5f, 0.25f);
-  return tint_symbol_4(tint_symbol_6.col1, tint_symbol_6.col2);
+  Interface tint_symbol_6;
+  tint_symbol_6.col1 = 0.5f;
+  tint_symbol_6.col2 = 0.25f;
+  const Interface tint_symbol_7 = tint_symbol_6;
+  tint_symbol_4 tint_symbol_8;
+  tint_symbol_8.col1 = tint_symbol_7.col1;
+  tint_symbol_8.col2 = tint_symbol_7.col2;
+  return tint_symbol_8;
 }
 
-void frag_main(tint_symbol_7 tint_symbol_9) {
-  const Interface colors = Interface(tint_symbol_9.col1, tint_symbol_9.col2);
+void frag_main(tint_symbol_9 tint_symbol_11) {
+  Interface tint_symbol_12;
+  tint_symbol_12.col1 = tint_symbol_11.col1;
+  tint_symbol_12.col2 = tint_symbol_11.col2;
+  const Interface colors = tint_symbol_12;
   const float r = colors.col1;
   const float g = colors.col2;
   return;
@@ -236,8 +249,7 @@ void frag_main(tint_symbol_7 tint_symbol_9) {
 
 )");
 
-  // TODO(crbug.com/tint/702): This is not legal HLSL
-  // Validate();
+  Validate();
 }
 
 TEST_F(HlslGeneratorImplTest_Function,
@@ -260,19 +272,17 @@ TEST_F(HlslGeneratorImplTest_Function,
               {create<ast::BuiltinDecoration>(ast::Builtin::kPosition)})});
 
   Func("foo", {Const("x", ty.f32())}, vertex_output_struct,
-       {create<ast::ReturnStatement>(Construct(
-           vertex_output_struct, Construct(ty.vec4<f32>(), Expr("x"), Expr("x"),
-                                           Expr("x"), Expr(1.f))))},
+       {create<ast::ReturnStatement>(
+           Construct(vertex_output_struct,
+                     Construct(ty.vec4<f32>(), "x", "x", "x", 1.f)))},
        {});
 
   Func("vert_main1", {}, vertex_output_struct,
-       {create<ast::ReturnStatement>(
-           Construct(vertex_output_struct, Expr(Call("foo", Expr(0.5f)))))},
+       {create<ast::ReturnStatement>(Call("foo", 0.5f))},
        {create<ast::StageDecoration>(ast::PipelineStage::kVertex)});
 
   Func("vert_main2", {}, vertex_output_struct,
-       {create<ast::ReturnStatement>(
-           Construct(vertex_output_struct, Expr(Call("foo", Expr(0.25f)))))},
+       {create<ast::ReturnStatement>(Call("foo", 0.25f))},
        {create<ast::StageDecoration>(ast::PipelineStage::kVertex)});
 
   GeneratorImpl& gen = SanitizeAndBuild();
@@ -281,25 +291,31 @@ TEST_F(HlslGeneratorImplTest_Function,
   EXPECT_EQ(result(), R"(struct VertexOutput {
   float4 pos;
 };
-struct tint_symbol_5 {
+struct tint_symbol_6 {
   float4 pos : SV_Position;
 };
-struct tint_symbol_8 {
+struct tint_symbol_10 {
   float4 pos : SV_Position;
 };
 
 VertexOutput foo(float x) {
-  return VertexOutput(float4(x, x, x, 1.0f));
+  VertexOutput tint_symbol_5;
+  tint_symbol_5.pos = float4(x, x, x, 1.0f);
+  return tint_symbol_5;
 }
 
-tint_symbol_5 vert_main1() {
-  const VertexOutput tint_symbol_7 = VertexOutput(foo(0.5f));
-  return tint_symbol_5(tint_symbol_7.pos);
+tint_symbol_6 vert_main1() {
+  const VertexOutput tint_symbol_8 = foo(0.5f);
+  tint_symbol_6 tint_symbol_9;
+  tint_symbol_9.pos = tint_symbol_8.pos;
+  return tint_symbol_9;
 }
 
-tint_symbol_8 vert_main2() {
-  const VertexOutput tint_symbol_10 = VertexOutput(foo(0.25f));
-  return tint_symbol_8(tint_symbol_10.pos);
+tint_symbol_10 vert_main2() {
+  const VertexOutput tint_symbol_12 = foo(0.25f);
+  tint_symbol_10 tint_symbol_13;
+  tint_symbol_13.pos = tint_symbol_12.pos;
+  return tint_symbol_13;
 }
 
 )");
@@ -367,7 +383,7 @@ TEST_F(HlslGeneratorImplTest_Function,
            create<ast::StageDecoration>(ast::PipelineStage::kFragment),
        });
 
-  GeneratorImpl& gen = Build();
+  GeneratorImpl& gen = SanitizeAndBuild();
 
   ASSERT_TRUE(gen.Generate(out)) << gen.error();
   EXPECT_EQ(result(), R"(struct Uniforms {

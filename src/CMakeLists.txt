@@ -228,6 +228,8 @@ set(TINT_LIB_SRCS
   transform/manager.h
   transform/renamer.cc
   transform/renamer.h
+  transform/piecewise_construct.cc
+  transform/piecewise_construct.h
   transform/transform.cc
   transform/transform.h
   transform/vertex_pulling.cc

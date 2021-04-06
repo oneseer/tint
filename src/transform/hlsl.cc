@@ -22,6 +22,8 @@
 #include "src/semantic/expression.h"
 #include "src/semantic/statement.h"
 #include "src/semantic/variable.h"
+#include "src/transform/manager.h"
+#include "src/transform/piecewise_construct.h"
 
 namespace tint {
 namespace transform {
@@ -29,13 +31,20 @@ namespace transform {
 Hlsl::Hlsl() = default;
 Hlsl::~Hlsl() = default;
 
-Transform::Output Hlsl::Run(const Program* in, const DataMap&) {
-  ProgramBuilder out;
-  CloneContext ctx(&out, in);
+Transform::Output Hlsl::Run(const Program* in, const DataMap& data) {
+  Manager m;
+  m.Add<PiecewiseConstruct>();
+  auto out = m.Run(in, data);
+  if (!out.program.IsValid()) {
+    return out;
+  }
+
+  ProgramBuilder builder;
+  CloneContext ctx(&builder, &out.program);
   PromoteArrayInitializerToConstVar(ctx);
   AddEmptyEntryPoint(ctx);
   ctx.Clone();
-  return Output{Program(std::move(out))};
+  return Output{Program(std::move(builder))};
 }
 
 void Hlsl::PromoteArrayInitializerToConstVar(CloneContext& ctx) const {
