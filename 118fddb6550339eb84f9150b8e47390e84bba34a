@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "860e4251_672b2e6d",
+        "filename": "src/transform/piecewise_construct.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-04-06T22:11:34Z",
+      "side": 1,
+      "message": "What about zero value constructors? Looks like this code would just declare the struct variable and leave the contents undefined? Could use a test in any case.",
+      "revId": "118fddb6550339eb84f9150b8e47390e84bba34a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1dd6daf_cd7462df",
+        "filename": "src/transform/piecewise_construct_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-04-06T22:11:34Z",
+      "side": 1,
+      "message": "This file needs to be added to src/CMakeLists.txt as well.",
+      "revId": "118fddb6550339eb84f9150b8e47390e84bba34a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
