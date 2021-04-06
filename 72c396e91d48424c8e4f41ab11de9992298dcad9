@@ -16,6 +16,160 @@
       "message": "Looks great. Thank you for the changes, James.\nOver to Antonio for +2.",
       "revId": "72c396e91d48424c8e4f41ab11de9992298dcad9",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93429395_b66e473a",
+        "filename": "src/resolver/entry_point_validation_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-04-06T14:18:31Z",
+      "side": 1,
+      "message": "Not necessary for this CL, but you can shorten this to \"Source{{12, 34}}\".",
+      "range": {
+        "startLine": 34,
+        "startChar": 7,
+        "endLine": 34,
+        "endChar": 39
+      },
+      "revId": "72c396e91d48424c8e4f41ab11de9992298dcad9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ca35291_174a3e2c",
+        "filename": "src/resolver/entry_point_validation_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-04-06T14:18:31Z",
+      "side": 1,
+      "message": "These can be shortened with \"Return(1.0f)\".",
+      "range": {
+        "startLine": 35,
+        "startChar": 8,
+        "endLine": 35,
+        "endChar": 48
+      },
+      "revId": "72c396e91d48424c8e4f41ab11de9992298dcad9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff3f2e33_6b2bd86d",
+        "filename": "src/resolver/entry_point_validation_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-04-06T14:18:31Z",
+      "side": 1,
+      "message": "Not necessary for this CL, but it might be worth adding decoration helpers to ProgramBuilder to streamline this.",
+      "range": {
+        "startLine": 36,
+        "startChar": 8,
+        "endLine": 36,
+        "endChar": 65
+      },
+      "revId": "72c396e91d48424c8e4f41ab11de9992298dcad9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01814ac0_5ce61e4f",
+        "filename": "src/resolver/entry_point_validation_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-04-06T14:18:31Z",
+      "side": 1,
+      "message": "Append \"\u003c\u003c r()-\u003eerror()\" so that if the test fails, we will see the error reported from the resolver.",
+      "revId": "72c396e91d48424c8e4f41ab11de9992298dcad9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ad43c44_5d064c15",
+        "filename": "src/resolver/entry_point_validation_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-04-06T14:18:31Z",
+      "side": 1,
+      "message": "Same as above.",
+      "revId": "72c396e91d48424c8e4f41ab11de9992298dcad9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3254ffa_af189f72",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-04-06T14:18:31Z",
+      "side": 1,
+      "message": "Although I\u0027m a fan of using lambdas for local functions, I think that validate_entry_point_decorations_inner and validate_entry_point_decorations are large enough to warrant being moved out into their own functions in an anonymous namespace. I\u0027ll leave this up to you, though. We can always make that decision later.\n\nMore importantly, though, I think \u0027builtins\u0027 and \u0027location\u0027 here can be made local variables of validate_entry_point_decorations(). This way, we don\u0027t have to make sure to clear them before calling validate_entry_point_decorations() a second time below.",
+      "revId": "72c396e91d48424c8e4f41ab11de9992298dcad9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a7a74f0_4ae3170c",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-04-06T14:18:31Z",
+      "side": 1,
+      "message": "Instead of using stringstream, consider using the ternary operator like so:\n\n```\n  diagnostics_.add_error(\n      deco_to_str(builtin) + \" attribute appears multiple times as pipeline \" +\n          (param_or_ret \u003d\u003d ParamOrRetType::kParameter ? \"input\" : \"output\"),\n      func-\u003esource());\n```\n\nSame applies to similar code below in this function.",
+      "revId": "72c396e91d48424c8e4f41ab11de9992298dcad9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b43bfb76_f5b3b39f",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-04-06T14:18:31Z",
+      "side": 1,
+      "message": "Two \u0027if\u0027s can be combined into one. Same for below if `builtins` and `locations` is moved into validate_entry_point_decorations().",
+      "revId": "72c396e91d48424c8e4f41ab11de9992298dcad9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
