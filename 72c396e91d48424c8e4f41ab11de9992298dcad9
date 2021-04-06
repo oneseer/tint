@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee11b790_f33c2c5e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-06T13:38:26Z",
+      "side": 1,
+      "message": "Looks great. Thank you for the changes, James.\nOver to Antonio for +2.",
+      "revId": "72c396e91d48424c8e4f41ab11de9992298dcad9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
