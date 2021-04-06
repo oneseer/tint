@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a1076b5_10625dc9",
+        "filename": "src/resolver/type_validation_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-06T13:32:46Z",
+      "side": 1,
+      "message": "Note that shadowing has now been accepted into the spec: https://github.com/gpuweb/gpuweb/pull/1561\n\nSo this will have to be removed soon.",
+      "range": {
+        "startLine": 49,
+        "startChar": 26,
+        "endLine": 49,
+        "endChar": 75
+      },
+      "revId": "8a82be8c9579fc4ea9daef074d4f7fd4a2a4231f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
