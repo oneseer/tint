@@ -230,6 +230,8 @@ set(TINT_LIB_SRCS
   transform/renamer.h
   transform/piecewise_construct.cc
   transform/piecewise_construct.h
+  transform/simplify_storage_access.cc
+  transform/simplify_storage_access.h
   transform/transform.cc
   transform/transform.h
   transform/vertex_pulling.cc
@@ -742,6 +744,8 @@ if(${TINT_BUILD_TESTS})
       transform/emit_vertex_point_size_test.cc
       transform/first_index_offset_test.cc
       transform/renamer_test.cc
+      transform/piecewise_construct_test.cc
+      transform/simplify_storage_access_test.cc
       transform/test_helper.h
       transform/vertex_pulling_test.cc
     )

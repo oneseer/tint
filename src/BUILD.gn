@@ -415,6 +415,8 @@ source_set("libtint_core_src") {
     "transform/renamer.h",
     "transform/piecewise_construct.cc",
     "transform/piecewise_construct.h",
+    "transform/simplify_storage_access.cc",
+    "transform/simplify_storage_access.h",
     "transform/transform.cc",
     "transform/transform.h",
     "transform/vertex_pulling.cc",

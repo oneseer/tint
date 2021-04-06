@@ -429,16 +429,19 @@ TEST_F(HlslGeneratorImplTest_Function,
            create<ast::StageDecoration>(ast::PipelineStage::kFragment),
        });
 
-  GeneratorImpl& gen = Build();
+  GeneratorImpl& gen = SanitizeAndBuild();
 
   ASSERT_TRUE(gen.Generate(out)) << gen.error();
-  EXPECT_THAT(result(),
-              HasSubstr(R"(RWByteAddressBuffer coord : register(u0, space1);
+  EXPECT_EQ(result(),
+            R"(
+RWByteAddressBuffer coord : register(u0, space1);
 
 void frag_main() {
-  float v = asfloat(coord.Load(4));
+  float v = asfloat(coord.Load(4u));
   return;
-})"));
+}
+
+)");
 
   Validate();
 }
@@ -470,16 +473,19 @@ TEST_F(HlslGeneratorImplTest_Function,
            create<ast::StageDecoration>(ast::PipelineStage::kFragment),
        });
 
-  GeneratorImpl& gen = Build();
+  GeneratorImpl& gen = SanitizeAndBuild();
 
   ASSERT_TRUE(gen.Generate(out)) << gen.error();
-  EXPECT_THAT(result(),
-              HasSubstr(R"(ByteAddressBuffer coord : register(t0, space1);
+  EXPECT_EQ(result(),
+            R"(
+ByteAddressBuffer coord : register(t0, space1);
 
 void frag_main() {
-  float v = asfloat(coord.Load(4));
+  float v = asfloat(coord.Load(4u));
   return;
-})"));
+}
+
+)");
 
   Validate();
 }
@@ -509,16 +515,19 @@ TEST_F(HlslGeneratorImplTest_Function,
            create<ast::StageDecoration>(ast::PipelineStage::kFragment),
        });
 
-  GeneratorImpl& gen = Build();
+  GeneratorImpl& gen = SanitizeAndBuild();
 
   ASSERT_TRUE(gen.Generate(out)) << gen.error();
-  EXPECT_THAT(result(),
-              HasSubstr(R"(RWByteAddressBuffer coord : register(u0, space1);
+  EXPECT_EQ(result(),
+            R"(
+RWByteAddressBuffer coord : register(u0, space1);
 
 void frag_main() {
-  coord.Store(4, asuint(2.0f));
+  coord.Store(4u, asuint(2.0f));
   return;
-})"));
+}
+
+)");
 
   Validate();
 }
@@ -548,16 +557,19 @@ TEST_F(HlslGeneratorImplTest_Function,
            create<ast::StageDecoration>(ast::PipelineStage::kFragment),
        });
 
-  GeneratorImpl& gen = Build();
+  GeneratorImpl& gen = SanitizeAndBuild();
 
   ASSERT_TRUE(gen.Generate(out)) << gen.error();
-  EXPECT_THAT(result(),
-              HasSubstr(R"(RWByteAddressBuffer coord : register(u0, space1);
+  EXPECT_EQ(result(),
+            R"(
+RWByteAddressBuffer coord : register(u0, space1);
 
 void frag_main() {
-  coord.Store(4, asuint(2.0f));
+  coord.Store(4u, asuint(2.0f));
   return;
-})"));
+}
+
+)");
 
   Validate();
 }
@@ -816,20 +828,22 @@ TEST_F(HlslGeneratorImplTest_Function,
            create<ast::StageDecoration>(ast::PipelineStage::kFragment),
        });
 
-  GeneratorImpl& gen = Build();
+  GeneratorImpl& gen = SanitizeAndBuild();
 
   ASSERT_TRUE(gen.Generate(out)) << gen.error();
-  EXPECT_THAT(result(),
-              HasSubstr(R"(RWByteAddressBuffer coord : register(u0, space1);
+  EXPECT_EQ(result(),
+            R"(RWByteAddressBuffer coord : register(u0, space1);
 
 float sub_func(float param) {
-  return asfloat(coord.Load((4 * 0)));
+  return asfloat(coord.Load(0u));
 }
 
 void frag_main() {
   float v = sub_func(1.0f);
   return;
-})"));
+}
+
+)");
 
   Validate();
 }
@@ -973,11 +987,13 @@ TEST_F(HlslGeneratorImplTest_Function,
   //
   // [[stage(compute)]]
   // fn a() -> void {
+  //   var v = data.d;
   //   return;
   // }
   //
   // [[stage(compute)]]
   // fn b() -> void {
+  //   var v = data.d;
   //   return;
   // }
 
@@ -1021,7 +1037,7 @@ TEST_F(HlslGeneratorImplTest_Function,
          });
   }
 
-  GeneratorImpl& gen = Build();
+  GeneratorImpl& gen = SanitizeAndBuild();
 
   ASSERT_TRUE(gen.Generate(out)) << gen.error();
   EXPECT_EQ(result(), R"(
@@ -1029,13 +1045,13 @@ RWByteAddressBuffer data : register(u0, space0);
 
 [numthreads(1, 1, 1)]
 void a() {
-  float v = asfloat(data.Load(0));
+  float v = asfloat(data.Load(0u));
   return;
 }
 
 [numthreads(1, 1, 1)]
 void b() {
-  float v = asfloat(data.Load(0));
+  float v = asfloat(data.Load(0u));
   return;
 }
 

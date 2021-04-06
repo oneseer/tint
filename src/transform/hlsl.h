@@ -15,6 +15,7 @@
 #ifndef SRC_TRANSFORM_HLSL_H_
 #define SRC_TRANSFORM_HLSL_H_
 
+#include "src/ast/internal_decoration.h"
 #include "src/transform/transform.h"
 
 namespace tint {
@@ -29,6 +30,30 @@ namespace transform {
 /// behavior.
 class Hlsl : public Transform {
  public:
+  class Intrinsic : public Castable<Intrinsic, ast::InternalDecoration> {
+   public:
+    enum Type {
+      /// `intrinsic_get_dimensions(X, Y)` -> `X.GetDimensions(Y)`
+      kGetDimensions,
+    };
+
+    /// Constructor
+    explicit Intrinsic(Type ty);
+    /// Destructor
+    ~Intrinsic() override;
+
+    /// @return a short decription of the internal decoration which will be
+    /// displayed as `[[internal(<name>)]]`
+    std::string Name() const override;
+
+    /// Performs a deep clone of this object using the CloneContext `ctx`.
+    /// @param ctx the clone context
+    /// @return the newly cloned object
+    Intrinsic* Clone(CloneContext* ctx) const override;
+
+    Type const type;
+  };
+
   /// Constructor
   Hlsl();
   ~Hlsl() override;
@@ -40,6 +65,11 @@ class Hlsl : public Transform {
   Output Run(const Program* program, const DataMap& data = {}) override;
 
  private:
+  /// Calculates runtime-sized array length of the RWByteAddressBuffer storage
+  /// buffer, stores this is a private global variable, and replaces all calls
+  /// to arrayLength() with these constants.
+  void PatchRuntimeArrayLengths(CloneContext& ctx) const;
+
   /// Hoists the array initializer to a constant variable, declared just before
   /// the array usage statement.
   /// See crbug.com/tint/406 for more details
