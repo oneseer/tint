@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca0206b4_c243b850",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-04-06T21:35:48Z",
+      "side": 1,
+      "message": "Is this TODO now TODONE, or are there additional tests to come later?",
+      "revId": "794db08ed65b32cf717eb58b97eb28929a6b9167",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "befefb95_da171111",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-04-06T21:35:48Z",
+      "side": 1,
+      "message": "Hello mutability my old friend...",
+      "revId": "794db08ed65b32cf717eb58b97eb28929a6b9167",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
