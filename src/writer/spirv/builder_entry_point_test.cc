@@ -134,9 +134,9 @@ OpMemoryModel Logical GLSL450
 OpEntryPoint Fragment %14 "frag_main" %1 %4
 OpExecutionMode %14 OriginUpperLeft
 OpName %1 "tint_symbol_1"
-OpName %4 "tint_symbol_3"
-OpName %10 "tint_symbol_4"
-OpName %11 "tint_symbol_2"
+OpName %4 "tint_symbol_2"
+OpName %10 "tint_symbol_3"
+OpName %11 "tint_symbol_4"
 OpName %14 "frag_main"
 OpDecorate %1 Location 0
 OpDecorate %4 Location 0
@@ -257,20 +257,20 @@ OpEntryPoint Vertex %24 "vert_main" %1 %6
 OpEntryPoint Fragment %34 "frag_main" %11 %9 %12
 OpExecutionMode %34 OriginUpperLeft
 OpExecutionMode %34 DepthReplacing
-OpName %1 "tint_symbol_9"
-OpName %6 "tint_symbol_10"
+OpName %1 "tint_symbol_8"
+OpName %6 "tint_symbol_9"
 OpName %9 "tint_symbol_13"
 OpName %11 "tint_symbol_14"
-OpName %12 "tint_symbol_18"
+OpName %12 "tint_symbol_15"
 OpName %15 "VertexOutput"
 OpMemberName %15 0 "pos"
 OpMemberName %15 1 "interface"
 OpName %16 "Interface"
 OpMemberName %16 0 "value"
-OpName %17 "tint_symbol_11"
-OpName %18 "tint_symbol_8"
+OpName %17 "tint_symbol_10"
+OpName %18 "tint_symbol_11"
 OpName %24 "vert_main"
-OpName %31 "tint_symbol_19"
+OpName %31 "tint_symbol_16"
 OpName %32 "tint_symbol_17"
 OpName %34 "frag_main"
 OpName %38 "FragmentInput"
