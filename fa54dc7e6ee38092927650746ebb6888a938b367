@@ -35,6 +35,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "06638bb3_4fe1e735",
+        "filename": "src/resolver/decoration_validation_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-04-06T20:14:59Z",
+      "side": 1,
+      "message": "As discussed in chat, removing the kStage decoration no longer makes the function an entry point, so we no longer run the entry point validation code on it, and tests start failing (false positives). Will leave as is until we clarify expectations.",
+      "parentUuid": "47995826_7d1b0ed4",
+      "revId": "fa54dc7e6ee38092927650746ebb6888a938b367",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f448703_b6f8ac57",
@@ -48,6 +66,24 @@
       "writtenOn": "2021-04-06T19:40:45Z",
       "side": 1,
       "message": "Any reason not to just delete this now?",
+      "revId": "fa54dc7e6ee38092927650746ebb6888a938b367",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b2806cd_855254c9",
+        "filename": "src/validator/validator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-04-06T20:14:59Z",
+      "side": 1,
+      "message": "Not a good reason, but I\u0027m going to delete all of this in one go soon enough.",
+      "parentUuid": "6f448703_b6f8ac57",
       "revId": "fa54dc7e6ee38092927650746ebb6888a938b367",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
