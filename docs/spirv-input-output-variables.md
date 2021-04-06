@@ -1,12 +1,15 @@
 # SPIR-V translation of shader input and output variables
 
 WGSL [MR 1315](https://github.com/gpuweb/gpuweb/issues/1315) changed WGSL so
-that pipeline inputs and outputs are handled like in HLSL:
+that pipeline inputs and outputs are handled similar to HLSL:
 
-- shader pipeline inputs are the WGSL entry point function arguments
-- shader pipeline outputs are the WGSL entry point return value
+- Shader pipeline inputs are the WGSL entry point function arguments.
+- Shader pipeline outputs are the WGSL entry point return value.
 
-Resource variables, e.g. buffers, samplers, and textures, would are still declared
+Note: In both cases, a struct may be used to pack multiple values together.
+In that case, I/O specific attributes appear on struct members at the struct declaration.
+
+Resource variables, e.g. buffers, samplers, and textures, are still declared
 as variables at module scope.
 
 ## Vulkan SPIR-V today
@@ -15,7 +18,7 @@ SPIR-V for Vulkan models inputs and outputs as module-scope variables in
 the Input and Output storage classes, respectively.
 
 The `OpEntryPoint` instruction has a list of module-scope variables that must
-be a superset of all the input and output variables that might be statically
+be a superset of all the input and output variables that are statically
 accessed in the shader call tree.
 From SPIR-V 1.4 onward, all interface variables that might be statically accessed
 must appear on that list.
@@ -24,7 +27,7 @@ by the shader call tree.
 
 ## Translation scheme for SPIR-V to WGSL
 
-If the WGSL change is accepted, we propose the following translation scheme:
+A translation scheme from SPIR-V to WGSL is as follows:
 
 Each SPIR-V entry point maps to a set of Private variables proxying the
 inputs and outputs, and two functions:
@@ -34,15 +37,18 @@ inputs and outputs, and two functions:
 - Original input variables are mapped to pseudo-in Private variables
   with the same store types, but no other attributes or properties copied.
 - Original point output variables are mapped to pseudo-out Private variables
-  with the same store types, but no other attributes or properties copied.
+  with the same store types, but no other attributes or properties are copied.
 - A wrapper entry point function whose arguments correspond in type, location
   and builtin attributes the original input variables, and whose return type is
   a structure containing members correspond in type, location, and builtin
   attributes to the original output variables.
-  The body of the wrapper function has three phases:
+  The body of the wrapper function the following phases:
   - Copy formal parameter values into pseudo-in variables.
+  - Use stores to initialize pseudo-out variables:
+    - If the original variable had an initializer, store that value.
+    - Otherwise, store a zero value for the store type.
   - Execute the inner function.
-  - Copy pseudo-in variables into the return structure.
+  - Copy pseudo-out variables into the return structure.
   - Return the return structure.
 
 - Replace uses of the the original input/output variables to the pseudo-in and
@@ -50,9 +56,15 @@ inputs and outputs, and two functions:
 - Remap pointer-to-Input with pointer-to-Private
 - Remap pointer-to-Output with pointer-to-Private
 
+We are not concerned with the cost of extra copying input/output values.
+First, the pipeline inputs/outputs tend to be small.
+Second, we expect the backend compiler in the driver will be able to see
+through the copying and optimize the result.
+
 ### Example
 
 
+```glsl
     #version 450
 
     layout(location = 0) out vec4 frag_colour;
@@ -65,9 +77,11 @@ inputs and outputs, and two functions:
     void main() {
         bar();
     }
+```
 
 Current translation, through SPIR-V, SPIR-V reader, WGSL writer:
 
+```groovy
     [[location(0)]] var<out> frag_colour : vec4<f32>;
     [[location(0)]] var<in> the_colour : vec4<f32>;
 
@@ -82,9 +96,11 @@ Current translation, through SPIR-V, SPIR-V reader, WGSL writer:
       bar_();
       return;
     }
+```
 
 Proposed translation, through SPIR-V, SPIR-V reader, WGSL writer:
 
+```groovy
     // 'in' variables are now 'private'.
     var<private> frag_colour : vec4<f32>;
     var<private> the_colour : vec4<f32>;
@@ -103,20 +119,24 @@ Proposed translation, through SPIR-V, SPIR-V reader, WGSL writer:
     }
 
     // Declare a structure type to collect the return values.
-    struct main_outer_result_type {
+    struct main_result_type {
       [[location(0)]] frag_color : vec4<f32>;
     };
 
     [[stage(fragment)]]
-    fn main_outer(
+    fn main(
 
       // 'in' variables are entry point parameters
       [[location(0)]] the_color_arg : vec4<f32>
 
-    ) -> main_outer_result_type {
+    ) -> main_result_type {
 
       // Save 'in' arguments to 'private' variables.
       the_color = the_color_arg;
+
+      // Initialize 'out' variables.
+      // Use the zero value, since no initializer was specified.
+      frag_color = vec4<f32>();
 
       // Invoke the original entry point.
       main_inner();
@@ -126,6 +146,7 @@ Proposed translation, through SPIR-V, SPIR-V reader, WGSL writer:
       result.frag_color = frag_color;
       return result;
     }
+```
 
 Alternately, we could emit the body of the original entry point at
 the point of invocation.
@@ -166,6 +187,14 @@ I interpret this to mean that the outputs of a discarded fragment are ignored.
 
 Therefore, `OpKill` does not require us to modify the basic scheme from the previous
 section.
+
+The `OpDemoteToHelperInvocationEXT`
+instruction is an alternative way to throw away a fragment, but which
+does not immediately terminate execution of the invocation.
+It is introduced in the [`SPV_EXT_demote_to_helper_invocation](http://htmlpreview.github.io/?https://github.com/KhronosGroup/SPIRV-Registry/blob/master/extensions/EXT/SPV_EXT_demote_to_helper_invocation.html)
+extension.  WGSL does not have this feature, but we expect it will be introduced by a
+future WGSL extension.  The same analysis applies to demote-to-helper.  When introduced,
+it will not affect translation of pipeline outputs.
 
 ### Handling depth-replacing mode
 
@@ -210,19 +239,20 @@ consistency with other pipeline inputs and outputs.
 
 ## Translation scheme for WGSL AST to SPIR-V
 
-The translation from the WGSL AST to SPIR-V do the following:
+To translate from the WGSL AST to SPIR-V, do the following:
 
 - Each entry point formal parameter is mapped to a SPIR-V `Input` variable.
+  - Struct inputs may have to be broken down into individual variables.
 - The return of the entry point is broken down into fields, with one
   `Output` variable per field.
 - In the above, builtins must be separated from user attributes.
   - Builtin attributes are moved to the corresponding variable.
-  - Location and interpolation attributes are moved ot the corresponding
+  - Location and interpolation attributes are moved to the corresponding
     variables.
 - This translation relies on the fact that pipeline inputs and pipeline
   outputs are IO-shareable types. IO-shareable types are always storable,
   and can be the store type of input/output variables.
-- Input variables will automatically initialized by the system.
+- Input function parameters will be automatically initialized by the system.
 - Replace each return statement in the entry point with a code sequence
   which writes the return value components to the synthesized output variables,
   and then executes an `OpReturn` (without value).
