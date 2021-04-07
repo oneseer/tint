@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32190690_e1576382",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-04-07T14:35:17Z",
+      "side": 1,
+      "message": "LGTM with a question.",
+      "revId": "425ec5ff9e4ced9d34c25ea127444d0fb7283a68",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c8def4a_cf96943c",
+        "filename": "src/program_builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-04-07T14:35:17Z",
+      "side": 1,
+      "message": "What\u0027s the reason for this change? It\u0027s no longer invalid for a module to have no entry points.",
+      "revId": "425ec5ff9e4ced9d34c25ea127444d0fb7283a68",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
