@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "719e7d2d_d32b55fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000248
+      },
+      "writtenOn": "2021-04-07T22:28:29Z",
+      "side": 1,
+      "message": "PTAL. I\u0027m implementing GPUExternalTexture in Dawn and I\u0027m now needing to start with the WGSL side of things. This is my first time working in Tint 😊. I just guessed at the reviewers, so feel free to correct me.\n\nProposed WGSL is here: https://github.com/gpuweb/gpuweb/issues/1415#issuecomment-796880809",
+      "revId": "7b4435ad1b5526a32ac2482917c9cce90b7922a7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
