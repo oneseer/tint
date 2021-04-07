@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcff5dd6_cb761849",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-04-07T19:42:36Z",
+      "side": 1,
+      "message": "This change must only land once this other one in Dawn has landed: https://dawn-review.googlesource.com/c/dawn/+/47124\n",
+      "revId": "5d2992572619a14f612bac632c0b2343f9c95713",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
