@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ac6731e_b12ccf3d",
+        "filename": "src/ast/variable.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-04-07T12:45:19Z",
+      "side": 1,
+      "message": "Do we want to output the fact that it\u0027s null? Maybe \"\u003cinferred type\u003e\" or something?",
+      "revId": "b3e9c224f1774010d84e20b8e798e1871d45d006",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
