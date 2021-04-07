@@ -35,6 +35,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1597d88_fc5983bf",
+        "filename": "src/utils/get_or_create.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-04-07T10:20:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "992273aa_aa68ed99",
+      "revId": "ca2018f26f9d51fc39e6043340e7f28f7232fc49",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f0deea6a_c091f70d",
@@ -48,6 +66,30 @@
       "writtenOn": "2021-04-06T21:13:56Z",
       "side": 1,
       "message": "Nit: Doesn\u0027t look like these includes are needed in this file?",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 17
+      },
+      "revId": "ca2018f26f9d51fc39e6043340e7f28f7232fc49",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "503fb00a_c4fdeebc",
+        "filename": "src/utils/get_or_create.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-04-07T10:20:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0deea6a_c091f70d",
       "range": {
         "startLine": 18,
         "startChar": 0,
