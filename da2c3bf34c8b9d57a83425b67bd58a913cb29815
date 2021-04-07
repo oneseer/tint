@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "259e108d_127b9cb6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-04-07T18:26:07Z",
+      "side": 1,
+      "message": "Superseded with https://dawn-review.googlesource.com/c/tint/+/46877",
+      "revId": "da2c3bf34c8b9d57a83425b67bd58a913cb29815",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "30a19621_f63f0930",
@@ -14,6 +31,24 @@
       "writtenOn": "2021-04-01T15:39:26Z",
       "side": 1,
       "message": "Doesn\u0027t this function need to have parameters?\nLooking at the generated WGSL in the tests, I\u0027d expect the validator to (eventually) complain that you\u0027re passing the wrong number of arguments when you call this function.\nNot sure how you\u0027d deal with the struct argument though. Might need to generate a different intrinsic function for each struct, which is yuck.",
+      "revId": "da2c3bf34c8b9d57a83425b67bd58a913cb29815",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10203c24_134a4f16",
+        "filename": "src/transform/hlsl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-04-07T18:26:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "30a19621_f63f0930",
       "revId": "da2c3bf34c8b9d57a83425b67bd58a913cb29815",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -41,6 +76,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "43d11b4c_3caedde1",
+        "filename": "src/transform/hlsl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-04-07T18:26:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c1dd85e_539fd005",
+      "range": {
+        "startLine": 120,
+        "startChar": 0,
+        "endLine": 124,
+        "endChar": 29
+      },
+      "revId": "da2c3bf34c8b9d57a83425b67bd58a913cb29815",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f8aabd6b_3d352afe",
@@ -54,6 +113,24 @@
       "writtenOn": "2021-04-01T15:39:26Z",
       "side": 1,
       "message": "Nit: Could use WrapInStatement()",
+      "revId": "da2c3bf34c8b9d57a83425b67bd58a913cb29815",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbafaf5e_ff9a38e1",
+        "filename": "src/transform/hlsl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-04-07T18:26:07Z",
+      "side": 1,
+      "message": "No. WrapInStatement is black-box-magic for simplifying the writing of tests.\nIt only guarantees that the statement is reachable to the resolver.\nIt really shouldn\u0027t be used in production code, as the implementation is entirely free to be refactored, so long as it makes the node reachable.",
+      "parentUuid": "f8aabd6b_3d352afe",
       "revId": "da2c3bf34c8b9d57a83425b67bd58a913cb29815",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -98,6 +175,48 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "df60b9d8_2de0ab74",
+        "filename": "src/transform/hlsl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-04-07T18:26:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f18f3e0_e28ba49a",
+      "range": {
+        "startLine": 174,
+        "startChar": 69,
+        "endLine": 174,
+        "endChar": 72
+      },
+      "revId": "da2c3bf34c8b9d57a83425b67bd58a913cb29815",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb3578d0_31e82975",
+        "filename": "src/transform/hlsl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-04-07T18:26:07Z",
+      "side": 1,
+      "message": "See above",
+      "parentUuid": "1ce5a2a9_125baa7b",
+      "revId": "da2c3bf34c8b9d57a83425b67bd58a913cb29815",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fd04ebef_98a8d7f8",
@@ -111,6 +230,24 @@
       "writtenOn": "2021-04-01T15:39:26Z",
       "side": 1,
       "message": "Nit: \"of *an* internal\"",
+      "revId": "da2c3bf34c8b9d57a83425b67bd58a913cb29815",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16d343e6_5221c29c",
+        "filename": "src/transform/hlsl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-04-07T18:26:07Z",
+      "side": 1,
+      "message": "Reimplemented with BufferSizeIntrinsic",
+      "parentUuid": "fd04ebef_98a8d7f8",
       "revId": "da2c3bf34c8b9d57a83425b67bd58a913cb29815",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -155,6 +292,48 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "be6721f2_209f266d",
+        "filename": "src/transform/hlsl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-04-07T18:26:07Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "806b2a10_ffd00fd6",
+      "revId": "da2c3bf34c8b9d57a83425b67bd58a913cb29815",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdc16a0b_c3895dde",
+        "filename": "src/transform/hlsl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-04-07T18:26:07Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8c251174_e98519ee",
+      "range": {
+        "startLine": 52,
+        "startChar": 31,
+        "endLine": 52,
+        "endChar": 54
+      },
+      "revId": "da2c3bf34c8b9d57a83425b67bd58a913cb29815",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d8ba9a86_ece5eabd",
@@ -168,6 +347,24 @@
       "writtenOn": "2021-04-01T15:39:26Z",
       "side": 1,
       "message": "Missing a test case for calling `arrayLength()` multiple times in the same block?",
+      "revId": "da2c3bf34c8b9d57a83425b67bd58a913cb29815",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "015f22a9_f0c40a35",
+        "filename": "src/transform/hlsl_test.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-04-07T18:26:07Z",
+      "side": 1,
+      "message": "Good shout. Was broken! Fixed, done.",
+      "parentUuid": "d8ba9a86_ece5eabd",
       "revId": "da2c3bf34c8b9d57a83425b67bd58a913cb29815",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
