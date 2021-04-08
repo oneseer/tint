@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abb80145_d0e91771",
+        "filename": "src/transform/calculate_array_length.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-04-08T22:26:33Z",
+      "side": 1,
+      "message": "Nit: Function parameters should be const. I\u0027m guessing you need the storage class again though :-)",
+      "revId": "30becbbca66e424a8de72e785f29b9c5d9776934",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6d89597_36c214f6",
+        "filename": "src/transform/calculate_array_length.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-04-08T22:26:33Z",
+      "side": 1,
+      "message": "This one could just use Param/Const though.",
+      "revId": "30becbbca66e424a8de72e785f29b9c5d9776934",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
