@@ -33,6 +33,24 @@
       "message": "std::move(parameters)",
       "revId": "a33ffd41926a1b81c924316e8d82387a464e962a",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e503256_f08a1194",
+        "filename": "src/semantic/sem_function.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-04-08T17:56:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c8fb2100_e84d59a6",
+      "revId": "a33ffd41926a1b81c924316e8d82387a464e962a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
