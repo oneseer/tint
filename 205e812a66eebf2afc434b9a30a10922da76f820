@@ -1,0 +1,208 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04d59003_9ee255f5",
+        "filename": "src/transform/decompose_storage_access.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-04-08T16:03:09Z",
+      "side": 1,
+      "message": "Nit: the the",
+      "revId": "205e812a66eebf2afc434b9a30a10922da76f820",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82f626c5_ac541921",
+        "filename": "src/transform/decompose_storage_access.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-04-08T16:03:09Z",
+      "side": 1,
+      "message": "Is the unwrap needed here? I thought semantic expression types were already de-aliased.",
+      "revId": "205e812a66eebf2afc434b9a30a10922da76f820",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47aee3c4_c9dcf4f0",
+        "filename": "src/transform/decompose_storage_access.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-04-08T16:03:09Z",
+      "side": 1,
+      "message": "Worth also folding cases where one side is a literal 1?",
+      "revId": "205e812a66eebf2afc434b9a30a10922da76f820",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9417835_1b87fc16",
+        "filename": "src/transform/decompose_storage_access.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-04-08T16:03:09Z",
+      "side": 1,
+      "message": "Function parameters should be const and do not have a storage class.\n\nAside: This is a thing that is broken in many places right now, and causes problems for at least the SPIR-V backend. I\u0027m adding a Param() helper to ProgramBuilder to make this better, but we could go further and subclass ast::Variable to ast::Parameter and have ast::Function take a list of ast::Parameters to help prevent non-const ast::Variables from being used as function parameters.",
+      "revId": "205e812a66eebf2afc434b9a30a10922da76f820",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0e65c00_172becd7",
+        "filename": "src/transform/decompose_storage_access.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 472,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-04-08T16:03:09Z",
+      "side": 1,
+      "message": "As above - params should use Const().",
+      "revId": "205e812a66eebf2afc434b9a30a10922da76f820",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55c82ddd_828359bf",
+        "filename": "src/transform/decompose_storage_access.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 634,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-04-08T16:03:09Z",
+      "side": 1,
+      "message": "What happens for multi-component vector swizzles (e.g. v.xxyy)?",
+      "revId": "205e812a66eebf2afc434b9a30a10922da76f820",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3cc34c93_f07b7f49",
+        "filename": "src/transform/decompose_storage_access_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-04-08T16:03:09Z",
+      "side": 1,
+      "message": "Nit: It will (probably) soon be invalid for a vertex shader to return void, so I\u0027d recommend using [[stage(compute)]] when the type of shader is not relevant, to make things easier when that change lands.\n\nSee https://github.com/gpuweb/gpuweb/issues/1567",
+      "revId": "205e812a66eebf2afc434b9a30a10922da76f820",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e35bf788_7a273860",
+        "filename": "src/transform/decompose_storage_access_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 837,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-04-08T16:03:09Z",
+      "side": 1,
+      "message": "Is [[stride(64)]] valid here? It looks like `sizeof(S2)` would be \u003e64, IIUC.",
+      "revId": "205e812a66eebf2afc434b9a30a10922da76f820",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5169153_0b2018c3",
+        "filename": "src/transform/decompose_storage_access_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 872,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-04-08T16:03:09Z",
+      "side": 1,
+      "message": "As above - not sure stride(64) is valid?",
+      "revId": "205e812a66eebf2afc434b9a30a10922da76f820",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e23cb762_a3b8a77e",
+        "filename": "src/transform/decompose_storage_access_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 908,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-04-08T16:03:09Z",
+      "side": 1,
+      "message": "Same here",
+      "revId": "205e812a66eebf2afc434b9a30a10922da76f820",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c02eb820_b8ad646a",
+        "filename": "src/transform/decompose_storage_access_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 939,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-04-08T16:03:09Z",
+      "side": 1,
+      "message": "Same here",
+      "revId": "205e812a66eebf2afc434b9a30a10922da76f820",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7329a6ea_8d28eaef",
+        "filename": "src/transform/decompose_storage_access_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 963,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-04-08T16:03:09Z",
+      "side": 1,
+      "message": "Probably worth having test coverage for type aliases?",
+      "revId": "205e812a66eebf2afc434b9a30a10922da76f820",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
