@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "290a8e9c_35e2f4b9",
+        "filename": "src/inspector/inspector_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1002,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-08T18:42:59Z",
+      "side": 1,
+      "message": "would be nice if these were different names",
+      "range": {
+        "startLine": 1002,
+        "startChar": 28,
+        "endLine": 1002,
+        "endChar": 34
+      },
+      "revId": "ca19d36c2f2ed3739601ac58427f3b60a87ac280",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
