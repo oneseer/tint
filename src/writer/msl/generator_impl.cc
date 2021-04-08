@@ -2267,8 +2267,6 @@ bool GeneratorImpl::EmitProgramConstVariable(const ast::Variable* var) {
 
 GeneratorImpl::SizeAndAlign GeneratorImpl::MslPackedTypeSizeAndAlign(
     type::Type* ty) {
-  ty = ty->UnwrapAliasIfNeeded();
-
   if (ty->IsAnyOf<type::U32, type::I32, type::F32>()) {
     // https://developer.apple.com/metal/Metal-Shading-Language-Specification.pdf
     // 2.1 Scalar Data Types
@@ -2315,7 +2313,8 @@ GeneratorImpl::SizeAndAlign GeneratorImpl::MslPackedTypeSizeAndAlign(
       TINT_ICE(diagnostics_) << "Array missing semantic info";
       return {};
     }
-    auto el_size_align = MslPackedTypeSizeAndAlign(arr->type());
+    auto el_size_align =
+        MslPackedTypeSizeAndAlign(arr->type()->UnwrapAliasIfNeeded());
     if (sem->Stride() != el_size_align.size) {
       // TODO(crbug.com/tint/649): transform::Msl needs to replace these arrays
       // with a new array type that has the element type padded to the required
