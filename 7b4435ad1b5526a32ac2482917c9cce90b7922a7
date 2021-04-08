@@ -33,6 +33,24 @@
       "message": "This feature hasn\u0027t been raised at WGSL yet. Normally we only update Tint after the WGSL spec change has landed.\nFrom what I could see from https://github.com/gpuweb/gpuweb/issues/1415 there is not WGSL issue to track the change.",
       "revId": "7b4435ad1b5526a32ac2482917c9cce90b7922a7",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4aa44a4_eed4a510",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000248
+      },
+      "writtenOn": "2021-04-08T17:35:08Z",
+      "side": 1,
+      "message": "Thanks for the info. I will talk to Corentin to figure out what I need to do next.",
+      "parentUuid": "58e45292_8fa04ddd",
+      "revId": "7b4435ad1b5526a32ac2482917c9cce90b7922a7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
