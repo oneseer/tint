@@ -206,6 +206,8 @@ set(TINT_LIB_SRCS
   semantic/sem_struct.cc
   semantic/sem_variable.cc
   semantic/type_mappings.h
+  semantic/variable.cc
+  semantic/variable.h
   source.cc
   source.h
   symbol.cc
