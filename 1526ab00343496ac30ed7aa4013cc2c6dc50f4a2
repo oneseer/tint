@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d580199a_3ea41730",
+        "filename": "src/writer/wgsl/generator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-04-08T14:35:01Z",
+      "side": 1,
+      "message": "It would be a weird case to return void but with attributes.\nThis is fine.",
+      "revId": "1526ab00343496ac30ed7aa4013cc2c6dc50f4a2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
