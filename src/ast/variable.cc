@@ -60,47 +60,25 @@ Variable::BindingPoint Variable::binding_point() const {
 }
 
 bool Variable::HasLocationDecoration() const {
-  for (auto* deco : decorations_) {
-    if (deco->Is<LocationDecoration>()) {
-      return true;
-    }
-  }
-  return false;
+  return HasDecoration<LocationDecoration>(decorations_);
 }
 
 bool Variable::HasBuiltinDecoration() const {
-  for (auto* deco : decorations_) {
-    if (deco->Is<BuiltinDecoration>()) {
-      return true;
-    }
-  }
-  return false;
+  return HasDecoration<BuiltinDecoration>(decorations_);
 }
 
 bool Variable::HasConstantIdDecoration() const {
-  for (auto* deco : decorations_) {
-    if (deco->Is<ConstantIdDecoration>()) {
-      return true;
-    }
-  }
-  return false;
+  return HasDecoration<ConstantIdDecoration>(decorations_);
 }
 
 LocationDecoration* Variable::GetLocationDecoration() const {
-  for (auto* deco : decorations_) {
-    if (deco->Is<LocationDecoration>()) {
-      return deco->As<LocationDecoration>();
-    }
-  }
-  return nullptr;
+  return GetDecoration<LocationDecoration>(decorations_);
 }
 
 uint32_t Variable::constant_id() const {
   TINT_ASSERT(HasConstantIdDecoration());
-  for (auto* deco : decorations_) {
-    if (auto* cid = deco->As<ConstantIdDecoration>()) {
-      return cid->value();
-    }
+  if (auto* cid = GetDecoration<ConstantIdDecoration>(decorations_)) {
+    return cid->value();
   }
   return 0;
 }
