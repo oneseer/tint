@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "7eb01f85_3913b538",
+        "filename": "src/ast/decoration.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-04-08T21:20:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2859f652_30a2e94c",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 1
+      },
+      "revId": "063472a9a6021ca8c8c9482d4951af9ca447c8fb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "fb9933de_6327cd06",
         "filename": "src/ast/variable.cc",
         "patchSetId": 1
@@ -37,6 +61,30 @@
       "writtenOn": "2021-04-08T18:33:47Z",
       "side": 1,
       "message": "I question the usefulness of these helpers now you have two universal helpers.",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 0
+      },
+      "revId": "063472a9a6021ca8c8c9482d4951af9ca447c8fb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cca979d_ffab1322",
+        "filename": "src/ast/variable.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-04-08T21:20:39Z",
+      "side": 1,
+      "message": "Agreed, I\u0027ve removed them. Some callsites got a little more verbose, but nothing worth losing sleep over.",
+      "parentUuid": "fb9933de_6327cd06",
       "range": {
         "startLine": 61,
         "startChar": 0,
