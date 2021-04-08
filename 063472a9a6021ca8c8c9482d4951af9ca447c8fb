@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2859f652_30a2e94c",
+        "filename": "src/ast/decoration.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-08T18:33:47Z",
+      "side": 1,
+      "message": "Please can you remove ast::Function::find_decoration() and replace the calls with these?\n\nhttps://source.chromium.org/chromium/chromium/src/+/master:third_party/tint/src/src/ast/function.h;l\u003d69",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 1
+      },
+      "revId": "063472a9a6021ca8c8c9482d4951af9ca447c8fb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb9933de_6327cd06",
+        "filename": "src/ast/variable.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-08T18:33:47Z",
+      "side": 1,
+      "message": "I question the usefulness of these helpers now you have two universal helpers.",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 0
+      },
+      "revId": "063472a9a6021ca8c8c9482d4951af9ca447c8fb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
