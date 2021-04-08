@@ -35,6 +35,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1780094_493a2ee6",
+        "filename": "src/transform/decompose_storage_access.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-08T17:06:51Z",
+      "side": 1,
+      "message": "Not yet.",
+      "parentUuid": "82f626c5_ac541921",
+      "revId": "205e812a66eebf2afc434b9a30a10922da76f820",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "47aee3c4_c9dcf4f0",
@@ -65,6 +83,24 @@
       "writtenOn": "2021-04-08T16:03:09Z",
       "side": 1,
       "message": "Function parameters should be const and do not have a storage class.\n\nAside: This is a thing that is broken in many places right now, and causes problems for at least the SPIR-V backend. I\u0027m adding a Param() helper to ProgramBuilder to make this better, but we could go further and subclass ast::Variable to ast::Parameter and have ast::Function take a list of ast::Parameters to help prevent non-const ast::Variables from being used as function parameters.",
+      "revId": "205e812a66eebf2afc434b9a30a10922da76f820",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c80407b0_9d995d6a",
+        "filename": "src/transform/decompose_storage_access.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-08T17:06:51Z",
+      "side": 1,
+      "message": "\u003e Function parameters should be const\n\nOkay.\n\n\u003e and do not have a storage class\n\nYes, I\u0027m aware that WGSL does not have a storage class for parameters, but we *need* the storage class here in order for the HLSL backend to know to translate the type into a ByteAddressBuffer.",
+      "parentUuid": "a9417835_1b87fc16",
       "revId": "205e812a66eebf2afc434b9a30a10922da76f820",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -103,6 +139,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f98ba5c1_394de391",
+        "filename": "src/transform/decompose_storage_access.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 634,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-08T17:06:51Z",
+      "side": 1,
+      "message": "They don\u0027t match one of these cases, so the access chain stops at the vector, and that\u0027s loaded, then swizzled.",
+      "parentUuid": "55c82ddd_828359bf",
+      "revId": "205e812a66eebf2afc434b9a30a10922da76f820",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3cc34c93_f07b7f49",
@@ -120,6 +174,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b73a1646_341ede5c",
+        "filename": "src/transform/decompose_storage_access_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-08T17:06:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3cc34c93_f07b7f49",
+      "revId": "205e812a66eebf2afc434b9a30a10922da76f820",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e35bf788_7a273860",
@@ -133,6 +205,24 @@
       "writtenOn": "2021-04-08T16:03:09Z",
       "side": 1,
       "message": "Is [[stride(64)]] valid here? It looks like `sizeof(S2)` would be \u003e64, IIUC.",
+      "revId": "205e812a66eebf2afc434b9a30a10922da76f820",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8705dae8_73a7e938",
+        "filename": "src/transform/decompose_storage_access_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 837,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-08T17:06:51Z",
+      "side": 1,
+      "message": "Yes, you\u0027re right. Great spot. Will fix and file a bug for validation.",
+      "parentUuid": "e35bf788_7a273860",
       "revId": "205e812a66eebf2afc434b9a30a10922da76f820",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
