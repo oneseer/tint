@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80868391_3d2f0975",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-04-08T18:12:29Z",
+      "side": 1,
+      "message": "Stopped short of requiring StorageClass::kNone since this would break the new DecomposeStorageAccess transform.",
+      "revId": "4f61c466cf823813afdbca341f01ea3f5e9de71e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
