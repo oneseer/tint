@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3ac1e58_332a29d7",
+        "filename": "src/writer/hlsl/generator_impl_type_test.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-04-09T13:46:53Z",
+      "side": 1,
+      "message": "Suggestion: we could move the set of type creation functions I added resolver_test_helper.h to a more common test helper header, and use that instead. It looks like we often want to specify types to create for test-cases.",
+      "revId": "9fca8a2f825bfe4fe1af0edcd6522a3d5b942026",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
