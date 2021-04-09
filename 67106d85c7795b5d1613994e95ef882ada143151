@@ -34,6 +34,24 @@
       "parentUuid": "0d72f3d0_9b7a85e2",
       "revId": "67106d85c7795b5d1613994e95ef882ada143151",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c99e66b_e2eb7058",
+        "filename": "src/transform/first_index_offset.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-04-09T15:53:30Z",
+      "side": 1,
+      "message": "Oh wait. I now see where your comment is actually placed. Doh. Great catch.",
+      "parentUuid": "dc20f175_3c1b5a8a",
+      "revId": "67106d85c7795b5d1613994e95ef882ada143151",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
