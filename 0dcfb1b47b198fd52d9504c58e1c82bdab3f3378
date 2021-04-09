@@ -22,6 +22,30 @@
       },
       "revId": "0dcfb1b47b198fd52d9504c58e1c82bdab3f3378",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53fe61e3_05721858",
+        "filename": "src/writer/msl/generator_impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2317,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-04-09T21:05:22Z",
+      "side": 1,
+      "message": "Stared at this for a while trying to remember why I did it, and I finally remembered. Basically, I was thinking that eventually, we\u0027d read the semantic canonical type here for arrays and members, and thus would be able to remove the UnwrapAliasIfNeeded() calls (there\u0027s another one on line 2102 for struct members). I was trying to localize this unwrap on the array type to match that of the struct member type, so that I could more easily find and replace them later.\n\nHaving said that, knowing that we\u0027ll actually likely be accessing semantic::Variable with both types, I\u0027ll revert this.",
+      "parentUuid": "0fa46ec0_ae63c882",
+      "range": {
+        "startLine": 2317,
+        "startChar": 45,
+        "endLine": 2317,
+        "endChar": 68
+      },
+      "revId": "0dcfb1b47b198fd52d9504c58e1c82bdab3f3378",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
