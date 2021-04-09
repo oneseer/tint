@@ -16,6 +16,24 @@
       "message": "What if there are multiple entry points? Each could have their own versions of these builtins. Please add a test for this.",
       "revId": "67106d85c7795b5d1613994e95ef882ada143151",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc20f175_3c1b5a8a",
+        "filename": "src/transform/first_index_offset.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-04-09T15:52:36Z",
+      "side": 1,
+      "message": "The logic is sound for multiple entry points. Added test.",
+      "parentUuid": "0d72f3d0_9b7a85e2",
+      "revId": "67106d85c7795b5d1613994e95ef882ada143151",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
