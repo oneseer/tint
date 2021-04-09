@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be59ea5b_db3c6569",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-09T13:55:24Z",
+      "side": 1,
+      "message": "Loving the simplification downstream.",
+      "revId": "28f1d0bb8637ac2447756eee50286af15720585d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9deba52f_be2e646f",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1795,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-09T13:55:24Z",
+      "side": 1,
+      "message": "I think we will need maintain a pair of types (declared, canonical) in the resolver, if we\u0027re to keep error messages displaying aliased names.\n\nFor example, this is going to drop the alias when called from DefaultAlignAndSize(), as the type has gone through Canonical().",
+      "range": {
+        "startLine": 1795,
+        "startChar": 20,
+        "endLine": 1795,
+        "endChar": 39
+      },
+      "revId": "28f1d0bb8637ac2447756eee50286af15720585d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7ae3bbd_26568f04",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2243,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-09T13:55:24Z",
+      "side": 1,
+      "message": "use utils::GetOrCreate()",
+      "range": {
+        "startLine": 2243,
+        "startChar": 12,
+        "endLine": 2243,
+        "endChar": 30
+      },
+      "revId": "28f1d0bb8637ac2447756eee50286af15720585d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6181d778_354a59d0",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2268,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-09T13:55:24Z",
+      "side": 1,
+      "message": "We\u0027ll also want to handle pointer and reference types in here.",
+      "range": {
+        "startLine": 2268,
+        "startChar": 4,
+        "endLine": 2268,
+        "endChar": 14
+      },
+      "revId": "28f1d0bb8637ac2447756eee50286af15720585d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "289d24cc_5ee1dae1",
+        "filename": "src/resolver/resolver.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-09T13:55:24Z",
+      "side": 1,
+      "message": "ubernit: backticks for doxygen rendering",
+      "range": {
+        "startLine": 91,
+        "startChar": 28,
+        "endLine": 91,
+        "endChar": 69
+      },
+      "revId": "28f1d0bb8637ac2447756eee50286af15720585d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
