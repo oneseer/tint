@@ -16,6 +16,24 @@
       "message": "Maybe strengthen the test slightly by also checking the `member()` of the `StructMemberAccess` object? I guess all you can check is that the symbol is the same same as `mem-\u003esymbol()`, so maybe not that interesting.",
       "revId": "3061f57668b5ef7b7c7c1d724083f56a65ce6b07",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "087884a6_2fa226b3",
+        "filename": "src/resolver/resolver_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 899,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-04-09T13:27:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "083fe137_4dab8d31",
+      "revId": "3061f57668b5ef7b7c7c1d724083f56a65ce6b07",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
