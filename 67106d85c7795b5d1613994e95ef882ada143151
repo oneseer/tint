@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d72f3d0_9b7a85e2",
+        "filename": "src/transform/first_index_offset.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-04-09T15:36:21Z",
+      "side": 1,
+      "message": "What if there are multiple entry points? Each could have their own versions of these builtins. Please add a test for this.",
+      "revId": "67106d85c7795b5d1613994e95ef882ada143151",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
