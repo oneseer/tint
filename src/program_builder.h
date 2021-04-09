@@ -447,8 +447,8 @@ class ProgramBuilder {
     /// @returns the alias pointer
     template <typename NAME>
     type::Alias* alias(NAME&& name, type::Type* type) const {
-      return builder->create<type::Alias>(builder->Sym(std::forward<NAME>(name)),
-                                          type);
+      return builder->create<type::Alias>(
+          builder->Sym(std::forward<NAME>(name)), type);
     }
 
     /// @return the tint AST pointer to `type` with the given ast::StorageClass
