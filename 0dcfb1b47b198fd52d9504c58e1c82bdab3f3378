@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fa46ec0_ae63c882",
+        "filename": "src/writer/msl/generator_impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2317,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-09T19:45:00Z",
+      "side": 1,
+      "message": "If you need this here, then it should be in MslPackedTypeSizeAndAlign()",
+      "range": {
+        "startLine": 2317,
+        "startChar": 45,
+        "endLine": 2317,
+        "endChar": 68
+      },
+      "revId": "0dcfb1b47b198fd52d9504c58e1c82bdab3f3378",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
