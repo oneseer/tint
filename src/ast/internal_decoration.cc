@@ -19,7 +19,8 @@ TINT_INSTANTIATE_TYPEINFO(tint::ast::InternalDecoration);
 namespace tint {
 namespace ast {
 
-InternalDecoration::InternalDecoration() : Base(Source{}) {}
+InternalDecoration::InternalDecoration(ProgramID program_id)
+    : Base(program_id, Source{}) {}
 
 InternalDecoration::~InternalDecoration() = default;
 
