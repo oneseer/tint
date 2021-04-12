@@ -34,14 +34,16 @@ namespace tint {
 #if TINT_CHECK_FOR_CROSS_PROGRAM_LEAKS
 #define TINT_ASSERT_PROGRAM_IDS_EQUAL(a, b)                   \
   do {                                                        \
-    if (ProgramIDOf(a) != ProgramIDOf(b))                     \
+    if (ProgramIDOf(a) != ProgramIDOf(b)) {                   \
+      diag::List diagnostics;                                 \
       TINT_ICE(diagnostics)                                   \
           << "TINT_ASSERT_PROGRAM_IDS_EQUAL(" #a ", " #b ")"; \
+    }                                                         \
   } while (false)
 #define TINT_ASSERT_PROGRAM_IDS_EQUAL_IF_VALID(a, b)                       \
   do {                                                                     \
-    if (ProgramID a_id = ProgramIDOf(a)) {                                 \
-      if (ProgramID b_id = ProgramIDOf(b)) {                               \
+    if (auto a_id = ProgramIDOf(a)) {                                      \
+      if (auto b_id = ProgramIDOf(b)) {                                    \
         if (a_id != b_id) {                                                \
           diag::List diagnostics;                                          \
           TINT_ICE(diagnostics)                                            \
