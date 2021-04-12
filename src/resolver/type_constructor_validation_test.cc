@@ -78,6 +78,8 @@ TEST_P(InferTypeTest_FromConstructorExpression, All) {
   WrapInFunction(Decl(a), Assign(a_ident, a_ident));
 
   ASSERT_TRUE(r()->Resolve()) << r()->error();
+  auto* at = TypeOf(a_ident);
+  (void)at;
   ASSERT_EQ(TypeOf(a_ident), ty.pointer(rhs_type, sc));
 }
 

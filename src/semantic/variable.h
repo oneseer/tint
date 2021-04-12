@@ -19,6 +19,7 @@
 
 #include "src/ast/storage_class.h"
 #include "src/semantic/expression.h"
+#include "src/semantic/type.h"
 
 namespace tint {
 
@@ -43,7 +44,7 @@ class Variable : public Castable<Variable, Node> {
   /// @param type the variable type
   /// @param storage_class the variable storage class
   Variable(const ast::Variable* declaration,
-           type::Type* type,
+           semantic::Type type,
            ast::StorageClass storage_class);
 
   /// Destructor
@@ -53,10 +54,10 @@ class Variable : public Castable<Variable, Node> {
   const ast::Variable* Declaration() const { return declaration_; }
 
   /// @returns the canonical type for the variable
-  type::Type* Type() const { return type_; }
+  type::Type* Type() const { return type_.Canonical().v; }
 
   /// @returns the AST node's type. May be nullptr.
-  type::Type* DeclaredType() const;
+  type::Type* DeclaredType() const { return type_.Declared().v; }
 
   /// @returns the storage class for the variable
   ast::StorageClass StorageClass() const { return storage_class_; }
@@ -69,7 +70,8 @@ class Variable : public Castable<Variable, Node> {
 
  private:
   const ast::Variable* const declaration_;
-  type::Type* const type_;
+  // type::Type* const type_;
+  semantic::Type const type_;
   ast::StorageClass const storage_class_;
   std::vector<const VariableUser*> users_;
 };

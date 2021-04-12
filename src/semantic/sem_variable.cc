@@ -24,15 +24,17 @@ namespace tint {
 namespace semantic {
 
 Variable::Variable(const ast::Variable* declaration,
-                   type::Type* type,
+                   semantic::Type type,
                    ast::StorageClass storage_class)
-    : declaration_(declaration), type_(type), storage_class_(storage_class) {}
+    : declaration_(declaration),
+      type_(/*std::move(type)*/ type),
+      storage_class_(storage_class) {}
 
 Variable::~Variable() = default;
 
-type::Type* Variable::DeclaredType() const {
-  return declaration_->declared_type();
-}
+// type::Type* Variable::DeclaredType() const {
+//  return declaration_->declared_type();
+//}
 
 VariableUser::VariableUser(ast::IdentifierExpression* declaration,
                            type::Type* type,

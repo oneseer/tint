@@ -25,6 +25,7 @@
 #include "src/program_builder.h"
 #include "src/scope_stack.h"
 #include "src/semantic/struct.h"
+#include "src/semantic/type.h"
 #include "src/utils/unique_vector.h"
 
 namespace tint {
@@ -96,11 +97,11 @@ class Resolver {
   /// Structure holding semantic information about a variable.
   /// Used to build the semantic::Variable nodes at the end of resolving.
   struct VariableInfo {
-    VariableInfo(ast::Variable* decl, type::Type* type);
+    VariableInfo(ast::Variable* decl, semantic::Type type);
     ~VariableInfo();
 
     ast::Variable* const declaration;
-    type::Type* type;
+    semantic::Type type;
     ast::StorageClass storage_class;
     std::vector<ast::IdentifierExpression*> users;
   };
@@ -274,7 +275,7 @@ class Resolver {
   /// @returns true on success, false on error
   bool DefaultAlignAndSize(type::Type* ty, uint32_t& align, uint32_t& size);
 
-  VariableInfo* CreateVariableInfo(ast::Variable*);
+  VariableInfo* CreateVariableInfo(ast::Variable*, type::Type* ctype = nullptr);
 
   /// @returns the resolved type of the ast::Expression `expr`
   /// @param expr the expression

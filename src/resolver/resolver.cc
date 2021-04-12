@@ -257,8 +257,8 @@ bool Resolver::GlobalVariable(ast::Variable* var) {
     }
   }
 
-  if (!ApplyStorageClassUsageToType(var->declared_storage_class(), info->type,
-                                    var->source())) {
+  if (!ApplyStorageClassUsageToType(var->declared_storage_class(),
+                                    info->type.Declared().v, var->source())) {
     diagnostics_.add_note("while instantiating variable " +
                               builder_->Symbols().NameFor(var->symbol()),
                           var->source());
@@ -269,8 +269,8 @@ bool Resolver::GlobalVariable(ast::Variable* var) {
 }
 
 bool Resolver::ValidateVariable(const ast::Variable* var) {
-  auto* type = variable_to_info_[var]->type;
-  if (auto* r = type->UnwrapAll()->As<type::Array>()) {
+  auto& type = variable_to_info_[var]->type;
+  if (auto* r = type.Canonical().v->UnwrapAll()->As<type::Array>()) {
     if (r->IsRuntimeArray()) {
       diagnostics_.add_error(
           "v-0015",
@@ -548,7 +548,7 @@ bool Resolver::Function(ast::Function* func) {
       return false;
     }
 
-    if (auto* str = param_info->type->As<type::Struct>()) {
+    if (auto* str = param_info->type.Canonical().v->As<type::Struct>()) {
       auto* info = Structure(str);
       if (!info) {
         return false;
@@ -1092,15 +1092,17 @@ bool Resolver::Identifier(ast::IdentifierExpression* expr) {
   auto symbol = expr->symbol();
   VariableInfo* var;
   if (variable_stack_.get(symbol, &var)) {
+    // For variable identifier expressions, we use the resolved declared type so
+    // that for type-inferred variables, we use the type of the rhs.
+    auto* ctype = var->type.Declared().v;
     // A constant is the type, but a variable is always a pointer so synthesize
     // the pointer around the variable type.
     if (var->declaration->is_const()) {
-      SetType(expr, var->type);
-    } else if (var->type->Is<type::Pointer>()) {
-      SetType(expr, var->type);
+      SetType(expr, ctype);
+    } else if (ctype->Is<type::Pointer>()) {
+      SetType(expr, ctype);
     } else {
-      SetType(expr,
-              builder_->create<type::Pointer>(var->type, var->storage_class));
+      SetType(expr, builder_->create<type::Pointer>(ctype, var->storage_class));
     }
 
     var->users.push_back(expr);
@@ -1566,7 +1568,7 @@ bool Resolver::VariableDeclStatement(const ast::VariableDeclStatement* stmt) {
   }
 
   auto* info = CreateVariableInfo(var);
-  info->type = type;
+  info->type = semantic::Type{Canonical(type), type};
   variable_stack_.set(var->symbol(), info);
   current_block_->decls.push_back(var);
 
@@ -1586,8 +1588,8 @@ bool Resolver::VariableDeclStatement(const ast::VariableDeclStatement* stmt) {
     }
   }
 
-  if (!ApplyStorageClassUsageToType(info->storage_class, info->type,
-                                    var->source())) {
+  if (!ApplyStorageClassUsageToType(info->storage_class,
+                                    info->type.Declared().v, var->source())) {
     diagnostics_.add_note("while instantiating variable " +
                               builder_->Symbols().NameFor(var->symbol()),
                           var->source());
@@ -1597,8 +1599,12 @@ bool Resolver::VariableDeclStatement(const ast::VariableDeclStatement* stmt) {
   return true;
 }
 
-Resolver::VariableInfo* Resolver::CreateVariableInfo(ast::Variable* var) {
-  auto* info = variable_infos_.Create(var, Canonical(var->declared_type()));
+Resolver::VariableInfo* Resolver::CreateVariableInfo(
+    ast::Variable* var,
+    type::Type* ctype /*= nullptr*/) {
+  auto* dtype = var->declared_type();
+  ctype = ctype ? ctype : Canonical(dtype);
+  auto* info = variable_infos_.Create(var, semantic::Type{ctype, dtype});
   variable_to_info_.emplace(var, info);
   return info;
 }
@@ -2275,9 +2281,9 @@ type::Type* Resolver::Canonical(type::Type* type) {
                             [&] { return make_canonical(type); });
 }
 
-Resolver::VariableInfo::VariableInfo(ast::Variable* decl, type::Type* ctype)
+Resolver::VariableInfo::VariableInfo(ast::Variable* decl, semantic::Type stype)
     : declaration(decl),
-      type(ctype),
+      type(std::move(stype)),
       storage_class(decl->declared_storage_class()) {}
 
 Resolver::VariableInfo::~VariableInfo() = default;
