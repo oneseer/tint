@@ -88,12 +88,6 @@ ast::Builtin ident_to_builtin(const std::string& str) {
   if (str == "sample_mask") {
     return ast::Builtin::kSampleMask;
   }
-  if (str == "sample_mask_in") {
-    return ast::Builtin::kSampleMaskIn;
-  }
-  if (str == "sample_mask_out") {
-    return ast::Builtin::kSampleMaskOut;
-  }
   return ast::Builtin::kNone;
 }
 
@@ -1378,13 +1372,6 @@ Expect<ast::Builtin> ParserImpl::expect_builtin() {
   ast::Builtin builtin = ident_to_builtin(ident.value);
   if (builtin == ast::Builtin::kNone)
     return add_error(ident.source, "invalid value for builtin decoration");
-
-  if (builtin == ast::Builtin::kSampleMaskIn) {
-    deprecated(ident.source, "use 'sample_mask' instead of 'sample_mask_in'");
-  }
-  if (builtin == ast::Builtin::kSampleMaskOut) {
-    deprecated(ident.source, "use 'sample_mask' instead of 'sample_mask_out'");
-  }
 
   return {builtin, ident.source};
 }
