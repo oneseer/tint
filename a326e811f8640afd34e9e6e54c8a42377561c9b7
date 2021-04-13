@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05493c51_96cfbcbc",
+        "filename": "src/reader/spirv/function_cfg_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 14368,
+      "author": {
+        "id": 1002266
+      },
+      "writtenOn": "2021-04-13T19:39:42Z",
+      "side": 1,
+      "message": "Why is there a continue statement here and not in the else block?",
+      "revId": "a326e811f8640afd34e9e6e54c8a42377561c9b7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
