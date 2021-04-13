@@ -18,6 +18,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "be15e4a6_dddb9607",
+        "filename": "src/transform/emit_vertex_point_size.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-04-13T18:47:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "32364eeb_8376303e",
+      "revId": "92f4d7d60c59cb1a75d19ae09bfa6531c1697bda",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6698445e_83ee71da",
@@ -31,6 +49,30 @@
       "writtenOn": "2021-04-13T18:02:50Z",
       "side": 1,
       "message": "This could also by out.ty.f32() right?",
+      "range": {
+        "startLine": 46,
+        "startChar": 28,
+        "endLine": 46,
+        "endChar": 45
+      },
+      "revId": "92f4d7d60c59cb1a75d19ae09bfa6531c1697bda",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "381ea351_4f8beb0d",
+        "filename": "src/transform/emit_vertex_point_size.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-04-13T18:47:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6698445e_83ee71da",
       "range": {
         "startLine": 46,
         "startChar": 28,
