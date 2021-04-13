@@ -309,7 +309,7 @@ fn main() {
   auto expect = R"(
 [[stage(fragment)]]
 fn main() {
-  var _tint_)" + keyword +
+  var tint_)" + keyword +
                 R"( : i32;
 }
 )";
