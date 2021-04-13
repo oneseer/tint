@@ -16,6 +16,23 @@
       "message": "An overhaul of symbols is incoming. This patches over the brokenness found by bajones.",
       "revId": "b87098909f3bf50f5bc80637f331a1f37be0eef0",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7eac50eb_25cda9fa",
+        "filename": "src/transform/transform.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-04-13T14:39:37Z",
+      "side": 1,
+      "message": "I don\u0027t really understand the bug. Is it that if Symbol \u0027in\u0027 is not in the source clone context, then \"name_in\" would be empty string? If so, we might end up creating a name that, although unique in the dest context, may exist in the source context?\n\nAlso, whatever it is, I think it would be worth explaining the bug in the commit message.",
+      "revId": "b87098909f3bf50f5bc80637f331a1f37be0eef0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
