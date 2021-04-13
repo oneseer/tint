@@ -52,6 +52,24 @@
       "parentUuid": "21fe3cb5_2b73958c",
       "revId": "6d602323f13b12d0f181067a458faf1b01acf535",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8e2349f_3c3ec6b2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-13T14:46:36Z",
+      "side": 1,
+      "message": "Yes, all the time. It\u0027s usually caught by ASAN and tests, but it\u0027s a PITA to actually track down.\nSymbols are extra awkward, as they only carried an ID, which usually results in wrong identifiers being used in transform outputs.",
+      "parentUuid": "f2001417_9b510b48",
+      "revId": "6d602323f13b12d0f181067a458faf1b01acf535",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
