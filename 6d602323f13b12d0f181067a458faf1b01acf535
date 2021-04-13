@@ -34,6 +34,24 @@
       "parentUuid": "c517628a_84852cb1",
       "revId": "6d602323f13b12d0f181067a458faf1b01acf535",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2001417_9b510b48",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-04-13T14:44:24Z",
+      "side": 1,
+      "message": "I did, but the bug doesn\u0027t give a use-case for something that went wrong. I was curious if this actually happened in the wild.",
+      "parentUuid": "21fe3cb5_2b73958c",
+      "revId": "6d602323f13b12d0f181067a458faf1b01acf535",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
