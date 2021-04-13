@@ -35,6 +35,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c418f3b_0e9b8d24",
+        "filename": "src/transform/transform.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-04-13T17:46:09Z",
+      "side": 1,
+      "message": "We have a fairly standard ordering in this project of constructors, destructor then assignment operators.",
+      "parentUuid": "b8089ad1_87920fdc",
+      "revId": "4f5f505a1697401c7ae5d32288efbc0e4ad5584f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "63842a98_d75aeedc",
@@ -48,6 +66,24 @@
       "writtenOn": "2021-04-13T14:26:22Z",
       "side": 1,
       "message": "This copy ctor can also be made default.",
+      "revId": "4f5f505a1697401c7ae5d32288efbc0e4ad5584f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c2c71ad_4309da6d",
+        "filename": "src/transform/vertex_pulling.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-04-13T17:46:09Z",
+      "side": 1,
+      "message": "No it cannot. The constructor parameter type is not the same as the class.",
+      "parentUuid": "63842a98_d75aeedc",
       "revId": "4f5f505a1697401c7ae5d32288efbc0e4ad5584f",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -69,6 +105,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a993bca_cad18906",
+        "filename": "src/transform/vertex_pulling.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-04-13T17:46:09Z",
+      "side": 1,
+      "message": "Ack, but no.",
+      "parentUuid": "46d930ed_d605b523",
+      "revId": "4f5f505a1697401c7ae5d32288efbc0e4ad5584f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "47148c57_ca3be11b",
@@ -82,6 +136,30 @@
       "writtenOn": "2021-04-13T14:26:22Z",
       "side": 1,
       "message": "I know it\u0027s not part of this change, but this shouldn\u0027t be a move here. Run should take DataMap by const ref, as it\u0027s not storing this. Indeed, Run passes this by const ref to transform::Manager::Run.",
+      "range": {
+        "startLine": 227,
+        "startChar": 37,
+        "endLine": 227,
+        "endChar": 46
+      },
+      "revId": "4f5f505a1697401c7ae5d32288efbc0e4ad5584f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67f7067a_d2fae19e",
+        "filename": "src/transform/vertex_pulling_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-04-13T17:46:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47148c57_ca3be11b",
       "range": {
         "startLine": 227,
         "startChar": 37,

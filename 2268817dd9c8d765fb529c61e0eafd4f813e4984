@@ -16,6 +16,24 @@
       "message": "If you want to ensure that no Castables can be moved, you can \"\u003d delete;\" it instead. I know that it\u0027s implicitly deleted by virtue of the fact that a copy ctor has been declared, but there\u0027s no harm in being explicit, and will give better error messages if someone ever does try to add one or move a node. And if you do, also explicitly delete the move assignment operator.",
       "revId": "2268817dd9c8d765fb529c61e0eafd4f813e4984",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d38cb274_24a26d07",
+        "filename": "src/castable.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-04-13T17:46:09Z",
+      "side": 0,
+      "message": "I\u0027m not trying to ensure that Castables cannot be moved. This was actually causing some derived types to not generate implicit copy operators, and whatever reason we needed this move constructor no longer applies.",
+      "parentUuid": "e083b5df_d6f4e516",
+      "revId": "2268817dd9c8d765fb529c61e0eafd4f813e4984",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
