@@ -34,6 +34,24 @@
       "parentUuid": "e083b5df_d6f4e516",
       "revId": "2268817dd9c8d765fb529c61e0eafd4f813e4984",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3337401_9c7aa678",
+        "filename": "src/castable.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-04-13T17:52:07Z",
+      "side": 0,
+      "message": "Just to be clear, when you write \"implicit copy operators\", you mean assignment operator, right? That\u0027s because this base class is missing the default declaration of the assignment operator: `CastableBase\u0026 operator\u003d(const CastableBase\u0026) \u003d default;`. In C++, if you declare any of the constructors/assignment ops, it deletes the others, so you have to add them back explicitly.",
+      "parentUuid": "d38cb274_24a26d07",
+      "revId": "2268817dd9c8d765fb529c61e0eafd4f813e4984",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }

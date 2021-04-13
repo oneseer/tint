@@ -53,6 +53,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fda497d_70adbd45",
+        "filename": "src/transform/transform.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-04-13T17:52:07Z",
+      "side": 1,
+      "message": "That\u0027s extremely weird. Copy constructors and assignment operators are two sides of the same coin. In fact, many consider it a \"bug\" that we have to define both, since if they behave differently, then there\u0027s definitely a problem. Ah well.",
+      "parentUuid": "2c418f3b_0e9b8d24",
+      "revId": "4f5f505a1697401c7ae5d32288efbc0e4ad5584f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "63842a98_d75aeedc",
@@ -84,6 +102,24 @@
       "side": 1,
       "message": "No it cannot. The constructor parameter type is not the same as the class.",
       "parentUuid": "63842a98_d75aeedc",
+      "revId": "4f5f505a1697401c7ae5d32288efbc0e4ad5584f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5758d4f4_9b12f656",
+        "filename": "src/transform/vertex_pulling.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-04-13T17:52:07Z",
+      "side": 1,
+      "message": "Oh sorry, this isn\u0027t a copy constructor. Ack.",
+      "parentUuid": "4c2c71ad_4309da6d",
       "revId": "4f5f505a1697401c7ae5d32288efbc0e4ad5584f",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
