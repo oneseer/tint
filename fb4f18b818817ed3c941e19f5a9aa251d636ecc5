@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9316be65_e4db4a5d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-13T12:08:35Z",
+      "side": 1,
+      "message": "There\u0027s no way I\u0027m making major changes to symbols without this.",
+      "revId": "fb4f18b818817ed3c941e19f5a9aa251d636ecc5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
