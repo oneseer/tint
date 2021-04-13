@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00dd6450_1cc97dad",
+        "filename": "src/transform/vertex_pulling.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-04-13T22:03:53Z",
+      "side": 1,
+      "message": "Yikes, this is a big hole in my entry point IO work. This transform is going to be broken with the new syntax right now.",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 115,
+        "endChar": 5
+      },
+      "revId": "5c6a357138b447f007383e45d8bf639d481d0e93",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
