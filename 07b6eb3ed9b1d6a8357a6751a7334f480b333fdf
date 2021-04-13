@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "decb9f4e_66b4bd1e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-04-13T14:07:54Z",
+      "side": 1,
+      "message": "Just the \"const ref\", but otherwise lgtm.",
+      "revId": "07b6eb3ed9b1d6a8357a6751a7334f480b333fdf",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64bb118a_41c2fa04",
+        "filename": "src/symbol_table.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-04-13T14:07:54Z",
+      "side": 1,
+      "message": "const ref?",
+      "range": {
+        "startLine": 84,
+        "startChar": 29,
+        "endLine": 84,
+        "endChar": 41
+      },
+      "revId": "07b6eb3ed9b1d6a8357a6751a7334f480b333fdf",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
