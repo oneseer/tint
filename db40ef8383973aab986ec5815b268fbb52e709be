@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4275ae22_5a3dab28",
+        "filename": "src/ast/if_statement.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-04-13T13:51:46Z",
+      "side": 1,
+      "message": "The fact that we have to perform this assert in all AST type constructors makes me once again think that it might be worth having a proper AST node tree structure. ast::Node would have a std::vector\u003cNode*\u003e children. If we did that, then validation like this could be done at the root Node level in one place.",
+      "revId": "db40ef8383973aab986ec5815b268fbb52e709be",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b27a57e7_321b80ed",
+        "filename": "src/program_id.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-04-13T13:51:46Z",
+      "side": 1,
+      "message": "Consider replacing this multiline macro with a inline function, and have the macro be the call to it. Makes the code debuggable, and compiler errors will point you at the right line.",
+      "revId": "db40ef8383973aab986ec5815b268fbb52e709be",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bccb0af6_9f03e441",
+        "filename": "src/program_id.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-04-13T13:51:46Z",
+      "side": 1,
+      "message": "Looks like this isn\u0027t used?",
+      "revId": "db40ef8383973aab986ec5815b268fbb52e709be",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
