@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "38cda9dc_dec69374",
+        "filename": "src/symbol.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-04-13T14:49:39Z",
+      "side": 1,
+      "message": "Symbols are copied everywhere. I think we\u0027re still okay to do so as two 32-bit ints can usually be passed in a single 64-bit register (or 2).",
+      "revId": "07b6eb3ed9b1d6a8357a6751a7334f480b333fdf",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "64bb118a_41c2fa04",
         "filename": "src/symbol_table.h",
         "patchSetId": 2
