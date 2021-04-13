@@ -1965,10 +1965,6 @@ std::string GeneratorImpl::builtin_to_attribute(ast::Builtin builtin) const {
       return "SV_SampleIndex";
     case ast::Builtin::kSampleMask:
       return "SV_Coverage";
-    case ast::Builtin::kSampleMaskIn:
-      return "SV_Coverage";
-    case ast::Builtin::kSampleMaskOut:
-      return "SV_Coverage";
     default:
       break;
   }

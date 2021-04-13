@@ -3026,7 +3026,7 @@ bool FunctionEmitter::EmitStatement(const spvtools::opt::Instruction& inst) {
         case SkipReason::kSampleMaskOutBuiltinPointer:
           ptr_id = sample_mask_out_id;
           if (rhs.type != u32_) {
-            // WGSL requires sample_mask_out to be signed.
+            // WGSL requires sample_mask to be unsigned.
             rhs = TypedExpression{
                 u32_, create<ast::TypeConstructorExpression>(
                           Source{}, u32_, ast::ExpressionList{rhs.expr})};
