@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "269e8537_a3634348",
+        "filename": "src/demangler_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-13T17:55:00Z",
+      "side": 1,
+      "message": "This is broken. Will fix.",
+      "range": {
+        "startLine": 37,
+        "startChar": 2,
+        "endLine": 48,
+        "endChar": 59
+      },
+      "revId": "527c91cca0877a1c33238ee15b100e365a4f02b9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
