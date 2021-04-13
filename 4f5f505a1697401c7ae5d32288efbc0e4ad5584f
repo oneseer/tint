@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a9d2786_f85a730f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-04-13T14:42:44Z",
+      "side": 1,
+      "message": "-1 until comments are addressed (because there\u0027s a +2 on this CL)",
+      "revId": "4f5f505a1697401c7ae5d32288efbc0e4ad5584f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b8089ad1_87920fdc",
