@@ -70,9 +70,6 @@ ast::Builtin ident_to_builtin(const std::string& str) {
   if (str == "front_facing") {
     return ast::Builtin::kFrontFacing;
   }
-  if (str == "frag_coord") {
-    return ast::Builtin::kFragCoord;
-  }
   if (str == "frag_depth") {
     return ast::Builtin::kFragDepth;
   }
@@ -1382,9 +1379,6 @@ Expect<ast::Builtin> ParserImpl::expect_builtin() {
   if (builtin == ast::Builtin::kNone)
     return add_error(ident.source, "invalid value for builtin decoration");
 
-  if (builtin == ast::Builtin::kFragCoord) {
-    deprecated(ident.source, "use 'position' instead of 'frag_coord'");
-  }
   if (builtin == ast::Builtin::kSampleMaskIn) {
     deprecated(ident.source, "use 'sample_mask' instead of 'sample_mask_in'");
   }

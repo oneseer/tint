@@ -66,7 +66,6 @@ INSTANTIATE_TEST_SUITE_P(
         WgslBuiltinData{ast::Builtin::kVertexIndex, "vertex_index"},
         WgslBuiltinData{ast::Builtin::kInstanceIndex, "instance_index"},
         WgslBuiltinData{ast::Builtin::kFrontFacing, "front_facing"},
-        WgslBuiltinData{ast::Builtin::kFragCoord, "frag_coord"},
         WgslBuiltinData{ast::Builtin::kFragDepth, "frag_depth"},
         WgslBuiltinData{ast::Builtin::kLocalInvocationId,
                         "local_invocation_id"},

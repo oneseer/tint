@@ -358,8 +358,6 @@ INSTANTIATE_TEST_SUITE_P(
                     SpvBuiltInInstanceIndex},
         BuiltinData{ast::Builtin::kFrontFacing, ast::StorageClass::kInput,
                     SpvBuiltInFrontFacing},
-        BuiltinData{ast::Builtin::kFragCoord, ast::StorageClass::kInput,
-                    SpvBuiltInFragCoord},
         BuiltinData{ast::Builtin::kFragDepth, ast::StorageClass::kOutput,
                     SpvBuiltInFragDepth},
         BuiltinData{ast::Builtin::kLocalInvocationId, ast::StorageClass::kInput,

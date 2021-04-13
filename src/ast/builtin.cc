@@ -39,10 +39,6 @@ std::ostream& operator<<(std::ostream& out, Builtin builtin) {
       out << "front_facing";
       break;
     }
-    case Builtin::kFragCoord: {
-      out << "frag_coord";
-      break;
-    }
     case Builtin::kFragDepth: {
       out << "frag_depth";
       break;

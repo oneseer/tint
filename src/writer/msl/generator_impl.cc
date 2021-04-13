@@ -1342,8 +1342,6 @@ std::string GeneratorImpl::builtin_to_attribute(ast::Builtin builtin) const {
       return "instance_id";
     case ast::Builtin::kFrontFacing:
       return "front_facing";
-    case ast::Builtin::kFragCoord:
-      return "position";
     case ast::Builtin::kFragDepth:
       return "depth(any)";
     case ast::Builtin::kLocalInvocationId:
