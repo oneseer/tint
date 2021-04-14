@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c2b5aef_fa0128a9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-04-14T22:03:50Z",
+      "side": 1,
+      "message": "Nicely done!",
+      "revId": "f333439f2e951a174175d4fb4a3e723e976710c6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bce927da_bbea4189",
+        "filename": "src/transform/canonicalize_entry_point_io.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-04-14T22:03:50Z",
+      "side": 1,
+      "message": "nit: could just be `return a_loc-\u003evalue() \u003c b_loc-\u003evalue()`",
+      "range": {
+        "startLine": 45,
+        "startChar": 6,
+        "endLine": 45,
+        "endChar": 8
+      },
+      "revId": "f333439f2e951a174175d4fb4a3e723e976710c6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "633267cc_be7cb412",
+        "filename": "src/transform/canonicalize_entry_point_io.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-04-14T22:03:50Z",
+      "side": 1,
+      "message": "nit: no need for else. All paths in true block return",
+      "range": {
+        "startLine": 50,
+        "startChar": 6,
+        "endLine": 50,
+        "endChar": 12
+      },
+      "revId": "f333439f2e951a174175d4fb4a3e723e976710c6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e01beec_5651f8e1",
+        "filename": "src/transform/canonicalize_entry_point_io.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-04-14T22:03:50Z",
+      "side": 1,
+      "message": "nit: `return a_blt-\u003evalue() \u003c b_blt-\u003evalue();`",
+      "range": {
+        "startLine": 60,
+        "startChar": 6,
+        "endLine": 60,
+        "endChar": 42
+      },
+      "revId": "f333439f2e951a174175d4fb4a3e723e976710c6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
