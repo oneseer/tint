@@ -16,6 +16,24 @@
       "message": "Nit: Why is this include needed? The debug macro used here is defined in `program_id.h`, which is included by `symbol.h`.",
       "revId": "eaec503e6cdd0a9a14649ccf295f2a81ef562d44",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2216ae1a_8cae1569",
+        "filename": "src/symbol.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-04-14T22:51:32Z",
+      "side": 1,
+      "message": "Left over from when TINT_ASSERT_PROGRAM_IDS_EQUAL_IF_VALID() was fully inlined.\nRemoved.",
+      "parentUuid": "9cada01d_a0740d0f",
+      "revId": "eaec503e6cdd0a9a14649ccf295f2a81ef562d44",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
