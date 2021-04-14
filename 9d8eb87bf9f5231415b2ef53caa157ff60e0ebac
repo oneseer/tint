@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6be9cf92_d1ca7e9e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-14T10:29:42Z",
+      "side": 1,
+      "message": "This should unblock the tint -\u003e dawn autoroller.",
+      "revId": "9d8eb87bf9f5231415b2ef53caa157ff60e0ebac",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
