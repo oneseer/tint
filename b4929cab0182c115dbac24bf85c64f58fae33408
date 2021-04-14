@@ -39,6 +39,30 @@
       },
       "revId": "b4929cab0182c115dbac24bf85c64f58fae33408",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ef46cc4_b37ef99c",
+        "filename": "src/program_id.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-04-14T22:47:48Z",
+      "side": 1,
+      "message": "If `if_valid` is false, it was called by TINT_ASSERT_PROGRAM_IDS_EQUAL().\nI think its reasonable to consider two invalid IDs as equal - not that I think this is a likely situation to find ourselves in, given that one of them is usually retrieved from a this pointer.",
+      "parentUuid": "2a5bd3c0_d7f479c2",
+      "range": {
+        "startLine": 97,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 3
+      },
+      "revId": "b4929cab0182c115dbac24bf85c64f58fae33408",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
