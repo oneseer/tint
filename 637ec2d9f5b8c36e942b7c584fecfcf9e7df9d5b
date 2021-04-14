@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "87ff00de_ec3f3082",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-14T16:39:45Z",
+      "side": 1,
+      "message": "I\u0027ve quoted the bit of the spec that\u0027s relevant for it needing to be a structure, so we can search for it. I haven\u0027t yet added the tests for [[block]]. That\u0027ll come in another change. Baby steps and all that.",
+      "parentUuid": "dbcc36fb_a9cb0cac",
+      "range": {
+        "startLine": 248,
+        "startChar": 77,
+        "endLine": 250,
+        "endChar": 48
+      },
+      "revId": "637ec2d9f5b8c36e942b7c584fecfcf9e7df9d5b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d50b0b90_65270806",
         "filename": "src/resolver/resolver_test.cc",
         "patchSetId": 1
