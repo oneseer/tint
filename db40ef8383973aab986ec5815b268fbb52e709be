@@ -54,6 +54,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4361f63_177b4c41",
+        "filename": "src/ast/if_statement.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-04-14T09:28:50Z",
+      "side": 1,
+      "message": "A std::vector in each node is not great for performance, breaks my longer term goal that all AST nodes are trivially constructable, and adds complexity of maintaining the vector along with named pointers to the children.",
+      "parentUuid": "9e428a7c_72c4ddc0",
+      "revId": "db40ef8383973aab986ec5815b268fbb52e709be",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b27a57e7_321b80ed",
@@ -71,6 +89,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d5f418a_7cc69f6d",
+        "filename": "src/program_id.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-04-14T09:28:50Z",
+      "side": 1,
+      "message": "The flip side to this is that the TINT_ICE macro uses __LINE__ and __FILE__ as part of the ICE message, and we\u0027re stringifying the two arguments.\n\nDone, but it\u0027s quite bloaty.",
+      "parentUuid": "b27a57e7_321b80ed",
+      "revId": "db40ef8383973aab986ec5815b268fbb52e709be",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bccb0af6_9f03e441",
@@ -84,6 +120,24 @@
       "writtenOn": "2021-04-13T13:51:46Z",
       "side": 1,
       "message": "Looks like this isn\u0027t used?",
+      "revId": "db40ef8383973aab986ec5815b268fbb52e709be",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbb8ed47_0e52dea0",
+        "filename": "src/program_id.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-04-14T09:28:50Z",
+      "side": 1,
+      "message": "Good spot. Removed.",
+      "parentUuid": "bccb0af6_9f03e441",
       "revId": "db40ef8383973aab986ec5815b268fbb52e709be",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
