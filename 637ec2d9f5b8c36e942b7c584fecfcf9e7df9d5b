@@ -1,0 +1,152 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "150bd3e8_251a5aba",
+        "filename": "src/resolver/host_shareable_validation_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-04-14T15:46:08Z",
+      "side": 1,
+      "message": "Needs block attribute, related to comment about missing validation in resolver.cc.",
+      "revId": "637ec2d9f5b8c36e942b7c584fecfcf9e7df9d5b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbcc36fb_a9cb0cac",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-04-14T15:46:08Z",
+      "side": 1,
+      "message": "I don\u0027t see the block attribute part of this being validated in the code below.\nThe host-shareable part is validated somewhere else; I think that could be brought here too so that the code and comment are together.\n\nOr maybe it makes more sense to move this comment to the other place (and add the [[block]] validation there), since this comment applies to Uniform as well.",
+      "range": {
+        "startLine": 248,
+        "startChar": 77,
+        "endLine": 250,
+        "endChar": 48
+      },
+      "revId": "637ec2d9f5b8c36e942b7c584fecfcf9e7df9d5b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d50b0b90_65270806",
+        "filename": "src/resolver/resolver_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 766,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-04-14T15:46:08Z",
+      "side": 1,
+      "message": "Needs block attribute.",
+      "revId": "637ec2d9f5b8c36e942b7c584fecfcf9e7df9d5b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72a34670_a441ea11",
+        "filename": "src/resolver/resolver_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 801,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-04-14T15:46:08Z",
+      "side": 1,
+      "message": "Needs block attribute.",
+      "revId": "637ec2d9f5b8c36e942b7c584fecfcf9e7df9d5b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93a42b7d_e70af1a4",
+        "filename": "src/writer/hlsl/generator_impl_function_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 780,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-04-14T15:46:08Z",
+      "side": 1,
+      "message": "Needs block attribute.",
+      "revId": "637ec2d9f5b8c36e942b7c584fecfcf9e7df9d5b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce2db86c_68390d8a",
+        "filename": "src/writer/hlsl/generator_impl_type_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-04-14T15:46:08Z",
+      "side": 1,
+      "message": "Needs block attribute.",
+      "revId": "637ec2d9f5b8c36e942b7c584fecfcf9e7df9d5b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fe4be6b_83f9824f",
+        "filename": "src/writer/msl/generator_impl_type_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-04-14T15:46:08Z",
+      "side": 1,
+      "message": "Needs block attribute.",
+      "revId": "637ec2d9f5b8c36e942b7c584fecfcf9e7df9d5b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f949c8c5_2292e4ca",
+        "filename": "src/writer/msl/generator_impl_type_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-04-14T15:46:08Z",
+      "side": 1,
+      "message": "Needs block attribute.",
+      "range": {
+        "startLine": 329,
+        "startChar": 0,
+        "endLine": 335,
+        "endChar": 30
+      },
+      "revId": "637ec2d9f5b8c36e942b7c584fecfcf9e7df9d5b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
