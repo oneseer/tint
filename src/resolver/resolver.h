@@ -234,6 +234,7 @@ class Resolver {
   bool Return(ast::ReturnStatement* ret);
   bool Switch(ast::SwitchStatement* s);
   bool Assignment(ast::AssignmentStatement* a);
+  bool Variable(ast::Variable* var);
   bool GlobalVariable(ast::Variable* var);
 
   // AST and Type validation methods
@@ -251,7 +252,7 @@ class Resolver {
   /// @returns the semantic information for the array `arr`, building it if it
   /// hasn't been constructed already. If an error is raised, nullptr is
   /// returned.
-  const semantic::Array* Array(type::Array*);
+  const semantic::Array* Array(type::Array*, const Source& source);
 
   /// @returns the StructInfo for the structure `str`, building it if it hasn't
   /// been constructed already. If an error is raised, nullptr is returned.
@@ -267,12 +268,15 @@ class Resolver {
   /// @returns true on success, false on error
   bool ApplyStorageClassUsageToType(ast::StorageClass sc,
                                     type::Type* ty,
-                                    Source usage);
+                                    const Source& usage);
 
   /// @param align the output default alignment in bytes for the type `ty`
   /// @param size the output default size in bytes for the type `ty`
   /// @returns true on success, false on error
-  bool DefaultAlignAndSize(type::Type* ty, uint32_t& align, uint32_t& size);
+  bool DefaultAlignAndSize(type::Type* ty,
+                           uint32_t& align,
+                           uint32_t& size,
+                           const Source& source);
 
   VariableInfo* CreateVariableInfo(ast::Variable*);
 
