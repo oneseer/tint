@@ -178,16 +178,6 @@ bool Resolver::IsValidAssignment(type::Type* lhs, type::Type* rhs) {
 }
 
 bool Resolver::ResolveInternal() {
-  // Process non-user-defined types (arrays). The rest will be processed in
-  // order of declaration below.
-  for (auto* ty : builder_->Types()) {
-    if (auto* arr = ty->As<type::Array>()) {
-      if (!Array(arr)) {
-        return false;
-      }
-    }
-  }
-
   // Process everything else in the order they appear in the module. This is
   // necessary for validation of use-before-declaration.
   for (auto* decl : builder_->AST().GlobalDeclarations()) {
@@ -197,9 +187,9 @@ bool Resolver::ResolveInternal() {
           return false;
         }
       } else if (auto* arr = decl->As<type::Array>()) {
-        if (!Array(arr)) {
-          return false;
-        }
+        // Should never happen. We don't add array types as global declarations.
+        // TODO(amaiorano): Remove once we're sure we don't hit this.
+        TINT_UNREACHABLE(diagnostics_);
       }
     } else if (auto* func = decl->As<ast::Function>()) {
       if (!Function(func)) {
@@ -209,6 +199,23 @@ bool Resolver::ResolveInternal() {
       if (!GlobalVariable(var)) {
         return false;
       }
+    }
+  }
+
+  return true;
+}
+
+bool Resolver::Variable(ast::Variable* var) {
+  // Must have VariableInfo created for it
+  VariableInfo* info;
+  if (!variable_stack_.get(var->symbol(), &info)) {
+    TINT_UNREACHABLE(diagnostics_);
+    return false;
+  }
+
+  if (auto* arr = info->type->As<type::Array>()) {
+    if (!Array(arr, var->source())) {
+      return false;
     }
   }
 
@@ -226,6 +233,9 @@ bool Resolver::GlobalVariable(ast::Variable* var) {
 
   auto* info = CreateVariableInfo(var);
   variable_stack_.set_global(var->symbol(), info);
+  if (!Variable(var)) {
+    return false;
+  }
 
   if (!var->is_const() && info->storage_class == ast::StorageClass::kNone) {
     diagnostics_.add_error(
@@ -538,6 +548,10 @@ bool Resolver::Function(ast::Function* func) {
     auto* param_info = CreateVariableInfo(param);
     variable_stack_.set(param->symbol(), param_info);
     func_info->parameters.emplace_back(param_info);
+
+    if (!Variable(param)) {
+      return false;
+    }
 
     if (!ApplyStorageClassUsageToType(param->declared_storage_class(),
                                       param->declared_type(),
@@ -1570,6 +1584,10 @@ bool Resolver::VariableDeclStatement(const ast::VariableDeclStatement* stmt) {
   variable_stack_.set(var->symbol(), info);
   current_block_->decls.push_back(var);
 
+  if (!Variable(var)) {
+    return false;
+  }
+
   if (!ValidateVariable(var)) {
     return false;
   }
@@ -1730,7 +1748,8 @@ void Resolver::CreateSemanticNodes() const {
 
 bool Resolver::DefaultAlignAndSize(type::Type* ty,
                                    uint32_t& align,
-                                   uint32_t& size) {
+                                   uint32_t& size,
+                                   const Source& source) {
   static constexpr uint32_t vector_size[] = {
       /* padding */ 0,
       /* padding */ 0,
@@ -1779,7 +1798,8 @@ bool Resolver::DefaultAlignAndSize(type::Type* ty,
     }
     return false;
   } else if (cty->Is<type::Array>()) {
-    if (auto* sem = Array(ty->UnwrapAliasIfNeeded()->As<type::Array>())) {
+    if (auto* sem =
+            Array(ty->UnwrapAliasIfNeeded()->As<type::Array>(), source)) {
       align = sem->Align();
       size = sem->Size();
       return true;
@@ -1790,7 +1810,7 @@ bool Resolver::DefaultAlignAndSize(type::Type* ty,
   return false;
 }
 
-const semantic::Array* Resolver::Array(type::Array* arr) {
+const semantic::Array* Resolver::Array(type::Array* arr, const Source& source) {
   if (auto* sem = builder_->Sem().Get(arr)) {
     // Semantic info already constructed for this array type
     return sem;
@@ -1800,15 +1820,16 @@ const semantic::Array* Resolver::Array(type::Array* arr) {
   auto* el_ty = arr->type();
   if (!IsStorable(el_ty)) {
     builder_->Diagnostics().add_error(
-        std::string(el_ty->FriendlyName(builder_->Symbols())) +
-        " cannot be used as an element type of an array");
+        el_ty->FriendlyName(builder_->Symbols()) +
+            " cannot be used as an element type of an array",
+        source);
     return nullptr;
   }
 
   auto create_semantic = [&](uint32_t stride) -> semantic::Array* {
     uint32_t el_align = 0;
     uint32_t el_size = 0;
-    if (!DefaultAlignAndSize(arr->type(), el_align, el_size)) {
+    if (!DefaultAlignAndSize(arr->type(), el_align, el_size, source)) {
       return nullptr;
     }
 
@@ -1831,7 +1852,7 @@ const semantic::Array* Resolver::Array(type::Array* arr) {
   // Calculate implicit stride
   uint32_t el_align = 0;
   uint32_t el_size = 0;
-  if (!DefaultAlignAndSize(el_ty, el_align, el_size)) {
+  if (!DefaultAlignAndSize(el_ty, el_align, el_size, source)) {
     return nullptr;
   }
 
@@ -1933,7 +1954,7 @@ Resolver::StructInfo* Resolver::Structure(type::Struct* str) {
     uint32_t offset = struct_size;
     uint32_t align = 0;
     uint32_t size = 0;
-    if (!DefaultAlignAndSize(member->type(), align, size)) {
+    if (!DefaultAlignAndSize(member->type(), align, size, member->source())) {
       return nullptr;
     }
 
@@ -2189,7 +2210,7 @@ bool Resolver::Assignment(ast::AssignmentStatement* a) {
 
 bool Resolver::ApplyStorageClassUsageToType(ast::StorageClass sc,
                                             type::Type* ty,
-                                            Source usage) {
+                                            const Source& usage) {
   ty = ty->UnwrapIfNeeded();
 
   if (auto* str = ty->As<type::Struct>()) {
