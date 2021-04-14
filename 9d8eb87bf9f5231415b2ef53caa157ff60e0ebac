@@ -16,6 +16,23 @@
       "message": "This should unblock the tint -\u003e dawn autoroller.",
       "revId": "9d8eb87bf9f5231415b2ef53caa157ff60e0ebac",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "edcd2b0a_364f2ca3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2021-04-14T10:41:41Z",
+      "side": 1,
+      "message": "Sorry, I feel that I\u0027m lacking context to review this CL. I don\u0027t understand why the symbols get renamed in the first place and how cloning them helps.",
+      "revId": "9d8eb87bf9f5231415b2ef53caa157ff60e0ebac",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
