@@ -239,6 +239,10 @@ bool Resolver::GlobalVariable(ast::Variable* var) {
     return false;
   }
 
+  // if (info->storage_class == ast::StorageClass::kStorage) {
+  //   auto ty = info->type->UnwrapAliasIfNeeded()
+  // }
+
   for (auto* deco : var->decorations()) {
     if (!(deco->Is<ast::BindingDecoration>() ||
           deco->Is<ast::BuiltinDecoration>() ||
