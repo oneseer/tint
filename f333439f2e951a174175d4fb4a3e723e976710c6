@@ -41,6 +41,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdbbbe06_d7118552",
+        "filename": "src/transform/canonicalize_entry_point_io.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-04-14T22:18:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bce927da_bbea4189",
+      "range": {
+        "startLine": 45,
+        "startChar": 6,
+        "endLine": 45,
+        "endChar": 8
+      },
+      "revId": "f333439f2e951a174175d4fb4a3e723e976710c6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "633267cc_be7cb412",
@@ -64,6 +88,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "08db4b17_c803c9ff",
+        "filename": "src/transform/canonicalize_entry_point_io.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-04-14T22:18:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "633267cc_be7cb412",
+      "range": {
+        "startLine": 50,
+        "startChar": 6,
+        "endLine": 50,
+        "endChar": 12
+      },
+      "revId": "f333439f2e951a174175d4fb4a3e723e976710c6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5e01beec_5651f8e1",
@@ -77,6 +125,30 @@
       "writtenOn": "2021-04-14T22:03:50Z",
       "side": 1,
       "message": "nit: `return a_blt-\u003evalue() \u003c b_blt-\u003evalue();`",
+      "range": {
+        "startLine": 60,
+        "startChar": 6,
+        "endLine": 60,
+        "endChar": 42
+      },
+      "revId": "f333439f2e951a174175d4fb4a3e723e976710c6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59bad3c5_6b07ce70",
+        "filename": "src/transform/canonicalize_entry_point_io.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-04-14T22:18:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e01beec_5651f8e1",
       "range": {
         "startLine": 60,
         "startChar": 6,
