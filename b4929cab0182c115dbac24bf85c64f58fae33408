@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f402deb_e1730fe0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-04-14T15:09:30Z",
+      "side": 1,
+      "message": "I\u0027m surprised this didn\u0027t surface any existing bugs in the transforms.",
+      "revId": "b4929cab0182c115dbac24bf85c64f58fae33408",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a5bd3c0_d7f479c2",
+        "filename": "src/program_id.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-04-14T15:09:30Z",
+      "side": 1,
+      "message": "Not sure this is an issue in practice, but if both `a_id` and `b_id` are invalid, then they will match and this is going to return without error, which I\u0027m not sure is the desired behavior when `if_valid` is `false`?",
+      "range": {
+        "startLine": 97,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 3
+      },
+      "revId": "b4929cab0182c115dbac24bf85c64f58fae33408",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
