@@ -202,10 +202,12 @@ bool Resolver::ResolveInternal() {
         }
       }
     } else if (auto* func = decl->As<ast::Function>()) {
+      Mark(func);
       if (!Function(func)) {
         return false;
       }
     } else if (auto* var = decl->As<ast::Variable>()) {
+      Mark(var);
       if (!GlobalVariable(var)) {
         return false;
       }
@@ -535,6 +537,7 @@ bool Resolver::Function(ast::Function* func) {
 
   variable_stack_.push_scope();
   for (auto* param : func->params()) {
+    Mark(param);
     auto* param_info = CreateVariableInfo(param);
     variable_stack_.set(param->symbol(), param_info);
     func_info->parameters.emplace_back(param_info);
@@ -604,6 +607,7 @@ bool Resolver::Function(ast::Function* func) {
   }
 
   if (func->body()) {
+    Mark(func->body());
     if (!BlockStatement(func->body())) {
       return false;
     }
@@ -630,6 +634,7 @@ bool Resolver::BlockStatement(const ast::BlockStatement* stmt) {
 
 bool Resolver::Statements(const ast::StatementList& stmts) {
   for (auto* stmt : stmts) {
+    Mark(stmt);
     if (!Statement(stmt)) {
       return false;
     }
@@ -731,6 +736,7 @@ bool Resolver::CaseStatement(ast::CaseStatement* stmt) {
 }
 
 bool Resolver::IfStatement(ast::IfStatement* stmt) {
+  Mark(stmt->condition());
   if (!Expression(stmt->condition())) {
     return false;
   }
@@ -743,11 +749,13 @@ bool Resolver::IfStatement(ast::IfStatement* stmt) {
     return false;
   }
 
+  Mark(stmt->body());
   if (!BlockStatement(stmt->body())) {
     return false;
   }
 
   for (auto* else_stmt : stmt->else_statements()) {
+    Mark(else_stmt);
     // Else statements are a bit unusual - they're owned by the if-statement,
     // not a BlockStatement.
     constexpr ast::BlockStatement* no_block_statement = nullptr;
@@ -756,9 +764,13 @@ bool Resolver::IfStatement(ast::IfStatement* stmt) {
     builder_->Sem().Add(else_stmt, sem_else_stmt);
     ScopedAssignment<semantic::Statement*> sa(current_statement_,
                                               sem_else_stmt);
-    if (!Expression(else_stmt->condition())) {
-      return false;
+    if (auto* cond = else_stmt->condition()) {
+      Mark(cond);
+      if (!Expression(cond)) {
+        return false;
+      }
     }
+    Mark(else_stmt->body());
     if (!BlockStatement(else_stmt->body())) {
       return false;
     }
@@ -768,6 +780,7 @@ bool Resolver::IfStatement(ast::IfStatement* stmt) {
 
 bool Resolver::Expressions(const ast::ExpressionList& list) {
   for (auto* expr : list) {
+    Mark(expr);
     if (!Expression(expr)) {
       return false;
     }
@@ -776,11 +789,6 @@ bool Resolver::Expressions(const ast::ExpressionList& list) {
 }
 
 bool Resolver::Expression(ast::Expression* expr) {
-  // This is blindly called above, so in some cases the expression won't exist.
-  if (!expr) {
-    return true;
-  }
-
   if (TypeOf(expr)) {
     return true;  // Already resolved
   }
@@ -816,9 +824,11 @@ bool Resolver::Expression(ast::Expression* expr) {
 }
 
 bool Resolver::ArrayAccessor(ast::ArrayAccessorExpression* expr) {
+  Mark(expr->array());
   if (!Expression(expr->array())) {
     return false;
   }
+  Mark(expr->idx_expr());
   if (!Expression(expr->idx_expr())) {
     return false;
   }
@@ -956,6 +966,7 @@ bool Resolver::IntrinsicCall(ast::CallExpression* call,
 bool Resolver::Constructor(ast::ConstructorExpression* expr) {
   if (auto* type_ctor = expr->As<ast::TypeConstructorExpression>()) {
     for (auto* value : type_ctor->values()) {
+      Mark(value);
       if (!Expression(value)) {
         return false;
       }
@@ -966,10 +977,10 @@ bool Resolver::Constructor(ast::ConstructorExpression* expr) {
     // obey the constructor type rules laid out in
     // https://gpuweb.github.io/gpuweb/wgsl.html#type-constructor-expr.
     if (auto* vec_type = type_ctor->type()->As<type::Vector>()) {
-      return VectorConstructor(vec_type, type_ctor->values());
+      return ValidateVectorConstructor(vec_type, type_ctor->values());
     }
     if (auto* mat_type = type_ctor->type()->As<type::Matrix>()) {
-      return MatrixConstructor(mat_type, type_ctor->values());
+      return ValidateMatrixConstructor(mat_type, type_ctor->values());
     }
     // TODO(crbug.com/tint/634): Validate array constructor
   } else if (auto* scalar_ctor = expr->As<ast::ScalarConstructorExpression>()) {
@@ -980,8 +991,8 @@ bool Resolver::Constructor(ast::ConstructorExpression* expr) {
   return true;
 }
 
-bool Resolver::VectorConstructor(const type::Vector* vec_type,
-                                 const ast::ExpressionList& values) {
+bool Resolver::ValidateVectorConstructor(const type::Vector* vec_type,
+                                         const ast::ExpressionList& values) {
   type::Type* elem_type = vec_type->type()->UnwrapAll();
   size_t value_cardinality_sum = 0;
   for (auto* value : values) {
@@ -1048,8 +1059,8 @@ bool Resolver::VectorConstructor(const type::Vector* vec_type,
   return true;
 }
 
-bool Resolver::MatrixConstructor(const type::Matrix* matrix_type,
-                                 const ast::ExpressionList& values) {
+bool Resolver::ValidateMatrixConstructor(const type::Matrix* matrix_type,
+                                         const ast::ExpressionList& values) {
   // Zero Value expression
   if (values.empty()) {
     return true;
@@ -1161,6 +1172,7 @@ bool Resolver::Identifier(ast::IdentifierExpression* expr) {
 }
 
 bool Resolver::MemberAccessor(ast::MemberAccessorExpression* expr) {
+  Mark(expr->structure());
   if (!Expression(expr->structure())) {
     return false;
   }
@@ -1444,6 +1456,8 @@ bool Resolver::ValidateBinary(ast::BinaryExpression* expr) {
 }
 
 bool Resolver::Binary(ast::BinaryExpression* expr) {
+  Mark(expr->lhs());
+  Mark(expr->rhs());
   if (!Expression(expr->lhs()) || !Expression(expr->rhs())) {
     return false;
   }
@@ -1520,6 +1534,8 @@ bool Resolver::Binary(ast::BinaryExpression* expr) {
 }
 
 bool Resolver::UnaryOp(ast::UnaryOpExpression* expr) {
+  Mark(expr->expr());
+
   // Result type matches the parameter type.
   if (!Expression(expr->expr())) {
     return false;
@@ -1532,6 +1548,8 @@ bool Resolver::UnaryOp(ast::UnaryOpExpression* expr) {
 
 bool Resolver::VariableDeclStatement(const ast::VariableDeclStatement* stmt) {
   ast::Variable* var = stmt->variable();
+  Mark(var);
+
   type::Type* type = var->declared_type();
 
   bool is_global = false;
@@ -1545,6 +1563,7 @@ bool Resolver::VariableDeclStatement(const ast::VariableDeclStatement* stmt) {
   }
 
   if (auto* ctor = stmt->variable()->constructor()) {
+    Mark(ctor);
     if (!Expression(ctor)) {
       return false;
     }
@@ -2027,11 +2046,15 @@ bool Resolver::ValidateReturn(const ast::ReturnStatement* ret) {
 bool Resolver::Return(ast::ReturnStatement* ret) {
   current_function_->return_statements.push_back(ret);
 
-  auto result = Expression(ret->value());
+  if (auto* value = ret->value()) {
+    Mark(ret->value());
 
-  // Validate after processing the return value expression so that its type is
-  // available for validation
-  return result && ValidateReturn(ret);
+    // Validate after processing the return value expression so that its type is
+    // available for validation
+    return Expression(ret->value()) && ValidateReturn(ret);
+  }
+
+  return true;
 }
 
 bool Resolver::ValidateSwitch(const ast::SwitchStatement* s) {
@@ -2105,10 +2128,12 @@ bool Resolver::ValidateSwitch(const ast::SwitchStatement* s) {
 }
 
 bool Resolver::Switch(ast::SwitchStatement* s) {
+  Mark(s->condition());
   if (!Expression(s->condition())) {
     return false;
   }
   for (auto* case_stmt : s->body()) {
+    Mark(case_stmt);
     if (!CaseStatement(case_stmt)) {
       return false;
     }
@@ -2181,6 +2206,9 @@ bool Resolver::ValidateAssignment(const ast::AssignmentStatement* a) {
 }
 
 bool Resolver::Assignment(ast::AssignmentStatement* a) {
+  Mark(a->lhs());
+  Mark(a->rhs());
+
   if (!Expression(a->lhs()) || !Expression(a->rhs())) {
     return false;
   }
@@ -2273,6 +2301,19 @@ type::Type* Resolver::Canonical(type::Type* type) {
 
   return utils::GetOrCreate(type_to_canonical_, type,
                             [&] { return make_canonical(type); });
+}
+
+void Resolver::Mark(ast::Node* node) {
+  if (node == nullptr) {
+    TINT_ICE(diagnostics_) << "Resolver::Mark() called with nullptr";
+  }
+  if (marked_.emplace(node).second) {
+    return;
+  }
+  TINT_ICE(diagnostics_)
+      << "AST node '" << node->TypeInfo().name
+      << "' was encountered twice in the same AST of a Program\n"
+      << "At: " << node->source();
 }
 
 Resolver::VariableInfo::VariableInfo(ast::Variable* decl, type::Type* ctype)
