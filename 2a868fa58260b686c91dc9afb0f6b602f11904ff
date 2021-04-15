@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66807aac_50d0b3d5",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-04-15T00:42:54Z",
+      "side": 1,
+      "message": "We can remove this altogether if you want. I don\u0027t see how we could have ever reached here.",
+      "revId": "2a868fa58260b686c91dc9afb0f6b602f11904ff",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "482498a8_efc2283b",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-04-15T00:42:54Z",
+      "side": 1,
+      "message": "Maybe this function is a bit of a misnomer, as usually these functions are the ones responsible for doing the resolving. But in this case, I expect this function to be called in the 3 places (globals, locals, and parameters) _after_ they\u0027ve resolved the variable. Perhaps we need a better name? I thought about moving some of the variable-logic from the three places into here, but it\u0027s not that easy with the push/pop variable stack thing. Maybe we can pass a lambda to this function for the in-between stuff for each case.",
+      "revId": "2a868fa58260b686c91dc9afb0f6b602f11904ff",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
