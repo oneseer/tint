@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "417bf2a9_9917338c",
+        "filename": "src/transform/hlsl_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-15T19:18:51Z",
+      "side": 1,
+      "message": "Humm, The authored symbol is tint_\u003ckeyword\u003e and this got renamed.\nSomeone could have an entry point with the name `tint_vector`, and have this broken, no?",
+      "range": {
+        "startLine": 348,
+        "startChar": 2,
+        "endLine": 349,
+        "endChar": 28
+      },
+      "revId": "f7f046146c6718680803b76109501c83871884ab",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
