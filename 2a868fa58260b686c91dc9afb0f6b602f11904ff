@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a2f94cd9_f883d217",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-15T10:03:51Z",
+      "side": 1,
+      "message": "Just remove, or add a else block on this chain with TINT_UNREACHABLE for any unhandled global decl",
+      "parentUuid": "66807aac_50d0b3d5",
+      "revId": "2a868fa58260b686c91dc9afb0f6b602f11904ff",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "482498a8_efc2283b",
         "filename": "src/resolver/resolver.cc",
         "patchSetId": 2
@@ -31,6 +49,70 @@
       "writtenOn": "2021-04-15T00:42:54Z",
       "side": 1,
       "message": "Maybe this function is a bit of a misnomer, as usually these functions are the ones responsible for doing the resolving. But in this case, I expect this function to be called in the 3 places (globals, locals, and parameters) _after_ they\u0027ve resolved the variable. Perhaps we need a better name? I thought about moving some of the variable-logic from the three places into here, but it\u0027s not that easy with the push/pop variable stack thing. Maybe we can pass a lambda to this function for the in-between stuff for each case.",
+      "revId": "2a868fa58260b686c91dc9afb0f6b602f11904ff",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f00bf64_9d519d4a",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-15T10:03:51Z",
+      "side": 1,
+      "message": "Name seems okay - but why are we looking up the info here? Why not just pass in the VariableInfo? All 3 places have it just before calling this.\n\nOn second thought, why can\u0027t this just be combined with CreateVariableInfo()?",
+      "parentUuid": "482498a8_efc2283b",
+      "revId": "2a868fa58260b686c91dc9afb0f6b602f11904ff",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "872d2137_cf635e7b",
+        "filename": "src/resolver/resolver.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-15T10:03:51Z",
+      "side": 1,
+      "message": "@param for this please",
+      "range": {
+        "startLine": 255,
+        "startChar": 59,
+        "endLine": 255,
+        "endChar": 65
+      },
+      "revId": "2a868fa58260b686c91dc9afb0f6b602f11904ff",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34b2b6e4_9943db3f",
+        "filename": "src/resolver/resolver.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-15T10:03:51Z",
+      "side": 1,
+      "message": "@param for this please",
+      "range": {
+        "startLine": 279,
+        "startChar": 41,
+        "endLine": 279,
+        "endChar": 47
+      },
       "revId": "2a868fa58260b686c91dc9afb0f6b602f11904ff",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
