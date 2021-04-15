@@ -614,9 +614,15 @@ Transform::Output Hlsl::Run(const Program* in, const DataMap& data) {
 
   ProgramBuilder builder;
   CloneContext ctx(&builder, &out.program);
+
+  // Start by cloning all the symbols. This ensures that the authored symbols
+  // won't get renamed if they collide with new symbols below.
+  // Register the renamer before we do this.
+  RenameReservedKeywords(&ctx, kReservedKeywords);
+  ctx.CloneSymbols();
+
   PromoteInitializersToConstVar(ctx);
   AddEmptyEntryPoint(ctx);
-  RenameReservedKeywords(&ctx, kReservedKeywords);
   ctx.Clone();
   return Output{Program(std::move(builder))};
 }

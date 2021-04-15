@@ -346,13 +346,13 @@ fn main() {
 [[stage(fragment)]]
 fn main() {
   var tint_)" + keyword +
-                R"( : i32;
+                R"(_4 : i32;
   var tint_)" + keyword +
                 R"(_1 : i32;
   var tint_)" + keyword +
-                R"(_2 : i32;
+                R"( : i32;
   var tint_)" + keyword +
-                R"(_2_1 : i32;
+                R"(_2 : i32;
   var tint_)" + keyword +
                 R"(_3 : i32;
 }
@@ -970,6 +970,38 @@ INSTANTIATE_TEST_SUITE_P(HlslReservedKeywordTest,
                                          // "void",  // WGSL keyword
                                          "volatile",
                                          "while"));
+
+TEST_F(HlslTest, DontRenameSymbols) {
+  auto* src = R"(
+struct S {};
+
+[[stage(fragment)]]
+fn tint_symbol_1() -> [[location(0)]] f32 {
+    return array<f32, 2>(1.0, 2.0)[0];
+}
+)";
+
+  auto* expect = R"(
+struct S {
+};
+
+struct tint_symbol {
+  [[location(0)]]
+  value : f32;
+};
+
+[[stage(fragment)]]
+fn tint_symbol_1() -> tint_symbol {
+  let tint_symbol_2 : array<f32, 2> = array<f32, 2>(1.0, 2.0);
+  let tint_symbol_3 : tint_symbol = tint_symbol(tint_symbol_2[0]);
+  return tint_symbol_3;
+}
+)";
+
+  auto got = Run<Hlsl>(src);
+
+  EXPECT_EQ(expect, str(got));
+}
 
 }  // namespace
 }  // namespace transform
