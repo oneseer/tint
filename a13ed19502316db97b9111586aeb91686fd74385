@@ -65,6 +65,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d5e4d81_3c255480",
+        "filename": "src/resolver/decoration_validation_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-04-15T21:26:10Z",
+      "side": 1,
+      "message": "Ah, I see. In src/writer/hlsl/generator_impl_member_accessor_test.cc I have:\n\n  inline std::ostream\u0026 operator\u003c\u003c(std::ostream\u0026 out, TypeCase c) {\n    ProgramBuilder b;\n    auto* ty \u003d c.member_type(b.ty);\n    out \u003c\u003c ty-\u003eFriendlyName(b.Symbols());\n    return out;\n  }\n\nI noticed today that this is invoked by gtest just when printing the test name (even gets triggered for filtered-out tests when specifying --gtest_filter).\nBuilding a ProgramBuilder as a temporary is horribly expensive, so it would be good to fix that up.",
+      "parentUuid": "4bb22f81_cb93bd6e",
+      "range": {
+        "startLine": 325,
+        "startChar": 0,
+        "endLine": 329,
+        "endChar": 25
+      },
+      "revId": "a13ed19502316db97b9111586aeb91686fd74385",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "ace19bd2_62d1bf56",
@@ -125,6 +149,30 @@
       "side": 1,
       "message": "I added the link and comment, but I think the current message, though matching the spec, is good. We can always tweak it later, though (that\u0027s probably what you meant, right?).",
       "parentUuid": "f7e56458_a899c95e",
+      "range": {
+        "startLine": 1855,
+        "startChar": 12,
+        "endLine": 1857,
+        "endChar": 53
+      },
+      "revId": "a13ed19502316db97b9111586aeb91686fd74385",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "327569e7_cd98b1ef",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1857,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-04-15T21:26:10Z",
+      "side": 1,
+      "message": "It is. Thanks!",
+      "parentUuid": "eb266617_fd4df131",
       "range": {
         "startLine": 1855,
         "startChar": 12,
