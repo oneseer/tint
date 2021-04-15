@@ -33,6 +33,75 @@
       "message": "kokoro failure looks like infra flake, re-running",
       "revId": "b91b4df4354a16cc399fe7eac04170eec5ab657b",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b5e1a05_9d26b327",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-04-15T21:13:35Z",
+      "side": 1,
+      "message": "nit: drop the full-stop.",
+      "range": {
+        "startLine": 286,
+        "startChar": 73,
+        "endLine": 286,
+        "endChar": 74
+      },
+      "revId": "b91b4df4354a16cc399fe7eac04170eec5ab657b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0529f7d2_2186a5cf",
+        "filename": "src/resolver/type_validation_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 541,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-04-15T21:13:35Z",
+      "side": 1,
+      "message": "Global(\"a\",\n      create\u003ctype::MultisampledTexture\u003e(params.dim, ty.i32()), \n      ast::StorageClass::kUniformConstant, \n      nullptr, \n      {\n          b-\u003ecreate\u003cast::GroupDecoration\u003e(0),\n          b-\u003ecreate\u003cast::BindingDecoration\u003e(0),\n      });\n\nThis will automatically register the global variable. It also uses the correct storage class and required decorations, which will be validated soon.",
+      "range": {
+        "startLine": 533,
+        "startChar": 2,
+        "endLine": 541,
+        "endChar": 23
+      },
+      "revId": "b91b4df4354a16cc399fe7eac04170eec5ab657b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbe52acf_ae4a25ad",
+        "filename": "src/resolver/type_validation_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 589,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-04-15T21:13:35Z",
+      "side": 1,
+      "message": "Global(\"a\",\n      create\u003ctype::MultisampledTexture\u003e(type::TextureDimension::k2d, params.type_func(ty)), \n      ast::StorageClass::kUniformConstant, \n      nullptr, \n      {\n          b-\u003ecreate\u003cast::GroupDecoration\u003e(0),\n          b-\u003ecreate\u003cast::BindingDecoration\u003e(0),\n      });",
+      "range": {
+        "startLine": 581,
+        "startChar": 0,
+        "endLine": 589,
+        "endChar": 23
+      },
+      "revId": "b91b4df4354a16cc399fe7eac04170eec5ab657b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
