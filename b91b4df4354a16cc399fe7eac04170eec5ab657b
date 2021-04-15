@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "b91b4df4354a16cc399fe7eac04170eec5ab657b",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59db2579_d1ccf10f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-04-15T18:57:36Z",
+      "side": 1,
+      "message": "kokoro failure looks like infra flake, re-running",
+      "revId": "b91b4df4354a16cc399fe7eac04170eec5ab657b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
