@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c15e68d9_e27ff839",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-04-15T21:19:29Z",
+      "side": 1,
+      "message": "Some nits",
+      "revId": "9718b20b8faac9993b26a50bb10969b930b9b76a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cad886bb_fd1baf4f",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-04-15T21:19:29Z",
+      "side": 1,
+      "message": "\u003c\u003c \"unhandled global declaration: \" \u003c\u003c decl-\u003eTypeInfo().name;\n\nWould be nice.",
+      "range": {
+        "startLine": 199,
+        "startChar": 36,
+        "endLine": 199,
+        "endChar": 37
+      },
+      "revId": "9718b20b8faac9993b26a50bb10969b930b9b76a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99c7d71a_ec1ae748",
+        "filename": "src/resolver/resolver.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-04-15T21:19:29Z",
+      "side": 1,
+      "message": "usage (or change @param)",
+      "range": {
+        "startLine": 288,
+        "startChar": 41,
+        "endLine": 288,
+        "endChar": 47
+      },
+      "revId": "9718b20b8faac9993b26a50bb10969b930b9b76a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
