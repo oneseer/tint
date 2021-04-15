@@ -73,6 +73,30 @@ TEST(CastableBase, Is) {
   ASSERT_TRUE(gecko->Is<Reptile>());
 }
 
+TEST(CastableBase, IsWithoutStaticChecks) {
+  // Unlike TEST(CastableBase, Is), we're dynamically querying [A -> B] without
+  // going via CastableBase.
+  auto frog = std::make_unique<Frog>();
+  auto bear = std::make_unique<Bear>();
+  auto gecko = std::make_unique<Gecko>();
+
+  ASSERT_TRUE(IsWithoutStaticChecks<Animal>(frog.get()));
+  ASSERT_TRUE(IsWithoutStaticChecks<Animal>(bear.get()));
+  ASSERT_TRUE(IsWithoutStaticChecks<Animal>(gecko.get()));
+
+  ASSERT_TRUE(IsWithoutStaticChecks<Amphibian>(frog.get()));
+  ASSERT_FALSE(IsWithoutStaticChecks<Amphibian>(bear.get()));
+  ASSERT_FALSE(IsWithoutStaticChecks<Amphibian>(gecko.get()));
+
+  ASSERT_FALSE(IsWithoutStaticChecks<Mammal>(frog.get()));
+  ASSERT_TRUE(IsWithoutStaticChecks<Mammal>(bear.get()));
+  ASSERT_FALSE(IsWithoutStaticChecks<Mammal>(gecko.get()));
+
+  ASSERT_FALSE(IsWithoutStaticChecks<Reptile>(frog.get()));
+  ASSERT_FALSE(IsWithoutStaticChecks<Reptile>(bear.get()));
+  ASSERT_TRUE(IsWithoutStaticChecks<Reptile>(gecko.get()));
+}
+
 TEST(CastableBase, IsWithPredicate) {
   std::unique_ptr<CastableBase> frog = std::make_unique<Frog>();
 
@@ -133,6 +157,36 @@ TEST(CastableBase, As) {
   ASSERT_EQ(frog->As<Reptile>(), nullptr);
   ASSERT_EQ(bear->As<Reptile>(), nullptr);
   ASSERT_EQ(gecko->As<Reptile>(), static_cast<Reptile*>(gecko.get()));
+}
+
+TEST(CastableBase, AsWithoutStaticChecks) {
+  // Unlike TEST(CastableBase, As), we're dynamically casting [A -> B] without
+  // going via CastableBase.
+  auto frog = std::make_unique<Frog>();
+  auto bear = std::make_unique<Bear>();
+  auto gecko = std::make_unique<Gecko>();
+
+  ASSERT_EQ(AsWithoutStaticChecks<Animal>(frog.get()),
+            static_cast<Animal*>(frog.get()));
+  ASSERT_EQ(AsWithoutStaticChecks<Animal>(bear.get()),
+            static_cast<Animal*>(bear.get()));
+  ASSERT_EQ(AsWithoutStaticChecks<Animal>(gecko.get()),
+            static_cast<Animal*>(gecko.get()));
+
+  ASSERT_EQ(AsWithoutStaticChecks<Amphibian>(frog.get()),
+            static_cast<Amphibian*>(frog.get()));
+  ASSERT_EQ(AsWithoutStaticChecks<Amphibian>(bear.get()), nullptr);
+  ASSERT_EQ(AsWithoutStaticChecks<Amphibian>(gecko.get()), nullptr);
+
+  ASSERT_EQ(AsWithoutStaticChecks<Mammal>(frog.get()), nullptr);
+  ASSERT_EQ(AsWithoutStaticChecks<Mammal>(bear.get()),
+            static_cast<Mammal*>(bear.get()));
+  ASSERT_EQ(AsWithoutStaticChecks<Mammal>(gecko.get()), nullptr);
+
+  ASSERT_EQ(AsWithoutStaticChecks<Reptile>(frog.get()), nullptr);
+  ASSERT_EQ(AsWithoutStaticChecks<Reptile>(bear.get()), nullptr);
+  ASSERT_EQ(AsWithoutStaticChecks<Reptile>(gecko.get()),
+            static_cast<Reptile*>(gecko.get()));
 }
 
 TEST(Castable, Is) {

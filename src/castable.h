@@ -44,6 +44,9 @@ template <typename T>
 struct TypeInfoOf;
 }  // namespace detail
 
+// Forward declaration
+class CastableBase;
+
 /// Helper macro to instantiate the TypeInfo<T> template for `CLASS`.
 #define TINT_INSTANTIATE_TYPEINFO(CLASS)                      \
   TINT_CASTABLE_PUSH_DISABLE_WARNINGS();                      \
@@ -88,17 +91,16 @@ struct TypeInfoOf {
 template <typename TO_FIRST, typename... TO_REST>
 struct IsAnyOf;
 
-}  // namespace detail
-
 /// @returns true if `obj` is a valid pointer, and is of, or derives from the
 /// class `TO`
 /// @param obj the object to test from
-template <typename TO, typename FROM>
+template <typename TO, bool assert_is_castable, typename FROM>
 inline bool Is(FROM* obj) {
   constexpr const bool downcast = std::is_base_of<FROM, TO>::value;
   constexpr const bool upcast = std::is_base_of<TO, FROM>::value;
   constexpr const bool nocast = std::is_same<FROM, TO>::value;
-  static_assert(upcast || downcast || nocast, "impossible cast");
+  static_assert(upcast || downcast || nocast || !assert_is_castable,
+                "impossible cast");
 
   if (obj == nullptr) {
     return false;
@@ -109,6 +111,27 @@ inline bool Is(FROM* obj) {
   }
 
   return obj->TypeInfo().Is(TypeInfo::Of<std::remove_const_t<TO>>());
+}
+
+}  // namespace detail
+
+/// @returns true if `obj` is a valid pointer, and is of, or derives from the
+/// class `TO`
+/// @param obj the object to test from
+template <typename TO, typename FROM>
+inline bool Is(FROM* obj) {
+  return detail::Is<TO, true>(obj);
+}
+
+/// @returns true if `obj` is a valid pointer, and is of, or derives from the
+/// class `TO`
+/// @note unlike Is(), IsWithoutStaticChecks() does not perform the
+/// static_assert to check the cast is actually possible. This may be required
+/// in order to use in highly generic template code.
+/// @param obj the object to test from
+template <typename TO, typename FROM>
+inline bool IsWithoutStaticChecks(FROM* obj) {
+  return detail::Is<TO, false>(obj);
 }
 
 /// @returns true if `obj` is a valid pointer, and is of, or derives from the
@@ -147,6 +170,22 @@ inline bool IsAnyOf(FROM* obj) {
 template <typename TO, typename FROM>
 inline TO* As(FROM* obj) {
   return Is<TO>(obj) ? static_cast<TO*>(obj) : nullptr;
+}
+
+/// @returns obj dynamically cast to the type `TO` or `nullptr` if
+/// this object does not derive from `TO`.
+/// @note unlike As(), AsWithoutStaticChecks() does not perform the
+/// static_assert to check the cast is actually possible. This may be required
+/// in order to use in highly generic template code.
+/// @param obj the object to cast from
+template <typename TO, typename FROM>
+inline TO* AsWithoutStaticChecks(FROM* obj) {
+  using castable =
+      typename std::conditional<std::is_const<FROM>::value, const CastableBase,
+                                CastableBase>::type;
+  auto* as_castable = static_cast<castable*>(obj);
+  return IsWithoutStaticChecks<TO>(obj) ? static_cast<TO*>(as_castable)
+                                        : nullptr;
 }
 
 /// CastableBase is the base class for all Castable objects.
