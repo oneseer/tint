@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b68f03d_3c50558b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-04-15T21:28:12Z",
+      "side": 1,
+      "message": "Will wait for Kokoro to give me the +1 before submitting.",
+      "revId": "927e522178655a6207aa7dc1841059ac3defcc15",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
