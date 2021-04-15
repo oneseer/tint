@@ -41,6 +41,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bb22f81_cb93bd6e",
+        "filename": "src/resolver/decoration_validation_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-04-15T21:02:42Z",
+      "side": 1,
+      "message": "Yeah, first time I did this, I actually started writing operator\u003c\u003c(), but then I couldn\u0027t output the friendly name because I need to pass in Symbols(). So I went with this.",
+      "parentUuid": "7c3a0182_f038d751",
+      "range": {
+        "startLine": 325,
+        "startChar": 0,
+        "endLine": 329,
+        "endChar": 25
+      },
+      "revId": "a13ed19502316db97b9111586aeb91686fd74385",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "ace19bd2_62d1bf56",
@@ -77,6 +101,30 @@
       "writtenOn": "2021-04-15T10:12:35Z",
       "side": 1,
       "message": "nit: I like to put a reference in the source to the bit of the spec that contains the rule. As the spec is always changing its useful to check the rule still applies.\n\n // https://gpuweb.github.io/gpuweb/wgsl/#array-layout-rules\n // Arrays decorated with the stride attribute must have a stride that is at least the size of the element type, and be a multiple of the element type’s alignment value.\n diagnostics_.add_error(...)\n\nThen we can also tweak the error message to be less-speccy if we want, without losing the spec reference.",
+      "range": {
+        "startLine": 1855,
+        "startChar": 12,
+        "endLine": 1857,
+        "endChar": 53
+      },
+      "revId": "a13ed19502316db97b9111586aeb91686fd74385",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb266617_fd4df131",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1857,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-04-15T21:02:42Z",
+      "side": 1,
+      "message": "I added the link and comment, but I think the current message, though matching the spec, is good. We can always tweak it later, though (that\u0027s probably what you meant, right?).",
+      "parentUuid": "f7e56458_a899c95e",
       "range": {
         "startLine": 1855,
         "startChar": 12,
