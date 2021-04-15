@@ -31,6 +31,7 @@ Data& Data::operator=(const Data&) = default;
 DataMap::DataMap() = default;
 DataMap::DataMap(DataMap&&) = default;
 DataMap::~DataMap() = default;
+DataMap& DataMap::operator=(DataMap&&) = default;
 
 Transform::Output::Output() = default;
 Transform::Output::Output(Program&& p) : program(std::move(p)) {}
