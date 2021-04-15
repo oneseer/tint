@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4188a8d5_7d6a5848",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-15T10:12:35Z",
+      "side": 1,
+      "message": "A nit and a question. Looks great!",
+      "revId": "a13ed19502316db97b9111586aeb91686fd74385",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c3a0182_f038d751",
+        "filename": "src/resolver/decoration_validation_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-15T10:12:35Z",
+      "side": 1,
+      "message": "I\u0027ve noticed you use this pattern, which isn\u0027t used anywhere else in the project.\nHow does this compare to overloading operator\u003c\u003c() for Params?",
+      "range": {
+        "startLine": 325,
+        "startChar": 0,
+        "endLine": 329,
+        "endChar": 25
+      },
+      "revId": "a13ed19502316db97b9111586aeb91686fd74385",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ace19bd2_62d1bf56",
+        "filename": "src/resolver/decoration_validation_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-15T10:12:35Z",
+      "side": 1,
+      "message": "nice",
+      "range": {
+        "startLine": 373,
+        "startChar": 0,
+        "endLine": 417,
+        "endChar": 69
+      },
+      "revId": "a13ed19502316db97b9111586aeb91686fd74385",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7e56458_a899c95e",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1857,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-15T10:12:35Z",
+      "side": 1,
+      "message": "nit: I like to put a reference in the source to the bit of the spec that contains the rule. As the spec is always changing its useful to check the rule still applies.\n\n // https://gpuweb.github.io/gpuweb/wgsl/#array-layout-rules\n // Arrays decorated with the stride attribute must have a stride that is at least the size of the element type, and be a multiple of the element type’s alignment value.\n diagnostics_.add_error(...)\n\nThen we can also tweak the error message to be less-speccy if we want, without losing the spec reference.",
+      "range": {
+        "startLine": 1855,
+        "startChar": 12,
+        "endLine": 1857,
+        "endChar": 53
+      },
+      "revId": "a13ed19502316db97b9111586aeb91686fd74385",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
