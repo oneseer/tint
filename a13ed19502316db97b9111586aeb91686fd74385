@@ -91,6 +91,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "1c30b1e2_14779d1f",
+        "filename": "src/resolver/decoration_validation_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-04-15T21:32:20Z",
+      "side": 1,
+      "message": "Right. It\u0027s a bit unfortunate. I guess I could add a Params::ToString(Symbols\u0026) and call that. We could eventually make that a pattern.",
+      "parentUuid": "1d5e4d81_3c255480",
+      "range": {
+        "startLine": 325,
+        "startChar": 0,
+        "endLine": 329,
+        "endChar": 25
+      },
+      "revId": "a13ed19502316db97b9111586aeb91686fd74385",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "ace19bd2_62d1bf56",
         "filename": "src/resolver/decoration_validation_test.cc",
         "patchSetId": 3
