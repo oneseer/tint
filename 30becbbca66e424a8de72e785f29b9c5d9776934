@@ -18,6 +18,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3e8016b_ee1a80c8",
+        "filename": "src/transform/calculate_array_length.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-04-15T13:18:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "abb80145_d0e91771",
+      "revId": "30becbbca66e424a8de72e785f29b9c5d9776934",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e6d89597_36c214f6",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-04-08T22:26:33Z",
       "side": 1,
       "message": "This one could just use Param/Const though.",
+      "revId": "30becbbca66e424a8de72e785f29b9c5d9776934",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15dc3638_0dbf84e3",
+        "filename": "src/transform/calculate_array_length.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-04-15T13:18:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e6d89597_36c214f6",
       "revId": "30becbbca66e424a8de72e785f29b9c5d9776934",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
