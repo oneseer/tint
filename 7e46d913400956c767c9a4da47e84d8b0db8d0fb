@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d894e15_fa14848e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002571
+      },
+      "writtenOn": "2021-04-16T00:40:23Z",
+      "side": 1,
+      "message": "Rationale: https://crbug.com/tint/693#c3",
+      "revId": "7e46d913400956c767c9a4da47e84d8b0db8d0fb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
