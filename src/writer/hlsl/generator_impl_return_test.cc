@@ -23,6 +23,7 @@ using HlslGeneratorImplTest_Return = TestHelper;
 
 TEST_F(HlslGeneratorImplTest_Return, Emit_Return) {
   auto* r = create<ast::ReturnStatement>();
+  WrapInFunction(r);
 
   GeneratorImpl& gen = Build();
 
@@ -34,6 +35,7 @@ TEST_F(HlslGeneratorImplTest_Return, Emit_Return) {
 
 TEST_F(HlslGeneratorImplTest_Return, Emit_ReturnWithValue) {
   auto* r = create<ast::ReturnStatement>(Expr("expr"));
+  WrapInFunction(r);
 
   GeneratorImpl& gen = Build();
 

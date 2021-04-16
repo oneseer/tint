@@ -104,7 +104,7 @@ Output CanonicalizeEntryPointIO::Run(const Program* in, const DataMap&) {
         auto* param_ty = ctx.src->Sem().Get(param)->Type();
         auto* param_declared_ty = ctx.src->Sem().Get(param)->DeclaredType();
 
-        ast::Expression* func_const_initializer = nullptr;
+        std::function<ast::Expression*()> func_const_initializer;
 
         if (auto* struct_ty = param_ty->As<type::Struct>()) {
           // Pull out all struct members and build initializer list.
@@ -126,8 +126,10 @@ Output CanonicalizeEntryPointIO::Run(const Program* in, const DataMap&) {
                 ctx.dst->MemberAccessor(new_struct_param_symbol, member_name));
           }
 
-          func_const_initializer =
-              ctx.dst->Construct(ctx.Clone(param_declared_ty), init_values);
+          func_const_initializer = [&ctx, param_declared_ty, init_values]() {
+            return ctx.dst->Construct(ctx.Clone(param_declared_ty),
+                                      init_values);
+          };
         } else {
           ast::DecorationList new_decorations = RemoveDecorations(
               &ctx, param->decorations(), [](const ast::Decoration* deco) {
@@ -136,8 +138,10 @@ Output CanonicalizeEntryPointIO::Run(const Program* in, const DataMap&) {
               });
           new_struct_members.push_back(ctx.dst->Member(
               param_name, ctx.Clone(param_declared_ty), new_decorations));
-          func_const_initializer =
-              ctx.dst->MemberAccessor(new_struct_param_symbol, param_name);
+          func_const_initializer = [&ctx, new_struct_param_symbol,
+                                    param_name]() {
+            return ctx.dst->MemberAccessor(new_struct_param_symbol, param_name);
+          };
         }
 
         if (func->body()->empty()) {
@@ -148,7 +152,7 @@ Output CanonicalizeEntryPointIO::Run(const Program* in, const DataMap&) {
         // Create a function-scope const to replace the parameter.
         // Initialize it with the value extracted from the new struct parameter.
         auto* func_const = ctx.dst->Const(
-            param_name, ctx.Clone(param_declared_ty), func_const_initializer);
+            param_name, ctx.Clone(param_declared_ty), func_const_initializer());
         ctx.InsertBefore(func->body()->statements(), *func->body()->begin(),
                          ctx.dst->WrapInStatement(func_const));
 
