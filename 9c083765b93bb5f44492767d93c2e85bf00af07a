@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "19236cd8_27dfd1cf",
+        "filename": "src/writer/msl/generator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2279,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-04-16T22:25:27Z",
+      "side": 1,
+      "message": "Just to be clear, I\u0027m not saying write that we need that transform before landing this CL. Just the non-const/non-texture global variable case a TINT_UNIMPLEMENTED and we can address later.",
+      "parentUuid": "b41a3118_f6d89660",
+      "revId": "9c083765b93bb5f44492767d93c2e85bf00af07a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2fbe90c7_7195707b",
         "filename": "src/writer/msl/generator_impl_array_accessor_test.cc",
         "patchSetId": 1
