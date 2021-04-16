@@ -19,7 +19,7 @@
 
 #include "src/ast/function.h"
 #include "src/program_id.h"
-#include "src/semantic/info.h"
+#include "src/sem/info.h"
 #include "src/symbol_table.h"
 #include "src/type/type_manager.h"
 

@@ -16,7 +16,7 @@
 #define SRC_SEM_EXPRESSION_H_
 
 #include "src/ast/expression.h"
-#include "src/semantic/node.h"
+#include "src/sem/node.h"
 
 namespace tint {
 

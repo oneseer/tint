@@ -15,7 +15,7 @@
 #include "gmock/gmock.h"
 #include "src/ast/call_statement.h"
 #include "src/ast/stage_decoration.h"
-#include "src/semantic/call.h"
+#include "src/sem/call.h"
 #include "src/writer/hlsl/test_helper.h"
 
 namespace tint {

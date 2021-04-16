@@ -18,7 +18,7 @@
 #include <vector>
 
 #include "src/ast/storage_class.h"
-#include "src/semantic/expression.h"
+#include "src/sem/expression.h"
 
 namespace tint {
 

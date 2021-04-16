@@ -19,7 +19,7 @@
 #include <vector>
 
 #include "src/ast/variable.h"
-#include "src/semantic/call_target.h"
+#include "src/sem/call_target.h"
 
 namespace tint {
 

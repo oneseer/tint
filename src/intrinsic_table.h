@@ -19,7 +19,7 @@
 #include <string>
 #include <vector>
 
-#include "src/semantic/intrinsic.h"
+#include "src/sem/intrinsic.h"
 
 namespace tint {
 

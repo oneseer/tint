@@ -21,7 +21,7 @@
 #include <vector>
 
 #include "src/ast/storage_class.h"
-#include "src/semantic/node.h"
+#include "src/sem/node.h"
 
 namespace tint {
 

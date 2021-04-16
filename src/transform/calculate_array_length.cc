@@ -19,10 +19,10 @@
 
 #include "src/ast/call_statement.h"
 #include "src/program_builder.h"
-#include "src/semantic/call.h"
-#include "src/semantic/statement.h"
-#include "src/semantic/struct.h"
-#include "src/semantic/variable.h"
+#include "src/sem/call.h"
+#include "src/sem/statement.h"
+#include "src/sem/struct.h"
+#include "src/sem/variable.h"
 #include "src/utils/get_or_create.h"
 #include "src/utils/hash.h"
 

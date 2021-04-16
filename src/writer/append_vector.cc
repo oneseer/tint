@@ -16,7 +16,7 @@
 
 #include <utility>
 
-#include "src/semantic/expression.h"
+#include "src/sem/expression.h"
 
 namespace tint {
 namespace writer {

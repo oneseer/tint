@@ -12,18 +12,15 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-#include "src/semantic/info.h"
+#include "src/sem/array.h"
+
+TINT_INSTANTIATE_TYPEINFO(tint::sem::Array);
 
 namespace tint {
 namespace sem {
 
-Info::Info() = default;
-
-Info::Info(Info&&) = default;
-
-Info::~Info() = default;
-
-Info& Info::operator=(Info&&) = default;
+Array::Array(type::Array* type, uint32_t align, uint32_t size, uint32_t stride)
+    : type_(type), align_(align), size_(size), stride_(stride) {}
 
 }  // namespace sem
 }  // namespace tint

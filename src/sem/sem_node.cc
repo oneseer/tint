@@ -12,28 +12,14 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-#include <algorithm>
+#include "src/sem/node.h"
 
-#include "src/ast/block_statement.h"
-#include "src/debug.h"
-#include "src/semantic/statement.h"
-
-TINT_INSTANTIATE_TYPEINFO(tint::sem::Statement);
+TINT_INSTANTIATE_TYPEINFO(tint::sem::Node);
 
 namespace tint {
 namespace sem {
 
-Statement::Statement(const ast::Statement* declaration,
-                     const ast::BlockStatement* block)
-    : declaration_(declaration), block_(block) {
-#ifndef NDEBUG
-  if (block) {
-    auto& stmts = block->statements();
-    TINT_ASSERT(std::find(stmts.begin(), stmts.end(), declaration) !=
-                stmts.end());
-  }
-#endif  //  NDEBUG
-}
+Node::~Node() = default;
 
 }  // namespace sem
 }  // namespace tint

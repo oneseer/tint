@@ -12,15 +12,28 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-#include "src/semantic/array.h"
+#include <algorithm>
 
-TINT_INSTANTIATE_TYPEINFO(tint::sem::Array);
+#include "src/ast/block_statement.h"
+#include "src/debug.h"
+#include "src/sem/statement.h"
+
+TINT_INSTANTIATE_TYPEINFO(tint::sem::Statement);
 
 namespace tint {
 namespace sem {
 
-Array::Array(type::Array* type, uint32_t align, uint32_t size, uint32_t stride)
-    : type_(type), align_(align), size_(size), stride_(stride) {}
+Statement::Statement(const ast::Statement* declaration,
+                     const ast::BlockStatement* block)
+    : declaration_(declaration), block_(block) {
+#ifndef NDEBUG
+  if (block) {
+    auto& stmts = block->statements();
+    TINT_ASSERT(std::find(stmts.begin(), stmts.end(), declaration) !=
+                stmts.end());
+  }
+#endif  //  NDEBUG
+}
 
 }  // namespace sem
 }  // namespace tint

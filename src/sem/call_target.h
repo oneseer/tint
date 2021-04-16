@@ -17,7 +17,7 @@
 
 #include <vector>
 
-#include "src/semantic/node.h"
+#include "src/sem/node.h"
 #include "src/type/sampler_type.h"
 
 namespace tint {

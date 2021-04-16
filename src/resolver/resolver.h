@@ -24,7 +24,7 @@
 #include "src/intrinsic_table.h"
 #include "src/program_builder.h"
 #include "src/scope_stack.h"
-#include "src/semantic/struct.h"
+#include "src/sem/struct.h"
 #include "src/utils/unique_vector.h"
 
 namespace tint {

@@ -18,8 +18,8 @@
 #include <unordered_map>
 
 #include "src/debug.h"
-#include "src/semantic/node.h"
-#include "src/semantic/type_mappings.h"
+#include "src/sem/node.h"
+#include "src/sem/type_mappings.h"
 
 namespace tint {
 namespace sem {

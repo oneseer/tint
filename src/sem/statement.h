@@ -15,7 +15,7 @@
 #ifndef SRC_SEM_STATEMENT_H_
 #define SRC_SEM_STATEMENT_H_
 
-#include "src/semantic/node.h"
+#include "src/sem/node.h"
 
 namespace tint {
 

@@ -12,10 +12,10 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-#include "src/semantic/function.h"
+#include "src/sem/function.h"
 
 #include "src/ast/function.h"
-#include "src/semantic/variable.h"
+#include "src/sem/variable.h"
 #include "src/type/depth_texture_type.h"
 #include "src/type/multisampled_texture_type.h"
 #include "src/type/sampled_texture_type.h"

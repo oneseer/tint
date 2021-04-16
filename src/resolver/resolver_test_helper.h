@@ -21,9 +21,9 @@
 #include "gtest/gtest.h"
 #include "src/program_builder.h"
 #include "src/resolver/resolver.h"
-#include "src/semantic/expression.h"
-#include "src/semantic/statement.h"
-#include "src/semantic/variable.h"
+#include "src/sem/expression.h"
+#include "src/sem/statement.h"
+#include "src/sem/variable.h"
 
 namespace tint {
 namespace resolver {

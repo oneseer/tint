@@ -17,7 +17,7 @@
 #include "src/reader/spirv/function.h"
 #include "src/reader/spirv/parser_impl_test_helper.h"
 #include "src/reader/spirv/spirv_tools_helpers_test.h"
-#include "src/semantic/call.h"
+#include "src/sem/call.h"
 
 namespace tint {
 namespace reader {

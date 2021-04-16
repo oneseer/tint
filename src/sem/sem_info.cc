@@ -12,14 +12,18 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-#include "src/semantic/node.h"
-
-TINT_INSTANTIATE_TYPEINFO(tint::sem::Node);
+#include "src/sem/info.h"
 
 namespace tint {
 namespace sem {
 
-Node::~Node() = default;
+Info::Info() = default;
+
+Info::Info(Info&&) = default;
+
+Info::~Info() = default;
+
+Info& Info::operator=(Info&&) = default;
 
 }  // namespace sem
 }  // namespace tint

@@ -19,8 +19,8 @@
 #include <utility>
 
 #include "src/program_builder.h"
-#include "src/semantic/call.h"
-#include "src/semantic/member_accessor_expression.h"
+#include "src/sem/call.h"
+#include "src/sem/member_accessor_expression.h"
 
 TINT_INSTANTIATE_TYPEINFO(tint::transform::Renamer::Data);
 

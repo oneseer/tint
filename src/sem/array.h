@@ -17,7 +17,7 @@
 
 #include <stdint.h>
 
-#include "src/semantic/node.h"
+#include "src/sem/node.h"
 
 namespace tint {
 

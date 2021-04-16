@@ -15,8 +15,8 @@
 #ifndef SRC_SEM_CALL_H_
 #define SRC_SEM_CALL_H_
 
-#include "src/semantic/expression.h"
-#include "src/semantic/intrinsic.h"
+#include "src/sem/expression.h"
+#include "src/sem/intrinsic.h"
 
 namespace tint {
 namespace sem {

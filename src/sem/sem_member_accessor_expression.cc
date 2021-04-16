@@ -13,7 +13,7 @@
 // limitations under the License.
 
 #include "src/ast/member_accessor_expression.h"
-#include "src/semantic/member_accessor_expression.h"
+#include "src/sem/member_accessor_expression.h"
 
 TINT_INSTANTIATE_TYPEINFO(tint::sem::MemberAccessorExpression);
 TINT_INSTANTIATE_TYPEINFO(tint::sem::StructMemberAccess);

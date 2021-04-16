@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-#include "src/semantic/call_target.h"
+#include "src/sem/call_target.h"
 
 #include "src/symbol_table.h"
 

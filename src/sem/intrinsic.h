@@ -17,7 +17,7 @@
 
 #include <string>
 
-#include "src/semantic/call_target.h"
+#include "src/sem/call_target.h"
 
 namespace tint {
 namespace sem {

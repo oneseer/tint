@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-#include "src/semantic/expression.h"
+#include "src/sem/expression.h"
 
 TINT_INSTANTIATE_TYPEINFO(tint::sem::Expression);
 
