@@ -35,6 +35,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed07bd44_2ed15ff4",
+        "filename": "src/clone_context.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-04-16T19:35:37Z",
+      "side": 1,
+      "message": "Thanks!",
+      "parentUuid": "cba6a594_8f546125",
+      "revId": "9372ce2cfa99b29a960fb3ea09f23c3037a12138",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c6770d60_0bba9448",
@@ -58,6 +76,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2aa9a2a0_a66a0ce7",
+        "filename": "src/clone_context_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-04-16T19:35:37Z",
+      "side": 1,
+      "message": "The same thing is on CloneContextTest, and that doesn\u0027t have the traits.\nI don\u0027t really think there\u0027s much room for confusion here, so I\u0027d like to keep as-is, if that\u0027s okay.",
+      "parentUuid": "c6770d60_0bba9448",
+      "range": {
+        "startLine": 100,
+        "startChar": 7,
+        "endLine": 100,
+        "endChar": 18
+      },
+      "revId": "9372ce2cfa99b29a960fb3ea09f23c3037a12138",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f0fd990c_8a384b9b",
@@ -71,6 +113,30 @@
       "writtenOn": "2021-04-16T17:54:28Z",
       "side": 1,
       "message": "I\u0027m not seeing the full picture, but why not pass an allocator to ProgramBuilder::Create instead?",
+      "range": {
+        "startLine": 191,
+        "startChar": 2,
+        "endLine": 191,
+        "endChar": 14
+      },
+      "revId": "9372ce2cfa99b29a960fb3ea09f23c3037a12138",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb9b4ef4_4d398bca",
+        "filename": "src/clone_context_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-04-16T19:35:37Z",
+      "side": 1,
+      "message": "ProgramBuilder::create() will attempt to forward to either the AST allocator or Type allocator. This test tries hard to decouple from both of these to reduce hidden complexity.",
+      "parentUuid": "f0fd990c_8a384b9b",
       "range": {
         "startLine": 191,
         "startChar": 2,
