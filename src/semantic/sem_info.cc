@@ -15,7 +15,7 @@
 #include "src/semantic/info.h"
 
 namespace tint {
-namespace semantic {
+namespace sem {
 
 Info::Info() = default;
 
@@ -25,5 +25,5 @@ Info::~Info() = default;
 
 Info& Info::operator=(Info&&) = default;
 
-}  // namespace semantic
+}  // namespace sem
 }  // namespace tint

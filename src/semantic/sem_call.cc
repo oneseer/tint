@@ -14,10 +14,10 @@
 
 #include "src/semantic/call.h"
 
-TINT_INSTANTIATE_TYPEINFO(tint::semantic::Call);
+TINT_INSTANTIATE_TYPEINFO(tint::sem::Call);
 
 namespace tint {
-namespace semantic {
+namespace sem {
 
 Call::Call(ast::Expression* declaration,
            const CallTarget* target,
@@ -26,5 +26,5 @@ Call::Call(ast::Expression* declaration,
 
 Call::~Call() = default;
 
-}  // namespace semantic
+}  // namespace sem
 }  // namespace tint

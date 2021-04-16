@@ -51,7 +51,7 @@ class FakeStmt : public ast::Statement {
   FakeStmt(ProgramID program_id, Source source)
       : ast::Statement(program_id, source) {}
   FakeStmt* Clone(CloneContext*) const override { return nullptr; }
-  void to_str(const semantic::Info&, std::ostream& out, size_t) const override {
+  void to_str(const sem::Info&, std::ostream& out, size_t) const override {
     out << "Fake";
   }
 };
@@ -61,7 +61,7 @@ class FakeExpr : public ast::Expression {
   FakeExpr(ProgramID program_id, Source source)
       : ast::Expression(program_id, source) {}
   FakeExpr* Clone(CloneContext*) const override { return nullptr; }
-  void to_str(const semantic::Info&, std::ostream&, size_t) const override {}
+  void to_str(const sem::Info&, std::ostream&, size_t) const override {}
 };
 
 TEST_F(ResolverValidationTest, Error_WithEmptySource) {

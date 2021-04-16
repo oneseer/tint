@@ -14,13 +14,13 @@
 
 #include "src/semantic/array.h"
 
-TINT_INSTANTIATE_TYPEINFO(tint::semantic::Array);
+TINT_INSTANTIATE_TYPEINFO(tint::sem::Array);
 
 namespace tint {
-namespace semantic {
+namespace sem {
 
 Array::Array(type::Array* type, uint32_t align, uint32_t size, uint32_t stride)
     : type_(type), align_(align), size_(size), stride_(stride) {}
 
-}  // namespace semantic
+}  // namespace sem
 }  // namespace tint

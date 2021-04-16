@@ -12,13 +12,13 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-#ifndef SRC_SEMANTIC_NODE_H_
-#define SRC_SEMANTIC_NODE_H_
+#ifndef SRC_SEM_NODE_H_
+#define SRC_SEM_NODE_H_
 
 #include "src/castable.h"
 
 namespace tint {
-namespace semantic {
+namespace sem {
 
 /// Node is the base class for all semantic nodes
 class Node : public Castable<Node> {
@@ -27,7 +27,7 @@ class Node : public Castable<Node> {
   ~Node() override;
 };
 
-}  // namespace semantic
+}  // namespace sem
 }  // namespace tint
 
-#endif  // SRC_SEMANTIC_NODE_H_
+#endif  // SRC_SEM_NODE_H_

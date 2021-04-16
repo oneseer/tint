@@ -17,7 +17,7 @@
 #include "gtest/gtest.h"
 
 namespace tint {
-namespace semantic {
+namespace sem {
 namespace {
 
 struct IntrinsicData {
@@ -126,5 +126,5 @@ TEST_F(IntrinsicTypeTest, ParseNoMatch) {
 }
 
 }  // namespace
-}  // namespace semantic
+}  // namespace sem
 }  // namespace tint

@@ -21,10 +21,10 @@
 #include "src/type/sampled_texture_type.h"
 #include "src/type/storage_texture_type.h"
 
-TINT_INSTANTIATE_TYPEINFO(tint::semantic::Function);
+TINT_INSTANTIATE_TYPEINFO(tint::sem::Function);
 
 namespace tint {
-namespace semantic {
+namespace sem {
 
 namespace {
 
@@ -225,5 +225,5 @@ Function::VariableBindings Function::ReferencedSampledTextureVariablesImpl(
   return ret;
 }
 
-}  // namespace semantic
+}  // namespace sem
 }  // namespace tint

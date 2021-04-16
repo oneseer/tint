@@ -44,7 +44,7 @@ namespace tint {
 namespace resolver {
 namespace {
 
-using IntrinsicType = semantic::IntrinsicType;
+using IntrinsicType = sem::IntrinsicType;
 
 using ResolverIntrinsicTest = ResolverTest;
 
@@ -1678,7 +1678,7 @@ INSTANTIATE_TEST_SUITE_P(
     testing::ValuesIn(ast::intrinsic::test::TextureOverloadCase::ValidCases()));
 
 std::string to_str(const std::string& function,
-                   const semantic::ParameterList& params) {
+                   const sem::ParameterList& params) {
   std::stringstream out;
   out << function << "(";
   bool first = true;
@@ -1686,7 +1686,7 @@ std::string to_str(const std::string& function,
     if (!first) {
       out << ", ";
     }
-    out << semantic::str(param.usage);
+    out << sem::str(param.usage);
     first = false;
   }
   out << ")";

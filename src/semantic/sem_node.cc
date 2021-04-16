@@ -14,12 +14,12 @@
 
 #include "src/semantic/node.h"
 
-TINT_INSTANTIATE_TYPEINFO(tint::semantic::Node);
+TINT_INSTANTIATE_TYPEINFO(tint::sem::Node);
 
 namespace tint {
-namespace semantic {
+namespace sem {
 
 Node::~Node() = default;
 
-}  // namespace semantic
+}  // namespace sem
 }  // namespace tint

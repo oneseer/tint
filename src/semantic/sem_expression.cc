@@ -14,10 +14,10 @@
 
 #include "src/semantic/expression.h"
 
-TINT_INSTANTIATE_TYPEINFO(tint::semantic::Expression);
+TINT_INSTANTIATE_TYPEINFO(tint::sem::Expression);
 
 namespace tint {
-namespace semantic {
+namespace sem {
 
 Expression::Expression(ast::Expression* declaration,
                        type::Type* type,
@@ -26,5 +26,5 @@ Expression::Expression(ast::Expression* declaration,
       type_(type->UnwrapIfNeeded()),
       statement_(statement) {}
 
-}  // namespace semantic
+}  // namespace sem
 }  // namespace tint

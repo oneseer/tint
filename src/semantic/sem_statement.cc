@@ -18,10 +18,10 @@
 #include "src/debug.h"
 #include "src/semantic/statement.h"
 
-TINT_INSTANTIATE_TYPEINFO(tint::semantic::Statement);
+TINT_INSTANTIATE_TYPEINFO(tint::sem::Statement);
 
 namespace tint {
-namespace semantic {
+namespace sem {
 
 Statement::Statement(const ast::Statement* declaration,
                      const ast::BlockStatement* block)
@@ -35,5 +35,5 @@ Statement::Statement(const ast::Statement* declaration,
 #endif  //  NDEBUG
 }
 
-}  // namespace semantic
+}  // namespace sem
 }  // namespace tint
