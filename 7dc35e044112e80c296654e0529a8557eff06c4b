@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "709b583a_6a09aa33",
+        "filename": "src/castable_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-04-16T08:30:11Z",
+      "side": 1,
+      "message": "This is essentially the same how TEST(CastableBase, Is) and TEST(CastableBase, As)  behaves. I tried to highlight this with the comment:\n\n  // Unlike TEST(CastableBase, Is), we\u0027re dynamically querying [A -\u003e B] without\n  // going via CastableBase.",
+      "range": {
+        "startLine": 210,
+        "startChar": 19,
+        "endLine": 210,
+        "endChar": 66
+      },
+      "revId": "7dc35e044112e80c296654e0529a8557eff06c4b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
