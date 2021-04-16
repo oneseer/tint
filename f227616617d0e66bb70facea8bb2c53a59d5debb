@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe3ef4a6_2617a221",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-04-16T01:56:30Z",
+      "side": 1,
+      "message": "Hey Ben, I offer an alternative solution here: https://dawn-review.googlesource.com/c/tint/+/48020\n\nWe can talk about it in chat tomorrow.",
+      "revId": "f227616617d0e66bb70facea8bb2c53a59d5debb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
