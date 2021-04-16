@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c14977e0_c963688f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-04-16T17:54:28Z",
+      "side": 1,
+      "message": "This LGTM, just a few questions.",
+      "revId": "9372ce2cfa99b29a960fb3ea09f23c3037a12138",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cba6a594_8f546125",
+        "filename": "src/clone_context.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-04-16T17:54:28Z",
+      "side": 1,
+      "message": "Nice! I like this approach.",
+      "revId": "9372ce2cfa99b29a960fb3ea09f23c3037a12138",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6770d60_0bba9448",
+        "filename": "src/clone_context_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-04-16T17:54:28Z",
+      "side": 1,
+      "message": "Maybe \"Traits\" instead of \"Types\"? or UniqeTypeTraits?",
+      "range": {
+        "startLine": 100,
+        "startChar": 7,
+        "endLine": 100,
+        "endChar": 18
+      },
+      "revId": "9372ce2cfa99b29a960fb3ea09f23c3037a12138",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0fd990c_8a384b9b",
+        "filename": "src/clone_context_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-04-16T17:54:28Z",
+      "side": 1,
+      "message": "I\u0027m not seeing the full picture, but why not pass an allocator to ProgramBuilder::Create instead?",
+      "range": {
+        "startLine": 191,
+        "startChar": 2,
+        "endLine": 191,
+        "endChar": 14
+      },
+      "revId": "9372ce2cfa99b29a960fb3ea09f23c3037a12138",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
