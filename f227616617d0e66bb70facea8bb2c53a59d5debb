@@ -16,6 +16,24 @@
       "message": "Hey Ben, I offer an alternative solution here: https://dawn-review.googlesource.com/c/tint/+/48020\n\nWe can talk about it in chat tomorrow.",
       "revId": "f227616617d0e66bb70facea8bb2c53a59d5debb",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60aab730_d3944aa4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-04-16T08:33:56Z",
+      "side": 1,
+      "message": "I didn\u0027t do this for performance reasons.\n\nAlways upcasting to the base before calling As() or Is() means that following fast-path in detail::Is() will never trigger:\n\n  if (upcast || nocast) {\n    return true;\n  }\n\n\nAnd so the expensive TypeInfo::Is() function will always be called, even if we statically know that the cast is possible.",
+      "parentUuid": "fe3ef4a6_2617a221",
+      "revId": "f227616617d0e66bb70facea8bb2c53a59d5debb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
