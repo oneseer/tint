@@ -100,6 +100,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a78e5e2_7a12f5b5",
+        "filename": "src/clone_context_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-04-16T20:30:19Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2aa9a2a0_a66a0ce7",
+      "range": {
+        "startLine": 100,
+        "startChar": 7,
+        "endLine": 100,
+        "endChar": 18
+      },
+      "revId": "9372ce2cfa99b29a960fb3ea09f23c3037a12138",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f0fd990c_8a384b9b",
@@ -137,6 +161,30 @@
       "side": 1,
       "message": "ProgramBuilder::create() will attempt to forward to either the AST allocator or Type allocator. This test tries hard to decouple from both of these to reduce hidden complexity.",
       "parentUuid": "f0fd990c_8a384b9b",
+      "range": {
+        "startLine": 191,
+        "startChar": 2,
+        "endLine": 191,
+        "endChar": 14
+      },
+      "revId": "9372ce2cfa99b29a960fb3ea09f23c3037a12138",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97d6bdeb_26d66dec",
+        "filename": "src/clone_context_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-04-16T20:30:19Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "cb9b4ef4_4d398bca",
       "range": {
         "startLine": 191,
         "startChar": 2,
