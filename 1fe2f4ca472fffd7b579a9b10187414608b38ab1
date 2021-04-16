@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "294d7e7e_59e13e74",
+        "filename": "src/clone_context.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-04-16T15:46:10Z",
+      "side": 1,
+      "message": "Do you envision any other classes aside from types that will derive from ShareableCloneable in the future? If not, just wondering if we could special case this check (i.e. Is\u003cType\u003e(a)) instead of introducing the ShareableCloneable construct.\n\nNot that it\u0027s a particularly heavy-weight construct. Feel free to ignore me.",
+      "revId": "1fe2f4ca472fffd7b579a9b10187414608b38ab1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
