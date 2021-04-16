@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b54bda8_d68cfccf",
+        "filename": "src/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-04-16T21:01:24Z",
+      "side": 1,
+      "message": "This reduces the copy-pasted code below. Each source set becomes a libtint_source_set instead.",
+      "revId": "bdab49b9a72c462d2ae6057adb3691e65e40bf9e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2db89eaa_180b1d2d",
+        "filename": "src/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-04-16T21:01:24Z",
+      "side": 1,
+      "message": "Renamed this so that I can create a \"libtint_all_src\" source set that depends on this one and \"libtint_sem_src\" named \"libtint_core_src\", which the other source sets below depend on.",
+      "range": {
+        "startLine": 281,
+        "startChar": 33,
+        "endLine": 281,
+        "endChar": 37
+      },
+      "revId": "bdab49b9a72c462d2ae6057adb3691e65e40bf9e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fcec5ca3_41031197",
+        "filename": "src/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 528,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-04-16T21:01:24Z",
+      "side": 1,
+      "message": "This combines the \"core\" source sets so deps below are happy.\n\nIn truth, though, I actually don\u0027t think the source sets below need to depend on this, since the actual exectuable targets already explicitly depend on \"libtint_core_src\", but I\u0027ll keep it as is for now.",
+      "revId": "bdab49b9a72c462d2ae6057adb3691e65e40bf9e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
