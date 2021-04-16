@@ -31,8 +31,17 @@ using MslBinaryTest = TestParamHelper<BinaryData>;
 TEST_P(MslBinaryTest, Emit) {
   auto params = GetParam();
 
+  auto* type = ((params.op == ast::BinaryOp::kLogicalAnd) ||
+                (params.op == ast::BinaryOp::kLogicalOr))
+                   ? static_cast<type::Type*>(ty.bool_())
+                   : static_cast<type::Type*>(ty.u32());
+
+  Global("left", type, ast::StorageClass::kPrivate);
+  Global("right", type, ast::StorageClass::kPrivate);
+
   auto* expr =
       create<ast::BinaryExpression>(params.op, Expr("left"), Expr("right"));
+  WrapInFunction(expr);
 
   GeneratorImpl& gen = Build();
 

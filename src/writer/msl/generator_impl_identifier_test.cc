@@ -22,7 +22,10 @@ namespace {
 using MslGeneratorImplTest = TestHelper;
 
 TEST_F(MslGeneratorImplTest, EmitIdentifierExpression) {
+  Global("foo", ty.i32(), ast::StorageClass::kPrivate);
+
   auto* i = Expr("foo");
+  WrapInFunction(i);
 
   GeneratorImpl& gen = Build();
 

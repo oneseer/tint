@@ -96,11 +96,14 @@ bool GeneratorImpl::Generate() {
   }
 
   for (auto* var : program_->AST().GlobalVariables()) {
-    if (!var->is_const()) {
-      continue;
-    }
-    if (!EmitProgramConstVariable(var)) {
-      return false;
+    if (var->is_const()) {
+      if (!EmitProgramConstVariable(var)) {
+        return false;
+      }
+    } else {
+      if (!EmitProgramVariable(var)) {
+        return false;
+      }
     }
   }
 
@@ -2261,6 +2264,42 @@ bool GeneratorImpl::EmitProgramConstVariable(const ast::Variable* var) {
   } else if (var->constructor() != nullptr) {
     out_ << " = ";
     if (!EmitExpression(var->constructor())) {
+      return false;
+    }
+  }
+  out_ << ";" << std::endl;
+
+  return true;
+}
+
+bool GeneratorImpl::EmitProgramVariable(const ast::Variable* var) {
+  auto* sem = program_->Sem().Get(var);
+  switch (sem->StorageClass()) {
+    case ast::StorageClass::kPrivate:
+    case ast::StorageClass::kWorkgroup:
+      break;
+    default:
+      return true;  // Handled by another code path
+  }
+
+  make_indent();
+
+  auto* type = sem->Type();
+  if (!EmitType(type, program_->Symbols().NameFor(var->symbol()))) {
+    return false;
+  }
+  if (!type->Is<type::Array>()) {
+    out_ << " " << program_->Symbols().NameFor(var->symbol());
+  }
+
+  out_ << " = ";
+
+  if (var->constructor() != nullptr) {
+    if (!EmitExpression(var->constructor())) {
+      return false;
+    }
+  } else {
+    if (!EmitZeroValue(type)) {
       return false;
     }
   }

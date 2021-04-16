@@ -598,9 +598,11 @@ bool GeneratorImpl::EmitVariable(ast::Variable* var) {
     }
   }
 
-  out_ << " " << program_->Symbols().NameFor(var->symbol()) << " : ";
-  if (!EmitType(sem->DeclaredType())) {
-    return false;
+  if (var->declared_type()) {
+    out_ << " " << program_->Symbols().NameFor(var->symbol()) << " : ";
+    if (!EmitType(var->declared_type())) {
+      return false;
+    }
   }
 
   if (var->constructor() != nullptr) {
