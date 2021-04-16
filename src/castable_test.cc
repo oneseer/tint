@@ -189,6 +189,79 @@ TEST(CastableBase, AsWithoutStaticChecks) {
             static_cast<Reptile*>(gecko.get()));
 }
 
+template <typename T, typename Child = T>
+struct RootClassOf;
+
+template <typename Child>
+struct RootClassOf<CastableBase, Child> {
+  using Type = Child;
+};
+
+template <typename T, typename Child>
+struct RootClassOf {
+  using Type = typename RootClassOf<typename T::TrueBase, T>::Type;
+};
+
+template <typename T>
+auto StaticCastToRootClass(T* obj) {
+  return static_cast<typename RootClassOf<T>::Type*>(obj);
+}
+
+TEST(CastableBase, IsWithCastToRootClassToAvoidStaticCheckFailures) {
+  // Unlike TEST(CastableBase, Is), we're dynamically querying [A -> B] without
+  // going via CastableBase.
+  auto frog = std::make_unique<Frog>();
+  auto bear = std::make_unique<Bear>();
+  auto gecko = std::make_unique<Gecko>();
+
+  ASSERT_TRUE(Is<Animal>(StaticCastToRootClass(frog.get())));
+  ASSERT_TRUE(Is<Animal>(StaticCastToRootClass(frog.get())));
+  ASSERT_TRUE(Is<Animal>(StaticCastToRootClass(bear.get())));
+  ASSERT_TRUE(Is<Animal>(StaticCastToRootClass(gecko.get())));
+
+  ASSERT_TRUE(Is<Amphibian>(StaticCastToRootClass(frog.get())));
+  ASSERT_FALSE(Is<Amphibian>(StaticCastToRootClass(bear.get())));
+  ASSERT_FALSE(Is<Amphibian>(StaticCastToRootClass(gecko.get())));
+
+  ASSERT_FALSE(Is<Mammal>(StaticCastToRootClass(frog.get())));
+  ASSERT_TRUE(Is<Mammal>(StaticCastToRootClass(bear.get())));
+  ASSERT_FALSE(Is<Mammal>(StaticCastToRootClass(gecko.get())));
+
+  ASSERT_FALSE(Is<Reptile>(StaticCastToRootClass(frog.get())));
+  ASSERT_FALSE(Is<Reptile>(StaticCastToRootClass(bear.get())));
+  ASSERT_TRUE(Is<Reptile>(StaticCastToRootClass(gecko.get())));
+}
+
+TEST(CastableBase, AsWithCastToRootClassToAvoidStaticCheckFailures) {
+  // Unlike TEST(CastableBase, As), we're dynamically casting [A -> B] without
+  // going via CastableBase.
+  auto frog = std::make_unique<Frog>();
+  auto bear = std::make_unique<Bear>();
+  auto gecko = std::make_unique<Gecko>();
+
+  ASSERT_EQ(As<Animal>(StaticCastToRootClass(frog.get())),
+            static_cast<Animal*>(frog.get()));
+  ASSERT_EQ(As<Animal>(StaticCastToRootClass(bear.get())),
+            static_cast<Animal*>(bear.get()));
+  ASSERT_EQ(As<Animal>(StaticCastToRootClass(gecko.get())),
+            static_cast<Animal*>(gecko.get()));
+
+  ASSERT_EQ(As<Amphibian>(StaticCastToRootClass(frog.get())),
+            static_cast<Amphibian*>(frog.get()));
+  ASSERT_EQ(As<Amphibian>(StaticCastToRootClass(bear.get())), nullptr);
+  ASSERT_EQ(As<Amphibian>(StaticCastToRootClass(gecko.get())), nullptr);
+
+  ASSERT_EQ(As<Mammal>(StaticCastToRootClass(frog.get())), nullptr);
+  ASSERT_EQ(As<Mammal>(StaticCastToRootClass(bear.get())),
+            static_cast<Mammal*>(bear.get()));
+  ASSERT_EQ(As<Mammal>(StaticCastToRootClass(gecko.get())), nullptr);
+
+  ASSERT_EQ(As<Reptile>(StaticCastToRootClass(frog.get())), nullptr);
+  ASSERT_EQ(As<Reptile>(StaticCastToRootClass(bear.get())), nullptr);
+  ASSERT_EQ(As<Reptile>(StaticCastToRootClass(gecko.get())),
+            static_cast<Reptile*>(gecko.get()));
+}
+
 TEST(Castable, Is) {
   std::unique_ptr<Animal> frog = std::make_unique<Frog>();
   std::unique_ptr<Animal> bear = std::make_unique<Bear>();
