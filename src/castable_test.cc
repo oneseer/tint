@@ -189,6 +189,49 @@ TEST(CastableBase, AsWithoutStaticChecks) {
             static_cast<Reptile*>(gecko.get()));
 }
 
+template <typename T, typename Child = T>
+struct RootClassOf;
+
+template <typename Child>
+struct RootClassOf<CastableBase, Child> {
+  using Type = Child;
+};
+
+template <typename T, typename Child>
+struct RootClassOf {
+  using Type = typename RootClassOf<typename T::TrueBase, T>::Type;
+};
+
+template <typename T>
+auto StaticCastToRootClass(T* obj) {
+  return static_cast<typename RootClassOf<T>::Type*>(obj);
+}
+
+TEST(CastableBase, IsWithCastToRootClassToAvoidStaticCheckFailures) {
+  // Unlike TEST(CastableBase, Is), we're dynamically querying [A -> B] without
+  // going via CastableBase.
+  auto frog = std::make_unique<Frog>();
+  auto bear = std::make_unique<Bear>();
+  auto gecko = std::make_unique<Gecko>();
+
+  ASSERT_TRUE(Is<Animal>(StaticCastToRootClass(frog.get())));
+  ASSERT_TRUE(Is<Animal>(StaticCastToRootClass(frog.get())));
+  ASSERT_TRUE(Is<Animal>(StaticCastToRootClass(bear.get())));
+  ASSERT_TRUE(Is<Animal>(StaticCastToRootClass(gecko.get())));
+
+  ASSERT_TRUE(Is<Amphibian>(StaticCastToRootClass(frog.get())));
+  ASSERT_FALSE(Is<Amphibian>(StaticCastToRootClass(bear.get())));
+  ASSERT_FALSE(Is<Amphibian>(StaticCastToRootClass(gecko.get())));
+
+  ASSERT_FALSE(Is<Mammal>(StaticCastToRootClass(frog.get())));
+  ASSERT_TRUE(Is<Mammal>(StaticCastToRootClass(bear.get())));
+  ASSERT_FALSE(Is<Mammal>(StaticCastToRootClass(gecko.get())));
+
+  ASSERT_FALSE(Is<Reptile>(StaticCastToRootClass(frog.get())));
+  ASSERT_FALSE(Is<Reptile>(StaticCastToRootClass(bear.get())));
+  ASSERT_TRUE(Is<Reptile>(StaticCastToRootClass(gecko.get())));
+}
+
 TEST(Castable, Is) {
   std::unique_ptr<Animal> frog = std::make_unique<Frog>();
   std::unique_ptr<Animal> bear = std::make_unique<Bear>();
