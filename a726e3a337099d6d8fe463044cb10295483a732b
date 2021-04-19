@@ -34,6 +34,23 @@
       "parentUuid": "6314e2b2_5b294b37",
       "revId": "a726e3a337099d6d8fe463044cb10295483a732b",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5116153_bee9651f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-19T19:15:12Z",
+      "side": 1,
+      "message": "Now failing on unused parameters:\n\n/tmp/tint-src/src/type/external_texture_type.cc:36:62: error: unused parameter \u0027symbols\u0027 [-Werror,-Wunused-parameter]\nstd::string ExternalTexture::FriendlyName(const SymbolTable\u0026 symbols) const {",
+      "revId": "a726e3a337099d6d8fe463044cb10295483a732b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
