@@ -16,6 +16,23 @@
       "message": "Still +1 from me.",
       "revId": "5bb7a1925d95d3a2a9d84b874e813f7fefb7e224",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3eea94d7_bc18ba6a",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-04-19T15:01:48Z",
+      "side": 1,
+      "message": "Why is Array added here? I had just removed this in a recent change, since arrays should not show up as part of GlobalDeclarations (they\u0027re not user-defined types).",
+      "revId": "5bb7a1925d95d3a2a9d84b874e813f7fefb7e224",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
