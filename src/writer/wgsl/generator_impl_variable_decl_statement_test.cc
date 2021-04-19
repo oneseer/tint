@@ -23,10 +23,6 @@ namespace {
 using WgslGeneratorImplTest = TestHelper;
 
 TEST_F(WgslGeneratorImplTest, Emit_VariableDeclStatement) {
-  // Variable declarations with Function storage class don't mention their
-  // storage class.  Rely on defaulting.
-  // https://github.com/gpuweb/gpuweb/issues/654
-
   auto* var = Var("a", ty.f32(), ast::StorageClass::kFunction);
 
   auto* stmt = create<ast::VariableDeclStatement>(var);
@@ -38,6 +34,20 @@ TEST_F(WgslGeneratorImplTest, Emit_VariableDeclStatement) {
 
   ASSERT_TRUE(gen.EmitStatement(stmt)) << gen.error();
   EXPECT_EQ(gen.result(), "  var a : f32;\n");
+}
+
+TEST_F(WgslGeneratorImplTest, Emit_VariableDeclStatement_InferredType) {
+  auto* var = Var("a", nullptr, ast::StorageClass::kFunction, Expr(123));
+
+  auto* stmt = create<ast::VariableDeclStatement>(var);
+  WrapInFunction(stmt);
+
+  GeneratorImpl& gen = Build();
+
+  gen.increment_indent();
+
+  ASSERT_TRUE(gen.EmitStatement(stmt)) << gen.error();
+  EXPECT_EQ(gen.result(), "  var a = 123;\n");
 }
 
 }  // namespace
