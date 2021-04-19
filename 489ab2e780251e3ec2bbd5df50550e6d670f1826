@@ -16,6 +16,24 @@
       "message": "I like what this change does, ensuring we process all AST nodes (once). I just wish we didn\u0027t have to pepper the Resolver with Mark calls everywhere, and that there was a more automatic way of doing so. Anyway, it\u0027s something we can figure out later.\n\nLGTM except for one missing test.",
       "revId": "489ab2e780251e3ec2bbd5df50550e6d670f1826",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "732f402c_256642eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-19T18:20:08Z",
+      "side": 1,
+      "message": "I actually quite like it, as it\u0027s highlighted a bunch of things that we weren\u0027t traversing into.",
+      "parentUuid": "b2e2a39d_189c8262",
+      "revId": "489ab2e780251e3ec2bbd5df50550e6d670f1826",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
