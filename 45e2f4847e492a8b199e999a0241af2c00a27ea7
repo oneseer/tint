@@ -16,6 +16,23 @@
       "message": "Thank you!",
       "revId": "45e2f4847e492a8b199e999a0241af2c00a27ea7",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5bde8d65_cc38080a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-19T18:01:06Z",
+      "side": 1,
+      "message": "Let\u0027s play scoping whack-a-mole!\n\n/tmp/tint-src/src/clone_context_test.cc:486:15: error: declaration shadows a type alias in function \u0027tint::(anonymous namespace)::CloneContextTest_CloneWithReplaceAll_SameTypeTwice_Test::TestBody\u0027 [-Werror,-Wshadow]\n        using Node \u003d typename TestFixture::Node;",
+      "revId": "45e2f4847e492a8b199e999a0241af2c00a27ea7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
