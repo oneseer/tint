@@ -35,6 +35,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "de01d800_24a372bf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-04-19T09:43:49Z",
+      "side": 1,
+      "message": "Argh. Nasty. Done.",
+      "parentUuid": "5d2bbb38_5a29d226",
+      "revId": "9c083765b93bb5f44492767d93c2e85bf00af07a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b41a3118_f6d89660",
@@ -70,6 +88,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9385b96f_77d4e3ff",
+        "filename": "src/writer/msl/generator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2279,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-04-19T09:43:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19236cd8_27dfd1cf",
+      "revId": "9c083765b93bb5f44492767d93c2e85bf00af07a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2fbe90c7_7195707b",
@@ -83,6 +119,24 @@
       "writtenOn": "2021-04-16T22:15:47Z",
       "side": 1,
       "message": "I\u0027d keep these as function-scope in these tests for now since the MSL backend cannot yet handle module-scope private/workgroup variables (see comment above).\n\nOr make them `Const`, since I think most of these tests don\u0027t need to modify them.",
+      "revId": "9c083765b93bb5f44492767d93c2e85bf00af07a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffa4001e_99840aa4",
+        "filename": "src/writer/msl/generator_impl_array_accessor_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-04-19T09:43:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2fbe90c7_7195707b",
       "revId": "9c083765b93bb5f44492767d93c2e85bf00af07a",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -104,6 +158,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bec6fca_70fcd9a4",
+        "filename": "src/writer/msl/generator_impl_assign_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-04-19T09:43:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7b00365_3452d5bd",
+      "revId": "9c083765b93bb5f44492767d93c2e85bf00af07a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cdd0d723_622c0930",
@@ -117,6 +189,24 @@
       "writtenOn": "2021-04-16T22:15:47Z",
       "side": 1,
       "message": "Same here.",
+      "revId": "9c083765b93bb5f44492767d93c2e85bf00af07a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0275be5d_f25668e3",
+        "filename": "src/writer/msl/generator_impl_binary_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-04-19T09:43:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cdd0d723_622c0930",
       "revId": "9c083765b93bb5f44492767d93c2e85bf00af07a",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -138,6 +228,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ee9e639_bcf321c4",
+        "filename": "src/writer/msl/generator_impl_identifier_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-04-19T09:43:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9400ff8c_fd1f7c78",
+      "revId": "9c083765b93bb5f44492767d93c2e85bf00af07a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5a34791e_4f63b9b0",
@@ -151,6 +259,24 @@
       "writtenOn": "2021-04-16T22:15:47Z",
       "side": 1,
       "message": "Same here.",
+      "revId": "9c083765b93bb5f44492767d93c2e85bf00af07a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f177ffd_db53002c",
+        "filename": "src/writer/msl/generator_impl_if_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-04-19T09:43:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a34791e_4f63b9b0",
       "revId": "9c083765b93bb5f44492767d93c2e85bf00af07a",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -172,6 +298,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4eddf27d_7319d359",
+        "filename": "src/writer/msl/generator_impl_if_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-04-19T09:43:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "155ae30c_8e1e87b0",
+      "revId": "9c083765b93bb5f44492767d93c2e85bf00af07a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e4237ee9_37754def",
@@ -185,6 +329,24 @@
       "writtenOn": "2021-04-16T22:15:47Z",
       "side": 1,
       "message": "Same here.",
+      "revId": "9c083765b93bb5f44492767d93c2e85bf00af07a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4c38d5e_124bca88",
+        "filename": "src/writer/msl/generator_impl_if_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-04-19T09:43:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4237ee9_37754def",
       "revId": "9c083765b93bb5f44492767d93c2e85bf00af07a",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -206,6 +368,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5103c64_795c21ab",
+        "filename": "src/writer/msl/generator_impl_if_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-04-19T09:43:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ecd3d704_6851033d",
+      "revId": "9c083765b93bb5f44492767d93c2e85bf00af07a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "15c7d258_c4d11a82",
@@ -219,6 +399,24 @@
       "writtenOn": "2021-04-16T22:15:47Z",
       "side": 1,
       "message": "Same here.",
+      "revId": "9c083765b93bb5f44492767d93c2e85bf00af07a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30078a01_ed5ce25b",
+        "filename": "src/writer/msl/generator_impl_switch_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-04-19T09:43:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15c7d258_c4d11a82",
       "revId": "9c083765b93bb5f44492767d93c2e85bf00af07a",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -240,6 +438,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "893d9c41_69efbfaa",
+        "filename": "src/writer/msl/generator_impl_unary_op_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-04-19T09:43:49Z",
+      "side": 1,
+      "message": "Doesn\u0027t actually attempt to generate the declaration, so this is fine.",
+      "parentUuid": "824c760b_27417426",
+      "revId": "9c083765b93bb5f44492767d93c2e85bf00af07a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "339f8c90_03e40c9c",
@@ -253,6 +469,24 @@
       "writtenOn": "2021-04-16T22:15:47Z",
       "side": 1,
       "message": "Same here.",
+      "revId": "9c083765b93bb5f44492767d93c2e85bf00af07a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bca439a_d80a8297",
+        "filename": "src/writer/msl/generator_impl_variable_decl_statement_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-04-19T09:43:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "339f8c90_03e40c9c",
       "revId": "9c083765b93bb5f44492767d93c2e85bf00af07a",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -274,6 +508,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "09215b0b_c77fce99",
+        "filename": "src/writer/msl/generator_impl_variable_decl_statement_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-04-19T09:43:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "71491977_58bc0fe3",
+      "revId": "9c083765b93bb5f44492767d93c2e85bf00af07a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a6dc515e_f2609c64",
@@ -287,6 +539,24 @@
       "writtenOn": "2021-04-16T22:15:47Z",
       "side": 1,
       "message": "Avoid using input storage class for global variables, this will soon be invalid.",
+      "revId": "9c083765b93bb5f44492767d93c2e85bf00af07a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6491fda_1166f65d",
+        "filename": "src/writer/wgsl/generator_impl_call_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-04-19T09:43:49Z",
+      "side": 1,
+      "message": "Done (https://dawn-review.googlesource.com/c/tint/+/48224/1/src/writer/wgsl/generator_impl_call_test.cc)",
+      "parentUuid": "a6dc515e_f2609c64",
       "revId": "9c083765b93bb5f44492767d93c2e85bf00af07a",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -308,6 +578,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0912d15_c0408bc0",
+        "filename": "src/writer/wgsl/generator_impl_call_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-04-19T09:43:49Z",
+      "side": 1,
+      "message": "Done (https://dawn-review.googlesource.com/c/tint/+/48224/1/src/writer/wgsl/generator_impl_call_test.cc)",
+      "parentUuid": "3a876bdb_36fd1ee7",
+      "revId": "9c083765b93bb5f44492767d93c2e85bf00af07a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7989f336_3bd962e5",
@@ -321,6 +609,24 @@
       "writtenOn": "2021-04-16T22:15:47Z",
       "side": 1,
       "message": "Avoid using input storage class for global variables",
+      "revId": "9c083765b93bb5f44492767d93c2e85bf00af07a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b55e5b2e_4345c477",
+        "filename": "src/writer/wgsl/generator_impl_entry_point_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-04-19T09:43:49Z",
+      "side": 1,
+      "message": "Done (https://dawn-review.googlesource.com/c/tint/+/48224/1/src/writer/wgsl/generator_impl_entry_point_test.cc)",
+      "parentUuid": "7989f336_3bd962e5",
       "revId": "9c083765b93bb5f44492767d93c2e85bf00af07a",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -342,6 +648,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e013017_f47c2df7",
+        "filename": "src/writer/wgsl/generator_impl_entry_point_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-04-19T09:43:49Z",
+      "side": 1,
+      "message": "Done (https://dawn-review.googlesource.com/c/tint/+/48224/1/src/writer/wgsl/generator_impl_entry_point_test.cc)",
+      "parentUuid": "2777d1fa_46177682",
+      "revId": "9c083765b93bb5f44492767d93c2e85bf00af07a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "936bd448_49bd68a9",
@@ -355,6 +679,24 @@
       "writtenOn": "2021-04-16T22:15:47Z",
       "side": 1,
       "message": "Avoid using output storage class for global variables",
+      "revId": "9c083765b93bb5f44492767d93c2e85bf00af07a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6af828e6_38983ce3",
+        "filename": "src/writer/wgsl/generator_impl_entry_point_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-04-19T09:43:49Z",
+      "side": 1,
+      "message": "Done (https://dawn-review.googlesource.com/c/tint/+/48224/1/src/writer/wgsl/generator_impl_entry_point_test.cc)",
+      "parentUuid": "936bd448_49bd68a9",
       "revId": "9c083765b93bb5f44492767d93c2e85bf00af07a",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -376,6 +718,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "135eb8fc_17e3125d",
+        "filename": "src/writer/wgsl/generator_impl_global_decl_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-04-19T09:43:49Z",
+      "side": 1,
+      "message": "Done (https://dawn-review.googlesource.com/c/tint/+/48224/1/src/writer/wgsl/generator_impl_global_decl_test.cc)",
+      "parentUuid": "6ad7ca9b_13e0b28a",
+      "revId": "9c083765b93bb5f44492767d93c2e85bf00af07a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "deb6ff6b_569b60a5",
@@ -393,6 +753,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e72352f_fef4bd63",
+        "filename": "src/writer/wgsl/generator_impl_global_decl_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-04-19T09:43:49Z",
+      "side": 1,
+      "message": "Done (https://dawn-review.googlesource.com/c/tint/+/48224/1/src/writer/wgsl/generator_impl_global_decl_test.cc)",
+      "parentUuid": "deb6ff6b_569b60a5",
+      "revId": "9c083765b93bb5f44492767d93c2e85bf00af07a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3af5ba01_11e7afbf",
@@ -406,6 +784,24 @@
       "writtenOn": "2021-04-16T22:15:47Z",
       "side": 1,
       "message": "Avoid using input storage class for global variables",
+      "revId": "9c083765b93bb5f44492767d93c2e85bf00af07a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0686df94_6eea3c67",
+        "filename": "src/writer/wgsl/generator_impl_global_decl_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-04-19T09:43:49Z",
+      "side": 1,
+      "message": "Done (https://dawn-review.googlesource.com/c/tint/+/48224/1/src/writer/wgsl/generator_impl_global_decl_test.cc)",
+      "parentUuid": "3af5ba01_11e7afbf",
       "revId": "9c083765b93bb5f44492767d93c2e85bf00af07a",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e48adf62_9fb7d668",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-04-19T09:43:49Z",
+      "side": 1,
+      "message": "Thanks for the thorougher review James.\nI\u0027ve split this change up into smaller chunks, and have addressed your comments. ",
+      "revId": "11914b718151206b6c1c8faeed2f3303f42d898b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
