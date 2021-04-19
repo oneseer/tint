@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b21f233b_ae095533",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1906,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-04-19T14:15:13Z",
+      "side": 1,
+      "message": "Nit: This check is redundant, since the UniformConstant storage class is only valid for Texture and Sampler types. So this case statement could just use the default case statement below.",
+      "range": {
+        "startLine": 1904,
+        "startChar": 0,
+        "endLine": 1906,
+        "endChar": 11
+      },
+      "revId": "998dffa061484e13babac0d2a30b079fb50d7748",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
