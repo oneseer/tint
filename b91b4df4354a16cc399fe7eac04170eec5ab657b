@@ -75,6 +75,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d250d2e_92e96ff2",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-04-19T20:29:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b5e1a05_9d26b327",
+      "range": {
+        "startLine": 286,
+        "startChar": 73,
+        "endLine": 286,
+        "endChar": 74
+      },
+      "revId": "b91b4df4354a16cc399fe7eac04170eec5ab657b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f14917cd_1757e0da",
@@ -88,6 +112,24 @@
       "writtenOn": "2021-04-16T19:24:38Z",
       "side": 1,
       "message": "Nit: Where does this number come from? I don\u0027t see it in the spec, and I thought we were generally trending towards removing that section (and the error codes?), but I may be mis-remembering.",
+      "revId": "b91b4df4354a16cc399fe7eac04170eec5ab657b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "866274fa_68d2aa9b",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-04-19T20:29:39Z",
+      "side": 1,
+      "message": "It was from one of the various CTS or validation tracking spreadsheets. You are probably recalling correctly, so I have removed it.",
+      "parentUuid": "f14917cd_1757e0da",
       "revId": "b91b4df4354a16cc399fe7eac04170eec5ab657b",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -115,6 +157,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "30368b68_120b3e6f",
+        "filename": "src/resolver/type_validation_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 541,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-04-19T20:29:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0529f7d2_2186a5cf",
+      "range": {
+        "startLine": 533,
+        "startChar": 2,
+        "endLine": 541,
+        "endChar": 23
+      },
+      "revId": "b91b4df4354a16cc399fe7eac04170eec5ab657b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dbe52acf_ae4a25ad",
@@ -128,6 +194,30 @@
       "writtenOn": "2021-04-15T21:13:35Z",
       "side": 1,
       "message": "Global(\"a\",\n      create\u003ctype::MultisampledTexture\u003e(type::TextureDimension::k2d, params.type_func(ty)), \n      ast::StorageClass::kUniformConstant, \n      nullptr, \n      {\n          b-\u003ecreate\u003cast::GroupDecoration\u003e(0),\n          b-\u003ecreate\u003cast::BindingDecoration\u003e(0),\n      });",
+      "range": {
+        "startLine": 581,
+        "startChar": 0,
+        "endLine": 589,
+        "endChar": 23
+      },
+      "revId": "b91b4df4354a16cc399fe7eac04170eec5ab657b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fc1552f_0ab4a355",
+        "filename": "src/resolver/type_validation_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 589,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-04-19T20:29:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dbe52acf_ae4a25ad",
       "range": {
         "startLine": 581,
         "startChar": 0,
