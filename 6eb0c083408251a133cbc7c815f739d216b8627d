@@ -34,6 +34,24 @@
       "parentUuid": "da4d7f99_24f0461d",
       "revId": "6eb0c083408251a133cbc7c815f739d216b8627d",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2faa3802_9ca2ad68",
+        "filename": "src/clone_context_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-04-19T14:50:24Z",
+      "side": 1,
+      "message": "Ah, I\u0027m confused by my own confusion! I thought this was in a header. Need more coffee.",
+      "parentUuid": "41558832_eca29c1d",
+      "revId": "6eb0c083408251a133cbc7c815f739d216b8627d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
