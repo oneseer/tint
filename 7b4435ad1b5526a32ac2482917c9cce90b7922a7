@@ -51,6 +51,23 @@
       "parentUuid": "58e45292_8fa04ddd",
       "revId": "7b4435ad1b5526a32ac2482917c9cce90b7922a7",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d876ba89_76ea445c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-19T17:50:34Z",
+      "side": 1,
+      "message": "David is right in that we don\u0027t usually land changes unless its part of the spec, but I also understand that this is blocking some pretty important feature development.\nSo, I\u0027m willing to land this work, so long as:\n\n(a) You\u0027re okay if this gets changed or removed with little notice. Existing shaders making use of external textures should expect to break at any point.\n(b) You\u0027re okay if this code gets moved around. There\u0027s some large impending changes W.R.T types - they\u0027re being split into AST and semantic nodes. This will be happening in the next few weeks.\n",
+      "revId": "7b4435ad1b5526a32ac2482917c9cce90b7922a7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
