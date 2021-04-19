@@ -33,6 +33,24 @@
       "message": "Why is Array added here? I had just removed this in a recent change, since arrays should not show up as part of GlobalDeclarations (they\u0027re not user-defined types).",
       "revId": "5bb7a1925d95d3a2a9d84b874e813f7fefb7e224",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e14e8d84_680e5a91",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-19T16:22:22Z",
+      "side": 1,
+      "message": "They are reachable via aliases, which are user-defined types.",
+      "parentUuid": "3eea94d7_bc18ba6a",
+      "revId": "5bb7a1925d95d3a2a9d84b874e813f7fefb7e224",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
