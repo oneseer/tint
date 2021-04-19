@@ -43,6 +43,7 @@
 #include "src/sem/struct.h"
 #include "src/sem/variable.h"
 #include "src/type/access_control_type.h"
+#include "src/type/multisampled_texture_type.h"
 #include "src/utils/get_or_create.h"
 #include "src/utils/math.h"
 
@@ -367,6 +368,23 @@ bool Resolver::ValidateVariable(const ast::Variable* var) {
       return false;
     }
   }
+
+  if (auto* mst = type->UnwrapAll()->As<type::MultisampledTexture>()) {
+    if (mst->dim() != type::TextureDimension::k2d) {
+      diagnostics_.add_error("Only 2d multisampled textures are supported",
+                             var->source());
+      return false;
+    }
+
+    auto* data_type = mst->type()->UnwrapAll();
+    if (!data_type->is_numeric_scalar()) {
+      diagnostics_.add_error(
+          "texture_multisampled_2d<type>: type must be f32, i32 or u32",
+          var->source());
+      return false;
+    }
+  }
+
   return true;
 }
 
