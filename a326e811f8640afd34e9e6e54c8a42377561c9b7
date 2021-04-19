@@ -16,6 +16,24 @@
       "message": "Why is there a continue statement here and not in the else block?",
       "revId": "a326e811f8640afd34e9e6e54c8a42377561c9b7",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91da8a4c_3da3ebd9",
+        "filename": "src/reader/spirv/function_cfg_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 14368,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-04-19T17:41:29Z",
+      "side": 1,
+      "message": "Normally it would be in both. But there\u0027s a heuristic that avoids emitting a \u0027continue\u0027 statement when it\u0027s a branch to the very next block in the block order.\n\nI could see a smarter heuristic to avoid emitting it in this earlier case, but it would get more complicated.",
+      "parentUuid": "05493c51_96cfbcbc",
+      "revId": "a326e811f8640afd34e9e6e54c8a42377561c9b7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
