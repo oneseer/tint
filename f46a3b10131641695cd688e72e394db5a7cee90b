@@ -41,6 +41,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a78d896_3bf461ae",
+        "filename": "src/writer/wgsl/generator_impl_array_accessor_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-19T14:15:42Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c5b71978_75e0fd07",
+      "range": {
+        "startLine": 26,
+        "startChar": 15,
+        "endLine": 26,
+        "endChar": 28
+      },
+      "revId": "f46a3b10131641695cd688e72e394db5a7cee90b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c0a8ba4a_ae0d48d3",
@@ -64,6 +88,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "270530f4_e9db90d8",
+        "filename": "src/writer/wgsl/generator_impl_assign_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-19T14:15:42Z",
+      "side": 1,
+      "message": "Yes, they could have. There\u0027s slightly less typing with Global().\nThey just need to be reachable by the resolver.",
+      "parentUuid": "c0a8ba4a_ae0d48d3",
+      "range": {
+        "startLine": 25,
+        "startChar": 2,
+        "endLine": 25,
+        "endChar": 8
+      },
+      "revId": "f46a3b10131641695cd688e72e394db5a7cee90b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "36f65aa9_dd3a1075",
@@ -77,6 +125,30 @@
       "writtenOn": "2021-04-19T14:01:08Z",
       "side": 1,
       "message": "Should we add an overload of WrapInFunction(Type*) that does this?",
+      "range": {
+        "startLine": 41,
+        "startChar": 2,
+        "endLine": 41,
+        "endChar": 35
+      },
+      "revId": "f46a3b10131641695cd688e72e394db5a7cee90b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ff4d90d_6ac56a81",
+        "filename": "src/writer/wgsl/generator_impl_type_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-19T14:15:42Z",
+      "side": 1,
+      "message": "Probably ProgramBuilder::Alias() as that matches the automatic insertion of Func() and Structure(), but I\u0027m trying to hold back on unnecessary changes relating to types until ast::Type is done.",
+      "parentUuid": "36f65aa9_dd3a1075",
       "range": {
         "startLine": 41,
         "startChar": 2,
