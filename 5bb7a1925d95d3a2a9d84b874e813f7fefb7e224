@@ -51,6 +51,41 @@
       "parentUuid": "3eea94d7_bc18ba6a",
       "revId": "5bb7a1925d95d3a2a9d84b874e813f7fefb7e224",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21fba6b9_3f713f8f",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-04-19T17:09:34Z",
+      "side": 1,
+      "message": "Ah, okay, you also added the UnwrapAliasIfNeeded() above. I wonder if the fact that we process arrays earlier when we go through an alias vs not will pose any problems. For one thing, I see you passing in Source{} here, which isn\u0027t awesome, but we can\u0027t do better since we don\u0027t have an alias declaration ast node yet.",
+      "parentUuid": "e14e8d84_680e5a91",
+      "revId": "5bb7a1925d95d3a2a9d84b874e813f7fefb7e224",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f08ccac2_f704b617",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1951,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-04-19T17:09:34Z",
+      "side": 1,
+      "message": "Good call. Test for this?",
+      "revId": "5bb7a1925d95d3a2a9d84b874e813f7fefb7e224",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }

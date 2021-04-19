@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2e2a39d_189c8262",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-04-19T17:09:34Z",
+      "side": 1,
+      "message": "I like what this change does, ensuring we process all AST nodes (once). I just wish we didn\u0027t have to pepper the Resolver with Mark calls everywhere, and that there was a more automatic way of doing so. Anyway, it\u0027s something we can figure out later.\n\nLGTM except for one missing test.",
+      "revId": "489ab2e780251e3ec2bbd5df50550e6d670f1826",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
