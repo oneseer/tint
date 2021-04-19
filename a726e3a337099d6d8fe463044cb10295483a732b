@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6314e2b2_5b294b37",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000248
+      },
+      "writtenOn": "2021-04-19T19:00:46Z",
+      "side": 1,
+      "message": "I\u0027m not sure what Kokoro tests and couldn\u0027t easily find info. I guess I failed my first run, but I can\u0027t access the logs as a non-Googler. Could someone briefly describe to me what Kokoro is testing?",
+      "revId": "a726e3a337099d6d8fe463044cb10295483a732b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
