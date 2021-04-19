@@ -16,6 +16,41 @@
       "message": "Ben, could I get another guick review since I just removed some enums/related tests?",
       "revId": "7dee0855a33d4f7e0adcd205787ce9e5f9feea59",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ea91492_c0f2974f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-19T21:57:44Z",
+      "side": 1,
+      "message": "Still LGTM. You may wish to negotiate with Antonio what order these changes land, as he\u0027s about to move all the types into the sem namespace / directory.",
+      "revId": "7dee0855a33d4f7e0adcd205787ce9e5f9feea59",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "895eaa7a_9b875288",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-19T21:57:44Z",
+      "side": 1,
+      "message": "Please can you add the removal of these textures to the CL description? Or better yet, split this into two changes?",
+      "parentUuid": "a6d4d0d9_46668b06",
+      "revId": "7dee0855a33d4f7e0adcd205787ce9e5f9feea59",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
