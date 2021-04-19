@@ -256,7 +256,7 @@ TEST_F(BuilderTest_Type, ReturnsGeneratedMatrix) {
 }
 
 TEST_F(BuilderTest_Type, GeneratePtr) {
-  type::Pointer ptr(ty.i32(), ast::StorageClass::kOutput);
+  sem::Pointer ptr(ty.i32(), ast::StorageClass::kOutput);
 
   spirv::Builder& b = Build();
 
@@ -270,7 +270,7 @@ TEST_F(BuilderTest_Type, GeneratePtr) {
 }
 
 TEST_F(BuilderTest_Type, ReturnsGeneratedPtr) {
-  type::Pointer ptr(ty.i32(), ast::StorageClass::kOutput);
+  sem::Pointer ptr(ty.i32(), ast::StorageClass::kOutput);
 
   spirv::Builder& b = Build();
 
@@ -611,7 +611,7 @@ INSTANTIATE_TEST_SUITE_P(
         PtrData{ast::StorageClass::kFunction, SpvStorageClassFunction}));
 
 TEST_F(BuilderTest_Type, DepthTexture_Generate_2d) {
-  type::DepthTexture two_d(type::TextureDimension::k2d);
+  sem::DepthTexture two_d(sem::TextureDimension::k2d);
 
   spirv::Builder& b = Build();
 
@@ -625,7 +625,7 @@ TEST_F(BuilderTest_Type, DepthTexture_Generate_2d) {
 }
 
 TEST_F(BuilderTest_Type, DepthTexture_Generate_2dArray) {
-  type::DepthTexture two_d_array(type::TextureDimension::k2dArray);
+  sem::DepthTexture two_d_array(sem::TextureDimension::k2dArray);
 
   spirv::Builder& b = Build();
 
@@ -639,7 +639,7 @@ TEST_F(BuilderTest_Type, DepthTexture_Generate_2dArray) {
 }
 
 TEST_F(BuilderTest_Type, DepthTexture_Generate_Cube) {
-  type::DepthTexture cube(type::TextureDimension::kCube);
+  sem::DepthTexture cube(sem::TextureDimension::kCube);
 
   spirv::Builder& b = Build();
 
@@ -654,7 +654,7 @@ TEST_F(BuilderTest_Type, DepthTexture_Generate_Cube) {
 }
 
 TEST_F(BuilderTest_Type, DepthTexture_Generate_CubeArray) {
-  type::DepthTexture cube_array(type::TextureDimension::kCubeArray);
+  sem::DepthTexture cube_array(sem::TextureDimension::kCubeArray);
 
   spirv::Builder& b = Build();
 
@@ -671,7 +671,7 @@ TEST_F(BuilderTest_Type, DepthTexture_Generate_CubeArray) {
 }
 
 TEST_F(BuilderTest_Type, MultisampledTexture_Generate_2d_i32) {
-  type::MultisampledTexture ms(type::TextureDimension::k2d, ty.i32());
+  sem::MultisampledTexture ms(sem::TextureDimension::k2d, ty.i32());
 
   spirv::Builder& b = Build();
 
@@ -683,7 +683,7 @@ TEST_F(BuilderTest_Type, MultisampledTexture_Generate_2d_i32) {
 }
 
 TEST_F(BuilderTest_Type, MultisampledTexture_Generate_2d_u32) {
-  type::MultisampledTexture ms(type::TextureDimension::k2d, ty.u32());
+  sem::MultisampledTexture ms(sem::TextureDimension::k2d, ty.u32());
 
   spirv::Builder& b = Build();
 
@@ -696,7 +696,7 @@ TEST_F(BuilderTest_Type, MultisampledTexture_Generate_2d_u32) {
 }
 
 TEST_F(BuilderTest_Type, MultisampledTexture_Generate_2d_f32) {
-  type::MultisampledTexture ms(type::TextureDimension::k2d, ty.f32());
+  sem::MultisampledTexture ms(sem::TextureDimension::k2d, ty.f32());
 
   spirv::Builder& b = Build();
 
@@ -709,7 +709,7 @@ TEST_F(BuilderTest_Type, MultisampledTexture_Generate_2d_f32) {
 }
 
 TEST_F(BuilderTest_Type, SampledTexture_Generate_1d_i32) {
-  auto* s = create<type::SampledTexture>(type::TextureDimension::k1d, ty.i32());
+  auto* s = create<sem::SampledTexture>(sem::TextureDimension::k1d, ty.i32());
 
   spirv::Builder& b = Build();
 
@@ -726,7 +726,7 @@ TEST_F(BuilderTest_Type, SampledTexture_Generate_1d_i32) {
 }
 
 TEST_F(BuilderTest_Type, SampledTexture_Generate_1d_u32) {
-  auto* s = create<type::SampledTexture>(type::TextureDimension::k1d, ty.u32());
+  auto* s = create<sem::SampledTexture>(sem::TextureDimension::k1d, ty.u32());
 
   spirv::Builder& b = Build();
 
@@ -743,7 +743,7 @@ TEST_F(BuilderTest_Type, SampledTexture_Generate_1d_u32) {
 }
 
 TEST_F(BuilderTest_Type, SampledTexture_Generate_1d_f32) {
-  auto* s = create<type::SampledTexture>(type::TextureDimension::k1d, ty.f32());
+  auto* s = create<sem::SampledTexture>(sem::TextureDimension::k1d, ty.f32());
 
   spirv::Builder& b = Build();
 
@@ -760,7 +760,7 @@ TEST_F(BuilderTest_Type, SampledTexture_Generate_1d_f32) {
 }
 
 TEST_F(BuilderTest_Type, SampledTexture_Generate_2d) {
-  auto* s = create<type::SampledTexture>(type::TextureDimension::k2d, ty.f32());
+  auto* s = create<sem::SampledTexture>(sem::TextureDimension::k2d, ty.f32());
 
   spirv::Builder& b = Build();
 
@@ -774,7 +774,7 @@ TEST_F(BuilderTest_Type, SampledTexture_Generate_2d) {
 
 TEST_F(BuilderTest_Type, SampledTexture_Generate_2d_array) {
   auto* s =
-      create<type::SampledTexture>(type::TextureDimension::k2dArray, ty.f32());
+      create<sem::SampledTexture>(sem::TextureDimension::k2dArray, ty.f32());
 
   spirv::Builder& b = Build();
 
@@ -787,7 +787,7 @@ TEST_F(BuilderTest_Type, SampledTexture_Generate_2d_array) {
 }
 
 TEST_F(BuilderTest_Type, SampledTexture_Generate_3d) {
-  auto* s = create<type::SampledTexture>(type::TextureDimension::k3d, ty.f32());
+  auto* s = create<sem::SampledTexture>(sem::TextureDimension::k3d, ty.f32());
 
   spirv::Builder& b = Build();
 
@@ -800,8 +800,7 @@ TEST_F(BuilderTest_Type, SampledTexture_Generate_3d) {
 }
 
 TEST_F(BuilderTest_Type, SampledTexture_Generate_Cube) {
-  auto* s =
-      create<type::SampledTexture>(type::TextureDimension::kCube, ty.f32());
+  auto* s = create<sem::SampledTexture>(sem::TextureDimension::kCube, ty.f32());
 
   spirv::Builder& b = Build();
 
@@ -815,8 +814,8 @@ TEST_F(BuilderTest_Type, SampledTexture_Generate_Cube) {
 }
 
 TEST_F(BuilderTest_Type, SampledTexture_Generate_CubeArray) {
-  auto* s = create<type::SampledTexture>(type::TextureDimension::kCubeArray,
-                                         ty.f32());
+  auto* s =
+      create<sem::SampledTexture>(sem::TextureDimension::kCubeArray, ty.f32());
 
   spirv::Builder& b = Build();
 
@@ -833,9 +832,9 @@ TEST_F(BuilderTest_Type, SampledTexture_Generate_CubeArray) {
 
 TEST_F(BuilderTest_Type, StorageTexture_Generate_1d_R16Float) {
   auto* subtype =
-      type::StorageTexture::SubtypeFor(type::ImageFormat::kR16Float, Types());
-  auto* s = create<type::StorageTexture>(type::TextureDimension::k1d,
-                                         type::ImageFormat::kR16Float, subtype);
+      sem::StorageTexture::SubtypeFor(sem::ImageFormat::kR16Float, Types());
+  auto* s = create<sem::StorageTexture>(sem::TextureDimension::k1d,
+                                        sem::ImageFormat::kR16Float, subtype);
 
   Global("test_var", s, ast::StorageClass::kInput);
 
@@ -855,9 +854,9 @@ OpCapability StorageImageExtendedFormats
 
 TEST_F(BuilderTest_Type, StorageTexture_Generate_1d_R8SNorm) {
   auto* subtype =
-      type::StorageTexture::SubtypeFor(type::ImageFormat::kR8Snorm, Types());
-  auto* s = create<type::StorageTexture>(type::TextureDimension::k1d,
-                                         type::ImageFormat::kR8Snorm, subtype);
+      sem::StorageTexture::SubtypeFor(sem::ImageFormat::kR8Snorm, Types());
+  auto* s = create<sem::StorageTexture>(sem::TextureDimension::k1d,
+                                        sem::ImageFormat::kR8Snorm, subtype);
 
   Global("test_var", s, ast::StorageClass::kInput);
 
@@ -877,9 +876,9 @@ OpCapability StorageImageExtendedFormats
 
 TEST_F(BuilderTest_Type, StorageTexture_Generate_1d_R8UNorm) {
   auto* subtype =
-      type::StorageTexture::SubtypeFor(type::ImageFormat::kR8Unorm, Types());
-  auto* s = create<type::StorageTexture>(type::TextureDimension::k1d,
-                                         type::ImageFormat::kR8Unorm, subtype);
+      sem::StorageTexture::SubtypeFor(sem::ImageFormat::kR8Unorm, Types());
+  auto* s = create<sem::StorageTexture>(sem::TextureDimension::k1d,
+                                        sem::ImageFormat::kR8Unorm, subtype);
 
   Global("test_var", s, ast::StorageClass::kInput);
 
@@ -899,9 +898,9 @@ OpCapability StorageImageExtendedFormats
 
 TEST_F(BuilderTest_Type, StorageTexture_Generate_1d_R8Uint) {
   auto* subtype =
-      type::StorageTexture::SubtypeFor(type::ImageFormat::kR8Uint, Types());
-  auto* s = create<type::StorageTexture>(type::TextureDimension::k1d,
-                                         type::ImageFormat::kR8Uint, subtype);
+      sem::StorageTexture::SubtypeFor(sem::ImageFormat::kR8Uint, Types());
+  auto* s = create<sem::StorageTexture>(sem::TextureDimension::k1d,
+                                        sem::ImageFormat::kR8Uint, subtype);
 
   Global("test_var", s, ast::StorageClass::kInput);
 
@@ -916,9 +915,9 @@ TEST_F(BuilderTest_Type, StorageTexture_Generate_1d_R8Uint) {
 
 TEST_F(BuilderTest_Type, StorageTexture_Generate_1d_R8Sint) {
   auto* subtype =
-      type::StorageTexture::SubtypeFor(type::ImageFormat::kR8Sint, Types());
-  auto* s = create<type::StorageTexture>(type::TextureDimension::k1d,
-                                         type::ImageFormat::kR8Sint, subtype);
+      sem::StorageTexture::SubtypeFor(sem::ImageFormat::kR8Sint, Types());
+  auto* s = create<sem::StorageTexture>(sem::TextureDimension::k1d,
+                                        sem::ImageFormat::kR8Sint, subtype);
 
   Global("test_var", s, ast::StorageClass::kInput);
 
@@ -933,9 +932,9 @@ TEST_F(BuilderTest_Type, StorageTexture_Generate_1d_R8Sint) {
 
 TEST_F(BuilderTest_Type, StorageTexture_Generate_2d) {
   auto* subtype =
-      type::StorageTexture::SubtypeFor(type::ImageFormat::kR16Float, Types());
-  auto* s = create<type::StorageTexture>(type::TextureDimension::k2d,
-                                         type::ImageFormat::kR16Float, subtype);
+      sem::StorageTexture::SubtypeFor(sem::ImageFormat::kR16Float, Types());
+  auto* s = create<sem::StorageTexture>(sem::TextureDimension::k2d,
+                                        sem::ImageFormat::kR16Float, subtype);
 
   Global("test_var", s, ast::StorageClass::kInput);
 
@@ -950,9 +949,9 @@ TEST_F(BuilderTest_Type, StorageTexture_Generate_2d) {
 
 TEST_F(BuilderTest_Type, StorageTexture_Generate_2dArray) {
   auto* subtype =
-      type::StorageTexture::SubtypeFor(type::ImageFormat::kR16Float, Types());
-  auto* s = create<type::StorageTexture>(type::TextureDimension::k2dArray,
-                                         type::ImageFormat::kR16Float, subtype);
+      sem::StorageTexture::SubtypeFor(sem::ImageFormat::kR16Float, Types());
+  auto* s = create<sem::StorageTexture>(sem::TextureDimension::k2dArray,
+                                        sem::ImageFormat::kR16Float, subtype);
 
   Global("test_var", s, ast::StorageClass::kInput);
 
@@ -967,9 +966,9 @@ TEST_F(BuilderTest_Type, StorageTexture_Generate_2dArray) {
 
 TEST_F(BuilderTest_Type, StorageTexture_Generate_3d) {
   auto* subtype =
-      type::StorageTexture::SubtypeFor(type::ImageFormat::kR16Float, Types());
-  auto* s = create<type::StorageTexture>(type::TextureDimension::k3d,
-                                         type::ImageFormat::kR16Float, subtype);
+      sem::StorageTexture::SubtypeFor(sem::ImageFormat::kR16Float, Types());
+  auto* s = create<sem::StorageTexture>(sem::TextureDimension::k3d,
+                                        sem::ImageFormat::kR16Float, subtype);
 
   Global("test_var", s, ast::StorageClass::kInput);
 
@@ -985,9 +984,9 @@ TEST_F(BuilderTest_Type, StorageTexture_Generate_3d) {
 TEST_F(BuilderTest_Type,
        StorageTexture_Generate_SampledTypeFloat_Format_r32float) {
   auto* subtype =
-      type::StorageTexture::SubtypeFor(type::ImageFormat::kR32Float, Types());
-  auto* s = create<type::StorageTexture>(type::TextureDimension::k2d,
-                                         type::ImageFormat::kR32Float, subtype);
+      sem::StorageTexture::SubtypeFor(sem::ImageFormat::kR32Float, Types());
+  auto* s = create<sem::StorageTexture>(sem::TextureDimension::k2d,
+                                        sem::ImageFormat::kR32Float, subtype);
 
   Global("test_var", s, ast::StorageClass::kInput);
 
@@ -1003,9 +1002,9 @@ TEST_F(BuilderTest_Type,
 TEST_F(BuilderTest_Type,
        StorageTexture_Generate_SampledTypeSint_Format_r32sint) {
   auto* subtype =
-      type::StorageTexture::SubtypeFor(type::ImageFormat::kR32Sint, Types());
-  auto* s = create<type::StorageTexture>(type::TextureDimension::k2d,
-                                         type::ImageFormat::kR32Sint, subtype);
+      sem::StorageTexture::SubtypeFor(sem::ImageFormat::kR32Sint, Types());
+  auto* s = create<sem::StorageTexture>(sem::TextureDimension::k2d,
+                                        sem::ImageFormat::kR32Sint, subtype);
 
   Global("test_var", s, ast::StorageClass::kInput);
 
@@ -1021,9 +1020,9 @@ TEST_F(BuilderTest_Type,
 TEST_F(BuilderTest_Type,
        StorageTexture_Generate_SampledTypeUint_Format_r32uint) {
   auto* subtype =
-      type::StorageTexture::SubtypeFor(type::ImageFormat::kR32Uint, Types());
-  auto* s = create<type::StorageTexture>(type::TextureDimension::k2d,
-                                         type::ImageFormat::kR32Uint, subtype);
+      sem::StorageTexture::SubtypeFor(sem::ImageFormat::kR32Uint, Types());
+  auto* s = create<sem::StorageTexture>(sem::TextureDimension::k2d,
+                                        sem::ImageFormat::kR32Uint, subtype);
 
   Global("test_var", s, ast::StorageClass::kInput);
 
@@ -1037,7 +1036,7 @@ TEST_F(BuilderTest_Type,
 }
 
 TEST_F(BuilderTest_Type, Sampler) {
-  type::Sampler sampler(type::SamplerKind::kSampler);
+  sem::Sampler sampler(sem::SamplerKind::kSampler);
 
   spirv::Builder& b = Build();
 
@@ -1047,7 +1046,7 @@ TEST_F(BuilderTest_Type, Sampler) {
 }
 
 TEST_F(BuilderTest_Type, ComparisonSampler) {
-  type::Sampler sampler(type::SamplerKind::kComparisonSampler);
+  sem::Sampler sampler(sem::SamplerKind::kComparisonSampler);
 
   spirv::Builder& b = Build();
 
@@ -1057,8 +1056,8 @@ TEST_F(BuilderTest_Type, ComparisonSampler) {
 }
 
 TEST_F(BuilderTest_Type, Dedup_Sampler_And_ComparisonSampler) {
-  type::Sampler comp_sampler(type::SamplerKind::kComparisonSampler);
-  type::Sampler sampler(type::SamplerKind::kSampler);
+  sem::Sampler comp_sampler(sem::SamplerKind::kComparisonSampler);
+  sem::Sampler sampler(sem::SamplerKind::kSampler);
 
   spirv::Builder& b = Build();
 
