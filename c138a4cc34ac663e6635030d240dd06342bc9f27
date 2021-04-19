@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f512b40f_519aff71",
+        "filename": "src/writer/wgsl/generator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 603,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-04-19T14:03:55Z",
+      "side": 1,
+      "message": "Is this not the same as `sem-\u003eDeclaredType()`? You prefer to access this via the ast::Variable?",
+      "range": {
+        "startLine": 603,
+        "startChar": 6,
+        "endLine": 603,
+        "endChar": 26
+      },
+      "revId": "c138a4cc34ac663e6635030d240dd06342bc9f27",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
