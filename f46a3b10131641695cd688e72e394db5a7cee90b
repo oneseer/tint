@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f310d76_a305e92e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-04-19T14:01:08Z",
+      "side": 1,
+      "message": "LGTM, of course. Just a few questions, but you can land as is.",
+      "revId": "f46a3b10131641695cd688e72e394db5a7cee90b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5b71978_75e0fd07",
+        "filename": "src/writer/wgsl/generator_impl_array_accessor_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-04-19T14:01:08Z",
+      "side": 1,
+      "message": "nit: I think this should be named ArrayAccessor so that it more closely resembles the name of the AST node it creates, like most of the helper functions do.",
+      "range": {
+        "startLine": 26,
+        "startChar": 15,
+        "endLine": 26,
+        "endChar": 28
+      },
+      "revId": "f46a3b10131641695cd688e72e394db5a7cee90b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0a8ba4a_ae0d48d3",
+        "filename": "src/writer/wgsl/generator_impl_assign_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-04-19T14:01:08Z",
+      "side": 1,
+      "message": "Could these have been Var() instead?",
+      "range": {
+        "startLine": 25,
+        "startChar": 2,
+        "endLine": 25,
+        "endChar": 8
+      },
+      "revId": "f46a3b10131641695cd688e72e394db5a7cee90b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36f65aa9_dd3a1075",
+        "filename": "src/writer/wgsl/generator_impl_type_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-04-19T14:01:08Z",
+      "side": 1,
+      "message": "Should we add an overload of WrapInFunction(Type*) that does this?",
+      "range": {
+        "startLine": 41,
+        "startChar": 2,
+        "endLine": 41,
+        "endChar": 35
+      },
+      "revId": "f46a3b10131641695cd688e72e394db5a7cee90b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
