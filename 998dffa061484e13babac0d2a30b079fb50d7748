@@ -22,6 +22,30 @@
       },
       "revId": "998dffa061484e13babac0d2a30b079fb50d7748",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e9e38de_c36f06cf",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1906,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-04-19T14:23:39Z",
+      "side": 1,
+      "message": "Good spot. Grouped with kPrivate (it can\u0027t use default, as then we wouldn\u0027t emit textures or samplers!).",
+      "parentUuid": "b21f233b_ae095533",
+      "range": {
+        "startLine": 1904,
+        "startChar": 0,
+        "endLine": 1906,
+        "endChar": 11
+      },
+      "revId": "998dffa061484e13babac0d2a30b079fb50d7748",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
