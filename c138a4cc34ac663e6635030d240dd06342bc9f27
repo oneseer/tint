@@ -22,6 +22,30 @@
       },
       "revId": "c138a4cc34ac663e6635030d240dd06342bc9f27",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e21c182_97a9dc24",
+        "filename": "src/writer/wgsl/generator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 603,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-19T14:07:57Z",
+      "side": 1,
+      "message": "Yes, the WGSL writer should map to the AST as closely as possible, using semantic info if needed.",
+      "parentUuid": "f512b40f_519aff71",
+      "range": {
+        "startLine": 603,
+        "startChar": 6,
+        "endLine": 603,
+        "endChar": 26
+      },
+      "revId": "c138a4cc34ac663e6635030d240dd06342bc9f27",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
