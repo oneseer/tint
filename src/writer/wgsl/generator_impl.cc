@@ -290,12 +290,29 @@ bool GeneratorImpl::EmitFunction(ast::Function* func) {
     make_indent();
     out_ << "[[";
     if (auto* workgroup = deco->As<ast::WorkgroupDecoration>()) {
-      uint32_t x = 0;
-      uint32_t y = 0;
-      uint32_t z = 0;
-      std::tie(x, y, z) = workgroup->values();
-      out_ << "workgroup_size(" << std::to_string(x) << ", "
-           << std::to_string(y) << ", " << std::to_string(z) << ")";
+      ast::Expression* values[3];
+      std::tie(values[0], values[1], values[2]) = workgroup->values();
+      out_ << "workgroup_size(";
+      for (int i = 0; i < 3; i++) {
+        if (values[i]) {
+          if (i > 0) {
+            out_ << ", ";
+          }
+          if (auto* ident = values[i]->As<ast::IdentifierExpression>()) {
+            if (!EmitIdentifier(ident)) {
+              return false;
+            }
+          } else if (auto* scalar =
+                         values[i]->As<ast::ScalarConstructorExpression>()) {
+            if (!EmitScalarConstructor(scalar)) {
+              return false;
+            }
+          } else {
+            TINT_ICE(diagnostics_) << "Unsupported workgroup_size expression";
+          }
+        }
+      }
+      out_ << ")";
     }
     if (auto* stage = deco->As<ast::StageDecoration>()) {
       out_ << "stage(" << stage->value() << ")";

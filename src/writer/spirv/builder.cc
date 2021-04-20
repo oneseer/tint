@@ -456,14 +456,52 @@ bool Builder::GenerateExecutionModes(ast::Function* func, uint32_t id) {
         spv::Op::OpExecutionMode,
         {Operand::Int(id), Operand::Int(SpvExecutionModeOriginUpperLeft)});
   } else if (func->pipeline_stage() == ast::PipelineStage::kCompute) {
-    uint32_t x = 0;
-    uint32_t y = 0;
-    uint32_t z = 0;
-    std::tie(x, y, z) = func->workgroup_size();
-    push_execution_mode(
-        spv::Op::OpExecutionMode,
-        {Operand::Int(id), Operand::Int(SpvExecutionModeLocalSize),
-         Operand::Int(x), Operand::Int(y), Operand::Int(z)});
+    sem::WorkgroupDimension x;
+    sem::WorkgroupDimension y;
+    sem::WorkgroupDimension z;
+    std::tie(x, y, z) = builder_.Sem().Get(func)->workgroup_size();
+
+    // TODO: Generate OpSpecConstantComposite
+
+    // TODO: Handle overrides
+    // push_execution_mode(
+    //     spv::Op::OpExecutionMode,
+    //     {Operand::Int(id), Operand::Int(SpvExecutionModeLocalSize),
+    //      Operand::Int(x.value), Operand::Int(y.value),
+    //      Operand::Int(z.value)});
+
+    type::U32 u32;
+    uint32_t type_id = GenerateTypeIfNeeded(&u32);
+    if (type_id == 0) {
+      return 0;
+    }
+
+    // TODO: Can only generate one of these per module?
+
+    // TODO: use zero for defaults (iff let), to force Dawn to set them
+    // TODO: use non-spec if literal (how would you know)?
+    // TODO: Doesn't work if two different entry points with different values
+    // TODO: Otherwise, have to generate spec constants even if not expressed...
+    auto x_result = result_op();
+    auto y_result = result_op();
+    auto z_result = result_op();
+    push_type(spv::Op::OpSpecConstant,
+              {Operand::Int(type_id), x_result, Operand::Int(x.value)});
+    push_type(spv::Op::OpSpecConstant,
+              {Operand::Int(type_id), y_result, Operand::Int(y.value)});
+    push_type(spv::Op::OpSpecConstant,
+              {Operand::Int(type_id), z_result, Operand::Int(z.value)});
+
+    type::Vector vec3_u32(&u32, 3);
+    type_id = GenerateTypeIfNeeded(&vec3_u32);
+    if (type_id == 0) {
+      return 0;
+    }
+    auto result = result_op();
+    push_type(spv::Op::OpSpecConstantComposite,
+              {Operand::Int(type_id), result, x_result, y_result, z_result});
+    push_annot(spv::Op::OpDecorate, {result, Operand::Int(SpvDecorationBuiltIn),
+                                     Operand::Int(SpvBuiltInWorkgroupSize)});
   }
 
   auto* func_sem = builder_.Sem().Get(func);

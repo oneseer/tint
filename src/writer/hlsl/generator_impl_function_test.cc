@@ -917,6 +917,8 @@ void main() {
   Validate();
 }
 
+// TODO: Add a test for not all dims specified
+// TODO: Add a test for use of let identifiers
 TEST_F(HlslGeneratorImplTest_Function,
        Emit_Decoration_EntryPoint_Compute_WithWorkgroup) {
   Func("main", ast::VariableList{}, ty.void_(),
@@ -925,7 +927,7 @@ TEST_F(HlslGeneratorImplTest_Function,
        },
        ast::DecorationList{
            create<ast::StageDecoration>(ast::PipelineStage::kCompute),
-           create<ast::WorkgroupDecoration>(2u, 4u, 6u),
+           create<ast::WorkgroupDecoration>(Expr(2), Expr(4), Expr(6)),
        });
 
   GeneratorImpl& gen = Build();

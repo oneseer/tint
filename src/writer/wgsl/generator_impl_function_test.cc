@@ -70,12 +70,10 @@ TEST_F(WgslGeneratorImplTest, Emit_Function_WithParams) {
 
 TEST_F(WgslGeneratorImplTest, Emit_Function_WithDecoration_WorkgroupSize) {
   auto* func = Func("my_func", ast::VariableList{}, ty.void_(),
-                    ast::StatementList{
-                        create<ast::DiscardStatement>(),
-                        create<ast::ReturnStatement>(),
-                    },
+                    ast::StatementList{Return()},
                     ast::DecorationList{
-                        create<ast::WorkgroupDecoration>(2u, 4u, 6u),
+                        Stage(ast::PipelineStage::kCompute),
+                        Workgroup(2, 4, 6),
                     });
 
   GeneratorImpl& gen = Build();
@@ -83,9 +81,31 @@ TEST_F(WgslGeneratorImplTest, Emit_Function_WithDecoration_WorkgroupSize) {
   gen.increment_indent();
 
   ASSERT_TRUE(gen.EmitFunction(func));
-  EXPECT_EQ(gen.result(), R"(  [[workgroup_size(2, 4, 6)]]
+  EXPECT_EQ(gen.result(), R"(  [[stage(compute)]]
+  [[workgroup_size(2, 4, 6)]]
   fn my_func() {
-    discard;
+    return;
+  }
+)");
+}
+
+TEST_F(WgslGeneratorImplTest,
+       Emit_Function_WithDecoration_WorkgroupSize_WithIdent) {
+  auto* func = Func("my_func", ast::VariableList{}, ty.void_(),
+                    ast::StatementList{Return()},
+                    ast::DecorationList{
+                        Stage(ast::PipelineStage::kCompute),
+                        Workgroup(2, "height"),
+                    });
+
+  GeneratorImpl& gen = Build();
+
+  gen.increment_indent();
+
+  ASSERT_TRUE(gen.EmitFunction(func));
+  EXPECT_EQ(gen.result(), R"(  [[stage(compute)]]
+  [[workgroup_size(2, height)]]
+  fn my_func() {
     return;
   }
 )");
@@ -108,32 +128,6 @@ TEST_F(WgslGeneratorImplTest, Emit_Function_WithDecoration_Stage) {
 
   ASSERT_TRUE(gen.EmitFunction(func));
   EXPECT_EQ(gen.result(), R"(  [[stage(fragment)]]
-  fn my_func() {
-    discard;
-    return;
-  }
-)");
-}
-
-TEST_F(WgslGeneratorImplTest, Emit_Function_WithDecoration_Multiple) {
-  auto* func =
-      Func("my_func", ast::VariableList{}, ty.void_(),
-           ast::StatementList{
-               create<ast::DiscardStatement>(),
-               create<ast::ReturnStatement>(),
-           },
-           ast::DecorationList{
-               create<ast::StageDecoration>(ast::PipelineStage::kFragment),
-               create<ast::WorkgroupDecoration>(2u, 4u, 6u),
-           });
-
-  GeneratorImpl& gen = Build();
-
-  gen.increment_indent();
-
-  ASSERT_TRUE(gen.EmitFunction(func));
-  EXPECT_EQ(gen.result(), R"(  [[stage(fragment)]]
-  [[workgroup_size(2, 4, 6)]]
   fn my_func() {
     discard;
     return;

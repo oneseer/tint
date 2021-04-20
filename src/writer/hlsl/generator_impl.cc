@@ -1994,12 +1994,14 @@ bool GeneratorImpl::EmitEntryPointFunction(std::ostream& out,
   current_ep_sym_ = func->symbol();
 
   if (func->pipeline_stage() == ast::PipelineStage::kCompute) {
-    uint32_t x = 0;
-    uint32_t y = 0;
-    uint32_t z = 0;
-    std::tie(x, y, z) = func->workgroup_size();
-    out << "[numthreads(" << std::to_string(x) << ", " << std::to_string(y)
-        << ", " << std::to_string(z) << ")]" << std::endl;
+    sem::WorkgroupDimension x;
+    sem::WorkgroupDimension y;
+    sem::WorkgroupDimension z;
+    std::tie(x, y, z) = builder_.Sem().Get(func)->workgroup_size();
+    // TODO: Use override
+    out << "[numthreads(" << std::to_string(x.value) << ", "
+        << std::to_string(y.value) << ", " << std::to_string(z.value) << ")]"
+        << std::endl;
     make_indent(out);
   }
 

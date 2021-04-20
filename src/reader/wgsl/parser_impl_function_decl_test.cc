@@ -71,13 +71,28 @@ TEST_F(ParserImplTest, FunctionDecl_DecorationList) {
   ASSERT_EQ(decorations.size(), 1u);
   ASSERT_TRUE(decorations[0]->Is<ast::WorkgroupDecoration>());
 
-  uint32_t x = 0;
-  uint32_t y = 0;
-  uint32_t z = 0;
+  ast::Expression* x = nullptr;
+  ast::Expression* y = nullptr;
+  ast::Expression* z = nullptr;
   std::tie(x, y, z) = decorations[0]->As<ast::WorkgroupDecoration>()->values();
-  EXPECT_EQ(x, 2u);
-  EXPECT_EQ(y, 3u);
-  EXPECT_EQ(z, 4u);
+
+  ASSERT_NE(x, nullptr);
+  auto* x_scalar = x->As<ast::ScalarConstructorExpression>();
+  ASSERT_TRUE(x_scalar);
+  ASSERT_TRUE(x_scalar->literal()->Is<ast::IntLiteral>());
+  EXPECT_EQ(x_scalar->literal()->As<ast::IntLiteral>()->value_as_u32(), 2u);
+
+  ASSERT_NE(y, nullptr);
+  auto* y_scalar = y->As<ast::ScalarConstructorExpression>();
+  ASSERT_TRUE(y_scalar);
+  ASSERT_TRUE(y_scalar->literal()->Is<ast::IntLiteral>());
+  EXPECT_EQ(y_scalar->literal()->As<ast::IntLiteral>()->value_as_u32(), 3u);
+
+  ASSERT_NE(z, nullptr);
+  auto* z_scalar = z->As<ast::ScalarConstructorExpression>();
+  ASSERT_TRUE(z_scalar);
+  ASSERT_TRUE(z_scalar->literal()->Is<ast::IntLiteral>());
+  EXPECT_EQ(z_scalar->literal()->As<ast::IntLiteral>()->value_as_u32(), 4u);
 
   auto* body = f->body();
   ASSERT_EQ(body->size(), 1u);
@@ -86,7 +101,7 @@ TEST_F(ParserImplTest, FunctionDecl_DecorationList) {
 
 TEST_F(ParserImplTest, FunctionDecl_DecorationList_MultipleEntries) {
   auto p = parser(R"(
-[[workgroup_size(2, 3, 4), workgroup_size(5, 6, 7)]]
+[[workgroup_size(2, 3, 4), stage(compute)]]
 fn main() { return; })");
   auto decos = p->decoration_list();
   EXPECT_FALSE(p->has_error()) << p->error();
@@ -108,20 +123,33 @@ fn main() { return; })");
   auto& decorations = f->decorations();
   ASSERT_EQ(decorations.size(), 2u);
 
-  uint32_t x = 0;
-  uint32_t y = 0;
-  uint32_t z = 0;
+  ast::Expression* x = nullptr;
+  ast::Expression* y = nullptr;
+  ast::Expression* z = nullptr;
   ASSERT_TRUE(decorations[0]->Is<ast::WorkgroupDecoration>());
   std::tie(x, y, z) = decorations[0]->As<ast::WorkgroupDecoration>()->values();
-  EXPECT_EQ(x, 2u);
-  EXPECT_EQ(y, 3u);
-  EXPECT_EQ(z, 4u);
 
-  ASSERT_TRUE(decorations[1]->Is<ast::WorkgroupDecoration>());
-  std::tie(x, y, z) = decorations[1]->As<ast::WorkgroupDecoration>()->values();
-  EXPECT_EQ(x, 5u);
-  EXPECT_EQ(y, 6u);
-  EXPECT_EQ(z, 7u);
+  ASSERT_NE(x, nullptr);
+  auto* x_scalar = x->As<ast::ScalarConstructorExpression>();
+  ASSERT_TRUE(x_scalar);
+  ASSERT_TRUE(x_scalar->literal()->Is<ast::IntLiteral>());
+  EXPECT_EQ(x_scalar->literal()->As<ast::IntLiteral>()->value_as_u32(), 2u);
+
+  ASSERT_NE(y, nullptr);
+  auto* y_scalar = y->As<ast::ScalarConstructorExpression>();
+  ASSERT_TRUE(y_scalar);
+  ASSERT_TRUE(y_scalar->literal()->Is<ast::IntLiteral>());
+  EXPECT_EQ(y_scalar->literal()->As<ast::IntLiteral>()->value_as_u32(), 3u);
+
+  ASSERT_NE(z, nullptr);
+  auto* z_scalar = z->As<ast::ScalarConstructorExpression>();
+  ASSERT_TRUE(z_scalar);
+  ASSERT_TRUE(z_scalar->literal()->Is<ast::IntLiteral>());
+  EXPECT_EQ(z_scalar->literal()->As<ast::IntLiteral>()->value_as_u32(), 4u);
+
+  ASSERT_TRUE(decorations[1]->Is<ast::StageDecoration>());
+  EXPECT_EQ(decorations[1]->As<ast::StageDecoration>()->value(),
+            ast::PipelineStage::kCompute);
 
   auto* body = f->body();
   ASSERT_EQ(body->size(), 1u);
@@ -131,7 +159,7 @@ fn main() { return; })");
 TEST_F(ParserImplTest, FunctionDecl_DecorationList_MultipleLists) {
   auto p = parser(R"(
 [[workgroup_size(2, 3, 4)]]
-[[workgroup_size(5, 6, 7)]]
+[[stage(compute)]]
 fn main() { return; })");
   auto decorations = p->decoration_list();
   EXPECT_FALSE(p->has_error()) << p->error();
@@ -153,20 +181,32 @@ fn main() { return; })");
   auto& decos = f->decorations();
   ASSERT_EQ(decos.size(), 2u);
 
-  uint32_t x = 0;
-  uint32_t y = 0;
-  uint32_t z = 0;
+  ast::Expression* x = nullptr;
+  ast::Expression* y = nullptr;
+  ast::Expression* z = nullptr;
   ASSERT_TRUE(decos[0]->Is<ast::WorkgroupDecoration>());
   std::tie(x, y, z) = decos[0]->As<ast::WorkgroupDecoration>()->values();
-  EXPECT_EQ(x, 2u);
-  EXPECT_EQ(y, 3u);
-  EXPECT_EQ(z, 4u);
+  ASSERT_NE(x, nullptr);
+  auto* x_scalar = x->As<ast::ScalarConstructorExpression>();
+  ASSERT_TRUE(x_scalar);
+  ASSERT_TRUE(x_scalar->literal()->Is<ast::IntLiteral>());
+  EXPECT_EQ(x_scalar->literal()->As<ast::IntLiteral>()->value_as_u32(), 2u);
 
-  ASSERT_TRUE(decos[1]->Is<ast::WorkgroupDecoration>());
-  std::tie(x, y, z) = decos[1]->As<ast::WorkgroupDecoration>()->values();
-  EXPECT_EQ(x, 5u);
-  EXPECT_EQ(y, 6u);
-  EXPECT_EQ(z, 7u);
+  ASSERT_NE(y, nullptr);
+  auto* y_scalar = y->As<ast::ScalarConstructorExpression>();
+  ASSERT_TRUE(y_scalar);
+  ASSERT_TRUE(y_scalar->literal()->Is<ast::IntLiteral>());
+  EXPECT_EQ(y_scalar->literal()->As<ast::IntLiteral>()->value_as_u32(), 3u);
+
+  ASSERT_NE(z, nullptr);
+  auto* z_scalar = z->As<ast::ScalarConstructorExpression>();
+  ASSERT_TRUE(z_scalar);
+  ASSERT_TRUE(z_scalar->literal()->Is<ast::IntLiteral>());
+  EXPECT_EQ(z_scalar->literal()->As<ast::IntLiteral>()->value_as_u32(), 4u);
+
+  ASSERT_TRUE(decos[1]->Is<ast::StageDecoration>());
+  EXPECT_EQ(decos[1]->As<ast::StageDecoration>()->value(),
+            ast::PipelineStage::kCompute);
 
   auto* body = f->body();
   ASSERT_EQ(body->size(), 1u);

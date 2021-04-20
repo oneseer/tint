@@ -868,7 +868,7 @@ TEST_F(InspectorGetEntryPointTest, NonDefaultWorkgroupSize) {
   MakeEmptyBodyFunction(
       "foo", ast::DecorationList{
                  create<ast::StageDecoration>(ast::PipelineStage::kCompute),
-                 create<ast::WorkgroupDecoration>(8u, 2u, 1u),
+                 create<ast::WorkgroupDecoration>(Expr(8), Expr(2), Expr(1)),
              });
 
   Inspector& inspector = Build();
