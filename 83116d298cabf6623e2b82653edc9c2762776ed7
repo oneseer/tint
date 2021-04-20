@@ -24,6 +24,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e65c9cc9_77c0af7c",
+        "filename": "src/inspector/inspector_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2968,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-04-20T20:35:33Z",
+      "side": 0,
+      "message": "Ack",
+      "parentUuid": "195a7e2e_c50934cf",
+      "range": {
+        "startLine": 2968,
+        "startChar": 28,
+        "endLine": 2968,
+        "endChar": 53
+      },
+      "revId": "83116d298cabf6623e2b82653edc9c2762776ed7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5e45c51e_2a36a040",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-04-20T20:12:33Z",
       "side": 0,
       "message": "Should we remove these from the enum? That would prevent any more accidental usages.",
+      "range": {
+        "startLine": 2971,
+        "startChar": 46,
+        "endLine": 2971,
+        "endChar": 54
+      },
+      "revId": "83116d298cabf6623e2b82653edc9c2762776ed7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f36f385f_ba58903c",
+        "filename": "src/inspector/inspector_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2971,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-04-20T20:35:33Z",
+      "side": 0,
+      "message": "Looks like there is are Dawn-side analogues to these enums, so I would lean towards landing the spec changes first, and then having patches to remove them from Dawn and Tint.",
+      "parentUuid": "5e45c51e_2a36a040",
       "range": {
         "startLine": 2971,
         "startChar": 46,
