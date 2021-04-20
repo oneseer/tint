@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f63c10b_f193ecfc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-04-20T20:06:36Z",
+      "side": 1,
+      "message": "LGTM, not submitting though due to the Kokoro failure (compute_boids.wgsl needs an update).",
+      "revId": "f3a11650b74e7302c2f80216d89d780d2710dac8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
