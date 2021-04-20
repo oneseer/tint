@@ -2107,17 +2107,18 @@ bool GeneratorImpl::EmitStructType(const sem::StructType* str) {
 
       add_byte_offset_comment(msl_offset);
 
-      if (!EmitPackedType(mem->type(),
+      if (!EmitPackedType(mem->sem_type(),
                           program_->Symbols().NameFor(mem->symbol()))) {
         return false;
       }
     } else {
-      if (!EmitType(mem->type(), program_->Symbols().NameFor(mem->symbol()))) {
+      if (!EmitType(mem->sem_type(),
+                    program_->Symbols().NameFor(mem->symbol()))) {
         return false;
       }
     }
 
-    auto* ty = mem->type()->UnwrapAliasIfNeeded();
+    auto* ty = mem->sem_type()->UnwrapAliasIfNeeded();
 
     // Array member name will be output with the type
     if (!ty->Is<sem::ArrayType>()) {

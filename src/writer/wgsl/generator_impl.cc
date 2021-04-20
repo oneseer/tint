@@ -563,7 +563,7 @@ bool GeneratorImpl::EmitStructType(const sem::StructType* str) {
 
     make_indent();
     out_ << program_->Symbols().NameFor(mem->symbol()) << " : ";
-    if (!EmitType(mem->type())) {
+    if (!EmitType(mem->sem_type())) {
       return false;
     }
     out_ << ";" << std::endl;

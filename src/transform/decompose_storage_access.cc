@@ -443,8 +443,9 @@ struct State {
           auto* str = sem.Get(str_ty);
           for (auto* member : str->Members()) {
             auto* offset = ctx.dst->Add("offset", member->Offset());
-            Symbol load = LoadFunc(ctx, insert_after, buf_ty,
-                                   member->Declaration()->type()->UnwrapAll());
+            Symbol load =
+                LoadFunc(ctx, insert_after, buf_ty,
+                         member->Declaration()->sem_type()->UnwrapAll());
             values.emplace_back(ctx.dst->Call(load, "buffer", offset));
           }
         } else if (auto* arr_ty = el_ty->As<sem::ArrayType>()) {
@@ -514,7 +515,7 @@ struct State {
                 "value", ctx.Clone(member->Declaration()->symbol()));
             Symbol store =
                 StoreFunc(ctx, insert_after, buf_ty,
-                          member->Declaration()->type()->UnwrapAll());
+                          member->Declaration()->sem_type()->UnwrapAll());
             auto* call = ctx.dst->Call(store, "buffer", offset, access);
             body.emplace_back(ctx.dst->create<ast::CallStatement>(call));
           }
@@ -668,7 +669,7 @@ Output DecomposeStorageAccess::Run(const Program* in, const DataMap&) {
                            {
                                access.var,
                                Add(std::move(access.offset), std::move(offset)),
-                               member->Declaration()->type()->UnwrapAll(),
+                               member->Declaration()->sem_type()->UnwrapAll(),
                            });
         }
       }

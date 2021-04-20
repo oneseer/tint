@@ -556,7 +556,7 @@ void Inspector::AddEntryPointInOutVariables(
     for (auto* member : struct_ty->impl()->members()) {
       AddEntryPointInOutVariables(
           name + "." + program_->Symbols().NameFor(member->symbol()),
-          member->type(), member->decorations(), variables);
+          member->sem_type(), member->decorations(), variables);
     }
     return;
   }

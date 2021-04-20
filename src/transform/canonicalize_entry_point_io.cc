@@ -77,7 +77,7 @@ Output CanonicalizeEntryPointIO::Run(const Program* in, const DataMap&) {
             });
         new_struct_members.push_back(
             ctx.dst->Member(ctx.Clone(member->symbol()),
-                            ctx.Clone(member->type()), new_decorations));
+                            ctx.Clone(member->sem_type()), new_decorations));
       }
 
       // Redeclare the struct.
@@ -112,7 +112,7 @@ Output CanonicalizeEntryPointIO::Run(const Program* in, const DataMap&) {
           // Pull out all struct members and build initializer list.
           std::vector<Symbol> member_names;
           for (auto* member : struct_ty->impl()->members()) {
-            if (member->type()->UnwrapAll()->Is<sem::StructType>()) {
+            if (member->sem_type()->UnwrapAll()->Is<sem::StructType>()) {
               TINT_ICE(ctx.dst->Diagnostics()) << "nested pipeline IO struct";
             }
 
@@ -123,7 +123,7 @@ Output CanonicalizeEntryPointIO::Run(const Program* in, const DataMap&) {
                 });
             auto member_name = ctx.Clone(member->symbol());
             new_struct_members.push_back(ctx.dst->Member(
-                member_name, ctx.Clone(member->type()), new_decorations));
+                member_name, ctx.Clone(member->sem_type()), new_decorations));
             member_names.emplace_back(member_name);
           }
 
@@ -197,7 +197,7 @@ Output CanonicalizeEntryPointIO::Run(const Program* in, const DataMap&) {
       if (auto* struct_ty = ret_type->As<sem::StructType>()) {
         // Rebuild struct with only the entry point IO attributes.
         for (auto* member : struct_ty->impl()->members()) {
-          if (member->type()->UnwrapAll()->Is<sem::StructType>()) {
+          if (member->sem_type()->UnwrapAll()->Is<sem::StructType>()) {
             TINT_ICE(ctx.dst->Diagnostics()) << "nested pipeline IO struct";
           }
 
@@ -208,7 +208,7 @@ Output CanonicalizeEntryPointIO::Run(const Program* in, const DataMap&) {
               });
           new_struct_members.push_back(
               ctx.dst->Member(ctx.Clone(member->symbol()),
-                              ctx.Clone(member->type()), new_decorations));
+                              ctx.Clone(member->sem_type()), new_decorations));
         }
       } else {
         new_struct_members.push_back(

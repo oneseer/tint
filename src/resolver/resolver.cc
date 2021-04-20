@@ -127,7 +127,7 @@ bool Resolver::IsStorable(sem::Type* type) {
   }
   if (sem::StructType* str = type->As<sem::StructType>()) {
     for (const auto* member : str->impl()->members()) {
-      if (!IsStorable(member->type())) {
+      if (!IsStorable(member->sem_type())) {
         return false;
       }
     }
@@ -153,7 +153,7 @@ bool Resolver::IsHostShareable(sem::Type* type) {
   }
   if (auto* str = type->As<sem::StructType>()) {
     for (auto* member : str->impl()->members()) {
-      if (!IsHostShareable(member->type())) {
+      if (!IsHostShareable(member->sem_type())) {
         return false;
       }
     }
@@ -558,7 +558,7 @@ bool Resolver::ValidateEntryPoint(const ast::Function* func) {
       // Validate the decorations for each struct members, and also check for
       // invalid member types.
       for (auto* member : struct_ty->impl()->members()) {
-        auto* member_ty = Canonical(member->type());
+        auto* member_ty = Canonical(member->sem_type());
         if (member_ty->Is<sem::StructType>()) {
           diagnostics_.add_error(
               "entry point IO types cannot contain nested structures",
@@ -1303,7 +1303,7 @@ bool Resolver::MemberAccessor(ast::MemberAccessorExpression* expr) {
     const sem::StructMember* member = nullptr;
     for (auto* m : str->members) {
       if (m->Declaration()->symbol() == symbol) {
-        ret = m->Declaration()->type();
+        ret = m->Declaration()->sem_type();
         member = m;
         break;
       }
@@ -1999,7 +1999,7 @@ const sem::Array* Resolver::Array(sem::ArrayType* arr, const Source& source) {
 
 bool Resolver::ValidateStructure(const sem::StructType* st) {
   for (auto* member : st->impl()->members()) {
-    if (auto* r = member->type()->UnwrapAll()->As<sem::ArrayType>()) {
+    if (auto* r = member->sem_type()->UnwrapAll()->As<sem::ArrayType>()) {
       if (r->IsRuntimeArray()) {
         if (member != st->impl()->members().back()) {
           diagnostics_.add_error(
@@ -2089,9 +2089,9 @@ Resolver::StructInfo* Resolver::Structure(sem::StructType* str) {
     Mark(member);
 
     // First check the member type is legal
-    if (!IsStorable(member->type())) {
+    if (!IsStorable(member->sem_type())) {
       builder_->Diagnostics().add_error(
-          std::string(member->type()->FriendlyName(builder_->Symbols())) +
+          std::string(member->sem_type()->FriendlyName(builder_->Symbols())) +
           " cannot be used as the type of a structure member");
       return nullptr;
     }
@@ -2099,7 +2099,8 @@ Resolver::StructInfo* Resolver::Structure(sem::StructType* str) {
     uint32_t offset = struct_size;
     uint32_t align = 0;
     uint32_t size = 0;
-    if (!DefaultAlignAndSize(member->type(), align, size, member->source())) {
+    if (!DefaultAlignAndSize(member->sem_type(), align, size,
+                             member->source())) {
       return nullptr;
     }
 
@@ -2378,7 +2379,7 @@ bool Resolver::ApplyStorageClassUsageToType(ast::StorageClass sc,
     }
     info->storage_class_usage.emplace(sc);
     for (auto* member : str->impl()->members()) {
-      if (!ApplyStorageClassUsageToType(sc, member->type(), usage)) {
+      if (!ApplyStorageClassUsageToType(sc, member->sem_type(), usage)) {
         std::stringstream err;
         err << "while analysing structure member "
             << str->FriendlyName(builder_->Symbols()) << "."

@@ -32,7 +32,7 @@ TEST_F(ParserImplTest, StructBodyDecl_Parses) {
 
   const auto* mem = m.value[0];
   EXPECT_EQ(mem->symbol(), builder.Symbols().Get("a"));
-  EXPECT_EQ(mem->type(), i32);
+  EXPECT_EQ(mem->sem_type(), i32);
   EXPECT_EQ(mem->decorations().size(), 0u);
 }
 

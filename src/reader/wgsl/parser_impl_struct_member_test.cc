@@ -36,7 +36,7 @@ TEST_F(ParserImplTest, StructMember_Parses) {
   ASSERT_NE(m.value, nullptr);
 
   EXPECT_EQ(m->symbol(), builder.Symbols().Get("a"));
-  EXPECT_EQ(m->type(), i32);
+  EXPECT_EQ(m->sem_type(), i32);
   EXPECT_EQ(m->decorations().size(), 0u);
 
   ASSERT_EQ(m->source().range.begin.line, 1u);
@@ -62,7 +62,7 @@ TEST_F(ParserImplTest, StructMember_ParsesWithOffsetDecoration_DEPRECATED) {
   ASSERT_NE(m.value, nullptr);
 
   EXPECT_EQ(m->symbol(), builder.Symbols().Get("a"));
-  EXPECT_EQ(m->type(), i32);
+  EXPECT_EQ(m->sem_type(), i32);
   EXPECT_EQ(m->decorations().size(), 1u);
   EXPECT_TRUE(m->decorations()[0]->Is<ast::StructMemberOffsetDecoration>());
   EXPECT_EQ(
@@ -92,7 +92,7 @@ TEST_F(ParserImplTest, StructMember_ParsesWithAlignDecoration) {
   ASSERT_NE(m.value, nullptr);
 
   EXPECT_EQ(m->symbol(), builder.Symbols().Get("a"));
-  EXPECT_EQ(m->type(), i32);
+  EXPECT_EQ(m->sem_type(), i32);
   EXPECT_EQ(m->decorations().size(), 1u);
   EXPECT_TRUE(m->decorations()[0]->Is<ast::StructMemberAlignDecoration>());
   EXPECT_EQ(
@@ -121,7 +121,7 @@ TEST_F(ParserImplTest, StructMember_ParsesWithSizeDecoration) {
   ASSERT_NE(m.value, nullptr);
 
   EXPECT_EQ(m->symbol(), builder.Symbols().Get("a"));
-  EXPECT_EQ(m->type(), i32);
+  EXPECT_EQ(m->sem_type(), i32);
   EXPECT_EQ(m->decorations().size(), 1u);
   EXPECT_TRUE(m->decorations()[0]->Is<ast::StructMemberSizeDecoration>());
   EXPECT_EQ(m->decorations()[0]->As<ast::StructMemberSizeDecoration>()->size(),
@@ -150,7 +150,7 @@ TEST_F(ParserImplTest, StructMember_ParsesWithDecoration) {
   ASSERT_NE(m.value, nullptr);
 
   EXPECT_EQ(m->symbol(), builder.Symbols().Get("a"));
-  EXPECT_EQ(m->type(), i32);
+  EXPECT_EQ(m->sem_type(), i32);
   EXPECT_EQ(m->decorations().size(), 1u);
   EXPECT_TRUE(m->decorations()[0]->Is<ast::StructMemberSizeDecoration>());
   EXPECT_EQ(m->decorations()[0]->As<ast::StructMemberSizeDecoration>()->size(),
@@ -180,7 +180,7 @@ TEST_F(ParserImplTest, StructMember_ParsesWithMultipleDecorations) {
   ASSERT_NE(m.value, nullptr);
 
   EXPECT_EQ(m->symbol(), builder.Symbols().Get("a"));
-  EXPECT_EQ(m->type(), i32);
+  EXPECT_EQ(m->sem_type(), i32);
   EXPECT_EQ(m->decorations().size(), 2u);
   EXPECT_TRUE(m->decorations()[0]->Is<ast::StructMemberSizeDecoration>());
   EXPECT_EQ(m->decorations()[0]->As<ast::StructMemberSizeDecoration>()->size(),

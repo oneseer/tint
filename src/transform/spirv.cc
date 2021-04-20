@@ -122,7 +122,7 @@ void Spirv::HandleEntryPointIOTypes(CloneContext& ctx) const {
             });
         new_struct_members.push_back(
             ctx.dst->Member(ctx.Clone(member->symbol()),
-                            ctx.Clone(member->type()), new_decorations));
+                            ctx.Clone(member->sem_type()), new_decorations));
       }
 
       // Redeclare the struct.
@@ -275,8 +275,9 @@ Symbol Spirv::HoistToInputVariables(
   std::vector<Symbol> init_value_names;
   auto* struct_ty = ty->As<sem::StructType>();
   for (auto* member : struct_ty->impl()->members()) {
-    auto member_var = HoistToInputVariables(
-        ctx, func, member->type(), member->type(), member->decorations());
+    auto member_var =
+        HoistToInputVariables(ctx, func, member->sem_type(), member->sem_type(),
+                              member->decorations());
     init_value_names.emplace_back(member_var);
   }
 
@@ -336,7 +337,7 @@ void Spirv::HoistToOutputVariables(CloneContext& ctx,
   auto* struct_ty = ty->As<sem::StructType>();
   for (auto* member : struct_ty->impl()->members()) {
     member_accesses.push_back(ctx.Clone(member->symbol()));
-    HoistToOutputVariables(ctx, func, member->type(), member->type(),
+    HoistToOutputVariables(ctx, func, member->sem_type(), member->sem_type(),
                            member->decorations(), member_accesses, store_value,
                            stores);
     member_accesses.pop_back();

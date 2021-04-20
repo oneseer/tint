@@ -1220,7 +1220,7 @@ class ProgramBuilder {
                             sem::Type* type,
                             ast::DecorationList decorations = {}) {
     return create<ast::StructMember>(source, Sym(std::forward<NAME>(name)),
-                                     type, std::move(decorations));
+                                     nullptr, type, std::move(decorations));
   }
 
   /// Creates a ast::StructMember
@@ -1233,7 +1233,7 @@ class ProgramBuilder {
                             sem::Type* type,
                             ast::DecorationList decorations = {}) {
     return create<ast::StructMember>(source_, Sym(std::forward<NAME>(name)),
-                                     type, std::move(decorations));
+                                     nullptr, type, std::move(decorations));
   }
 
   /// Creates a ast::StructMember with the given byte offset
@@ -1244,7 +1244,7 @@ class ProgramBuilder {
   template <typename NAME>
   ast::StructMember* Member(uint32_t offset, NAME&& name, sem::Type* type) {
     return create<ast::StructMember>(
-        source_, Sym(std::forward<NAME>(name)), type,
+        source_, Sym(std::forward<NAME>(name)), nullptr, type,
         ast::DecorationList{
             create<ast::StructMemberOffsetDecoration>(offset),
         });

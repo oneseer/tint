@@ -22,6 +22,8 @@
 
 namespace tint {
 namespace ast {
+/// Forward declarations
+class Type;
 
 /// A struct member statement.
 class StructMember : public Castable<StructMember, Node> {
@@ -31,11 +33,13 @@ class StructMember : public Castable<StructMember, Node> {
   /// @param source The input source for the struct member statement
   /// @param sym The struct member symbol
   /// @param type The struct member type
+  /// @param sem_type The struct member semantic type
   /// @param decorations The struct member decorations
   StructMember(ProgramID program_id,
                const Source& source,
                const Symbol& sym,
-               sem::Type* type,
+               Type* type,
+               sem::Type* sem_type,
                DecorationList decorations);
   /// Move constructor
   StructMember(StructMember&&);
@@ -44,8 +48,13 @@ class StructMember : public Castable<StructMember, Node> {
 
   /// @returns the symbol
   const Symbol& symbol() const { return symbol_; }
-  /// @returns the type
-  sem::Type* type() const { return type_; }
+
+  // TODO(724): Remove sem_type() and replace with this
+  /// @returns the ast type
+  // ast::Type* type() const { return type_; }
+
+  /// @returns the semantic type
+  sem::Type* sem_type() const { return sem_type_; }
 
   /// @returns the decorations
   const DecorationList& decorations() const { return decorations_; }
@@ -73,7 +82,8 @@ class StructMember : public Castable<StructMember, Node> {
   StructMember(const StructMember&) = delete;
 
   Symbol const symbol_;
-  sem::Type* const type_;
+  Type* const type_;
+  sem::Type* const sem_type_;  // TODO(724): deprecated
   DecorationList const decorations_;
 };
 

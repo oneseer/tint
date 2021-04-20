@@ -61,6 +61,15 @@ struct ForHeader {
   ast::Statement* continuing = nullptr;
 };
 
+/// TODO(724): Temporary type until sem::Type* is superceded by ast::Type* in
+/// parser
+struct TypePair {
+  /// The semantic type
+  sem::Type* sem_type;
+  /// The ast type
+  ast::Type* ast_type;
+};
+
 /// ParserImpl for WGSL source data
 class ParserImpl {
   /// Failure holds enumerator values used for the constructing an Expect and
@@ -199,7 +208,7 @@ class ParserImpl {
   /// variable_ident_decl().
   struct TypedIdentifier {
     /// Parsed type.
-    sem::Type* type = nullptr;
+    TypePair type;
     /// Parsed identifier.
     std::string name;
     /// Source to the identifier.
@@ -365,12 +374,17 @@ class ParserImpl {
   Maybe<sem::Type*> type_alias();
   /// Parses a `type_decl` grammar element
   /// @returns the parsed Type or nullptr if none matched.
-  Maybe<sem::Type*> type_decl();
+  Maybe<TypePair> type_decl();
+  /// TODO(724): Temporary until type_decl() returns Maybe<ast::Type*>
+  /// @returns the parsed Type or nullptr if none matched.
+  Maybe<sem::Type*> type_decl_DEPRECATED() {
+    return to_deprecated(type_decl());
+  }
   /// Parses a `type_decl` grammar element with the given pre-parsed
   /// decorations.
   /// @param decos the list of decorations for the type.
   /// @returns the parsed Type or nullptr if none matched.
-  Maybe<sem::Type*> type_decl(ast::DecorationList& decos);
+  Maybe<TypePair> type_decl(ast::DecorationList& decos);
   /// Parses a `storage_class` grammar element, erroring on parse failure.
   /// @param use a description of what was being parsed if an error was raised.
   /// @returns the storage class or StorageClass::kNone if none matched
@@ -632,6 +646,30 @@ class ParserImpl {
   Expect<ast::Decoration*> expect_decoration();
 
  private:
+  // TODO(724): Helper to convert Maybe<TypePair> to Maybe<sem::Type*> while we
+  // convert code
+  Maybe<sem::Type*> to_deprecated(Maybe<TypePair> tp) {
+    if (tp.errored) {
+      return Failure::kErrored;
+    }
+    if (!tp.matched) {
+      return Failure::kNoMatch;
+    }
+    return tp->sem_type;
+  }
+
+  // TODO(724): Helper to convert Maybe<sem::Type*> to Maybe<TypePair> while we
+  // convert code
+  Maybe<TypePair> from_deprecated(Maybe<sem::Type*> tp) {
+    if (tp.errored) {
+      return Failure::kErrored;
+    }
+    if (!tp.matched) {
+      return Failure::kNoMatch;
+    }
+    return TypePair{tp.value, nullptr};
+  }
+
   /// ReturnType resolves to the return type for the function or lambda F.
   template <typename F>
   using ReturnType = typename std::result_of<F()>::type;

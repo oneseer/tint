@@ -2142,7 +2142,7 @@ bool GeneratorImpl::EmitZeroValue(std::ostream& out, sem::Type* type) {
         out << ", ";
       }
       first = false;
-      if (!EmitZeroValue(out, member->type())) {
+      if (!EmitZeroValue(out, member->sem_type())) {
         return false;
       }
     }
@@ -2562,12 +2562,12 @@ bool GeneratorImpl::EmitStructType(std::ostream& out,
     // TODO(dsinclair): Handle [[offset]] annotation on structs
     // https://bugs.chromium.org/p/tint/issues/detail?id=184
 
-    if (!EmitType(out, mem->type(), ast::StorageClass::kNone,
+    if (!EmitType(out, mem->sem_type(), ast::StorageClass::kNone,
                   builder_.Symbols().NameFor(mem->symbol()))) {
       return false;
     }
     // Array member name will be output with the type
-    if (!mem->type()->Is<sem::ArrayType>()) {
+    if (!mem->sem_type()->Is<sem::ArrayType>()) {
       out << " " << builder_.Symbols().NameFor(mem->symbol());
     }
 

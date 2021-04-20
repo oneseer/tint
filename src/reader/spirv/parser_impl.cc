@@ -931,8 +931,8 @@ sem::Type* ParserImpl::ConvertType(
     }
     const auto member_name = namer_.GetMemberName(type_id, member_index);
     auto* ast_struct_member = create<ast::StructMember>(
-        Source{}, builder_.Symbols().Register(member_name), ast_member_ty,
-        std::move(ast_member_decorations));
+        Source{}, builder_.Symbols().Register(member_name), nullptr,
+        ast_member_ty, std::move(ast_member_decorations));
     ast_members.push_back(ast_struct_member);
   }
   if (is_per_vertex_struct) {
@@ -1504,7 +1504,7 @@ ast::Expression* ParserImpl::MakeNullValue(sem::Type* type) {
   if (auto* struct_ty = type->As<sem::StructType>()) {
     ast::ExpressionList ast_components;
     for (auto* member : struct_ty->impl()->members()) {
-      ast_components.emplace_back(MakeNullValue(member->type()));
+      ast_components.emplace_back(MakeNullValue(member->sem_type()));
     }
     return create<ast::TypeConstructorExpression>(Source{}, original_type,
                                                   std::move(ast_components));

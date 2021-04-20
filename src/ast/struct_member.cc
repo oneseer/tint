@@ -24,13 +24,17 @@ namespace ast {
 StructMember::StructMember(ProgramID program_id,
                            const Source& source,
                            const Symbol& sym,
-                           sem::Type* type,
+                           Type* type,
+                           sem::Type* sem_type,
                            DecorationList decorations)
     : Base(program_id, source),
       symbol_(sym),
       type_(type),
+      sem_type_(sem_type),
       decorations_(std::move(decorations)) {
-  TINT_ASSERT(type);
+  // TINT_ASSERT(type); // TODO(724): Enable once ast::Type* supercedes
+  // sem::Type*
+  TINT_ASSERT(sem_type);
   TINT_ASSERT(symbol_.IsValid());
   TINT_ASSERT_PROGRAM_IDS_EQUAL_IF_VALID(symbol_, program_id);
   for (auto* deco : decorations_) {
@@ -60,8 +64,9 @@ StructMember* StructMember::Clone(CloneContext* ctx) const {
   auto src = ctx->Clone(source());
   auto sym = ctx->Clone(symbol_);
   auto* ty = ctx->Clone(type_);
+  auto* sem_ty = ctx->Clone(sem_type_);
   auto decos = ctx->Clone(decorations_);
-  return ctx->dst->create<StructMember>(src, sym, ty, decos);
+  return ctx->dst->create<StructMember>(src, sym, ty, sem_ty, decos);
 }
 
 void StructMember::to_str(const sem::Info& sem,
@@ -76,7 +81,7 @@ void StructMember::to_str(const sem::Info& sem,
     out << "]] ";
   }
 
-  out << symbol_.to_str() << ": " << type_->type_name() << "}" << std::endl;
+  out << symbol_.to_str() << ": " << sem_type_->type_name() << "}" << std::endl;
 }
 
 }  // namespace ast

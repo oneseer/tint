@@ -1253,7 +1253,7 @@ bool Builder::is_constructor_const(ast::Expression* expr, bool is_global_init) {
     } else if (auto* arr = subtype->As<sem::ArrayType>()) {
       subtype = arr->type()->UnwrapAll();
     } else if (auto* str = subtype->As<sem::StructType>()) {
-      subtype = str->impl()->members()[i]->type()->UnwrapAll();
+      subtype = str->impl()->members()[i]->sem_type()->UnwrapAll();
     }
     if (subtype != TypeOf(sc)->UnwrapAll()) {
       return false;
@@ -3216,7 +3216,7 @@ uint32_t Builder::GenerateStructMember(uint32_t struct_id,
        Operand::Int(SpvDecorationOffset), Operand::Int(sem_member->Offset())});
 
   // Infer and emit matrix layout.
-  auto* matrix_type = GetNestedMatrixType(member->type());
+  auto* matrix_type = GetNestedMatrixType(member->sem_type());
   if (matrix_type) {
     push_annot(spv::Op::OpMemberDecorate,
                {Operand::Int(struct_id), Operand::Int(idx),
@@ -3233,7 +3233,7 @@ uint32_t Builder::GenerateStructMember(uint32_t struct_id,
                 Operand::Int(effective_row_count * scalar_elem_size)});
   }
 
-  return GenerateTypeIfNeeded(member->type());
+  return GenerateTypeIfNeeded(member->sem_type());
 }
 
 bool Builder::GenerateVectorType(sem::Vector* vec, const Operand& result) {
