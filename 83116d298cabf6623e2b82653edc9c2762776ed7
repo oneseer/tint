@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "195a7e2e_c50934cf",
+        "filename": "src/inspector/inspector_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2968,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-20T20:12:33Z",
+      "side": 0,
+      "message": "There\u0027s a TODO in the spec:\n\n\u003e TODO(dneto): Eliminate the image formats that are not used in storage images\n\nGiven that these enums seem to have no use right now, do you want to draft a PR that removes these from the spec, and see what the WG thinks? I\u0027d suspect they\u0027d just accept it.",
+      "range": {
+        "startLine": 2968,
+        "startChar": 28,
+        "endLine": 2968,
+        "endChar": 53
+      },
+      "revId": "83116d298cabf6623e2b82653edc9c2762776ed7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e45c51e_2a36a040",
+        "filename": "src/inspector/inspector_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2971,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-20T20:12:33Z",
+      "side": 0,
+      "message": "Should we remove these from the enum? That would prevent any more accidental usages.",
+      "range": {
+        "startLine": 2971,
+        "startChar": 46,
+        "endLine": 2971,
+        "endChar": 54
+      },
+      "revId": "83116d298cabf6623e2b82653edc9c2762776ed7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
