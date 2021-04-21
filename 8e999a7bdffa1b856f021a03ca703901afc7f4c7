@@ -18,6 +18,23 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4d45353_1a67dc3a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-21T19:47:19Z",
+      "side": 1,
+      "message": "Yeah, I stopped short of If(), Case(), Switch() and friends, as my not-very-exciting-meeting ended ;)",
+      "revId": "8e999a7bdffa1b856f021a03ca703901afc7f4c7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "30d39463_0fbe90fe",
