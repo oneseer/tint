@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cae1cf9b_945ecabb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-04-21T21:34:16Z",
+      "side": 1,
+      "message": "If folks are going to use the spirv-reader in earnest, then the README better be up to date.",
+      "revId": "a1840567529604641040a369a2999613bf2fc135",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
