@@ -923,6 +923,70 @@ bool Resolver::Function(ast::Function* func) {
     Mark(deco);
   }
 
+  // Set work-group size defaults.
+  for (int i = 0; i < 3; i++) {
+    func_info->workgroup_size[i].value = 1;
+    func_info->workgroup_size[i].override_name = "";
+  }
+
+  if (auto* workgroup =
+          ast::GetDecoration<ast::WorkgroupDecoration>(func->decorations())) {
+    ast::Expression* values[3];
+    std::tie(values[0], values[1], values[2]) = workgroup->values();
+    for (int i = 0; i < 3; i++) {
+      if (!values[i]) {
+        continue;
+      }
+
+      Mark(values[i]);
+
+      ast::ScalarConstructorExpression* scalar = nullptr;
+      if (auto* ident = values[i]->As<ast::IdentifierExpression>()) {
+        if (!Identifier(ident)) {
+          return false;
+        }
+        VariableInfo* var;
+        variable_stack_.get(ident->symbol(), &var);
+        if (var->declaration->is_const()) {
+          // Set override name if [[constant_id()]] is present.
+          if (ast::HasDecoration<ast::ConstantIdDecoration>(
+                  var->declaration->decorations())) {
+            func_info->workgroup_size[i].override_name =
+                builder_->Symbols().NameFor(ident->symbol());
+          }
+
+          scalar = var->declaration->constructor()
+                       ->As<ast::ScalarConstructorExpression>();
+          if (!scalar) {
+            func_info->workgroup_size[i].value = 0;
+            continue;
+          }
+        }
+      } else if (values[i]->Is<ast::ScalarConstructorExpression>()) {
+        scalar = values[i]->As<ast::ScalarConstructorExpression>();
+        Mark(scalar->literal());
+      }
+
+      // Set default value for this dimension.
+      if (scalar && scalar->literal()->Is<ast::IntLiteral>()) {
+        auto* literal = scalar->literal()->As<ast::IntLiteral>();
+        if (literal->value_as_i32() < 1) {
+          diagnostics_.add_error(
+              "workgroup_size parameter must be a positive i32 value",
+              values[i]->source());
+          return false;
+        }
+        func_info->workgroup_size[i].value = literal->value_as_u32();
+      } else {
+        diagnostics_.add_error(
+            "workgroup_size parameter must be a literal i32 or an i32 "
+            "module-scope constant",
+            values[i]->source());
+        return false;
+      }
+    }
+  }
+
   if (!ValidateFunction(func, func_info)) {
     return false;
   }
@@ -2035,7 +2099,7 @@ void Resolver::CreateSemanticNodes() const {
         info->declaration, remap_vars(info->parameters),
         remap_vars(info->referenced_module_vars),
         remap_vars(info->local_referenced_module_vars), info->return_statements,
-        ancestor_entry_points[func->symbol()]);
+        ancestor_entry_points[func->symbol()], info->workgroup_size);
     func_info_to_sem_func.emplace(info, sem_func);
     sem.Add(func, sem_func);
   }

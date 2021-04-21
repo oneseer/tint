@@ -82,7 +82,7 @@ static ast::Decoration* createDecoration(const Source& source,
     case DecorationKind::kStructBlock:
       return builder.create<ast::StructBlockDecoration>(source);
     case DecorationKind::kWorkgroup:
-      return builder.create<ast::WorkgroupDecoration>(source, 1u, 1u, 1u);
+      return builder.create<ast::WorkgroupDecoration>(source, builder.Expr(1));
   }
   return nullptr;
 }
