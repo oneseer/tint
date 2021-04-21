@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef1f6a66_cb88ff76",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-21T09:44:24Z",
+      "side": 1,
+      "message": "This actually works better than I was expecting. WDYT?",
+      "revId": "fb36e73fae3aa64ee6973ceab61c17f44f6a3f01",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
