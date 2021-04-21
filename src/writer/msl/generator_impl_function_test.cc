@@ -30,7 +30,7 @@ TEST_F(MslGeneratorImplTest, Emit_Function) {
        ast::StatementList{
            create<ast::ReturnStatement>(),
        },
-       ast::DecorationList{});
+       {});
 
   GeneratorImpl& gen = Build();
 
@@ -56,7 +56,7 @@ TEST_F(MslGeneratorImplTest, Emit_Function_WithParams) {
        ast::StatementList{
            create<ast::ReturnStatement>(),
        },
-       ast::DecorationList{});
+       {});
 
   GeneratorImpl& gen = Build();
 
@@ -76,8 +76,7 @@ using namespace metal;
 TEST_F(MslGeneratorImplTest, Emit_Decoration_EntryPoint_NoReturn_Void) {
   Func("main", ast::VariableList{}, ty.void_(),
        ast::StatementList{/* no explicit return */},
-       ast::DecorationList{
-           create<ast::StageDecoration>(ast::PipelineStage::kFragment)});
+       {create<ast::StageDecoration>(ast::PipelineStage::kFragment)});
 
   GeneratorImpl& gen = Build();
 
@@ -317,8 +316,7 @@ TEST_F(MslGeneratorImplTest,
   sem::AccessControl ac(ast::AccessControl::kReadWrite, s);
 
   Global("coord", &ac, ast::StorageClass::kStorage, nullptr,
-         ast::DecorationList{create<ast::BindingDecoration>(0),
-                             create<ast::GroupDecoration>(1)});
+         {create<ast::BindingDecoration>(0), create<ast::GroupDecoration>(1)});
 
   auto* var = Var("v", ty.f32(), ast::StorageClass::kFunction,
                   MemberAccessor("coord", "b"));
@@ -328,7 +326,7 @@ TEST_F(MslGeneratorImplTest,
            create<ast::VariableDeclStatement>(var),
            create<ast::ReturnStatement>(),
        },
-       ast::DecorationList{
+       {
            create<ast::StageDecoration>(ast::PipelineStage::kFragment),
        });
 
@@ -363,8 +361,7 @@ TEST_F(MslGeneratorImplTest,
   sem::AccessControl ac(ast::AccessControl::kReadOnly, s);
 
   Global("coord", &ac, ast::StorageClass::kStorage, nullptr,
-         ast::DecorationList{create<ast::BindingDecoration>(0),
-                             create<ast::GroupDecoration>(1)});
+         {create<ast::BindingDecoration>(0), create<ast::GroupDecoration>(1)});
 
   auto* var = Var("v", ty.f32(), ast::StorageClass::kFunction,
                   MemberAccessor("coord", "b"));
@@ -374,7 +371,7 @@ TEST_F(MslGeneratorImplTest,
            create<ast::VariableDeclStatement>(var),
            create<ast::ReturnStatement>(),
        },
-       ast::DecorationList{
+       {
            create<ast::StageDecoration>(ast::PipelineStage::kFragment),
        });
 
@@ -402,13 +399,13 @@ TEST_F(
     MslGeneratorImplTest,
     Emit_Decoration_Called_By_EntryPoints_WithLocationGlobals_And_Params) {  // NOLINT
   Global("foo", ty.f32(), ast::StorageClass::kInput, nullptr,
-         ast::DecorationList{create<ast::LocationDecoration>(0)});
+         {create<ast::LocationDecoration>(0)});
 
   Global("bar", ty.f32(), ast::StorageClass::kOutput, nullptr,
-         ast::DecorationList{create<ast::LocationDecoration>(1)});
+         {create<ast::LocationDecoration>(1)});
 
   Global("val", ty.f32(), ast::StorageClass::kOutput, nullptr,
-         ast::DecorationList{create<ast::LocationDecoration>(0)});
+         {create<ast::LocationDecoration>(0)});
 
   ast::VariableList params;
   params.push_back(Param("param", ty.f32()));
@@ -418,7 +415,7 @@ TEST_F(
       create<ast::AssignmentStatement>(Expr("val"), Expr("param")),
       create<ast::ReturnStatement>(Expr("foo"))};
 
-  Func("sub_func", params, ty.f32(), body, ast::DecorationList{});
+  Func("sub_func", params, ty.f32(), body, {});
 
   body = ast::StatementList{
       create<ast::AssignmentStatement>(Expr("bar"), Call("sub_func", 1.0f)),
@@ -426,7 +423,7 @@ TEST_F(
   };
 
   Func("ep_1", ast::VariableList{}, ty.void_(), body,
-       ast::DecorationList{
+       {
            create<ast::StageDecoration>(ast::PipelineStage::kFragment),
        });
 
@@ -464,8 +461,7 @@ fragment ep_1_out ep_1(ep_1_in _tint_in [[stage_in]]) {
 TEST_F(MslGeneratorImplTest,
        Emit_Decoration_Called_By_EntryPoints_NoUsedGlobals) {
   Global("depth", ty.f32(), ast::StorageClass::kOutput, nullptr,
-         ast::DecorationList{
-             create<ast::BuiltinDecoration>(ast::Builtin::kFragDepth)});
+         {create<ast::BuiltinDecoration>(ast::Builtin::kFragDepth)});
 
   ast::VariableList params;
   params.push_back(Param("param", ty.f32()));
@@ -474,7 +470,7 @@ TEST_F(MslGeneratorImplTest,
        ast::StatementList{
            create<ast::ReturnStatement>(Expr("param")),
        },
-       ast::DecorationList{});
+       {});
 
   auto body = ast::StatementList{
       create<ast::AssignmentStatement>(Expr("depth"), Call("sub_func", 1.0f)),
@@ -482,7 +478,7 @@ TEST_F(MslGeneratorImplTest,
   };
 
   Func("ep_1", ast::VariableList{}, ty.void_(), body,
-       ast::DecorationList{
+       {
            create<ast::StageDecoration>(ast::PipelineStage::kFragment),
        });
 
@@ -514,12 +510,10 @@ TEST_F(
     MslGeneratorImplTest,
     Emit_Decoration_Called_By_EntryPoints_WithBuiltinGlobals_And_Params) {  // NOLINT
   Global("coord", ty.vec4<f32>(), ast::StorageClass::kInput, nullptr,
-         ast::DecorationList{
-             create<ast::BuiltinDecoration>(ast::Builtin::kPosition)});
+         {create<ast::BuiltinDecoration>(ast::Builtin::kPosition)});
 
   Global("depth", ty.f32(), ast::StorageClass::kOutput, nullptr,
-         ast::DecorationList{
-             create<ast::BuiltinDecoration>(ast::Builtin::kFragDepth)});
+         {create<ast::BuiltinDecoration>(ast::Builtin::kFragDepth)});
 
   ast::VariableList params;
   params.push_back(Param("param", ty.f32()));
@@ -530,7 +524,7 @@ TEST_F(
       create<ast::ReturnStatement>(Expr("param")),
   };
 
-  Func("sub_func", params, ty.f32(), body, ast::DecorationList{});
+  Func("sub_func", params, ty.f32(), body, {});
 
   body = ast::StatementList{
       create<ast::AssignmentStatement>(Expr("depth"), Call("sub_func", 1.0f)),
@@ -538,7 +532,7 @@ TEST_F(
   };
 
   Func("ep_1", ast::VariableList{}, ty.void_(), body,
-       ast::DecorationList{
+       {
            create<ast::StageDecoration>(ast::PipelineStage::kFragment),
        });
 
@@ -568,28 +562,30 @@ fragment ep_1_out ep_1(float4 coord [[position]]) {
 
 TEST_F(MslGeneratorImplTest,
        Emit_Decoration_Called_By_EntryPoint_With_Uniform) {
-  Global("coord", ty.vec4<f32>(), ast::StorageClass::kUniform, nullptr,
-         ast::DecorationList{create<ast::BindingDecoration>(0),
-                             create<ast::GroupDecoration>(1)});
+  auto* ubo_ty = Structure("UBO", {Member("coord", ty.vec4<f32>())},
+                           {create<ast::StructBlockDecoration>()});
+  auto* ubo = Global(
+      "ubo", ubo_ty, ast::StorageClass::kUniform, nullptr,
+      {create<ast::BindingDecoration>(0), create<ast::GroupDecoration>(1)});
 
-  ast::VariableList params;
-  params.push_back(Param("param", ty.f32()));
-
-  auto body = ast::StatementList{
-      create<ast::ReturnStatement>(MemberAccessor("coord", "x")),
-  };
-
-  Func("sub_func", params, ty.f32(), body, ast::DecorationList{});
+  Func("sub_func",
+       {
+           Param("param", ty.f32()),
+       },
+       ty.f32(),
+       {
+           Return(MemberAccessor(MemberAccessor(ubo, "coord"), "x")),
+       });
 
   auto* var =
       Var("v", ty.f32(), ast::StorageClass::kFunction, Call("sub_func", 1.0f));
 
-  Func("frag_main", ast::VariableList{}, ty.void_(),
-       ast::StatementList{
-           create<ast::VariableDeclStatement>(var),
-           create<ast::ReturnStatement>(),
+  Func("frag_main", {}, ty.void_(),
+       {
+           Decl(var),
+           Return(),
        },
-       ast::DecorationList{
+       {
            create<ast::StageDecoration>(ast::PipelineStage::kFragment),
        });
 
@@ -599,12 +595,16 @@ TEST_F(MslGeneratorImplTest,
   EXPECT_EQ(gen.result(), R"(#include <metal_stdlib>
 
 using namespace metal;
-float sub_func(constant float4& coord, float param) {
-  return coord.x;
+struct UBO {
+  /* 0x0000 */ packed_float4 coord;
+};
+
+float sub_func(constant UBO& ubo, float param) {
+  return ubo.coord.x;
 }
 
-fragment void frag_main(constant float4& coord [[buffer(0)]]) {
-  float v = sub_func(coord, 1.0f);
+fragment void frag_main(constant UBO& ubo [[buffer(0)]]) {
+  float v = sub_func(ubo, 1.0f);
   return;
 }
 
@@ -623,8 +623,7 @@ TEST_F(MslGeneratorImplTest,
   sem::AccessControl ac(ast::AccessControl::kReadWrite, s);
 
   Global("coord", &ac, ast::StorageClass::kStorage, nullptr,
-         ast::DecorationList{create<ast::BindingDecoration>(0),
-                             create<ast::GroupDecoration>(1)});
+         {create<ast::BindingDecoration>(0), create<ast::GroupDecoration>(1)});
 
   ast::VariableList params;
   params.push_back(Param("param", ty.f32()));
@@ -632,7 +631,7 @@ TEST_F(MslGeneratorImplTest,
   auto body = ast::StatementList{
       create<ast::ReturnStatement>(MemberAccessor("coord", "b"))};
 
-  Func("sub_func", params, ty.f32(), body, ast::DecorationList{});
+  Func("sub_func", params, ty.f32(), body, {});
 
   auto* var =
       Var("v", ty.f32(), ast::StorageClass::kFunction, Call("sub_func", 1.0f));
@@ -642,7 +641,7 @@ TEST_F(MslGeneratorImplTest,
            create<ast::VariableDeclStatement>(var),
            create<ast::ReturnStatement>(),
        },
-       ast::DecorationList{
+       {
            create<ast::StageDecoration>(ast::PipelineStage::kFragment),
        });
 
@@ -681,8 +680,7 @@ TEST_F(MslGeneratorImplTest,
   sem::AccessControl ac(ast::AccessControl::kReadOnly, s);
 
   Global("coord", &ac, ast::StorageClass::kStorage, nullptr,
-         ast::DecorationList{create<ast::BindingDecoration>(0),
-                             create<ast::GroupDecoration>(1)});
+         {create<ast::BindingDecoration>(0), create<ast::GroupDecoration>(1)});
 
   ast::VariableList params;
   params.push_back(Param("param", ty.f32()));
@@ -690,7 +688,7 @@ TEST_F(MslGeneratorImplTest,
   auto body = ast::StatementList{
       create<ast::ReturnStatement>(MemberAccessor("coord", "b"))};
 
-  Func("sub_func", params, ty.f32(), body, ast::DecorationList{});
+  Func("sub_func", params, ty.f32(), body, {});
 
   auto* var =
       Var("v", ty.f32(), ast::StorageClass::kFunction, Call("sub_func", 1.0f));
@@ -700,7 +698,7 @@ TEST_F(MslGeneratorImplTest,
            create<ast::VariableDeclStatement>(var),
            create<ast::ReturnStatement>(),
        },
-       ast::DecorationList{
+       {
            create<ast::StageDecoration>(ast::PipelineStage::kFragment),
        });
 
@@ -731,7 +729,7 @@ fragment void frag_main(const device Data& coord [[buffer(0)]]) {
 TEST_F(MslGeneratorImplTest,
        Emit_Decoration_EntryPoints_WithGlobal_Nested_Return) {
   Global("bar", ty.f32(), ast::StorageClass::kOutput, nullptr,
-         ast::DecorationList{create<ast::LocationDecoration>(1)});
+         {create<ast::LocationDecoration>(1)});
 
   auto* list = create<ast::BlockStatement>(ast::StatementList{
       create<ast::ReturnStatement>(),
@@ -746,7 +744,7 @@ TEST_F(MslGeneratorImplTest,
   };
 
   Func("ep_1", ast::VariableList{}, ty.void_(), body,
-       ast::DecorationList{
+       {
            create<ast::StageDecoration>(ast::PipelineStage::kFragment),
        });
 
@@ -780,7 +778,7 @@ TEST_F(MslGeneratorImplTest, Emit_Function_WithArrayParams) {
        ast::StatementList{
            create<ast::ReturnStatement>(),
        },
-       ast::DecorationList{});
+       {});
 
   GeneratorImpl& gen = Build();
 
@@ -821,8 +819,7 @@ TEST_F(MslGeneratorImplTest,
   sem::AccessControl ac(ast::AccessControl::kReadWrite, s);
 
   Global("data", &ac, ast::StorageClass::kStorage, nullptr,
-         ast::DecorationList{create<ast::BindingDecoration>(0),
-                             create<ast::GroupDecoration>(0)});
+         {create<ast::BindingDecoration>(0), create<ast::GroupDecoration>(0)});
 
   {
     auto* var = Var("v", ty.f32(), ast::StorageClass::kFunction,
@@ -833,7 +830,7 @@ TEST_F(MslGeneratorImplTest,
              create<ast::VariableDeclStatement>(var),
              create<ast::ReturnStatement>(),
          },
-         ast::DecorationList{
+         {
              create<ast::StageDecoration>(ast::PipelineStage::kCompute),
          });
   }
@@ -845,8 +842,7 @@ TEST_F(MslGeneratorImplTest,
     Func("b", ast::VariableList{}, ty.void_(),
          ast::StatementList{create<ast::VariableDeclStatement>(var),
                             create<ast::ReturnStatement>()},
-         ast::DecorationList{
-             create<ast::StageDecoration>(ast::PipelineStage::kCompute)});
+         {create<ast::StageDecoration>(ast::PipelineStage::kCompute)});
   }
 
   GeneratorImpl& gen = Build();
