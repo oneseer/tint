@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8031d0b5_7e06faa0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-21T09:44:04Z",
+      "side": 1,
+      "message": "What do you think of this approach (see child change too)",
+      "revId": "c1bc64a24f7fdcd0e49edcb7d0b1707d25a90d35",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
