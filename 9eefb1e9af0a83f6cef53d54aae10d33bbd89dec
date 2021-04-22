@@ -71,6 +71,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e1476d6_bdd9138b",
+        "filename": "src/reader/wgsl/parser_impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-22T22:56:31Z",
+      "side": 1,
+      "message": "Ah, never mind. I thought the source was for the type, not the identifier.\nThere\u0027d be no ambiguity if this was an [ast::Identifier*, ast::Type*] pair, but that\u0027s not how VariableDecls work right now.",
+      "parentUuid": "96e2b65e_348999a0",
+      "range": {
+        "startLine": 211,
+        "startChar": 60,
+        "endLine": 211,
+        "endChar": 76
+      },
+      "revId": "9eefb1e9af0a83f6cef53d54aae10d33bbd89dec",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d6b79c88_ed7c0820",
