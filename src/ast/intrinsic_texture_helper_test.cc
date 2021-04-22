@@ -14,6 +14,7 @@
 
 #include "src/ast/intrinsic_texture_helper_test.h"
 
+#include "src/ast/call_statement.h"
 #include "src/sem/access_control_type.h"
 #include "src/sem/depth_texture_type.h"
 #include "src/sem/multisampled_texture_type.h"
@@ -132,65 +133,78 @@ std::ostream& operator<<(std::ostream& out, const TextureOverloadCase& data) {
   return out;
 }
 
-typ::Type TextureOverloadCase::resultVectorComponentType(
-    ProgramBuilder* b) const {
+TextureOverloadCase::Built TextureOverloadCase::build(ProgramBuilder* b) const {
+  Built out;
+
+  typ::Type datatype;
   switch (texture_data_type) {
     case ast::intrinsic::test::TextureDataType::kF32:
-      return b->ty.f32();
+      datatype = b->ty.f32();
+      break;
     case ast::intrinsic::test::TextureDataType::kU32:
-      return b->ty.u32();
+      datatype = b->ty.u32();
+      break;
     case ast::intrinsic::test::TextureDataType::kI32:
-      return b->ty.i32();
+      datatype = b->ty.i32();
+      break;
   }
 
-  TINT_UNREACHABLE(b->Diagnostics());
-  return {};
-}
-
-ast::Variable* TextureOverloadCase::buildTextureVariable(
-    ProgramBuilder* b) const {
-  auto datatype = resultVectorComponentType(b);
-
-  DecorationList decos = {
-      b->create<ast::GroupDecoration>(0),
-      b->create<ast::BindingDecoration>(0),
-  };
   switch (texture_kind) {
     case ast::intrinsic::test::TextureKind::kRegular:
-      return b->Global("texture",
-                       b->ty.sampled_texture(texture_dimension, datatype),
-                       ast::StorageClass::kUniformConstant, nullptr, decos);
+      out.texture = b->Global(
+          "texture", b->ty.sampled_texture(texture_dimension, datatype),
+          ast::StorageClass::kUniformConstant, nullptr,
+          {
+              b->create<ast::GroupDecoration>(0),
+              b->create<ast::BindingDecoration>(0),
+          });
+      break;
 
     case ast::intrinsic::test::TextureKind::kDepth:
-      return b->Global("texture", b->ty.depth_texture(texture_dimension),
-                       ast::StorageClass::kUniformConstant, nullptr, decos);
+      out.texture = b->Global("texture", b->ty.depth_texture(texture_dimension),
+                              ast::StorageClass::kUniformConstant, nullptr,
+                              {
+                                  b->create<ast::GroupDecoration>(0),
+                                  b->create<ast::BindingDecoration>(0),
+                              });
+      break;
 
     case ast::intrinsic::test::TextureKind::kMultisampled:
-      return b->Global(
-          "texture",
-          b->ty.multisampled_texture(texture_dimension, datatype),
-          ast::StorageClass::kUniformConstant, nullptr, decos);
+      out.texture = b->Global(
+          "texture", b->ty.multisampled_texture(texture_dimension, datatype),
+          ast::StorageClass::kUniformConstant, nullptr,
+          {
+              b->create<ast::GroupDecoration>(0),
+              b->create<ast::BindingDecoration>(0),
+          });
+      break;
 
     case ast::intrinsic::test::TextureKind::kStorage: {
       auto st = b->ty.storage_texture(texture_dimension, image_format);
       auto ac = b->ty.access(access_control, st);
-      return b->Global("texture", ac, ast::StorageClass::kUniformConstant,
-                       nullptr, decos);
+      out.texture =
+          b->Global("texture", ac, ast::StorageClass::kUniformConstant, nullptr,
+                    {
+                        b->create<ast::GroupDecoration>(0),
+                        b->create<ast::BindingDecoration>(0),
+                    });
+      break;
     }
   }
 
-  TINT_UNREACHABLE(b->Diagnostics());
-  return nullptr;
-}
+  out.sampler = b->Global("sampler", b->ty.sampler(sampler_kind),
+                          ast::StorageClass::kUniformConstant, nullptr,
+                          {
+                              b->create<ast::GroupDecoration>(0),
+                              b->create<ast::BindingDecoration>(1),
+                          });
 
-ast::Variable* TextureOverloadCase::buildSamplerVariable(
-    ProgramBuilder* b) const {
-  DecorationList decos = {
-      b->create<ast::GroupDecoration>(0),
-      b->create<ast::BindingDecoration>(1),
-  };
-  return b->Global("sampler", b->ty.sampler(sampler_kind),
-                   ast::StorageClass::kUniformConstant, nullptr, decos);
+  out.call = b->Call(function, args(b));
+
+  b->Func("main", {}, b->ty.void_(), {b->create<ast::CallStatement>(out.call)},
+          {b->Stage(ast::PipelineStage::kFragment)});
+
+  return out;
 }
 
 std::vector<TextureOverloadCase> TextureOverloadCase::ValidCases() {

@@ -3457,20 +3457,15 @@ INSTANTIATE_TEST_SUITE_P(
 TEST_P(IntrinsicTextureTest, Call) {
   auto param = GetParam();
 
-  auto* texture = param.buildTextureVariable(this);
-  auto* sampler = param.buildSamplerVariable(this);
-
-  auto* call =
-      create<ast::CallExpression>(Expr(param.function), param.args(this));
-  WrapInFunction(call);
+  auto built = param.build(this);
 
   spirv::Builder& b = Build();
 
   b.push_function(Function{});
-  ASSERT_TRUE(b.GenerateGlobalVariable(texture)) << b.error();
-  ASSERT_TRUE(b.GenerateGlobalVariable(sampler)) << b.error();
+  ASSERT_TRUE(b.GenerateGlobalVariable(built.texture)) << b.error();
+  ASSERT_TRUE(b.GenerateGlobalVariable(built.sampler)) << b.error();
 
-  EXPECT_EQ(b.GenerateExpression(call), 8u) << b.error();
+  EXPECT_EQ(b.GenerateExpression(built.call), 8u) << b.error();
 
   auto expected = expected_texture_overload(param.overload);
   EXPECT_EQ(expected.types, "\n" + DumpInstructions(b.types()));
@@ -3481,21 +3476,7 @@ TEST_P(IntrinsicTextureTest, Call) {
 
 // Check the SPIRV generated passes validation
 TEST_P(IntrinsicTextureTest, ValidateSPIRV) {
-  auto param = GetParam();
-
-  param.buildTextureVariable(this);
-  param.buildSamplerVariable(this);
-
-  auto* call =
-      create<ast::CallExpression>(Expr(param.function), param.args(this));
-
-  Func("main", ast::VariableList{}, ty.void_(),
-       ast::StatementList{
-           create<ast::CallStatement>(call),
-       },
-       ast::DecorationList{
-           Stage(ast::PipelineStage::kFragment),
-       });
+  GetParam().build(this);
 
   spirv::Builder& b = Build();
 
@@ -3505,23 +3486,16 @@ TEST_P(IntrinsicTextureTest, ValidateSPIRV) {
 }
 
 TEST_P(IntrinsicTextureTest, OutsideFunction_IsError) {
-  auto param = GetParam();
-
   // The point of this test is to try to generate the texture
   // intrinsic call outside a function.
 
-  auto* texture = param.buildTextureVariable(this);
-  auto* sampler = param.buildSamplerVariable(this);
-
-  auto* call =
-      create<ast::CallExpression>(Expr(param.function), param.args(this));
-  WrapInFunction(call);
+  auto built = GetParam().build(this);
 
   spirv::Builder& b = Build();
 
-  ASSERT_TRUE(b.GenerateGlobalVariable(texture)) << b.error();
-  ASSERT_TRUE(b.GenerateGlobalVariable(sampler)) << b.error();
-  EXPECT_EQ(b.GenerateExpression(call), 0u);
+  ASSERT_TRUE(b.GenerateGlobalVariable(built.texture)) << b.error();
+  ASSERT_TRUE(b.GenerateGlobalVariable(built.sampler)) << b.error();
+  EXPECT_EQ(b.GenerateExpression(built.call), 0u);
   EXPECT_THAT(b.error(),
               ::testing::StartsWith(
                   "Internal error: trying to add SPIR-V instruction "));

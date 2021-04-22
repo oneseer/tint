@@ -254,12 +254,7 @@ class MslGeneratorIntrinsicTextureTest
 TEST_P(MslGeneratorIntrinsicTextureTest, Call) {
   auto param = GetParam();
 
-  param.buildTextureVariable(this);
-  param.buildSamplerVariable(this);
-
-  auto* call =
-      create<ast::CallExpression>(Expr(param.function), param.args(this));
-  WrapInFunction(call);
+  auto* call = param.build(this).call;
 
   GeneratorImpl& gen = Build();
 

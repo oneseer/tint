@@ -207,17 +207,19 @@ struct TextureOverloadCase {
   /// texture overloads.
   static std::vector<TextureOverloadCase> ValidCases();
 
-  /// @param builder the AST builder used for the test
-  /// @returns the vector component type of the texture function return value
-  typ::Type resultVectorComponentType(ProgramBuilder* builder) const;
-  /// @param builder the AST builder used for the test
-  /// @returns a variable holding the test texture, automatically registered as
-  /// a global variable.
-  ast::Variable* buildTextureVariable(ProgramBuilder* builder) const;
-  /// @param builder the AST builder used for the test
-  /// @returns a Variable holding the test sampler, automatically registered as
-  /// a global variable.
-  ast::Variable* buildSamplerVariable(ProgramBuilder* builder) const;
+  /// The return structure of build()
+  struct Built {
+    /// The built texture variable
+    ast::Variable* texture = nullptr;
+    /// The built sampler variable
+    ast::Variable* sampler = nullptr;
+    /// The built call expression
+    ast::CallExpression* call = nullptr;
+  };
+
+  /// @param builder the ProgramBuilder used for the test
+  /// @returns a Built, holding pointers to the built AST nodes
+  Built build(ProgramBuilder* builder) const;
 
   /// The enumerator for this overload
   ValidTextureOverload const overload;

@@ -354,18 +354,7 @@ class HlslGeneratorIntrinsicTextureTest
 TEST_P(HlslGeneratorIntrinsicTextureTest, Call) {
   auto param = GetParam();
 
-  param.buildTextureVariable(this);
-  param.buildSamplerVariable(this);
-
-  auto* call = Call(param.function, param.args(this));
-
-  Func("main", ast::VariableList{}, ty.void_(),
-       ast::StatementList{
-           create<ast::CallStatement>(call),
-       },
-       ast::DecorationList{
-           Stage(ast::PipelineStage::kFragment),
-       });
+  param.build(this);
 
   GeneratorImpl& gen = SanitizeAndBuild();
 
