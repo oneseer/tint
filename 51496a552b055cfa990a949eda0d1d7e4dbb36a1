@@ -24,6 +24,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "834c9542_23f53a2a",
+        "filename": "src/ast/struct_member.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-04-22T20:53:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18a97d52_3e3d606e",
+      "range": {
+        "startLine": 34,
+        "startChar": 2,
+        "endLine": 34,
+        "endChar": 75
+      },
+      "revId": "51496a552b055cfa990a949eda0d1d7e4dbb36a1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b33191e7_0331fe4e",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-04-22T19:38:30Z",
       "side": 1,
       "message": "Needed?",
+      "range": {
+        "startLine": 1212,
+        "startChar": 6,
+        "endLine": 1212,
+        "endChar": 47
+      },
+      "revId": "51496a552b055cfa990a949eda0d1d7e4dbb36a1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3faa9e2_f757162e",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1212,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-04-22T20:53:55Z",
+      "side": 1,
+      "message": "Not needed. Cruft from my TypePair to yours.",
+      "parentUuid": "b33191e7_0331fe4e",
       "range": {
         "startLine": 1212,
         "startChar": 6,
