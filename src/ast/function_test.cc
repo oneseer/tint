@@ -107,7 +107,7 @@ TEST_F(FunctionTest, Assert_DifferentProgramID_Deco) {
         ProgramBuilder b2;
         b1.Func("func", VariableList{}, b1.ty.void_(), StatementList{},
                 DecorationList{
-                    b2.create<WorkgroupDecoration>(2, 4, 6),
+                    b2.create<WorkgroupDecoration>(b2.Expr(2)),
                 });
       },
       "internal compiler error");
@@ -121,7 +121,7 @@ TEST_F(FunctionTest, Assert_DifferentProgramID_ReturnDeco) {
         b1.Func("func", VariableList{}, b1.ty.void_(), StatementList{},
                 DecorationList{},
                 DecorationList{
-                    b2.create<WorkgroupDecoration>(2, 4, 6),
+                    b2.Location(0),
                 });
       },
       "internal compiler error");
@@ -159,10 +159,10 @@ TEST_F(FunctionTest, ToStr_WithDecoration) {
                  StatementList{
                      create<DiscardStatement>(),
                  },
-                 DecorationList{create<WorkgroupDecoration>(2, 4, 6)});
+                 DecorationList{Stage(ast::PipelineStage::kCompute)});
 
   EXPECT_EQ(str(f), R"(Function func -> __void
-WorkgroupDecoration{2 4 6}
+StageDecoration{compute}
 ()
 {
   Discard{}
@@ -223,31 +223,6 @@ TEST_F(FunctionTest, GetLastStatement_nullptr) {
   auto* f = Func("func", params, ty.void_(), StatementList{}, DecorationList{});
 
   EXPECT_EQ(f->get_last_statement(), nullptr);
-}
-
-TEST_F(FunctionTest, WorkgroupSize_NoneSet) {
-  auto* f = Func("func", VariableList{}, ty.void_(), StatementList{},
-                 DecorationList{});
-  uint32_t x = 0;
-  uint32_t y = 0;
-  uint32_t z = 0;
-  std::tie(x, y, z) = f->workgroup_size();
-  EXPECT_EQ(x, 1u);
-  EXPECT_EQ(y, 1u);
-  EXPECT_EQ(z, 1u);
-}
-
-TEST_F(FunctionTest, WorkgroupSize) {
-  auto* f = Func("func", VariableList{}, ty.void_(), StatementList{},
-                 DecorationList{create<WorkgroupDecoration>(2u, 4u, 6u)});
-
-  uint32_t x = 0;
-  uint32_t y = 0;
-  uint32_t z = 0;
-  std::tie(x, y, z) = f->workgroup_size();
-  EXPECT_EQ(x, 2u);
-  EXPECT_EQ(y, 4u);
-  EXPECT_EQ(z, 6u);
 }
 
 using FunctionListTest = TestHelper;

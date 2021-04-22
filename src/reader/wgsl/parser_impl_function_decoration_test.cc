@@ -32,13 +32,19 @@ TEST_F(ParserImplTest, Decoration_Workgroup) {
   ASSERT_NE(func_deco, nullptr);
   ASSERT_TRUE(func_deco->Is<ast::WorkgroupDecoration>());
 
-  uint32_t x = 0;
-  uint32_t y = 0;
-  uint32_t z = 0;
+  ast::Expression* x = nullptr;
+  ast::Expression* y = nullptr;
+  ast::Expression* z = nullptr;
   std::tie(x, y, z) = func_deco->As<ast::WorkgroupDecoration>()->values();
-  EXPECT_EQ(x, 4u);
-  EXPECT_EQ(y, 1u);
-  EXPECT_EQ(z, 1u);
+
+  ASSERT_NE(x, nullptr);
+  auto* x_scalar = x->As<ast::ScalarConstructorExpression>();
+  ASSERT_TRUE(x_scalar);
+  ASSERT_TRUE(x_scalar->literal()->Is<ast::IntLiteral>());
+  EXPECT_EQ(x_scalar->literal()->As<ast::IntLiteral>()->value_as_u32(), 4u);
+
+  EXPECT_EQ(y, nullptr);
+  EXPECT_EQ(z, nullptr);
 }
 
 TEST_F(ParserImplTest, Decoration_Workgroup_2Param) {
@@ -52,13 +58,24 @@ TEST_F(ParserImplTest, Decoration_Workgroup_2Param) {
   ASSERT_NE(func_deco, nullptr) << p->error();
   ASSERT_TRUE(func_deco->Is<ast::WorkgroupDecoration>());
 
-  uint32_t x = 0;
-  uint32_t y = 0;
-  uint32_t z = 0;
+  ast::Expression* x = nullptr;
+  ast::Expression* y = nullptr;
+  ast::Expression* z = nullptr;
   std::tie(x, y, z) = func_deco->As<ast::WorkgroupDecoration>()->values();
-  EXPECT_EQ(x, 4u);
-  EXPECT_EQ(y, 5u);
-  EXPECT_EQ(z, 1u);
+
+  ASSERT_NE(x, nullptr);
+  auto* x_scalar = x->As<ast::ScalarConstructorExpression>();
+  ASSERT_TRUE(x_scalar);
+  ASSERT_TRUE(x_scalar->literal()->Is<ast::IntLiteral>());
+  EXPECT_EQ(x_scalar->literal()->As<ast::IntLiteral>()->value_as_u32(), 4u);
+
+  ASSERT_NE(y, nullptr);
+  auto* y_scalar = y->As<ast::ScalarConstructorExpression>();
+  ASSERT_TRUE(y_scalar);
+  ASSERT_TRUE(y_scalar->literal()->Is<ast::IntLiteral>());
+  EXPECT_EQ(y_scalar->literal()->As<ast::IntLiteral>()->value_as_u32(), 5u);
+
+  EXPECT_EQ(z, nullptr);
 }
 
 TEST_F(ParserImplTest, Decoration_Workgroup_3Param) {
@@ -72,13 +89,28 @@ TEST_F(ParserImplTest, Decoration_Workgroup_3Param) {
   ASSERT_NE(func_deco, nullptr);
   ASSERT_TRUE(func_deco->Is<ast::WorkgroupDecoration>());
 
-  uint32_t x = 0;
-  uint32_t y = 0;
-  uint32_t z = 0;
+  ast::Expression* x = nullptr;
+  ast::Expression* y = nullptr;
+  ast::Expression* z = nullptr;
   std::tie(x, y, z) = func_deco->As<ast::WorkgroupDecoration>()->values();
-  EXPECT_EQ(x, 4u);
-  EXPECT_EQ(y, 5u);
-  EXPECT_EQ(z, 6u);
+
+  ASSERT_NE(x, nullptr);
+  auto* x_scalar = x->As<ast::ScalarConstructorExpression>();
+  ASSERT_TRUE(x_scalar);
+  ASSERT_TRUE(x_scalar->literal()->Is<ast::IntLiteral>());
+  EXPECT_EQ(x_scalar->literal()->As<ast::IntLiteral>()->value_as_u32(), 4u);
+
+  ASSERT_NE(y, nullptr);
+  auto* y_scalar = y->As<ast::ScalarConstructorExpression>();
+  ASSERT_TRUE(y_scalar);
+  ASSERT_TRUE(y_scalar->literal()->Is<ast::IntLiteral>());
+  EXPECT_EQ(y_scalar->literal()->As<ast::IntLiteral>()->value_as_u32(), 5u);
+
+  ASSERT_NE(z, nullptr);
+  auto* z_scalar = z->As<ast::ScalarConstructorExpression>();
+  ASSERT_TRUE(z_scalar);
+  ASSERT_TRUE(z_scalar->literal()->Is<ast::IntLiteral>());
+  EXPECT_EQ(z_scalar->literal()->As<ast::IntLiteral>()->value_as_u32(), 6u);
 }
 
 TEST_F(ParserImplTest, Decoration_Workgroup_TooManyValues) {
@@ -89,39 +121,6 @@ TEST_F(ParserImplTest, Decoration_Workgroup_TooManyValues) {
   EXPECT_EQ(deco.value, nullptr);
   EXPECT_TRUE(p->has_error());
   EXPECT_EQ(p->error(), "1:23: expected ')' for workgroup_size decoration");
-}
-
-TEST_F(ParserImplTest, Decoration_Workgroup_Invalid_X_Value) {
-  auto p = parser("workgroup_size(-2, 5, 6)");
-  auto deco = p->decoration();
-  EXPECT_FALSE(deco.matched);
-  EXPECT_TRUE(deco.errored);
-  EXPECT_EQ(deco.value, nullptr);
-  EXPECT_TRUE(p->has_error());
-  EXPECT_EQ(p->error(),
-            "1:16: workgroup_size x parameter must be greater than 0");
-}
-
-TEST_F(ParserImplTest, Decoration_Workgroup_Invalid_Y_Value) {
-  auto p = parser("workgroup_size(4, 0, 6)");
-  auto deco = p->decoration();
-  EXPECT_FALSE(deco.matched);
-  EXPECT_TRUE(deco.errored);
-  EXPECT_EQ(deco.value, nullptr);
-  EXPECT_TRUE(p->has_error());
-  EXPECT_EQ(p->error(),
-            "1:19: workgroup_size y parameter must be greater than 0");
-}
-
-TEST_F(ParserImplTest, Decoration_Workgroup_Invalid_Z_Value) {
-  auto p = parser("workgroup_size(4, 5, -3)");
-  auto deco = p->decoration();
-  EXPECT_FALSE(deco.matched);
-  EXPECT_TRUE(deco.errored);
-  EXPECT_EQ(deco.value, nullptr);
-  EXPECT_TRUE(p->has_error());
-  EXPECT_EQ(p->error(),
-            "1:22: workgroup_size z parameter must be greater than 0");
 }
 
 TEST_F(ParserImplTest, Decoration_Workgroup_MissingLeftParam) {
@@ -151,9 +150,7 @@ TEST_F(ParserImplTest, Decoration_Workgroup_MissingValues) {
   EXPECT_TRUE(deco.errored);
   EXPECT_EQ(deco.value, nullptr);
   EXPECT_TRUE(p->has_error());
-  EXPECT_EQ(
-      p->error(),
-      "1:16: expected signed integer literal for workgroup_size x parameter");
+  EXPECT_EQ(p->error(), "1:16: expected workgroup_size x parameter");
 }
 
 TEST_F(ParserImplTest, Decoration_Workgroup_Missing_X_Value) {
@@ -163,9 +160,7 @@ TEST_F(ParserImplTest, Decoration_Workgroup_Missing_X_Value) {
   EXPECT_TRUE(deco.errored);
   EXPECT_EQ(deco.value, nullptr);
   EXPECT_TRUE(p->has_error());
-  EXPECT_EQ(
-      p->error(),
-      "1:16: expected signed integer literal for workgroup_size x parameter");
+  EXPECT_EQ(p->error(), "1:16: expected workgroup_size x parameter");
 }
 
 TEST_F(ParserImplTest, Decoration_Workgroup_Missing_Y_Comma) {
@@ -185,9 +180,7 @@ TEST_F(ParserImplTest, Decoration_Workgroup_Missing_Y_Value) {
   EXPECT_TRUE(deco.errored);
   EXPECT_EQ(deco.value, nullptr);
   EXPECT_TRUE(p->has_error());
-  EXPECT_EQ(
-      p->error(),
-      "1:19: expected signed integer literal for workgroup_size y parameter");
+  EXPECT_EQ(p->error(), "1:19: expected workgroup_size y parameter");
 }
 
 TEST_F(ParserImplTest, Decoration_Workgroup_Missing_Z_Comma) {
@@ -207,45 +200,7 @@ TEST_F(ParserImplTest, Decoration_Workgroup_Missing_Z_Value) {
   EXPECT_TRUE(deco.errored);
   EXPECT_EQ(deco.value, nullptr);
   EXPECT_TRUE(p->has_error());
-  EXPECT_EQ(
-      p->error(),
-      "1:22: expected signed integer literal for workgroup_size z parameter");
-}
-
-TEST_F(ParserImplTest, Decoration_Workgroup_Missing_X_Invalid) {
-  auto p = parser("workgroup_size(nan)");
-  auto deco = p->decoration();
-  EXPECT_FALSE(deco.matched);
-  EXPECT_TRUE(deco.errored);
-  EXPECT_EQ(deco.value, nullptr);
-  EXPECT_TRUE(p->has_error());
-  EXPECT_EQ(
-      p->error(),
-      "1:16: expected signed integer literal for workgroup_size x parameter");
-}
-
-TEST_F(ParserImplTest, Decoration_Workgroup_Missing_Y_Invalid) {
-  auto p = parser("workgroup_size(2, nan)");
-  auto deco = p->decoration();
-  EXPECT_FALSE(deco.matched);
-  EXPECT_TRUE(deco.errored);
-  EXPECT_EQ(deco.value, nullptr);
-  EXPECT_TRUE(p->has_error());
-  EXPECT_EQ(
-      p->error(),
-      "1:19: expected signed integer literal for workgroup_size y parameter");
-}
-
-TEST_F(ParserImplTest, Decoration_Workgroup_Missing_Z_Invalid) {
-  auto p = parser("workgroup_size(2, 3, nan)");
-  auto deco = p->decoration();
-  EXPECT_FALSE(deco.matched);
-  EXPECT_TRUE(deco.errored);
-  EXPECT_EQ(deco.value, nullptr);
-  EXPECT_TRUE(p->has_error());
-  EXPECT_EQ(
-      p->error(),
-      "1:22: expected signed integer literal for workgroup_size z parameter");
+  EXPECT_EQ(p->error(), "1:22: expected workgroup_size z parameter");
 }
 
 TEST_F(ParserImplTest, Decoration_Stage) {
