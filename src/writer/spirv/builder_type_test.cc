@@ -842,7 +842,9 @@ TEST_F(BuilderTest_Type, StorageTexture_Generate_1d) {
   auto* s = create<sem::StorageTexture>(ast::TextureDimension::k1d,
                                         ast::ImageFormat::kR32Float, subtype);
 
-  Global("test_var", s, ast::StorageClass::kInput);
+  auto* ac = create<sem::AccessControl>(ast::AccessControl::kReadOnly, s);
+
+  Global("test_var", ac, ast::StorageClass::kInput);
 
   spirv::Builder& b = Build();
 
@@ -859,7 +861,9 @@ TEST_F(BuilderTest_Type, StorageTexture_Generate_2d) {
   auto* s = create<sem::StorageTexture>(ast::TextureDimension::k2d,
                                         ast::ImageFormat::kR32Float, subtype);
 
-  Global("test_var", s, ast::StorageClass::kInput);
+  auto* ac = create<sem::AccessControl>(ast::AccessControl::kReadOnly, s);
+
+  Global("test_var", ac, ast::StorageClass::kInput);
 
   spirv::Builder& b = Build();
 
@@ -876,7 +880,9 @@ TEST_F(BuilderTest_Type, StorageTexture_Generate_2dArray) {
   auto* s = create<sem::StorageTexture>(ast::TextureDimension::k2dArray,
                                         ast::ImageFormat::kR32Float, subtype);
 
-  Global("test_var", s, ast::StorageClass::kInput);
+  auto* ac = create<sem::AccessControl>(ast::AccessControl::kReadOnly, s);
+
+  Global("test_var", ac, ast::StorageClass::kInput);
 
   spirv::Builder& b = Build();
 
@@ -893,7 +899,9 @@ TEST_F(BuilderTest_Type, StorageTexture_Generate_3d) {
   auto* s = create<sem::StorageTexture>(ast::TextureDimension::k3d,
                                         ast::ImageFormat::kR32Float, subtype);
 
-  Global("test_var", s, ast::StorageClass::kInput);
+  auto* ac = create<sem::AccessControl>(ast::AccessControl::kReadOnly, s);
+
+  Global("test_var", ac, ast::StorageClass::kInput);
 
   spirv::Builder& b = Build();
 
@@ -911,7 +919,9 @@ TEST_F(BuilderTest_Type,
   auto* s = create<sem::StorageTexture>(ast::TextureDimension::k2d,
                                         ast::ImageFormat::kR32Float, subtype);
 
-  Global("test_var", s, ast::StorageClass::kInput);
+  auto* ac = create<sem::AccessControl>(ast::AccessControl::kReadOnly, s);
+
+  Global("test_var", ac, ast::StorageClass::kInput);
 
   spirv::Builder& b = Build();
 
@@ -929,7 +939,9 @@ TEST_F(BuilderTest_Type,
   auto* s = create<sem::StorageTexture>(ast::TextureDimension::k2d,
                                         ast::ImageFormat::kR32Sint, subtype);
 
-  Global("test_var", s, ast::StorageClass::kInput);
+  auto* ac = create<sem::AccessControl>(ast::AccessControl::kReadOnly, s);
+
+  Global("test_var", ac, ast::StorageClass::kInput);
 
   spirv::Builder& b = Build();
 
@@ -947,7 +959,9 @@ TEST_F(BuilderTest_Type,
   auto* s = create<sem::StorageTexture>(ast::TextureDimension::k2d,
                                         ast::ImageFormat::kR32Uint, subtype);
 
-  Global("test_var", s, ast::StorageClass::kInput);
+  auto* ac = create<sem::AccessControl>(ast::AccessControl::kReadOnly, s);
+
+  Global("test_var", ac, ast::StorageClass::kInput);
 
   spirv::Builder& b = Build();
 

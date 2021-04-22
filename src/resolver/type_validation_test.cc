@@ -17,6 +17,7 @@
 #include "src/ast/struct_block_decoration.h"
 #include "src/resolver/resolver.h"
 #include "src/resolver/resolver_test_helper.h"
+#include "src/sem/access_control_type.h"
 #include "src/sem/multisampled_texture_type.h"
 #include "src/sem/storage_texture_type.h"
 
@@ -625,16 +626,21 @@ static constexpr DimensionParams Dimension_cases[] = {
 
 using StorageTextureDimensionTest = ResolverTestWithParam<DimensionParams>;
 TEST_P(StorageTextureDimensionTest, All) {
+  // [[group(0), binding(0)]]
+  // var a : [[access(read)]] texture_storage_*<ru32int>;
   auto& params = GetParam();
-  Global("a",
-         create<sem::StorageTexture>(params.dim, ast::ImageFormat::kR32Uint,
+  Global(
+      "a",
+      create<sem::AccessControl>(ast::AccessControl::kReadOnly,
+                                 create<sem::StorageTexture>(
+                                     params.dim, ast::ImageFormat::kR32Uint,
                                      sem::StorageTexture::SubtypeFor(
-                                         ast::ImageFormat::kR32Uint, Types())),
-         ast::StorageClass::kUniformConstant, nullptr,
-         ast::DecorationList{
-             create<ast::BindingDecoration>(0),
-             create<ast::GroupDecoration>(0),
-         });
+                                         ast::ImageFormat::kR32Uint, Types()))),
+      ast::StorageClass::kUniformConstant, nullptr,
+      ast::DecorationList{
+          create<ast::BindingDecoration>(0),
+          create<ast::GroupDecoration>(0),
+      });
 
   if (params.is_valid) {
     EXPECT_TRUE(r()->Resolve()) << r()->error();
@@ -691,17 +697,21 @@ static constexpr FormatParams format_cases[] = {
 using StorageTextureFormatTest = ResolverTestWithParam<FormatParams>;
 TEST_P(StorageTextureFormatTest, All) {
   auto& params = GetParam();
-  // {
-  // var a : texture_storage_1d<*>;
-  // var b : texture_storage_2d<*>;
-  // var c : texture_storage_2d_array<*>;
-  // var d : texture_storage_3<*>;
-  // }
+  // [[group(0), binding(0)]]
+  // var a : [[access(read)]] texture_storage_1d<*>;
+  // [[group(0), binding(1)]]
+  // var b : [[access(read)]] texture_storage_2d<*>;
+  // [[group(0), binding(2)]]
+  // var c : [[access(read)]] texture_storage_2d_array<*>;
+  // [[group(0), binding(3)]]
+  // var d : [[access(read)]] texture_storage_3d<*>;
 
   Global("a",
-         create<sem::StorageTexture>(
-             ast::TextureDimension::k1d, params.format,
-             sem::StorageTexture::SubtypeFor(params.format, Types())),
+         create<sem::AccessControl>(
+             ast::AccessControl::kReadOnly,
+             create<sem::StorageTexture>(
+                 ast::TextureDimension::k1d, params.format,
+                 sem::StorageTexture::SubtypeFor(params.format, Types()))),
          ast::StorageClass::kUniformConstant, nullptr,
          ast::DecorationList{
              create<ast::BindingDecoration>(0),
@@ -709,9 +719,11 @@ TEST_P(StorageTextureFormatTest, All) {
          });
 
   Global("b",
-         create<sem::StorageTexture>(
-             ast::TextureDimension::k2d, params.format,
-             sem::StorageTexture::SubtypeFor(params.format, Types())),
+         create<sem::AccessControl>(
+             ast::AccessControl::kReadOnly,
+             create<sem::StorageTexture>(
+                 ast::TextureDimension::k2d, params.format,
+                 sem::StorageTexture::SubtypeFor(params.format, Types()))),
          ast::StorageClass::kUniformConstant, nullptr,
          ast::DecorationList{
              create<ast::BindingDecoration>(1),
@@ -719,9 +731,11 @@ TEST_P(StorageTextureFormatTest, All) {
          });
 
   Global("c",
-         create<sem::StorageTexture>(
-             ast::TextureDimension::k2dArray, params.format,
-             sem::StorageTexture::SubtypeFor(params.format, Types())),
+         create<sem::AccessControl>(
+             ast::AccessControl::kReadOnly,
+             create<sem::StorageTexture>(
+                 ast::TextureDimension::k2dArray, params.format,
+                 sem::StorageTexture::SubtypeFor(params.format, Types()))),
          ast::StorageClass::kUniformConstant, nullptr,
          ast::DecorationList{
              create<ast::BindingDecoration>(2),
@@ -729,9 +743,11 @@ TEST_P(StorageTextureFormatTest, All) {
          });
 
   Global("d",
-         create<sem::StorageTexture>(
-             ast::TextureDimension::k3d, params.format,
-             sem::StorageTexture::SubtypeFor(params.format, Types())),
+         create<sem::AccessControl>(
+             ast::AccessControl::kReadOnly,
+             new sem::StorageTexture(
+                 ast::TextureDimension::k3d, params.format,
+                 sem::StorageTexture::SubtypeFor(params.format, Types()))),
          ast::StorageClass::kUniformConstant, nullptr,
          ast::DecorationList{
              create<ast::BindingDecoration>(3),
@@ -747,6 +763,87 @@ TEST_P(StorageTextureFormatTest, All) {
 INSTANTIATE_TEST_SUITE_P(ResolverTypeValidationTest,
                          StorageTextureFormatTest,
                          testing::ValuesIn(format_cases));
+
+using StorageTextureAccessControlTest = ResolverTest;
+
+TEST_F(StorageTextureAccessControlTest, MissingAccessControl_Fail) {
+  // [[group(0), binding(0)]]
+  // var a : [[access(readwrite)]] texture_storage_1d<ru32int>;
+
+  Global(
+      "a",
+      create<sem::StorageTexture>(
+          ast::TextureDimension::k1d, ast::ImageFormat::kR32Uint,
+          sem::StorageTexture::SubtypeFor(ast::ImageFormat::kR32Uint, Types())),
+      ast::StorageClass::kUniformConstant, nullptr,
+      ast::DecorationList{
+          create<ast::BindingDecoration>(0),
+          create<ast::GroupDecoration>(0),
+      });
+
+  EXPECT_FALSE(r()->Resolve());
+}
+
+TEST_F(StorageTextureAccessControlTest, RWAccessControl_Fail) {
+  // [[group(0), binding(0)]]
+  // var a : [[access(readwrite)]] texture_storage_1d<ru32int>;
+
+  Global("a",
+         create<sem::AccessControl>(
+             ast::AccessControl::kReadWrite,
+             create<sem::StorageTexture>(
+                 ast::TextureDimension::k1d, ast::ImageFormat::kR32Uint,
+                 sem::StorageTexture::SubtypeFor(ast::ImageFormat::kR32Uint,
+                                                 Types()))),
+         ast::StorageClass::kUniformConstant, nullptr,
+         ast::DecorationList{
+             create<ast::BindingDecoration>(0),
+             create<ast::GroupDecoration>(0),
+         });
+
+  EXPECT_FALSE(r()->Resolve());
+}
+
+TEST_F(StorageTextureAccessControlTest, ReadOnlyAccessControl_Pass) {
+  // [[group(0), binding(0)]]
+  // var a : [[access(read)]] texture_storage_1d<ru32int>;
+
+  Global("a",
+         create<sem::AccessControl>(
+             ast::AccessControl::kReadOnly,
+             create<sem::StorageTexture>(
+                 ast::TextureDimension::k1d, ast::ImageFormat::kR32Uint,
+                 sem::StorageTexture::SubtypeFor(ast::ImageFormat::kR32Uint,
+                                                 Types()))),
+         ast::StorageClass::kUniformConstant, nullptr,
+         ast::DecorationList{
+             create<ast::BindingDecoration>(0),
+             create<ast::GroupDecoration>(0),
+         });
+
+  EXPECT_TRUE(r()->Resolve()) << r()->error();
+}
+
+TEST_F(StorageTextureAccessControlTest, WriteOnlyAccessControl_Pass) {
+  // [[group(0), binding(0)]]
+  // var a : [[access(write)]] texture_storage_1d<ru32int>;
+
+  Global("a",
+         create<sem::AccessControl>(
+             ast::AccessControl::kWriteOnly,
+             create<sem::StorageTexture>(
+                 ast::TextureDimension::k1d, ast::ImageFormat::kR32Uint,
+                 sem::StorageTexture::SubtypeFor(ast::ImageFormat::kR32Uint,
+                                                 Types()))),
+         ast::StorageClass::kUniformConstant, nullptr,
+         ast::DecorationList{
+             create<ast::BindingDecoration>(0),
+             create<ast::GroupDecoration>(0),
+         });
+
+  EXPECT_TRUE(r()->Resolve()) << r()->error();
+}
+
 }  // namespace StorageTextureTests
 
 }  // namespace

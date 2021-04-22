@@ -560,7 +560,6 @@ TEST_F(BuilderTest, GlobalVar_TextureStorageWriteOnly) {
       sem::StorageTexture::SubtypeFor(ast::ImageFormat::kR32Uint, Types());
   auto* type = create<sem::StorageTexture>(ast::TextureDimension::k2d,
                                            ast::ImageFormat::kR32Uint, subtype);
-  Global("test_var", type, ast::StorageClass::kInput);
 
   auto* ac = create<sem::AccessControl>(ast::AccessControl::kWriteOnly, type);
 
@@ -589,8 +588,6 @@ TEST_F(BuilderTest, GlobalVar_TextureStorageWithDifferentAccess) {
       sem::StorageTexture::SubtypeFor(ast::ImageFormat::kR32Uint, Types());
   auto* st = create<sem::StorageTexture>(ast::TextureDimension::k2d,
                                          ast::ImageFormat::kR32Uint, subtype);
-
-  Global("test_var", st, ast::StorageClass::kInput);
 
   auto* type_a = create<sem::AccessControl>(ast::AccessControl::kReadOnly, st);
   auto* var_a = Global("a", type_a, ast::StorageClass::kUniformConstant);
