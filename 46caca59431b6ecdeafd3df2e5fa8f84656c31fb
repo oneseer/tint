@@ -16,6 +16,23 @@
       "message": "Comments resolved. Thanks for the review!",
       "revId": "46caca59431b6ecdeafd3df2e5fa8f84656c31fb",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83e53876_7c5b37ac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-22T20:19:38Z",
+      "side": 1,
+      "message": "LGTM. Will wait for Kokoro to give the thumbs-up before landing.\n\nI\u0027m curious to know the next stage for this. Are you planning on writing a transform that turns this into N regular textures, and converting texture reads to do YUV multi-planar sampling or something?",
+      "revId": "46caca59431b6ecdeafd3df2e5fa8f84656c31fb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
