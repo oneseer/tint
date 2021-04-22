@@ -26,8 +26,14 @@ namespace spirv {
 
 /// Entry point information for a function
 struct EntryPointInfo {
-  /// The entry point name
+  /// The entry point name.
+  /// In the WGSL output, this function will have pipeline inputs and outputs
+  /// as parameters. This function will store them into Private variables,
+  /// and then call the "inner" function, named by the next memeber.
+  /// Then outputs are copied from the private variables to the return value.
   std::string name;
+  /// The name of the inner implementation function of the entry point.
+  std::string inner_name;
   /// The entry point stage
   ast::PipelineStage stage = ast::PipelineStage::kNone;
   /// IDs of pipeline input variables, sorted and without duplicates.

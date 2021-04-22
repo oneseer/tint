@@ -682,6 +682,8 @@ bool ParserImpl::RegisterEntryPoints() {
     const auto stage = SpvExecutionModel(entry_point.GetSingleWordInOperand(0));
     const uint32_t function_id = entry_point.GetSingleWordInOperand(1);
     const std::string ep_name = entry_point.GetOperand(2).AsString();
+    const std::string ep_inner_name = namer_.MakeDerivedName(ep_name);
+    TINT_ASSERT(ep_name != ep_inner_name);
 
     if (!IsValidIdentifier(ep_name)) {
       return Fail() << "entry point name is not a valid WGSL identifier: "
@@ -711,8 +713,9 @@ bool ParserImpl::RegisterEntryPoints() {
     std::vector<uint32_t> sorted_outputs(outputs.begin(), outputs.end());
     std::sort(sorted_inputs.begin(), sorted_inputs.end());
 
-    EntryPointInfo info{ep_name, enum_converter_.ToPipelineStage(stage),
-                        sorted_inputs, sorted_outputs};
+    EntryPointInfo info{ep_name, ep_inner_name,
+                        enum_converter_.ToPipelineStage(stage), sorted_inputs,
+                        sorted_outputs};
 
     function_to_ep_info_[function_id].push_back(info);
   }
