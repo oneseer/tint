@@ -104,6 +104,24 @@
       "parentUuid": "83e53876_7c5b37ac",
       "revId": "46caca59431b6ecdeafd3df2e5fa8f84656c31fb",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0dc2b08_4fb88d21",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-22T22:45:30Z",
+      "side": 1,
+      "message": "SGTM. Even with treating the texture_external as a single RGBA plane, have you considered how you want to implement this? Have you considered a tint::transform that would convert the texture_external into regular texture? Post-transform would be regular non-external-texture WGSL, so no changes would need to be made to the SPIR-V, HLSL and MSL backends, and it sets you up nicely for the multi-plane version when you\u0027re ready for that.\n\nHappy to discuss this further if you\u0027re keen on the idea.",
+      "parentUuid": "02a8a465_9b0e7620",
+      "revId": "46caca59431b6ecdeafd3df2e5fa8f84656c31fb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
