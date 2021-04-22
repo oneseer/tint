@@ -68,6 +68,42 @@
       "parentUuid": "82ea9dbb_e2f56a68",
       "revId": "46caca59431b6ecdeafd3df2e5fa8f84656c31fb",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69119577_2913fc77",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000248
+      },
+      "writtenOn": "2021-04-22T21:17:56Z",
+      "side": 1,
+      "message": "Cool. Corentin has expressed interest in getting texture_external landed asap, so do reach out to him if you\u0027ve got any concern. I believe he may have spoken with Ben already.",
+      "parentUuid": "c3feb802_9aedd59f",
+      "revId": "46caca59431b6ecdeafd3df2e5fa8f84656c31fb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02a8a465_9b0e7620",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000248
+      },
+      "writtenOn": "2021-04-22T21:17:56Z",
+      "side": 1,
+      "message": "In the short term, we\u0027re actually just wanting to get this working for a single plane (RGBA), which basically just means treating a texture_external as a standard sampled texture. We\u0027re doing this to support some Canvas usages targeted for OT.\n\nIn the longer term, the plan is similar to what you suggest. A texture_external is bound to a GPUExternalTexture, which underneath is 1-3 GPUTextureViews. We\u0027ll be able to pass in an external texture with multiple planes, and \"sample\" from them, which really means sampling from all of them at once and then doing some color transform from that sample data.\n\nCorentin\u0027s initial proposal had an example (search \"fn videoTextureSample\"): https://github.com/gpuweb/gpuweb/issues/1415#issue-801525892",
+      "parentUuid": "83e53876_7c5b37ac",
+      "revId": "46caca59431b6ecdeafd3df2e5fa8f84656c31fb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
