@@ -16,6 +16,92 @@
       "message": "PTAL.",
       "revId": "10173c041961c15746b92dbc1c60ec405dd97921",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea713549_05c8b32e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-22T19:31:04Z",
+      "side": 1,
+      "message": "Good stuff Brandon!\nCouple of minor things, otherwise looks great.\n\nSorry about all the code movement recently. You hit a rather unfortunate time to implement this, but we very much appreciate the contribution.",
+      "revId": "10173c041961c15746b92dbc1c60ec405dd97921",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef9941ef_cf072d60",
+        "filename": "src/intrinsic_table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 580,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-22T19:31:04Z",
+      "side": 1,
+      "message": "Kokoro is moaning about this unused variable.\nMaybe replace with:\n\n  return ty-\u003eIs\u003csem::ExternalTexture\u003e();",
+      "range": {
+        "startLine": 580,
+        "startChar": 8,
+        "endLine": 580,
+        "endChar": 50
+      },
+      "revId": "10173c041961c15746b92dbc1c60ec405dd97921",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7b8e883_08bf66bb",
+        "filename": "src/intrinsic_table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 593,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-22T19:31:04Z",
+      "side": 1,
+      "message": "return \"texture_external\";",
+      "range": {
+        "startLine": 591,
+        "startChar": 0,
+        "endLine": 593,
+        "endChar": 20
+      },
+      "revId": "10173c041961c15746b92dbc1c60ec405dd97921",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd14087b_23b64638",
+        "filename": "src/reader/wgsl/parser_impl_external_texture_type_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-22T19:31:04Z",
+      "side": 1,
+      "message": "2021",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "10173c041961c15746b92dbc1c60ec405dd97921",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
