@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16134667_b2eccb56",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-04-22T13:07:03Z",
+      "side": 1,
+      "message": "Might (although possibly not) collide with my stack of typ::* changes, which, selfishly I\u0027d quite like to land first, due to the amount of manual refactoring involved.",
+      "revId": "fc024692c00bca3c2f958c7f62621c90dceec099",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4c8eff8_199794f3",
+        "filename": "src/ast/access_control.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-04-22T13:07:03Z",
+      "side": 1,
+      "message": "nit: In other places where pointer-const is on the RHS, the element-const is also on the RHS, so this would be:\n\n  Type const* const subtype_;",
+      "range": {
+        "startLine": 79,
+        "startChar": 2,
+        "endLine": 79,
+        "endChar": 19
+      },
+      "revId": "fc024692c00bca3c2f958c7f62621c90dceec099",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ff897dc_3ae469e0",
+        "filename": "src/sem/type.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-04-22T13:07:03Z",
+      "side": 1,
+      "message": "nit, no action required: I\u0027d have probably flipped this so that the non-inline impl becomes const, and we add a throw-away non-const stub. End result is the same, but there\u0027s fewer deltas once we have every AST pointer as const.",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 3
+      },
+      "revId": "fc024692c00bca3c2f958c7f62621c90dceec099",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
