@@ -166,6 +166,17 @@ struct BlockCounters {
 
 }  // namespace
 
+ParserImpl::TypedIdentifier::TypedIdentifier() = default;
+
+ParserImpl::TypedIdentifier::TypedIdentifier(const TypedIdentifier&) = default;
+
+ParserImpl::TypedIdentifier::TypedIdentifier(typ::Type type_in,
+                                             std::string name_in,
+                                             Source source_in)
+    : type(type_in), name(std::move(name_in)), source(std::move(source_in)) {}
+
+ParserImpl::TypedIdentifier::~TypedIdentifier() = default;
+
 ParserImpl::FunctionHeader::FunctionHeader() = default;
 
 ParserImpl::FunctionHeader::FunctionHeader(const FunctionHeader&) = default;
@@ -451,7 +462,7 @@ Maybe<ast::Variable*> ParserImpl::global_constant_decl(
       decl->source,                             // source
       builder_.Symbols().Register(decl->name),  // symbol
       ast::StorageClass::kNone,                 // storage_class
-      decl->type,                               // type
+      decl->type.sem,                           // type
       true,                                     // is_const
       init.value,                               // constructor
       std::move(decos));                        // decorations
@@ -487,18 +498,18 @@ Maybe<ParserImpl::VarDeclInfo> ParserImpl::variable_decl() {
   if (decl.errored)
     return Failure::kErrored;
 
-  if (decl->type->UnwrapAll()->is_handle()) {
+  if (decl->type.sem->UnwrapAll()->is_handle()) {
     // handle types implicitly have the `UniformConstant` storage class.
     if (explicit_sc.matched) {
       return add_error(
           explicit_sc.source,
-          decl->type->UnwrapAll()->FriendlyName(builder_.Symbols()) +
+          decl->type.sem->UnwrapAll()->FriendlyName(builder_.Symbols()) +
               " variables must not have a storage class");
     }
     sc = ast::StorageClass::kUniformConstant;
   }
 
-  return VarDeclInfo{decl->source, decl->name, sc, decl->type};
+  return VarDeclInfo{decl->source, decl->name, sc, decl->type.SemUnconst()};
 }
 
 // texture_sampler_types
@@ -825,15 +836,26 @@ Expect<ParserImpl::TypedIdentifier> ParserImpl::expect_variable_ident_decl(
   if (access_decos.size() > 1)
     return add_error(ident.source, "multiple access decorations not allowed");
 
-  auto* ty = type.value;
+  // TODO(crbug.com/tint/724): Remove
+  auto* sem_ty = type.value.sem;
   for (auto* deco : access_decos) {
     // If we have an access control decoration then we take it and wrap our
     // type up with that decoration
-    ty = builder_.create<sem::AccessControl>(
-        deco->As<ast::AccessDecoration>()->value(), ty);
+    sem_ty = builder_.create<sem::AccessControl>(
+        deco->As<ast::AccessDecoration>()->value(), sem_ty);
   }
 
-  return TypedIdentifier{ty, ident.value, ident.source};
+  auto* ty = type.value.ast;
+  // TODO(crbug.com/tint/724): Remove 'if'
+  if (ty) {
+    for (auto* deco : access_decos) {
+      // If we have an access control decoration then we take it and wrap our
+      // type up with that decoration
+      ty = builder_.create<ast::AccessControl>(
+          deco->As<ast::AccessDecoration>()->value(), ty);
+    }
+  }
+  return TypedIdentifier{typ::Type{ty, sem_ty}, ident.value, ident.source};
 }
 
 Expect<ast::AccessControl::Access> ParserImpl::expect_access_type() {
@@ -892,7 +914,7 @@ Maybe<sem::Type*> ParserImpl::type_alias() {
     return add_error(peek(), "invalid type alias");
 
   auto* alias = builder_.create<sem::Alias>(
-      builder_.Symbols().Register(name.value), type.value);
+      builder_.Symbols().Register(name.value), type.value.sem);
   register_constructed(name.value, alias);
 
   return alias;
@@ -922,7 +944,7 @@ Maybe<sem::Type*> ParserImpl::type_alias() {
 //   | MAT4x3 LESS_THAN type_decl GREATER_THAN
 //   | MAT4x4 LESS_THAN type_decl GREATER_THAN
 //   | texture_sampler_types
-Maybe<sem::Type*> ParserImpl::type_decl() {
+Maybe<typ::Type> ParserImpl::type_decl() {
   auto decos = decoration_list();
   if (decos.errored)
     return Failure::kErrored;
@@ -936,55 +958,56 @@ Maybe<sem::Type*> ParserImpl::type_decl() {
   if (!expect_decorations_consumed(decos.value))
     return Failure::kErrored;
 
-  return type.value;
+  return type;
 }
 
-Maybe<sem::Type*> ParserImpl::type_decl(ast::DecorationList& decos) {
+Maybe<typ::Type> ParserImpl::type_decl(ast::DecorationList& decos) {
   auto t = peek();
   if (match(Token::Type::kIdentifier)) {
     auto* ty = get_constructed(t.to_str());
     if (ty == nullptr)
       return add_error(t, "unknown constructed type '" + t.to_str() + "'");
 
-    return ty;
+    // TODO(crbug.com/tint/724): builder_.create<ast::TypeName>(t.to_str())
+    return typ::Type{nullptr, ty};
   }
 
   if (match(Token::Type::kBool))
-    return builder_.create<sem::Bool>();
+    return typ::Type{nullptr, builder_.create<sem::Bool>()};
 
   if (match(Token::Type::kF32))
-    return builder_.create<sem::F32>();
+    return typ::Type{nullptr, builder_.create<sem::F32>()};
 
   if (match(Token::Type::kI32))
-    return builder_.create<sem::I32>();
+    return typ::Type{nullptr, builder_.create<sem::I32>()};
 
   if (match(Token::Type::kU32))
-    return builder_.create<sem::U32>();
+    return typ::Type{nullptr, builder_.create<sem::U32>()};
 
   if (t.IsVec2() || t.IsVec3() || t.IsVec4()) {
     next();  // Consume the peek
-    return expect_type_decl_vector(t);
+    return from_deprecated(expect_type_decl_vector(t));
   }
 
   if (match(Token::Type::kPtr))
-    return expect_type_decl_pointer();
+    return from_deprecated(expect_type_decl_pointer());
 
   if (match(Token::Type::kArray)) {
-    return expect_type_decl_array(std::move(decos));
+    return from_deprecated(expect_type_decl_array(std::move(decos)));
   }
 
   if (t.IsMat2x2() || t.IsMat2x3() || t.IsMat2x4() || t.IsMat3x2() ||
       t.IsMat3x3() || t.IsMat3x4() || t.IsMat4x2() || t.IsMat4x3() ||
       t.IsMat4x4()) {
     next();  // Consume the peek
-    return expect_type_decl_matrix(t);
+    return from_deprecated(expect_type_decl_matrix(t));
   }
 
   auto texture_or_sampler = texture_sampler_types();
   if (texture_or_sampler.errored)
     return Failure::kErrored;
   if (texture_or_sampler.matched)
-    return texture_or_sampler.value;
+    return typ::Type{nullptr, texture_or_sampler.value};
 
   return Failure::kNoMatch;
 }
@@ -995,7 +1018,7 @@ Expect<sem::Type*> ParserImpl::expect_type(const std::string& use) {
     return Failure::kErrored;
   if (!type.matched)
     return add_error(peek().source(), "invalid type", use);
-  return type.value;
+  return type.value.SemUnconst();
 }
 
 Expect<sem::Type*> ParserImpl::expect_type_decl_pointer() {
@@ -1229,7 +1252,7 @@ Maybe<sem::Type*> ParserImpl::function_type_decl() {
   if (match(Token::Type::kVoid))
     return builder_.create<sem::Void>();
 
-  return type_decl();
+  return to_deprecated(type_decl());
 }
 
 // function_header
@@ -1335,7 +1358,7 @@ Expect<ast::Variable*> ParserImpl::expect_param() {
       create<ast::Variable>(decl->source,                             // source
                             builder_.Symbols().Register(decl->name),  // symbol
                             ast::StorageClass::kNone,  // storage_class
-                            decl->type,                // type
+                            decl->type.sem,            // type
                             true,                      // is_const
                             nullptr,                   // constructor
                             std::move(decos.value));   // decorations
@@ -1617,7 +1640,7 @@ Maybe<ast::VariableDeclStatement*> ParserImpl::variable_stmt() {
         decl->source,                             // source
         builder_.Symbols().Register(decl->name),  // symbol
         ast::StorageClass::kNone,                 // storage_class
-        decl->type,                               // type
+        decl->type.sem,                           // type
         true,                                     // is_const
         constructor.value,                        // constructor
         ast::DecorationList{});                   // decorations
@@ -2132,13 +2155,13 @@ Maybe<ast::Expression*> ParserImpl::primary_expression() {
           t = peek();
           if (t.IsParenRight() || t.IsEof())
             return create<ast::TypeConstructorExpression>(
-                source, type.value, ast::ExpressionList{});
+                source, type.value.sem, ast::ExpressionList{});
 
           auto params = expect_argument_expression_list();
           if (params.errored)
             return Failure::kErrored;
 
-          return create<ast::TypeConstructorExpression>(source, type.value,
+          return create<ast::TypeConstructorExpression>(source, type.value.sem,
                                                         params.value);
         });
 
@@ -2782,7 +2805,7 @@ Expect<ast::ConstructorExpression*> ParserImpl::expect_const_expr() {
     if (params.errored)
       return Failure::kErrored;
 
-    return create<ast::TypeConstructorExpression>(source, type.value,
+    return create<ast::TypeConstructorExpression>(source, type.value.sem,
                                                   params.value);
   }
 

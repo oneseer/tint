@@ -36,6 +36,7 @@ class Sampler;
 class SampledTexture;
 class StorageTexture;
 class Struct;
+class Type;
 class U32;
 class Vector;
 class Void;
@@ -56,6 +57,7 @@ class Sampler;
 class SampledTexture;
 class StorageTexture;
 class StructType;
+class Type;
 class U32;
 class Vector;
 class Void;
@@ -108,9 +110,34 @@ struct TypePair {
   /// @returns the sem::Type pointer
   SEM* operator->() const { return const_cast<SEM*>(sem); }
 
+  /// @returns non-const ast::Type pointer as a convenience
+  AST* AstUnconst() const { return const_cast<AST*>(ast); }
+
+  /// @returns non-const sem::Type pointer as a convenience
+  SEM* SemUnconst() const { return const_cast<SEM*>(sem); }
+
   /// @param ty the semantic type to compare against
   /// @returns true if the semantic type is equal to `ty`
   bool operator==(sem::Type* ty) const { return sem == ty; }
+
+  /// @param other the TypePair to compare against
+  /// @returns true if this TypePair is equal to `other`
+  template <typename OTHER_AST, typename OTHER_SEM>
+  bool operator==(const TypePair<OTHER_AST, OTHER_SEM>& other) {
+    // We can't compare ast pointers, but we can compare semantic ones.
+    // For now, we consider two typ::Type equal if they have semantic pointers,
+    // and they are equal. Should be good enough for tests.
+    return sem && other.sem &&
+           static_cast<const sem::Type*>(sem) ==
+               static_cast<const sem::Type*>(other.sem);
+  }
+
+  /// @param other the TypePair to compare against
+  /// @returns true if this TypePair is not equal to `other`
+  template <typename OTHER_AST, typename OTHER_SEM>
+  bool operator!=(const TypePair<OTHER_AST, OTHER_SEM>& other) {
+    return !((*this) == other);
+  }
 
   /// @param other the TypePair to compare against
   /// @returns true if this TypePair is less than `other`
