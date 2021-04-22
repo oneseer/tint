@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "703d6826_48784cdc",
+        "filename": "src/ast/struct_member.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-22T22:57:46Z",
+      "side": 1,
+      "message": "why did we drop the const here?",
+      "range": {
+        "startLine": 78,
+        "startChar": 11,
+        "endLine": 78,
+        "endChar": 12
+      },
+      "revId": "d7287c6274ab17308ff0754c0a1717296856559a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
