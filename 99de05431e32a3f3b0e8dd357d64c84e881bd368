@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59e7c32c_18d50265",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-22T10:45:19Z",
+      "side": 1,
+      "message": "Sorry for the size of this one. Once you start trying to migrate composite types, the TINT_ASSERT()s start firing if you don\u0027t migrate everything over in one go.",
+      "revId": "99de05431e32a3f3b0e8dd357d64c84e881bd368",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
