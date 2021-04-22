@@ -49,6 +49,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "96e2b65e_348999a0",
+        "filename": "src/reader/wgsl/parser_impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-04-22T20:42:34Z",
+      "side": 1,
+      "message": "We currently pass in the source of the identifier, which makes sense to me. This is what will allow us to have different source locations for the identifier vs the type.",
+      "parentUuid": "fbdfe3b5_d8bd66fc",
+      "range": {
+        "startLine": 211,
+        "startChar": 60,
+        "endLine": 211,
+        "endChar": 76
+      },
+      "revId": "9eefb1e9af0a83f6cef53d54aae10d33bbd89dec",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d6b79c88_ed7c0820",
         "filename": "src/reader/wgsl/parser_impl.h",
         "patchSetId": 1
@@ -60,6 +84,30 @@
       "writtenOn": "2021-04-22T19:18:26Z",
       "side": 1,
       "message": "Is SemUnconst() actually needed here, or does the double-implicit-casting here not work?\n\n  tp.value.operator sem::Type*()\n\nshould work, although is fugly.",
+      "range": {
+        "startLine": 664,
+        "startChar": 19,
+        "endLine": 664,
+        "endChar": 32
+      },
+      "revId": "9eefb1e9af0a83f6cef53d54aae10d33bbd89dec",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ec73543_76158ea3",
+        "filename": "src/reader/wgsl/parser_impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 664,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-04-22T20:42:34Z",
+      "side": 1,
+      "message": "Absolutely right. I removed the *Unconst() functions altogether. Nice catch!",
+      "parentUuid": "d6b79c88_ed7c0820",
       "range": {
         "startLine": 664,
         "startChar": 19,
@@ -93,6 +141,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "325771a8_8511fca3",
+        "filename": "src/reader/wgsl/parser_impl_variable_ident_decl_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-04-22T20:42:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd839fe9_395017fa",
+      "range": {
+        "startLine": 31,
+        "startChar": 24,
+        "endLine": 31,
+        "endChar": 28
+      },
+      "revId": "9eefb1e9af0a83f6cef53d54aae10d33bbd89dec",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f1ae671e_d2783632",
@@ -116,6 +188,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1ca2af8_b8b2acbf",
+        "filename": "src/typepair.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-04-22T20:42:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f1ae671e_d2783632",
+      "range": {
+        "startLine": 112,
+        "startChar": 0,
+        "endLine": 118,
+        "endChar": 0
+      },
+      "revId": "9eefb1e9af0a83f6cef53d54aae10d33bbd89dec",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b3e9a0de_7dc1c98f",
@@ -129,6 +225,30 @@
       "writtenOn": "2021-04-22T19:18:26Z",
       "side": 1,
       "message": "Why doesn\u0027t operator\u003d\u003d(sem::Type* ty) suffice?",
+      "range": {
+        "startLine": 123,
+        "startChar": 0,
+        "endLine": 133,
+        "endChar": 3
+      },
+      "revId": "9eefb1e9af0a83f6cef53d54aae10d33bbd89dec",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76d63e51_d5f5dd35",
+        "filename": "src/typepair.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-04-22T20:42:34Z",
+      "side": 1,
+      "message": "It does. This didn\u0027t exist when I wrote this. I added !\u003d as well, which allows for more tests to compile without needing to touch the code. Thanks.",
+      "parentUuid": "b3e9a0de_7dc1c98f",
       "range": {
         "startLine": 123,
         "startChar": 0,
