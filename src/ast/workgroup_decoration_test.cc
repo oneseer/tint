@@ -24,46 +24,103 @@ namespace {
 using WorkgroupDecorationTest = TestHelper;
 
 TEST_F(WorkgroupDecorationTest, Creation_1param) {
-  auto* d = create<WorkgroupDecoration>(2);
-  uint32_t x = 0;
-  uint32_t y = 0;
-  uint32_t z = 0;
+  auto* d = Workgroup(2);
+  ast::Expression* x = nullptr;
+  ast::Expression* y = nullptr;
+  ast::Expression* z = nullptr;
   std::tie(x, y, z) = d->values();
-  EXPECT_EQ(x, 2u);
-  EXPECT_EQ(y, 1u);
-  EXPECT_EQ(z, 1u);
+  ASSERT_NE(x, nullptr);
+  auto* x_scalar = x->As<ast::ScalarConstructorExpression>();
+  ASSERT_TRUE(x_scalar);
+  ASSERT_TRUE(x_scalar->literal()->Is<ast::IntLiteral>());
+  EXPECT_EQ(x_scalar->literal()->As<ast::IntLiteral>()->value_as_u32(), 2u);
+
+  EXPECT_EQ(y, nullptr);
+  EXPECT_EQ(z, nullptr);
 }
 TEST_F(WorkgroupDecorationTest, Creation_2param) {
-  auto* d = create<WorkgroupDecoration>(2, 4);
-  uint32_t x = 0;
-  uint32_t y = 0;
-  uint32_t z = 0;
+  auto* d = Workgroup(2, 4);
+  ast::Expression* x = nullptr;
+  ast::Expression* y = nullptr;
+  ast::Expression* z = nullptr;
   std::tie(x, y, z) = d->values();
-  EXPECT_EQ(x, 2u);
-  EXPECT_EQ(y, 4u);
-  EXPECT_EQ(z, 1u);
+  ASSERT_NE(x, nullptr);
+  auto* x_scalar = x->As<ast::ScalarConstructorExpression>();
+  ASSERT_TRUE(x_scalar);
+  ASSERT_TRUE(x_scalar->literal()->Is<ast::IntLiteral>());
+  EXPECT_EQ(x_scalar->literal()->As<ast::IntLiteral>()->value_as_u32(), 2u);
+
+  ASSERT_NE(y, nullptr);
+  auto* y_scalar = y->As<ast::ScalarConstructorExpression>();
+  ASSERT_TRUE(y_scalar);
+  ASSERT_TRUE(y_scalar->literal()->Is<ast::IntLiteral>());
+  EXPECT_EQ(y_scalar->literal()->As<ast::IntLiteral>()->value_as_u32(), 4u);
+
+  EXPECT_EQ(z, nullptr);
 }
 
 TEST_F(WorkgroupDecorationTest, Creation_3param) {
-  auto* d = create<WorkgroupDecoration>(2, 4, 6);
-  uint32_t x = 0;
-  uint32_t y = 0;
-  uint32_t z = 0;
+  auto* d = Workgroup(2, 4, 6);
+  ast::Expression* x = nullptr;
+  ast::Expression* y = nullptr;
+  ast::Expression* z = nullptr;
   std::tie(x, y, z) = d->values();
-  EXPECT_EQ(x, 2u);
-  EXPECT_EQ(y, 4u);
-  EXPECT_EQ(z, 6u);
+  ASSERT_NE(x, nullptr);
+  auto* x_scalar = x->As<ast::ScalarConstructorExpression>();
+  ASSERT_TRUE(x_scalar);
+  ASSERT_TRUE(x_scalar->literal()->Is<ast::IntLiteral>());
+  EXPECT_EQ(x_scalar->literal()->As<ast::IntLiteral>()->value_as_u32(), 2u);
+
+  ASSERT_NE(y, nullptr);
+  auto* y_scalar = y->As<ast::ScalarConstructorExpression>();
+  ASSERT_TRUE(y_scalar);
+  ASSERT_TRUE(y_scalar->literal()->Is<ast::IntLiteral>());
+  EXPECT_EQ(y_scalar->literal()->As<ast::IntLiteral>()->value_as_u32(), 4u);
+
+  ASSERT_NE(z, nullptr);
+  auto* z_scalar = z->As<ast::ScalarConstructorExpression>();
+  ASSERT_TRUE(z_scalar);
+  ASSERT_TRUE(z_scalar->literal()->Is<ast::IntLiteral>());
+  EXPECT_EQ(z_scalar->literal()->As<ast::IntLiteral>()->value_as_u32(), 6u);
+}
+
+TEST_F(WorkgroupDecorationTest, Creation_WithIdentifier) {
+  auto* d = Workgroup(2, 4, "depth");
+  ast::Expression* x = nullptr;
+  ast::Expression* y = nullptr;
+  ast::Expression* z = nullptr;
+  std::tie(x, y, z) = d->values();
+  ASSERT_NE(x, nullptr);
+  auto* x_scalar = x->As<ast::ScalarConstructorExpression>();
+  ASSERT_TRUE(x_scalar);
+  ASSERT_TRUE(x_scalar->literal()->Is<ast::IntLiteral>());
+  EXPECT_EQ(x_scalar->literal()->As<ast::IntLiteral>()->value_as_u32(), 2u);
+
+  ASSERT_NE(y, nullptr);
+  auto* y_scalar = y->As<ast::ScalarConstructorExpression>();
+  ASSERT_TRUE(y_scalar);
+  ASSERT_TRUE(y_scalar->literal()->Is<ast::IntLiteral>());
+  EXPECT_EQ(y_scalar->literal()->As<ast::IntLiteral>()->value_as_u32(), 4u);
+
+  ASSERT_NE(z, nullptr);
+  auto* z_ident = z->As<ast::IdentifierExpression>();
+  ASSERT_TRUE(z_ident);
+  EXPECT_EQ(Symbols().NameFor(z_ident->symbol()), "depth");
 }
 
 TEST_F(WorkgroupDecorationTest, Is) {
-  Decoration* d = create<WorkgroupDecoration>(2, 4, 6);
+  Decoration* d = Workgroup(2, 4, 6);
   EXPECT_TRUE(d->Is<WorkgroupDecoration>());
   EXPECT_FALSE(d->Is<StageDecoration>());
 }
 
 TEST_F(WorkgroupDecorationTest, ToStr) {
-  auto* d = create<WorkgroupDecoration>(2, 4, 6);
-  EXPECT_EQ(str(d), R"(WorkgroupDecoration{2 4 6}
+  auto* d = Workgroup(2, 4, "depth");
+  EXPECT_EQ(str(d), R"(WorkgroupDecoration{
+  ScalarConstructor[not set]{2}
+  ScalarConstructor[not set]{4}
+  Identifier[not set]{depth}
+}
 )");
 }
 

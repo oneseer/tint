@@ -22,6 +22,7 @@
 #include "src/ast/bitcast_expression.h"
 #include "src/ast/break_statement.h"
 #include "src/ast/call_statement.h"
+#include "src/ast/constant_id_decoration.h"
 #include "src/ast/continue_statement.h"
 #include "src/ast/if_statement.h"
 #include "src/ast/intrinsic_texture_helper_test.h"
@@ -875,6 +876,104 @@ TEST_F(ResolverTest, Function_ReturnStatements) {
   EXPECT_EQ(func_sem->ReturnStatements().size(), 2u);
   EXPECT_EQ(func_sem->ReturnStatements()[0], ret_1);
   EXPECT_EQ(func_sem->ReturnStatements()[1], ret_foo);
+}
+
+TEST_F(ResolverTest, Function_WorkgroupSize_NotSet) {
+  auto* func = Func("main", ast::VariableList{}, ty.void_(), {}, {});
+
+  EXPECT_TRUE(r()->Resolve()) << r()->error();
+
+  auto* func_sem = Sem().Get(func);
+  ASSERT_NE(func_sem, nullptr);
+
+  EXPECT_EQ(func_sem->workgroup_size()[0].value, 1u);
+  EXPECT_EQ(func_sem->workgroup_size()[1].value, 1u);
+  EXPECT_EQ(func_sem->workgroup_size()[2].value, 1u);
+  EXPECT_EQ(func_sem->workgroup_size()[0].override_name, "");
+  EXPECT_EQ(func_sem->workgroup_size()[1].override_name, "");
+  EXPECT_EQ(func_sem->workgroup_size()[2].override_name, "");
+}
+
+TEST_F(ResolverTest, Function_WorkgroupSize_Literals) {
+  auto* func =
+      Func("main", ast::VariableList{}, ty.void_(), {}, {Workgroup(8, 2, 3)});
+
+  EXPECT_TRUE(r()->Resolve()) << r()->error();
+
+  auto* func_sem = Sem().Get(func);
+  ASSERT_NE(func_sem, nullptr);
+
+  EXPECT_EQ(func_sem->workgroup_size()[0].value, 8u);
+  EXPECT_EQ(func_sem->workgroup_size()[1].value, 2u);
+  EXPECT_EQ(func_sem->workgroup_size()[2].value, 3u);
+  EXPECT_EQ(func_sem->workgroup_size()[0].override_name, "");
+  EXPECT_EQ(func_sem->workgroup_size()[1].override_name, "");
+  EXPECT_EQ(func_sem->workgroup_size()[2].override_name, "");
+}
+
+TEST_F(ResolverTest, Function_WorkgroupSize_Consts) {
+  GlobalConst("width", ty.i32(), Expr(8),
+              ast::DecorationList{create<ast::ConstantIdDecoration>(0)});
+  GlobalConst("height", ty.i32(), Expr(2),
+              ast::DecorationList{create<ast::ConstantIdDecoration>(1)});
+  GlobalConst("depth", ty.i32(), Expr(3),
+              ast::DecorationList{create<ast::ConstantIdDecoration>(2)});
+  auto* func = Func("main", ast::VariableList{}, ty.void_(), {},
+                    {Workgroup("width", "height", "depth")});
+
+  EXPECT_TRUE(r()->Resolve()) << r()->error();
+
+  auto* func_sem = Sem().Get(func);
+  ASSERT_NE(func_sem, nullptr);
+
+  EXPECT_EQ(func_sem->workgroup_size()[0].value, 8u);
+  EXPECT_EQ(func_sem->workgroup_size()[1].value, 2u);
+  EXPECT_EQ(func_sem->workgroup_size()[2].value, 3u);
+  EXPECT_EQ(func_sem->workgroup_size()[0].override_name, "width");
+  EXPECT_EQ(func_sem->workgroup_size()[1].override_name, "height");
+  EXPECT_EQ(func_sem->workgroup_size()[2].override_name, "depth");
+}
+
+TEST_F(ResolverTest, Function_WorkgroupSize_Consts_NoInit) {
+  GlobalConst("width", ty.i32(), nullptr,
+              ast::DecorationList{create<ast::ConstantIdDecoration>(0)});
+  GlobalConst("height", ty.i32(), nullptr,
+              ast::DecorationList{create<ast::ConstantIdDecoration>(1)});
+  GlobalConst("depth", ty.i32(), nullptr,
+              ast::DecorationList{create<ast::ConstantIdDecoration>(2)});
+  auto* func = Func("main", ast::VariableList{}, ty.void_(), {},
+                    {Workgroup("width", "height", "depth")});
+
+  EXPECT_TRUE(r()->Resolve()) << r()->error();
+
+  auto* func_sem = Sem().Get(func);
+  ASSERT_NE(func_sem, nullptr);
+
+  EXPECT_EQ(func_sem->workgroup_size()[0].value, 0u);
+  EXPECT_EQ(func_sem->workgroup_size()[1].value, 0u);
+  EXPECT_EQ(func_sem->workgroup_size()[2].value, 0u);
+  EXPECT_EQ(func_sem->workgroup_size()[0].override_name, "width");
+  EXPECT_EQ(func_sem->workgroup_size()[1].override_name, "height");
+  EXPECT_EQ(func_sem->workgroup_size()[2].override_name, "depth");
+}
+
+TEST_F(ResolverTest, Function_WorkgroupSize_Mixed) {
+  GlobalConst("height", ty.i32(), Expr(2),
+              ast::DecorationList{create<ast::ConstantIdDecoration>(0)});
+  auto* func = Func("main", ast::VariableList{}, ty.void_(), {},
+                    {Workgroup(8, "height")});
+
+  EXPECT_TRUE(r()->Resolve()) << r()->error();
+
+  auto* func_sem = Sem().Get(func);
+  ASSERT_NE(func_sem, nullptr);
+
+  EXPECT_EQ(func_sem->workgroup_size()[0].value, 8u);
+  EXPECT_EQ(func_sem->workgroup_size()[1].value, 2u);
+  EXPECT_EQ(func_sem->workgroup_size()[2].value, 1u);
+  EXPECT_EQ(func_sem->workgroup_size()[0].override_name, "");
+  EXPECT_EQ(func_sem->workgroup_size()[1].override_name, "height");
+  EXPECT_EQ(func_sem->workgroup_size()[2].override_name, "");
 }
 
 TEST_F(ResolverTest, Expr_MemberAccessor_Struct) {
