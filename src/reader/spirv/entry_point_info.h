@@ -16,6 +16,7 @@
 #define SRC_READER_SPIRV_ENTRY_POINT_INFO_H_
 
 #include <string>
+#include <vector>
 
 #include "src/ast/pipeline_stage.h"
 
@@ -29,6 +30,10 @@ struct EntryPointInfo {
   std::string name;
   /// The entry point stage
   ast::PipelineStage stage = ast::PipelineStage::kNone;
+  /// IDs of pipeline input variables, sorted and without duplicates.
+  std::vector<uint32_t> inputs;
+  /// IDs of pipeline output variables, sorted and without duplicates.
+  std::vector<uint32_t> outputs;
 };
 
 }  // namespace spirv
