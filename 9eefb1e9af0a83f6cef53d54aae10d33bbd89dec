@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5df1774f_901c2224",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 972,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-22T19:18:26Z",
+      "side": 1,
+      "message": "ignorable: you can just `return typ::Type{ty};`\nI\u0027m guessing `return ty;` would involve two implicit casts and wouldn\u0027t work.\nI\u0027m also guessing you know all this and just wanted to be explicit",
+      "range": {
+        "startLine": 972,
+        "startChar": 11,
+        "endLine": 972,
+        "endChar": 34
+      },
+      "revId": "9eefb1e9af0a83f6cef53d54aae10d33bbd89dec",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbdfe3b5_d8bd66fc",
+        "filename": "src/reader/wgsl/parser_impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-22T19:18:26Z",
+      "side": 1,
+      "message": "Can\u0027t this just be `type_in.ast-\u003esource()`? If the AST node is nullptr, we\u0027re still no worse off than we were before this change.",
+      "range": {
+        "startLine": 211,
+        "startChar": 60,
+        "endLine": 211,
+        "endChar": 76
+      },
+      "revId": "9eefb1e9af0a83f6cef53d54aae10d33bbd89dec",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6b79c88_ed7c0820",
+        "filename": "src/reader/wgsl/parser_impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 664,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-22T19:18:26Z",
+      "side": 1,
+      "message": "Is SemUnconst() actually needed here, or does the double-implicit-casting here not work?\n\n  tp.value.operator sem::Type*()\n\nshould work, although is fugly.",
+      "range": {
+        "startLine": 664,
+        "startChar": 19,
+        "endLine": 664,
+        "endChar": 32
+      },
+      "revId": "9eefb1e9af0a83f6cef53d54aae10d33bbd89dec",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd839fe9_395017fa",
+        "filename": "src/reader/wgsl/parser_impl_variable_ident_decl_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-22T19:18:26Z",
+      "side": 1,
+      "message": "None of these changes should be necessary with the latest version of TypePair.",
+      "range": {
+        "startLine": 31,
+        "startChar": 24,
+        "endLine": 31,
+        "endChar": 28
+      },
+      "revId": "9eefb1e9af0a83f6cef53d54aae10d33bbd89dec",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1ae671e_d2783632",
+        "filename": "src/typepair.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-22T19:18:26Z",
+      "side": 1,
+      "message": "See above, not entirely sure this is needed.",
+      "range": {
+        "startLine": 112,
+        "startChar": 0,
+        "endLine": 118,
+        "endChar": 0
+      },
+      "revId": "9eefb1e9af0a83f6cef53d54aae10d33bbd89dec",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3e9a0de_7dc1c98f",
+        "filename": "src/typepair.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-22T19:18:26Z",
+      "side": 1,
+      "message": "Why doesn\u0027t operator\u003d\u003d(sem::Type* ty) suffice?",
+      "range": {
+        "startLine": 123,
+        "startChar": 0,
+        "endLine": 133,
+        "endChar": 3
+      },
+      "revId": "9eefb1e9af0a83f6cef53d54aae10d33bbd89dec",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
