@@ -1207,9 +1207,9 @@ Expect<ast::StructMember*> ParserImpl::expect_struct_member(
   if (!expect("struct member", Token::Type::kSemicolon))
     return Failure::kErrored;
 
-  return create<ast::StructMember>(decl->source,
-                                   builder_.Symbols().Register(decl->name),
-                                   decl->type, std::move(decos));
+  return create<ast::StructMember>(
+      decl->source, builder_.Symbols().Register(decl->name),
+      typ::Type{decl->type.ast, decl->type.sem}, std::move(decos));
 }
 
 // function_decl
