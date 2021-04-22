@@ -58,6 +58,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "467a12f1_2c1e8db8",
+        "filename": "src/intrinsic_table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 580,
+      "author": {
+        "id": 1000248
+      },
+      "writtenOn": "2021-04-22T20:13:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef9941ef_cf072d60",
+      "range": {
+        "startLine": 580,
+        "startChar": 8,
+        "endLine": 580,
+        "endChar": 50
+      },
+      "revId": "10173c041961c15746b92dbc1c60ec405dd97921",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d7b8e883_08bf66bb",
@@ -81,6 +105,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "907d0234_a3a925b6",
+        "filename": "src/intrinsic_table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 593,
+      "author": {
+        "id": 1000248
+      },
+      "writtenOn": "2021-04-22T20:13:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7b8e883_08bf66bb",
+      "range": {
+        "startLine": 591,
+        "startChar": 0,
+        "endLine": 593,
+        "endChar": 20
+      },
+      "revId": "10173c041961c15746b92dbc1c60ec405dd97921",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dd14087b_23b64638",
@@ -94,6 +142,30 @@
       "writtenOn": "2021-04-22T19:31:04Z",
       "side": 1,
       "message": "2021",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "10173c041961c15746b92dbc1c60ec405dd97921",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e033591a_e31a2f74",
+        "filename": "src/reader/wgsl/parser_impl_external_texture_type_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000248
+      },
+      "writtenOn": "2021-04-22T20:13:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd14087b_23b64638",
       "range": {
         "startLine": 1,
         "startChar": 13,
