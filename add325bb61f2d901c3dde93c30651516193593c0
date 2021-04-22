@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4374e62f_b849f14b",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 531,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-04-22T20:53:30Z",
+      "side": 1,
+      "message": "I missed the review window, but we should probably remove these type-\u003eUnwrapAll() calls in this function, as it\u0027s confusing now that we\u0027re not doing so for `type-\u003eAs\u003csem::AccessControl\u003e()` (and we shouldn\u0027t!).",
+      "range": {
+        "startLine": 531,
+        "startChar": 16,
+        "endLine": 531,
+        "endChar": 31
+      },
+      "revId": "add325bb61f2d901c3dde93c30651516193593c0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
