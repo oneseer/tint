@@ -622,6 +622,16 @@ bool ParserImpl::RegisterUserAndStructMemberNames() {
     const uint32_t function_id = entry_point.GetSingleWordInOperand(1);
     const std::string name = entry_point.GetInOperand(2).AsString();
     namer_.SuggestSanitizedName(function_id, name);
+
+    // Ensure that an entry point name is registered even if multiple
+    // entry points share the same function ID.
+    if (namer_.FindUnusedDerivedName(name) == name) {
+      // The entry point name is "unoccupied" becase an earlier entry point
+      // grabbed the slot for the function that implements both entry points.
+      // Register this new entry point's name, to avoid accidental collisions
+      // with a future generated ID.
+      namer_.MakeDerivedName(name);
+    }
   }
 
   // Register names from OpName and OpMemberName
