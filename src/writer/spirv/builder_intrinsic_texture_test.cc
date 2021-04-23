@@ -31,10 +31,10 @@ struct expected_texture_overload_spirv {
 };
 
 expected_texture_overload_spirv expected_texture_overload(
-    ast::intrinsic::test::ValidTextureOverload overload) {
-  using ValidTextureOverload = ast::intrinsic::test::ValidTextureOverload;
+    ast::intrinsic::test::Case::ID overload) {
+  using ID = ast::intrinsic::test::Case::ID;
   switch (overload) {
-    case ValidTextureOverload::kDimensions1d:
+    case ID::kDimensions1d:
       return {
           R"(
 %4 = OpTypeFloat 32
@@ -55,7 +55,7 @@ expected_texture_overload_spirv expected_texture_overload(
 OpCapability Sampled1D
 OpCapability ImageQuery
 )"};
-    case ValidTextureOverload::kDimensions2d:
+    case ID::kDimensions2d:
       return {
           R"(
 %4 = OpTypeFloat 32
@@ -76,7 +76,7 @@ OpCapability ImageQuery
           R"(
 OpCapability ImageQuery
 )"};
-    case ValidTextureOverload::kDimensions2dLevel:
+    case ID::kDimensions2dLevel:
       return {
           R"(
 %4 = OpTypeFloat 32
@@ -97,7 +97,7 @@ OpCapability ImageQuery
           R"(
 OpCapability ImageQuery
 )"};
-    case ValidTextureOverload::kDimensions2dArray:
+    case ID::kDimensions2dArray:
       return {
           R"(
 %4 = OpTypeFloat 32
@@ -120,7 +120,7 @@ OpCapability ImageQuery
           R"(
 OpCapability ImageQuery
 )"};
-    case ValidTextureOverload::kDimensions2dArrayLevel:
+    case ID::kDimensions2dArrayLevel:
       return {
           R"(
 %4 = OpTypeFloat 32
@@ -143,7 +143,7 @@ OpCapability ImageQuery
           R"(
 OpCapability ImageQuery
 )"};
-    case ValidTextureOverload::kDimensions3d:
+    case ID::kDimensions3d:
       return {
           R"(
 %4 = OpTypeFloat 32
@@ -164,7 +164,7 @@ OpCapability ImageQuery
           R"(
 OpCapability ImageQuery
 )"};
-    case ValidTextureOverload::kDimensions3dLevel:
+    case ID::kDimensions3dLevel:
       return {
           R"(
 %4 = OpTypeFloat 32
@@ -185,7 +185,7 @@ OpCapability ImageQuery
           R"(
 OpCapability ImageQuery
 )"};
-    case ValidTextureOverload::kDimensionsCube:
+    case ID::kDimensionsCube:
       return {
           R"(
 %4 = OpTypeFloat 32
@@ -208,7 +208,7 @@ OpCapability ImageQuery
           R"(
 OpCapability ImageQuery
 )"};
-    case ValidTextureOverload::kDimensionsCubeLevel:
+    case ID::kDimensionsCubeLevel:
       return {
           R"(
 %4 = OpTypeFloat 32
@@ -231,7 +231,7 @@ OpCapability ImageQuery
           R"(
 OpCapability ImageQuery
 )"};
-    case ValidTextureOverload::kDimensionsCubeArray:
+    case ID::kDimensionsCubeArray:
       return {
           R"(
 %4 = OpTypeFloat 32
@@ -254,7 +254,7 @@ OpCapability ImageQuery
 OpCapability SampledCubeArray
 OpCapability ImageQuery
 )"};
-    case ValidTextureOverload::kDimensionsCubeArrayLevel:
+    case ID::kDimensionsCubeArrayLevel:
       return {
           R"(
 %4 = OpTypeFloat 32
@@ -277,7 +277,7 @@ OpCapability ImageQuery
 OpCapability SampledCubeArray
 OpCapability ImageQuery
 )"};
-    case ValidTextureOverload::kDimensionsMultisampled2d:
+    case ID::kDimensionsMultisampled2d:
       return {
           R"(
 %4 = OpTypeFloat 32
@@ -297,7 +297,7 @@ OpCapability ImageQuery
           R"(
 OpCapability ImageQuery
 )"};
-    case ValidTextureOverload::kDimensionsDepth2d:
+    case ID::kDimensionsDepth2d:
       return {
           R"(
 %4 = OpTypeFloat 32
@@ -318,7 +318,7 @@ OpCapability ImageQuery
           R"(
 OpCapability ImageQuery
 )"};
-    case ValidTextureOverload::kDimensionsDepth2dLevel:
+    case ID::kDimensionsDepth2dLevel:
       return {
           R"(
 %4 = OpTypeFloat 32
@@ -339,7 +339,7 @@ OpCapability ImageQuery
           R"(
 OpCapability ImageQuery
 )"};
-    case ValidTextureOverload::kDimensionsDepth2dArray:
+    case ID::kDimensionsDepth2dArray:
       return {
           R"(
 %4 = OpTypeFloat 32
@@ -362,7 +362,7 @@ OpCapability ImageQuery
           R"(
 OpCapability ImageQuery
 )"};
-    case ValidTextureOverload::kDimensionsDepth2dArrayLevel:
+    case ID::kDimensionsDepth2dArrayLevel:
       return {
           R"(
 %4 = OpTypeFloat 32
@@ -385,7 +385,7 @@ OpCapability ImageQuery
           R"(
 OpCapability ImageQuery
 )"};
-    case ValidTextureOverload::kDimensionsDepthCube:
+    case ID::kDimensionsDepthCube:
       return {
           R"(
 %4 = OpTypeFloat 32
@@ -408,7 +408,7 @@ OpCapability ImageQuery
           R"(
 OpCapability ImageQuery
 )"};
-    case ValidTextureOverload::kDimensionsDepthCubeLevel:
+    case ID::kDimensionsDepthCubeLevel:
       return {
           R"(
 %4 = OpTypeFloat 32
@@ -431,7 +431,7 @@ OpCapability ImageQuery
           R"(
 OpCapability ImageQuery
 )"};
-    case ValidTextureOverload::kDimensionsDepthCubeArray:
+    case ID::kDimensionsDepthCubeArray:
       return {
           R"(
 %4 = OpTypeFloat 32
@@ -454,7 +454,7 @@ OpCapability ImageQuery
 OpCapability SampledCubeArray
 OpCapability ImageQuery
 )"};
-    case ValidTextureOverload::kDimensionsDepthCubeArrayLevel:
+    case ID::kDimensionsDepthCubeArrayLevel:
       return {
           R"(
 %4 = OpTypeFloat 32
@@ -477,7 +477,7 @@ OpCapability ImageQuery
 OpCapability SampledCubeArray
 OpCapability ImageQuery
 )"};
-    case ValidTextureOverload::kDimensionsStorageRO1d:
+    case ID::kDimensionsStorageRO1d:
       return {
           R"(
 %4 = OpTypeFloat 32
@@ -497,7 +497,7 @@ OpCapability ImageQuery
 OpCapability Image1D
 OpCapability ImageQuery
 )"};
-    case ValidTextureOverload::kDimensionsStorageRO2d:
+    case ID::kDimensionsStorageRO2d:
       return {
           R"(
 %4 = OpTypeFloat 32
@@ -517,7 +517,7 @@ OpCapability ImageQuery
           R"(
 OpCapability ImageQuery
 )"};
-    case ValidTextureOverload::kDimensionsStorageRO2dArray:
+    case ID::kDimensionsStorageRO2dArray:
       return {
           R"(
 %4 = OpTypeFloat 32
@@ -539,7 +539,7 @@ OpCapability ImageQuery
           R"(
 OpCapability ImageQuery
 )"};
-    case ValidTextureOverload::kDimensionsStorageRO3d:
+    case ID::kDimensionsStorageRO3d:
       return {
           R"(
 %4 = OpTypeFloat 32
@@ -559,7 +559,7 @@ OpCapability ImageQuery
           R"(
 OpCapability ImageQuery
 )"};
-    case ValidTextureOverload::kDimensionsStorageWO1d:
+    case ID::kDimensionsStorageWO1d:
       return {
           R"(
 %4 = OpTypeFloat 32
@@ -579,7 +579,7 @@ OpCapability ImageQuery
 OpCapability Image1D
 OpCapability ImageQuery
 )"};
-    case ValidTextureOverload::kDimensionsStorageWO2d:
+    case ID::kDimensionsStorageWO2d:
       return {
           R"(
 %4 = OpTypeFloat 32
@@ -599,7 +599,7 @@ OpCapability ImageQuery
           R"(
 OpCapability ImageQuery
 )"};
-    case ValidTextureOverload::kDimensionsStorageWO2dArray:
+    case ID::kDimensionsStorageWO2dArray:
       return {
           R"(
 %4 = OpTypeFloat 32
@@ -621,7 +621,7 @@ OpCapability ImageQuery
           R"(
 OpCapability ImageQuery
 )"};
-    case ValidTextureOverload::kDimensionsStorageWO3d:
+    case ID::kDimensionsStorageWO3d:
       return {
           R"(
 %4 = OpTypeFloat 32
@@ -641,7 +641,7 @@ OpCapability ImageQuery
           R"(
 OpCapability ImageQuery
 )"};
-    case ValidTextureOverload::kNumLayers2dArray:
+    case ID::kNumLayers2dArray:
       return {R"(
 %4 = OpTypeFloat 32
 %3 = OpTypeImage %4 2D 0 1 0 1 Unknown
@@ -662,7 +662,7 @@ OpCapability ImageQuery
               R"(
 OpCapability ImageQuery
 )"};
-    case ValidTextureOverload::kNumLayersCubeArray:
+    case ID::kNumLayersCubeArray:
       return {R"(
 %4 = OpTypeFloat 32
 %3 = OpTypeImage %4 Cube 0 1 0 1 Unknown
@@ -684,7 +684,7 @@ OpCapability ImageQuery
 OpCapability SampledCubeArray
 OpCapability ImageQuery
 )"};
-    case ValidTextureOverload::kNumLayersDepth2dArray:
+    case ID::kNumLayersDepth2dArray:
       return {R"(
 %4 = OpTypeFloat 32
 %3 = OpTypeImage %4 2D 1 1 0 1 Unknown
@@ -705,7 +705,7 @@ OpCapability ImageQuery
               R"(
 OpCapability ImageQuery
 )"};
-    case ValidTextureOverload::kNumLayersDepthCubeArray:
+    case ID::kNumLayersDepthCubeArray:
       return {R"(
 %4 = OpTypeFloat 32
 %3 = OpTypeImage %4 Cube 1 1 0 1 Unknown
@@ -727,7 +727,7 @@ OpCapability ImageQuery
 OpCapability SampledCubeArray
 OpCapability ImageQuery
 )"};
-    case ValidTextureOverload::kNumLayersStorageWO2dArray:
+    case ID::kNumLayersStorageWO2dArray:
       return {R"(
 %4 = OpTypeFloat 32
 %3 = OpTypeImage %4 2D 0 1 0 2 Rgba32f
@@ -747,7 +747,7 @@ OpCapability ImageQuery
               R"(
 OpCapability ImageQuery
 )"};
-    case ValidTextureOverload::kNumLevels2d:
+    case ID::kNumLevels2d:
       return {R"(
 %4 = OpTypeFloat 32
 %3 = OpTypeImage %4 2D 0 0 0 1 Unknown
@@ -765,7 +765,7 @@ OpCapability ImageQuery
               R"(
 OpCapability ImageQuery
 )"};
-    case ValidTextureOverload::kNumLevels2dArray:
+    case ID::kNumLevels2dArray:
       return {R"(
 %4 = OpTypeFloat 32
 %3 = OpTypeImage %4 2D 0 1 0 1 Unknown
@@ -783,7 +783,7 @@ OpCapability ImageQuery
               R"(
 OpCapability ImageQuery
 )"};
-    case ValidTextureOverload::kNumLevels3d:
+    case ID::kNumLevels3d:
       return {R"(
 %4 = OpTypeFloat 32
 %3 = OpTypeImage %4 3D 0 0 0 1 Unknown
@@ -801,7 +801,7 @@ OpCapability ImageQuery
               R"(
 OpCapability ImageQuery
 )"};
-    case ValidTextureOverload::kNumLevelsCube:
+    case ID::kNumLevelsCube:
       return {R"(
 %4 = OpTypeFloat 32
 %3 = OpTypeImage %4 Cube 0 0 0 1 Unknown
@@ -819,7 +819,7 @@ OpCapability ImageQuery
               R"(
 OpCapability ImageQuery
 )"};
-    case ValidTextureOverload::kNumLevelsCubeArray:
+    case ID::kNumLevelsCubeArray:
       return {R"(
 %4 = OpTypeFloat 32
 %3 = OpTypeImage %4 Cube 0 1 0 1 Unknown
@@ -838,7 +838,7 @@ OpCapability ImageQuery
 OpCapability SampledCubeArray
 OpCapability ImageQuery
 )"};
-    case ValidTextureOverload::kNumLevelsDepth2d:
+    case ID::kNumLevelsDepth2d:
       return {R"(
 %4 = OpTypeFloat 32
 %3 = OpTypeImage %4 2D 1 0 0 1 Unknown
@@ -856,7 +856,7 @@ OpCapability ImageQuery
               R"(
 OpCapability ImageQuery
 )"};
-    case ValidTextureOverload::kNumLevelsDepth2dArray:
+    case ID::kNumLevelsDepth2dArray:
       return {R"(
 %4 = OpTypeFloat 32
 %3 = OpTypeImage %4 2D 1 1 0 1 Unknown
@@ -874,7 +874,7 @@ OpCapability ImageQuery
               R"(
 OpCapability ImageQuery
 )"};
-    case ValidTextureOverload::kNumLevelsDepthCube:
+    case ID::kNumLevelsDepthCube:
       return {R"(
 %4 = OpTypeFloat 32
 %3 = OpTypeImage %4 Cube 1 0 0 1 Unknown
@@ -892,7 +892,7 @@ OpCapability ImageQuery
               R"(
 OpCapability ImageQuery
 )"};
-    case ValidTextureOverload::kNumLevelsDepthCubeArray:
+    case ID::kNumLevelsDepthCubeArray:
       return {R"(
 %4 = OpTypeFloat 32
 %3 = OpTypeImage %4 Cube 1 1 0 1 Unknown
@@ -911,7 +911,7 @@ OpCapability ImageQuery
 OpCapability SampledCubeArray
 OpCapability ImageQuery
 )"};
-    case ValidTextureOverload::kNumSamplesMultisampled2d:
+    case ID::kNumSamplesMultisampled2d:
       return {R"(
 %4 = OpTypeFloat 32
 %3 = OpTypeImage %4 2D 0 0 1 1 Unknown
@@ -929,7 +929,7 @@ OpCapability ImageQuery
               R"(
 OpCapability ImageQuery
 )"};
-    case ValidTextureOverload::kSample1dF32:
+    case ID::kSample1dF32:
       return {
           R"(
 %4 = OpTypeFloat 32
@@ -952,7 +952,7 @@ OpCapability ImageQuery
           R"(
 OpCapability Sampled1D
 )"};
-    case ValidTextureOverload::kSample2dF32:
+    case ID::kSample2dF32:
       return {
           R"(
 %4 = OpTypeFloat 32
@@ -977,7 +977,7 @@ OpCapability Sampled1D
 )",
           R"(
 )"};
-    case ValidTextureOverload::kSample2dOffsetF32:
+    case ID::kSample2dOffsetF32:
       return {
           R"(
 %4 = OpTypeFloat 32
@@ -1007,7 +1007,7 @@ OpCapability Sampled1D
 )",
           R"(
 )"};
-    case ValidTextureOverload::kSample2dArrayF32:
+    case ID::kSample2dArrayF32:
       return {
           R"(
 %4 = OpTypeFloat 32
@@ -1035,7 +1035,7 @@ OpCapability Sampled1D
 )",
           R"(
 )"};
-    case ValidTextureOverload::kSample2dArrayOffsetF32:
+    case ID::kSample2dArrayOffsetF32:
       return {
           R"(
 %4 = OpTypeFloat 32
@@ -1067,7 +1067,7 @@ OpCapability Sampled1D
 )",
           R"(
 )"};
-    case ValidTextureOverload::kSample3dF32:
+    case ID::kSample3dF32:
       return {
           R"(
 %4 = OpTypeFloat 32
@@ -1093,7 +1093,7 @@ OpCapability Sampled1D
 )",
           R"(
 )"};
-    case ValidTextureOverload::kSample3dOffsetF32:
+    case ID::kSample3dOffsetF32:
       return {
           R"(
 %4 = OpTypeFloat 32
@@ -1125,7 +1125,7 @@ OpCapability Sampled1D
 )",
           R"(
 )"};
-    case ValidTextureOverload::kSampleCubeF32:
+    case ID::kSampleCubeF32:
       return {
           R"(
 %4 = OpTypeFloat 32
@@ -1151,7 +1151,7 @@ OpCapability Sampled1D
 )",
           R"(
 )"};
-    case ValidTextureOverload::kSampleCubeArrayF32:
+    case ID::kSampleCubeArrayF32:
       return {
           R"(
 %4 = OpTypeFloat 32
@@ -1180,7 +1180,7 @@ OpCapability Sampled1D
           R"(
 OpCapability SampledCubeArray
 )"};
-    case ValidTextureOverload::kSampleDepth2dF32:
+    case ID::kSampleDepth2dF32:
       return {
           R"(
 %4 = OpTypeFloat 32
@@ -1206,7 +1206,7 @@ OpCapability SampledCubeArray
 )",
           R"(
 )"};
-    case ValidTextureOverload::kSampleDepth2dOffsetF32:
+    case ID::kSampleDepth2dOffsetF32:
       return {
           R"(
 %4 = OpTypeFloat 32
@@ -1237,7 +1237,7 @@ OpCapability SampledCubeArray
 )",
           R"(
 )"};
-    case ValidTextureOverload::kSampleDepth2dArrayF32:
+    case ID::kSampleDepth2dArrayF32:
       return {
           R"(
 %4 = OpTypeFloat 32
@@ -1266,7 +1266,7 @@ OpCapability SampledCubeArray
 )",
           R"(
 )"};
-    case ValidTextureOverload::kSampleDepth2dArrayOffsetF32:
+    case ID::kSampleDepth2dArrayOffsetF32:
       return {
           R"(
 %4 = OpTypeFloat 32
@@ -1299,7 +1299,7 @@ OpCapability SampledCubeArray
 )",
           R"(
 )"};
-    case ValidTextureOverload::kSampleDepthCubeF32:
+    case ID::kSampleDepthCubeF32:
       return {
           R"(
 %4 = OpTypeFloat 32
@@ -1326,7 +1326,7 @@ OpCapability SampledCubeArray
 )",
           R"(
 )"};
-    case ValidTextureOverload::kSampleDepthCubeArrayF32:
+    case ID::kSampleDepthCubeArrayF32:
       return {
           R"(
 %4 = OpTypeFloat 32
@@ -1356,7 +1356,7 @@ OpCapability SampledCubeArray
           R"(
 OpCapability SampledCubeArray
 )"};
-    case ValidTextureOverload::kSampleBias2dF32:
+    case ID::kSampleBias2dF32:
       return {
           R"(
 %4 = OpTypeFloat 32
@@ -1382,7 +1382,7 @@ OpCapability SampledCubeArray
 )",
           R"(
 )"};
-    case ValidTextureOverload::kSampleBias2dOffsetF32:
+    case ID::kSampleBias2dOffsetF32:
       return {
           R"(
 %4 = OpTypeFloat 32
@@ -1413,7 +1413,7 @@ OpCapability SampledCubeArray
 )",
           R"(
 )"};
-    case ValidTextureOverload::kSampleBias2dArrayF32:
+    case ID::kSampleBias2dArrayF32:
       return {
           R"(
 %4 = OpTypeFloat 32
@@ -1442,7 +1442,7 @@ OpCapability SampledCubeArray
 )",
           R"(
 )"};
-    case ValidTextureOverload::kSampleBias2dArrayOffsetF32:
+    case ID::kSampleBias2dArrayOffsetF32:
       return {
           R"(
 %4 = OpTypeFloat 32
@@ -1475,7 +1475,7 @@ OpCapability SampledCubeArray
 )",
           R"(
 )"};
-    case ValidTextureOverload::kSampleBias3dF32:
+    case ID::kSampleBias3dF32:
       return {
           R"(
 %4 = OpTypeFloat 32
@@ -1502,7 +1502,7 @@ OpCapability SampledCubeArray
 )",
           R"(
 )"};
-    case ValidTextureOverload::kSampleBias3dOffsetF32:
+    case ID::kSampleBias3dOffsetF32:
       return {
           R"(
 %4 = OpTypeFloat 32
@@ -1535,7 +1535,7 @@ OpCapability SampledCubeArray
 )",
           R"(
 )"};
-    case ValidTextureOverload::kSampleBiasCubeF32:
+    case ID::kSampleBiasCubeF32:
       return {
           R"(
 %4 = OpTypeFloat 32
@@ -1562,7 +1562,7 @@ OpCapability SampledCubeArray
 )",
           R"(
 )"};
-    case ValidTextureOverload::kSampleBiasCubeArrayF32:
+    case ID::kSampleBiasCubeArrayF32:
       return {
           R"(
 %4 = OpTypeFloat 32
@@ -1592,7 +1592,7 @@ OpCapability SampledCubeArray
           R"(
 OpCapability SampledCubeArray
 )"};
-    case ValidTextureOverload::kSampleLevel2dF32:
+    case ID::kSampleLevel2dF32:
       return {
           R"(
 %4 = OpTypeFloat 32
@@ -1618,7 +1618,7 @@ OpCapability SampledCubeArray
 )",
           R"(
 )"};
-    case ValidTextureOverload::kSampleLevel2dOffsetF32:
+    case ID::kSampleLevel2dOffsetF32:
       return {
           R"(
 %4 = OpTypeFloat 32
@@ -1649,7 +1649,7 @@ OpCapability SampledCubeArray
 )",
           R"(
 )"};
-    case ValidTextureOverload::kSampleLevel2dArrayF32:
+    case ID::kSampleLevel2dArrayF32:
       return {
           R"(
 %4 = OpTypeFloat 32
@@ -1678,7 +1678,7 @@ OpCapability SampledCubeArray
 )",
           R"(
 )"};
-    case ValidTextureOverload::kSampleLevel2dArrayOffsetF32:
+    case ID::kSampleLevel2dArrayOffsetF32:
       return {
           R"(
 %4 = OpTypeFloat 32
@@ -1711,7 +1711,7 @@ OpCapability SampledCubeArray
 )",
           R"(
 )"};
-    case ValidTextureOverload::kSampleLevel3dF32:
+    case ID::kSampleLevel3dF32:
       return {
           R"(
 %4 = OpTypeFloat 32
@@ -1738,7 +1738,7 @@ OpCapability SampledCubeArray
 )",
           R"(
 )"};
-    case ValidTextureOverload::kSampleLevel3dOffsetF32:
+    case ID::kSampleLevel3dOffsetF32:
       return {
           R"(
 %4 = OpTypeFloat 32
@@ -1771,7 +1771,7 @@ OpCapability SampledCubeArray
 )",
           R"(
 )"};
-    case ValidTextureOverload::kSampleLevelCubeF32:
+    case ID::kSampleLevelCubeF32:
       return {
           R"(
 %4 = OpTypeFloat 32
@@ -1798,7 +1798,7 @@ OpCapability SampledCubeArray
 )",
           R"(
 )"};
-    case ValidTextureOverload::kSampleLevelCubeArrayF32:
+    case ID::kSampleLevelCubeArrayF32:
       return {
           R"(
 %4 = OpTypeFloat 32
@@ -1828,7 +1828,7 @@ OpCapability SampledCubeArray
           R"(
 OpCapability SampledCubeArray
 )"};
-    case ValidTextureOverload::kSampleLevelDepth2dF32:
+    case ID::kSampleLevelDepth2dF32:
       return {
           R"(
 %4 = OpTypeFloat 32
@@ -1857,7 +1857,7 @@ OpCapability SampledCubeArray
 )",
           R"(
 )"};
-    case ValidTextureOverload::kSampleLevelDepth2dOffsetF32:
+    case ID::kSampleLevelDepth2dOffsetF32:
       return {
           R"(
 %4 = OpTypeFloat 32
@@ -1890,7 +1890,7 @@ OpCapability SampledCubeArray
 )",
           R"(
 )"};
-    case ValidTextureOverload::kSampleLevelDepth2dArrayF32:
+    case ID::kSampleLevelDepth2dArrayF32:
       return {
           R"(
 %4 = OpTypeFloat 32
@@ -1921,7 +1921,7 @@ OpCapability SampledCubeArray
 )",
           R"(
 )"};
-    case ValidTextureOverload::kSampleLevelDepth2dArrayOffsetF32:
+    case ID::kSampleLevelDepth2dArrayOffsetF32:
       return {
           R"(
 %4 = OpTypeFloat 32
@@ -1956,7 +1956,7 @@ OpCapability SampledCubeArray
 )",
           R"(
 )"};
-    case ValidTextureOverload::kSampleLevelDepthCubeF32:
+    case ID::kSampleLevelDepthCubeF32:
       return {
           R"(
 %4 = OpTypeFloat 32
@@ -1986,7 +1986,7 @@ OpCapability SampledCubeArray
 )",
           R"(
 )"};
-    case ValidTextureOverload::kSampleLevelDepthCubeArrayF32:
+    case ID::kSampleLevelDepthCubeArrayF32:
       return {
           R"(
 %4 = OpTypeFloat 32
@@ -2018,7 +2018,7 @@ OpCapability SampledCubeArray
           R"(
 OpCapability SampledCubeArray
 )"};
-    case ValidTextureOverload::kSampleGrad2dF32:
+    case ID::kSampleGrad2dF32:
       return {
           R"(
 %4 = OpTypeFloat 32
@@ -2049,7 +2049,7 @@ OpCapability SampledCubeArray
 )",
           R"(
 )"};
-    case ValidTextureOverload::kSampleGrad2dOffsetF32:
+    case ID::kSampleGrad2dOffsetF32:
       return {
           R"(
 %4 = OpTypeFloat 32
@@ -2085,7 +2085,7 @@ OpCapability SampledCubeArray
 )",
           R"(
 )"};
-    case ValidTextureOverload::kSampleGrad2dArrayF32:
+    case ID::kSampleGrad2dArrayF32:
       return {
           R"(
 %4 = OpTypeFloat 32
@@ -2120,7 +2120,7 @@ OpCapability SampledCubeArray
 )",
           R"(
 )"};
-    case ValidTextureOverload::kSampleGrad2dArrayOffsetF32:
+    case ID::kSampleGrad2dArrayOffsetF32:
       return {
           R"(
 %4 = OpTypeFloat 32
@@ -2159,7 +2159,7 @@ OpCapability SampledCubeArray
 )",
           R"(
 )"};
-    case ValidTextureOverload::kSampleGrad3dF32:
+    case ID::kSampleGrad3dF32:
       return {
           R"(
 %4 = OpTypeFloat 32
@@ -2193,7 +2193,7 @@ OpCapability SampledCubeArray
 )",
           R"(
 )"};
-    case ValidTextureOverload::kSampleGrad3dOffsetF32:
+    case ID::kSampleGrad3dOffsetF32:
       return {
           R"(
 %4 = OpTypeFloat 32
@@ -2233,7 +2233,7 @@ OpCapability SampledCubeArray
 )",
           R"(
 )"};
-    case ValidTextureOverload::kSampleGradCubeF32:
+    case ID::kSampleGradCubeF32:
       return {
           R"(
 %4 = OpTypeFloat 32
@@ -2267,7 +2267,7 @@ OpCapability SampledCubeArray
 )",
           R"(
 )"};
-    case ValidTextureOverload::kSampleGradCubeArrayF32:
+    case ID::kSampleGradCubeArrayF32:
       return {
           R"(
 %4 = OpTypeFloat 32
@@ -2305,7 +2305,7 @@ OpCapability SampledCubeArray
           R"(
 OpCapability SampledCubeArray
 )"};
-    case ValidTextureOverload::kSampleCompareDepth2dF32:
+    case ID::kSampleCompareDepth2dF32:
       return {
           R"(
 %4 = OpTypeFloat 32
@@ -2331,7 +2331,7 @@ OpCapability SampledCubeArray
 )",
           R"(
 )"};
-    case ValidTextureOverload::kSampleCompareDepth2dOffsetF32:
+    case ID::kSampleCompareDepth2dOffsetF32:
       return {
           R"(
 %4 = OpTypeFloat 32
@@ -2362,7 +2362,7 @@ OpCapability SampledCubeArray
 )",
           R"(
 )"};
-    case ValidTextureOverload::kSampleCompareDepth2dArrayF32:
+    case ID::kSampleCompareDepth2dArrayF32:
       return {
           R"(
 %4 = OpTypeFloat 32
@@ -2391,7 +2391,7 @@ OpCapability SampledCubeArray
 )",
           R"(
 )"};
-    case ValidTextureOverload::kSampleCompareDepth2dArrayOffsetF32:
+    case ID::kSampleCompareDepth2dArrayOffsetF32:
       return {
           R"(
 %4 = OpTypeFloat 32
@@ -2424,7 +2424,7 @@ OpCapability SampledCubeArray
 )",
           R"(
 )"};
-    case ValidTextureOverload::kSampleCompareDepthCubeF32:
+    case ID::kSampleCompareDepthCubeF32:
       return {
           R"(
 %4 = OpTypeFloat 32
@@ -2451,7 +2451,7 @@ OpCapability SampledCubeArray
 )",
           R"(
 )"};
-    case ValidTextureOverload::kSampleCompareDepthCubeArrayF32:
+    case ID::kSampleCompareDepthCubeArrayF32:
       return {
           R"(
 %4 = OpTypeFloat 32
@@ -2482,7 +2482,7 @@ OpCapability SampledCubeArray
           R"(
 OpCapability SampledCubeArray
 )"};
-    case ValidTextureOverload::kLoad1dLevelF32:
+    case ID::kLoad1dLevelF32:
       return {
           R"(
 %4 = OpTypeFloat 32
@@ -2504,7 +2504,7 @@ OpCapability SampledCubeArray
           R"(
 OpCapability Sampled1D
 )"};
-    case ValidTextureOverload::kLoad1dLevelU32:
+    case ID::kLoad1dLevelU32:
       return {
           R"(
 %4 = OpTypeInt 32 0
@@ -2526,7 +2526,7 @@ OpCapability Sampled1D
           R"(
 OpCapability Sampled1D
 )"};
-    case ValidTextureOverload::kLoad1dLevelI32:
+    case ID::kLoad1dLevelI32:
       return {
           R"(
 %4 = OpTypeInt 32 1
@@ -2547,7 +2547,7 @@ OpCapability Sampled1D
           R"(
 OpCapability Sampled1D
 )"};
-    case ValidTextureOverload::kLoad2dLevelF32:
+    case ID::kLoad2dLevelF32:
       return {
           R"(
 %4 = OpTypeFloat 32
@@ -2571,7 +2571,7 @@ OpCapability Sampled1D
 )",
           R"(
 )"};
-    case ValidTextureOverload::kLoad2dLevelU32:
+    case ID::kLoad2dLevelU32:
       return {
           R"(
 %4 = OpTypeInt 32 0
@@ -2595,7 +2595,7 @@ OpCapability Sampled1D
 )",
           R"(
 )"};
-    case ValidTextureOverload::kLoad2dLevelI32:
+    case ID::kLoad2dLevelI32:
       return {
           R"(
 %4 = OpTypeInt 32 1
@@ -2618,7 +2618,7 @@ OpCapability Sampled1D
 )",
           R"(
 )"};
-    case ValidTextureOverload::kLoad2dArrayLevelF32:
+    case ID::kLoad2dArrayLevelF32:
       return {
           R"(
 %4 = OpTypeFloat 32
@@ -2643,7 +2643,7 @@ OpCapability Sampled1D
 )",
           R"(
 )"};
-    case ValidTextureOverload::kLoad2dArrayLevelU32:
+    case ID::kLoad2dArrayLevelU32:
       return {
           R"(
 %4 = OpTypeInt 32 0
@@ -2668,7 +2668,7 @@ OpCapability Sampled1D
 )",
           R"(
 )"};
-    case ValidTextureOverload::kLoad2dArrayLevelI32:
+    case ID::kLoad2dArrayLevelI32:
       return {
           R"(
 %4 = OpTypeInt 32 1
@@ -2692,7 +2692,7 @@ OpCapability Sampled1D
 )",
           R"(
 )"};
-    case ValidTextureOverload::kLoad3dLevelF32:
+    case ID::kLoad3dLevelF32:
       return {
           R"(
 %4 = OpTypeFloat 32
@@ -2717,7 +2717,7 @@ OpCapability Sampled1D
 )",
           R"(
 )"};
-    case ValidTextureOverload::kLoad3dLevelU32:
+    case ID::kLoad3dLevelU32:
       return {
           R"(
 %4 = OpTypeInt 32 0
@@ -2742,7 +2742,7 @@ OpCapability Sampled1D
 )",
           R"(
 )"};
-    case ValidTextureOverload::kLoad3dLevelI32:
+    case ID::kLoad3dLevelI32:
       return {
           R"(
 %4 = OpTypeInt 32 1
@@ -2766,7 +2766,7 @@ OpCapability Sampled1D
 )",
           R"(
 )"};
-    case ValidTextureOverload::kLoadMultisampled2dF32:
+    case ID::kLoadMultisampled2dF32:
       return {
           R"(
 %4 = OpTypeFloat 32
@@ -2790,7 +2790,7 @@ OpCapability Sampled1D
 )",
           R"(
 )"};
-    case ValidTextureOverload::kLoadMultisampled2dU32:
+    case ID::kLoadMultisampled2dU32:
       return {
           R"(
 %4 = OpTypeInt 32 0
@@ -2814,7 +2814,7 @@ OpCapability Sampled1D
 )",
           R"(
 )"};
-    case ValidTextureOverload::kLoadMultisampled2dI32:
+    case ID::kLoadMultisampled2dI32:
       return {
           R"(
 %4 = OpTypeInt 32 1
@@ -2837,7 +2837,7 @@ OpCapability Sampled1D
 )",
           R"(
 )"};
-    case ValidTextureOverload::kLoadDepth2dLevelF32:
+    case ID::kLoadDepth2dLevelF32:
       return {
           R"(
 %4 = OpTypeFloat 32
@@ -2862,7 +2862,7 @@ OpCapability Sampled1D
 )",
           R"(
 )"};
-    case ValidTextureOverload::kLoadDepth2dArrayLevelF32:
+    case ID::kLoadDepth2dArrayLevelF32:
       return {
           R"(
 %4 = OpTypeFloat 32
@@ -2888,7 +2888,7 @@ OpCapability Sampled1D
 )",
           R"(
 )"};
-    case ValidTextureOverload::kLoadStorageRO1dRgba32float:
+    case ID::kLoadStorageRO1dRgba32float:
       return {
           R"(
 %4 = OpTypeFloat 32
@@ -2909,7 +2909,7 @@ OpCapability Sampled1D
           R"(
 OpCapability Image1D
 )"};
-    case ValidTextureOverload::kLoadStorageRO2dRgba8unorm:
+    case ID::kLoadStorageRO2dRgba8unorm:
       return {
           R"(
 %4 = OpTypeFloat 32
@@ -2932,7 +2932,7 @@ OpCapability Image1D
 )",
           R"(
 )"};
-    case ValidTextureOverload::kLoadStorageRO2dRgba8snorm:
+    case ID::kLoadStorageRO2dRgba8snorm:
       return {
           R"(
 %4 = OpTypeFloat 32
@@ -2955,7 +2955,7 @@ OpCapability Image1D
 )",
           R"(
 )"};
-    case ValidTextureOverload::kLoadStorageRO2dRgba8uint:
+    case ID::kLoadStorageRO2dRgba8uint:
       return {
           R"(
 %4 = OpTypeInt 32 0
@@ -2978,7 +2978,7 @@ OpCapability Image1D
 )",
           R"(
 )"};
-    case ValidTextureOverload::kLoadStorageRO2dRgba8sint:
+    case ID::kLoadStorageRO2dRgba8sint:
       return {
           R"(
 %4 = OpTypeInt 32 1
@@ -3000,7 +3000,7 @@ OpCapability Image1D
 )",
           R"(
 )"};
-    case ValidTextureOverload::kLoadStorageRO2dRgba16uint:
+    case ID::kLoadStorageRO2dRgba16uint:
       return {
           R"(
 %4 = OpTypeInt 32 0
@@ -3023,7 +3023,7 @@ OpCapability Image1D
 )",
           R"(
 )"};
-    case ValidTextureOverload::kLoadStorageRO2dRgba16sint:
+    case ID::kLoadStorageRO2dRgba16sint:
       return {
           R"(
 %4 = OpTypeInt 32 1
@@ -3045,7 +3045,7 @@ OpCapability Image1D
 )",
           R"(
 )"};
-    case ValidTextureOverload::kLoadStorageRO2dRgba16float:
+    case ID::kLoadStorageRO2dRgba16float:
       return {
           R"(
 %4 = OpTypeFloat 32
@@ -3068,7 +3068,7 @@ OpCapability Image1D
 )",
           R"(
 )"};
-    case ValidTextureOverload::kLoadStorageRO2dR32uint:
+    case ID::kLoadStorageRO2dR32uint:
       return {
           R"(
 %4 = OpTypeInt 32 0
@@ -3091,7 +3091,7 @@ OpCapability Image1D
 )",
           R"(
 )"};
-    case ValidTextureOverload::kLoadStorageRO2dR32sint:
+    case ID::kLoadStorageRO2dR32sint:
       return {
           R"(
 %4 = OpTypeInt 32 1
@@ -3113,7 +3113,7 @@ OpCapability Image1D
 )",
           R"(
 )"};
-    case ValidTextureOverload::kLoadStorageRO2dR32float:
+    case ID::kLoadStorageRO2dR32float:
       return {
           R"(
 %4 = OpTypeFloat 32
@@ -3136,7 +3136,7 @@ OpCapability Image1D
 )",
           R"(
 )"};
-    case ValidTextureOverload::kLoadStorageRO2dRg32uint:
+    case ID::kLoadStorageRO2dRg32uint:
       return {
           R"(
 %4 = OpTypeInt 32 0
@@ -3160,7 +3160,7 @@ OpCapability Image1D
           R"(
 OpCapability StorageImageExtendedFormats
 )"};
-    case ValidTextureOverload::kLoadStorageRO2dRg32sint:
+    case ID::kLoadStorageRO2dRg32sint:
       return {
           R"(
 %4 = OpTypeInt 32 1
@@ -3183,7 +3183,7 @@ OpCapability StorageImageExtendedFormats
           R"(
 OpCapability StorageImageExtendedFormats
 )"};
-    case ValidTextureOverload::kLoadStorageRO2dRg32float:
+    case ID::kLoadStorageRO2dRg32float:
       return {
           R"(
 %4 = OpTypeFloat 32
@@ -3207,7 +3207,7 @@ OpCapability StorageImageExtendedFormats
           R"(
 OpCapability StorageImageExtendedFormats
 )"};
-    case ValidTextureOverload::kLoadStorageRO2dRgba32uint:
+    case ID::kLoadStorageRO2dRgba32uint:
       return {
           R"(
 %4 = OpTypeInt 32 0
@@ -3230,7 +3230,7 @@ OpCapability StorageImageExtendedFormats
 )",
           R"(
 )"};
-    case ValidTextureOverload::kLoadStorageRO2dRgba32sint:
+    case ID::kLoadStorageRO2dRgba32sint:
       return {
           R"(
 %4 = OpTypeInt 32 1
@@ -3252,7 +3252,7 @@ OpCapability StorageImageExtendedFormats
 )",
           R"(
 )"};
-    case ValidTextureOverload::kLoadStorageRO2dRgba32float:
+    case ID::kLoadStorageRO2dRgba32float:
       return {
           R"(
 %4 = OpTypeFloat 32
@@ -3275,7 +3275,7 @@ OpCapability StorageImageExtendedFormats
 )",
           R"(
 )"};
-    case ValidTextureOverload::kLoadStorageRO2dArrayRgba32float:
+    case ID::kLoadStorageRO2dArrayRgba32float:
 
       return {
           R"(
@@ -3300,7 +3300,7 @@ OpCapability StorageImageExtendedFormats
 )",
           R"(
 )"};
-    case ValidTextureOverload::kLoadStorageRO3dRgba32float:
+    case ID::kLoadStorageRO3dRgba32float:
       return {
           R"(
 %4 = OpTypeFloat 32
@@ -3324,7 +3324,7 @@ OpCapability StorageImageExtendedFormats
 )",
           R"(
 )"};
-    case ValidTextureOverload::kStoreWO1dRgba32float:
+    case ID::kStoreWO1dRgba32float:
       return {
           R"(
 %4 = OpTypeFloat 32
@@ -3351,7 +3351,7 @@ OpImageWrite %10 %12 %18
           R"(
 OpCapability Image1D
 )"};
-    case ValidTextureOverload::kStoreWO2dRgba32float:
+    case ID::kStoreWO2dRgba32float:
       return {
           R"(
 %4 = OpTypeFloat 32
@@ -3380,7 +3380,7 @@ OpImageWrite %10 %15 %21
 )",
           R"(
 )"};
-    case ValidTextureOverload::kStoreWO2dArrayRgba32float:
+    case ID::kStoreWO2dArrayRgba32float:
       return {
           R"(
 %4 = OpTypeFloat 32
@@ -3410,7 +3410,7 @@ OpImageWrite %10 %16 %22
 )",
           R"(
 )"};
-    case ValidTextureOverload::kStoreWO3dRgba32float:
+    case ID::kStoreWO3dRgba32float:
       return {
           R"(
 %4 = OpTypeFloat 32
@@ -3447,17 +3447,17 @@ OpImageWrite %10 %16 %22
 }  // NOLINT - Ignore the length of this function
 
 using IntrinsicTextureTest =
-    TestParamHelper<ast::intrinsic::test::TextureOverloadCase>;
+    TestParamHelper<std::unique_ptr<ast::intrinsic::test::Case>>;
 
 INSTANTIATE_TEST_SUITE_P(
     IntrinsicTextureTest,
     IntrinsicTextureTest,
-    testing::ValuesIn(ast::intrinsic::test::TextureOverloadCase::ValidCases()));
+    testing::ValuesIn(ast::intrinsic::test::Case::ValidCases()));
 
 TEST_P(IntrinsicTextureTest, Call) {
-  auto param = GetParam();
+  auto& param = GetParam();
 
-  auto built = param.build(this);
+  auto built = param->build(this);
 
   spirv::Builder& b = Build();
 
@@ -3467,7 +3467,7 @@ TEST_P(IntrinsicTextureTest, Call) {
 
   EXPECT_EQ(b.GenerateExpression(built.call), 8u) << b.error();
 
-  auto expected = expected_texture_overload(param.overload);
+  auto expected = expected_texture_overload(param->id);
   EXPECT_EQ(expected.types, "\n" + DumpInstructions(b.types()));
   EXPECT_EQ(expected.instructions,
             "\n" + DumpInstructions(b.functions()[0].instructions()));

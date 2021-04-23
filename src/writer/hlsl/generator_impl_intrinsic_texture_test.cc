@@ -34,29 +34,29 @@ struct ExpectedResult {
 };
 
 ExpectedResult expected_texture_overload(
-    ast::intrinsic::test::ValidTextureOverload overload) {
-  using ValidTextureOverload = ast::intrinsic::test::ValidTextureOverload;
+    ast::intrinsic::test::Case::ID overload) {
+  using ID = ast::intrinsic::test::Case::ID;
   switch (overload) {
-    case ValidTextureOverload::kDimensions1d:
-    case ValidTextureOverload::kDimensionsStorageRO1d:
-    case ValidTextureOverload::kDimensionsStorageWO1d:
+    case ID::kDimensions1d:
+    case ID::kDimensionsStorageRO1d:
+    case ID::kDimensionsStorageWO1d:
       return {
           R"(int tint_tmp;
   tint_symbol.GetDimensions(tint_tmp);
 )",
           "tint_tmp",
       };
-    case ValidTextureOverload::kDimensions2d:
-    case ValidTextureOverload::kDimensionsDepth2d:
-    case ValidTextureOverload::kDimensionsStorageRO2d:
-    case ValidTextureOverload::kDimensionsStorageWO2d:
+    case ID::kDimensions2d:
+    case ID::kDimensionsDepth2d:
+    case ID::kDimensionsStorageRO2d:
+    case ID::kDimensionsStorageWO2d:
       return {
           R"(int2 tint_tmp;
   tint_symbol.GetDimensions(tint_tmp.x, tint_tmp.y);
 )",
           "tint_tmp",
       };
-    case ValidTextureOverload::kDimensionsMultisampled2d:
+    case ID::kDimensionsMultisampled2d:
       return {
           R"(int3 tint_tmp;
   tint_symbol.GetDimensions(tint_tmp.x, tint_tmp.y, tint_tmp.z);
@@ -64,303 +64,303 @@ ExpectedResult expected_texture_overload(
           "tint_tmp.xy",
       };
 
-    case ValidTextureOverload::kDimensions2dArray:
-    case ValidTextureOverload::kDimensionsDepth2dArray:
-    case ValidTextureOverload::kDimensionsStorageRO2dArray:
-    case ValidTextureOverload::kDimensionsStorageWO2dArray:
+    case ID::kDimensions2dArray:
+    case ID::kDimensionsDepth2dArray:
+    case ID::kDimensionsStorageRO2dArray:
+    case ID::kDimensionsStorageWO2dArray:
       return {
           R"(int3 tint_tmp;
   tint_symbol.GetDimensions(tint_tmp.x, tint_tmp.y, tint_tmp.z);
 )",
           "tint_tmp.xy",
       };
-    case ValidTextureOverload::kDimensions3d:
-    case ValidTextureOverload::kDimensionsStorageRO3d:
-    case ValidTextureOverload::kDimensionsStorageWO3d:
+    case ID::kDimensions3d:
+    case ID::kDimensionsStorageRO3d:
+    case ID::kDimensionsStorageWO3d:
       return {
           R"(int3 tint_tmp;
   tint_symbol.GetDimensions(tint_tmp.x, tint_tmp.y, tint_tmp.z);
 )",
           "tint_tmp",
       };
-    case ValidTextureOverload::kDimensionsCube:
-    case ValidTextureOverload::kDimensionsDepthCube:
+    case ID::kDimensionsCube:
+    case ID::kDimensionsDepthCube:
       return {
           R"(int2 tint_tmp;
   tint_symbol.GetDimensions(tint_tmp.x, tint_tmp.y);
 )",
           "tint_tmp.xyy",
       };
-    case ValidTextureOverload::kDimensionsCubeArray:
-    case ValidTextureOverload::kDimensionsDepthCubeArray:
+    case ID::kDimensionsCubeArray:
+    case ID::kDimensionsDepthCubeArray:
       return {
           R"(int3 tint_tmp;
   tint_symbol.GetDimensions(tint_tmp.x, tint_tmp.y, tint_tmp.z);
 )",
           "tint_tmp.xyy",
       };
-    case ValidTextureOverload::kDimensions2dLevel:
-    case ValidTextureOverload::kDimensionsDepth2dLevel:
+    case ID::kDimensions2dLevel:
+    case ID::kDimensionsDepth2dLevel:
       return {
           R"(int3 tint_tmp;
   tint_symbol.GetDimensions(1, tint_tmp.x, tint_tmp.y, tint_tmp.z);
 )",
           "tint_tmp.xy",
       };
-    case ValidTextureOverload::kDimensions2dArrayLevel:
-    case ValidTextureOverload::kDimensionsDepth2dArrayLevel:
+    case ID::kDimensions2dArrayLevel:
+    case ID::kDimensionsDepth2dArrayLevel:
       return {
           R"(int4 tint_tmp;
   tint_symbol.GetDimensions(1, tint_tmp.x, tint_tmp.y, tint_tmp.z, tint_tmp.w);
 )",
           "tint_tmp.xy",
       };
-    case ValidTextureOverload::kDimensions3dLevel:
+    case ID::kDimensions3dLevel:
       return {
           R"(int4 tint_tmp;
   tint_symbol.GetDimensions(1, tint_tmp.x, tint_tmp.y, tint_tmp.z, tint_tmp.w);
 )",
           "tint_tmp.xyz",
       };
-    case ValidTextureOverload::kDimensionsCubeLevel:
-    case ValidTextureOverload::kDimensionsDepthCubeLevel:
+    case ID::kDimensionsCubeLevel:
+    case ID::kDimensionsDepthCubeLevel:
       return {
           R"(int3 tint_tmp;
   tint_symbol.GetDimensions(1, tint_tmp.x, tint_tmp.y, tint_tmp.z);
 )",
           "tint_tmp.xyy",
       };
-    case ValidTextureOverload::kDimensionsCubeArrayLevel:
-    case ValidTextureOverload::kDimensionsDepthCubeArrayLevel:
+    case ID::kDimensionsCubeArrayLevel:
+    case ID::kDimensionsDepthCubeArrayLevel:
       return {
           R"(int4 tint_tmp;
   tint_symbol.GetDimensions(1, tint_tmp.x, tint_tmp.y, tint_tmp.z, tint_tmp.w);
 )",
           "tint_tmp.xyy",
       };
-    case ValidTextureOverload::kNumLayers2dArray:
-    case ValidTextureOverload::kNumLayersDepth2dArray:
-    case ValidTextureOverload::kNumLayersCubeArray:
-    case ValidTextureOverload::kNumLayersDepthCubeArray:
-    case ValidTextureOverload::kNumLayersStorageWO2dArray:
+    case ID::kNumLayers2dArray:
+    case ID::kNumLayersDepth2dArray:
+    case ID::kNumLayersCubeArray:
+    case ID::kNumLayersDepthCubeArray:
+    case ID::kNumLayersStorageWO2dArray:
       return {
           R"(int3 tint_tmp;
   tint_symbol.GetDimensions(tint_tmp.x, tint_tmp.y, tint_tmp.z);
 )",
           "tint_tmp.z",
       };
-    case ValidTextureOverload::kNumLevels2d:
-    case ValidTextureOverload::kNumLevelsCube:
-    case ValidTextureOverload::kNumLevelsDepth2d:
-    case ValidTextureOverload::kNumLevelsDepthCube:
+    case ID::kNumLevels2d:
+    case ID::kNumLevelsCube:
+    case ID::kNumLevelsDepth2d:
+    case ID::kNumLevelsDepthCube:
       return {
           R"(int3 tint_tmp;
   tint_symbol.GetDimensions(0, tint_tmp.x, tint_tmp.y, tint_tmp.z);
 )",
           "tint_tmp.z",
       };
-    case ValidTextureOverload::kNumLevels2dArray:
-    case ValidTextureOverload::kNumLevels3d:
-    case ValidTextureOverload::kNumLevelsCubeArray:
-    case ValidTextureOverload::kNumLevelsDepth2dArray:
-    case ValidTextureOverload::kNumLevelsDepthCubeArray:
+    case ID::kNumLevels2dArray:
+    case ID::kNumLevels3d:
+    case ID::kNumLevelsCubeArray:
+    case ID::kNumLevelsDepth2dArray:
+    case ID::kNumLevelsDepthCubeArray:
       return {
           R"(int4 tint_tmp;
   tint_symbol.GetDimensions(0, tint_tmp.x, tint_tmp.y, tint_tmp.z, tint_tmp.w);
 )",
           "tint_tmp.w",
       };
-    case ValidTextureOverload::kNumSamplesMultisampled2d:
+    case ID::kNumSamplesMultisampled2d:
       return {
           R"(int3 tint_tmp;
   tint_symbol.GetDimensions(tint_tmp.x, tint_tmp.y, tint_tmp.z);
 )",
           "tint_tmp.z",
       };
-    case ValidTextureOverload::kSample1dF32:
+    case ID::kSample1dF32:
       return R"(tint_symbol.Sample(tint_symbol_1, 1.0f))";
-    case ValidTextureOverload::kSample2dF32:
+    case ID::kSample2dF32:
       return R"(tint_symbol.Sample(tint_symbol_1, float2(1.0f, 2.0f)))";
-    case ValidTextureOverload::kSample2dOffsetF32:
+    case ID::kSample2dOffsetF32:
       return R"(tint_symbol.Sample(tint_symbol_1, float2(1.0f, 2.0f), int2(3, 4)))";
-    case ValidTextureOverload::kSample2dArrayF32:
+    case ID::kSample2dArrayF32:
       return R"(tint_symbol.Sample(tint_symbol_1, float3(1.0f, 2.0f, float(3))))";
-    case ValidTextureOverload::kSample2dArrayOffsetF32:
+    case ID::kSample2dArrayOffsetF32:
       return R"(tint_symbol.Sample(tint_symbol_1, float3(1.0f, 2.0f, float(3)), int2(4, 5)))";
-    case ValidTextureOverload::kSample3dF32:
+    case ID::kSample3dF32:
       return R"(tint_symbol.Sample(tint_symbol_1, float3(1.0f, 2.0f, 3.0f)))";
-    case ValidTextureOverload::kSample3dOffsetF32:
+    case ID::kSample3dOffsetF32:
       return R"(tint_symbol.Sample(tint_symbol_1, float3(1.0f, 2.0f, 3.0f), int3(4, 5, 6)))";
-    case ValidTextureOverload::kSampleCubeF32:
+    case ID::kSampleCubeF32:
       return R"(tint_symbol.Sample(tint_symbol_1, float3(1.0f, 2.0f, 3.0f)))";
-    case ValidTextureOverload::kSampleCubeArrayF32:
+    case ID::kSampleCubeArrayF32:
       return R"(tint_symbol.Sample(tint_symbol_1, float4(1.0f, 2.0f, 3.0f, float(4))))";
-    case ValidTextureOverload::kSampleDepth2dF32:
+    case ID::kSampleDepth2dF32:
       return R"(tint_symbol.Sample(tint_symbol_1, float2(1.0f, 2.0f)))";
-    case ValidTextureOverload::kSampleDepth2dOffsetF32:
+    case ID::kSampleDepth2dOffsetF32:
       return R"(tint_symbol.Sample(tint_symbol_1, float2(1.0f, 2.0f), int2(3, 4)))";
-    case ValidTextureOverload::kSampleDepth2dArrayF32:
+    case ID::kSampleDepth2dArrayF32:
       return R"(tint_symbol.Sample(tint_symbol_1, float3(1.0f, 2.0f, float(3))))";
-    case ValidTextureOverload::kSampleDepth2dArrayOffsetF32:
+    case ID::kSampleDepth2dArrayOffsetF32:
       return R"(tint_symbol.Sample(tint_symbol_1, float3(1.0f, 2.0f, float(3)), int2(4, 5)))";
-    case ValidTextureOverload::kSampleDepthCubeF32:
+    case ID::kSampleDepthCubeF32:
       return R"(tint_symbol.Sample(tint_symbol_1, float3(1.0f, 2.0f, 3.0f)))";
-    case ValidTextureOverload::kSampleDepthCubeArrayF32:
+    case ID::kSampleDepthCubeArrayF32:
       return R"(tint_symbol.Sample(tint_symbol_1, float4(1.0f, 2.0f, 3.0f, float(4))))";
-    case ValidTextureOverload::kSampleBias2dF32:
+    case ID::kSampleBias2dF32:
       return R"(tint_symbol.SampleBias(tint_symbol_1, float2(1.0f, 2.0f), 3.0f))";
-    case ValidTextureOverload::kSampleBias2dOffsetF32:
+    case ID::kSampleBias2dOffsetF32:
       return R"(tint_symbol.SampleBias(tint_symbol_1, float2(1.0f, 2.0f), 3.0f, int2(4, 5)))";
-    case ValidTextureOverload::kSampleBias2dArrayF32:
+    case ID::kSampleBias2dArrayF32:
       return R"(tint_symbol.SampleBias(tint_symbol_1, float3(1.0f, 2.0f, float(4)), 3.0f))";
-    case ValidTextureOverload::kSampleBias2dArrayOffsetF32:
+    case ID::kSampleBias2dArrayOffsetF32:
       return R"(tint_symbol.SampleBias(tint_symbol_1, float3(1.0f, 2.0f, float(3)), 4.0f, int2(5, 6)))";
-    case ValidTextureOverload::kSampleBias3dF32:
+    case ID::kSampleBias3dF32:
       return R"(tint_symbol.SampleBias(tint_symbol_1, float3(1.0f, 2.0f, 3.0f), 4.0f))";
-    case ValidTextureOverload::kSampleBias3dOffsetF32:
+    case ID::kSampleBias3dOffsetF32:
       return R"(tint_symbol.SampleBias(tint_symbol_1, float3(1.0f, 2.0f, 3.0f), 4.0f, int3(5, 6, 7)))";
-    case ValidTextureOverload::kSampleBiasCubeF32:
+    case ID::kSampleBiasCubeF32:
       return R"(tint_symbol.SampleBias(tint_symbol_1, float3(1.0f, 2.0f, 3.0f), 4.0f))";
-    case ValidTextureOverload::kSampleBiasCubeArrayF32:
+    case ID::kSampleBiasCubeArrayF32:
       return R"(tint_symbol.SampleBias(tint_symbol_1, float4(1.0f, 2.0f, 3.0f, float(3)), 4.0f))";
-    case ValidTextureOverload::kSampleLevel2dF32:
+    case ID::kSampleLevel2dF32:
       return R"(tint_symbol.SampleLevel(tint_symbol_1, float2(1.0f, 2.0f), 3.0f))";
-    case ValidTextureOverload::kSampleLevel2dOffsetF32:
+    case ID::kSampleLevel2dOffsetF32:
       return R"(tint_symbol.SampleLevel(tint_symbol_1, float2(1.0f, 2.0f), 3.0f, int2(4, 5)))";
-    case ValidTextureOverload::kSampleLevel2dArrayF32:
+    case ID::kSampleLevel2dArrayF32:
       return R"(tint_symbol.SampleLevel(tint_symbol_1, float3(1.0f, 2.0f, float(3)), 4.0f))";
-    case ValidTextureOverload::kSampleLevel2dArrayOffsetF32:
+    case ID::kSampleLevel2dArrayOffsetF32:
       return R"(tint_symbol.SampleLevel(tint_symbol_1, float3(1.0f, 2.0f, float(3)), 4.0f, int2(5, 6)))";
-    case ValidTextureOverload::kSampleLevel3dF32:
+    case ID::kSampleLevel3dF32:
       return R"(tint_symbol.SampleLevel(tint_symbol_1, float3(1.0f, 2.0f, 3.0f), 4.0f))";
-    case ValidTextureOverload::kSampleLevel3dOffsetF32:
+    case ID::kSampleLevel3dOffsetF32:
       return R"(tint_symbol.SampleLevel(tint_symbol_1, float3(1.0f, 2.0f, 3.0f), 4.0f, int3(5, 6, 7)))";
-    case ValidTextureOverload::kSampleLevelCubeF32:
+    case ID::kSampleLevelCubeF32:
       return R"(tint_symbol.SampleLevel(tint_symbol_1, float3(1.0f, 2.0f, 3.0f), 4.0f))";
-    case ValidTextureOverload::kSampleLevelCubeArrayF32:
+    case ID::kSampleLevelCubeArrayF32:
       return R"(tint_symbol.SampleLevel(tint_symbol_1, float4(1.0f, 2.0f, 3.0f, float(4)), 5.0f))";
-    case ValidTextureOverload::kSampleLevelDepth2dF32:
+    case ID::kSampleLevelDepth2dF32:
       return R"(tint_symbol.SampleLevel(tint_symbol_1, float2(1.0f, 2.0f), 3))";
-    case ValidTextureOverload::kSampleLevelDepth2dOffsetF32:
+    case ID::kSampleLevelDepth2dOffsetF32:
       return R"(tint_symbol.SampleLevel(tint_symbol_1, float2(1.0f, 2.0f), 3, int2(4, 5)))";
-    case ValidTextureOverload::kSampleLevelDepth2dArrayF32:
+    case ID::kSampleLevelDepth2dArrayF32:
       return R"(tint_symbol.SampleLevel(tint_symbol_1, float3(1.0f, 2.0f, float(3)), 4))";
-    case ValidTextureOverload::kSampleLevelDepth2dArrayOffsetF32:
+    case ID::kSampleLevelDepth2dArrayOffsetF32:
       return R"(tint_symbol.SampleLevel(tint_symbol_1, float3(1.0f, 2.0f, float(3)), 4, int2(5, 6)))";
-    case ValidTextureOverload::kSampleLevelDepthCubeF32:
+    case ID::kSampleLevelDepthCubeF32:
       return R"(tint_symbol.SampleLevel(tint_symbol_1, float3(1.0f, 2.0f, 3.0f), 4))";
-    case ValidTextureOverload::kSampleLevelDepthCubeArrayF32:
+    case ID::kSampleLevelDepthCubeArrayF32:
       return R"(tint_symbol.SampleLevel(tint_symbol_1, float4(1.0f, 2.0f, 3.0f, float(4)), 5))";
-    case ValidTextureOverload::kSampleGrad2dF32:
+    case ID::kSampleGrad2dF32:
       return R"(tint_symbol.SampleGrad(tint_symbol_1, float2(1.0f, 2.0f), float2(3.0f, 4.0f), float2(5.0f, 6.0f)))";
-    case ValidTextureOverload::kSampleGrad2dOffsetF32:
+    case ID::kSampleGrad2dOffsetF32:
       return R"(tint_symbol.SampleGrad(tint_symbol_1, float2(1.0f, 2.0f), float2(3.0f, 4.0f), float2(5.0f, 6.0f), int2(7, 8)))";
-    case ValidTextureOverload::kSampleGrad2dArrayF32:
+    case ID::kSampleGrad2dArrayF32:
       return R"(tint_symbol.SampleGrad(tint_symbol_1, float3(1.0f, 2.0f, float(3)), float2(4.0f, 5.0f), float2(6.0f, 7.0f)))";
-    case ValidTextureOverload::kSampleGrad2dArrayOffsetF32:
+    case ID::kSampleGrad2dArrayOffsetF32:
       return R"(tint_symbol.SampleGrad(tint_symbol_1, float3(1.0f, 2.0f, float(3)), float2(4.0f, 5.0f), float2(6.0f, 7.0f), int2(8, 9)))";
-    case ValidTextureOverload::kSampleGrad3dF32:
+    case ID::kSampleGrad3dF32:
       return R"(tint_symbol.SampleGrad(tint_symbol_1, float3(1.0f, 2.0f, 3.0f), float3(4.0f, 5.0f, 6.0f), float3(7.0f, 8.0f, 9.0f)))";
-    case ValidTextureOverload::kSampleGrad3dOffsetF32:
+    case ID::kSampleGrad3dOffsetF32:
       return R"(tint_symbol.SampleGrad(tint_symbol_1, float3(1.0f, 2.0f, 3.0f), float3(4.0f, 5.0f, 6.0f), float3(7.0f, 8.0f, 9.0f), int3(10, 11, 12)))";
-    case ValidTextureOverload::kSampleGradCubeF32:
+    case ID::kSampleGradCubeF32:
       return R"(tint_symbol.SampleGrad(tint_symbol_1, float3(1.0f, 2.0f, 3.0f), float3(4.0f, 5.0f, 6.0f), float3(7.0f, 8.0f, 9.0f)))";
-    case ValidTextureOverload::kSampleGradCubeArrayF32:
+    case ID::kSampleGradCubeArrayF32:
       return R"(tint_symbol.SampleGrad(tint_symbol_1, float4(1.0f, 2.0f, 3.0f, float(4)), float3(5.0f, 6.0f, 7.0f), float3(8.0f, 9.0f, 10.0f)))";
-    case ValidTextureOverload::kSampleCompareDepth2dF32:
+    case ID::kSampleCompareDepth2dF32:
       return R"(tint_symbol.SampleCmpLevelZero(tint_symbol_1, float2(1.0f, 2.0f), 3.0f))";
-    case ValidTextureOverload::kSampleCompareDepth2dOffsetF32:
+    case ID::kSampleCompareDepth2dOffsetF32:
       return R"(tint_symbol.SampleCmpLevelZero(tint_symbol_1, float2(1.0f, 2.0f), 3.0f, int2(4, 5)))";
-    case ValidTextureOverload::kSampleCompareDepth2dArrayF32:
+    case ID::kSampleCompareDepth2dArrayF32:
       return R"(tint_symbol.SampleCmpLevelZero(tint_symbol_1, float3(1.0f, 2.0f, float(4)), 3.0f))";
-    case ValidTextureOverload::kSampleCompareDepth2dArrayOffsetF32:
+    case ID::kSampleCompareDepth2dArrayOffsetF32:
       return R"(tint_symbol.SampleCmpLevelZero(tint_symbol_1, float3(1.0f, 2.0f, float(4)), 3.0f, int2(5, 6)))";
-    case ValidTextureOverload::kSampleCompareDepthCubeF32:
+    case ID::kSampleCompareDepthCubeF32:
       return R"(tint_symbol.SampleCmpLevelZero(tint_symbol_1, float3(1.0f, 2.0f, 3.0f), 4.0f))";
-    case ValidTextureOverload::kSampleCompareDepthCubeArrayF32:
+    case ID::kSampleCompareDepthCubeArrayF32:
       return R"(tint_symbol.SampleCmpLevelZero(tint_symbol_1, float4(1.0f, 2.0f, 3.0f, float(4)), 5.0f))";
-    case ValidTextureOverload::kLoad1dLevelF32:
+    case ID::kLoad1dLevelF32:
       return R"(tint_symbol.Load(int2(1, 0), 3))";
-    case ValidTextureOverload::kLoad1dLevelU32:
+    case ID::kLoad1dLevelU32:
       return R"(tint_symbol.Load(int2(1, 0), 3))";
-    case ValidTextureOverload::kLoad1dLevelI32:
+    case ID::kLoad1dLevelI32:
       return R"(tint_symbol.Load(int2(1, 0), 3))";
-    case ValidTextureOverload::kLoad2dLevelF32:
+    case ID::kLoad2dLevelF32:
       return R"(tint_symbol.Load(int3(1, 2, 0), 3))";
-    case ValidTextureOverload::kLoad2dLevelU32:
+    case ID::kLoad2dLevelU32:
       return R"(tint_symbol.Load(int3(1, 2, 0), 3))";
-    case ValidTextureOverload::kLoad2dLevelI32:
+    case ID::kLoad2dLevelI32:
       return R"(tint_symbol.Load(int3(1, 2, 0), 3))";
-    case ValidTextureOverload::kLoad2dArrayLevelF32:
+    case ID::kLoad2dArrayLevelF32:
       return R"(tint_symbol.Load(int4(1, 2, 3, 0), 4))";
-    case ValidTextureOverload::kLoad2dArrayLevelU32:
+    case ID::kLoad2dArrayLevelU32:
       return R"(tint_symbol.Load(int4(1, 2, 3, 0), 4))";
-    case ValidTextureOverload::kLoad2dArrayLevelI32:
+    case ID::kLoad2dArrayLevelI32:
       return R"(tint_symbol.Load(int4(1, 2, 3, 0), 4))";
-    case ValidTextureOverload::kLoad3dLevelF32:
+    case ID::kLoad3dLevelF32:
       return R"(tint_symbol.Load(int4(1, 2, 3, 0), 4))";
-    case ValidTextureOverload::kLoad3dLevelU32:
+    case ID::kLoad3dLevelU32:
       return R"(tint_symbol.Load(int4(1, 2, 3, 0), 4))";
-    case ValidTextureOverload::kLoad3dLevelI32:
+    case ID::kLoad3dLevelI32:
       return R"(tint_symbol.Load(int4(1, 2, 3, 0), 4))";
-    case ValidTextureOverload::kLoadMultisampled2dF32:
+    case ID::kLoadMultisampled2dF32:
       return R"(tint_symbol.Load(int3(1, 2, 0), 3))";
-    case ValidTextureOverload::kLoadMultisampled2dU32:
+    case ID::kLoadMultisampled2dU32:
       return R"(tint_symbol.Load(int3(1, 2, 0), 3))";
-    case ValidTextureOverload::kLoadMultisampled2dI32:
+    case ID::kLoadMultisampled2dI32:
       return R"(tint_symbol.Load(int3(1, 2, 0), 3))";
-    case ValidTextureOverload::kLoadDepth2dLevelF32:
+    case ID::kLoadDepth2dLevelF32:
       return R"(tint_symbol.Load(int3(1, 2, 0), 3))";
-    case ValidTextureOverload::kLoadDepth2dArrayLevelF32:
+    case ID::kLoadDepth2dArrayLevelF32:
       return R"(tint_symbol.Load(int4(1, 2, 3, 0), 4))";
-    case ValidTextureOverload::kLoadStorageRO1dRgba32float:
+    case ID::kLoadStorageRO1dRgba32float:
       return R"(tint_symbol.Load(int2(1, 0)))";
-    case ValidTextureOverload::kLoadStorageRO2dRgba8unorm:
-    case ValidTextureOverload::kLoadStorageRO2dRgba8snorm:
-    case ValidTextureOverload::kLoadStorageRO2dRgba8uint:
-    case ValidTextureOverload::kLoadStorageRO2dRgba8sint:
-    case ValidTextureOverload::kLoadStorageRO2dRgba16uint:
-    case ValidTextureOverload::kLoadStorageRO2dRgba16sint:
-    case ValidTextureOverload::kLoadStorageRO2dRgba16float:
-    case ValidTextureOverload::kLoadStorageRO2dR32uint:
-    case ValidTextureOverload::kLoadStorageRO2dR32sint:
-    case ValidTextureOverload::kLoadStorageRO2dR32float:
-    case ValidTextureOverload::kLoadStorageRO2dRg32uint:
-    case ValidTextureOverload::kLoadStorageRO2dRg32sint:
-    case ValidTextureOverload::kLoadStorageRO2dRg32float:
-    case ValidTextureOverload::kLoadStorageRO2dRgba32uint:
-    case ValidTextureOverload::kLoadStorageRO2dRgba32sint:
-    case ValidTextureOverload::kLoadStorageRO2dRgba32float:
+    case ID::kLoadStorageRO2dRgba8unorm:
+    case ID::kLoadStorageRO2dRgba8snorm:
+    case ID::kLoadStorageRO2dRgba8uint:
+    case ID::kLoadStorageRO2dRgba8sint:
+    case ID::kLoadStorageRO2dRgba16uint:
+    case ID::kLoadStorageRO2dRgba16sint:
+    case ID::kLoadStorageRO2dRgba16float:
+    case ID::kLoadStorageRO2dR32uint:
+    case ID::kLoadStorageRO2dR32sint:
+    case ID::kLoadStorageRO2dR32float:
+    case ID::kLoadStorageRO2dRg32uint:
+    case ID::kLoadStorageRO2dRg32sint:
+    case ID::kLoadStorageRO2dRg32float:
+    case ID::kLoadStorageRO2dRgba32uint:
+    case ID::kLoadStorageRO2dRgba32sint:
+    case ID::kLoadStorageRO2dRgba32float:
       return R"(tint_symbol.Load(int3(1, 2, 0)))";
-    case ValidTextureOverload::kLoadStorageRO2dArrayRgba32float:
+    case ID::kLoadStorageRO2dArrayRgba32float:
       return R"(tint_symbol.Load(int4(1, 2, 3, 0)))";
-    case ValidTextureOverload::kLoadStorageRO3dRgba32float:
+    case ID::kLoadStorageRO3dRgba32float:
       return R"(tint_symbol.Load(int4(1, 2, 3, 0)))";
-    case ValidTextureOverload::kStoreWO1dRgba32float:
+    case ID::kStoreWO1dRgba32float:
       return R"(tint_symbol[1] = float4(2.0f, 3.0f, 4.0f, 5.0f))";
-    case ValidTextureOverload::kStoreWO2dRgba32float:
+    case ID::kStoreWO2dRgba32float:
       return R"(tint_symbol[int2(1, 2)] = float4(3.0f, 4.0f, 5.0f, 6.0f))";
-    case ValidTextureOverload::kStoreWO2dArrayRgba32float:
+    case ID::kStoreWO2dArrayRgba32float:
       return R"(tint_symbol[int3(1, 2, 3)] = float4(4.0f, 5.0f, 6.0f, 7.0f))";
-    case ValidTextureOverload::kStoreWO3dRgba32float:
+    case ID::kStoreWO3dRgba32float:
       return R"(tint_symbol[int3(1, 2, 3)] = float4(4.0f, 5.0f, 6.0f, 7.0f))";
   }
   return "<unmatched texture overload>";
 }  // NOLINT - Ignore the length of this function
 
 class HlslGeneratorIntrinsicTextureTest
-    : public TestParamHelper<ast::intrinsic::test::TextureOverloadCase> {};
+    : public TestParamHelper<std::unique_ptr<ast::intrinsic::test::Case> > {};
 
 TEST_P(HlslGeneratorIntrinsicTextureTest, Call) {
-  auto param = GetParam();
+  auto& param = GetParam();
 
-  param.build(this);
+  param->build(this);
 
   GeneratorImpl& gen = SanitizeAndBuild();
 
   ASSERT_TRUE(gen.Generate(out)) << gen.error();
 
-  auto expected = expected_texture_overload(param.overload);
+  auto expected = expected_texture_overload(param->overload);
 
   EXPECT_THAT(result(), HasSubstr(expected.pre));
   EXPECT_THAT(result(), HasSubstr(expected.out));
@@ -371,7 +371,7 @@ TEST_P(HlslGeneratorIntrinsicTextureTest, Call) {
 INSTANTIATE_TEST_SUITE_P(
     HlslGeneratorIntrinsicTextureTest,
     HlslGeneratorIntrinsicTextureTest,
-    testing::ValuesIn(ast::intrinsic::test::TextureOverloadCase::ValidCases()));
+    testing::ValuesIn(ast::intrinsic::test::Case::ValidCases()));
 
 }  // namespace
 }  // namespace hlsl

@@ -32,186 +32,169 @@ enum class TextureDataType { kF32, kU32, kI32 };
 std::ostream& operator<<(std::ostream& out, const TextureKind& kind);
 std::ostream& operator<<(std::ostream& out, const TextureDataType& ty);
 
-/// Non-exhaustive list of valid texture overloads
-enum class ValidTextureOverload {
-  kDimensions1d,
-  kDimensions2d,
-  kDimensions2dLevel,
-  kDimensions2dArray,
-  kDimensions2dArrayLevel,
-  kDimensions3d,
-  kDimensions3dLevel,
-  kDimensionsCube,
-  kDimensionsCubeLevel,
-  kDimensionsCubeArray,
-  kDimensionsCubeArrayLevel,
-  kDimensionsMultisampled2d,
-  kDimensionsDepth2d,
-  kDimensionsDepth2dLevel,
-  kDimensionsDepth2dArray,
-  kDimensionsDepth2dArrayLevel,
-  kDimensionsDepthCube,
-  kDimensionsDepthCubeLevel,
-  kDimensionsDepthCubeArray,
-  kDimensionsDepthCubeArrayLevel,
-  kDimensionsStorageRO1d,
-  kDimensionsStorageRO2d,
-  kDimensionsStorageRO2dArray,
-  kDimensionsStorageRO3d,
-  kDimensionsStorageWO1d,
-  kDimensionsStorageWO2d,
-  kDimensionsStorageWO2dArray,
-  kDimensionsStorageWO3d,
-  kNumLayers2dArray,
-  kNumLayersCubeArray,
-  kNumLayersDepth2dArray,
-  kNumLayersDepthCubeArray,
-  kNumLayersStorageWO2dArray,
-  kNumLevels2d,
-  kNumLevels2dArray,
-  kNumLevels3d,
-  kNumLevelsCube,
-  kNumLevelsCubeArray,
-  kNumLevelsDepth2d,
-  kNumLevelsDepth2dArray,
-  kNumLevelsDepthCube,
-  kNumLevelsDepthCubeArray,
-  kNumSamplesMultisampled2d,
-  kSample1dF32,
-  kSample2dF32,
-  kSample2dOffsetF32,
-  kSample2dArrayF32,
-  kSample2dArrayOffsetF32,
-  kSample3dF32,
-  kSample3dOffsetF32,
-  kSampleCubeF32,
-  kSampleCubeArrayF32,
-  kSampleDepth2dF32,
-  kSampleDepth2dOffsetF32,
-  kSampleDepth2dArrayF32,
-  kSampleDepth2dArrayOffsetF32,
-  kSampleDepthCubeF32,
-  kSampleDepthCubeArrayF32,
-  kSampleBias2dF32,
-  kSampleBias2dOffsetF32,
-  kSampleBias2dArrayF32,
-  kSampleBias2dArrayOffsetF32,
-  kSampleBias3dF32,
-  kSampleBias3dOffsetF32,
-  kSampleBiasCubeF32,
-  kSampleBiasCubeArrayF32,
-  kSampleLevel2dF32,
-  kSampleLevel2dOffsetF32,
-  kSampleLevel2dArrayF32,
-  kSampleLevel2dArrayOffsetF32,
-  kSampleLevel3dF32,
-  kSampleLevel3dOffsetF32,
-  kSampleLevelCubeF32,
-  kSampleLevelCubeArrayF32,
-  kSampleLevelDepth2dF32,
-  kSampleLevelDepth2dOffsetF32,
-  kSampleLevelDepth2dArrayF32,
-  kSampleLevelDepth2dArrayOffsetF32,
-  kSampleLevelDepthCubeF32,
-  kSampleLevelDepthCubeArrayF32,
-  kSampleGrad2dF32,
-  kSampleGrad2dOffsetF32,
-  kSampleGrad2dArrayF32,
-  kSampleGrad2dArrayOffsetF32,
-  kSampleGrad3dF32,
-  kSampleGrad3dOffsetF32,
-  kSampleGradCubeF32,
-  kSampleGradCubeArrayF32,
-  kSampleCompareDepth2dF32,
-  kSampleCompareDepth2dOffsetF32,
-  kSampleCompareDepth2dArrayF32,
-  kSampleCompareDepth2dArrayOffsetF32,
-  kSampleCompareDepthCubeF32,
-  kSampleCompareDepthCubeArrayF32,
-  kLoad1dLevelF32,
-  kLoad1dLevelU32,
-  kLoad1dLevelI32,
-  kLoad2dLevelF32,
-  kLoad2dLevelU32,
-  kLoad2dLevelI32,
-  kLoad2dArrayLevelF32,
-  kLoad2dArrayLevelU32,
-  kLoad2dArrayLevelI32,
-  kLoad3dLevelF32,
-  kLoad3dLevelU32,
-  kLoad3dLevelI32,
-  kLoadMultisampled2dF32,
-  kLoadMultisampled2dU32,
-  kLoadMultisampled2dI32,
-  kLoadDepth2dLevelF32,
-  kLoadDepth2dArrayLevelF32,
-  kLoadStorageRO1dRgba32float,  // Not permutated for all texel formats
-  kLoadStorageRO2dRgba8unorm,
-  kLoadStorageRO2dRgba8snorm,
-  kLoadStorageRO2dRgba8uint,
-  kLoadStorageRO2dRgba8sint,
-  kLoadStorageRO2dRgba16uint,
-  kLoadStorageRO2dRgba16sint,
-  kLoadStorageRO2dRgba16float,
-  kLoadStorageRO2dR32uint,
-  kLoadStorageRO2dR32sint,
-  kLoadStorageRO2dR32float,
-  kLoadStorageRO2dRg32uint,
-  kLoadStorageRO2dRg32sint,
-  kLoadStorageRO2dRg32float,
-  kLoadStorageRO2dRgba32uint,
-  kLoadStorageRO2dRgba32sint,
-  kLoadStorageRO2dRgba32float,
-  kLoadStorageRO2dArrayRgba32float,  // Not permutated for all texel formats
-  kLoadStorageRO3dRgba32float,       // Not permutated for all texel formats
-  kStoreWO1dRgba32float,             // Not permutated for all texel formats
-  kStoreWO2dRgba32float,             // Not permutated for all texel formats
-  kStoreWO2dArrayRgba32float,        // Not permutated for all texel formats
-  kStoreWO3dRgba32float,             // Not permutated for all texel formats
-};
+/// Describes a intrinsic test case
+struct Case {
+  /// Identifier of the intrinsic case
+  enum class ID {
+    kDimensions1d,
+    kDimensions2d,
+    kDimensions2dLevel,
+    kDimensions2dArray,
+    kDimensions2dArrayLevel,
+    kDimensions3d,
+    kDimensions3dLevel,
+    kDimensionsCube,
+    kDimensionsCubeLevel,
+    kDimensionsCubeArray,
+    kDimensionsCubeArrayLevel,
+    kDimensionsMultisampled2d,
+    kDimensionsDepth2d,
+    kDimensionsDepth2dLevel,
+    kDimensionsDepth2dArray,
+    kDimensionsDepth2dArrayLevel,
+    kDimensionsDepthCube,
+    kDimensionsDepthCubeLevel,
+    kDimensionsDepthCubeArray,
+    kDimensionsDepthCubeArrayLevel,
+    kDimensionsStorageRO1d,
+    kDimensionsStorageRO2d,
+    kDimensionsStorageRO2dArray,
+    kDimensionsStorageRO3d,
+    kDimensionsStorageWO1d,
+    kDimensionsStorageWO2d,
+    kDimensionsStorageWO2dArray,
+    kDimensionsStorageWO3d,
+    kNumLayers2dArray,
+    kNumLayersCubeArray,
+    kNumLayersDepth2dArray,
+    kNumLayersDepthCubeArray,
+    kNumLayersStorageWO2dArray,
+    kNumLevels2d,
+    kNumLevels2dArray,
+    kNumLevels3d,
+    kNumLevelsCube,
+    kNumLevelsCubeArray,
+    kNumLevelsDepth2d,
+    kNumLevelsDepth2dArray,
+    kNumLevelsDepthCube,
+    kNumLevelsDepthCubeArray,
+    kNumSamplesMultisampled2d,
+    kSample1dF32,
+    kSample2dF32,
+    kSample2dOffsetF32,
+    kSample2dArrayF32,
+    kSample2dArrayOffsetF32,
+    kSample3dF32,
+    kSample3dOffsetF32,
+    kSampleCubeF32,
+    kSampleCubeArrayF32,
+    kSampleDepth2dF32,
+    kSampleDepth2dOffsetF32,
+    kSampleDepth2dArrayF32,
+    kSampleDepth2dArrayOffsetF32,
+    kSampleDepthCubeF32,
+    kSampleDepthCubeArrayF32,
+    kSampleBias2dF32,
+    kSampleBias2dOffsetF32,
+    kSampleBias2dArrayF32,
+    kSampleBias2dArrayOffsetF32,
+    kSampleBias3dF32,
+    kSampleBias3dOffsetF32,
+    kSampleBiasCubeF32,
+    kSampleBiasCubeArrayF32,
+    kSampleLevel2dF32,
+    kSampleLevel2dOffsetF32,
+    kSampleLevel2dArrayF32,
+    kSampleLevel2dArrayOffsetF32,
+    kSampleLevel3dF32,
+    kSampleLevel3dOffsetF32,
+    kSampleLevelCubeF32,
+    kSampleLevelCubeArrayF32,
+    kSampleLevelDepth2dF32,
+    kSampleLevelDepth2dOffsetF32,
+    kSampleLevelDepth2dArrayF32,
+    kSampleLevelDepth2dArrayOffsetF32,
+    kSampleLevelDepthCubeF32,
+    kSampleLevelDepthCubeArrayF32,
+    kSampleGrad2dF32,
+    kSampleGrad2dOffsetF32,
+    kSampleGrad2dArrayF32,
+    kSampleGrad2dArrayOffsetF32,
+    kSampleGrad3dF32,
+    kSampleGrad3dOffsetF32,
+    kSampleGradCubeF32,
+    kSampleGradCubeArrayF32,
+    kSampleCompareDepth2dF32,
+    kSampleCompareDepth2dOffsetF32,
+    kSampleCompareDepth2dArrayF32,
+    kSampleCompareDepth2dArrayOffsetF32,
+    kSampleCompareDepthCubeF32,
+    kSampleCompareDepthCubeArrayF32,
+    kLoad1dLevelF32,
+    kLoad1dLevelU32,
+    kLoad1dLevelI32,
+    kLoad2dLevelF32,
+    kLoad2dLevelU32,
+    kLoad2dLevelI32,
+    kLoad2dArrayLevelF32,
+    kLoad2dArrayLevelU32,
+    kLoad2dArrayLevelI32,
+    kLoad3dLevelF32,
+    kLoad3dLevelU32,
+    kLoad3dLevelI32,
+    kLoadMultisampled2dF32,
+    kLoadMultisampled2dU32,
+    kLoadMultisampled2dI32,
+    kLoadDepth2dLevelF32,
+    kLoadDepth2dArrayLevelF32,
+    kLoadStorageRO1dRgba32float,  // Not permutated for all texel formats
+    kLoadStorageRO2dRgba8unorm,
+    kLoadStorageRO2dRgba8snorm,
+    kLoadStorageRO2dRgba8uint,
+    kLoadStorageRO2dRgba8sint,
+    kLoadStorageRO2dRgba16uint,
+    kLoadStorageRO2dRgba16sint,
+    kLoadStorageRO2dRgba16float,
+    kLoadStorageRO2dR32uint,
+    kLoadStorageRO2dR32sint,
+    kLoadStorageRO2dR32float,
+    kLoadStorageRO2dRg32uint,
+    kLoadStorageRO2dRg32sint,
+    kLoadStorageRO2dRg32float,
+    kLoadStorageRO2dRgba32uint,
+    kLoadStorageRO2dRgba32sint,
+    kLoadStorageRO2dRgba32float,
+    kLoadStorageRO2dArrayRgba32float,  // Not permutated for all texel formats
+    kLoadStorageRO3dRgba32float,       // Not permutated for all texel formats
+    kStoreWO1dRgba32float,             // Not permutated for all texel formats
+    kStoreWO2dRgba32float,             // Not permutated for all texel formats
+    kStoreWO2dArrayRgba32float,        // Not permutated for all texel formats
+    kStoreWO3dRgba32float,             // Not permutated for all texel formats
+  };
 
-/// Describes a texture intrinsic overload
-struct TextureOverloadCase {
-  /// Constructor for textureSample...() functions
-  TextureOverloadCase(ValidTextureOverload,
-                      const char*,
-                      TextureKind,
-                      ast::SamplerKind,
-                      ast::TextureDimension,
-                      TextureDataType,
-                      const char*,
-                      std::function<ExpressionList(ProgramBuilder*)>);
-  /// Constructor for textureLoad() functions with non-storage textures
-  TextureOverloadCase(ValidTextureOverload,
-                      const char*,
-                      TextureKind,
-                      ast::TextureDimension,
-                      TextureDataType,
-                      const char*,
-                      std::function<ExpressionList(ProgramBuilder*)>);
-  /// Constructor for textureLoad() with storage textures
-  TextureOverloadCase(ValidTextureOverload,
-                      const char*,
-                      AccessControl::Access,
-                      ast::ImageFormat,
-                      ast::TextureDimension,
-                      TextureDataType,
-                      const char*,
-                      std::function<ExpressionList(ProgramBuilder*)>);
+  using List = std::vector<std::unique_ptr<Case>>;
+
+  /// Constructor
+  /// @param ident the intrinsic case identifier
+  /// @param intr the intrinsic type
+  /// @param desc the description of the intrinsic case
+  Case(ID ident, sem::IntrinsicType intr, const char* desc);
+
   /// Copy constructor
-  TextureOverloadCase(const TextureOverloadCase&);
-  /// Destructor
-  ~TextureOverloadCase();
+  Case(const Case&);
 
-  /// @return a vector containing a large number (non-exhaustive) of valid
-  /// texture overloads.
-  static std::vector<TextureOverloadCase> ValidCases();
+  /// Destructor
+  virtual ~Case();
+
+  /// @return a vector containing a large number (non-exhaustive) of intrinsic
+  /// test cases.
+  static List ValidCases();
 
   /// The return structure of build()
   struct Built {
-    /// The built texture variable
+    /// The built texture variable (only set if textures are used)
     ast::Variable* texture = nullptr;
-    /// The built sampler variable
+    /// The built sampler variable (only set if samplers are used)
     ast::Variable* sampler = nullptr;
     /// The built call expression
     ast::CallExpression* call = nullptr;
@@ -219,12 +202,52 @@ struct TextureOverloadCase {
 
   /// @param builder the ProgramBuilder used for the test
   /// @returns a Built, holding pointers to the built AST nodes
-  Built build(ProgramBuilder* builder) const;
+  virtual Built build(ProgramBuilder* builder) const = 0;
 
-  /// The enumerator for this overload
-  ValidTextureOverload const overload;
+  ID const id;
   /// A human readable description of the overload
   const char* const description;
+  /// The intrinsic called
+  sem::IntrinsicType const intrinsic;
+};
+
+/// Describes a texture intrinsic overload
+struct TextureOverloadCase : public Case {
+  /// Constructor for textureSample...() functions
+  TextureOverloadCase(ID,
+                      sem::IntrinsicType,
+                      const char*,
+                      TextureKind,
+                      ast::SamplerKind,
+                      ast::TextureDimension,
+                      TextureDataType,
+                      std::function<ExpressionList(ProgramBuilder*)>);
+  /// Constructor for textureLoad() functions with non-storage textures
+  TextureOverloadCase(ID,
+                      sem::IntrinsicType,
+                      const char*,
+                      TextureKind,
+                      ast::TextureDimension,
+                      TextureDataType,
+                      std::function<ExpressionList(ProgramBuilder*)>);
+  /// Constructor for textureLoad() with storage textures
+  TextureOverloadCase(ID,
+                      sem::IntrinsicType,
+                      const char*,
+                      AccessControl::Access,
+                      ast::ImageFormat,
+                      ast::TextureDimension,
+                      TextureDataType,
+                      std::function<ExpressionList(ProgramBuilder*)>);
+  /// Copy constructor
+  TextureOverloadCase(const TextureOverloadCase&);
+  /// Destructor
+  ~TextureOverloadCase() override;
+
+  /// @param builder the ProgramBuilder used for the test
+  /// @returns a Built, holding pointers to the built AST nodes
+  Built build(ProgramBuilder* builder) const override;
+
   /// The texture kind for the texture parameter
   TextureKind const texture_kind;
   /// The sampler kind for the sampler parameter
@@ -240,8 +263,6 @@ struct TextureOverloadCase {
   ast::TextureDimension const texture_dimension;
   /// The data type of the texture parameter
   TextureDataType const texture_data_type;
-  /// Name of the function. e.g. `textureSample`, `textureSampleGrad`, etc
-  const char* const function;
   /// A function that builds the AST arguments for the overload
   std::function<ExpressionList(ProgramBuilder*)> const args;
 };

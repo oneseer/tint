@@ -29,55 +29,54 @@ using u32 = ProgramBuilder::u32;
 using i32 = ProgramBuilder::i32;
 using f32 = ProgramBuilder::f32;
 
+Case::Case(ID ident, tint::sem::IntrinsicType intr, char const* desc)
+    : id(ident), description(desc), intrinsic(intr) {}
+Case::Case(const Case&) = default;
+Case::~Case() = default;
+
 TextureOverloadCase::TextureOverloadCase(
-    ValidTextureOverload o,
+    ID ident,
+    sem::IntrinsicType intr,
     const char* desc,
     TextureKind tk,
     ast::SamplerKind sk,
     ast::TextureDimension dims,
     TextureDataType datatype,
-    const char* f,
     std::function<ExpressionList(ProgramBuilder*)> a)
-    : overload(o),
-      description(desc),
+    : Case(ident, intr, desc),
       texture_kind(tk),
       sampler_kind(sk),
       texture_dimension(dims),
       texture_data_type(datatype),
-      function(f),
       args(std::move(a)) {}
 TextureOverloadCase::TextureOverloadCase(
-    ValidTextureOverload o,
+    ID ident,
+    sem::IntrinsicType intr,
     const char* desc,
     TextureKind tk,
     ast::TextureDimension dims,
     TextureDataType datatype,
-    const char* f,
     std::function<ExpressionList(ProgramBuilder*)> a)
-    : overload(o),
-      description(desc),
+    : Case(ident, intr, desc),
       texture_kind(tk),
       texture_dimension(dims),
       texture_data_type(datatype),
-      function(f),
       args(std::move(a)) {}
 TextureOverloadCase::TextureOverloadCase(
-    ValidTextureOverload o,
-    const char* d,
+    ID ident,
+    sem::IntrinsicType intr,
+    const char* desc,
     AccessControl::Access access,
     ast::ImageFormat i,
     ast::TextureDimension dims,
     TextureDataType datatype,
-    const char* f,
     std::function<ExpressionList(ProgramBuilder*)> a)
-    : overload(o),
-      description(d),
+    : Case(ident, intr, desc),
       texture_kind(TextureKind::kStorage),
       access_control(access),
       image_format(i),
       texture_dimension(dims),
       texture_data_type(datatype),
-      function(f),
       args(std::move(a)) {}
 TextureOverloadCase::TextureOverloadCase(const TextureOverloadCase&) = default;
 TextureOverloadCase::~TextureOverloadCase() = default;
@@ -116,7 +115,7 @@ std::ostream& operator<<(std::ostream& out, const TextureDataType& ty) {
 }
 
 std::ostream& operator<<(std::ostream& out, const TextureOverloadCase& data) {
-  out << "TextureOverloadCase " << static_cast<int>(data.overload) << "\n";
+  out << "TextureOverloadCase " << static_cast<int>(data.id) << "\n";
   out << data.description << "\n";
   out << "texture_kind:      " << data.texture_kind << "\n";
   out << "sampler_kind:      ";
@@ -199,6 +198,8 @@ TextureOverloadCase::Built TextureOverloadCase::build(ProgramBuilder* b) const {
                               b->create<ast::BindingDecoration>(1),
                           });
 
+  auto* function = sem::str(intrinsic);
+
   out.call = b->Call(function, args(b));
 
   b->Func("main", {}, b->ty.void_(), {b->create<ast::CallStatement>(out.call)},
@@ -207,786 +208,544 @@ TextureOverloadCase::Built TextureOverloadCase::build(ProgramBuilder* b) const {
   return out;
 }
 
-std::vector<TextureOverloadCase> TextureOverloadCase::ValidCases() {
+Case::List Case::ValidCases() {
   return {
-      {
-          ValidTextureOverload::kDimensions1d,
+      std::make_unique<TextureOverloadCase>(
+          ID::kDimensions1d, sem::IntrinsicType::kTextureDimensions,
           "textureDimensions(t : texture_1d<f32>) -> i32",
-          TextureKind::kRegular,
-          ast::SamplerKind::kSampler,
-          ast::TextureDimension::k1d,
-          TextureDataType::kF32,
-          "textureDimensions",
-          [](ProgramBuilder* b) { return b->ExprList("texture"); },
-      },
-      {
-          ValidTextureOverload::kDimensions2d,
+          TextureKind::kRegular, ast::SamplerKind::kSampler,
+          ast::TextureDimension::k1d, TextureDataType::kF32,
+          [](ProgramBuilder* b) { return b->ExprList("texture"); }),
+      std::make_unique<TextureOverloadCase>(
+          ID::kDimensions2d, sem::IntrinsicType::kTextureDimensions,
           "textureDimensions(t : texture_2d<f32>) -> vec2<i32>",
-          TextureKind::kRegular,
-          ast::SamplerKind::kSampler,
-          ast::TextureDimension::k2d,
-          TextureDataType::kF32,
-          "textureDimensions",
-          [](ProgramBuilder* b) { return b->ExprList("texture"); },
-      },
-      {
-          ValidTextureOverload::kDimensions2dLevel,
+          TextureKind::kRegular, ast::SamplerKind::kSampler,
+          ast::TextureDimension::k2d, TextureDataType::kF32,
+          [](ProgramBuilder* b) { return b->ExprList("texture"); }),
+      std::make_unique<TextureOverloadCase>(
+          ID::kDimensions2dLevel, sem::IntrinsicType::kTextureDimensions,
           "textureDimensions(t     : texture_2d<f32>,\n"
           "                  level : i32) -> vec2<i32>",
-          TextureKind::kRegular,
-          ast::SamplerKind::kSampler,
-          ast::TextureDimension::k2d,
-          TextureDataType::kF32,
-          "textureDimensions",
-          [](ProgramBuilder* b) { return b->ExprList("texture", 1); },
-      },
-      {
-          ValidTextureOverload::kDimensions2dArray,
+          TextureKind::kRegular, ast::SamplerKind::kSampler,
+          ast::TextureDimension::k2d, TextureDataType::kF32,
+          [](ProgramBuilder* b) { return b->ExprList("texture", 1); }),
+      std::make_unique<TextureOverloadCase>(
+          ID::kDimensions2dArray, sem::IntrinsicType::kTextureDimensions,
           "textureDimensions(t : texture_2d_array<f32>) -> vec2<i32>",
-          TextureKind::kRegular,
-          ast::SamplerKind::kSampler,
-          ast::TextureDimension::k2dArray,
-          TextureDataType::kF32,
-          "textureDimensions",
-          [](ProgramBuilder* b) { return b->ExprList("texture"); },
-      },
-      {
-          ValidTextureOverload::kDimensions2dArrayLevel,
+          TextureKind::kRegular, ast::SamplerKind::kSampler,
+          ast::TextureDimension::k2dArray, TextureDataType::kF32,
+          [](ProgramBuilder* b) { return b->ExprList("texture"); }),
+      std::make_unique<TextureOverloadCase>(
+          ID::kDimensions2dArrayLevel, sem::IntrinsicType::kTextureDimensions,
           "textureDimensions(t     : texture_2d_array<f32>,\n"
           "                  level : i32) -> vec2<i32>",
-          TextureKind::kRegular,
-          ast::SamplerKind::kSampler,
-          ast::TextureDimension::k2dArray,
-          TextureDataType::kF32,
-          "textureDimensions",
-          [](ProgramBuilder* b) { return b->ExprList("texture", 1); },
-      },
-      {
-          ValidTextureOverload::kDimensions3d,
+          TextureKind::kRegular, ast::SamplerKind::kSampler,
+          ast::TextureDimension::k2dArray, TextureDataType::kF32,
+          [](ProgramBuilder* b) { return b->ExprList("texture", 1); }),
+      std::make_unique<TextureOverloadCase>(
+          ID::kDimensions3d, sem::IntrinsicType::kTextureDimensions,
           "textureDimensions(t : texture_3d<f32>) -> vec3<i32>",
-          TextureKind::kRegular,
-          ast::SamplerKind::kSampler,
-          ast::TextureDimension::k3d,
-          TextureDataType::kF32,
-          "textureDimensions",
-          [](ProgramBuilder* b) { return b->ExprList("texture"); },
-      },
-      {
-          ValidTextureOverload::kDimensions3dLevel,
+          TextureKind::kRegular, ast::SamplerKind::kSampler,
+          ast::TextureDimension::k3d, TextureDataType::kF32,
+          [](ProgramBuilder* b) { return b->ExprList("texture"); }),
+      std::make_unique<TextureOverloadCase>(
+          ID::kDimensions3dLevel, sem::IntrinsicType::kTextureDimensions,
           "textureDimensions(t     : texture_3d<f32>,\n"
           "                  level : i32) -> vec3<i32>",
-          TextureKind::kRegular,
-          ast::SamplerKind::kSampler,
-          ast::TextureDimension::k3d,
-          TextureDataType::kF32,
-          "textureDimensions",
-          [](ProgramBuilder* b) { return b->ExprList("texture", 1); },
-      },
-      {
-          ValidTextureOverload::kDimensionsCube,
+          TextureKind::kRegular, ast::SamplerKind::kSampler,
+          ast::TextureDimension::k3d, TextureDataType::kF32,
+          [](ProgramBuilder* b) { return b->ExprList("texture", 1); }),
+      std::make_unique<TextureOverloadCase>(
+          ID::kDimensionsCube, sem::IntrinsicType::kTextureDimensions,
           "textureDimensions(t : texture_cube<f32>) -> vec3<i32>",
-          TextureKind::kRegular,
-          ast::SamplerKind::kSampler,
-          ast::TextureDimension::kCube,
-          TextureDataType::kF32,
-          "textureDimensions",
-          [](ProgramBuilder* b) { return b->ExprList("texture"); },
-      },
-      {
-          ValidTextureOverload::kDimensionsCubeLevel,
+          TextureKind::kRegular, ast::SamplerKind::kSampler,
+          ast::TextureDimension::kCube, TextureDataType::kF32,
+          [](ProgramBuilder* b) { return b->ExprList("texture"); }),
+      std::make_unique<TextureOverloadCase>(
+          ID::kDimensionsCubeLevel, sem::IntrinsicType::kTextureDimensions,
           "textureDimensions(t     : texture_cube<f32>,\n"
           "                  level : i32) -> vec3<i32>",
-          TextureKind::kRegular,
-          ast::SamplerKind::kSampler,
-          ast::TextureDimension::kCube,
-          TextureDataType::kF32,
-          "textureDimensions",
-          [](ProgramBuilder* b) { return b->ExprList("texture", 1); },
-      },
-      {
-          ValidTextureOverload::kDimensionsCubeArray,
+          TextureKind::kRegular, ast::SamplerKind::kSampler,
+          ast::TextureDimension::kCube, TextureDataType::kF32,
+          [](ProgramBuilder* b) { return b->ExprList("texture", 1); }),
+      std::make_unique<TextureOverloadCase>(
+          ID::kDimensionsCubeArray, sem::IntrinsicType::kTextureDimensions,
           "textureDimensions(t : texture_cube_array<f32>) -> vec3<i32>",
-          TextureKind::kRegular,
-          ast::SamplerKind::kSampler,
-          ast::TextureDimension::kCubeArray,
-          TextureDataType::kF32,
-          "textureDimensions",
-          [](ProgramBuilder* b) { return b->ExprList("texture"); },
-      },
-      {
-          ValidTextureOverload::kDimensionsCubeArrayLevel,
+          TextureKind::kRegular, ast::SamplerKind::kSampler,
+          ast::TextureDimension::kCubeArray, TextureDataType::kF32,
+          [](ProgramBuilder* b) { return b->ExprList("texture"); }),
+      std::make_unique<TextureOverloadCase>(
+          ID::kDimensionsCubeArrayLevel, sem::IntrinsicType::kTextureDimensions,
           "textureDimensions(t     : texture_cube_array<f32>,\n"
           "                  level : i32) -> vec3<i32>",
-          TextureKind::kRegular,
-          ast::SamplerKind::kSampler,
-          ast::TextureDimension::kCubeArray,
-          TextureDataType::kF32,
-          "textureDimensions",
-          [](ProgramBuilder* b) { return b->ExprList("texture", 1); },
-      },
-      {
-          ValidTextureOverload::kDimensionsMultisampled2d,
+          TextureKind::kRegular, ast::SamplerKind::kSampler,
+          ast::TextureDimension::kCubeArray, TextureDataType::kF32,
+          [](ProgramBuilder* b) { return b->ExprList("texture", 1); }),
+      std::make_unique<TextureOverloadCase>(
+          ID::kDimensionsMultisampled2d, sem::IntrinsicType::kTextureDimensions,
           "textureDimensions(t : texture_multisampled_2d<f32>)-> vec2<i32>",
-          TextureKind::kMultisampled,
-          ast::SamplerKind::kSampler,
-          ast::TextureDimension::k2d,
-          TextureDataType::kF32,
-          "textureDimensions",
-          [](ProgramBuilder* b) { return b->ExprList("texture"); },
-      },
-      {
-          ValidTextureOverload::kDimensionsDepth2d,
+          TextureKind::kMultisampled, ast::SamplerKind::kSampler,
+          ast::TextureDimension::k2d, TextureDataType::kF32,
+          [](ProgramBuilder* b) { return b->ExprList("texture"); }),
+      std::make_unique<TextureOverloadCase>(
+          ID::kDimensionsDepth2d, sem::IntrinsicType::kTextureDimensions,
           "textureDimensions(t : texture_depth_2d) -> vec2<i32>",
-          TextureKind::kDepth,
-          ast::SamplerKind::kSampler,
-          ast::TextureDimension::k2d,
-          TextureDataType::kF32,
-          "textureDimensions",
-          [](ProgramBuilder* b) { return b->ExprList("texture"); },
-      },
-      {
-          ValidTextureOverload::kDimensionsDepth2dLevel,
+          TextureKind::kDepth, ast::SamplerKind::kSampler,
+          ast::TextureDimension::k2d, TextureDataType::kF32,
+          [](ProgramBuilder* b) { return b->ExprList("texture"); }),
+      std::make_unique<TextureOverloadCase>(
+          ID::kDimensionsDepth2dLevel, sem::IntrinsicType::kTextureDimensions,
           "textureDimensions(t     : texture_depth_2d,\n"
           "                  level : i32) -> vec2<i32>",
-          TextureKind::kDepth,
-          ast::SamplerKind::kSampler,
-          ast::TextureDimension::k2d,
-          TextureDataType::kF32,
-          "textureDimensions",
-          [](ProgramBuilder* b) { return b->ExprList("texture", 1); },
-      },
-      {
-          ValidTextureOverload::kDimensionsDepth2dArray,
+          TextureKind::kDepth, ast::SamplerKind::kSampler,
+          ast::TextureDimension::k2d, TextureDataType::kF32,
+          [](ProgramBuilder* b) { return b->ExprList("texture", 1); }),
+      std::make_unique<TextureOverloadCase>(
+          ID::kDimensionsDepth2dArray, sem::IntrinsicType::kTextureDimensions,
           "textureDimensions(t : texture_depth_2d_array) -> vec2<i32>",
-          TextureKind::kDepth,
-          ast::SamplerKind::kSampler,
-          ast::TextureDimension::k2dArray,
-          TextureDataType::kF32,
-          "textureDimensions",
-          [](ProgramBuilder* b) { return b->ExprList("texture"); },
-      },
-      {
-          ValidTextureOverload::kDimensionsDepth2dArrayLevel,
+          TextureKind::kDepth, ast::SamplerKind::kSampler,
+          ast::TextureDimension::k2dArray, TextureDataType::kF32,
+          [](ProgramBuilder* b) { return b->ExprList("texture"); }),
+      std::make_unique<TextureOverloadCase>(
+          ID::kDimensionsDepth2dArrayLevel,
+          sem::IntrinsicType::kTextureDimensions,
           "textureDimensions(t     : texture_depth_2d_array,\n"
           "                  level : i32) -> vec2<i32>",
-          TextureKind::kDepth,
-          ast::SamplerKind::kSampler,
-          ast::TextureDimension::k2dArray,
-          TextureDataType::kF32,
-          "textureDimensions",
-          [](ProgramBuilder* b) { return b->ExprList("texture", 1); },
-      },
-      {
-          ValidTextureOverload::kDimensionsDepthCube,
+          TextureKind::kDepth, ast::SamplerKind::kSampler,
+          ast::TextureDimension::k2dArray, TextureDataType::kF32,
+          [](ProgramBuilder* b) { return b->ExprList("texture", 1); }),
+      std::make_unique<TextureOverloadCase>(
+          ID::kDimensionsDepthCube, sem::IntrinsicType::kTextureDimensions,
           "textureDimensions(t : texture_depth_cube) -> vec3<i32>",
-          TextureKind::kDepth,
-          ast::SamplerKind::kSampler,
-          ast::TextureDimension::kCube,
-          TextureDataType::kF32,
-          "textureDimensions",
-          [](ProgramBuilder* b) { return b->ExprList("texture"); },
-      },
-      {
-          ValidTextureOverload::kDimensionsDepthCubeLevel,
+          TextureKind::kDepth, ast::SamplerKind::kSampler,
+          ast::TextureDimension::kCube, TextureDataType::kF32,
+          [](ProgramBuilder* b) { return b->ExprList("texture"); }),
+      std::make_unique<TextureOverloadCase>(
+          ID::kDimensionsDepthCubeLevel, sem::IntrinsicType::kTextureDimensions,
           "textureDimensions(t     : texture_depth_cube,\n"
           "                  level : i32) -> vec3<i32>",
-          TextureKind::kDepth,
-          ast::SamplerKind::kSampler,
-          ast::TextureDimension::kCube,
-          TextureDataType::kF32,
-          "textureDimensions",
-          [](ProgramBuilder* b) { return b->ExprList("texture", 1); },
-      },
-      {
-          ValidTextureOverload::kDimensionsDepthCubeArray,
+          TextureKind::kDepth, ast::SamplerKind::kSampler,
+          ast::TextureDimension::kCube, TextureDataType::kF32,
+          [](ProgramBuilder* b) { return b->ExprList("texture", 1); }),
+      std::make_unique<TextureOverloadCase>(
+          ID::kDimensionsDepthCubeArray, sem::IntrinsicType::kTextureDimensions,
           "textureDimensions(t : texture_depth_cube_array) -> vec3<i32>",
-          TextureKind::kDepth,
-          ast::SamplerKind::kSampler,
-          ast::TextureDimension::kCubeArray,
-          TextureDataType::kF32,
-          "textureDimensions",
-          [](ProgramBuilder* b) { return b->ExprList("texture"); },
-      },
-      {
-          ValidTextureOverload::kDimensionsDepthCubeArrayLevel,
+          TextureKind::kDepth, ast::SamplerKind::kSampler,
+          ast::TextureDimension::kCubeArray, TextureDataType::kF32,
+          [](ProgramBuilder* b) { return b->ExprList("texture"); }),
+      std::make_unique<TextureOverloadCase>(
+          ID::kDimensionsDepthCubeArrayLevel,
+          sem::IntrinsicType::kTextureDimensions,
           "textureDimensions(t     : texture_depth_cube_array,\n"
           "                  level : i32) -> vec3<i32>",
-          TextureKind::kDepth,
-          ast::SamplerKind::kSampler,
-          ast::TextureDimension::kCubeArray,
-          TextureDataType::kF32,
-          "textureDimensions",
-          [](ProgramBuilder* b) { return b->ExprList("texture", 1); },
-      },
-      {
-          ValidTextureOverload::kDimensionsStorageRO1d,
+          TextureKind::kDepth, ast::SamplerKind::kSampler,
+          ast::TextureDimension::kCubeArray, TextureDataType::kF32,
+          [](ProgramBuilder* b) { return b->ExprList("texture", 1); }),
+      std::make_unique<TextureOverloadCase>(
+          ID::kDimensionsStorageRO1d, sem::IntrinsicType::kTextureDimensions,
           "textureDimensions(t : texture_storage_1d<rgba32float>) -> i32",
-          ast::AccessControl::kReadOnly,
-          ast::ImageFormat::kRgba32Float,
-          ast::TextureDimension::k1d,
-          TextureDataType::kF32,
-          "textureDimensions",
-          [](ProgramBuilder* b) { return b->ExprList("texture"); },
-      },
-      {
-          ValidTextureOverload::kDimensionsStorageRO2d,
+          ast::AccessControl::kReadOnly, ast::ImageFormat::kRgba32Float,
+          ast::TextureDimension::k1d, TextureDataType::kF32,
+          [](ProgramBuilder* b) { return b->ExprList("texture"); }),
+      std::make_unique<TextureOverloadCase>(
+          ID::kDimensionsStorageRO2d, sem::IntrinsicType::kTextureDimensions,
           "textureDimensions(t : texture_storage_2d<rgba32float>) -> "
           "vec2<i32>",
-          ast::AccessControl::kReadOnly,
-          ast::ImageFormat::kRgba32Float,
-          ast::TextureDimension::k2d,
-          TextureDataType::kF32,
-          "textureDimensions",
-          [](ProgramBuilder* b) { return b->ExprList("texture"); },
-      },
-      {
-          ValidTextureOverload::kDimensionsStorageRO2dArray,
+          ast::AccessControl::kReadOnly, ast::ImageFormat::kRgba32Float,
+          ast::TextureDimension::k2d, TextureDataType::kF32,
+          [](ProgramBuilder* b) { return b->ExprList("texture"); }),
+      std::make_unique<TextureOverloadCase>(
+          ID::kDimensionsStorageRO2dArray,
+          sem::IntrinsicType::kTextureDimensions,
           "textureDimensions(t : texture_storage_2d_array<rgba32float>) -> "
           "vec2<i32>",
-          ast::AccessControl::kReadOnly,
-          ast::ImageFormat::kRgba32Float,
-          ast::TextureDimension::k2dArray,
-          TextureDataType::kF32,
-          "textureDimensions",
-          [](ProgramBuilder* b) { return b->ExprList("texture"); },
-      },
-      {
-          ValidTextureOverload::kDimensionsStorageRO3d,
+          ast::AccessControl::kReadOnly, ast::ImageFormat::kRgba32Float,
+          ast::TextureDimension::k2dArray, TextureDataType::kF32,
+          [](ProgramBuilder* b) { return b->ExprList("texture"); }),
+      std::make_unique<TextureOverloadCase>(
+          ID::kDimensionsStorageRO3d, sem::IntrinsicType::kTextureDimensions,
           "textureDimensions(t : texture_storage_3d<rgba32float>) -> "
           "vec3<i32>",
-          ast::AccessControl::kReadOnly,
-          ast::ImageFormat::kRgba32Float,
-          ast::TextureDimension::k3d,
-          TextureDataType::kF32,
-          "textureDimensions",
-          [](ProgramBuilder* b) { return b->ExprList("texture"); },
-      },
-      {
-          ValidTextureOverload::kDimensionsStorageWO1d,
+          ast::AccessControl::kReadOnly, ast::ImageFormat::kRgba32Float,
+          ast::TextureDimension::k3d, TextureDataType::kF32,
+          [](ProgramBuilder* b) { return b->ExprList("texture"); }),
+      std::make_unique<TextureOverloadCase>(
+          ID::kDimensionsStorageWO1d, sem::IntrinsicType::kTextureDimensions,
           "textureDimensions(t : texture_storage_1d<rgba32float>) -> i32",
-          ast::AccessControl::kWriteOnly,
-          ast::ImageFormat::kRgba32Float,
-          ast::TextureDimension::k1d,
-          TextureDataType::kF32,
-          "textureDimensions",
-          [](ProgramBuilder* b) { return b->ExprList("texture"); },
-      },
-      {
-          ValidTextureOverload::kDimensionsStorageWO2d,
+          ast::AccessControl::kWriteOnly, ast::ImageFormat::kRgba32Float,
+          ast::TextureDimension::k1d, TextureDataType::kF32,
+          [](ProgramBuilder* b) { return b->ExprList("texture"); }),
+      std::make_unique<TextureOverloadCase>(
+          ID::kDimensionsStorageWO2d, sem::IntrinsicType::kTextureDimensions,
           "textureDimensions(t : texture_storage_2d<rgba32float>) -> "
           "vec2<i32>",
-          ast::AccessControl::kWriteOnly,
-          ast::ImageFormat::kRgba32Float,
-          ast::TextureDimension::k2d,
-          TextureDataType::kF32,
-          "textureDimensions",
-          [](ProgramBuilder* b) { return b->ExprList("texture"); },
-      },
-      {
-          ValidTextureOverload::kDimensionsStorageWO2dArray,
+          ast::AccessControl::kWriteOnly, ast::ImageFormat::kRgba32Float,
+          ast::TextureDimension::k2d, TextureDataType::kF32,
+          [](ProgramBuilder* b) { return b->ExprList("texture"); }),
+      std::make_unique<TextureOverloadCase>(
+          ID::kDimensionsStorageWO2dArray,
+          sem::IntrinsicType::kTextureDimensions,
           "textureDimensions(t : texture_storage_2d_array<rgba32float>) -> "
           "vec2<i32>",
-          ast::AccessControl::kWriteOnly,
-          ast::ImageFormat::kRgba32Float,
-          ast::TextureDimension::k2dArray,
-          TextureDataType::kF32,
-          "textureDimensions",
-          [](ProgramBuilder* b) { return b->ExprList("texture"); },
-      },
-      {
-          ValidTextureOverload::kDimensionsStorageWO3d,
+          ast::AccessControl::kWriteOnly, ast::ImageFormat::kRgba32Float,
+          ast::TextureDimension::k2dArray, TextureDataType::kF32,
+          [](ProgramBuilder* b) { return b->ExprList("texture"); }),
+      std::make_unique<TextureOverloadCase>(
+          ID::kDimensionsStorageWO3d, sem::IntrinsicType::kTextureDimensions,
           "textureDimensions(t : texture_storage_3d<rgba32float>) -> "
           "vec3<i32>",
-          ast::AccessControl::kWriteOnly,
-          ast::ImageFormat::kRgba32Float,
-          ast::TextureDimension::k3d,
-          TextureDataType::kF32,
-          "textureDimensions",
-          [](ProgramBuilder* b) { return b->ExprList("texture"); },
-      },
-      {
-          ValidTextureOverload::kNumLayers2dArray,
+          ast::AccessControl::kWriteOnly, ast::ImageFormat::kRgba32Float,
+          ast::TextureDimension::k3d, TextureDataType::kF32,
+          [](ProgramBuilder* b) { return b->ExprList("texture"); }),
+      std::make_unique<TextureOverloadCase>(
+          ID::kNumLayers2dArray, sem::IntrinsicType::kTextureNumLayers,
           "textureNumLayers(t : texture_2d_array<f32>) -> i32",
-          TextureKind::kRegular,
-          ast::SamplerKind::kSampler,
-          ast::TextureDimension::k2dArray,
-          TextureDataType::kF32,
-          "textureNumLayers",
-          [](ProgramBuilder* b) { return b->ExprList("texture"); },
-      },
-      {
-          ValidTextureOverload::kNumLayersCubeArray,
+          TextureKind::kRegular, ast::SamplerKind::kSampler,
+          ast::TextureDimension::k2dArray, TextureDataType::kF32,
+          [](ProgramBuilder* b) { return b->ExprList("texture"); }),
+      std::make_unique<TextureOverloadCase>(
+          ID::kNumLayersCubeArray, sem::IntrinsicType::kTextureNumLayers,
           "textureNumLayers(t : texture_cube_array<f32>) -> i32",
-          TextureKind::kRegular,
-          ast::SamplerKind::kSampler,
-          ast::TextureDimension::kCubeArray,
-          TextureDataType::kF32,
-          "textureNumLayers",
-          [](ProgramBuilder* b) { return b->ExprList("texture"); },
-      },
-      {
-          ValidTextureOverload::kNumLayersDepth2dArray,
+          TextureKind::kRegular, ast::SamplerKind::kSampler,
+          ast::TextureDimension::kCubeArray, TextureDataType::kF32,
+          [](ProgramBuilder* b) { return b->ExprList("texture"); }),
+      std::make_unique<TextureOverloadCase>(
+          ID::kNumLayersDepth2dArray, sem::IntrinsicType::kTextureNumLayers,
           "textureNumLayers(t : texture_depth_2d_array) -> i32",
-          TextureKind::kDepth,
-          ast::SamplerKind::kSampler,
-          ast::TextureDimension::k2dArray,
-          TextureDataType::kF32,
-          "textureNumLayers",
-          [](ProgramBuilder* b) { return b->ExprList("texture"); },
-      },
-      {
-          ValidTextureOverload::kNumLayersDepthCubeArray,
+          TextureKind::kDepth, ast::SamplerKind::kSampler,
+          ast::TextureDimension::k2dArray, TextureDataType::kF32,
+          [](ProgramBuilder* b) { return b->ExprList("texture"); }),
+      std::make_unique<TextureOverloadCase>(
+          ID::kNumLayersDepthCubeArray, sem::IntrinsicType::kTextureNumLayers,
           "textureNumLayers(t : texture_depth_cube_array) -> i32",
-          TextureKind::kDepth,
-          ast::SamplerKind::kSampler,
-          ast::TextureDimension::kCubeArray,
-          TextureDataType::kF32,
-          "textureNumLayers",
-          [](ProgramBuilder* b) { return b->ExprList("texture"); },
-      },
-      {
-          ValidTextureOverload::kNumLayersStorageWO2dArray,
+          TextureKind::kDepth, ast::SamplerKind::kSampler,
+          ast::TextureDimension::kCubeArray, TextureDataType::kF32,
+          [](ProgramBuilder* b) { return b->ExprList("texture"); }),
+      std::make_unique<TextureOverloadCase>(
+          ID::kNumLayersStorageWO2dArray, sem::IntrinsicType::kTextureNumLayers,
           "textureNumLayers(t : texture_storage_2d_array<rgba32float>) -> i32",
-          ast::AccessControl::kWriteOnly,
-          ast::ImageFormat::kRgba32Float,
-          ast::TextureDimension::k2dArray,
+          ast::AccessControl::kWriteOnly, ast::ImageFormat::kRgba32Float,
+          ast::TextureDimension::k2dArray, TextureDataType::kF32,
+          [](ProgramBuilder* b) { return b->ExprList("texture"); }),
+      std::make_unique<TextureOverloadCase>(
+          ID::kNumLevels2d, sem::IntrinsicType::kTextureNumLevels,
+          "textureNumLevels(t : texture_2d<f32>) -> i32", TextureKind::kRegular,
+          ast::SamplerKind::kSampler, ast::TextureDimension::k2d,
           TextureDataType::kF32,
-          "textureNumLayers",
-          [](ProgramBuilder* b) { return b->ExprList("texture"); },
-      },
-      {
-          ValidTextureOverload::kNumLevels2d,
-          "textureNumLevels(t : texture_2d<f32>) -> i32",
-          TextureKind::kRegular,
-          ast::SamplerKind::kSampler,
-          ast::TextureDimension::k2d,
-          TextureDataType::kF32,
-          "textureNumLevels",
-          [](ProgramBuilder* b) { return b->ExprList("texture"); },
-      },
-      {
-          ValidTextureOverload::kNumLevels2dArray,
+          [](ProgramBuilder* b) { return b->ExprList("texture"); }),
+      std::make_unique<TextureOverloadCase>(
+          ID::kNumLevels2dArray, sem::IntrinsicType::kTextureNumLevels,
           "textureNumLevels(t : texture_2d_array<f32>) -> i32",
-          TextureKind::kRegular,
-          ast::SamplerKind::kSampler,
-          ast::TextureDimension::k2dArray,
+          TextureKind::kRegular, ast::SamplerKind::kSampler,
+          ast::TextureDimension::k2dArray, TextureDataType::kF32,
+          [](ProgramBuilder* b) { return b->ExprList("texture"); }),
+      std::make_unique<TextureOverloadCase>(
+          ID::kNumLevels3d, sem::IntrinsicType::kTextureNumLevels,
+          "textureNumLevels(t : texture_3d<f32>) -> i32", TextureKind::kRegular,
+          ast::SamplerKind::kSampler, ast::TextureDimension::k3d,
           TextureDataType::kF32,
-          "textureNumLevels",
-          [](ProgramBuilder* b) { return b->ExprList("texture"); },
-      },
-      {
-          ValidTextureOverload::kNumLevels3d,
-          "textureNumLevels(t : texture_3d<f32>) -> i32",
-          TextureKind::kRegular,
-          ast::SamplerKind::kSampler,
-          ast::TextureDimension::k3d,
-          TextureDataType::kF32,
-          "textureNumLevels",
-          [](ProgramBuilder* b) { return b->ExprList("texture"); },
-      },
-      {
-          ValidTextureOverload::kNumLevelsCube,
+          [](ProgramBuilder* b) { return b->ExprList("texture"); }),
+      std::make_unique<TextureOverloadCase>(
+          ID::kNumLevelsCube, sem::IntrinsicType::kTextureNumLevels,
           "textureNumLevels(t : texture_cube<f32>) -> i32",
-          TextureKind::kRegular,
-          ast::SamplerKind::kSampler,
-          ast::TextureDimension::kCube,
-          TextureDataType::kF32,
-          "textureNumLevels",
-          [](ProgramBuilder* b) { return b->ExprList("texture"); },
-      },
-      {
-          ValidTextureOverload::kNumLevelsCubeArray,
+          TextureKind::kRegular, ast::SamplerKind::kSampler,
+          ast::TextureDimension::kCube, TextureDataType::kF32,
+          [](ProgramBuilder* b) { return b->ExprList("texture"); }),
+      std::make_unique<TextureOverloadCase>(
+          ID::kNumLevelsCubeArray, sem::IntrinsicType::kTextureNumLevels,
           "textureNumLevels(t : texture_cube_array<f32>) -> i32",
-          TextureKind::kRegular,
-          ast::SamplerKind::kSampler,
-          ast::TextureDimension::kCubeArray,
+          TextureKind::kRegular, ast::SamplerKind::kSampler,
+          ast::TextureDimension::kCubeArray, TextureDataType::kF32,
+          [](ProgramBuilder* b) { return b->ExprList("texture"); }),
+      std::make_unique<TextureOverloadCase>(
+          ID::kNumLevelsDepth2d, sem::IntrinsicType::kTextureNumLevels,
+          "textureNumLevels(t : texture_depth_2d) -> i32", TextureKind::kDepth,
+          ast::SamplerKind::kSampler, ast::TextureDimension::k2d,
           TextureDataType::kF32,
-          "textureNumLevels",
-          [](ProgramBuilder* b) { return b->ExprList("texture"); },
-      },
-      {
-          ValidTextureOverload::kNumLevelsDepth2d,
-          "textureNumLevels(t : texture_depth_2d) -> i32",
-          TextureKind::kDepth,
-          ast::SamplerKind::kSampler,
-          ast::TextureDimension::k2d,
-          TextureDataType::kF32,
-          "textureNumLevels",
-          [](ProgramBuilder* b) { return b->ExprList("texture"); },
-      },
-      {
-          ValidTextureOverload::kNumLevelsDepth2dArray,
+          [](ProgramBuilder* b) { return b->ExprList("texture"); }),
+      std::make_unique<TextureOverloadCase>(
+          ID::kNumLevelsDepth2dArray, sem::IntrinsicType::kTextureNumLevels,
           "textureNumLevels(t : texture_depth_2d_array) -> i32",
-          TextureKind::kDepth,
-          ast::SamplerKind::kSampler,
-          ast::TextureDimension::k2dArray,
-          TextureDataType::kF32,
-          "textureNumLevels",
-          [](ProgramBuilder* b) { return b->ExprList("texture"); },
-      },
-      {
-          ValidTextureOverload::kNumLevelsDepthCube,
+          TextureKind::kDepth, ast::SamplerKind::kSampler,
+          ast::TextureDimension::k2dArray, TextureDataType::kF32,
+          [](ProgramBuilder* b) { return b->ExprList("texture"); }),
+      std::make_unique<TextureOverloadCase>(
+          ID::kNumLevelsDepthCube, sem::IntrinsicType::kTextureNumLevels,
           "textureNumLevels(t : texture_depth_cube) -> i32",
-          TextureKind::kDepth,
-          ast::SamplerKind::kSampler,
-          ast::TextureDimension::kCube,
-          TextureDataType::kF32,
-          "textureNumLevels",
-          [](ProgramBuilder* b) { return b->ExprList("texture"); },
-      },
-      {
-          ValidTextureOverload::kNumLevelsDepthCubeArray,
+          TextureKind::kDepth, ast::SamplerKind::kSampler,
+          ast::TextureDimension::kCube, TextureDataType::kF32,
+          [](ProgramBuilder* b) { return b->ExprList("texture"); }),
+      std::make_unique<TextureOverloadCase>(
+          ID::kNumLevelsDepthCubeArray, sem::IntrinsicType::kTextureNumLevels,
           "textureNumLevels(t : texture_depth_cube_array) -> i32",
-          TextureKind::kDepth,
-          ast::SamplerKind::kSampler,
-          ast::TextureDimension::kCubeArray,
-          TextureDataType::kF32,
-          "textureNumLevels",
-          [](ProgramBuilder* b) { return b->ExprList("texture"); },
-      },
-      {
-          ValidTextureOverload::kNumSamplesMultisampled2d,
+          TextureKind::kDepth, ast::SamplerKind::kSampler,
+          ast::TextureDimension::kCubeArray, TextureDataType::kF32,
+          [](ProgramBuilder* b) { return b->ExprList("texture"); }),
+      std::make_unique<TextureOverloadCase>(
+          ID::kNumSamplesMultisampled2d, sem::IntrinsicType::kTextureNumSamples,
           "textureNumSamples(t : texture_multisampled_2d<f32>) -> i32",
-          TextureKind::kMultisampled,
-          ast::SamplerKind::kSampler,
-          ast::TextureDimension::k2d,
-          TextureDataType::kF32,
-          "textureNumSamples",
-          [](ProgramBuilder* b) { return b->ExprList("texture"); },
-      },
-      {
-          ValidTextureOverload::kSample1dF32,
+          TextureKind::kMultisampled, ast::SamplerKind::kSampler,
+          ast::TextureDimension::k2d, TextureDataType::kF32,
+          [](ProgramBuilder* b) { return b->ExprList("texture"); }),
+      std::make_unique<TextureOverloadCase>(
+          ID::kSample1dF32, sem::IntrinsicType::kTextureSample,
           "textureSample(t      : texture_1d<f32>,\n"
           "              s      : sampler,\n"
           "              coords : f32) -> vec4<f32>",
-          TextureKind::kRegular,
-          ast::SamplerKind::kSampler,
-          ast::TextureDimension::k1d,
-          TextureDataType::kF32,
-          "textureSample",
+          TextureKind::kRegular, ast::SamplerKind::kSampler,
+          ast::TextureDimension::k1d, TextureDataType::kF32,
           [](ProgramBuilder* b) {
             return b->ExprList("texture",  // t
                                "sampler",  // s
                                1.0f);      // coords
-          },
-      },
-      {
-          ValidTextureOverload::kSample2dF32,
+          }),
+      std::make_unique<TextureOverloadCase>(
+          ID::kSample2dF32, sem::IntrinsicType::kTextureSample,
           "textureSample(t      : texture_2d<f32>,\n"
           "              s      : sampler,\n"
           "              coords : vec2<f32>) -> vec4<f32>",
-          TextureKind::kRegular,
-          ast::SamplerKind::kSampler,
-          ast::TextureDimension::k2d,
-          TextureDataType::kF32,
-          "textureSample",
+          TextureKind::kRegular, ast::SamplerKind::kSampler,
+          ast::TextureDimension::k2d, TextureDataType::kF32,
           [](ProgramBuilder* b) {
             return b->ExprList("texture",                // t
                                "sampler",                // s
                                b->vec2<f32>(1.f, 2.f));  // coords
-          },
-      },
-      {
-          ValidTextureOverload::kSample2dOffsetF32,
+          }),
+      std::make_unique<TextureOverloadCase>(
+          ID::kSample2dOffsetF32, sem::IntrinsicType::kTextureSample,
           "textureSample(t      : texture_2d<f32>,\n"
           "              s      : sampler,\n"
           "              coords : vec2<f32>\n"
           "              offset : vec2<i32>) -> vec4<f32>",
-          TextureKind::kRegular,
-          ast::SamplerKind::kSampler,
-          ast::TextureDimension::k2d,
-          TextureDataType::kF32,
-          "textureSample",
+          TextureKind::kRegular, ast::SamplerKind::kSampler,
+          ast::TextureDimension::k2d, TextureDataType::kF32,
           [](ProgramBuilder* b) {
             return b->ExprList("texture",               // t
                                "sampler",               // s
                                b->vec2<f32>(1.f, 2.f),  // coords
                                b->vec2<i32>(3, 4));     // offset
-          },
-      },
-      {
-          ValidTextureOverload::kSample2dArrayF32,
+          }),
+      std::make_unique<TextureOverloadCase>(
+          ID::kSample2dArrayF32, sem::IntrinsicType::kTextureSample,
           "textureSample(t           : texture_2d_array<f32>,\n"
           "              s           : sampler,\n"
           "              coords      : vec2<f32>,\n"
           "              array_index : i32) -> vec4<f32>",
-          TextureKind::kRegular,
-          ast::SamplerKind::kSampler,
-          ast::TextureDimension::k2dArray,
-          TextureDataType::kF32,
-          "textureSample",
+          TextureKind::kRegular, ast::SamplerKind::kSampler,
+          ast::TextureDimension::k2dArray, TextureDataType::kF32,
           [](ProgramBuilder* b) {
             return b->ExprList("texture",               // t
                                "sampler",               // s
                                b->vec2<f32>(1.f, 2.f),  // coords
                                3);                      // array_index
-          },
-      },
-      {
-          ValidTextureOverload::kSample2dArrayOffsetF32,
+          }),
+      std::make_unique<TextureOverloadCase>(
+          ID::kSample2dArrayOffsetF32, sem::IntrinsicType::kTextureSample,
           "textureSample(t           : texture_2d_array<f32>,\n"
           "              s           : sampler,\n"
           "              coords      : vec2<f32>,\n"
           "              array_index : i32\n"
           "              offset      : vec2<i32>) -> vec4<f32>",
-          TextureKind::kRegular,
-          ast::SamplerKind::kSampler,
-          ast::TextureDimension::k2dArray,
-          TextureDataType::kF32,
-          "textureSample",
+          TextureKind::kRegular, ast::SamplerKind::kSampler,
+          ast::TextureDimension::k2dArray, TextureDataType::kF32,
           [](ProgramBuilder* b) {
             return b->ExprList("texture",               // t
                                "sampler",               // s
                                b->vec2<f32>(1.f, 2.f),  // coords
                                3,                       // array_index
                                b->vec2<i32>(4, 5));     // offset
-          },
-      },
-      {
-          ValidTextureOverload::kSample3dF32,
+          }),
+      std::make_unique<TextureOverloadCase>(
+          ID::kSample3dF32, sem::IntrinsicType::kTextureSample,
           "textureSample(t      : texture_3d<f32>,\n"
           "              s      : sampler,\n"
           "              coords : vec3<f32>) -> vec4<f32>",
-          TextureKind::kRegular,
-          ast::SamplerKind::kSampler,
-          ast::TextureDimension::k3d,
-          TextureDataType::kF32,
-          "textureSample",
+          TextureKind::kRegular, ast::SamplerKind::kSampler,
+          ast::TextureDimension::k3d, TextureDataType::kF32,
           [](ProgramBuilder* b) {
             return b->ExprList("texture",                     // t
                                "sampler",                     // s
                                b->vec3<f32>(1.f, 2.f, 3.f));  // coords
-          },
-      },
-      {
-          ValidTextureOverload::kSample3dOffsetF32,
+          }),
+      std::make_unique<TextureOverloadCase>(
+          ID::kSample3dOffsetF32, sem::IntrinsicType::kTextureSample,
           "textureSample(t      : texture_3d<f32>,\n"
           "              s      : sampler,\n"
           "              coords : vec3<f32>\n"
           "              offset : vec3<i32>) -> vec4<f32>",
-          TextureKind::kRegular,
-          ast::SamplerKind::kSampler,
-          ast::TextureDimension::k3d,
-          TextureDataType::kF32,
-          "textureSample",
+          TextureKind::kRegular, ast::SamplerKind::kSampler,
+          ast::TextureDimension::k3d, TextureDataType::kF32,
           [](ProgramBuilder* b) {
             return b->ExprList("texture",                    // t
                                "sampler",                    // s
                                b->vec3<f32>(1.f, 2.f, 3.f),  // coords
                                b->vec3<i32>(4, 5, 6));       // offset
-          },
-      },
-      {
-          ValidTextureOverload::kSampleCubeF32,
+          }),
+      std::make_unique<TextureOverloadCase>(
+          ID::kSampleCubeF32, sem::IntrinsicType::kTextureSample,
           "textureSample(t      : texture_cube<f32>,\n"
           "              s      : sampler,\n"
           "              coords : vec3<f32>) -> vec4<f32>",
-          TextureKind::kRegular,
-          ast::SamplerKind::kSampler,
-          ast::TextureDimension::kCube,
-          TextureDataType::kF32,
-          "textureSample",
+          TextureKind::kRegular, ast::SamplerKind::kSampler,
+          ast::TextureDimension::kCube, TextureDataType::kF32,
           [](ProgramBuilder* b) {
             return b->ExprList("texture",                     // t
                                "sampler",                     // s
                                b->vec3<f32>(1.f, 2.f, 3.f));  // coords
-          },
-      },
-      {
-          ValidTextureOverload::kSampleCubeArrayF32,
+          }),
+      std::make_unique<TextureOverloadCase>(
+          ID::kSampleCubeArrayF32, sem::IntrinsicType::kTextureSample,
           "textureSample(t           : texture_cube_array<f32>,\n"
           "              s           : sampler,\n"
           "              coords      : vec3<f32>,\n"
           "              array_index : i32) -> vec4<f32>",
-          TextureKind::kRegular,
-          ast::SamplerKind::kSampler,
-          ast::TextureDimension::kCubeArray,
-          TextureDataType::kF32,
-          "textureSample",
+          TextureKind::kRegular, ast::SamplerKind::kSampler,
+          ast::TextureDimension::kCubeArray, TextureDataType::kF32,
           [](ProgramBuilder* b) {
             return b->ExprList("texture",                    // t
                                "sampler",                    // s
                                b->vec3<f32>(1.f, 2.f, 3.f),  // coords
                                4);                           // array_index
-          },
-      },
-      {
-          ValidTextureOverload::kSampleDepth2dF32,
+          }),
+      std::make_unique<TextureOverloadCase>(
+          ID::kSampleDepth2dF32, sem::IntrinsicType::kTextureSample,
           "textureSample(t      : texture_depth_2d,\n"
           "              s      : sampler,\n"
           "              coords : vec2<f32>) -> f32",
-          TextureKind::kDepth,
-          ast::SamplerKind::kSampler,
-          ast::TextureDimension::k2d,
-          TextureDataType::kF32,
-          "textureSample",
+          TextureKind::kDepth, ast::SamplerKind::kSampler,
+          ast::TextureDimension::k2d, TextureDataType::kF32,
           [](ProgramBuilder* b) {
             return b->ExprList("texture",                // t
                                "sampler",                // s
                                b->vec2<f32>(1.f, 2.f));  // coords
-          },
-      },
-      {
-          ValidTextureOverload::kSampleDepth2dOffsetF32,
+          }),
+      std::make_unique<TextureOverloadCase>(
+          ID::kSampleDepth2dOffsetF32, sem::IntrinsicType::kTextureSample,
           "textureSample(t      : texture_depth_2d,\n"
           "              s      : sampler,\n"
           "              coords : vec2<f32>\n"
           "              offset : vec2<i32>) -> f32",
-          TextureKind::kDepth,
-          ast::SamplerKind::kSampler,
-          ast::TextureDimension::k2d,
-          TextureDataType::kF32,
-          "textureSample",
+          TextureKind::kDepth, ast::SamplerKind::kSampler,
+          ast::TextureDimension::k2d, TextureDataType::kF32,
           [](ProgramBuilder* b) {
             return b->ExprList("texture",               // t
                                "sampler",               // s
                                b->vec2<f32>(1.f, 2.f),  // coords
                                b->vec2<i32>(3, 4));     // offset
-          },
-      },
-      {
-          ValidTextureOverload::kSampleDepth2dArrayF32,
+          }),
+      std::make_unique<TextureOverloadCase>(
+          ID::kSampleDepth2dArrayF32, sem::IntrinsicType::kTextureSample,
           "textureSample(t           : texture_depth_2d_array,\n"
           "              s           : sampler,\n"
           "              coords      : vec2<f32>,\n"
           "              array_index : i32) -> f32",
-          TextureKind::kDepth,
-          ast::SamplerKind::kSampler,
-          ast::TextureDimension::k2dArray,
-          TextureDataType::kF32,
-          "textureSample",
+          TextureKind::kDepth, ast::SamplerKind::kSampler,
+          ast::TextureDimension::k2dArray, TextureDataType::kF32,
           [](ProgramBuilder* b) {
             return b->ExprList("texture",               // t
                                "sampler",               // s
                                b->vec2<f32>(1.f, 2.f),  // coords
                                3);                      // array_index
-          },
-      },
-      {
-          ValidTextureOverload::kSampleDepth2dArrayOffsetF32,
+          }),
+      std::make_unique<TextureOverloadCase>(
+          ID::kSampleDepth2dArrayOffsetF32, sem::IntrinsicType::kTextureSample,
           "textureSample(t           : texture_depth_2d_array,\n"
           "              s           : sampler,\n"
           "              coords      : vec2<f32>,\n"
           "              array_index : i32\n"
           "              offset      : vec2<i32>) -> f32",
-          TextureKind::kDepth,
-          ast::SamplerKind::kSampler,
-          ast::TextureDimension::k2dArray,
-          TextureDataType::kF32,
-          "textureSample",
+          TextureKind::kDepth, ast::SamplerKind::kSampler,
+          ast::TextureDimension::k2dArray, TextureDataType::kF32,
           [](ProgramBuilder* b) {
             return b->ExprList("texture",               // t
                                "sampler",               // s
                                b->vec2<f32>(1.f, 2.f),  // coords
                                3,                       // array_index
                                b->vec2<i32>(4, 5));     // offset
-          },
-      },
-      {
-          ValidTextureOverload::kSampleDepthCubeF32,
+          }),
+      std::make_unique<TextureOverloadCase>(
+          ID::kSampleDepthCubeF32, sem::IntrinsicType::kTextureSample,
           "textureSample(t      : texture_depth_cube,\n"
           "              s      : sampler,\n"
           "              coords : vec3<f32>) -> f32",
-          TextureKind::kDepth,
-          ast::SamplerKind::kSampler,
-          ast::TextureDimension::kCube,
-          TextureDataType::kF32,
-          "textureSample",
+          TextureKind::kDepth, ast::SamplerKind::kSampler,
+          ast::TextureDimension::kCube, TextureDataType::kF32,
           [](ProgramBuilder* b) {
             return b->ExprList("texture",                     // t
                                "sampler",                     // s
                                b->vec3<f32>(1.f, 2.f, 3.f));  // coords
-          },
-      },
-      {
-          ValidTextureOverload::kSampleDepthCubeArrayF32,
+          }),
+      std::make_unique<TextureOverloadCase>(
+          ID::kSampleDepthCubeArrayF32, sem::IntrinsicType::kTextureSample,
           "textureSample(t           : texture_depth_cube_array,\n"
           "              s           : sampler,\n"
           "              coords      : vec3<f32>,\n"
           "              array_index : i32) -> f32",
-          TextureKind::kDepth,
-          ast::SamplerKind::kSampler,
-          ast::TextureDimension::kCubeArray,
-          TextureDataType::kF32,
-          "textureSample",
+          TextureKind::kDepth, ast::SamplerKind::kSampler,
+          ast::TextureDimension::kCubeArray, TextureDataType::kF32,
           [](ProgramBuilder* b) {
             return b->ExprList("texture",                    // t
                                "sampler",                    // s
                                b->vec3<f32>(1.f, 2.f, 3.f),  // coords
                                4);                           // array_index
-          },
-      },
-      {
-          ValidTextureOverload::kSampleBias2dF32,
+          }),
+      std::make_unique<TextureOverloadCase>(
+          ID::kSampleBias2dF32, sem::IntrinsicType::kTextureSampleBias,
           "textureSampleBias(t      : texture_2d<f32>,\n"
           "                  s      : sampler,\n"
           "                  coords : vec2<f32>,\n"
           "                  bias   : f32) -> vec4<f32>",
-          TextureKind::kRegular,
-          ast::SamplerKind::kSampler,
-          ast::TextureDimension::k2d,
-          TextureDataType::kF32,
-          "textureSampleBias",
+          TextureKind::kRegular, ast::SamplerKind::kSampler,
+          ast::TextureDimension::k2d, TextureDataType::kF32,
           [](ProgramBuilder* b) {
             return b->ExprList("texture",               // t
                                "sampler",               // s
                                b->vec2<f32>(1.f, 2.f),  // coords
                                3.f);                    // bias
-          },
-      },
-      {
-          ValidTextureOverload::kSampleBias2dOffsetF32,
+          }),
+      std::make_unique<TextureOverloadCase>(
+          ID::kSampleBias2dOffsetF32, sem::IntrinsicType::kTextureSampleBias,
           "textureSampleBias(t      : texture_2d<f32>,\n"
           "                  s      : sampler,\n"
           "                  coords : vec2<f32>,\n"
           "                  bias   : f32,\n"
           "                  offset : vec2<i32>) -> vec4<f32>",
-          TextureKind::kRegular,
-          ast::SamplerKind::kSampler,
-          ast::TextureDimension::k2d,
-          TextureDataType::kF32,
-          "textureSampleBias",
+          TextureKind::kRegular, ast::SamplerKind::kSampler,
+          ast::TextureDimension::k2d, TextureDataType::kF32,
           [](ProgramBuilder* b) {
             return b->ExprList("texture",               // t
                                "sampler",               // s
                                b->vec2<f32>(1.f, 2.f),  // coords
                                3.f,                     // bias
                                b->vec2<i32>(4, 5));     // offset
-          },
-      },
-      {
-          ValidTextureOverload::kSampleBias2dArrayF32,
+          }),
+      std::make_unique<TextureOverloadCase>(
+          ID::kSampleBias2dArrayF32, sem::IntrinsicType::kTextureSampleBias,
           "textureSampleBias(t           : texture_2d_array<f32>,\n"
           "                  s           : sampler,\n"
           "                  coords      : vec2<f32>,\n"
           "                  array_index : i32,\n"
           "                  bias        : f32) -> vec4<f32>",
-          TextureKind::kRegular,
-          ast::SamplerKind::kSampler,
-          ast::TextureDimension::k2dArray,
-          TextureDataType::kF32,
-          "textureSampleBias",
+          TextureKind::kRegular, ast::SamplerKind::kSampler,
+          ast::TextureDimension::k2dArray, TextureDataType::kF32,
           [](ProgramBuilder* b) {
             return b->ExprList("texture",               // t
                                "sampler",               // s
                                b->vec2<f32>(1.f, 2.f),  // coords
                                4,                       // array_index
                                3.f);                    // bias
-          },
-      },
-      {
-          ValidTextureOverload::kSampleBias2dArrayOffsetF32,
+          }),
+      std::make_unique<TextureOverloadCase>(
+          ID::kSampleBias2dArrayOffsetF32,
+          sem::IntrinsicType::kTextureSampleBias,
           "textureSampleBias(t           : texture_2d_array<f32>,\n"
           "                  s           : sampler,\n"
           "                  coords      : vec2<f32>,\n"
           "                  array_index : i32,\n"
           "                  bias        : f32,\n"
           "                  offset      : vec2<i32>) -> vec4<f32>",
-          TextureKind::kRegular,
-          ast::SamplerKind::kSampler,
-          ast::TextureDimension::k2dArray,
-          TextureDataType::kF32,
-          "textureSampleBias",
+          TextureKind::kRegular, ast::SamplerKind::kSampler,
+          ast::TextureDimension::k2dArray, TextureDataType::kF32,
           [](ProgramBuilder* b) {
             return b->ExprList("texture",               // t
                                "sampler",               // s
@@ -994,155 +753,124 @@ std::vector<TextureOverloadCase> TextureOverloadCase::ValidCases() {
                                3,                       // array_index
                                4.f,                     // bias
                                b->vec2<i32>(5, 6));     // offset
-          },
-      },
-      {
-          ValidTextureOverload::kSampleBias3dF32,
+          }),
+      std::make_unique<TextureOverloadCase>(
+          ID::kSampleBias3dF32, sem::IntrinsicType::kTextureSampleBias,
           "textureSampleBias(t      : texture_3d<f32>,\n"
           "                  s      : sampler,\n"
           "                  coords : vec3<f32>,\n"
           "                  bias   : f32) -> vec4<f32>",
-          TextureKind::kRegular,
-          ast::SamplerKind::kSampler,
-          ast::TextureDimension::k3d,
-          TextureDataType::kF32,
-          "textureSampleBias",
+          TextureKind::kRegular, ast::SamplerKind::kSampler,
+          ast::TextureDimension::k3d, TextureDataType::kF32,
           [](ProgramBuilder* b) {
             return b->ExprList("texture",                    // t
                                "sampler",                    // s
                                b->vec3<f32>(1.f, 2.f, 3.f),  // coords
                                4.f);                         // bias
-          },
-      },
-      {
-          ValidTextureOverload::kSampleBias3dOffsetF32,
+          }),
+      std::make_unique<TextureOverloadCase>(
+          ID::kSampleBias3dOffsetF32, sem::IntrinsicType::kTextureSampleBias,
           "textureSampleBias(t      : texture_3d<f32>,\n"
           "                  s      : sampler,\n"
           "                  coords : vec3<f32>,\n"
           "                  bias   : f32,\n"
           "                  offset : vec3<i32>) -> vec4<f32>",
-          TextureKind::kRegular,
-          ast::SamplerKind::kSampler,
-          ast::TextureDimension::k3d,
-          TextureDataType::kF32,
-          "textureSampleBias",
+          TextureKind::kRegular, ast::SamplerKind::kSampler,
+          ast::TextureDimension::k3d, TextureDataType::kF32,
           [](ProgramBuilder* b) {
             return b->ExprList("texture",                    // t
                                "sampler",                    // s
                                b->vec3<f32>(1.f, 2.f, 3.f),  // coords
                                4.f,                          // bias
                                b->vec3<i32>(5, 6, 7));       // offset
-          },
-      },
-      {
-          ValidTextureOverload::kSampleBiasCubeF32,
+          }),
+      std::make_unique<TextureOverloadCase>(
+          ID::kSampleBiasCubeF32, sem::IntrinsicType::kTextureSampleBias,
           "textureSampleBias(t      : texture_cube<f32>,\n"
           "                  s      : sampler,\n"
           "                  coords : vec3<f32>,\n"
           "                  bias   : f32) -> vec4<f32>",
-          TextureKind::kRegular,
-          ast::SamplerKind::kSampler,
-          ast::TextureDimension::kCube,
-          TextureDataType::kF32,
-          "textureSampleBias",
+          TextureKind::kRegular, ast::SamplerKind::kSampler,
+          ast::TextureDimension::kCube, TextureDataType::kF32,
           [](ProgramBuilder* b) {
             return b->ExprList("texture",                    // t
                                "sampler",                    // s
                                b->vec3<f32>(1.f, 2.f, 3.f),  // coords
                                4.f);                         // bias
-          },
-      },
-      {
-          ValidTextureOverload::kSampleBiasCubeArrayF32,
+          }),
+      std::make_unique<TextureOverloadCase>(
+          ID::kSampleBiasCubeArrayF32, sem::IntrinsicType::kTextureSampleBias,
           "textureSampleBias(t           : texture_cube_array<f32>,\n"
           "                  s           : sampler,\n"
           "                  coords      : vec3<f32>,\n"
           "                  array_index : i32,\n"
           "                  bias        : f32) -> vec4<f32>",
-          TextureKind::kRegular,
-          ast::SamplerKind::kSampler,
-          ast::TextureDimension::kCubeArray,
-          TextureDataType::kF32,
-          "textureSampleBias",
+          TextureKind::kRegular, ast::SamplerKind::kSampler,
+          ast::TextureDimension::kCubeArray, TextureDataType::kF32,
           [](ProgramBuilder* b) {
             return b->ExprList("texture",                    // t
                                "sampler",                    // s
                                b->vec3<f32>(1.f, 2.f, 3.f),  // coords
                                3,                            // array_index
                                4.f);                         // bias
-          },
-      },
-      {
-          ValidTextureOverload::kSampleLevel2dF32,
+          }),
+      std::make_unique<TextureOverloadCase>(
+          ID::kSampleLevel2dF32, sem::IntrinsicType::kTextureSampleLevel,
           "textureSampleLevel(t      : texture_2d<f32>,\n"
           "                   s      : sampler,\n"
           "                   coords : vec2<f32>,\n"
           "                   level  : f32) -> vec4<f32>",
-          TextureKind::kRegular,
-          ast::SamplerKind::kSampler,
-          ast::TextureDimension::k2d,
-          TextureDataType::kF32,
-          "textureSampleLevel",
+          TextureKind::kRegular, ast::SamplerKind::kSampler,
+          ast::TextureDimension::k2d, TextureDataType::kF32,
           [](ProgramBuilder* b) {
             return b->ExprList("texture",               // t
                                "sampler",               // s
                                b->vec2<f32>(1.f, 2.f),  // coords
                                3.f);                    // level
-          },
-      },
-      {
-          ValidTextureOverload::kSampleLevel2dOffsetF32,
+          }),
+      std::make_unique<TextureOverloadCase>(
+          ID::kSampleLevel2dOffsetF32, sem::IntrinsicType::kTextureSampleLevel,
           "textureSampleLevel(t      : texture_2d<f32>,\n"
           "                   s      : sampler,\n"
           "                   coords : vec2<f32>,\n"
           "                   level  : f32,\n"
           "                   offset : vec2<i32>) -> vec4<f32>",
-          TextureKind::kRegular,
-          ast::SamplerKind::kSampler,
-          ast::TextureDimension::k2d,
-          TextureDataType::kF32,
-          "textureSampleLevel",
+          TextureKind::kRegular, ast::SamplerKind::kSampler,
+          ast::TextureDimension::k2d, TextureDataType::kF32,
           [](ProgramBuilder* b) {
             return b->ExprList("texture",               // t
                                "sampler",               // s
                                b->vec2<f32>(1.f, 2.f),  // coords
                                3.f,                     // level
                                b->vec2<i32>(4, 5));     // offset
-          },
-      },
-      {
-          ValidTextureOverload::kSampleLevel2dArrayF32,
+          }),
+      std::make_unique<TextureOverloadCase>(
+          ID::kSampleLevel2dArrayF32, sem::IntrinsicType::kTextureSampleLevel,
           "textureSampleLevel(t           : texture_2d_array<f32>,\n"
           "                   s           : sampler,\n"
           "                   coords      : vec2<f32>,\n"
           "                   array_index : i32,\n"
           "                   level       : f32) -> vec4<f32>",
-          TextureKind::kRegular,
-          ast::SamplerKind::kSampler,
-          ast::TextureDimension::k2dArray,
-          TextureDataType::kF32,
-          "textureSampleLevel",
+          TextureKind::kRegular, ast::SamplerKind::kSampler,
+          ast::TextureDimension::k2dArray, TextureDataType::kF32,
           [](ProgramBuilder* b) {
             return b->ExprList("texture",               // t
                                "sampler",               // s
                                b->vec2<f32>(1.f, 2.f),  // coords
                                3,                       // array_index
                                4.f);                    // level
-          },
-      },
-      {
-          ValidTextureOverload::kSampleLevel2dArrayOffsetF32,
+          }),
+      std::make_unique<TextureOverloadCase>(
+          ID::kSampleLevel2dArrayOffsetF32,
+          sem::IntrinsicType::kTextureSampleLevel,
           "textureSampleLevel(t           : texture_2d_array<f32>,\n"
           "                   s           : sampler,\n"
           "                   coords      : vec2<f32>,\n"
           "                   array_index : i32,\n"
           "                   level       : f32,\n"
           "                   offset      : vec2<i32>) -> vec4<f32>",
-          TextureKind::kRegular,
-          ast::SamplerKind::kSampler,
-          ast::TextureDimension::k2dArray,
-          TextureDataType::kF32,
-          "textureSampleLevel",
+          TextureKind::kRegular, ast::SamplerKind::kSampler,
+          ast::TextureDimension::k2dArray, TextureDataType::kF32,
           [](ProgramBuilder* b) {
             return b->ExprList("texture",               // t
                                "sampler",               // s
@@ -1150,155 +878,126 @@ std::vector<TextureOverloadCase> TextureOverloadCase::ValidCases() {
                                3,                       // array_index
                                4.f,                     // level
                                b->vec2<i32>(5, 6));     // offset
-          },
-      },
-      {
-          ValidTextureOverload::kSampleLevel3dF32,
+          }),
+      std::make_unique<TextureOverloadCase>(
+          ID::kSampleLevel3dF32, sem::IntrinsicType::kTextureSampleLevel,
           "textureSampleLevel(t      : texture_3d<f32>,\n"
           "                   s      : sampler,\n"
           "                   coords : vec3<f32>,\n"
           "                   level  : f32) -> vec4<f32>",
-          TextureKind::kRegular,
-          ast::SamplerKind::kSampler,
-          ast::TextureDimension::k3d,
-          TextureDataType::kF32,
-          "textureSampleLevel",
+          TextureKind::kRegular, ast::SamplerKind::kSampler,
+          ast::TextureDimension::k3d, TextureDataType::kF32,
           [](ProgramBuilder* b) {
             return b->ExprList("texture",                    // t
                                "sampler",                    // s
                                b->vec3<f32>(1.f, 2.f, 3.f),  // coords
                                4.f);                         // level
-          },
-      },
-      {
-          ValidTextureOverload::kSampleLevel3dOffsetF32,
+          }),
+      std::make_unique<TextureOverloadCase>(
+          ID::kSampleLevel3dOffsetF32, sem::IntrinsicType::kTextureSampleLevel,
           "textureSampleLevel(t      : texture_3d<f32>,\n"
           "                   s      : sampler,\n"
           "                   coords : vec3<f32>,\n"
           "                   level  : f32,\n"
           "                   offset : vec3<i32>) -> vec4<f32>",
-          TextureKind::kRegular,
-          ast::SamplerKind::kSampler,
-          ast::TextureDimension::k3d,
-          TextureDataType::kF32,
-          "textureSampleLevel",
+          TextureKind::kRegular, ast::SamplerKind::kSampler,
+          ast::TextureDimension::k3d, TextureDataType::kF32,
           [](ProgramBuilder* b) {
             return b->ExprList("texture",                    // t
                                "sampler",                    // s
                                b->vec3<f32>(1.f, 2.f, 3.f),  // coords
                                4.f,                          // level
                                b->vec3<i32>(5, 6, 7));       // offset
-          },
-      },
-      {
-          ValidTextureOverload::kSampleLevelCubeF32,
+          }),
+      std::make_unique<TextureOverloadCase>(
+          ID::kSampleLevelCubeF32, sem::IntrinsicType::kTextureSampleLevel,
           "textureSampleLevel(t      : texture_cube<f32>,\n"
           "                   s      : sampler,\n"
           "                   coords : vec3<f32>,\n"
           "                   level  : f32) -> vec4<f32>",
-          TextureKind::kRegular,
-          ast::SamplerKind::kSampler,
-          ast::TextureDimension::kCube,
-          TextureDataType::kF32,
-          "textureSampleLevel",
+          TextureKind::kRegular, ast::SamplerKind::kSampler,
+          ast::TextureDimension::kCube, TextureDataType::kF32,
           [](ProgramBuilder* b) {
             return b->ExprList("texture",                    // t
                                "sampler",                    // s
                                b->vec3<f32>(1.f, 2.f, 3.f),  // coords
                                4.f);                         // level
-          },
-      },
-      {
-          ValidTextureOverload::kSampleLevelCubeArrayF32,
+          }),
+      std::make_unique<TextureOverloadCase>(
+          ID::kSampleLevelCubeArrayF32, sem::IntrinsicType::kTextureSampleLevel,
           "textureSampleLevel(t           : texture_cube_array<f32>,\n"
           "                   s           : sampler,\n"
           "                   coords      : vec3<f32>,\n"
           "                   array_index : i32,\n"
           "                   level       : f32) -> vec4<f32>",
-          TextureKind::kRegular,
-          ast::SamplerKind::kSampler,
-          ast::TextureDimension::kCubeArray,
-          TextureDataType::kF32,
-          "textureSampleLevel",
+          TextureKind::kRegular, ast::SamplerKind::kSampler,
+          ast::TextureDimension::kCubeArray, TextureDataType::kF32,
           [](ProgramBuilder* b) {
             return b->ExprList("texture",                    // t
                                "sampler",                    // s
                                b->vec3<f32>(1.f, 2.f, 3.f),  // coords
                                4,                            // array_index
                                5.f);                         // level
-          },
-      },
-      {
-          ValidTextureOverload::kSampleLevelDepth2dF32,
+          }),
+      std::make_unique<TextureOverloadCase>(
+          ID::kSampleLevelDepth2dF32, sem::IntrinsicType::kTextureSampleLevel,
           "textureSampleLevel(t      : texture_depth_2d,\n"
           "                   s      : sampler,\n"
           "                   coords : vec2<f32>,\n"
           "                   level  : i32) -> f32",
-          TextureKind::kDepth,
-          ast::SamplerKind::kSampler,
-          ast::TextureDimension::k2d,
-          TextureDataType::kF32,
-          "textureSampleLevel",
+          TextureKind::kDepth, ast::SamplerKind::kSampler,
+          ast::TextureDimension::k2d, TextureDataType::kF32,
           [](ProgramBuilder* b) {
             return b->ExprList("texture",               // t
                                "sampler",               // s
                                b->vec2<f32>(1.f, 2.f),  // coords
                                3);                      // level
-          },
-      },
-      {
-          ValidTextureOverload::kSampleLevelDepth2dOffsetF32,
+          }),
+      std::make_unique<TextureOverloadCase>(
+          ID::kSampleLevelDepth2dOffsetF32,
+          sem::IntrinsicType::kTextureSampleLevel,
           "textureSampleLevel(t      : texture_depth_2d,\n"
           "                   s      : sampler,\n"
           "                   coords : vec2<f32>,\n"
           "                   level  : i32,\n"
           "                   offset : vec2<i32>) -> f32",
-          TextureKind::kDepth,
-          ast::SamplerKind::kSampler,
-          ast::TextureDimension::k2d,
-          TextureDataType::kF32,
-          "textureSampleLevel",
+          TextureKind::kDepth, ast::SamplerKind::kSampler,
+          ast::TextureDimension::k2d, TextureDataType::kF32,
           [](ProgramBuilder* b) {
             return b->ExprList("texture",               // t
                                "sampler",               // s
                                b->vec2<f32>(1.f, 2.f),  // coords
                                3,                       // level
                                b->vec2<i32>(4, 5));     // offset
-          },
-      },
-      {
-          ValidTextureOverload::kSampleLevelDepth2dArrayF32,
+          }),
+      std::make_unique<TextureOverloadCase>(
+          ID::kSampleLevelDepth2dArrayF32,
+          sem::IntrinsicType::kTextureSampleLevel,
           "textureSampleLevel(t           : texture_depth_2d_array,\n"
           "                   s           : sampler,\n"
           "                   coords      : vec2<f32>,\n"
           "                   array_index : i32,\n"
           "                   level       : i32) -> f32",
-          TextureKind::kDepth,
-          ast::SamplerKind::kSampler,
-          ast::TextureDimension::k2dArray,
-          TextureDataType::kF32,
-          "textureSampleLevel",
+          TextureKind::kDepth, ast::SamplerKind::kSampler,
+          ast::TextureDimension::k2dArray, TextureDataType::kF32,
           [](ProgramBuilder* b) {
             return b->ExprList("texture",               // t
                                "sampler",               // s
                                b->vec2<f32>(1.f, 2.f),  // coords
                                3,                       // array_index
                                4);                      // level
-          },
-      },
-      {
-          ValidTextureOverload::kSampleLevelDepth2dArrayOffsetF32,
+          }),
+      std::make_unique<TextureOverloadCase>(
+          ID::kSampleLevelDepth2dArrayOffsetF32,
+          sem::IntrinsicType::kTextureSampleLevel,
           "textureSampleLevel(t           : texture_depth_2d_array,\n"
           "                   s           : sampler,\n"
           "                   coords      : vec2<f32>,\n"
           "                   array_index : i32,\n"
           "                   level       : i32,\n"
           "                   offset      : vec2<i32>) -> f32",
-          TextureKind::kDepth,
-          ast::SamplerKind::kSampler,
-          ast::TextureDimension::k2dArray,
-          TextureDataType::kF32,
-          "textureSampleLevel",
+          TextureKind::kDepth, ast::SamplerKind::kSampler,
+          ast::TextureDimension::k2dArray, TextureDataType::kF32,
           [](ProgramBuilder* b) {
             return b->ExprList("texture",               // t
                                "sampler",               // s
@@ -1306,79 +1005,64 @@ std::vector<TextureOverloadCase> TextureOverloadCase::ValidCases() {
                                3,                       // array_index
                                4,                       // level
                                b->vec2<i32>(5, 6));     // offset
-          },
-      },
-      {
-          ValidTextureOverload::kSampleLevelDepthCubeF32,
+          }),
+      std::make_unique<TextureOverloadCase>(
+          ID::kSampleLevelDepthCubeF32, sem::IntrinsicType::kTextureSampleLevel,
           "textureSampleLevel(t      : texture_depth_cube,\n"
           "                   s      : sampler,\n"
           "                   coords : vec3<f32>,\n"
           "                   level  : i32) -> f32",
-          TextureKind::kDepth,
-          ast::SamplerKind::kSampler,
-          ast::TextureDimension::kCube,
-          TextureDataType::kF32,
-          "textureSampleLevel",
+          TextureKind::kDepth, ast::SamplerKind::kSampler,
+          ast::TextureDimension::kCube, TextureDataType::kF32,
           [](ProgramBuilder* b) {
             return b->ExprList("texture",                    // t
                                "sampler",                    // s
                                b->vec3<f32>(1.f, 2.f, 3.f),  // coords
                                4);                           // level
-          },
-      },
-      {
-          ValidTextureOverload::kSampleLevelDepthCubeArrayF32,
+          }),
+      std::make_unique<TextureOverloadCase>(
+          ID::kSampleLevelDepthCubeArrayF32,
+          sem::IntrinsicType::kTextureSampleLevel,
           "textureSampleLevel(t           : texture_depth_cube_array,\n"
           "                   s           : sampler,\n"
           "                   coords      : vec3<f32>,\n"
           "                   array_index : i32,\n"
           "                   level       : i32) -> f32",
-          TextureKind::kDepth,
-          ast::SamplerKind::kSampler,
-          ast::TextureDimension::kCubeArray,
-          TextureDataType::kF32,
-          "textureSampleLevel",
+          TextureKind::kDepth, ast::SamplerKind::kSampler,
+          ast::TextureDimension::kCubeArray, TextureDataType::kF32,
           [](ProgramBuilder* b) {
             return b->ExprList("texture",                    // t
                                "sampler",                    // s
                                b->vec3<f32>(1.f, 2.f, 3.f),  // coords
                                4,                            // array_index
                                5);                           // level
-          },
-      },
-      {
-          ValidTextureOverload::kSampleGrad2dF32,
+          }),
+      std::make_unique<TextureOverloadCase>(
+          ID::kSampleGrad2dF32, sem::IntrinsicType::kTextureSampleGrad,
           "textureSampleGrad(t      : texture_2d<f32>,\n"
           "                  s      : sampler,\n"
           "                  coords : vec2<f32>\n"
           "                  ddx    : vec2<f32>,\n"
           "                  ddy    : vec2<f32>) -> vec4<f32>",
-          TextureKind::kRegular,
-          ast::SamplerKind::kSampler,
-          ast::TextureDimension::k2d,
-          TextureDataType::kF32,
-          "textureSampleGrad",
+          TextureKind::kRegular, ast::SamplerKind::kSampler,
+          ast::TextureDimension::k2d, TextureDataType::kF32,
           [](ProgramBuilder* b) {
             return b->ExprList("texture",                  // t
                                "sampler",                  // s
                                b->vec2<f32>(1.0f, 2.0f),   // coords
                                b->vec2<f32>(3.0f, 4.0f),   // ddx
                                b->vec2<f32>(5.0f, 6.0f));  // ddy
-          },
-      },
-      {
-          ValidTextureOverload::kSampleGrad2dOffsetF32,
+          }),
+      std::make_unique<TextureOverloadCase>(
+          ID::kSampleGrad2dOffsetF32, sem::IntrinsicType::kTextureSampleGrad,
           "textureSampleGrad(t      : texture_2d<f32>,\n"
           "                  s      : sampler,\n"
           "                  coords : vec2<f32>,\n"
           "                  ddx    : vec2<f32>,\n"
           "                  ddy    : vec2<f32>,\n"
           "                  offset : vec2<i32>) -> vec4<f32>",
-          TextureKind::kRegular,
-          ast::SamplerKind::kSampler,
-          ast::TextureDimension::k2d,
-          TextureDataType::kF32,
-          "textureSampleGrad",
+          TextureKind::kRegular, ast::SamplerKind::kSampler,
+          ast::TextureDimension::k2d, TextureDataType::kF32,
           [](ProgramBuilder* b) {
             return b->ExprList("texture",               // t
                                "sampler",               // s
@@ -1386,21 +1070,17 @@ std::vector<TextureOverloadCase> TextureOverloadCase::ValidCases() {
                                b->vec2<f32>(3.f, 4.f),  // ddx
                                b->vec2<f32>(5.f, 6.f),  // ddy
                                b->vec2<i32>(7, 8));     // offset
-          },
-      },
-      {
-          ValidTextureOverload::kSampleGrad2dArrayF32,
+          }),
+      std::make_unique<TextureOverloadCase>(
+          ID::kSampleGrad2dArrayF32, sem::IntrinsicType::kTextureSampleGrad,
           "textureSampleGrad(t           : texture_2d_array<f32>,\n"
           "                  s           : sampler,\n"
           "                  coords      : vec2<f32>,\n"
           "                  array_index : i32,\n"
           "                  ddx         : vec2<f32>,\n"
           "                  ddy         : vec2<f32>) -> vec4<f32>",
-          TextureKind::kRegular,
-          ast::SamplerKind::kSampler,
-          ast::TextureDimension::k2dArray,
-          TextureDataType::kF32,
-          "textureSampleGrad",
+          TextureKind::kRegular, ast::SamplerKind::kSampler,
+          ast::TextureDimension::k2dArray, TextureDataType::kF32,
           [](ProgramBuilder* b) {
             return b->ExprList("texture",                // t
                                "sampler",                // s
@@ -1408,10 +1088,10 @@ std::vector<TextureOverloadCase> TextureOverloadCase::ValidCases() {
                                3,                        // array_index
                                b->vec2<f32>(4.f, 5.f),   // ddx
                                b->vec2<f32>(6.f, 7.f));  // ddy
-          },
-      },
-      {
-          ValidTextureOverload::kSampleGrad2dArrayOffsetF32,
+          }),
+      std::make_unique<TextureOverloadCase>(
+          ID::kSampleGrad2dArrayOffsetF32,
+          sem::IntrinsicType::kTextureSampleGrad,
           "textureSampleGrad(t           : texture_2d_array<f32>,\n"
           "                  s           : sampler,\n"
           "                  coords      : vec2<f32>,\n"
@@ -1419,11 +1099,8 @@ std::vector<TextureOverloadCase> TextureOverloadCase::ValidCases() {
           "                  ddx         : vec2<f32>,\n"
           "                  ddy         : vec2<f32>,\n"
           "                  offset      : vec2<i32>) -> vec4<f32>",
-          TextureKind::kRegular,
-          ast::SamplerKind::kSampler,
-          ast::TextureDimension::k2dArray,
-          TextureDataType::kF32,
-          "textureSampleGrad",
+          TextureKind::kRegular, ast::SamplerKind::kSampler,
+          ast::TextureDimension::k2dArray, TextureDataType::kF32,
           [](ProgramBuilder* b) {
             return b->ExprList("texture",               // t
                                "sampler",               // s
@@ -1432,41 +1109,33 @@ std::vector<TextureOverloadCase> TextureOverloadCase::ValidCases() {
                                b->vec2<f32>(4.f, 5.f),  // ddx
                                b->vec2<f32>(6.f, 7.f),  // ddy
                                b->vec2<i32>(8, 9));     // offset
-          },
-      },
-      {
-          ValidTextureOverload::kSampleGrad3dF32,
+          }),
+      std::make_unique<TextureOverloadCase>(
+          ID::kSampleGrad3dF32, sem::IntrinsicType::kTextureSampleGrad,
           "textureSampleGrad(t      : texture_3d<f32>,\n"
           "                  s      : sampler,\n"
           "                  coords : vec3<f32>,\n"
           "                  ddx    : vec3<f32>,\n"
           "                  ddy    : vec3<f32>) -> vec4<f32>",
-          TextureKind::kRegular,
-          ast::SamplerKind::kSampler,
-          ast::TextureDimension::k3d,
-          TextureDataType::kF32,
-          "textureSampleGrad",
+          TextureKind::kRegular, ast::SamplerKind::kSampler,
+          ast::TextureDimension::k3d, TextureDataType::kF32,
           [](ProgramBuilder* b) {
             return b->ExprList("texture",                     // t
                                "sampler",                     // s
                                b->vec3<f32>(1.f, 2.f, 3.f),   // coords
                                b->vec3<f32>(4.f, 5.f, 6.f),   // ddx
                                b->vec3<f32>(7.f, 8.f, 9.f));  // ddy
-          },
-      },
-      {
-          ValidTextureOverload::kSampleGrad3dOffsetF32,
+          }),
+      std::make_unique<TextureOverloadCase>(
+          ID::kSampleGrad3dOffsetF32, sem::IntrinsicType::kTextureSampleGrad,
           "textureSampleGrad(t      : texture_3d<f32>,\n"
           "                  s      : sampler,\n"
           "                  coords : vec3<f32>,\n"
           "                  ddx    : vec3<f32>,\n"
           "                  ddy    : vec3<f32>,\n"
           "                  offset : vec3<i32>) -> vec4<f32>",
-          TextureKind::kRegular,
-          ast::SamplerKind::kSampler,
-          ast::TextureDimension::k3d,
-          TextureDataType::kF32,
-          "textureSampleGrad",
+          TextureKind::kRegular, ast::SamplerKind::kSampler,
+          ast::TextureDimension::k3d, TextureDataType::kF32,
           [](ProgramBuilder* b) {
             return b->ExprList("texture",                    // t
                                "sampler",                    // s
@@ -1474,41 +1143,33 @@ std::vector<TextureOverloadCase> TextureOverloadCase::ValidCases() {
                                b->vec3<f32>(4.f, 5.f, 6.f),  // ddx
                                b->vec3<f32>(7.f, 8.f, 9.f),  // ddy
                                b->vec3<i32>(10, 11, 12));    // offset
-          },
-      },
-      {
-          ValidTextureOverload::kSampleGradCubeF32,
+          }),
+      std::make_unique<TextureOverloadCase>(
+          ID::kSampleGradCubeF32, sem::IntrinsicType::kTextureSampleGrad,
           "textureSampleGrad(t      : texture_cube<f32>,\n"
           "                  s      : sampler,\n"
           "                  coords : vec3<f32>,\n"
           "                  ddx    : vec3<f32>,\n"
           "                  ddy    : vec3<f32>) -> vec4<f32>",
-          TextureKind::kRegular,
-          ast::SamplerKind::kSampler,
-          ast::TextureDimension::kCube,
-          TextureDataType::kF32,
-          "textureSampleGrad",
+          TextureKind::kRegular, ast::SamplerKind::kSampler,
+          ast::TextureDimension::kCube, TextureDataType::kF32,
           [](ProgramBuilder* b) {
             return b->ExprList("texture",                     // t
                                "sampler",                     // s
                                b->vec3<f32>(1.f, 2.f, 3.f),   // coords
                                b->vec3<f32>(4.f, 5.f, 6.f),   // ddx
                                b->vec3<f32>(7.f, 8.f, 9.f));  // ddy
-          },
-      },
-      {
-          ValidTextureOverload::kSampleGradCubeArrayF32,
+          }),
+      std::make_unique<TextureOverloadCase>(
+          ID::kSampleGradCubeArrayF32, sem::IntrinsicType::kTextureSampleGrad,
           "textureSampleGrad(t           : texture_cube_array<f32>,\n"
           "                  s           : sampler,\n"
           "                  coords      : vec3<f32>,\n"
           "                  array_index : i32,\n"
           "                  ddx         : vec3<f32>,\n"
           "                  ddy         : vec3<f32>) -> vec4<f32>",
-          TextureKind::kRegular,
-          ast::SamplerKind::kSampler,
-          ast::TextureDimension::kCubeArray,
-          TextureDataType::kF32,
-          "textureSampleGrad",
+          TextureKind::kRegular, ast::SamplerKind::kSampler,
+          ast::TextureDimension::kCubeArray, TextureDataType::kF32,
           [](ProgramBuilder* b) {
             return b->ExprList("texture",                      // t
                                "sampler",                      // s
@@ -1516,79 +1177,67 @@ std::vector<TextureOverloadCase> TextureOverloadCase::ValidCases() {
                                4,                              // array_index
                                b->vec3<f32>(5.f, 6.f, 7.f),    // ddx
                                b->vec3<f32>(8.f, 9.f, 10.f));  // ddy
-          },
-      },
-      {
-          ValidTextureOverload::kSampleCompareDepth2dF32,
+          }),
+      std::make_unique<TextureOverloadCase>(
+          ID::kSampleCompareDepth2dF32,
+          sem::IntrinsicType::kTextureSampleCompare,
           "textureSampleCompare(t         : texture_depth_2d,\n"
           "                     s         : sampler_comparison,\n"
           "                     coords    : vec2<f32>,\n"
           "                     depth_ref : f32) -> f32",
-          TextureKind::kDepth,
-          ast::SamplerKind::kComparisonSampler,
-          ast::TextureDimension::k2d,
-          TextureDataType::kF32,
-          "textureSampleCompare",
+          TextureKind::kDepth, ast::SamplerKind::kComparisonSampler,
+          ast::TextureDimension::k2d, TextureDataType::kF32,
           [](ProgramBuilder* b) {
             return b->ExprList("texture",               // t
                                "sampler",               // s
                                b->vec2<f32>(1.f, 2.f),  // coords
                                3.f);                    // depth_ref
-          },
-      },
-      {
-          ValidTextureOverload::kSampleCompareDepth2dOffsetF32,
+          }),
+      std::make_unique<TextureOverloadCase>(
+          ID::kSampleCompareDepth2dOffsetF32,
+          sem::IntrinsicType::kTextureSampleCompare,
           "textureSampleCompare(t         : texture_depth_2d,\n"
           "                     s         : sampler_comparison,\n"
           "                     coords    : vec2<f32>,\n"
           "                     depth_ref : f32,\n"
           "                     offset    : vec2<i32>) -> f32",
-          TextureKind::kDepth,
-          ast::SamplerKind::kComparisonSampler,
-          ast::TextureDimension::k2d,
-          TextureDataType::kF32,
-          "textureSampleCompare",
+          TextureKind::kDepth, ast::SamplerKind::kComparisonSampler,
+          ast::TextureDimension::k2d, TextureDataType::kF32,
           [](ProgramBuilder* b) {
             return b->ExprList("texture",               // t
                                "sampler",               // s
                                b->vec2<f32>(1.f, 2.f),  // coords
                                3.f,                     // depth_ref
                                b->vec2<i32>(4, 5));     // offset
-          },
-      },
-      {
-          ValidTextureOverload::kSampleCompareDepth2dArrayF32,
+          }),
+      std::make_unique<TextureOverloadCase>(
+          ID::kSampleCompareDepth2dArrayF32,
+          sem::IntrinsicType::kTextureSampleCompare,
           "textureSampleCompare(t           : texture_depth_2d_array,\n"
           "                     s           : sampler_comparison,\n"
           "                     coords      : vec2<f32>,\n"
           "                     array_index : i32,\n"
           "                     depth_ref   : f32) -> f32",
-          TextureKind::kDepth,
-          ast::SamplerKind::kComparisonSampler,
-          ast::TextureDimension::k2dArray,
-          TextureDataType::kF32,
-          "textureSampleCompare",
+          TextureKind::kDepth, ast::SamplerKind::kComparisonSampler,
+          ast::TextureDimension::k2dArray, TextureDataType::kF32,
           [](ProgramBuilder* b) {
             return b->ExprList("texture",               // t
                                "sampler",               // s
                                b->vec2<f32>(1.f, 2.f),  // coords
                                4,                       // array_index
                                3.f);                    // depth_ref
-          },
-      },
-      {
-          ValidTextureOverload::kSampleCompareDepth2dArrayOffsetF32,
+          }),
+      std::make_unique<TextureOverloadCase>(
+          ID::kSampleCompareDepth2dArrayOffsetF32,
+          sem::IntrinsicType::kTextureSampleCompare,
           "textureSampleCompare(t           : texture_depth_2d_array,\n"
           "                     s           : sampler_comparison,\n"
           "                     coords      : vec2<f32>,\n"
           "                     array_index : i32,\n"
           "                     depth_ref   : f32,\n"
           "                     offset      : vec2<i32>) -> f32",
-          TextureKind::kDepth,
-          ast::SamplerKind::kComparisonSampler,
-          ast::TextureDimension::k2dArray,
-          TextureDataType::kF32,
-          "textureSampleCompare",
+          TextureKind::kDepth, ast::SamplerKind::kComparisonSampler,
+          ast::TextureDimension::k2dArray, TextureDataType::kF32,
           [](ProgramBuilder* b) {
             return b->ExprList("texture",               // t
                                "sampler",               // s
@@ -1596,646 +1245,579 @@ std::vector<TextureOverloadCase> TextureOverloadCase::ValidCases() {
                                4,                       // array_index
                                3.f,                     // depth_ref
                                b->vec2<i32>(5, 6));     // offset
-          },
-      },
-      {
-          ValidTextureOverload::kSampleCompareDepthCubeF32,
+          }),
+      std::make_unique<TextureOverloadCase>(
+          ID::kSampleCompareDepthCubeF32,
+          sem::IntrinsicType::kTextureSampleCompare,
           "textureSampleCompare(t         : texture_depth_cube,\n"
           "                     s         : sampler_comparison,\n"
           "                     coords    : vec3<f32>,\n"
           "                     depth_ref : f32) -> f32",
-          TextureKind::kDepth,
-          ast::SamplerKind::kComparisonSampler,
-          ast::TextureDimension::kCube,
-          TextureDataType::kF32,
-          "textureSampleCompare",
+          TextureKind::kDepth, ast::SamplerKind::kComparisonSampler,
+          ast::TextureDimension::kCube, TextureDataType::kF32,
           [](ProgramBuilder* b) {
             return b->ExprList("texture",                    // t
                                "sampler",                    // s
                                b->vec3<f32>(1.f, 2.f, 3.f),  // coords
                                4.f);                         // depth_ref
-          },
-      },
-      {
-          ValidTextureOverload::kSampleCompareDepthCubeArrayF32,
+          }),
+      std::make_unique<TextureOverloadCase>(
+          ID::kSampleCompareDepthCubeArrayF32,
+          sem::IntrinsicType::kTextureSampleCompare,
           "textureSampleCompare(t           : texture_depth_cube_array,\n"
           "                     s           : sampler_comparison,\n"
           "                     coords      : vec3<f32>,\n"
           "                     array_index : i32,\n"
           "                     depth_ref   : f32) -> f32",
-          TextureKind::kDepth,
-          ast::SamplerKind::kComparisonSampler,
-          ast::TextureDimension::kCubeArray,
-          TextureDataType::kF32,
-          "textureSampleCompare",
+          TextureKind::kDepth, ast::SamplerKind::kComparisonSampler,
+          ast::TextureDimension::kCubeArray, TextureDataType::kF32,
           [](ProgramBuilder* b) {
             return b->ExprList("texture",                    // t
                                "sampler",                    // s
                                b->vec3<f32>(1.f, 2.f, 3.f),  // coords
                                4,                            // array_index
                                5.f);                         // depth_ref
-          },
-      },
-      {
-          ValidTextureOverload::kLoad1dLevelF32,
-          "textureLoad(t      : texture_1d<f32>,\n"
-          "            coords : i32,\n"
-          "            level  : i32) -> vec4<f32>",
-          TextureKind::kRegular,
-          ast::TextureDimension::k1d,
-          TextureDataType::kF32,
-          "textureLoad",
-          [](ProgramBuilder* b) {
-            return b->ExprList("texture",  // t
-                               1,          // coords
-                               3);         // level
-          },
-      },
-      {
-          ValidTextureOverload::kLoad1dLevelU32,
-          "textureLoad(t      : texture_1d<u32>,\n"
-          "            coords : i32,\n"
-          "            level  : i32) -> vec4<u32>",
-          TextureKind::kRegular,
-          ast::TextureDimension::k1d,
-          TextureDataType::kU32,
-          "textureLoad",
-          [](ProgramBuilder* b) {
-            return b->ExprList("texture",  // t
-                               1,          // coords
-                               3);         // level
-          },
-      },
-      {
-          ValidTextureOverload::kLoad1dLevelI32,
-          "textureLoad(t      : texture_1d<i32>,\n"
-          "            coords : i32,\n"
-          "            level  : i32) -> vec4<i32>",
-          TextureKind::kRegular,
-          ast::TextureDimension::k1d,
-          TextureDataType::kI32,
-          "textureLoad",
-          [](ProgramBuilder* b) {
-            return b->ExprList("texture",  // t
-                               1,          // coords
-                               3);         // level
-          },
-      },
-      {
-          ValidTextureOverload::kLoad2dLevelF32,
-          "textureLoad(t      : texture_2d<f32>,\n"
-          "            coords : vec2<i32>,\n"
-          "            level  : i32) -> vec4<f32>",
-          TextureKind::kRegular,
-          ast::TextureDimension::k2d,
-          TextureDataType::kF32,
-          "textureLoad",
-          [](ProgramBuilder* b) {
-            return b->ExprList("texture",           // t
-                               b->vec2<i32>(1, 2),  // coords
-                               3);                  // level
-          },
-      },
-      {
-          ValidTextureOverload::kLoad2dLevelU32,
-          "textureLoad(t      : texture_2d<u32>,\n"
-          "            coords : vec2<i32>,\n"
-          "            level  : i32) -> vec4<u32>",
-          TextureKind::kRegular,
-          ast::TextureDimension::k2d,
-          TextureDataType::kU32,
-          "textureLoad",
-          [](ProgramBuilder* b) {
-            return b->ExprList("texture",           // t
-                               b->vec2<i32>(1, 2),  // coords
-                               3);                  // level
-          },
-      },
-      {
-          ValidTextureOverload::kLoad2dLevelI32,
-          "textureLoad(t      : texture_2d<i32>,\n"
-          "            coords : vec2<i32>,\n"
-          "            level  : i32) -> vec4<i32>",
-          TextureKind::kRegular,
-          ast::TextureDimension::k2d,
-          TextureDataType::kI32,
-          "textureLoad",
-          [](ProgramBuilder* b) {
-            return b->ExprList("texture",           // t
-                               b->vec2<i32>(1, 2),  // coords
-                               3);                  // level
-          },
-      },
-      {
-          ValidTextureOverload::kLoad2dArrayLevelF32,
-          "textureLoad(t           : texture_2d_array<f32>,\n"
-          "            coords      : vec2<i32>,\n"
-          "            array_index : i32,\n"
-          "            level       : i32) -> vec4<f32>",
-          TextureKind::kRegular,
-          ast::TextureDimension::k2dArray,
-          TextureDataType::kF32,
-          "textureLoad",
-          [](ProgramBuilder* b) {
-            return b->ExprList("texture",           // t
-                               b->vec2<i32>(1, 2),  // coords
-                               3,                   // array_index
-                               4);                  // level
-          },
-      },
-      {
-          ValidTextureOverload::kLoad2dArrayLevelU32,
-          "textureLoad(t           : texture_2d_array<u32>,\n"
-          "            coords      : vec2<i32>,\n"
-          "            array_index : i32,\n"
-          "            level       : i32) -> vec4<u32>",
-          TextureKind::kRegular,
-          ast::TextureDimension::k2dArray,
-          TextureDataType::kU32,
-          "textureLoad",
-          [](ProgramBuilder* b) {
-            return b->ExprList("texture",           // t
-                               b->vec2<i32>(1, 2),  // coords
-                               3,                   // array_index
-                               4);                  // level
-          },
-      },
-      {
-          ValidTextureOverload::kLoad2dArrayLevelI32,
-          "textureLoad(t           : texture_2d_array<i32>,\n"
-          "            coords      : vec2<i32>,\n"
-          "            array_index : i32,\n"
-          "            level       : i32) -> vec4<i32>",
-          TextureKind::kRegular,
-          ast::TextureDimension::k2dArray,
-          TextureDataType::kI32,
-          "textureLoad",
-          [](ProgramBuilder* b) {
-            return b->ExprList("texture",           // t
-                               b->vec2<i32>(1, 2),  // coords
-                               3,                   // array_index
-                               4);                  // level
-          },
-      },
-      {
-          ValidTextureOverload::kLoad3dLevelF32,
-          "textureLoad(t      : texture_3d<f32>,\n"
-          "            coords : vec3<i32>,\n"
-          "            level  : i32) -> vec4<f32>",
-          TextureKind::kRegular,
-          ast::TextureDimension::k3d,
-          TextureDataType::kF32,
-          "textureLoad",
-          [](ProgramBuilder* b) {
-            return b->ExprList("texture",              // t
-                               b->vec3<i32>(1, 2, 3),  // coords
-                               4);                     // level
-          },
-      },
-      {
-          ValidTextureOverload::kLoad3dLevelU32,
-          "textureLoad(t      : texture_3d<u32>,\n"
-          "            coords : vec3<i32>,\n"
-          "            level  : i32) -> vec4<u32>",
-          TextureKind::kRegular,
-          ast::TextureDimension::k3d,
-          TextureDataType::kU32,
-          "textureLoad",
-          [](ProgramBuilder* b) {
-            return b->ExprList("texture",              // t
-                               b->vec3<i32>(1, 2, 3),  // coords
-                               4);                     // level
-          },
-      },
-      {
-          ValidTextureOverload::kLoad3dLevelI32,
-          "textureLoad(t      : texture_3d<i32>,\n"
-          "            coords : vec3<i32>,\n"
-          "            level  : i32) -> vec4<i32>",
-          TextureKind::kRegular,
-          ast::TextureDimension::k3d,
-          TextureDataType::kI32,
-          "textureLoad",
-          [](ProgramBuilder* b) {
-            return b->ExprList("texture",              // t
-                               b->vec3<i32>(1, 2, 3),  // coords
-                               4);                     // level
-          },
-      },
-      {
-          ValidTextureOverload::kLoadMultisampled2dF32,
-          "textureLoad(t            : texture_multisampled_2d<f32>,\n"
-          "            coords       : vec2<i32>,\n"
-          "            sample_index : i32) -> vec4<f32>",
-          TextureKind::kMultisampled,
-          ast::TextureDimension::k2d,
-          TextureDataType::kF32,
-          "textureLoad",
-          [](ProgramBuilder* b) {
-            return b->ExprList("texture",           // t
-                               b->vec2<i32>(1, 2),  // coords
-                               3);                  // sample_index
-          },
-      },
-      {
-          ValidTextureOverload::kLoadMultisampled2dU32,
-          "textureLoad(t            : texture_multisampled_2d<u32>,\n"
-          "            coords       : vec2<i32>,\n"
-          "            sample_index : i32) -> vec4<u32>",
-          TextureKind::kMultisampled,
-          ast::TextureDimension::k2d,
-          TextureDataType::kU32,
-          "textureLoad",
-          [](ProgramBuilder* b) {
-            return b->ExprList("texture",           // t
-                               b->vec2<i32>(1, 2),  // coords
-                               3);                  // sample_index
-          },
-      },
-      {
-          ValidTextureOverload::kLoadMultisampled2dI32,
-          "textureLoad(t            : texture_multisampled_2d<i32>,\n"
-          "            coords       : vec2<i32>,\n"
-          "            sample_index : i32) -> vec4<i32>",
-          TextureKind::kMultisampled,
-          ast::TextureDimension::k2d,
-          TextureDataType::kI32,
-          "textureLoad",
-          [](ProgramBuilder* b) {
-            return b->ExprList("texture",           // t
-                               b->vec2<i32>(1, 2),  // coords
-                               3);                  // sample_index
-          },
-      },
-      {
-          ValidTextureOverload::kLoadDepth2dLevelF32,
-          "textureLoad(t      : texture_depth_2d,\n"
-          "            coords : vec2<i32>,\n"
-          "            level  : i32) -> f32",
-          TextureKind::kDepth,
-          ast::TextureDimension::k2d,
-          TextureDataType::kF32,
-          "textureLoad",
-          [](ProgramBuilder* b) {
-            return b->ExprList("texture",           // t
-                               b->vec2<i32>(1, 2),  // coords
-                               3);                  // level
-          },
-      },
-      {
-          ValidTextureOverload::kLoadDepth2dArrayLevelF32,
-          "textureLoad(t           : texture_depth_2d_array,\n"
-          "            coords      : vec2<i32>,\n"
-          "            array_index : i32,\n"
-          "            level       : i32) -> f32",
-          TextureKind::kDepth,
-          ast::TextureDimension::k2dArray,
-          TextureDataType::kF32,
-          "textureLoad",
-          [](ProgramBuilder* b) {
-            return b->ExprList("texture",           // t
-                               b->vec2<i32>(1, 2),  // coords
-                               3,                   // array_index
-                               4);                  // level
-          },
-      },
-      {
-          ValidTextureOverload::kLoadStorageRO1dRgba32float,
+          }),
+      std::make_unique<TextureOverloadCase>(ID::kLoad1dLevelF32,
+                                            sem::IntrinsicType::kTextureLoad,
+                                            "textureLoad(t      : "
+                                            "texture_1d<f32>,\n"
+                                            "            coords : i32,\n"
+                                            "            level  : i32) -> "
+                                            "vec4<f32>",
+                                            TextureKind::kRegular,
+                                            ast::TextureDimension::k1d,
+                                            TextureDataType::kF32,
+                                            [](ProgramBuilder* b) {
+                                              return b->ExprList(
+                                                  "texture",  // t
+                                                  1,          // coords
+                                                  3);         // level
+                                            }),
+      std::make_unique<TextureOverloadCase>(ID::kLoad1dLevelU32,
+                                            sem::IntrinsicType::kTextureLoad,
+                                            "textureLoad(t      : "
+                                            "texture_1d<u32>,\n"
+                                            "            coords : i32,\n"
+                                            "            level  : i32) -> "
+                                            "vec4<u32>",
+                                            TextureKind::kRegular,
+                                            ast::TextureDimension::k1d,
+                                            TextureDataType::kU32,
+                                            [](ProgramBuilder* b) {
+                                              return b->ExprList(
+                                                  "texture",  // t
+                                                  1,          // coords
+                                                  3);         // level
+                                            }),
+      std::make_unique<TextureOverloadCase>(ID::kLoad1dLevelI32,
+                                            sem::IntrinsicType::kTextureLoad,
+                                            "textureLoad(t      : "
+                                            "texture_1d<i32>,\n"
+                                            "            coords : i32,\n"
+                                            "            level  : i32) -> "
+                                            "vec4<i32>",
+                                            TextureKind::kRegular,
+                                            ast::TextureDimension::k1d,
+                                            TextureDataType::kI32,
+                                            [](ProgramBuilder* b) {
+                                              return b->ExprList(
+                                                  "texture",  // t
+                                                  1,          // coords
+                                                  3);         // level
+                                            }),
+      std::make_unique<TextureOverloadCase>(ID::kLoad2dLevelF32,
+                                            sem::IntrinsicType::kTextureLoad,
+                                            "textureLoad(t      : "
+                                            "texture_2d<f32>,\n"
+                                            "            coords : vec2<i32>,\n"
+                                            "            level  : i32) -> "
+                                            "vec4<f32>",
+                                            TextureKind::kRegular,
+                                            ast::TextureDimension::k2d,
+                                            TextureDataType::kF32,
+                                            [](ProgramBuilder* b) {
+                                              return b->ExprList(
+                                                  "texture",           // t
+                                                  b->vec2<i32>(1, 2),  // coords
+                                                  3);                  // level
+                                            }),
+      std::make_unique<TextureOverloadCase>(ID::kLoad2dLevelU32,
+                                            sem::IntrinsicType::kTextureLoad,
+                                            "textureLoad(t      : "
+                                            "texture_2d<u32>,\n"
+                                            "            coords : vec2<i32>,\n"
+                                            "            level  : i32) -> "
+                                            "vec4<u32>",
+                                            TextureKind::kRegular,
+                                            ast::TextureDimension::k2d,
+                                            TextureDataType::kU32,
+                                            [](ProgramBuilder* b) {
+                                              return b->ExprList(
+                                                  "texture",           // t
+                                                  b->vec2<i32>(1, 2),  // coords
+                                                  3);                  // level
+                                            }),
+      std::make_unique<TextureOverloadCase>(ID::kLoad2dLevelI32,
+                                            sem::IntrinsicType::kTextureLoad,
+                                            "textureLoad(t      : "
+                                            "texture_2d<i32>,\n"
+                                            "            coords : vec2<i32>,\n"
+                                            "            level  : i32) -> "
+                                            "vec4<i32>",
+                                            TextureKind::kRegular,
+                                            ast::TextureDimension::k2d,
+                                            TextureDataType::kI32,
+                                            [](ProgramBuilder* b) {
+                                              return b->ExprList(
+                                                  "texture",           // t
+                                                  b->vec2<i32>(1, 2),  // coords
+                                                  3);                  // level
+                                            }),
+      std::
+          make_unique<
+              TextureOverloadCase>(ID::kLoad2dArrayLevelF32,
+                                   sem::IntrinsicType::kTextureLoad,
+                                   "textureLoad(t           : "
+                                   "texture_2d_array<f32>,\n"
+                                   "            coords      : vec2<i32>,\n"
+                                   "            array_index : i32,\n"
+                                   "            level       : i32) -> "
+                                   "vec4<f32>",
+                                   TextureKind::kRegular,
+                                   ast::TextureDimension::k2dArray,
+                                   TextureDataType::kF32,
+                                   [](ProgramBuilder* b) {
+                                     return b->ExprList(
+                                         "texture",           // t
+                                         b->vec2<i32>(1, 2),  // coords
+                                         3,                   // array_index
+                                         4);                  // level
+                                   }),
+      std::
+          make_unique<
+              TextureOverloadCase>(ID::kLoad2dArrayLevelU32,
+                                   sem::IntrinsicType::kTextureLoad,
+                                   "textureLoad(t           : "
+                                   "texture_2d_array<u32>,\n"
+                                   "            coords      : vec2<i32>,\n"
+                                   "            array_index : i32,\n"
+                                   "            level       : i32) -> "
+                                   "vec4<u32>",
+                                   TextureKind::kRegular,
+                                   ast::TextureDimension::k2dArray,
+                                   TextureDataType::kU32,
+                                   [](ProgramBuilder* b) {
+                                     return b->ExprList(
+                                         "texture",           // t
+                                         b->vec2<i32>(1, 2),  // coords
+                                         3,                   // array_index
+                                         4);                  // level
+                                   }),
+      std::
+          make_unique<
+              TextureOverloadCase>(ID::kLoad2dArrayLevelI32,
+                                   sem::IntrinsicType::kTextureLoad,
+                                   "textureLoad(t           : "
+                                   "texture_2d_array<i32>,\n"
+                                   "            coords      : vec2<i32>,\n"
+                                   "            array_index : i32,\n"
+                                   "            level       : i32) -> "
+                                   "vec4<i32>",
+                                   TextureKind::kRegular,
+                                   ast::TextureDimension::k2dArray,
+                                   TextureDataType::kI32,
+                                   [](ProgramBuilder* b) {
+                                     return b->ExprList(
+                                         "texture",           // t
+                                         b->vec2<i32>(1, 2),  // coords
+                                         3,                   // array_index
+                                         4);                  // level
+                                   }),
+      std::make_unique<TextureOverloadCase>(ID::kLoad3dLevelF32,
+                                            sem::IntrinsicType::kTextureLoad,
+                                            "textureLoad(t      : "
+                                            "texture_3d<f32>,\n"
+                                            "            coords : vec3<i32>,\n"
+                                            "            level  : i32) -> "
+                                            "vec4<f32>",
+                                            TextureKind::kRegular,
+                                            ast::TextureDimension::k3d,
+                                            TextureDataType::kF32,
+                                            [](ProgramBuilder* b) {
+                                              return b->ExprList(
+                                                  "texture",  // t
+                                                  b->vec3<i32>(1, 2,
+                                                               3),  // coords
+                                                  4);               // level
+                                            }),
+      std::make_unique<TextureOverloadCase>(ID::kLoad3dLevelU32,
+                                            sem::IntrinsicType::kTextureLoad,
+                                            "textureLoad(t      : "
+                                            "texture_3d<u32>,\n"
+                                            "            coords : vec3<i32>,\n"
+                                            "            level  : i32) -> "
+                                            "vec4<u32>",
+                                            TextureKind::kRegular,
+                                            ast::TextureDimension::k3d,
+                                            TextureDataType::kU32,
+                                            [](ProgramBuilder* b) {
+                                              return b->ExprList(
+                                                  "texture",  // t
+                                                  b->vec3<i32>(1, 2,
+                                                               3),  // coords
+                                                  4);               // level
+                                            }),
+      std::make_unique<TextureOverloadCase>(ID::kLoad3dLevelI32,
+                                            sem::IntrinsicType::kTextureLoad,
+                                            "textureLoad(t      : "
+                                            "texture_3d<i32>,\n"
+                                            "            coords : vec3<i32>,\n"
+                                            "            level  : i32) -> "
+                                            "vec4<i32>",
+                                            TextureKind::kRegular,
+                                            ast::TextureDimension::k3d,
+                                            TextureDataType::kI32,
+                                            [](ProgramBuilder* b) {
+                                              return b->ExprList(
+                                                  "texture",  // t
+                                                  b->vec3<i32>(1, 2,
+                                                               3),  // coords
+                                                  4);               // level
+                                            }),
+      std::
+          make_unique<
+              TextureOverloadCase>(ID::kLoadMultisampled2dF32,
+                                   sem::IntrinsicType::kTextureLoad,
+                                   "textureLoad(t            : "
+                                   "texture_multisampled_2d<f32>,\n"
+                                   "            coords       : vec2<i32>,\n"
+                                   "            sample_index : i32) -> "
+                                   "vec4<f32>",
+                                   TextureKind::kMultisampled,
+                                   ast::TextureDimension::k2d,
+                                   TextureDataType::kF32,
+                                   [](ProgramBuilder* b) {
+                                     return b->ExprList(
+                                         "texture",           // t
+                                         b->vec2<i32>(1, 2),  // coords
+                                         3);                  // sample_index
+                                   }),
+      std::
+          make_unique<
+              TextureOverloadCase>(ID::kLoadMultisampled2dU32,
+                                   sem::IntrinsicType::kTextureLoad,
+                                   "textureLoad(t            : "
+                                   "texture_multisampled_2d<u32>,\n"
+                                   "            coords       : vec2<i32>,\n"
+                                   "            sample_index : i32) -> "
+                                   "vec4<u32>",
+                                   TextureKind::kMultisampled,
+                                   ast::TextureDimension::k2d,
+                                   TextureDataType::kU32,
+                                   [](ProgramBuilder* b) {
+                                     return b->ExprList(
+                                         "texture",           // t
+                                         b->vec2<i32>(1, 2),  // coords
+                                         3);                  // sample_index
+                                   }),
+      std::
+          make_unique<
+              TextureOverloadCase>(ID::kLoadMultisampled2dI32,
+                                   sem::IntrinsicType::kTextureLoad,
+                                   "textureLoad(t            : "
+                                   "texture_multisampled_2d<i32>,\n"
+                                   "            coords       : vec2<i32>,\n"
+                                   "            sample_index : i32) -> "
+                                   "vec4<i32>",
+                                   TextureKind::kMultisampled,
+                                   ast::TextureDimension::k2d,
+                                   TextureDataType::kI32,
+                                   [](ProgramBuilder* b) {
+                                     return b->ExprList(
+                                         "texture",           // t
+                                         b->vec2<i32>(1, 2),  // coords
+                                         3);                  // sample_index
+                                   }),
+      std::make_unique<TextureOverloadCase>(ID::kLoadDepth2dLevelF32,
+                                            sem::IntrinsicType::kTextureLoad,
+                                            "textureLoad(t      : "
+                                            "texture_depth_2d,\n"
+                                            "            coords : vec2<i32>,\n"
+                                            "            level  : i32) -> f32",
+                                            TextureKind::kDepth,
+                                            ast::TextureDimension::k2d,
+                                            TextureDataType::kF32,
+                                            [](ProgramBuilder* b) {
+                                              return b->ExprList(
+                                                  "texture",           // t
+                                                  b->vec2<i32>(1, 2),  // coords
+                                                  3);                  // level
+                                            }),
+      std::
+          make_unique<
+              TextureOverloadCase>(ID::kLoadDepth2dArrayLevelF32,
+                                   sem::IntrinsicType::kTextureLoad,
+                                   "textureLoad(t           : "
+                                   "texture_depth_2d_array,\n"
+                                   "            coords      : vec2<i32>,\n"
+                                   "            array_index : i32,\n"
+                                   "            level       : i32) -> f32",
+                                   TextureKind::kDepth, ast::TextureDimension::k2dArray,
+                                   TextureDataType::kF32,
+                                   [](ProgramBuilder* b) {
+                                     return b->ExprList(
+                                         "texture",           // t
+                                         b->vec2<i32>(1, 2),  // coords
+                                         3,                   // array_index
+                                         4);                  // level
+                                   }),
+      std::make_unique<TextureOverloadCase>(
+          ID::kLoadStorageRO1dRgba32float, sem::IntrinsicType::kTextureLoad,
           "textureLoad(t      : texture_storage_1d<rgba32float>,\n"
           "            coords : i32) -> vec4<f32>",
-          ast::AccessControl::kReadOnly,
-          ast::ImageFormat::kRgba32Float,
-          ast::TextureDimension::k1d,
-          TextureDataType::kF32,
-          "textureLoad",
+          ast::AccessControl::kReadOnly, ast::ImageFormat::kRgba32Float,
+          ast::TextureDimension::k1d, TextureDataType::kF32,
           [](ProgramBuilder* b) {
             return b->ExprList("texture",  // t
                                1);         // coords
-          },
-      },
-      {
-          ValidTextureOverload::kLoadStorageRO2dRgba8unorm,
+          }),
+      std::make_unique<TextureOverloadCase>(
+          ID::kLoadStorageRO2dRgba8unorm, sem::IntrinsicType::kTextureLoad,
           "textureLoad(t           : texture_storage_2d<rgba8unorm>,\n"
           "            coords      : vec2<i32>) -> vec4<f32>",
-          ast::AccessControl::kReadOnly,
-          ast::ImageFormat::kRgba8Unorm,
-          ast::TextureDimension::k2d,
-          TextureDataType::kF32,
-          "textureLoad",
+          ast::AccessControl::kReadOnly, ast::ImageFormat::kRgba8Unorm,
+          ast::TextureDimension::k2d, TextureDataType::kF32,
           [](ProgramBuilder* b) {
             return b->ExprList("texture",            // t
                                b->vec2<i32>(1, 2));  // array_index
-          },
-      },
-      {
-          ValidTextureOverload::kLoadStorageRO2dRgba8snorm,
+          }),
+      std::make_unique<TextureOverloadCase>(
+          ID::kLoadStorageRO2dRgba8snorm, sem::IntrinsicType::kTextureLoad,
           "textureLoad(t           : texture_storage_2d<rgba8snorm>,\n"
           "            coords      : vec2<i32>) -> vec4<f32>",
-          ast::AccessControl::kReadOnly,
-          ast::ImageFormat::kRgba8Snorm,
-          ast::TextureDimension::k2d,
-          TextureDataType::kF32,
-          "textureLoad",
+          ast::AccessControl::kReadOnly, ast::ImageFormat::kRgba8Snorm,
+          ast::TextureDimension::k2d, TextureDataType::kF32,
           [](ProgramBuilder* b) {
             return b->ExprList("texture",            // t
                                b->vec2<i32>(1, 2));  // array_index
-          },
-      },
-      {
-          ValidTextureOverload::kLoadStorageRO2dRgba8uint,
+          }),
+      std::make_unique<TextureOverloadCase>(
+          ID::kLoadStorageRO2dRgba8uint, sem::IntrinsicType::kTextureLoad,
           "textureLoad(t           : texture_storage_2d<rgba8uint>,\n"
           "            coords      : vec2<i32>) -> vec4<u32>",
-          ast::AccessControl::kReadOnly,
-          ast::ImageFormat::kRgba8Uint,
-          ast::TextureDimension::k2d,
-          TextureDataType::kU32,
-          "textureLoad",
+          ast::AccessControl::kReadOnly, ast::ImageFormat::kRgba8Uint,
+          ast::TextureDimension::k2d, TextureDataType::kU32,
           [](ProgramBuilder* b) {
             return b->ExprList("texture",            // t
                                b->vec2<i32>(1, 2));  // array_index
-          },
-      },
-      {
-          ValidTextureOverload::kLoadStorageRO2dRgba8sint,
+          }),
+      std::make_unique<TextureOverloadCase>(
+          ID::kLoadStorageRO2dRgba8sint, sem::IntrinsicType::kTextureLoad,
           "textureLoad(t           : texture_storage_2d<rgba8sint>,\n"
           "            coords      : vec2<i32>) -> vec4<i32>",
-          ast::AccessControl::kReadOnly,
-          ast::ImageFormat::kRgba8Sint,
-          ast::TextureDimension::k2d,
-          TextureDataType::kI32,
-          "textureLoad",
+          ast::AccessControl::kReadOnly, ast::ImageFormat::kRgba8Sint,
+          ast::TextureDimension::k2d, TextureDataType::kI32,
           [](ProgramBuilder* b) {
             return b->ExprList("texture",            // t
                                b->vec2<i32>(1, 2));  // array_index
-          },
-      },
-      {
-          ValidTextureOverload::kLoadStorageRO2dRgba16uint,
+          }),
+      std::make_unique<TextureOverloadCase>(
+          ID::kLoadStorageRO2dRgba16uint, sem::IntrinsicType::kTextureLoad,
           "textureLoad(t           : texture_storage_2d<rgba16uint>,\n"
           "            coords      : vec2<i32>) -> vec4<u32>",
-          ast::AccessControl::kReadOnly,
-          ast::ImageFormat::kRgba16Uint,
-          ast::TextureDimension::k2d,
-          TextureDataType::kU32,
-          "textureLoad",
+          ast::AccessControl::kReadOnly, ast::ImageFormat::kRgba16Uint,
+          ast::TextureDimension::k2d, TextureDataType::kU32,
           [](ProgramBuilder* b) {
             return b->ExprList("texture",            // t
                                b->vec2<i32>(1, 2));  // array_index
-          },
-      },
-      {
-          ValidTextureOverload::kLoadStorageRO2dRgba16sint,
+          }),
+      std::make_unique<TextureOverloadCase>(
+          ID::kLoadStorageRO2dRgba16sint, sem::IntrinsicType::kTextureLoad,
           "textureLoad(t           : texture_storage_2d<rgba16sint>,\n"
           "            coords      : vec2<i32>) -> vec4<i32>",
-          ast::AccessControl::kReadOnly,
-          ast::ImageFormat::kRgba16Sint,
-          ast::TextureDimension::k2d,
-          TextureDataType::kI32,
-          "textureLoad",
+          ast::AccessControl::kReadOnly, ast::ImageFormat::kRgba16Sint,
+          ast::TextureDimension::k2d, TextureDataType::kI32,
           [](ProgramBuilder* b) {
             return b->ExprList("texture",            // t
                                b->vec2<i32>(1, 2));  // array_index
-          },
-      },
-      {
-          ValidTextureOverload::kLoadStorageRO2dRgba16float,
+          }),
+      std::make_unique<TextureOverloadCase>(
+          ID::kLoadStorageRO2dRgba16float, sem::IntrinsicType::kTextureLoad,
           "textureLoad(t           : texture_storage_2d<rgba16float>,\n"
           "            coords      : vec2<i32>) -> vec4<f32>",
-          ast::AccessControl::kReadOnly,
-          ast::ImageFormat::kRgba16Float,
-          ast::TextureDimension::k2d,
-          TextureDataType::kF32,
-          "textureLoad",
+          ast::AccessControl::kReadOnly, ast::ImageFormat::kRgba16Float,
+          ast::TextureDimension::k2d, TextureDataType::kF32,
           [](ProgramBuilder* b) {
             return b->ExprList("texture",            // t
                                b->vec2<i32>(1, 2));  // array_index
-          },
-      },
-      {
-          ValidTextureOverload::kLoadStorageRO2dR32uint,
+          }),
+      std::make_unique<TextureOverloadCase>(
+          ID::kLoadStorageRO2dR32uint, sem::IntrinsicType::kTextureLoad,
           "textureLoad(t           : texture_storage_2d<r32uint>,\n"
           "            coords      : vec2<i32>) -> vec4<u32>",
-          ast::AccessControl::kReadOnly,
-          ast::ImageFormat::kR32Uint,
-          ast::TextureDimension::k2d,
-          TextureDataType::kU32,
-          "textureLoad",
+          ast::AccessControl::kReadOnly, ast::ImageFormat::kR32Uint,
+          ast::TextureDimension::k2d, TextureDataType::kU32,
           [](ProgramBuilder* b) {
             return b->ExprList("texture",            // t
                                b->vec2<i32>(1, 2));  // array_index
-          },
-      },
-      {
-          ValidTextureOverload::kLoadStorageRO2dR32sint,
+          }),
+      std::make_unique<TextureOverloadCase>(
+          ID::kLoadStorageRO2dR32sint, sem::IntrinsicType::kTextureLoad,
           "textureLoad(t           : texture_storage_2d<r32sint>,\n"
           "            coords      : vec2<i32>) -> vec4<i32>",
-          ast::AccessControl::kReadOnly,
-          ast::ImageFormat::kR32Sint,
-          ast::TextureDimension::k2d,
-          TextureDataType::kI32,
-          "textureLoad",
+          ast::AccessControl::kReadOnly, ast::ImageFormat::kR32Sint,
+          ast::TextureDimension::k2d, TextureDataType::kI32,
           [](ProgramBuilder* b) {
             return b->ExprList("texture",            // t
                                b->vec2<i32>(1, 2));  // array_index
-          },
-      },
-      {
-          ValidTextureOverload::kLoadStorageRO2dR32float,
+          }),
+      std::make_unique<TextureOverloadCase>(
+          ID::kLoadStorageRO2dR32float, sem::IntrinsicType::kTextureLoad,
           "textureLoad(t           : texture_storage_2d<r32float>,\n"
           "            coords      : vec2<i32>) -> vec4<f32>",
-          ast::AccessControl::kReadOnly,
-          ast::ImageFormat::kR32Float,
-          ast::TextureDimension::k2d,
-          TextureDataType::kF32,
-          "textureLoad",
+          ast::AccessControl::kReadOnly, ast::ImageFormat::kR32Float,
+          ast::TextureDimension::k2d, TextureDataType::kF32,
           [](ProgramBuilder* b) {
             return b->ExprList("texture",            // t
                                b->vec2<i32>(1, 2));  // array_index
-          },
-      },
-      {
-          ValidTextureOverload::kLoadStorageRO2dRg32uint,
+          }),
+      std::make_unique<TextureOverloadCase>(
+          ID::kLoadStorageRO2dRg32uint, sem::IntrinsicType::kTextureLoad,
           "textureLoad(t           : texture_storage_2d<rg32uint>,\n"
           "            coords      : vec2<i32>) -> vec4<u32>",
-          ast::AccessControl::kReadOnly,
-          ast::ImageFormat::kRg32Uint,
-          ast::TextureDimension::k2d,
-          TextureDataType::kU32,
-          "textureLoad",
+          ast::AccessControl::kReadOnly, ast::ImageFormat::kRg32Uint,
+          ast::TextureDimension::k2d, TextureDataType::kU32,
           [](ProgramBuilder* b) {
             return b->ExprList("texture",            // t
                                b->vec2<i32>(1, 2));  // array_index
-          },
-      },
-      {
-          ValidTextureOverload::kLoadStorageRO2dRg32sint,
+          }),
+      std::make_unique<TextureOverloadCase>(
+          ID::kLoadStorageRO2dRg32sint, sem::IntrinsicType::kTextureLoad,
           "textureLoad(t           : texture_storage_2d<rg32sint>,\n"
           "            coords      : vec2<i32>) -> vec4<i32>",
-          ast::AccessControl::kReadOnly,
-          ast::ImageFormat::kRg32Sint,
-          ast::TextureDimension::k2d,
-          TextureDataType::kI32,
-          "textureLoad",
+          ast::AccessControl::kReadOnly, ast::ImageFormat::kRg32Sint,
+          ast::TextureDimension::k2d, TextureDataType::kI32,
           [](ProgramBuilder* b) {
             return b->ExprList("texture",            // t
                                b->vec2<i32>(1, 2));  // array_index
-          },
-      },
-      {
-          ValidTextureOverload::kLoadStorageRO2dRg32float,
+          }),
+      std::make_unique<TextureOverloadCase>(
+          ID::kLoadStorageRO2dRg32float, sem::IntrinsicType::kTextureLoad,
           "textureLoad(t           : texture_storage_2d<rg32float>,\n"
           "            coords      : vec2<i32>) -> vec4<f32>",
-          ast::AccessControl::kReadOnly,
-          ast::ImageFormat::kRg32Float,
-          ast::TextureDimension::k2d,
-          TextureDataType::kF32,
-          "textureLoad",
+          ast::AccessControl::kReadOnly, ast::ImageFormat::kRg32Float,
+          ast::TextureDimension::k2d, TextureDataType::kF32,
           [](ProgramBuilder* b) {
             return b->ExprList("texture",            // t
                                b->vec2<i32>(1, 2));  // array_index
-          },
-      },
-      {
-          ValidTextureOverload::kLoadStorageRO2dRgba32uint,
+          }),
+      std::make_unique<TextureOverloadCase>(
+          ID::kLoadStorageRO2dRgba32uint, sem::IntrinsicType::kTextureLoad,
           "textureLoad(t           : texture_storage_2d<rgba32uint>,\n"
           "            coords      : vec2<i32>) -> vec4<u32>",
-          ast::AccessControl::kReadOnly,
-          ast::ImageFormat::kRgba32Uint,
-          ast::TextureDimension::k2d,
-          TextureDataType::kU32,
-          "textureLoad",
+          ast::AccessControl::kReadOnly, ast::ImageFormat::kRgba32Uint,
+          ast::TextureDimension::k2d, TextureDataType::kU32,
           [](ProgramBuilder* b) {
             return b->ExprList("texture",            // t
                                b->vec2<i32>(1, 2));  // array_index
-          },
-      },
-      {
-          ValidTextureOverload::kLoadStorageRO2dRgba32sint,
+          }),
+      std::make_unique<TextureOverloadCase>(
+          ID::kLoadStorageRO2dRgba32sint, sem::IntrinsicType::kTextureLoad,
           "textureLoad(t           : texture_storage_2d<rgba32sint>,\n"
           "            coords      : vec2<i32>) -> vec4<i32>",
-          ast::AccessControl::kReadOnly,
-          ast::ImageFormat::kRgba32Sint,
-          ast::TextureDimension::k2d,
-          TextureDataType::kI32,
-          "textureLoad",
+          ast::AccessControl::kReadOnly, ast::ImageFormat::kRgba32Sint,
+          ast::TextureDimension::k2d, TextureDataType::kI32,
           [](ProgramBuilder* b) {
             return b->ExprList("texture",            // t
                                b->vec2<i32>(1, 2));  // array_index
-          },
-      },
-      {
-          ValidTextureOverload::kLoadStorageRO2dRgba32float,
+          }),
+      std::make_unique<TextureOverloadCase>(
+          ID::kLoadStorageRO2dRgba32float, sem::IntrinsicType::kTextureLoad,
           "textureLoad(t           : texture_storage_2d<rgba32float>,\n"
           "            coords      : vec2<i32>) -> vec4<f32>",
-          ast::AccessControl::kReadOnly,
-          ast::ImageFormat::kRgba32Float,
-          ast::TextureDimension::k2d,
-          TextureDataType::kF32,
-          "textureLoad",
+          ast::AccessControl::kReadOnly, ast::ImageFormat::kRgba32Float,
+          ast::TextureDimension::k2d, TextureDataType::kF32,
           [](ProgramBuilder* b) {
             return b->ExprList("texture",            // t
                                b->vec2<i32>(1, 2));  // array_index
-          },
-      },
-      {
-          ValidTextureOverload::kLoadStorageRO2dArrayRgba32float,
+          }),
+      std::make_unique<TextureOverloadCase>(
+          ID::kLoadStorageRO2dArrayRgba32float,
+          sem::IntrinsicType::kTextureLoad,
           "textureLoad(t           : "
           "texture_storage_2d_array<rgba32float>,\n"
           "            coords      : vec2<i32>,\n"
           "            array_index : i32) -> vec4<f32>",
-          ast::AccessControl::kReadOnly,
-          ast::ImageFormat::kRgba32Float,
-          ast::TextureDimension::k2dArray,
-          TextureDataType::kF32,
-          "textureLoad",
+          ast::AccessControl::kReadOnly, ast::ImageFormat::kRgba32Float,
+          ast::TextureDimension::k2dArray, TextureDataType::kF32,
           [](ProgramBuilder* b) {
             return b->ExprList("texture",           // t
                                b->vec2<i32>(1, 2),  // coords
                                3);                  // array_index
-          },
-      },
-      {
-          ValidTextureOverload::kLoadStorageRO3dRgba32float,
+          }),
+      std::make_unique<TextureOverloadCase>(
+          ID::kLoadStorageRO3dRgba32float, sem::IntrinsicType::kTextureLoad,
           "textureLoad(t      : texture_storage_3d<rgba32float>,\n"
           "            coords : vec3<i32>) -> vec4<f32>",
-          ast::AccessControl::kReadOnly,
-          ast::ImageFormat::kRgba32Float,
-          ast::TextureDimension::k3d,
-          TextureDataType::kF32,
-          "textureLoad",
+          ast::AccessControl::kReadOnly, ast::ImageFormat::kRgba32Float,
+          ast::TextureDimension::k3d, TextureDataType::kF32,
           [](ProgramBuilder* b) {
             return b->ExprList("texture",               // t
                                b->vec3<i32>(1, 2, 3));  // coords
-          },
-      },
-      {
-          ValidTextureOverload::kStoreWO1dRgba32float,
+          }),
+      std::make_unique<TextureOverloadCase>(
+          ID::kStoreWO1dRgba32float, sem::IntrinsicType::kTextureStore,
           "textureStore(t      : texture_storage_1d<rgba32float>,\n"
           "             coords : i32,\n"
           "             value  : vec4<T>)",
-          ast::AccessControl::kWriteOnly,
-          ast::ImageFormat::kRgba32Float,
-          ast::TextureDimension::k1d,
-          TextureDataType::kF32,
-          "textureStore",
+          ast::AccessControl::kWriteOnly, ast::ImageFormat::kRgba32Float,
+          ast::TextureDimension::k1d, TextureDataType::kF32,
           [](ProgramBuilder* b) {
             return b->ExprList("texture",                          // t
                                1,                                  // coords
                                b->vec4<f32>(2.f, 3.f, 4.f, 5.f));  // value
-          },
-      },
-      {
-          ValidTextureOverload::kStoreWO2dRgba32float,
+          }),
+      std::make_unique<TextureOverloadCase>(
+          ID::kStoreWO2dRgba32float, sem::IntrinsicType::kTextureStore,
           "textureStore(t      : texture_storage_2d<rgba32float>,\n"
           "             coords : vec2<i32>,\n"
           "             value  : vec4<T>)",
-          ast::AccessControl::kWriteOnly,
-          ast::ImageFormat::kRgba32Float,
-          ast::TextureDimension::k2d,
-          TextureDataType::kF32,
-          "textureStore",
+          ast::AccessControl::kWriteOnly, ast::ImageFormat::kRgba32Float,
+          ast::TextureDimension::k2d, TextureDataType::kF32,
           [](ProgramBuilder* b) {
             return b->ExprList("texture",                          // t
                                b->vec2<i32>(1, 2),                 // coords
                                b->vec4<f32>(3.f, 4.f, 5.f, 6.f));  // value
-          },
-      },
-      {
-          ValidTextureOverload::kStoreWO2dArrayRgba32float,
+          }),
+      std::make_unique<TextureOverloadCase>(
+          ID::kStoreWO2dArrayRgba32float, sem::IntrinsicType::kTextureStore,
           "textureStore(t           : texture_storage_2d_array<rgba32float>,\n"
           "             coords      : vec2<i32>,\n"
           "             array_index : i32,\n"
           "             value       : vec4<T>)",
-          ast::AccessControl::kWriteOnly,
-          ast::ImageFormat::kRgba32Float,
-          ast::TextureDimension::k2dArray,
-          TextureDataType::kF32,
-          "textureStore",
+          ast::AccessControl::kWriteOnly, ast::ImageFormat::kRgba32Float,
+          ast::TextureDimension::k2dArray, TextureDataType::kF32,
           [](ProgramBuilder* b) {
             return b->ExprList("texture",           // t
                                b->vec2<i32>(1, 2),  // coords
                                3,                   // array_index
                                b->vec4<f32>(4.f, 5.f, 6.f, 7.f));  // value
-          },
-      },
-      {
-          ValidTextureOverload::kStoreWO3dRgba32float,
+          }),
+      std::make_unique<TextureOverloadCase>(
+          ID::kStoreWO3dRgba32float, sem::IntrinsicType::kTextureStore,
           "textureStore(t      : texture_storage_3d<rgba32float>,\n"
           "             coords : vec3<i32>,\n"
           "             value  : vec4<T>)",
-          ast::AccessControl::kWriteOnly,
-          ast::ImageFormat::kRgba32Float,
-          ast::TextureDimension::k3d,
-          TextureDataType::kF32,
-          "textureStore",
+          ast::AccessControl::kWriteOnly, ast::ImageFormat::kRgba32Float,
+          ast::TextureDimension::k3d, TextureDataType::kF32,
           [](ProgramBuilder* b) {
             return b->ExprList("texture",                          // t
                                b->vec3<i32>(1, 2, 3),              // coords
                                b->vec4<f32>(4.f, 5.f, 6.f, 7.f));  // value
-          },
-      },
+          }),
   };
-}
+}  // namespace test
 
 }  // namespace test
 }  // namespace intrinsic

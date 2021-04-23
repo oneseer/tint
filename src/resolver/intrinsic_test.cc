@@ -1658,19 +1658,10 @@ TEST_F(ResolverIntrinsicTest, Determinant_NotMatrix) {
             "1 candidate function:\n"
             "  determinant(matNxN<f32>) -> f32\n");
 }
-
-using ResolverIntrinsicTest_Texture =
-    ResolverTestWithParam<ast::intrinsic::test::TextureOverloadCase>;
-
-INSTANTIATE_TEST_SUITE_P(
-    ResolverTest,
-    ResolverIntrinsicTest_Texture,
-    testing::ValuesIn(ast::intrinsic::test::TextureOverloadCase::ValidCases()));
-
-std::string to_str(const std::string& function,
+std::string to_str(const sem::IntrinsicType& intrinsic,
                    const sem::ParameterList& params) {
   std::stringstream out;
-  out << function << "(";
+  out << sem::str(intrinsic) << "(";
   bool first = true;
   for (auto& param : params) {
     if (!first) {
@@ -1683,287 +1674,301 @@ std::string to_str(const std::string& function,
   return out.str();
 }
 
-const char* expected_texture_overload(
-    ast::intrinsic::test::ValidTextureOverload overload) {
-  using ValidTextureOverload = ast::intrinsic::test::ValidTextureOverload;
+const char* expected_texture_overload(ast::intrinsic::test::Case::ID overload) {
+  using ID = ast::intrinsic::test::ID;
   switch (overload) {
-    case ValidTextureOverload::kDimensions1d:
-    case ValidTextureOverload::kDimensions2d:
-    case ValidTextureOverload::kDimensions2dArray:
-    case ValidTextureOverload::kDimensions3d:
-    case ValidTextureOverload::kDimensionsCube:
-    case ValidTextureOverload::kDimensionsCubeArray:
-    case ValidTextureOverload::kDimensionsMultisampled2d:
-    case ValidTextureOverload::kDimensionsDepth2d:
-    case ValidTextureOverload::kDimensionsDepth2dArray:
-    case ValidTextureOverload::kDimensionsDepthCube:
-    case ValidTextureOverload::kDimensionsDepthCubeArray:
-    case ValidTextureOverload::kDimensionsStorageRO1d:
-    case ValidTextureOverload::kDimensionsStorageRO2d:
-    case ValidTextureOverload::kDimensionsStorageRO2dArray:
-    case ValidTextureOverload::kDimensionsStorageRO3d:
-    case ValidTextureOverload::kDimensionsStorageWO1d:
-    case ValidTextureOverload::kDimensionsStorageWO2d:
-    case ValidTextureOverload::kDimensionsStorageWO2dArray:
-    case ValidTextureOverload::kDimensionsStorageWO3d:
+    case ID::kDimensions1d:
+    case ID::kDimensions2d:
+    case ID::kDimensions2dArray:
+    case ID::kDimensions3d:
+    case ID::kDimensionsCube:
+    case ID::kDimensionsCubeArray:
+    case ID::kDimensionsMultisampled2d:
+    case ID::kDimensionsDepth2d:
+    case ID::kDimensionsDepth2dArray:
+    case ID::kDimensionsDepthCube:
+    case ID::kDimensionsDepthCubeArray:
+    case ID::kDimensionsStorageRO1d:
+    case ID::kDimensionsStorageRO2d:
+    case ID::kDimensionsStorageRO2dArray:
+    case ID::kDimensionsStorageRO3d:
+    case ID::kDimensionsStorageWO1d:
+    case ID::kDimensionsStorageWO2d:
+    case ID::kDimensionsStorageWO2dArray:
+    case ID::kDimensionsStorageWO3d:
       return R"(textureDimensions(texture))";
-    case ValidTextureOverload::kNumLayers2dArray:
-    case ValidTextureOverload::kNumLayersCubeArray:
-    case ValidTextureOverload::kNumLayersDepth2dArray:
-    case ValidTextureOverload::kNumLayersDepthCubeArray:
-    case ValidTextureOverload::kNumLayersStorageWO2dArray:
+    case ID::kNumLayers2dArray:
+    case ID::kNumLayersCubeArray:
+    case ID::kNumLayersDepth2dArray:
+    case ID::kNumLayersDepthCubeArray:
+    case ID::kNumLayersStorageWO2dArray:
       return R"(textureNumLayers(texture))";
-    case ValidTextureOverload::kNumLevels2d:
-    case ValidTextureOverload::kNumLevels2dArray:
-    case ValidTextureOverload::kNumLevels3d:
-    case ValidTextureOverload::kNumLevelsCube:
-    case ValidTextureOverload::kNumLevelsCubeArray:
-    case ValidTextureOverload::kNumLevelsDepth2d:
-    case ValidTextureOverload::kNumLevelsDepth2dArray:
-    case ValidTextureOverload::kNumLevelsDepthCube:
-    case ValidTextureOverload::kNumLevelsDepthCubeArray:
+    case ID::kNumLevels2d:
+    case ID::kNumLevels2dArray:
+    case ID::kNumLevels3d:
+    case ID::kNumLevelsCube:
+    case ID::kNumLevelsCubeArray:
+    case ID::kNumLevelsDepth2d:
+    case ID::kNumLevelsDepth2dArray:
+    case ID::kNumLevelsDepthCube:
+    case ID::kNumLevelsDepthCubeArray:
       return R"(textureNumLevels(texture))";
-    case ValidTextureOverload::kNumSamplesMultisampled2d:
+    case ID::kNumSamplesMultisampled2d:
       return R"(textureNumSamples(texture))";
-    case ValidTextureOverload::kDimensions2dLevel:
-    case ValidTextureOverload::kDimensions2dArrayLevel:
-    case ValidTextureOverload::kDimensions3dLevel:
-    case ValidTextureOverload::kDimensionsCubeLevel:
-    case ValidTextureOverload::kDimensionsCubeArrayLevel:
-    case ValidTextureOverload::kDimensionsDepth2dLevel:
-    case ValidTextureOverload::kDimensionsDepth2dArrayLevel:
-    case ValidTextureOverload::kDimensionsDepthCubeLevel:
-    case ValidTextureOverload::kDimensionsDepthCubeArrayLevel:
+    case ID::kDimensions2dLevel:
+    case ID::kDimensions2dArrayLevel:
+    case ID::kDimensions3dLevel:
+    case ID::kDimensionsCubeLevel:
+    case ID::kDimensionsCubeArrayLevel:
+    case ID::kDimensionsDepth2dLevel:
+    case ID::kDimensionsDepth2dArrayLevel:
+    case ID::kDimensionsDepthCubeLevel:
+    case ID::kDimensionsDepthCubeArrayLevel:
       return R"(textureDimensions(texture, level))";
-    case ValidTextureOverload::kSample1dF32:
+    case ID::kSample1dF32:
       return R"(textureSample(texture, sampler, coords))";
-    case ValidTextureOverload::kSample2dF32:
+    case ID::kSample2dF32:
       return R"(textureSample(texture, sampler, coords))";
-    case ValidTextureOverload::kSample2dOffsetF32:
+    case ID::kSample2dOffsetF32:
       return R"(textureSample(texture, sampler, coords, offset))";
-    case ValidTextureOverload::kSample2dArrayF32:
+    case ID::kSample2dArrayF32:
       return R"(textureSample(texture, sampler, coords, array_index))";
-    case ValidTextureOverload::kSample2dArrayOffsetF32:
+    case ID::kSample2dArrayOffsetF32:
       return R"(textureSample(texture, sampler, coords, array_index, offset))";
-    case ValidTextureOverload::kSample3dF32:
+    case ID::kSample3dF32:
       return R"(textureSample(texture, sampler, coords))";
-    case ValidTextureOverload::kSample3dOffsetF32:
+    case ID::kSample3dOffsetF32:
       return R"(textureSample(texture, sampler, coords, offset))";
-    case ValidTextureOverload::kSampleCubeF32:
+    case ID::kSampleCubeF32:
       return R"(textureSample(texture, sampler, coords))";
-    case ValidTextureOverload::kSampleCubeArrayF32:
+    case ID::kSampleCubeArrayF32:
       return R"(textureSample(texture, sampler, coords, array_index))";
-    case ValidTextureOverload::kSampleDepth2dF32:
+    case ID::kSampleDepth2dF32:
       return R"(textureSample(texture, sampler, coords))";
-    case ValidTextureOverload::kSampleDepth2dOffsetF32:
+    case ID::kSampleDepth2dOffsetF32:
       return R"(textureSample(texture, sampler, coords, offset))";
-    case ValidTextureOverload::kSampleDepth2dArrayF32:
+    case ID::kSampleDepth2dArrayF32:
       return R"(textureSample(texture, sampler, coords, array_index))";
-    case ValidTextureOverload::kSampleDepth2dArrayOffsetF32:
+    case ID::kSampleDepth2dArrayOffsetF32:
       return R"(textureSample(texture, sampler, coords, array_index, offset))";
-    case ValidTextureOverload::kSampleDepthCubeF32:
+    case ID::kSampleDepthCubeF32:
       return R"(textureSample(texture, sampler, coords))";
-    case ValidTextureOverload::kSampleDepthCubeArrayF32:
+    case ID::kSampleDepthCubeArrayF32:
       return R"(textureSample(texture, sampler, coords, array_index))";
-    case ValidTextureOverload::kSampleBias2dF32:
+    case ID::kSampleBias2dF32:
       return R"(textureSampleBias(texture, sampler, coords, bias))";
-    case ValidTextureOverload::kSampleBias2dOffsetF32:
+    case ID::kSampleBias2dOffsetF32:
       return R"(textureSampleBias(texture, sampler, coords, bias, offset))";
-    case ValidTextureOverload::kSampleBias2dArrayF32:
+    case ID::kSampleBias2dArrayF32:
       return R"(textureSampleBias(texture, sampler, coords, array_index, bias))";
-    case ValidTextureOverload::kSampleBias2dArrayOffsetF32:
+    case ID::kSampleBias2dArrayOffsetF32:
       return R"(textureSampleBias(texture, sampler, coords, array_index, bias, offset))";
-    case ValidTextureOverload::kSampleBias3dF32:
+    case ID::kSampleBias3dF32:
       return R"(textureSampleBias(texture, sampler, coords, bias))";
-    case ValidTextureOverload::kSampleBias3dOffsetF32:
+    case ID::kSampleBias3dOffsetF32:
       return R"(textureSampleBias(texture, sampler, coords, bias, offset))";
-    case ValidTextureOverload::kSampleBiasCubeF32:
+    case ID::kSampleBiasCubeF32:
       return R"(textureSampleBias(texture, sampler, coords, bias))";
-    case ValidTextureOverload::kSampleBiasCubeArrayF32:
+    case ID::kSampleBiasCubeArrayF32:
       return R"(textureSampleBias(texture, sampler, coords, array_index, bias))";
-    case ValidTextureOverload::kSampleLevel2dF32:
+    case ID::kSampleLevel2dF32:
       return R"(textureSampleLevel(texture, sampler, coords, level))";
-    case ValidTextureOverload::kSampleLevel2dOffsetF32:
+    case ID::kSampleLevel2dOffsetF32:
       return R"(textureSampleLevel(texture, sampler, coords, level, offset))";
-    case ValidTextureOverload::kSampleLevel2dArrayF32:
+    case ID::kSampleLevel2dArrayF32:
       return R"(textureSampleLevel(texture, sampler, coords, array_index, level))";
-    case ValidTextureOverload::kSampleLevel2dArrayOffsetF32:
+    case ID::kSampleLevel2dArrayOffsetF32:
       return R"(textureSampleLevel(texture, sampler, coords, array_index, level, offset))";
-    case ValidTextureOverload::kSampleLevel3dF32:
+    case ID::kSampleLevel3dF32:
       return R"(textureSampleLevel(texture, sampler, coords, level))";
-    case ValidTextureOverload::kSampleLevel3dOffsetF32:
+    case ID::kSampleLevel3dOffsetF32:
       return R"(textureSampleLevel(texture, sampler, coords, level, offset))";
-    case ValidTextureOverload::kSampleLevelCubeF32:
+    case ID::kSampleLevelCubeF32:
       return R"(textureSampleLevel(texture, sampler, coords, level))";
-    case ValidTextureOverload::kSampleLevelCubeArrayF32:
+    case ID::kSampleLevelCubeArrayF32:
       return R"(textureSampleLevel(texture, sampler, coords, array_index, level))";
-    case ValidTextureOverload::kSampleLevelDepth2dF32:
+    case ID::kSampleLevelDepth2dF32:
       return R"(textureSampleLevel(texture, sampler, coords, level))";
-    case ValidTextureOverload::kSampleLevelDepth2dOffsetF32:
+    case ID::kSampleLevelDepth2dOffsetF32:
       return R"(textureSampleLevel(texture, sampler, coords, level, offset))";
-    case ValidTextureOverload::kSampleLevelDepth2dArrayF32:
+    case ID::kSampleLevelDepth2dArrayF32:
       return R"(textureSampleLevel(texture, sampler, coords, array_index, level))";
-    case ValidTextureOverload::kSampleLevelDepth2dArrayOffsetF32:
+    case ID::kSampleLevelDepth2dArrayOffsetF32:
       return R"(textureSampleLevel(texture, sampler, coords, array_index, level, offset))";
-    case ValidTextureOverload::kSampleLevelDepthCubeF32:
+    case ID::kSampleLevelDepthCubeF32:
       return R"(textureSampleLevel(texture, sampler, coords, level))";
-    case ValidTextureOverload::kSampleLevelDepthCubeArrayF32:
+    case ID::kSampleLevelDepthCubeArrayF32:
       return R"(textureSampleLevel(texture, sampler, coords, array_index, level))";
-    case ValidTextureOverload::kSampleGrad2dF32:
+    case ID::kSampleGrad2dF32:
       return R"(textureSampleGrad(texture, sampler, coords, ddx, ddy))";
-    case ValidTextureOverload::kSampleGrad2dOffsetF32:
+    case ID::kSampleGrad2dOffsetF32:
       return R"(textureSampleGrad(texture, sampler, coords, ddx, ddy, offset))";
-    case ValidTextureOverload::kSampleGrad2dArrayF32:
+    case ID::kSampleGrad2dArrayF32:
       return R"(textureSampleGrad(texture, sampler, coords, array_index, ddx, ddy))";
-    case ValidTextureOverload::kSampleGrad2dArrayOffsetF32:
+    case ID::kSampleGrad2dArrayOffsetF32:
       return R"(textureSampleGrad(texture, sampler, coords, array_index, ddx, ddy, offset))";
-    case ValidTextureOverload::kSampleGrad3dF32:
+    case ID::kSampleGrad3dF32:
       return R"(textureSampleGrad(texture, sampler, coords, ddx, ddy))";
-    case ValidTextureOverload::kSampleGrad3dOffsetF32:
+    case ID::kSampleGrad3dOffsetF32:
       return R"(textureSampleGrad(texture, sampler, coords, ddx, ddy, offset))";
-    case ValidTextureOverload::kSampleGradCubeF32:
+    case ID::kSampleGradCubeF32:
       return R"(textureSampleGrad(texture, sampler, coords, ddx, ddy))";
-    case ValidTextureOverload::kSampleGradCubeArrayF32:
+    case ID::kSampleGradCubeArrayF32:
       return R"(textureSampleGrad(texture, sampler, coords, array_index, ddx, ddy))";
-    case ValidTextureOverload::kSampleCompareDepth2dF32:
+    case ID::kSampleCompareDepth2dF32:
       return R"(textureSampleCompare(texture, sampler, coords, depth_ref))";
-    case ValidTextureOverload::kSampleCompareDepth2dOffsetF32:
+    case ID::kSampleCompareDepth2dOffsetF32:
       return R"(textureSampleCompare(texture, sampler, coords, depth_ref, offset))";
-    case ValidTextureOverload::kSampleCompareDepth2dArrayF32:
+    case ID::kSampleCompareDepth2dArrayF32:
       return R"(textureSampleCompare(texture, sampler, coords, array_index, depth_ref))";
-    case ValidTextureOverload::kSampleCompareDepth2dArrayOffsetF32:
+    case ID::kSampleCompareDepth2dArrayOffsetF32:
       return R"(textureSampleCompare(texture, sampler, coords, array_index, depth_ref, offset))";
-    case ValidTextureOverload::kSampleCompareDepthCubeF32:
+    case ID::kSampleCompareDepthCubeF32:
       return R"(textureSampleCompare(texture, sampler, coords, depth_ref))";
-    case ValidTextureOverload::kSampleCompareDepthCubeArrayF32:
+    case ID::kSampleCompareDepthCubeArrayF32:
       return R"(textureSampleCompare(texture, sampler, coords, array_index, depth_ref))";
-    case ValidTextureOverload::kLoad1dLevelF32:
+    case ID::kLoad1dLevelF32:
       return R"(textureLoad(texture, coords, level))";
-    case ValidTextureOverload::kLoad1dLevelU32:
+    case ID::kLoad1dLevelU32:
       return R"(textureLoad(texture, coords, level))";
-    case ValidTextureOverload::kLoad1dLevelI32:
+    case ID::kLoad1dLevelI32:
       return R"(textureLoad(texture, coords, level))";
-    case ValidTextureOverload::kLoad2dLevelF32:
+    case ID::kLoad2dLevelF32:
       return R"(textureLoad(texture, coords, level))";
-    case ValidTextureOverload::kLoad2dLevelU32:
+    case ID::kLoad2dLevelU32:
       return R"(textureLoad(texture, coords, level))";
-    case ValidTextureOverload::kLoad2dLevelI32:
+    case ID::kLoad2dLevelI32:
       return R"(textureLoad(texture, coords, level))";
-    case ValidTextureOverload::kLoad2dArrayLevelF32:
+    case ID::kLoad2dArrayLevelF32:
       return R"(textureLoad(texture, coords, array_index, level))";
-    case ValidTextureOverload::kLoad2dArrayLevelU32:
+    case ID::kLoad2dArrayLevelU32:
       return R"(textureLoad(texture, coords, array_index, level))";
-    case ValidTextureOverload::kLoad2dArrayLevelI32:
+    case ID::kLoad2dArrayLevelI32:
       return R"(textureLoad(texture, coords, array_index, level))";
-    case ValidTextureOverload::kLoad3dLevelF32:
+    case ID::kLoad3dLevelF32:
       return R"(textureLoad(texture, coords, level))";
-    case ValidTextureOverload::kLoad3dLevelU32:
+    case ID::kLoad3dLevelU32:
       return R"(textureLoad(texture, coords, level))";
-    case ValidTextureOverload::kLoad3dLevelI32:
+    case ID::kLoad3dLevelI32:
       return R"(textureLoad(texture, coords, level))";
-    case ValidTextureOverload::kLoadMultisampled2dF32:
+    case ID::kLoadMultisampled2dF32:
       return R"(textureLoad(texture, coords, sample_index))";
-    case ValidTextureOverload::kLoadMultisampled2dU32:
+    case ID::kLoadMultisampled2dU32:
       return R"(textureLoad(texture, coords, sample_index))";
-    case ValidTextureOverload::kLoadMultisampled2dI32:
+    case ID::kLoadMultisampled2dI32:
       return R"(textureLoad(texture, coords, sample_index))";
-    case ValidTextureOverload::kLoadDepth2dLevelF32:
+    case ID::kLoadDepth2dLevelF32:
       return R"(textureLoad(texture, coords, level))";
-    case ValidTextureOverload::kLoadDepth2dArrayLevelF32:
+    case ID::kLoadDepth2dArrayLevelF32:
       return R"(textureLoad(texture, coords, array_index, level))";
-    case ValidTextureOverload::kLoadStorageRO1dRgba32float:
+    case ID::kLoadStorageRO1dRgba32float:
       return R"(textureLoad(texture, coords))";
-    case ValidTextureOverload::kLoadStorageRO2dRgba8unorm:
-    case ValidTextureOverload::kLoadStorageRO2dRgba8snorm:
-    case ValidTextureOverload::kLoadStorageRO2dRgba8uint:
-    case ValidTextureOverload::kLoadStorageRO2dRgba8sint:
-    case ValidTextureOverload::kLoadStorageRO2dRgba16uint:
-    case ValidTextureOverload::kLoadStorageRO2dRgba16sint:
-    case ValidTextureOverload::kLoadStorageRO2dRgba16float:
-    case ValidTextureOverload::kLoadStorageRO2dR32uint:
-    case ValidTextureOverload::kLoadStorageRO2dR32sint:
-    case ValidTextureOverload::kLoadStorageRO2dR32float:
-    case ValidTextureOverload::kLoadStorageRO2dRg32uint:
-    case ValidTextureOverload::kLoadStorageRO2dRg32sint:
-    case ValidTextureOverload::kLoadStorageRO2dRg32float:
-    case ValidTextureOverload::kLoadStorageRO2dRgba32uint:
-    case ValidTextureOverload::kLoadStorageRO2dRgba32sint:
-    case ValidTextureOverload::kLoadStorageRO2dRgba32float:
+    case ID::kLoadStorageRO2dRgba8unorm:
+    case ID::kLoadStorageRO2dRgba8snorm:
+    case ID::kLoadStorageRO2dRgba8uint:
+    case ID::kLoadStorageRO2dRgba8sint:
+    case ID::kLoadStorageRO2dRgba16uint:
+    case ID::kLoadStorageRO2dRgba16sint:
+    case ID::kLoadStorageRO2dRgba16float:
+    case ID::kLoadStorageRO2dR32uint:
+    case ID::kLoadStorageRO2dR32sint:
+    case ID::kLoadStorageRO2dR32float:
+    case ID::kLoadStorageRO2dRg32uint:
+    case ID::kLoadStorageRO2dRg32sint:
+    case ID::kLoadStorageRO2dRg32float:
+    case ID::kLoadStorageRO2dRgba32uint:
+    case ID::kLoadStorageRO2dRgba32sint:
+    case ID::kLoadStorageRO2dRgba32float:
       return R"(textureLoad(texture, coords))";
-    case ValidTextureOverload::kLoadStorageRO2dArrayRgba32float:
+    case ID::kLoadStorageRO2dArrayRgba32float:
       return R"(textureLoad(texture, coords, array_index))";
-    case ValidTextureOverload::kLoadStorageRO3dRgba32float:
+    case ID::kLoadStorageRO3dRgba32float:
       return R"(textureLoad(texture, coords))";
-    case ValidTextureOverload::kStoreWO1dRgba32float:
+    case ID::kStoreWO1dRgba32float:
       return R"(textureStore(texture, coords, value))";
-    case ValidTextureOverload::kStoreWO2dRgba32float:
+    case ID::kStoreWO2dRgba32float:
       return R"(textureStore(texture, coords, value))";
-    case ValidTextureOverload::kStoreWO2dArrayRgba32float:
+    case ID::kStoreWO2dArrayRgba32float:
       return R"(textureStore(texture, coords, array_index, value))";
-    case ValidTextureOverload::kStoreWO3dRgba32float:
+    case ID::kStoreWO3dRgba32float:
       return R"(textureStore(texture, coords, value))";
   }
   return "<unmatched texture overload>";
 }
 
-TEST_P(ResolverIntrinsicTest_Texture, Call) {
-  auto param = GetParam();
+using ResolverIntrinsicTest_Texture =
+    ResolverTestWithParam<std::unique_ptr<ast::intrinsic::test::Case>>;
 
-  auto built = param.build(this);
+TEST_P(ResolverIntrinsicTest_Texture, Call) {
+  auto& param = GetParam();
+
+  auto built = param->build(this);
   auto* call = built.call;
 
   ASSERT_TRUE(r()->Resolve()) << r()->error();
 
-  if (std::string(param.function) == "textureDimensions") {
-    switch (param.texture_dimension) {
-      default:
-        FAIL() << "invalid texture dimensions: " << param.texture_dimension;
-      case ast::TextureDimension::k1d:
-        EXPECT_EQ(TypeOf(call)->type_name(), ty.i32()->type_name());
-        break;
-      case ast::TextureDimension::k2d:
-      case ast::TextureDimension::k2dArray:
-        EXPECT_EQ(TypeOf(call)->type_name(), ty.vec2<i32>()->type_name());
-        break;
-      case ast::TextureDimension::k3d:
-      case ast::TextureDimension::kCube:
-      case ast::TextureDimension::kCubeArray:
-        EXPECT_EQ(TypeOf(call)->type_name(), ty.vec3<i32>()->type_name());
-        break;
-    }
-  } else if (std::string(param.function) == "textureNumLayers") {
-    EXPECT_EQ(TypeOf(call), ty.i32());
-  } else if (std::string(param.function) == "textureNumLevels") {
-    EXPECT_EQ(TypeOf(call), ty.i32());
-  } else if (std::string(param.function) == "textureNumSamples") {
-    EXPECT_EQ(TypeOf(call), ty.i32());
-  } else if (std::string(param.function) == "textureStore") {
-    EXPECT_EQ(TypeOf(call), ty.void_());
-  } else {
-    switch (param.texture_kind) {
-      case ast::intrinsic::test::TextureKind::kRegular:
-      case ast::intrinsic::test::TextureKind::kMultisampled:
-      case ast::intrinsic::test::TextureKind::kStorage: {
-        auto* vec = TypeOf(call)->As<sem::Vector>();
-        ASSERT_NE(vec, nullptr);
-        switch (param.texture_data_type) {
-          case ast::intrinsic::test::TextureDataType::kF32:
-            EXPECT_TRUE(vec->type()->Is<sem::F32>());
-            break;
-          case ast::intrinsic::test::TextureDataType::kU32:
-            EXPECT_TRUE(vec->type()->Is<sem::U32>());
-            break;
-          case ast::intrinsic::test::TextureDataType::kI32:
-            EXPECT_TRUE(vec->type()->Is<sem::I32>());
-            break;
+  switch (param.intrinsic) {
+    case sem::IntrinsicType::kTextureDimensions:
+      switch (param.texture_dimension) {
+        default:
+          FAIL() << "invalid texture dimensions: " << param.texture_dimension;
+        case ast::TextureDimension::k1d:
+          EXPECT_EQ(TypeOf(call)->type_name(), ty.i32()->type_name());
+          break;
+        case ast::TextureDimension::k2d:
+        case ast::TextureDimension::k2dArray:
+          EXPECT_EQ(TypeOf(call)->type_name(), ty.vec2<i32>()->type_name());
+          break;
+        case ast::TextureDimension::k3d:
+        case ast::TextureDimension::kCube:
+        case ast::TextureDimension::kCubeArray:
+          EXPECT_EQ(TypeOf(call)->type_name(), ty.vec3<i32>()->type_name());
+          break;
+      }
+      break;
+
+    case sem::IntrinsicType::kTextureNumLayers:
+      EXPECT_EQ(TypeOf(call), ty.i32());
+      break;
+
+    case sem::IntrinsicType::kTextureNumLevels:
+      EXPECT_EQ(TypeOf(call), ty.i32());
+      break;
+
+    case sem::IntrinsicType::kTextureNumSamples:
+      EXPECT_EQ(TypeOf(call), ty.i32());
+      break;
+
+    case sem::IntrinsicType::kTextureStore:
+      EXPECT_EQ(TypeOf(call), ty.void_());
+      break;
+
+    default:
+      switch (param.texture_kind) {
+        case ast::intrinsic::test::TextureKind::kRegular:
+        case ast::intrinsic::test::TextureKind::kMultisampled:
+        case ast::intrinsic::test::TextureKind::kStorage: {
+          auto* vec = TypeOf(call)->As<sem::Vector>();
+          ASSERT_NE(vec, nullptr);
+          switch (param.texture_data_type) {
+            case ast::intrinsic::test::TextureDataType::kF32:
+              EXPECT_TRUE(vec->type()->Is<sem::F32>());
+              break;
+            case ast::intrinsic::test::TextureDataType::kU32:
+              EXPECT_TRUE(vec->type()->Is<sem::U32>());
+              break;
+            case ast::intrinsic::test::TextureDataType::kI32:
+              EXPECT_TRUE(vec->type()->Is<sem::I32>());
+              break;
+          }
+          break;
         }
-        break;
+        case ast::intrinsic::test::TextureKind::kDepth: {
+          EXPECT_EQ(TypeOf(call), ty.f32());
+          break;
+        }
       }
-      case ast::intrinsic::test::TextureKind::kDepth: {
-        EXPECT_EQ(TypeOf(call), ty.f32());
-        break;
-      }
-    }
+      break;
   }
 
   auto* call_sem = Sem().Get(call);
@@ -1971,10 +1976,15 @@ TEST_P(ResolverIntrinsicTest_Texture, Call) {
   auto* target = call_sem->Target();
   ASSERT_NE(target, nullptr);
 
-  auto got = resolver::to_str(param.function, target->Parameters());
+  auto got = resolver::to_str(param.intrinsic, target->Parameters());
   auto* expected = expected_texture_overload(param.overload);
   EXPECT_EQ(got, expected);
 }
+
+INSTANTIATE_TEST_SUITE_P(
+    ResolverTest,
+    ResolverIntrinsicTest_Texture,
+    testing::ValuesIn(ast::intrinsic::test::Case::ValidCases()));
 
 }  // namespace
 }  // namespace resolver
