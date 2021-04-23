@@ -489,11 +489,10 @@ struct State {
             ctx.Clone(member->symbol()), ctx.Clone(member->type()),
             ctx.Clone(member->decorations())));
       }
-      auto new_struct =
-          ctx.dst->Structure(ctx.dst->Symbols().New(), new_members);
+      auto new_struct = ctx.dst->Structure(ctx.dst->Sym(), new_members);
 
       // Create a new function parameter with this struct.
-      auto* new_param = ctx.dst->Param(ctx.dst->Symbols().New(), new_struct);
+      auto* new_param = ctx.dst->Param(ctx.dst->Sym(), new_struct);
       new_function_parameters.push_back(new_param);
 
       // Copy values from the new parameter to the function-scope variable.
