@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9957b22_ae1b8101",
+        "filename": "src/ast/type_name.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-23T08:33:03Z",
+      "side": 1,
+      "message": "This should be a Symbol.",
+      "range": {
+        "startLine": 53,
+        "startChar": 2,
+        "endLine": 53,
+        "endChar": 13
+      },
+      "revId": "d502d70f64ad37a09c4293b7cd735b0865b98d3b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5004f34_23ccb2ab",
+        "filename": "src/ast/variable.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-23T08:33:03Z",
+      "side": 1,
+      "message": "/tmp/tint-src/src/ast/variable.h:98:14: error: parameter \u0027declared_type\u0027 not found in the function declaration [-Werror,-Wdocumentation]\n  /// @param declared_type the declared variable type\n             ^~~~~~~~~~~~~\n/tmp/tint-src/src/ast/variable.h:98:14: note: did you mean \u0027type\u0027?\n  /// @param declared_type the declared variable type\n             ^~~~~~~~~~~~~\n             type\n1 error generated.",
+      "range": {
+        "startLine": 118,
+        "startChar": 0,
+        "endLine": 120,
+        "endChar": 80
+      },
+      "revId": "d502d70f64ad37a09c4293b7cd735b0865b98d3b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7773414a_52b261cb",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 572,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-23T08:33:03Z",
+      "side": 1,
+      "message": "you could just use the new builder functions: builder_.ty.sampled_texture(dim.value, subtype.value). I didn\u0027t fix these up when I did my refactoring as I didn\u0027t want to cause unnecessary conflicts with your changes.\n\nYou should also add a Source for the AST node, or do that as a followup. Note the builder doesn\u0027t have overloads that take a source either.",
+      "range": {
+        "startLine": 570,
+        "startChar": 11,
+        "endLine": 572,
+        "endChar": 72
+      },
+      "revId": "d502d70f64ad37a09c4293b7cd735b0865b98d3b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "810e4b64_58e1a22a",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 585,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-23T08:33:03Z",
+      "side": 1,
+      "message": "builder_.ty.multisampled_texture(dim.value, subtype.value) ?",
+      "range": {
+        "startLine": 583,
+        "startChar": 11,
+        "endLine": 585,
+        "endChar": 80
+      },
+      "revId": "d502d70f64ad37a09c4293b7cd735b0865b98d3b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "741cb5e9_9d86b437",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 605,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-23T08:33:03Z",
+      "side": 1,
+      "message": "builder_.ty.storage_texture(storage.value, format.value) - also does the subtype filth for you.",
+      "range": {
+        "startLine": 602,
+        "startChar": 11,
+        "endLine": 605,
+        "endChar": 68
+      },
+      "revId": "d502d70f64ad37a09c4293b7cd735b0865b98d3b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5f7a0fe_cd317af3",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 617,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-23T08:33:03Z",
+      "side": 1,
+      "message": "builder_ty.sampler() ... you get the idea",
+      "range": {
+        "startLine": 616,
+        "startChar": 11,
+        "endLine": 617,
+        "endChar": 80
+      },
+      "revId": "d502d70f64ad37a09c4293b7cd735b0865b98d3b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59638428_184b83d2",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1170,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-23T08:33:03Z",
+      "side": 1,
+      "message": "caution: if you have fixed these all up with the builder_.ty helpers, we aware I swapped rows and columns, so this would be builder_.ty.mat(subtype.value, columns, rows)",
+      "range": {
+        "startLine": 1168,
+        "startChar": 9,
+        "endLine": 1170,
+        "endChar": 1
+      },
+      "revId": "d502d70f64ad37a09c4293b7cd735b0865b98d3b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
