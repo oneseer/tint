@@ -110,6 +110,9 @@ struct TypePair {
   /// @returns the sem::Type pointer
   SEM* operator->() const { return const_cast<SEM*>(sem); }
 
+  /// @returns true if sem::Type pointer is set
+  operator bool() const { return sem != nullptr; }
+
   /// @param ty the semantic type to compare against
   /// @returns true if the semantic type is equal to `ty`
   bool operator==(sem::Type* ty) const { return sem == ty; }
