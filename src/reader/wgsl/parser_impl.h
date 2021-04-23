@@ -821,9 +821,9 @@ class ParserImpl {
   /// Used to ensure that all decorations are consumed.
   bool expect_decorations_consumed(const ast::DecorationList& list);
 
-  Expect<typ::Type> expect_type_decl_pointer();
+  Expect<typ::Type> expect_type_decl_pointer(Token t);
   Expect<typ::Type> expect_type_decl_vector(Token t);
-  Expect<typ::Type> expect_type_decl_array(ast::DecorationList decos);
+  Expect<typ::Type> expect_type_decl_array(Token t, ast::DecorationList decos);
   Expect<typ::Type> expect_type_decl_matrix(Token t);
 
   Expect<typ::Type> expect_type(const std::string& use);
