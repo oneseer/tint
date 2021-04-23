@@ -24,6 +24,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "59f5cd2e_ac97e008",
+        "filename": "src/ast/type_name.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-04-23T17:45:57Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e9957b22_ae1b8101",
+      "range": {
+        "startLine": 53,
+        "startChar": 2,
+        "endLine": 53,
+        "endChar": 13
+      },
+      "revId": "d502d70f64ad37a09c4293b7cd735b0865b98d3b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f5004f34_23ccb2ab",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-04-23T08:33:03Z",
       "side": 1,
       "message": "/tmp/tint-src/src/ast/variable.h:98:14: error: parameter \u0027declared_type\u0027 not found in the function declaration [-Werror,-Wdocumentation]\n  /// @param declared_type the declared variable type\n             ^~~~~~~~~~~~~\n/tmp/tint-src/src/ast/variable.h:98:14: note: did you mean \u0027type\u0027?\n  /// @param declared_type the declared variable type\n             ^~~~~~~~~~~~~\n             type\n1 error generated.",
+      "range": {
+        "startLine": 118,
+        "startChar": 0,
+        "endLine": 120,
+        "endChar": 80
+      },
+      "revId": "d502d70f64ad37a09c4293b7cd735b0865b98d3b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5e104e1_143a44f6",
+        "filename": "src/ast/variable.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-04-23T17:45:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5004f34_23ccb2ab",
       "range": {
         "startLine": 118,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0b253f8_0b40f03e",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 572,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-04-23T17:45:57Z",
+      "side": 1,
+      "message": "I\u0027ll use the new builder functions in a follow-up CL. I want these diffs to show only the new ast nodes being created. I\u0027ll add the Source as part of that follow up as well.",
+      "parentUuid": "7773414a_52b261cb",
+      "range": {
+        "startLine": 570,
+        "startChar": 11,
+        "endLine": 572,
+        "endChar": 72
+      },
+      "revId": "d502d70f64ad37a09c4293b7cd735b0865b98d3b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "810e4b64_58e1a22a",
@@ -83,6 +155,30 @@
       "writtenOn": "2021-04-23T08:33:03Z",
       "side": 1,
       "message": "builder_.ty.multisampled_texture(dim.value, subtype.value) ?",
+      "range": {
+        "startLine": 583,
+        "startChar": 11,
+        "endLine": 585,
+        "endChar": 80
+      },
+      "revId": "d502d70f64ad37a09c4293b7cd735b0865b98d3b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2beeefd0_8d56a791",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 585,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-04-23T17:45:57Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "810e4b64_58e1a22a",
       "range": {
         "startLine": 583,
         "startChar": 11,
@@ -116,6 +212,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "94162fec_f621be47",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 605,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-04-23T17:45:57Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "741cb5e9_9d86b437",
+      "range": {
+        "startLine": 602,
+        "startChar": 11,
+        "endLine": 605,
+        "endChar": 68
+      },
+      "revId": "d502d70f64ad37a09c4293b7cd735b0865b98d3b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f5f7a0fe_cd317af3",
@@ -139,6 +259,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e9ac333_1d16e359",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 617,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-04-23T17:45:57Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f5f7a0fe_cd317af3",
+      "range": {
+        "startLine": 616,
+        "startChar": 11,
+        "endLine": 617,
+        "endChar": 80
+      },
+      "revId": "d502d70f64ad37a09c4293b7cd735b0865b98d3b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "59638428_184b83d2",
@@ -152,6 +296,30 @@
       "writtenOn": "2021-04-23T08:33:03Z",
       "side": 1,
       "message": "caution: if you have fixed these all up with the builder_.ty helpers, we aware I swapped rows and columns, so this would be builder_.ty.mat(subtype.value, columns, rows)",
+      "range": {
+        "startLine": 1168,
+        "startChar": 9,
+        "endLine": 1170,
+        "endChar": 1
+      },
+      "revId": "d502d70f64ad37a09c4293b7cd735b0865b98d3b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "692c141a_791377cf",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1170,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-04-23T17:45:57Z",
+      "side": 1,
+      "message": "Thanks for the heads up.",
+      "parentUuid": "59638428_184b83d2",
       "range": {
         "startLine": 1168,
         "startChar": 9,
