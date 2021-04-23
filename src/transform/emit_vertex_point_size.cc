@@ -14,10 +14,12 @@
 
 #include "src/transform/emit_vertex_point_size.h"
 
+#include <unordered_map>
 #include <utility>
 
-#include "src/ast/assignment_statement.h"
 #include "src/program_builder.h"
+#include "src/sem/function.h"
+#include "src/sem/statement.h"
 
 namespace tint {
 namespace transform {
@@ -26,34 +28,83 @@ EmitVertexPointSize::EmitVertexPointSize() = default;
 EmitVertexPointSize::~EmitVertexPointSize() = default;
 
 Output EmitVertexPointSize::Run(const Program* in, const DataMap&) {
-  if (!in->AST().Functions().HasStage(ast::PipelineStage::kVertex)) {
-    // If the module doesn't have any vertex stages, then there's nothing to do.
-    return Output(Program(in->Clone()));
-  }
-
   ProgramBuilder out;
-
   CloneContext ctx(&out, in);
 
-  Symbol pointsize = out.Symbols().New("tint_pointsize");
-
-  // Declare the pointsize builtin output variable.
-  out.Global(pointsize, out.ty.f32(), ast::StorageClass::kOutput, nullptr,
-             ast::DecorationList{
-                 out.Builtin(ast::Builtin::kPointSize),
-             });
-
-  // Add the pointsize assignment statement to the front of all vertex stages.
-  ctx.ReplaceAll([&](ast::Function* func) -> ast::Function* {
+  std::unordered_map<sem::Type*, sem::StructType*> struct_map;
+  for (auto* func : in->AST().Functions()) {
     if (func->pipeline_stage() != ast::PipelineStage::kVertex) {
-      return nullptr;  // Just clone func
+      continue;
     }
 
-    return CloneWithStatementsAtStart(&ctx, func,
-                                      {
-                                          out.Assign(pointsize, 1.0f),
-                                      });
-  });
+    auto* sem_func = in->Sem().Get(func);
+
+    sem::StructType* new_struct = nullptr;
+    if (struct_map.count(sem_func->ReturnType())) {
+      // Reuse previously created output struct.
+      new_struct = struct_map.at(sem_func->ReturnType());
+    } else {
+      // Gather struct members.
+      ast::StructMemberList new_struct_members;
+      if (auto* struct_ty = sem_func->ReturnType()->As<sem::StructType>()) {
+        for (auto* member : struct_ty->impl()->members()) {
+          new_struct_members.push_back(ctx.Clone(member));
+        }
+      } else {
+        new_struct_members.push_back(
+            out.Member("position", ctx.Clone(sem_func->ReturnType()),
+                       ctx.Clone(func->return_type_decorations())));
+      }
+
+      // Append a new member for the point size.
+      new_struct_members.push_back(
+          out.Member(out.Symbols().New("tint_pointsize"), out.ty.f32(),
+                     {out.Builtin(ast::Builtin::kPointSize)}));
+
+      // Create the new output struct.
+      new_struct = out.Structure(out.Sym(), new_struct_members);
+      struct_map.emplace(sem_func->ReturnType(), new_struct);
+    }
+
+    // Replace return values using new output struct type constructors.
+    for (auto* ret : sem_func->ReturnStatements()) {
+      auto* ret_sem = in->Sem().Get(ret);
+
+      ast::ExpressionList new_ret_values;
+      if (auto* struct_ty = sem_func->ReturnType()->As<sem::StructType>()) {
+        std::function<ast::Expression*()> ret_value = [&]() {
+          return ctx.Clone(ret->value());
+        };
+
+        if (!ret->value()->Is<ast::IdentifierExpression>()) {
+          // Capture the original return value in a local temporary.
+          auto* temp = out.Const(out.Sym(), ctx.Clone(struct_ty), ret_value());
+          ctx.InsertBefore(ret_sem->Block()->statements(), ret, out.Decl(temp));
+          ret_value = [&]() { return out.Expr(temp); };
+        }
+
+        for (auto* member : struct_ty->impl()->members()) {
+          new_ret_values.push_back(
+              out.MemberAccessor(ret_value(), ctx.Clone(member->symbol())));
+        }
+      } else {
+        new_ret_values.push_back(ctx.Clone(ret->value()));
+      }
+
+      // Append the point size and replace the return statement.
+      new_ret_values.push_back(out.Expr(1.f));
+      ctx.Replace(ret, out.Return(ret->source(),
+                                  out.Construct(new_struct, new_ret_values)));
+    }
+
+    // Rewrite the function header with the new return type.
+    auto* new_func = out.create<ast::Function>(
+        func->source(), ctx.Clone(func->symbol()), ctx.Clone(func->params()),
+        new_struct, ctx.Clone(func->body()), ctx.Clone(func->decorations()),
+        ast::DecorationList{});
+    ctx.Replace(func, new_func);
+  }
+
   ctx.Clone();
 
   return Output(Program(std::move(out)));
