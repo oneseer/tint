@@ -41,6 +41,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "58e2c811_419b5973",
+        "filename": "src/ast/alias.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-23T15:33:22Z",
+      "side": 1,
+      "message": "Can\u0027t do that. It\u0027s virtual.",
+      "parentUuid": "56460ab7_bba10116",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 11
+      },
+      "revId": "ffbe136cccd56f2ef304eb872b6480e08e5c46f9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "82fcb206_74a8875d",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-04-23T14:06:46Z",
       "side": 1,
       "message": "nit: same",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 11
+      },
+      "revId": "ffbe136cccd56f2ef304eb872b6480e08e5c46f9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23798585_0f67a95e",
+        "filename": "src/sem/alias_type.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-23T15:33:22Z",
+      "side": 1,
+      "message": "no can do",
+      "parentUuid": "82fcb206_74a8875d",
       "range": {
         "startLine": 35,
         "startChar": 0,
