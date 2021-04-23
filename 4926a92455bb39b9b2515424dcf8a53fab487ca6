@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0eda3419_71e7f7c3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-04-23T21:38:06Z",
+      "side": 1,
+      "message": "This isn\u0027t quite ready yet, but I want you to take a look because of the \"CombineSources\" function I added. I want to discuss with you if this is a viable solution. I was trying to capture a source range for composite types, like \"ptr\u003cFoo\u003e\" instead of just \"ptr\"\u003cFoo\u003e. On the other hand, this probably makes it difficult/impossible to create these Source objects in our unit tests and validate them. Anyway, just want to pick your brain.\n\nSpeaking of unit tests, I should probably be testing that these Source ranges I\u0027m setting do what I expect. Is there a good place to test these with only the parser, without explicitly creating these nodes?",
+      "revId": "4926a92455bb39b9b2515424dcf8a53fab487ca6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
