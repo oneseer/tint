@@ -28,15 +28,11 @@ ExternalTexture::ExternalTexture(ExternalTexture&&) = default;
 ExternalTexture::~ExternalTexture() = default;
 
 std::string ExternalTexture::type_name() const {
-  std::ostringstream out;
-  out << "__external_texture";
-  return out.str();
+  return "__external_texture";
 }
 
 std::string ExternalTexture::FriendlyName(const SymbolTable&) const {
-  std::ostringstream out;
-  out << "texture_external";
-  return out.str();
+  return "texture_external";
 }
 
 ExternalTexture* ExternalTexture::Clone(CloneContext* ctx) const {
