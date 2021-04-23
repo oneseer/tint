@@ -172,7 +172,6 @@ tint_unittests_source_set("tint_unittests_core_src") {
   sources = [
     "../src/ast/access_control_test.cc",
     "../src/ast/access_decoration_test.cc",
-    "../src/ast/alias_test.cc",
     "../src/ast/array_accessor_expression_test.cc",
     "../src/ast/array_test.cc",
     "../src/ast/assignment_statement_test.cc",
@@ -226,6 +225,7 @@ tint_unittests_source_set("tint_unittests_core_src") {
     "../src/ast/test_helper.h",
     "../src/ast/texture_test.cc",
     "../src/ast/type_constructor_expression_test.cc",
+    "../src/ast/type_decl.cc",
     "../src/ast/u32_test.cc",
     "../src/ast/uint_literal_test.cc",
     "../src/ast/unary_op_expression_test.cc",
