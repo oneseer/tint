@@ -843,36 +843,79 @@ bool FunctionEmitter::Emit() {
     return true;
   }
 
+  // The function declaration, corresponding to how it's written in SPIR-V,
+  // and without regard to whether it's an entry point.
   FunctionDeclaration decl;
   if (!ParseFunctionDeclaration(&decl)) {
     return false;
   }
 
+  bool make_body_function = true;
+  if (ep_info_) {
+    if (ep_info_->inner_name.empty()) {
+      // This is an entry point, and we don't want to emit it as a wrapper
+      // around its own body.  Emit it as one function.
+      decl.name = ep_info_->name;
+      decl.decorations.emplace_back(
+          create<ast::StageDecoration>(Source{}, ep_info_->stage));
+    } else if (ep_info_->owns_inner_implementation) {
+      // This is an entry point, and we want to emit it as a wrapper around
+      // an implementation function.
+      decl.name = ep_info_->inner_name;
+    } else {
+      // This is a second entry point tha shares an inner implementation
+      // function.
+      make_body_function = false;
+    }
+  }
+
+  if (make_body_function) {
+    auto* body = MakeFunctionBody();
+    if (!body) {
+      return false;
+    }
+
+    builder_.AST().AddFunction(create<ast::Function>(
+        decl.source, builder_.Symbols().Register(decl.name),
+        std::move(decl.params), decl.return_type, body,
+        std::move(decl.decorations), ast::DecorationList{}));
+  }
+
+  if (ep_info_ && !ep_info_->inner_name.empty()) {
+    return EmitEntryPointWrapper();
+  }
+
+  return success();
+}
+
+ast::BlockStatement* FunctionEmitter::MakeFunctionBody() {
+  TINT_ASSERT(statements_stack_.size() == 1);
+
   if (!EmitBody()) {
-    return false;
+    return nullptr;
   }
 
   // Set the body of the AST function node.
   if (statements_stack_.size() != 1) {
-    return Fail() << "internal error: statement-list stack should have 1 "
-                     "element but has "
-                  << statements_stack_.size();
+    Fail() << "internal error: statement-list stack should have 1 "
+              "element but has "
+           << statements_stack_.size();
+    return nullptr;
   }
 
   statements_stack_[0].Finalize(&builder_);
-
   auto& statements = statements_stack_[0].GetStatements();
   auto* body = create<ast::BlockStatement>(Source{}, statements);
-  builder_.AST().AddFunction(create<ast::Function>(
-      decl.source, builder_.Symbols().Register(decl.name),
-      std::move(decl.params), decl.return_type, body,
-      std::move(decl.decorations), ast::DecorationList{}));
 
   // Maintain the invariant by repopulating the one and only element.
   statements_stack_.clear();
   PushNewStatementBlock(constructs_[0].get(), 0, nullptr);
 
-  return success();
+  return body;
+}
+
+bool FunctionEmitter::EmitEntryPointAsWrapper() {
+  return true;
 }
 
 bool FunctionEmitter::ParseFunctionDeclaration(FunctionDeclaration* decl) {
@@ -880,12 +923,7 @@ bool FunctionEmitter::ParseFunctionDeclaration(FunctionDeclaration* decl) {
     return false;
   }
 
-  std::string name;
-  if (ep_info_ == nullptr) {
-    name = namer_.Name(function_.result_id());
-  } else {
-    name = ep_info_->name;
-  }
+  const std::string name = namer_.Name(function_.result_id());
 
   // Surprisingly, the "type id" on an OpFunction is the result type of the
   // function, not the type of the function.  This is the one exceptional case
@@ -920,15 +958,10 @@ bool FunctionEmitter::ParseFunctionDeclaration(FunctionDeclaration* decl) {
   if (failed()) {
     return false;
   }
-  ast::DecorationList decos;
-  if (ep_info_ != nullptr) {
-    decos.emplace_back(create<ast::StageDecoration>(Source{}, ep_info_->stage));
-  }
-
   decl->name = name;
   decl->params = std::move(ast_params);
   decl->return_type = ret_ty;
-  decl->decorations = std::move(decos);
+  decl->decorations.clear();
 
   return success();
 }
