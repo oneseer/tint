@@ -70,6 +70,30 @@
       },
       "revId": "37ef5410a16dac787ea5e0957b4efb9916c1616f",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6c51d6e_4eaec66f",
+        "filename": "src/reader/spirv/parser_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 635,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-26T19:49:56Z",
+      "side": 1,
+      "message": "What was confusing me is that entry points are seemingly \u0027special\u0027. Other id -\u003e string mappings (functions, members, etc) are maintained by the Namer - explicitly registered early and later looked up by ID. However, RegisterEntryPoints() just goes and copies the string straight from the operand into the EntryPointInfo.\nI find this \u0027special agreement\u0027 (for want of a better description) between RegisterUserAndStructMemberNames() and RegisterEntryPoints() fragile, as there\u0027s nothing obvious binding these two bits of logic together.",
+      "parentUuid": "4b6da06d_642f2ba5",
+      "range": {
+        "startLine": 620,
+        "startChar": 2,
+        "endLine": 635,
+        "endChar": 3
+      },
+      "revId": "37ef5410a16dac787ea5e0957b4efb9916c1616f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
