@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cedccafc_f0082d4b",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1100,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-04-26T21:39:12Z",
+      "side": 1,
+      "message": "Modified this code so that the \u0027gt\u0027 token is the last token consumed by the time we create the pointer below, so that it\u0027s included in the source range. Had to do this for arrays as well.",
+      "revId": "d33e0871b5758ef6a70def39cf1a36b15eca72d6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bebaa4bb_b16062d5",
+        "filename": "src/reader/wgsl/parser_impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 851,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-04-26T21:39:12Z",
+      "side": 1,
+      "message": "Before you \"but why?\" this, let me make my case 😊\n\nMade this mutable so that I could make peek() const, which allowed me to pass a const Parser to MultiTokenSource. For me, peek() should be const anyway. Furthermore, token_queue_ is effectively a cache of tokens from the lexer, and mutable is usually only good for cache variables.",
+      "range": {
+        "startLine": 851,
+        "startChar": 2,
+        "endLine": 851,
+        "endChar": 10
+      },
+      "revId": "d33e0871b5758ef6a70def39cf1a36b15eca72d6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
