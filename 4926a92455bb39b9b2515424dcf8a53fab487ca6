@@ -16,6 +16,75 @@
       "message": "This isn\u0027t quite ready yet, but I want you to take a look because of the \"CombineSources\" function I added. I want to discuss with you if this is a viable solution. I was trying to capture a source range for composite types, like \"ptr\u003cFoo\u003e\" instead of just \"ptr\"\u003cFoo\u003e. On the other hand, this probably makes it difficult/impossible to create these Source objects in our unit tests and validate them. Anyway, just want to pick your brain.\n\nSpeaking of unit tests, I should probably be testing that these Source ranges I\u0027m setting do what I expect. Is there a good place to test these with only the parser, without explicitly creating these nodes?",
       "revId": "4926a92455bb39b9b2515424dcf8a53fab487ca6",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1929514d_52c4e0d6",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 547,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-26T09:27:36Z",
+      "side": 1,
+      "message": "There\u0027s CombineSourceRange() in resolver.cc that does the same sort of thing, but your version doesn\u0027t actually propagate the file_path nor file file_content.\nIf we still want this after my comments below, I\u0027d say promote it (possibly as a followup)",
+      "range": {
+        "startLine": 544,
+        "startChar": 0,
+        "endLine": 547,
+        "endChar": 1
+      },
+      "revId": "4926a92455bb39b9b2515424dcf8a53fab487ca6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b7d660c_60a17081",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 578,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-26T09:27:36Z",
+      "side": 1,
+      "message": "Peek gives you the next token in the stream. Seems to me that we\u0027re looking at a token that isn\u0027t related to the type?\n\nI\u0027ve been thinking that we could elegantly deal with this sort of multi-token source-span with a new RAII helper. Something like this:\n\n  struct ParserImpl::MultiTokenSource {\n     SourceRange(ParserImpl* p) : parser(p), start(p-\u003epeek().source().start) {}\n     operator Source() const {\n         Source end \u003d p-\u003elast_token().source().end(); // note: last_token() does not currently exist.\n         if (end \u003c start) { end \u003d start; }\n         return CombineSources(start, end);\n     }\n     ParserImpl* const parser;\n     Source const start;\n  };\n\n  ParserImpl::MultiTokenSource ParserImpl::SourceRange() const {\n      return MultiTokenSource(this);\n  }\n\n\nThen source_begin would just become:\n\n   auto source_range \u003d SourceRange();\n\nand you can then use source_range where you currently use source.",
+      "range": {
+        "startLine": 578,
+        "startChar": 47,
+        "endLine": 578,
+        "endChar": 53
+      },
+      "revId": "4926a92455bb39b9b2515424dcf8a53fab487ca6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11098433_3515cce6",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 579,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-26T09:27:36Z",
+      "side": 1,
+      "message": "Please can we have tests to check that the parsed source is correct? This would have highlighted that the peek().source() would have included whitespace after the last token we care about.",
+      "range": {
+        "startLine": 579,
+        "startChar": 39,
+        "endLine": 579,
+        "endChar": 45
+      },
+      "revId": "4926a92455bb39b9b2515424dcf8a53fab487ca6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
