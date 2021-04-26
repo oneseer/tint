@@ -41,6 +41,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8295fe37_8f9c3d89",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 547,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-04-26T21:31:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1929514d_52c4e0d6",
+      "range": {
+        "startLine": 544,
+        "startChar": 0,
+        "endLine": 547,
+        "endChar": 1
+      },
+      "revId": "4926a92455bb39b9b2515424dcf8a53fab487ca6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9b7d660c_60a17081",
@@ -64,6 +88,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7edb2182_0e7ee11c",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 578,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-04-26T21:31:38Z",
+      "side": 1,
+      "message": "Yep, great idea. Implemented it, and it works quite well.",
+      "parentUuid": "9b7d660c_60a17081",
+      "range": {
+        "startLine": 578,
+        "startChar": 47,
+        "endLine": 578,
+        "endChar": 53
+      },
+      "revId": "4926a92455bb39b9b2515424dcf8a53fab487ca6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "11098433_3515cce6",
@@ -77,6 +125,30 @@
       "writtenOn": "2021-04-26T09:27:36Z",
       "side": 1,
       "message": "Please can we have tests to check that the parsed source is correct? This would have highlighted that the peek().source() would have included whitespace after the last token we care about.",
+      "range": {
+        "startLine": 579,
+        "startChar": 39,
+        "endLine": 579,
+        "endChar": 45
+      },
+      "revId": "4926a92455bb39b9b2515424dcf8a53fab487ca6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32c4ab3b_ef67c5de",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 579,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-04-26T21:31:38Z",
+      "side": 1,
+      "message": "Yep, done!",
+      "parentUuid": "11098433_3515cce6",
       "range": {
         "startLine": 579,
         "startChar": 39,
