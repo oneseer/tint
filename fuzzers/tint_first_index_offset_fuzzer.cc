@@ -18,14 +18,21 @@ namespace tint {
 namespace fuzzers {
 
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size) {
+  const uint32_t* u32_data = reinterpret_cast<const uint32_t*>(data);
+
+  uint32_t preamble_size = PreambleSize(2);
+  if (size < preamble_size) {
+    return 0;
+  }
+
   tint::transform::Manager transform_manager;
-  transform_manager.append(
-      std::make_unique<tint::transform::FirstIndexOffset>(0, 0));
+  transform_manager.append(std::make_unique<tint::transform::FirstIndexOffset>(
+      u32_data[0], u32_data[1]));
 
   tint::fuzzers::CommonFuzzer fuzzer(InputFormat::kWGSL, OutputFormat::kSpv);
   fuzzer.SetTransformManager(&transform_manager);
 
-  return fuzzer.Run(data, size);
+  return fuzzer.Run(data + preamble_size, size - preamble_size);
 }
 
 }  // namespace fuzzers
