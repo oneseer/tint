@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d56c691_eb6f4e10",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-26T20:13:14Z",
+      "side": 1,
+      "message": "LGTM. One question I\u0027m too lazy to look up for myself.\nYou\u0027ll also want to rebase, as https://dawn-review.googlesource.com/c/tint/+/48044 is about to land.",
+      "revId": "6c706d33499c01ac873798a9f6338989f4485cfc",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61718c80_247f4df9",
+        "filename": "samples/main.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 657,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-26T20:13:14Z",
+      "side": 1,
+      "message": "https://dawn-review.googlesource.com/c/tint/+/48044 is about to land. You\u0027ll want to rebase on that.",
+      "range": {
+        "startLine": 657,
+        "startChar": 27,
+        "endLine": 657,
+        "endChar": 41
+      },
+      "revId": "6c706d33499c01ac873798a9f6338989f4485cfc",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55701d99_8ca642ec",
+        "filename": "src/transform/single_entry_point.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-26T20:13:14Z",
+      "side": 1,
+      "message": "Why are all consts propagated? Are they not part of referenced_vars?",
+      "range": {
+        "startLine": 76,
+        "startChar": 10,
+        "endLine": 76,
+        "endChar": 26
+      },
+      "revId": "6c706d33499c01ac873798a9f6338989f4485cfc",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
