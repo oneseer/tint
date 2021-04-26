@@ -22,6 +22,30 @@
       },
       "revId": "1e8493a39dba7b4303307f543035dc78d2968319",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2bda65d6_ec37f273",
+        "filename": "src/reader/spirv/parser_impl_module_var_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3843,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-04-26T18:45:24Z",
+      "side": 1,
+      "message": "oh, it was much deeper than that.  I was using EQ when it should have been HasSubstr",
+      "parentUuid": "ceab0d91_9e7ca27a",
+      "range": {
+        "startLine": 3843,
+        "startChar": 0,
+        "endLine": 3843,
+        "endChar": 2
+      },
+      "revId": "1e8493a39dba7b4303307f543035dc78d2968319",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
