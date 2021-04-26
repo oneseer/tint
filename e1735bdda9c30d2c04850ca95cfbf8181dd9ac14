@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc855a41_7f79536c",
+        "filename": "src/reader/spirv/entry_point_info.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-26T10:03:55Z",
+      "side": 1,
+      "message": "I think doxygen is going to moan about the lack of parameter comments here.",
+      "range": {
+        "startLine": 29,
+        "startChar": 2,
+        "endLine": 29,
+        "endChar": 16
+      },
+      "revId": "e1735bdda9c30d2c04850ca95cfbf8181dd9ac14",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
