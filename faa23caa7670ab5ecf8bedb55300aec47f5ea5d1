@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3257a82f_9a6a1731",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-04-26T13:44:57Z",
+      "side": 1,
+      "message": "lgtm, looks like you have a lint failure in the presubmit",
+      "revId": "faa23caa7670ab5ecf8bedb55300aec47f5ea5d1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
