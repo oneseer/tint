@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ceab0d91_9e7ca27a",
+        "filename": "src/reader/spirv/parser_impl_module_var_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3843,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-26T10:12:11Z",
+      "side": 1,
+      "message": "I believe the tests are failing due to the whitespace here.\n\nAutomatically fixable with: ./tools/fix-tests \u003cpath to tint_unittests\u003e",
+      "range": {
+        "startLine": 3843,
+        "startChar": 0,
+        "endLine": 3843,
+        "endChar": 2
+      },
+      "revId": "1e8493a39dba7b4303307f543035dc78d2968319",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
