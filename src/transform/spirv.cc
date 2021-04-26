@@ -321,6 +321,17 @@ void Spirv::HoistToOutputVariables(CloneContext& ctx,
                      ast::StorageClass::kOutput, nullptr, new_decorations);
     ctx.InsertBefore(ctx.src->AST().GlobalDeclarations(), func, global_var);
 
+    // Special case for PointSize, which the SPIR-V reader requires to always be
+    // a literal 1.0.
+    if (auto* builtin =
+            ast::GetDecoration<ast::BuiltinDecoration>(new_decorations)) {
+      if (builtin->value() == ast::Builtin::kPointSize) {
+        stores.push_back(ctx.dst->Assign(ctx.dst->Expr(global_var_symbol),
+                                         ctx.dst->Expr(1.f)));
+        return;
+      }
+    }
+
     // Create the assignment instruction.
     ast::Expression* rhs = ctx.dst->Expr(store_value);
     for (auto member : member_accesses) {
