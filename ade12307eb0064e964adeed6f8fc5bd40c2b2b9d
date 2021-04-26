@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71d66bee_576bb888",
+        "filename": "src/transform/vertex_pulling.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-26T08:57:48Z",
+      "side": 1,
+      "message": "I purposefully moved these out of file-scope as we really do not want to use them outside of where they\u0027re currently used (more than once). Having these named variables suggests to me that we can look them up by name, which we cannot. I\u0027d even suggest just using the string literal instead of putting it in a named variable.",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 78
+      },
+      "revId": "ade12307eb0064e964adeed6f8fc5bd40c2b2b9d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b264f20_7a2d3501",
+        "filename": "src/transform/vertex_pulling.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-26T08:57:48Z",
+      "side": 1,
+      "message": "\u0026 is dangerous when the closure outlives the function scope. I\u0027d suggest `this`\n\nHere and below",
+      "range": {
+        "startLine": 114,
+        "startChar": 33,
+        "endLine": 114,
+        "endChar": 34
+      },
+      "revId": "ade12307eb0064e964adeed6f8fc5bd40c2b2b9d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0469b5b0_a4c99047",
+        "filename": "src/transform/vertex_pulling.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-26T08:57:48Z",
+      "side": 1,
+      "message": "Move these clones out to separate statements. Argument evaluation order is not defined.",
+      "range": {
+        "startLine": 399,
+        "startChar": 36,
+        "endLine": 400,
+        "endChar": 70
+      },
+      "revId": "ade12307eb0064e964adeed6f8fc5bd40c2b2b9d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
