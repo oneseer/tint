@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6df49311_2e900280",
+        "filename": "src/transform/emit_vertex_point_size.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-26T17:46:40Z",
+      "side": 1,
+      "message": ".\n\n auto new_struct \u003d utils::GetOrCreate(struct_map, sem_func-\u003eReturnType(), [\u0026] {\n   // Gather struct members.\n   ast::StructMemberList new_struct_members;\n   if (auto* struct_ty \u003d sem_func-\u003eReturnType()-\u003eAs\u003csem::StructType\u003e()) {\n     for (auto* member : struct_ty-\u003eimpl()-\u003emembers()) {\n       new_struct_members.push_back(ctx.Clone(member));\n     }\n   } else {\n     auto* ret_type \u003d ctx.Clone(sem_func-\u003eReturnType());\n     auto ret_type_decos \u003d ctx.Clone(func-\u003ereturn_type_decorations());\n     new_struct_members.push_back(\n         out.Member(\"position\", ret_type, std::move(ret_type_decos)));\n   }\n   // Append a new member for the point size.\n   new_struct_members.push_back(\n       out.Member(out.Symbols().New(\"tint_pointsize\"), out.ty.f32(),\n                  {out.Builtin(ast::Builtin::kPointSize)}));\n\n   // Create the new output struct.\n   return out.Structure(out.Sym(), new_struct_members);\n });",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 5
+      },
+      "revId": "654ccb7b5503fa7fb479f78ac895b3e1a6c33850",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
