@@ -41,6 +41,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "932c8177_7733e1fb",
+        "filename": "samples/main.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 657,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-04-26T21:30:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61718c80_247f4df9",
+      "range": {
+        "startLine": 657,
+        "startChar": 27,
+        "endLine": 657,
+        "endChar": 41
+      },
+      "revId": "6c706d33499c01ac873798a9f6338989f4485cfc",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "55701d99_8ca642ec",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-04-26T20:13:14Z",
       "side": 1,
       "message": "Why are all consts propagated? Are they not part of referenced_vars?",
+      "range": {
+        "startLine": 76,
+        "startChar": 10,
+        "endLine": 76,
+        "endChar": 26
+      },
+      "revId": "6c706d33499c01ac873798a9f6338989f4485cfc",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b11d52eb_36b36084",
+        "filename": "src/transform/single_entry_point.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-04-26T21:30:46Z",
+      "side": 1,
+      "message": "Correct, we only put variables in referenced_vars, not constants.\n\nWe could potentially strip unused constants too, but in a future where we allocate mappings from pipeline-overridable constants names to specialization constants IDs in the Resolver, this might cause weird problems where those mappings change after Dawn has already retrieved them from the Inspector (so Dawn would always need re-run the Inspector after running transforms, which maybe it should do anyway just to be safe?).",
+      "parentUuid": "55701d99_8ca642ec",
       "range": {
         "startLine": 76,
         "startChar": 10,
