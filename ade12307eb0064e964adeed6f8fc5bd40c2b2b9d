@@ -24,6 +24,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d977755f_23eb1851",
+        "filename": "src/transform/vertex_pulling.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-04-26T16:16:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "71d66bee_576bb888",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 78
+      },
+      "revId": "ade12307eb0064e964adeed6f8fc5bd40c2b2b9d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6b264f20_7a2d3501",
@@ -47,6 +71,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "142643a6_8e65fba6",
+        "filename": "src/transform/vertex_pulling.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-04-26T16:16:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b264f20_7a2d3501",
+      "range": {
+        "startLine": 114,
+        "startChar": 33,
+        "endLine": 114,
+        "endChar": 34
+      },
+      "revId": "ade12307eb0064e964adeed6f8fc5bd40c2b2b9d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0469b5b0_a4c99047",
@@ -60,6 +108,30 @@
       "writtenOn": "2021-04-26T08:57:48Z",
       "side": 1,
       "message": "Move these clones out to separate statements. Argument evaluation order is not defined.",
+      "range": {
+        "startLine": 399,
+        "startChar": 36,
+        "endLine": 400,
+        "endChar": 70
+      },
+      "revId": "ade12307eb0064e964adeed6f8fc5bd40c2b2b9d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cd80a14_1ef47ce0",
+        "filename": "src/transform/vertex_pulling.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-04-26T16:16:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0469b5b0_a4c99047",
       "range": {
         "startLine": 399,
         "startChar": 36,
