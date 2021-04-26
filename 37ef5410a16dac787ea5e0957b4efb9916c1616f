@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc80960a_436eb459",
+        "filename": "src/reader/spirv/parser_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 635,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-26T10:02:21Z",
+      "side": 1,
+      "message": "I\u0027m struggling with this code.\n\nSuggestSanitizedName() doesn\u0027t sound like it alters state, but apparently it does.\nFindUnusedDerivedName() linearly scans for a unique name and then returns it. Unlike SuggestSanitizedName(), we don\u0027t appear to be sanitizing?\nMakeDerivedName() starts by doing the same linear scan of FindUnusedDerivedName() and then actually registers it. SaveName() seems more efficient. Also not sanitizing the name?\n\nWhat I\u0027m really not liking about this is that we\u0027re just assuming that these entry points will be registered, some point later, before anything else comes along and takes these reserved symbols. It doesn\u0027t really seem like we\u0027re doing what the comment says: \"Register entry point names\". It seems like we\u0027re reserving the entry point names?\n\nWhy don\u0027t we just create a mapping of the entry point to the name here and look it up later? Then there\u0027s no chance of anything else coming along and stealing the reserved name?\n\nWhile I\u0027m looking at this code, these Namer methods appear to have near-perfect analogues:\n  SymbolTable::New()      \u003c-\u003e Namer::MakeDerivedName().\n  SymbolTable::Register() \u003c-\u003e Namer::SaveName()\n\nNot one for this CL, but we should see if we can remove some code duplication here.",
+      "range": {
+        "startLine": 620,
+        "startChar": 2,
+        "endLine": 635,
+        "endChar": 3
+      },
+      "revId": "37ef5410a16dac787ea5e0957b4efb9916c1616f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
