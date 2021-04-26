@@ -18,9 +18,17 @@ namespace tint {
 namespace fuzzers {
 
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size) {
+  const uint32_t* u32_data = reinterpret_cast<const uint32_t*>(data);
+  size_t preamble_count = 0;
+
   tint::transform::Manager transform_manager;
   tint::transform::DataMap transform_inputs;
-  transform_inputs.Add<tint::transform::FirstIndexOffset::BindingPoint>(0, 0);
+
+  if (size < PreambleSize(preamble_count + 2)) {
+    return 0;
+  }
+  transform_inputs.Add<tint::transform::FirstIndexOffset::BindingPoint>(
+      u32_data[preamble_count++], u32_data[preamble_count++]);
   transform_manager.Add<tint::transform::BoundArrayAccessors>();
   transform_manager.Add<tint::transform::EmitVertexPointSize>();
   transform_manager.Add<tint::transform::FirstIndexOffset>();
@@ -28,7 +36,8 @@ extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size) {
   tint::fuzzers::CommonFuzzer fuzzer(InputFormat::kWGSL, OutputFormat::kSpv);
   fuzzer.SetTransformManager(&transform_manager, std::move(transform_inputs));
 
-  return fuzzer.Run(data, size);
+  return fuzzer.Run(data + PreambleSize(preamble_count),
+                    size - PreambleSize(preamble_count));
 }
 
 }  // namespace fuzzers
