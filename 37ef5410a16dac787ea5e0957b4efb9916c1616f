@@ -22,6 +22,30 @@
       },
       "revId": "37ef5410a16dac787ea5e0957b4efb9916c1616f",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf0736b0_b0d48900",
+        "filename": "src/reader/spirv/parser_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 635,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-04-26T15:55:46Z",
+      "side": 1,
+      "message": "Yes, this is subtle/tricky.\n\nIn SPIR-V identity is usually done by unique IDs.  But entry points have names, and you get some subtle many-to-one problems:\n\n    You can have multiple entry points with the same name, provided they map to different execution models (compute, vertex, fragment)\n    You can have different entry points map to the same function entry point.\n\nSo there\u0027s many-to-one-name, and many-to-one-id. \n\n\n\u003e \nWhat I\u0027m really not liking about this is that we\u0027re just assuming that these entry points will be registered, some point later, before anything else comes along and takes these reserved symbols. \n\nThis *is* that registration process.\n\nI do see I did use the existing APIs in a confusing way.   There is a \"HasName(id)\" method but no corresponding \"IsRegistered(std::string)\"; that\u0027s what I was getting at with the FindUnusedDerivedName(name) \u003d\u003d name, but it\u0027s obtuse.  I\u0027ll expand the namer\u0027s API.",
+      "parentUuid": "dc80960a_436eb459",
+      "range": {
+        "startLine": 620,
+        "startChar": 2,
+        "endLine": 635,
+        "endChar": 3
+      },
+      "revId": "37ef5410a16dac787ea5e0957b4efb9916c1616f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
