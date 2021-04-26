@@ -24,6 +24,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe971b86_3570424a",
+        "filename": "src/reader/spirv/entry_point_info.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-04-26T18:43:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "140a3040_ab36e571",
+      "range": {
+        "startLine": 32,
+        "startChar": 17,
+        "endLine": 32,
+        "endChar": 31
+      },
+      "revId": "535bd1b1c8b8a34af0e174e03b91d9a10b07a281",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c9e3c974_3f1ecf31",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-04-26T10:10:05Z",
       "side": 1,
       "message": "nit: You can use utils/get_or_create.h to simplify this:\n\n  inner_implementation_name \u003d utils::GetOrCreate(function_to_ep_info_, [\u0026] {\n     owns_inner_implementation \u003d true;\n     return namer_.MakeDerivedName(ep_name);\n  });",
+      "range": {
+        "startLine": 707,
+        "startChar": 6,
+        "endLine": 717,
+        "endChar": 7
+      },
+      "revId": "535bd1b1c8b8a34af0e174e03b91d9a10b07a281",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3596f0c9_cf884cb4",
+        "filename": "src/reader/spirv/parser_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 717,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-04-26T18:43:16Z",
+      "side": 1,
+      "message": "But there\u0027s a lot more other stuff that needs to be set in the entry.\n\nI\u0027d like to keep the implementation as-is.",
+      "parentUuid": "c9e3c974_3f1ecf31",
       "range": {
         "startLine": 707,
         "startChar": 6,
