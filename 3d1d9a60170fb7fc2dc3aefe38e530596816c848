@@ -24,6 +24,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2d4069b_aa891b06",
+        "filename": "src/transform/emit_vertex_point_size.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-04-26T16:16:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "392d1d50_9a0e7aad",
+      "range": {
+        "startLine": 81,
+        "startChar": 44,
+        "endLine": 81,
+        "endChar": 65
+      },
+      "revId": "3d1d9a60170fb7fc2dc3aefe38e530596816c848",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b404f070_7d9ba590",
@@ -47,6 +71,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "19392e73_0d992661",
+        "filename": "src/transform/emit_vertex_point_size.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-04-26T16:16:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b404f070_7d9ba590",
+      "range": {
+        "startLine": 88,
+        "startChar": 46,
+        "endLine": 88,
+        "endChar": 73
+      },
+      "revId": "3d1d9a60170fb7fc2dc3aefe38e530596816c848",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "66d1fc36_13d4aaf3",
@@ -60,6 +108,30 @@
       "writtenOn": "2021-04-26T09:04:28Z",
       "side": 1,
       "message": "separate statements",
+      "range": {
+        "startLine": 102,
+        "startChar": 24,
+        "endLine": 103,
+        "endChar": 76
+      },
+      "revId": "3d1d9a60170fb7fc2dc3aefe38e530596816c848",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0253f93d_5c082af9",
+        "filename": "src/transform/emit_vertex_point_size.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-04-26T16:16:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66d1fc36_13d4aaf3",
       "range": {
         "startLine": 102,
         "startChar": 24,
