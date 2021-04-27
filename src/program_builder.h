@@ -383,14 +383,12 @@ class ProgramBuilder {
     }
 
     /// @returns a u32 type
-    typ::U32 u32() const {
-      return {builder->create<ast::U32>(), builder->create<sem::U32>()};
-    }
+    typ::U32 u32() const { return builder->create<ast::U32>(); }
 
     /// @param source the Source of the node
     /// @returns a u32 type
     typ::U32 u32(const Source& source) const {
-      return {builder->create<ast::U32>(source), builder->create<sem::U32>()};
+      return builder->create<ast::U32>(source);
     }
 
     /// @returns a void type
@@ -853,6 +851,9 @@ class ProgramBuilder {
     /// @return either type or a pointer to a new ast::TypeName
     typ::Type MaybeCreateTypename(typ::Type type) const;
 
+    /// The ProgramBuilder
+    ProgramBuilder* const builder;
+
    private:
     /// CToAST<T> is specialized for various `T` types and each specialization
     /// contains a single static `get()` method for obtaining the corresponding
@@ -861,8 +862,6 @@ class ProgramBuilder {
     ///    `static typ::Type get(Types* t)`
     template <typename T>
     struct CToAST {};
-
-    ProgramBuilder* const builder;
   };
 
   //////////////////////////////////////////////////////////////////////////////
