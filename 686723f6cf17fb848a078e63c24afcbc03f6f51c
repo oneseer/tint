@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3b677b6_370303c3",
+        "filename": "src/reader/wgsl/parser_impl_type_decl_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 659,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-04-27T20:39:03Z",
+      "side": 1,
+      "message": "You can remove this too, as above. I was kind of partial to keeping it, but I don\u0027t really mind.",
+      "range": {
+        "startLine": 659,
+        "startChar": 40,
+        "endLine": 659,
+        "endChar": 53
+      },
+      "revId": "686723f6cf17fb848a078e63c24afcbc03f6f51c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b71189e_2cb8a6c4",
+        "filename": "src/typepair.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-04-27T20:39:03Z",
+      "side": 1,
+      "message": "I have a CL up right now that obviates the need for this implicit constructor: https://dawn-review.googlesource.com/c/tint/+/49321",
+      "revId": "686723f6cf17fb848a078e63c24afcbc03f6f51c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
