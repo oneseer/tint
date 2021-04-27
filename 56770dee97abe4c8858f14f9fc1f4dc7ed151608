@@ -37,6 +37,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "099f6af7_7c244e43",
+        "filename": "docs/experimental_extensions.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2021-04-27T17:16:14Z",
+      "side": 1,
+      "message": "nit: trailing spaces.",
+      "revId": "56770dee97abe4c8858f14f9fc1f4dc7ed151608",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "25aa26ee_e35d64ec",
         "filename": "docs/experimental_extensions.md",
         "patchSetId": 2
@@ -54,6 +71,40 @@
         "endLine": 25,
         "endChar": 27
       },
+      "revId": "56770dee97abe4c8858f14f9fc1f4dc7ed151608",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1f575c6_ddb20390",
+        "filename": "docs/experimental_extensions.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2021-04-27T17:16:14Z",
+      "side": 1,
+      "message": "Maybe have this plan committed to the repo. And also specify who is the point of contact that can be pinged as soon as the extension is causing an issue or gets in the way.",
+      "revId": "56770dee97abe4c8858f14f9fc1f4dc7ed151608",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56ba1643_424b04b3",
+        "filename": "docs/experimental_extensions.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2021-04-27T17:16:14Z",
+      "side": 1,
+      "message": "That\u0027s the important part. Experiments MUST be shipped or removed, in finite time.",
       "revId": "56770dee97abe4c8858f14f9fc1f4dc7ed151608",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
