@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "b5925e4b7a40a09acf7d7914ff0e08bf2171a093",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83c701ed_09bfff46",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-27T11:39:14Z",
+      "side": 1,
+      "message": "I assume that Clusterfuzz bots aren\u0027t configured to use \u0027-only_ascii\u0027 ? I know I\u0027ve seen bugs filed with non-ascii characters, so I guess not.",
+      "revId": "b5925e4b7a40a09acf7d7914ff0e08bf2171a093",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "408dc84b_52ea95b2",
+        "filename": "fuzzers/tint_common_fuzzer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-27T11:39:14Z",
+      "side": 1,
+      "message": "This is a little bit non-descriptive. It also seems a bit odd to me to have this in the tint_common_fuzzer header - a preamble for one fuzzer seems likely to be entirely different to another fuzzer.\n\nI think it would be entirely reasonable to have these fuzzers start with:\n\n extern \"C\" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size) {\n   struct Config {\n      uint32_t group;\n      uint32_t binding;\n   };\n   if (size \u003c sizeof(Config)) {\n     return 0;\n   }\n   auto* config \u003d reinterpret_cast\u003cconst Config*\u003e(data);\n   data +\u003d sizeof(Config);\n\n   ...",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 34
+      },
+      "revId": "b5925e4b7a40a09acf7d7914ff0e08bf2171a093",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
