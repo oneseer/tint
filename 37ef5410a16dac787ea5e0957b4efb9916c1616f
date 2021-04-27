@@ -94,6 +94,30 @@
       },
       "revId": "37ef5410a16dac787ea5e0957b4efb9916c1616f",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f5e895a_7b2b51bc",
+        "filename": "src/reader/spirv/parser_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 635,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-04-27T15:51:43Z",
+      "side": 1,
+      "message": "Yeah, the specialness is caused by the many-to-one relations that are unique to entry points. SPIR-V allows more than WGSL does, and maybe things can be specialized to the WGSL conditions, at the risk of eliminating some admittedly oddball SPIR-V configurations: we could not support them.\nBut yeah, this works, and has tests backing it up. So I prefer to keep this.",
+      "parentUuid": "e6c51d6e_4eaec66f",
+      "range": {
+        "startLine": 620,
+        "startChar": 2,
+        "endLine": 635,
+        "endChar": 3
+      },
+      "revId": "37ef5410a16dac787ea5e0957b4efb9916c1616f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
