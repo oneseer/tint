@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f15adbb_9d9293b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-27T18:29:45Z",
+      "side": 1,
+      "message": "I like this. One minor issue, which is totally my fault.",
+      "revId": "508eeeed3b809b87f0794164bab174d4858cb8a9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03092107_4d33e956",
+        "filename": "fuzzers/tint_common_fuzzer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-27T18:29:45Z",
+      "side": 1,
+      "message": "My bad, but now we might end up with unaligned pointers for the structures.\n\nInstead of the reinterpret_cast, let\u0027s switch to a memcpy.\n\n Config config;\n memcpy(\u0026config, data, sizeof(config));\n (*data) +\u003d (*count) * sizeof(Config);\n (*size) -\u003d (*count) * sizeof(Config);",
+      "range": {
+        "startLine": 59,
+        "startChar": 2,
+        "endLine": 59,
+        "endChar": 57
+      },
+      "revId": "508eeeed3b809b87f0794164bab174d4858cb8a9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
