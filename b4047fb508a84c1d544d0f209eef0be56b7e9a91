@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd037b61_0065ebfe",
+        "filename": "kokoro/linux/docker.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-04-27T18:24:46Z",
+      "side": 1,
+      "message": "I like your bash-fu!",
+      "revId": "b4047fb508a84c1d544d0f209eef0be56b7e9a91",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
