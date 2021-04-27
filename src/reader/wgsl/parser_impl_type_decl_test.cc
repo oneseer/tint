@@ -151,11 +151,9 @@ TEST_P(VecTest, Parse) {
 INSTANTIATE_TEST_SUITE_P(
     ParserImplTest,
     VecTest,
-    testing::Values(VecData{"vec2<f32>", 2, Source::Range{{1u, 1u}, {1u, 10u}}},
-                    VecData{"vec3<f32>", 3, Source::Range{{1u, 1u}, {1u, 10u}}},
-                    VecData{"vec4<f32>", 4, Source::Range{{1u, 1u}, {1u, 10u}}}
-
-                    ));
+    testing::Values(VecData{"vec2<f32>", 2, {{1u, 1u}, {1u, 10u}}},
+                    VecData{"vec3<f32>", 3, {{1u, 1u}, {1u, 10u}}},
+                    VecData{"vec4<f32>", 4, {{1u, 1u}, {1u, 10u}}}));
 
 class VecMissingGreaterThanTest : public ParserImplTestWithParam<VecData> {};
 
