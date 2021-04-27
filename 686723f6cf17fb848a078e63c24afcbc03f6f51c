@@ -39,6 +39,24 @@
       "message": "I have a CL up right now that obviates the need for this implicit constructor: https://dawn-review.googlesource.com/c/tint/+/49321",
       "revId": "686723f6cf17fb848a078e63c24afcbc03f6f51c",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a3b4aeb_3e8d452e",
+        "filename": "src/typepair.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-04-27T21:07:01Z",
+      "side": 1,
+      "message": "Nevermind. As discussed, this is for creation of types with nullptr. Should hopefully not lead to ambiguity.",
+      "parentUuid": "8b71189e_2cb8a6c4",
+      "revId": "686723f6cf17fb848a078e63c24afcbc03f6f51c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
