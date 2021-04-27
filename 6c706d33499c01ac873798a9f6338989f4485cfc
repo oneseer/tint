@@ -110,6 +110,30 @@
       },
       "revId": "6c706d33499c01ac873798a9f6338989f4485cfc",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5d63a72_26a9c97e",
+        "filename": "src/transform/single_entry_point.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-27T11:41:29Z",
+      "side": 1,
+      "message": "Ack. Thanks, makes sense.",
+      "parentUuid": "b11d52eb_36b36084",
+      "range": {
+        "startLine": 76,
+        "startChar": 10,
+        "endLine": 76,
+        "endChar": 26
+      },
+      "revId": "6c706d33499c01ac873798a9f6338989f4485cfc",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
