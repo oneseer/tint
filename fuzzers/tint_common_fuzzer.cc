@@ -33,6 +33,10 @@ namespace fuzzers {
   __builtin_trap();
 }
 
+size_t PreambleSize(size_t count) {
+  return count * (sizeof(uint32_t) / sizeof(uint8_t));
+}
+
 CommonFuzzer::CommonFuzzer(InputFormat input, OutputFormat output)
     : input_(input),
       output_(output),

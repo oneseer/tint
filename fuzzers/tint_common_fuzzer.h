@@ -22,6 +22,8 @@
 namespace tint {
 namespace fuzzers {
 
+size_t PreambleSize(size_t count);
+
 enum class InputFormat { kWGSL, kSpv, kNone };
 
 enum class OutputFormat { kWGSL, kSpv, kHLSL, kMSL, kNone };
