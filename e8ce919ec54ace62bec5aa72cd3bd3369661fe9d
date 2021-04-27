@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cc231b9_f472809d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-04-27T19:09:24Z",
+      "side": 1,
+      "message": "This allowed me to address the three comments you made on this previous review:\n\n* https://dawn-review.googlesource.com/c/tint/+/48881/comment/8d006326_73c3c111/\n* https://dawn-review.googlesource.com/c/tint/+/48881/comment/72e831e3_e03d6e83/\n* https://dawn-review.googlesource.com/c/tint/+/48881/comment/3a2c7628_ea1cf36a/\n\nAdding the bool operator was not enough, as it introduced ambiguity due to our implicit constructors. In the end, I needed to add comparison between TypePairs, and comparison with nullptr.",
+      "revId": "e8ce919ec54ace62bec5aa72cd3bd3369661fe9d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
