@@ -32,7 +32,7 @@ class SintLiteral : public Castable<SintLiteral, IntLiteral> {
   /// @param value the signed int literals value
   SintLiteral(ProgramID program_id,
               const Source& source,
-              typ::Type type,
+              typ::Type type,  // TODO(crbug.com/tint/724): Remove
               int32_t value);
   ~SintLiteral() override;
 

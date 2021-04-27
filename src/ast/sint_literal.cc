@@ -34,7 +34,11 @@ std::string SintLiteral::to_str(const sem::Info&) const {
 }
 
 std::string SintLiteral::name() const {
-  return "__sint" + type()->type_name() + "_" + std::to_string(value());
+  if (Type* ty = type()) {
+    return "__sint" + ty->type_name() + "_" + std::to_string(value());
+  } else {
+    return "__sint" + type()->type_name() + "_" + std::to_string(value());
+  }
 }
 
 SintLiteral* SintLiteral::Clone(CloneContext* ctx) const {
