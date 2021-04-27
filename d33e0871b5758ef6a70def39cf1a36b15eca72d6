@@ -59,6 +59,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a14323a6_c8152336",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1147,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-04-27T14:13:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae0b7738_60ca135b",
+      "range": {
+        "startLine": 1147,
+        "startChar": 67,
+        "endLine": 1147,
+        "endChar": 73
+      },
+      "revId": "d33e0871b5758ef6a70def39cf1a36b15eca72d6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7d517175_eea54e5a",
@@ -82,6 +106,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "56f11b13_b7d9d1d2",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1152,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-04-27T14:13:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d517175_eea54e5a",
+      "range": {
+        "startLine": 1152,
+        "startChar": 8,
+        "endLine": 1152,
+        "endChar": 26
+      },
+      "revId": "d33e0871b5758ef6a70def39cf1a36b15eca72d6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9abd8c63_bf6fb1c8",
@@ -95,6 +143,30 @@
       "writtenOn": "2021-04-27T11:57:26Z",
       "side": 1,
       "message": "/tmp/tint-src/src/reader/wgsl/parser_impl.cc:1168:69: error: implicit conversion loses integer precision: \u0027unsigned long\u0027 to \u0027uint32_t\u0027 (aka \u0027unsigned int\u0027) [-Werror,-Wshorten-64-to-32]\n                           array_data.value.first, array_data.value.second,\n                                                   ~~~~~~~~~~~~~~~~~^~~~~~",
+      "range": {
+        "startLine": 1168,
+        "startChar": 51,
+        "endLine": 1168,
+        "endChar": 74
+      },
+      "revId": "d33e0871b5758ef6a70def39cf1a36b15eca72d6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fc243ff_273e80bb",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1168,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-04-27T14:13:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9abd8c63_bf6fb1c8",
       "range": {
         "startLine": 1168,
         "startChar": 51,
@@ -142,6 +214,30 @@
       "side": 1,
       "message": "But... why?\n\nWhy is it important that peek() is const?\nWhy is it important that MultiTokenSource has a const Parser?",
       "parentUuid": "bebaa4bb_b16062d5",
+      "range": {
+        "startLine": 851,
+        "startChar": 2,
+        "endLine": 851,
+        "endChar": 10
+      },
+      "revId": "d33e0871b5758ef6a70def39cf1a36b15eca72d6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91b1f6e5_eda6d7a4",
+        "filename": "src/reader/wgsl/parser_impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 851,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-04-27T14:13:16Z",
+      "side": 1,
+      "message": "It\u0027s not important, just correct. The peek() function should have no side effects - if called multiple times in succession, it should always return the same value. The same is true for get_last_token(). Making them const communicates that. The MultiTokenSource doesn\u0027t modify the parser it points to, it simply peeks or gets the last token.\n\nThe mutable keyword is really only ever useful for exactly this type of thing - the queue is really a cache. But I know it\u0027s contentious, hence my making a case for it here.\n\nHaving said all that, I don\u0027t really want to fight over this. I don\u0027t care that much about it, so I removed the \u0027mutable\u0027 and removed the \u0027const\u0027s. But you\u0027ll see that I had to remove \u0027const\u0027 on other functions, like make_source_range and make_source_range_from, which should also be const in my mind.",
+      "parentUuid": "ffb9d40d_92690fa6",
       "range": {
         "startLine": 851,
         "startChar": 2,
