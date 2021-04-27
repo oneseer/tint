@@ -33,6 +33,29 @@
       "message": "This is my attempt to set some ground rules about allowing experimental features.",
       "revId": "56770dee97abe4c8858f14f9fc1f4dc7ed151608",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25aa26ee_e35d64ec",
+        "filename": "docs/experimental_extensions.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-27T17:15:36Z",
+      "side": 1,
+      "message": "After reading this sentence, I was expecting a list of CLs that would need reverting, but that doesn\u0027t seem to be what you mean. A plan for accepting the language changes into the WGSL / WebGPU spec?",
+      "range": {
+        "startLine": 25,
+        "startChar": 16,
+        "endLine": 25,
+        "endChar": 27
+      },
+      "revId": "56770dee97abe4c8858f14f9fc1f4dc7ed151608",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
