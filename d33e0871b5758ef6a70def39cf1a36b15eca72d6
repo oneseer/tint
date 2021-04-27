@@ -18,6 +18,93 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "580fea02_a2cc8350",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1100,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-27T11:57:26Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "cedccafc_f0082d4b",
+      "revId": "d33e0871b5758ef6a70def39cf1a36b15eca72d6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae0b7738_60ca135b",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1147,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-27T11:57:26Z",
+      "side": 1,
+      "message": "uint32_t",
+      "range": {
+        "startLine": 1147,
+        "startChar": 67,
+        "endLine": 1147,
+        "endChar": 73
+      },
+      "revId": "d33e0871b5758ef6a70def39cf1a36b15eca72d6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d517175_eea54e5a",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1152,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-27T11:57:26Z",
+      "side": 1,
+      "message": "nit: As the closure is capture-all by ref, I\u0027d have probably opted for having size declared in the expect_type_decl_array() scope, and just assign directly to it.\nKeeps down the std::pair\u003c\u003e noise. Same for StorageClass in expect_type_decl_pointer()",
+      "range": {
+        "startLine": 1152,
+        "startChar": 8,
+        "endLine": 1152,
+        "endChar": 26
+      },
+      "revId": "d33e0871b5758ef6a70def39cf1a36b15eca72d6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9abd8c63_bf6fb1c8",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1168,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-27T11:57:26Z",
+      "side": 1,
+      "message": "/tmp/tint-src/src/reader/wgsl/parser_impl.cc:1168:69: error: implicit conversion loses integer precision: \u0027unsigned long\u0027 to \u0027uint32_t\u0027 (aka \u0027unsigned int\u0027) [-Werror,-Wshorten-64-to-32]\n                           array_data.value.first, array_data.value.second,\n                                                   ~~~~~~~~~~~~~~~~~^~~~~~",
+      "range": {
+        "startLine": 1168,
+        "startChar": 51,
+        "endLine": 1168,
+        "endChar": 74
+      },
+      "revId": "d33e0871b5758ef6a70def39cf1a36b15eca72d6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bebaa4bb_b16062d5",
@@ -31,6 +118,30 @@
       "writtenOn": "2021-04-26T21:39:12Z",
       "side": 1,
       "message": "Before you \"but why?\" this, let me make my case 😊\n\nMade this mutable so that I could make peek() const, which allowed me to pass a const Parser to MultiTokenSource. For me, peek() should be const anyway. Furthermore, token_queue_ is effectively a cache of tokens from the lexer, and mutable is usually only good for cache variables.",
+      "range": {
+        "startLine": 851,
+        "startChar": 2,
+        "endLine": 851,
+        "endChar": 10
+      },
+      "revId": "d33e0871b5758ef6a70def39cf1a36b15eca72d6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffb9d40d_92690fa6",
+        "filename": "src/reader/wgsl/parser_impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 851,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-27T11:57:26Z",
+      "side": 1,
+      "message": "But... why?\n\nWhy is it important that peek() is const?\nWhy is it important that MultiTokenSource has a const Parser?",
+      "parentUuid": "bebaa4bb_b16062d5",
       "range": {
         "startLine": 851,
         "startChar": 2,
