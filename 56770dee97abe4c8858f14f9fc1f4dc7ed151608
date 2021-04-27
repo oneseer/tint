@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01433ad6_731007e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-04-27T16:47:10Z",
+      "side": 1,
+      "message": "This proposes some ground rules for adding experimental features to Tint.",
+      "revId": "56770dee97abe4c8858f14f9fc1f4dc7ed151608",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
