@@ -31,7 +31,7 @@ TEST_F(ResolverIsStorableTest, Void) {
 TEST_F(ResolverIsStorableTest, Scalar) {
   EXPECT_TRUE(r()->IsStorable(ty.bool_()));
   EXPECT_TRUE(r()->IsStorable(ty.i32()));
-  EXPECT_TRUE(r()->IsStorable(ty.u32()));
+  EXPECT_TRUE(r()->IsStorable(create<sem::U32>()));
   EXPECT_TRUE(r()->IsStorable(ty.f32()));
 }
 
