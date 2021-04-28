@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cd6a099_025f12bb",
+        "filename": "src/transform/spirv.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-04-28T19:32:34Z",
+      "side": 1,
+      "message": "Hopefully this is better context.",
+      "range": {
+        "startLine": 324,
+        "startChar": 0,
+        "endLine": 328,
+        "endChar": 78
+      },
+      "revId": "e579b0c69bf3ffeda348fd00410efc0c84f67b73",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
