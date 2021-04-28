@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82b887d9_93834e09",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2021,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-04-28T13:19:34Z",
+      "side": 1,
+      "message": "Why is this needed now?",
+      "range": {
+        "startLine": 2021,
+        "startChar": 9,
+        "endLine": 2021,
+        "endChar": 18
+      },
+      "revId": "e92e6ce2ccfb7af5a132c64063c69ae2edfd8e3f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "218348dd_5c55f173",
+        "filename": "src/resolver/type_constructor_validation_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-04-28T13:19:34Z",
+      "side": 1,
+      "message": "Why is this needed now?",
+      "range": {
+        "startLine": 80,
+        "startChar": 50,
+        "endLine": 80,
+        "endChar": 69
+      },
+      "revId": "e92e6ce2ccfb7af5a132c64063c69ae2edfd8e3f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
