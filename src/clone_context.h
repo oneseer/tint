@@ -185,6 +185,9 @@ class CloneContext {
   /// @return the cloned type pair
   template <typename AST, typename SEM>
   typ::TypePair<AST, SEM> Clone(const typ::TypePair<AST, SEM>& tp) {
+    if (tp.ast) {
+      return Clone(const_cast<ast::Type*>(tp.ast));
+    }
     return Clone(const_cast<sem::Type*>(tp.sem));
   }
 
@@ -371,7 +374,7 @@ class CloneContext {
   /// @returns this CloneContext so calls can be chained
   template <typename T, typename BEFORE, typename OBJECT>
   CloneContext& InsertBefore(const std::vector<T>& vector,
-                             BEFORE* before,
+                             const BEFORE* before,
                              OBJECT* object) {
     if (std::find(vector.begin(), vector.end(), before) == vector.end()) {
       TINT_ICE(Diagnostics())
@@ -393,7 +396,7 @@ class CloneContext {
   /// @returns this CloneContext so calls can be chained
   template <typename T, typename AFTER, typename OBJECT>
   CloneContext& InsertAfter(const std::vector<T>& vector,
-                            AFTER* after,
+                            const AFTER* after,
                             OBJECT* object) {
     if (std::find(vector.begin(), vector.end(), after) == vector.end()) {
       TINT_ICE(Diagnostics())

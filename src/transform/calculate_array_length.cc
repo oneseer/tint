@@ -98,7 +98,13 @@ Output CalculateArrayLength::Run(const Program* in, const DataMap&) {
               ctx.dst->ASTNodes().Create<BufferSizeIntrinsic>(ctx.dst->ID()),
           },
           ast::DecorationList{});
-      ctx.InsertAfter(ctx.src->AST().GlobalDeclarations(), buffer_type, func);
+      if (ctx.src->AST().HasGlobalDeclaration(buffer_type)) {
+        // TODO(crbug.com/tint/724): Remove this true block
+        ctx.InsertAfter(ctx.src->AST().GlobalDeclarations(), buffer_type, func);
+      } else {
+        ctx.InsertAfter(ctx.src->AST().GlobalDeclarations(),
+                        buffer_type->impl(), func);
+      }
       return name;
     });
   };

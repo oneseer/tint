@@ -51,6 +51,7 @@
 #include "src/ast/struct_member_size_decoration.h"
 #include "src/ast/switch_statement.h"
 #include "src/ast/type_constructor_expression.h"
+#include "src/ast/type_name.h"
 #include "src/ast/u32.h"
 #include "src/ast/uint_literal.h"
 #include "src/ast/variable_decl_statement.h"
@@ -383,14 +384,12 @@ class ProgramBuilder {
     }
 
     /// @returns a u32 type
-    typ::U32 u32() const {
-      return {builder->create<ast::U32>(), builder->create<sem::U32>()};
-    }
+    typ::U32 u32() const { return builder->create<ast::U32>(); }
 
     /// @param source the Source of the node
     /// @returns a u32 type
     typ::U32 u32(const Source& source) const {
-      return {builder->create<ast::U32>(source), builder->create<sem::U32>()};
+      return builder->create<ast::U32>(source);
     }
 
     /// @returns a void type
@@ -649,8 +648,8 @@ class ProgramBuilder {
       type = MaybeCreateTypename(type);
       auto sym = builder->Sym(std::forward<NAME>(name));
       return {
-          builder->create<ast::Alias>(sym, type),
-          builder->create<sem::Alias>(sym, type),
+          type.ast ? builder->create<ast::Alias>(sym, type) : nullptr,
+          type.sem ? builder->create<sem::Alias>(sym, type) : nullptr,
       };
     }
 
@@ -1012,8 +1011,7 @@ class ProgramBuilder {
   /// of `args` converted to `ast::Expression`s using `Expr()`
   template <typename T, typename... ARGS>
   ast::TypeConstructorExpression* Construct(ARGS&&... args) {
-    return create<ast::TypeConstructorExpression>(
-        ty.Of<T>(), ExprList(std::forward<ARGS>(args)...));
+    return Construct(ty.Of<T>(), std::forward<ARGS>(args)...);
   }
 
   /// @param type the type to construct
@@ -1022,6 +1020,7 @@ class ProgramBuilder {
   /// values `args`.
   template <typename... ARGS>
   ast::TypeConstructorExpression* Construct(typ::Type type, ARGS&&... args) {
+    type = ty.MaybeCreateTypename(type);
     return create<ast::TypeConstructorExpression>(
         type, ExprList(std::forward<ARGS>(args)...));
   }
@@ -1042,8 +1041,7 @@ class ProgramBuilder {
   /// `T`, constructed with the values `args`.
   template <typename T, typename... ARGS>
   ast::TypeConstructorExpression* vec2(ARGS&&... args) {
-    return create<ast::TypeConstructorExpression>(
-        ty.vec2<T>(), ExprList(std::forward<ARGS>(args)...));
+    return Construct(ty.vec2<T>(), std::forward<ARGS>(args)...);
   }
 
   /// @param args the arguments for the vector constructor
@@ -1051,8 +1049,7 @@ class ProgramBuilder {
   /// `T`, constructed with the values `args`.
   template <typename T, typename... ARGS>
   ast::TypeConstructorExpression* vec3(ARGS&&... args) {
-    return create<ast::TypeConstructorExpression>(
-        ty.vec3<T>(), ExprList(std::forward<ARGS>(args)...));
+    return Construct(ty.vec3<T>(), std::forward<ARGS>(args)...);
   }
 
   /// @param args the arguments for the vector constructor
@@ -1060,8 +1057,7 @@ class ProgramBuilder {
   /// `T`, constructed with the values `args`.
   template <typename T, typename... ARGS>
   ast::TypeConstructorExpression* vec4(ARGS&&... args) {
-    return create<ast::TypeConstructorExpression>(
-        ty.vec4<T>(), ExprList(std::forward<ARGS>(args)...));
+    return Construct(ty.vec4<T>(), std::forward<ARGS>(args)...);
   }
 
   /// @param args the arguments for the matrix constructor
@@ -1069,8 +1065,7 @@ class ProgramBuilder {
   /// `T`, constructed with the values `args`.
   template <typename T, typename... ARGS>
   ast::TypeConstructorExpression* mat2x2(ARGS&&... args) {
-    return create<ast::TypeConstructorExpression>(
-        ty.mat2x2<T>(), ExprList(std::forward<ARGS>(args)...));
+    return Construct(ty.mat2x2<T>(), std::forward<ARGS>(args)...);
   }
 
   /// @param args the arguments for the matrix constructor
@@ -1078,8 +1073,7 @@ class ProgramBuilder {
   /// `T`, constructed with the values `args`.
   template <typename T, typename... ARGS>
   ast::TypeConstructorExpression* mat2x3(ARGS&&... args) {
-    return create<ast::TypeConstructorExpression>(
-        ty.mat2x3<T>(), ExprList(std::forward<ARGS>(args)...));
+    return Construct(ty.mat2x3<T>(), std::forward<ARGS>(args)...);
   }
 
   /// @param args the arguments for the matrix constructor
@@ -1087,8 +1081,7 @@ class ProgramBuilder {
   /// `T`, constructed with the values `args`.
   template <typename T, typename... ARGS>
   ast::TypeConstructorExpression* mat2x4(ARGS&&... args) {
-    return create<ast::TypeConstructorExpression>(
-        ty.mat2x4<T>(), ExprList(std::forward<ARGS>(args)...));
+    return Construct(ty.mat2x4<T>(), std::forward<ARGS>(args)...);
   }
 
   /// @param args the arguments for the matrix constructor
@@ -1096,8 +1089,7 @@ class ProgramBuilder {
   /// `T`, constructed with the values `args`.
   template <typename T, typename... ARGS>
   ast::TypeConstructorExpression* mat3x2(ARGS&&... args) {
-    return create<ast::TypeConstructorExpression>(
-        ty.mat3x2<T>(), ExprList(std::forward<ARGS>(args)...));
+    return Construct(ty.mat3x2<T>(), std::forward<ARGS>(args)...);
   }
 
   /// @param args the arguments for the matrix constructor
@@ -1105,8 +1097,7 @@ class ProgramBuilder {
   /// `T`, constructed with the values `args`.
   template <typename T, typename... ARGS>
   ast::TypeConstructorExpression* mat3x3(ARGS&&... args) {
-    return create<ast::TypeConstructorExpression>(
-        ty.mat3x3<T>(), ExprList(std::forward<ARGS>(args)...));
+    return Construct(ty.mat3x3<T>(), std::forward<ARGS>(args)...);
   }
 
   /// @param args the arguments for the matrix constructor
@@ -1114,8 +1105,7 @@ class ProgramBuilder {
   /// `T`, constructed with the values `args`.
   template <typename T, typename... ARGS>
   ast::TypeConstructorExpression* mat3x4(ARGS&&... args) {
-    return create<ast::TypeConstructorExpression>(
-        ty.mat3x4<T>(), ExprList(std::forward<ARGS>(args)...));
+    return Construct(ty.mat3x4<T>(), std::forward<ARGS>(args)...);
   }
 
   /// @param args the arguments for the matrix constructor
@@ -1123,8 +1113,7 @@ class ProgramBuilder {
   /// `T`, constructed with the values `args`.
   template <typename T, typename... ARGS>
   ast::TypeConstructorExpression* mat4x2(ARGS&&... args) {
-    return create<ast::TypeConstructorExpression>(
-        ty.mat4x2<T>(), ExprList(std::forward<ARGS>(args)...));
+    return Construct(ty.mat4x2<T>(), std::forward<ARGS>(args)...);
   }
 
   /// @param args the arguments for the matrix constructor
@@ -1132,8 +1121,7 @@ class ProgramBuilder {
   /// `T`, constructed with the values `args`.
   template <typename T, typename... ARGS>
   ast::TypeConstructorExpression* mat4x3(ARGS&&... args) {
-    return create<ast::TypeConstructorExpression>(
-        ty.mat4x3<T>(), ExprList(std::forward<ARGS>(args)...));
+    return Construct(ty.mat4x3<T>(), std::forward<ARGS>(args)...);
   }
 
   /// @param args the arguments for the matrix constructor
@@ -1141,8 +1129,7 @@ class ProgramBuilder {
   /// `T`, constructed with the values `args`.
   template <typename T, typename... ARGS>
   ast::TypeConstructorExpression* mat4x4(ARGS&&... args) {
-    return create<ast::TypeConstructorExpression>(
-        ty.mat4x4<T>(), ExprList(std::forward<ARGS>(args)...));
+    return Construct(ty.mat4x4<T>(), std::forward<ARGS>(args)...);
   }
 
   /// @param args the arguments for the array constructor
@@ -1150,8 +1137,7 @@ class ProgramBuilder {
   /// `T`, constructed with the values `args`.
   template <typename T, int N = 0, typename... ARGS>
   ast::TypeConstructorExpression* array(ARGS&&... args) {
-    return create<ast::TypeConstructorExpression>(
-        ty.array<T, N>(), ExprList(std::forward<ARGS>(args)...));
+    return Construct(ty.array<T, N>(), std::forward<ARGS>(args)...);
   }
 
   /// @param subtype the array element type
@@ -1163,8 +1149,7 @@ class ProgramBuilder {
   ast::TypeConstructorExpression* array(typ::Type subtype,
                                         uint32_t n,
                                         ARGS&&... args) {
-    return create<ast::TypeConstructorExpression>(
-        ty.array(subtype, n), ExprList(std::forward<ARGS>(args)...));
+    return Construct(ty.array(subtype, n), std::forward<ARGS>(args)...);
   }
 
   /// @param name the variable name
@@ -1515,6 +1500,31 @@ class ProgramBuilder {
     return create<ast::ReturnStatement>(Expr(std::forward<EXPR>(val)));
   }
 
+  /// Creates an alias type, registering the ast::Alias with the
+  /// AST().ConstructedTypes().
+  /// @param name the alias name
+  /// @param type the alias type
+  /// @returns the alias type name
+  template <typename NAME>
+  ast::TypeName* TypeAlias(NAME&& name, typ::Type type) {
+    auto alias = ty.alias(std::forward<NAME>(name), type);
+    AST().AddConstructedType(alias.ast);
+    return create<ast::TypeName>(alias.ast->symbol());
+  }
+
+  /// Creates an alias type, registering the ast::Alias with the
+  /// AST().ConstructedTypes().
+  /// @param source the Source of the node
+  /// @param name the alias name
+  /// @param type the alias type
+  /// @returns the alias type name
+  template <typename NAME>
+  ast::TypeName* TypeAlias(const Source& source, NAME&& name, typ::Type type) {
+    auto alias = ty.alias(source, std::forward<NAME>(name), type);
+    AST().AddConstructedType(alias.ast);
+    return create<ast::TypeName>(alias->symbol());
+  }
+
   /// Creates a ast::Struct and sem::StructType, registering the
   /// sem::StructType with the AST().ConstructedTypes().
   /// @param source the source information
@@ -1785,7 +1795,15 @@ class ProgramBuilder {
   /// @param expr the AST expression
   /// @return the resolved semantic type for the expression, or nullptr if the
   /// expression has no resolved type.
-  sem::Type* TypeOf(ast::Expression* expr) const;
+  sem::Type* TypeOf(const ast::Expression* expr) const;
+
+  /// Helper for returning the resolved semantic type of the AST type `type`.
+  /// @note As the Resolver is run when the Program is built, this will only be
+  /// useful for the Resolver itself and tests that use their own Resolver.
+  /// @param expr the AST type
+  /// @return the resolved semantic type for the type, or nullptr if the type
+  /// has no resolved type.
+  const sem::Type* TypeOf(const ast::Type* expr) const;
 
   /// Wraps the ast::Literal in a statement. This is used by tests that
   /// construct a partial AST and require the Resolver to reach these

@@ -16,7 +16,6 @@
 
 #include "src/ast/assignment_statement.h"
 #include "src/ast/call_statement.h"
-#include "src/ast/type_name.h"
 #include "src/ast/variable_decl_statement.h"
 #include "src/debug.h"
 #include "src/demangler.h"
@@ -86,40 +85,45 @@ void ProgramBuilder::AssertNotMoved() const {
   }
 }
 
-sem::Type* ProgramBuilder::TypeOf(ast::Expression* expr) const {
+sem::Type* ProgramBuilder::TypeOf(const ast::Expression* expr) const {
   auto* sem = Sem().Get(expr);
   return sem ? sem->Type() : nullptr;
+}
+
+const sem::Type* ProgramBuilder::TypeOf(const ast::Type* type) const {
+  return Sem().Get(type);
 }
 
 ast::ConstructorExpression* ProgramBuilder::ConstructValueFilledWith(
     typ::Type type,
     int elem_value) {
-  auto* unwrapped_type = type->UnwrapAliasIfNeeded();
-  if (unwrapped_type->Is<sem::Bool>()) {
+  auto* unwrapped_type =
+      const_cast<ast::Type*>(type.ast)->UnwrapAliasIfNeeded();
+  if (unwrapped_type->Is<ast::Bool>()) {
     return create<ast::ScalarConstructorExpression>(
         create<ast::BoolLiteral>(elem_value == 0 ? false : true));
   }
-  if (unwrapped_type->Is<sem::I32>()) {
+  if (unwrapped_type->Is<ast::I32>()) {
     return create<ast::ScalarConstructorExpression>(
         create<ast::SintLiteral>(static_cast<i32>(elem_value)));
   }
-  if (unwrapped_type->Is<sem::U32>()) {
+  if (unwrapped_type->Is<ast::U32>()) {
     return create<ast::ScalarConstructorExpression>(
         create<ast::UintLiteral>(static_cast<u32>(elem_value)));
   }
-  if (unwrapped_type->Is<sem::F32>()) {
+  if (unwrapped_type->Is<ast::F32>()) {
     return create<ast::ScalarConstructorExpression>(
         create<ast::FloatLiteral>(static_cast<f32>(elem_value)));
   }
-  if (auto* v = unwrapped_type->As<sem::Vector>()) {
+  if (auto* v = unwrapped_type->As<ast::Vector>()) {
     ast::ExpressionList el(v->size());
     for (size_t i = 0; i < el.size(); i++) {
       el[i] = ConstructValueFilledWith(v->type(), elem_value);
     }
     return create<ast::TypeConstructorExpression>(type, std::move(el));
   }
-  if (auto* m = unwrapped_type->As<sem::Matrix>()) {
-    auto* col_vec_type = create<sem::Vector>(m->type(), m->rows());
+  if (auto* m = unwrapped_type->As<ast::Matrix>()) {
+    auto* col_vec_type = create<ast::Vector>(m->type(), m->rows());
     ast::ExpressionList el(col_vec_type->size());
     for (size_t i = 0; i < el.size(); i++) {
       el[i] = ConstructValueFilledWith(col_vec_type, elem_value);

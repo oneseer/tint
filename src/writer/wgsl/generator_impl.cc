@@ -79,8 +79,12 @@ GeneratorImpl::~GeneratorImpl() = default;
 bool GeneratorImpl::Generate(const ast::Function* entry) {
   // Generate global declarations in the order they appear in the module.
   for (auto* decl : program_->AST().GlobalDeclarations()) {
-    if (auto* ty = decl->As<sem::Type>()) {
+    if (auto* ty = decl->As<ast::Type>()) {
       if (!EmitConstructedType(ty)) {
+        return false;
+      }
+    } else if (auto* sem_ty = decl->As<sem::Type>()) {
+      if (!EmitConstructedType(sem_ty)) {
         return false;
       }
     } else if (auto* func = decl->As<ast::Function>()) {
@@ -130,24 +134,47 @@ bool GeneratorImpl::GenerateEntryPoint(ast::PipelineStage stage,
   return Generate(func);
 }
 
-bool GeneratorImpl::EmitConstructedType(const sem::Type* ty) {
+bool GeneratorImpl::EmitConstructedType(typ::Type type) {
   make_indent();
-  if (auto* alias = ty->As<sem::Alias>()) {
-    out_ << "type " << program_->Symbols().NameFor(alias->symbol()) << " = ";
-    if (!EmitType(alias->type())) {
+
+  if (auto* ty = type.ast) {
+    if (auto* alias = ty->As<ast::Alias>()) {
+      out_ << "type " << program_->Symbols().NameFor(alias->symbol()) << " = ";
+      if (!EmitType(alias->type())) {
+        return false;
+      }
+      out_ << ";" << std::endl;
+    } else if (auto* str = ty->As<ast::Struct>()) {
+      if (!EmitStructType(str)) {
+        return false;
+      }
+    } else {
+      diagnostics_.add_error("unknown constructed type: " + ty->type_name());
       return false;
     }
-    out_ << ";" << std::endl;
-  } else if (auto* str = ty->As<sem::StructType>()) {
-    if (!EmitStructType(str)) {
-      return false;
-    }
-  } else {
-    diagnostics_.add_error("unknown constructed type: " + ty->type_name());
-    return false;
+    return true;
   }
 
-  return true;
+  if (auto* ty = type.sem) {
+    if (auto* alias = ty->As<sem::Alias>()) {
+      out_ << "type " << program_->Symbols().NameFor(alias->symbol()) << " = ";
+      if (!EmitType(alias->type())) {
+        return false;
+      }
+      out_ << ";" << std::endl;
+    } else if (auto* str = ty->As<sem::StructType>()) {
+      if (!EmitStructType(str->impl())) {
+        return false;
+      }
+    } else {
+      diagnostics_.add_error("unknown constructed type: " + ty->type_name());
+      return false;
+    }
+    return true;
+  }
+
+  TINT_ICE(diagnostics_) << "EmitConstructedType() called with nullptr";
+  return false;
 }
 
 bool GeneratorImpl::EmitExpression(ast::Expression* expr) {
@@ -672,14 +699,13 @@ bool GeneratorImpl::EmitType(typ::Type type) {
   return false;
 }
 
-bool GeneratorImpl::EmitStructType(const sem::StructType* str) {
-  auto* impl = str->impl();
-  for (auto* deco : impl->decorations()) {
+bool GeneratorImpl::EmitStructType(const ast::Struct* str) {
+  for (auto* deco : str->decorations()) {
     out_ << "[[";
     program_->to_str(deco, out_, 0);
     out_ << "]]" << std::endl;
   }
-  out_ << "struct " << program_->Symbols().NameFor(str->impl()->name()) << " {"
+  out_ << "struct " << program_->Symbols().NameFor(str->name()) << " {"
        << std::endl;
 
   auto add_padding = [&](uint32_t size) {
@@ -693,7 +719,7 @@ bool GeneratorImpl::EmitStructType(const sem::StructType* str) {
 
   increment_indent();
   uint32_t offset = 0;
-  for (auto* mem : impl->members()) {
+  for (auto* mem : str->members()) {
     auto* mem_sem = program_->Sem().Get(mem);
 
     offset = utils::RoundUp(mem_sem->Align(), offset);
