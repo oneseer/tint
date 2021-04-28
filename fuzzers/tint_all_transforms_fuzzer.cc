@@ -18,9 +18,8 @@ namespace tint {
 namespace fuzzers {
 
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size) {
-
-  tint::transform::Manager transform_manager;
-  tint::transform::DataMap transform_inputs;
+  transform::Manager transform_manager;
+  transform::DataMap transform_inputs;
 
   if (!ExtractFirstIndexOffsetInputs(&data, &size, &transform_inputs)) {
     return 0;
@@ -30,12 +29,13 @@ extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size) {
     return 0;
   }
 
-  transform_manager.Add<tint::transform::BoundArrayAccessors>();
-  transform_manager.Add<tint::transform::EmitVertexPointSize>();
-  transform_manager.Add<tint::transform::FirstIndexOffset>();
-  transform_manager.Add<tint::transform::BindingRemapper>();
+  transform_manager.Add<transform::BoundArrayAccessors>();
+  transform_manager.Add<transform::EmitVertexPointSize>();
+  transform_manager.Add<transform::FirstIndexOffset>();
+  transform_manager.Add<transform::BindingRemapper>();
+  transform_manager.Add<transform::CalculateArrayLength>();
 
-  tint::fuzzers::CommonFuzzer fuzzer(InputFormat::kWGSL, OutputFormat::kSpv);
+  fuzzers::CommonFuzzer fuzzer(InputFormat::kWGSL, OutputFormat::kSpv);
   fuzzer.SetTransformManager(&transform_manager, std::move(transform_inputs));
 
   return fuzzer.Run(data, size);
