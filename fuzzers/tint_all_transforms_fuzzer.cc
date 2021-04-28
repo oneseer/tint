@@ -34,6 +34,7 @@ extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size) {
   transform_manager.Add<transform::FirstIndexOffset>();
   transform_manager.Add<transform::BindingRemapper>();
   transform_manager.Add<transform::CalculateArrayLength>();
+  transform_manager.Add<transform::CanonicalizeEntryPointIO>();
 
   fuzzers::CommonFuzzer fuzzer(InputFormat::kWGSL, OutputFormat::kSpv);
   fuzzer.SetTransformManager(&transform_manager, std::move(transform_inputs));
