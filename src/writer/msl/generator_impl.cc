@@ -87,11 +87,17 @@ bool GeneratorImpl::Generate() {
   }
 
   for (auto* const ty : program_->AST().ConstructedTypes()) {
+    if (!EmitConstructedType(TypeOf(ty))) {
+      return false;
+    }
+  }
+  for (auto* const ty : program_->AST().ConstructedSemTypes()) {
     if (!EmitConstructedType(ty)) {
       return false;
     }
   }
-  if (!program_->AST().ConstructedTypes().empty()) {
+  if (!program_->AST().ConstructedTypes().empty() ||
+      !program_->AST().ConstructedSemTypes().empty()) {
     out_ << std::endl;
   }
 
