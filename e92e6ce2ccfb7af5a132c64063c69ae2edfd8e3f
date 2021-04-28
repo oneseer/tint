@@ -24,6 +24,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ccbe6e4_cd0e4ede",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2021,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-04-28T13:27:41Z",
+      "side": 1,
+      "message": "Because we were clearly missing places we were Canonicalizing the types. This makes that impossible.",
+      "parentUuid": "82b887d9_93834e09",
+      "range": {
+        "startLine": 2021,
+        "startChar": 9,
+        "endLine": 2021,
+        "endChar": 18
+      },
+      "revId": "e92e6ce2ccfb7af5a132c64063c69ae2edfd8e3f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "218348dd_5c55f173",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-04-28T13:19:34Z",
       "side": 1,
       "message": "Why is this needed now?",
+      "range": {
+        "startLine": 80,
+        "startChar": 50,
+        "endLine": 80,
+        "endChar": 69
+      },
+      "revId": "e92e6ce2ccfb7af5a132c64063c69ae2edfd8e3f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fdbcd31_8a3a9f60",
+        "filename": "src/resolver/type_constructor_validation_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-04-28T13:27:41Z",
+      "side": 1,
+      "message": "Because the test was broken as it was not correctly considering Canonicalized types, and is now fixed.",
+      "parentUuid": "218348dd_5c55f173",
       "range": {
         "startLine": 80,
         "startChar": 50,
