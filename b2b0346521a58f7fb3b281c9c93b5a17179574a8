@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ea4e39d_b827b563",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-04-28T13:22:05Z",
+      "side": 1,
+      "message": "Minor nit.",
+      "revId": "b2b0346521a58f7fb3b281c9c93b5a17179574a8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8a21e66_a6a4118d",
+        "filename": "src/typepair.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-04-28T13:22:05Z",
+      "side": 1,
+      "message": "nit: this isn\u0027t technically a copy constructor, but a conversion constructor.",
+      "range": {
+        "startLine": 87,
+        "startChar": 6,
+        "endLine": 87,
+        "endChar": 22
+      },
+      "revId": "b2b0346521a58f7fb3b281c9c93b5a17179574a8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
