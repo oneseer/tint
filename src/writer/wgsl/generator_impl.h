@@ -172,7 +172,7 @@ class GeneratorImpl : public TextGenerator {
   /// Handles generating type
   /// @param type the type to generate
   /// @returns true if the type is emitted
-  bool EmitType(sem::Type* type);
+  bool EmitType(typ::Type type);
   /// Handles generating a struct declaration
   /// @param str the struct
   /// @returns true if the struct is emitted
