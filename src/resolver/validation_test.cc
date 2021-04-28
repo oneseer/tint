@@ -1933,7 +1933,8 @@ TEST_P(MatrixConstructorTest,
 
   const auto param = GetParam();
   auto matrix_type = ty.mat<f32>(param.columns, param.rows);
-  auto* vec_type = create<sem::Vector>(ty.u32(), param.rows);
+  auto* u32 = create<sem::U32>();
+  auto* vec_type = create<sem::Vector>(u32, param.rows);
 
   ast::ExpressionList args;
   for (uint32_t i = 1; i <= param.columns; i++) {
@@ -1990,7 +1991,7 @@ TEST_P(MatrixConstructorTest, Expr_Constructor_ElementTypeAlias_Error) {
   const auto param = GetParam();
   auto f32_alias = ty.alias("Float32", ty.f32());
   auto matrix_type = ty.mat(f32_alias, param.columns, param.rows);
-  auto* vec_type = create<sem::Vector>(ty.u32(), param.rows);
+  auto vec_type = ty.vec(ty.u32(), param.rows);
 
   ast::ExpressionList args;
   for (uint32_t i = 1; i <= param.columns; i++) {

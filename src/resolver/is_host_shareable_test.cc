@@ -34,7 +34,7 @@ TEST_F(ResolverIsHostShareable, Bool) {
 
 TEST_F(ResolverIsHostShareable, NumericScalar) {
   EXPECT_TRUE(r()->IsHostShareable(ty.i32()));
-  EXPECT_TRUE(r()->IsHostShareable(ty.u32()));
+  EXPECT_TRUE(r()->IsHostShareable(create<sem::U32>()));
   EXPECT_TRUE(r()->IsHostShareable(ty.f32()));
 }
 
