@@ -18,6 +18,23 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "08172f19_247129ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-04-28T13:45:16Z",
+      "side": 1,
+      "message": "LGTM - but we aware of the conflicts between this and https://dawn-review.googlesource.com/c/tint/+/49348. It might be worthwhile removing the changes to the TINT_ASSERTS as we\u0027ve both touched these.",
+      "revId": "e8ce919ec54ace62bec5aa72cd3bd3369661fe9d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d43ace06_0f0ad05b",
