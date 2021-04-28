@@ -1234,7 +1234,7 @@ Expect<ast::StorageClass> ParserImpl::expect_storage_class(
 
 // struct_decl
 //   : struct_decoration_decl* STRUCT IDENT struct_body_decl
-Maybe<sem::StructType*> ParserImpl::struct_decl(ast::DecorationList& decos) {
+Maybe<typ::Struct> ParserImpl::struct_decl(ast::DecorationList& decos) {
   auto t = peek();
   auto source = t.source();
 
@@ -1250,8 +1250,9 @@ Maybe<sem::StructType*> ParserImpl::struct_decl(ast::DecorationList& decos) {
     return Failure::kErrored;
 
   auto sym = builder_.Symbols().Register(name.value);
-  return create<sem::StructType>(create<ast::Struct>(
-      source, sym, std::move(body.value), std::move(decos)));
+  auto* str =
+      create<ast::Struct>(source, sym, std::move(body.value), std::move(decos));
+  return typ::Struct{str, create<sem::StructType>(str)};
 }
 
 // struct_body_decl

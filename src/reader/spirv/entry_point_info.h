@@ -26,17 +26,17 @@ namespace spirv {
 
 /// Entry point information for a function
 struct EntryPointInfo {
-  // Constructor.
-  // @param the_name the name of the entry point
-  // @param the_stage the pipeline stage
-  // @param the_inputs list of IDs for Input variables used by the shader
-  // @param the_outputs list of IDs for Output variables used by the shader
+  /// Constructor.
+  /// @param the_name the name of the entry point
+  /// @param the_stage the pipeline stage
+  /// @param the_inputs list of IDs for Input variables used by the shader
+  /// @param the_outputs list of IDs for Output variables used by the shader
   EntryPointInfo(std::string the_name,
                  ast::PipelineStage the_stage,
                  std::vector<uint32_t>&& the_inputs,
                  std::vector<uint32_t>&& the_outputs);
-  // Copy constructor
-  // @param other the other entry point info to be built from
+  /// Copy constructor
+  /// @param other the other entry point info to be built from
   EntryPointInfo(const EntryPointInfo& other);
   // Destructor
   ~EntryPointInfo();

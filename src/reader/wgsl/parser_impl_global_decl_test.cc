@@ -84,10 +84,10 @@ TEST_F(ParserImplTest, GlobalDecl_TypeAlias) {
 
   auto program = p->program();
   ASSERT_EQ(program.AST().ConstructedTypes().size(), 1u);
-  ASSERT_TRUE(program.AST().ConstructedTypes()[0]->Is<sem::Alias>());
+  ASSERT_TRUE(program.AST().ConstructedTypes()[0]->Is<ast::Alias>());
   EXPECT_EQ(
       program.Symbols().NameFor(
-          program.AST().ConstructedTypes()[0]->As<sem::Alias>()->symbol()),
+          program.AST().ConstructedTypes()[0]->As<ast::Alias>()->symbol()),
       "A");
 }
 
@@ -102,14 +102,14 @@ type B = A;)");
 
   auto program = p->program();
   ASSERT_EQ(program.AST().ConstructedTypes().size(), 2u);
-  ASSERT_TRUE(program.AST().ConstructedTypes()[0]->Is<sem::StructType>());
-  auto* str = program.AST().ConstructedTypes()[0]->As<sem::StructType>();
-  EXPECT_EQ(str->impl()->name(), program.Symbols().Get("A"));
+  ASSERT_TRUE(program.AST().ConstructedTypes()[0]->Is<ast::Struct>());
+  auto* str = program.AST().ConstructedTypes()[0]->As<ast::Struct>();
+  EXPECT_EQ(str->name(), program.Symbols().Get("A"));
 
-  ASSERT_TRUE(program.AST().ConstructedTypes()[1]->Is<sem::Alias>());
-  auto* alias = program.AST().ConstructedTypes()[1]->As<sem::Alias>();
+  ASSERT_TRUE(program.AST().ConstructedTypes()[1]->Is<ast::Alias>());
+  auto* alias = program.AST().ConstructedTypes()[1]->As<ast::Alias>();
   EXPECT_EQ(alias->symbol(), program.Symbols().Get("B"));
-  EXPECT_EQ(alias->type(), str);
+  EXPECT_TRUE(alias->type()->Is<ast::TypeName>());
 }
 
 TEST_F(ParserImplTest, GlobalDecl_TypeAlias_Invalid) {
@@ -165,11 +165,11 @@ TEST_F(ParserImplTest, GlobalDecl_ParsesStruct) {
 
   auto* t = program.AST().ConstructedTypes()[0];
   ASSERT_NE(t, nullptr);
-  ASSERT_TRUE(t->Is<sem::StructType>());
+  ASSERT_TRUE(t->Is<ast::Struct>());
 
-  auto* str = t->As<sem::StructType>();
-  EXPECT_EQ(str->impl()->name(), program.Symbols().Get("A"));
-  EXPECT_EQ(str->impl()->members().size(), 2u);
+  auto* str = t->As<ast::Struct>();
+  EXPECT_EQ(str->name(), program.Symbols().Get("A"));
+  EXPECT_EQ(str->members().size(), 2u);
 }
 
 TEST_F(ParserImplTest, GlobalDecl_Struct_WithStride) {
@@ -183,14 +183,14 @@ TEST_F(ParserImplTest, GlobalDecl_Struct_WithStride) {
 
   auto* t = program.AST().ConstructedTypes()[0];
   ASSERT_NE(t, nullptr);
-  ASSERT_TRUE(t->Is<sem::StructType>());
+  ASSERT_TRUE(t->Is<ast::Struct>());
 
-  auto* str = t->As<sem::StructType>();
-  EXPECT_EQ(str->impl()->name(), program.Symbols().Get("A"));
-  EXPECT_EQ(str->impl()->members().size(), 1u);
+  auto* str = t->As<ast::Struct>();
+  EXPECT_EQ(str->name(), program.Symbols().Get("A"));
+  EXPECT_EQ(str->members().size(), 1u);
   EXPECT_FALSE(str->IsBlockDecorated());
 
-  const auto ty = str->impl()->members()[0]->type();
+  const auto ty = str->members()[0]->type();
   ASSERT_TRUE(ty->Is<sem::ArrayType>());
   const auto* arr = ty->As<sem::ArrayType>();
 
@@ -210,11 +210,11 @@ TEST_F(ParserImplTest, GlobalDecl_Struct_WithDecoration) {
 
   auto* t = program.AST().ConstructedTypes()[0];
   ASSERT_NE(t, nullptr);
-  ASSERT_TRUE(t->Is<sem::StructType>());
+  ASSERT_TRUE(t->Is<ast::Struct>());
 
-  auto* str = t->As<sem::StructType>();
-  EXPECT_EQ(str->impl()->name(), program.Symbols().Get("A"));
-  EXPECT_EQ(str->impl()->members().size(), 1u);
+  auto* str = t->As<ast::Struct>();
+  EXPECT_EQ(str->name(), program.Symbols().Get("A"));
+  EXPECT_EQ(str->members().size(), 1u);
   EXPECT_TRUE(str->IsBlockDecorated());
 }
 
