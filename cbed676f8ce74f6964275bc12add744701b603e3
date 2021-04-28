@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9532392_45970348",
+        "filename": "fuzzers/tint_common_fuzzer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-28T08:50:34Z",
+      "side": 1,
+      "message": "size_t seems excessive - past a few hundred and most of the cycles are going to be wasted in map lookups.\nI\u0027d suggest lowering to uint8_t - 256 will be plenty.",
+      "range": {
+        "startLine": 39,
+        "startChar": 23,
+        "endLine": 39,
+        "endChar": 29
+      },
+      "revId": "cbed676f8ce74f6964275bc12add744701b603e3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a2647dc_3a592dd3",
+        "filename": "fuzzers/tint_common_fuzzer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-28T08:50:34Z",
+      "side": 1,
+      "message": "Why keep this as a pointer? Why not just deref here?",
+      "range": {
+        "startLine": 43,
+        "startChar": 2,
+        "endLine": 43,
+        "endChar": 8
+      },
+      "revId": "cbed676f8ce74f6964275bc12add744701b603e3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a599a33_bbc7b79f",
+        "filename": "fuzzers/tint_common_fuzzer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-28T08:50:34Z",
+      "side": 1,
+      "message": "Switch count from size_t to uint8_t, and this can just become:\n\nstd::vector\u003cConfig\u003e configs(count);",
+      "range": {
+        "startLine": 59,
+        "startChar": 2,
+        "endLine": 63,
+        "endChar": 25
+      },
+      "revId": "cbed676f8ce74f6964275bc12add744701b603e3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
