@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95599287_dd89b4a4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-04-28T17:36:16Z",
+      "side": 1,
+      "message": "Only difference from the previous patch is the hack in `transform/spirv.cc` and corresponding test in the `writer/spirv/builder_entry_point_test.cc`.",
+      "revId": "b8dbc7b44b43f79b6a875718cde8b90863aa0303",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
