@@ -16,6 +16,29 @@
       "message": "Only difference from the previous patch is the hack in `transform/spirv.cc` and corresponding test in the `writer/spirv/builder_entry_point_test.cc`.",
       "revId": "b8dbc7b44b43f79b6a875718cde8b90863aa0303",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b10b9145_42d25a60",
+        "filename": "src/program_builder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 882,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-28T18:58:11Z",
+      "side": 1,
+      "message": "Please can we have this in a separate CL? When I reverted this the first time, this forced me to revert the second CL that used this.",
+      "range": {
+        "startLine": 881,
+        "startChar": 1,
+        "endLine": 882,
+        "endChar": 42
+      },
+      "revId": "b8dbc7b44b43f79b6a875718cde8b90863aa0303",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
