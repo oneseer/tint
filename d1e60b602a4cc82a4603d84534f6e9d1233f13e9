@@ -22,6 +22,30 @@
       },
       "revId": "d1e60b602a4cc82a4603d84534f6e9d1233f13e9",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8812e1d_bf6a0bf9",
+        "filename": "fuzzers/BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-04-28T18:16:36Z",
+      "side": 1,
+      "message": "yup, just noticed that in another CL.",
+      "parentUuid": "9c01962b_942c738c",
+      "range": {
+        "startLine": 90,
+        "startChar": 19,
+        "endLine": 90,
+        "endChar": 58
+      },
+      "revId": "d1e60b602a4cc82a4603d84534f6e9d1233f13e9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
