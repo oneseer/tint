@@ -48,6 +48,12 @@ class Type : public Castable<Type, Node> {
 
   /// @returns the most deeply nested aliased type if this is an alias, `this`
   /// otherwise
+  const Type* UnwrapAliasIfNeeded() const {
+    return const_cast<Type*>(this)->UnwrapAliasIfNeeded();
+  }
+
+  /// @returns the most deeply nested aliased type if this is an alias, `this`
+  /// otherwise
   Type* UnwrapAliasIfNeeded();
 
   /// Removes all levels of aliasing and access control.
@@ -64,6 +70,13 @@ class Type : public Castable<Type, Node> {
   /// - removing all further layers of aliasing or access control, if they exist
   /// @returns the unwrapped type
   Type* UnwrapAll();
+
+  /// Returns the type found after:
+  /// - removing all layers of aliasing and access control if they exist, then
+  /// - removing the pointer, if it exists, then
+  /// - removing all further layers of aliasing or access control, if they exist
+  /// @returns the unwrapped type
+  const Type* UnwrapAll() const { return const_cast<Type*>(this)->UnwrapAll(); }
 
   /// @returns true if this type is a scalar
   bool is_scalar() const;
@@ -110,13 +123,6 @@ class Type : public Castable<Type, Node> {
   /// @param source the source of this node
   Type(ProgramID program_id, const Source& source);
 };
-
-/// @returns the ProgramID of the given type.
-inline ProgramID ProgramIDOf(const Type*) {
-  /// TODO(crbug.com/tint/724): Actually implement this once we split the `type`
-  /// namespace into ast::Type and sem::Type.
-  return ProgramID();
-}
 
 }  // namespace ast
 }  // namespace tint

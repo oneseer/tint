@@ -90,7 +90,7 @@ void Variable::info_to_str(const sem::Info& sem,
   out << (var_sem ? var_sem->StorageClass() : declared_storage_class())
       << std::endl;
   make_indent(out, indent);
-  out << (type_.sem ? type_.sem->type_name() : type_.ast->type_name())
+  out << (type_.ast ? type_.ast->type_name() : type_.sem->type_name())
       << std::endl;
 }
 

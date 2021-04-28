@@ -120,14 +120,22 @@ bool GeneratorImpl::Generate(std::ostream& out) {
   }
 
   for (auto* const ty : builder_.AST().ConstructedTypes()) {
+    if (ty->Is<ast::Alias>()) {
+      continue;
+    }
+    if (!EmitConstructedType(out, TypeOf(ty))) {
+      return false;
+    }
+  }
+  for (auto* const ty : builder_.AST().ConstructedSemTypes()) {
     if (!EmitConstructedType(out, ty)) {
       return false;
     }
   }
-  if (!builder_.AST().ConstructedTypes().empty()) {
+  if (!builder_.AST().ConstructedTypes().empty() ||
+      !builder_.AST().ConstructedSemTypes().empty()) {
     out << std::endl;
   }
-
   for (auto* var : builder_.AST().GlobalVariables()) {
     if (!var->is_const()) {
       continue;

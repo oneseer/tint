@@ -23,9 +23,10 @@ namespace writer {
 
 namespace {
 
-ast::TypeConstructorExpression* AsVectorConstructor(ast::Expression* expr) {
+ast::TypeConstructorExpression* AsVectorConstructor(ProgramBuilder* b,
+                                                    ast::Expression* expr) {
   if (auto* constructor = expr->As<ast::TypeConstructorExpression>()) {
-    if (constructor->type()->Is<sem::Vector>()) {
+    if (b->TypeOf(constructor)->Is<sem::Vector>()) {
       return constructor;
     }
   }
@@ -56,12 +57,12 @@ ast::TypeConstructorExpression* AppendVector(ProgramBuilder* b,
   // If the coordinates are already passed in a vector constructor, extract
   // the elements into the new vector instead of nesting a vector-in-vector.
   ast::ExpressionList packed;
-  if (auto* vc = AsVectorConstructor(vector)) {
+  if (auto* vc = AsVectorConstructor(b, vector)) {
     packed = vc->values();
   } else {
     packed.emplace_back(vector);
   }
-  if (packed_el_ty != b->Sem().Get(scalar)->Type()->UnwrapPtrIfNeeded()) {
+  if (packed_el_ty != b->TypeOf(scalar)->UnwrapPtrIfNeeded()) {
     // Cast scalar to the vector element type
     auto* scalar_cast = b->Construct(packed_el_ty, scalar);
     b->Sem().Add(scalar_cast, b->create<sem::Expression>(
