@@ -102,11 +102,11 @@ TEST_F(ParserImplTest, TextureSamplerTypes_SampledTexture_U32) {
   ASSERT_FALSE(p->has_error()) << p->error();
   EXPECT_TRUE(t.matched);
   EXPECT_FALSE(t.errored);
-  ASSERT_NE(t.value, nullptr);
-  ASSERT_TRUE(t->Is<sem::Texture>());
-  ASSERT_TRUE(t->Is<sem::SampledTexture>());
-  ASSERT_TRUE(t->As<sem::SampledTexture>()->type()->Is<sem::U32>());
-  EXPECT_EQ(t->As<sem::Texture>()->dim(), ast::TextureDimension::k3d);
+  ASSERT_NE(t.value.ast, nullptr);
+  ASSERT_TRUE(t.value.ast->Is<ast::Texture>());
+  ASSERT_TRUE(t.value.ast->Is<ast::SampledTexture>());
+  ASSERT_TRUE(t.value.ast->As<ast::SampledTexture>()->type()->Is<ast::U32>());
+  EXPECT_EQ(t.value.ast->As<ast::Texture>()->dim(), ast::TextureDimension::k3d);
   EXPECT_EQ(t.value.ast->source().range, (Source::Range{{1u, 1u}, {1u, 16u}}));
 }
 

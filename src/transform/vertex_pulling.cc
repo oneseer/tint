@@ -212,9 +212,9 @@ struct State {
         {
             ctx.dst->create<ast::StructBlockDecoration>(),
         });
-    auto access =
-        ctx.dst->ty.access(ast::AccessControl::kReadOnly, struct_type);
     for (uint32_t i = 0; i < cfg.vertex_state.size(); ++i) {
+      auto access =
+          ctx.dst->ty.access(ast::AccessControl::kReadOnly, struct_type);
       // The decorated variable with struct type
       ctx.dst->Global(
           GetVertexBufferName(i), access, ast::StorageClass::kStorage, nullptr,

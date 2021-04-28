@@ -362,10 +362,12 @@ class ParserImpl {
   /// @param msg the warning message
   void deprecated(const Source& source, const std::string& msg);
   /// Registers a constructed type into the parser
+  /// TODO(crbug.com/tint/724): Remove
   /// @param name the constructed name
   /// @param type the constructed type
   void register_constructed(const std::string& name, sem::Type* type);
   /// Retrieves a constructed type
+  /// TODO(crbug.com/tint/724): Remove
   /// @param name The name to lookup
   /// @returns the constructed type for `name` or `nullptr` if not found
   sem::Type* get_constructed(const std::string& name);
@@ -415,7 +417,7 @@ class ParserImpl {
   /// `struct_decoration_decl*` provided as `decos`.
   /// @returns the struct type or nullptr on error
   /// @param decos the list of decorations for the struct declaration.
-  Maybe<sem::StructType*> struct_decl(ast::DecorationList& decos);
+  Maybe<typ::Struct> struct_decl(ast::DecorationList& decos);
   /// Parses a `struct_body_decl` grammar element, erroring on parse failure.
   /// @returns the struct members
   Expect<ast::StructMemberList> expect_struct_body_decl();
