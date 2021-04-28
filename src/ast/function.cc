@@ -130,11 +130,13 @@ void Function::to_str(const sem::Info& sem,
 std::string Function::type_name() const {
   std::ostringstream out;
 
-  out << "__func" + return_type_->type_name();
+  out << "__func" + (return_type_.ast ? return_type_.ast->type_name()
+                                      : return_type_.sem->type_name());
   for (auto* param : params_) {
     // No need for the sem::Variable here, functions params must have a
     // type
-    out << param->declared_type()->type_name();
+    auto ty = param->type();
+    out << (ty.ast ? ty.ast->type_name() : ty.sem->type_name());
   }
 
   return out.str();

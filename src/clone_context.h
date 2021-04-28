@@ -185,6 +185,9 @@ class CloneContext {
   /// @return the cloned type pair
   template <typename AST, typename SEM>
   typ::TypePair<AST, SEM> Clone(const typ::TypePair<AST, SEM>& tp) {
+    if (tp.ast) {
+      return Clone(const_cast<ast::Type*>(tp.ast));
+    }
     return Clone(const_cast<sem::Type*>(tp.sem));
   }
 

@@ -110,7 +110,7 @@ void Spirv::HandleEntryPointIOTypes(CloneContext& ctx) const {
   // ```
 
   // Strip entry point IO decorations from struct declarations.
-  for (auto* ty : ctx.src->AST().ConstructedTypes()) {
+  for (auto* ty : ctx.src->AST().ConstructedSemTypes()) {
     if (auto* struct_ty = ty->As<sem::StructType>()) {
       // Build new list of struct members without entry point IO decorations.
       ast::StructMemberList new_struct_members;
@@ -141,9 +141,9 @@ void Spirv::HandleEntryPointIOTypes(CloneContext& ctx) const {
     }
 
     for (auto* param : func->params()) {
-      Symbol new_var = HoistToInputVariables(
-          ctx, func, ctx.src->Sem().Get(param)->Type(),
-          ctx.src->Sem().Get(param)->DeclaredType(), param->decorations());
+      Symbol new_var =
+          HoistToInputVariables(ctx, func, ctx.src->Sem().Get(param)->Type(),
+                                param->type(), param->decorations());
 
       // Replace all uses of the function parameter with the new variable.
       for (auto* user : ctx.src->Sem().Get(param)->Users()) {
@@ -253,7 +253,7 @@ Symbol Spirv::HoistToInputVariables(
     CloneContext& ctx,
     const ast::Function* func,
     sem::Type* ty,
-    sem::Type* declared_ty,
+    typ::Type declared_ty,
     const ast::DecorationList& decorations) const {
   if (!ty->Is<sem::StructType>()) {
     // Base case: create a global variable and return.
@@ -302,7 +302,7 @@ Symbol Spirv::HoistToInputVariables(
 void Spirv::HoistToOutputVariables(CloneContext& ctx,
                                    const ast::Function* func,
                                    sem::Type* ty,
-                                   sem::Type* declared_ty,
+                                   typ::Type declared_ty,
                                    const ast::DecorationList& decorations,
                                    std::vector<Symbol> member_accesses,
                                    Symbol store_value,

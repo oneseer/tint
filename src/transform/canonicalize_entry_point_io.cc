@@ -65,7 +65,7 @@ Output CanonicalizeEntryPointIO::Run(const Program* in, const DataMap&) {
 
   // Strip entry point IO decorations from struct declarations.
   // TODO(jrprice): This code is duplicated with the SPIR-V transform.
-  for (auto* ty : ctx.src->AST().ConstructedTypes()) {
+  for (auto* ty : ctx.src->AST().ConstructedSemTypes()) {
     if (auto* struct_ty = ty->As<sem::StructType>()) {
       // Build new list of struct members without entry point IO decorations.
       ast::StructMemberList new_struct_members;
@@ -104,7 +104,7 @@ Output CanonicalizeEntryPointIO::Run(const Program* in, const DataMap&) {
       for (auto* param : func->params()) {
         auto param_name = ctx.Clone(param->symbol());
         auto* param_ty = ctx.src->Sem().Get(param)->Type();
-        auto* param_declared_ty = ctx.src->Sem().Get(param)->DeclaredType();
+        auto param_declared_ty = param->type();
 
         std::function<ast::Expression*()> func_const_initializer;
 

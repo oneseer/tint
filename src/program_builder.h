@@ -51,6 +51,7 @@
 #include "src/ast/struct_member_size_decoration.h"
 #include "src/ast/switch_statement.h"
 #include "src/ast/type_constructor_expression.h"
+#include "src/ast/type_name.h"
 #include "src/ast/u32.h"
 #include "src/ast/uint_literal.h"
 #include "src/ast/variable_decl_statement.h"
@@ -383,14 +384,12 @@ class ProgramBuilder {
     }
 
     /// @returns a u32 type
-    typ::U32 u32() const {
-      return {builder->create<ast::U32>(), builder->create<sem::U32>()};
-    }
+    typ::U32 u32() const { return builder->create<ast::U32>(); }
 
     /// @param source the Source of the node
     /// @returns a u32 type
     typ::U32 u32(const Source& source) const {
-      return {builder->create<ast::U32>(source), builder->create<sem::U32>()};
+      return builder->create<ast::U32>(source);
     }
 
     /// @returns a void type
@@ -649,8 +648,8 @@ class ProgramBuilder {
       type = MaybeCreateTypename(type);
       auto sym = builder->Sym(std::forward<NAME>(name));
       return {
-          builder->create<ast::Alias>(sym, type),
-          builder->create<sem::Alias>(sym, type),
+          type.ast ? builder->create<ast::Alias>(sym, type) : nullptr,
+          type.sem ? builder->create<sem::Alias>(sym, type) : nullptr,
       };
     }
 
@@ -1513,6 +1512,31 @@ class ProgramBuilder {
   template <typename EXPR>
   ast::ReturnStatement* Return(EXPR&& val) {
     return create<ast::ReturnStatement>(Expr(std::forward<EXPR>(val)));
+  }
+
+  /// Creates an alias type, registering the ast::Alias with the
+  /// AST().ConstructedTypes().
+  /// @param name the alias name
+  /// @param type the alias type
+  /// @returns the alias type name
+  template <typename NAME>
+  ast::TypeName* TypeAlias(NAME&& name, typ::Type type) {
+    auto alias = ty.alias(std::forward<NAME>(name), type);
+    AST().AddConstructedType(alias.ast);
+    return create<ast::TypeName>(alias.ast->symbol());
+  }
+
+  /// Creates an alias type, registering the ast::Alias with the
+  /// AST().ConstructedTypes().
+  /// @param source the Source of the node
+  /// @param name the alias name
+  /// @param type the alias type
+  /// @returns the alias type name
+  template <typename NAME>
+  ast::TypeName* TypeAlias(const Source& source, NAME&& name, typ::Type type) {
+    auto alias = ty.alias(source, std::forward<NAME>(name), type);
+    AST().AddConstructedType(alias.ast);
+    return create<ast::TypeName>(alias->symbol());
   }
 
   /// Creates a ast::Struct and sem::StructType, registering the

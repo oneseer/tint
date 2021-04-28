@@ -35,8 +35,10 @@ Module::Module(ProgramID program_id,
       continue;
     }
 
-    if (auto* ty = decl->As<sem::Type>()) {
-      constructed_types_.push_back(ty);
+    if (auto* ast_ty = decl->As<ast::Type>()) {
+      constructed_types_.push_back(ast_ty);
+    } else if (auto* sem_ty = decl->As<sem::Type>()) {
+      constructed_sem_types_.push_back(sem_ty);
     } else if (auto* func = decl->As<Function>()) {
       functions_.push_back(func);
     } else if (auto* var = decl->As<Variable>()) {
@@ -62,8 +64,10 @@ void Module::Copy(CloneContext* ctx, const Module* src) {
       TINT_ICE(ctx->dst->Diagnostics()) << "src global declaration was nullptr";
       continue;
     }
-    if (auto* ty = decl->As<sem::Type>()) {
-      AddConstructedType(ty);
+    if (auto* ast_ty = decl->As<ast::Type>()) {
+      AddConstructedType(ast_ty);
+    } else if (auto* sem_ty = decl->As<sem::Type>()) {
+      AddConstructedType(sem_ty);
     } else if (auto* func = decl->As<Function>()) {
       AddFunction(func);
     } else if (auto* var = decl->As<Variable>()) {
@@ -81,6 +85,18 @@ void Module::to_str(const sem::Info& sem,
   out << "Module{" << std::endl;
   indent += 2;
   for (auto* const ty : constructed_types_) {
+    make_indent(out, indent);
+    if (auto* alias = ty->As<ast::Alias>()) {
+      out << alias->symbol().to_str() << " -> " << alias->type()->type_name()
+          << std::endl;
+      if (auto* str = alias->type()->As<ast::Struct>()) {
+        str->to_str(sem, out, indent);
+      }
+    } else if (auto* str = ty->As<ast::Struct>()) {
+      str->to_str(sem, out, indent);
+    }
+  }
+  for (auto* const ty : constructed_sem_types_) {
     make_indent(out, indent);
     if (auto* alias = ty->As<sem::Alias>()) {
       out << alias->symbol().to_str() << " -> " << alias->type()->type_name()

@@ -40,6 +40,7 @@
 #include "src/ast/storage_texture.h"
 #include "src/ast/struct_block_decoration.h"
 #include "src/ast/switch_statement.h"
+#include "src/ast/type_name.h"
 #include "src/ast/unary_op_expression.h"
 #include "src/ast/variable_decl_statement.h"
 #include "src/ast/vector.h"
@@ -169,13 +170,15 @@ bool Resolver::IsStorable(const sem::Type* type) {
   if (auto* arr = type->As<sem::ArrayType>()) {
     return IsStorable(arr->type());
   }
-  if (auto* str = type->As<sem::StructType>()) {
-    for (const auto* member : str->impl()->members()) {
-      if (!IsStorable(member->type())) {
-        return false;
+  if (auto* str_ty = type->As<sem::StructType>()) {
+    if (auto* str = Structure(str_ty)) {
+      for (const auto* member : str->members) {
+        if (!IsStorable(member->Type())) {
+          return false;
+        }
       }
+      return true;
     }
-    return true;
   }
   return false;
 }
@@ -225,11 +228,55 @@ bool Resolver::IsValidAssignment(const sem::Type* lhs, const sem::Type* rhs) {
 bool Resolver::ResolveInternal() {
   Mark(&builder_->AST());
 
+  auto register_named_type = [this](Symbol name, const sem::Type* type,
+                                    Source source) {
+    auto added = named_types_.emplace(name, type).second;
+    if (!added) {
+      diagnostics_.add_error("type with the name '" +
+                                 builder_->Symbols().NameFor(name) +
+                                 "' was already declared",
+                             source);
+      return false;
+    }
+    return true;
+  };
+
   // Process everything else in the order they appear in the module. This is
   // necessary for validation of use-before-declaration.
   for (auto* decl : builder_->AST().GlobalDeclarations()) {
-    if (auto* ty = decl->As<sem::Type>()) {
-      if (!Type(ty)) {
+    if (auto* ty = decl->As<ast::Type>()) {
+      auto* sem_ty = Type(ty);
+      if (sem_ty == nullptr) {
+        return false;
+      }
+      Symbol name;
+      if (auto* str = ty->As<ast::Struct>()) {
+        name = str->name();
+      } else if (auto* alias = ty->As<ast::Alias>()) {
+        name = alias->symbol();
+      } else {
+        TINT_UNREACHABLE(diagnostics_)
+            << "Unhandled constructed type: " << ty->TypeInfo().name;
+      }
+      if (!register_named_type(name, sem_ty, ty->source())) {
+        return false;
+      }
+    } else if (auto* sem_ty = decl->As<sem::Type>()) {
+      /// TODO(crbug.com/tint/724): Remove sem::Types from the
+      /// GlobalDeclarations.
+      if (!Type(sem_ty)) {
+        return false;
+      }
+      Symbol name;
+      if (auto* str = sem_ty->As<sem::StructType>()) {
+        name = str->impl()->name();
+      } else if (auto* alias = sem_ty->As<sem::Alias>()) {
+        name = alias->symbol();
+      } else {
+        TINT_UNREACHABLE(diagnostics_)
+            << "Unhandled constructed type: " << sem_ty->TypeInfo().name;
+      }
+      if (!register_named_type(name, sem_ty, Source{})) {
         return false;
       }
     } else if (auto* func = decl->As<ast::Function>()) {
@@ -273,7 +320,7 @@ bool Resolver::ResolveInternal() {
   return true;
 }
 
-sem::Type* Resolver::Type(const ast::Type* ty) {
+const sem::Type* Resolver::Type(const ast::Type* ty) {
   Mark(ty);
   sem::Type* s = nullptr;
   if (ty->Is<ast::Void>()) {
@@ -287,36 +334,64 @@ sem::Type* Resolver::Type(const ast::Type* ty) {
   } else if (ty->Is<ast::F32>()) {
     s = builder_->create<sem::F32>();
   } else if (auto* alias = ty->As<ast::Alias>()) {
-    auto* el = Type(alias->type());
-    s = builder_->create<sem::Alias>(alias->symbol(), el);
+    if (auto* el = Type(alias->type())) {
+      s = builder_->create<sem::Alias>(alias->symbol(),
+                                       const_cast<sem::Type*>(el));
+    }
   } else if (auto* access = ty->As<ast::AccessControl>()) {
-    auto* el = Type(access->type());
-    s = builder_->create<sem::AccessControl>(access->access_control(), el);
+    if (auto* el = Type(access->type())) {
+      s = builder_->create<sem::AccessControl>(access->access_control(),
+                                               const_cast<sem::Type*>(el));
+    }
   } else if (auto* vec = ty->As<ast::Vector>()) {
-    auto* el = Type(vec->type());
-    s = builder_->create<sem::Vector>(el, vec->size());
+    if (auto* el = Type(vec->type())) {
+      s = builder_->create<sem::Vector>(const_cast<sem::Type*>(el),
+                                        vec->size());
+    }
   } else if (auto* mat = ty->As<ast::Matrix>()) {
-    auto* el = Type(mat->type());
-    s = builder_->create<sem::Matrix>(el, mat->rows(), mat->columns());
+    if (auto* el = Type(mat->type())) {
+      s = builder_->create<sem::Matrix>(const_cast<sem::Type*>(el), mat->rows(),
+                                        mat->columns());
+    }
   } else if (auto* arr = ty->As<ast::Array>()) {
-    auto* el = Type(arr->type());
-    s = builder_->create<sem::ArrayType>(el, arr->size(), arr->decorations());
+    if (auto* el = Type(arr->type())) {
+      s = builder_->create<sem::ArrayType>(const_cast<sem::Type*>(el),
+                                           arr->size(), arr->decorations());
+    }
   } else if (auto* ptr = ty->As<ast::Pointer>()) {
-    auto* el = Type(ptr->type());
-    s = builder_->create<sem::Pointer>(el, ptr->storage_class());
+    if (auto* el = Type(ptr->type())) {
+      s = builder_->create<sem::Pointer>(const_cast<sem::Type*>(el),
+                                         ptr->storage_class());
+    }
   } else if (auto* str = ty->As<ast::Struct>()) {
     s = builder_->create<sem::StructType>(const_cast<ast::Struct*>(str));
   } else if (auto* sampler = ty->As<ast::Sampler>()) {
     s = builder_->create<sem::Sampler>(sampler->kind());
   } else if (auto* sampled_tex = ty->As<ast::SampledTexture>()) {
-    auto* el = Type(sampled_tex->type());
-    s = builder_->create<sem::SampledTexture>(sampled_tex->dim(), el);
+    if (auto* el = Type(sampled_tex->type())) {
+      s = builder_->create<sem::SampledTexture>(sampled_tex->dim(),
+                                                const_cast<sem::Type*>(el));
+    }
   } else if (auto* depth_tex = ty->As<ast::DepthTexture>()) {
     s = builder_->create<sem::DepthTexture>(depth_tex->dim());
   } else if (auto* storage_tex = ty->As<ast::StorageTexture>()) {
-    auto* el = Type(storage_tex->type());
-    s = builder_->create<sem::StorageTexture>(storage_tex->dim(),
-                                              storage_tex->image_format(), el);
+    if (auto* el = Type(storage_tex->type())) {
+      s = builder_->create<sem::StorageTexture>(storage_tex->dim(),
+                                                storage_tex->image_format(),
+                                                const_cast<sem::Type*>(el));
+    }
+  } else if (auto* tn = ty->As<ast::TypeName>()) {
+    auto it = named_types_.find(tn->name());
+    if (it != named_types_.end()) {
+      return it->second;
+    }
+    diagnostics_.add_error(
+        "unknown type '" + builder_->Symbols().NameFor(tn->name()) + "'",
+        tn->source());
+    return nullptr;
+  } else {
+    TINT_UNREACHABLE(diagnostics_)
+        << "Unhandled ast::Type: " << ty->TypeInfo().name;
   }
   if (s == nullptr) {
     return nullptr;
@@ -324,6 +399,7 @@ sem::Type* Resolver::Type(const ast::Type* ty) {
   if (!Type(s)) {
     return nullptr;
   }
+  builder_->Sem().Add(ty, s);
   return s;
 }
 
@@ -350,8 +426,14 @@ Resolver::VariableInfo* Resolver::Variable(
     return it->second;
   }
 
-  if (!type) {
-    type = var->declared_type();
+  if (type == nullptr) {
+    type = var->type().sem;
+  }
+  if (type == nullptr) {
+    type = Type(var->type().ast);
+  }
+  if (type == nullptr) {
+    return nullptr;
   }
 
   auto type_name = type->FriendlyName(builder_->Symbols());
@@ -587,7 +669,7 @@ bool Resolver::ValidateFunction(const ast::Function* func,
     }
   }
 
-  if (!func->return_type()->Is<sem::Void>()) {
+  if (!info->return_type->Is<sem::Void>()) {
     if (func->body()) {
       if (!func->get_last_statement() ||
           !func->get_last_statement()->Is<ast::ReturnStatement>()) {
@@ -757,12 +839,12 @@ bool Resolver::ValidateEntryPoint(const ast::Function* func,
     if (auto* struct_ty = Canonical(ty)->As<sem::StructType>()) {
       // Validate the decorations for each struct members, and also check for
       // invalid member types.
-      for (auto* member : struct_ty->impl()->members()) {
-        auto* member_ty = Canonical(member->type());
+      for (auto* member : Structure(struct_ty)->members) {
+        auto* member_ty = Canonical(member->Type());
         if (member_ty->Is<sem::StructType>()) {
           diagnostics_.add_error(
               "entry point IO types cannot contain nested structures",
-              member->source());
+              member->Declaration()->source());
           diagnostics_.add_note("while analysing entry point " +
                                     builder_->Symbols().NameFor(func->symbol()),
                                 func->source());
@@ -771,7 +853,7 @@ bool Resolver::ValidateEntryPoint(const ast::Function* func,
           if (arr->IsRuntimeArray()) {
             diagnostics_.add_error(
                 "entry point IO types cannot contain runtime sized arrays",
-                member->source());
+                member->Declaration()->source());
             diagnostics_.add_note(
                 "while analysing entry point " +
                     builder_->Symbols().NameFor(func->symbol()),
@@ -780,9 +862,9 @@ bool Resolver::ValidateEntryPoint(const ast::Function* func,
           }
         }
 
-        if (!validate_entry_point_decorations_inner(member->decorations(),
-                                                    member_ty, member->source(),
-                                                    param_or_ret, true)) {
+        if (!validate_entry_point_decorations_inner(
+                member->Declaration()->decorations(), member_ty,
+                member->Declaration()->source(), param_or_ret, true)) {
           diagnostics_.add_note("while analysing entry point " +
                                     builder_->Symbols().NameFor(func->symbol()),
                                 func->source());
@@ -794,10 +876,10 @@ bool Resolver::ValidateEntryPoint(const ast::Function* func,
     return true;
   };
 
-  for (auto* param : func->params()) {
+  for (auto* param : info->parameters) {
     if (!validate_entry_point_decorations(
-            param->decorations(), param->declared_type(), param->source(),
-            ParamOrRetType::kParameter)) {
+            param->declaration->decorations(), param->type,
+            param->declaration->source(), ParamOrRetType::kParameter)) {
       return false;
     }
   }
@@ -808,9 +890,9 @@ bool Resolver::ValidateEntryPoint(const ast::Function* func,
   builtins.clear();
   locations.clear();
 
-  if (!func->return_type()->Is<sem::Void>()) {
+  if (!info->return_type->Is<sem::Void>()) {
     if (!validate_entry_point_decorations(func->return_type_decorations(),
-                                          func->return_type(), func->source(),
+                                          info->return_type, func->source(),
                                           ParamOrRetType::kReturnType)) {
       return false;
     }
@@ -843,9 +925,9 @@ bool Resolver::ValidateEntryPoint(const ast::Function* func,
 }
 
 bool Resolver::Function(ast::Function* func) {
-  auto* func_info = function_infos_.Create<FunctionInfo>(func);
+  auto* info = function_infos_.Create<FunctionInfo>(func);
 
-  ScopedAssignment<FunctionInfo*> sa(current_function_, func_info);
+  ScopedAssignment<FunctionInfo*> sa(current_function_, info);
 
   variable_stack_.push_scope();
   for (auto* param : func->params()) {
@@ -861,7 +943,7 @@ bool Resolver::Function(ast::Function* func) {
     }
 
     variable_stack_.set(param->symbol(), param_info);
-    func_info->parameters.emplace_back(param_info);
+    info->parameters.emplace_back(param_info);
 
     if (!ApplyStorageClassUsageToType(param->declared_storage_class(),
                                       param->declared_type(),
@@ -873,21 +955,21 @@ bool Resolver::Function(ast::Function* func) {
     }
 
     if (auto* str = param_info->type->As<sem::StructType>()) {
-      auto* info = Structure(str);
-      if (!info) {
+      auto* str_info = Structure(str);
+      if (!str_info) {
         return false;
       }
       switch (func->pipeline_stage()) {
         case ast::PipelineStage::kVertex:
-          info->pipeline_stage_uses.emplace(
+          str_info->pipeline_stage_uses.emplace(
               sem::PipelineStageUsage::kVertexInput);
           break;
         case ast::PipelineStage::kFragment:
-          info->pipeline_stage_uses.emplace(
+          str_info->pipeline_stage_uses.emplace(
               sem::PipelineStageUsage::kFragmentInput);
           break;
         case ast::PipelineStage::kCompute:
-          info->pipeline_stage_uses.emplace(
+          str_info->pipeline_stage_uses.emplace(
               sem::PipelineStageUsage::kComputeInput);
           break;
         case ast::PipelineStage::kNone:
@@ -896,7 +978,22 @@ bool Resolver::Function(ast::Function* func) {
     }
   }
 
-  if (auto* str = Canonical(func->return_type())->As<sem::StructType>()) {
+  if (func->return_type().ast || func->return_type().sem) {
+    info->return_type = func->return_type();
+    if (!info->return_type) {
+      info->return_type = Type(func->return_type().ast);
+    }
+    if (!info->return_type) {
+      return false;
+    }
+  } else {
+    info->return_type = builder_->create<sem::Void>();
+  }
+
+  info->return_type_name = info->return_type->FriendlyName(builder_->Symbols());
+  info->return_type = Canonical(info->return_type);
+
+  if (auto* str = info->return_type->As<sem::StructType>()) {
     if (!ApplyStorageClassUsageToType(ast::StorageClass::kNone, str,
                                       func->source())) {
       diagnostics_.add_note("while instantiating return type for " +
@@ -905,21 +1002,21 @@ bool Resolver::Function(ast::Function* func) {
       return false;
     }
 
-    auto* info = Structure(str);
-    if (!info) {
+    auto* str_info = Structure(str);
+    if (!str_info) {
       return false;
     }
     switch (func->pipeline_stage()) {
       case ast::PipelineStage::kVertex:
-        info->pipeline_stage_uses.emplace(
+        str_info->pipeline_stage_uses.emplace(
             sem::PipelineStageUsage::kVertexOutput);
         break;
       case ast::PipelineStage::kFragment:
-        info->pipeline_stage_uses.emplace(
+        str_info->pipeline_stage_uses.emplace(
             sem::PipelineStageUsage::kFragmentOutput);
         break;
       case ast::PipelineStage::kCompute:
-        info->pipeline_stage_uses.emplace(
+        str_info->pipeline_stage_uses.emplace(
             sem::PipelineStageUsage::kComputeOutput);
         break;
       case ast::PipelineStage::kNone:
@@ -942,15 +1039,15 @@ bool Resolver::Function(ast::Function* func) {
     Mark(deco);
   }
 
-  if (!ValidateFunction(func, func_info)) {
+  if (!ValidateFunction(func, info)) {
     return false;
   }
 
   // Register the function information _after_ processing the statements. This
   // allows us to catch a function calling itself when determining the call
   // information as this function doesn't exist until it's finished.
-  symbol_to_function_[func->symbol()] = func_info;
-  function_to_info_.emplace(func, func_info);
+  symbol_to_function_[func->symbol()] = info;
+  function_to_info_.emplace(func, info);
 
   return true;
 }
@@ -1273,7 +1370,7 @@ bool Resolver::Call(ast::CallExpression* call) {
     auto* function = iter->second;
     function_calls_.emplace(call,
                             FunctionCallInfo{function, current_statement_});
-    SetType(call, function->declaration->return_type());
+    SetType(call, function->return_type, function->return_type_name);
   }
 
   return true;
@@ -1312,17 +1409,16 @@ bool Resolver::Constructor(ast::ConstructorExpression* expr) {
 
     SetType(expr, type_ctor->type());
 
+    const sem::Type* type = TypeOf(expr);
+
     // Now that the argument types have been determined, make sure that they
     // obey the constructor type rules laid out in
     // https://gpuweb.github.io/gpuweb/wgsl.html#type-constructor-expr.
-    if (auto* vec_type = type_ctor->type()->As<sem::Vector>()) {
-      return ValidateVectorConstructor(type_ctor, vec_type,
-                                       type_ctor->values());
+    if (auto* vec_type = type->As<sem::Vector>()) {
+      return ValidateVectorConstructor(type_ctor, vec_type);
     }
-    if (auto* mat_type = type_ctor->type()->As<sem::Matrix>()) {
-      auto mat_typename = TypeNameOf(type_ctor);
-      return ValidateMatrixConstructor(type_ctor, mat_type,
-                                       type_ctor->values());
+    if (auto* mat_type = type->As<sem::Matrix>()) {
+      return ValidateMatrixConstructor(type_ctor, mat_type);
     }
     // TODO(crbug.com/tint/634): Validate array constructor
   } else if (auto* scalar_ctor = expr->As<ast::ScalarConstructorExpression>()) {
@@ -1336,8 +1432,8 @@ bool Resolver::Constructor(ast::ConstructorExpression* expr) {
 
 bool Resolver::ValidateVectorConstructor(
     const ast::TypeConstructorExpression* ctor,
-    const sem::Vector* vec_type,
-    const ast::ExpressionList& values) {
+    const sem::Vector* vec_type) {
+  auto& values = ctor->values();
   auto* elem_type = vec_type->type()->UnwrapAll();
   size_t value_cardinality_sum = 0;
   for (auto* value : values) {
@@ -1405,8 +1501,8 @@ bool Resolver::ValidateVectorConstructor(
 
 bool Resolver::ValidateMatrixConstructor(
     const ast::TypeConstructorExpression* ctor,
-    const sem::Matrix* matrix_type,
-    const ast::ExpressionList& values) {
+    const sem::Matrix* matrix_type) {
+  auto& values = ctor->values();
   // Zero Value expression
   if (values.empty()) {
     return true;
@@ -1538,7 +1634,7 @@ bool Resolver::MemberAccessor(ast::MemberAccessorExpression* expr) {
     const sem::StructMember* member = nullptr;
     for (auto* m : str->members) {
       if (m->Declaration()->symbol() == symbol) {
-        ret = m->Declaration()->type();
+        ret = m->Type();
         member = m;
         break;
       }
@@ -1899,7 +1995,13 @@ bool Resolver::VariableDeclStatement(const ast::VariableDeclStatement* stmt) {
   ast::Variable* var = stmt->variable();
   Mark(var);
 
-  const sem::Type* type = var->declared_type();
+  auto* type = var->type().sem;
+  if (!type && var->type().ast) {
+    type = Type(var->type().ast);
+    if (!type) {
+      return false;
+    }
+  }
 
   bool is_global = false;
   if (variable_stack_.get(var->symbol(), nullptr, &is_global)) {
@@ -2009,13 +2111,19 @@ const sem::Type* Resolver::TypeOf(const ast::Literal* lit) {
   return nullptr;
 }
 
-void Resolver::SetType(ast::Expression* expr, const sem::Type* type) {
-  SetType(expr, type, type->FriendlyName(builder_->Symbols()));
+void Resolver::SetType(ast::Expression* expr, typ::Type type) {
+  SetType(expr, type,
+          type.sem ? type.sem->FriendlyName(builder_->Symbols())
+                   : type.ast->FriendlyName(builder_->Symbols()));
 }
 
 void Resolver::SetType(ast::Expression* expr,
-                       const sem::Type* type,
+                       typ::Type type,
                        const std::string& type_name) {
+  if (!type.sem) {
+    type.sem = Type(type.ast);
+    TINT_ASSERT(type.sem);
+  }
   if (expr_info_.count(expr)) {
     TINT_ICE(builder_->Diagnostics())
         << "SetType() called twice for the same expression";
@@ -2092,8 +2200,8 @@ void Resolver::CreateSemanticNodes() const {
     auto* info = it.second;
 
     auto* sem_func = builder_->create<sem::Function>(
-        info->declaration, remap_vars(info->parameters),
-        remap_vars(info->referenced_module_vars),
+        info->declaration, const_cast<sem::Type*>(info->return_type),
+        remap_vars(info->parameters), remap_vars(info->referenced_module_vars),
         remap_vars(info->local_referenced_module_vars), info->return_statements,
         ancestor_entry_points[func->symbol()]);
     func_info_to_sem_func.emplace(info, sem_func);
@@ -2133,7 +2241,7 @@ void Resolver::CreateSemanticNodes() const {
   }
 }
 
-bool Resolver::DefaultAlignAndSize(sem::Type* ty,
+bool Resolver::DefaultAlignAndSize(const sem::Type* ty,
                                    uint32_t& align,
                                    uint32_t& size,
                                    const Source& source) {
@@ -2301,24 +2409,24 @@ bool Resolver::ValidateArrayStrideDecoration(const ast::StrideDecoration* deco,
   return true;
 }
 
-bool Resolver::ValidateStructure(const sem::StructType* st) {
-  for (auto* member : st->impl()->members()) {
-    if (auto* r = member->type()->UnwrapAll()->As<sem::ArrayType>()) {
+bool Resolver::ValidateStructure(const StructInfo* st) {
+  for (auto* member : st->members) {
+    if (auto* r = member->Type()->UnwrapAll()->As<sem::ArrayType>()) {
       if (r->IsRuntimeArray()) {
-        if (member != st->impl()->members().back()) {
+        if (member != st->members.back()) {
           diagnostics_.add_error(
               "v-0015",
               "runtime arrays may only appear as the last member of a struct",
-              member->source());
+              member->Declaration()->source());
           return false;
         }
-        if (!st->IsBlockDecorated()) {
+        if (!st->type->impl()->IsBlockDecorated()) {
           diagnostics_.add_error(
               "v-0015",
               "a struct containing a runtime-sized array "
               "requires the [[block]] attribute: '" +
-                  builder_->Symbols().NameFor(st->impl()->name()) + "'",
-              member->source());
+                  builder_->Symbols().NameFor(st->type->impl()->name()) + "'",
+              member->Declaration()->source());
           return false;
         }
 
@@ -2332,7 +2440,7 @@ bool Resolver::ValidateStructure(const sem::StructType* st) {
       }
     }
 
-    for (auto* deco : member->decorations()) {
+    for (auto* deco : member->Declaration()->decorations()) {
       if (!(deco->Is<ast::BuiltinDecoration>() ||
             deco->Is<ast::LocationDecoration>() ||
             deco->Is<ast::StructMemberOffsetDecoration>() ||
@@ -2345,7 +2453,7 @@ bool Resolver::ValidateStructure(const sem::StructType* st) {
     }
   }
 
-  for (auto* deco : st->impl()->decorations()) {
+  for (auto* deco : st->type->impl()->decorations()) {
     if (!(deco->Is<ast::StructBlockDecoration>())) {
       diagnostics_.add_error("decoration is not valid for struct declarations",
                              deco->source());
@@ -2363,13 +2471,8 @@ Resolver::StructInfo* Resolver::Structure(const sem::StructType* str) {
     return info_it->second;
   }
 
-  Mark(str->impl());
   for (auto* deco : str->impl()->decorations()) {
     Mark(deco);
-  }
-
-  if (!ValidateStructure(str)) {
-    return nullptr;
   }
 
   sem::StructMemberList sem_members;
@@ -2392,12 +2495,19 @@ Resolver::StructInfo* Resolver::Structure(const sem::StructType* str) {
   for (auto* member : str->impl()->members()) {
     Mark(member);
 
-    auto type = member->type();
+    // Resolve member type
+    const sem::Type* type = member->type();
+    if (!type) {
+      type = Type(member->type().ast);
+      if (!type) {
+        return nullptr;
+      }
+    }
 
-    // First check the member type is legal
+    // Validate member type
     if (!IsStorable(type)) {
       builder_->Diagnostics().add_error(
-          std::string(type->FriendlyName(builder_->Symbols())) +
+          type->FriendlyName(builder_->Symbols()) +
           " cannot be used as the type of a structure member");
       return nullptr;
     }
@@ -2456,8 +2566,8 @@ Resolver::StructInfo* Resolver::Structure(const sem::StructType* str) {
 
     offset = utils::RoundUp(align, offset);
 
-    auto* sem_member =
-        builder_->create<sem::StructMember>(member, type, offset, align, size);
+    auto* sem_member = builder_->create<sem::StructMember>(
+        member, const_cast<sem::Type*>(type), offset, align, size);
     builder_->Sem().Add(member, sem_member);
     sem_members.emplace_back(sem_member);
 
@@ -2469,28 +2579,34 @@ Resolver::StructInfo* Resolver::Structure(const sem::StructType* str) {
   struct_size = utils::RoundUp(struct_align, struct_size);
 
   auto* info = struct_infos_.Create();
+  info->type = str;
   info->members = std::move(sem_members);
   info->align = struct_align;
   info->size = struct_size;
   info->size_no_padding = size_no_padding;
   struct_info_.emplace(str, info);
+
+  if (!ValidateStructure(info)) {
+    return nullptr;
+  }
+
   return info;
 }
 
 bool Resolver::ValidateReturn(const ast::ReturnStatement* ret) {
-  sem::Type* func_type = current_function_->declaration->return_type();
+  auto* func_type = current_function_->return_type;
 
   auto* ret_type = ret->has_value() ? TypeOf(ret->value())->UnwrapAll()
                                     : builder_->ty.void_();
 
   if (func_type->UnwrapAll() != ret_type) {
-    diagnostics_.add_error(
-        "v-000y",
-        "return statement type must match its function "
-        "return type, returned '" +
-            ret_type->FriendlyName(builder_->Symbols()) + "', expected '" +
-            func_type->FriendlyName(builder_->Symbols()) + "'",
-        ret->source());
+    diagnostics_.add_error("v-000y",
+                           "return statement type must match its function "
+                           "return type, returned '" +
+                               ret_type->FriendlyName(builder_->Symbols()) +
+                               "', expected '" +
+                               current_function_->return_type_name + "'",
+                           ret->source());
     return false;
   }
 
@@ -2683,13 +2799,13 @@ bool Resolver::ApplyStorageClassUsageToType(ast::StorageClass sc,
       return true;  // Already applied
     }
     info->storage_class_usage.emplace(sc);
-    for (auto* member : str->impl()->members()) {
-      if (!ApplyStorageClassUsageToType(sc, member->type(), usage)) {
+    for (auto* member : info->members) {
+      if (!ApplyStorageClassUsageToType(sc, member->Type(), usage)) {
         std::stringstream err;
         err << "while analysing structure member "
             << str->FriendlyName(builder_->Symbols()) << "."
-            << builder_->Symbols().NameFor(member->symbol());
-        diagnostics_.add_note(err.str(), member->source());
+            << builder_->Symbols().NameFor(member->Declaration()->symbol());
+        diagnostics_.add_note(err.str(), member->Declaration()->source());
         return false;
       }
     }
@@ -2735,6 +2851,11 @@ const sem::Type* Resolver::Canonical(const sem::Type* type) {
   using Matrix = sem::Matrix;
   using Type = sem::Type;
   using Vector = sem::Vector;
+
+  if (!type) {
+    TINT_ICE(diagnostics_) << "Canonical() called with nullptr";
+    return nullptr;
+  }
 
   std::function<const Type*(const Type*)> make_canonical;
   make_canonical = [&](const Type* t) -> const sem::Type* {

@@ -401,7 +401,7 @@ TEST_F(ResolverTypeValidationTest, AliasRuntimeArrayIsNotLast_Fail) {
   //  a: u32;
   //}
 
-  auto alias = ty.alias("RTArr", ty.array<u32>());
+  auto alias = TypeAlias("RTArr", ty.array<u32>());
 
   Structure("s",
             {
@@ -427,7 +427,7 @@ TEST_F(ResolverTypeValidationTest, AliasRuntimeArrayIsLast_Pass) {
   //  b: RTArr;
   //}
 
-  auto alias = ty.alias("RTArr", ty.array<u32>());
+  auto alias = TypeAlias("RTArr", ty.array<u32>());
 
   Structure("s",
             {

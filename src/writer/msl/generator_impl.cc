@@ -86,7 +86,7 @@ bool GeneratorImpl::Generate() {
     global_variables_.set(global->symbol(), sem);
   }
 
-  for (auto* const ty : program_->AST().ConstructedTypes()) {
+  for (auto* const ty : program_->AST().ConstructedSemTypes()) {
     if (!EmitConstructedType(ty)) {
       return false;
     }
@@ -923,7 +923,10 @@ bool GeneratorImpl::EmitTypeConstructor(ast::TypeConstructorExpression* expr) {
   return true;
 }
 
-bool GeneratorImpl::EmitZeroValue(sem::Type* type) {
+bool GeneratorImpl::EmitZeroValue(typ::Type type) {
+  if (!type.sem) {
+    type.sem = program_->Sem().Get(type.ast);
+  }
   if (type->Is<sem::Bool>()) {
     out_ << "false";
   } else if (type->Is<sem::F32>()) {
@@ -1891,7 +1894,11 @@ bool GeneratorImpl::EmitSwitch(ast::SwitchStatement* stmt) {
   return true;
 }
 
-bool GeneratorImpl::EmitType(sem::Type* type, const std::string& name) {
+bool GeneratorImpl::EmitType(typ::Type type, const std::string& name) {
+  if (!type.sem) {
+    type.sem = program_->Sem().Get(type.ast);
+  }
+
   std::string access_str = "";
   if (auto* ac = type->As<sem::AccessControl>()) {
     if (ac->access_control() == ast::AccessControl::kReadOnly) {

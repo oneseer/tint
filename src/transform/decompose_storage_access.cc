@@ -23,6 +23,7 @@
 #include "src/ast/assignment_statement.h"
 #include "src/ast/call_statement.h"
 #include "src/ast/scalar_constructor_expression.h"
+#include "src/ast/type_name.h"
 #include "src/program_builder.h"
 #include "src/sem/access_control_type.h"
 #include "src/sem/array.h"
@@ -388,6 +389,7 @@ struct State {
   /// AddAccesss() adds the `expr -> access` map item to #accesses, and `expr`
   /// to #expression_order.
   void AddAccesss(ast::Expression* expr, StorageBufferAccess&& access) {
+    TINT_ASSERT(access.type);
     accesses.emplace(expr, std::move(access));
     expression_order.emplace_back(expr);
   }
@@ -403,6 +405,40 @@ struct State {
     auto access = std::move(lhs_it->second);
     accesses.erase(node);
     return access;
+  }
+
+  ast::Type* MakeASTTypeFor(CloneContext& ctx, const sem::Type* ty) {
+    if (ty->Is<sem::I32>()) {
+      return ctx.dst->create<ast::I32>();
+    }
+    if (ty->Is<sem::U32>()) {
+      return ctx.dst->create<ast::U32>();
+    }
+    if (ty->Is<sem::F32>()) {
+      return ctx.dst->create<ast::F32>();
+    }
+    if (auto* m = ty->As<sem::Matrix>()) {
+      auto el = MakeASTTypeFor(ctx, m->type());
+      return ctx.dst->create<ast::Matrix>(el, m->rows(), m->columns());
+    }
+    if (auto* v = ty->As<sem::Vector>()) {
+      auto el = MakeASTTypeFor(ctx, v->type());
+      return ctx.dst->create<ast::Vector>(el, v->size());
+    }
+    if (auto* a = ty->As<sem::ArrayType>()) {
+      auto el = MakeASTTypeFor(ctx, a->type());
+      auto decos = ctx.Clone(a->decorations());
+      return ctx.dst->create<ast::Array>(el, a->size(), std::move(decos));
+    }
+    if (auto* a = ty->As<sem::Alias>()) {
+      return ctx.dst->create<ast::TypeName>(ctx.Clone(a->symbol()));
+    }
+    if (auto* s = ty->As<sem::StructType>()) {
+      return ctx.dst->create<ast::TypeName>(ctx.Clone(s->impl()->name()));
+    }
+    TINT_UNREACHABLE(ctx.dst->Diagnostics())
+        << "Unhandled type: " << ty->TypeInfo().name;
+    return nullptr;
   }
 
   /// LoadFunc() returns a symbol to an intrinsic function that loads an element
@@ -444,7 +480,7 @@ struct State {
           for (auto* member : str->Members()) {
             auto* offset = ctx.dst->Add("offset", member->Offset());
             Symbol load = LoadFunc(ctx, insert_after, buf_ty,
-                                   member->Declaration()->type()->UnwrapAll());
+                                   member->Type()->UnwrapAll());
             values.emplace_back(ctx.dst->Call(load, "buffer", offset));
           }
         } else if (auto* arr_ty = el_ty->As<sem::ArrayType>()) {
@@ -461,7 +497,7 @@ struct State {
             ctx.dst->Symbols().New(), params, ctx.Clone(el_ty),
             ctx.dst->Block(
                 ctx.dst->Return(ctx.dst->create<ast::TypeConstructorExpression>(
-                    ctx.Clone(el_ty), values))),
+                    MakeASTTypeFor(ctx, el_ty), values))),
             ast::DecorationList{}, ast::DecorationList{});
       }
       InsertGlobal(ctx, insert_after, func);
@@ -512,9 +548,8 @@ struct State {
             auto* offset = ctx.dst->Add("offset", member->Offset());
             auto* access = ctx.dst->MemberAccessor(
                 "value", ctx.Clone(member->Declaration()->symbol()));
-            Symbol store =
-                StoreFunc(ctx, insert_after, buf_ty,
-                          member->Declaration()->type()->UnwrapAll());
+            Symbol store = StoreFunc(ctx, insert_after, buf_ty,
+                                     member->Type()->UnwrapAll());
             auto* call = ctx.dst->Call(store, "buffer", offset, access);
             body.emplace_back(ctx.dst->create<ast::CallStatement>(call));
           }
@@ -634,7 +669,7 @@ Output DecomposeStorageAccess::Run(const Program* in, const DataMap&) {
           state.AddAccesss(ident, {
                                       var,
                                       ToOffset(0u),
-                                      var->Type()->UnwrapAll(),
+                                      expr->Type()->UnwrapAll(),
                                   });
         }
       }
@@ -668,7 +703,7 @@ Output DecomposeStorageAccess::Run(const Program* in, const DataMap&) {
                            {
                                access.var,
                                Add(std::move(access.offset), std::move(offset)),
-                               member->Declaration()->type()->UnwrapAll(),
+                               member->Type()->UnwrapAll(),
                            });
         }
       }
