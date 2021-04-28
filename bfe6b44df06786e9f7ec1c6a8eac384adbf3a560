@@ -39,6 +39,30 @@
       },
       "revId": "bfe6b44df06786e9f7ec1c6a8eac384adbf3a560",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fd1b61c_c8aeff72",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2397,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-04-28T14:11:12Z",
+      "side": 1,
+      "message": "Ack. Will fix in another change.",
+      "parentUuid": "4a8a7b7c_5fa56bd9",
+      "range": {
+        "startLine": 2397,
+        "startChar": 10,
+        "endLine": 2397,
+        "endChar": 21
+      },
+      "revId": "bfe6b44df06786e9f7ec1c6a8eac384adbf3a560",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
