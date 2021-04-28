@@ -24,6 +24,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f376f2a3_93e63dfa",
+        "filename": "src/reader/wgsl/parser_impl_type_decl_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 659,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-04-28T08:57:05Z",
+      "side": 1,
+      "message": "I only changed the above because the newline between the }}} and )); was a linter error. Removing the line made the }}})); go over the 80 limit and caused bad formatting.\n\n\nDone for consistency\u0027s sake.",
+      "parentUuid": "b3b677b6_370303c3",
+      "range": {
+        "startLine": 659,
+        "startChar": 40,
+        "endLine": 659,
+        "endChar": 53
+      },
+      "revId": "686723f6cf17fb848a078e63c24afcbc03f6f51c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8b71189e_2cb8a6c4",
