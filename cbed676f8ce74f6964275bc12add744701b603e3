@@ -24,6 +24,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d738a246_2b1023bf",
+        "filename": "fuzzers/tint_common_fuzzer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-04-28T15:03:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9532392_45970348",
+      "range": {
+        "startLine": 39,
+        "startChar": 23,
+        "endLine": 39,
+        "endChar": 29
+      },
+      "revId": "cbed676f8ce74f6964275bc12add744701b603e3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2a2647dc_3a592dd3",
@@ -47,6 +71,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "606a7c86_b59f26f8",
+        "filename": "fuzzers/tint_common_fuzzer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-04-28T15:03:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a2647dc_3a592dd3",
+      "range": {
+        "startLine": 43,
+        "startChar": 2,
+        "endLine": 43,
+        "endChar": 8
+      },
+      "revId": "cbed676f8ce74f6964275bc12add744701b603e3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3a599a33_bbc7b79f",
@@ -60,6 +108,30 @@
       "writtenOn": "2021-04-28T08:50:34Z",
       "side": 1,
       "message": "Switch count from size_t to uint8_t, and this can just become:\n\nstd::vector\u003cConfig\u003e configs(count);",
+      "range": {
+        "startLine": 59,
+        "startChar": 2,
+        "endLine": 63,
+        "endChar": 25
+      },
+      "revId": "cbed676f8ce74f6964275bc12add744701b603e3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c522c5d0_1eabed0a",
+        "filename": "fuzzers/tint_common_fuzzer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-04-28T15:03:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a599a33_bbc7b79f",
       "range": {
         "startLine": 59,
         "startChar": 2,
