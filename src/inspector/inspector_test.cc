@@ -835,23 +835,23 @@ TEST_F(InspectorGetEntryPointTest, NoInOutVariables) {
 
 TEST_P(InspectorGetEntryPointTestWithComponentTypeParam, InOutVariables) {
   ComponentType inspector_type = GetParam();
-  typ::Type tint_type = nullptr;
+  std::function<typ::Type()> tint_type;
   switch (inspector_type) {
     case ComponentType::kFloat:
-      tint_type = ty.f32();
+      tint_type = [this]() -> typ::Type { return ty.f32(); };
       break;
     case ComponentType::kSInt:
-      tint_type = ty.i32();
+      tint_type = [this]() -> typ::Type { return ty.i32(); };
       break;
     case ComponentType::kUInt:
-      tint_type = ty.u32();
+      tint_type = [this]() -> typ::Type { return ty.u32(); };
       break;
     case ComponentType::kUnknown:
       return;
   }
 
-  auto* in_var = Param("in_var", tint_type, {Location(0u)});
-  Func("foo", {in_var}, tint_type, {Return("in_var")},
+  auto* in_var = Param("in_var", tint_type(), {Location(0u)});
+  Func("foo", {in_var}, tint_type(), {Return("in_var")},
        {Stage(ast::PipelineStage::kFragment)}, {Location(0u)});
   Inspector& inspector = Build();
 
@@ -2633,9 +2633,9 @@ TEST_P(InspectorGetMultisampledTextureResourceBindingsTestWithParam,
   auto result = inspector.GetMultisampledTextureResourceBindings("ep");
   ASSERT_FALSE(inspector.has_error()) << inspector.error();
 
+  ASSERT_EQ(1u, result.size());
   EXPECT_EQ(ResourceBinding::ResourceType::kMultisampledTexture,
             result[0].resource_type);
-  ASSERT_EQ(1u, result.size());
   EXPECT_EQ(0u, result[0].bind_group);
   EXPECT_EQ(0u, result[0].binding);
   EXPECT_EQ(GetParam().inspector_dim, result[0].dim);

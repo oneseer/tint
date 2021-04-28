@@ -179,6 +179,8 @@ class Transform {
       CloneContext* ctx,
       const ast::DecorationList& in,
       std::function<bool(const ast::Decoration*)> should_remove);
+
+  static ast::Type* CreateASTTypeFor(CloneContext* ctx, const sem::Type* ty);
 };
 
 }  // namespace transform

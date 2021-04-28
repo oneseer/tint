@@ -23,9 +23,9 @@ namespace {
 using AliasTest = TestHelper;
 
 TEST_F(AliasTest, Create) {
-  auto* a = create<Alias>(Sym("a_type"), ty.u32());
+  auto* a = create<Alias>(Sym("a_type"), create<U32>());
   EXPECT_EQ(a->symbol(), Symbol(1, ID()));
-  EXPECT_EQ(a->type(), ty.u32());
+  EXPECT_EQ(a->type(), create<U32>());
 }
 
 TEST_F(AliasTest, Is) {
@@ -70,33 +70,37 @@ TEST_F(AliasTest, FriendlyName) {
 }
 
 TEST_F(AliasTest, UnwrapIfNeeded_Alias) {
-  auto* a = create<Alias>(Sym("a_type"), ty.u32());
+  auto* u32 = create<U32>();
+  auto* a = create<Alias>(Sym("a_type"), u32);
   EXPECT_EQ(a->symbol(), Symbol(1, ID()));
-  EXPECT_EQ(a->type(), ty.u32());
-  EXPECT_EQ(a->UnwrapIfNeeded(), ty.u32());
-  EXPECT_EQ(ty.u32()->UnwrapIfNeeded(), ty.u32());
+  EXPECT_EQ(a->type(), u32);
+  EXPECT_EQ(a->UnwrapIfNeeded(), u32);
+  EXPECT_EQ(u32->UnwrapIfNeeded(), u32);
 }
 
 TEST_F(AliasTest, UnwrapIfNeeded_AccessControl) {
-  auto* a = create<AccessControl>(ast::AccessControl::kReadOnly, ty.u32());
-  EXPECT_EQ(a->type(), ty.u32());
-  EXPECT_EQ(a->UnwrapIfNeeded(), ty.u32());
+  auto* u32 = create<U32>();
+  auto* a = create<AccessControl>(ast::AccessControl::kReadOnly, u32);
+  EXPECT_EQ(a->type(), u32);
+  EXPECT_EQ(a->UnwrapIfNeeded(), u32);
 }
 
 TEST_F(AliasTest, UnwrapIfNeeded_MultiLevel) {
-  auto* a = create<Alias>(Sym("a_type"), ty.u32());
+  auto* u32 = create<U32>();
+  auto* a = create<Alias>(Sym("a_type"), u32);
   auto* aa = create<Alias>(Sym("aa_type"), a);
 
   EXPECT_EQ(aa->symbol(), Symbol(2, ID()));
   EXPECT_EQ(aa->type(), a);
-  EXPECT_EQ(aa->UnwrapIfNeeded(), ty.u32());
+  EXPECT_EQ(aa->UnwrapIfNeeded(), u32);
 }
 
 TEST_F(AliasTest, UnwrapIfNeeded_MultiLevel_AliasAccessControl) {
-  auto* a = create<Alias>(Sym("a_type"), ty.u32());
+  auto* u32 = create<U32>();
+  auto* a = create<Alias>(Sym("a_type"), u32);
   auto* aa = create<AccessControl>(ast::AccessControl::kReadWrite, a);
   EXPECT_EQ(aa->type(), a);
-  EXPECT_EQ(aa->UnwrapIfNeeded(), ty.u32());
+  EXPECT_EQ(aa->UnwrapIfNeeded(), u32);
 }
 
 TEST_F(AliasTest, UnwrapAll_TwiceAliasPointerTwiceAlias) {
@@ -109,11 +113,12 @@ TEST_F(AliasTest, UnwrapAll_TwiceAliasPointerTwiceAlias) {
 
   EXPECT_EQ(aapaa->symbol(), Symbol(4, ID()));
   EXPECT_EQ(aapaa->type(), apaa);
-  EXPECT_EQ(aapaa->UnwrapAll(), ty.u32());
+  EXPECT_EQ(aapaa->UnwrapAll(), create<U32>());
 }
 
 TEST_F(AliasTest, UnwrapAll_SecondConsecutivePointerBlocksUnrapping) {
-  auto* a = create<Alias>(Sym("a_type"), ty.u32());
+  auto* u32 = create<U32>();
+  auto* a = create<Alias>(Sym("a_type"), u32);
   auto* aa = create<Alias>(Sym("aa_type"), a);
 
   auto* paa = create<Pointer>(aa, ast::StorageClass::kUniform);
@@ -123,7 +128,8 @@ TEST_F(AliasTest, UnwrapAll_SecondConsecutivePointerBlocksUnrapping) {
 }
 
 TEST_F(AliasTest, UnwrapAll_SecondNonConsecutivePointerBlocksUnrapping) {
-  auto* a = create<Alias>(Sym("a_type"), ty.u32());
+  auto* u32 = create<U32>();
+  auto* a = create<Alias>(Sym("a_type"), u32);
   auto* aa = create<Alias>(Sym("aa_type"), a);
   auto* paa = create<Pointer>(aa, ast::StorageClass::kUniform);
 
@@ -136,18 +142,20 @@ TEST_F(AliasTest, UnwrapAll_SecondNonConsecutivePointerBlocksUnrapping) {
 }
 
 TEST_F(AliasTest, UnwrapAll_AccessControlPointer) {
-  auto* a = create<AccessControl>(ast::AccessControl::kReadOnly, ty.u32());
+  auto* u32 = create<U32>();
+  auto* a = create<AccessControl>(ast::AccessControl::kReadOnly, u32);
   auto* pa = create<Pointer>(a, ast::StorageClass::kUniform);
   EXPECT_EQ(pa->type(), a);
-  EXPECT_EQ(pa->UnwrapAll(), ty.u32());
+  EXPECT_EQ(pa->UnwrapAll(), u32);
 }
 
 TEST_F(AliasTest, UnwrapAll_PointerAccessControl) {
-  auto* p = create<Pointer>(ty.u32(), ast::StorageClass::kUniform);
+  auto* u32 = create<U32>();
+  auto* p = create<Pointer>(u32, ast::StorageClass::kUniform);
   auto* a = create<AccessControl>(ast::AccessControl::kReadOnly, p);
 
   EXPECT_EQ(a->type(), p);
-  EXPECT_EQ(a->UnwrapAll(), ty.u32());
+  EXPECT_EQ(a->UnwrapAll(), u32);
 }
 
 TEST_F(AliasTest, UnwrapAliasIfNeeded) {
