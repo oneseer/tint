@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6049926a_32b48708",
+        "filename": "src/typepair.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-04-29T20:30:31Z",
+      "side": 1,
+      "message": "We could do a type traits thing for this, but it always takes so many lines compared to function signatures (especially with clang-format). This works with a little decltype/declval magic below.",
+      "revId": "ba653edcd0f72446df078553545ceebd6b609ca1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
