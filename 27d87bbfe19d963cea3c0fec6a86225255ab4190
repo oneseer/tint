@@ -3,6 +3,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "19f040a1_86827544",
+        "filename": "fuzzers/tint_all_transforms_fuzzer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-29T14:59:26Z",
+      "side": 1,
+      "message": "EmitVertexPointSize should probably be internally used by the SPIR-V sanitizer, as I do not believe the other backends know how to handle vertex point size.",
+      "range": {
+        "startLine": 33,
+        "startChar": 35,
+        "endLine": 33,
+        "endChar": 54
+      },
+      "revId": "27d87bbfe19d963cea3c0fec6a86225255ab4190",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10a7455d_188b9129",
+        "filename": "fuzzers/tint_all_transforms_fuzzer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-29T14:59:26Z",
+      "side": 1,
+      "message": "Looking at this further - CalculateArrayLength is also used internally by transform::Hlsl, and produces internal AST nodes that is only understood by the HLSL backend.",
+      "range": {
+        "startLine": 36,
+        "startChar": 35,
+        "endLine": 36,
+        "endChar": 55
+      },
+      "revId": "27d87bbfe19d963cea3c0fec6a86225255ab4190",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "48a3852c_b2c6c814",
         "filename": "fuzzers/tint_all_transforms_fuzzer.cc",
         "patchSetId": 5
