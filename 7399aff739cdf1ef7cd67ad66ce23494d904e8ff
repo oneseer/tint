@@ -16,6 +16,24 @@
       "message": "Nit: These should be added to the Doxygen comment above. I think the only reason Kokoro didn\u0027t complain is because the comment is using two slashes instead of three, so Doxygen is currently ignoring it.",
       "revId": "7399aff739cdf1ef7cd67ad66ce23494d904e8ff",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cae5c402_e9f0ebb7",
+        "filename": "src/reader/spirv/entry_point_info.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-04-29T19:09:52Z",
+      "side": 1,
+      "message": "Yikes.  I totally missed that.\nDone",
+      "parentUuid": "82c02810_6a33515b",
+      "revId": "7399aff739cdf1ef7cd67ad66ce23494d904e8ff",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
