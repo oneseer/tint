@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48a3852c_b2c6c814",
+        "filename": "fuzzers/tint_all_transforms_fuzzer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-29T14:56:06Z",
+      "side": 1,
+      "message": "Sorry - I should have caught this with the last change - CanonicalizeEntryPointIO and DecomposeStorageAccess are used by the sanitizer transforms (transform::Spirv, transform::Hlsl, transform::Msl), and I don\u0027t think these should be tested separately from the sanitizers, as they\u0027re likely to produce programs that cannot be consumed by all backends.",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 61
+      },
+      "revId": "27d87bbfe19d963cea3c0fec6a86225255ab4190",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
