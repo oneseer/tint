@@ -3,6 +3,98 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fc37379e_e3dada0a",
+        "filename": "src/reader/spirv/function.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1138,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-04-29T20:59:19Z",
+      "side": 1,
+      "message": "This would only work with https://dawn-review.googlesource.com/c/tint/+/49520.\nIf we\u0027re going to try and have each ast::Type node unique, I\u0027d suggest replacing all uses with ty.i32(), ty.u32().",
+      "range": {
+        "startLine": 1137,
+        "startChar": 0,
+        "endLine": 1138,
+        "endChar": 54
+      },
+      "revId": "ba653edcd0f72446df078553545ceebd6b609ca1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7881a5ea_eb6b2be3",
+        "filename": "src/reader/spirv/parser_impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-04-29T20:59:19Z",
+      "side": 1,
+      "message": "/// Copy constructor",
+      "range": {
+        "startLine": 67,
+        "startChar": 2,
+        "endLine": 67,
+        "endChar": 17
+      },
+      "revId": "ba653edcd0f72446df078553545ceebd6b609ca1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d51fc660_625af6af",
+        "filename": "src/reader/spirv/parser_impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-04-29T20:59:19Z",
+      "side": 1,
+      "message": "@param",
+      "range": {
+        "startLine": 159,
+        "startChar": 41,
+        "endLine": 159,
+        "endChar": 49
+      },
+      "revId": "ba653edcd0f72446df078553545ceebd6b609ca1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d96058e_3b93f4cc",
+        "filename": "src/reader/spirv/parser_impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 562,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-04-29T20:59:19Z",
+      "side": 1,
+      "message": "docs please",
+      "range": {
+        "startLine": 561,
+        "startChar": 0,
+        "endLine": 562,
+        "endChar": 42
+      },
+      "revId": "ba653edcd0f72446df078553545ceebd6b609ca1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6049926a_32b48708",
         "filename": "src/typepair.h",
         "patchSetId": 1
