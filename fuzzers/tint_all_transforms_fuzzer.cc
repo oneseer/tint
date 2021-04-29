@@ -42,6 +42,7 @@ bool AddPlatformIndependentPasses(Config* config) {
   config->manager.Add<transform::CalculateArrayLength>();
   config->manager.Add<transform::CanonicalizeEntryPointIO>();
   config->manager.Add<transform::DecomposeStorageAccess>();
+  config->manager.Add<transform::Renamer>();
 
   return true;
 }

@@ -56,11 +56,6 @@ if (build_with_chromium) {
   }
 
   if (tint_build_wgsl_reader && tint_build_spv_writer) {
-    fuzzer_test("tint_wgsl_reader_spv_writer_fuzzer") {
-      sources = [ "tint_wgsl_reader_spv_writer_fuzzer.cc" ]
-      deps = [ ":tint_fuzzer_common" ]
-    }
-
     fuzzer_test("tint_all_transforms_fuzzer") {
       sources = [ "tint_all_transforms_fuzzer.cc" ]
       deps = [ ":tint_fuzzer_common" ]
@@ -106,8 +101,18 @@ if (build_with_chromium) {
       deps = [ ":tint_fuzzer_common" ]
     }
 
+    fuzzer_test("tint_renamer_fuzzer") {
+      sources = [ "tint_inspector_fuzzer.cc" ]
+      deps = [ ":tint_fuzzer_common" ]
+    }
+
     fuzzer_test("tint_spirv_transform_fuzzer") {
       sources = [ "tint_spirv_transform_fuzzer.cc" ]
+      deps = [ ":tint_fuzzer_common" ]
+    }
+
+    fuzzer_test("tint_wgsl_reader_spv_writer_fuzzer") {
+      sources = [ "tint_wgsl_reader_spv_writer_fuzzer.cc" ]
       deps = [ ":tint_fuzzer_common" ]
     }
   }
