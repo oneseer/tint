@@ -738,6 +738,26 @@ FunctionEmitter::FunctionEmitter(ParserImpl* pi,
                                  const spvtools::opt::Function& function)
     : FunctionEmitter(pi, function, nullptr) {}
 
+FunctionEmitter::FunctionEmitter(FunctionEmitter&& other)
+    : parser_impl_(other.parser_impl_),
+      builder_(other.builder_),
+      ir_context_(other.ir_context_),
+      def_use_mgr_(ir_context_.get_def_use_mgr()),
+      constant_mgr_(ir_context_.get_constant_mgr()),
+      type_mgr_(ir_context_.get_type_mgr()),
+      fail_stream_(other.fail_stream_),
+      namer_(other.namer_),
+      function_(other.function_),
+      i32_(builder_.create<sem::I32>()),
+      u32_(builder_.create<sem::U32>()),
+      sample_mask_in_id(other.sample_mask_out_id),
+      sample_mask_out_id(other.sample_mask_in_id),
+      statements_stack_(std::move(other.statements_stack_)),
+      ep_info_(other.ep_info_) {
+  statements_stack_.clear();
+  PushNewStatementBlock(nullptr, 0, nullptr);
+}
+
 FunctionEmitter::~FunctionEmitter() = default;
 
 FunctionEmitter::StatementBlock::StatementBlock(
@@ -913,8 +933,8 @@ bool FunctionEmitter::ParseFunctionDeclaration(FunctionDeclaration* decl) {
           // The value is accessible by name.
           identifier_values_.insert(param->result_id());
         } else {
-          // We've already logged an error and emitted a diagnostic. Do nothing
-          // here.
+          // We've already logged an error and emitted a diagnostic. Do
+          // nothing here.
         }
       });
   if (failed()) {
@@ -1220,10 +1240,9 @@ bool FunctionEmitter::LabelControlFlowConstructs() {
   //           (A block can be both a header and a continue target.)
   //        c. When you reach a block with an edge branching backward (in the
   //           structured order) to block T:
-  //            T should be a loop header, and the top of the stack should be a
-  //            continue target associated with T.
-  //            This is the end of the continue construct. Pop the continue
-  //            target off the stack.
+  //            T should be a loop header, and the top of the stack should be
+  //            a continue target associated with T. This is the end of the
+  //            continue construct. Pop the continue target off the stack.
   //
   //       Note: A loop header can declare itself as its own continue target.
   //
@@ -1237,9 +1256,9 @@ bool FunctionEmitter::LabelControlFlowConstructs() {
   //       the loop.
   //
   //      In the same scan, mark each basic block with the nearest enclosing
-  //      header: the most recent header for which we haven't reached its merge
-  //      block. Also mark the the most recent continue target for which we
-  //      haven't reached the backedge block.
+  //      header: the most recent header for which we haven't reached its
+  //      merge block. Also mark the the most recent continue target for which
+  //      we haven't reached the backedge block.
 
   TINT_ASSERT(block_order_.size() > 0);
   constructs_.clear();
@@ -1259,8 +1278,8 @@ bool FunctionEmitter::LabelControlFlowConstructs() {
         end_id == 0 ? uint32_t(block_order_.size()) : GetBlockInfo(end_id)->pos;
     const auto* parent = enclosing.empty() ? nullptr : enclosing.back();
     auto scope_end_pos = end_pos;
-    // A loop construct is added right after its associated continue construct.
-    // In that case, adjust the parent up.
+    // A loop construct is added right after its associated continue
+    // construct. In that case, adjust the parent up.
     if (k == Construct::kLoop) {
       TINT_ASSERT(parent);
       TINT_ASSERT(parent->kind == Construct::kContinue);
@@ -1275,7 +1294,8 @@ bool FunctionEmitter::LabelControlFlowConstructs() {
     return result;
   };
 
-  // Make a synthetic kFunction construct to enclose all blocks in the function.
+  // Make a synthetic kFunction construct to enclose all blocks in the
+  // function.
   push_construct(0, Construct::kFunction, entry_id, 0);
   // The entry block can be a selection construct, so be sure to process
   // it anyway.
@@ -1328,9 +1348,9 @@ bool FunctionEmitter::LabelControlFlowConstructs() {
           // before the continue target.
           top = push_construct(depth, Construct::kLoop, header, ct);
 
-          // If the loop header branches to two different blocks inside the loop
-          // construct, then the loop body should be modeled as an if-selection
-          // construct
+          // If the loop header branches to two different blocks inside the
+          // loop construct, then the loop body should be modeled as an
+          // if-selection construct
           std::vector<uint32_t> targets;
           header_info->basic_block->ForEachSuccessorLabel(
               [&targets](const uint32_t target) { targets.push_back(target); });
@@ -1418,8 +1438,8 @@ bool FunctionEmitter::FindSwitchCaseHeaders() {
     if ((default_block->header_for_merge != 0) &&
         (default_block->header_for_merge != construct->begin_id)) {
       // The switch instruction for this default block is an alternate path to
-      // the merge block, and hence the merge block is not dominated by its own
-      // (different) header.
+      // the merge block, and hence the merge block is not dominated by its
+      // own (different) header.
       return Fail() << "Block " << default_block->id
                     << " is the default block for switch-selection header "
                     << construct->begin_id << " and also the merge block for "
@@ -1553,7 +1573,8 @@ bool FunctionEmitter::ClassifyCFGEdges() {
   //
   // For each branch encountered, classify each edge (S,T) as:
   //    - a back-edge
-  //    - a structured exit (specific ways of branching to enclosing construct)
+  //    - a structured exit (specific ways of branching to enclosing
+  //    construct)
   //    - a normal (forward) edge, either natural control flow or a case
   //    fallthrough
   //
@@ -1753,10 +1774,10 @@ bool FunctionEmitter::ClassifyCFGEdges() {
 
           // Check dominance.
 
-          //      Look for edges that violate the dominance condition: a branch
-          //      from X to Y where:
-          //        If Y is in a nearest enclosing continue construct headed by
-          //        CT:
+          //      Look for edges that violate the dominance condition: a
+          //      branch from X to Y where:
+          //        If Y is in a nearest enclosing continue construct headed
+          //        by CT:
           //          Y is not CT, and
           //          In the structured order, X appears before CT order or
           //          after CT's backedge block.
@@ -1956,13 +1977,14 @@ bool FunctionEmitter::FindIfSelectionInternalHeaders() {
                 // and the else-clause. It's also, by construction, not the
                 // merge block of the if-selection.  So it must not be a merge
                 // block itself. The OpBranchConditional instruction for the
-                // false head block is an alternate path to the merge block, and
-                // hence the merge block is not dominated by its own (different)
-                // header.
+                // false head block is an alternate path to the merge block,
+                // and hence the merge block is not dominated by its own
+                // (different) header.
                 return Fail()
                        << "Block " << premerge_id << " is the merge block for "
                        << dest_block_info->header_for_merge
-                       << " but has alternate paths reaching it, starting from"
+                       << " but has alternate paths reaching it, starting "
+                          "from"
                        << " blocks " << true_head << " and " << false_head
                        << " which are the true and false branches for the"
                        << " if-selection header block " << construct->begin_id
@@ -2045,9 +2067,9 @@ TypedExpression FunctionEmitter::MakeExpression(uint32_t id) {
              << id;
       return {};
     case SkipReason::kVertexIndexBuiltinPointer:
-      Fail()
-          << "unhandled use of a pointer to the VertexIndex builtin, with ID: "
-          << id;
+      Fail() << "unhandled use of a pointer to the VertexIndex builtin, with "
+                "ID: "
+             << id;
       return {};
     case SkipReason::kInstanceIndexBuiltinPointer:
       Fail() << "unhandled use of a pointer to the InstanceIndex builtin, with "
@@ -2178,9 +2200,9 @@ bool FunctionEmitter::EmitBasicBlock(const BlockInfo& block_info) {
   // - A kContinue can contain a kContinue
   //   This is possible in Vulkan SPIR-V, but Tint disallows this by the rule
   //   that a block can be continue target for at most one header block. See
-  //   test DISABLED_BlockIsContinueForMoreThanOneHeader. If we generalize this,
-  //   then by a dominance argument, the inner loop continue target can only be
-  //   a single-block loop.
+  //   test DISABLED_BlockIsContinueForMoreThanOneHeader. If we generalize
+  //   this, then by a dominance argument, the inner loop continue target can
+  //   only be a single-block loop.
   // TODO(dneto): Handle this case.
   // - If a kLoop is on the outside, its terminator is either:
   //   - an OpBranch, in which case there is no other construct.
@@ -2199,13 +2221,14 @@ bool FunctionEmitter::EmitBasicBlock(const BlockInfo& block_info) {
   //        - If the kLoop is for a different loop then the kContinue, then
   //          the kContinue must be its own loop header, and so the same
   //          block is two different loops. That's a contradiction.
-  //        - If the kLoop is for a the same loop, then this is a contradiction
+  //        - If the kLoop is for a the same loop, then this is a
+  //        contradiction
   //          because a kContinue and its kLoop have disjoint block sets.
   //     - The other construct can't be a selection because:
   //       - The kContinue construct is the entire loop, i.e. the continue
-  //         target is its own loop header block.  But then the continue target
-  //         has an OpLoopMerge instruction, which contradicts this block being
-  //         a selection header.
+  //         target is its own loop header block.  But then the continue
+  //         target has an OpLoopMerge instruction, which contradicts this
+  //         block being a selection header.
   //       - The kContinue is in a multi-block loop that is has a non-empty
   //         kLoop; and the selection contains the kContinue block but not the
   //         loop block. That breaks dominance rules. That is, the continue
@@ -2357,11 +2380,12 @@ bool FunctionEmitter::EmitIfStart(const BlockInfo& block_info) {
   // Generate the code for the condition.
   auto* builder = AddStatementBuilder<IfStatementBuilder>(cond);
 
-  // Compute the block IDs that should end the then-clause and the else-clause.
+  // Compute the block IDs that should end the then-clause and the
+  // else-clause.
 
-  // We need to know where the *emitted* selection should end, i.e. the intended
-  // merge block id.  That should be the current premerge block, if it exists,
-  // or otherwise the declared merge block.
+  // We need to know where the *emitted* selection should end, i.e. the
+  // intended merge block id.  That should be the current premerge block, if
+  // it exists, or otherwise the declared merge block.
   //
   // This is another way to think about it:
   //   If there is a premerge, then there are three cases:
@@ -2442,8 +2466,8 @@ bool FunctionEmitter::EmitIfStart(const BlockInfo& block_info) {
         // We won't have a flow guard for the premerge.
         // Insert a trivial if(true) { ... } around the blocks from the
         // premerge head until the end of the if-selection.  This is needed
-        // to ensure uniform reconvergence occurs at the end of the if-selection
-        // just like in the original SPIR-V.
+        // to ensure uniform reconvergence occurs at the end of the
+        // if-selection just like in the original SPIR-V.
         PushTrueGuard(construct->end_id);
       } else {
         // Add a flow guard around the blocks in the premege area.
@@ -2488,8 +2512,8 @@ bool FunctionEmitter::EmitSwitchStart(const BlockInfo& block_info) {
   // First, push the statement block for the entire switch.
   auto* swch = AddStatementBuilder<SwitchStatementBuilder>(selector.expr);
 
-  // Grab a pointer to the case list.  It will get buried in the statement block
-  // stack.
+  // Grab a pointer to the case list.  It will get buried in the statement
+  // block stack.
   PushNewStatementBlock(construct, construct->end_id, nullptr);
 
   // We will push statement-blocks onto the stack to gather the statements in
@@ -2555,8 +2579,9 @@ bool FunctionEmitter::EmitSwitchStart(const BlockInfo& block_info) {
     const auto end_id = (i + 1 < clause_heads.size()) ? clause_heads[i + 1]->id
                                                       : construct->end_id;
 
-    // Reserve the case clause slot in swch->cases, push the new statement block
-    // for the case, and fill the case clause once the block is generated.
+    // Reserve the case clause slot in swch->cases, push the new statement
+    // block for the case, and fill the case clause once the block is
+    // generated.
     auto case_idx = swch->cases.size();
     swch->cases.emplace_back(nullptr);
     PushNewStatementBlock(
@@ -2666,8 +2691,8 @@ bool FunctionEmitter::EmitNormalTerminator(const BlockInfo& block_info) {
 
       // We have two distinct destinations. But we only get here if this
       // is a normal terminator; in particular the source block is *not* the
-      // start of an if-selection or a switch-selection.  So at most one branch
-      // is a kForward, kCaseFallThrough, or kIfBreak.
+      // start of an if-selection or a switch-selection.  So at most one
+      // branch is a kForward, kCaseFallThrough, or kIfBreak.
 
       // The fallthrough case is special because WGSL requires the fallthrough
       // statement to be last in the case clause.
@@ -3016,9 +3041,9 @@ bool FunctionEmitter::EmitStatement(const spvtools::opt::Instruction& inst) {
     if (combinatorial_expr.expr != nullptr) {
       if (def_info->requires_hoisted_def ||
           def_info->requires_named_const_def || def_info->num_uses != 1) {
-        // Generate a const definition or an assignment to a hoisted definition
-        // now and later use the const or variable name at the uses of this
-        // value.
+        // Generate a const definition or an assignment to a hoisted
+        // definition now and later use the const or variable name at the uses
+        // of this value.
         return EmitConstDefOrWriteToHoistedVar(inst, combinatorial_expr);
       }
       // It is harmless to defer emitting the expression until it's used.
@@ -3053,8 +3078,8 @@ bool FunctionEmitter::EmitStatement(const spvtools::opt::Instruction& inst) {
       switch (GetSkipReason(ptr_id)) {
         case SkipReason::kPointSizeBuiltinPointer:
           if (const auto* c = constant_mgr_->FindDeclaredConstant(value_id)) {
-            // If we're writing a constant 1.0, then skip the write.  That's all
-            // that WebGPU handles.
+            // If we're writing a constant 1.0, then skip the write.  That's
+            // all that WebGPU handles.
             auto* ct = c->type();
             if (ct->AsFloat() && (ct->AsFloat()->width() == 32) &&
                 (c->GetFloat() == 1.0f)) {
@@ -3082,9 +3107,9 @@ bool FunctionEmitter::EmitStatement(const spvtools::opt::Instruction& inst) {
       const auto ptr_type_id = def_use_mgr_->GetDef(ptr_id)->type_id();
       const auto& builtin_position_info = parser_impl_.GetBuiltInPositionInfo();
       if (ptr_type_id == builtin_position_info.pointer_type_id) {
-        return Fail()
-               << "storing to the whole per-vertex structure is not supported: "
-               << inst.PrettyPrint();
+        return Fail() << "storing to the whole per-vertex structure is not "
+                         "supported: "
+                      << inst.PrettyPrint();
       }
 
       // Handle an ordinary store as an assignment.
@@ -3468,9 +3493,9 @@ TypedExpression FunctionEmitter::MakeAccessChain(
       const auto* member_index_inst =
           def_use_mgr_->GetDef(inst.GetSingleWordInOperand(first_index));
       if (member_index_inst == nullptr) {
-        Fail()
-            << "first index of access chain does not reference an instruction: "
-            << inst.PrettyPrint();
+        Fail() << "first index of access chain does not reference an "
+                  "instruction: "
+               << inst.PrettyPrint();
         return {};
       }
       const auto* member_index_const =
@@ -3537,9 +3562,9 @@ TypedExpression FunctionEmitter::MakeAccessChain(
       static_cast<SpvStorageClass>(ptr_type_inst->GetSingleWordInOperand(0));
   uint32_t pointee_type_id = ptr_type_inst->GetSingleWordInOperand(1);
 
-  // Build up a nested expression for the access chain by walking down the type
-  // hierarchy, maintaining |pointee_type_id| as the SPIR-V ID of the type of
-  // the object pointed to after processing the previous indices.
+  // Build up a nested expression for the access chain by walking down the
+  // type hierarchy, maintaining |pointee_type_id| as the SPIR-V ID of the
+  // type of the object pointed to after processing the previous indices.
   for (uint32_t index = first_index; index < num_in_operands; ++index) {
     const auto* index_const =
         constants[index] ? constants[index]->AsIntConstant() : nullptr;
@@ -3679,9 +3704,9 @@ TypedExpression FunctionEmitter::MakeCompositeValueDecomposition(
         Source{}, create<ast::UintLiteral>(Source{}, literal));
   };
 
-  // Build up a nested expression for the decomposition by walking down the type
-  // hierarchy, maintaining |current_type_id| as the SPIR-V ID of the type of
-  // the object pointed to after processing the previous indices.
+  // Build up a nested expression for the decomposition by walking down the
+  // type hierarchy, maintaining |current_type_id| as the SPIR-V ID of the
+  // type of the object pointed to after processing the previous indices.
   const auto num_in_operands = inst.NumInOperands();
   for (uint32_t index = index_start; index < num_in_operands; ++index) {
     const uint32_t index_val = inst.GetSingleWordInOperand(index);
@@ -3708,8 +3733,8 @@ TypedExpression FunctionEmitter::MakeCompositeValueDecomposition(
     ast::Expression* next_expr = nullptr;
     switch (current_type_inst->opcode()) {
       case SpvOpTypeVector: {
-        // Try generating a MemberAccessor expression. That result in something
-        // like  "foo.z", which is more idiomatic than "foo[2]".
+        // Try generating a MemberAccessor expression. That result in
+        // something like  "foo.z", which is more idiomatic than "foo[2]".
         const auto num_elems = current_type_inst->GetSingleWordInOperand(1);
         if (num_elems <= index_val) {
           Fail() << operation_name << " %" << inst.result_id()
@@ -3815,7 +3840,8 @@ TypedExpression FunctionEmitter::MakeVectorShuffle(
   // Idiomatic vector accessors.
 
   // Generate an ast::TypeConstructor expression.
-  // Assume the literal indices are valid, and there is a valid number of them.
+  // Assume the literal indices are valid, and there is a valid number of
+  // them.
   auto source = GetSourceForInst(inst);
   sem::Vector* result_type =
       parser_impl_.ConvertType(inst.type_id())->As<sem::Vector>();
@@ -3901,10 +3927,10 @@ bool FunctionEmitter::RegisterLocallyDefinedValues() {
       auto& info = def_info_[result_id];
 
       // Determine storage class for pointer values. Do this in order because
-      // we might rely on the storage class for a previously-visited definition.
-      // Logical pointers can't be transmitted through OpPhi, so remaining
-      // pointer definitions are SSA values, and their definitions must be
-      // visited before their uses.
+      // we might rely on the storage class for a previously-visited
+      // definition. Logical pointers can't be transmitted through OpPhi, so
+      // remaining pointer definitions are SSA values, and their definitions
+      // must be visited before their uses.
       const auto* type = type_mgr_->GetType(inst.type_id());
       if (type) {
         if (type->AsPointer()) {
@@ -3921,8 +3947,8 @@ bool FunctionEmitter::RegisterLocallyDefinedValues() {
             case SpvOpAccessChain:
             case SpvOpInBoundsAccessChain:
             case SpvOpCopyObject:
-              // Inherit from the first operand. We need this so we can pick up
-              // a remapped storage buffer.
+              // Inherit from the first operand. We need this so we can pick
+              // up a remapped storage buffer.
               info->storage_class = GetStorageClassForPointerValue(
                   inst.GetSingleWordInOperand(0));
               break;
@@ -4092,8 +4118,8 @@ void FunctionEmitter::FindValuesNeedingNamedOrHoistedDefinition() {
 
     bool should_hoist = false;
     if (!def_in_construct->ContainsPos(last_use_pos)) {
-      // To satisfy scoping, we have to hoist the definition out to an enclosing
-      // construct.
+      // To satisfy scoping, we have to hoist the definition out to an
+      // enclosing construct.
       should_hoist = true;
     } else {
       // Avoid moving combinatorial values across constructs.  This is a
@@ -4453,9 +4479,9 @@ bool FunctionEmitter::EmitImageAccess(const spvtools::opt::Instruction& inst) {
         params.push_back(MakeOperand(inst, arg_index).expr);
         arg_index++;
       } else {
-        return Fail()
-               << "image depth-compare instruction is missing a Dref operand: "
-               << inst.PrettyPrint();
+        return Fail() << "image depth-compare instruction is missing a Dref "
+                         "operand: "
+                      << inst.PrettyPrint();
       }
       break;
     case SpvOpImageGather:
@@ -4629,15 +4655,16 @@ bool FunctionEmitter::EmitImageAccess(const spvtools::opt::Instruction& inst) {
     auto* expected_component_type =
         parser_impl_.ConvertType(spirv_image_type->GetSingleWordInOperand(0));
     if (expected_component_type != result_component_type) {
-      // This occurs if one is signed integer and the other is unsigned integer,
-      // or vice versa. Perform a bitcast.
+      // This occurs if one is signed integer and the other is unsigned
+      // integer, or vice versa. Perform a bitcast.
       value = create<ast::BitcastExpression>(Source{}, result_type, call_expr);
     }
     if (!expected_component_type->Is<sem::F32>() &&
         IsSampledImageAccess(opcode)) {
       // WGSL permits sampled image access only on float textures.
-      // Reject this case in the SPIR-V reader, at least until SPIR-V validation
-      // catches up with this rule and can reject it earlier in the workflow.
+      // Reject this case in the SPIR-V reader, at least until SPIR-V
+      // validation catches up with this rule and can reject it earlier in the
+      // workflow.
       return Fail() << "sampled image must have float component type";
     }
 
@@ -4895,10 +4922,10 @@ ast::Expression* FunctionEmitter::ConvertTexelForStorage(
   }
   if (!dest_type->is_float_scalar_or_vector() &&
       src_type->is_float_scalar_or_vector()) {
-    Fail()
-        << "float or float vector can only be written to a storage image with "
-           "floating texel format: "
-        << inst.PrettyPrint();
+    Fail() << "float or float vector can only be written to a storage image "
+              "with "
+              "floating texel format: "
+           << inst.PrettyPrint();
     return nullptr;
   }
 
