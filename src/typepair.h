@@ -20,6 +20,8 @@
 #define SRC_TYPEPAIR_H_
 
 #include <cstddef>
+#include <type_traits>
+#include <utility>
 
 // X11 likes to #define Bool leading to confusing error messages.
 // If its defined, undefine it.
@@ -45,6 +47,7 @@ class Sampler;
 class SampledTexture;
 class StorageTexture;
 class Struct;
+class Texture;
 class Type;
 class U32;
 class Vector;
@@ -67,6 +70,7 @@ class Sampler;
 class SampledTexture;
 class StorageTexture;
 class StructType;
+class Texture;
 class Type;
 class U32;
 class Vector;
@@ -246,9 +250,76 @@ using Sampler = TypePair<ast::Sampler, sem::Sampler>;
 using SampledTexture = TypePair<ast::SampledTexture, sem::SampledTexture>;
 using StorageTexture = TypePair<ast::StorageTexture, sem::StorageTexture>;
 using Struct = TypePair<ast::Struct, sem::StructType>;
+using Texture = TypePair<ast::Texture, sem::Texture>;
 using U32 = TypePair<ast::U32, sem::U32>;
 using Vector = TypePair<ast::Vector, sem::Vector>;
 using Void = TypePair<ast::Void, sem::Void>;
+
+// Helpers
+
+/// Makes a type pair, deducing the return type from input args
+/// @parm ast the ast node
+/// @param sem the sem node
+/// @returns a type pair
+template <typename AST, typename SEM>
+inline auto MakeTypePair(AST* ast, SEM* sem) {
+  return TypePair<AST, SEM>{ast, sem};
+}
+
+/// Converts the input type pair to the more generic `typ::Type`
+/// @param tp the more specific type pair
+/// @returns the generic `typ::Type`
+template <typename AST, typename SEM>
+typ::Type ToType(typ::TypePair<AST, SEM> tp) {
+  return typ::Type{tp.ast, tp.sem};
+}
+
+namespace detail {
+// Mapping of TYP to AST,SEM types
+std::pair<ast::Array*, sem::ArrayType*> TypToAstSemPair(typ::Array*);
+std::pair<ast::Matrix*, sem::Matrix*> TypToAstSemPair(typ::Matrix*);
+std::pair<ast::Pointer*, sem::Pointer*> TypToAstSemPair(typ::Pointer*);
+std::pair<ast::Struct*, sem::StructType*> TypToAstSemPair(typ::Struct*);
+std::pair<ast::StorageTexture*, sem::StorageTexture*> TypToAstSemPair(
+    typ::StorageTexture*);
+std::pair<ast::Texture*, sem::Texture*> TypToAstSemPair(typ::Texture*);
+std::pair<ast::Vector*, sem::Vector*> TypToAstSemPair(typ::Vector*);
+
+template <typename TYP>
+using TypToAstSemPairType =
+    decltype(detail::TypToAstSemPair(std::declval<TYP*>()));
+
+template <typename TYP>
+using TypToAst =
+    std::remove_pointer_t<typename TypToAstSemPairType<TYP>::first_type>;
+
+template <typename TYP>
+using TypToSem =
+    std::remove_pointer_t<typename TypToAstSemPairType<TYP>::second_type>;
+
+}  // namespace detail
+
+/// Performs an As operation on the `ast` and `sem` members of the input type
+/// pair, deducing the mapped type from typ::* to ast::* and sem::*
+/// respectively.
+/// @param tp the type pair to call As on
+/// @returns a new type pair after As has been called on each of `sem` and `ast`
+template <typename TargetTYP, typename AST, typename SEM>
+auto As(TypePair<AST, SEM> tp)
+    -> TypePair<detail::TypToAst<TargetTYP>, detail::TypToSem<TargetTYP>> {
+  return MakeTypePair(
+      tp.ast ? tp.ast->template As<detail::TypToAst<TargetTYP>>() : nullptr,
+      tp.sem ? tp.sem->template As<detail::TypToSem<TargetTYP>>() : nullptr);
+}
+
+/// Invokes the `type()` member function on each of `ast` and `sem` of the input
+/// type pair
+/// @param tp the type pair
+/// @returns a type pair with the result of calling `type()` on `ast` and `sem`
+template <typename AST, typename SEM>
+TypePair<AST, SEM> Call_type(TypePair<AST, SEM> tp) {
+  return MakeTypePair(tp.ast->type(), tp.sem->type());
+}
 
 }  // namespace typ
 
