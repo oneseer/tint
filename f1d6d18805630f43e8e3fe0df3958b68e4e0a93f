@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54f0abd4_97de546f",
+        "filename": "fuzzers/tint_common_fuzzer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-29T20:02:59Z",
+      "side": 1,
+      "message": "Note: actually matching against an entry point like this will be significantly slower than say using the N\u0027th entry point index. Maybe we can follow up with a change that uses an index for the N\u0027th entry point, and another unique value for testing no match?",
+      "range": {
+        "startLine": 120,
+        "startChar": 2,
+        "endLine": 120,
+        "endChar": 34
+      },
+      "revId": "f1d6d18805630f43e8e3fe0df3958b68e4e0a93f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
