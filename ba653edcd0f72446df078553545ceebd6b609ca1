@@ -49,6 +49,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "12b1854c_0df2db27",
+        "filename": "src/reader/spirv/parser_impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-29T21:06:58Z",
+      "side": 1,
+      "message": "/tmp/tint-src/src/reader/spirv/parser_impl.h:67:3: error: definition of implicit copy assignment operator for \u0027TypedExpression\u0027 is deprecated because it has a user-declared copy constructor [-Werror,-Wdeprecated-copy]\n  TypedExpression(const TypedExpression\u0026);\n  ^\n/tmp/tint-src/src/reader/spirv/function.cc:3016:26: note: in implicit copy assignment operator for \u0027tint::reader::spirv::TypedExpression\u0027 first required here\n      combinatorial_expr \u003d MaybeEmitCombinatorialValue(inst);",
+      "parentUuid": "7881a5ea_eb6b2be3",
+      "range": {
+        "startLine": 67,
+        "startChar": 2,
+        "endLine": 67,
+        "endChar": 17
+      },
+      "revId": "ba653edcd0f72446df078553545ceebd6b609ca1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d51fc660_625af6af",
         "filename": "src/reader/spirv/parser_impl.h",
         "patchSetId": 1
