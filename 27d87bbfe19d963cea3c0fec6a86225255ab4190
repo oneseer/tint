@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b9650ed_003de31d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-04-29T17:14:58Z",
+      "side": 1,
+      "message": "I am going to abandon this CL, and send up a new one that removes the transforms that you stated shouldn\u0027t be directly referenced.",
+      "revId": "27d87bbfe19d963cea3c0fec6a86225255ab4190",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "19f040a1_86827544",
@@ -14,6 +31,30 @@
       "writtenOn": "2021-04-29T14:59:26Z",
       "side": 1,
       "message": "EmitVertexPointSize should probably be internally used by the SPIR-V sanitizer, as I do not believe the other backends know how to handle vertex point size.",
+      "range": {
+        "startLine": 33,
+        "startChar": 35,
+        "endLine": 33,
+        "endChar": 54
+      },
+      "revId": "27d87bbfe19d963cea3c0fec6a86225255ab4190",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "227bc91f_9a86bce9",
+        "filename": "fuzzers/tint_all_transforms_fuzzer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-04-29T17:14:58Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "19f040a1_86827544",
       "range": {
         "startLine": 33,
         "startChar": 35,
@@ -47,6 +88,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "81952da7_a2db3230",
+        "filename": "fuzzers/tint_all_transforms_fuzzer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-04-29T17:14:58Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "10a7455d_188b9129",
+      "range": {
+        "startLine": 36,
+        "startChar": 35,
+        "endLine": 36,
+        "endChar": 55
+      },
+      "revId": "27d87bbfe19d963cea3c0fec6a86225255ab4190",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "48a3852c_b2c6c814",
@@ -60,6 +125,30 @@
       "writtenOn": "2021-04-29T14:56:06Z",
       "side": 1,
       "message": "Sorry - I should have caught this with the last change - CanonicalizeEntryPointIO and DecomposeStorageAccess are used by the sanitizer transforms (transform::Spirv, transform::Hlsl, transform::Msl), and I don\u0027t think these should be tested separately from the sanitizers, as they\u0027re likely to produce programs that cannot be consumed by all backends.",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 61
+      },
+      "revId": "27d87bbfe19d963cea3c0fec6a86225255ab4190",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3329e078_5a594431",
+        "filename": "fuzzers/tint_all_transforms_fuzzer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-04-29T17:14:58Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "48a3852c_b2c6c814",
       "range": {
         "startLine": 37,
         "startChar": 0,
