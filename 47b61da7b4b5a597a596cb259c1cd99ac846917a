@@ -16,6 +16,24 @@
       "message": "Note: I haven\u0027t added tests for this as I believe this sort of issue is a job for fuzzers, which found the bug in the first place. Exhaustively testing for these edge cases is not trivial to do by hand.",
       "revId": "47b61da7b4b5a597a596cb259c1cd99ac846917a",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6327f6e_cd07a608",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-30T13:06:29Z",
+      "side": 1,
+      "message": "Oh, and I did want to add the shader in the bug to the \u003ctint\u003e/test/ folder, but it fails (without assertion) for another reason.",
+      "parentUuid": "447fce44_95a16b09",
+      "revId": "47b61da7b4b5a597a596cb259c1cd99ac846917a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
