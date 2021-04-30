@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71c0f01d_6706793e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-04-30T14:13:55Z",
+      "side": 1,
+      "message": "Some minor nits. You can ignore if you wish.",
+      "revId": "5cfe3af6636ccd5659fdefc6b49957fe8853bf0b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8236e7a4_7fc553a8",
+        "filename": "src/ast/named_type.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-04-30T14:13:55Z",
+      "side": 1,
+      "message": "nit: In Alias, we pass this by const ref, but here by value. We should standardize. Since we\u0027re storing this, pass by value with std::move() along the way would be fine. At the very least, we should std::move() into name_ here.",
+      "range": {
+        "startLine": 24,
+        "startChar": 65,
+        "endLine": 24,
+        "endChar": 72
+      },
+      "revId": "5cfe3af6636ccd5659fdefc6b49957fe8853bf0b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6f960a0_212d9eb3",
+        "filename": "src/ast/named_type.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-04-30T14:13:55Z",
+      "side": 1,
+      "message": "nit: No need for this to be in private: as you\u0027re deleting it. Should probably also delete the copy assignment operator (the two go together).",
+      "revId": "5cfe3af6636ccd5659fdefc6b49957fe8853bf0b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
