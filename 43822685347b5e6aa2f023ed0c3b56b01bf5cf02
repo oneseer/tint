@@ -64,6 +64,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3acae43_6cbd666f",
+        "filename": "src/test_main.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-04-30T23:58:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "67c39ee7_706324e1",
+      "range": {
+        "startLine": 32,
+        "startChar": 7,
+        "endLine": 32,
+        "endChar": 37
+      },
+      "revId": "43822685347b5e6aa2f023ed0c3b56b01bf5cf02",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c5031519_46f39917",
@@ -87,6 +111,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a88c83be_fa0f7d81",
+        "filename": "test/test-all.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-04-30T23:58:22Z",
+      "side": 1,
+      "message": "Sure.\nAlso have to quote it at usage. So I did that too.",
+      "parentUuid": "c5031519_46f39917",
+      "range": {
+        "startLine": 24,
+        "startChar": 5,
+        "endLine": 24,
+        "endChar": 7
+      },
+      "revId": "43822685347b5e6aa2f023ed0c3b56b01bf5cf02",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9e1f82ad_02f2b0b9",
@@ -100,6 +148,30 @@
       "writtenOn": "2021-04-30T19:44:44Z",
       "side": 1,
       "message": "Maybe we should just glob recursively?",
+      "range": {
+        "startLine": 99,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 2
+      },
+      "revId": "43822685347b5e6aa2f023ed0c3b56b01bf5cf02",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f39114bb_ef4511f4",
+        "filename": "test/test-all.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-04-30T23:58:22Z",
+      "side": 1,
+      "message": "I stayed away from using find(1) because of, I dunno, I didn\u0027t want to try to keep to a compatible option set.\nSo far this has been good enough, but am willing to reconsider in future.",
+      "parentUuid": "9e1f82ad_02f2b0b9",
       "range": {
         "startLine": 99,
         "startChar": 0,
