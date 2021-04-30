@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81899c5e_78991af4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000248
+      },
+      "writtenOn": "2021-04-30T21:55:03Z",
+      "side": 1,
+      "message": "Here\u0027s my attempt at a single-plane texture_external to texture_2d\u003cf32\u003e transform. It seemed like there were a lot of subtle details associated with transforms that I\u0027m not 100% familiar with, so I\u0027m less than confident with my CL. That said, it does seem to perform the desired operation. PTAL and let me know what you think.",
+      "revId": "3927b11d0aa8320f6046774522dda9f65aa7f605",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
