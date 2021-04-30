@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8c836d04_46f1ff18",
+        "filename": "src/reader/spirv/parser_impl_test_helper.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-30T19:46:54Z",
+      "side": 1,
+      "message": "Just because you can disassemble the SPIR-V, does that mean it passes SPIR-V validation?\nDoes it mean it produces a valid WGSL program?\nPerhaps we should be testing for both?",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 65
+      },
+      "revId": "43822685347b5e6aa2f023ed0c3b56b01bf5cf02",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "67c39ee7_706324e1",
         "filename": "src/test_main.cc",
         "patchSetId": 3
