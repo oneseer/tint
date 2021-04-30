@@ -54,6 +54,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4513ba46_4ace541f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-30T21:58:09Z",
+      "side": 1,
+      "message": "\u003e There are dozens (hundreds?) of little fixes needed.  After the first dump, I counted 800+ things to be fixed.\n\n\u003e I filed crbug.com/tint/765 to track the work to make everything valid.\n\nUnderstood. It looks like a lot of work.\n\nThat said, I\u0027m still not sure where you are drawing the \u0027validity\u0027 line on all this.\n\nSo, you\u0027ve started fixing up the tests so they pass SPIR-V validation. If the shader passes SPIR-V val, and make their way through Tint\u0027s SPIR-V reader without error, does that mean they\u0027re valid for WGSL?\n\nIf yes, then would it not make sense to run the resulting AST through the resolver for WGSL-validation, much like src/reader/spirv/parser_impl_barrier_test.cc does? If the resolver throws errors that were not caught by the SPIR-V reader, we either have a bug, or the test shader is not corpus-viable.",
+      "parentUuid": "9993139d_dc2f9011",
+      "revId": "6cb451a598de297dd17c1e43b171a9559074fdc5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b0d06ff5_c598ad0b",
@@ -85,6 +103,24 @@
       "side": 1,
       "message": "I have no idea why this happened. I  just went with it.",
       "parentUuid": "b0d06ff5_c598ad0b",
+      "revId": "6cb451a598de297dd17c1e43b171a9559074fdc5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35900e1d_2393b4c3",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-30T21:58:09Z",
+      "side": 1,
+      "message": "It\u0027s quite hard to review and will pollute `git blame`. Please can you fix?",
+      "parentUuid": "12d1ac1a_d676e082",
       "revId": "6cb451a598de297dd17c1e43b171a9559074fdc5",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
