@@ -90,6 +90,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6efe54e_592564cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-30T22:22:22Z",
+      "side": 1,
+      "message": "\u003e For generating a corpus, I\u0027m ok with doing periodic dumps.  What I really want to do with that is to share it with Naga and other projects that want diverse SPIR-V inputs.  It\u0027s not about every-day testing of Tint\u0027s internals.  If someday we catch a bug with runnign the corpus the whole way through, then we can file specific issues and fix and test them more narrowly.\n\nI still think you need to define what makes it into the corpus and what doesn\u0027t.\nDoes \"passes SPIR-V val\" suffice for this corpus?\nDo we mind if there\u0027s non-WGSL-compatible shaders in this corpus?\nIf we do care, do you plan to regularly emit-all, then filter out those that don\u0027t fully compile with Tint?\nDo we need to do this every time we add or fix a validation rule?",
+      "parentUuid": "db91ca65_bb066a22",
+      "revId": "6cb451a598de297dd17c1e43b171a9559074fdc5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b0d06ff5_c598ad0b",
