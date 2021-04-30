@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1787cf39_310fb0e0",
+        "filename": "src/transform/external_texture_transform.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000248
+      },
+      "writtenOn": "2021-04-30T21:57:36Z",
+      "side": 1,
+      "message": "typo: ats-\u003east",
+      "revId": "3927b11d0aa8320f6046774522dda9f65aa7f605",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7dae0f49_6da39142",
         "filename": "src/transform/external_texture_transform_test.cc",
         "patchSetId": 3
