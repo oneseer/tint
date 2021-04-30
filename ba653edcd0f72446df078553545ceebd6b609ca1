@@ -215,6 +215,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5af36b0c_2469af46",
+        "filename": "src/reader/spirv/parser_impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 562,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-30T08:54:34Z",
+      "side": 1,
+      "message": "?",
+      "parentUuid": "4f85f6c6_b4ee1c6b",
+      "range": {
+        "startLine": 561,
+        "startChar": 0,
+        "endLine": 562,
+        "endChar": 42
+      },
+      "revId": "ba653edcd0f72446df078553545ceebd6b609ca1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6049926a_32b48708",
         "filename": "src/typepair.h",
         "patchSetId": 1

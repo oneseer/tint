@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9e4a6f5_e43acda4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-30T08:54:34Z",
+      "side": 1,
+      "message": "Looking good. A few more minor things, can probably go to David for approval after these are addressed.",
+      "revId": "d853292555a73c55e670d15d37b6cda81ca5cc3f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efcf1149_d47d22ce",
+        "filename": "src/reader/spirv/parser_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 784,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-30T08:54:34Z",
+      "side": 1,
+      "message": "nit: I\u0027d move these into the ternary op so that you\u0027re not throwing away half the nodes.",
+      "range": {
+        "startLine": 783,
+        "startChar": 2,
+        "endLine": 784,
+        "endChar": 38
+      },
+      "revId": "d853292555a73c55e670d15d37b6cda81ca5cc3f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f2f3b8c_127c1a83",
+        "filename": "src/reader/spirv/parser_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1210,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-30T08:54:34Z",
+      "side": 1,
+      "message": "Yes it is. We can\u0027t do this, it\u0027ll break the backends and it should also break validation.",
+      "range": {
+        "startLine": 1209,
+        "startChar": 2,
+        "endLine": 1210,
+        "endChar": 67
+      },
+      "revId": "d853292555a73c55e670d15d37b6cda81ca5cc3f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41ce09e3_e0a3a6dd",
+        "filename": "src/reader/spirv/parser_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1353,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-30T08:54:34Z",
+      "side": 1,
+      "message": "A slightly unusual way of writing:\n\n bool read_only \u003d false;\n if (auto* tn \u003d type.ast-\u003eAs\u003cast::TypeName\u003e()) {\n   read_only \u003d read_only_struct_types_.count(tn-\u003ename()) \u003e 0;\n }",
+      "range": {
+        "startLine": 1348,
+        "startChar": 0,
+        "endLine": 1353,
+        "endChar": 8
+      },
+      "revId": "d853292555a73c55e670d15d37b6cda81ca5cc3f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fef26cb_6b4b4575",
+        "filename": "src/typepair.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-30T08:54:34Z",
+      "side": 1,
+      "message": "Doesn\u0027t the typ::Type() constructor handle this already?",
+      "range": {
+        "startLine": 274,
+        "startChar": 0,
+        "endLine": 280,
+        "endChar": 1
+      },
+      "revId": "d853292555a73c55e670d15d37b6cda81ca5cc3f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
