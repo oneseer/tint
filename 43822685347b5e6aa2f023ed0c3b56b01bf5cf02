@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a373779_3b81655c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-30T19:44:44Z",
+      "side": 1,
+      "message": "Just a few nits, otherwise LGTM!",
+      "revId": "43822685347b5e6aa2f023ed0c3b56b01bf5cf02",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67c39ee7_706324e1",
+        "filename": "src/test_main.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-30T19:44:44Z",
+      "side": 1,
+      "message": "nit: The trailing \u0027_ok\u0027 here makes me think the variable represents \u0027spirv_reader_dump_converted\u0027 returned a success. I\u0027d just drop that - the fact it \u0027converted\u0027 implies success.",
+      "range": {
+        "startLine": 32,
+        "startChar": 7,
+        "endLine": 32,
+        "endChar": 37
+      },
+      "revId": "43822685347b5e6aa2f023ed0c3b56b01bf5cf02",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5031519_46f39917",
+        "filename": "test/test-all.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-30T19:44:44Z",
+      "side": 1,
+      "message": "Perhaps, quote this as well?",
+      "range": {
+        "startLine": 24,
+        "startChar": 5,
+        "endLine": 24,
+        "endChar": 7
+      },
+      "revId": "43822685347b5e6aa2f023ed0c3b56b01bf5cf02",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e1f82ad_02f2b0b9",
+        "filename": "test/test-all.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-30T19:44:44Z",
+      "side": 1,
+      "message": "Maybe we should just glob recursively?",
+      "range": {
+        "startLine": 99,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 2
+      },
+      "revId": "43822685347b5e6aa2f023ed0c3b56b01bf5cf02",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
