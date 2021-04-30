@@ -16,6 +16,24 @@
       "message": "I added this call here to make it explicit that we create an ast::TypeName for pointers to ast::Struct (and ast::Alias too, though I\u0027m not sure that happens in spirv). Should we do this here and not rely on TypesBuilder::pointer() doing it? Also, should I make this more explicit and not call `MaybeCreateTypename`, but do the check myself, and TypeName creation myself (maybe add a type_name() function to TypesBuilder).",
       "revId": "0e9eb911323c0a8f7e2c5c99a5cbd78763ad93ff",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "612b366d_e3326c0b",
+        "filename": "src/reader/spirv/parser_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1080,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-30T13:24:32Z",
+      "side": 1,
+      "message": "I think this is fine for now. Thanks for making this explicit.",
+      "parentUuid": "e6411f9a_99d844b9",
+      "revId": "0e9eb911323c0a8f7e2c5c99a5cbd78763ad93ff",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
