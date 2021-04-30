@@ -41,6 +41,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3748e431_a69cc11f",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 902,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-30T14:50:10Z",
+      "side": 1,
+      "message": "Didn\u0027t we discuss this last week? Its consistent with the other method names.\nThis isn\u0027t new to this change, please can we punt?",
+      "parentUuid": "f51ae024_51844412",
+      "range": {
+        "startLine": 902,
+        "startChar": 26,
+        "endLine": 902,
+        "endChar": 30
+      },
+      "revId": "b34e11e7c912aa93f744d086cfc141aa6516fa11",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "95104650_378d597b",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-04-30T14:45:55Z",
       "side": 1,
       "message": "Just curious why not `current_function_-\u003ereturn_type-\u003eFriendlyName(builder_-\u003eSymbols())`? Why store this in the func_info?",
+      "range": {
+        "startLine": 2507,
+        "startChar": 50,
+        "endLine": 2507,
+        "endChar": 67
+      },
+      "revId": "b34e11e7c912aa93f744d086cfc141aa6516fa11",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62f3a8bc_3e5db19f",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2507,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-30T14:50:10Z",
+      "side": 1,
+      "message": "For functions, I guess you\u0027re right - they\u0027re always declared.\nI was trying to keep consistent with the Variable type_name.\n\nThe use of return_type_name is actually simpler to implement right now, because otherwise we currently need to check both the AST and SEM node, which is just gross.",
+      "parentUuid": "95104650_378d597b",
       "range": {
         "startLine": 2507,
         "startChar": 50,
