@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf01d4ec_553ae7c6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-04-30T14:45:55Z",
+      "side": 1,
+      "message": "Looks great. Just a couple of questions, but can land as is.",
+      "revId": "b34e11e7c912aa93f744d086cfc141aa6516fa11",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f51ae024_51844412",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 902,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-04-30T14:45:55Z",
+      "side": 1,
+      "message": "This confused me. Maybe we should rename it to MakeType() to help differentiate it from a constructor call?",
+      "range": {
+        "startLine": 902,
+        "startChar": 26,
+        "endLine": 902,
+        "endChar": 30
+      },
+      "revId": "b34e11e7c912aa93f744d086cfc141aa6516fa11",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95104650_378d597b",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2507,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-04-30T14:45:55Z",
+      "side": 1,
+      "message": "Just curious why not `current_function_-\u003ereturn_type-\u003eFriendlyName(builder_-\u003eSymbols())`? Why store this in the func_info?",
+      "range": {
+        "startLine": 2507,
+        "startChar": 50,
+        "endLine": 2507,
+        "endChar": 67
+      },
+      "revId": "b34e11e7c912aa93f744d086cfc141aa6516fa11",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
