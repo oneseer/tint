@@ -69,6 +69,23 @@
       "message": "Lots of random line wrapping in comments here. I\u0027m guessing you had a missing \u0027}\u0027 and then clang-formatted, making everything that was \u003e78 wrap?",
       "revId": "6cb451a598de297dd17c1e43b171a9559074fdc5",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88da4a9c_469b9bad",
+        "filename": "src/reader/spirv/parser_impl_test_helper.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-04-30T21:27:12Z",
+      "side": 1,
+      "message": "Yes, it\u0027s a bit crude to do all this duplication.  But it\u0027s very simple to see what\u0027s going on, and tested on every invocation.\n\nI chose this rather than having the class-under-test go through an inheritance chain that was not going to be used in the production flow.",
+      "revId": "6cb451a598de297dd17c1e43b171a9559074fdc5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
