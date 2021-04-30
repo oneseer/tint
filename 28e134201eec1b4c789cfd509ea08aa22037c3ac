@@ -16,6 +16,24 @@
       "message": "The related document is :\nhttps://docs.microsoft.com/en-us/windows/win32/direct3dhlsl/dx-graphics-hlsl-lerp",
       "revId": "28e134201eec1b4c789cfd509ea08aa22037c3ac",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9aeef3f_38a9b96c",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1234,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-30T08:40:03Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d97f9a73_72004935",
+      "revId": "28e134201eec1b4c789cfd509ea08aa22037c3ac",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
