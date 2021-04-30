@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57404497_75223aa0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-04-30T14:03:47Z",
+      "side": 1,
+      "message": "Please add to this comment the rationale (as per our chat). Like how once we remove sem::Alias, generating WGSL will not include aliases, which isn\u0027t faithful to the original input.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 5
+      },
+      "revId": "89e97c5c56292e111dfb06a1b96517310e128ed3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
