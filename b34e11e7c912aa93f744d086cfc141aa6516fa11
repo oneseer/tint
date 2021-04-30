@@ -65,6 +65,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b8114bd_d5ba8d0d",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 902,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-04-30T14:59:56Z",
+      "side": 1,
+      "message": "Of course... I get confused about this every week. Man, too many \u0027Type\u0027 names.",
+      "parentUuid": "3748e431_a69cc11f",
+      "range": {
+        "startLine": 902,
+        "startChar": 26,
+        "endLine": 902,
+        "endChar": 30
+      },
+      "revId": "b34e11e7c912aa93f744d086cfc141aa6516fa11",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "95104650_378d597b",
