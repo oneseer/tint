@@ -36,6 +36,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9993139d_dc2f9011",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-04-30T21:26:04Z",
+      "side": 1,
+      "message": "There are dozens (hundreds?) of little fixes needed.  After the first dump, I counted 800+ things to be fixed.\n\nI filed crbug.com/tint/765 to track the work to make everything valid.\n\nE.g.  https://dawn-review.googlesource.com/c/tint/+/49645 fixes all the SPIR-V in parser_impl_module_var_test.cc",
+      "parentUuid": "abfb6242_6cbdc585",
+      "revId": "6cb451a598de297dd17c1e43b171a9559074fdc5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b0d06ff5_c598ad0b",
