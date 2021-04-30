@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e354c05f_3cc56446",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-30T19:38:53Z",
+      "side": 1,
+      "message": "I\u0027m still unsure what your final design looks like here.\n\ntint:756 says \"help me narrow down failures that occur in the Resolution phase\"\n\nIs \"the Resolution phase\" the resolver / validator?\n\nFWIW, the barrier tests have been set up to check that the parsed SPIR-V is \"Resolver-good\":\nhttps://dawn.googlesource.com/tint/+/refs/heads/main/src/reader/spirv/parser_impl_barrier_test.cc\n\nI don\u0027t know if that helps...",
+      "revId": "6cb451a598de297dd17c1e43b171a9559074fdc5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0d06ff5_c598ad0b",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-30T19:38:53Z",
+      "side": 1,
+      "message": "Lots of random line wrapping in comments here. I\u0027m guessing you had a missing \u0027}\u0027 and then clang-formatted, making everything that was \u003e78 wrap?",
+      "revId": "6cb451a598de297dd17c1e43b171a9559074fdc5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
