@@ -108,6 +108,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb88a394_76f1226e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-04-30T22:27:47Z",
+      "side": 1,
+      "message": "+1\n\nThe most interesting thing is:\n  a. passes SPIR-V validation and passes spirv-reader.  That should be valid for WGSL too.\n  b. passes SPIR-V validation and fails in spirv-reader.  Should exit gracefully.\n\nBut today I\u0027m focused on a subset of a.\n  c. passes SPIR-V validation and passes the slice of spirv-reader flow *currently* tested by unit tests for spirv-reader.\n\nOnce c. is all patched up, then I\u0027m happy to quickly go to (a).",
+      "parentUuid": "e6efe54e_592564cc",
+      "revId": "6cb451a598de297dd17c1e43b171a9559074fdc5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b0d06ff5_c598ad0b",
