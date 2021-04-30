@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71162ca8_c8ee9b88",
+        "filename": "src/reader/spirv/parser_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-30T21:42:56Z",
+      "side": 1,
+      "message": "Why do the return value checks for BuildInternalModule() and ParseInternalModule() not also set success_ to false?",
+      "range": {
+        "startLine": 277,
+        "startChar": 4,
+        "endLine": 277,
+        "endChar": 12
+      },
+      "revId": "d97b70f95c5452ea7e9c4eec7c87d08239db2206",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
