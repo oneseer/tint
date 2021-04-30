@@ -51,6 +51,24 @@
       "parentUuid": "514d30d8_88a2f7ef",
       "revId": "3d3bd65543658480efd6ff69a0ad31015edf1a39",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26ca40ae_3578f509",
+        "filename": "src/sem/info.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2021-04-30T10:13:28Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2b093533_2e54ab44",
+      "revId": "3d3bd65543658480efd6ff69a0ad31015edf1a39",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
