@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "447fce44_95a16b09",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-30T12:51:25Z",
+      "side": 1,
+      "message": "Note: I haven\u0027t added tests for this as I believe this sort of issue is a job for fuzzers, which found the bug in the first place. Exhaustively testing for these edge cases is not trivial to do by hand.",
+      "revId": "47b61da7b4b5a597a596cb259c1cd99ac846917a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
