@@ -16,6 +16,24 @@
       "message": "It\u0027s odd this one checks type as well.  IIRC checking .expr is sufficient.",
       "revId": "b6932ebf78d2717f19b585ef2eea8f42fba350c7",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73cc35cc_c0d6348d",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3188,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-30T20:14:52Z",
+      "side": 1,
+      "message": "I believe it was the only place that directly used the .type member, without other checks that would catch issues.",
+      "parentUuid": "6968d4c2_10d38098",
+      "revId": "b6932ebf78d2717f19b585ef2eea8f42fba350c7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
