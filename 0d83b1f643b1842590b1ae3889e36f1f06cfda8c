@@ -22,6 +22,30 @@
       },
       "revId": "0d83b1f643b1842590b1ae3889e36f1f06cfda8c",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e95627ca_80a28ec3",
+        "filename": "src/writer/wgsl/generator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 627,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-04-30T14:10:42Z",
+      "side": 1,
+      "message": "Good spot, changed.",
+      "parentUuid": "4b1ff56a_5b5d6b09",
+      "range": {
+        "startLine": 627,
+        "startChar": 21,
+        "endLine": 627,
+        "endChar": 29
+      },
+      "revId": "0d83b1f643b1842590b1ae3889e36f1f06cfda8c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
