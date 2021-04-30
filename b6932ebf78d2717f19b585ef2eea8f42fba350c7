@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6968d4c2_10d38098",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3188,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-04-30T16:01:39Z",
+      "side": 1,
+      "message": "It\u0027s odd this one checks type as well.  IIRC checking .expr is sufficient.",
+      "revId": "b6932ebf78d2717f19b585ef2eea8f42fba350c7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
