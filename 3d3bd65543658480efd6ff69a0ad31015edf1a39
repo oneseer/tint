@@ -33,6 +33,24 @@
       "message": "nit: Maybe jsut struct InferFromAST; so it\u0027s a brand new type?",
       "revId": "3d3bd65543658480efd6ff69a0ad31015edf1a39",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b093533_2e54ab44",
+        "filename": "src/sem/info.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-30T10:12:32Z",
+      "side": 1,
+      "message": "Attempting to use nullptr_t without replacement will not compile, and I think this marginally reduce the amount of generated debug info. Given that this is purely private implementation detail, it doesn\u0027t really matter.",
+      "parentUuid": "514d30d8_88a2f7ef",
+      "revId": "3d3bd65543658480efd6ff69a0ad31015edf1a39",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
