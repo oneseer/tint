@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b1ff56a_5b5d6b09",
+        "filename": "src/writer/wgsl/generator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 627,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-30T09:02:32Z",
+      "side": 1,
+      "message": "override is a keyword in c++, I\u0027m surprised this can be used as an identifier",
+      "range": {
+        "startLine": 627,
+        "startChar": 21,
+        "endLine": 627,
+        "endChar": 29
+      },
+      "revId": "0d83b1f643b1842590b1ae3889e36f1f06cfda8c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
