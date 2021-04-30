@@ -72,6 +72,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "db91ca65_bb066a22",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-04-30T22:05:37Z",
+      "side": 1,
+      "message": "Right. That\u0027s not clear.\n\nAs this code was being brought up, I made lots of tests that checked certain narrow functionality, e.g. inferring the texture usage.  During that bringup I was only running a narrow part of the flow, and I didn\u0027t often care that the whole result was valid.\nBut you\u0027re right, if we get to a state where enough of the flow works, including the resolver itself, then we can crank up the verification level.  On the other hand, it violates the hermetic design of these tests.\n\nFor generating a corpus, I\u0027m ok with doing periodic dumps.  What I really want to do with that is to share it with Naga and other projects that want diverse SPIR-V inputs.  It\u0027s not about every-day testing of Tint\u0027s internals.  If someday we catch a bug with runnign the corpus the whole way through, then we can file specific issues and fix and test them more narrowly.",
+      "parentUuid": "4513ba46_4ace541f",
+      "revId": "6cb451a598de297dd17c1e43b171a9559074fdc5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b0d06ff5_c598ad0b",
