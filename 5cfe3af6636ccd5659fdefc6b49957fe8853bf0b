@@ -41,6 +41,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c6b146d_9c0a7bc8",
+        "filename": "src/ast/named_type.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-30T14:25:56Z",
+      "side": 1,
+      "message": "As discussed, Symbol should be one or two integers at most. Passing by ref would likely be a performance hit. std::move should be unnecessary.",
+      "parentUuid": "8236e7a4_7fc553a8",
+      "range": {
+        "startLine": 24,
+        "startChar": 65,
+        "endLine": 24,
+        "endChar": 72
+      },
+      "revId": "5cfe3af6636ccd5659fdefc6b49957fe8853bf0b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d6f960a0_212d9eb3",
@@ -54,6 +78,24 @@
       "writtenOn": "2021-04-30T14:13:55Z",
       "side": 1,
       "message": "nit: No need for this to be in private: as you\u0027re deleting it. Should probably also delete the copy assignment operator (the two go together).",
+      "revId": "5cfe3af6636ccd5659fdefc6b49957fe8853bf0b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8270e7cf_d16cb4b9",
+        "filename": "src/ast/named_type.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-04-30T14:25:56Z",
+      "side": 1,
+      "message": "This is copy-pasta from one of the existing classes.\nI actually like the `\u003d delete` constructors tucked away at the bottom, and having them private means we don\u0027t need pointless doxygen comments. Added the deleted copy assignment op.",
+      "parentUuid": "d6f960a0_212d9eb3",
       "revId": "5cfe3af6636ccd5659fdefc6b49957fe8853bf0b",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
