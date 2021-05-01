@@ -1438,23 +1438,14 @@ bool GeneratorImpl::EmitEntryPointFunction(ast::Function* func) {
       out_ << " [[stage_in]]";
     } else {
       auto& decos = var->decorations();
-      bool builtin_found = false;
-      for (auto* deco : decos) {
-        auto* builtin = deco->As<ast::BuiltinDecoration>();
-        if (!builtin) {
-          continue;
-        }
-
-        builtin_found = true;
-
+      if (auto* builtin = decos.Get<ast::BuiltinDecoration>()) {
         auto attr = builtin_to_attribute(builtin->value());
         if (attr.empty()) {
           diagnostics_.add_error("unknown builtin");
           return false;
         }
         out_ << " [[" << attr << "]]";
-      }
-      if (!builtin_found) {
+      } else {
         TINT_ICE(diagnostics_) << "Unsupported entry point parameter";
       }
     }
@@ -1584,13 +1575,11 @@ bool GeneratorImpl::EmitEntryPointFunction(ast::Function* func) {
 bool GeneratorImpl::global_is_in_struct(const sem::Variable* var) const {
   auto& decorations = var->Declaration()->decorations();
   bool in_or_out_struct_has_location =
-      var != nullptr &&
-      ast::HasDecoration<ast::LocationDecoration>(decorations) &&
+      var != nullptr && decorations.Has<ast::LocationDecoration>() &&
       (var->StorageClass() == ast::StorageClass::kInput ||
        var->StorageClass() == ast::StorageClass::kOutput);
   bool in_struct_has_builtin =
-      var != nullptr &&
-      ast::HasDecoration<ast::BuiltinDecoration>(decorations) &&
+      var != nullptr && decorations.Has<ast::BuiltinDecoration>() &&
       var->StorageClass() == ast::StorageClass::kOutput;
   return in_or_out_struct_has_location || in_struct_has_builtin;
 }
@@ -2276,7 +2265,7 @@ bool GeneratorImpl::EmitProgramConstVariable(const ast::Variable* var) {
     out_ << " " << program_->Symbols().NameFor(var->symbol());
   }
 
-  if (ast::HasDecoration<ast::OverrideDecoration>(var->decorations())) {
+  if (var->decorations().Has<ast::OverrideDecoration>()) {
     out_ << " [[function_constant(" << var->constant_id() << ")]]";
   } else if (var->constructor() != nullptr) {
     out_ << " = ";

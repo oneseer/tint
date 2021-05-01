@@ -44,12 +44,11 @@ StructMember::StructMember(StructMember&&) = default;
 StructMember::~StructMember() = default;
 
 bool StructMember::has_offset_decoration() const {
-  return HasDecoration<StructMemberOffsetDecoration>(decorations_);
+  return decorations_.Has<StructMemberOffsetDecoration>();
 }
 
 uint32_t StructMember::offset() const {
-  if (auto* offset =
-          GetDecoration<StructMemberOffsetDecoration>(decorations_)) {
+  if (auto* offset = decorations_.Get<StructMemberOffsetDecoration>()) {
     return offset->offset();
   }
   return 0;

@@ -80,36 +80,30 @@ Output FirstIndexOffset::Run(const Program* in, const DataMap& data) {
   // parameters) or structure member accesses.
   for (auto* node : in->ASTNodes().Objects()) {
     if (auto* var = node->As<ast::Variable>()) {
-      for (ast::Decoration* dec : var->decorations()) {
-        if (auto* builtin_dec = dec->As<ast::BuiltinDecoration>()) {
-          ast::Builtin builtin = builtin_dec->value();
-          if (builtin == ast::Builtin::kVertexIndex) {
-            auto* sem_var = ctx.src->Sem().Get(var);
-            builtin_vars.emplace(sem_var, kFirstVertexName);
-            has_vertex_index = true;
-          }
-          if (builtin == ast::Builtin::kInstanceIndex) {
-            auto* sem_var = ctx.src->Sem().Get(var);
-            builtin_vars.emplace(sem_var, kFirstInstanceName);
-            has_instance_index = true;
-          }
+      if (auto* builtin = var->decorations().Get<ast::BuiltinDecoration>()) {
+        if (builtin->value() == ast::Builtin::kVertexIndex) {
+          auto* sem_var = ctx.src->Sem().Get(var);
+          builtin_vars.emplace(sem_var, kFirstVertexName);
+          has_vertex_index = true;
+        }
+        if (builtin->value() == ast::Builtin::kInstanceIndex) {
+          auto* sem_var = ctx.src->Sem().Get(var);
+          builtin_vars.emplace(sem_var, kFirstInstanceName);
+          has_instance_index = true;
         }
       }
     }
     if (auto* member = node->As<ast::StructMember>()) {
-      for (ast::Decoration* dec : member->decorations()) {
-        if (auto* builtin_dec = dec->As<ast::BuiltinDecoration>()) {
-          ast::Builtin builtin = builtin_dec->value();
-          if (builtin == ast::Builtin::kVertexIndex) {
-            auto* sem_mem = ctx.src->Sem().Get(member);
-            builtin_members.emplace(sem_mem, kFirstVertexName);
-            has_vertex_index = true;
-          }
-          if (builtin == ast::Builtin::kInstanceIndex) {
-            auto* sem_mem = ctx.src->Sem().Get(member);
-            builtin_members.emplace(sem_mem, kFirstInstanceName);
-            has_instance_index = true;
-          }
+      if (auto* builtin = member->decorations().Get<ast::BuiltinDecoration>()) {
+        if (builtin->value() == ast::Builtin::kVertexIndex) {
+          auto* sem_mem = ctx.src->Sem().Get(member);
+          builtin_members.emplace(sem_mem, kFirstVertexName);
+          has_vertex_index = true;
+        }
+        if (builtin->value() == ast::Builtin::kInstanceIndex) {
+          auto* sem_mem = ctx.src->Sem().Get(member);
+          builtin_members.emplace(sem_mem, kFirstInstanceName);
+          has_instance_index = true;
         }
       }
     }

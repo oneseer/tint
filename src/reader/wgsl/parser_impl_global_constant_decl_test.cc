@@ -44,8 +44,7 @@ TEST_F(ParserImplTest, GlobalConstantDecl) {
   ASSERT_NE(e->constructor(), nullptr);
   EXPECT_TRUE(e->constructor()->Is<ast::ConstructorExpression>());
 
-  EXPECT_FALSE(
-      ast::HasDecoration<ast::OverrideDecoration>(e.value->decorations()));
+  EXPECT_FALSE(e.value->decorations().Has<ast::OverrideDecoration>());
 }
 
 TEST_F(ParserImplTest, GlobalConstantDecl_MissingEqual) {
@@ -125,8 +124,7 @@ TEST_F(ParserImplTest, GlobalConstantDec_Override_WithId) {
   ASSERT_NE(e->constructor(), nullptr);
   EXPECT_TRUE(e->constructor()->Is<ast::ConstructorExpression>());
 
-  EXPECT_TRUE(
-      ast::HasDecoration<ast::OverrideDecoration>(e.value->decorations()));
+  EXPECT_TRUE(e.value->decorations().Has<ast::OverrideDecoration>());
   EXPECT_EQ(e.value->constant_id(), 7u);
 }
 

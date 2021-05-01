@@ -218,7 +218,7 @@ std::vector<EntryPoint> Inspector::GetEntryPoints() {
       auto* decl = var->Declaration();
 
       auto name = program_->Symbols().NameFor(decl->symbol());
-      if (ast::HasDecoration<ast::BuiltinDecoration>(decl->decorations())) {
+      if (decl->decorations().Has<ast::BuiltinDecoration>()) {
         continue;
       }
 
@@ -236,7 +236,7 @@ std::vector<EntryPoint> Inspector::GetEntryPoints() {
       }
 
       auto* location_decoration =
-          ast::GetDecoration<ast::LocationDecoration>(decl->decorations());
+          decl->decorations().Get<ast::LocationDecoration>();
       if (location_decoration) {
         stage_variable.has_location_decoration = true;
         stage_variable.location_decoration = location_decoration->value();
@@ -273,7 +273,7 @@ std::string Inspector::GetRemappedNameForEntryPoint(
 std::map<uint32_t, Scalar> Inspector::GetConstantIDs() {
   std::map<uint32_t, Scalar> result;
   for (auto* var : program_->AST().GlobalVariables()) {
-    if (!ast::HasDecoration<ast::OverrideDecoration>(var->decorations())) {
+    if (!var->decorations().Has<ast::OverrideDecoration>()) {
       continue;
     }
 
@@ -545,7 +545,7 @@ void Inspector::AddEntryPointInOutVariables(
     const ast::DecorationList& decorations,
     std::vector<StageVariable>& variables) const {
   // Skip builtins.
-  if (ast::HasDecoration<ast::BuiltinDecoration>(decorations)) {
+  if (decorations.Has<ast::BuiltinDecoration>()) {
     return;
   }
 
@@ -575,7 +575,7 @@ void Inspector::AddEntryPointInOutVariables(
     stage_variable.component_type = ComponentType::kSInt;
   }
 
-  auto* location = ast::GetDecoration<ast::LocationDecoration>(decorations);
+  auto* location = decorations.Get<ast::LocationDecoration>();
   TINT_ASSERT(location != nullptr);
   stage_variable.has_location_decoration = true;
   stage_variable.location_decoration = location->value();

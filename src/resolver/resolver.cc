@@ -644,8 +644,7 @@ bool Resolver::ValidateFunction(const ast::Function* func,
             func->source());
         return false;
       }
-    } else if (!ast::HasDecoration<ast::InternalDecoration>(
-                   func->decorations())) {
+    } else if (!func->decorations().Has<ast::InternalDecoration>()) {
       TINT_ICE(diagnostics_)
           << "Function " << builder_->Symbols().NameFor(func->symbol())
           << " has no body and does not have the [[internal]] decoration";
@@ -869,8 +868,8 @@ bool Resolver::ValidateEntryPoint(const ast::Function* func,
     // Check module-scope variables, as the SPIR-V sanitizer generates these.
     bool found = false;
     for (auto* var : info->referenced_module_vars) {
-      if (auto* builtin = ast::GetDecoration<ast::BuiltinDecoration>(
-              var->declaration->decorations())) {
+      if (auto* builtin =
+              var->declaration->decorations().Get<ast::BuiltinDecoration>()) {
         if (builtin->value() == ast::Builtin::kPosition) {
           found = true;
           break;

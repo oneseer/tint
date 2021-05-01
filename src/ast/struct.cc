@@ -56,7 +56,7 @@ StructMember* Struct::get_member(const Symbol& symbol) const {
 }
 
 bool Struct::IsBlockDecorated() const {
-  return HasDecoration<StructBlockDecoration>(decorations_);
+  return decorations_.Has<StructBlockDecoration>();
 }
 
 Struct* Struct::Clone(CloneContext* ctx) const {

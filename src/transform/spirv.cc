@@ -209,31 +209,29 @@ void Spirv::HandleSampleMaskBuiltins(CloneContext& ctx) const {
   // ```
 
   for (auto* var : ctx.src->AST().GlobalVariables()) {
-    for (auto* deco : var->decorations()) {
-      if (auto* builtin = deco->As<ast::BuiltinDecoration>()) {
-        if (builtin->value() != ast::Builtin::kSampleMask &&
-            builtin->value() != ast::Builtin::kSampleMaskIn &&
-            builtin->value() != ast::Builtin::kSampleMaskOut) {
-          continue;
-        }
+    if (auto* builtin = var->decorations().Get<ast::BuiltinDecoration>()) {
+      if (builtin->value() != ast::Builtin::kSampleMask &&
+          builtin->value() != ast::Builtin::kSampleMaskIn &&
+          builtin->value() != ast::Builtin::kSampleMaskOut) {
+        continue;
+      }
 
-        // Use the same name as the old variable.
-        auto var_name = ctx.Clone(var->symbol());
-        // Use `array<u32, 1>` for the new variable.
-        auto type = ctx.dst->ty.array(ctx.dst->ty.u32(), 1u);
-        // Create the new variable.
-        auto* var_arr = ctx.dst->Var(var->source(), var_name, type,
-                                     var->declared_storage_class(), nullptr,
-                                     ctx.Clone(var->decorations()));
-        // Replace the variable with the arrayed version.
-        ctx.Replace(var, var_arr);
+      // Use the same name as the old variable.
+      auto var_name = ctx.Clone(var->symbol());
+      // Use `array<u32, 1>` for the new variable.
+      auto type = ctx.dst->ty.array(ctx.dst->ty.u32(), 1u);
+      // Create the new variable.
+      auto* var_arr = ctx.dst->Var(var->source(), var_name, type,
+                                   var->declared_storage_class(), nullptr,
+                                   ctx.Clone(var->decorations()));
+      // Replace the variable with the arrayed version.
+      ctx.Replace(var, var_arr);
 
-        // Replace all uses of the old variable with `var_arr[0]`.
-        for (auto* user : ctx.src->Sem().Get(var)->Users()) {
-          auto* new_ident = ctx.dst->IndexAccessor(
-              ctx.dst->Expr(var_arr->symbol()), ctx.dst->Expr(0));
-          ctx.Replace<ast::Expression>(user->Declaration(), new_ident);
-        }
+      // Replace all uses of the old variable with `var_arr[0]`.
+      for (auto* user : ctx.src->Sem().Get(var)->Users()) {
+        auto* new_ident = ctx.dst->IndexAccessor(
+            ctx.dst->Expr(var_arr->symbol()), ctx.dst->Expr(0));
+        ctx.Replace<ast::Expression>(user->Declaration(), new_ident);
       }
     }
   }
