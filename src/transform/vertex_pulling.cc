@@ -105,14 +105,12 @@ struct State {
         continue;
       }
 
-      for (auto* d : v->decorations()) {
-        if (auto* builtin = d->As<ast::BuiltinDecoration>()) {
-          if (builtin->value() == ast::Builtin::kVertexIndex) {
-            vertex_index_expr = [this, v]() {
-              return ctx.dst->Expr(ctx.Clone(v->symbol()));
-            };
-            return;
-          }
+      if (auto* builtin = v->decorations().Get<ast::BuiltinDecoration>()) {
+        if (builtin->value() == ast::Builtin::kVertexIndex) {
+          vertex_index_expr = [this, v]() {
+            return ctx.dst->Expr(ctx.Clone(v->symbol()));
+          };
+          return;
         }
       }
     }
@@ -147,14 +145,12 @@ struct State {
         continue;
       }
 
-      for (auto* d : v->decorations()) {
-        if (auto* builtin = d->As<ast::BuiltinDecoration>()) {
-          if (builtin->value() == ast::Builtin::kInstanceIndex) {
-            instance_index_expr = [this, v]() {
-              return ctx.dst->Expr(ctx.Clone(v->symbol()));
-            };
-            return;
-          }
+      if (auto* builtin = v->decorations().Get<ast::BuiltinDecoration>()) {
+        if (builtin->value() == ast::Builtin::kInstanceIndex) {
+          instance_index_expr = [this, v]() {
+            return ctx.dst->Expr(ctx.Clone(v->symbol()));
+          };
+          return;
         }
       }
     }
@@ -177,21 +173,18 @@ struct State {
         continue;
       }
 
-      for (auto* d : v->decorations()) {
-        if (auto* l = d->As<ast::LocationDecoration>()) {
-          uint32_t location = l->value();
-          // This is where the replacement is created. Expressions use
-          // identifier strings instead of pointers, so we don't need to update
-          // any other place in the AST.
-          auto name = ctx.Clone(v->symbol());
-          auto* replacement = ctx.dst->Var(name, ctx.Clone(v->declared_type()),
-                                           ast::StorageClass::kPrivate);
-          location_to_expr[location] = [this, name]() {
-            return ctx.dst->Expr(name);
-          };
-          ctx.Replace(v, replacement);
-          break;
-        }
+      if (auto* l = v->decorations().Get<ast::LocationDecoration>()) {
+        uint32_t location = l->value();
+        // This is where the replacement is created. Expressions use
+        // identifier strings instead of pointers, so we don't need to update
+        // any other place in the AST.
+        auto name = ctx.Clone(v->symbol());
+        auto* replacement = ctx.dst->Var(name, ctx.Clone(v->declared_type()),
+                                         ast::StorageClass::kPrivate);
+        location_to_expr[location] = [this, name]() {
+          return ctx.dst->Expr(name);
+        };
+        ctx.Replace(v, replacement);
       }
     }
   }
@@ -390,8 +383,7 @@ struct State {
   /// @param func the entry point function
   /// @param param the parameter to process
   void ProcessNonStructParameter(ast::Function* func, ast::Variable* param) {
-    if (auto* location =
-            ast::GetDecoration<ast::LocationDecoration>(param->decorations())) {
+    if (auto* location = param->decorations().Get<ast::LocationDecoration>()) {
       // Create a function-scope variable to replace the parameter.
       auto func_var_sym = ctx.Clone(param->symbol());
       auto* func_var_type = ctx.Clone(param->declared_type());
@@ -403,8 +395,8 @@ struct State {
       location_to_expr[location->value()] = [this, func_var]() {
         return ctx.dst->Expr(func_var);
       };
-    } else if (auto* builtin = ast::GetDecoration<ast::BuiltinDecoration>(
-                   param->decorations())) {
+    } else if (auto* builtin =
+                   param->decorations().Get<ast::BuiltinDecoration>()) {
       // Check for existing vertex_index and instance_index builtins.
       if (builtin->value() == ast::Builtin::kVertexIndex) {
         vertex_index_expr = [this, param]() {
@@ -446,13 +438,13 @@ struct State {
         return ctx.dst->MemberAccessor(param_sym, member_sym);
       };
 
-      if (auto* location = ast::GetDecoration<ast::LocationDecoration>(
-              member->decorations())) {
+      if (auto* location =
+              member->decorations().Get<ast::LocationDecoration>()) {
         // Capture mapping from location to struct member.
         location_to_expr[location->value()] = member_expr;
         has_locations = true;
-      } else if (auto* builtin = ast::GetDecoration<ast::BuiltinDecoration>(
-                     member->decorations())) {
+      } else if (auto* builtin =
+                     member->decorations().Get<ast::BuiltinDecoration>()) {
         // Check for existing vertex_index and instance_index builtins.
         if (builtin->value() == ast::Builtin::kVertexIndex) {
           vertex_index_expr = member_expr;

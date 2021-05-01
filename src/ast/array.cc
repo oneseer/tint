@@ -44,10 +44,8 @@ std::string Array::type_name() const {
   if (!IsRuntimeArray()) {
     type_name += "_" + std::to_string(size_);
   }
-  for (auto* deco : decos_) {
-    if (auto* stride = deco->As<ast::StrideDecoration>()) {
-      type_name += "_stride_" + std::to_string(stride->stride());
-    }
+  if (auto* stride = decos_.Get<ast::StrideDecoration>()) {
+    type_name += "_stride_" + std::to_string(stride->stride());
   }
 
   return type_name;
@@ -55,10 +53,8 @@ std::string Array::type_name() const {
 
 std::string Array::FriendlyName(const SymbolTable& symbols) const {
   std::ostringstream out;
-  for (auto* deco : decos_) {
-    if (auto* stride = deco->As<ast::StrideDecoration>()) {
-      out << "[[stride(" << stride->stride() << ")]] ";
-    }
+  if (auto* stride = decos_.Get<ast::StrideDecoration>()) {
+    out << "[[stride(" << stride->stride() << ")]] ";
   }
   out << "array<" << subtype_->FriendlyName(symbols);
   if (!IsRuntimeArray()) {

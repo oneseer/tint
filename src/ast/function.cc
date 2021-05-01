@@ -59,14 +59,14 @@ Function::Function(Function&&) = default;
 Function::~Function() = default;
 
 std::tuple<uint32_t, uint32_t, uint32_t> Function::workgroup_size() const {
-  if (auto* workgroup = GetDecoration<WorkgroupDecoration>(decorations_)) {
+  if (auto* workgroup = decorations_.Get<WorkgroupDecoration>()) {
     return workgroup->values();
   }
   return {1, 1, 1};
 }
 
 PipelineStage Function::pipeline_stage() const {
-  if (auto* stage = GetDecoration<StageDecoration>(decorations_)) {
+  if (auto* stage = decorations_.Get<StageDecoration>()) {
     return stage->value();
   }
   return PipelineStage::kNone;

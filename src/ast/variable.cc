@@ -63,7 +63,7 @@ Variable::BindingPoint Variable::binding_point() const {
 }
 
 uint32_t Variable::constant_id() const {
-  if (auto* cid = GetDecoration<OverrideDecoration>(decorations_)) {
+  if (auto* cid = decorations_.Get<OverrideDecoration>()) {
     return cid->value();
   }
   TINT_ASSERT(false);

@@ -15,6 +15,7 @@
 #ifndef SRC_AST_DECORATION_H_
 #define SRC_AST_DECORATION_H_
 
+#include <utility>
 #include <vector>
 
 #include "src/ast/node.h"
@@ -35,32 +36,39 @@ class Decoration : public Castable<Decoration, Node> {
       : Base(program_id, source) {}
 };
 
-/// A list of decorations
-using DecorationList = std::vector<Decoration*>;
+/// A list of decorations.
+class DecorationList : public std::vector<Decoration*> {
+ public:
+  DecorationList() = default;
+  DecorationList(const std::vector<Decoration*>& decos)
+      : std::vector<ast::Decoration*>(decos) {}
+  DecorationList(std::vector<Decoration*>&& decos)
+      : std::vector<ast::Decoration*>(std::move(decos)) {}
+  DecorationList(std::initializer_list<Decoration*>&& decos)
+      : std::vector<ast::Decoration*>(decos) {}
 
-/// @param decorations the list of decorations to search
-/// @returns true if `decorations` includes a decoration of type `T`
-template <typename T>
-bool HasDecoration(const DecorationList& decorations) {
-  for (auto* deco : decorations) {
-    if (deco->Is<T>()) {
-      return true;
+  /// @returns true if the decoration list includes a decoration of type `T`
+  template <typename T>
+  bool Has() const {
+    for (auto* deco : *this) {
+      if (deco->Is<T>()) {
+        return true;
+      }
     }
+    return false;
   }
-  return false;
-}
 
-/// @param decorations the list of decorations to search
-/// @returns a pointer to `T` from `decorations` if found, otherwise nullptr.
-template <typename T>
-T* GetDecoration(const DecorationList& decorations) {
-  for (auto* deco : decorations) {
-    if (deco->Is<T>()) {
-      return deco->As<T>();
+  /// @returns a pointer to `T` if found, otherwise nullptr.
+  template <typename T>
+  T* Get() const {
+    for (auto* deco : *this) {
+      if (deco->Is<T>()) {
+        return deco->As<T>();
+      }
     }
+    return nullptr;
   }
-  return nullptr;
-}
+};
 
 }  // namespace ast
 }  // namespace tint

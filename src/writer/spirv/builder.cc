@@ -750,7 +750,7 @@ bool Builder::GenerateGlobalVariable(ast::Variable* var) {
     //    make one
     // 2- If we don't have a constructor and we're an Output or Private variable
     //    then WGSL requires an initializer.
-    if (ast::HasDecoration<ast::OverrideDecoration>(var->decorations())) {
+    if (var->decorations().Has<ast::OverrideDecoration>()) {
       if (type_no_ac->Is<sem::F32>()) {
         ast::FloatLiteral l(ProgramID(), Source{}, 0.0f);
         init_id = GenerateLiteralIfNeeded(var, &l);
@@ -1494,7 +1494,7 @@ uint32_t Builder::GenerateLiteralIfNeeded(ast::Variable* var,
                                           ast::Literal* lit) {
   ScalarConstant constant;
 
-  if (var && ast::HasDecoration<ast::OverrideDecoration>(var->decorations())) {
+  if (var && var->decorations().Has<ast::OverrideDecoration>()) {
     constant.is_spec_op = true;
     constant.constant_id = var->constant_id();
   }

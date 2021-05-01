@@ -119,11 +119,11 @@ TEST_F(VariableTest, WithDecorations) {
                   });
 
   auto& decorations = var->decorations();
-  EXPECT_TRUE(ast::HasDecoration<ast::LocationDecoration>(decorations));
-  EXPECT_TRUE(ast::HasDecoration<ast::BuiltinDecoration>(decorations));
-  EXPECT_TRUE(ast::HasDecoration<ast::OverrideDecoration>(decorations));
+  EXPECT_TRUE(decorations.Has<ast::LocationDecoration>());
+  EXPECT_TRUE(decorations.Has<ast::BuiltinDecoration>());
+  EXPECT_TRUE(decorations.Has<ast::OverrideDecoration>());
 
-  auto* location = ast::GetDecoration<ast::LocationDecoration>(decorations);
+  auto* location = decorations.Get<ast::LocationDecoration>();
   ASSERT_NE(nullptr, location);
   EXPECT_EQ(1u, location->value());
 }

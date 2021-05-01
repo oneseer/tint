@@ -423,10 +423,8 @@ bool GeneratorImpl::EmitType(typ::Type type) {
     } else if (auto* alias = ty->As<ast::Alias>()) {
       out_ << program_->Symbols().NameFor(alias->symbol());
     } else if (auto* ary = ty->As<ast::Array>()) {
-      for (auto* deco : ary->decorations()) {
-        if (auto* stride = deco->As<ast::StrideDecoration>()) {
-          out_ << "[[stride(" << stride->stride() << ")]] ";
-        }
+      if (auto* stride = ary->decorations().Get<ast::StrideDecoration>()) {
+        out_ << "[[stride(" << stride->stride() << ")]] ";
       }
 
       out_ << "array<";
@@ -565,10 +563,8 @@ bool GeneratorImpl::EmitType(typ::Type type) {
     } else if (auto* alias = ty->As<sem::Alias>()) {
       out_ << program_->Symbols().NameFor(alias->symbol());
     } else if (auto* ary = ty->As<sem::ArrayType>()) {
-      for (auto* deco : ary->decorations()) {
-        if (auto* stride = deco->As<ast::StrideDecoration>()) {
-          out_ << "[[stride(" << stride->stride() << ")]] ";
-        }
+      if (auto* stride = ary->decorations().Get<ast::StrideDecoration>()) {
+        out_ << "[[stride(" << stride->stride() << ")]] ";
       }
 
       out_ << "array<";

@@ -36,10 +36,10 @@ namespace {
 // those with builtin attributes.
 bool StructMemberComparator(const ast::StructMember* a,
                             const ast::StructMember* b) {
-  auto* a_loc = ast::GetDecoration<ast::LocationDecoration>(a->decorations());
-  auto* b_loc = ast::GetDecoration<ast::LocationDecoration>(b->decorations());
-  auto* a_blt = ast::GetDecoration<ast::BuiltinDecoration>(a->decorations());
-  auto* b_blt = ast::GetDecoration<ast::BuiltinDecoration>(b->decorations());
+  auto* a_loc = a->decorations().Get<ast::LocationDecoration>();
+  auto* b_loc = b->decorations().Get<ast::LocationDecoration>();
+  auto* a_blt = a->decorations().Get<ast::BuiltinDecoration>();
+  auto* b_blt = b->decorations().Get<ast::BuiltinDecoration>();
   if (a_loc) {
     if (!b_loc) {
       // `a` has location attribute and `b` does not: `a` goes first.
