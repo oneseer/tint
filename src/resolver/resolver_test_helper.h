@@ -16,6 +16,7 @@
 #define SRC_RESOLVER_RESOLVER_TEST_HELPER_H_
 
 #include <memory>
+#include <string>
 #include <vector>
 
 #include "gtest/gtest.h"
@@ -37,8 +38,34 @@ class TestHelper : public ProgramBuilder {
   /// Destructor
   ~TestHelper() override;
 
+  class ResolverWrapper {
+    explicit ResolverWrapper(ProgramBuilder* builder);
+    ~ResolverWrapper();
+
+    bool Resolve();
+
+    // Forward functions used by tests
+    std::string error() const { return resolver_.error(); }
+    bool IsStorable(const sem::Type* type) {
+      return resolver_.IsStorable(type);
+    }
+    bool IsHostShareable(const sem::Type* type) {
+      return resolver_.IsHostShareable(type);
+    }
+    const sem::Type* Canonical(const sem::Type* type) {
+      return resolver_.Canonical(type);
+    }
+
+   private:
+    bool WriteAndReadSpirv();
+
+    ProgramBuilder* builder_;
+    Resolver resolver_;
+    bool resolved_ = false;
+  };
+
   /// @return a pointer to the Resolver
-  Resolver* r() const { return resolver_.get(); }
+  ResolverWrapper* r() const { return resolver_wrapper_.get(); }
 
   /// Returns the statement that holds the given expression.
   /// @param expr the ast::Expression
@@ -96,7 +123,7 @@ class TestHelper : public ProgramBuilder {
   }
 
  private:
-  std::unique_ptr<Resolver> resolver_;
+  std::unique_ptr<ResolverWrapper> resolver_wrapper_;
 };
 
 class ResolverTest : public TestHelper, public testing::Test {};
