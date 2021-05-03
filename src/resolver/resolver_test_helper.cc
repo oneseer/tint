@@ -14,14 +14,87 @@
 
 #include "src/resolver/resolver_test_helper.h"
 
+#include <fstream>
 #include <memory>
+#include <utility>
+
+#include "src/reader/spirv/parser.h"
+#include "src/transform/manager.h"
+#include "src/transform/spirv.h"
+#include "src/writer/spirv/builder.h"
+#include "src/writer/spirv/generator.h"
 
 namespace tint {
 namespace resolver {
 
-TestHelper::TestHelper() : resolver_(std::make_unique<Resolver>(this)) {}
+TestHelper::TestHelper()
+    : resolver_wrapper_(std::make_unique<ResolverWrapper>(this)) {}
 
 TestHelper::~TestHelper() = default;
+
+bool TestHelper::ResolverWrapper::Resolve() {
+  resolved_ = resolver_.Resolve();
+  return resolved_;
+}
+
+TestHelper::ResolverWrapper::ResolverWrapper(ProgramBuilder* builder)
+    : builder_(builder), resolver_(builder) {}
+
+TestHelper::ResolverWrapper::~ResolverWrapper() {
+  if (resolved_) {
+    if (!WriteAndReadSpirv()) {
+      // Force a crash so that the test fails (SEH exception ... thrown in the
+      // test fixture's destructor.)
+      int* p = nullptr;
+      *p = 1;
+    }
+  }
+}
+
+bool TestHelper::ResolverWrapper::WriteAndReadSpirv() {
+  // TODO(amaiorano): Ideally, we'd run this code in Resolve() so that we can
+  // make tests fail when this part fails. We can't do that right now because
+  // after we move builder_ into a Program, and calls after Resolve() in the
+  // tests that access 'this' will usually fail. One solution would be to clone
+  // the ProgramBuilder for this purpose, but cloning ProgramBuidlers is not
+  // currently supported. For now, we make due with the cerr output.
+
+  // std::cout << "Passing valid program through spvasm write and read..." <<
+  // std::endl;
+
+  // Write current (valid) program to spvasm (in memory)
+  builder_->SetResolveOnBuild(false);  // Already resolved
+  auto writer_program = std::make_unique<Program>(std::move(*builder_));
+
+  if (!writer_program->IsValid()) {
+    std::cerr
+        << "Failed to move builder into writer_program for writing spvasm: "
+        << writer_program->Diagnostics().str() << std::endl;
+    return false;
+  }
+
+  tint::transform::Manager transform_manager;
+  transform_manager.Add<tint::transform::Spirv>();
+  auto out = transform_manager.Run(writer_program.get());
+
+  tint::writer::spirv::Generator writer(writer_program.get());
+  if (!writer.Generate()) {
+    std::cerr << "Failed to write program to spvasm: " << writer.error()
+              << std::endl;
+    return false;
+  }
+
+  // Read back spvasm content and make sure it compiles
+  auto reader_program =
+      std::make_unique<Program>(tint::reader::spirv::Parse(writer.result()));
+  if (!reader_program->IsValid()) {
+    std::cerr << "Failed to read spvasm: "
+              << reader_program->Diagnostics().str() << std::endl;
+    return false;
+  }
+
+  return true;
+}
 
 }  // namespace resolver
 }  // namespace tint
