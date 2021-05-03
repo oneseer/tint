@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b3d7a09_16a02d9c",
+        "filename": "src/reader/spirv/parser_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-03T19:24:53Z",
+      "side": 0,
+      "message": "I guess this has to be removed because you want each *mention* of a type in the output to be a distinct ast::Type node. Is that correct?",
+      "revId": "b6831c339537560f96b878412720f85bedc1f990",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}

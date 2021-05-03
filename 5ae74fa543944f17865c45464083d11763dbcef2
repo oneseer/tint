@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f346abb9_a6cb3ed5",
+        "filename": "src/reader/spirv/parser_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1379,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-03T19:24:53Z",
+      "side": 1,
+      "message": "This is a functional change.\nThe old unsigned_type_for_ would return nullptr if the lookup type is unsigned.\nSo this should be:\n\n if (!type-\u003eis_unsigned_scalar_or_vector()) {\n ...\n      type \u003d UnsignedTypeFor(type);\n }",
+      "revId": "5ae74fa543944f17865c45464083d11763dbcef2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "396c94c9_41ea1124",
+        "filename": "src/reader/spirv/parser_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1568,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-03T19:24:53Z",
+      "side": 1,
+      "message": "The SPIR-V reader doesn\u0027t have to create these.\nSo delete this code.  It won\u0027t be exercised by tests.",
+      "revId": "5ae74fa543944f17865c45464083d11763dbcef2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b350de4c_5693afbc",
+        "filename": "src/reader/spirv/parser_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1616,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-03T19:24:53Z",
+      "side": 1,
+      "message": "This is definitely nicer than the maps. (In a world where we don\u0027t want to cache the result.)",
+      "revId": "5ae74fa543944f17865c45464083d11763dbcef2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
