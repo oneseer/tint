@@ -90,6 +90,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7bb880f1_1aeee028",
+        "filename": "src/reader/spirv/parser_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1210,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-05-03T18:46:56Z",
+      "side": 1,
+      "message": "With your recent CL (https://dawn-review.googlesource.com/c/tint/+/49520) to remove disjoint AST nodes, we can get away with this (and the other places we\u0027re currently generating extra nodes). If/when we decide to remove your change, we can revisit and come up with a good strategy to avoid creating duplicate AST nodes in general.",
+      "parentUuid": "9f2f3b8c_127c1a83",
+      "range": {
+        "startLine": 1209,
+        "startChar": 2,
+        "endLine": 1210,
+        "endChar": 67
+      },
+      "revId": "d853292555a73c55e670d15d37b6cda81ca5cc3f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "41ce09e3_e0a3a6dd",
         "filename": "src/reader/spirv/parser_impl.cc",
         "patchSetId": 3
