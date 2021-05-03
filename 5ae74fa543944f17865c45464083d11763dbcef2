@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b16bb8da_1fddbfed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-03T20:46:29Z",
+      "side": 1,
+      "message": "Thanks!\nNice and careful work.",
+      "revId": "5ae74fa543944f17865c45464083d11763dbcef2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f346abb9_a6cb3ed5",
@@ -36,6 +53,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "26c2aa27_083142f1",
+        "filename": "src/reader/spirv/parser_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1379,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-03T20:46:29Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7e1bec33_41df6628",
+      "revId": "5ae74fa543944f17865c45464083d11763dbcef2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "396c94c9_41ea1124",
@@ -67,6 +102,24 @@
       "side": 1,
       "message": "We do actually create these. See this comment thread on this CL I had with Ben about it here: https://dawn-review.googlesource.com/c/tint/+/49542/comment/e6411f9a_99d844b9/\n\nIn that thread, I asked Ben if he\u0027d want me to be more explicit about creating those nodes, rather than relying on TypesBuilder::MaybeCreateTypename(). Ben was fine with the latter, but I can be explicit if you prefer. Let know.",
       "parentUuid": "396c94c9_41ea1124",
+      "revId": "5ae74fa543944f17865c45464083d11763dbcef2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "113c1fa2_b31eccb9",
+        "filename": "src/reader/spirv/parser_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1568,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-03T20:46:29Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "055de133_0f904ce4",
       "revId": "5ae74fa543944f17865c45464083d11763dbcef2",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
