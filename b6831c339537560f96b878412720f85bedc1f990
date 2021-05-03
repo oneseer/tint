@@ -16,6 +16,24 @@
       "message": "I guess this has to be removed because you want each *mention* of a type in the output to be a distinct ast::Type node. Is that correct?",
       "revId": "b6831c339537560f96b878412720f85bedc1f990",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8147a629_a769f8a8",
+        "filename": "src/reader/spirv/parser_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-05-03T20:05:24Z",
+      "side": 0,
+      "message": "Yes, exactly. This does mean we are re-creating unattached ast nodes in cases where we lookup by typeid to retrieve information, rather than to attach an AST node. I was thinking that we may try to optimize those cases by bringing back this map, but of id to ast node instead, making sure we only use it to read data without adding to the AST. For now, though, I think we should go the expensive but safe way, and lean on Ben\u0027s CL to remove unattached nodes at the end of parsing.",
+      "parentUuid": "5b3d7a09_16a02d9c",
+      "revId": "b6831c339537560f96b878412720f85bedc1f990",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }

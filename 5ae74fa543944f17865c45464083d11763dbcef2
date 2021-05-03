@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7e1bec33_41df6628",
+        "filename": "src/reader/spirv/parser_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1379,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-05-03T20:05:24Z",
+      "side": 1,
+      "message": "This should behave the same way. UnsignedTypeFor() will return a default-constructed typ::Type if the input type is not an unsigned scalar or vector, which evaluates to false (see typ::Type::operator bool()).",
+      "parentUuid": "f346abb9_a6cb3ed5",
+      "revId": "5ae74fa543944f17865c45464083d11763dbcef2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "396c94c9_41ea1124",
         "filename": "src/reader/spirv/parser_impl.cc",
         "patchSetId": 5
@@ -37,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "055de133_0f904ce4",
+        "filename": "src/reader/spirv/parser_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1568,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-05-03T20:05:24Z",
+      "side": 1,
+      "message": "We do actually create these. See this comment thread on this CL I had with Ben about it here: https://dawn-review.googlesource.com/c/tint/+/49542/comment/e6411f9a_99d844b9/\n\nIn that thread, I asked Ben if he\u0027d want me to be more explicit about creating those nodes, rather than relying on TypesBuilder::MaybeCreateTypename(). Ben was fine with the latter, but I can be explicit if you prefer. Let know.",
+      "parentUuid": "396c94c9_41ea1124",
+      "revId": "5ae74fa543944f17865c45464083d11763dbcef2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b350de4c_5693afbc",
         "filename": "src/reader/spirv/parser_impl.cc",
         "patchSetId": 5
@@ -48,6 +84,24 @@
       "writtenOn": "2021-05-03T19:24:53Z",
       "side": 1,
       "message": "This is definitely nicer than the maps. (In a world where we don\u0027t want to cache the result.)",
+      "revId": "5ae74fa543944f17865c45464083d11763dbcef2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99520f46_72696d30",
+        "filename": "src/reader/spirv/parser_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1616,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-05-03T20:05:24Z",
+      "side": 1,
+      "message": "Ack.",
+      "parentUuid": "b350de4c_5693afbc",
       "revId": "5ae74fa543944f17865c45464083d11763dbcef2",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }

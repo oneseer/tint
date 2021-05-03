@@ -112,6 +112,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5bc3a5cd_84dd84f8",
+        "filename": "src/reader/spirv/parser_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1210,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-05-03T20:05:24Z",
+      "side": 1,
+      "message": "As discussed over chat, the more I think about it, the more I don\u0027t see how this can be called multiple times. Should only be called once for alias declarations of arrays.",
+      "parentUuid": "7bb880f1_1aeee028",
+      "range": {
+        "startLine": 1209,
+        "startChar": 2,
+        "endLine": 1210,
+        "endChar": 67
+      },
+      "revId": "d853292555a73c55e670d15d37b6cda81ca5cc3f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "41ce09e3_e0a3a6dd",
