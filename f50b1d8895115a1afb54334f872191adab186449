@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebc73c2d_37a752ea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-04T15:07:31Z",
+      "side": 1,
+      "message": "Had to work around a chromium style guide problem. auto -\u003e auto*",
+      "revId": "f50b1d8895115a1afb54334f872191adab186449",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
