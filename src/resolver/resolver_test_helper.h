@@ -39,6 +39,7 @@ class TestHelper : public ProgramBuilder {
   ~TestHelper() override;
 
   class ResolverWrapper {
+  public:
     explicit ResolverWrapper(ProgramBuilder* builder);
     ~ResolverWrapper();
 

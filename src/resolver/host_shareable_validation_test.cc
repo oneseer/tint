@@ -109,7 +109,8 @@ TEST_F(ResolverHostShareableValidationTest, NoError) {
   auto i2 = Structure("I2", {
                                 Member(Source{{4, 1}}, "x2", ty.mat2x2<f32>()),
                                 Member(Source{{5, 1}}, "y2", i1),
-                                Member(Source{{6, 1}}, "z2", ty.mat3x2<i32>()),
+                                // TODO(amaiorano): apparently spirv wants matrix struct members to be only of type f32
+                                //Member(Source{{6, 1}}, "z2", ty.mat3x2<i32>()),
                             });
   auto a2 = ty.alias("a2", i2);
   AST().AddConstructedType(a2);
@@ -123,6 +124,7 @@ TEST_F(ResolverHostShareableValidationTest, NoError) {
                      {create<ast::StructBlockDecoration>()});
   auto a = ty.access(ast::AccessControl::kReadOnly, s);
   Global(Source{{9, 10}}, "g", a, ast::StorageClass::kStorage);
+  WrapInFunction();
 
   ASSERT_TRUE(r()->Resolve()) << r()->error();
 }

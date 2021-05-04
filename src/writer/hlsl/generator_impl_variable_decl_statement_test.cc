@@ -39,7 +39,7 @@ TEST_F(HlslGeneratorImplTest_VariableDecl, Emit_VariableDeclStatement) {
 }
 
 TEST_F(HlslGeneratorImplTest_VariableDecl, Emit_VariableDeclStatement_Const) {
-  auto* var = Const("a", ty.f32());
+  auto* var = Const("a", ty.f32(), Construct(ty.f32(), Expr(0.f)));
   auto* stmt = Decl(var);
   WrapInFunction(stmt);
 
