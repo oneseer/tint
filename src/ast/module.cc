@@ -16,7 +16,6 @@
 
 #include <utility>
 
-#include "src/ast/named_type.h"
 #include "src/program_builder.h"
 
 TINT_INSTANTIATE_TYPEINFO(tint::ast::Module);
@@ -29,14 +28,14 @@ Module::Module(ProgramID program_id, const Source& source)
 
 Module::Module(ProgramID program_id,
                const Source& source,
-               std::vector<Cloneable*> global_decls)
+               std::vector<ast::Node*> global_decls)
     : Base(program_id, source), global_declarations_(std::move(global_decls)) {
   for (auto* decl : global_declarations_) {
     if (decl == nullptr) {
       continue;
     }
 
-    if (auto* ty = decl->As<sem::Type>()) {
+    if (auto* ty = decl->As<ast::NamedType>()) {
       constructed_types_.push_back(ty);
     } else if (auto* func = decl->As<Function>()) {
       functions_.push_back(func);
@@ -52,8 +51,8 @@ Module::Module(ProgramID program_id,
 Module::~Module() = default;
 
 const ast::NamedType* Module::LookupType(Symbol name) const {
-  for (auto ct : ConstructedTypes()) {
-    if (auto* ty = ct.ast->As<ast::NamedType>()) {
+  for (auto* ct : ConstructedTypes()) {
+    if (auto* ty = ct->As<ast::NamedType>()) {
       if (ty->name() == name) {
         return ty;
       }
@@ -74,7 +73,7 @@ void Module::Copy(CloneContext* ctx, const Module* src) {
       TINT_ICE(ctx->dst->Diagnostics()) << "src global declaration was nullptr";
       continue;
     }
-    if (auto* ty = decl->As<sem::Type>()) {
+    if (auto* ty = decl->As<ast::NamedType>()) {
       AddConstructedType(ty);
     } else if (auto* func = decl->As<Function>()) {
       AddFunction(func);
@@ -92,16 +91,16 @@ void Module::to_str(const sem::Info& sem,
   make_indent(out, indent);
   out << "Module{" << std::endl;
   indent += 2;
-  for (auto const ty : constructed_types_) {
+  for (auto* ty : constructed_types_) {
     make_indent(out, indent);
-    if (auto* alias = ty->As<sem::Alias>()) {
+    if (auto* alias = ty->As<ast::Alias>()) {
       out << alias->symbol().to_str() << " -> " << alias->type()->type_name()
           << std::endl;
-      if (auto* str = alias->type()->As<sem::StructType>()) {
-        str->impl()->to_str(sem, out, indent);
+      if (auto* str = alias->type()->As<ast::Struct>()) {
+        str->to_str(sem, out, indent);
       }
-    } else if (auto* str = ty->As<sem::StructType>()) {
-      str->impl()->to_str(sem, out, indent);
+    } else if (auto* str = ty->As<ast::Struct>()) {
+      str->to_str(sem, out, indent);
     }
   }
   for (auto* var : global_variables_) {
