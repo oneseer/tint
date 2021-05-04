@@ -65,6 +65,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9e76b65_2ed213fd",
+        "filename": "src/reader/spirv/parser_impl_test_helper.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-04T21:34:34Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d423857f_52f4b4d6",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 65
+      },
+      "revId": "43822685347b5e6aa2f023ed0c3b56b01bf5cf02",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "67c39ee7_706324e1",
