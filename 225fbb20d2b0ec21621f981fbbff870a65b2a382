@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb45d30f_82614dbd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-05-04T21:04:11Z",
+      "side": 1,
+      "message": "Heroic effort! +2 for me despite my 21 comments.",
+      "revId": "225fbb20d2b0ec21621f981fbbff870a65b2a382",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76de292e_e1408a1f",
+        "filename": "src/ast/module.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-05-04T21:04:11Z",
+      "side": 0,
+      "message": "Looks like you could have kept this, but okay.",
+      "revId": "f9c787a1da7d2fb5945704ff1e0fb92e59cbd279",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77927d8a_38635101",
+        "filename": "src/ast/variable.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-05-04T21:04:11Z",
+      "side": 0,
+      "message": "Gooooood riddance!",
+      "revId": "f9c787a1da7d2fb5945704ff1e0fb92e59cbd279",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab93400f_b35bbaea",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2428,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-05-04T21:04:11Z",
+      "side": 0,
+      "message": "Where is this marked now?",
+      "revId": "f9c787a1da7d2fb5945704ff1e0fb92e59cbd279",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f03f57ce_926d20c5",
+        "filename": "src/sem/variable.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-05-04T21:04:11Z",
+      "side": 0,
+      "message": "\\o/",
+      "revId": "f9c787a1da7d2fb5945704ff1e0fb92e59cbd279",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}

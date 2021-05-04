@@ -1,0 +1,347 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdc9e09e_e612b75e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-05-04T21:04:11Z",
+      "side": 1,
+      "message": "I don\u0027t understand what this means. Are you saying that transforms *should* build AST nodes instead of SEM nodes because the Resolver is the only place where SEM nodes should be produced?",
+      "range": {
+        "startLine": 18,
+        "startChar": 43,
+        "endLine": 20,
+        "endChar": 27
+      },
+      "revId": "b8a38ce19ee2241fa7de4b16df6acfdf536b0d8a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ac0aac1_c6e02b22",
+        "filename": "src/inspector/inspector_test.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 606,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-05-04T21:04:11Z",
+      "side": 1,
+      "message": "Not ast::Sampler*?",
+      "range": {
+        "startLine": 606,
+        "startChar": 7,
+        "endLine": 606,
+        "endChar": 11
+      },
+      "revId": "b8a38ce19ee2241fa7de4b16df6acfdf536b0d8a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "331fce15_e7908da9",
+        "filename": "src/program_builder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-05-04T21:04:11Z",
+      "side": 1,
+      "message": "We don\u0027t need to handle ast::Struct, right?",
+      "revId": "b8a38ce19ee2241fa7de4b16df6acfdf536b0d8a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0531c38_66a477d4",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-05-04T21:04:11Z",
+      "side": 1,
+      "message": "Should probably make AddConstructedType take const pointers, and const_cast inside it.",
+      "range": {
+        "startLine": 404,
+        "startChar": 40,
+        "endLine": 404,
+        "endChar": 50
+      },
+      "revId": "b8a38ce19ee2241fa7de4b16df6acfdf536b0d8a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6518820e_220d0fb1",
+        "filename": "src/reader/wgsl/parser_impl_param_list_test.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-05-04T21:04:11Z",
+      "side": 1,
+      "message": "might be useful to augment our \"is_*_vector()\" Type functions to take a size so we could do \"is_float_vector(2)\" here, for example. We\u0027ll need more helpers like this since moving towards AST types.",
+      "revId": "b8a38ce19ee2241fa7de4b16df6acfdf536b0d8a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d09182e1_a5799cbf",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-05-04T21:04:11Z",
+      "side": 1,
+      "message": "const Source\u0026",
+      "range": {
+        "startLine": 245,
+        "startChar": 36,
+        "endLine": 245,
+        "endChar": 43
+      },
+      "revId": "b8a38ce19ee2241fa7de4b16df6acfdf536b0d8a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "edd11ec7_4f8bf31c",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 460,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-05-04T21:04:11Z",
+      "side": 1,
+      "message": "Do you recall I added this when I removed the special processing of arrays at the top of ResolveInternal so that we can process types in the AST in order. Arrays are the only variable type that needs extra processing because the type and size may be defined in-line, like \"var a : array\u003cf32, 10\u003e\".\n\nMay not be needed any more with your change here to VariableDeclStatement() to resolve the type.",
+      "revId": "b8a38ce19ee2241fa7de4b16df6acfdf536b0d8a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7431705_f020a717",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 997,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-05-04T21:04:11Z",
+      "side": 1,
+      "message": "Not for this CL, but it\u0027s worth thinking about making functions have an ast::Void type rather than a nullptr for no return type. Avoids code like this, and makes nullptr an error rather than a valid value.",
+      "revId": "b8a38ce19ee2241fa7de4b16df6acfdf536b0d8a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "585555a7_10d58765",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2586,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-05-04T21:04:11Z",
+      "side": 1,
+      "message": "Should push this const_cast into sem::StructMember",
+      "range": {
+        "startLine": 2586,
+        "startChar": 16,
+        "endLine": 2586,
+        "endChar": 26
+      },
+      "revId": "b8a38ce19ee2241fa7de4b16df6acfdf536b0d8a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c937b732_81241033",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2905,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-05-04T21:04:11Z",
+      "side": 1,
+      "message": "Debug stuff to remove?",
+      "revId": "b8a38ce19ee2241fa7de4b16df6acfdf536b0d8a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e51150d_ea7d1e72",
+        "filename": "src/resolver/resolver_test.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1104,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-05-04T21:04:11Z",
+      "side": 1,
+      "message": "boo! Line spill-over! jk ;)",
+      "revId": "b8a38ce19ee2241fa7de4b16df6acfdf536b0d8a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e1a9a36_488c07ca",
+        "filename": "src/resolver/validation_test.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2046,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-05-04T21:04:11Z",
+      "side": 1,
+      "message": "ty.type_name(alias) in this case? When we know we\u0027re creating an alias or struct, we don\u0027t need the Maybe version.",
+      "range": {
+        "startLine": 2046,
+        "startChar": 28,
+        "endLine": 2046,
+        "endChar": 50
+      },
+      "revId": "b8a38ce19ee2241fa7de4b16df6acfdf536b0d8a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7471046c_194da760",
+        "filename": "src/resolver/validation_test.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2066,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-05-04T21:04:11Z",
+      "side": 1,
+      "message": "Same?",
+      "range": {
+        "startLine": 2066,
+        "startChar": 28,
+        "endLine": 2066,
+        "endChar": 47
+      },
+      "revId": "b8a38ce19ee2241fa7de4b16df6acfdf536b0d8a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da19ae5e_e2d15620",
+        "filename": "src/transform/canonicalize_entry_point_io.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-05-04T21:04:11Z",
+      "side": 1,
+      "message": "Needed? Or we\u0027ll remove all these later?",
+      "range": {
+        "startLine": 198,
+        "startChar": 41,
+        "endLine": 198,
+        "endChar": 60
+      },
+      "revId": "b8a38ce19ee2241fa7de4b16df6acfdf536b0d8a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "019f1e12_caeabf87",
+        "filename": "src/transform/decompose_storage_access.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-05-04T21:04:11Z",
+      "side": 1,
+      "message": "An Excesssss of s",
+      "range": {
+        "startLine": 394,
+        "startChar": 7,
+        "endLine": 394,
+        "endChar": 17
+      },
+      "revId": "b8a38ce19ee2241fa7de4b16df6acfdf536b0d8a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "888d111a_9c126ddf",
+        "filename": "src/writer/append_vector.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-05-04T21:04:11Z",
+      "side": 1,
+      "message": "Maybe we shoudd make Transform::ASTTypeFor() a more general utility for places like this.",
+      "revId": "b8a38ce19ee2241fa7de4b16df6acfdf536b0d8a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ec22505_495844ab",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-05-04T21:04:11Z",
+      "side": 1,
+      "message": "Why skip aliases? Maybe add a comment?",
+      "revId": "b8a38ce19ee2241fa7de4b16df6acfdf536b0d8a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
