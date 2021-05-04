@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e4882a1_591ebc08",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-05-04T18:20:11Z",
+      "side": 1,
+      "message": "Apologies for the size of this change - attempting to break this into smaller chunks has proved too difficult. You folks may wish to divide the review by component.",
+      "revId": "97ae1017e4458569d1f2871c71a9b6bb9eb484a2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
