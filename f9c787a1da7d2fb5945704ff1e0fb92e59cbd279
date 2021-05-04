@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "460ac543_d084bd1c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-05-04T18:37:47Z",
+      "side": 1,
+      "message": "Awesome work. I have just one question.",
+      "revId": "f9c787a1da7d2fb5945704ff1e0fb92e59cbd279",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e203e76_bab839f0",
+        "filename": "src/resolver/resolver_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 759,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-05-04T18:37:47Z",
+      "side": 1,
+      "message": "Why is this the only one that\u0027s different?",
+      "revId": "f9c787a1da7d2fb5945704ff1e0fb92e59cbd279",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
