@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4690b2c_17f642f2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-05-04T14:07:58Z",
+      "side": 1,
+      "message": "We have to add it everywhere we create composite types (types have have a \"subtype\") because they may themselves be aliases, right? Looks like we\u0027ll really have to make sure to use ProgramBuilder everywhere to ensure we always create TypeName in the right place.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 45
+      },
+      "revId": "3f9c5c12fe8bef5ba87366c82687b81dd51ca7b4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
