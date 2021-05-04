@@ -71,7 +71,8 @@ TEST_F(ResolverTypeValidationTest, GlobalConstantWithStorageClass_Fail) {
 
 TEST_F(ResolverTypeValidationTest, GlobalConstNoStorageClass_Pass) {
   // let global_var: f32;
-  GlobalConst(Source{{12, 34}}, "global_var", ty.f32());
+  GlobalConst(Source{{12, 34}}, "global_var", ty.f32(),
+              Construct(ty.f32(), Expr(0.f)));
 
   EXPECT_TRUE(r()->Resolve()) << r()->error();
 }

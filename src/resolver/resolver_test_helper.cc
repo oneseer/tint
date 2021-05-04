@@ -68,7 +68,7 @@ bool TestHelper::ResolverWrapper::WriteAndReadSpirv() {
 
   if (!writer_program->IsValid()) {
     std::cerr
-        << "Failed to move builder into writer_program for writing spvasm: "
+        << ">>> Failed to move builder into writer_program for writing spvasm: "
         << writer_program->Diagnostics().str() << std::endl;
     return false;
   }
@@ -79,7 +79,7 @@ bool TestHelper::ResolverWrapper::WriteAndReadSpirv() {
 
   tint::writer::spirv::Generator writer(writer_program.get());
   if (!writer.Generate()) {
-    std::cerr << "Failed to write program to spvasm: " << writer.error()
+    std::cerr << ">>> Failed to write program to spvasm: " << writer.error()
               << std::endl;
     return false;
   }
@@ -88,7 +88,7 @@ bool TestHelper::ResolverWrapper::WriteAndReadSpirv() {
   auto reader_program =
       std::make_unique<Program>(tint::reader::spirv::Parse(writer.result()));
   if (!reader_program->IsValid()) {
-    std::cerr << "Failed to read spvasm: "
+    std::cerr << ">>> Failed to read spvasm: "
               << reader_program->Diagnostics().str() << std::endl;
     return false;
   }

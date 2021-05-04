@@ -83,7 +83,9 @@ TEST_F(ResolverTest, Stmt_Case) {
   ast::CaseSelectorList lit;
   lit.push_back(create<ast::SintLiteral>(3));
   auto* cse = create<ast::CaseStatement>(lit, block);
-  WrapInFunction(v, cse);
+  auto* cond_var = Var("c", ty.i32(), ast::StorageClass::kFunction);
+  auto* sw = Switch(Expr("c"), cse, DefaultCase());
+  WrapInFunction(v, cond_var, sw);
 
   EXPECT_TRUE(r()->Resolve()) << r()->error();
 
@@ -424,7 +426,10 @@ TEST_F(ResolverTest, Expr_ArrayAccessor_Alias_Array) {
 }
 
 TEST_F(ResolverTest, Expr_ArrayAccessor_Array_Constant) {
-  GlobalConst("my_var", ty.array<f32, 3>());
+  auto arr = ty.array<f32, 3>();
+  GlobalConst("my_var", arr,
+              Construct(arr, vec2<f32>(0.0f, 0.5f), vec2<f32>(-0.5f, -0.5f),
+                        vec2<f32>(0.5f, -0.5f)));
 
   auto* acc = IndexAccessor("my_var", 2);
   WrapInFunction(acc);
@@ -622,7 +627,8 @@ TEST_F(ResolverTest, Expr_Identifier_GlobalVariable) {
 }
 
 TEST_F(ResolverTest, Expr_Identifier_GlobalConstant) {
-  auto* my_var = GlobalConst("my_var", ty.f32());
+  auto* my_var =
+      GlobalConst("my_var", ty.f32(), Construct(ty.f32(), Expr(0.f)));
 
   auto* ident = Expr("my_var");
   WrapInFunction(ident);
@@ -638,7 +644,7 @@ TEST_F(ResolverTest, Expr_Identifier_GlobalConstant) {
 
 TEST_F(ResolverTest, Expr_Identifier_FunctionVariable_Const) {
   auto* my_var_a = Expr("my_var");
-  auto* var = Const("my_var", ty.f32());
+  auto* var = Const("my_var", ty.f32(), Construct(ty.f32(), Expr(0.f)));
   auto* decl = Decl(Var("b", ty.f32(), ast::StorageClass::kFunction, my_var_a));
 
   Func("my_func", ast::VariableList{}, ty.void_(),
@@ -1452,7 +1458,7 @@ TEST_F(ResolverTest, StorageClass_SetsIfMissing) {
 }
 
 TEST_F(ResolverTest, StorageClass_DoesNotSetOnConst) {
-  auto* var = Const("var", ty.i32());
+  auto* var = Const("var", ty.i32(), Construct(ty.i32(), Expr(0)));
   auto* stmt = Decl(var);
   Func("func", ast::VariableList{}, ty.void_(), ast::StatementList{stmt},
        ast::DecorationList{});
