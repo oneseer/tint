@@ -51,6 +51,24 @@
       "parentUuid": "1e203e76_bab839f0",
       "revId": "f9c787a1da7d2fb5945704ff1e0fb92e59cbd279",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0e31262_96d7b541",
+        "filename": "src/resolver/resolver_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 759,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-05-04T18:46:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77e67123_7e2bfa05",
+      "revId": "f9c787a1da7d2fb5945704ff1e0fb92e59cbd279",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
