@@ -256,9 +256,10 @@ using SampledTexture = TypePair<ast::SampledTexture, sem::SampledTexture>;
 using StorageTexture = TypePair<ast::StorageTexture, sem::StorageTexture>;
 using Struct = TypePair<ast::Struct, sem::StructType>;
 using Texture = TypePair<ast::Texture, sem::Texture>;
-using U32 = TypePair<ast::U32, sem::U32>;
 using Vector = TypePair<ast::Vector, sem::Vector>;
 using Void = TypePair<ast::Void, sem::Void>;
+
+using U32 = Ptr<ast::U32>;
 
 // Helpers
 
@@ -290,7 +291,8 @@ auto As(TypePair<AST, SEM> tp)
 /// @returns a type pair with the result of calling `type()` on `ast` and `sem`
 template <typename AST, typename SEM>
 TypePair<AST, SEM> Call_type(TypePair<AST, SEM> tp) {
-  return MakeTypePair(tp.ast->type(), tp.sem->type());
+  return MakeTypePair(tp.ast ? tp.ast->type() : nullptr,
+                      tp.sem ? tp.sem->type() : nullptr);
 }
 
 }  // namespace typ
