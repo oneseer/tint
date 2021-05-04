@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fba28fe0_c27d607c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-04T22:01:21Z",
+      "side": 1,
+      "message": "Seems ok as far as it goes, but I have a question about why the element type is significant.",
+      "revId": "f9b761df307485c6b8f6b101405a17c38e24cac1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d13718bd_b12128fd",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1071,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-04T22:01:21Z",
+      "side": 1,
+      "message": "What happens if the element type is a scalar.  Why is that any different?\n\nAnd is that tied into the scalar-constructor case which also does not enter this if?",
+      "revId": "f9b761df307485c6b8f6b101405a17c38e24cac1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a67d12f2_9f8129ee",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1073,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-04T22:01:21Z",
+      "side": 1,
+      "message": "nit: prefer to say \"pointer to function storage\".\n\nThat avoids confusion with C/C++ function pointers.",
+      "range": {
+        "startLine": 1073,
+        "startChar": 35,
+        "endLine": 1073,
+        "endChar": 52
+      },
+      "revId": "f9b761df307485c6b8f6b101405a17c38e24cac1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
