@@ -49,7 +49,7 @@ ast::Function* Transform::CloneWithStatementsAtStart(
   auto source = ctx->Clone(in->source());
   auto symbol = ctx->Clone(in->symbol());
   auto params = ctx->Clone(in->params());
-  auto return_type = ctx->Clone(in->return_type());
+  auto* return_type = ctx->Clone(in->return_type());
   auto* body = ctx->dst->create<ast::BlockStatement>(
       ctx->Clone(in->body()->source()), statements);
   auto decos = ctx->Clone(in->decorations());
@@ -99,6 +99,10 @@ ast::Type* Transform::CreateASTTypeFor(CloneContext* ctx, const sem::Type* ty) {
     auto* el = CreateASTTypeFor(ctx, a->type());
     auto decos = ctx->Clone(a->decorations());
     return ctx->dst->create<ast::Array>(el, a->size(), std::move(decos));
+  }
+  if (auto* ac = ty->As<sem::AccessControl>()) {
+    auto* el = CreateASTTypeFor(ctx, ac->type());
+    return ctx->dst->create<ast::AccessControl>(ac->access_control(), el);
   }
   if (auto* a = ty->As<sem::Alias>()) {
     return ctx->dst->create<ast::TypeName>(ctx->Clone(a->symbol()));

@@ -334,7 +334,7 @@ class ParserImpl : Reader {
   /// Creates an AST expression node for the null value for the given type.
   /// @param type the AST type
   /// @returns a new expression
-  ast::Expression* MakeNullValue(typ::Type type);
+  ast::Expression* MakeNullValue(ast::Type* type);
 
   /// Make a typed expression for the null value for the given type.
   /// @param type the AST type
