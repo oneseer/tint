@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7c6c492_22a1f0f0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-04T21:51:21Z",
+      "side": 1,
+      "message": "Hey Corentin, please take a look at the changes to BUILD.gn.\nI\u0027m not sure this is the best way to update the dependencies for Tint\u0027s //test/tint_unittests_main, but it seems to work.",
+      "revId": "bb17203e6984e31232a9948d61990d323d0497c3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
