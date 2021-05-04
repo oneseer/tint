@@ -119,15 +119,17 @@ bool GeneratorImpl::Generate(std::ostream& out) {
     register_global(global);
   }
 
-  for (auto const ty : builder_.AST().ConstructedTypes()) {
-    if (!EmitConstructedType(out, ty)) {
+  for (auto* const ty : builder_.AST().ConstructedTypes()) {
+    if (ty->Is<ast::Alias>()) {
+      continue;
+    }
+    if (!EmitConstructedType(out, TypeOf(ty))) {
       return false;
     }
   }
   if (!builder_.AST().ConstructedTypes().empty()) {
     out << std::endl;
   }
-
   for (auto* var : builder_.AST().GlobalVariables()) {
     if (!var->is_const()) {
       continue;
@@ -2012,7 +2014,7 @@ bool GeneratorImpl::EmitEntryPointFunction(std::ostream& out,
   bool has_outdata = outdata != ep_sym_to_out_data_.end();
   if (has_outdata) {
     // TODO(crbug.com/tint/697): Remove this.
-    if (!func->return_type()->Is<sem::Void>()) {
+    if (!func->return_type()->Is<ast::Void>()) {
       TINT_ICE(diagnostics_) << "Mixing module-scope variables and return "
                                 "types for shader outputs";
     }
