@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8096b4b1_bea498df",
+        "filename": "src/ast/intrinsic_texture_helper_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-05-04T21:12:51Z",
+      "side": 1,
+      "message": "See like this should have a \"make\" or \"create\" prefix, otherwise it\u0027s just too easy to misuse.",
+      "range": {
+        "startLine": 160,
+        "startChar": 45,
+        "endLine": 160,
+        "endChar": 70
+      },
+      "revId": "882814682569acc4a8e30e5b51e5f9b60f1787cb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49702457_45ddca14",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3195,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-05-04T21:12:51Z",
+      "side": 1,
+      "message": "So most of this change is accessing TypePair::ast in spirv reader. Curious why not replace typ::Type with ast::Type* instead? Is this an easier step?",
+      "range": {
+        "startLine": 3195,
+        "startChar": 21,
+        "endLine": 3195,
+        "endChar": 25
+      },
+      "revId": "882814682569acc4a8e30e5b51e5f9b60f1787cb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
