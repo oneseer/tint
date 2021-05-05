@@ -18,6 +18,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "37cf4b89_437ca206",
+        "filename": "fuzzers/tint_common_fuzzer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-05-05T20:36:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94ebb40a_75473c1a",
+      "revId": "e6f3a642761b63053bbc6064600bc0a82672e2d4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "68b97065_85320192",
@@ -41,6 +59,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e72d8ab_7f5a38e1",
+        "filename": "fuzzers/tint_common_fuzzer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-05-05T20:36:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68b97065_85320192",
+      "range": {
+        "startLine": 37,
+        "startChar": 5,
+        "endLine": 37,
+        "endChar": 12
+      },
+      "revId": "e6f3a642761b63053bbc6064600bc0a82672e2d4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "36f4aeda_c162541e",
@@ -54,6 +96,30 @@
       "writtenOn": "2021-05-05T17:58:09Z",
       "side": 1,
       "message": "nit: Explicit template arguments here seem unnecessary.",
+      "range": {
+        "startLine": 194,
+        "startChar": 14,
+        "endLine": 194,
+        "endChar": 24
+      },
+      "revId": "e6f3a642761b63053bbc6064600bc0a82672e2d4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88cb9840_b58eb94f",
+        "filename": "fuzzers/tint_common_fuzzer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-05-05T20:36:03Z",
+      "side": 1,
+      "message": "Ack.\n\nSome cases in the new version of the CL, ie.\"uint8_t count \u003d r.read\u003cuint8_t\u003e()\", are needed, because I get errors about not being able to infer the template type. But this doesn\u0027t happen for the form of vector() that takes in a function. clang for some reason has issues resolving the template type when it is only inferable from the lhs value.",
+      "parentUuid": "36f4aeda_c162541e",
       "range": {
         "startLine": 194,
         "startChar": 14,
