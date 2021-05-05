@@ -59,9 +59,17 @@ enum class VertexFormat {
   kVec4I32
 };
 
+/// Number of entries in VertexFormat enumeration. Used by fuzzers to select
+/// one of the entries.
+extern const uint8_t kVertexFormatCount;
+
 /// Describes if a vertex attributes increments with vertex index or instance
 /// index
 enum class InputStepMode { kVertex, kInstance };
+
+/// Number of entries in InputStepMode enumeration. Used by fuzzers to select
+/// one of the entries.
+extern const uint8_t kInputStepModeCount;
 
 /// Describes a vertex attribute within a buffer
 struct VertexAttributeDescriptor {

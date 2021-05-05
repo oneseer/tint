@@ -15,23 +15,48 @@
 #ifndef FUZZERS_TINT_COMMON_FUZZER_H_
 #define FUZZERS_TINT_COMMON_FUZZER_H_
 
+#include <string>
 #include <utility>
+#include <vector>
 
 #include "include/tint/tint.h"
 
 namespace tint {
 namespace fuzzers {
 
-bool ExtractBindingRemapperInputs(const uint8_t** data,
-                                  size_t* size,
-                                  tint::transform::DataMap* inputs);
-bool ExtractFirstIndexOffsetInputs(const uint8_t** data,
-                                   size_t* size,
-                                   tint::transform::DataMap* inputs);
+class Reader {
+ public:
+  Reader(const uint8_t* data, size_t size);
 
-bool ExtractSingleEntryPointInputs(const uint8_t** data,
-                                   size_t* size,
-                                   tint::transform::DataMap* inputs);
+  bool failed() { return failed_; }
+  const uint8_t* data() { return data_; }
+  size_t size() { return size_; }
+
+  template <typename T>
+  T read();
+  std::string string();
+  template <typename T>
+  std::vector<T> vector();
+  template <typename T>
+  std::vector<T> vector(T (*extract)(Reader*));
+  template <typename T>
+  T enum_class(uint8_t count);
+
+ private:
+  void mark_failed();
+  void read(void* out, size_t n);
+
+  const uint8_t* data_;
+  size_t size_;
+  bool failed_ = false;
+};
+
+void ExtractBindingRemapperInputs(Reader* r, tint::transform::DataMap* inputs);
+void ExtractFirstIndexOffsetInputs(Reader* r, tint::transform::DataMap* inputs);
+
+void ExtractSingleEntryPointInputs(Reader* r, tint::transform::DataMap* inputs);
+
+void ExtractVertexPullingInputs(Reader* r, tint::transform::DataMap* inputs);
 
 enum class InputFormat { kWGSL, kSpv, kNone };
 
