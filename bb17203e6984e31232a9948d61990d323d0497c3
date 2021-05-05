@@ -16,6 +16,23 @@
       "message": "Hey Corentin, please take a look at the changes to BUILD.gn.\nI\u0027m not sure this is the best way to update the dependencies for Tint\u0027s //test/tint_unittests_main, but it seems to work.",
       "revId": "bb17203e6984e31232a9948d61990d323d0497c3",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6631d4bf_d7130616",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2021-05-05T09:44:03Z",
+      "side": 1,
+      "message": "BUILD.gn change LGTM",
+      "revId": "bb17203e6984e31232a9948d61990d323d0497c3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
