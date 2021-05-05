@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94ebb40a_75473c1a",
+        "filename": "fuzzers/tint_common_fuzzer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-05-05T17:58:09Z",
+      "side": 1,
+      "message": "Just a serving suggestion, but the usage could be cleaned up a bit by creating a new helper structure:\n\n\n struct Reader {\n    uint8_t* data;\n    size_t size;\n\n    bool read(void* out, size_t n) {\n        if (n \u003e size) {\n            size \u003d 0;\n            return false;\n        }\n        memcpy(\u0026out, data, n);\n        data +\u003d n;\n        size -\u003d n;\n        return true;\n    }\n\n    template\u003ctypename T\u003e\n    T read() {\n        T out{};\n        read(\u0026out, sizeof(T));\n        return out;\n    }\n\n    std::string string() {\n        auto count \u003d read\u003cuint8_t\u003e();\n        if (size \u003c count) {\n            size \u003d 0;\n            return \"\";\n        }\n        std::string out(data, data + count);\n        data +\u003d count;\n        size -\u003d count;\n        return out;\n    }\n };\n\nAnd then you\u0027d be able to read a bunch of fields, strings etc with r.read\u003cuint32_t\u003e(), r.string(), etc.\n\nYou\u0027d always want to check that the size \u003e 0 after you\u0027ve read *all* the transform configs, but you don\u0027t have to check after each and every read.\n\nNo worries if you\u0027re not keen on changing what you have.",
+      "revId": "e6f3a642761b63053bbc6064600bc0a82672e2d4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68b97065_85320192",
+        "filename": "fuzzers/tint_common_fuzzer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-05-05T17:58:09Z",
+      "side": 1,
+      "message": "All of these helpers should probably be in an anonymous namespace.",
+      "range": {
+        "startLine": 37,
+        "startChar": 5,
+        "endLine": 37,
+        "endChar": 12
+      },
+      "revId": "e6f3a642761b63053bbc6064600bc0a82672e2d4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36f4aeda_c162541e",
+        "filename": "fuzzers/tint_common_fuzzer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-05-05T17:58:09Z",
+      "side": 1,
+      "message": "nit: Explicit template arguments here seem unnecessary.",
+      "range": {
+        "startLine": 194,
+        "startChar": 14,
+        "endLine": 194,
+        "endChar": 24
+      },
+      "revId": "e6f3a642761b63053bbc6064600bc0a82672e2d4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
