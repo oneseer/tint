@@ -1031,12 +1031,11 @@ typ::Type ParserImpl::ConvertType(
   }
   auto* ast_struct = create<ast::Struct>(Source{}, sym, std::move(ast_members),
                                          std::move(ast_struct_decorations));
-  auto result = builder_.ty.struct_(ast_struct);
   if (num_non_writable_members == members.size()) {
-    read_only_struct_types_.insert(result.ast->name());
+    read_only_struct_types_.insert(sym);
   }
-  AddConstructedType(sym, result);
-  return result;
+  AddConstructedType(sym, ast_struct);
+  return ast_struct;
 }
 
 void ParserImpl::AddConstructedType(Symbol name, ast::NamedType* type) {

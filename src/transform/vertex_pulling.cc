@@ -431,7 +431,7 @@ struct State {
   /// @param struct_ty the structure type
   void ProcessStructParameter(ast::Function* func,
                               ast::Variable* param,
-                              ast::Struct* struct_ty) {
+                              const ast::Struct* struct_ty) {
     auto param_sym = ctx.Clone(param->symbol());
 
     // Process the struct members.
@@ -512,8 +512,8 @@ struct State {
     // Process entry point parameters.
     for (auto* param : func->params()) {
       auto* sem = ctx.src->Sem().Get(param);
-      if (auto* str = sem->Type()->As<sem::StructType>()) {
-        ProcessStructParameter(func, param, str->impl());
+      if (auto* str = sem->Type()->As<sem::Struct>()) {
+        ProcessStructParameter(func, param, str->Declaration());
       } else {
         ProcessNonStructParameter(func, param);
       }
