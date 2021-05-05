@@ -16,6 +16,24 @@
       "message": "So the ShareableCloneable concept is now redundant and can be removed?",
       "revId": "e8f9b91878ed806dc79d9eaf8b96c03e2c9784a5",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3738cab6_161e1633",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-05-05T16:35:07Z",
+      "side": 1,
+      "message": "Correct. Will do in the near future.",
+      "parentUuid": "22f983e2_c344b0fd",
+      "revId": "e8f9b91878ed806dc79d9eaf8b96c03e2c9784a5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
