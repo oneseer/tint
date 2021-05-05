@@ -24,6 +24,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "963ceb1a_be543156",
+        "filename": "src/ast/intrinsic_texture_helper_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-05-05T10:46:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8096b4b1_bea498df",
+      "range": {
+        "startLine": 160,
+        "startChar": 45,
+        "endLine": 160,
+        "endChar": 70
+      },
+      "revId": "882814682569acc4a8e30e5b51e5f9b60f1787cb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "49702457_45ddca14",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-05-04T21:12:51Z",
       "side": 1,
       "message": "So most of this change is accessing TypePair::ast in spirv reader. Curious why not replace typ::Type with ast::Type* instead? Is this an easier step?",
+      "range": {
+        "startLine": 3195,
+        "startChar": 21,
+        "endLine": 3195,
+        "endChar": 25
+      },
+      "revId": "882814682569acc4a8e30e5b51e5f9b60f1787cb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "742e54e0_7241feca",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3195,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-05-05T10:46:23Z",
+      "side": 1,
+      "message": "I think there was still some sem usage out there.\nI\u0027m more than happy for you to take over the remainder of the SPIR-V reader migration work. 😊\nThis change was just some of the remaining work I had done from my efforts.",
+      "parentUuid": "49702457_45ddca14",
       "range": {
         "startLine": 3195,
         "startChar": 21,
