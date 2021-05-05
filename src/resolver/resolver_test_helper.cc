@@ -84,6 +84,13 @@ bool TestHelper::ResolverWrapper::WriteAndReadSpirv() {
     return false;
   }
 
+  constexpr bool write_to_file = true;
+  if (write_to_file) {
+      std::ofstream fout("resolver_test_out.spv", std::ios::out | std::ios::binary);
+      using T = std::remove_cv_t<std::remove_reference_t<decltype(writer.result())>>;
+      fout.write(reinterpret_cast<const char*>(writer.result().data()), writer.result().size() * sizeof(typename T::value_type));
+  }
+
   // Read back spvasm content and make sure it compiles
   auto reader_program =
       std::make_unique<Program>(tint::reader::spirv::Parse(writer.result()));

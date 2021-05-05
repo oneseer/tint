@@ -4500,6 +4500,7 @@ bool FunctionEmitter::EmitImageAccess(const spvtools::opt::Instruction& inst) {
     case SpvOpImageSampleDrefExplicitLod:
       is_dref_sample = true;
       builtin_name = "textureSampleCompare";
+      use_level_of_detail_suffix = false;
       if (arg_index < num_args) {
         params.push_back(MakeOperand(inst, arg_index).expr);
         arg_index++;
@@ -4726,8 +4727,10 @@ bool FunctionEmitter::EmitImageQuery(const spvtools::opt::Instruction& inst) {
       if (opcode == SpvOpImageQuerySizeLod) {
         dims_args.push_back(ToI32(MakeOperand(inst, 1)).expr);
       }
-      exprs.push_back(
-          create<ast::CallExpression>(Source{}, dims_ident, dims_args));
+      exprs.push_back(create<ast::CallExpression>(
+          Source{}, dims_ident,
+          dims_args));  // CALL EXPRESSION for textureDimensions, returns
+                        // vec3<i32>
       if (ast::IsTextureArray(texture_type->dim())) {
         auto* layers_ident = create<ast::IdentifierExpression>(
             Source{}, builder_.Symbols().Register("textureNumLayers"));
@@ -4735,10 +4738,65 @@ bool FunctionEmitter::EmitImageQuery(const spvtools::opt::Instruction& inst) {
             Source{}, layers_ident,
             ast::ExpressionList{GetImageExpression(inst)}));
       }
+
+#if 1
+      // Number of returned elements from OpImageQuerySize[Lod] may not match
+      // those of textureDimensions().
+      // In the writer, we handle this by swizzling. Here, we start by making
+      // sure to match the return type of the textureDimensions() overload we
+      // call. TODO - do we need to also emit swizzling here?
       auto result_type = parser_impl_.ConvertType(inst.type_id());
+
+      auto vector_elem_type = [this](typ::Type type) -> typ::Type {
+        auto elem_type = typ::Call_type(typ::As<typ::Vector>(type));
+        if (elem_type.ast->Is<ast::I32>()) {
+          return builder_.ty.i32();
+        } else if (elem_type.ast->Is<ast::F32>()) {
+          return builder_.ty.f32();
+        } else {
+          return nullptr;
+        }
+      };
+
+      switch (texture_type->dim()) {
+        case ast::TextureDimension::kNone:
+          Fail() << "texture dimension is kNone";
+          return false;
+        case ast::TextureDimension::k1d:
+        case ast::TextureDimension::k2d:
+        case ast::TextureDimension::k3d:
+          // Same as instruction result type
+          break;
+        case ast::TextureDimension::kCube: {
+          // Instruction returns vec2, we expect vec3
+          auto elem_type = vector_elem_type(result_type);
+          if (!elem_type) {
+            return Fail() << "unexpected vector element type for "
+                             "opImageQuerySize[Lod] instruction";
+          }
+          result_type = builder_.ty.vec3(vector_elem_type(result_type));
+        } break;
+        case ast::TextureDimension::k2dArray:
+          // Same as instruction result type
+          break;
+        case ast::TextureDimension::kCubeArray: {
+          // Instruction returns vec2, we expect vec4
+          auto elem_type = vector_elem_type(result_type);
+          if (!elem_type) {
+            return Fail() << "unexpected vector element type for "
+                             "opImageQuerySize[Lod] instruction";
+          }
+          result_type = builder_.ty.vec4(elem_type);
+        } break;
+      }
+#else
+      auto result_type = parser_impl_.ConvertType(inst.type_id());
+#endif
       TypedExpression expr = {
-          result_type,
-          create<ast::TypeConstructorExpression>(Source{}, result_type, exprs)};
+          result_type, create<ast::TypeConstructorExpression>(
+                           Source{}, result_type,
+                           exprs)};  // CTOR EXPRESSION OF CALL EXPRESSION, BUT
+                                     // ASSIGNED TO vec2<i32> here...
       return EmitConstDefOrWriteToHoistedVar(inst, expr);
     }
     case SpvOpImageQueryLod:

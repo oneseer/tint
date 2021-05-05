@@ -2444,17 +2444,26 @@ bool Builder::GenerateTextureIntrinsic(ast::CallExpression* call,
       break;
     }
     case IntrinsicType::kTextureSampleCompare: {
-      op = spv::Op::OpImageSampleDrefExplicitLod;
+      // TODO(amaiorano): WGSL doesn't seem to have a textureSampleCompareLevel,
+      // only textureSampleCompare, so don't output an explicit LOD (it was
+      // always 0 anyway)
+      // TODO(amaiorano): NO! Revert this. The right fix is in the reader, if we
+      // get explicit LOD, make sure it's 0 and call textureSampleCompare. See
+      // https://github.com/gpuweb/gpuweb/issues/1319 for more on the topic of
+      // WGSL not having a textureSampleCompareLevel function.
+      //
+      // op = spv::Op::OpImageSampleDrefExplicitLod;
+      op = spv::Op::OpImageSampleDrefImplicitLod;
       append_result_type_and_id_to_spirv_params();
       if (!append_image_and_coords_to_spirv_params()) {
         return false;
       }
       spirv_params.emplace_back(gen_arg(Usage::kDepthRef));
 
-      ast::FloatLiteral float_0(ProgramID(), Source{}, 0.0);
-      image_operands.emplace_back(ImageOperand{
-          SpvImageOperandsLodMask,
-          Operand::Int(GenerateLiteralIfNeeded(nullptr, &float_0))});
+      // ast::FloatLiteral float_0(ProgramID(), Source{}, 0.0);
+      // image_operands.emplace_back(ImageOperand{
+      //    SpvImageOperandsLodMask,
+      //    Operand::Int(GenerateLiteralIfNeeded(nullptr, &float_0))});
       break;
     }
     default:
