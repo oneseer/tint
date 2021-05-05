@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "964ad751706360fde69805f6ced725b35353db31",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f069ab6a_3d32b5a8",
+        "filename": "fuzzers/tint_common_fuzzer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-05-05T16:51:29Z",
+      "side": 1,
+      "message": "Why do you need both of these? Why not just have a Extract\u003cT\u003e() that uses memcpy?",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 1
+      },
+      "revId": "964ad751706360fde69805f6ced725b35353db31",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
