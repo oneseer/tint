@@ -164,7 +164,8 @@ TEST_F(HlslGeneratorImplTest_Type, EmitType_StructDecl) {
 
   GeneratorImpl& gen = Build();
 
-  ASSERT_TRUE(gen.EmitStructType(out, s, "S")) << gen.error();
+  auto* sem_s = program->TypeOf(s)->As<sem::Struct>();
+  ASSERT_TRUE(gen.EmitStructType(out, sem_s, "S")) << gen.error();
   EXPECT_EQ(result(), R"(struct S {
   int a;
   float b;
@@ -184,7 +185,8 @@ TEST_F(HlslGeneratorImplTest_Type, EmitType_StructDecl_OmittedIfStorageBuffer) {
 
   GeneratorImpl& gen = Build();
 
-  ASSERT_TRUE(gen.EmitStructType(out, s, "S")) << gen.error();
+  auto* sem_s = program->TypeOf(s)->As<sem::Struct>();
+  ASSERT_TRUE(gen.EmitStructType(out, sem_s, "S")) << gen.error();
   EXPECT_EQ(result(), "");
 }
 
@@ -197,7 +199,8 @@ TEST_F(HlslGeneratorImplTest_Type, EmitType_Struct) {
 
   GeneratorImpl& gen = Build();
 
-  ASSERT_TRUE(gen.EmitType(out, s, ast::StorageClass::kNone, ""))
+  auto* sem_s = program->TypeOf(s)->As<sem::Struct>();
+  ASSERT_TRUE(gen.EmitType(out, sem_s, ast::StorageClass::kNone, ""))
       << gen.error();
   EXPECT_EQ(result(), "S");
 }
@@ -215,7 +218,8 @@ TEST_F(HlslGeneratorImplTest_Type, DISABLED_EmitType_Struct_InjectPadding) {
 
   GeneratorImpl& gen = Build();
 
-  ASSERT_TRUE(gen.EmitType(out, s, ast::StorageClass::kNone, ""))
+  auto* sem_s = program->TypeOf(s)->As<sem::Struct>();
+  ASSERT_TRUE(gen.EmitType(out, sem_s, ast::StorageClass::kNone, ""))
       << gen.error();
   EXPECT_EQ(gen.result(), R"(struct S {
   int a;
@@ -257,7 +261,8 @@ TEST_F(HlslGeneratorImplTest_Type, DISABLED_EmitType_Struct_WithDecoration) {
 
   GeneratorImpl& gen = Build();
 
-  ASSERT_TRUE(gen.EmitStructType(out, s, "B")) << gen.error();
+  auto* sem_s = program->TypeOf(s)->As<sem::Struct>();
+  ASSERT_TRUE(gen.EmitStructType(out, sem_s, "B")) << gen.error();
   EXPECT_EQ(result(), R"(struct B {
   int a;
   float b;

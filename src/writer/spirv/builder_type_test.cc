@@ -289,7 +289,7 @@ TEST_F(BuilderTest_Type, GenerateStruct_Empty) {
 
   spirv::Builder& b = Build();
 
-  auto id = b.GenerateTypeIfNeeded(s);
+  auto id = b.GenerateTypeIfNeeded(program->TypeOf(s));
   ASSERT_FALSE(b.has_error()) << b.error();
   EXPECT_EQ(id, 1u);
 
@@ -305,7 +305,7 @@ TEST_F(BuilderTest_Type, GenerateStruct) {
 
   spirv::Builder& b = Build();
 
-  auto id = b.GenerateTypeIfNeeded(s);
+  auto id = b.GenerateTypeIfNeeded(program->TypeOf(s));
   ASSERT_FALSE(b.has_error()) << b.error();
   EXPECT_EQ(id, 1u);
 
@@ -323,7 +323,7 @@ TEST_F(BuilderTest_Type, GenerateStruct_Decorated) {
 
   spirv::Builder& b = Build();
 
-  auto id = b.GenerateTypeIfNeeded(s);
+  auto id = b.GenerateTypeIfNeeded(program->TypeOf(s));
   ASSERT_FALSE(b.has_error()) << b.error();
   EXPECT_EQ(id, 1u);
 
@@ -346,7 +346,7 @@ TEST_F(BuilderTest_Type, GenerateStruct_DecoratedMembers) {
 
   spirv::Builder& b = Build();
 
-  auto id = b.GenerateTypeIfNeeded(s);
+  auto id = b.GenerateTypeIfNeeded(program->TypeOf(s));
   ASSERT_FALSE(b.has_error()) << b.error();
   EXPECT_EQ(id, 1u);
 
@@ -371,7 +371,7 @@ TEST_F(BuilderTest_Type, GenerateStruct_NonLayout_Matrix) {
 
   spirv::Builder& b = Build();
 
-  auto id = b.GenerateTypeIfNeeded(s);
+  auto id = b.GenerateTypeIfNeeded(program->TypeOf(s));
   ASSERT_FALSE(b.has_error()) << b.error();
   EXPECT_EQ(id, 1u);
 
@@ -411,7 +411,7 @@ TEST_F(BuilderTest_Type, GenerateStruct_DecoratedMembers_LayoutMatrix) {
 
   spirv::Builder& b = Build();
 
-  auto id = b.GenerateTypeIfNeeded(s);
+  auto id = b.GenerateTypeIfNeeded(program->TypeOf(s));
   ASSERT_FALSE(b.has_error()) << b.error();
   EXPECT_EQ(id, 1u);
 
@@ -459,7 +459,7 @@ TEST_F(BuilderTest_Type, GenerateStruct_DecoratedMembers_LayoutArraysOfMatrix) {
 
   spirv::Builder& b = Build();
 
-  auto id = b.GenerateTypeIfNeeded(s);
+  auto id = b.GenerateTypeIfNeeded(program->TypeOf(s));
   ASSERT_FALSE(b.has_error()) << b.error();
   EXPECT_EQ(id, 1u);
 
