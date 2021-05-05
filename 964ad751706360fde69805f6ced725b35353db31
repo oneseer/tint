@@ -39,6 +39,30 @@
       },
       "revId": "964ad751706360fde69805f6ced725b35353db31",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e69e82e_6ef4e6f7",
+        "filename": "fuzzers/tint_common_fuzzer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-05-05T17:08:29Z",
+      "side": 1,
+      "message": "No strong reason, probably just an artifact of extracting two different pieces of code and not seeing they could be combined. I have replaced them with Extract\u003cT\u003e().",
+      "parentUuid": "f069ab6a_3d32b5a8",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 1
+      },
+      "revId": "964ad751706360fde69805f6ced725b35353db31",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
