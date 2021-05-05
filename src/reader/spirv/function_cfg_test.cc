@@ -46,6 +46,8 @@ std::string CommonTypes() {
   return R"(
     OpCapability Shader
     OpMemoryModel Logical Simple
+    OpEntryPoint Fragment %100 "main"
+    OpExecutionMode %100 OriginUpperLeft
 
     OpName %var "var"
 
@@ -1078,13 +1080,17 @@ TEST_F(SpvParserCFGTest, ComputeBlockOrder_ReorderSequence) {
      %100 = OpFunction %void None %voidfn
 
      %10 = OpLabel
-     OpBranch %20
+     OpSelectionMerge %99 None
+     OpBranchConditional %cond %20 %30
 
      %30 = OpLabel
      OpReturn
 
      %20 = OpLabel
-     OpBranch %30 ; backtrack
+     OpBranch %30 ; backtrack, but does dominate %30
+
+     %99 = OpLabel
+     OpReturn
 
      OpFunctionEnd
   )"));
@@ -1093,7 +1099,7 @@ TEST_F(SpvParserCFGTest, ComputeBlockOrder_ReorderSequence) {
   fe.RegisterBasicBlocks();
   fe.ComputeBlockOrderAndPositions();
 
-  EXPECT_THAT(fe.block_order(), ElementsAre(10, 20, 30));
+  EXPECT_THAT(fe.block_order(), ElementsAre(10, 20, 30, 99));
 
   const auto* bi10 = fe.GetBlockInfo(10);
   ASSERT_NE(bi10, nullptr);
@@ -1104,6 +1110,9 @@ TEST_F(SpvParserCFGTest, ComputeBlockOrder_ReorderSequence) {
   const auto* bi30 = fe.GetBlockInfo(30);
   ASSERT_NE(bi30, nullptr);
   EXPECT_EQ(bi30->pos, 2u);
+  const auto* bi99 = fe.GetBlockInfo(99);
+  ASSERT_NE(bi99, nullptr);
+  EXPECT_EQ(bi99->pos, 3u);
 }
 
 TEST_F(SpvParserCFGTest, ComputeBlockOrder_DupConditionalBranch) {
@@ -1114,11 +1123,11 @@ TEST_F(SpvParserCFGTest, ComputeBlockOrder_DupConditionalBranch) {
      OpSelectionMerge %99 None
      OpBranchConditional %cond %20 %20
 
-     %99 = OpLabel
-     OpReturn
-
      %20 = OpLabel
      OpBranch %99
+
+     %99 = OpLabel
+     OpReturn
 
      OpFunctionEnd
   )"));
@@ -1138,14 +1147,14 @@ TEST_F(SpvParserCFGTest, ComputeBlockOrder_RespectConditionalBranchOrder) {
      OpSelectionMerge %99 None
      OpBranchConditional %cond %20 %30
 
-     %99 = OpLabel
-     OpReturn
-
      %30 = OpLabel
      OpReturn
 
      %20 = OpLabel
      OpBranch %99
+
+     %99 = OpLabel ; dominated by %20, so follow %20
+     OpReturn
 
      OpFunctionEnd
   )"));
@@ -1373,9 +1382,6 @@ TEST_F(SpvParserCFGTest,
      OpSelectionMerge %99 None
      OpSwitch %selector %80 20 %20 30 %30
 
-     %99 = OpLabel
-     OpReturn
-
      %20 = OpLabel
      OpBranch %80 ; fallthrough to default
 
@@ -1384,6 +1390,9 @@ TEST_F(SpvParserCFGTest,
 
      %30 = OpLabel
      OpBranch %99
+
+     %99 = OpLabel ; dominated by %30, so follow %30
+     OpReturn
 
      OpFunctionEnd
   )";
@@ -1641,21 +1650,21 @@ TEST_F(SpvParserCFGTest, ComputeBlockOrder_Nest_IfBreak_In_SwitchCase) {
      OpSelectionMerge %49 None
      OpBranchConditional %cond %99 %40 ; break-if
 
-     %49 = OpLabel
-     OpBranch %99
-
      %40 = OpLabel
      OpBranch %49
+
+     %49 = OpLabel
+     OpBranch %99
 
      %50 = OpLabel
      OpSelectionMerge %79 None
      OpBranchConditional %cond %60 %99 ; break-unless
 
-     %79 = OpLabel
-     OpBranch %99
-
      %60 = OpLabel
      OpBranch %79
+
+     %79 = OpLabel ; dominated by 60, so must follow 60
+     OpBranch %99
 
      OpFunctionEnd
   )";
@@ -2240,6 +2249,7 @@ TEST_F(SpvParserCFGTest, ComputeBlockOrder_Loop_BodyHasSwitchContinueBreak) {
      OpBranchConditional %cond %30 %99
 
      %30 = OpLabel
+     ; OpSwitch must be preceded by a selection merge
      OpSwitch %selector %99 50 %50 ; default is break, 50 is continue
 
      %40 = OpLabel
@@ -2254,12 +2264,10 @@ TEST_F(SpvParserCFGTest, ComputeBlockOrder_Loop_BodyHasSwitchContinueBreak) {
      OpFunctionEnd
   )";
   auto p = parser(test::Assemble(assembly));
-  ASSERT_TRUE(p->BuildAndParseInternalModuleExceptFunctions()) << p->error();
-  auto fe = p->function_emitter(100);
-  fe.RegisterBasicBlocks();
-  fe.ComputeBlockOrderAndPositions();
-
-  EXPECT_THAT(fe.block_order(), ElementsAre(10, 20, 30, 50, 99));
+  EXPECT_FALSE(p->Parse());
+  EXPECT_FALSE(p->success());
+  EXPECT_THAT(p->error(),
+              HasSubstr("OpSwitch must be preceeded by an OpSelectionMerge"));
 }
 
 TEST_F(SpvParserCFGTest, ComputeBlockOrder_Loop_Continue_Sequence) {
@@ -2414,7 +2422,9 @@ TEST_F(SpvParserCFGTest, ComputeBlockOrder_Loop_Continue_SwitchBreak) {
      OpBranch %50
 
      %50 = OpLabel
-     OpSwitch %selector %20 99 %99 ; yes, this is obtuse but valid
+     ; Updated SPIR-V rule:
+     ; OpSwitch must be preceded by a selection.
+     OpSwitch %selector %20 99 %99
 
      %99 = OpLabel
      OpReturn
@@ -2422,12 +2432,10 @@ TEST_F(SpvParserCFGTest, ComputeBlockOrder_Loop_Continue_SwitchBreak) {
      OpFunctionEnd
   )";
   auto p = parser(test::Assemble(assembly));
-  ASSERT_TRUE(p->BuildAndParseInternalModuleExceptFunctions()) << p->error();
-  auto fe = p->function_emitter(100);
-  fe.RegisterBasicBlocks();
-  fe.ComputeBlockOrderAndPositions();
-
-  EXPECT_THAT(fe.block_order(), ElementsAre(10, 20, 30, 50, 99));
+  EXPECT_FALSE(p->Parse());
+  EXPECT_FALSE(p->success());
+  EXPECT_THAT(p->error(),
+              HasSubstr("OpSwitch must be preceeded by an OpSelectionMerge"));
 }
 
 TEST_F(SpvParserCFGTest, ComputeBlockOrder_Loop_Loop) {
@@ -3178,7 +3186,7 @@ TEST_F(SpvParserCFGTest,
 
      %20 = OpLabel
      OpLoopMerge %99 %20 None
-     OpBranchConditional %cond %30 %99
+     OpBranch %30
 
      %30 = OpLabel
      OpBranch %40
@@ -3187,7 +3195,7 @@ TEST_F(SpvParserCFGTest,
      OpBranch %50
 
      %50 = OpLabel
-     OpBranch %20
+     OpBranchConditional %cond %20 %99
 
      %99 = OpLabel
      OpReturn
@@ -3702,7 +3710,7 @@ TEST_F(SpvParserCFGTest, LabelControlFlowConstructs_Nest_If_MultiBlockLoop) {
      OpBranch %20
 
      %89 = OpLabel ; merge for the loop
-     OpBranch %20
+     OpBranch %99
 
      %99 = OpLabel ; merge for the if
      OpReturn
@@ -10460,7 +10468,7 @@ Return{
 
 TEST_F(SpvParserCFGTest, EmitBody_ReturnValue_Loop) {
   auto p = parser(test::Assemble(CommonTypes() + R"(
-     %200 = OpFunction %void None %voidfn
+     %200 = OpFunction %uint None %uintfn
 
      %210 = OpLabel
      OpBranch %220
@@ -11002,8 +11010,55 @@ TEST_F(
                  "(violates post-dominance rule)"));
 }
 
-TEST_F(SpvParserCFGTest,
-       EmitBody_Branch_LoopBreak_MultiBlockLoop_FromContinueConstructEnd) {
+TEST_F(
+    SpvParserCFGTest,
+    EmitBody_Branch_LoopBreak_MultiBlockLoop_FromContinueConstructEnd_Unconditional) {
+  auto p = parser(test::Assemble(CommonTypes() + R"(
+     %100 = OpFunction %void None %voidfn
+
+     %10 = OpLabel
+     OpBranch %20
+
+     %20 = OpLabel
+     OpLoopMerge %99 %80 None
+     OpBranch %80
+
+     %80 = OpLabel ; continue target
+     OpStore %var %uint_1
+     OpBranch %99  ; should be a backedge
+     ; This is invalid as there must be a backedge to the loop header.
+     ; The SPIR-V allows this and understands how to emit it, even if it's not
+     ; permitted by the SPIR-V validator.
+
+     %99 = OpLabel
+     OpReturn
+
+     OpFunctionEnd
+  )"));
+
+  p->DeliberatelyInvalidSpirv();
+
+  ASSERT_TRUE(p->BuildAndParseInternalModuleExceptFunctions()) << p->error();
+  auto fe = p->function_emitter(100);
+  EXPECT_TRUE(fe.EmitBody()) << p->error();
+  auto got = ToString(p->builder(), fe.ast_body());
+  auto* expect = R"(Loop{
+  continuing {
+    Assignment{
+      Identifier[not set]{var_1}
+      ScalarConstructor[not set]{1u}
+    }
+    Break{}
+  }
+}
+Return{}
+)";
+  ASSERT_EQ(expect, got);
+}
+
+TEST_F(
+    SpvParserCFGTest,
+    EmitBody_Branch_LoopBreak_MultiBlockLoop_FromContinueConstructEnd_Conditional) {
   auto p = parser(test::Assemble(CommonTypes() + R"(
      %100 = OpFunction %void None %voidfn
 
@@ -14198,10 +14253,10 @@ TEST_F(SpvParserCFGTest, SiblingLoopConstruct_ContinueIsWholeMultiBlockLoop) {
 
      %20 = OpLabel
      OpLoopMerge %99 %20 None ; continue target is also loop header
-     OpBranchConditional %cond %30 %99
+     OpBranch %30
 
      %30 = OpLabel
-     OpBranch %20
+     OpBranchConditional %cond %20 %99
 
      %99 = OpLabel
      OpReturn
