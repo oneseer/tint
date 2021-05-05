@@ -52,6 +52,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6770d386_beafe4de",
+        "filename": "src/ast/module.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-05-05T08:41:29Z",
+      "side": 1,
+      "message": "Great spot, done.",
+      "parentUuid": "e9aa8d3f_89e4da80",
+      "revId": "225fbb20d2b0ec21621f981fbbff870a65b2a382",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "43b4b72c_4b2385c4",
@@ -65,6 +83,24 @@
       "writtenOn": "2021-05-04T22:14:00Z",
       "side": 1,
       "message": "Is there a reason that this one was changed to be `const` qualified but the others were not?",
+      "revId": "225fbb20d2b0ec21621f981fbbff870a65b2a382",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28a0897b_4ea4d696",
+        "filename": "src/program_builder.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 1077,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-05-05T08:41:29Z",
+      "side": 1,
+      "message": "Because I attempted to fix up some of the constness as part of this change, then realised how much was going to be affected, filed https://bugs.chromium.org/p/tint/issues/detail?id\u003d745 and then punted for another day.",
+      "parentUuid": "43b4b72c_4b2385c4",
       "revId": "225fbb20d2b0ec21621f981fbbff870a65b2a382",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }

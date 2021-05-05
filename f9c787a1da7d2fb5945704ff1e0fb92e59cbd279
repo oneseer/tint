@@ -18,6 +18,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3a6df5a_c853f242",
+        "filename": "src/ast/module.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-05-05T08:41:29Z",
+      "side": 0,
+      "message": "I couldn\u0027t as it was used in the inline methods, and the compiler needed to see the type inheritance. I\u0027ve instead moved the AddXXX() methods into the .cc file.",
+      "parentUuid": "76de292e_e1408a1f",
+      "revId": "f9c787a1da7d2fb5945704ff1e0fb92e59cbd279",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "77927d8a_38635101",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-05-04T21:04:11Z",
       "side": 0,
       "message": "Gooooood riddance!",
+      "revId": "f9c787a1da7d2fb5945704ff1e0fb92e59cbd279",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f4e9dd6_5662d001",
+        "filename": "src/ast/variable.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-05-05T08:41:29Z",
+      "side": 0,
+      "message": "Ack",
+      "parentUuid": "77927d8a_38635101",
       "revId": "f9c787a1da7d2fb5945704ff1e0fb92e59cbd279",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -52,6 +88,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9dd2aa57_4d392dc8",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2428,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-05-05T08:41:29Z",
+      "side": 0,
+      "message": "At Resolver::Type(ast::Type*) - where the node is traversed.",
+      "parentUuid": "ab93400f_b35bbaea",
+      "revId": "f9c787a1da7d2fb5945704ff1e0fb92e59cbd279",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f03f57ce_926d20c5",
@@ -65,6 +119,24 @@
       "writtenOn": "2021-05-04T21:04:11Z",
       "side": 0,
       "message": "\\o/",
+      "revId": "f9c787a1da7d2fb5945704ff1e0fb92e59cbd279",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "671fa6d6_49fa64f4",
+        "filename": "src/sem/variable.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-05-05T08:41:29Z",
+      "side": 0,
+      "message": "Ack",
+      "parentUuid": "f03f57ce_926d20c5",
       "revId": "f9c787a1da7d2fb5945704ff1e0fb92e59cbd279",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }

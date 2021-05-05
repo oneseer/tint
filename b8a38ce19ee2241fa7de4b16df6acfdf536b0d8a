@@ -24,6 +24,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f334c951_3a978ee7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-05-05T08:41:29Z",
+      "side": 1,
+      "message": "Updated the CL description to try and clarify this.",
+      "parentUuid": "fdc9e09e_e612b75e",
+      "range": {
+        "startLine": 18,
+        "startChar": 43,
+        "endLine": 20,
+        "endChar": 27
+      },
+      "revId": "b8a38ce19ee2241fa7de4b16df6acfdf536b0d8a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0ac0aac1_c6e02b22",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-05-04T21:04:11Z",
       "side": 1,
       "message": "Not ast::Sampler*?",
+      "range": {
+        "startLine": 606,
+        "startChar": 7,
+        "endLine": 606,
+        "endChar": 11
+      },
+      "revId": "b8a38ce19ee2241fa7de4b16df6acfdf536b0d8a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "400a29d3_15cb66c9",
+        "filename": "src/inspector/inspector_test.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 606,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-05-05T08:41:29Z",
+      "side": 1,
+      "message": "No idea. Done.",
+      "parentUuid": "0ac0aac1_c6e02b22",
       "range": {
         "startLine": 606,
         "startChar": 7,
@@ -64,6 +112,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e705be14_34d7a203",
+        "filename": "src/program_builder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-05-05T08:41:29Z",
+      "side": 1,
+      "message": "Long term, ast::Struct will not be a ast::Type.",
+      "parentUuid": "331fce15_e7908da9",
+      "revId": "b8a38ce19ee2241fa7de4b16df6acfdf536b0d8a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e0531c38_66a477d4",
@@ -77,6 +143,30 @@
       "writtenOn": "2021-05-04T21:04:11Z",
       "side": 1,
       "message": "Should probably make AddConstructedType take const pointers, and const_cast inside it.",
+      "range": {
+        "startLine": 404,
+        "startChar": 40,
+        "endLine": 404,
+        "endChar": 50
+      },
+      "revId": "b8a38ce19ee2241fa7de4b16df6acfdf536b0d8a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2936a74_14caabf7",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-05-05T08:41:29Z",
+      "side": 1,
+      "message": "Putting this wart under the https://bugs.chromium.org/p/tint/issues/detail?id\u003d745 TODO list.",
+      "parentUuid": "e0531c38_66a477d4",
       "range": {
         "startLine": 404,
         "startChar": 40,
@@ -104,6 +194,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e72bd60d_788f4063",
+        "filename": "src/reader/wgsl/parser_impl_param_list_test.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-05-05T08:41:29Z",
+      "side": 1,
+      "message": "Ack. Opting to not do this here, as this change is already too big.",
+      "parentUuid": "6518820e_220d0fb1",
+      "revId": "b8a38ce19ee2241fa7de4b16df6acfdf536b0d8a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d09182e1_a5799cbf",
@@ -117,6 +225,30 @@
       "writtenOn": "2021-05-04T21:04:11Z",
       "side": 1,
       "message": "const Source\u0026",
+      "range": {
+        "startLine": 245,
+        "startChar": 36,
+        "endLine": 245,
+        "endChar": 43
+      },
+      "revId": "b8a38ce19ee2241fa7de4b16df6acfdf536b0d8a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be76eb68_577427a3",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-05-05T08:41:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d09182e1_a5799cbf",
       "range": {
         "startLine": 245,
         "startChar": 36,
@@ -144,6 +276,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4dafaf9_4125a567",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 460,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-05-05T08:41:29Z",
+      "side": 1,
+      "message": "Ack. I\u0027m going to clean up this code in later changes. Will test this, and either remove the code or the comment.",
+      "parentUuid": "edd11ec7_4f8bf31c",
+      "revId": "b8a38ce19ee2241fa7de4b16df6acfdf536b0d8a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b7431705_f020a717",
@@ -161,6 +311,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f19d9b7_258fe238",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 997,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-05-05T08:41:29Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b7431705_f020a717",
+      "revId": "b8a38ce19ee2241fa7de4b16df6acfdf536b0d8a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "585555a7_10d58765",
@@ -174,6 +342,30 @@
       "writtenOn": "2021-05-04T21:04:11Z",
       "side": 1,
       "message": "Should push this const_cast into sem::StructMember",
+      "range": {
+        "startLine": 2586,
+        "startChar": 16,
+        "endLine": 2586,
+        "endChar": 26
+      },
+      "revId": "b8a38ce19ee2241fa7de4b16df6acfdf536b0d8a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92b5d154_baef4100",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2586,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-05-05T08:41:29Z",
+      "side": 1,
+      "message": "https://bugs.chromium.org/p/tint/issues/detail?id\u003d745",
+      "parentUuid": "585555a7_10d58765",
       "range": {
         "startLine": 2586,
         "startChar": 16,
@@ -218,6 +410,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aec47aa1_1c72b2dd",
+        "filename": "src/resolver/resolver_test.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1104,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-05-05T08:41:29Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4e51150d_ea7d1e72",
+      "revId": "b8a38ce19ee2241fa7de4b16df6acfdf536b0d8a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9e1a9a36_488c07ca",
@@ -231,6 +441,30 @@
       "writtenOn": "2021-05-04T21:04:11Z",
       "side": 1,
       "message": "ty.type_name(alias) in this case? When we know we\u0027re creating an alias or struct, we don\u0027t need the Maybe version.",
+      "range": {
+        "startLine": 2046,
+        "startChar": 28,
+        "endLine": 2046,
+        "endChar": 50
+      },
+      "revId": "b8a38ce19ee2241fa7de4b16df6acfdf536b0d8a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67e9abdd_347bd209",
+        "filename": "src/resolver/validation_test.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2046,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-05-05T08:41:29Z",
+      "side": 1,
+      "message": "The overload for ty.type_name(alias) doesn\u0027t exist. This is the simplest way to handle this right now (with exception of actually using Construct()).\nWill address these later with the planned alias / struct tweaks.",
+      "parentUuid": "9e1a9a36_488c07ca",
       "range": {
         "startLine": 2046,
         "startChar": 28,
@@ -264,6 +498,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f04a7ed5_2589e56d",
+        "filename": "src/resolver/validation_test.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2066,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-05-05T08:41:29Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7471046c_194da760",
+      "range": {
+        "startLine": 2066,
+        "startChar": 28,
+        "endLine": 2066,
+        "endChar": 47
+      },
+      "revId": "b8a38ce19ee2241fa7de4b16df6acfdf536b0d8a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "da19ae5e_e2d15620",
@@ -277,6 +535,30 @@
       "writtenOn": "2021-05-04T21:04:11Z",
       "side": 1,
       "message": "Needed? Or we\u0027ll remove all these later?",
+      "range": {
+        "startLine": 198,
+        "startChar": 41,
+        "endLine": 198,
+        "endChar": 60
+      },
+      "revId": "b8a38ce19ee2241fa7de4b16df6acfdf536b0d8a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90f6a624_1de3b477",
+        "filename": "src/transform/canonicalize_entry_point_io.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-05-05T08:41:29Z",
+      "side": 1,
+      "message": "Will remove when we kill sem::Alias.",
+      "parentUuid": "da19ae5e_e2d15620",
       "range": {
         "startLine": 198,
         "startChar": 41,
@@ -310,6 +592,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9610e196_1b9c30f4",
+        "filename": "src/transform/decompose_storage_access.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-05-05T08:41:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "019f1e12_caeabf87",
+      "range": {
+        "startLine": 394,
+        "startChar": 7,
+        "endLine": 394,
+        "endChar": 17
+      },
+      "revId": "b8a38ce19ee2241fa7de4b16df6acfdf536b0d8a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "888d111a_9c126ddf",
@@ -327,6 +633,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5890c722_6ff0ceb8",
+        "filename": "src/writer/append_vector.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-05-05T08:41:29Z",
+      "side": 1,
+      "message": "I thought about this, but really this function is just highlighting that we\u0027re trying to do too much in the writers. We\u0027re constructing AST nodes and semantic nodes outside of transforms / resolver. This logic should be brought into a sanitizer instead.\n\nFortunately, for now vectors can only handle these primitive types, so the fix was easy enough.",
+      "parentUuid": "888d111a_9c126ddf",
+      "revId": "b8a38ce19ee2241fa7de4b16df6acfdf536b0d8a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4ec22505_495844ab",
@@ -340,6 +664,24 @@
       "writtenOn": "2021-05-04T21:04:11Z",
       "side": 1,
       "message": "Why skip aliases? Maybe add a comment?",
+      "revId": "b8a38ce19ee2241fa7de4b16df6acfdf536b0d8a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e810e27_9e58434b",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-05-05T08:41:29Z",
+      "side": 1,
+      "message": "This code will automatically get cleaned up when we kill sem::Alias (soon!)",
+      "parentUuid": "4ec22505_495844ab",
       "revId": "b8a38ce19ee2241fa7de4b16df6acfdf536b0d8a",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
