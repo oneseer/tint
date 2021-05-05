@@ -52,6 +52,24 @@
       "parentUuid": "8059a813_6c15613b",
       "revId": "f2248b3e1026674724564e97f59b1de95112a370",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "516d139e_6c4a77ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-05-05T16:36:24Z",
+      "side": 1,
+      "message": "No, looks fine to merge. Thank you!",
+      "parentUuid": "cc4891f8_aaabf19b",
+      "revId": "f2248b3e1026674724564e97f59b1de95112a370",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
