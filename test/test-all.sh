@@ -83,13 +83,6 @@ if [ ! -z "$ONLY_FORMAT" ]; then
   esac
 fi
 
-if [ ! -z "${SUBDIR}" ]; then
-  if [ ! -d "${SUBDIR}" ]; then
-    echo "error: ${SUBDIR} is not a directory"
-    exit 1
-  fi
-fi
-
 if [ ! -z "$4" ]; then
   echo "error: Too many arguments"
   usage
@@ -97,6 +90,14 @@ if [ ! -z "$4" ]; then
 fi
 
 SCRIPT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}")" >/dev/null 2>&1 && pwd )"
+
+if [ ! -z "${SUBDIR}" ]; then
+  if [ ! -d "${SCRIPT_DIR}/${SUBDIR}" ]; then
+    echo "error: ${SCRIPT_DIR}/${SUBDIR} is not a directory"
+    exit 1
+  fi
+fi
+
 NUM_PASS=0
 NUM_SKIP=0
 NUM_FAIL=0
