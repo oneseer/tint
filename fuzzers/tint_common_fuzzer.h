@@ -33,6 +33,10 @@ bool ExtractSingleEntryPointInputs(const uint8_t** data,
                                    size_t* size,
                                    tint::transform::DataMap* inputs);
 
+bool ExtractVertexPullingInputs(const uint8_t** data,
+                                size_t* size,
+                                tint::transform::DataMap* inputs);
+
 enum class InputFormat { kWGSL, kSpv, kNone };
 
 enum class OutputFormat { kWGSL, kSpv, kHLSL, kMSL, kNone };

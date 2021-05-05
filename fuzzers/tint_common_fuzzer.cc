@@ -33,17 +33,108 @@ namespace fuzzers {
   __builtin_trap();
 }
 
-bool ExtractBindingRemapperInputs(const uint8_t** data,
-                                  size_t* size,
-                                  tint::transform::DataMap* inputs) {
-  if ((*size) < sizeof(uint8_t)) {
+template <typename T>
+bool ExtractFundamental(const uint8_t** data, size_t* size, T* t) {
+  if ((*size) < sizeof(T)) {
     return false;
   }
 
-  auto count = *reinterpret_cast<const uint8_t*>(*data);
-  (*data) += sizeof(uint8_t);
-  (*size) -= sizeof(uint8_t);
+  *t = *reinterpret_cast<const T*>(*data);
+  (*data) += sizeof(T);
+  (*size) -= sizeof(T);
 
+  return true;
+}
+
+template <typename T>
+bool ExtractStruct(const uint8_t** data, size_t* size, T* t) {
+  if ((*size) < sizeof(T)) {
+    return false;
+  }
+
+  memcpy(t, data, sizeof(T));
+
+  (*data) += sizeof(T);
+  (*size) -= sizeof(T);
+
+  return true;
+}
+
+bool ExtractString(const uint8_t** data, size_t* size, std::string* str) {
+  uint8_t count;
+  if (!ExtractFundamental<uint8_t>(data, size, &count)) {
+    return false;
+  }
+
+  if ((*size) < count) {
+    return false;
+  }
+
+  auto* c = reinterpret_cast<const char*>(*data);
+  *str = std::string(c, c + count);
+
+  (*data) += count * sizeof(char);
+  (*size) -= count * sizeof(char);
+
+  return true;
+}
+
+template <typename T>
+bool ExtractVector(const uint8_t** data, size_t* size, std::vector<T>* vec) {
+  uint8_t count;
+  if (!ExtractFundamental<uint8_t>(data, size, &count)) {
+    return false;
+  }
+
+  if ((*size) < count * sizeof(T)) {
+    return false;
+  }
+
+  vec->resize(count);
+  memcpy(vec->data(), *data, count * sizeof(T));
+
+  (*data) += count * sizeof(T);
+  (*size) -= count * sizeof(T);
+
+  return true;
+}
+
+template <typename T>
+bool ExtractVector(const uint8_t** data,
+                   size_t* size,
+                   std::vector<T>* vec,
+                   bool (*extract)(const uint8_t**, size_t*, T*)) {
+  uint8_t count;
+  if (!ExtractFundamental<uint8_t>(data, size, &count)) {
+    return false;
+  }
+
+  vec->resize(count);
+  for (uint8_t i = 0; i < count; i++) {
+    if (!extract(data, size, &(vec->operator[](i)))) {
+      return false;
+    }
+  }
+
+  return true;
+}
+
+template <typename T>
+bool ExtractEnumClass(const uint8_t** data, size_t* size, T* t, uint8_t count) {
+  uint8_t val;
+  if (!ExtractFundamental<uint8_t>(data, size, &val)) {
+    return false;
+  }
+
+  val %= count;
+  *t = static_cast<T>(val);
+
+  return true;
+}
+
+bool ExtractBindingRemapperInputs(const uint8_t** data,
+                                  size_t* size,
+                                  tint::transform::DataMap* inputs) {
   struct Config {
     uint32_t old_group;
     uint32_t old_binding;
@@ -52,16 +143,10 @@ bool ExtractBindingRemapperInputs(const uint8_t** data,
     ast::AccessControl::Access new_ac;
   };
 
-  if ((*size) < count * sizeof(Config)) {
+  std::vector<Config> configs;
+  if (!ExtractVector<Config>(data, size, &configs)) {
     return false;
   }
-
-  std::vector<Config> configs(count);
-
-  memcpy(configs.data(), *data, count * sizeof(Config));
-
-  (*data) += count * sizeof(Config);
-  (*size) -= count * sizeof(Config);
 
   transform::BindingRemapper::BindingPoints binding_points;
   transform::BindingRemapper::AccessControls access_controls;
@@ -85,15 +170,10 @@ bool ExtractFirstIndexOffsetInputs(const uint8_t** data,
     uint32_t binding;
   };
 
-  if ((*size) < sizeof(Config)) {
+  Config config;
+  if (!ExtractStruct<Config>(data, size, &config)) {
     return false;
   }
-
-  Config config;
-  memcpy(&config, data, sizeof(config));
-
-  (*data) += sizeof(Config);
-  (*size) -= sizeof(Config);
 
   inputs->Add<tint::transform::FirstIndexOffset::BindingPoint>(config.binding,
                                                                config.group);
@@ -104,26 +184,78 @@ bool ExtractFirstIndexOffsetInputs(const uint8_t** data,
 bool ExtractSingleEntryPointInputs(const uint8_t** data,
                                    size_t* size,
                                    tint::transform::DataMap* inputs) {
-  if ((*size) < sizeof(uint8_t)) {
+  std::string input;
+  if (!ExtractString(data, size, &input)) {
     return false;
   }
-
-  auto count = *reinterpret_cast<const uint8_t*>(*data);
-  (*data) += sizeof(uint8_t);
-  (*size) -= sizeof(uint8_t);
-
-  if ((*size) < count) {
-    return false;
-  }
-
-  auto* c = reinterpret_cast<const char*>(*data);
-  std::string input(c, c + count);
-
-  (*data) += count * sizeof(char);
-  (*size) -= count * sizeof(char);
 
   transform::SingleEntryPoint::Config cfg(input);
   inputs->Add<transform::SingleEntryPoint::Config>(cfg);
+
+  return true;
+}
+
+bool ExtractVertexAttributeDescriptor(
+    const uint8_t** data,
+    size_t* size,
+    transform::VertexAttributeDescriptor* desc) {
+  if (!ExtractEnumClass<transform::VertexFormat>(
+          data, size, &(desc->format), transform::kVertexFormatCount)) {
+    return false;
+  }
+
+  if (!ExtractFundamental<uint64_t>(data, size, &(desc->offset))) {
+    return false;
+  }
+
+  if (!ExtractFundamental<uint32_t>(data, size, &(desc->shader_location))) {
+    return false;
+  }
+
+  return true;
+}
+
+bool ExtractVertexBufferLayoutDescriptor(
+    const uint8_t** data,
+    size_t* size,
+    transform::VertexBufferLayoutDescriptor* desc) {
+  if (!ExtractFundamental<uint64_t>(data, size, &(desc->array_stride))) {
+    return false;
+  }
+
+  if (!ExtractEnumClass<transform::InputStepMode>(
+          data, size, &(desc->step_mode), transform::kInputStepModeCount)) {
+    return false;
+  }
+
+  if (!ExtractVector<transform::VertexAttributeDescriptor>(
+          data, size, &(desc->attributes), ExtractVertexAttributeDescriptor)) {
+    return false;
+  }
+
+  return true;
+}
+
+bool ExtractVertexPullingInputs(const uint8_t** data,
+                                size_t* size,
+                                tint::transform::DataMap* inputs) {
+  transform::VertexPulling::Config cfg;
+
+  if (!ExtractString(data, size, &(cfg.entry_point_name))) {
+    return false;
+  }
+
+  if (!ExtractVector<transform::VertexBufferLayoutDescriptor>(
+          data, size, &(cfg.vertex_state),
+          ExtractVertexBufferLayoutDescriptor)) {
+    return false;
+  }
+
+  if (!ExtractFundamental<uint32_t>(data, size, &(cfg.pulling_group))) {
+    return false;
+  }
+
+  inputs->Add<transform::VertexPulling::Config>(cfg);
 
   return true;
 }
