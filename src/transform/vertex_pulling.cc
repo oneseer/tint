@@ -28,6 +28,10 @@ TINT_INSTANTIATE_TYPEINFO(tint::transform::VertexPulling::Config);
 
 namespace tint {
 namespace transform {
+
+const uint8_t kVertexFormatCount = 29;
+const uint8_t kInputStepModeCount = 2;
+
 namespace {
 
 struct State {
