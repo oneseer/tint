@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e41cd1f8_91e80dd3",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1071,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-05-05T01:58:44Z",
+      "side": 1,
+      "message": "The short answer is \"because that\u0027s what the code did before\".\n\nI looked into why, and it seems that when the element type of an array `foo` is non-scalar, the Resolver determines the type of the expression `foo[x]` to be a pointer:\nhttps://dawn.googlesource.com/tint/+/c6ed25cd3e09312dabb3c1113aaf96ff8bfa2ecd/src/resolver/resolver.cc#1254\n\nThe comment there suggests that this might be tightly coupled to how this part of the SPIR-V writer works. I\u0027m guessing all of this stuff will change when we implement proper support for ptr/ref, so I\u0027m not too worried about this weirdness right now. This patch fixes a known issue that was hit by people trying to use Tint today, and I don\u0027t think it makes anything worse.",
+      "parentUuid": "d13718bd_b12128fd",
+      "revId": "f9b761df307485c6b8f6b101405a17c38e24cac1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a67d12f2_9f8129ee",
         "filename": "src/writer/spirv/builder.cc",
         "patchSetId": 2
@@ -48,6 +66,30 @@
       "writtenOn": "2021-05-04T22:01:21Z",
       "side": 1,
       "message": "nit: prefer to say \"pointer to function storage\".\n\nThat avoids confusion with C/C++ function pointers.",
+      "range": {
+        "startLine": 1073,
+        "startChar": 35,
+        "endLine": 1073,
+        "endChar": 52
+      },
+      "revId": "f9b761df307485c6b8f6b101405a17c38e24cac1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "047c01b1_2ec4bca4",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1073,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-05-05T01:58:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a67d12f2_9f8129ee",
       "range": {
         "startLine": 1073,
         "startChar": 35,
