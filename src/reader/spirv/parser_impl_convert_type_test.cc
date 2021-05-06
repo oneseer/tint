@@ -75,7 +75,7 @@ TEST_F(SpvParserTest, ConvertType_Void) {
   EXPECT_TRUE(p->BuildInternalModule());
 
   auto* type = p->ConvertType(1);
-  EXPECT_TRUE(type->Is<sem::Void>());
+  EXPECT_TRUE(type->Is<ast::Void>());
   EXPECT_TRUE(p->error().empty());
 }
 
@@ -84,7 +84,7 @@ TEST_F(SpvParserTest, ConvertType_Bool) {
   EXPECT_TRUE(p->BuildInternalModule());
 
   auto* type = p->ConvertType(100);
-  EXPECT_TRUE(type->Is<sem::Bool>());
+  EXPECT_TRUE(type->Is<ast::Bool>());
   EXPECT_TRUE(p->error().empty());
 }
 
@@ -93,7 +93,7 @@ TEST_F(SpvParserTest, ConvertType_I32) {
   EXPECT_TRUE(p->BuildInternalModule());
 
   auto* type = p->ConvertType(2);
-  EXPECT_TRUE(type->Is<sem::I32>());
+  EXPECT_TRUE(type->Is<ast::I32>());
   EXPECT_TRUE(p->error().empty());
 }
 
@@ -102,7 +102,7 @@ TEST_F(SpvParserTest, ConvertType_U32) {
   EXPECT_TRUE(p->BuildInternalModule());
 
   auto* type = p->ConvertType(3);
-  EXPECT_TRUE(type->Is<sem::U32>());
+  EXPECT_TRUE(type->Is<ast::U32>());
   EXPECT_TRUE(p->error().empty());
 }
 
@@ -111,7 +111,7 @@ TEST_F(SpvParserTest, ConvertType_F32) {
   EXPECT_TRUE(p->BuildInternalModule());
 
   auto* type = p->ConvertType(4);
-  EXPECT_TRUE(type->Is<sem::F32>());
+  EXPECT_TRUE(type->Is<ast::F32>());
   EXPECT_TRUE(p->error().empty());
 }
 
@@ -155,19 +155,19 @@ TEST_F(SpvParserTest, ConvertType_VecOverF32) {
   EXPECT_TRUE(p->BuildInternalModule());
 
   auto* v2xf32 = p->ConvertType(20);
-  EXPECT_TRUE(v2xf32->Is<sem::Vector>());
-  EXPECT_TRUE(v2xf32->As<sem::Vector>()->type()->Is<sem::F32>());
-  EXPECT_EQ(v2xf32->As<sem::Vector>()->size(), 2u);
+  EXPECT_TRUE(v2xf32->Is<ast::Vector>());
+  EXPECT_TRUE(v2xf32->As<ast::Vector>()->type()->Is<ast::F32>());
+  EXPECT_EQ(v2xf32->As<ast::Vector>()->size(), 2u);
 
   auto* v3xf32 = p->ConvertType(30);
-  EXPECT_TRUE(v3xf32->Is<sem::Vector>());
-  EXPECT_TRUE(v3xf32->As<sem::Vector>()->type()->Is<sem::F32>());
-  EXPECT_EQ(v3xf32->As<sem::Vector>()->size(), 3u);
+  EXPECT_TRUE(v3xf32->Is<ast::Vector>());
+  EXPECT_TRUE(v3xf32->As<ast::Vector>()->type()->Is<ast::F32>());
+  EXPECT_EQ(v3xf32->As<ast::Vector>()->size(), 3u);
 
   auto* v4xf32 = p->ConvertType(40);
-  EXPECT_TRUE(v4xf32->Is<sem::Vector>());
-  EXPECT_TRUE(v4xf32->As<sem::Vector>()->type()->Is<sem::F32>());
-  EXPECT_EQ(v4xf32->As<sem::Vector>()->size(), 4u);
+  EXPECT_TRUE(v4xf32->Is<ast::Vector>());
+  EXPECT_TRUE(v4xf32->As<ast::Vector>()->type()->Is<ast::F32>());
+  EXPECT_EQ(v4xf32->As<ast::Vector>()->size(), 4u);
 
   EXPECT_TRUE(p->error().empty());
 }
@@ -182,19 +182,19 @@ TEST_F(SpvParserTest, ConvertType_VecOverI32) {
   EXPECT_TRUE(p->BuildInternalModule());
 
   auto* v2xi32 = p->ConvertType(20);
-  EXPECT_TRUE(v2xi32->Is<sem::Vector>());
-  EXPECT_TRUE(v2xi32->As<sem::Vector>()->type()->Is<sem::I32>());
-  EXPECT_EQ(v2xi32->As<sem::Vector>()->size(), 2u);
+  EXPECT_TRUE(v2xi32->Is<ast::Vector>());
+  EXPECT_TRUE(v2xi32->As<ast::Vector>()->type()->Is<ast::I32>());
+  EXPECT_EQ(v2xi32->As<ast::Vector>()->size(), 2u);
 
   auto* v3xi32 = p->ConvertType(30);
-  EXPECT_TRUE(v3xi32->Is<sem::Vector>());
-  EXPECT_TRUE(v3xi32->As<sem::Vector>()->type()->Is<sem::I32>());
-  EXPECT_EQ(v3xi32->As<sem::Vector>()->size(), 3u);
+  EXPECT_TRUE(v3xi32->Is<ast::Vector>());
+  EXPECT_TRUE(v3xi32->As<ast::Vector>()->type()->Is<ast::I32>());
+  EXPECT_EQ(v3xi32->As<ast::Vector>()->size(), 3u);
 
   auto* v4xi32 = p->ConvertType(40);
-  EXPECT_TRUE(v4xi32->Is<sem::Vector>());
-  EXPECT_TRUE(v4xi32->As<sem::Vector>()->type()->Is<sem::I32>());
-  EXPECT_EQ(v4xi32->As<sem::Vector>()->size(), 4u);
+  EXPECT_TRUE(v4xi32->Is<ast::Vector>());
+  EXPECT_TRUE(v4xi32->As<ast::Vector>()->type()->Is<ast::I32>());
+  EXPECT_EQ(v4xi32->As<ast::Vector>()->size(), 4u);
 
   EXPECT_TRUE(p->error().empty());
 }
@@ -209,19 +209,19 @@ TEST_F(SpvParserTest, ConvertType_VecOverU32) {
   EXPECT_TRUE(p->BuildInternalModule());
 
   auto* v2xu32 = p->ConvertType(20);
-  EXPECT_TRUE(v2xu32->Is<sem::Vector>());
-  EXPECT_TRUE(v2xu32->As<sem::Vector>()->type()->Is<sem::U32>());
-  EXPECT_EQ(v2xu32->As<sem::Vector>()->size(), 2u);
+  EXPECT_TRUE(v2xu32->Is<ast::Vector>());
+  EXPECT_TRUE(v2xu32->As<ast::Vector>()->type()->Is<ast::U32>());
+  EXPECT_EQ(v2xu32->As<ast::Vector>()->size(), 2u);
 
   auto* v3xu32 = p->ConvertType(30);
-  EXPECT_TRUE(v3xu32->Is<sem::Vector>());
-  EXPECT_TRUE(v3xu32->As<sem::Vector>()->type()->Is<sem::U32>());
-  EXPECT_EQ(v3xu32->As<sem::Vector>()->size(), 3u);
+  EXPECT_TRUE(v3xu32->Is<ast::Vector>());
+  EXPECT_TRUE(v3xu32->As<ast::Vector>()->type()->Is<ast::U32>());
+  EXPECT_EQ(v3xu32->As<ast::Vector>()->size(), 3u);
 
   auto* v4xu32 = p->ConvertType(40);
-  EXPECT_TRUE(v4xu32->Is<sem::Vector>());
-  EXPECT_TRUE(v4xu32->As<sem::Vector>()->type()->Is<sem::U32>());
-  EXPECT_EQ(v4xu32->As<sem::Vector>()->size(), 4u);
+  EXPECT_TRUE(v4xu32->Is<ast::Vector>());
+  EXPECT_TRUE(v4xu32->As<ast::Vector>()->type()->Is<ast::U32>());
+  EXPECT_EQ(v4xu32->As<ast::Vector>()->size(), 4u);
 
   EXPECT_TRUE(p->error().empty());
 }
@@ -261,58 +261,58 @@ TEST_F(SpvParserTest, ConvertType_MatrixOverF32) {
   EXPECT_TRUE(p->BuildInternalModule());
 
   auto* m22 = p->ConvertType(22);
-  EXPECT_TRUE(m22->Is<sem::Matrix>());
-  EXPECT_TRUE(m22->As<sem::Matrix>()->type()->Is<sem::F32>());
-  EXPECT_EQ(m22->As<sem::Matrix>()->rows(), 2u);
-  EXPECT_EQ(m22->As<sem::Matrix>()->columns(), 2u);
+  EXPECT_TRUE(m22->Is<ast::Matrix>());
+  EXPECT_TRUE(m22->As<ast::Matrix>()->type()->Is<ast::F32>());
+  EXPECT_EQ(m22->As<ast::Matrix>()->rows(), 2u);
+  EXPECT_EQ(m22->As<ast::Matrix>()->columns(), 2u);
 
   auto* m23 = p->ConvertType(23);
-  EXPECT_TRUE(m23->Is<sem::Matrix>());
-  EXPECT_TRUE(m23->As<sem::Matrix>()->type()->Is<sem::F32>());
-  EXPECT_EQ(m23->As<sem::Matrix>()->rows(), 2u);
-  EXPECT_EQ(m23->As<sem::Matrix>()->columns(), 3u);
+  EXPECT_TRUE(m23->Is<ast::Matrix>());
+  EXPECT_TRUE(m23->As<ast::Matrix>()->type()->Is<ast::F32>());
+  EXPECT_EQ(m23->As<ast::Matrix>()->rows(), 2u);
+  EXPECT_EQ(m23->As<ast::Matrix>()->columns(), 3u);
 
   auto* m24 = p->ConvertType(24);
-  EXPECT_TRUE(m24->Is<sem::Matrix>());
-  EXPECT_TRUE(m24->As<sem::Matrix>()->type()->Is<sem::F32>());
-  EXPECT_EQ(m24->As<sem::Matrix>()->rows(), 2u);
-  EXPECT_EQ(m24->As<sem::Matrix>()->columns(), 4u);
+  EXPECT_TRUE(m24->Is<ast::Matrix>());
+  EXPECT_TRUE(m24->As<ast::Matrix>()->type()->Is<ast::F32>());
+  EXPECT_EQ(m24->As<ast::Matrix>()->rows(), 2u);
+  EXPECT_EQ(m24->As<ast::Matrix>()->columns(), 4u);
 
   auto* m32 = p->ConvertType(32);
-  EXPECT_TRUE(m32->Is<sem::Matrix>());
-  EXPECT_TRUE(m32->As<sem::Matrix>()->type()->Is<sem::F32>());
-  EXPECT_EQ(m32->As<sem::Matrix>()->rows(), 3u);
-  EXPECT_EQ(m32->As<sem::Matrix>()->columns(), 2u);
+  EXPECT_TRUE(m32->Is<ast::Matrix>());
+  EXPECT_TRUE(m32->As<ast::Matrix>()->type()->Is<ast::F32>());
+  EXPECT_EQ(m32->As<ast::Matrix>()->rows(), 3u);
+  EXPECT_EQ(m32->As<ast::Matrix>()->columns(), 2u);
 
   auto* m33 = p->ConvertType(33);
-  EXPECT_TRUE(m33->Is<sem::Matrix>());
-  EXPECT_TRUE(m33->As<sem::Matrix>()->type()->Is<sem::F32>());
-  EXPECT_EQ(m33->As<sem::Matrix>()->rows(), 3u);
-  EXPECT_EQ(m33->As<sem::Matrix>()->columns(), 3u);
+  EXPECT_TRUE(m33->Is<ast::Matrix>());
+  EXPECT_TRUE(m33->As<ast::Matrix>()->type()->Is<ast::F32>());
+  EXPECT_EQ(m33->As<ast::Matrix>()->rows(), 3u);
+  EXPECT_EQ(m33->As<ast::Matrix>()->columns(), 3u);
 
   auto* m34 = p->ConvertType(34);
-  EXPECT_TRUE(m34->Is<sem::Matrix>());
-  EXPECT_TRUE(m34->As<sem::Matrix>()->type()->Is<sem::F32>());
-  EXPECT_EQ(m34->As<sem::Matrix>()->rows(), 3u);
-  EXPECT_EQ(m34->As<sem::Matrix>()->columns(), 4u);
+  EXPECT_TRUE(m34->Is<ast::Matrix>());
+  EXPECT_TRUE(m34->As<ast::Matrix>()->type()->Is<ast::F32>());
+  EXPECT_EQ(m34->As<ast::Matrix>()->rows(), 3u);
+  EXPECT_EQ(m34->As<ast::Matrix>()->columns(), 4u);
 
   auto* m42 = p->ConvertType(42);
-  EXPECT_TRUE(m42->Is<sem::Matrix>());
-  EXPECT_TRUE(m42->As<sem::Matrix>()->type()->Is<sem::F32>());
-  EXPECT_EQ(m42->As<sem::Matrix>()->rows(), 4u);
-  EXPECT_EQ(m42->As<sem::Matrix>()->columns(), 2u);
+  EXPECT_TRUE(m42->Is<ast::Matrix>());
+  EXPECT_TRUE(m42->As<ast::Matrix>()->type()->Is<ast::F32>());
+  EXPECT_EQ(m42->As<ast::Matrix>()->rows(), 4u);
+  EXPECT_EQ(m42->As<ast::Matrix>()->columns(), 2u);
 
   auto* m43 = p->ConvertType(43);
-  EXPECT_TRUE(m43->Is<sem::Matrix>());
-  EXPECT_TRUE(m43->As<sem::Matrix>()->type()->Is<sem::F32>());
-  EXPECT_EQ(m43->As<sem::Matrix>()->rows(), 4u);
-  EXPECT_EQ(m43->As<sem::Matrix>()->columns(), 3u);
+  EXPECT_TRUE(m43->Is<ast::Matrix>());
+  EXPECT_TRUE(m43->As<ast::Matrix>()->type()->Is<ast::F32>());
+  EXPECT_EQ(m43->As<ast::Matrix>()->rows(), 4u);
+  EXPECT_EQ(m43->As<ast::Matrix>()->columns(), 3u);
 
   auto* m44 = p->ConvertType(44);
-  EXPECT_TRUE(m44->Is<sem::Matrix>());
-  EXPECT_TRUE(m44->As<sem::Matrix>()->type()->Is<sem::F32>());
-  EXPECT_EQ(m44->As<sem::Matrix>()->rows(), 4u);
-  EXPECT_EQ(m44->As<sem::Matrix>()->columns(), 4u);
+  EXPECT_TRUE(m44->Is<ast::Matrix>());
+  EXPECT_TRUE(m44->As<ast::Matrix>()->type()->Is<ast::F32>());
+  EXPECT_EQ(m44->As<ast::Matrix>()->rows(), 4u);
+  EXPECT_EQ(m44->As<ast::Matrix>()->columns(), 4u);
 
   EXPECT_TRUE(p->error().empty());
 }
@@ -326,15 +326,15 @@ TEST_F(SpvParserTest, ConvertType_RuntimeArray) {
 
   auto* type = p->ConvertType(10);
   ASSERT_NE(type, nullptr);
-  EXPECT_TRUE(type->UnwrapAliasIfNeeded()->Is<sem::ArrayType>());
-  auto* arr_type = type->UnwrapAliasIfNeeded()->As<sem::ArrayType>();
+  EXPECT_TRUE(type->UnwrapAliasIfNeeded()->Is<ast::Array>());
+  auto* arr_type = type->UnwrapAliasIfNeeded()->As<ast::Array>();
   EXPECT_TRUE(arr_type->IsRuntimeArray());
   ASSERT_NE(arr_type, nullptr);
   EXPECT_EQ(arr_type->size(), 0u);
   EXPECT_EQ(arr_type->decorations().size(), 0u);
   auto* elem_type = arr_type->type();
   ASSERT_NE(elem_type, nullptr);
-  EXPECT_TRUE(elem_type->Is<sem::U32>());
+  EXPECT_TRUE(elem_type->Is<ast::U32>());
   EXPECT_TRUE(p->error().empty());
 }
 
@@ -361,7 +361,7 @@ TEST_F(SpvParserTest, ConvertType_RuntimeArray_ArrayStride_Valid) {
   EXPECT_TRUE(p->BuildInternalModule());
   auto* type = p->ConvertType(10);
   ASSERT_NE(type, nullptr);
-  auto* arr_type = type->UnwrapAliasIfNeeded()->As<sem::ArrayType>();
+  auto* arr_type = type->UnwrapAliasIfNeeded()->As<ast::Array>();
   EXPECT_TRUE(arr_type->IsRuntimeArray());
   ASSERT_NE(arr_type, nullptr);
   ASSERT_EQ(arr_type->decorations().size(), 1u);
@@ -409,15 +409,15 @@ TEST_F(SpvParserTest, ConvertType_Array) {
 
   auto* type = p->ConvertType(10);
   ASSERT_NE(type, nullptr);
-  EXPECT_TRUE(type->Is<sem::ArrayType>());
-  auto* arr_type = type->As<sem::ArrayType>();
+  EXPECT_TRUE(type->Is<ast::Array>());
+  auto* arr_type = type->As<ast::Array>();
   EXPECT_FALSE(arr_type->IsRuntimeArray());
   ASSERT_NE(arr_type, nullptr);
   EXPECT_EQ(arr_type->size(), 42u);
   EXPECT_EQ(arr_type->decorations().size(), 0u);
   auto* elem_type = arr_type->type();
   ASSERT_NE(elem_type, nullptr);
-  EXPECT_TRUE(elem_type->Is<sem::U32>());
+  EXPECT_TRUE(elem_type->Is<ast::U32>());
   EXPECT_TRUE(p->error().empty());
 }
 
@@ -496,8 +496,8 @@ TEST_F(SpvParserTest, ConvertType_ArrayStride_Valid) {
 
   auto* type = p->ConvertType(10);
   ASSERT_NE(type, nullptr);
-  EXPECT_TRUE(type->UnwrapAliasIfNeeded()->Is<sem::ArrayType>());
-  auto* arr_type = type->UnwrapAliasIfNeeded()->As<sem::ArrayType>();
+  EXPECT_TRUE(type->UnwrapAliasIfNeeded()->Is<ast::Array>());
+  auto* arr_type = type->UnwrapAliasIfNeeded()->As<ast::Array>();
   ASSERT_NE(arr_type, nullptr);
 
   ASSERT_EQ(arr_type->decorations().size(), 1u);
@@ -550,10 +550,10 @@ TEST_F(SpvParserTest, ConvertType_StructTwoMembers) {
 
   auto* type = p->ConvertType(10);
   ASSERT_NE(type, nullptr);
-  EXPECT_TRUE(type->Is<sem::StructType>());
+  EXPECT_TRUE(type->Is<ast::Struct>());
 
   Program program = p->program();
-  EXPECT_THAT(program.str(type->As<sem::StructType>()->impl()), Eq(R"(Struct S {
+  EXPECT_THAT(program.str(type->As<ast::Struct>()), Eq(R"(Struct S {
   StructMember{field0: __u32}
   StructMember{field1: __f32}
 }
@@ -571,10 +571,10 @@ TEST_F(SpvParserTest, ConvertType_StructWithBlockDecoration) {
 
   auto* type = p->ConvertType(10);
   ASSERT_NE(type, nullptr);
-  EXPECT_TRUE(type->Is<sem::StructType>());
+  EXPECT_TRUE(type->Is<ast::Struct>());
 
   Program program = p->program();
-  EXPECT_THAT(program.str(type->As<sem::StructType>()->impl()), Eq(R"(Struct S {
+  EXPECT_THAT(program.str(type->As<ast::Struct>()), Eq(R"(Struct S {
   [[block]]
   StructMember{field0: __u32}
 }
@@ -596,10 +596,10 @@ TEST_F(SpvParserTest, ConvertType_StructWithMemberDecorations) {
 
   auto* type = p->ConvertType(10);
   ASSERT_NE(type, nullptr);
-  EXPECT_TRUE(type->Is<sem::StructType>());
+  EXPECT_TRUE(type->Is<ast::Struct>());
 
   Program program = p->program();
-  EXPECT_THAT(program.str(type->As<sem::StructType>()->impl()), Eq(R"(Struct S {
+  EXPECT_THAT(program.str(type->As<ast::Struct>()), Eq(R"(Struct S {
   StructMember{[[ offset 0 ]] field0: __f32}
   StructMember{[[ offset 8 ]] field1: __vec_2__f32}
   StructMember{[[ offset 16 ]] field2: __mat_2_2__f32}
@@ -645,10 +645,10 @@ TEST_F(SpvParserTest, ConvertType_PointerInput) {
   EXPECT_TRUE(p->BuildInternalModule());
 
   auto* type = p->ConvertType(3);
-  EXPECT_TRUE(type->Is<sem::Pointer>());
-  auto* ptr_ty = type->As<sem::Pointer>();
+  EXPECT_TRUE(type->Is<ast::Pointer>());
+  auto* ptr_ty = type->As<ast::Pointer>();
   EXPECT_NE(ptr_ty, nullptr);
-  EXPECT_TRUE(ptr_ty->type()->Is<sem::F32>());
+  EXPECT_TRUE(ptr_ty->type()->Is<ast::F32>());
   EXPECT_EQ(ptr_ty->storage_class(), ast::StorageClass::kInput);
   EXPECT_TRUE(p->error().empty());
 }
@@ -661,10 +661,10 @@ TEST_F(SpvParserTest, ConvertType_PointerOutput) {
   EXPECT_TRUE(p->BuildInternalModule());
 
   auto* type = p->ConvertType(3);
-  EXPECT_TRUE(type->Is<sem::Pointer>());
-  auto* ptr_ty = type->As<sem::Pointer>();
+  EXPECT_TRUE(type->Is<ast::Pointer>());
+  auto* ptr_ty = type->As<ast::Pointer>();
   EXPECT_NE(ptr_ty, nullptr);
-  EXPECT_TRUE(ptr_ty->type()->Is<sem::F32>());
+  EXPECT_TRUE(ptr_ty->type()->Is<ast::F32>());
   EXPECT_EQ(ptr_ty->storage_class(), ast::StorageClass::kOutput);
   EXPECT_TRUE(p->error().empty());
 }
@@ -677,10 +677,10 @@ TEST_F(SpvParserTest, ConvertType_PointerUniform) {
   EXPECT_TRUE(p->BuildInternalModule());
 
   auto* type = p->ConvertType(3);
-  EXPECT_TRUE(type->Is<sem::Pointer>());
-  auto* ptr_ty = type->As<sem::Pointer>();
+  EXPECT_TRUE(type->Is<ast::Pointer>());
+  auto* ptr_ty = type->As<ast::Pointer>();
   EXPECT_NE(ptr_ty, nullptr);
-  EXPECT_TRUE(ptr_ty->type()->Is<sem::F32>());
+  EXPECT_TRUE(ptr_ty->type()->Is<ast::F32>());
   EXPECT_EQ(ptr_ty->storage_class(), ast::StorageClass::kUniform);
   EXPECT_TRUE(p->error().empty());
 }
@@ -693,10 +693,10 @@ TEST_F(SpvParserTest, ConvertType_PointerWorkgroup) {
   EXPECT_TRUE(p->BuildInternalModule());
 
   auto* type = p->ConvertType(3);
-  EXPECT_TRUE(type->Is<sem::Pointer>());
-  auto* ptr_ty = type->As<sem::Pointer>();
+  EXPECT_TRUE(type->Is<ast::Pointer>());
+  auto* ptr_ty = type->As<ast::Pointer>();
   EXPECT_NE(ptr_ty, nullptr);
-  EXPECT_TRUE(ptr_ty->type()->Is<sem::F32>());
+  EXPECT_TRUE(ptr_ty->type()->Is<ast::F32>());
   EXPECT_EQ(ptr_ty->storage_class(), ast::StorageClass::kWorkgroup);
   EXPECT_TRUE(p->error().empty());
 }
@@ -709,10 +709,10 @@ TEST_F(SpvParserTest, ConvertType_PointerUniformConstant) {
   EXPECT_TRUE(p->BuildInternalModule());
 
   auto* type = p->ConvertType(3);
-  EXPECT_TRUE(type->Is<sem::Pointer>());
-  auto* ptr_ty = type->As<sem::Pointer>();
+  EXPECT_TRUE(type->Is<ast::Pointer>());
+  auto* ptr_ty = type->As<ast::Pointer>();
   EXPECT_NE(ptr_ty, nullptr);
-  EXPECT_TRUE(ptr_ty->type()->Is<sem::F32>());
+  EXPECT_TRUE(ptr_ty->type()->Is<ast::F32>());
   EXPECT_EQ(ptr_ty->storage_class(), ast::StorageClass::kUniformConstant);
   EXPECT_TRUE(p->error().empty());
 }
@@ -725,10 +725,10 @@ TEST_F(SpvParserTest, ConvertType_PointerStorageBuffer) {
   EXPECT_TRUE(p->BuildInternalModule());
 
   auto* type = p->ConvertType(3);
-  EXPECT_TRUE(type->Is<sem::Pointer>());
-  auto* ptr_ty = type->As<sem::Pointer>();
+  EXPECT_TRUE(type->Is<ast::Pointer>());
+  auto* ptr_ty = type->As<ast::Pointer>();
   EXPECT_NE(ptr_ty, nullptr);
-  EXPECT_TRUE(ptr_ty->type()->Is<sem::F32>());
+  EXPECT_TRUE(ptr_ty->type()->Is<ast::F32>());
   EXPECT_EQ(ptr_ty->storage_class(), ast::StorageClass::kStorage);
   EXPECT_TRUE(p->error().empty());
 }
@@ -741,10 +741,10 @@ TEST_F(SpvParserTest, ConvertType_PointerImage) {
   EXPECT_TRUE(p->BuildInternalModule());
 
   auto* type = p->ConvertType(3);
-  EXPECT_TRUE(type->Is<sem::Pointer>());
-  auto* ptr_ty = type->As<sem::Pointer>();
+  EXPECT_TRUE(type->Is<ast::Pointer>());
+  auto* ptr_ty = type->As<ast::Pointer>();
   EXPECT_NE(ptr_ty, nullptr);
-  EXPECT_TRUE(ptr_ty->type()->Is<sem::F32>());
+  EXPECT_TRUE(ptr_ty->type()->Is<ast::F32>());
   EXPECT_EQ(ptr_ty->storage_class(), ast::StorageClass::kImage);
   EXPECT_TRUE(p->error().empty());
 }
@@ -757,10 +757,10 @@ TEST_F(SpvParserTest, ConvertType_PointerPrivate) {
   EXPECT_TRUE(p->BuildInternalModule());
 
   auto* type = p->ConvertType(3);
-  EXPECT_TRUE(type->Is<sem::Pointer>());
-  auto* ptr_ty = type->As<sem::Pointer>();
+  EXPECT_TRUE(type->Is<ast::Pointer>());
+  auto* ptr_ty = type->As<ast::Pointer>();
   EXPECT_NE(ptr_ty, nullptr);
-  EXPECT_TRUE(ptr_ty->type()->Is<sem::F32>());
+  EXPECT_TRUE(ptr_ty->type()->Is<ast::F32>());
   EXPECT_EQ(ptr_ty->storage_class(), ast::StorageClass::kPrivate);
   EXPECT_TRUE(p->error().empty());
 }
@@ -773,10 +773,10 @@ TEST_F(SpvParserTest, ConvertType_PointerFunction) {
   EXPECT_TRUE(p->BuildInternalModule());
 
   auto* type = p->ConvertType(3);
-  EXPECT_TRUE(type->Is<sem::Pointer>());
-  auto* ptr_ty = type->As<sem::Pointer>();
+  EXPECT_TRUE(type->Is<ast::Pointer>());
+  auto* ptr_ty = type->As<ast::Pointer>();
   EXPECT_NE(ptr_ty, nullptr);
-  EXPECT_TRUE(ptr_ty->type()->Is<sem::F32>());
+  EXPECT_TRUE(ptr_ty->type()->Is<ast::F32>());
   EXPECT_EQ(ptr_ty->storage_class(), ast::StorageClass::kFunction);
   EXPECT_TRUE(p->error().empty());
 }
@@ -792,17 +792,17 @@ TEST_F(SpvParserTest, ConvertType_PointerToPointer) {
 
   auto* type = p->ConvertType(3);
   EXPECT_NE(type, nullptr);
-  EXPECT_TRUE(type->Is<sem::Pointer>());
+  EXPECT_TRUE(type->Is<ast::Pointer>());
 
-  auto* ptr_ty = type->As<sem::Pointer>();
+  auto* ptr_ty = type->As<ast::Pointer>();
   EXPECT_NE(ptr_ty, nullptr);
   EXPECT_EQ(ptr_ty->storage_class(), ast::StorageClass::kInput);
-  EXPECT_TRUE(ptr_ty->type()->Is<sem::Pointer>());
+  EXPECT_TRUE(ptr_ty->type()->Is<ast::Pointer>());
 
-  auto* ptr_ptr_ty = ptr_ty->type()->As<sem::Pointer>();
+  auto* ptr_ptr_ty = ptr_ty->type()->As<ast::Pointer>();
   EXPECT_NE(ptr_ptr_ty, nullptr);
   EXPECT_EQ(ptr_ptr_ty->storage_class(), ast::StorageClass::kOutput);
-  EXPECT_TRUE(ptr_ptr_ty->type()->Is<sem::F32>());
+  EXPECT_TRUE(ptr_ptr_ty->type()->Is<ast::F32>());
 
   EXPECT_TRUE(p->error().empty());
 }
@@ -815,7 +815,7 @@ TEST_F(SpvParserTest, ConvertType_Sampler_PretendVoid) {
   EXPECT_TRUE(p->BuildInternalModule());
 
   auto* type = p->ConvertType(1);
-  EXPECT_TRUE(type->Is<sem::Void>());
+  EXPECT_TRUE(type->Is<ast::Void>());
   EXPECT_TRUE(p->error().empty());
 }
 
@@ -828,7 +828,7 @@ TEST_F(SpvParserTest, ConvertType_Image_PretendVoid) {
   EXPECT_TRUE(p->BuildInternalModule());
 
   auto* type = p->ConvertType(1);
-  EXPECT_TRUE(type->Is<sem::Void>());
+  EXPECT_TRUE(type->Is<ast::Void>());
   EXPECT_TRUE(p->error().empty());
 }
 
@@ -841,7 +841,7 @@ TEST_F(SpvParserTest, ConvertType_SampledImage_PretendVoid) {
   EXPECT_TRUE(p->BuildInternalModule());
 
   auto* type = p->ConvertType(1);
-  EXPECT_TRUE(type->Is<sem::Void>());
+  EXPECT_TRUE(type->Is<ast::Void>());
   EXPECT_TRUE(p->error().empty());
 }
 
