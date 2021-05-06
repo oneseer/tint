@@ -16,6 +16,29 @@
       "message": "Probably not the right place for this. I need this visible from both the parser_impl.cc and function.cc.",
       "revId": "91c24a04fde096141ed38027a329bb8736a1b4d6",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8881aa4_2beef76f",
+        "filename": "src/reader/spirv/parser_impl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-05-06T17:54:55Z",
+      "side": 1,
+      "message": "The strings returned by type_name() are unique, regardless of fundamental type, so we don\u0027t need the TypeInfo() check.",
+      "range": {
+        "startLine": 59,
+        "startChar": 9,
+        "endLine": 59,
+        "endChar": 47
+      },
+      "revId": "91c24a04fde096141ed38027a329bb8736a1b4d6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
