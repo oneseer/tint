@@ -857,6 +857,21 @@ bool Resolver::ValidateEntryPoint(const ast::Function* func,
           }
         }
 
+        // Check that all user defined attributes are numeric scalars, vectors
+        // of numeric scalars, or structs.
+        // validate_entry_point_decorations tests for struct within struct, so
+        // only need to test if the type is a struct here.
+        if (!pipeline_io_attribute->Is<ast::BuiltinDecoration>()) {
+          auto* c = Canonical(ty);
+          if (!c->is_numeric_scalar_or_vector() && !c->Is<sem::StructType>()) {
+            diagnostics_.add_error(
+                "User defined entry point IO types must be a numeric scalar, a "
+                "numeric vector, or a structure",
+                source);
+            return false;
+          }
+        }
+
         return true;
       };
 
