@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcd12fc9_f1577268",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-05-06T08:47:32Z",
+      "side": 1,
+      "message": "Looks great! Just a few nits, some on my own suggested code.",
+      "revId": "d16db2d4bb14c7f2ecf0fb0f2fde1fb3b9af4e26",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ddf57ded_4d17bec2",
+        "filename": "fuzzers/tint_common_fuzzer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-05-06T08:47:32Z",
+      "side": 1,
+      "message": "Looking at this again, I think its safer if this were `if (failed_ || size_ \u003c count)`.\nIf read() fails, size_ and count will both be zero, and data_ will point to one-past-the-end of the array. and you might be in UB territory when it comes to the std::string constructor.\n\nSame concerns for std::vector and memcpy below.",
+      "range": {
+        "startLine": 80,
+        "startChar": 6,
+        "endLine": 80,
+        "endChar": 19
+      },
+      "revId": "d16db2d4bb14c7f2ecf0fb0f2fde1fb3b9af4e26",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f3a063c_20ce623e",
+        "filename": "fuzzers/tint_common_fuzzer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-05-06T08:47:32Z",
+      "side": 1,
+      "message": "Nice!",
+      "range": {
+        "startLine": 104,
+        "startChar": 0,
+        "endLine": 116,
+        "endChar": 1
+      },
+      "revId": "d16db2d4bb14c7f2ecf0fb0f2fde1fb3b9af4e26",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a8b931e_a3106980",
+        "filename": "fuzzers/tint_common_fuzzer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-05-06T08:47:32Z",
+      "side": 1,
+      "message": "nit: mark_failed() ?",
+      "range": {
+        "startLine": 131,
+        "startChar": 4,
+        "endLine": 132,
+        "endChar": 19
+      },
+      "revId": "d16db2d4bb14c7f2ecf0fb0f2fde1fb3b9af4e26",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7614a662_d92c7fae",
+        "filename": "fuzzers/tint_common_fuzzer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-05-06T08:47:32Z",
+      "side": 1,
+      "message": "nit: Could probably be uint8_t to give the fuzzer some chance of group / binding overlap.",
+      "range": {
+        "startLine": 142,
+        "startChar": 4,
+        "endLine": 142,
+        "endChar": 12
+      },
+      "revId": "d16db2d4bb14c7f2ecf0fb0f2fde1fb3b9af4e26",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "406488c4_589b3867",
+        "filename": "fuzzers/tint_common_fuzzer.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-05-06T08:47:32Z",
+      "side": 1,
+      "message": "nit: It\u0027s a little bit odd to have these template methods non-inline. By defining them in the .cc file, you\u0027re only able to use them in that single .cc file. Attempting to use them in any other .cc will result in a compilation failure as the compilation unit will not see the definition.",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 0
+      },
+      "revId": "d16db2d4bb14c7f2ecf0fb0f2fde1fb3b9af4e26",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d79edd50_b1700c7f",
+        "filename": "src/transform/vertex_pulling.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-05-06T08:47:32Z",
+      "side": 1,
+      "message": "Seems very likely to go out of sync.\nWhat about adding a `kLastEntry \u003d \u003clast-enum-entry\u003e` to the end of the enums and use that + 1?\nAs they\u0027ll have the same value as another entry, I don\u0027t think that would trigger the compiler warnings about switch statements not having a case for all entries.",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 38
+      },
+      "revId": "d16db2d4bb14c7f2ecf0fb0f2fde1fb3b9af4e26",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
