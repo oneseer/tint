@@ -68,6 +68,24 @@
       "parentUuid": "8d359584_92651199",
       "revId": "3edf6f124263701f4a7d553c5fd88163a08a998c",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c92506b4_715aca9e",
+        "filename": "src/reader/spirv/parser_impl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-06T21:09:01Z",
+      "side": 1,
+      "message": "Ah, so that\u0027s what that PR was.  I didn\u0027t look into it because it\u0027s WIP.\n\nSGTM to consider separately.",
+      "parentUuid": "2d642236_29e39b5d",
+      "revId": "3edf6f124263701f4a7d553c5fd88163a08a998c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
