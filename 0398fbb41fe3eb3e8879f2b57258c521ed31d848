@@ -33,6 +33,24 @@
       "message": "Check the directory that\u0027s actually used down below.\n\nThis is better than what exists now.\nBut I\u0027m finding usability is a bit weird.  In my usage pattern I\u0027m in a far off directory under another tree and it\u0027s awkward to specify the dir relative to the script directory.  I\u0027d actually prefer to remove the dependence on it being a relative dir, for this subdir case.\n\nWhat do you think?",
       "revId": "0398fbb41fe3eb3e8879f2b57258c521ed31d848",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0ecc096_9d088967",
+        "filename": "test/test-all.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-05-06T18:24:38Z",
+      "side": 1,
+      "message": "Why not rework this so that it will default-scan \u0027\u003ctint\u003e/test/\u0027, otherwise it\u0027ll *only* scan the explicit, absolute directory passed as a command line arg?",
+      "parentUuid": "25aead38_5a3fb3ef",
+      "revId": "0398fbb41fe3eb3e8879f2b57258c521ed31d848",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
