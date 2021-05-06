@@ -51,6 +51,24 @@
       "parentUuid": "25aead38_5a3fb3ef",
       "revId": "0398fbb41fe3eb3e8879f2b57258c521ed31d848",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f72395a2_1646ff59",
+        "filename": "test/test-all.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-06T19:36:28Z",
+      "side": 1,
+      "message": "Yes, much better.\nDone that.",
+      "parentUuid": "c0ecc096_9d088967",
+      "revId": "0398fbb41fe3eb3e8879f2b57258c521ed31d848",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
