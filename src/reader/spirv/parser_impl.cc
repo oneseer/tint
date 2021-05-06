@@ -229,14 +229,6 @@ bool AssumesResultSignednessMatchesFirstOperand(GLSLstd450 extended_opcode) {
   return false;
 }
 
-// Forwards UnwrapIfNeeded to both the ast and sem types of the TypePair
-// @param tp the type pair
-// @returns the unwrapped type pair
-typ::Type UnwrapIfNeeded(typ::Type tp) {
-  return typ::Type{tp.ast ? tp.ast->UnwrapIfNeeded() : nullptr,
-                   tp.sem ? tp.sem->UnwrapIfNeeded() : nullptr};
-}
-
 }  // namespace
 
 TypedExpression::TypedExpression() = default;
@@ -245,7 +237,7 @@ TypedExpression::TypedExpression(const TypedExpression&) = default;
 
 TypedExpression& TypedExpression::operator=(const TypedExpression&) = default;
 
-TypedExpression::TypedExpression(typ::Type type_in, ast::Expression* expr_in)
+TypedExpression::TypedExpression(const Type* type_in, ast::Expression* expr_in)
     : type(type_in), expr(expr_in) {}
 
 ParserImpl::ParserImpl(const std::vector<uint32_t>& spv_binary)
@@ -310,7 +302,7 @@ Program ParserImpl::program() {
   return tint::Program(std::move(builder_));
 }
 
-typ::Type ParserImpl::ConvertType(uint32_t type_id) {
+const Type* ParserImpl::ConvertType(uint32_t type_id) {
   if (!success_) {
     return nullptr;
   }
@@ -327,18 +319,18 @@ typ::Type ParserImpl::ConvertType(uint32_t type_id) {
   }
 
   auto maybe_generate_alias = [this, type_id,
-                               spirv_type](typ::Type type) -> typ::Type {
-    if (type.ast != nullptr) {
+                               spirv_type](const Type* type) -> const Type* {
+    if (type != nullptr) {
       return MaybeGenerateAlias(type_id, spirv_type, type);
     }
-    return {};
+    return type;
   };
 
   switch (spirv_type->kind()) {
     case spvtools::opt::analysis::Type::kVoid:
-      return maybe_generate_alias(builder_.ty.void_());
+      return maybe_generate_alias(ty_.Void());
     case spvtools::opt::analysis::Type::kBool:
-      return maybe_generate_alias(builder_.ty.bool_());
+      return maybe_generate_alias(ty_.Bool());
     case spvtools::opt::analysis::Type::kInteger:
       return maybe_generate_alias(ConvertType(spirv_type->AsInteger()));
     case spvtools::opt::analysis::Type::kFloat:
@@ -367,14 +359,14 @@ typ::Type ParserImpl::ConvertType(uint32_t type_id) {
     case spvtools::opt::analysis::Type::kImage:
       // Fake it for sampler and texture types.  These are handled in an
       // entirely different way.
-      return maybe_generate_alias(builder_.ty.void_());
+      return maybe_generate_alias(ty_.Void());
     default:
       break;
   }
 
   Fail() << "unknown SPIR-V type with ID " << type_id << ": "
          << def_use_mgr_->GetDef(type_id)->PrettyPrint();
-  return nullptr;
+  return {};
 }
 
 DecorationList ParserImpl::GetDecorationsFor(uint32_t id) const {
@@ -779,66 +771,66 @@ bool ParserImpl::RegisterEntryPoints() {
   return success_;
 }
 
-typ::Type ParserImpl::ConvertType(
+const Type* ParserImpl::ConvertType(
     const spvtools::opt::analysis::Integer* int_ty) {
   if (int_ty->width() == 32) {
-    return int_ty->IsSigned() ? typ::Type{builder_.ty.i32()}
-                              : typ::Type{builder_.ty.u32()};
+    return int_ty->IsSigned() ? static_cast<const Type*>(ty_.I32())
+                              : static_cast<const Type*>(ty_.U32());
   }
   Fail() << "unhandled integer width: " << int_ty->width();
   return nullptr;
 }
 
-typ::Type ParserImpl::ConvertType(
+const Type* ParserImpl::ConvertType(
     const spvtools::opt::analysis::Float* float_ty) {
   if (float_ty->width() == 32) {
-    return builder_.ty.f32();
+    return ty_.F32();
   }
   Fail() << "unhandled float width: " << float_ty->width();
   return nullptr;
 }
 
-typ::Type ParserImpl::ConvertType(
+const Type* ParserImpl::ConvertType(
     const spvtools::opt::analysis::Vector* vec_ty) {
   const auto num_elem = vec_ty->element_count();
-  auto ast_elem_ty = ConvertType(type_mgr_->GetId(vec_ty->element_type()));
-  if (ast_elem_ty.ast == nullptr) {
-    return nullptr;
+  auto* ast_elem_ty = ConvertType(type_mgr_->GetId(vec_ty->element_type()));
+  if (!ast_elem_ty) {
+    return ast_elem_ty;
   }
-  return builder_.ty.vec(ast_elem_ty, num_elem);
+  return ty_.Vector(ast_elem_ty, num_elem);
 }
 
-typ::Type ParserImpl::ConvertType(
+const Type* ParserImpl::ConvertType(
     const spvtools::opt::analysis::Matrix* mat_ty) {
   const auto* vec_ty = mat_ty->element_type()->AsVector();
   const auto* scalar_ty = vec_ty->element_type();
   const auto num_rows = vec_ty->element_count();
   const auto num_columns = mat_ty->element_count();
-  auto ast_scalar_ty = ConvertType(type_mgr_->GetId(scalar_ty));
-  if (ast_scalar_ty.ast == nullptr) {
+  auto* ast_scalar_ty = ConvertType(type_mgr_->GetId(scalar_ty));
+  if (!ast_scalar_ty) {
     return nullptr;
   }
-  return builder_.ty.mat(ast_scalar_ty, num_columns, num_rows);
+  return ty_.Matrix(ast_scalar_ty, num_columns, num_rows);
 }
 
-typ::Type ParserImpl::ConvertType(
+const Type* ParserImpl::ConvertType(
     const spvtools::opt::analysis::RuntimeArray* rtarr_ty) {
   auto ast_elem_ty = ConvertType(type_mgr_->GetId(rtarr_ty->element_type()));
-  if (ast_elem_ty.ast == nullptr) {
+  if (!ast_elem_ty) {
     return nullptr;
   }
-  ast::DecorationList decorations;
-  if (!ParseArrayDecorations(rtarr_ty, &decorations)) {
+  uint32_t array_stride = 0;
+  if (!ParseArrayDecorations(rtarr_ty, &array_stride)) {
     return nullptr;
   }
-  return builder_.ty.array(ast_elem_ty, 0, std::move(decorations));
+  return ty_.Array(ast_elem_ty, 0, array_stride);
 }
 
-typ::Type ParserImpl::ConvertType(
+const Type* ParserImpl::ConvertType(
     const spvtools::opt::analysis::Array* arr_ty) {
   const auto elem_type_id = type_mgr_->GetId(arr_ty->element_type());
   auto ast_elem_ty = ConvertType(elem_type_id);
-  if (ast_elem_ty.ast == nullptr) {
+  if (!ast_elem_ty) {
     return nullptr;
   }
   const auto& length_info = arr_ty->length_info();
@@ -868,21 +860,19 @@ typ::Type ParserImpl::ConvertType(
            << num_elem;
     return nullptr;
   }
-  ast::DecorationList decorations;
-  if (!ParseArrayDecorations(arr_ty, &decorations)) {
+  uint32_t array_stride = 0;
+  if (!ParseArrayDecorations(arr_ty, &array_stride)) {
     return nullptr;
   }
-
   if (remap_buffer_block_type_.count(elem_type_id)) {
     remap_buffer_block_type_.insert(type_mgr_->GetId(arr_ty));
   }
-  return builder_.ty.array(ast_elem_ty, static_cast<uint32_t>(num_elem),
-                           std::move(decorations));
+  return ty_.Array(ast_elem_ty, static_cast<uint32_t>(num_elem), array_stride);
 }
 
 bool ParserImpl::ParseArrayDecorations(
     const spvtools::opt::analysis::Type* spv_type,
-    ast::DecorationList* decorations) {
+    uint32_t* array_stride) {
   bool has_array_stride = false;
   const auto type_id = type_mgr_->GetId(spv_type);
   for (auto& decoration : this->GetDecorationsFor(type_id)) {
@@ -897,7 +887,7 @@ bool ParserImpl::ParseArrayDecorations(
                       << ": multiple ArrayStride decorations";
       }
       has_array_stride = true;
-      decorations->push_back(create<ast::StrideDecoration>(Source{}, stride));
+      *array_stride = stride;
     } else {
       return Fail() << "invalid array type ID " << type_id
                     << ": unknown decoration "
@@ -909,7 +899,7 @@ bool ParserImpl::ParseArrayDecorations(
   return true;
 }
 
-typ::Type ParserImpl::ConvertType(
+const Type* ParserImpl::ConvertType(
     uint32_t type_id,
     const spvtools::opt::analysis::Struct* struct_ty) {
   // Compute the struct decoration.
@@ -935,15 +925,18 @@ typ::Type ParserImpl::ConvertType(
   // Compute members
   ast::StructMemberList ast_members;
   const auto members = struct_ty->element_types();
+  TypeList ast_member_types;
   unsigned num_non_writable_members = 0;
   for (uint32_t member_index = 0; member_index < members.size();
        ++member_index) {
     const auto member_type_id = type_mgr_->GetId(members[member_index]);
     auto ast_member_ty = ConvertType(member_type_id);
-    if (ast_member_ty.ast == nullptr) {
+    if (!ast_member_ty) {
       // Already emitted diagnostics.
       return nullptr;
     }
+
+    ast_member_types.emplace_back(ast_member_ty);
 
     // Scan member for built-in decorations. Some vertex built-ins are handled
     // specially, and should not generate a structure member.
@@ -1008,8 +1001,8 @@ typ::Type ParserImpl::ConvertType(
     }
     const auto member_name = namer_.GetMemberName(type_id, member_index);
     auto* ast_struct_member = create<ast::StructMember>(
-        Source{}, builder_.Symbols().Register(member_name), ast_member_ty,
-        std::move(ast_member_decorations));
+        Source{}, builder_.Symbols().Register(member_name),
+        ast_member_ty->Build(builder_), std::move(ast_member_decorations));
     ast_members.push_back(ast_struct_member);
   }
 
@@ -1035,8 +1028,8 @@ typ::Type ParserImpl::ConvertType(
   if (num_non_writable_members == members.size()) {
     read_only_struct_types_.insert(result.ast->name());
   }
-  AddConstructedType(sym, result);
-  return result;
+  AddConstructedType(sym, ast_struct);
+  return ty_.Struct(sym, std::move(ast_member_types));
 }
 
 void ParserImpl::AddConstructedType(Symbol name, ast::NamedType* type) {
@@ -1046,8 +1039,8 @@ void ParserImpl::AddConstructedType(Symbol name, ast::NamedType* type) {
   }
 }
 
-typ::Type ParserImpl::ConvertType(uint32_t type_id,
-                                  const spvtools::opt::analysis::Pointer*) {
+const Type* ParserImpl::ConvertType(uint32_t type_id,
+                                    const spvtools::opt::analysis::Pointer*) {
   const auto* inst = def_use_mgr_->GetDef(type_id);
   const auto pointee_type_id = inst->GetSingleWordInOperand(1);
   const auto storage_class = SpvStorageClass(inst->GetSingleWordInOperand(0));
@@ -1058,7 +1051,7 @@ typ::Type ParserImpl::ConvertType(uint32_t type_id,
     return nullptr;
   }
   auto ast_elem_ty = ConvertType(pointee_type_id);
-  if (ast_elem_ty.ast == nullptr) {
+  if (!ast_elem_ty) {
     Fail() << "SPIR-V pointer type with ID " << type_id
            << " has invalid pointee type " << pointee_type_id;
     return nullptr;
@@ -1086,8 +1079,7 @@ typ::Type ParserImpl::ConvertType(uint32_t type_id,
     }
   }
 
-  ast_elem_ty = builder_.ty.MaybeCreateTypename(ast_elem_ty);
-  return builder_.ty.pointer(ast_elem_ty, ast_storage_class);
+  return ty_.Pointer(ast_elem_ty, ast_storage_class);
 }
 
 bool ParserImpl::RegisterTypes() {
@@ -1120,7 +1112,7 @@ bool ParserImpl::EmitScalarSpecConstants() {
   // that is OpSpecConstantTrue, OpSpecConstantFalse, or OpSpecConstant.
   for (auto& inst : module_->types_values()) {
     // These will be populated for a valid scalar spec constant.
-    typ::Type ast_type;
+    const Type* ast_type = nullptr;
     ast::ScalarConstructorExpression* ast_expr = nullptr;
 
     switch (inst.opcode()) {
@@ -1135,15 +1127,15 @@ bool ParserImpl::EmitScalarSpecConstants() {
       case SpvOpSpecConstant: {
         ast_type = ConvertType(inst.type_id());
         const uint32_t literal_value = inst.GetSingleWordInOperand(0);
-        if (ast_type.ast->Is<ast::I32>()) {
+        if (ast_type->Is<I32>()) {
           ast_expr = create<ast::ScalarConstructorExpression>(
               Source{}, create<ast::SintLiteral>(
                             Source{}, static_cast<int32_t>(literal_value)));
-        } else if (ast_type.ast->Is<ast::U32>()) {
+        } else if (ast_type->Is<U32>()) {
           ast_expr = create<ast::ScalarConstructorExpression>(
               Source{}, create<ast::UintLiteral>(
                             Source{}, static_cast<uint32_t>(literal_value)));
-        } else if (ast_type.ast->Is<ast::F32>()) {
+        } else if (ast_type->Is<F32>()) {
           float float_value;
           // Copy the bits so we can read them as a float.
           std::memcpy(&float_value, &literal_value, sizeof(float_value));
@@ -1179,12 +1171,12 @@ bool ParserImpl::EmitScalarSpecConstants() {
   return success_;
 }
 
-typ::Type ParserImpl::MaybeGenerateAlias(
+const Type* ParserImpl::MaybeGenerateAlias(
     uint32_t type_id,
     const spvtools::opt::analysis::Type* type,
-    typ::Type ast_type) {
+    const Type* ast_type) {
   if (!success_) {
-    return {};
+    return nullptr;
   }
 
   // We only care about arrays, and runtime arrays.
@@ -1205,19 +1197,20 @@ typ::Type ParserImpl::MaybeGenerateAlias(
       // Ignore constants, and any other types.
       return ast_type;
   }
-  auto ast_underlying_type = ast_type;
-  if (ast_underlying_type.ast == nullptr) {
+  auto ast_underlying_type = std::move(ast_type);
+  if (!ast_underlying_type) {
     Fail() << "internal error: no type registered for SPIR-V ID: " << type_id;
-    return {};
+    return nullptr;
   }
   const auto name = namer_.GetName(type_id);
   const auto sym = builder_.Symbols().Register(name);
-  auto ast_alias_type = builder_.ty.alias(sym, ast_underlying_type);
+  auto ast_alias_type =
+      builder_.ty.alias(sym, ast_underlying_type->Build(builder_));
 
   // Record this new alias as the AST type for this SPIR-V ID.
   AddConstructedType(sym, ast_alias_type);
 
-  return ast_alias_type;
+  return ty_.Alias(sym, ast_underlying_type);
 }
 
 bool ParserImpl::EmitModuleScopeVariables() {
@@ -1258,7 +1251,7 @@ bool ParserImpl::EmitModuleScopeVariables() {
     if (!success_) {
       return false;
     }
-    typ::Type ast_type;
+    const Type* ast_type = nullptr;
     if (spirv_storage_class == SpvStorageClassUniformConstant) {
       // These are opaque handles: samplers or textures
       ast_type = GetTypeForHandleVar(var);
@@ -1267,19 +1260,19 @@ bool ParserImpl::EmitModuleScopeVariables() {
       }
     } else {
       ast_type = ConvertType(type_id);
-      if (ast_type.ast == nullptr) {
+      if (!ast_type) {
         return Fail() << "internal error: failed to register Tint AST type for "
                          "SPIR-V type with ID: "
                       << var.type_id();
       }
-      if (!ast_type.ast->Is<ast::Pointer>()) {
+      if (!ast_type->Is<Pointer>()) {
         return Fail() << "variable with ID " << var.result_id()
                       << " has non-pointer type " << var.type_id();
       }
     }
 
-    auto ast_store_type = typ::Call_type(typ::As<typ::Pointer>(ast_type));
-    auto ast_storage_class = ast_type.ast->As<ast::Pointer>()->storage_class();
+    auto ast_store_type = ast_type->As<Pointer>()->type;
+    auto ast_storage_class = ast_type->As<Pointer>()->storage_class;
     ast::Expression* ast_constructor = nullptr;
     if (var.NumInOperands() > 1) {
       // SPIR-V initializers are always constants.
@@ -1342,25 +1335,25 @@ const spvtools::opt::analysis::IntConstant* ParserImpl::GetArraySize(
 
 ast::Variable* ParserImpl::MakeVariable(uint32_t id,
                                         ast::StorageClass sc,
-                                        typ::Type type,
+                                        const Type* type,
                                         bool is_const,
                                         ast::Expression* constructor,
                                         ast::DecorationList decorations) {
-  if (type.ast == nullptr) {
+  if (!type) {
     Fail() << "internal error: can't make ast::Variable for null type";
     return nullptr;
   }
 
   if (sc == ast::StorageClass::kStorage) {
     bool read_only = false;
-    if (auto* tn = type.ast->As<ast::TypeName>()) {
-      read_only = read_only_struct_types_.count(tn->name()) > 0;
+    if (auto* tn = type->As<Named>()) {
+      read_only = read_only_struct_types_.count(tn->name) > 0;
     }
 
     // Apply the access(read) or access(read_write) modifier.
     auto access = read_only ? ast::AccessControl::kReadOnly
                             : ast::AccessControl::kReadWrite;
-    type = builder_.ty.access(access, type);
+    type = ty_.AccessControl(type, access);
   }
 
   for (auto& deco : GetDecorationsFor(id)) {
@@ -1402,7 +1395,7 @@ ast::Variable* ParserImpl::MakeVariable(uint32_t id,
                       "SampleMask must be an array of 1 element.";
           }
           special_builtins_[id] = spv_builtin;
-          type = builder_.ty.u32();
+          type = ty_.U32();
           break;
         }
         default:
@@ -1445,8 +1438,8 @@ ast::Variable* ParserImpl::MakeVariable(uint32_t id,
 
   std::string name = namer_.Name(id);
   return create<ast::Variable>(Source{}, builder_.Symbols().Register(name), sc,
-                               builder_.ty.MaybeCreateTypename(type), is_const,
-                               constructor, decorations);
+                               type->Build(builder_), is_const, constructor,
+                               decorations);
 }
 
 TypedExpression ParserImpl::MakeConstantExpression(uint32_t id) {
@@ -1459,7 +1452,7 @@ TypedExpression ParserImpl::MakeConstantExpression(uint32_t id) {
     return {};
   }
   auto original_ast_type = ConvertType(inst->type_id());
-  if (original_ast_type.ast == nullptr) {
+  if (!original_ast_type) {
     return {};
   }
 
@@ -1476,33 +1469,33 @@ TypedExpression ParserImpl::MakeConstantExpression(uint32_t id) {
   }
 
   auto source = GetSourceForInst(inst);
-  auto ast_type = UnwrapIfNeeded(original_ast_type);
+  auto ast_type = original_ast_type->UnwrapIfNeeded();
 
   // TODO(dneto): Note: NullConstant for int, uint, float map to a regular 0.
   // So canonicalization should map that way too.
   // Currently "null<type>" is missing from the WGSL parser.
   // See https://bugs.chromium.org/p/tint/issues/detail?id=34
-  if (ast_type.ast->Is<ast::U32>()) {
-    return {ast_type, create<ast::ScalarConstructorExpression>(
-                          Source{}, create<ast::UintLiteral>(
-                                        source, spirv_const->GetU32()))};
+  if (ast_type->Is<U32>()) {
+    return {ty_.U32(), create<ast::ScalarConstructorExpression>(
+                           Source{}, create<ast::UintLiteral>(
+                                         source, spirv_const->GetU32()))};
   }
-  if (ast_type.ast->Is<ast::I32>()) {
-    return {ast_type, create<ast::ScalarConstructorExpression>(
-                          Source{}, create<ast::SintLiteral>(
-                                        source, spirv_const->GetS32()))};
+  if (ast_type->Is<I32>()) {
+    return {ty_.I32(), create<ast::ScalarConstructorExpression>(
+                           Source{}, create<ast::SintLiteral>(
+                                         source, spirv_const->GetS32()))};
   }
-  if (ast_type.ast->Is<ast::F32>()) {
-    return {ast_type, create<ast::ScalarConstructorExpression>(
-                          Source{}, create<ast::FloatLiteral>(
-                                        source, spirv_const->GetFloat()))};
+  if (ast_type->Is<F32>()) {
+    return {ty_.F32(), create<ast::ScalarConstructorExpression>(
+                           Source{}, create<ast::FloatLiteral>(
+                                         source, spirv_const->GetFloat()))};
   }
-  if (ast_type.ast->Is<ast::Bool>()) {
+  if (ast_type->Is<Bool>()) {
     const bool value = spirv_const->AsNullConstant()
                            ? false
                            : spirv_const->AsBoolConstant()->value();
-    return {ast_type, create<ast::ScalarConstructorExpression>(
-                          Source{}, create<ast::BoolLiteral>(source, value))};
+    return {ty_.Bool(), create<ast::ScalarConstructorExpression>(
+                            Source{}, create<ast::BoolLiteral>(source, value))};
   }
   auto* spirv_composite_const = spirv_const->AsCompositeConstant();
   if (spirv_composite_const != nullptr) {
@@ -1527,10 +1520,9 @@ TypedExpression ParserImpl::MakeConstantExpression(uint32_t id) {
       }
       ast_components.emplace_back(ast_component.expr);
     }
-    return {original_ast_type,
-            create<ast::TypeConstructorExpression>(
-                Source{}, builder_.ty.MaybeCreateTypename(original_ast_type),
-                std::move(ast_components))};
+    return {original_ast_type, create<ast::TypeConstructorExpression>(
+                                   Source{}, original_ast_type->Build(builder_),
+                                   std::move(ast_components))};
   }
   auto* spirv_null_const = spirv_const->AsNullConstant();
   if (spirv_null_const != nullptr) {
@@ -1541,7 +1533,7 @@ TypedExpression ParserImpl::MakeConstantExpression(uint32_t id) {
   return {};
 }
 
-ast::Expression* ParserImpl::MakeNullValue(ast::Type* type) {
+ast::Expression* ParserImpl::MakeNullValue(const Type* type) {
   // TODO(dneto): Use the no-operands constructor syntax when it becomes
   // available in Tint.
   // https://github.com/gpuweb/gpuweb/issues/685
@@ -1553,95 +1545,91 @@ ast::Expression* ParserImpl::MakeNullValue(ast::Type* type) {
   }
 
   auto* original_type = type;
-  type = UnwrapIfNeeded(type);
+  type = type->UnwrapIfNeeded();
 
-  if (type->Is<ast::Bool>()) {
+  if (type->Is<Bool>()) {
     return create<ast::ScalarConstructorExpression>(
         Source{}, create<ast::BoolLiteral>(Source{}, false));
   }
-  if (type->Is<ast::U32>()) {
+  if (type->Is<U32>()) {
     return create<ast::ScalarConstructorExpression>(
         Source{}, create<ast::UintLiteral>(Source{}, 0u));
   }
-  if (type->Is<ast::I32>()) {
+  if (type->Is<I32>()) {
     return create<ast::ScalarConstructorExpression>(
         Source{}, create<ast::SintLiteral>(Source{}, 0));
   }
-  if (type->Is<ast::F32>()) {
+  if (type->Is<F32>()) {
     return create<ast::ScalarConstructorExpression>(
         Source{}, create<ast::FloatLiteral>(Source{}, 0.0f));
   }
-  if (type->Is<ast::TypeName>()) {
+  if (type->Is<Alias>()) {
     // TODO(amaiorano): No type constructor for TypeName (yet?)
     ast::ExpressionList ast_components;
-    return create<ast::TypeConstructorExpression>(Source{}, original_type,
-                                                  std::move(ast_components));
+    return create<ast::TypeConstructorExpression>(
+        Source{}, original_type->Build(builder_), std::move(ast_components));
   }
-  if (auto* vec_ty = type->As<ast::Vector>()) {
+  if (auto* vec_ty = type->As<Vector>()) {
     ast::ExpressionList ast_components;
-    for (size_t i = 0; i < vec_ty->size(); ++i) {
-      ast_components.emplace_back(MakeNullValue(vec_ty->type()));
+    for (size_t i = 0; i < vec_ty->size; ++i) {
+      ast_components.emplace_back(MakeNullValue(vec_ty->type));
     }
     return create<ast::TypeConstructorExpression>(
-        Source{}, builder_.ty.MaybeCreateTypename(type),
-        std::move(ast_components));
+        Source{}, type->Build(builder_), std::move(ast_components));
   }
-  if (auto* mat_ty = type->As<ast::Matrix>()) {
+  if (auto* mat_ty = type->As<Matrix>()) {
     // Matrix components are columns
-    auto column_ty = builder_.ty.vec(mat_ty->type(), mat_ty->rows());
+    auto* column_ty = ty_.Vector(mat_ty->type, mat_ty->rows);
     ast::ExpressionList ast_components;
-    for (size_t i = 0; i < mat_ty->columns(); ++i) {
+    for (size_t i = 0; i < mat_ty->columns; ++i) {
       ast_components.emplace_back(MakeNullValue(column_ty));
     }
     return create<ast::TypeConstructorExpression>(
-        Source{}, builder_.ty.MaybeCreateTypename(type),
-        std::move(ast_components));
+        Source{}, type->Build(builder_), std::move(ast_components));
   }
-  if (auto* arr_ty = type->As<ast::Array>()) {
+  if (auto* arr_ty = type->As<Array>()) {
     ast::ExpressionList ast_components;
-    for (size_t i = 0; i < arr_ty->size(); ++i) {
-      ast_components.emplace_back(MakeNullValue(arr_ty->type()));
+    for (size_t i = 0; i < arr_ty->size; ++i) {
+      ast_components.emplace_back(MakeNullValue(arr_ty->type));
     }
     return create<ast::TypeConstructorExpression>(
-        Source{}, builder_.ty.MaybeCreateTypename(original_type),
-        std::move(ast_components));
+        Source{}, original_type->Build(builder_), std::move(ast_components));
   }
-  if (auto* struct_ty = type->As<ast::Struct>()) {
+  if (auto* struct_ty = type->As<Struct>()) {
     ast::ExpressionList ast_components;
-    for (auto* member : struct_ty->members()) {
-      ast_components.emplace_back(MakeNullValue(member->type()));
+    for (auto* member : struct_ty->members) {
+      ast_components.emplace_back(MakeNullValue(member));
     }
     return create<ast::TypeConstructorExpression>(
-        Source{}, builder_.ty.MaybeCreateTypename(original_type),
-        std::move(ast_components));
+        Source{}, original_type->Build(builder_), std::move(ast_components));
   }
-  Fail() << "can't make null value for type: " << type->type_name();
+  Fail() << "can't make null value for type: " << type->TypeInfo().name;
   return nullptr;
 }
 
-TypedExpression ParserImpl::MakeNullExpression(typ::Type type) {
+TypedExpression ParserImpl::MakeNullExpression(const Type* type) {
   return {type, MakeNullValue(type)};
 }
 
-typ::Type ParserImpl::UnsignedTypeFor(typ::Type type) {
-  if (type.ast->Is<ast::I32>()) {
-    return builder_.ty.u32();
+const Type* ParserImpl::UnsignedTypeFor(const Type* type) {
+  if (type->Is<I32>()) {
+    return ty_.U32();
   }
-  if (auto* v = type.ast->As<ast::Vector>()) {
-    if (v->type()->Is<ast::I32>()) {
-      return builder_.ty.vec(builder_.ty.u32(), v->size());
+  if (auto* v = type->As<Vector>()) {
+    if (v->type->Is<I32>()) {
+      return ty_.Vector(ty_.U32(), v->size);
     }
   }
   return {};
 }
 
-typ::Type ParserImpl::SignedTypeFor(typ::Type type) {
-  if (type.ast->Is<ast::U32>()) {
-    return builder_.ty.i32();
+const Type* ParserImpl::SignedTypeFor(const Type* type) {
+  if (type->Is<U32>()) {
+    return ty_.I32();
   }
-  if (auto* v = type.ast->As<ast::Vector>()) {
-    if (v->type()->Is<ast::U32>()) {
-      return builder_.ty.vec(builder_.ty.i32(), v->size());
+  if (auto* v = type->As<Vector>()) {
+    if (v->type->Is<U32>()) {
+      return ty_.Vector(ty_.I32(), v->size);
     }
   }
   return {};
@@ -1671,7 +1659,7 @@ TypedExpression ParserImpl::RectifyOperandSignedness(
     return {};
   }
   auto type = expr.type;
-  if (!type.ast) {
+  if (!type) {
     Fail() << "internal error: unmapped type for: " << builder_.str(expr.expr)
            << "\n";
     return {};
@@ -1680,13 +1668,14 @@ TypedExpression ParserImpl::RectifyOperandSignedness(
     if (auto unsigned_ty = UnsignedTypeFor(type)) {
       // Conversion is required.
       return {unsigned_ty,
-              create<ast::BitcastExpression>(Source{}, unsigned_ty, expr.expr)};
+              create<ast::BitcastExpression>(
+                  Source{}, unsigned_ty->Build(builder_), expr.expr)};
     }
   } else if (requires_signed) {
     if (auto signed_ty = SignedTypeFor(type)) {
       // Conversion is required.
-      return {signed_ty,
-              create<ast::BitcastExpression>(Source{}, signed_ty, expr.expr)};
+      return {signed_ty, create<ast::BitcastExpression>(
+                             Source{}, signed_ty->Build(builder_), expr.expr)};
     }
   }
   // We should not reach here.
@@ -1695,21 +1684,22 @@ TypedExpression ParserImpl::RectifyOperandSignedness(
 
 TypedExpression ParserImpl::RectifySecondOperandSignedness(
     const spvtools::opt::Instruction& inst,
-    typ::Type first_operand_type,
+    const Type* first_operand_type,
     TypedExpression&& second_operand_expr) {
   if ((first_operand_type != second_operand_expr.type) &&
       AssumesSecondOperandSignednessMatchesFirstOperand(inst.opcode())) {
     // Conversion is required.
     return {first_operand_type,
-            create<ast::BitcastExpression>(Source{}, first_operand_type,
+            create<ast::BitcastExpression>(Source{},
+                                           first_operand_type->Build(builder_),
                                            second_operand_expr.expr)};
   }
   // No conversion necessary.
   return std::move(second_operand_expr);
 }
 
-typ::Type ParserImpl::ForcedResultType(const spvtools::opt::Instruction& inst,
-                                       typ::Type first_operand_type) {
+const Type* ParserImpl::ForcedResultType(const spvtools::opt::Instruction& inst,
+                                         const Type* first_operand_type) {
   const auto opcode = inst.opcode();
   if (AssumesResultSignednessMatchesFirstOperand(opcode)) {
     return first_operand_type;
@@ -1724,51 +1714,47 @@ typ::Type ParserImpl::ForcedResultType(const spvtools::opt::Instruction& inst,
   return nullptr;
 }
 
-typ::Type ParserImpl::GetSignedIntMatchingShape(typ::Type other) {
-  if (other.ast == nullptr) {
+const Type* ParserImpl::GetSignedIntMatchingShape(const Type* other) {
+  if (!other) {
     Fail() << "no type provided";
   }
-  auto i32 = builder_.ty.i32();
-  if (other.ast->Is<ast::F32>() || other.ast->Is<ast::U32>() ||
-      other.ast->Is<ast::I32>()) {
-    return i32;
+  if (other->Is<F32>() || other->Is<U32>() || other->Is<I32>()) {
+    return ty_.I32();
   }
-  auto* vec_ty = other.ast->As<ast::Vector>();
-  if (vec_ty) {
-    return builder_.ty.vec(i32, vec_ty->size());
+  if (auto* vec_ty = other->As<Vector>()) {
+    return ty_.Vector(ty_.I32(), vec_ty->size);
   }
-  Fail() << "required numeric scalar or vector, but got " << other->type_name();
+  Fail() << "required numeric scalar or vector, but got "
+         << other->TypeInfo().name;
   return nullptr;
 }
 
-typ::Type ParserImpl::GetUnsignedIntMatchingShape(typ::Type other) {
-  if (other.ast == nullptr) {
+const Type* ParserImpl::GetUnsignedIntMatchingShape(const Type* other) {
+  if (!other) {
     Fail() << "no type provided";
     return nullptr;
   }
-  auto u32 = builder_.ty.u32();
-  if (other.ast->Is<ast::F32>() || other.ast->Is<ast::U32>() ||
-      other.ast->Is<ast::I32>()) {
-    return u32;
+  if (other->Is<F32>() || other->Is<U32>() || other->Is<I32>()) {
+    return ty_.U32();
   }
-  auto* vec_ty = other.ast->As<ast::Vector>();
-  if (vec_ty) {
-    return builder_.ty.vec(u32, vec_ty->size());
+  if (auto* vec_ty = other->As<Vector>()) {
+    return ty_.Vector(ty_.U32(), vec_ty->size);
   }
-  Fail() << "required numeric scalar or vector, but got " << other->type_name();
+  Fail() << "required numeric scalar or vector, but got "
+         << other->TypeInfo().name;
   return nullptr;
 }
 
 TypedExpression ParserImpl::RectifyForcedResultType(
     TypedExpression expr,
     const spvtools::opt::Instruction& inst,
-    typ::Type first_operand_type) {
+    const Type* first_operand_type) {
   auto forced_result_ty = ForcedResultType(inst, first_operand_type);
-  if ((forced_result_ty.ast == nullptr) || (forced_result_ty == expr.type)) {
+  if ((!forced_result_ty) || (forced_result_ty == expr.type)) {
     return expr;
   }
-  return {expr.type,
-          create<ast::BitcastExpression>(Source{}, expr.type, expr.expr)};
+  return {expr.type, create<ast::BitcastExpression>(
+                         Source{}, expr.type->Build(builder_), expr.expr)};
 }
 
 bool ParserImpl::EmitFunctions() {
@@ -1783,11 +1769,11 @@ bool ParserImpl::EmitFunctions() {
     auto id = f->result_id();
     auto it = function_to_ep_info_.find(id);
     if (it == function_to_ep_info_.end()) {
-      FunctionEmitter emitter(this, *f, nullptr);
+      FunctionEmitter emitter(this, &ty_, *f, nullptr);
       success_ = emitter.Emit();
     } else {
       for (const auto& ep : it->second) {
-        FunctionEmitter emitter(this, *f, &ep);
+        FunctionEmitter emitter(this, &ty_, *f, &ep);
         success_ = emitter.Emit();
         if (!success_) {
           return false;
@@ -1941,7 +1927,7 @@ ParserImpl::GetSpirvTypeForHandleMemoryObjectDeclaration(
   return raw_handle_type;
 }
 
-typ::Pointer ParserImpl::GetTypeForHandleVar(
+const Pointer* ParserImpl::GetTypeForHandleVar(
     const spvtools::opt::Instruction& var) {
   auto where = handle_type_.find(&var);
   if (where != handle_type_.end()) {
@@ -2025,11 +2011,11 @@ typ::Pointer ParserImpl::GetTypeForHandleVar(
   }
 
   // Construct the Tint handle type.
-  typ::Type ast_store_type;
+  const Type* ast_store_type = nullptr;
   if (usage.IsSampler()) {
-    ast_store_type = builder_.ty.sampler(
-        usage.IsComparisonSampler() ? ast::SamplerKind::kComparisonSampler
-                                    : ast::SamplerKind::kSampler);
+    ast_store_type = ty_.Sampler(usage.IsComparisonSampler()
+                                     ? ast::SamplerKind::kComparisonSampler
+                                     : ast::SamplerKind::kSampler);
   } else if (usage.IsTexture()) {
     const spvtools::opt::analysis::Image* image_type =
         type_mgr_->GetType(raw_handle_type->result_id())->AsImage();
@@ -2058,14 +2044,13 @@ typ::Pointer ParserImpl::GetTypeForHandleVar(
       // OpImage variable with an OpImage*Dref* instruction.  In WGSL we must
       // treat that as a depth texture.
       if (image_type->depth() || usage.IsDepthTexture()) {
-        ast_store_type = builder_.ty.depth_texture(dim);
+        ast_store_type = ty_.DepthTexture(dim);
       } else if (image_type->is_multisampled()) {
         // Multisampled textures are never depth textures.
         ast_store_type =
-            builder_.ty.multisampled_texture(dim, ast_sampled_component_type);
+            ty_.MultisampledTexture(dim, ast_sampled_component_type);
       } else {
-        ast_store_type =
-            builder_.ty.sampled_texture(dim, ast_sampled_component_type);
+        ast_store_type = ty_.SampledTexture(dim, ast_sampled_component_type);
       }
     } else {
       const auto access = usage.IsStorageReadTexture()
@@ -2076,7 +2061,7 @@ typ::Pointer ParserImpl::GetTypeForHandleVar(
         return nullptr;
       }
       ast_store_type =
-          builder_.ty.access(access, builder_.ty.storage_texture(dim, format));
+          ty_.AccessControl(ty_.StorageTexture(dim, format), access);
     }
   } else {
     Fail() << "unsupported: UniformConstant variable is not a recognized "
@@ -2087,13 +2072,13 @@ typ::Pointer ParserImpl::GetTypeForHandleVar(
 
   // Form the pointer type.
   auto result =
-      builder_.ty.pointer(ast_store_type, ast::StorageClass::kUniformConstant);
+      ty_.Pointer(ast_store_type, ast::StorageClass::kUniformConstant);
   // Remember it for later.
   handle_type_[&var] = result;
   return result;
 }
 
-typ::Type ParserImpl::GetComponentTypeForFormat(ast::ImageFormat format) {
+const Type* ParserImpl::GetComponentTypeForFormat(ast::ImageFormat format) {
   switch (format) {
     case ast::ImageFormat::kR8Uint:
     case ast::ImageFormat::kR16Uint:
@@ -2104,7 +2089,7 @@ typ::Type ParserImpl::GetComponentTypeForFormat(ast::ImageFormat format) {
     case ast::ImageFormat::kRg32Uint:
     case ast::ImageFormat::kRgba16Uint:
     case ast::ImageFormat::kRgba32Uint:
-      return builder_.ty.u32();
+      return ty_.U32();
 
     case ast::ImageFormat::kR8Sint:
     case ast::ImageFormat::kR16Sint:
@@ -2115,7 +2100,7 @@ typ::Type ParserImpl::GetComponentTypeForFormat(ast::ImageFormat format) {
     case ast::ImageFormat::kRg32Sint:
     case ast::ImageFormat::kRgba16Sint:
     case ast::ImageFormat::kRgba32Sint:
-      return builder_.ty.i32();
+      return ty_.I32();
 
     case ast::ImageFormat::kR8Unorm:
     case ast::ImageFormat::kRg8Unorm:
@@ -2134,7 +2119,7 @@ typ::Type ParserImpl::GetComponentTypeForFormat(ast::ImageFormat format) {
     case ast::ImageFormat::kRg32Float:
     case ast::ImageFormat::kRgba16Float:
     case ast::ImageFormat::kRgba32Float:
-      return builder_.ty.f32();
+      return ty_.F32();
     default:
       break;
   }
@@ -2142,7 +2127,7 @@ typ::Type ParserImpl::GetComponentTypeForFormat(ast::ImageFormat format) {
   return nullptr;
 }
 
-typ::Type ParserImpl::GetTexelTypeForFormat(ast::ImageFormat format) {
+const Type* ParserImpl::GetTexelTypeForFormat(ast::ImageFormat format) {
   auto component_type = GetComponentTypeForFormat(format);
   if (!component_type) {
     return nullptr;
@@ -2174,7 +2159,7 @@ typ::Type ParserImpl::GetTexelTypeForFormat(ast::ImageFormat format) {
     case ast::ImageFormat::kRg8Uint:
     case ast::ImageFormat::kRg8Unorm:
       // Two channels
-      return builder_.ty.vec(component_type, 2);
+      return ty_.Vector(component_type, 2);
 
     case ast::ImageFormat::kBgra8Unorm:
     case ast::ImageFormat::kBgra8UnormSrgb:
@@ -2191,7 +2176,7 @@ typ::Type ParserImpl::GetTexelTypeForFormat(ast::ImageFormat format) {
     case ast::ImageFormat::kRgba8Unorm:
     case ast::ImageFormat::kRgba8UnormSrgb:
       // Four channels
-      return builder_.ty.vec(component_type, 4);
+      return ty_.Vector(component_type, 4);
 
     default:
       break;
