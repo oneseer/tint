@@ -627,8 +627,11 @@ class ProgramBuilder {
     /// @return the tint AST type for a array of size `n` of type `T`
     typ::Array array(typ::Type subtype, uint32_t n, uint32_t stride) const {
       subtype = MaybeCreateTypename(subtype);
-      return array(subtype, n,
-                   {builder->create<ast::StrideDecoration>(stride)});
+      ast::DecorationList decos;
+      if (stride) {
+        decos.emplace_back(builder->create<ast::StrideDecoration>(stride));
+      }
+      return array(subtype, n, std::move(decos));
     }
 
     /// @param source the Source of the node
@@ -641,8 +644,11 @@ class ProgramBuilder {
                      uint32_t n,
                      uint32_t stride) const {
       subtype = MaybeCreateTypename(subtype);
-      return array(source, subtype, n,
-                   {builder->create<ast::StrideDecoration>(stride)});
+      ast::DecorationList decos;
+      if (stride) {
+        decos.emplace_back(builder->create<ast::StrideDecoration>(stride));
+      }
+      return array(source, subtype, n, std::move(decos));
     }
 
     /// @return the tint AST type for an array of size `N` of type `T`

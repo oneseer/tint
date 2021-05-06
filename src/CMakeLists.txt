@@ -364,6 +364,8 @@ if(${TINT_BUILD_SPV_READER})
     reader/spirv/function.h
     reader/spirv/namer.cc
     reader/spirv/namer.h
+    reader/spirv/parser_type.cc
+    reader/spirv/parser_type.h
     reader/spirv/parser.cc
     reader/spirv/parser.h
     reader/spirv/parser_impl.cc
