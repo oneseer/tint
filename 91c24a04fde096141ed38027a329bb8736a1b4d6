@@ -39,6 +39,30 @@
       },
       "revId": "91c24a04fde096141ed38027a329bb8736a1b4d6",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4c1270e_f7faf773",
+        "filename": "src/reader/spirv/parser_impl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-05-06T17:57:07Z",
+      "side": 1,
+      "message": "I know, just an optimization to avoid strcmp for types that are different. But I can remove anyway.",
+      "parentUuid": "e8881aa4_2beef76f",
+      "range": {
+        "startLine": 59,
+        "startChar": 9,
+        "endLine": 59,
+        "endChar": 47
+      },
+      "revId": "91c24a04fde096141ed38027a329bb8736a1b4d6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
