@@ -56,7 +56,7 @@ class ParserImplWrapperForTest {
   // succeeded.
   FunctionEmitter function_emitter(uint32_t function_id) {
     auto* spirv_function = impl_.ir_context()->GetFunction(function_id);
-    return FunctionEmitter(&impl_, *spirv_function);
+    return FunctionEmitter(&impl_, &ty_, *spirv_function);
   }
 
   // Forward methods used by tests to the real implementation.
@@ -87,7 +87,7 @@ class ParserImplWrapperForTest {
     return impl_.glsl_std_450_imports();
   }
 
-  typ::Type ConvertType(uint32_t id) { return impl_.ConvertType(id); }
+  const Type* ConvertType(uint32_t id) { return impl_.ConvertType(id); }
   DecorationList GetDecorationsFor(uint32_t id) const {
     return impl_.GetDecorationsFor(id);
   }
@@ -124,6 +124,7 @@ class ParserImplWrapperForTest {
 
  private:
   ParserImpl impl_;
+  Types ty_;
   // When true, indicates the input SPIR-V module is expected to fail
   // validation, but the SPIR-V reader parser is permissive and lets it through.
   bool deliberately_invalid_spirv_ = false;
