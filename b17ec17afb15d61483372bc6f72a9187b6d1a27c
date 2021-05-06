@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07a1e8eb_6062b571",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-06T21:09:57Z",
+      "side": 1,
+      "message": "Haven\u0027t looked into this, but my only advice is to keep in mind that distinct sets of decorations will force distinctness.",
+      "revId": "b17ec17afb15d61483372bc6f72a9187b6d1a27c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
