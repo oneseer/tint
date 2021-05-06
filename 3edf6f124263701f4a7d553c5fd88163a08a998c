@@ -50,6 +50,24 @@
       "message": "This does a lot of work under the hood.\nnit: Can we do something better with symbolization / interning?\nOr are AST nodes too free-floating to do interning without also messing up the entire structure.\n\nI\u0027ll leave it to subsequent profiling to see if my concern is warranted.",
       "revId": "3edf6f124263701f4a7d553c5fd88163a08a998c",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d642236_29e39b5d",
+        "filename": "src/reader/spirv/parser_impl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-05-06T20:50:24Z",
+      "side": 1,
+      "message": "Your concern is warranted. We do this, though, for de-duping sem::Type nodes currently. I discussed with Ben about how at the very least, we could hash and cache the type_name() lazily, and then compare those.\n\nAlso, you should take a look at this alternative solution to all of this that Ben wrote here: https://dawn-review.googlesource.com/c/tint/+/49966 -- basically, it introduces yet another Type hierarchy, this time spirv::Type and friends. This new hierarchy is like sem::Type in that it\u0027s de-duped (using hashing of fields!), but can build ast::Type* when needed. I think this is a great solution, and we should move to this soon enough.",
+      "parentUuid": "8d359584_92651199",
+      "revId": "3edf6f124263701f4a7d553c5fd88163a08a998c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
