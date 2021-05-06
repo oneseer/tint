@@ -87,7 +87,7 @@ class ParserImplWrapperForTest {
     return impl_.glsl_std_450_imports();
   }
 
-  typ::Type ConvertType(uint32_t id) { return impl_.ConvertType(id); }
+  ast::Type* ConvertType(uint32_t id) { return impl_.ConvertType(id); }
   DecorationList GetDecorationsFor(uint32_t id) const {
     return impl_.GetDecorationsFor(id);
   }
