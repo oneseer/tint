@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26566eed_4a35d523",
+        "filename": "src/reader/spirv/parser_impl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-05-06T17:35:42Z",
+      "side": 1,
+      "message": "Probably not the right place for this. I need this visible from both the parser_impl.cc and function.cc.",
+      "revId": "91c24a04fde096141ed38027a329bb8736a1b4d6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
