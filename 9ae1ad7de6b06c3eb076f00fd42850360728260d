@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "216443b2_b4c6c594",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-05-06T08:54:54Z",
+      "side": 1,
+      "message": "I\u0027m not sure if we always want the client to have to pull in this transform. Maybe it would be better if this were invoked by the backend-sanitizer transforms (transform::Hlsl, transform::Msl, transform::Spirv)?",
+      "revId": "9ae1ad7de6b06c3eb076f00fd42850360728260d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
