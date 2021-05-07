@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8c31ac4_5af19a17",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-05-07T17:12:35Z",
+      "side": 1,
+      "message": "LGTM, David to +2 on the SPIR-V reader side.",
+      "revId": "4f159c31148d1a4b87eaa57b4277df44ae2b9619",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
