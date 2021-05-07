@@ -111,9 +111,9 @@ uint32_t IndexFromName(char name) {
 /// one or more levels of an arrays inside of `type`.
 /// @param type the given type, which must not be null
 /// @returns the nested matrix type, or nullptr if none
-sem::Matrix* GetNestedMatrixType(sem::Type* type) {
-  while (auto* arr = type->As<sem::ArrayType>()) {
-    type = arr->type();
+const sem::Matrix* GetNestedMatrixType(const sem::Type* type) {
+  while (auto* arr = type->As<sem::Array>()) {
+    type = arr->Element();
   }
   return type->As<sem::Matrix>();
 }
@@ -251,7 +251,7 @@ uint32_t intrinsic_to_glsl_method(const sem::Intrinsic* intrinsic) {
 }
 
 /// @return the vector element type if ty is a vector, otherwise return ty.
-sem::Type* ElementTypeOf(sem::Type* ty) {
+const sem::Type* ElementTypeOf(const sem::Type* ty) {
   if (auto* v = ty->As<sem::Vector>()) {
     return v->type();
   }
@@ -825,8 +825,8 @@ bool Builder::GenerateArrayAccessor(ast::ArrayAccessorExpression* expr,
   // If the source is a pointer we access chain into it. We also access chain
   // into an array of non-scalar types.
   if (info->source_type->Is<sem::Pointer>() ||
-      (info->source_type->Is<sem::ArrayType>() &&
-       !info->source_type->As<sem::ArrayType>()->type()->is_scalar())) {
+      (info->source_type->Is<sem::Array>() &&
+       !info->source_type->As<sem::Array>()->Element()->is_scalar())) {
     info->access_chain_indices.push_back(idx_id);
     info->source_type = TypeOf(expr);
     return true;
@@ -1070,8 +1070,8 @@ uint32_t Builder::GenerateAccessorExpression(ast::Expression* expr) {
     auto* ary_res_type = TypeOf(array->array());
 
     if (!ary_res_type->Is<sem::Pointer>() &&
-        (ary_res_type->Is<sem::ArrayType>() &&
-         !ary_res_type->As<sem::ArrayType>()->type()->is_scalar())) {
+        (ary_res_type->Is<sem::Array>() &&
+         !ary_res_type->As<sem::Array>()->Element()->is_scalar())) {
       sem::Pointer ptr(ary_res_type, ast::StorageClass::kFunction);
       auto result_type_id = GenerateTypeIfNeeded(&ptr);
       if (result_type_id == 0) {
@@ -1150,7 +1150,7 @@ uint32_t Builder::GenerateIdentifierExpression(
   return 0;
 }
 
-uint32_t Builder::GenerateLoadIfNeeded(sem::Type* type, uint32_t id) {
+uint32_t Builder::GenerateLoadIfNeeded(const sem::Type* type, uint32_t id) {
   if (!type->Is<sem::Pointer>()) {
     return id;
   }
@@ -1270,13 +1270,13 @@ bool Builder::is_constructor_const(ast::Expression* expr, bool is_global_init) {
       continue;
     }
 
-    sem::Type* subtype = result_type->UnwrapAll();
+    const sem::Type* subtype = result_type->UnwrapAll();
     if (auto* vec = subtype->As<sem::Vector>()) {
       subtype = vec->type()->UnwrapAll();
     } else if (auto* mat = subtype->As<sem::Matrix>()) {
       subtype = mat->type()->UnwrapAll();
-    } else if (auto* arr = subtype->As<sem::ArrayType>()) {
-      subtype = arr->type()->UnwrapAll();
+    } else if (auto* arr = subtype->As<sem::Array>()) {
+      subtype = arr->Element()->UnwrapAll();
     } else if (auto* str = subtype->As<sem::Struct>()) {
       subtype = str->Members()[i]->Type()->UnwrapAll();
     }
@@ -1356,7 +1356,7 @@ uint32_t Builder::GenerateTypeConstructorExpression(
     // If the result is not a vector then we should have validated that the
     // value type is a correctly sized vector so we can just use it directly.
     if (result_type == value_type || result_type->Is<sem::Matrix>() ||
-        result_type->Is<sem::ArrayType>() || result_type->Is<sem::Struct>()) {
+        result_type->Is<sem::Array>() || result_type->Is<sem::Struct>()) {
       out << "_" << id;
 
       ops.push_back(Operand::Int(id));
@@ -2557,7 +2557,7 @@ bool Builder::GenerateControlBarrierIntrinsic(const sem::Intrinsic* intrinsic) {
                                 });
 }
 
-uint32_t Builder::GenerateSampledImage(sem::Type* texture_type,
+uint32_t Builder::GenerateSampledImage(const sem::Type* texture_type,
                                        Operand texture_operand,
                                        Operand sampler_operand) {
   uint32_t sampled_image_type_id = 0;
@@ -2979,7 +2979,7 @@ uint32_t Builder::GenerateTypeIfNeeded(const sem::Type* type) {
                             result)) {
       return 0;
     }
-  } else if (auto* arr = type->As<sem::ArrayType>()) {
+  } else if (auto* arr = type->As<sem::Array>()) {
     if (!GenerateArrayType(arr, result)) {
       return 0;
     }
@@ -3109,18 +3109,18 @@ bool Builder::GenerateTextureType(const sem::Texture* texture,
   return true;
 }
 
-bool Builder::GenerateArrayType(const sem::ArrayType* ary,
-                                const Operand& result) {
-  auto elem_type = GenerateTypeIfNeeded(ary->type());
+bool Builder::GenerateArrayType(const sem::Array* ary, const Operand& result) {
+  auto elem_type = GenerateTypeIfNeeded(ary->Element());
   if (elem_type == 0) {
     return false;
   }
 
   auto result_id = result.to_i();
-  if (ary->IsRuntimeArray()) {
+  if (ary->IsRuntimeSized()) {
     push_type(spv::Op::OpTypeRuntimeArray, {result, Operand::Int(elem_type)});
   } else {
-    auto len_id = GenerateConstantIfNeeded(ScalarConstant::U32(ary->size()));
+    auto len_id =
+        GenerateConstantIfNeeded(ScalarConstant::U32(ary->NumElements()));
     if (len_id == 0) {
       return false;
     }
@@ -3129,14 +3129,9 @@ bool Builder::GenerateArrayType(const sem::ArrayType* ary,
               {result, Operand::Int(elem_type), Operand::Int(len_id)});
   }
 
-  auto* sem_arr = builder_.Sem().Get(ary);
-  if (!sem_arr) {
-    error_ = "array type missing semantic info";
-    return false;
-  }
   push_annot(spv::Op::OpDecorate,
              {Operand::Int(result_id), Operand::Int(SpvDecorationArrayStride),
-              Operand::Int(sem_arr->Stride())});
+              Operand::Int(ary->Stride())});
   return true;
 }
 

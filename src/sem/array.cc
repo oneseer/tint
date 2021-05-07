@@ -14,16 +14,51 @@
 
 #include "src/sem/array.h"
 
+#include <string>
+
+#include "src/debug.h"
+
 TINT_INSTANTIATE_TYPEINFO(tint::sem::Array);
 
 namespace tint {
 namespace sem {
 
-Array::Array(sem::ArrayType* type,
+Array::Array(const Type* element,
+             uint32_t num_elements,
              uint32_t align,
              uint32_t size,
-             uint32_t stride)
-    : type_(type), align_(align), size_(size), stride_(stride) {}
+             uint32_t stride,
+             bool stride_implicit)
+    : element_(element),
+      num_elements_(num_elements),
+      align_(align),
+      size_(size),
+      stride_(stride),
+      stride_implicit_(stride_implicit) {
+  TINT_ASSERT(element_);
+}
+
+std::string Array::type_name() const {
+  std::string type_name = "__array" + element_->type_name();
+  type_name += "_count_" + std::to_string(num_elements_);
+  type_name += "_align_" + std::to_string(align_);
+  type_name += "_size_" + std::to_string(size_);
+  type_name += "_stride_" + std::to_string(stride_);
+  return type_name;
+}
+
+std::string Array::FriendlyName(const SymbolTable& symbols) const {
+  std::ostringstream out;
+  if (!stride_implicit_) {
+    out << "[[stride(" << stride_ << ")]] ";
+  }
+  out << "array<" << element_->FriendlyName(symbols);
+  if (!IsRuntimeSized()) {
+    out << ", " << num_elements_;
+  }
+  out << ">";
+  return out.str();
+}
 
 }  // namespace sem
 }  // namespace tint
