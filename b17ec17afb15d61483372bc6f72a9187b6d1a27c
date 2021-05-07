@@ -16,6 +16,24 @@
       "message": "Haven\u0027t looked into this, but my only advice is to keep in mind that distinct sets of decorations will force distinctness.",
       "revId": "b17ec17afb15d61483372bc6f72a9187b6d1a27c",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "846bf251_cd0a298f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-05-07T11:13:27Z",
+      "side": 1,
+      "message": "The only decorations I\u0027m aware of that alter types are [[stride]] and [[access]].\n\n[[stride]] is reduced to a uint32_t before being handed to the spirv::Types::Array() function.\n[[access]] creates the spirv::AccessControl type that wraps another.\n\nNote that \u0027distinctness\u0027 is different at the various stages in our pipeline:\n\n* In the SPIR-V reader, \u0027distinctness\u0027 is determined by the spirv::Types methods: Call the same method with the same arguments, get back the same pointer, always. There\u0027s only ever one spirv::I32, one structure with the given name, one alias with the given name, etc.\n* The SPIR-V reader produces ast::Types. These are entirely *not* distinct, as these are AST nodes which must not be shared. Example: spirv::I32 builds a new, unique ast::I32 for each usage in the AST.\n* The Resolver resolves ast::Types to sem::Types. \u0027distinctness\u0027 here is again different from the granularity of types found in the spirv namespace. Example: spirv::Arrays of the same explicit and implicit stride will be distinct in the SPIR-V reader, but would end up as a single sem::Array instance (crbug.com/tint/782, fixed by https://dawn-review.googlesource.com/c/tint/+/50301).\n\nThis CL attempts to ensure that distinctness for the SPIR-V reader is identical to the original type::* behaviour.",
+      "parentUuid": "07a1e8eb_6062b571",
+      "revId": "b17ec17afb15d61483372bc6f72a9187b6d1a27c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
