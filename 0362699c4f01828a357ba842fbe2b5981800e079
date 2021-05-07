@@ -35,6 +35,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "19cb56ad_41c04e93",
+        "filename": "src/program_builder.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 625,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-05-07T15:40:26Z",
+      "side": 1,
+      "message": "It does. Updated @param comment.\nCan\u0027t add a default as it results in an ambiguous overload resolution with the overload that takes decorations.",
+      "parentUuid": "d69d827f_8b5d5456",
+      "revId": "0362699c4f01828a357ba842fbe2b5981800e079",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0f7803dc_35acc8e2",
@@ -48,6 +66,30 @@
       "writtenOn": "2021-05-07T15:27:19Z",
       "side": 1,
       "message": "-\u003eIs\u003cU32\u003e() as above?",
+      "range": {
+        "startLine": 3160,
+        "startChar": 36,
+        "endLine": 3160,
+        "endChar": 50
+      },
+      "revId": "0362699c4f01828a357ba842fbe2b5981800e079",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d904c3d_0638f142",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 3160,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-05-07T15:40:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f7803dc_35acc8e2",
       "range": {
         "startLine": 3160,
         "startChar": 36,
@@ -81,6 +123,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "55530393_e6906098",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 4436,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-05-07T15:40:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "07b0ae77_4a132f8c",
+      "range": {
+        "startLine": 4436,
+        "startChar": 17,
+        "endLine": 4436,
+        "endChar": 28
+      },
+      "revId": "0362699c4f01828a357ba842fbe2b5981800e079",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5997396c_12d4ff14",
@@ -94,6 +160,30 @@
       "writtenOn": "2021-05-07T15:27:19Z",
       "side": 1,
       "message": "Same question as above.",
+      "range": {
+        "startLine": 4496,
+        "startChar": 6,
+        "endLine": 4496,
+        "endChar": 17
+      },
+      "revId": "0362699c4f01828a357ba842fbe2b5981800e079",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8515d343_eac4c978",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 4496,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-05-07T15:40:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5997396c_12d4ff14",
       "range": {
         "startLine": 4496,
         "startChar": 6,
@@ -127,6 +217,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6172a04d_957d6cf4",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 5065,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-05-07T15:40:26Z",
+      "side": 1,
+      "message": "Yes, they might be null - MakeOperand() returns {} on error.",
+      "parentUuid": "762e6dc4_d7511c11",
+      "range": {
+        "startLine": 5065,
+        "startChar": 17,
+        "endLine": 5065,
+        "endChar": 28
+      },
+      "revId": "0362699c4f01828a357ba842fbe2b5981800e079",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9b39bf4c_9e8a03ce",
@@ -140,6 +254,30 @@
       "writtenOn": "2021-05-07T15:27:19Z",
       "side": 1,
       "message": "I feel this should be named TypesFactory or TypesBuilder.",
+      "range": {
+        "startLine": 1131,
+        "startChar": 2,
+        "endLine": 1131,
+        "endChar": 7
+      },
+      "revId": "0362699c4f01828a357ba842fbe2b5981800e079",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09a57497_7d8aa034",
+        "filename": "src/reader/spirv/function.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 1131,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-05-07T15:40:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b39bf4c_9e8a03ce",
       "range": {
         "startLine": 1131,
         "startChar": 2,
@@ -173,6 +311,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f763b37a_439b3125",
+        "filename": "src/reader/spirv/parser_impl.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-05-07T15:40:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "801b9152_94c8639c",
+      "range": {
+        "startLine": 106,
+        "startChar": 19,
+        "endLine": 106,
+        "endChar": 32
+      },
+      "revId": "0362699c4f01828a357ba842fbe2b5981800e079",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c853f6dc_3c0ce8a1",
@@ -186,6 +348,30 @@
       "writtenOn": "2021-05-07T15:27:19Z",
       "side": 1,
       "message": "Here we refer to it as \u0027manager\u0027 instead of \u0027builder\u0027. More reason to give it a proper name.",
+      "range": {
+        "startLine": 635,
+        "startChar": 15,
+        "endLine": 635,
+        "endChar": 22
+      },
+      "revId": "0362699c4f01828a357ba842fbe2b5981800e079",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2405418_e57ad051",
+        "filename": "src/reader/spirv/parser_impl.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 635,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-05-07T15:40:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c853f6dc_3c0ce8a1",
       "range": {
         "startLine": 635,
         "startChar": 15,
