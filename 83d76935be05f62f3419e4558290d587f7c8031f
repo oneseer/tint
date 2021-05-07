@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9a5e73b_9b479ef7",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 935,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-05-07T14:54:23Z",
+      "side": 0,
+      "message": "I don\u0027t fully follow the diffs for this bit here, but did you implement Dan\u0027s TODO just now?",
+      "range": {
+        "startLine": 935,
+        "startChar": 2,
+        "endLine": 935,
+        "endChar": 35
+      },
+      "revId": "83d76935be05f62f3419e4558290d587f7c8031f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
