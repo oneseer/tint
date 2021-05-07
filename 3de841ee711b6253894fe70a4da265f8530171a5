@@ -16,6 +16,23 @@
       "message": "PTAL, I have tested locally, and atleast for Vulkan/SwiftShader all of the Dawn tests pass with the CL.",
       "revId": "3de841ee711b6253894fe70a4da265f8530171a5",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2e2f80c_fcb8c4c4",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 864,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-05-07T14:53:42Z",
+      "side": 1,
+      "message": "If we have a struct, `pipeline_io_attribute` will be nullptr and this dereference will be UB (hence the Kokoro failure).\n\nI don\u0027t think we need to care about the struct case here, so I\u0027d suggest that you move this into the `else` block above and remove the struct part of the below check.",
+      "revId": "3de841ee711b6253894fe70a4da265f8530171a5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
