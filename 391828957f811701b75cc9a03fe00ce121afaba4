@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7963096_56574c3f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-05-07T16:16:52Z",
+      "side": 1,
+      "message": "LGTM with a couple of test fixups.",
+      "revId": "391828957f811701b75cc9a03fe00ce121afaba4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d59511fa_3dcbd3bf",
+        "filename": "src/resolver/entry_point_validation_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-05-07T16:16:52Z",
+      "side": 1,
+      "message": "Presumably one of these should be a u32? Same throughout the vector cases below, and the alias case.",
+      "range": {
+        "startLine": 528,
+        "startChar": 0,
+        "endLine": 529,
+        "endChar": 20
+      },
+      "revId": "391828957f811701b75cc9a03fe00ce121afaba4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09b14ddc_44e8403f",
+        "filename": "src/resolver/entry_point_validation_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 544,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-05-07T16:16:52Z",
+      "side": 1,
+      "message": "WGSL currently only allows f32 matrices.\nI\u0027ve opened crbug.com/tint/784 to add validation for this.",
+      "revId": "391828957f811701b75cc9a03fe00ce121afaba4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
