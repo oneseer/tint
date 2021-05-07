@@ -51,6 +51,24 @@
       "parentUuid": "c2e2f80c_fcb8c4c4",
       "revId": "3de841ee711b6253894fe70a4da265f8530171a5",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f032adc5_948eb9f8",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 864,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-05-07T15:21:24Z",
+      "side": 1,
+      "message": "For future reference, if you want to use As\u003c\u003e or Is\u003c\u003e, and you handle nullptr objects, use the free function forms.\n\nInstead of:\n\n  obj-\u003eAs\u003cT\u003e()\n\nUse:\n\n  As\u003cT\u003e(obj)",
+      "parentUuid": "ad624a88_5fb2bf0d",
+      "revId": "3de841ee711b6253894fe70a4da265f8530171a5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
