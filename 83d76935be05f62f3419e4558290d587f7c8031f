@@ -24,6 +24,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e162ed6c_a08cbc28",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-05-07T15:14:20Z",
+      "side": 1,
+      "message": "Right you are. Need sleep :)",
+      "parentUuid": "b3ee6dbc_6c18b0d5",
+      "range": {
+        "startLine": 7,
+        "startChar": 19,
+        "endLine": 7,
+        "endChar": 48
+      },
+      "revId": "83d76935be05f62f3419e4558290d587f7c8031f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d94c12e1_38b685b5",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-05-07T14:49:23Z",
       "side": 1,
       "message": "I think this should be named `ElementType()`",
+      "range": {
+        "startLine": 413,
+        "startChar": 51,
+        "endLine": 413,
+        "endChar": 58
+      },
+      "revId": "83d76935be05f62f3419e4558290d587f7c8031f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "394c1a4e_4954f611",
+        "filename": "src/intrinsic_table.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-05-07T15:14:20Z",
+      "side": 1,
+      "message": "It\u0027s a method on a type. Element cannot be anything other than a type?",
+      "parentUuid": "d94c12e1_38b685b5",
       "range": {
         "startLine": 413,
         "startChar": 51,
@@ -70,6 +118,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc126cbe_81396e31",
+        "filename": "src/intrinsic_table_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-05-07T15:14:20Z",
+      "side": 1,
+      "message": "There are very few semantic types that are built. They\u0027re only for tests like these, where we need to carefully consider the semantic data that\u0027s constructed.\nI haven\u0027t been convinced yet that we need helpers for this.",
+      "parentUuid": "46d2aa26_674be7b6",
+      "range": {
+        "startLine": 205,
+        "startChar": 14,
+        "endLine": 205,
+        "endChar": 71
+      },
+      "revId": "83d76935be05f62f3419e4558290d587f7c8031f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6bea6b6d_832e8cc3",
@@ -83,6 +155,30 @@
       "writtenOn": "2021-05-07T14:49:23Z",
       "side": 1,
       "message": "Can we make Canonical accept a const sem::Type*, and cast away constness in there instead?",
+      "range": {
+        "startLine": 433,
+        "startChar": 26,
+        "endLine": 433,
+        "endChar": 48
+      },
+      "revId": "83d76935be05f62f3419e4558290d587f7c8031f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d44efd3a_f819a4d4",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-05-07T15:14:20Z",
+      "side": 1,
+      "message": "Canonical is deleted a few changes up from this one.",
+      "parentUuid": "6bea6b6d_832e8cc3",
       "range": {
         "startLine": 433,
         "startChar": 26,
@@ -116,6 +212,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "96c601ee_5a61364b",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1730,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-05-07T15:14:20Z",
+      "side": 1,
+      "message": "Ack, but Canonical is about to go away.",
+      "parentUuid": "b5a41694_683c1f00",
+      "range": {
+        "startLine": 1730,
+        "startChar": 29,
+        "endLine": 1730,
+        "endChar": 51
+      },
+      "revId": "83d76935be05f62f3419e4558290d587f7c8031f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "89ffc54c_fd6e1380",
@@ -129,6 +249,30 @@
       "writtenOn": "2021-05-07T14:49:23Z",
       "side": 1,
       "message": "Does making the `sem::Type* ty` param const break too many places?",
+      "range": {
+        "startLine": 2741,
+        "startChar": 7,
+        "endLine": 2741,
+        "endChar": 29
+      },
+      "revId": "83d76935be05f62f3419e4558290d587f7c8031f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a113609_15449a2d",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2741,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-05-07T15:14:20Z",
+      "side": 1,
+      "message": "See below. Also, I have an active bug open to clean up the const_casts. This will be done once the large code changes settle down.",
+      "parentUuid": "89ffc54c_fd6e1380",
       "range": {
         "startLine": 2741,
         "startChar": 7,
@@ -162,6 +306,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b426a326_8fba4fce",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2765,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-05-07T15:14:20Z",
+      "side": 1,
+      "message": "ApplyStorageClassUsageToType() needs the type to be non-const. It modifies the type by applying the storage class.",
+      "parentUuid": "a9e90cc0_23edf8aa",
+      "range": {
+        "startLine": 2765,
+        "startChar": 12,
+        "endLine": 2765,
+        "endChar": 34
+      },
+      "revId": "83d76935be05f62f3419e4558290d587f7c8031f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "06955262_56454ede",
@@ -175,6 +343,30 @@
       "writtenOn": "2021-05-07T14:49:23Z",
       "side": 1,
       "message": "remove?",
+      "range": {
+        "startLine": 254,
+        "startChar": 57,
+        "endLine": 254,
+        "endChar": 61
+      },
+      "revId": "83d76935be05f62f3419e4558290d587f7c8031f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "efd11e2e_570c77a2",
+        "filename": "src/resolver/resolver.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-05-07T15:14:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06955262_56454ede",
       "range": {
         "startLine": 254,
         "startChar": 57,
@@ -202,6 +394,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9d2e631_353aa3c0",
+        "filename": "src/sem/array.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-05-07T15:14:20Z",
+      "side": 1,
+      "message": "It\u0027s not included because it\u0027s a property derived from the other fields.\nThe resolver should never generate two sem::Arrays with all fields aside from stride_implicit being the same and stride_implicit being different.\nAdded comment.\n\n\u003e Also, if not done already (I didn\u0027t see it), we should add a test that ensures implicit and explicit stride that match produce the same semantic array.\n\nSee test/bug_tint_782.wgsl",
+      "parentUuid": "99c4f98c_c4c5906c",
+      "revId": "83d76935be05f62f3419e4558290d587f7c8031f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9469720a_ccd546fc",
@@ -215,6 +425,30 @@
       "writtenOn": "2021-05-07T14:49:23Z",
       "side": 1,
       "message": "Mentioned already, but I would name this \u0027ElementType\u0027. I find it confusing especially because `NumElements` below doesn\u0027t return the number of element _types_.",
+      "range": {
+        "startLine": 55,
+        "startChar": 14,
+        "endLine": 55,
+        "endChar": 21
+      },
+      "revId": "83d76935be05f62f3419e4558290d587f7c8031f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7aff3bf0_c2b66a6f",
+        "filename": "src/sem/array.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-05-07T15:14:20Z",
+      "side": 1,
+      "message": "I don\u0027t quite see the confusion. This is an array type. Arrays only have a single constant element type?",
+      "parentUuid": "9469720a_ccd546fc",
       "range": {
         "startLine": 55,
         "startChar": 14,
@@ -248,6 +482,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c46bb9a_01bd7060",
+        "filename": "src/sem/array.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-05-07T15:14:20Z",
+      "side": 1,
+      "message": "Thanks. Rename clearly went astray.",
+      "parentUuid": "df9a7881_943fddff",
+      "range": {
+        "startLine": 62,
+        "startChar": 52,
+        "endLine": 62,
+        "endChar": 58
+      },
+      "revId": "83d76935be05f62f3419e4558290d587f7c8031f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f8b5c40d_618d2700",
@@ -261,6 +519,30 @@
       "writtenOn": "2021-05-07T14:49:23Z",
       "side": 1,
       "message": "Same here.",
+      "range": {
+        "startLine": 67,
+        "startChar": 47,
+        "endLine": 67,
+        "endChar": 53
+      },
+      "revId": "83d76935be05f62f3419e4558290d587f7c8031f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d15d51e_79324864",
+        "filename": "src/sem/array.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-05-07T15:14:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8b5c40d_618d2700",
       "range": {
         "startLine": 67,
         "startChar": 47,
@@ -288,6 +570,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab71f6de_caa9e8cb",
+        "filename": "src/transform/transform.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-05-07T15:14:20Z",
+      "side": 1,
+      "message": "We cannot, as there isn\u0027t a list of decorations to clone.\nThere\u0027s a many-AST to SEM mapping here, and the sem::Array doesn\u0027t know anything about decorations.",
+      "parentUuid": "ba94b5d5_f6a2cf81",
+      "revId": "83d76935be05f62f3419e4558290d587f7c8031f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4807ccf3_dc47f5bb",
@@ -301,6 +601,30 @@
       "writtenOn": "2021-05-07T14:49:23Z",
       "side": 1,
       "message": "Maybe these should also derive from a common sem::NamedType base. Would simplify bits like this, and be more future proof.",
+      "range": {
+        "startLine": 1328,
+        "startChar": 43,
+        "endLine": 1328,
+        "endChar": 66
+      },
+      "revId": "83d76935be05f62f3419e4558290d587f7c8031f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb075dec_39906c1d",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1328,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-05-07T15:14:20Z",
+      "side": 1,
+      "message": "Array is not a named type, so that wouldn\u0027t work.",
+      "parentUuid": "4807ccf3_dc47f5bb",
       "range": {
         "startLine": 1328,
         "startChar": 43,
