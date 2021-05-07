@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18d0f3a1_ac64c3cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-05-07T15:24:28Z",
+      "side": 1,
+      "message": "A couple of nits around \"SUBDIR\" still being used, but there not really being any need for it being a subdirectory any more.",
+      "revId": "6932ada15ce7a49a54947678bc0aba3795423567",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "442566df_a58e7834",
+        "filename": "test/test-all.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-05-07T15:24:28Z",
+      "side": 1,
+      "message": "Not a sub-dir any more, right?\nSuggest just putting:\n\n [directory]",
+      "range": {
+        "startLine": 36,
+        "startChar": 70,
+        "endLine": 36,
+        "endChar": 93
+      },
+      "revId": "6932ada15ce7a49a54947678bc0aba3795423567",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d0e0d82_2540d722",
+        "filename": "test/test-all.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-05-07T15:24:28Z",
+      "side": 1,
+      "message": "TARGETDIR?",
+      "range": {
+        "startLine": 105,
+        "startChar": 2,
+        "endLine": 105,
+        "endChar": 8
+      },
+      "revId": "6932ada15ce7a49a54947678bc0aba3795423567",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
