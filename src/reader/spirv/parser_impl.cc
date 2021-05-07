@@ -2173,12 +2173,7 @@ ast::Type* ParserImpl::GetComponentTypeForFormat(ast::ImageFormat format) {
   return nullptr;
 }
 
-ast::Type* ParserImpl::GetTexelTypeForFormat(ast::ImageFormat format) {
-  auto* component_type = GetComponentTypeForFormat(format);
-  if (!component_type) {
-    return nullptr;
-  }
-
+unsigned ParserImpl::GetChannelCountForFormat(ast::ImageFormat format) {
   switch (format) {
     case ast::ImageFormat::kR16Float:
     case ast::ImageFormat::kR16Sint:
@@ -2191,7 +2186,7 @@ ast::Type* ParserImpl::GetTexelTypeForFormat(ast::ImageFormat format) {
     case ast::ImageFormat::kR8Uint:
     case ast::ImageFormat::kR8Unorm:
       // One channel
-      return component_type;
+      return 1;
 
     case ast::ImageFormat::kRg11B10Float:
     case ast::ImageFormat::kRg16Float:
@@ -2205,7 +2200,7 @@ ast::Type* ParserImpl::GetTexelTypeForFormat(ast::ImageFormat format) {
     case ast::ImageFormat::kRg8Uint:
     case ast::ImageFormat::kRg8Unorm:
       // Two channels
-      return builder_.ty.vec(component_type, 2);
+      return 2;
 
     case ast::ImageFormat::kBgra8Unorm:
     case ast::ImageFormat::kBgra8UnormSrgb:
@@ -2222,13 +2217,21 @@ ast::Type* ParserImpl::GetTexelTypeForFormat(ast::ImageFormat format) {
     case ast::ImageFormat::kRgba8Unorm:
     case ast::ImageFormat::kRgba8UnormSrgb:
       // Four channels
-      return builder_.ty.vec(component_type, 4);
+      return 4;
 
     default:
       break;
   }
-  Fail() << "unknown format: " << int(format);
-  return nullptr;
+  Fail() << "unknown format " << int(format);
+  return 0;
+}
+
+ast::Type* ParserImpl::GetTexelTypeForFormat(ast::ImageFormat format) {
+  auto* component_type = GetComponentTypeForFormat(format);
+  if (!component_type) {
+    return nullptr;
+  }
+  return builder_.ty.vec(component_type, 4);
 }
 
 bool ParserImpl::RegisterHandleUsage() {

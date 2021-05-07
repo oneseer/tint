@@ -2694,13 +2694,15 @@ INSTANTIATE_TEST_SUITE_P(ImageWrite_OptionalParams,
     })"}}));
 
 INSTANTIATE_TEST_SUITE_P(
-    // SPIR-V's texel parameter is a 4-element vector with the component
-    // type matching the sampled type. WGSL's texel parameter might be
-    // scalar or vector, depending on the number of channels in the texture.
+    // SPIR-V's texel parameter is a scalar or vector with at least as many
+    // components as there are channels in the underlying format, and the
+    // componet type matches the sampled type (modulo signed/unsigned integer).
+    // WGSL's texel parameter is a 4-element vector scalar or vector, with
+    // component type equal to the 32-bit form of the channel type.
     ImageWrite_ConvertTexelOperand_Arity,
     SpvParserHandleTest_ImageAccessTest,
     ::testing::ValuesIn(std::vector<ImageAccessCase>{
-        // Source 1 component, dest 1 component
+        // Source 1 component
         {"%float 2D 0 0 0 2 R32f", "OpImageWrite %im %vi12 %f1",
          R"(
   Variable{
@@ -2717,7 +2719,13 @@ INSTANTIATE_TEST_SUITE_P(
       (
         Identifier[not set]{x_20}
         Identifier[not set]{vi12}
-        Identifier[not set]{f1}
+        TypeConstructor[not set]{
+          __vec_4__f32
+          Identifier[not set]{f1}
+          ScalarConstructor[not set]{0.000000}
+          ScalarConstructor[not set]{0.000000}
+          ScalarConstructor[not set]{0.000000}
+        }
       )
     })"},
         // Source 2 component, dest 1 component
@@ -2737,9 +2745,11 @@ INSTANTIATE_TEST_SUITE_P(
       (
         Identifier[not set]{x_20}
         Identifier[not set]{vi12}
-        MemberAccessor[not set]{
+        TypeConstructor[not set]{
+          __vec_4__f32
           Identifier[not set]{vf12}
-          Identifier[not set]{x}
+          ScalarConstructor[not set]{0.000000}
+          ScalarConstructor[not set]{0.000000}
         }
       )
     })"},
@@ -2760,9 +2770,10 @@ INSTANTIATE_TEST_SUITE_P(
       (
         Identifier[not set]{x_20}
         Identifier[not set]{vi12}
-        MemberAccessor[not set]{
+        TypeConstructor[not set]{
+          __vec_4__f32
           Identifier[not set]{vf123}
-          Identifier[not set]{x}
+          ScalarConstructor[not set]{0.000000}
         }
       )
     })"},
@@ -2783,10 +2794,7 @@ INSTANTIATE_TEST_SUITE_P(
       (
         Identifier[not set]{x_20}
         Identifier[not set]{vi12}
-        MemberAccessor[not set]{
-          Identifier[not set]{vf1234}
-          Identifier[not set]{x}
-        }
+        Identifier[not set]{vf1234}
       )
     })"},
         // Source 2 component, dest 2 component
@@ -2806,7 +2814,12 @@ INSTANTIATE_TEST_SUITE_P(
       (
         Identifier[not set]{x_20}
         Identifier[not set]{vi12}
-        Identifier[not set]{vf12}
+        TypeConstructor[not set]{
+          __vec_4__f32
+          Identifier[not set]{vf12}
+          ScalarConstructor[not set]{0.000000}
+          ScalarConstructor[not set]{0.000000}
+        }
       )
     })"},
         // Source 3 component, dest 2 component
@@ -2826,9 +2839,10 @@ INSTANTIATE_TEST_SUITE_P(
       (
         Identifier[not set]{x_20}
         Identifier[not set]{vi12}
-        MemberAccessor[not set]{
+        TypeConstructor[not set]{
+          __vec_4__f32
           Identifier[not set]{vf123}
-          Identifier[not set]{xy}
+          ScalarConstructor[not set]{0.000000}
         }
       )
     })"},
@@ -2849,10 +2863,7 @@ INSTANTIATE_TEST_SUITE_P(
       (
         Identifier[not set]{x_20}
         Identifier[not set]{vi12}
-        MemberAccessor[not set]{
-          Identifier[not set]{vf1234}
-          Identifier[not set]{xy}
-        }
+        Identifier[not set]{vf1234}
       )
     })"},
         // WGSL does not support 3-component storage textures.
@@ -3104,6 +3115,117 @@ INSTANTIATE_TEST_SUITE_P(
         Identifier[not set]{x_20}
         Identifier[not set]{vi12}
         Identifier[not set]{vi1234}
+      )
+    })"}}));
+
+INSTANTIATE_TEST_SUITE_P(
+    // Show that zeros of the correct integer signedness are
+    // created when expanding an integer vector.
+    ImageWrite_ConvertTexelOperand_Signedness_AndWidening,
+    SpvParserHandleTest_ImageAccessTest,
+    ::testing::ValuesIn(std::vector<ImageAccessCase>{
+        // Source unsigned, dest unsigned
+        {"%uint 2D 0 0 0 2 R32ui", "OpImageWrite %im %vi12 %vu12",
+         R"(
+  Variable{
+    Decorations{
+      GroupDecoration{2}
+      BindingDecoration{1}
+    }
+    x_20
+    uniform_constant
+    __access_control_write_only__storage_texture_2d_r32uint
+  })",
+         R"(Call[not set]{
+      Identifier[not set]{textureStore}
+      (
+        Identifier[not set]{x_20}
+        Identifier[not set]{vi12}
+        TypeConstructor[not set]{
+          __vec_4__u32
+          Identifier[not set]{vu12}
+          ScalarConstructor[not set]{0u}
+          ScalarConstructor[not set]{0u}
+        }
+      )
+    })"},
+        // Source unsigned, dest signed
+        {"%uint 2D 0 0 0 2 R32i", "OpImageWrite %im %vi12 %vu12",
+         R"(
+  Variable{
+    Decorations{
+      GroupDecoration{2}
+      BindingDecoration{1}
+    }
+    x_20
+    uniform_constant
+    __access_control_write_only__storage_texture_2d_r32sint
+  })",
+         R"(Call[not set]{
+      Identifier[not set]{textureStore}
+      (
+        Identifier[not set]{x_20}
+        Identifier[not set]{vi12}
+        Bitcast[not set]<__vec_4__i32>{
+          TypeConstructor[not set]{
+            __vec_4__u32
+            Identifier[not set]{vu12}
+            ScalarConstructor[not set]{0u}
+            ScalarConstructor[not set]{0u}
+          }
+        }
+      )
+    })"},
+        // Source signed, dest unsigned
+        {"%uint 2D 0 0 0 2 R32ui", "OpImageWrite %im %vi12 %vi12",
+         R"(
+  Variable{
+    Decorations{
+      GroupDecoration{2}
+      BindingDecoration{1}
+    }
+    x_20
+    uniform_constant
+    __access_control_write_only__storage_texture_2d_r32uint
+  })",
+         R"(Call[not set]{
+      Identifier[not set]{textureStore}
+      (
+        Identifier[not set]{x_20}
+        Identifier[not set]{vi12}
+        Bitcast[not set]<__vec_4__u32>{
+          TypeConstructor[not set]{
+            __vec_4__i32
+            Identifier[not set]{vi12}
+            ScalarConstructor[not set]{0}
+            ScalarConstructor[not set]{0}
+          }
+        }
+      )
+    })"},
+        // Source signed, dest signed
+        {"%uint 2D 0 0 0 2 R32i", "OpImageWrite %im %vi12 %vi12",
+         R"(
+  Variable{
+    Decorations{
+      GroupDecoration{2}
+      BindingDecoration{1}
+    }
+    x_20
+    uniform_constant
+    __access_control_write_only__storage_texture_2d_r32sint
+  })",
+         R"(Call[not set]{
+      Identifier[not set]{textureStore}
+      (
+        Identifier[not set]{x_20}
+        Identifier[not set]{vi12}
+        TypeConstructor[not set]{
+          __vec_4__i32
+          Identifier[not set]{vi12}
+          ScalarConstructor[not set]{0}
+          ScalarConstructor[not set]{0}
+        }
       )
     })"}}));
 
@@ -5372,7 +5494,7 @@ INSTANTIATE_TEST_SUITE_P(
 }
 )"}},
         {"%float 1D 0 0 0 2 R32f",
-         "OpImageWrite %im %u1 %float_1",
+         "OpImageWrite %im %u1 %vf1234",
          "",
          {R"(TypeConstructor[not set]{
   __i32
@@ -5397,7 +5519,7 @@ INSTANTIATE_TEST_SUITE_P(
 }
 )"}},
         {"%float 2D 0 0 0 2 R32f",
-         "OpImageWrite %im %vu12 %float_1",
+         "OpImageWrite %im %vu12 %vf1234",
          "",
          {R"(TypeConstructor[not set]{
   __vec_2__i32
@@ -5452,7 +5574,7 @@ INSTANTIATE_TEST_SUITE_P(
 }
 )"}},
         {"%float 2D 0 1 0 2 R32f",
-         "OpImageWrite %im %vu123 %float_1",
+         "OpImageWrite %im %vu123 %vf1234",
          "",
          {
              R"(TypeConstructor[not set]{
