@@ -1,0 +1,199 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6aaff21c_1b10bf29",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-05-07T15:27:19Z",
+      "side": 1,
+      "message": "This is a great change, Ben. We should consider going further after this and bringing back the caching/maps that were being used to avoid re-creating (now spirv) types.",
+      "revId": "0362699c4f01828a357ba842fbe2b5981800e079",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d69d827f_8b5d5456",
+        "filename": "src/program_builder.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 625,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-05-07T15:27:19Z",
+      "side": 1,
+      "message": "So a stride of 0 means implicit stride? Maybe this should be a default param, or an overload without stride.",
+      "revId": "0362699c4f01828a357ba842fbe2b5981800e079",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f7803dc_35acc8e2",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 3160,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-05-07T15:27:19Z",
+      "side": 1,
+      "message": "-\u003eIs\u003cU32\u003e() as above?",
+      "range": {
+        "startLine": 3160,
+        "startChar": 36,
+        "endLine": 3160,
+        "endChar": 50
+      },
+      "revId": "0362699c4f01828a357ba842fbe2b5981800e079",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07b0ae77_4a132f8c",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 4436,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-05-07T15:27:19Z",
+      "side": 1,
+      "message": "What are we guarding against, that UnwrapAll() returns nullptr? Wouldn\u0027t that imply that we\u0027re calling UnwrapAll() on a nullptr?",
+      "range": {
+        "startLine": 4436,
+        "startChar": 17,
+        "endLine": 4436,
+        "endChar": 28
+      },
+      "revId": "0362699c4f01828a357ba842fbe2b5981800e079",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5997396c_12d4ff14",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 4496,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-05-07T15:27:19Z",
+      "side": 1,
+      "message": "Same question as above.",
+      "range": {
+        "startLine": 4496,
+        "startChar": 6,
+        "endLine": 4496,
+        "endChar": 17
+      },
+      "revId": "0362699c4f01828a357ba842fbe2b5981800e079",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "762e6dc4_d7511c11",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 5065,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-05-07T15:27:19Z",
+      "side": 1,
+      "message": "I understand that using the free-standing versions of As\u003c\u003e works with nullptr, but this also means that when I read this code, I expect that col.type might be nullptr. But is that expected here? MakeOperand() should really return an operand with a valid type, no?\n\nIn general, I think we should stick to the original implementation, and only use the free-standing versions for when we do know we may have a nullptr input.",
+      "range": {
+        "startLine": 5065,
+        "startChar": 17,
+        "endLine": 5065,
+        "endChar": 28
+      },
+      "revId": "0362699c4f01828a357ba842fbe2b5981800e079",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b39bf4c_9e8a03ce",
+        "filename": "src/reader/spirv/function.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 1131,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-05-07T15:27:19Z",
+      "side": 1,
+      "message": "I feel this should be named TypesFactory or TypesBuilder.",
+      "range": {
+        "startLine": 1131,
+        "startChar": 2,
+        "endLine": 1131,
+        "endChar": 7
+      },
+      "revId": "0362699c4f01828a357ba842fbe2b5981800e079",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "801b9152_94c8639c",
+        "filename": "src/reader/spirv/parser_impl.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-05-07T15:27:19Z",
+      "side": 1,
+      "message": "As I wrote above, even your comment says it. I think we should rename \u0027Types\u0027 to \u0027TypesBuilder\u0027. We can still keep the \u0027ty_\u0027 variable name, but this function should be \u0027types_builder()\u0027.",
+      "range": {
+        "startLine": 106,
+        "startChar": 19,
+        "endLine": 106,
+        "endChar": 32
+      },
+      "revId": "0362699c4f01828a357ba842fbe2b5981800e079",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c853f6dc_3c0ce8a1",
+        "filename": "src/reader/spirv/parser_impl.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 635,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-05-07T15:27:19Z",
+      "side": 1,
+      "message": "Here we refer to it as \u0027manager\u0027 instead of \u0027builder\u0027. More reason to give it a proper name.",
+      "range": {
+        "startLine": 635,
+        "startChar": 15,
+        "endLine": 635,
+        "endChar": 22
+      },
+      "revId": "0362699c4f01828a357ba842fbe2b5981800e079",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
