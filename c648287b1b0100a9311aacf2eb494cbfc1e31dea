@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55689f03_a5f603f0",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5008,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-07T20:46:58Z",
+      "side": 1,
+      "message": "I have since learned that the signedness of the Sampled type must match the format, and the SPIR-V validator checks this.\nSo I can simplify this.",
+      "revId": "c648287b1b0100a9311aacf2eb494cbfc1e31dea",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
