@@ -1,0 +1,314 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3ee6dbc_6c18b0d5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-05-07T14:49:23Z",
+      "side": 1,
+      "message": "Isn\u0027t it sem::Array and sem::ArrayType ?",
+      "range": {
+        "startLine": 7,
+        "startChar": 19,
+        "endLine": 7,
+        "endChar": 48
+      },
+      "revId": "83d76935be05f62f3419e4558290d587f7c8031f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d94c12e1_38b685b5",
+        "filename": "src/intrinsic_table.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-05-07T14:49:23Z",
+      "side": 1,
+      "message": "I think this should be named `ElementType()`",
+      "range": {
+        "startLine": 413,
+        "startChar": 51,
+        "endLine": 413,
+        "endChar": 58
+      },
+      "revId": "83d76935be05f62f3419e4558290d587f7c8031f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46d2aa26_674be7b6",
+        "filename": "src/intrinsic_table_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-05-07T14:49:23Z",
+      "side": 1,
+      "message": "Do you think we should have an analog to the TypesBuilder for building semantic types more easily?",
+      "range": {
+        "startLine": 205,
+        "startChar": 14,
+        "endLine": 205,
+        "endChar": 71
+      },
+      "revId": "83d76935be05f62f3419e4558290d587f7c8031f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6bea6b6d_832e8cc3",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-05-07T14:49:23Z",
+      "side": 1,
+      "message": "Can we make Canonical accept a const sem::Type*, and cast away constness in there instead?",
+      "range": {
+        "startLine": 433,
+        "startChar": 26,
+        "endLine": 433,
+        "endChar": 48
+      },
+      "revId": "83d76935be05f62f3419e4558290d587f7c8031f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5a41694_683c1f00",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1730,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-05-07T14:49:23Z",
+      "side": 1,
+      "message": "As before, all of these const_casts can be removed if we push this into Canonical instead.",
+      "range": {
+        "startLine": 1730,
+        "startChar": 29,
+        "endLine": 1730,
+        "endChar": 51
+      },
+      "revId": "83d76935be05f62f3419e4558290d587f7c8031f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89ffc54c_fd6e1380",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2741,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-05-07T14:49:23Z",
+      "side": 1,
+      "message": "Does making the `sem::Type* ty` param const break too many places?",
+      "range": {
+        "startLine": 2741,
+        "startChar": 7,
+        "endLine": 2741,
+        "endChar": 29
+      },
+      "revId": "83d76935be05f62f3419e4558290d587f7c8031f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9e90cc0_23edf8aa",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2765,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-05-07T14:49:23Z",
+      "side": 1,
+      "message": "As before, making ApplyStorageClassUsageToType() accept const sem::Type* would obviate this const_cast. I know we can do this all later, but I\u0027m afraid of the large number of const_casts we\u0027re introducing at call-sites everywhere. Will be far easier to replace the few within the functions.",
+      "range": {
+        "startLine": 2765,
+        "startChar": 12,
+        "endLine": 2765,
+        "endChar": 34
+      },
+      "revId": "83d76935be05f62f3419e4558290d587f7c8031f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06955262_56454ede",
+        "filename": "src/resolver/resolver.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-05-07T14:49:23Z",
+      "side": 1,
+      "message": "remove?",
+      "range": {
+        "startLine": 254,
+        "startChar": 57,
+        "endLine": 254,
+        "endChar": 61
+      },
+      "revId": "83d76935be05f62f3419e4558290d587f7c8031f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99c4f98c_c4c5906c",
+        "filename": "src/sem/array.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-05-07T14:49:23Z",
+      "side": 1,
+      "message": "We purposely don\u0027t include \"stride_implicit_\" here because we want arrays of explicit stride that match those with implicit stride to be considered equal, right? If so, I think a comment should be added here that explains that.\n\nAlso, if not done already (I didn\u0027t see it), we should add a test that ensures implicit and explicit stride that match produce the same semantic array.",
+      "revId": "83d76935be05f62f3419e4558290d587f7c8031f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9469720a_ccd546fc",
+        "filename": "src/sem/array.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-05-07T14:49:23Z",
+      "side": 1,
+      "message": "Mentioned already, but I would name this \u0027ElementType\u0027. I find it confusing especially because `NumElements` below doesn\u0027t return the number of element _types_.",
+      "range": {
+        "startLine": 55,
+        "startChar": 14,
+        "endLine": 55,
+        "endChar": 21
+      },
+      "revId": "83d76935be05f62f3419e4558290d587f7c8031f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df9a7881_943fddff",
+        "filename": "src/sem/array.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-05-07T14:49:23Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this still read \u0027structure\u0027 here?",
+      "range": {
+        "startLine": 62,
+        "startChar": 52,
+        "endLine": 62,
+        "endChar": 58
+      },
+      "revId": "83d76935be05f62f3419e4558290d587f7c8031f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8b5c40d_618d2700",
+        "filename": "src/sem/array.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-05-07T14:49:23Z",
+      "side": 1,
+      "message": "Same here.",
+      "range": {
+        "startLine": 67,
+        "startChar": 47,
+        "endLine": 67,
+        "endChar": 53
+      },
+      "revId": "83d76935be05f62f3419e4558290d587f7c8031f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba94b5d5_f6a2cf81",
+        "filename": "src/transform/transform.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-05-07T14:49:23Z",
+      "side": 1,
+      "message": "Why wouldn\u0027t we just clone the decorations as before?",
+      "revId": "83d76935be05f62f3419e4558290d587f7c8031f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4807ccf3_dc47f5bb",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1328,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-05-07T14:49:23Z",
+      "side": 1,
+      "message": "Maybe these should also derive from a common sem::NamedType base. Would simplify bits like this, and be more future proof.",
+      "range": {
+        "startLine": 1328,
+        "startChar": 43,
+        "endLine": 1328,
+        "endChar": 66
+      },
+      "revId": "83d76935be05f62f3419e4558290d587f7c8031f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
