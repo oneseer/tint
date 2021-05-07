@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f9c4205_0039364f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-05-07T18:30:35Z",
+      "side": 1,
+      "message": "spelling",
+      "range": {
+        "startLine": 13,
+        "startChar": 10,
+        "endLine": 13,
+        "endChar": 17
+      },
+      "revId": "4f159c31148d1a4b87eaa57b4277df44ae2b9619",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "e8c31ac4_5af19a17",
@@ -14,6 +37,46 @@
       "writtenOn": "2021-05-07T17:12:35Z",
       "side": 1,
       "message": "LGTM, David to +2 on the SPIR-V reader side.",
+      "revId": "4f159c31148d1a4b87eaa57b4277df44ae2b9619",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0db6e66_d6e3208c",
+        "filename": "src/reader/spirv/enum_converter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-05-07T18:30:35Z",
+      "side": 1,
+      "message": "Is this right?",
+      "range": {
+        "startLine": 52,
+        "startChar": 32,
+        "endLine": 52,
+        "endChar": 37
+      },
+      "revId": "4f159c31148d1a4b87eaa57b4277df44ae2b9619",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9c3374c_02fa53bf",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2834,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-05-07T18:30:35Z",
+      "side": 1,
+      "message": "I guess it\u0027s my lack of knowledge on these things, but why do we set this to kUniformConstant in this case?",
       "revId": "4f159c31148d1a4b87eaa57b4277df44ae2b9619",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
