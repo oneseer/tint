@@ -426,6 +426,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "73c29505_63be1dbd",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2765,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-05-07T16:01:13Z",
+      "side": 1,
+      "message": "They all originate as non-const heap allocations. I know this is smell, but it isn\u0027t going to break anything.",
+      "parentUuid": "06c44ce6_6feda680",
+      "range": {
+        "startLine": 2765,
+        "startChar": 12,
+        "endLine": 2765,
+        "endChar": 34
+      },
+      "revId": "83d76935be05f62f3419e4558290d587f7c8031f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "06955262_56454ede",
@@ -587,6 +611,30 @@
       "side": 1,
       "message": "I think it is confusing. As I said, \"NumElements\" returns the number of elements but \"Element\" doesn\u0027t return an element -- even if that makes no sense on a type class, it\u0027s still confusing. I would prefer ElementType(). It\u0027s like Vectors/Matrices - I think it should be ComponentType(), not Component().",
       "parentUuid": "7aff3bf0_c2b66a6f",
+      "range": {
+        "startLine": 55,
+        "startChar": 14,
+        "endLine": 55,
+        "endChar": 21
+      },
+      "revId": "83d76935be05f62f3419e4558290d587f7c8031f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b5dec63_8d75b237",
+        "filename": "src/sem/array.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-05-07T16:01:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a4a2d18_3bf3624d",
       "range": {
         "startLine": 55,
         "startChar": 14,
