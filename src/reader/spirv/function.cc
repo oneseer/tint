@@ -4923,7 +4923,7 @@ ast::Expression* FunctionEmitter::ConvertTexelForStorage(
     TypedExpression texel,
     ast::Texture* texture_type) {
   auto* storage_texture_type = texture_type->As<ast::StorageTexture>();
-  auto* src_type = texel.type;
+  auto*& src_type = texel.type;  // Keep a reference
   if (!storage_texture_type) {
     Fail() << "writing to other than storage texture: " << inst.PrettyPrint();
     return nullptr;
@@ -4934,49 +4934,56 @@ ast::Expression* FunctionEmitter::ConvertTexelForStorage(
     Fail();
     return nullptr;
   }
+
+  // The texel type is always a 4-element vector.
+  const uint32_t dest_count = 4u;
+  TINT_ASSERT(dest_type->Is<ast::Vector>() &&
+              dest_type->As<ast::Vector>()->size() == dest_count);
+  TINT_ASSERT(dest_type->is_float_vector() ||
+              dest_type->is_unsigned_integer_vector() ||
+              dest_type->is_signed_integer_vector());
+
   if (AstTypesEquivalent(src_type, dest_type)) {
     return texel.expr;
   }
 
-  const uint32_t dest_count =
-      dest_type->is_scalar() ? 1 : dest_type->As<ast::Vector>()->size();
-  if (dest_count == 3) {
-    Fail() << "3-channel storage textures are not supported: "
-           << inst.PrettyPrint();
-    return nullptr;
-  }
   const uint32_t src_count =
       src_type->is_scalar() ? 1 : src_type->As<ast::Vector>()->size();
-  if (src_count < dest_count) {
+  const auto required_count = parser_impl_.GetChannelCountForFormat(format);
+  TINT_ASSERT(0 < required_count && required_count <= 4);
+
+  if (src_count < required_count) {
     Fail() << "texel has too few components for storage texture: " << src_count
-           << " provided but " << dest_count
+           << " provided but " << required_count
            << " required, in: " << inst.PrettyPrint();
     return nullptr;
   }
-  // If the texel has more components than necessary, then we will ignore the
-  // higher-numbered components.
-  auto* texel_prefix =
-      (src_count == dest_count)
-          ? texel.expr
-          : create<ast::MemberAccessorExpression>(Source{}, texel.expr,
-                                                  PrefixSwizzle(dest_count));
+  // It's valid for required_count < src_count. The extra components will
+  // be written out but the textureStore will ignore them.
 
-  if (!(dest_type->is_float_scalar_or_vector() ||
-        dest_type->is_unsigned_scalar_or_vector() ||
-        dest_type->is_signed_scalar_or_vector())) {
-    Fail() << "invalid destination type for storage texture write: "
-           << dest_type->type_name();
-    return nullptr;
+  if (src_count < dest_count) {
+    // Expand the texel to a 4 element vector.
+    auto* component_type = texel.type->is_scalar()
+                               ? texel.type
+                               : texel.type->As<ast::Vector>()->type();
+    texel.type = builder_.ty.vec(component_type, dest_count);
+    ast::ExpressionList exprs;
+    exprs.push_back(texel.expr);
+    for (auto i = src_count; i < dest_count; i++) {
+      exprs.push_back(parser_impl_.MakeNullExpression(component_type).expr);
+    }
+    texel.expr = create<ast::TypeConstructorExpression>(Source{}, texel.type,
+                                                        std::move(exprs));
   }
-  if (!(src_type->is_float_scalar_or_vector() ||
-        src_type->is_unsigned_scalar_or_vector() ||
-        src_type->is_signed_scalar_or_vector())) {
+
+  if (!(src_type->is_float_vector() ||
+        src_type->is_unsigned_integer_vector() ||
+        src_type->is_signed_integer_vector())) {
     Fail() << "invalid texel type for storage texture write: "
            << inst.PrettyPrint();
     return nullptr;
   }
-  if (dest_type->is_float_scalar_or_vector() &&
-      !src_type->is_float_scalar_or_vector()) {
+  if (dest_type->is_float_vector() && !src_type->is_float_vector()) {
     Fail() << "can only write float or float vector to a storage image with "
               "floating texel format: "
            << inst.PrettyPrint();
@@ -4991,17 +4998,19 @@ ast::Expression* FunctionEmitter::ConvertTexelForStorage(
     return nullptr;
   }
 
-  if (dest_type->is_float_scalar_or_vector()) {
-    return texel_prefix;
+  if (dest_type->is_float_vector()) {
+    // No further conversion is required.
+    return texel.expr;
   }
+
   // The only remaining cases are signed/unsigned source, and signed/unsigned
   // destination.
-  if (dest_type->is_unsigned_scalar_or_vector() ==
-      src_type->is_unsigned_scalar_or_vector()) {
-    return texel_prefix;
+  if (dest_type->is_unsigned_integer_vector() ==
+      src_type->is_unsigned_integer_vector()) {
+    return texel.expr;
   }
   // We must do a bitcast conversion.
-  return create<ast::BitcastExpression>(Source{}, dest_type, texel_prefix);
+  return create<ast::BitcastExpression>(Source{}, dest_type, texel.expr);
 }
 
 TypedExpression FunctionEmitter::ToI32(TypedExpression value) {
