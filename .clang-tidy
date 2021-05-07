@@ -1,0 +1,10 @@
+---
+Checks:          '-*,readability-qualified-auto'
+WarningsAsErrors: ''
+HeaderFilterRegex: 'tint/src/.*'
+AnalyzeTemporaryDtors: false
+FormatStyle:     file
+CheckOptions:
+  - key:             readability-qualified-auto.AddConstToQualified
+    value:           'false'
+...
