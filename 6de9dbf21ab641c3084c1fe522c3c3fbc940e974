@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e4d01a3_8a5cb51e",
+        "filename": "src/writer/wgsl/generator_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-05-07T13:57:07Z",
+      "side": 1,
+      "message": "This could be alias-\u003ename() right? In fact, this and the ast::Struct case below could both be folded into a single As\u003cast::NamedType\u003e() case. Would that no be better?",
+      "range": {
+        "startLine": 395,
+        "startChar": 40,
+        "endLine": 395,
+        "endChar": 55
+      },
+      "revId": "6de9dbf21ab641c3084c1fe522c3c3fbc940e974",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
