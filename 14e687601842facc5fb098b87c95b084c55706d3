@@ -37,6 +37,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "6026732e_b2b56ded",
+        "filename": "src/resolver/is_host_shareable_test.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-05-07T10:56:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa0f1b86_c9424ab7",
+      "revId": "14e687601842facc5fb098b87c95b084c55706d3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "53d851ae_0454197c",
         "filename": "src/writer/spirv/builder.cc",
         "patchSetId": 11
@@ -48,6 +66,30 @@
       "writtenOn": "2021-05-06T20:02:57Z",
       "side": 1,
       "message": "Out of scope for this change, but it strikes me that this whole function should be cleaned up to use `sem::MemberAccessorExpression`, since the Resolver has already done all of this legwork.",
+      "range": {
+        "startLine": 892,
+        "startChar": 0,
+        "endLine": 902,
+        "endChar": 5
+      },
+      "revId": "14e687601842facc5fb098b87c95b084c55706d3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81a05421_45ac5b6b",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 902,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-05-07T10:56:19Z",
+      "side": 1,
+      "message": "Done: https://dawn-review.googlesource.com/c/tint/+/50302",
+      "parentUuid": "53d851ae_0454197c",
       "range": {
         "startLine": 892,
         "startChar": 0,
