@@ -142,6 +142,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "69744ef3_84f3e64e",
+        "filename": "src/intrinsic_table_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-05-07T15:36:38Z",
+      "side": 1,
+      "message": "ACK.",
+      "parentUuid": "bc126cbe_81396e31",
+      "range": {
+        "startLine": 205,
+        "startChar": 14,
+        "endLine": 205,
+        "endChar": 71
+      },
+      "revId": "83d76935be05f62f3419e4558290d587f7c8031f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6bea6b6d_832e8cc3",
@@ -179,6 +203,30 @@
       "side": 1,
       "message": "Canonical is deleted a few changes up from this one.",
       "parentUuid": "6bea6b6d_832e8cc3",
+      "range": {
+        "startLine": 433,
+        "startChar": 26,
+        "endLine": 433,
+        "endChar": 48
+      },
+      "revId": "83d76935be05f62f3419e4558290d587f7c8031f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "052efa8f_695aa1d0",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-05-07T15:36:38Z",
+      "side": 1,
+      "message": "ACK.",
+      "parentUuid": "d44efd3a_f819a4d4",
       "range": {
         "startLine": 433,
         "startChar": 26,
@@ -283,6 +331,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d90bcf9_3673e44d",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2741,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-05-07T15:36:38Z",
+      "side": 1,
+      "message": "Ok.",
+      "parentUuid": "0a113609_15449a2d",
+      "range": {
+        "startLine": 2741,
+        "startChar": 7,
+        "endLine": 2741,
+        "endChar": 29
+      },
+      "revId": "83d76935be05f62f3419e4558290d587f7c8031f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a9e90cc0_23edf8aa",
@@ -320,6 +392,30 @@
       "side": 1,
       "message": "ApplyStorageClassUsageToType() needs the type to be non-const. It modifies the type by applying the storage class.",
       "parentUuid": "a9e90cc0_23edf8aa",
+      "range": {
+        "startLine": 2765,
+        "startChar": 12,
+        "endLine": 2765,
+        "endChar": 34
+      },
+      "revId": "83d76935be05f62f3419e4558290d587f7c8031f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06c44ce6_6feda680",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2765,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-05-07T15:36:38Z",
+      "side": 1,
+      "message": "Wait, if that\u0027s true, then this is UB. We can\u0027t cast away constness on a const object that gets modified after. Casting away constness is only for APIs that take non-const, but treat as const.",
+      "parentUuid": "b426a326_8fba4fce",
       "range": {
         "startLine": 2765,
         "startChar": 12,
@@ -412,6 +508,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3aecefcd_fa76c9c9",
+        "filename": "src/sem/array.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-05-07T15:36:38Z",
+      "side": 1,
+      "message": "Thanks.",
+      "parentUuid": "f9d2e631_353aa3c0",
+      "revId": "83d76935be05f62f3419e4558290d587f7c8031f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9469720a_ccd546fc",
@@ -449,6 +563,30 @@
       "side": 1,
       "message": "I don\u0027t quite see the confusion. This is an array type. Arrays only have a single constant element type?",
       "parentUuid": "9469720a_ccd546fc",
+      "range": {
+        "startLine": 55,
+        "startChar": 14,
+        "endLine": 55,
+        "endChar": 21
+      },
+      "revId": "83d76935be05f62f3419e4558290d587f7c8031f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a4a2d18_3bf3624d",
+        "filename": "src/sem/array.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-05-07T15:36:38Z",
+      "side": 1,
+      "message": "I think it is confusing. As I said, \"NumElements\" returns the number of elements but \"Element\" doesn\u0027t return an element -- even if that makes no sense on a type class, it\u0027s still confusing. I would prefer ElementType(). It\u0027s like Vectors/Matrices - I think it should be ComponentType(), not Component().",
+      "parentUuid": "7aff3bf0_c2b66a6f",
       "range": {
         "startLine": 55,
         "startChar": 14,
@@ -588,6 +726,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f2c9e15_52a12d77",
+        "filename": "src/transform/transform.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-05-07T15:36:38Z",
+      "side": 1,
+      "message": "Okay.",
+      "parentUuid": "ab71f6de_caa9e8cb",
+      "revId": "83d76935be05f62f3419e4558290d587f7c8031f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4807ccf3_dc47f5bb",
@@ -625,6 +781,30 @@
       "side": 1,
       "message": "Array is not a named type, so that wouldn\u0027t work.",
       "parentUuid": "4807ccf3_dc47f5bb",
+      "range": {
+        "startLine": 1328,
+        "startChar": 43,
+        "endLine": 1328,
+        "endChar": 66
+      },
+      "revId": "83d76935be05f62f3419e4558290d587f7c8031f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "089e27a8_e8642e6c",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1328,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-05-07T15:36:38Z",
+      "side": 1,
+      "message": "Indeed, was thinking Alias.",
+      "parentUuid": "eb075dec_39906c1d",
       "range": {
         "startLine": 1328,
         "startChar": 43,
