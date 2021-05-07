@@ -41,6 +41,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8ec6c95_6abd3522",
+        "filename": "src/resolver/entry_point_validation_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-05-07T19:57:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d59511fa_3dcbd3bf",
+      "range": {
+        "startLine": 528,
+        "startChar": 0,
+        "endLine": 529,
+        "endChar": 20
+      },
+      "revId": "391828957f811701b75cc9a03fe00ce121afaba4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "09b14ddc_44e8403f",
@@ -54,6 +78,24 @@
       "writtenOn": "2021-05-07T16:16:52Z",
       "side": 1,
       "message": "WGSL currently only allows f32 matrices.\nI\u0027ve opened crbug.com/tint/784 to add validation for this.",
+      "revId": "391828957f811701b75cc9a03fe00ce121afaba4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a335381_b211d210",
+        "filename": "src/resolver/entry_point_validation_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 544,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-05-07T19:57:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09b14ddc_44e8403f",
       "revId": "391828957f811701b75cc9a03fe00ce121afaba4",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
