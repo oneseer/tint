@@ -16,6 +16,23 @@
       "message": "Yay!",
       "revId": "48428f8e8b168957333852f2eb51cd7760674b51",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33a33749_24974f09",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-05-07T18:11:05Z",
+      "side": 1,
+      "message": "Duuuude 😊",
+      "revId": "48428f8e8b168957333852f2eb51cd7760674b51",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }

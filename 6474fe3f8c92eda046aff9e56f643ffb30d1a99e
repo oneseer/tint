@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58ca6241_01cf07fd",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2799,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-05-07T18:11:05Z",
+      "side": 0,
+      "message": "Please mention in your change comment that this also removes Resolver::Canonical.",
+      "range": {
+        "startLine": 2799,
+        "startChar": 11,
+        "endLine": 2799,
+        "endChar": 30
+      },
+      "revId": "6474fe3f8c92eda046aff9e56f643ffb30d1a99e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
