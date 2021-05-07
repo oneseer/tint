@@ -450,6 +450,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "39dd6c7a_5316851e",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2765,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-05-07T16:07:49Z",
+      "side": 1,
+      "message": "Okay, we\u0027ll go with this, but it\u0027s weird.",
+      "parentUuid": "73c29505_63be1dbd",
+      "range": {
+        "startLine": 2765,
+        "startChar": 12,
+        "endLine": 2765,
+        "endChar": 34
+      },
+      "revId": "83d76935be05f62f3419e4558290d587f7c8031f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "06955262_56454ede",
