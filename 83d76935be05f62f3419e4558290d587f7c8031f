@@ -22,6 +22,30 @@
       },
       "revId": "83d76935be05f62f3419e4558290d587f7c8031f",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "088dac9c_e090b445",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 935,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-05-07T15:29:36Z",
+      "side": 0,
+      "message": "Who knows? There\u0027s clearly swizzle stuff implemented. I can\u0027t ask dsinclair whether everything in his \u0027swizzle stuff\u0027 comment is done. Even if I could, I\u0027m willing to bet he wouldn\u0027t know either 😊\nIf there\u0027s stuff that\u0027s missing, it should be caught with testing.",
+      "parentUuid": "e9a5e73b_9b479ef7",
+      "range": {
+        "startLine": 935,
+        "startChar": 2,
+        "endLine": 935,
+        "endChar": 35
+      },
+      "revId": "83d76935be05f62f3419e4558290d587f7c8031f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
