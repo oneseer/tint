@@ -5347,28 +5347,28 @@ INSTANTIATE_TEST_SUITE_P(
     ::testing::ValuesIn(std::vector<ImageCoordsCase>{
         // Scalar cases
         {"%float 1D 0 0 0 1 Unknown",
-         "%result = OpImageFetch %float %im %i1",
+         "%result = OpImageFetch %v4float %im %i1",
          "",
          {"Identifier[not set]{i1}\n"}},
         {"%float 1D 0 0 0 2 R32f",
-         "%result = OpImageRead %float %im %i1",
+         "%result = OpImageRead %v4float %im %i1",
          "",
          {"Identifier[not set]{i1}\n"}},
         {"%float 1D 0 0 0 2 R32f",
-         "OpImageWrite %im %i1 %float_1",
+         "OpImageWrite %im %i1 %vf1234",
          "",
          {"Identifier[not set]{i1}\n"}},
         // Vector cases
         {"%float 2D 0 0 0 1 Unknown",
-         "%result = OpImageFetch %float %im %vi12",
+         "%result = OpImageFetch %v4float %im %vi12",
          "",
          {"Identifier[not set]{vi12}\n"}},
         {"%float 2D 0 0 0 2 R32f",
-         "%result = OpImageRead %float %im %vi12",
+         "%result = OpImageRead %v4float %im %vi12",
          "",
          {"Identifier[not set]{vi12}\n"}},
         {"%float 2D 0 0 0 2 R32f",
-         "OpImageWrite %im %vi12 %float_1",
+         "OpImageWrite %im %vi12 %vf1234",
          "",
          {"Identifier[not set]{vi12}\n"}}}));
 
@@ -5379,7 +5379,7 @@ INSTANTIATE_TEST_SUITE_P(
     SpvParserHandleTest_ImageCoordsTest,
     ::testing::ValuesIn(std::vector<ImageCoordsCase>{
         {"%float 2D 0 1 0 1 Unknown",
-         "%result = OpImageFetch %float %im %vi123",
+         "%result = OpImageFetch %v4float %im %vi123",
          "",
          {
              R"(MemberAccessor[not set]{
@@ -5393,7 +5393,7 @@ INSTANTIATE_TEST_SUITE_P(
 }
 )"}},
         {"%float 2D 0 1 0 2 R32f",
-         "%result = OpImageRead %float %im %vi123",
+         "%result = OpImageRead %v4float %im %vi123",
          "",
          {
              R"(MemberAccessor[not set]{
@@ -5407,7 +5407,7 @@ INSTANTIATE_TEST_SUITE_P(
 }
 )"}},
         {"%float 2D 0 1 0 2 R32f",
-         "OpImageWrite %im %vi123 %float_1",
+         "OpImageWrite %im %vi123 %vf1234",
          "",
          {
              R"(MemberAccessor[not set]{
