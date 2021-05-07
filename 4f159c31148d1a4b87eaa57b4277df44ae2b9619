@@ -64,6 +64,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7946ac8e_09eafad5",
+        "filename": "src/reader/spirv/enum_converter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-05-07T20:25:22Z",
+      "side": 1,
+      "message": "Yes. The AST matches the WGSL, and we do not declare a storage class for UniformConstant types - https://gpuweb.github.io/gpuweb/wgsl/#storage-classes-handle",
+      "parentUuid": "d0db6e66_d6e3208c",
+      "range": {
+        "startLine": 52,
+        "startChar": 32,
+        "endLine": 52,
+        "endChar": 37
+      },
+      "revId": "4f159c31148d1a4b87eaa57b4277df44ae2b9619",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b9c3374c_02fa53bf",
@@ -77,6 +101,24 @@
       "writtenOn": "2021-05-07T18:30:35Z",
       "side": 1,
       "message": "I guess it\u0027s my lack of knowledge on these things, but why do we set this to kUniformConstant in this case?",
+      "revId": "4f159c31148d1a4b87eaa57b4277df44ae2b9619",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d57dbd26_dd9991ab",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2834,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-05-07T20:25:22Z",
+      "side": 1,
+      "message": "kUniformConstant is the old name for the \u0027handle\u0027 storage class. We just haven\u0027t updated the enum yet.",
+      "parentUuid": "b9c3374c_02fa53bf",
       "revId": "4f159c31148d1a4b87eaa57b4277df44ae2b9619",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
