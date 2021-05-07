@@ -41,6 +41,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c8437ef_b815f1e6",
+        "filename": "test/test-all.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-07T17:11:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "442566df_a58e7834",
+      "range": {
+        "startLine": 36,
+        "startChar": 70,
+        "endLine": 36,
+        "endChar": 93
+      },
+      "revId": "6932ada15ce7a49a54947678bc0aba3795423567",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4d0e0d82_2540d722",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-05-07T15:24:28Z",
       "side": 1,
       "message": "TARGETDIR?",
+      "range": {
+        "startLine": 105,
+        "startChar": 2,
+        "endLine": 105,
+        "endChar": 8
+      },
+      "revId": "6932ada15ce7a49a54947678bc0aba3795423567",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7811e491_ee76b6f0",
+        "filename": "test/test-all.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-07T17:11:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d0e0d82_2540d722",
       "range": {
         "startLine": 105,
         "startChar": 2,
