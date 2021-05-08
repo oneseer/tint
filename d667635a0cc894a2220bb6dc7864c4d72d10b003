@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd8d6eac_a1d2b59b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-08T01:22:58Z",
+      "side": 1,
+      "message": "This is the last of the changes needed to make the texture/sampler unit tests have valid SPIR-V.\nA number of them are punted, pending some resolutions at W3C, or bugfixes in the spirv-reader.\nThose are marked with SkipDumpingPending.",
+      "revId": "d667635a0cc894a2220bb6dc7864c4d72d10b003",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
