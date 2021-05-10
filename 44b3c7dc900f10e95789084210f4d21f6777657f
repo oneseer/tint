@@ -48,6 +48,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bacc3fe_9d4be381",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 450,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-05-10T20:16:25Z",
+      "side": 1,
+      "message": "Thanks.",
+      "parentUuid": "206e5b33_2f6f81c5",
+      "range": {
+        "startLine": 450,
+        "startChar": 4,
+        "endLine": 450,
+        "endChar": 26
+      },
+      "revId": "44b3c7dc900f10e95789084210f4d21f6777657f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ae0ec3c9_251219b0",
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "I\u0027d prefer not to, unless the three options give differing behavior.\nI agree that uncommented boolean arguments are non-obvious to read, but I\u0027ve gone to the effort of adding a comment on all call sites.",
       "parentUuid": "ae0ec3c9_251219b0",
+      "range": {
+        "startLine": 486,
+        "startChar": 29,
+        "endLine": 486,
+        "endChar": 48
+      },
+      "revId": "44b3c7dc900f10e95789084210f4d21f6777657f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4d50a36_157262b5",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-05-10T20:16:25Z",
+      "side": 1,
+      "message": "Okay.",
+      "parentUuid": "829b9def_73e8504e",
       "range": {
         "startLine": 486,
         "startChar": 29,
