@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac23db5a_c9b6911d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-10T18:10:28Z",
+      "side": 1,
+      "message": "Hm.  Do I have the wrong clang-format?",
+      "revId": "591ce38787831d6c23b1f6d0344a36dbeb9d0049",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
