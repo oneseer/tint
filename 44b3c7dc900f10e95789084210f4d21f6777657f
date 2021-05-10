@@ -24,6 +24,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "206e5b33_2f6f81c5",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 450,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-05-10T20:02:49Z",
+      "side": 1,
+      "message": "\u003e We only really want this for local variables for now.\n\nNope. Not according to the spec:\n\nhttps://gpuweb.github.io/gpuweb/wgsl/#module-constants\n\n\u003e EXAMPLE: LET-DECLARED CONSTANTS AT MODULE SCOPE\n\u003e // \u0027row_size\u0027 denotes the u32 value 16u.  The type is inferred.\n\u003e let row_size \u003d 16u;",
+      "parentUuid": "f8e22d17_86120fd9",
+      "range": {
+        "startLine": 450,
+        "startChar": 4,
+        "endLine": 450,
+        "endChar": 26
+      },
+      "revId": "44b3c7dc900f10e95789084210f4d21f6777657f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ae0ec3c9_251219b0",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-05-10T19:54:28Z",
       "side": 1,
       "message": "Not a fan of using bools when it\u0027s unclear and requires a comment. Can we use an enum instead? `enum class VariableScope { Local, Parameter, Global };` ?",
+      "range": {
+        "startLine": 486,
+        "startChar": 29,
+        "endLine": 486,
+        "endChar": 48
+      },
+      "revId": "44b3c7dc900f10e95789084210f4d21f6777657f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "829b9def_73e8504e",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-05-10T20:02:49Z",
+      "side": 1,
+      "message": "I\u0027d prefer not to, unless the three options give differing behavior.\nI agree that uncommented boolean arguments are non-obvious to read, but I\u0027ve gone to the effort of adding a comment on all call sites.",
+      "parentUuid": "ae0ec3c9_251219b0",
       "range": {
         "startLine": 486,
         "startChar": 29,
