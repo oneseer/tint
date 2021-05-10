@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "783b3301_dccd2e5c",
+        "filename": "src/resolver/host_shareable_validation_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-05-10T19:25:35Z",
+      "side": 1,
+      "message": "Just remove. This is illegal in WGSL too.",
+      "range": {
+        "startLine": 113,
+        "startChar": 26,
+        "endLine": 115,
+        "endChar": 76
+      },
+      "revId": "10a10762c04f7210e0d54be10d18b077397b17d7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
