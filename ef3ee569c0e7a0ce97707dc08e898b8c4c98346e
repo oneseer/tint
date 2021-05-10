@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72208f82_53087390",
+        "filename": "src/transform/external_texture_transform.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-05-10T18:33:01Z",
+      "side": 1,
+      "message": "Please can we give these more descriptive names?",
+      "range": {
+        "startLine": 65,
+        "startChar": 20,
+        "endLine": 65,
+        "endChar": 26
+      },
+      "revId": "ef3ee569c0e7a0ce97707dc08e898b8c4c98346e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04a6ae9a_e15edc86",
+        "filename": "src/transform/external_texture_transform.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-05-10T18:33:01Z",
+      "side": 1,
+      "message": "Equivalent: `ctx.dst.Expr(0)`",
+      "range": {
+        "startLine": 68,
+        "startChar": 29,
+        "endLine": 69,
+        "endChar": 55
+      },
+      "revId": "ef3ee569c0e7a0ce97707dc08e898b8c4c98346e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
