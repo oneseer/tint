@@ -464,6 +464,7 @@ bool Resolver::GlobalVariable(ast::Variable* var) {
     return false;
   }
 
+  ast::Variable::BindingPoint binding_point;
   for (auto* deco : var->decorations()) {
     Mark(deco);
     if (var->is_const()) {
@@ -472,14 +473,28 @@ bool Resolver::GlobalVariable(ast::Variable* var) {
                                deco->source());
         return false;
       }
-    } else if (!(deco->Is<ast::BindingDecoration>() ||
-                 deco->Is<ast::BuiltinDecoration>() ||
-                 deco->Is<ast::GroupDecoration>() ||
-                 deco->Is<ast::LocationDecoration>())) {
-      diagnostics_.add_error("decoration is not valid for variables",
-                             deco->source());
-      return false;
+    } else {
+      if (auto* d = deco->As<ast::BindingDecoration>()) {
+        binding_point.binding = d;
+        continue;
+      }
+      if (auto* d = deco->As<ast::GroupDecoration>()) {
+        binding_point.group = d;
+        continue;
+      }
+      if (!(deco->Is<ast::BuiltinDecoration>() ||
+            deco->Is<ast::LocationDecoration>())) {
+        diagnostics_.add_error("decoration is not valid for variables",
+                               deco->source());
+        return false;
+      }
     }
+  }
+
+  if (binding_point) {
+    sem::BindingPoint bp{binding_point.group->value(),
+                         binding_point.binding->value()};
+    binding_points_.emplace(bp, var);
   }
 
   if (var->has_constructor()) {
@@ -500,6 +515,10 @@ bool Resolver::GlobalVariable(ast::Variable* var) {
     return false;
   }
 
+  if (!ValidateBindingPoint(info, binding_point)) {
+    return false;
+  }
+
   if (!ApplyStorageClassUsageToType(info->storage_class, info->type,
                                     var->source())) {
     diagnostics_.add_note("while instantiating variable " +
@@ -508,6 +527,55 @@ bool Resolver::GlobalVariable(ast::Variable* var) {
     return false;
   }
 
+  return true;
+}
+
+bool Resolver::ValidateBindingPoint(
+    const VariableInfo* info,
+    const ast::Variable::BindingPoint& binding_point) {
+  switch (info->storage_class) {
+    case ast::StorageClass::kUniform:
+    case ast::StorageClass::kStorage:
+    case ast::StorageClass::kUniformConstant: {
+      // https://gpuweb.github.io/gpuweb/wgsl/#resource-interface
+      // Each resource variable must be declared with both group and binding
+      // attributes.
+      if (!binding_point) {
+        diagnostics_.add_error(
+            "resource variables require [[group]] and [[binding]] decorations",
+            info->declaration->source());
+        return false;
+      }
+      sem::BindingPoint bp{binding_point.group->value(),
+                           binding_point.binding->value()};
+      auto* existing = binding_points_.at(bp);
+      if (info->declaration != existing) {
+        // https://gpuweb.github.io/gpuweb/wgsl/#resource-interface
+        // Bindings must not alias within a shader stage: two different
+        // variables in the resource interface of a given shader must not have
+        // the same group and binding values, when considered as a pair of
+        // values.
+        diagnostics_.add_error("duplicate resource binding [[group(" +
+                                   std::to_string(bp.group) + "), binding(" +
+                                   std::to_string(bp.binding) + ")]]",
+                               info->declaration->source());
+        diagnostics_.add_note("first resource binding declared here",
+                              existing->source());
+        return false;
+      }
+      break;
+    }
+    default:
+      if (binding_point.binding || binding_point.group) {
+        // https://gpuweb.github.io/gpuweb/wgsl/#attribute-binding
+        // Must only be applied to a resource variable
+        diagnostics_.add_error(
+            "non-resource variables must not have [[group]] or [[binding]] "
+            "decorations",
+            info->declaration->source());
+        return false;
+      }
+  }
   return true;
 }
 
