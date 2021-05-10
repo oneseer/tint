@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3616d5b4_71fdbeb8",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4926,
+      "author": {
+        "id": 1002266
+      },
+      "writtenOn": "2021-05-10T13:40:01Z",
+      "side": 1,
+      "message": "Not a big deal, but why?",
+      "revId": "a341db7100f605360f76f0b83452e602e157c1e5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96dc201a_bbf84f00",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4950,
+      "author": {
+        "id": 1002266
+      },
+      "writtenOn": "2021-05-10T13:40:01Z",
+      "side": 1,
+      "message": "s/integeral/integral/",
+      "revId": "a341db7100f605360f76f0b83452e602e157c1e5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
