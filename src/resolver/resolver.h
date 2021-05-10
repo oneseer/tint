@@ -24,6 +24,7 @@
 #include "src/intrinsic_table.h"
 #include "src/program_builder.h"
 #include "src/scope_stack.h"
+#include "src/sem/binding_point.h"
 #include "src/sem/struct.h"
 #include "src/utils/unique_vector.h"
 
@@ -227,6 +228,8 @@ class Resolver {
   bool ValidateBinary(ast::BinaryExpression* expr);
   bool ValidateEntryPoint(const ast::Function* func, const FunctionInfo* info);
   bool ValidateFunction(const ast::Function* func, const FunctionInfo* info);
+  bool ValidateBindingPoint(const VariableInfo* info,
+                            const ast::Variable::BindingPoint& binding_point);
   bool ValidateGlobalVariable(const VariableInfo* var);
   bool ValidateMatrixConstructor(const ast::TypeConstructorExpression* ctor,
                                  const sem::Matrix* matrix_type);
@@ -335,6 +338,8 @@ class Resolver {
   /// @param node the AST node.
   void Mark(const ast::Node* node);
 
+  using BindingPoint = sem::BindingPoint;
+
   ProgramBuilder* const builder_;
   diag::List& diagnostics_;
   std::unique_ptr<IntrinsicTable> const intrinsic_table_;
@@ -346,6 +351,7 @@ class Resolver {
   std::unordered_map<ast::CallExpression*, FunctionCallInfo> function_calls_;
   std::unordered_map<const ast::Expression*, ExpressionInfo> expr_info_;
   std::unordered_map<Symbol, sem::Type*> named_types_;
+  std::unordered_map<BindingPoint, const ast::Variable*> binding_points_;
   std::unordered_set<const ast::Node*> marked_;
   FunctionInfo* current_function_ = nullptr;
   sem::Statement* current_statement_ = nullptr;
