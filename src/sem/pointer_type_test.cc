@@ -23,27 +23,24 @@ namespace {
 using PointerTest = TestHelper;
 
 TEST_F(PointerTest, Creation) {
-  I32 i32;
-  Pointer p{&i32, ast::StorageClass::kStorage};
-  EXPECT_EQ(p.type(), &i32);
-  EXPECT_EQ(p.storage_class(), ast::StorageClass::kStorage);
+  auto* r = create<Pointer>(create<I32>(), ast::StorageClass::kStorage);
+  EXPECT_TRUE(r->type()->Is<sem::I32>());
+  EXPECT_EQ(r->storage_class(), ast::StorageClass::kStorage);
 }
 
-
 TEST_F(PointerTest, TypeName) {
-  I32 i32;
-  Pointer p{&i32, ast::StorageClass::kWorkgroup};
-  EXPECT_EQ(p.type_name(), "__ptr_workgroup__i32");
+  auto* r = create<Pointer>(create<I32>(), ast::StorageClass::kWorkgroup);
+  EXPECT_EQ(r->type_name(), "__ptr_workgroup__i32");
 }
 
 TEST_F(PointerTest, FriendlyNameWithStorageClass) {
-  Pointer p{ty.i32(), ast::StorageClass::kWorkgroup};
-  EXPECT_EQ(p.FriendlyName(Symbols()), "ptr<workgroup, i32>");
+  auto* r = create<Pointer>(ty.i32(), ast::StorageClass::kWorkgroup);
+  EXPECT_EQ(r->FriendlyName(Symbols()), "ptr<workgroup, i32>");
 }
 
 TEST_F(PointerTest, FriendlyNameWithoutStorageClass) {
-  Pointer p{ty.i32(), ast::StorageClass::kNone};
-  EXPECT_EQ(p.FriendlyName(Symbols()), "ptr<i32>");
+  auto* r = create<Pointer>(ty.i32(), ast::StorageClass::kNone);
+  EXPECT_EQ(r->FriendlyName(Symbols()), "ptr<i32>");
 }
 
 }  // namespace
