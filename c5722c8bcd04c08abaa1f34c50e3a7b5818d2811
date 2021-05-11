@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "443a39cf_6e9e0aa4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-05-11T12:54:39Z",
+      "side": 1,
+      "message": "LGTM, though I have a question (see comment).",
+      "revId": "c5722c8bcd04c08abaa1f34c50e3a7b5818d2811",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9177e313_3bd2b937",
+        "filename": "src/reader/spirv/parser_impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-05-11T12:54:39Z",
+      "side": 1,
+      "message": "It\u0027s usually not a good idea to have the return value be used both for errors and for non-errors like this, with no way to distinguish them. I know we set the error_ bool, so we can detect it later, though. Not suggesting you change this as part of your CL, but would love to hear your thoughts on it.",
+      "range": {
+        "startLine": 206,
+        "startChar": 45,
+        "endLine": 208,
+        "endChar": 24
+      },
+      "revId": "c5722c8bcd04c08abaa1f34c50e3a7b5818d2811",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
