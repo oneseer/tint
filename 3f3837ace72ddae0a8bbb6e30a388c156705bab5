@@ -62,6 +62,30 @@
       },
       "revId": "3f3837ace72ddae0a8bbb6e30a388c156705bab5",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6bcd5c26_941a9b73",
+        "filename": "src/reader/spirv/parser_impl_handle_test.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 4130,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-11T17:14:24Z",
+      "side": 1,
+      "message": "Yes, indeed. Surprised me too.",
+      "parentUuid": "0f7310f5_461a76db",
+      "range": {
+        "startLine": 4130,
+        "startChar": 0,
+        "endLine": 4130,
+        "endChar": 25
+      },
+      "revId": "3f3837ace72ddae0a8bbb6e30a388c156705bab5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
