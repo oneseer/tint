@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66fa41e9_ce40c3d0",
+        "filename": "src/reader/spirv/function_var_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1305,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-11T03:17:30Z",
+      "side": 0,
+      "message": "Before, this loop\u0027s merge node was the same as the continue target of the outer loop. That violated nesting and was flagged by the SPIR-V validator.",
+      "range": {
+        "startLine": 1305,
+        "startChar": 16,
+        "endLine": 1305,
+        "endChar": 20
+      },
+      "revId": "d0643943fbe1b0363d4a84f761777a32de210b93",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2457077b_b1255cdc",
+        "filename": "src/reader/spirv/function_var_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1445,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-11T03:17:30Z",
+      "side": 0,
+      "message": "Similar.",
+      "range": {
+        "startLine": 1445,
+        "startChar": 17,
+        "endLine": 1445,
+        "endChar": 20
+      },
+      "revId": "d0643943fbe1b0363d4a84f761777a32de210b93",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fc92ead_4e48444d",
+        "filename": "src/reader/spirv/function_var_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1602,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-11T03:17:30Z",
+      "side": 0,
+      "message": "Similar",
+      "range": {
+        "startLine": 1602,
+        "startChar": 17,
+        "endLine": 1602,
+        "endChar": 20
+      },
+      "revId": "d0643943fbe1b0363d4a84f761777a32de210b93",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b24fe1be_a649ba14",
+        "filename": "src/reader/spirv/function_var_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1768,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-11T03:17:30Z",
+      "side": 0,
+      "message": "Similar",
+      "range": {
+        "startLine": 1768,
+        "startChar": 22,
+        "endLine": 1768,
+        "endChar": 25
+      },
+      "revId": "d0643943fbe1b0363d4a84f761777a32de210b93",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
