@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3547494_b9e3a455",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-05-11T12:59:24Z",
+      "side": 1,
+      "message": "One question about whitespace formatting. I also manually triggered another Kokoro build for this CL, since the last one didn\u0027t complete.",
+      "revId": "3f3837ace72ddae0a8bbb6e30a388c156705bab5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f39c9a5_4ef5d0ca",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 4765,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-05-11T12:59:24Z",
+      "side": 1,
+      "message": "Ahh, that\u0027s what I was missing. Didn\u0027t know how to do the swizzle.",
+      "range": {
+        "startLine": 4764,
+        "startChar": 19,
+        "endLine": 4765,
+        "endChar": 76
+      },
+      "revId": "3f3837ace72ddae0a8bbb6e30a388c156705bab5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f7310f5_461a76db",
+        "filename": "src/reader/spirv/parser_impl_handle_test.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 4130,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-05-11T12:59:24Z",
+      "side": 1,
+      "message": "I\u0027m surprised at all the leading whitespace that\u0027s been introduced here and below. Clang-format did this?",
+      "range": {
+        "startLine": 4130,
+        "startChar": 0,
+        "endLine": 4130,
+        "endChar": 25
+      },
+      "revId": "3f3837ace72ddae0a8bbb6e30a388c156705bab5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
