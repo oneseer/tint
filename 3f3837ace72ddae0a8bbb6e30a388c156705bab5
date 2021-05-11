@@ -86,6 +86,30 @@
       },
       "revId": "3f3837ace72ddae0a8bbb6e30a388c156705bab5",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6b00ad7_a946b43b",
+        "filename": "src/reader/spirv/parser_impl_handle_test.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 4130,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-05-11T18:37:10Z",
+      "side": 1,
+      "message": "Kokoro passed, so I\u0027m happy, despite the weird whitespace 😊",
+      "parentUuid": "6bcd5c26_941a9b73",
+      "range": {
+        "startLine": 4130,
+        "startChar": 0,
+        "endLine": 4130,
+        "endChar": 25
+      },
+      "revId": "3f3837ace72ddae0a8bbb6e30a388c156705bab5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
