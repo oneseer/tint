@@ -199,14 +199,14 @@ func run() error {
 
 				// Invoke the compiler...
 				var err error
-				if ok, out := invoke(exe, file, "--format", string(format)); ok {
+				if ok, out := invoke(exe, file, "--format", string(format), "--dawn-validation"); ok {
 					if generateExpected {
 						// If --generate-expected was passed, write out the output
 						err = saveExpectedFile(file, format, out)
 					} else if expected != "" && expected != out {
 						// Expected output did not match
 						dmp := diffmatchpatch.New()
-						diff := dmp.DiffPrettyText(dmp.DiffMain(expected, out, false))
+						diff := dmp.DiffPrettyText(dmp.DiffMain(expected, out, true))
 						err = fmt.Errorf(`Output was not as expected
 
 --------------------------------------------------------------------------------

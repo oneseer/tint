@@ -28,6 +28,7 @@ TINT_INSTANTIATE_TYPEINFO(tint::reader::spirv::U32);
 TINT_INSTANTIATE_TYPEINFO(tint::reader::spirv::F32);
 TINT_INSTANTIATE_TYPEINFO(tint::reader::spirv::I32);
 TINT_INSTANTIATE_TYPEINFO(tint::reader::spirv::Pointer);
+TINT_INSTANTIATE_TYPEINFO(tint::reader::spirv::Reference);
 TINT_INSTANTIATE_TYPEINFO(tint::reader::spirv::Vector);
 TINT_INSTANTIATE_TYPEINFO(tint::reader::spirv::Matrix);
 TINT_INSTANTIATE_TYPEINFO(tint::reader::spirv::Array);
@@ -49,6 +50,12 @@ namespace spirv {
 namespace {
 struct PointerHasher {
   size_t operator()(const Pointer& t) const {
+    return utils::Hash(t.type, t.storage_class);
+  }
+};
+
+struct ReferenceHasher {
+  size_t operator()(const Reference& t) const {
     return utils::Hash(t.type, t.storage_class);
   }
 };
@@ -100,6 +107,10 @@ static bool operator==(const Pointer& a, const Pointer& b) {
   return a.type == b.type && a.storage_class == b.storage_class;
 }
 
+static bool operator==(const Reference& a, const Reference& b) {
+  return a.type == b.type && a.storage_class == b.storage_class;
+}
+
 static bool operator==(const Vector& a, const Vector& b) {
   return a.type == b.type && a.size == b.size;
 }
@@ -133,20 +144,40 @@ ast::Type* Void::Build(ProgramBuilder& b) const {
   return b.ty.void_();
 }
 
+std::string Void::Str() const {
+  return "void";
+}
+
 ast::Type* Bool::Build(ProgramBuilder& b) const {
   return b.ty.bool_();
+}
+
+std::string Bool::Str() const {
+  return "bool";
 }
 
 ast::Type* U32::Build(ProgramBuilder& b) const {
   return b.ty.u32();
 }
 
+std::string U32::Str() const {
+  return "u32";
+}
+
 ast::Type* F32::Build(ProgramBuilder& b) const {
   return b.ty.f32();
 }
 
+std::string F32::Str() const {
+  return "f32";
+}
+
 ast::Type* I32::Build(ProgramBuilder& b) const {
   return b.ty.i32();
+}
+
+std::string I32::Str() const {
+  return "i32";
 }
 
 Pointer::Pointer(const Type* t, ast::StorageClass s)
@@ -157,11 +188,35 @@ ast::Type* Pointer::Build(ProgramBuilder& b) const {
   return b.ty.pointer(type->Build(b), storage_class);
 }
 
+std::string Pointer::Str() const {
+  return "ptr<" + std::string(ast::str(storage_class)) + ", " + type->Str() +
+         ">";
+}
+
+Reference::Reference(const Type* t, ast::StorageClass s)
+    : type(t), storage_class(s) {}
+Reference::Reference(const Reference&) = default;
+
+ast::Type* Reference::Build(ProgramBuilder& b) const {
+  return type->Build(b);
+}
+
+std::string Reference::Str() const {
+  return "ref<" + std::string(ast::str(storage_class)) + ", " + type->Str() +
+         ">";
+}
+
 Vector::Vector(const Type* t, uint32_t s) : type(t), size(s) {}
 Vector::Vector(const Vector&) = default;
 
 ast::Type* Vector::Build(ProgramBuilder& b) const {
   return b.ty.vec(type->Build(b), size);
+}
+
+std::string Vector::Str() const {
+  std::stringstream ss;
+  ss << "vec" << size << "<" << type->Str() << ">";
+  return ss.str();
 }
 
 Matrix::Matrix(const Type* t, uint32_t c, uint32_t r)
@@ -172,12 +227,24 @@ ast::Type* Matrix::Build(ProgramBuilder& b) const {
   return b.ty.mat(type->Build(b), columns, rows);
 }
 
+std::string Matrix::Str() const {
+  std::stringstream ss;
+  ss << "mat" << columns << "x" << rows << "<" << type->Str() << ">";
+  return ss.str();
+}
+
 Array::Array(const Type* t, uint32_t sz, uint32_t st)
     : type(t), size(sz), stride(st) {}
 Array::Array(const Array&) = default;
 
 ast::Type* Array::Build(ProgramBuilder& b) const {
   return b.ty.array(type->Build(b), size, stride);
+}
+
+std::string Array::Str() const {
+  std::stringstream ss;
+  ss << "array<" << type->Str() << ", " << size << ", " << stride << ">";
+  return ss.str();
 }
 
 AccessControl::AccessControl(const Type* t, ast::AccessControl::Access a)
@@ -188,11 +255,27 @@ ast::Type* AccessControl::Build(ProgramBuilder& b) const {
   return b.ty.access(access, type->Build(b));
 }
 
+std::string AccessControl::Str() const {
+  std::stringstream ss;
+  ss << "[[access(" << access << ")]] " << type->Str();
+  return ss.str();
+}
+
 Sampler::Sampler(ast::SamplerKind k) : kind(k) {}
 Sampler::Sampler(const Sampler&) = default;
 
 ast::Type* Sampler::Build(ProgramBuilder& b) const {
   return b.ty.sampler(kind);
+}
+
+std::string Sampler::Str() const {
+  switch (kind) {
+    case ast::SamplerKind::kSampler:
+      return "sampler";
+    case ast::SamplerKind::kComparisonSampler:
+      return "sampler_comparison";
+  }
+  return "<unknown sampler>";
 }
 
 Texture::Texture(ast::TextureDimension d) : dims(d) {}
@@ -205,12 +288,24 @@ ast::Type* DepthTexture::Build(ProgramBuilder& b) const {
   return b.ty.depth_texture(dims);
 }
 
+std::string DepthTexture::Str() const {
+  std::stringstream ss;
+  ss << "depth_" << dims;
+  return ss.str();
+}
+
 MultisampledTexture::MultisampledTexture(ast::TextureDimension d, const Type* t)
     : Base(d), type(t) {}
 MultisampledTexture::MultisampledTexture(const MultisampledTexture&) = default;
 
 ast::Type* MultisampledTexture::Build(ProgramBuilder& b) const {
   return b.ty.multisampled_texture(dims, type->Build(b));
+}
+
+std::string MultisampledTexture::Str() const {
+  std::stringstream ss;
+  ss << "texture_multisampled_" << dims << "<" << type << ">";
+  return ss.str();
 }
 
 SampledTexture::SampledTexture(ast::TextureDimension d, const Type* t)
@@ -221,6 +316,12 @@ ast::Type* SampledTexture::Build(ProgramBuilder& b) const {
   return b.ty.sampled_texture(dims, type->Build(b));
 }
 
+std::string SampledTexture::Str() const {
+  std::stringstream ss;
+  ss << "texture_" << dims << "<" << type << ">";
+  return ss.str();
+}
+
 StorageTexture::StorageTexture(ast::TextureDimension d, ast::ImageFormat f)
     : Base(d), format(f) {}
 StorageTexture::StorageTexture(const StorageTexture&) = default;
@@ -229,9 +330,19 @@ ast::Type* StorageTexture::Build(ProgramBuilder& b) const {
   return b.ty.storage_texture(dims, format);
 }
 
+std::string StorageTexture::Str() const {
+  std::stringstream ss;
+  ss << "texture_storage_" << dims << "<" << format << ">";
+  return ss.str();
+}
+
 Named::Named(Symbol n) : name(n) {}
 Named::Named(const Named&) = default;
 Named::~Named() = default;
+
+std::string Named::Str() const {
+  return name.to_str();
+}
 
 Alias::Alias(Symbol n, const Type* ty) : Base(n), type(ty) {}
 Alias::Alias(const Alias&) = default;
@@ -265,6 +376,9 @@ struct TypeManager::State {
   /// Map of Pointer to the returned Pointer type instance
   std::unordered_map<spirv::Pointer, const spirv::Pointer*, PointerHasher>
       pointers_;
+  /// Map of Reference to the returned Reference type instance
+  std::unordered_map<spirv::Reference, const spirv::Reference*, ReferenceHasher>
+      references_;
   /// Map of Vector to the returned Vector type instance
   std::unordered_map<spirv::Vector, const spirv::Vector*, VectorHasher>
       vectors_;
@@ -436,6 +550,13 @@ const spirv::Pointer* TypeManager::Pointer(const Type* el,
                                            ast::StorageClass sc) {
   return utils::GetOrCreate(state->pointers_, spirv::Pointer(el, sc), [&] {
     return state->allocator_.Create<spirv::Pointer>(el, sc);
+  });
+}
+
+const spirv::Reference* TypeManager::Reference(const Type* el,
+                                               ast::StorageClass sc) {
+  return utils::GetOrCreate(state->references_, spirv::Reference(el, sc), [&] {
+    return state->allocator_.Create<spirv::Reference>(el, sc);
   });
 }
 
