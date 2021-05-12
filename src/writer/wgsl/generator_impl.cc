@@ -568,9 +568,8 @@ bool GeneratorImpl::EmitVariable(ast::Variable* var) {
     out_ << "let";
   } else {
     out_ << "var";
-    auto sc = var->declared_storage_class();
-    if (sc != ast::StorageClass::kNone) {
-      out_ << "<" << sc << ">";
+    if (var->declared_storage_class() != ast::StorageClass::kNone) {
+      out_ << "<" << var->declared_storage_class() << ">";
     }
   }
 
