@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d451d48b_532a7eb1",
+        "filename": "src/writer/wgsl/generator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-12T20:35:29Z",
+      "side": 0,
+      "message": "I guess removing this is ok. It may mean that kFunction shows up more often that it has to.  On the other hand, reducing the normalizing behaviour of the WGSL writer is probably a positive thing.",
+      "range": {
+        "startLine": 583,
+        "startChar": 30,
+        "endLine": 583,
+        "endChar": 60
+      },
+      "revId": "7d35ebafc5f6930d70649851e855ecbd5c0d1b0a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
