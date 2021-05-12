@@ -1,0 +1,11 @@
+#include <metal_stdlib>
+
+using namespace metal;
+kernel void tint_symbol() {
+  int i = 0;
+  i = 123;
+  const int x_10 = i;
+  const int x_12 = (x_10 + 1);
+  return;
+}
+
