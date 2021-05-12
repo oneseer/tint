@@ -72,7 +72,7 @@ TEST_F(BuilderTest, UnaryOp_Not) {
 }
 
 TEST_F(BuilderTest, UnaryOp_LoadRequired) {
-  auto* var = Global("param", ty.vec3<f32>(), ast::StorageClass::kFunction);
+  auto* var = Global("param", ty.vec3<f32>(), ast::StorageClass::kPrivate);
 
   auto* expr =
       create<ast::UnaryOpExpression>(ast::UnaryOp::kNegation, Expr("param"));

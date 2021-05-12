@@ -113,7 +113,7 @@ TEST_F(SpvBuilderConstructorTest, Type_WithAlias) {
 }
 
 TEST_F(SpvBuilderConstructorTest, Type_IdentifierExpression_Param) {
-  auto* var = Global("ident", ty.f32(), ast::StorageClass::kFunction);
+  auto* var = Global("ident", ty.f32(), ast::StorageClass::kPrivate);
 
   auto* t = vec2<f32>(1.0f, "ident");
   WrapInFunction(t);
