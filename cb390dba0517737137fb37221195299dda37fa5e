@@ -18,6 +18,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b4a3693_758325b3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-12T21:11:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3800bcd3_2a066fa1",
+      "revId": "cb390dba0517737137fb37221195299dda37fa5e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a6cc2edd_63a8afd6",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-02-17T15:46:46Z",
       "side": 1,
       "message": "nit: s/like in HLSL/similar to HLSL/ ?  (Just in case we deviate from HLSL, want to make it clear we aren\u0027t strictly following HLSL)",
+      "revId": "cb390dba0517737137fb37221195299dda37fa5e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8f205d1_d999357f",
+        "filename": "docs/spirv-input-output-variables.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-12T21:11:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a6cc2edd_63a8afd6",
       "revId": "cb390dba0517737137fb37221195299dda37fa5e",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -52,6 +88,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2455d376_71d9a924",
+        "filename": "docs/spirv-input-output-variables.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-12T21:11:35Z",
+      "side": 1,
+      "message": "It\u0027s still a struct being taken as a parameter, or returned. I\u0027ll note this.",
+      "parentUuid": "74d87202_d2611f41",
+      "revId": "cb390dba0517737137fb37221195299dda37fa5e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a47f51f4_70430ef2",
@@ -69,6 +123,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "943e5c23_3f6703c7",
+        "filename": "docs/spirv-input-output-variables.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-12T21:11:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a47f51f4_70430ef2",
+      "revId": "cb390dba0517737137fb37221195299dda37fa5e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "feec3b19_075a5136",
@@ -82,6 +154,24 @@
       "writtenOn": "2021-02-17T15:31:39Z",
       "side": 1,
       "message": "might be -\u003e are",
+      "revId": "cb390dba0517737137fb37221195299dda37fa5e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "474f632e_19c94357",
+        "filename": "docs/spirv-input-output-variables.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-12T21:11:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "feec3b19_075a5136",
       "revId": "cb390dba0517737137fb37221195299dda37fa5e",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -120,6 +210,42 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d56fd290_bd650b39",
+        "filename": "docs/spirv-input-output-variables.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-12T21:11:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "922a84f5_236bc213",
+      "revId": "cb390dba0517737137fb37221195299dda37fa5e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f289e49d_49217fb3",
+        "filename": "docs/spirv-input-output-variables.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-12T21:11:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09088478_76689110",
+      "revId": "cb390dba0517737137fb37221195299dda37fa5e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d4759f88_8eff0866",
@@ -133,6 +259,24 @@
       "writtenOn": "2021-02-17T15:31:39Z",
       "side": 1,
       "message": "In SPIR-V, Output variables are allowed to have an initializer. You should specify how this will be handled.",
+      "revId": "cb390dba0517737137fb37221195299dda37fa5e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "471d5e68_d4330a56",
+        "filename": "docs/spirv-input-output-variables.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-12T21:11:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d4759f88_8eff0866",
       "revId": "cb390dba0517737137fb37221195299dda37fa5e",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -154,6 +298,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "efd86475_2fedcd95",
+        "filename": "docs/spirv-input-output-variables.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-12T21:11:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "764873a9_81f0af6c",
+      "revId": "cb390dba0517737137fb37221195299dda37fa5e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2443cb34_363096b8",
@@ -167,6 +329,24 @@
       "writtenOn": "2021-02-17T15:46:46Z",
       "side": 1,
       "message": "Is there any concern that the additional copying will have noticeable perf? I\u0027d assume not since these are mostly small bits of data?",
+      "revId": "cb390dba0517737137fb37221195299dda37fa5e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34d71b13_f0572dca",
+        "filename": "docs/spirv-input-output-variables.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-12T21:11:35Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2443cb34_363096b8",
       "revId": "cb390dba0517737137fb37221195299dda37fa5e",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -188,6 +368,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd1d5913_8b3743ec",
+        "filename": "docs/spirv-input-output-variables.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-12T21:11:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4d5bfbb_92396892",
+      "revId": "cb390dba0517737137fb37221195299dda37fa5e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0d562cb5_0ef5994e",
@@ -201,6 +399,24 @@
       "writtenOn": "2021-02-17T15:46:46Z",
       "side": 1,
       "message": "(WGSL formats pretty well as `groovy`, heh)",
+      "revId": "cb390dba0517737137fb37221195299dda37fa5e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad684281_866aa6b4",
+        "filename": "docs/spirv-input-output-variables.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-12T21:11:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d562cb5_0ef5994e",
       "revId": "cb390dba0517737137fb37221195299dda37fa5e",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -222,6 +438,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "41cd7fbb_646745dd",
+        "filename": "docs/spirv-input-output-variables.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-12T21:11:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a6840db_d97db4ee",
+      "revId": "cb390dba0517737137fb37221195299dda37fa5e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "00ffb809_cd8d3143",
@@ -235,6 +469,24 @@
       "writtenOn": "2021-02-17T15:46:46Z",
       "side": 1,
       "message": "Do we need to worry about DemoteToHelper? Does it have the same semantics?",
+      "revId": "cb390dba0517737137fb37221195299dda37fa5e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6f804f0_c6125e07",
+        "filename": "docs/spirv-input-output-variables.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-12T21:11:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00ffb809_cd8d3143",
       "revId": "cb390dba0517737137fb37221195299dda37fa5e",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -256,6 +508,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f18063ab_e3f7286a",
+        "filename": "docs/spirv-input-output-variables.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-12T21:11:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e78e9c5_e3b67d49",
+      "revId": "cb390dba0517737137fb37221195299dda37fa5e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "35291d44_716bcff2",
@@ -273,6 +543,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "77ccabba_7f711edb",
+        "filename": "docs/spirv-input-output-variables.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-12T21:11:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35291d44_716bcff2",
+      "revId": "cb390dba0517737137fb37221195299dda37fa5e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "766c93e6_beb9ed54",
@@ -286,6 +574,24 @@
       "writtenOn": "2021-02-17T15:46:46Z",
       "side": 1,
       "message": "nit: s/will automatically/will be automatically\n\nWhen you say \u0027by the system\u0027 which system do you mean, like, they should be injecting the initializer here, or WebGPU will do it before calling the shader?",
+      "revId": "cb390dba0517737137fb37221195299dda37fa5e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03caea29_c834c0d8",
+        "filename": "docs/spirv-input-output-variables.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-12T21:11:35Z",
+      "side": 1,
+      "message": "It\u0027s part of the setup of the entry point.\nThis is addressed in the technical overview in the WGSL spec.\nhttps://gpuweb.github.io/gpuweb/wgsl/#technical-overview",
+      "parentUuid": "766c93e6_beb9ed54",
       "revId": "cb390dba0517737137fb37221195299dda37fa5e",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
