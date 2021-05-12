@@ -1160,8 +1160,9 @@ class FunctionEmitter {
   // lifetime of the EmitFunctionBodyStatements method.
   StatementsStack statements_stack_;
 
-  // The set of IDs that have already had an identifier name generated for it.
-  std::unordered_set<uint32_t> identifier_values_;
+  // The map of IDs that have already had an identifier name generated for it,
+  // to their Type.
+  std::unordered_map<uint32_t, const Type*> identifier_types_;
   // Mapping from SPIR-V ID that is used at most once, to its AST expression.
   std::unordered_map<uint32_t, TypedExpression> singly_used_values_;
 
