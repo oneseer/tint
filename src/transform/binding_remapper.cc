@@ -64,7 +64,7 @@ Output BindingRemapper::Run(const Program* in, const DataMap& datamap) {
       auto ac_it = remappings->access_controls.find(from);
       if (ac_it != remappings->access_controls.end()) {
         ast::AccessControl::Access ac = ac_it->second;
-        auto* ty = in->Sem().Get(var)->Type();
+        auto* ty = in->Sem().Get(var)->Type()->UnwrapRef();
         ast::Type* inner_ty = nullptr;
         if (auto* old_ac = ty->As<sem::AccessControl>()) {
           inner_ty = CreateASTTypeFor(&ctx, old_ac->type());
