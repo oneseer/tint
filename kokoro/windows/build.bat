@@ -113,7 +113,7 @@ set IgnoreWarnIntDirInTempDetected=true
 rem Add Python3 to path as this Kokoro image only has Python2 in it
 set PATH=C:\Python37;%PATH%
 cmake %SRC_DIR% %CMAKE_FLAGS% %COMMON_CMAKE_FLAGS% || goto :error
-cmake --build . --config %BUILD_TYPE% || goto :error
+cmake --build . --config %BUILD_TYPE% --parallel || goto :error
 @echo off
 
 call :status "Running tint_unittests"
