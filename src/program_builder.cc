@@ -162,8 +162,11 @@ ast::Statement* ProgramBuilder::WrapInStatement(ast::Literal* lit) {
 }
 
 ast::Statement* ProgramBuilder::WrapInStatement(ast::Expression* expr) {
+  if (auto* ce = expr->As<ast::CallExpression>()) {
+    return create<ast::CallStatement>(ce);
+  }
   // Create a temporary variable of inferred type from expr.
-  return Decl(Var(symbols_.New(), nullptr, ast::StorageClass::kFunction, expr));
+  return Decl(Const(symbols_.New(), nullptr, expr));
 }
 
 ast::VariableDeclStatement* ProgramBuilder::WrapInStatement(ast::Variable* v) {

@@ -643,7 +643,13 @@ int main(int argc, const char** argv) {
   }
 
   if (options.dump_ast) {
-    std::cout << std::endl << program->to_str(options.demangle) << std::endl;
+    // std::cout << std::endl << program->to_str(options.demangle) << std::endl;
+    tint::writer::wgsl::Generator writer(program.get());
+    if (!writer.Generate()) {
+      std::cerr << "Failed to generate: " << writer.error() << std::endl;
+      return 1;
+    }
+    printf("%s\n", writer.result().c_str());
   }
 
   if (!program->IsValid()) {
