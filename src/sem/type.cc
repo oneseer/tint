@@ -20,6 +20,7 @@
 #include "src/sem/i32_type.h"
 #include "src/sem/matrix_type.h"
 #include "src/sem/pointer_type.h"
+#include "src/sem/reference_type.h"
 #include "src/sem/sampler_type.h"
 #include "src/sem/texture_type.h"
 #include "src/sem/u32_type.h"
@@ -39,7 +40,15 @@ Type::~Type() = default;
 const Type* Type::UnwrapPtr() const {
   auto* type = this;
   while (auto* ptr = type->As<sem::Pointer>()) {
-    type = ptr->type();
+    type = ptr->SubType();
+  }
+  return type;
+}
+
+const Type* Type::UnwrapRef() const {
+  auto* type = this;
+  if (auto* ref = type->As<sem::Reference>()) {
+    type = ref->SubType();
   }
   return type;
 }
@@ -52,11 +61,11 @@ const Type* Type::UnwrapAccess() const {
   return type;
 }
 
-const Type* Type::UnwrapAll() const {
+const Type* Type::UnwrapAccessRef() const {
   auto* type = this;
   while (true) {
-    if (auto* ptr = type->As<sem::Pointer>()) {
-      type = ptr->type();
+    if (auto* ref = type->As<sem::Reference>()) {
+      type = ref->SubType();
     } else if (auto* access = type->As<sem::AccessControl>()) {
       type = access->type();
     } else {

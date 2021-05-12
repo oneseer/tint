@@ -755,18 +755,18 @@ TEST_F(BuilderTest, Accessor_Array_Of_Vec) {
   // pos[1]
 
   auto* var =
-      GlobalConst("pos", ty.array(ty.vec2<f32>(), 3),
-                  Construct(ty.array(ty.vec2<f32>(), 3), vec2<f32>(0.0f, 0.5f),
-                            vec2<f32>(-0.5f, -0.5f), vec2<f32>(0.5f, -0.5f)));
+      Const("pos", ty.array(ty.vec2<f32>(), 3),
+            Construct(ty.array(ty.vec2<f32>(), 3), vec2<f32>(0.0f, 0.5f),
+                      vec2<f32>(-0.5f, -0.5f), vec2<f32>(0.5f, -0.5f)));
 
   auto* expr = IndexAccessor("pos", 1u);
-  WrapInFunction(expr);
+  WrapInFunction(var, expr);
 
   spirv::Builder& b = Build();
 
   b.push_function(Function{});
   ASSERT_TRUE(b.GenerateFunctionVariable(var)) << b.error();
-  EXPECT_EQ(b.GenerateAccessorExpression(expr), 18u) << b.error();
+  EXPECT_EQ(b.GenerateAccessorExpression(expr), 19u) << b.error();
 
   EXPECT_EQ(DumpInstructions(b.types()), R"(%3 = OpTypeFloat 32
 %2 = OpTypeVector %3 2
@@ -791,6 +791,7 @@ TEST_F(BuilderTest, Accessor_Array_Of_Vec) {
   EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()),
             R"(OpStore %14 %12
 %18 = OpAccessChain %17 %14 %16
+%19 = OpLoad %2 %18
 )");
 }
 
@@ -876,7 +877,7 @@ TEST_F(BuilderTest, Accessor_Array_NonPointer) {
 
   b.push_function(Function{});
   ASSERT_TRUE(b.GenerateGlobalVariable(var)) << b.error();
-  EXPECT_EQ(b.GenerateAccessorExpression(expr), 11u) << b.error();
+  EXPECT_EQ(b.GenerateAccessorExpression(expr), 16u) << b.error();
 
   EXPECT_EQ(DumpInstructions(b.types()), R"(%2 = OpTypeFloat 32
 %3 = OpTypeInt 32 0
@@ -886,12 +887,19 @@ TEST_F(BuilderTest, Accessor_Array_NonPointer) {
 %6 = OpConstant %2 0.5
 %7 = OpConstant %2 1
 %8 = OpConstantComposite %1 %5 %6 %7
-%9 = OpTypeInt 32 1
-%10 = OpConstant %9 2
+%9 = OpTypePointer Function %1
+%11 = OpConstantNull %1
+%12 = OpTypeInt 32 1
+%13 = OpConstant %12 2
+%14 = OpTypePointer Function %2
 )");
-  EXPECT_EQ(DumpInstructions(b.functions()[0].variables()), "");
+  EXPECT_EQ(DumpInstructions(b.functions()[0].variables()),
+            R"(%10 = OpVariable %9 Function %11
+)");
   EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()),
-            R"(%11 = OpCompositeExtract %2 %8 2
+            R"(OpStore %10 %8
+%15 = OpAccessChain %14 %10 %13
+%16 = OpLoad %2 %15
 )");
 }
 
