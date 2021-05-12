@@ -554,9 +554,8 @@ bool GeneratorImpl::EmitVariable(ast::Variable* var) {
     out_ << "let";
   } else {
     out_ << "var";
-    auto sc = var->declared_storage_class();
-    if (sc != ast::StorageClass::kNone) {
-      out_ << "<" << sc << ">";
+    if (var->declared_storage_class() != ast::StorageClass::kNone) {
+      out_ << "<" << var->declared_storage_class() << ">";
     }
   }
 
@@ -709,11 +708,11 @@ bool GeneratorImpl::EmitBinary(ast::BinaryExpression* expr) {
 
 bool GeneratorImpl::EmitUnaryOp(ast::UnaryOpExpression* expr) {
   switch (expr->op()) {
-    case ast::UnaryOp::kDereference:
-      out_ << "*";
-      break;
     case ast::UnaryOp::kAddressOf:
       out_ << "&";
+      break;
+    case ast::UnaryOp::kIndirection:
+      out_ << "*";
       break;
     case ast::UnaryOp::kNot:
       out_ << "!";
