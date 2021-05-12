@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a43d8e7a_a36c5538",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-05-12T12:46:13Z",
+      "side": 1,
+      "message": "LGTM, just a Q about whether we want to enable this by default.",
+      "revId": "37bc3ed0bcce7b44c3f12c0c7679d3e4c8da65d1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74d26847_3b0ff257",
+        "filename": "src/transform/binding_remapper.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-05-12T12:46:13Z",
+      "side": 1,
+      "message": "Do we really want this to default to `true`? It looks like Dawn is also using BindingRemapper for the Vulkan backend.",
+      "revId": "37bc3ed0bcce7b44c3f12c0c7679d3e4c8da65d1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
