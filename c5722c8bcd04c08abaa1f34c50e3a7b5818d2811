@@ -39,6 +39,30 @@
       },
       "revId": "c5722c8bcd04c08abaa1f34c50e3a7b5818d2811",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc97003b_573db14c",
+        "filename": "src/reader/spirv/parser_impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-12T04:21:29Z",
+      "side": 1,
+      "message": "So that\u0027s a good point.  Normally I don\u0027t mix the two cases.\nI looked at the surrounding context and it would all get more complicated if I separated those channels: there would be an extra bool return parameter.  The \"ignore variable\" behaviour bubbles up to the MakeVariable call, and that is documented as returning nullptr when no variable was made (due to the ignorable case).  I checked all the call sites and the nullable cases are checked for nullability.\n\nSo I agree with you in philosophy, but I think the balance of complexity is ok.  I can understand taking the opposite view though, that that the benefit of the rule only works if the rule is always followed.",
+      "parentUuid": "9177e313_3bd2b937",
+      "range": {
+        "startLine": 206,
+        "startChar": 45,
+        "endLine": 208,
+        "endChar": 24
+      },
+      "revId": "c5722c8bcd04c08abaa1f34c50e3a7b5818d2811",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
