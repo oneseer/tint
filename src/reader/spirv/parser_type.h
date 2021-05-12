@@ -78,6 +78,9 @@ class Type : public Castable<Type> {
   bool IsUnsignedIntegerVector() const;
   /// @returns true if this type is an unsigned scalar or vector
   bool IsUnsignedScalarOrVector() const;
+
+  /// @returns a string representation of the type, for debug purposes only
+  virtual std::string Str() const = 0;
 };
 
 using TypeList = std::vector<const Type*>;
@@ -87,6 +90,9 @@ struct Void : public Castable<Void, Type> {
   /// @param b the ProgramBuilder used to construct the AST types
   /// @returns the constructed ast::Type node for the given type
   ast::Type* Build(ProgramBuilder& b) const override;
+
+  /// @returns a string representation of the type, for debug purposes only
+  std::string Str() const override;
 };
 
 /// `bool` type
@@ -94,6 +100,9 @@ struct Bool : public Castable<Bool, Type> {
   /// @param b the ProgramBuilder used to construct the AST types
   /// @returns the constructed ast::Type node for the given type
   ast::Type* Build(ProgramBuilder& b) const override;
+
+  /// @returns a string representation of the type, for debug purposes only
+  std::string Str() const override;
 };
 
 /// `u32` type
@@ -101,6 +110,9 @@ struct U32 : public Castable<U32, Type> {
   /// @param b the ProgramBuilder used to construct the AST types
   /// @returns the constructed ast::Type node for the given type
   ast::Type* Build(ProgramBuilder& b) const override;
+
+  /// @returns a string representation of the type, for debug purposes only
+  std::string Str() const override;
 };
 
 /// `f32` type
@@ -108,6 +120,9 @@ struct F32 : public Castable<F32, Type> {
   /// @param b the ProgramBuilder used to construct the AST types
   /// @returns the constructed ast::Type node for the given type
   ast::Type* Build(ProgramBuilder& b) const override;
+
+  /// @returns a string representation of the type, for debug purposes only
+  std::string Str() const override;
 };
 
 /// `i32` type
@@ -115,6 +130,9 @@ struct I32 : public Castable<I32, Type> {
   /// @param b the ProgramBuilder used to construct the AST types
   /// @returns the constructed ast::Type node for the given type
   ast::Type* Build(ProgramBuilder& b) const override;
+
+  /// @returns a string representation of the type, for debug purposes only
+  std::string Str() const override;
 };
 
 /// `ptr<SC, T>` type
@@ -131,6 +149,35 @@ struct Pointer : public Castable<Pointer, Type> {
   /// @param b the ProgramBuilder used to construct the AST types
   /// @returns the constructed ast::Type node for the given type
   ast::Type* Build(ProgramBuilder& b) const override;
+
+  /// @returns a string representation of the type, for debug purposes only
+  std::string Str() const override;
+
+  /// the pointee type
+  Type const* const type;
+  /// the pointer storage class
+  ast::StorageClass const storage_class;
+};
+
+/// `ref<SC, T>` type
+/// Note this has no AST representation, but is used for type tracking in the
+/// reader.
+struct Reference : public Castable<Reference, Type> {
+  /// Constructor
+  /// @param ty the referenced type
+  /// @param sc the reference storage class
+  Reference(const Type* ty, ast::StorageClass sc);
+
+  /// Copy constructor
+  /// @param other the other type to copy
+  Reference(const Reference& other);
+
+  /// @param b the ProgramBuilder used to construct the AST types
+  /// @returns the constructed ast::Type node for the given type
+  ast::Type* Build(ProgramBuilder& b) const override;
+
+  /// @returns a string representation of the type, for debug purposes only
+  std::string Str() const override;
 
   /// the pointee type
   Type const* const type;
@@ -153,6 +200,9 @@ struct Vector : public Castable<Vector, Type> {
   /// @returns the constructed ast::Type node for the given type
   ast::Type* Build(ProgramBuilder& b) const override;
 
+  /// @returns a string representation of the type, for debug purposes only
+  std::string Str() const override;
+
   /// the element type
   Type const* const type;
   /// the number of elements in the vector
@@ -174,6 +224,9 @@ struct Matrix : public Castable<Matrix, Type> {
   /// @param b the ProgramBuilder used to construct the AST types
   /// @returns the constructed ast::Type node for the given type
   ast::Type* Build(ProgramBuilder& b) const override;
+
+  /// @returns a string representation of the type, for debug purposes only
+  std::string Str() const override;
 
   /// the matrix element type
   Type const* const type;
@@ -200,6 +253,9 @@ struct Array : public Castable<Array, Type> {
   /// @returns the constructed ast::Type node for the given type
   ast::Type* Build(ProgramBuilder& b) const override;
 
+  /// @returns a string representation of the type, for debug purposes only
+  std::string Str() const override;
+
   /// the element type
   Type const* const type;
   /// the number of elements in the array. 0 represents runtime-sized array.
@@ -224,6 +280,9 @@ struct AccessControl : public Castable<AccessControl, Type> {
   /// @returns the constructed ast::Type node for the given type
   ast::Type* Build(ProgramBuilder& b) const override;
 
+  /// @returns a string representation of the type, for debug purposes only
+  std::string Str() const override;
+
   /// the inner type
   Type const* const type;
   /// the access control
@@ -243,6 +302,9 @@ struct Sampler : public Castable<Sampler, Type> {
   /// @param b the ProgramBuilder used to construct the AST types
   /// @returns the constructed ast::Type node for the given type
   ast::Type* Build(ProgramBuilder& b) const override;
+
+  /// @returns a string representation of the type, for debug purposes only
+  std::string Str() const override;
 
   /// the sampler kind
   ast::SamplerKind const kind;
@@ -275,6 +337,9 @@ struct DepthTexture : public Castable<DepthTexture, Texture> {
   /// @param b the ProgramBuilder used to construct the AST types
   /// @returns the constructed ast::Type node for the given type
   ast::Type* Build(ProgramBuilder& b) const override;
+
+  /// @returns a string representation of the type, for debug purposes only
+  std::string Str() const override;
 };
 
 /// `texture_multisampled_D<T>` type
@@ -291,6 +356,9 @@ struct MultisampledTexture : public Castable<MultisampledTexture, Texture> {
   /// @param b the ProgramBuilder used to construct the AST types
   /// @returns the constructed ast::Type node for the given type
   ast::Type* Build(ProgramBuilder& b) const override;
+
+  /// @returns a string representation of the type, for debug purposes only
+  std::string Str() const override;
 
   /// the multisampled texture type
   Type const* const type;
@@ -311,6 +379,9 @@ struct SampledTexture : public Castable<SampledTexture, Texture> {
   /// @returns the constructed ast::Type node for the given type
   ast::Type* Build(ProgramBuilder& b) const override;
 
+  /// @returns a string representation of the type, for debug purposes only
+  std::string Str() const override;
+
   /// the sampled texture type
   Type const* const type;
 };
@@ -330,6 +401,9 @@ struct StorageTexture : public Castable<StorageTexture, Texture> {
   /// @returns the constructed ast::Type node for the given type
   ast::Type* Build(ProgramBuilder& b) const override;
 
+  /// @returns a string representation of the type, for debug purposes only
+  std::string Str() const override;
+
   /// the storage image format
   ast::ImageFormat const format;
 };
@@ -346,6 +420,9 @@ struct Named : public Castable<Named, Type> {
 
   /// Destructor
   ~Named() override;
+
+  /// @returns a string representation of the type, for debug purposes only
+  std::string Str() const override;
 
   /// the type name
   Symbol const name;
@@ -416,6 +493,11 @@ class TypeManager {
   /// @return a Pointer type. Repeated calls with the same arguments will return
   /// the same pointer.
   const spirv::Pointer* Pointer(const Type* ty, ast::StorageClass sc);
+  /// @param ty the referenced type
+  /// @param sc the reference storage class
+  /// @return a Reference type. Repeated calls with the same arguments will
+  /// return the same pointer.
+  const spirv::Reference* Reference(const Type* ty, ast::StorageClass sc);
   /// @param ty the element type
   /// @param sz the number of elements in the vector
   /// @return a Vector type. Repeated calls with the same arguments will return

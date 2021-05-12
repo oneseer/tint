@@ -106,7 +106,8 @@ TEST_F(ResolverBuiltinsValidationTest, Determinant_Mat4x4) {
   EXPECT_TRUE(r()->Resolve()) << r()->error();
 }
 
-TEST_F(ResolverBuiltinsValidationTest, Frexp_Scalar) {
+// TODO(crbug.com/tint/795): Need address-of operator
+TEST_F(ResolverBuiltinsValidationTest, DISABLED_Frexp_Scalar) {
   auto* a = Var("a", ty.i32());
   auto* builtin = Call("frexp", 1.0f, Expr("a"));
   WrapInFunction(Decl(a), builtin);
@@ -116,7 +117,8 @@ TEST_F(ResolverBuiltinsValidationTest, Frexp_Scalar) {
   EXPECT_TRUE(TypeOf(builtin->params()[1])->Is<sem::Pointer>());
 }
 
-TEST_F(ResolverBuiltinsValidationTest, Frexp_Vec2) {
+// TODO(crbug.com/tint/795): Need address-of operator
+TEST_F(ResolverBuiltinsValidationTest, DISABLED_Frexp_Vec2) {
   auto* a = Var("a", ty.vec2<int>());
   auto* b = Const("b", ty.pointer(ty.vec2<i32>(), ast::StorageClass::kFunction),
                   Expr("a"), {});
@@ -128,7 +130,8 @@ TEST_F(ResolverBuiltinsValidationTest, Frexp_Vec2) {
   EXPECT_TRUE(TypeOf(builtin->params()[1])->Is<sem::Pointer>());
 }
 
-TEST_F(ResolverBuiltinsValidationTest, Frexp_Vec3) {
+// TODO(crbug.com/tint/795): Need address-of operator
+TEST_F(ResolverBuiltinsValidationTest, DISABLED_Frexp_Vec3) {
   auto* a = Var("a", ty.vec3<int>());
   auto* b = Const("b", ty.pointer(ty.vec3<i32>(), ast::StorageClass::kFunction),
                   Expr("a"), {});
@@ -140,7 +143,8 @@ TEST_F(ResolverBuiltinsValidationTest, Frexp_Vec3) {
   EXPECT_TRUE(TypeOf(builtin->params()[1])->Is<sem::Pointer>());
 }
 
-TEST_F(ResolverBuiltinsValidationTest, Frexp_Vec4) {
+// TODO(crbug.com/tint/795): Need address-of operator
+TEST_F(ResolverBuiltinsValidationTest, DISABLED_Frexp_Vec4) {
   auto* a = Var("a", ty.vec4<int>());
   auto* b = Const("b", ty.pointer(ty.vec4<i32>(), ast::StorageClass::kFunction),
                   Expr("a"), {});
@@ -152,7 +156,8 @@ TEST_F(ResolverBuiltinsValidationTest, Frexp_Vec4) {
   EXPECT_TRUE(TypeOf(builtin->params()[1])->Is<sem::Pointer>());
 }
 
-TEST_F(ResolverBuiltinsValidationTest, Modf_Scalar) {
+// TODO(crbug.com/tint/795): Need address-of operator
+TEST_F(ResolverBuiltinsValidationTest, DISABLED_Modf_Scalar) {
   auto* a = Var("a", ty.f32());
   auto* b =
       Const("b", ty.pointer<f32>(ast::StorageClass::kFunction), Expr("a"), {});
@@ -164,7 +169,8 @@ TEST_F(ResolverBuiltinsValidationTest, Modf_Scalar) {
   EXPECT_TRUE(TypeOf(builtin->params()[1])->Is<sem::Pointer>());
 }
 
-TEST_F(ResolverBuiltinsValidationTest, Modf_Vec2) {
+// TODO(crbug.com/tint/795): Need address-of operator
+TEST_F(ResolverBuiltinsValidationTest, DISABLED_Modf_Vec2) {
   auto* a = Var("a", ty.vec2<f32>());
   auto* b = Const("b", ty.pointer(ty.vec2<f32>(), ast::StorageClass::kFunction),
                   Expr("a"), {});
@@ -176,7 +182,8 @@ TEST_F(ResolverBuiltinsValidationTest, Modf_Vec2) {
   EXPECT_TRUE(TypeOf(builtin->params()[1])->Is<sem::Pointer>());
 }
 
-TEST_F(ResolverBuiltinsValidationTest, Modf_Vec3) {
+// TODO(crbug.com/tint/795): Need address-of operator
+TEST_F(ResolverBuiltinsValidationTest, DISABLED_Modf_Vec3) {
   auto* a = Var("a", ty.vec3<f32>());
   auto* b = Const("b", ty.pointer(ty.vec3<f32>(), ast::StorageClass::kFunction),
                   Expr("a"), {});
@@ -188,7 +195,8 @@ TEST_F(ResolverBuiltinsValidationTest, Modf_Vec3) {
   EXPECT_TRUE(TypeOf(builtin->params()[1])->Is<sem::Pointer>());
 }
 
-TEST_F(ResolverBuiltinsValidationTest, Modf_Vec4) {
+// TODO(crbug.com/tint/795): Need address-of operator
+TEST_F(ResolverBuiltinsValidationTest, DISABLED_Modf_Vec4) {
   auto* a = Var("a", ty.vec4<f32>());
   auto* b = Const("b", ty.pointer(ty.vec4<f32>(), ast::StorageClass::kFunction),
                   Expr("a"), {});

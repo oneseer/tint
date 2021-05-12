@@ -1368,7 +1368,10 @@ TEST_F(SpvParserFunctionVarTest, EmitStatement_Phi_SingleBlockLoopIndex) {
       none
       __bool
       {
-        Identifier[not set]{x_7}
+        UnaryOp[not set]{
+          dereference
+          Identifier[not set]{x_7}
+        }
       }
     }
   }
@@ -1378,7 +1381,10 @@ TEST_F(SpvParserFunctionVarTest, EmitStatement_Phi_SingleBlockLoopIndex) {
       none
       __bool
       {
-        Identifier[not set]{x_8}
+        UnaryOp[not set]{
+          dereference
+          Identifier[not set]{x_8}
+        }
       }
     }
   }
@@ -1515,7 +1521,10 @@ TEST_F(SpvParserFunctionVarTest, EmitStatement_Phi_MultiBlockLoopIndex) {
       none
       __bool
       {
-        Identifier[not set]{x_7}
+        UnaryOp[not set]{
+          dereference
+          Identifier[not set]{x_7}
+        }
       }
     }
   }
@@ -1525,7 +1534,10 @@ TEST_F(SpvParserFunctionVarTest, EmitStatement_Phi_MultiBlockLoopIndex) {
       none
       __bool
       {
-        Identifier[not set]{x_8}
+        UnaryOp[not set]{
+          dereference
+          Identifier[not set]{x_8}
+        }
       }
     }
   }
@@ -1662,7 +1674,10 @@ TEST_F(SpvParserFunctionVarTest,
     none
     __bool
     {
-      Identifier[not set]{x_17}
+      UnaryOp[not set]{
+        dereference
+        Identifier[not set]{x_17}
+      }
     }
   }
 }
@@ -1834,7 +1849,10 @@ TEST_F(SpvParserFunctionVarTest, EmitStatement_Phi_FromElseAndThen) {
     none
     __bool
     {
-      Identifier[not set]{x_7}
+      UnaryOp[not set]{
+        dereference
+        Identifier[not set]{x_7}
+      }
     }
   }
 }
@@ -1844,7 +1862,10 @@ VariableDeclStatement{
     none
     __bool
     {
-      Identifier[not set]{x_8}
+      UnaryOp[not set]{
+        dereference
+        Identifier[not set]{x_8}
+      }
     }
   }
 }
@@ -1960,7 +1981,10 @@ TEST_F(SpvParserFunctionVarTest, EmitStatement_Phi_FromHeaderAndThen) {
     none
     __bool
     {
-      Identifier[not set]{x_7}
+      UnaryOp[not set]{
+        dereference
+        Identifier[not set]{x_7}
+      }
     }
   }
 }
@@ -1970,7 +1994,10 @@ VariableDeclStatement{
     none
     __bool
     {
-      Identifier[not set]{x_8}
+      UnaryOp[not set]{
+        dereference
+        Identifier[not set]{x_8}
+      }
     }
   }
 }
