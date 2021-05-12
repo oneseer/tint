@@ -16,6 +16,23 @@
       "message": "Some minor churn to match the merged spec. PTAL.",
       "revId": "5325f954d61de95d30917d15b88b66e0813091b6",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c97e09b1_a3f2837a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-05-12T10:09:26Z",
+      "side": 1,
+      "message": "Great stuff!",
+      "revId": "5325f954d61de95d30917d15b88b66e0813091b6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
