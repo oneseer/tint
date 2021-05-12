@@ -578,8 +578,6 @@ bool GeneratorImpl::EmitStructType(const ast::Struct* str) {
 }
 
 bool GeneratorImpl::EmitVariable(ast::Variable* var) {
-  auto* sem = program_->Sem().Get(var);
-
   make_indent();
 
   if (!var->decorations().empty()) {
@@ -593,10 +591,8 @@ bool GeneratorImpl::EmitVariable(ast::Variable* var) {
     out_ << "let";
   } else {
     out_ << "var";
-    if (sem->StorageClass() != ast::StorageClass::kNone &&
-        sem->StorageClass() != ast::StorageClass::kFunction &&
-        !sem->Type()->UnwrapAll()->is_handle()) {
-      out_ << "<" << sem->StorageClass() << ">";
+    if (var->declared_storage_class() != ast::StorageClass::kNone) {
+      out_ << "<" << var->declared_storage_class() << ">";
     }
   }
 

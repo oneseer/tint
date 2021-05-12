@@ -23,7 +23,8 @@ namespace {
 using BuilderTest = TestHelper;
 
 TEST_F(BuilderTest, FunctionVar_NoStorageClass) {
-  auto* v = Global("var", ty.f32(), ast::StorageClass::kInput);
+  auto* v = Var("var", ty.f32(), ast::StorageClass::kFunction);
+  WrapInFunction(v);
 
   spirv::Builder& b = Build();
 
@@ -44,8 +45,8 @@ TEST_F(BuilderTest, FunctionVar_NoStorageClass) {
 
 TEST_F(BuilderTest, FunctionVar_WithConstantConstructor) {
   auto* init = vec3<f32>(1.f, 1.f, 3.f);
-
-  auto* v = Global("var", ty.vec3<f32>(), ast::StorageClass::kOutput, init);
+  auto* v = Var("var", ty.vec3<f32>(), ast::StorageClass::kFunction, init);
+  WrapInFunction(v);
 
   spirv::Builder& b = Build();
 
