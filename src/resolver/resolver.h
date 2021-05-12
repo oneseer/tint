@@ -77,20 +77,14 @@ class Resolver {
   /// @returns true if the given type is host-shareable
   bool IsHostShareable(const sem::Type* type);
 
-  /// @param lhs the assignment store type (non-pointer)
-  /// @param rhs the assignment source type (non-pointer or pointer with
-  /// auto-deref)
-  /// @returns true an expression of type `rhs` can be assigned to a variable,
-  /// structure member or array element of type `lhs`
-  static bool IsValidAssignment(const sem::Type* lhs, const sem::Type* rhs);
-
  private:
   /// Structure holding semantic information about a variable.
   /// Used to build the sem::Variable nodes at the end of resolving.
   struct VariableInfo {
     VariableInfo(const ast::Variable* decl,
                  sem::Type* type,
-                 const std::string& type_name);
+                 const std::string& type_name,
+                 ast::StorageClass storage_class);
     ~VariableInfo();
 
     ast::Variable const* const declaration;

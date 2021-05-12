@@ -1260,7 +1260,8 @@ INSTANTIATE_TEST_SUITE_P(IntrinsicBuilderTest,
                          Intrinsic_Builtin_ThreeParam_Uint_Test,
                          testing::Values(IntrinsicData{"clamp", "UClamp"}));
 
-TEST_F(IntrinsicBuilderTest, Call_Modf) {
+// TODO(crbug.com/tint/795): Need address-of operator
+TEST_F(IntrinsicBuilderTest, DISABLED_Call_Modf) {
   auto* out = Var("out", ty.vec2<f32>(), ast::StorageClass::kFunction);
   auto* expr = Call("modf", vec2<f32>(1.0f, 2.0f), "out");
   Func("a_func", ast::VariableList{}, ty.void_(),
@@ -1304,7 +1305,8 @@ OpFunctionEnd
   Validate(b);
 }
 
-TEST_F(IntrinsicBuilderTest, Call_Frexp) {
+// TODO(crbug.com/tint/795): Need address-of operator
+TEST_F(IntrinsicBuilderTest, DISABLED_Call_Frexp) {
   auto* out = Var("out", ty.vec2<i32>(), ast::StorageClass::kFunction);
   auto* expr = Call("frexp", vec2<f32>(1.0f, 2.0f), "out");
   Func("a_func", ast::VariableList{}, ty.void_(),
