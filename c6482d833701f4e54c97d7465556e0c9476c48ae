@@ -100,6 +100,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "283dd0ab_8c6f76d9",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 916,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-05-12T18:31:26Z",
+      "side": 1,
+      "message": "Makes sense, thanks.",
+      "parentUuid": "4e903052_4ddf36eb",
+      "range": {
+        "startLine": 911,
+        "startChar": 0,
+        "endLine": 916,
+        "endChar": 3
+      },
+      "revId": "c6482d833701f4e54c97d7465556e0c9476c48ae",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1b51c407_c5e3298d",
@@ -135,6 +159,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ff4f265_968a5514",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 952,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-05-12T18:31:26Z",
+      "side": 1,
+      "message": "Great, thanks for confirming.",
+      "parentUuid": "1b62caf2_658eb06a",
+      "revId": "c6482d833701f4e54c97d7465556e0c9476c48ae",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d5635b69_d478135c",
@@ -166,6 +208,24 @@
       "side": 1,
       "message": "Good point.  Added a comment.",
       "parentUuid": "d5635b69_d478135c",
+      "revId": "c6482d833701f4e54c97d7465556e0c9476c48ae",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f3ea369_ab90ccb8",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1020,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-05-12T18:31:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f970869_90f1b5f4",
       "revId": "c6482d833701f4e54c97d7465556e0c9476c48ae",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
