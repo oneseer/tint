@@ -34,6 +34,24 @@
       "parentUuid": "eb92845c_0aeb35b7",
       "revId": "5f52fe846b1004cc410f9c506c05948702958525",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c635697_ce88c541",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-12T20:58:28Z",
+      "side": 1,
+      "message": "Ok.  I was worried the explicit case wasn\u0027t *allowed*. But that\u0027s not what\u0027s happening here.  I see that it wasn\u0027t implied by the commit message.\nI\u0027ll take a look now.",
+      "parentUuid": "beae1f8e_91b0ff60",
+      "revId": "5f52fe846b1004cc410f9c506c05948702958525",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
