@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb92845c_0aeb35b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-12T20:31:53Z",
+      "side": 1,
+      "message": "https://gpuweb.github.io/gpuweb/wgsl/#function-scope-variables\n\n\"The variable storage decoration is optional.\"\n\nSo it may be used in WGSL source.\nIs that compatible with this change?\n",
+      "revId": "5f52fe846b1004cc410f9c506c05948702958525",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
