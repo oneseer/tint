@@ -22,6 +22,30 @@
       },
       "revId": "7d35ebafc5f6930d70649851e855ecbd5c0d1b0a",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a35effe_11ce3aa1",
+        "filename": "src/writer/wgsl/generator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-05-12T20:46:49Z",
+      "side": 0,
+      "message": "I want the WGSL generator to be as truthful as possible to the AST. I use it to debug issues with the transforms, examining the output of the SPIR-V reader, and so on. In other words, I use the WGSL writer like you use AST to_str().\n\nFor this reason, having this writer silently tweak the AST is highly undesirable.",
+      "parentUuid": "d451d48b_532a7eb1",
+      "range": {
+        "startLine": 583,
+        "startChar": 30,
+        "endLine": 583,
+        "endChar": 60
+      },
+      "revId": "7d35ebafc5f6930d70649851e855ecbd5c0d1b0a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
