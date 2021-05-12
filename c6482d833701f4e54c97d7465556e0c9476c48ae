@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d48b53d_dcaeb6e7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-05-12T13:36:07Z",
+      "side": 1,
+      "message": "Mostly looks good, just have a couple of clarifying questions.",
+      "revId": "c6482d833701f4e54c97d7465556e0c9476c48ae",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "306b8dc2_96cebcf1",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 878,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-05-12T13:36:07Z",
+      "side": 1,
+      "message": "Nit: s/tha/that/",
+      "revId": "c6482d833701f4e54c97d7465556e0c9476c48ae",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e843deb6_e3088d5c",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 916,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-05-12T13:36:07Z",
+      "side": 1,
+      "message": "I think this check is redundant after the `TINT_ASSERT` above?",
+      "range": {
+        "startLine": 911,
+        "startChar": 0,
+        "endLine": 916,
+        "endChar": 3
+      },
+      "revId": "c6482d833701f4e54c97d7465556e0c9476c48ae",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b51c407_c5e3298d",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 952,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-05-12T13:36:07Z",
+      "side": 1,
+      "message": "Just to check my understanding: There are other failure cases for `ConvertDecorationsForVariable`, but the assertion here is that those would have already been hit and caused the reader to bail earlier?",
+      "revId": "c6482d833701f4e54c97d7465556e0c9476c48ae",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5635b69_d478135c",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1020,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-05-12T13:36:07Z",
+      "side": 1,
+      "message": "What happens if the type of the output variable is a struct? Wouldn\u0027t that produce a nested struct here, or are IO structs flattened elsewhere in the flow?",
+      "revId": "c6482d833701f4e54c97d7465556e0c9476c48ae",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
