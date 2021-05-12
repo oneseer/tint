@@ -21,17 +21,18 @@ set -e  # fail on error
 FILTER="-runtime/references"
 
 FILES="`find src -type f` `find samples -type f`"
+LINTER=./third_party/depot_tools/cpplint.py
 
 if command -v go &> /dev/null
 then
     # Go is installed. Run cpplint in parallel for speed wins
     go run $SCRIPT_DIR/src/run-parallel/main.go   \
          --only-print-failures                    \
-         ./third_party/cpplint/cpplint/cpplint.py \
+         $LINTER                                  \
          --root=$ROOT_DIR                         \
          --filter="$FILTER"                       \
          $ -- $FILES
 else
-    ./third_party/cpplint/cpplint/cpplint.py --root=$ROOT_DIR --filter="$FILTER" $FILES
+    $LINTER --root=$ROOT_DIR --filter="$FILTER" $FILES
 fi
 
