@@ -161,8 +161,10 @@ class ParserImpl : Reader {
   /// On failure, logs an error and returns null.  This should only be called
   /// after the internal representation of the module has been built.
   /// @param type_id the SPIR-V ID of a type.
+  /// @param ptr_as_reference if the SPIR-V type is a pointer, then return a
+  /// Reference, otherwise return a Pointer
   /// @returns a Tint type, or nullptr
-  const Type* ConvertType(uint32_t type_id);
+  const Type* ConvertType(uint32_t type_id, bool ptr_as_reference = false);
 
   /// Emits an alias type declaration for the given type, if necessary, and
   /// also updates the mapping of the SPIR-V type ID to the alias type.
@@ -339,7 +341,7 @@ class ParserImpl : Reader {
   /// decorations, unless it's an ignorable builtin variable.
   /// @param id the SPIR-V result ID
   /// @param sc the storage class, which cannot be ast::StorageClass::kNone
-  /// @param type the type
+  /// @param storage_type the storage type of the variable
   /// @param is_const if true, the variable is const
   /// @param constructor the variable constructor
   /// @param decorations the variable decorations
@@ -347,7 +349,7 @@ class ParserImpl : Reader {
   /// in the error case
   ast::Variable* MakeVariable(uint32_t id,
                               ast::StorageClass sc,
-                              const Type* type,
+                              const Type* storage_type,
                               bool is_const,
                               ast::Expression* constructor,
                               ast::DecorationList decorations);
@@ -446,6 +448,16 @@ class ParserImpl : Reader {
   /// @param expr an integer scalar or integer vector expression.
   /// @return the potentially cast TypedExpression
   TypedExpression AsSigned(TypedExpression expr);
+
+  /// @param expr the expression to take the address of
+  /// @returns a TypedExpression that is the address-of `expr` (`&expr`)
+  /// @note `expr` must be a reference type
+  TypedExpression AddressOf(TypedExpression expr);
+
+  /// @param expr the expression to dereference
+  /// @returns a TypedExpression that is the dereference-of `expr` (`*expr`)
+  /// @note `expr` must be a pointer type
+  TypedExpression Dereference(TypedExpression expr);
 
   /// Bookkeeping used for tracking the "position" builtin variable.
   struct BuiltInPositionInfo {
@@ -616,12 +628,15 @@ class ParserImpl : Reader {
   /// @param struct_ty the Tint type
   const Type* ConvertType(uint32_t type_id,
                           const spvtools::opt::analysis::Struct* struct_ty);
-  /// Converts a specific SPIR-V type to a Tint type. Pointer case
+  /// Converts a specific SPIR-V type to a Tint type. Pointer / Reference case
   /// The pointer to gl_PerVertex maps to nullptr, and instead is recorded
   /// in member #builtin_position_.
   /// @param type_id the SPIR-V ID for the type.
+  /// @param as_reference if true then a Reference will be returned, otherwise
+  /// Pointer
   /// @param ptr_ty the Tint type
   const Type* ConvertType(uint32_t type_id,
+                          bool as_reference,
                           const spvtools::opt::analysis::Pointer* ptr_ty);
 
   /// If `type` is a signed integral, or vector of signed integral,
