@@ -16,6 +16,24 @@
       "message": "https://gpuweb.github.io/gpuweb/wgsl/#function-scope-variables\n\n\"The variable storage decoration is optional.\"\n\nSo it may be used in WGSL source.\nIs that compatible with this change?\n",
       "revId": "5f52fe846b1004cc410f9c506c05948702958525",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "beae1f8e_91b0ff60",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-05-12T20:40:16Z",
+      "side": 1,
+      "message": "Yes, the resolver handles both kFunction and kNone.\n\nThe most notable aspect with this change is that parsing SPIR-V and emitting WGSL, you\u0027ll end up with nicer formatted WGSL, as the WGSL writer will print what\u0027s in the AST (see next change up). That said, if you\u0027d prefer the WGSL printing of SPIR-V to always be explicit (var\u003cfunction\u003e), I can revert the reader/wgsl parts of this change.\n\nThis CL also fixes a whole bunch of places where we were feeding StorageType::kFunction into globals, using globals for spirv::GeneratorImpl::GenerateFunctionVariable() and other silly mistakes.",
+      "parentUuid": "eb92845c_0aeb35b7",
+      "revId": "5f52fe846b1004cc410f9c506c05948702958525",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
