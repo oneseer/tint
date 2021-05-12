@@ -317,8 +317,8 @@ bool GeneratorImpl::EmitBinary(std::ostream& pre,
     return true;
   }
 
-  auto* lhs_type = TypeOf(expr->lhs())->UnwrapAll();
-  auto* rhs_type = TypeOf(expr->rhs())->UnwrapAll();
+  auto* lhs_type = TypeOf(expr->lhs())->UnwrapRef();
+  auto* rhs_type = TypeOf(expr->rhs())->UnwrapRef();
   // Multiplying by a matrix requires the use of `mul` in order to get the
   // type of multiply we desire.
   if (expr->op() == ast::BinaryOp::kMultiply &&
@@ -854,7 +854,7 @@ bool GeneratorImpl::EmitTextureCall(std::ostream& pre,
     return false;
   }
 
-  auto* texture_type = TypeOf(texture)->UnwrapAll()->As<sem::Texture>();
+  auto* texture_type = TypeOf(texture)->UnwrapAccessRef()->As<sem::Texture>();
 
   switch (intrinsic->Type()) {
     case sem::IntrinsicType::kTextureDimensions:
@@ -1300,7 +1300,7 @@ bool GeneratorImpl::EmitScalarConstructor(
 bool GeneratorImpl::EmitTypeConstructor(std::ostream& pre,
                                         std::ostream& out,
                                         ast::TypeConstructorExpression* expr) {
-  auto* type = TypeOf(expr);
+  auto* type = TypeOf(expr)->UnwrapRef();
 
   // If the type constructor is empty then we need to construct with the zero
   // value for all components.
@@ -1697,7 +1697,7 @@ bool GeneratorImpl::EmitEntryPointData(
       continue;  // Global already emitted
     }
 
-    auto* type = var->Type()->UnwrapAccess();
+    auto* type = var->Type()->UnwrapAccessRef();
     if (auto* strct = type->As<sem::Struct>()) {
       out << "ConstantBuffer<"
           << builder_.Symbols().NameFor(strct->Declaration()->name()) << "> "
@@ -1741,13 +1741,14 @@ bool GeneratorImpl::EmitEntryPointData(
       continue;  // Global already emitted
     }
 
-    auto* access = var->Type()->As<sem::AccessControl>();
+    auto* type = var->Type()->UnwrapRef();
+    auto* access = type->As<sem::AccessControl>();
     if (access == nullptr) {
       diagnostics_.add_error("access control type required for storage buffer");
       return false;
     }
 
-    if (!EmitType(out, var->Type(), ast::StorageClass::kStorage, "")) {
+    if (!EmitType(out, type->UnwrapRef(), ast::StorageClass::kStorage, "")) {
       return false;
     }
 
@@ -1776,7 +1777,7 @@ bool GeneratorImpl::EmitEntryPointData(
       auto* var = data.first;
       auto* deco = data.second;
       auto* sem = builder_.Sem().Get(var);
-      auto* type = sem->Type();
+      auto* type = sem->Type()->UnwrapRef();
 
       make_indent(out);
       if (!EmitType(out, type, sem->StorageClass(),
@@ -1827,7 +1828,7 @@ bool GeneratorImpl::EmitEntryPointData(
       auto* var = data.first;
       auto* deco = data.second;
       auto* sem = builder_.Sem().Get(var);
-      auto* type = sem->Type();
+      auto* type = sem->Type()->UnwrapRef();
 
       make_indent(out);
       if (!EmitType(out, type, sem->StorageClass(),
@@ -1872,7 +1873,7 @@ bool GeneratorImpl::EmitEntryPointData(
     for (auto* var : func_sem->ReferencedModuleVariables()) {
       auto* decl = var->Declaration();
 
-      auto* unwrapped_type = var->Type()->UnwrapAll();
+      auto* unwrapped_type = var->Type()->UnwrapAccessRef();
       if (!emitted_globals.emplace(decl->symbol()).second) {
         continue;  // Global already emitted
       }
@@ -1898,10 +1899,11 @@ bool GeneratorImpl::EmitEntryPointData(
       }
 
       auto name = builder_.Symbols().NameFor(decl->symbol());
-      if (!EmitType(out, var->Type(), var->StorageClass(), name)) {
+      auto* type = var->Type()->UnwrapRef();
+      if (!EmitType(out, type, var->StorageClass(), name)) {
         return false;
       }
-      if (!var->Type()->Is<sem::Array>()) {
+      if (!type->Is<sem::Array>()) {
         out << " " << name;
       }
 
@@ -1910,7 +1912,7 @@ bool GeneratorImpl::EmitEntryPointData(
       if (unwrapped_type->Is<sem::Texture>()) {
         register_space = "t";
         if (unwrapped_type->Is<sem::StorageTexture>()) {
-          if (auto* ac = var->Type()->As<sem::AccessControl>()) {
+          if (auto* ac = type->As<sem::AccessControl>()) {
             if (!ac->IsReadOnly()) {
               register_space = "u";
             }
@@ -2088,7 +2090,7 @@ bool GeneratorImpl::EmitLiteral(std::ostream& out, ast::Literal* lit) {
   return true;
 }
 
-bool GeneratorImpl::EmitZeroValue(std::ostream& out, sem::Type* type) {
+bool GeneratorImpl::EmitZeroValue(std::ostream& out, const sem::Type* type) {
   if (type->Is<sem::Bool>()) {
     out << "false";
   } else if (type->Is<sem::F32>()) {
@@ -2212,7 +2214,8 @@ bool GeneratorImpl::EmitLoop(std::ostream& out, ast::LoopStatement* stmt) {
         if (var->constructor() != nullptr) {
           out << constructor_out.str();
         } else {
-          if (!EmitZeroValue(out, builder_.Sem().Get(var)->Type())) {
+          auto* type = builder_.Sem().Get(var)->Type()->UnwrapRef();
+          if (!EmitZeroValue(out, type)) {
             return false;
           }
         }
@@ -2601,7 +2604,7 @@ bool GeneratorImpl::EmitUnaryOp(std::ostream& pre,
                                 std::ostream& out,
                                 ast::UnaryOpExpression* expr) {
   switch (expr->op()) {
-    case ast::UnaryOp::kDereference:
+    case ast::UnaryOp::kIndirection:
     case ast::UnaryOp::kAddressOf:
       // TODO(crbug.com/tint/183) - support pointers
       return EmitExpression(pre, out, expr->expr());
@@ -2649,7 +2652,7 @@ bool GeneratorImpl::EmitVariable(std::ostream& out,
     out << "const ";
   }
   auto* sem = builder_.Sem().Get(var);
-  auto* type = sem->Type();
+  auto* type = sem->Type()->UnwrapRef();
   if (!EmitType(out, type, sem->StorageClass(),
                 builder_.Symbols().NameFor(var->symbol()))) {
     return false;
