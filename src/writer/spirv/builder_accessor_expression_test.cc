@@ -755,18 +755,18 @@ TEST_F(BuilderTest, Accessor_Array_Of_Vec) {
   // pos[1]
 
   auto* var =
-      GlobalConst("pos", ty.array(ty.vec2<f32>(), 3),
-                  Construct(ty.array(ty.vec2<f32>(), 3), vec2<f32>(0.0f, 0.5f),
-                            vec2<f32>(-0.5f, -0.5f), vec2<f32>(0.5f, -0.5f)));
+      Const("pos", ty.array(ty.vec2<f32>(), 3),
+            Construct(ty.array(ty.vec2<f32>(), 3), vec2<f32>(0.0f, 0.5f),
+                      vec2<f32>(-0.5f, -0.5f), vec2<f32>(0.5f, -0.5f)));
 
   auto* expr = IndexAccessor("pos", 1u);
-  WrapInFunction(expr);
+  WrapInFunction(var, expr);
 
   spirv::Builder& b = Build();
 
   b.push_function(Function{});
   ASSERT_TRUE(b.GenerateFunctionVariable(var)) << b.error();
-  EXPECT_EQ(b.GenerateAccessorExpression(expr), 18u) << b.error();
+  EXPECT_EQ(b.GenerateAccessorExpression(expr), 14u) << b.error();
 
   EXPECT_EQ(DumpInstructions(b.types()), R"(%3 = OpTypeFloat 32
 %2 = OpTypeVector %3 2
@@ -780,17 +780,11 @@ TEST_F(BuilderTest, Accessor_Array_Of_Vec) {
 %10 = OpConstantComposite %2 %9 %9
 %11 = OpConstantComposite %2 %7 %9
 %12 = OpConstantComposite %1 %8 %10 %11
-%13 = OpTypePointer Function %1
-%15 = OpConstantNull %1
-%16 = OpConstant %4 1
-%17 = OpTypePointer Function %2
+%13 = OpConstant %4 1
 )");
-  EXPECT_EQ(DumpInstructions(b.functions()[0].variables()),
-            R"(%14 = OpVariable %13 Function %15
-)");
+  EXPECT_EQ(DumpInstructions(b.functions()[0].variables()), "");
   EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()),
-            R"(OpStore %14 %12
-%18 = OpAccessChain %17 %14 %16
+            R"(%14 = OpCompositeExtract %2 %12 1
 )");
 }
 
