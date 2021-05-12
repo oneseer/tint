@@ -920,12 +920,6 @@ class ProgramBuilder {
   /// @return nullptr
   ast::IdentifierExpression* Expr(std::nullptr_t) { return nullptr; }
 
-  /// @param name the identifier name
-  /// @return an ast::IdentifierExpression with the given name
-  ast::IdentifierExpression* Expr(const std::string& name) {
-    return create<ast::IdentifierExpression>(Symbols().Register(name));
-  }
-
   /// @param symbol the identifier symbol
   /// @return an ast::IdentifierExpression with the given symbol
   ast::IdentifierExpression* Expr(Symbol symbol) {
@@ -941,8 +935,7 @@ class ProgramBuilder {
   /// @param source the source information
   /// @param name the identifier name
   /// @return an ast::IdentifierExpression with the given name
-  ast::IdentifierExpression* Expr(const Source& source,
-                                  const std::string& name) {
+  ast::IdentifierExpression* Expr(const Source& source, const char* name) {
     return create<ast::IdentifierExpression>(source, Symbols().Register(name));
   }
 
@@ -952,10 +945,38 @@ class ProgramBuilder {
     return create<ast::IdentifierExpression>(Symbols().Register(name));
   }
 
+  /// @param source the source information
+  /// @param name the identifier name
+  /// @return an ast::IdentifierExpression with the given name
+  ast::IdentifierExpression* Expr(const Source& source,
+                                  const std::string& name) {
+    return create<ast::IdentifierExpression>(source, Symbols().Register(name));
+  }
+
+  /// @param name the identifier name
+  /// @return an ast::IdentifierExpression with the given name
+  ast::IdentifierExpression* Expr(const std::string& name) {
+    return create<ast::IdentifierExpression>(Symbols().Register(name));
+  }
+
+  /// @param source the source information
+  /// @param value the boolean value
+  /// @return a Scalar constructor for the given value
+  ast::ScalarConstructorExpression* Expr(const Source& source, bool value) {
+    return create<ast::ScalarConstructorExpression>(source, Literal(value));
+  }
+
   /// @param value the boolean value
   /// @return a Scalar constructor for the given value
   ast::ScalarConstructorExpression* Expr(bool value) {
     return create<ast::ScalarConstructorExpression>(Literal(value));
+  }
+
+  /// @param source the source information
+  /// @param value the float value
+  /// @return a Scalar constructor for the given value
+  ast::ScalarConstructorExpression* Expr(const Source& source, f32 value) {
+    return create<ast::ScalarConstructorExpression>(source, Literal(value));
   }
 
   /// @param value the float value
@@ -964,10 +985,24 @@ class ProgramBuilder {
     return create<ast::ScalarConstructorExpression>(Literal(value));
   }
 
+  /// @param source the source information
+  /// @param value the integer value
+  /// @return a Scalar constructor for the given value
+  ast::ScalarConstructorExpression* Expr(const Source& source, i32 value) {
+    return create<ast::ScalarConstructorExpression>(source, Literal(value));
+  }
+
   /// @param value the integer value
   /// @return a Scalar constructor for the given value
   ast::ScalarConstructorExpression* Expr(i32 value) {
     return create<ast::ScalarConstructorExpression>(Literal(value));
+  }
+
+  /// @param source the source information
+  /// @param value the unsigned int value
+  /// @return a Scalar constructor for the given value
+  ast::ScalarConstructorExpression* Expr(const Source& source, u32 value) {
+    return create<ast::ScalarConstructorExpression>(source, Literal(value));
   }
 
   /// @param value the unsigned int value
