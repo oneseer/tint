@@ -336,7 +336,7 @@ class ParserImpl : Reader {
   /// decorations, unless it's an ignorable builtin variable.
   /// @param id the SPIR-V result ID
   /// @param sc the storage class, which cannot be ast::StorageClass::kNone
-  /// @param type the type
+  /// @param storage_type the storage type of the variable
   /// @param is_const if true, the variable is const
   /// @param constructor the variable constructor
   /// @param decorations the variable decorations
@@ -344,7 +344,7 @@ class ParserImpl : Reader {
   /// in the error case
   ast::Variable* MakeVariable(uint32_t id,
                               ast::StorageClass sc,
-                              const Type* type,
+                              const Type* storage_type,
                               bool is_const,
                               ast::Expression* constructor,
                               ast::DecorationList decorations);

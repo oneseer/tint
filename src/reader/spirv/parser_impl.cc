@@ -24,6 +24,7 @@
 #include "src/ast/override_decoration.h"
 #include "src/ast/struct_block_decoration.h"
 #include "src/ast/type_name.h"
+#include "src/demangler.h"
 #include "src/reader/spirv/function.h"
 #include "src/sem/access_control_type.h"
 #include "src/sem/depth_texture_type.h"
@@ -324,7 +325,10 @@ const Type* ParserImpl::ConvertType(uint32_t type_id) {
   auto maybe_generate_alias = [this, type_id,
                                spirv_type](const Type* type) -> const Type* {
     if (type != nullptr) {
-      return MaybeGenerateAlias(type_id, spirv_type, type);
+      auto* out = MaybeGenerateAlias(type_id, spirv_type, type);
+      // printf("ConvertType(%d) -> %s\n", type_id,
+      //        Demangler().Demangle(builder_.Symbols(), type->Str()).c_str());
+      return out;
     }
     return type;
   };
@@ -1031,6 +1035,7 @@ const Type* ParserImpl::ConvertType(
     read_only_struct_types_.insert(ast_struct->name());
   }
   AddConstructedType(sym, ast_struct);
+  // printf("building struct %s for %d\n", name.c_str(), type_id);
   return ty_.Struct(sym, std::move(ast_member_types));
 }
 
@@ -1095,7 +1100,7 @@ bool ParserImpl::RegisterTypes() {
     }
     ConvertType(type_or_const.result_id());
   }
-  // Manufacture a type for the gl_Position varible if we have to.
+  // Manufacture a type for the gl_Position variable if we have to.
   if ((builtin_position_.struct_type_id != 0) &&
       (builtin_position_.position_member_pointer_type_id == 0)) {
     builtin_position_.position_member_pointer_type_id =
@@ -1338,25 +1343,25 @@ const spvtools::opt::analysis::IntConstant* ParserImpl::GetArraySize(
 
 ast::Variable* ParserImpl::MakeVariable(uint32_t id,
                                         ast::StorageClass sc,
-                                        const Type* type,
+                                        const Type* storage_type,
                                         bool is_const,
                                         ast::Expression* constructor,
                                         ast::DecorationList decorations) {
-  if (type == nullptr) {
+  if (storage_type == nullptr) {
     Fail() << "internal error: can't make ast::Variable for null type";
     return nullptr;
   }
 
   if (sc == ast::StorageClass::kStorage) {
     bool read_only = false;
-    if (auto* tn = type->As<Named>()) {
+    if (auto* tn = storage_type->As<Named>()) {
       read_only = read_only_struct_types_.count(tn->name) > 0;
     }
 
     // Apply the access(read) or access(read_write) modifier.
     auto access = read_only ? ast::AccessControl::kReadOnly
                             : ast::AccessControl::kReadWrite;
-    type = ty_.AccessControl(type, access);
+    storage_type = ty_.AccessControl(storage_type, access);
   }
 
   // Handle variables (textures and samplers) are always in the handle
@@ -1368,15 +1373,15 @@ ast::Variable* ParserImpl::MakeVariable(uint32_t id,
   // In almost all cases, copy the decorations from SPIR-V to the variable.
   // But avoid doing so when converting pipeline IO to private variables.
   if (sc != ast::StorageClass::kPrivate) {
-    if (!ConvertDecorationsForVariable(id, &type, &decorations)) {
+    if (!ConvertDecorationsForVariable(id, &storage_type, &decorations)) {
       return nullptr;
     }
   }
 
   std::string name = namer_.Name(id);
   return create<ast::Variable>(Source{}, builder_.Symbols().Register(name), sc,
-                               type->Build(builder_), is_const, constructor,
-                               decorations);
+                               storage_type->Build(builder_), is_const,
+                               constructor, decorations);
 }
 
 bool ParserImpl::ConvertDecorationsForVariable(
