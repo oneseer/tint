@@ -35,6 +35,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "feb0f049_d421c184",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 878,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-12T17:43:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "306b8dc2_96cebcf1",
+      "revId": "c6482d833701f4e54c97d7465556e0c9476c48ae",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e843deb6_e3088d5c",
@@ -48,6 +66,30 @@
       "writtenOn": "2021-05-12T13:36:07Z",
       "side": 1,
       "message": "I think this check is redundant after the `TINT_ASSERT` above?",
+      "range": {
+        "startLine": 911,
+        "startChar": 0,
+        "endLine": 916,
+        "endChar": 3
+      },
+      "revId": "c6482d833701f4e54c97d7465556e0c9476c48ae",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e903052_4ddf36eb",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 916,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-12T17:43:00Z",
+      "side": 1,
+      "message": "The EmitBody mutates the statatements stack a lot.  It\u0027s kind of its organizing priniciple, actually.\n\nSo I still think this check has high value.",
+      "parentUuid": "e843deb6_e3088d5c",
       "range": {
         "startLine": 911,
         "startChar": 0,
@@ -77,6 +119,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1b62caf2_658eb06a",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 952,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-12T17:43:00Z",
+      "side": 1,
+      "message": "Yes.  If there are decorations present that are unknown to the SPIR-V reader, then it will emit a diagnostic, and return false.\nInterstingly, Antonio complained about the combination of error status and benign use of false here.  Maybe I can clarify it by also bailing here if an error has been logged.",
+      "parentUuid": "1b51c407_c5e3298d",
+      "revId": "c6482d833701f4e54c97d7465556e0c9476c48ae",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d5635b69_d478135c",
         "filename": "src/reader/spirv/function.cc",
         "patchSetId": 6
@@ -88,6 +148,24 @@
       "writtenOn": "2021-05-12T13:36:07Z",
       "side": 1,
       "message": "What happens if the type of the output variable is a struct? Wouldn\u0027t that produce a nested struct here, or are IO structs flattened elsewhere in the flow?",
+      "revId": "c6482d833701f4e54c97d7465556e0c9476c48ae",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f970869_90f1b5f4",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1020,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-12T17:43:00Z",
+      "side": 1,
+      "message": "Good point.  Added a comment.",
+      "parentUuid": "d5635b69_d478135c",
       "revId": "c6482d833701f4e54c97d7465556e0c9476c48ae",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
