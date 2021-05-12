@@ -595,7 +595,7 @@ bool GeneratorImpl::EmitVariable(ast::Variable* var) {
     out_ << "var";
     if (sem->StorageClass() != ast::StorageClass::kNone &&
         sem->StorageClass() != ast::StorageClass::kFunction &&
-        !sem->Type()->UnwrapAll()->is_handle()) {
+        !sem->Type()->UnwrapAccessRef()->is_handle()) {
       out_ << "<" << sem->StorageClass() << ">";
     }
   }

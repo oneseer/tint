@@ -183,7 +183,7 @@ TEST_P(ResolverIntrinsicTest_FloatMethod, TooManyParams) {
   EXPECT_FALSE(r()->Resolve());
 
   EXPECT_EQ(r()->error(), "error: no matching call to " + name +
-                              "(ptr<in, f32>, f32)\n\n"
+                              "(f32, f32)\n\n"
                               "2 candidate functions:\n  " +
                               name + "(f32) -> bool\n  " + name +
                               "(vecN<f32>) -> vecN<bool>\n");
@@ -243,7 +243,7 @@ class ResolverIntrinsicTest_TextureOperation
   void add_call_param(std::string name,
                       typ::Type type,
                       ast::ExpressionList* call_params) {
-    if (type->UnwrapAll()->is_handle()) {
+    if (type->UnwrapAccessRef()->is_handle()) {
       Global(name, type, ast::StorageClass::kNone, nullptr,
              {
                  create<ast::BindingDecoration>(0),
@@ -435,9 +435,8 @@ TEST_F(ResolverIntrinsicTest, Dot_Error_VectorInt) {
 
   EXPECT_FALSE(r()->Resolve());
 
-  EXPECT_EQ(
-      r()->error(),
-      R"(error: no matching call to dot(ptr<in, vec4<i32>>, ptr<in, vec4<i32>>)
+  EXPECT_EQ(r()->error(),
+            R"(error: no matching call to dot(vec4<i32>, vec4<i32>)
 
 1 candidate function:
   dot(vecN<f32>, vecN<f32>) -> f32
@@ -793,7 +792,7 @@ TEST_F(ResolverIntrinsicDataTest, ArrayLength_Error_ArraySized) {
   EXPECT_FALSE(r()->Resolve());
 
   EXPECT_EQ(r()->error(),
-            "error: no matching call to arrayLength(ptr<in, array<i32, 4>>)\n\n"
+            "error: no matching call to arrayLength(array<i32, 4>)\n\n"
             "1 candidate function:\n"
             "  arrayLength(array<T>) -> u32\n");
 }
@@ -821,7 +820,8 @@ TEST_F(ResolverIntrinsicDataTest, Normalize_Error_NoParams) {
             "  normalize(vecN<f32>) -> vecN<f32>\n");
 }
 
-TEST_F(ResolverIntrinsicDataTest, FrexpScalar) {
+// TODO(crbug.com/tint/795): Need address-of operator
+TEST_F(ResolverIntrinsicDataTest, DISABLED_FrexpScalar) {
   Global("exp", ty.i32(), ast::StorageClass::kWorkgroup);
   auto* call = Call("frexp", 1.0f, "exp");
   WrapInFunction(call);
@@ -832,7 +832,8 @@ TEST_F(ResolverIntrinsicDataTest, FrexpScalar) {
   EXPECT_TRUE(TypeOf(call)->Is<sem::F32>());
 }
 
-TEST_F(ResolverIntrinsicDataTest, FrexpVector) {
+// TODO(crbug.com/tint/795): Need address-of operator
+TEST_F(ResolverIntrinsicDataTest, DISABLED_FrexpVector) {
   Global("exp", ty.vec3<i32>(), ast::StorageClass::kWorkgroup);
   auto* call = Call("frexp", vec3<f32>(1.0f, 2.0f, 3.0f), "exp");
   WrapInFunction(call);
@@ -844,7 +845,8 @@ TEST_F(ResolverIntrinsicDataTest, FrexpVector) {
   EXPECT_TRUE(TypeOf(call)->As<sem::Vector>()->type()->Is<sem::F32>());
 }
 
-TEST_F(ResolverIntrinsicDataTest, Frexp_Error_FirstParamInt) {
+// TODO(crbug.com/tint/795): Need address-of operator
+TEST_F(ResolverIntrinsicDataTest, DISABLED_Frexp_Error_FirstParamInt) {
   Global("exp", ty.i32(), ast::StorageClass::kWorkgroup);
   auto* call = Call("frexp", 1, "exp");
   WrapInFunction(call);
@@ -852,14 +854,15 @@ TEST_F(ResolverIntrinsicDataTest, Frexp_Error_FirstParamInt) {
   EXPECT_FALSE(r()->Resolve());
 
   EXPECT_EQ(r()->error(),
-            "error: no matching call to frexp(i32, ptr<workgroup, i32>)\n\n"
+            "error: no matching call to frexp(i32, i32)\n\n"
             "2 candidate functions:\n"
             "  frexp(f32, ptr<T>) -> f32  where: T is i32 or u32\n"
             "  frexp(vecN<f32>, ptr<vecN<T>>) -> vecN<f32>  "
             "where: T is i32 or u32\n");
 }
 
-TEST_F(ResolverIntrinsicDataTest, Frexp_Error_SecondParamFloatPtr) {
+// TODO(crbug.com/tint/795): Need address-of operator
+TEST_F(ResolverIntrinsicDataTest, DISABLED_Frexp_Error_SecondParamFloatPtr) {
   Global("exp", ty.f32(), ast::StorageClass::kWorkgroup);
   auto* call = Call("frexp", 1.0f, "exp");
   WrapInFunction(call);
@@ -867,7 +870,7 @@ TEST_F(ResolverIntrinsicDataTest, Frexp_Error_SecondParamFloatPtr) {
   EXPECT_FALSE(r()->Resolve());
 
   EXPECT_EQ(r()->error(),
-            "error: no matching call to frexp(f32, ptr<workgroup, f32>)\n\n"
+            "error: no matching call to frexp(f32, f32)\n\n"
             "2 candidate functions:\n"
             "  frexp(f32, ptr<T>) -> f32  where: T is i32 or u32\n"
             "  frexp(vecN<f32>, ptr<vecN<T>>) -> vecN<f32>  "
@@ -888,7 +891,8 @@ TEST_F(ResolverIntrinsicDataTest, Frexp_Error_SecondParamNotAPointer) {
             "where: T is i32 or u32\n");
 }
 
-TEST_F(ResolverIntrinsicDataTest, Frexp_Error_VectorSizesDontMatch) {
+// TODO(crbug.com/tint/795): Need address-of operator
+TEST_F(ResolverIntrinsicDataTest, DISABLED_Frexp_Error_VectorSizesDontMatch) {
   Global("exp", ty.vec4<i32>(), ast::StorageClass::kWorkgroup);
   auto* call = Call("frexp", vec2<f32>(1.0f, 2.0f), "exp");
   WrapInFunction(call);
@@ -896,15 +900,15 @@ TEST_F(ResolverIntrinsicDataTest, Frexp_Error_VectorSizesDontMatch) {
   EXPECT_FALSE(r()->Resolve());
 
   EXPECT_EQ(r()->error(),
-            "error: no matching call to frexp(vec2<f32>, ptr<workgroup, "
-            "vec4<i32>>)\n\n"
+            "error: no matching call to frexp(vec2<f32>, vec4<i32>>)\n\n"
             "2 candidate functions:\n"
             "  frexp(f32, ptr<T>) -> f32  where: T is i32 or u32\n"
             "  frexp(vecN<f32>, ptr<vecN<T>>) -> vecN<f32>  "
             "where: T is i32 or u32\n");
 }
 
-TEST_F(ResolverIntrinsicDataTest, ModfScalar) {
+// TODO(crbug.com/tint/795): Need address-of operator
+TEST_F(ResolverIntrinsicDataTest, DISABLED_ModfScalar) {
   Global("whole", ty.f32(), ast::StorageClass::kWorkgroup);
   auto* call = Call("modf", 1.0f, "whole");
   WrapInFunction(call);
@@ -915,7 +919,8 @@ TEST_F(ResolverIntrinsicDataTest, ModfScalar) {
   EXPECT_TRUE(TypeOf(call)->Is<sem::F32>());
 }
 
-TEST_F(ResolverIntrinsicDataTest, ModfVector) {
+// TODO(crbug.com/tint/795): Need address-of operator
+TEST_F(ResolverIntrinsicDataTest, DISABLED_ModfVector) {
   Global("whole", ty.vec3<f32>(), ast::StorageClass::kWorkgroup);
   auto* call = Call("modf", vec3<f32>(1.0f, 2.0f, 3.0f), "whole");
   WrapInFunction(call);
@@ -927,7 +932,8 @@ TEST_F(ResolverIntrinsicDataTest, ModfVector) {
   EXPECT_TRUE(TypeOf(call)->As<sem::Vector>()->type()->Is<sem::F32>());
 }
 
-TEST_F(ResolverIntrinsicDataTest, Modf_Error_FirstParamInt) {
+// TODO(crbug.com/tint/795): Need address-of operator
+TEST_F(ResolverIntrinsicDataTest, DISABLED_Modf_Error_FirstParamInt) {
   Global("whole", ty.f32(), ast::StorageClass::kWorkgroup);
   auto* call = Call("modf", 1, "whole");
   WrapInFunction(call);
@@ -935,13 +941,14 @@ TEST_F(ResolverIntrinsicDataTest, Modf_Error_FirstParamInt) {
   EXPECT_FALSE(r()->Resolve());
 
   EXPECT_EQ(r()->error(),
-            "error: no matching call to modf(i32, ptr<workgroup, f32>)\n\n"
+            "error: no matching call to modf(i32, f32)\n\n"
             "2 candidate functions:\n"
             "  modf(f32, ptr<f32>) -> f32\n"
             "  modf(vecN<f32>, ptr<vecN<f32>>) -> vecN<f32>\n");
 }
 
-TEST_F(ResolverIntrinsicDataTest, Modf_Error_SecondParamIntPtr) {
+// TODO(crbug.com/tint/795): Need address-of operator
+TEST_F(ResolverIntrinsicDataTest, DISABLED_Modf_Error_SecondParamIntPtr) {
   Global("whole", ty.i32(), ast::StorageClass::kWorkgroup);
   auto* call = Call("modf", 1.0f, "whole");
   WrapInFunction(call);
@@ -949,7 +956,7 @@ TEST_F(ResolverIntrinsicDataTest, Modf_Error_SecondParamIntPtr) {
   EXPECT_FALSE(r()->Resolve());
 
   EXPECT_EQ(r()->error(),
-            "error: no matching call to modf(f32, ptr<workgroup, i32>)\n\n"
+            "error: no matching call to modf(f32, i32)\n\n"
             "2 candidate functions:\n"
             "  modf(f32, ptr<f32>) -> f32\n"
             "  modf(vecN<f32>, ptr<vecN<f32>>) -> vecN<f32>\n");
@@ -968,7 +975,8 @@ TEST_F(ResolverIntrinsicDataTest, Modf_Error_SecondParamNotAPointer) {
             "  modf(vecN<f32>, ptr<vecN<f32>>) -> vecN<f32>\n");
 }
 
-TEST_F(ResolverIntrinsicDataTest, Modf_Error_VectorSizesDontMatch) {
+// TODO(crbug.com/tint/795): Need address-of operator
+TEST_F(ResolverIntrinsicDataTest, DISABLED_Modf_Error_VectorSizesDontMatch) {
   Global("whole", ty.vec4<f32>(), ast::StorageClass::kWorkgroup);
   auto* call = Call("modf", vec2<f32>(1.0f, 2.0f), "whole");
   WrapInFunction(call);
@@ -976,8 +984,7 @@ TEST_F(ResolverIntrinsicDataTest, Modf_Error_VectorSizesDontMatch) {
   EXPECT_FALSE(r()->Resolve());
 
   EXPECT_EQ(r()->error(),
-            "error: no matching call to modf(vec2<f32>, ptr<workgroup, "
-            "vec4<f32>>)\n\n"
+            "error: no matching call to modf(vec2<f32>, vec4<f32>)\n\n"
             "2 candidate functions:\n"
             "  modf(vecN<f32>, ptr<vecN<f32>>) -> vecN<f32>\n"
             "  modf(f32, ptr<f32>) -> f32\n");
@@ -1652,11 +1659,10 @@ TEST_F(ResolverIntrinsicTest, Determinant_NotSquare) {
 
   EXPECT_FALSE(r()->Resolve());
 
-  EXPECT_EQ(
-      r()->error(),
-      "error: no matching call to determinant(ptr<function, mat2x3<f32>>)\n\n"
-      "1 candidate function:\n"
-      "  determinant(matNxN<f32>) -> f32\n");
+  EXPECT_EQ(r()->error(),
+            "error: no matching call to determinant(mat2x3<f32>)\n\n"
+            "1 candidate function:\n"
+            "  determinant(matNxN<f32>) -> f32\n");
 }
 
 TEST_F(ResolverIntrinsicTest, Determinant_NotMatrix) {
@@ -1668,7 +1674,7 @@ TEST_F(ResolverIntrinsicTest, Determinant_NotMatrix) {
   EXPECT_FALSE(r()->Resolve());
 
   EXPECT_EQ(r()->error(),
-            "error: no matching call to determinant(ptr<function, f32>)\n\n"
+            "error: no matching call to determinant(f32)\n\n"
             "1 candidate function:\n"
             "  determinant(matNxN<f32>) -> f32\n");
 }

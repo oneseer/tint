@@ -77,20 +77,14 @@ class Resolver {
   /// @returns true if the given type is host-shareable
   bool IsHostShareable(const sem::Type* type);
 
-  /// @param lhs the assignment store type (non-pointer)
-  /// @param rhs the assignment source type (non-pointer or pointer with
-  /// auto-deref)
-  /// @returns true an expression of type `rhs` can be assigned to a variable,
-  /// structure member or array element of type `lhs`
-  static bool IsValidAssignment(const sem::Type* lhs, const sem::Type* rhs);
-
  private:
   /// Structure holding semantic information about a variable.
   /// Used to build the sem::Variable nodes at the end of resolving.
   struct VariableInfo {
     VariableInfo(const ast::Variable* decl,
                  sem::Type* type,
-                 const std::string& type_name);
+                 const std::string& type_name,
+                 ast::StorageClass storage_class);
     ~VariableInfo();
 
     ast::Variable const* const declaration;
@@ -168,6 +162,9 @@ class Resolver {
     constexpr static size_t kNoContinue = size_t(~0);
     size_t first_continue = kNoContinue;
   };
+
+  /// Describes the context in which a variable is declared
+  enum class VariableKind { kParameter, kLocal, kGlobal };
 
   /// Resolves the program, without creating final the semantic nodes.
   /// @returns true on success, false on error
@@ -265,8 +262,8 @@ class Resolver {
   /// @note this method does not resolve the decorations as these are
   /// context-dependent (global, local, parameter)
   /// @param var the variable to create or return the `VariableInfo` for
-  /// @param is_parameter true if the variable represents a parameter
-  VariableInfo* Variable(ast::Variable* var, bool is_parameter);
+  /// @param kind what kind of variable we are declaring
+  VariableInfo* Variable(ast::Variable* var, VariableKind kind);
 
   /// Records the storage class usage for the given type, and any transient
   /// dependencies of the type. Validates that the type can be used for the
