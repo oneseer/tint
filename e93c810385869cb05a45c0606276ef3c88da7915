@@ -22,6 +22,30 @@
       },
       "revId": "e93c810385869cb05a45c0606276ef3c88da7915",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f87125f_93973589",
+        "filename": "src/resolver/resolver_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-05-13T13:40:43Z",
+      "side": 1,
+      "message": "Good catch. Fixed.",
+      "parentUuid": "996538d1_5136d167",
+      "range": {
+        "startLine": 87,
+        "startChar": 20,
+        "endLine": 87,
+        "endChar": 24
+      },
+      "revId": "e93c810385869cb05a45c0606276ef3c88da7915",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
