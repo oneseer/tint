@@ -22,6 +22,30 @@
       },
       "revId": "10a10762c04f7210e0d54be10d18b077397b17d7",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e351a6d_a06b043a",
+        "filename": "src/resolver/host_shareable_validation_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-05-13T13:40:54Z",
+      "side": 1,
+      "message": "Thanks, I had wanted to ask that here as a comment (hence the TODO).",
+      "parentUuid": "783b3301_dccd2e5c",
+      "range": {
+        "startLine": 113,
+        "startChar": 26,
+        "endLine": 115,
+        "endChar": 76
+      },
+      "revId": "10a10762c04f7210e0d54be10d18b077397b17d7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
