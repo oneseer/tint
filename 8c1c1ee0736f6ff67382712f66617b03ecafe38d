@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2cebaad2_922fe00b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002266
+      },
+      "writtenOn": "2021-05-13T13:40:56Z",
+      "side": 1,
+      "message": "LGTM w/ nits",
+      "revId": "8c1c1ee0736f6ff67382712f66617b03ecafe38d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c9e10b3_73bc1c87",
+        "filename": "docs/spirv-ptr-ref.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1002266
+      },
+      "writtenOn": "2021-05-13T13:40:56Z",
+      "side": 1,
+      "message": "dereference",
+      "revId": "8c1c1ee0736f6ff67382712f66617b03ecafe38d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cdbfd208_19ea755d",
+        "filename": "docs/spirv-ptr-ref.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1002266
+      },
+      "writtenOn": "2021-05-13T13:40:56Z",
+      "side": 1,
+      "message": "formatting issue",
+      "revId": "8c1c1ee0736f6ff67382712f66617b03ecafe38d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7595cce9_5c20e440",
+        "filename": "docs/spirv-ptr-ref.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1002266
+      },
+      "writtenOn": "2021-05-13T13:40:56Z",
+      "side": 1,
+      "message": "dereference",
+      "revId": "8c1c1ee0736f6ff67382712f66617b03ecafe38d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
