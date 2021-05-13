@@ -36,6 +36,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "114dd476_125a58f8",
+        "filename": "src/program_builder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1221,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-05-13T13:41:07Z",
+      "side": 1,
+      "message": "We don\u0027t really want to pass in nullptr, as that will fail validation. Normally I\u0027d make this a reference variable, but that\u0027s just too non-canonical in this codebase.\n\nI\u0027ve removed the \"optional\"s. Thanks for pointing it out 😊",
+      "parentUuid": "09aff90b_547e9650",
+      "revId": "0280ed5fe81f536986acb30662bbe4a5e5df99ae",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2b2304e4_9f2c30ea",
@@ -49,6 +67,24 @@
       "writtenOn": "2021-05-10T19:22:23Z",
       "side": 1,
       "message": "Remove \"optional\"",
+      "revId": "0280ed5fe81f536986acb30662bbe4a5e5df99ae",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0b61227_9d412b6c",
+        "filename": "src/program_builder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1238,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-05-13T13:41:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b2304e4_9f2c30ea",
       "revId": "0280ed5fe81f536986acb30662bbe4a5e5df99ae",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -70,6 +106,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f1e1b9b_82fcbb16",
+        "filename": "src/program_builder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1325,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-05-13T13:41:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6bcfab2c_6f4aba6f",
+      "revId": "0280ed5fe81f536986acb30662bbe4a5e5df99ae",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "df0e8cdf_0863a025",
@@ -83,6 +137,24 @@
       "writtenOn": "2021-05-10T19:22:23Z",
       "side": 1,
       "message": "Remove \"optional\"",
+      "revId": "0280ed5fe81f536986acb30662bbe4a5e5df99ae",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f7891ab_5282a0c8",
+        "filename": "src/program_builder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1344,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-05-13T13:41:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df0e8cdf_0863a025",
       "revId": "0280ed5fe81f536986acb30662bbe4a5e5df99ae",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
