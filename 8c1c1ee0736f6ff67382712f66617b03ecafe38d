@@ -35,6 +35,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c4c2049_f1d8571d",
+        "filename": "docs/spirv-ptr-ref.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-13T16:13:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c9e10b3_73bc1c87",
+      "revId": "8c1c1ee0736f6ff67382712f66617b03ecafe38d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cdbfd208_19ea755d",
@@ -52,6 +70,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "98244dc8_8f9c1d3a",
+        "filename": "docs/spirv-ptr-ref.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-13T16:13:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cdbfd208_19ea755d",
+      "revId": "8c1c1ee0736f6ff67382712f66617b03ecafe38d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7595cce9_5c20e440",
@@ -65,6 +101,24 @@
       "writtenOn": "2021-05-13T13:40:56Z",
       "side": 1,
       "message": "dereference",
+      "revId": "8c1c1ee0736f6ff67382712f66617b03ecafe38d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "064b337e_be0dfb46",
+        "filename": "docs/spirv-ptr-ref.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-13T16:13:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7595cce9_5c20e440",
       "revId": "8c1c1ee0736f6ff67382712f66617b03ecafe38d",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
