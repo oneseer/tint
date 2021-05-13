@@ -33,6 +33,24 @@
       "message": "Presumably almost all of these sem/ headers can be removed too. Don\u0027t mind if you want to do this all in one go in a later patch when the [[offset]] part is handled too though.",
       "revId": "98e3f743a4895317eda1c5f852d6ef020aa8035b",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91b45793_1428f364",
+        "filename": "src/writer/wgsl/generator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-05-13T10:43:58Z",
+      "side": 1,
+      "message": "Good spot. Done.",
+      "parentUuid": "f5781a7e_7079189f",
+      "revId": "98e3f743a4895317eda1c5f852d6ef020aa8035b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
