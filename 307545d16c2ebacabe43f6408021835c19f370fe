@@ -343,6 +343,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a23845ec_15c8d49b",
+        "filename": "src/sem/statement.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1002631
+      },
+      "writtenOn": "2021-05-14T13:51:28Z",
+      "side": 1,
+      "message": "I have pushed a change that avoids the redundant call to Block() and is potentially a bit clearer.\n\nI\u0027m still not seeing how to adopt your proposal. I assume the template parameter to `As` should be a type -- so it would be `BlockStatement`. But what I need to do is call `Block()`, to get the resulting block, and then ask whether the resulting block is `parent_`. But I also need to account for the case where `parent_ \u003d\u003d Block()` trivially holds due to both of them being null.",
+      "parentUuid": "0b4e5f51_628135e9",
+      "range": {
+        "startLine": 32,
+        "startChar": 6,
+        "endLine": 32,
+        "endChar": 35
+      },
+      "revId": "307545d16c2ebacabe43f6408021835c19f370fe",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4a1d07e1_4118f20e",
         "filename": "src/transform/calculate_array_length.cc",
         "patchSetId": 1
