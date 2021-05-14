@@ -365,6 +365,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d81b13cb_c2888855",
+        "filename": "src/sem/statement.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1002631
+      },
+      "writtenOn": "2021-05-14T16:03:54Z",
+      "side": 1,
+      "message": "I think the way I\u0027ve revised it is OK, so I\u0027ll resolve this, but please shout if you disagree.",
+      "parentUuid": "a23845ec_15c8d49b",
+      "range": {
+        "startLine": 32,
+        "startChar": 6,
+        "endLine": 32,
+        "endChar": 35
+      },
+      "revId": "307545d16c2ebacabe43f6408021835c19f370fe",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4a1d07e1_4118f20e",
