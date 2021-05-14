@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b52b0dc7_2904cd03",
+        "filename": "src/ast/access_control.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-05-14T13:36:26Z",
+      "side": 1,
+      "message": "Formerly, we would look for the existance of sem::AccessControl to know if we\u0027re dealing with a storage buffer variable (see inspector.cc diffs, for example). I added kInvalid to mean the same thing. A Variable with kInvalid means no access control was set on it. We can also rename it to kNone, which I considered doing.\n\nHow about we land with kInvalid, and I attempt to remove it as the subsequent CL?",
+      "parentUuid": "4d6ecfe6_0b85deaa",
+      "range": {
+        "startLine": 32,
+        "startChar": 4,
+        "endLine": 32,
+        "endChar": 12
+      },
+      "revId": "8cd3a6e7027b7202b2a4dea403443ba49e041a4c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "17a69b53_ce898b69",
         "filename": "src/intrinsic_table.cc",
         "patchSetId": 3
@@ -54,6 +78,30 @@
       "writtenOn": "2021-05-14T12:10:47Z",
       "side": 1,
       "message": "I think it would be cleaner to have two overloads for this, one that has a closed AccessControl and another that has an OpenNumber for the access control. The latter might be needed for the day that we support read_write storage textures, so the same overload can match for both read / read_write or write / read_write.\n\nThat would allow the str() to actually print the precise expectations for the overload, and would allow for storage-type to storage-type matching (not needed right now).",
+      "range": {
+        "startLine": 519,
+        "startChar": 0,
+        "endLine": 527,
+        "endChar": 42
+      },
+      "revId": "8cd3a6e7027b7202b2a4dea403443ba49e041a4c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fbc2242_724db416",
+        "filename": "src/intrinsic_table.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-05-14T13:36:26Z",
+      "side": 1,
+      "message": "Can we do this in a separate change when needed? I did consider doing as you suggest, but it means knowing which overload was used to do the matching correctly, which is about as complex as using kInvalid here to mean match all.",
+      "parentUuid": "17a69b53_ce898b69",
       "range": {
         "startLine": 519,
         "startChar": 0,
@@ -89,6 +137,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3321eae0_9e08f5c3",
+        "filename": "src/program_builder.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 869,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-05-14T13:36:26Z",
+      "side": 1,
+      "message": "I will attempt to remove kInvalid in a subsequent CL, so yeah, I\u0027ll have to do as you suggest here as a result.",
+      "parentUuid": "9e6be48b_801350aa",
+      "range": {
+        "startLine": 842,
+        "startChar": 0,
+        "endLine": 869,
+        "endChar": 5
+      },
+      "revId": "8cd3a6e7027b7202b2a4dea403443ba49e041a4c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "da2c50fe_848debff",
         "filename": "src/resolver/resolver.cc",
         "patchSetId": 3
@@ -100,6 +172,30 @@
       "writtenOn": "2021-05-14T12:10:47Z",
       "side": 1,
       "message": "This assert isn\u0027t good - the validation for duplicate named types comes *after* this (in register_named_type()), so the TINT_ASSERT() will be hit first.\n\nBut after looking at this for a while, there\u0027s a lot that\u0027s wrong with this - not that you introduced it, but you\u0027re certainly impacted by it.\n\nThe fact that Alias and Struct are handled in this method is just wrong.\n\nWhat I\u0027d like to see is:\n\n* ast::Alias and ast::Struct moved out of this method and into a Resolver::NamedType() that handles both of these.\n\n* NamedType() should emplace the struct / alias into named_types_ and name_to_ast_type_ (or you could have a single map to a pair of types).\n\n* NamedType() shouldn\u0027t directly raise a diagnostic, but end with a call to ValidateNamedType() that checks that the map entry actually refers to the ast::NamedType*, and if it doesn\u0027t, generates a diagnostic that says \"error: type foo redeclared\", \"note: first declared here\".\n\nThis keeps the validation in a Validation method (something you\u0027ve convinced me of!), and keeps the Validation aspect immutable (I\u0027d like all these Validation methods to be const).\n\nIf you\u0027re in a agreement, do you think you could make these changes as a separate CL and rebase this change on that?",
+      "range": {
+        "startLine": 344,
+        "startChar": 6,
+        "endLine": 344,
+        "endChar": 25
+      },
+      "revId": "8cd3a6e7027b7202b2a4dea403443ba49e041a4c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55f94c89_34dd4e1e",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-05-14T13:36:26Z",
+      "side": 1,
+      "message": "I\u0027d rather land this first. For now, I can change thie ASSERT into an if(!added) { return nullptr; } with a TODO for what you said here.",
+      "parentUuid": "da2c50fe_848debff",
       "range": {
         "startLine": 344,
         "startChar": 6,
@@ -133,6 +229,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "adf5a1d1_744564e1",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 498,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-05-14T13:36:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "628af1ae_bba9d081",
+      "range": {
+        "startLine": 498,
+        "startChar": 2,
+        "endLine": 498,
+        "endChar": 34
+      },
+      "revId": "8cd3a6e7027b7202b2a4dea403443ba49e041a4c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ec6ac5ac_435c93ca",
@@ -156,6 +276,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed3361b9_0d6866ef",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2325,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-05-14T13:36:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec6ac5ac_435c93ca",
+      "range": {
+        "startLine": 2325,
+        "startChar": 22,
+        "endLine": 2325,
+        "endChar": 43
+      },
+      "revId": "8cd3a6e7027b7202b2a4dea403443ba49e041a4c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d98887ae_a897a5f9",
@@ -169,6 +313,30 @@
       "writtenOn": "2021-05-14T12:10:47Z",
       "side": 1,
       "message": "Only appears to be called in the one place this logic used to live. Maybe put it back?",
+      "range": {
+        "startLine": 731,
+        "startChar": 2,
+        "endLine": 731,
+        "endChar": 32
+      },
+      "revId": "8cd3a6e7027b7202b2a4dea403443ba49e041a4c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67578bde_51ef5549",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 731,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-05-14T13:36:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d98887ae_a897a5f9",
       "range": {
         "startLine": 731,
         "startChar": 2,

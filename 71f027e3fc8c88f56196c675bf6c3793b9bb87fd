@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "26ab94d1_7ab39eb0",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-05-14T13:36:26Z",
+      "side": 1,
+      "message": "I know, I agree. I also thought the same thing - that removing kInvalid would mean the validation for this case will indeed be done here. I\u0027ll do that in the follow-up.",
+      "parentUuid": "a7803a4d_10b6aab4",
+      "revId": "71f027e3fc8c88f56196c675bf6c3793b9bb87fd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "44cccbc8_30ef605a",
         "filename": "src/sem/type.cc",
         "patchSetId": 2
