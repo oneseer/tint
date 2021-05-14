@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0de1f332_0c2924ae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-14T18:35:23Z",
+      "side": 1,
+      "message": "Probably worth another CL to update the README.md or CONTRIBUTING.md to mention that developers should install Go to use some of the tools in tools/*",
+      "revId": "c3f8eb4733d4030545cba894a054147c1e0eb568",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
