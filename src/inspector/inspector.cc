@@ -602,12 +602,11 @@ void Inspector::AddEntryPointInOutVariables(
   StageVariable stage_variable;
   stage_variable.name = name;
   stage_variable.component_type = ComponentType::kUnknown;
-  if (unwrapped_type->is_float_scalar_or_vector() ||
-      unwrapped_type->is_float_matrix()) {
+  if (type->is_float_scalar_or_vector() || type->is_float_matrix()) {
     stage_variable.component_type = ComponentType::kFloat;
-  } else if (unwrapped_type->is_unsigned_scalar_or_vector()) {
+  } else if (type->is_unsigned_scalar_or_vector()) {
     stage_variable.component_type = ComponentType::kUInt;
-  } else if (unwrapped_type->is_signed_scalar_or_vector()) {
+  } else if (type->is_signed_scalar_or_vector()) {
     stage_variable.component_type = ComponentType::kSInt;
   }
 
