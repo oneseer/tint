@@ -28,8 +28,10 @@ class AccessControl : public Castable<AccessControl, Type> {
  public:
   /// The access control settings
   enum Access {
+    /// Invalid
+    kInvalid = -1,
     /// Read only
-    kReadOnly = 0,
+    kReadOnly,
     /// Write only
     kWriteOnly,
     /// Read write
