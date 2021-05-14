@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ffcb41d_42d73397",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-05-14T18:09:17Z",
+      "side": 1,
+      "message": "Been dragging this change for a little while as I create build_wsl builds locally. Can be useful in Linux to make build_gcc and build_clang directories from the same source as well.",
+      "revId": "7139a96bad06c7be558b52059b3b60c88dbe2bf6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
