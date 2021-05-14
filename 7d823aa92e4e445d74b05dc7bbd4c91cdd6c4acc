@@ -41,6 +41,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "840cb7ba_fcaeb777",
+        "filename": "src/reader/spirv/parser_type.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-05-14T18:56:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5030f0a9_b1bbe5aa",
+      "range": {
+        "startLine": 171,
+        "startChar": 10,
+        "endLine": 171,
+        "endChar": 17
+      },
+      "revId": "7d823aa92e4e445d74b05dc7bbd4c91cdd6c4acc",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cd7d3895_5e2f848e",
@@ -66,6 +90,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "48ba31b2_ab2eafc5",
+        "filename": "src/reader/spirv/parser_type.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-05-14T18:56:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd7d3895_5e2f848e",
+      "range": {
+        "startLine": 182,
+        "startChar": 20,
+        "endLine": 182,
+        "endChar": 30
+      },
+      "revId": "7d823aa92e4e445d74b05dc7bbd4c91cdd6c4acc",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "a1d26266_dde17421",
         "filename": "src/reader/spirv/parser_type.h",
         "patchSetId": 1
@@ -77,6 +125,24 @@
       "writtenOn": "2021-05-14T18:40:11Z",
       "side": 1,
       "message": "Yeehaw, with #1604 (moving access property around), it may be that both pointer and reference will gain access.  But I\u0027m not sure of that yet.  Just a quasi-heads-up.",
+      "revId": "7d823aa92e4e445d74b05dc7bbd4c91cdd6c4acc",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "218c458a_5b81913b",
+        "filename": "src/reader/spirv/parser_type.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-05-14T18:56:41Z",
+      "side": 1,
+      "message": "Ack.",
+      "parentUuid": "a1d26266_dde17421",
       "revId": "7d823aa92e4e445d74b05dc7bbd4c91cdd6c4acc",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
