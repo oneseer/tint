@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a71c3dc_565350c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-05-14T01:41:15Z",
+      "side": 1,
+      "message": "I\u0027m sorry for the size of this change. Many of the diffs are just removal of #include \"src/sem/access_control.h\",though.",
+      "revId": "71f027e3fc8c88f56196c675bf6c3793b9bb87fd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d6433e2_ad18b00a",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-05-14T01:41:15Z",
+      "side": 1,
+      "message": "Would do this in a separate CL as well.",
+      "revId": "71f027e3fc8c88f56196c675bf6c3793b9bb87fd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44cccbc8_30ef605a",
+        "filename": "src/sem/type.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-05-14T01:41:15Z",
+      "side": 1,
+      "message": "I\u0027d like to do this in a separate CL as this one is already big enough.",
+      "revId": "71f027e3fc8c88f56196c675bf6c3793b9bb87fd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
