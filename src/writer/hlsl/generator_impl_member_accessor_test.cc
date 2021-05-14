@@ -141,7 +141,7 @@ Data str;
 
 [numthreads(1, 1, 1)]
 void test_function() {
-  float tint_symbol = str.mem;
+  const float tint_symbol = str.mem;
   return;
 }
 
