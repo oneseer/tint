@@ -89,6 +89,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ca39a29_53b1f58f",
+        "filename": "src/ast/access_control.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-05-14T15:39:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2303dd95_90dc6497",
+      "range": {
+        "startLine": 32,
+        "startChar": 4,
+        "endLine": 32,
+        "endChar": 12
+      },
+      "revId": "8cd3a6e7027b7202b2a4dea403443ba49e041a4c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "17a69b53_ce898b69",
@@ -150,6 +174,30 @@
       "side": 1,
       "message": "Something needs changing now. Your overload error messages are wrong.",
       "parentUuid": "0fbc2242_724db416",
+      "range": {
+        "startLine": 519,
+        "startChar": 0,
+        "endLine": 527,
+        "endChar": 42
+      },
+      "revId": "8cd3a6e7027b7202b2a4dea403443ba49e041a4c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66f3bf37_b8c4695a",
+        "filename": "src/intrinsic_table.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-05-14T15:39:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4994f5e_d9407272",
       "range": {
         "startLine": 519,
         "startChar": 0,
