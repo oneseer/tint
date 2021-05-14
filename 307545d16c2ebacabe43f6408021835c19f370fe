@@ -18,6 +18,23 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4208d9a9_68cc1902",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002631
+      },
+      "writtenOn": "2021-05-14T11:53:38Z",
+      "side": 1,
+      "message": "Thanks for the review Ben! I addressed all the comments except one that I didn\u0027t understand and I wonder if you can elaborate on?",
+      "revId": "307545d16c2ebacabe43f6408021835c19f370fe",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "856c9f86_17c86ecd",
@@ -31,6 +48,30 @@
       "writtenOn": "2021-05-13T17:48:50Z",
       "side": 1,
       "message": "Use TINT_ASSERT() only if there\u0027s no place to put the ICE diagnostic - depending on who\u0027s using the tint library, there\u0027s a possibility that these assertions will not be reported.\n\nThe Resolver has a diagnostics_ field, so this should probably be:\n\n if (!current_statement_) {\n     TINT_ICE(diagnostics_) \u003c\u003c \"Resolver::Function() called with a current statement\";\n     return false;\n }",
+      "range": {
+        "startLine": 1139,
+        "startChar": 4,
+        "endLine": 1139,
+        "endChar": 15
+      },
+      "revId": "307545d16c2ebacabe43f6408021835c19f370fe",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ce20984_88667eac",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1139,
+      "author": {
+        "id": 1002631
+      },
+      "writtenOn": "2021-05-14T11:53:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "856c9f86_17c86ecd",
       "range": {
         "startLine": 1139,
         "startChar": 4,
@@ -64,6 +105,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc3b3a8a_9952403a",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1197,
+      "author": {
+        "id": 1002631
+      },
+      "writtenOn": "2021-05-14T11:53:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "93dac84b_f44c4e6d",
+      "range": {
+        "startLine": 1197,
+        "startChar": 2,
+        "endLine": 1197,
+        "endChar": 13
+      },
+      "revId": "307545d16c2ebacabe43f6408021835c19f370fe",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dcecce9d_74d2a2b6",
@@ -77,6 +142,30 @@
       "writtenOn": "2021-05-13T17:48:50Z",
       "side": 1,
       "message": "nit: Once a type switch like this grows more than a few lines, it\u0027s usually a good time to hoist it out to another function (i.e. LoopStatement()).\nIf you did this, it\u0027s fine to drop the \u0027loop_\u0027 prefix from all these variables.",
+      "range": {
+        "startLine": 1248,
+        "startChar": 4,
+        "endLine": 1281,
+        "endChar": 18
+      },
+      "revId": "307545d16c2ebacabe43f6408021835c19f370fe",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68b6f0b7_ba560f0c",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1281,
+      "author": {
+        "id": 1002631
+      },
+      "writtenOn": "2021-05-14T11:53:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dcecce9d_74d2a2b6",
       "range": {
         "startLine": 1248,
         "startChar": 4,
@@ -110,6 +199,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6feb221c_87994a8f",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2922,
+      "author": {
+        "id": 1002631
+      },
+      "writtenOn": "2021-05-14T11:53:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "275b8cd0_90c0f8b6",
+      "range": {
+        "startLine": 2922,
+        "startChar": 2,
+        "endLine": 2922,
+        "endChar": 13
+      },
+      "revId": "307545d16c2ebacabe43f6408021835c19f370fe",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5b8b31fd_b11ce1af",
@@ -123,6 +236,30 @@
       "writtenOn": "2021-05-13T17:48:50Z",
       "side": 1,
       "message": "nit: An indicator that the API might benefit by having these methods and field moved to a LoopBlockStatement that derives from this class (which could just be declared below this class in the same header).\nI suspect that FindFirstParent\u003cT\u003e() might also end up cleaner, although it would also likely require the creation of LoopContinuingBlockStatement and SwitchCaseBlockStatement.\n\nNo need to change now. Just something to consider.",
+      "range": {
+        "startLine": 80,
+        "startChar": 6,
+        "endLine": 80,
+        "endChar": 40
+      },
+      "revId": "307545d16c2ebacabe43f6408021835c19f370fe",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "239cff3a_4c1d8d78",
+        "filename": "src/sem/block_statement.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1002631
+      },
+      "writtenOn": "2021-05-14T11:53:38Z",
+      "side": 1,
+      "message": "Noted - I\u0027ll bear this in mind for the future.",
+      "parentUuid": "5b8b31fd_b11ce1af",
       "range": {
         "startLine": 80,
         "startChar": 6,
@@ -158,6 +295,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "94773edc_1e1ab3cd",
+        "filename": "src/sem/statement.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1002631
+      },
+      "writtenOn": "2021-05-14T11:53:38Z",
+      "side": 1,
+      "message": "I don\u0027t get this, sorry - can you elaborate a bit?\n\nIf I call `As` that will be invoking it on `this`. I need to invoke the function `Block()`.",
+      "parentUuid": "b2faf068_3f3126f4",
+      "range": {
+        "startLine": 32,
+        "startChar": 6,
+        "endLine": 32,
+        "endChar": 35
+      },
+      "revId": "307545d16c2ebacabe43f6408021835c19f370fe",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4a1d07e1_4118f20e",
         "filename": "src/transform/calculate_array_length.cc",
         "patchSetId": 1
@@ -169,6 +330,30 @@
       "writtenOn": "2021-05-13T17:48:50Z",
       "side": 1,
       "message": "Comes before the nullptr check below. I don\u0027t think this could ever be nullptr, so maybe just remove the TINT_ICE check below this.",
+      "range": {
+        "startLine": 159,
+        "startChar": 45,
+        "endLine": 159,
+        "endChar": 60
+      },
+      "revId": "307545d16c2ebacabe43f6408021835c19f370fe",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1e26d39_74a57d16",
+        "filename": "src/transform/calculate_array_length.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1002631
+      },
+      "writtenOn": "2021-05-14T11:53:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a1d07e1_4118f20e",
       "range": {
         "startLine": 159,
         "startChar": 45,
