@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a7803a4d_10b6aab4",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-05-14T12:10:47Z",
+      "side": 1,
+      "message": "I\u0027m still unconvinced about kInvalid, and if we were to remove it, I think we\u0027re going to need the validation.",
+      "parentUuid": "8d6433e2_ad18b00a",
+      "revId": "71f027e3fc8c88f56196c675bf6c3793b9bb87fd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "44cccbc8_30ef605a",
         "filename": "src/sem/type.cc",
         "patchSetId": 2
@@ -48,6 +66,24 @@
       "writtenOn": "2021-05-14T01:41:15Z",
       "side": 1,
       "message": "I\u0027d like to do this in a separate CL as this one is already big enough.",
+      "revId": "71f027e3fc8c88f56196c675bf6c3793b9bb87fd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7da82ebb_744b1cb2",
+        "filename": "src/sem/type.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-05-14T12:10:47Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "44cccbc8_30ef605a",
       "revId": "71f027e3fc8c88f56196c675bf6c3793b9bb87fd",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
