@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "213cc704_ad65ba74",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-05-14T20:18:41Z",
+      "side": 1,
+      "message": "Just a question about naming, but LGTM.",
+      "revId": "f84a6c68eba98c8b7a759a870181cec6a3377d19",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "defb6b28_993e80bb",
+        "filename": "src/program_builder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1415,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-05-14T20:18:41Z",
+      "side": 1,
+      "message": "Just curious why this is kDeref?",
+      "range": {
+        "startLine": 1415,
+        "startChar": 64,
+        "endLine": 1415,
+        "endChar": 76
+      },
+      "revId": "f84a6c68eba98c8b7a759a870181cec6a3377d19",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
