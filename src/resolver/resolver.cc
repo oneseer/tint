@@ -2289,7 +2289,7 @@ void Resolver::CreateSemanticNodes() const {
       // Create a pipeline overridable constant.
       uint16_t constant_id;
       if (override_deco->HasValue()) {
-        constant_id = override_deco->value();
+        constant_id = static_cast<uint16_t>(override_deco->value());
       } else {
         // No ID was specified, so allocate the next available ID.
         constant_id = next_constant_id;
