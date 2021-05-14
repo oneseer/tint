@@ -43,12 +43,6 @@ const Type* Type::UnwrapPtr() const {
   return type;
 }
 
-const Type* Type::UnwrapAccess() const {
-  // TODO(amaiorano): Delete this function
-  auto* type = this;
-  return type;
-}
-
 const Type* Type::UnwrapAll() const {
   auto* type = this;
   while (true) {
