@@ -399,8 +399,7 @@ std::vector<ResourceBinding> Inspector::GetUniformBufferResourceBindings(
     auto* var = ruv.first;
     auto binding_info = ruv.second;
 
-    auto* unwrapped_type = var->Type()->UnwrapAccess();
-    auto* str = unwrapped_type->As<sem::Struct>();
+    auto* str = var->Type()->As<sem::Struct>();
     if (str == nullptr) {
       continue;
     }
@@ -521,7 +520,7 @@ std::vector<ResourceBinding> Inspector::GetDepthTextureResourceBindings(
     entry.bind_group = binding_info.group->value();
     entry.binding = binding_info.binding->value();
 
-    auto* texture_type = var->Type()->UnwrapAccess()->As<sem::Texture>();
+    auto* texture_type = var->Type()->As<sem::Texture>();
     entry.dim = TypeTextureDimensionToResourceBindingTextureDimension(
         texture_type->dim());
 
@@ -556,9 +555,7 @@ void Inspector::AddEntryPointInOutVariables(
     return;
   }
 
-  auto* unwrapped_type = type->UnwrapAll();
-
-  if (auto* struct_ty = unwrapped_type->As<sem::Struct>()) {
+  if (auto* struct_ty = type->As<sem::Struct>()) {
     // Recurse into members.
     for (auto* member : struct_ty->Members()) {
       AddEntryPointInOutVariables(
@@ -574,12 +571,11 @@ void Inspector::AddEntryPointInOutVariables(
   StageVariable stage_variable;
   stage_variable.name = name;
   stage_variable.component_type = ComponentType::kUnknown;
-  if (unwrapped_type->is_float_scalar_or_vector() ||
-      unwrapped_type->is_float_matrix()) {
+  if (type->is_float_scalar_or_vector() || type->is_float_matrix()) {
     stage_variable.component_type = ComponentType::kFloat;
-  } else if (unwrapped_type->is_unsigned_scalar_or_vector()) {
+  } else if (type->is_unsigned_scalar_or_vector()) {
     stage_variable.component_type = ComponentType::kUInt;
-  } else if (unwrapped_type->is_signed_scalar_or_vector()) {
+  } else if (type->is_signed_scalar_or_vector()) {
     stage_variable.component_type = ComponentType::kSInt;
   }
 
@@ -613,7 +609,7 @@ std::vector<ResourceBinding> Inspector::GetStorageBufferResourceBindingsImpl(
       continue;
     }
 
-    auto* str = var->Type()->UnwrapAccess()->As<sem::Struct>();
+    auto* str = var->Type()->As<sem::Struct>();
     if (!str) {
       continue;
     }
@@ -657,7 +653,7 @@ std::vector<ResourceBinding> Inspector::GetSampledTextureResourceBindingsImpl(
     entry.bind_group = binding_info.group->value();
     entry.binding = binding_info.binding->value();
 
-    auto* texture_type = var->Type()->UnwrapAccess()->As<sem::Texture>();
+    auto* texture_type = var->Type()->As<sem::Texture>();
     entry.dim = TypeTextureDimensionToResourceBindingTextureDimension(
         texture_type->dim());
 

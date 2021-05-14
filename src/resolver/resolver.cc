@@ -189,7 +189,6 @@ bool Resolver::Resolve() {
 
 // https://gpuweb.github.io/gpuweb/wgsl.html#storable-types
 bool Resolver::IsStorable(const sem::Type* type) {
-  type = type->UnwrapAccess();
   if (type->is_scalar() || type->Is<sem::Vector>() || type->Is<sem::Matrix>()) {
     return true;
   }
@@ -209,7 +208,6 @@ bool Resolver::IsStorable(const sem::Type* type) {
 
 // https://gpuweb.github.io/gpuweb/wgsl.html#host-shareable-types
 bool Resolver::IsHostShareable(const sem::Type* type) {
-  type = type->UnwrapAccess();
   if (type->IsAnyOf<sem::I32, sem::U32, sem::F32>()) {
     return true;
   }
@@ -239,9 +237,9 @@ bool Resolver::IsValidAssignment(const sem::Type* lhs, const sem::Type* rhs) {
   // This will need to be fixed after WGSL agrees the behavior of pointers /
   // references.
   // Check:
-  if (lhs->UnwrapAccess() != rhs->UnwrapAccess()) {
+  if (lhs != rhs) {
     // Try RHS dereference
-    if (lhs->UnwrapAccess() != rhs->UnwrapAll()) {
+    if (lhs != rhs->UnwrapAll()) {
       return false;
     }
   }
@@ -2890,7 +2888,7 @@ bool Resolver::ValidateAssignment(const ast::AssignmentStatement* a) {
   }
 
   // lhs must be a pointer or a constant
-  auto* lhs_result_type = TypeOf(lhs)->UnwrapAccess();
+  auto* lhs_result_type = TypeOf(lhs);
   if (!lhs_result_type->Is<sem::Pointer>()) {
     // In case lhs is a constant identifier, output a nicer message as it's
     // likely to be a common programmer error.
@@ -2932,8 +2930,6 @@ bool Resolver::Assignment(ast::AssignmentStatement* a) {
 bool Resolver::ApplyStorageClassUsageToType(ast::StorageClass sc,
                                             sem::Type* ty,
                                             const Source& usage) {
-  ty = const_cast<sem::Type*>(ty->UnwrapAccess());
-
   if (auto* str = ty->As<sem::Struct>()) {
     if (str->StorageClassUsage().count(sc)) {
       return true;  // Already applied
