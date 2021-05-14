@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "705534fd_2cf15c42",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-05-14T20:07:48Z",
+      "side": 1,
+      "message": "I just manually ran Kokoro against your CL (we can\u0027t use CQ DRY RUN because it\u0027s ends too quickly). Once you get the Kokoro success, you can commit.",
+      "revId": "d1afde749369cac2b99d286e155f56ca084bae90",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
