@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2303dd95_90dc6497",
+        "filename": "src/ast/access_control.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-05-14T14:12:56Z",
+      "side": 1,
+      "message": "Okay. Please file a bug so the work is tracked.",
+      "parentUuid": "b52b0dc7_2904cd03",
+      "range": {
+        "startLine": 32,
+        "startChar": 4,
+        "endLine": 32,
+        "endChar": 12
+      },
+      "revId": "8cd3a6e7027b7202b2a4dea403443ba49e041a4c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "17a69b53_ce898b69",
         "filename": "src/intrinsic_table.cc",
         "patchSetId": 3
@@ -114,6 +138,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c4994f5e_d9407272",
+        "filename": "src/intrinsic_table.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-05-14T14:12:56Z",
+      "side": 1,
+      "message": "Something needs changing now. Your overload error messages are wrong.",
+      "parentUuid": "0fbc2242_724db416",
+      "range": {
+        "startLine": 519,
+        "startChar": 0,
+        "endLine": 527,
+        "endChar": 42
+      },
+      "revId": "8cd3a6e7027b7202b2a4dea403443ba49e041a4c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9e6be48b_801350aa",
         "filename": "src/program_builder.h",
         "patchSetId": 3
@@ -149,6 +197,30 @@
       "side": 1,
       "message": "I will attempt to remove kInvalid in a subsequent CL, so yeah, I\u0027ll have to do as you suggest here as a result.",
       "parentUuid": "9e6be48b_801350aa",
+      "range": {
+        "startLine": 842,
+        "startChar": 0,
+        "endLine": 869,
+        "endChar": 5
+      },
+      "revId": "8cd3a6e7027b7202b2a4dea403443ba49e041a4c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9b3a31d_e8d1f551",
+        "filename": "src/program_builder.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 869,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-05-14T14:12:56Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3321eae0_9e08f5c3",
       "range": {
         "startLine": 842,
         "startChar": 0,
@@ -220,6 +292,30 @@
       "side": 1,
       "message": "I added a new issue and a TODO that points to it: https://bugs.chromium.org/p/tint/issues/detail?id\u003d803",
       "parentUuid": "55f94c89_34dd4e1e",
+      "range": {
+        "startLine": 344,
+        "startChar": 6,
+        "endLine": 344,
+        "endChar": 25
+      },
+      "revId": "8cd3a6e7027b7202b2a4dea403443ba49e041a4c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cbb6c6e_b1b671be",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-05-14T14:12:56Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8b74111c_07cd1316",
       "range": {
         "startLine": 344,
         "startChar": 6,
