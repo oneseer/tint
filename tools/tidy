@@ -1,0 +1,68 @@
+#!/usr/bin/env bash
+# Copyright 2021 The Tint Authors
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+# set -e
+
+if [ ! -x "$(which python3)" ] ; then
+    echo "error: install python3"
+    exit 1
+fi
+
+SCRIPT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}")" >/dev/null 2>&1 && pwd )"
+ROOT_DIR="$( cd "${SCRIPT_DIR}/.." >/dev/null 2>&1 && pwd )"
+
+# Assume default build dir for now
+CMAKE_BINARY_DIR=${ROOT_DIR}/build
+
+if [ ! -d "${CMAKE_BINARY_DIR}" ]; then
+    echo "error: expected CMake build directory at ${CMAKE_BINARY_DIR}"
+    exit 1
+fi
+
+LLVM_PKG=clang+llvm-12.0.0-x86_64-linux-gnu-ubuntu-20.04
+LLVM_PKG_URL=https://github.com/llvm/llvm-project/releases/download/llvmorg-12.0.0/${LLVM_PKG}.tar.xz
+LLVM_INSTALL_DIR=${CMAKE_BINARY_DIR}/llvm-tools
+
+# Download, extract, and add llvm to path
+if [ ! -d "$LLVM_INSTALL_DIR" ]; then
+    echo ">>> Downloading and extracting llvm to $LLVM_INSTALL_DIR"
+    mkdir -p $LLVM_INSTALL_DIR
+    pushd ${LLVM_INSTALL_DIR}
+    wget -q ${LLVM_PKG_URL}
+    tar -xf ./${LLVM_PKG}.tar.xz
+    popd
+fi
+
+export PATH=`realpath ${LLVM_INSTALL_DIR}/${LLVM_PKG}/bin`:`realpath ${LLVM_INSTALL_DIR}/${LLVM_PKG}/share/clang`:$PATH
+
+echo ${PATH}
+
+# Script should now be in PATH
+if [ ! -x "$(which run-clang-tidy.py)" ] ; then
+    echo "error: run-clang-tidy.py should be in $PATH"
+    exit 1
+fi
+
+# Generate compilation database
+pushd ${CMAKE_BINARY_DIR}
+    echo ">>> Generating compilation database"
+    cmake -DCMAKE_EXPORT_COMPILE_COMMANDS=ON ..
+popd
+
+# Finally, run clang-tidy
+pushd ${ROOT_DIR}
+    echo ">>> Running clang-tidy"
+    python3 `which run-clang-tidy.py` -p ${CMAKE_BINARY_DIR} -q -fix -format src/**/*.cc src/*.h
+popd
