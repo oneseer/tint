@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a055f5e_b8dd11cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-14T18:40:11Z",
+      "side": 1,
+      "message": "LGTM, but still is WIP.",
+      "revId": "7d823aa92e4e445d74b05dc7bbd4c91cdd6c4acc",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5030f0a9_b1bbe5aa",
+        "filename": "src/reader/spirv/parser_type.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-14T18:40:11Z",
+      "side": 1,
+      "message": "nit: I prefer \"store type\" as that has become the more-used term in the WGSL spec.\nI should probably remove \"pointee\" mentionfrom the WSGL spec.... :-/",
+      "range": {
+        "startLine": 171,
+        "startChar": 10,
+        "endLine": 171,
+        "endChar": 17
+      },
+      "revId": "7d823aa92e4e445d74b05dc7bbd4c91cdd6c4acc",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd7d3895_5e2f848e",
+        "filename": "src/reader/spirv/parser_type.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-14T18:40:11Z",
+      "side": 1,
+      "message": "nit: prefer \"store type\".  Make it parallel to the Pointer \"store type\" property.\nThey are both \"memory view\"s.",
+      "range": {
+        "startLine": 182,
+        "startChar": 20,
+        "endLine": 182,
+        "endChar": 30
+      },
+      "revId": "7d823aa92e4e445d74b05dc7bbd4c91cdd6c4acc",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1d26266_dde17421",
+        "filename": "src/reader/spirv/parser_type.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-14T18:40:11Z",
+      "side": 1,
+      "message": "Yeehaw, with #1604 (moving access property around), it may be that both pointer and reference will gain access.  But I\u0027m not sure of that yet.  Just a quasi-heads-up.",
+      "revId": "7d823aa92e4e445d74b05dc7bbd4c91cdd6c4acc",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
