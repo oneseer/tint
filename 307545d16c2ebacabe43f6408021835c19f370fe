@@ -319,6 +319,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0b4e5f51_628135e9",
+        "filename": "src/sem/statement.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-05-14T12:19:18Z",
+      "side": 1,
+      "message": "There\u0027s a free function in tint: tint::As\u003cT\u003e(CastableBase*).\nUnlike the method form, it can handle nullptr (calling a method on a nullptr object is UB in C++)\n\nSorry, my code snippet should probably have been:\n\n if(auto* block \u003d tint::As\u003cBlock\u003e(parent_))\n\n(I neglected the fact that As resolve to the method Castable\u003cStatement, Node\u003e::As())",
+      "parentUuid": "94773edc_1e1ab3cd",
+      "range": {
+        "startLine": 32,
+        "startChar": 6,
+        "endLine": 32,
+        "endChar": 35
+      },
+      "revId": "307545d16c2ebacabe43f6408021835c19f370fe",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4a1d07e1_4118f20e",
         "filename": "src/transform/calculate_array_length.cc",
         "patchSetId": 1
