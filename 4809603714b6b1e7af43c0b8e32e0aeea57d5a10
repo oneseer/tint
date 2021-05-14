@@ -41,6 +41,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc08e9d9_0df40e45",
+        "filename": "tools/src/cmd/test-runner/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-05-14T16:50:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14c8c7d4_ace1df9f",
+      "range": {
+        "startLine": 59,
+        "startChar": 38,
+        "endLine": 59,
+        "endChar": 49
+      },
+      "revId": "4809603714b6b1e7af43c0b8e32e0aeea57d5a10",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "477af29a_58d86084",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-05-13T20:50:42Z",
       "side": 1,
       "message": "Should use \"$@\" in case there are spaces in arguments.",
+      "range": {
+        "startLine": 29,
+        "startChar": 37,
+        "endLine": 29,
+        "endChar": 39
+      },
+      "revId": "4809603714b6b1e7af43c0b8e32e0aeea57d5a10",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c19bbaf_3a780e2f",
+        "filename": "tools/test-runner",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-05-14T16:50:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "477af29a_58d86084",
       "range": {
         "startLine": 29,
         "startChar": 37,
