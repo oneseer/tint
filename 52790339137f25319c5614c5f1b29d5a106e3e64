@@ -16,6 +16,24 @@
       "message": "realpath doesn\u0027t exist on mac.",
       "revId": "52790339137f25319c5614c5f1b29d5a106e3e64",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "744ec0b5_b62b16bf",
+        "filename": "tools/trim-includes",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-05-14T16:50:10Z",
+      "side": 1,
+      "message": "Replaced with alternative solution.",
+      "parentUuid": "f8ebfd19_fe780be5",
+      "revId": "52790339137f25319c5614c5f1b29d5a106e3e64",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
