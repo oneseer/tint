@@ -39,6 +39,30 @@
       },
       "revId": "f84a6c68eba98c8b7a759a870181cec6a3377d19",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07c66ee7_ac3604b6",
+        "filename": "src/program_builder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1415,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-05-16T20:47:30Z",
+      "side": 1,
+      "message": "Why this *isn\u0027t* kDeref? Because it\u0027s called \"indirection\" in the WGSL spec:\nhttps://gpuweb.github.io/gpuweb/wgsl/#indirection-expr\n\nHowever \"indirection\" is much longer to type, and for the life of me, I can\u0027t seem to remember it. *expr is and always will be a dereference in my brain.\n\nFinally, dneto has expressed a desire to rename indirection to something else... so, yeah.",
+      "parentUuid": "defb6b28_993e80bb",
+      "range": {
+        "startLine": 1415,
+        "startChar": 64,
+        "endLine": 1415,
+        "endChar": 76
+      },
+      "revId": "f84a6c68eba98c8b7a759a870181cec6a3377d19",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
