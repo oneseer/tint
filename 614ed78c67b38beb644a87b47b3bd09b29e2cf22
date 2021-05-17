@@ -16,6 +16,46 @@
       "message": "PTAL. ",
       "revId": "614ed78c67b38beb644a87b47b3bd09b29e2cf22",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6425b43e_8254e1a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-05-17T16:18:01Z",
+      "side": 1,
+      "message": "LGTM, except for doxygen error",
+      "revId": "614ed78c67b38beb644a87b47b3bd09b29e2cf22",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "498a6c66_307c6254",
+        "filename": "src/inspector/inspector_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-05-17T16:18:01Z",
+      "side": 1,
+      "message": "/tmp/tint-src/src/inspector/inspector_test.cc:385:14: error: parameter \u0027dim\u0027 not found in the function declaration [-Werror,-Wdocumentation]\n  /// @param dim the dimensions of the texture",
+      "range": {
+        "startLine": 385,
+        "startChar": 0,
+        "endLine": 385,
+        "endChar": 46
+      },
+      "revId": "614ed78c67b38beb644a87b47b3bd09b29e2cf22",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
