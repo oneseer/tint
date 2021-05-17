@@ -18,6 +18,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b6fdea1_433a9abf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-05-17T16:07:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be0802b0_f929ecce",
+      "revId": "37d71f766abc669637846d72a4515c7a187bfbb1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "61e15aac_ddf93fa3",
@@ -31,6 +49,30 @@
       "writtenOn": "2021-05-17T14:58:17Z",
       "side": 1,
       "message": "I\u0027m fine with this.\n\nGoogle C++ style guide *permits* accessors and mutators to be named like variables (snake_case).  https://google.github.io/styleguide/cppguide.html#Function_Names",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 60
+      },
+      "revId": "37d71f766abc669637846d72a4515c7a187bfbb1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f80d9b6_9c94ec3b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-05-17T16:07:02Z",
+      "side": 1,
+      "message": "Ack - just for consistency\u0027s sake.",
+      "parentUuid": "61e15aac_ddf93fa3",
       "range": {
         "startLine": 13,
         "startChar": 0,
