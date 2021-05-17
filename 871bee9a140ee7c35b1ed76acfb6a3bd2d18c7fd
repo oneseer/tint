@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "990605f7_8b5b5adf",
+        "filename": "tools/tidy",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-05-17T16:15:07Z",
+      "side": 1,
+      "message": "nit: Would be nice if this supported an external LLVM on path.",
+      "range": {
+        "startLine": 39,
+        "startChar": 3,
+        "endLine": 39,
+        "endChar": 32
+      },
+      "revId": "871bee9a140ee7c35b1ed76acfb6a3bd2d18c7fd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2e55570_a69fcc8a",
+        "filename": "tools/tidy",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-05-17T16:15:07Z",
+      "side": 1,
+      "message": "realpath isn\u0027t supported on mac. I\u0027ve had to fix all uses of this with alternative approaches.",
+      "range": {
+        "startLine": 48,
+        "startChar": 13,
+        "endLine": 48,
+        "endChar": 21
+      },
+      "revId": "871bee9a140ee7c35b1ed76acfb6a3bd2d18c7fd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
