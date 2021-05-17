@@ -35,6 +35,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9ab5493_57625596",
+        "filename": "test/access/var/matrix.wgsl.expected.hlsl",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-05-17T21:34:43Z",
+      "side": 1,
+      "message": "Done: https://dawn-review.googlesource.com/c/tint/+/51300/",
+      "parentUuid": "ef422625_17e6a420",
+      "revId": "9110a2e372146389b1ff7cf185fb9f77a8a1c235",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2d6ec538_0ec1c929",
@@ -54,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dbe1cef9_0c73b966",
+        "filename": "test/access/var/matrix.wgsl.expected.msl",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-05-17T21:34:43Z",
+      "side": 1,
+      "message": "You\u0027re right - it\u0027s broken:\n\n    tint_qNCnRO.metal:5:12: error: no viable conversion from \u0027float\u0027 to \u0027metal::float3x3\u0027 (aka \u0027matrix\u003cfloat, 3, 3\u003e\u0027)\n      float3x3 m \u003d 0.0f;\n\nBut with that said, we know the MSL backend is not in a good shape right now (and at least now it\u0027s very visible!).\n\nJames is going to jump on getting the MSL backend up to scratch as soon as he\u0027s finished with the overridable work (i.e. in the next few days)\n\nI was planning on asking him to start with getting all of these tests passing validation with the MSL compiler. By having these files checked in, we can clearly see the output diffs as we land the fixes.\n\nAs it currently stands, there are no presubmits in place that validate the MSL backend with the MSL compiler (we\u0027d need macOS Kokoro bots, or to add metal-for-windows stuff), so this bad output will not cause us any presubmit issues. If we don\u0027t commit these, we may have accidental MSL backend changes go unnoticed.\n\nSo - I\u0027d quite like to land these files, even in their broken state.\n\nIf you\u0027re concerned about the tests failing when locally testing on mac, you do have the option to filter the backends (--format\u003d\"wgsl,spvasm,hlsl\"), or I can temporarily remove the MSL backend from the default --format flag.\n\nI\u0027ve filed the following bugs to track all the MSL validation issues:\nhttps://bugs.chromium.org/p/tint/issues/detail?id\u003d813\nhttps://bugs.chromium.org/p/tint/issues/detail?id\u003d814\nhttps://bugs.chromium.org/p/tint/issues/detail?id\u003d815\nhttps://bugs.chromium.org/p/tint/issues/detail?id\u003d816\nhttps://bugs.chromium.org/p/tint/issues/detail?id\u003d817",
+      "parentUuid": "2d6ec538_0ec1c929",
+      "revId": "9110a2e372146389b1ff7cf185fb9f77a8a1c235",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d1002619_ebfa5186",
         "filename": "test/access/var/vector.wgsl.expected.hlsl",
         "patchSetId": 2
@@ -65,6 +101,24 @@
       "writtenOn": "2021-05-17T18:07:52Z",
       "side": 1,
       "message": "missing initialization.",
+      "revId": "9110a2e372146389b1ff7cf185fb9f77a8a1c235",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18c49341_d8573f59",
+        "filename": "test/access/var/vector.wgsl.expected.hlsl",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-05-17T21:34:43Z",
+      "side": 1,
+      "message": "Done: https://dawn-review.googlesource.com/c/tint/+/51300/",
+      "parentUuid": "d1002619_ebfa5186",
       "revId": "9110a2e372146389b1ff7cf185fb9f77a8a1c235",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
