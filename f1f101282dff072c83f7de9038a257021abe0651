@@ -35,6 +35,42 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b9c4dbf_6378b530",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 30
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-05-17T20:27:14Z",
+      "side": 1,
+      "message": "Thank you. Sorry for the size of the change - it\u0027s a difficult thing to break up any more than I did.",
+      "parentUuid": "8e68c73a_a92ecbf3",
+      "revId": "f1f101282dff072c83f7de9038a257021abe0651",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b885ba8_9ab9dddb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 30
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-05-17T20:27:14Z",
+      "side": 1,
+      "message": "\u003e I think there\u0027s something to be fixed in the SPIR-V writer w.r.t. GenerateLoadIfNeeded.\n\nI believe done.\n\n\u003e I am concerned about full text equality checking of big examples.\n\u003e When various parts of the compiler change, there will be many large changes to blanket-update the golden results, and those will be hard to review.\n\u003e I\u0027ve voiced my concern, and pointed to matching-based techniques as used by LLVM (FileCheck), and in DXC and SPIRV-Tools (with the Effcee library).  Those would be bigger changes, so we don\u0027t need to do it now, but we can revisit later.\n\nYup, understood. As I said earlier, if we can figure out how to easily pull effcee in, I\u0027d be happy to use that.\nFor now, I\u0027d like to keep the size of the expected tests small and focused, so diffs are small.\n\nWith that said, this whole-program view did help you spot a latent bug in the MSL writer that may very well have been missed with a matching-based approach!\n\nLet\u0027s see how it goes. If we end up with frequent, multi-thousand line diffs then we\u0027ll have to prioritise migrating to a pattern matching approach.",
+      "parentUuid": "155c98b7_da10adaa",
+      "revId": "f1f101282dff072c83f7de9038a257021abe0651",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "23d00370_b35431ca",
@@ -52,6 +88,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c5db1b0_475de4b0",
+        "filename": "src/writer/msl/generator_impl.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 1920,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-05-17T20:27:14Z",
+      "side": 1,
+      "message": "Great spot, and yes, entirely unused.\nRemoved.",
+      "parentUuid": "23d00370_b35431ca",
+      "revId": "f1f101282dff072c83f7de9038a257021abe0651",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1d7533d8_beac045f",
@@ -65,6 +119,24 @@
       "writtenOn": "2021-05-17T19:00:22Z",
       "side": 1,
       "message": "Currently WGSL does not support [] on pointer type.\nSee #1580. (And maybe I should stop pushing to add it).\n\nnit: recommend removing the \"or pointer\" clause.",
+      "revId": "f1f101282dff072c83f7de9038a257021abe0651",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87f0c3fc_6177000e",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 810,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-05-17T20:27:14Z",
+      "side": 1,
+      "message": "Removed \u0027or pointer\u0027, added additional comment linking to #1580",
+      "parentUuid": "1d7533d8_beac045f",
       "revId": "f1f101282dff072c83f7de9038a257021abe0651",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -103,6 +175,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6019b056_61205196",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 1134,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-05-17T20:27:14Z",
+      "side": 1,
+      "message": "Again, great spot. Removed.",
+      "parentUuid": "30edbff2_714e6de2",
+      "revId": "f1f101282dff072c83f7de9038a257021abe0651",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e9fbec0a_2f205a82",
@@ -116,6 +206,24 @@
       "writtenOn": "2021-05-17T19:00:22Z",
       "side": 1,
       "message": "We should not need this exceptional case.\nGenerate-load-if-needed should only accommodate Reference types.",
+      "revId": "f1f101282dff072c83f7de9038a257021abe0651",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24e76373_912f2af8",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 1927,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-05-17T20:27:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e9fbec0a_2f205a82",
       "revId": "f1f101282dff072c83f7de9038a257021abe0651",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -137,6 +245,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "62776433_696c5896",
+        "filename": "test/ptr_ref/access/matrix.wgsl.expected.msl",
+        "patchSetId": 30
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-05-17T20:27:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a2b75079_7bf8cfc6",
+      "revId": "f1f101282dff072c83f7de9038a257021abe0651",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0ced2b35_189969ba",
@@ -154,6 +280,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "33d93af8_372e4b08",
+        "filename": "test/ptr_ref/access/vector.wgsl.expected.msl",
+        "patchSetId": 30
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-05-17T20:27:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ced2b35_189969ba",
+      "revId": "f1f101282dff072c83f7de9038a257021abe0651",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f582ec3_ebebc4f1",
@@ -167,6 +311,24 @@
       "writtenOn": "2021-05-17T19:00:22Z",
       "side": 1,
       "message": "const in wrong place",
+      "revId": "f1f101282dff072c83f7de9038a257021abe0651",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e101ee85_305e34e2",
+        "filename": "test/ptr_ref/copy/ptr_copy.spvasm.expected.msl",
+        "patchSetId": 30
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-05-17T20:27:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f582ec3_ebebc4f1",
       "revId": "f1f101282dff072c83f7de9038a257021abe0651",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
