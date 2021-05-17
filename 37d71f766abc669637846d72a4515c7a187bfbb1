@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be0802b0_f929ecce",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-17T14:58:17Z",
+      "side": 1,
+      "message": "\"SubType\" means something different in type theory.\nhttps://en.wikipedia.org/wiki/Subtyping\n\nBetter would be \"StoreType\", with a note that for pointers StoreType \u003d\u003d pointee type.\n(Yeah, I seem to have used those interchangeably).",
+      "revId": "37d71f766abc669637846d72a4515c7a187bfbb1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61e15aac_ddf93fa3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-17T14:58:17Z",
+      "side": 1,
+      "message": "I\u0027m fine with this.\n\nGoogle C++ style guide *permits* accessors and mutators to be named like variables (snake_case).  https://google.github.io/styleguide/cppguide.html#Function_Names",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 60
+      },
+      "revId": "37d71f766abc669637846d72a4515c7a187bfbb1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71e57f15_e398ce32",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-17T14:58:17Z",
+      "side": 1,
+      "message": "Code is fine, but \"SubType\" is the wrong name.",
+      "revId": "37d71f766abc669637846d72a4515c7a187bfbb1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
