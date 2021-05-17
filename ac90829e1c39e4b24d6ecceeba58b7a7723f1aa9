@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c36826da_770eaef1",
+        "filename": "src/transform/spirv.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-17T14:41:53Z",
+      "side": 0,
+      "message": "This is unrelated to the stated purpose of the CL.\nBut it\u0027s fine.",
+      "revId": "ac90829e1c39e4b24d6ecceeba58b7a7723f1aa9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
