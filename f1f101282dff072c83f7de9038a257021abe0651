@@ -1,0 +1,157 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "155c98b7_da10adaa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 30
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-17T19:00:22Z",
+      "side": 1,
+      "message": "I think there\u0027s something to be fixed in the SPIR-V writer w.r.t. GenerateLoadIfNeeded.\n\nI am concerned about full text equality checking of big examples.\nWhen various parts of the compiler change, there will be many large changes to blanket-update the golden results, and those will be hard to review.\nI\u0027ve voiced my concern, and pointed to matching-based techniques as used by LLVM (FileCheck), and in DXC and SPIRV-Tools (with the Effcee library).  Those would be bigger changes, so we don\u0027t need to do it now, but we can revisit later.",
+      "revId": "f1f101282dff072c83f7de9038a257021abe0651",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23d00370_b35431ca",
+        "filename": "src/writer/msl/generator_impl.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 1920,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-17T19:00:22Z",
+      "side": 1,
+      "message": "nit:   I suspect this case won\u0027t be exercised by valid WGSL.\nI\u0027d be interested to see a coverage report.\nSeem harmless to add, and is symmetric with the pointer case.",
+      "revId": "f1f101282dff072c83f7de9038a257021abe0651",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d7533d8_beac045f",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 810,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-17T19:00:22Z",
+      "side": 1,
+      "message": "Currently WGSL does not support [] on pointer type.\nSee #1580. (And maybe I should stop pushing to add it).\n\nnit: recommend removing the \"or pointer\" clause.",
+      "revId": "f1f101282dff072c83f7de9038a257021abe0651",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95ec11e4_4f16cd82",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 1027,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-17T19:00:22Z",
+      "side": 1,
+      "message": "That\u0027s a nicer explanation. Thanks!",
+      "revId": "f1f101282dff072c83f7de9038a257021abe0651",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30edbff2_714e6de2",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 1134,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-17T19:00:22Z",
+      "side": 1,
+      "message": "In valid WGSL I think this should not be exercised.  The Load Rule only applies on references.\nAt minimum, please add a TODO to remove this.",
+      "revId": "f1f101282dff072c83f7de9038a257021abe0651",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9fbec0a_2f205a82",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 1927,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-17T19:00:22Z",
+      "side": 1,
+      "message": "We should not need this exceptional case.\nGenerate-load-if-needed should only accommodate Reference types.",
+      "revId": "f1f101282dff072c83f7de9038a257021abe0651",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2b75079_7bf8cfc6",
+        "filename": "test/ptr_ref/access/matrix.wgsl.expected.msl",
+        "patchSetId": 30
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-17T19:00:22Z",
+      "side": 1,
+      "message": "Should be \n\nfloat3* const v \u003d ...",
+      "revId": "f1f101282dff072c83f7de9038a257021abe0651",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ced2b35_189969ba",
+        "filename": "test/ptr_ref/access/vector.wgsl.expected.msl",
+        "patchSetId": 30
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-17T19:00:22Z",
+      "side": 1,
+      "message": "Should be  float * const f \u003d ...",
+      "revId": "f1f101282dff072c83f7de9038a257021abe0651",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f582ec3_ebebc4f1",
+        "filename": "test/ptr_ref/copy/ptr_copy.spvasm.expected.msl",
+        "patchSetId": 30
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-17T19:00:22Z",
+      "side": 1,
+      "message": "const in wrong place",
+      "revId": "f1f101282dff072c83f7de9038a257021abe0651",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}

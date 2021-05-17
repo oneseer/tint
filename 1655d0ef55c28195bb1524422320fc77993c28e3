@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7302aecd_850096b8",
+        "filename": "src/sem/type.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-17T19:00:22Z",
+      "side": 0,
+      "message": "I\u0027m glad this while loop is going. WGSL shouldn\u0027t have pointer-of-pointer anyway.",
+      "revId": "1655d0ef55c28195bb1524422320fc77993c28e3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
