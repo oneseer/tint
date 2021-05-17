@@ -18,6 +18,23 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5794bf7d_a868e76d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-05-17T22:19:59Z",
+      "side": 1,
+      "message": "Thanks",
+      "revId": "9110a2e372146389b1ff7cf185fb9f77a8a1c235",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ef422625_17e6a420",
@@ -154,6 +171,24 @@
       "writtenOn": "2021-05-17T18:07:52Z",
       "side": 1,
       "message": "weird. Seems wrong.",
+      "revId": "9110a2e372146389b1ff7cf185fb9f77a8a1c235",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "425dfb16_f0f79a7d",
+        "filename": "test/access/var/vector.wgsl.expected.msl",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-05-17T22:19:59Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "24e01ae9_8c7dbe01",
       "revId": "9110a2e372146389b1ff7cf185fb9f77a8a1c235",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
