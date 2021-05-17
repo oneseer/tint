@@ -302,6 +302,7 @@ tint_unittests_source_set("tint_unittests_core_src") {
     "../src/transform/duplicate_storage_structs_test.cc",
     "../src/transform/external_texture_transform_test.cc",
     "../src/transform/first_index_offset_test.cc",
+    "../src/transform/inline_pointer_lets_test.cc",
     "../src/transform/renamer_test.cc",
     "../src/transform/single_entry_point_test.cc",
     "../src/transform/transform_test.cc",
