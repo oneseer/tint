@@ -88,6 +88,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a4f6334_96eff08b",
+        "filename": "test/access/var/matrix.wgsl.expected.msl",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-17T22:03:49Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "dbe1cef9_0c73b966",
+      "revId": "9110a2e372146389b1ff7cf185fb9f77a8a1c235",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d1002619_ebfa5186",
