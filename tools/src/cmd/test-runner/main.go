@@ -67,10 +67,12 @@ optional flags:`)
 }
 
 func run() error {
-	var formatList, filter string
+	var formatList, filter, dxcPath, xcrunPath string
 	generateExpected := false
 	flag.StringVar(&formatList, "format", "all", "comma separated list of formats to emit. Possible values are: all, wgsl, spvasm, msl, hlsl")
 	flag.StringVar(&filter, "filter", "**.wgsl, **.spvasm, **.spv", "comma separated list of glob patterns for test files")
+	flag.StringVar(&dxcPath, "dxc", "", "path to DXC executable for validating HLSL output")
+	flag.StringVar(&xcrunPath, "xcrun", "", "path to xcrun executable for validating MSL output")
 	flag.BoolVar(&generateExpected, "generate-expected", false, "create or update all expected outputs")
 	flag.Usage = showUsage
 	flag.Parse()
@@ -144,6 +146,41 @@ func run() error {
 		}
 	}
 
+	// If explicit verification compilers have been specified, check they exist.
+	// Otherwise, look on PATH for them, but don't error if they cannot be found.
+	for _, tool := range []struct {
+		name string
+		lang string
+		path *string
+	}{
+		{"dxc", "hlsl", &dxcPath},
+		{"xcrun", "msl", &xcrunPath},
+	} {
+		if *tool.path == "" {
+			p, err := exec.LookPath(tool.name)
+			if err == nil && fileutils.IsExe(p) {
+				*tool.path = p
+			}
+		} else if !fileutils.IsExe(*tool.path) {
+			return fmt.Errorf("%v not found at '%v'", tool.name, *tool.path)
+		}
+
+		color.Set(color.FgCyan)
+		fmt.Printf("%-4s", tool.lang)
+		color.Unset()
+		fmt.Printf(" validation ")
+		if *tool.path == "" {
+			color.Set(color.FgRed)
+			fmt.Printf("DISABLED")
+		} else {
+			color.Set(color.FgGreen)
+			fmt.Printf("ENABLED")
+		}
+		color.Unset()
+		fmt.Println()
+	}
+	fmt.Println()
+
 	// Structures to hold the results of the tests
 	type statusCode string
 	const (
@@ -167,7 +204,6 @@ func run() error {
 			defer wg.Done()
 			r := result{}
 			for _, format := range formats { // For each output format...
-
 				// Is there an expected output?
 				expected := loadExpectedFile(file, format)
 				if strings.HasPrefix(expected, "SKIP") { // Special SKIP token
@@ -175,9 +211,25 @@ func run() error {
 					continue
 				}
 
+				args := []string{file, "--format", string(format)}
+
+				// Can we validate?
+				switch format {
+				case spvasm:
+					args = append(args, "--validate") // spirv-val is statically linked, always available
+				case hlsl:
+					if dxcPath != "" {
+						args = append(args, "--dxc", dxcPath)
+					}
+				case msl:
+					if xcrunPath != "" {
+						args = append(args, "--xcrun", xcrunPath)
+					}
+				}
+
 				// Invoke the compiler...
 				var err error
-				if ok, out := invoke(exe, file, "--format", string(format), "--dawn-validation"); ok {
+				if ok, out := invoke(exe, args...); ok {
 					if generateExpected {
 						// If --generate-expected was passed, write out the output
 						err = saveExpectedFile(file, format, out)
