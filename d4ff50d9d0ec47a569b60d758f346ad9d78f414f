@@ -16,6 +16,24 @@
       "message": "I guess these \u0026 and * tests may change after the feature is implemented?\nOr maybe not because the hard part will be done in a transform.  I\u0027ll wait and see.",
       "revId": "d4ff50d9d0ec47a569b60d758f346ad9d78f414f",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d37aff6_5be8f514",
+        "filename": "src/writer/hlsl/generator_impl_unary_op_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-05-17T14:55:04Z",
+      "side": 1,
+      "message": "Yes, I\u0027ve started to look at the HLSL backend now. Will require much transform magic.",
+      "parentUuid": "5c1693f5_f57b5db9",
+      "revId": "d4ff50d9d0ec47a569b60d758f346ad9d78f414f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
