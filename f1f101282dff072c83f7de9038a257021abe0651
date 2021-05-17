@@ -71,6 +71,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "451a2bf9_c6702420",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 30
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-17T22:02:36Z",
+      "side": 1,
+      "message": "For sure.  I\u0027m just registering a future direction. I wanted it on \"paper\".\n\nAnd yes, end-to-end is great also.  It\u0027s a matter of emphasis and maintainability. We\u0027re on the same page.",
+      "parentUuid": "4b885ba8_9ab9dddb",
+      "revId": "f1f101282dff072c83f7de9038a257021abe0651",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "23d00370_b35431ca",
