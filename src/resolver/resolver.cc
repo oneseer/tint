@@ -62,29 +62,15 @@
 #include "src/sem/variable.h"
 #include "src/utils/get_or_create.h"
 #include "src/utils/math.h"
+#include "src/utils/scoped_assignment.h"
 
 namespace tint {
 namespace resolver {
 namespace {
 
-using IntrinsicType = tint::sem::IntrinsicType;
-
-// Helper class that temporarily assigns a value to a reference for the scope of
-// the object. Once the ScopedAssignment is destructed, the original value is
-// restored.
 template <typename T>
-class ScopedAssignment {
- public:
-  ScopedAssignment(T& ref, T val) : ref_(ref) {
-    old_value_ = ref;
-    ref = val;
-  }
-  ~ScopedAssignment() { ref_ = old_value_; }
-
- private:
-  T& ref_;
-  T old_value_;
-};
+using ScopedAssignment = tint::utils::ScopedAssignment<T>;
+using IntrinsicType = tint::sem::IntrinsicType;
 
 bool IsValidStorageTextureDimension(ast::TextureDimension dim) {
   switch (dim) {
