@@ -16,6 +16,24 @@
       "message": "This is unrelated to the stated purpose of the CL.\nBut it\u0027s fine.",
       "revId": "ac90829e1c39e4b24d6ecceeba58b7a7723f1aa9",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b033daf6_32ac2888",
+        "filename": "src/transform/spirv.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-05-17T14:46:46Z",
+      "side": 0,
+      "message": "Ack. Minor leakage from an earlier change.",
+      "parentUuid": "c36826da_770eaef1",
+      "revId": "ac90829e1c39e4b24d6ecceeba58b7a7723f1aa9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
