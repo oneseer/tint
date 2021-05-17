@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc830e59_967e53e5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-17T18:07:52Z",
+      "side": 1,
+      "message": "Looks like we may have bugs for variable initialization in the HLSL and MSL backend.\nPlease take a look and file bugs (and add needed SKIP lines) if they are actually bugs.",
+      "revId": "9110a2e372146389b1ff7cf185fb9f77a8a1c235",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef422625_17e6a420",
+        "filename": "test/access/var/matrix.wgsl.expected.hlsl",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-17T18:07:52Z",
+      "side": 1,
+      "message": "This is missing the initialization.",
+      "revId": "9110a2e372146389b1ff7cf185fb9f77a8a1c235",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d6ec538_0ec1c929",
+        "filename": "test/access/var/matrix.wgsl.expected.msl",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-17T18:07:52Z",
+      "side": 1,
+      "message": "This looks weird / wrong. Please check if this compiles.",
+      "revId": "9110a2e372146389b1ff7cf185fb9f77a8a1c235",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1002619_ebfa5186",
+        "filename": "test/access/var/vector.wgsl.expected.hlsl",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-17T18:07:52Z",
+      "side": 1,
+      "message": "missing initialization.",
+      "revId": "9110a2e372146389b1ff7cf185fb9f77a8a1c235",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24e01ae9_8c7dbe01",
+        "filename": "test/access/var/vector.wgsl.expected.msl",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-17T18:07:52Z",
+      "side": 1,
+      "message": "weird. Seems wrong.",
+      "revId": "9110a2e372146389b1ff7cf185fb9f77a8a1c235",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
