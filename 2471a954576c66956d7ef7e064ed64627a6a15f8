@@ -36,6 +36,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "817c5cab_1b0d8222",
+        "filename": "src/transform/inline_pointer_lets.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-05-18T21:15:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b84de515_da4bbe54",
+      "revId": "2471a954576c66956d7ef7e064ed64627a6a15f8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dc105bfe_5802eabd",
@@ -53,6 +71,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1708f635_413fa43f",
+        "filename": "src/transform/inline_pointer_lets.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-05-18T21:15:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc105bfe_5802eabd",
+      "revId": "2471a954576c66956d7ef7e064ed64627a6a15f8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "299034ab_8a016203",
@@ -66,6 +102,24 @@
       "writtenOn": "2021-05-18T17:58:02Z",
       "side": 1,
       "message": "nit: It\u0027s worth referencing the limited nature of function parameters that are pointers.\n\nhttps://gpuweb.github.io/gpuweb/wgsl/#function-restriction \nThese are designed to permit this translate to inout.",
+      "revId": "2471a954576c66956d7ef7e064ed64627a6a15f8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "729ab627_75e9d718",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1631,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-05-18T21:15:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "299034ab_8a016203",
       "revId": "2471a954576c66956d7ef7e064ed64627a6a15f8",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }

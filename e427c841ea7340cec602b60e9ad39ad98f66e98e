@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1177385f_e1799a4e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-05-18T21:15:54Z",
+      "side": 1,
+      "message": "This change copies part of https://dawn-review.googlesource.com/c/tint/+/51402, which I\u0027ve omitted the tests for, as 51402 will land first.",
+      "revId": "e427c841ea7340cec602b60e9ad39ad98f66e98e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
