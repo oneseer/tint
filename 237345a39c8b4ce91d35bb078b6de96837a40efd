@@ -22,6 +22,30 @@
       },
       "revId": "237345a39c8b4ce91d35bb078b6de96837a40efd",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3cbacda5_c7fa8723",
+        "filename": "src/sem/function.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-05-18T16:38:50Z",
+      "side": 1,
+      "message": "I\u0027ve added \u003d nullptr default initialization.\n\nSo your preferred approach here is to make it a const pointer and use a constructor to set the value? I found the mutability useful when writing the Resolver code to create these structures, but it\u0027d be doable to change it.",
+      "parentUuid": "acf010c6_0a1d14be",
+      "range": {
+        "startLine": 48,
+        "startChar": 40,
+        "endLine": 48,
+        "endChar": 41
+      },
+      "revId": "237345a39c8b4ce91d35bb078b6de96837a40efd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
