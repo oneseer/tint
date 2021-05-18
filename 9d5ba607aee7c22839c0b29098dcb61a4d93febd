@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26922676_6573afb5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002631
+      },
+      "writtenOn": "2021-05-18T16:24:58Z",
+      "side": 1,
+      "message": "LGTM.\n\nThe constructor of Statement has rather complex logic for an assertion, due the special case where the statement is the continue block of a loop. I suggest simplifying that logic now that you\u0027ve got the means of asking in an elegant way whether a block is a loop continue.\n\nThis is the code I mean, in src/sem/statement.cc:\n\n```\n  if (parent_) {\n    auto* block \u003d Block();\n    if (parent_ \u003d\u003d block) {\n      // The parent of this statement is a block. We thus expect the statement\n      // to be an element of the block. There is one exception: a loop\u0027s\n      // continuing block has the loop\u0027s body as its parent, but the continuing\n      // block is not a statement in the body, so we rule out that case.\n      auto\u0026 stmts \u003d block-\u003eDeclaration()-\u003estatements();\n      if (std::find(stmts.begin(), stmts.end(), declaration) \u003d\u003d stmts.end()) {\n        bool statement_is_continuing_for_loop \u003d false;\n        if (parent_-\u003eparent_ !\u003d nullptr) {\n          if (auto* loop \u003d\n                  parent_-\u003eparent_-\u003eDeclaration()-\u003eAs\u003cast::LoopStatement\u003e()) {\n            if (loop-\u003ehas_continuing() \u0026\u0026 Declaration() \u003d\u003d loop-\u003econtinuing()) {\n              statement_is_continuing_for_loop \u003d true;\n            }\n          }\n        }\n        TINT_ASSERT(statement_is_continuing_for_loop);\n      }\n    }\n  }\n```",
+      "revId": "9d5ba607aee7c22839c0b29098dcb61a4d93febd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
