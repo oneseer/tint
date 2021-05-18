@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec65db47_21a5e3e9",
+        "filename": "src/transform/duplicate_storage_structs.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-05-18T19:43:17Z",
+      "side": 1,
+      "message": "Not all variables have declared types, so this is going to cause a nullptr exception.\n\nYou probably want:\n  in-\u003eSem().Get(ast_var)-\u003eType()-\u003eUnwrapRef()-\u003eAs\u003csem::Struct\u003e()",
+      "range": {
+        "startLine": 71,
+        "startChar": 7,
+        "endLine": 71,
+        "endChar": 74
+      },
+      "revId": "7bbf9e339de7e3b221028a1c610c6a2e6fd6d17d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c00a7c79_5933361d",
+        "filename": "src/transform/duplicate_storage_structs.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-05-18T19:43:17Z",
+      "side": 1,
+      "message": "Please use braces {} for single line statements.",
+      "range": {
+        "startLine": 73,
+        "startChar": 54,
+        "endLine": 74,
+        "endChar": 19
+      },
+      "revId": "7bbf9e339de7e3b221028a1c610c6a2e6fd6d17d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "485bf5e1_16ea76bd",
+        "filename": "src/transform/duplicate_storage_structs.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-05-18T19:43:17Z",
+      "side": 1,
+      "message": "See my top comment. Lookup semantic info once.",
+      "range": {
+        "startLine": 76,
+        "startChar": 8,
+        "endLine": 76,
+        "endChar": 43
+      },
+      "revId": "7bbf9e339de7e3b221028a1c610c6a2e6fd6d17d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fa72b8a_1a9d1bc8",
+        "filename": "src/transform/duplicate_storage_structs.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-05-18T19:43:17Z",
+      "side": 1,
+      "message": "Parameter evaluation order is undefined in C++. Move the clone expressions to separate statements above so the code path is the same for different compilers.",
+      "range": {
+        "startLine": 86,
+        "startChar": 14,
+        "endLine": 87,
+        "endChar": 46
+      },
+      "revId": "7bbf9e339de7e3b221028a1c610c6a2e6fd6d17d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c301895_6400438d",
+        "filename": "src/transform/duplicate_storage_structs.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-05-18T19:43:17Z",
+      "side": 1,
+      "message": "Again the ast::Variable::type() may be nullptr, so this isn\u0027t going to work.\nYou\u0027ll need to build a new ast::Variable, and pass this to CloneContext::Replace().",
+      "range": {
+        "startLine": 101,
+        "startChar": 26,
+        "endLine": 101,
+        "endChar": 41
+      },
+      "revId": "7bbf9e339de7e3b221028a1c610c6a2e6fd6d17d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
