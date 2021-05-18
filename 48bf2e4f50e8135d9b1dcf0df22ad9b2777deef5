@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "355ac480_535faa94",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 458,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-05-18T09:38:24Z",
+      "side": 1,
+      "message": "nit: We should rework the SPIRV writer so we don\u0027t have to do this sort of thing - it\u0027s really bug prone, as we have a tendency to compare sem types by pointer.",
+      "range": {
+        "startLine": 457,
+        "startChar": 6,
+        "endLine": 458,
+        "endChar": 36
+      },
+      "revId": "48bf2e4f50e8135d9b1dcf0df22ad9b2777deef5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
