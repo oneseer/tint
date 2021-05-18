@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b84de515_da4bbe54",
+        "filename": "src/transform/inline_pointer_lets.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-18T20:35:35Z",
+      "side": 1,
+      "message": "I guess one way to look at this is the initializer expression is a function, and you\u0027d need to properly lambda-capture the indices that go into its computation.",
+      "parentUuid": "bba9dd05_01add875",
+      "revId": "2471a954576c66956d7ef7e064ed64627a6a15f8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dc105bfe_5802eabd",
         "filename": "src/transform/inline_pointer_lets.h",
         "patchSetId": 8
