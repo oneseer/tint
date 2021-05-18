@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acf010c6_0a1d14be",
+        "filename": "src/sem/function.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-05-18T09:28:40Z",
+      "side": 1,
+      "message": "nit: non const raw pointer fields scare me.\n\n\u003d nullptr?",
+      "range": {
+        "startLine": 48,
+        "startChar": 40,
+        "endLine": 48,
+        "endChar": 41
+      },
+      "revId": "237345a39c8b4ce91d35bb078b6de96837a40efd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
