@@ -1268,8 +1268,7 @@ bool Resolver::Function(ast::Function* func) {
           << "Resolver::Function() called with a current statement";
       return false;
     }
-    auto* sem_block =
-        builder_->create<sem::BlockStatement>(func->body(), nullptr);
+    auto* sem_block = builder_->create<sem::FunctionBlockStatement>(func);
     builder_->Sem().Add(func->body(), sem_block);
     ScopedAssignment<sem::Statement*> sa_function_body(current_statement_,
                                                        sem_block);
