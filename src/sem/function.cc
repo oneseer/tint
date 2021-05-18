@@ -174,7 +174,7 @@ Function::VariableBindings Function::ReferencedExternalTextureVariables()
   VariableBindings ret;
 
   for (auto* var : ReferencedModuleVariables()) {
-    auto* unwrapped_type = var->Type()->UnwrapAccess();
+    auto* unwrapped_type = var->Type()->UnwrapRef();
     auto* external_texture = unwrapped_type->As<sem::ExternalTexture>();
     if (external_texture == nullptr) {
       continue;
