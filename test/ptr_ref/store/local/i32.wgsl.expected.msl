@@ -3,7 +3,7 @@
 using namespace metal;
 kernel void tint_symbol() {
   int i = 123;
-  int* const p = &(i);
+  thread int* const p = &(i);
   *(p) = 123;
   *(p) = ((100 + 20) + 3);
   return;
