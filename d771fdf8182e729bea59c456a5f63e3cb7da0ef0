@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54e95497_1c6fbc5a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-05-18T17:56:27Z",
+      "side": 1,
+      "message": "PTAL, I am not sure who else to have review these, since Dan did most of my previous config reviews.",
+      "revId": "d771fdf8182e729bea59c456a5f63e3cb7da0ef0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
