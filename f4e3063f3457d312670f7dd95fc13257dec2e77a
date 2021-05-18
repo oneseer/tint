@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55c7ddd7_bc0c89c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-18T20:36:35Z",
+      "side": 1,
+      "message": "Somehow I knew this was the solution. Sorry I didn\u0027t share it earlier.",
+      "revId": "f4e3063f3457d312670f7dd95fc13257dec2e77a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
