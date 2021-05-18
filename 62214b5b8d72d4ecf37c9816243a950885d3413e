@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e57076fc_28d17909",
+        "filename": "src/clone_context.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-05-18T19:46:14Z",
+      "side": 1,
+      "message": "nit: No need for the temporary here, the vector v is not being modified.\nThis can just be:\n\n  if (transforms.remove_.count(el) \u003d\u003d 0) {",
+      "range": {
+        "startLine": 259,
+        "startChar": 13,
+        "endLine": 259,
+        "endChar": 19
+      },
+      "revId": "62214b5b8d72d4ecf37c9816243a950885d3413e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
