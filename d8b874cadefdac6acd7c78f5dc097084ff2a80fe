@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c88f5d1d_2a8604a4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-05-18T18:56:17Z",
+      "side": 1,
+      "message": "Turning off autosubmit, since I want the preceding change to land and be confirmed working before landing this.",
+      "revId": "d8b874cadefdac6acd7c78f5dc097084ff2a80fe",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
