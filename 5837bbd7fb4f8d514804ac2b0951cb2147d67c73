@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44affc2f_a3f5d89e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-05-18T20:37:07Z",
+      "side": 1,
+      "message": "s/hlsl/wgsl/",
+      "revId": "5837bbd7fb4f8d514804ac2b0951cb2147d67c73",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
