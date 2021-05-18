@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bba9dd05_01add875",
+        "filename": "src/transform/inline_pointer_lets.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-18T17:58:02Z",
+      "side": 1,
+      "message": "This is the wrong transform when constructor references a variable.\n\nExample:\n     var arr: array\u003ci32,10\u003e;\n     var i: i32 \u003d 0;\n     let p0 \u003d \u0026arr[i];\n     i \u003d 1;\n     *p0 \u003d 1;  // writes 1 to arr[0];\n\nAfter sinking the pointer, you have:\n\n     var arr: array\u003ci32,10\u003e;\n     var i: i32 \u003d 0;\n     // let p0 \u003d \u0026arr[i];\n     i \u003d 1;\n     *(\u0026arr[i]) \u003d 1;  // writes 1 to arr[1];\n\n\nBasically, when you clone, you have to save the actual values of the indices as used at the original declaration. Then at the sunk instantiation you substitute those saved values. So it should be:\n\n     var arr: array\u003ci32,10\u003e;\n     var i: i32 \u003d 0;\n     // let p0 \u003d \u0026arr[i];\n     let p0_i_save \u003d i;\n     i \u003d 1;\n     *(\u0026arr[p0_i_save]) \u003d 1;  // writes 1 to arr[0];",
+      "revId": "2471a954576c66956d7ef7e064ed64627a6a15f8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc105bfe_5802eabd",
+        "filename": "src/transform/inline_pointer_lets.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-18T17:58:02Z",
+      "side": 1,
+      "message": "Better to say that a function call can\u0027t return a pointer.",
+      "revId": "2471a954576c66956d7ef7e064ed64627a6a15f8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "299034ab_8a016203",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1631,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-18T17:58:02Z",
+      "side": 1,
+      "message": "nit: It\u0027s worth referencing the limited nature of function parameters that are pointers.\n\nhttps://gpuweb.github.io/gpuweb/wgsl/#function-restriction \nThese are designed to permit this translate to inout.",
+      "revId": "2471a954576c66956d7ef7e064ed64627a6a15f8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
