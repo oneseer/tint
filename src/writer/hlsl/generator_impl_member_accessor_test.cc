@@ -125,10 +125,9 @@ using HlslGeneratorImplTest_MemberAccessorWithParam =
 
 TEST_F(HlslGeneratorImplTest_MemberAccessor, EmitExpression_MemberAccessor) {
   auto* s = Structure("Data", {Member("mem", ty.f32())});
-  Global("str", s, ast::StorageClass::kPrivate);
 
-  auto* expr = MemberAccessor("str", "mem");
-  WrapInFunction(Var("expr", ty.f32(), ast::StorageClass::kNone, expr));
+  WrapInFunction(Var("str", s), Var("expr", ty.f32(), ast::StorageClass::kNone,
+                                    MemberAccessor("str", "mem")));
 
   GeneratorImpl& gen = SanitizeAndBuild();
 
@@ -137,10 +136,9 @@ TEST_F(HlslGeneratorImplTest_MemberAccessor, EmitExpression_MemberAccessor) {
   float mem;
 };
 
-static Data str;
-
 [numthreads(1, 1, 1)]
 void test_function() {
+  Data str = {0.0f};
   float expr = str.mem;
   return;
 }

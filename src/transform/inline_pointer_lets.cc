@@ -34,25 +34,24 @@ Output InlinePointerLets::Run(const Program* in, const DataMap&) {
   ProgramBuilder out;
   CloneContext ctx(&out, in);
 
-  // Step 1: Find all the pointer typed `let`s.
+  // Find all the pointer typed `let`s.
   // Note that these must be function-scoped, as module-scoped `let`s are not
   // permitted.
   std::unordered_set<const ast::Variable*> ptr_lets;
   for (auto* node : in->ASTNodes().Objects()) {
     if (auto* let = node->As<ast::VariableDeclStatement>()) {
       if (let->variable()->is_const()) {
-        if (auto* var = in->Sem().Get(let->variable())) {
-          if (var->Type()->Is<sem::Pointer>()) {
-            ptr_lets.emplace(let->variable());
-            if (auto* block = in->Sem().Get(let)->Block()) {
-              ctx.Remove(block->Declaration()->statements(), let);
-            }
+        auto* var = in->Sem().Get(let->variable());
+        if (var->Type()->Is<sem::Pointer>()) {
+          ptr_lets.emplace(let->variable());
+          if (auto* block = in->Sem().Get(let)->Block()) {
+            ctx.Remove(block->Declaration()->statements(), let);
           }
         }
       }
     }
   }
-  // Step 2: Replace all identifiers that resolve to the pointer-typed `let`
+  //  Replace all identifiers that resolve to the pointer-typed `let`
   // declarations with their RHS value.
   ctx.ReplaceAll([&](ast::IdentifierExpression* ident) -> ast::Expression* {
     if (auto* vu = in->Sem().Get<sem::VariableUser>(ident)) {

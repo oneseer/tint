@@ -249,7 +249,8 @@ TEST_F(HlslGeneratorImplTest_Type, EmitType_Struct_NameCollision) {
                                Member("double", ty.i32()),
                                Member("float", ty.f32()),
                            });
-  Global("g", s, ast::StorageClass::kPrivate);
+
+  WrapInFunction(Var("v", s));
 
   GeneratorImpl& gen = SanitizeAndBuild();
 
