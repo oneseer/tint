@@ -1,1 +1,12 @@
-SKIP: crbug.com/tint/812: module-scoped non-const variables need to be passed by inout structure parameter
+struct S {
+  int i;
+};
+
+static S V;
+
+[numthreads(1, 1, 1)]
+void main() {
+  V.i = 5;
+  return;
+}
+
