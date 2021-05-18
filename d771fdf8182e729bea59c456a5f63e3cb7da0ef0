@@ -16,6 +16,23 @@
       "message": "PTAL, I am not sure who else to have review these, since Dan did most of my previous config reviews.",
       "revId": "d771fdf8182e729bea59c456a5f63e3cb7da0ef0",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95a92447_229721f6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000173
+      },
+      "writtenOn": "2021-05-18T18:25:48Z",
+      "side": 1,
+      "message": "LGTM, not a Tint contributor.",
+      "revId": "d771fdf8182e729bea59c456a5f63e3cb7da0ef0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
