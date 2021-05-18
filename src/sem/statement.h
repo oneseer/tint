@@ -42,7 +42,8 @@ class Statement : public Castable<Statement, Node> {
   /// @return the statement that encloses this statement
   const Statement* Parent() const { return parent_; }
 
-  /// @return the closest enclosing block for this statement
+  /// @return the closest enclosing block for this statement, that is not
+  /// the statement itself.
   const BlockStatement* Block() const;
 
  private:
