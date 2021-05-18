@@ -283,6 +283,8 @@ set(TINT_LIB_SRCS
   transform/inline_pointer_lets.h
   transform/manager.cc
   transform/manager.h
+  transform/private_globals_by_param.cc
+  transform/private_globals_by_param.h
   transform/renamer.cc
   transform/renamer.h
   transform/single_entry_point.cc
@@ -824,6 +826,7 @@ if(${TINT_BUILD_TESTS})
       transform/external_texture_transform_test.cc
       transform/first_index_offset_test.cc
       transform/inline_pointer_lets_test.cc
+      transform/private_globals_by_param_test.cc
       transform/renamer_test.cc
       transform/single_entry_point.cc
       transform/test_helper.h
