@@ -34,6 +34,57 @@
       "parentUuid": "26922676_6573afb5",
       "revId": "9d5ba607aee7c22839c0b29098dcb61a4d93febd",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5189c7cf_7906f8e5",
+        "filename": "src/sem/block_statement.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-18T20:47:31Z",
+      "side": 1,
+      "message": "Is debug.h needed?",
+      "revId": "9d5ba607aee7c22839c0b29098dcb61a4d93febd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57762376_e7da62cd",
+        "filename": "src/sem/block_statement.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-18T20:47:31Z",
+      "side": 1,
+      "message": "I was confused by the use of \"Block()\".  But it\u0027s a pre-existing problem.\nThe meaning of \"enclosing\" here allows X to enclose itself.\nBut the meaning of \"enclosing\" at Statement::Block() doesn\u0027t allow X to enclose itself.\n\nCan I suggest rewording to this, to avoid all confusion:\n\n@returns the statement itself if it matches the template type `T`,\notherwise the nearest enclosing block that matches `T`, or nullptr if\nthere is none.",
+      "revId": "9d5ba607aee7c22839c0b29098dcb61a4d93febd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62ffa350_2aae4758",
+        "filename": "src/sem/block_statement.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-18T20:47:31Z",
+      "side": 1,
+      "message": "Better to say:\n\n// Associates a declaration with this block.\n\n\n(Avoid assuming uses of the method. Instead, say what it does.)",
+      "revId": "9d5ba607aee7c22839c0b29098dcb61a4d93febd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
