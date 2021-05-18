@@ -552,6 +552,8 @@ libtint_source_set("libtint_core_all_src") {
     "transform/inline_pointer_lets.h",
     "transform/manager.cc",
     "transform/manager.h",
+    "transform/private_globals_by_param.cc",
+    "transform/private_globals_by_param.h",
     "transform/renamer.cc",
     "transform/renamer.h",
     "transform/single_entry_point.cc",

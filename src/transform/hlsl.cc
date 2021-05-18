@@ -29,6 +29,7 @@
 #include "src/transform/external_texture_transform.h"
 #include "src/transform/inline_pointer_lets.h"
 #include "src/transform/manager.h"
+#include "src/transform/private_globals_by_param.h"
 
 namespace tint {
 namespace transform {
@@ -42,6 +43,7 @@ Output Hlsl::Run(const Program* in, const DataMap& data) {
   manager.Add<DecomposeStorageAccess>();
   manager.Add<CalculateArrayLength>();
   manager.Add<ExternalTextureTransform>();
+  manager.Add<PrivateGlobalsByParam>();
   manager.Add<InlinePointerLets>();
   auto out = manager.Run(in, data);
   if (!out.program.IsValid()) {

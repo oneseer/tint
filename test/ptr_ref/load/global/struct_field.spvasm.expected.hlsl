@@ -1,13 +1,15 @@
 struct S {
   int i;
 };
-
-static S V;
+struct Globals {
+  S V;
+};
 
 [numthreads(1, 1, 1)]
 void main() {
+  Globals globals = {{0}};
   int i = 0;
-  const int x_15 = V.i;
+  const int x_15 = globals.V.i;
   i = x_15;
   return;
 }
