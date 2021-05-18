@@ -54,6 +54,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "87eb50d2_b936c1b9",
+        "filename": "src/transform/inline_pointer_lets.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-05-18T21:19:21Z",
+      "side": 1,
+      "message": "Good catch on this, David.\nI had actually realised this was a problem with inter-scope shadowing, but didn\u0027t figure it also affected mutable variables. Stubbed a test for the shadowing case that we can enable once we actually support shadowing.",
+      "parentUuid": "817c5cab_1b0d8222",
+      "revId": "2471a954576c66956d7ef7e064ed64627a6a15f8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dc105bfe_5802eabd",
