@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "959011da_c22efe82",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002631
+      },
+      "writtenOn": "2021-05-18T16:29:39Z",
+      "side": 1,
+      "message": "LGTM - nice refinement!",
+      "revId": "cc8a0fb18978df4129b5fa488128828192bf5443",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
