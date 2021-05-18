@@ -72,6 +72,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0434b095_45272044",
+        "filename": "src/transform/inline_pointer_lets.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-18T21:53:09Z",
+      "side": 1,
+      "message": "ooh. Good point. I had not thought of shadowing. But similar solution, nonetheless.",
+      "parentUuid": "87eb50d2_b936c1b9",
+      "revId": "2471a954576c66956d7ef7e064ed64627a6a15f8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dc105bfe_5802eabd",

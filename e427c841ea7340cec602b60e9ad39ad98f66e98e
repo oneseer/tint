@@ -39,6 +39,64 @@
       },
       "revId": "e427c841ea7340cec602b60e9ad39ad98f66e98e",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6b946c6_2f9836db",
+        "filename": "src/transform/inline_pointer_lets.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-18T21:53:09Z",
+      "side": 1,
+      "message": "I expected a different solution, more like CollectSavedArrayIndices.\nIt should be straightforward to be exhaustive, with confidence, by following the case analysis in the ways a reference or pointer can be formed.\nhttps://gpuweb.github.io/gpuweb/wgsl/#forming-references-and-pointers\n\nWe have these cases:\n-  variable identifier use.  Not the current case\n-  \u0026 from reference -\u003e follow it, save nothing extra.\n-  * from ptr -\u003e follow it, save nothing extra.\n-  then there https://gpuweb.github.io/gpuweb/wgsl/#composite-reference-component-expression\n    - The .x vector selection is not problematic\n    - The member field selection is not problematic.\n    - the array subaccess is the only one that can get confused.\n         Save the **value of that index**.  Don\u0027t recompute its expression later on.\n\n\n\nRecurse down either pointer or reference, and save values for the array indices used for array indexing.  \n\nThere\u0027s an order-of-operations that has to be preserved because nested expressions should be evaluated before containing expressions.\n\n     let p \u003d  \u0026(a[f(0)][f(1)]);\n\nShould result in evaluating f(0) first because it\u0027s parenthesized like this:\n                (a[f(0)])[f(1)]\n\nSo:\n     let i0 \u003d f(0);\n     let i1 \u003d f(1);  // order matters.\n     ...\n        a[i0][i1];",
+      "parentUuid": "8a6e25ec_539872c8",
+      "range": {
+        "startLine": 40,
+        "startChar": 5,
+        "endLine": 40,
+        "endChar": 26
+      },
+      "revId": "e427c841ea7340cec602b60e9ad39ad98f66e98e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e42d644_bdb03647",
+        "filename": "src/transform/inline_pointer_lets_test.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-18T21:53:09Z",
+      "side": 1,
+      "message": "Please also test a chaining of a pointer-to-pointer.\n\n\n    var arr: array\u003carray\u003ci32,2\u003e,2\u003e;\n    let i \u003d 0; \n    let j \u003d 1;\n    let p \u003d \u0026arr[i];\n    let q \u003d \u0026((*p)[j]);\n    *q \u003d 12;",
+      "revId": "e427c841ea7340cec602b60e9ad39ad98f66e98e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ccac0a3_864f358f",
+        "filename": "src/transform/inline_pointer_lets_test.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-18T21:53:09Z",
+      "side": 1,
+      "message": "Shouldn\u0027t have to redo the arithmetic. Save the value that was computed earlier (at the original instantiation of the pointer).",
+      "revId": "e427c841ea7340cec602b60e9ad39ad98f66e98e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
