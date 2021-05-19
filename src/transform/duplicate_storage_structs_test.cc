@@ -270,6 +270,85 @@ fn main() {
   EXPECT_EQ(expect, str(got));
 }
 
+TEST_F(DuplicateStorageStructsTransformTest, BrokenProgram) {
+  auto* src =
+      R"(
+struct Timestamp {
+    low  : u32;
+    high : u32;
+};
+
+[[block]] struct TimestampArr {
+    t : array<Timestamp>;
+};
+
+[[block]] struct AvailabilityArr {
+    v : array<u32>;
+};
+
+[[block]] struct TimestampParams {
+    first  : u32;
+    count  : u32;
+    offset : u32;
+    period : f32;
+};
+
+[[group(0), binding(0)]]
+    var<storage> timestamps : [[access(read_write)]] TimestampArr;
+[[group(0), binding(1)]]
+    var<storage> availability : [[access(read)]] AvailabilityArr;
+[[group(0), binding(2)]] var<uniform> params : TimestampParams;
+
+
+const sizeofTimestamp : u32 = 8u;
+
+[[stage(compute), workgroup_size(8, 1, 1)]]
+fn main([[builtin(global_invocation_id)]] GlobalInvocationID : vec3<u32>) {
+    if (GlobalInvocationID.x >= params.count) { return; }
+
+    var index : u32 = GlobalInvocationID.x + params.offset / sizeofTimestamp;
+
+    var timestamp : Timestamp = timestamps.t[index];
+
+    // Return 0 for the unavailable value.
+    if (availability.v[GlobalInvocationID.x + params.first] == 0u) {
+        timestamps.t[index].low = 0u;
+        timestamps.t[index].high = 0u;
+        return;
+    }
+
+    // Multiply the values in timestamps buffer by the period.
+    var period : f32 = params.period;
+    var w : u32 = 0u;
+
+    // If the product of low 32-bits and the period does not exceed the maximum of u32,
+    // directly do the multiplication, otherwise, use two u32 to represent the high
+    // 16-bits and low 16-bits of this u32, then multiply them by the period separately.
+    if (timestamp.low <= u32(f32(0xFFFFFFFFu) / period)) {
+        timestamps.t[index].low = u32(round(f32(timestamp.low) * period));
+    } else {
+        var lo : u32 = timestamp.low & 0xFFFFu;
+        var hi : u32 = timestamp.low >> 16u;
+
+        var t0 : u32 = u32(round(f32(lo) * period));
+        var t1 : u32 = u32(round(f32(hi) * period)) + (t0 >> 16u);
+        w = t1 >> 16u;
+
+        var result : u32 = t1 << 16u;
+        result = result | (t0 & 0xFFFFu);
+        timestamps.t[index].low = result;
+    }
+
+    // Get the nearest integer to the float result. For high 32-bits, the round
+    // function will greatly help reduce the accuracy loss of the final result.
+    timestamps.t[index].high = u32(round(f32(timestamp.high) * period)) + w;
+})";
+  auto* expect = "something";
+
+  auto got = Run<DuplicateStorageStructs>(src);
+  EXPECT_EQ(expect, str(got));
+}
+
 }  // namespace
 }  // namespace transform
 }  // namespace tint
