@@ -33,6 +33,23 @@
       "message": "LGTM, not a Tint contributor.",
       "revId": "d771fdf8182e729bea59c456a5f63e3cb7da0ef0",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4454d7ce_4341cfa2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-05-19T08:17:22Z",
+      "side": 1,
+      "message": "I know practically nothing about these configs, but LGTM.",
+      "revId": "d771fdf8182e729bea59c456a5f63e3cb7da0ef0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
