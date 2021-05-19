@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5bb4791d_fdcf7a74",
+        "filename": "tools/tidy",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-05-19T21:14:16Z",
+      "side": 1,
+      "message": "Needs the executable bit to be set (chmod +x ./tools/tidy)",
+      "revId": "871bee9a140ee7c35b1ed76acfb6a3bd2d18c7fd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "990605f7_8b5b5adf",
         "filename": "tools/tidy",
         "patchSetId": 3
