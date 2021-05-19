@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a1d2a5c_2550f816",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-19T15:09:34Z",
+      "side": 1,
+      "message": "Drive by comment.  Can ignore",
+      "revId": "8f727860e151212cf9567e92b3bb4af60cc56cfd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f17cdb0_f147e8a6",
@@ -32,6 +49,24 @@
       "side": 1,
       "message": "meh, if it collides, it\u0027ll give someone the nudge to move it to its own header.",
       "parentUuid": "6f17cdb0_f147e8a6",
+      "revId": "8f727860e151212cf9567e92b3bb4af60cc56cfd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05d8ab3e_cebf39f3",
+        "filename": "src/utils/scoped_assignment.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-19T15:09:34Z",
+      "side": 1,
+      "message": "I would avoid using a macro to define TINT_CONCAT\nUse ## directly at line 60.",
+      "parentUuid": "5650fb56_5ee8f793",
       "revId": "8f727860e151212cf9567e92b3bb4af60cc56cfd",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
