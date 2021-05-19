@@ -69,6 +69,24 @@
       "parentUuid": "5650fb56_5ee8f793",
       "revId": "8f727860e151212cf9567e92b3bb4af60cc56cfd",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a93d81bd_c1982b89",
+        "filename": "src/utils/scoped_assignment.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-05-19T15:33:43Z",
+      "side": 1,
+      "message": "You cannot do this. That produces the identifier tint_scoped_assignment___COUNTER__.\nThis is the only way to join the numerical value to the end of an identifier.",
+      "parentUuid": "05d8ab3e_cebf39f3",
+      "revId": "8f727860e151212cf9567e92b3bb4af60cc56cfd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
