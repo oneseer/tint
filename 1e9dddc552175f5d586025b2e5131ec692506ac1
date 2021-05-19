@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1676d89f_72922ea6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-05-19T17:58:52Z",
+      "side": 1,
+      "message": "Need to update this to make sure it doesn\u0027t break MSVC",
+      "revId": "1e9dddc552175f5d586025b2e5131ec692506ac1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
