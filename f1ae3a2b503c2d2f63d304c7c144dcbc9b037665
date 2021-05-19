@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbc67303_cb510879",
+        "filename": "src/sem/block_statement.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-05-19T13:18:04Z",
+      "side": 1,
+      "message": "This doesn\u0027t seem like the usual pattern. Don\u0027t we try to enclose the entire file in namespace tint?",
+      "revId": "f1ae3a2b503c2d2f63d304c7c144dcbc9b037665",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7596d8c0_43c8334b",
+        "filename": "src/sem/statement.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-05-19T13:18:04Z",
+      "side": 1,
+      "message": "Is it possible to reach here? If not, I suggest a TINT_ASSERT or equiv.",
+      "revId": "f1ae3a2b503c2d2f63d304c7c144dcbc9b037665",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
