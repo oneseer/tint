@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f17cdb0_f147e8a6",
+        "filename": "src/utils/scoped_assignment.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-05-19T13:21:56Z",
+      "side": 1,
+      "message": "This is likely to conflict someday when we introduce these macros somewhere else. Maybe wrap all of this in #ifndef TINT_CONCAT?",
+      "revId": "8f727860e151212cf9567e92b3bb4af60cc56cfd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
