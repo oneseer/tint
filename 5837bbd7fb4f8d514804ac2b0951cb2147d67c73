@@ -16,6 +16,24 @@
       "message": "s/hlsl/wgsl/",
       "revId": "5837bbd7fb4f8d514804ac2b0951cb2147d67c73",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d8e7caf_60f1578b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-05-19T08:28:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44affc2f_a3f5d89e",
+      "revId": "5837bbd7fb4f8d514804ac2b0951cb2147d67c73",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
