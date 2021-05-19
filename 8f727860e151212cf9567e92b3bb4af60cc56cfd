@@ -87,6 +87,24 @@
       "parentUuid": "05d8ab3e_cebf39f3",
       "revId": "8f727860e151212cf9567e92b3bb4af60cc56cfd",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec9a30ae_03eca8aa",
+        "filename": "src/utils/scoped_assignment.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-19T15:56:23Z",
+      "side": 1,
+      "message": "gotcha.",
+      "parentUuid": "a93d81bd_c1982b89",
+      "revId": "8f727860e151212cf9567e92b3bb4af60cc56cfd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
