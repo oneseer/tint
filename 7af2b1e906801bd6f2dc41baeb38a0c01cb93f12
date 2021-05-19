@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "7af2b1e906801bd6f2dc41baeb38a0c01cb93f12",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce0959da_129817ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-05-19T17:55:22Z",
+      "side": 1,
+      "message": "Self +2ing, since all reviewers have +1\u0027d. I think am going to need to manually land this, since the CQ is currently broken, which this patch is trying to fix.",
+      "revId": "7af2b1e906801bd6f2dc41baeb38a0c01cb93f12",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
