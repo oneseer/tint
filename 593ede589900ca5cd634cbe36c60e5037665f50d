@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe472fe6_6c1932f5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2021-05-19T17:04:16Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "593ede589900ca5cd634cbe36c60e5037665f50d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16f5db69_5ca09bef",
+        "filename": "project.config",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2021-05-19T17:04:16Z",
+      "side": 1,
+      "message": "Same nit as for the Dawn config.",
+      "revId": "593ede589900ca5cd634cbe36c60e5037665f50d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
