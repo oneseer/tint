@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5168a4c_73b0e376",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-05-19T18:36:33Z",
+      "side": 1,
+      "message": "Removing reviewers while I sort out what is up with MSVC",
+      "revId": "c7b1f8d211aff1966491a9e5b69b0f0cf85f5a73",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
