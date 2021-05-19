@@ -16,6 +16,24 @@
       "message": "This is likely to conflict someday when we introduce these macros somewhere else. Maybe wrap all of this in #ifndef TINT_CONCAT?",
       "revId": "8f727860e151212cf9567e92b3bb4af60cc56cfd",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5650fb56_5ee8f793",
+        "filename": "src/utils/scoped_assignment.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-05-19T13:28:42Z",
+      "side": 1,
+      "message": "meh, if it collides, it\u0027ll give someone the nudge to move it to its own header.",
+      "parentUuid": "6f17cdb0_f147e8a6",
+      "revId": "8f727860e151212cf9567e92b3bb4af60cc56cfd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
