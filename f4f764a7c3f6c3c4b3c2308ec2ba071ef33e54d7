@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca75041a_55ce03b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-05-19T08:12:13Z",
+      "side": 1,
+      "message": "A few nits which can be addressed as a followup.\nLanding so we can try and get the autoroller rollin rollin rollin again.",
+      "revId": "f4f764a7c3f6c3c4b3c2308ec2ba071ef33e54d7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bb708cc_a2b691c0",
+        "filename": "src/transform/duplicate_storage_structs.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-05-19T08:12:13Z",
+      "side": 1,
+      "message": "What\u0027s the point of this lambda that\u0027s insta-invoked?",
+      "range": {
+        "startLine": 85,
+        "startChar": 10,
+        "endLine": 91,
+        "endChar": 14
+      },
+      "revId": "f4f764a7c3f6c3c4b3c2308ec2ba071ef33e54d7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59aca936_c9eff28d",
+        "filename": "src/transform/duplicate_storage_structs.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-05-19T08:12:13Z",
+      "side": 1,
+      "message": "Again - why?",
+      "range": {
+        "startLine": 105,
+        "startChar": 8,
+        "endLine": 114,
+        "endChar": 12
+      },
+      "revId": "f4f764a7c3f6c3c4b3c2308ec2ba071ef33e54d7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2579068_5d2dbd2b",
+        "filename": "src/transform/duplicate_storage_structs_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-05-19T08:12:13Z",
+      "side": 1,
+      "message": "We could do with a test to check that non-storage structures are not affected",
+      "revId": "f4f764a7c3f6c3c4b3c2308ec2ba071ef33e54d7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
