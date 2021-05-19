@@ -46,6 +46,30 @@
       },
       "revId": "237345a39c8b4ce91d35bb078b6de96837a40efd",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f82360be_94877744",
+        "filename": "src/sem/function.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-05-19T08:14:07Z",
+      "side": 1,
+      "message": "Mutability is fine. I should have said \"non const raw uninitialized pointer\".\nWhat you\u0027ve done is fine.",
+      "parentUuid": "3cbacda5_c7fa8723",
+      "range": {
+        "startLine": 48,
+        "startChar": 40,
+        "endLine": 48,
+        "endChar": 41
+      },
+      "revId": "237345a39c8b4ce91d35bb078b6de96837a40efd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
