@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "3e0ae0ddc00611214c8f90b8ba321ad3d2ad7e00",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6c1d5c0_f0fb9246",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-05-19T16:59:37Z",
+      "side": 1,
+      "message": "Self +2ing, since this is a minor change and I have a +1.",
+      "revId": "3e0ae0ddc00611214c8f90b8ba321ad3d2ad7e00",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
