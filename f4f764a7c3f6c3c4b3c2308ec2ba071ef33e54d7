@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a9043915_c0ad655d",
+        "filename": "src/transform/duplicate_storage_structs.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-05-19T11:49:56Z",
+      "side": 1,
+      "message": "This is my approximation to calling create\u003cast::Struct\u003e with inlined args. We\u0027re forced to create args on the stack because we want strict ordering, but I don\u0027t want these to local vars to leak out, so this gets me that. I think it\u0027s a useful pattern in general as it means we could create two instances and reuse names for the argument locals:\n\n          auto* new_struct \u003d [\u0026] {\n            Symbol new_name \u003d ctx.dst-\u003eSymbols().New(old_name);\n            auto new_members \u003d ctx.Clone(old_str-\u003emembers());\n            auto new_decorations \u003d ctx.Clone(old_str-\u003edecorations());\n            return ctx.dst-\u003ecreate\u003cast::Struct\u003e(new_name, new_members,\n                                                new_decorations);\n          }();\n\n          auto* new_struct2 \u003d [\u0026] {\n            Symbol new_name \u003d ctx.dst-\u003eSymbols().New(old_name);\n            auto new_members \u003d ctx.Clone(old_str-\u003emembers());\n            auto new_decorations \u003d ctx.Clone(old_str-\u003edecorations());\n            return ctx.dst-\u003ecreate\u003cast::Struct\u003e(new_name, new_members,\n                                                new_decorations);\n          }();\n\nI also find it easier to read, and it\u0027s clear that this block is all about setting `new_struct`.",
+      "parentUuid": "0bb708cc_a2b691c0",
+      "range": {
+        "startLine": 85,
+        "startChar": 10,
+        "endLine": 91,
+        "endChar": 14
+      },
+      "revId": "f4f764a7c3f6c3c4b3c2308ec2ba071ef33e54d7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "59aca936_c9eff28d",
         "filename": "src/transform/duplicate_storage_structs.cc",
         "patchSetId": 4
@@ -54,6 +78,30 @@
       "writtenOn": "2021-05-19T08:12:13Z",
       "side": 1,
       "message": "Again - why?",
+      "range": {
+        "startLine": 105,
+        "startChar": 8,
+        "endLine": 114,
+        "endChar": 12
+      },
+      "revId": "f4f764a7c3f6c3c4b3c2308ec2ba071ef33e54d7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "292c5217_f029f59e",
+        "filename": "src/transform/duplicate_storage_structs.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-05-19T11:49:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59aca936_c9eff28d",
       "range": {
         "startLine": 105,
         "startChar": 8,
@@ -77,6 +125,24 @@
       "writtenOn": "2021-05-19T08:12:13Z",
       "side": 1,
       "message": "We could do with a test to check that non-storage structures are not affected",
+      "revId": "f4f764a7c3f6c3c4b3c2308ec2ba071ef33e54d7",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36f15254_d80d8560",
+        "filename": "src/transform/duplicate_storage_structs_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-05-19T11:49:56Z",
+      "side": 1,
+      "message": "There is one below: MixedStructTypes",
+      "parentUuid": "e2579068_5d2dbd2b",
       "revId": "f4f764a7c3f6c3c4b3c2308ec2ba071ef33e54d7",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
