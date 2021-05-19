@@ -1,0 +1,129 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9d425d4_ea6ebb50",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-19T15:54:25Z",
+      "side": 1,
+      "message": "LGTM with commenting nit.\nThis is subtle!",
+      "revId": "f18ddc8eff81e78e6cc00f92059a2b367d978172",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e597b432_970624dd",
+        "filename": "src/transform/inline_pointer_lets.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-19T15:54:25Z",
+      "side": 1,
+      "message": "nit: I got stuck a long time here to understand why this is here.\n\nParticularly, this implements a stack.  The reason we need the stack is because the initializer for one let-declared pointer may use the identifier of another let-declared pointer.  (chaining).\n\nSuggest pointing out this may be the case, and is accommodated by this stack.\nAlso, there can\u0027t be circularity because the initializer for the inner pointer can\u0027t reference the outer pointer\u0027s name.",
+      "revId": "f18ddc8eff81e78e6cc00f92059a2b367d978172",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c4915d3_e53d5bf9",
+        "filename": "src/transform/inline_pointer_lets.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-19T15:54:25Z",
+      "side": 1,
+      "message": "At first I thought this was backward, but it\u0027s correct.\nIt depends on the fact that in the ArrayAccessor, the array part is traversed before the index part is traversed.\nI\u0027m glad this ordering is tested (it\u0027s necessary that it\u0027s tested).",
+      "revId": "f18ddc8eff81e78e6cc00f92059a2b367d978172",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "985208f8_80b05e5d",
+        "filename": "src/transform/inline_pointer_lets_test.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-19T15:54:25Z",
+      "side": 1,
+      "message": "It\u0027s tempting to add a simplification pass:  \n  \u0026(*x)  \u003d  x\n  *(\u0026x)  \u003d  x\n\n:-)",
+      "revId": "f18ddc8eff81e78e6cc00f92059a2b367d978172",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40194b5e_85c8b93e",
+        "filename": "src/transform/inline_pointer_lets_test.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-19T15:54:25Z",
+      "side": 1,
+      "message": "nit: Suggest calling this DontSaveLiterals\nI think the code itself only checks for ScalarConstructor, which are literals.",
+      "range": {
+        "startLine": 183,
+        "startChar": 38,
+        "endLine": 183,
+        "endChar": 47
+      },
+      "revId": "f18ddc8eff81e78e6cc00f92059a2b367d978172",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5258c7a_2422c047",
+        "filename": "src/transform/inline_pointer_lets_test.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-19T15:54:25Z",
+      "side": 1,
+      "message": "Great!",
+      "revId": "f18ddc8eff81e78e6cc00f92059a2b367d978172",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9777958b_812c7467",
+        "filename": "src/transform/inline_pointer_lets_test.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-19T15:54:25Z",
+      "side": 1,
+      "message": "This can\u0027t be right.\nThe solution is more complicated\n- if x updates the contents of p, then that update has to propagate to the original i variable\n\nAlso, there might be uses of the original i before line 324, or even in the initializer expression of line 324.\n\nI think the most scalable solution is that when a new declaration shadows an outside one, the inner one should be renamed.\nBut all that should be deferred as part of the solution for 819.",
+      "revId": "f18ddc8eff81e78e6cc00f92059a2b367d978172",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
