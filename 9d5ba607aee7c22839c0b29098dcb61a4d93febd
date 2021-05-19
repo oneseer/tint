@@ -53,6 +53,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eae92b4c_4acfcd4a",
+        "filename": "src/sem/block_statement.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-05-19T17:04:54Z",
+      "side": 1,
+      "message": "Nope. Used to be required for TINT_ASSERT(). Now removed.",
+      "parentUuid": "5189c7cf_7906f8e5",
+      "revId": "9d5ba607aee7c22839c0b29098dcb61a4d93febd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "57762376_e7da62cd",
@@ -70,6 +88,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "262985a2_d1d08b11",
+        "filename": "src/sem/block_statement.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-05-19T17:04:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "57762376_e7da62cd",
+      "revId": "9d5ba607aee7c22839c0b29098dcb61a4d93febd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "62ffa350_2aae4758",
@@ -83,6 +119,24 @@
       "writtenOn": "2021-05-18T20:47:31Z",
       "side": 1,
       "message": "Better to say:\n\n// Associates a declaration with this block.\n\n\n(Avoid assuming uses of the method. Instead, say what it does.)",
+      "revId": "9d5ba607aee7c22839c0b29098dcb61a4d93febd",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9c4de62_06ebf29a",
+        "filename": "src/sem/block_statement.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-05-19T17:04:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "62ffa350_2aae4758",
       "revId": "9d5ba607aee7c22839c0b29098dcb61a4d93febd",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
