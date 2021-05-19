@@ -65,6 +65,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5af320aa_64112224",
+        "filename": "src/transform/inline_pointer_lets.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-05-19T10:09:59Z",
+      "side": 1,
+      "message": "Okay, had some sleep. I believe this is now done, this time for realz.",
+      "parentUuid": "e6b946c6_2f9836db",
+      "range": {
+        "startLine": 40,
+        "startChar": 5,
+        "endLine": 40,
+        "endChar": 26
+      },
+      "revId": "e427c841ea7340cec602b60e9ad39ad98f66e98e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5e42d644_bdb03647",
@@ -82,6 +106,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "60e5c15a_48095978",
+        "filename": "src/transform/inline_pointer_lets_test.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-05-19T10:09:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e42d644_bdb03647",
+      "revId": "e427c841ea7340cec602b60e9ad39ad98f66e98e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0ccac0a3_864f358f",
@@ -95,6 +137,24 @@
       "writtenOn": "2021-05-18T21:53:09Z",
       "side": 1,
       "message": "Shouldn\u0027t have to redo the arithmetic. Save the value that was computed earlier (at the original instantiation of the pointer).",
+      "revId": "e427c841ea7340cec602b60e9ad39ad98f66e98e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3c650da_a438852c",
+        "filename": "src/transform/inline_pointer_lets_test.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-05-19T10:09:59Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0ccac0a3_864f358f",
       "revId": "e427c841ea7340cec602b60e9ad39ad98f66e98e",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
