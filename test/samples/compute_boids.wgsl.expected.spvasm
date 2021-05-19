@@ -26,8 +26,8 @@
                OpMemberName %SimParams 5 "rule2Scale"
                OpMemberName %SimParams 6 "rule3Scale"
                OpName %params "params"
-               OpName %Particles "Particles"
-               OpMemberName %Particles 0 "particles"
+               OpName %Particles_1 "Particles_1"
+               OpMemberName %Particles_1 0 "particles"
                OpName %Particle "Particle"
                OpMemberName %Particle 0 "pos"
                OpMemberName %Particle 1 "vel"
@@ -70,8 +70,8 @@
                OpMemberDecorate %SimParams 6 Offset 24
                OpDecorate %params Binding 0
                OpDecorate %params DescriptorSet 0
-               OpDecorate %Particles Block
-               OpMemberDecorate %Particles 0 Offset 0
+               OpDecorate %Particles_1 Block
+               OpMemberDecorate %Particles_1 0 Offset 0
                OpMemberDecorate %Particle 0 Offset 0
                OpMemberDecorate %Particle 1 Offset 8
                OpDecorate %_arr_Particle_uint_5 ArrayStride 16
@@ -101,10 +101,10 @@
        %uint = OpTypeInt 32 0
      %uint_5 = OpConstant %uint 5
 %_arr_Particle_uint_5 = OpTypeArray %Particle %uint_5
-  %Particles = OpTypeStruct %_arr_Particle_uint_5
-%_ptr_StorageBuffer_Particles = OpTypePointer StorageBuffer %Particles
- %particlesA = OpVariable %_ptr_StorageBuffer_Particles StorageBuffer
- %particlesB = OpVariable %_ptr_StorageBuffer_Particles StorageBuffer
+%Particles_1 = OpTypeStruct %_arr_Particle_uint_5
+%_ptr_StorageBuffer_Particles_1 = OpTypePointer StorageBuffer %Particles_1
+ %particlesA = OpVariable %_ptr_StorageBuffer_Particles_1 StorageBuffer
+ %particlesB = OpVariable %_ptr_StorageBuffer_Particles_1 StorageBuffer
      %v3uint = OpTypeVector %uint 3
 %_ptr_Input_v3uint = OpTypePointer Input %v3uint
 %tint_symbol_9 = OpVariable %_ptr_Input_v3uint Input
