@@ -18,6 +18,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f496926f_842bf579",
+        "filename": "src/sem/block_statement.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-05-19T17:18:26Z",
+      "side": 1,
+      "message": "I\u0027ve started moving the forward declarations into a chunk that sits above everything else. The push-pop namespacing stuff is growing as we forward declare types from sibling namespaces, and it makes my eyes hurt.",
+      "parentUuid": "fbc67303_cb510879",
+      "revId": "f1ae3a2b503c2d2f63d304c7c144dcbc9b037665",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7596d8c0_43c8334b",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-05-19T13:18:04Z",
       "side": 1,
       "message": "Is it possible to reach here? If not, I suggest a TINT_ASSERT or equiv.",
+      "revId": "f1ae3a2b503c2d2f63d304c7c144dcbc9b037665",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39d7c439_91351fee",
+        "filename": "src/sem/statement.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-05-19T17:18:26Z",
+      "side": 1,
+      "message": "Possibly not right now, but I\u0027m not too happy with a getter-like function asserting.\n\nSomewhat related - I do keep on wondering whether the module-scope should be a block, and whether global-declarations should just just be statements. There\u0027s lots of specialness around the module-scope and if it became a Block, then finding a local and global variable would be unified.",
+      "parentUuid": "7596d8c0_43c8334b",
       "revId": "f1ae3a2b503c2d2f63d304c7c144dcbc9b037665",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
