@@ -16,6 +16,23 @@
       "message": "LGTM, Ben FYI",
       "revId": "7e5916d9f17fb28653e5967eb8e5654bc04db6be",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8af3516_582c2050",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000005
+      },
+      "writtenOn": "2021-05-20T18:45:52Z",
+      "side": 1,
+      "message": "thanks for CR+1, but why not CR+2? 😊",
+      "revId": "7e5916d9f17fb28653e5967eb8e5654bc04db6be",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
