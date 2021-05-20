@@ -35,6 +35,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "10a0b744_a2930276",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-05-20T20:25:44Z",
+      "side": 1,
+      "message": "I\u0027m not aware of any internationalization on diagnostic messages, but is something we should investigate.",
+      "parentUuid": "637263c4_4b48a8e9",
+      "revId": "8041913eaf4b6cb9f91be7bd5606905c266a2ff8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "22780927_dff8587e",
@@ -48,6 +66,30 @@
       "writtenOn": "2021-05-20T20:15:20Z",
       "side": 1,
       "message": "Is this \\ a typo?\nOh, it\u0027s done multiple times.  What does that do, functionally?",
+      "range": {
+        "startLine": 31,
+        "startChar": 67,
+        "endLine": 31,
+        "endChar": 68
+      },
+      "revId": "8041913eaf4b6cb9f91be7bd5606905c266a2ff8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "270d32b4_8389edff",
+        "filename": "docs/diagnostics_guide.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-05-20T20:25:44Z",
+      "side": 1,
+      "message": "Markdown for force a new line.",
+      "parentUuid": "22780927_dff8587e",
       "range": {
         "startLine": 31,
         "startChar": 67,
@@ -83,6 +125,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "70621f92_f33f3358",
+        "filename": "docs/diagnostics_guide.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-05-20T20:25:44Z",
+      "side": 1,
+      "message": "I said this point was contentious 😊\n\nThe balance is hard, but I\u0027d strongly suspect that 99% of people hitting an error like this would not consider digging out the language specification. They would much prefer to have a message that they understand, and points them at the relevant bit of code that contributed to the error.\n\nIn this example we have \"cannot assign\", a highlight of the LHS of the assignment, \"[[access(read)]]\", and a link to where that decoration was placed.\n\nEven if you don\u0027t speak english, that is likely enough for someone to figure out what the error is, and enough context for them to make a fix.\n\n\"originating variable\" is spec talk, and is going to translate poorly. While you might be able to infer what it means, this is an invention of a document that very few have or will read.",
+      "parentUuid": "92b9a3c8_c570325a",
+      "range": {
+        "startLine": 99,
+        "startChar": 27,
+        "endLine": 99,
+        "endChar": 47
+      },
+      "revId": "8041913eaf4b6cb9f91be7bd5606905c266a2ff8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "13525952_30c869ea",
         "filename": "docs/diagnostics_guide.md",
         "patchSetId": 1
@@ -94,6 +160,30 @@
       "writtenOn": "2021-05-20T20:15:20Z",
       "side": 1,
       "message": "Would you say to avoid contractions?\nE.g. \"cannot\" is better than \"can\u0027t\"",
+      "range": {
+        "startLine": 105,
+        "startChar": 23,
+        "endLine": 105,
+        "endChar": 29
+      },
+      "revId": "8041913eaf4b6cb9f91be7bd5606905c266a2ff8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9292c877_bafb645d",
+        "filename": "docs/diagnostics_guide.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-05-20T20:25:44Z",
+      "side": 1,
+      "message": "Good suggestion. I\u0027m not particularly good at writing concise English myself, so I might have to do some research on this topic.",
+      "parentUuid": "13525952_30c869ea",
       "range": {
         "startLine": 105,
         "startChar": 23,
