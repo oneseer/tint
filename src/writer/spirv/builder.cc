@@ -784,12 +784,9 @@ bool Builder::GenerateGlobalVariable(ast::Variable* var) {
 
   if (var->has_constructor()) {
     ops.push_back(Operand::Int(init_id));
-  } else if (sem->AccessControl() != ast::AccessControl::kInvalid) {
+  } else if (type->Is<sem::StorageTexture>() || type->Is<sem::Struct>()) {
     // type is a sem::Struct or a sem::StorageTexture
     switch (sem->AccessControl()) {
-      case ast::AccessControl::kInvalid:
-        TINT_ICE(builder_.Diagnostics()) << "missing access control";
-        break;
       case ast::AccessControl::kWriteOnly:
         push_annot(
             spv::Op::OpDecorate,
