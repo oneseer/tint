@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82f9ad7f_41d5220a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-20T22:58:52Z",
+      "side": 1,
+      "message": "This is the followup to https://github.com/gpuweb/gpuweb/issues/1319\nand https://github.com/gpuweb/gpuweb/pull/1729",
+      "revId": "0f8c6fd191d4dbf3c0f8a87c844e7a4887c04669",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
