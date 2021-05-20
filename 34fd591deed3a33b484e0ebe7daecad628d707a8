@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e26fc434_d196a7bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-05-20T21:27:41Z",
+      "side": 1,
+      "message": "PTAL, I have landed the manual version of these configs and confirmed that they are working on the CQ, so this is ready to be reviewed and land.",
+      "revId": "34fd591deed3a33b484e0ebe7daecad628d707a8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
