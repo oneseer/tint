@@ -16,6 +16,24 @@
       "message": "You have UBSAN errors and test diffs",
       "revId": "f2822e39e126c955608aaeb06c7ee004e163e858",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "faec70b2_2de0fa43",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-05-20T17:10:26Z",
+      "side": 1,
+      "message": "Fixed the test diffs, but I can\u0027t see the UBSAN errors in the Kokoro logs?",
+      "parentUuid": "ebdb6b69_50d39e7b",
+      "revId": "f2822e39e126c955608aaeb06c7ee004e163e858",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
