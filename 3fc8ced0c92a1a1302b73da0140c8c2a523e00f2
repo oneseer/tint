@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73a450ac_4f663603",
+        "filename": "test/types/parameters.wgsl.expected.hlsl",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-05-20T21:19:28Z",
+      "side": 1,
+      "message": "This looks stale, but I can regenerate later.",
+      "range": {
+        "startLine": 1,
+        "startChar": 26,
+        "endLine": 1,
+        "endChar": 63
+      },
+      "revId": "3fc8ced0c92a1a1302b73da0140c8c2a523e00f2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
