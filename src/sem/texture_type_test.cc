@@ -22,24 +22,16 @@ namespace {
 
 using TextureTypeTest = TestHelper;
 
-TEST_F(TextureTypeTest, IsTextureArray) {
-  EXPECT_EQ(false, IsTextureArray(ast::TextureDimension::kNone));
-  EXPECT_EQ(false, IsTextureArray(ast::TextureDimension::k1d));
-  EXPECT_EQ(false, IsTextureArray(ast::TextureDimension::k2d));
-  EXPECT_EQ(true, IsTextureArray(ast::TextureDimension::k2dArray));
-  EXPECT_EQ(false, IsTextureArray(ast::TextureDimension::k3d));
-  EXPECT_EQ(false, IsTextureArray(ast::TextureDimension::kCube));
-  EXPECT_EQ(true, IsTextureArray(ast::TextureDimension::kCubeArray));
-}
+TEST_F(TextureTypeTest, dim) {
+  // Check that the dim() query returns the right dimensionality.
 
-TEST_F(TextureTypeTest, NumCoordinateAxes) {
-  EXPECT_EQ(0, NumCoordinateAxes(ast::TextureDimension::kNone));
-  EXPECT_EQ(1, NumCoordinateAxes(ast::TextureDimension::k1d));
-  EXPECT_EQ(2, NumCoordinateAxes(ast::TextureDimension::k2d));
-  EXPECT_EQ(2, NumCoordinateAxes(ast::TextureDimension::k2dArray));
-  EXPECT_EQ(3, NumCoordinateAxes(ast::TextureDimension::k3d));
-  EXPECT_EQ(3, NumCoordinateAxes(ast::TextureDimension::kCube));
-  EXPECT_EQ(3, NumCoordinateAxes(ast::TextureDimension::kCubeArray));
+  // 2d
+  Texture t_2d(ast::TextureDimension::k2d);
+  EXPECT_EQ(ast::TextureDimension::k2d, t_2d.dim());
+
+  // Cube
+  Texture t_cube(ast::TextureDimension::kCube);
+  EXPECT_EQ(ast::TextureDimension::kCube, t_cube.dim());
 }
 
 }  // namespace
