@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d220859_1d049ac0",
+        "filename": "src/resolver/type_validation_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 650,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-05-20T21:26:12Z",
+      "side": 1,
+      "message": "This is the test I needed for my CL, as I moved the error message in the Resolver. Note that this is the only one where the Source error is on the type, rather than on the variable.",
+      "range": {
+        "startLine": 650,
+        "startChar": 32,
+        "endLine": 650,
+        "endChar": 48
+      },
+      "revId": "88767d80193ddea2a28f4112ba45e31dfb7e39e5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30cc6a40_8c94727f",
+        "filename": "src/resolver/type_validation_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 670,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-05-20T21:26:12Z",
+      "side": 1,
+      "message": "This was missing from the test, so it wasn\u0027t actualy validating the right thing.",
+      "revId": "88767d80193ddea2a28f4112ba45e31dfb7e39e5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e164eba3_8aa8fb9e",
+        "filename": "src/transform/decompose_storage_access.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-05-20T21:26:12Z",
+      "side": 1,
+      "message": "I _think_ this is right.",
+      "revId": "88767d80193ddea2a28f4112ba45e31dfb7e39e5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
