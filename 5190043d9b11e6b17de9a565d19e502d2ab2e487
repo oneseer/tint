@@ -33,6 +33,23 @@
       "message": "I have landed a recipe change, https://chromium-review.googlesource.com/c/chromium/tools/build/+/2906258, that should resolve the trying to use goma on msvc issue.",
       "revId": "5190043d9b11e6b17de9a565d19e502d2ab2e487",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05bec4a6_50c25b6e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-05-20T15:18:59Z",
+      "side": 1,
+      "message": "kokoro is flake, since this is just CQ config changes.",
+      "revId": "5190043d9b11e6b17de9a565d19e502d2ab2e487",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
