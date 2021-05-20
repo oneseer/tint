@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76fb7a2b_ab4068cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-20T17:52:05Z",
+      "side": 1,
+      "message": "Thanks. This fixes a thorny issue.\n\nAnother line of thought I had was: convert the let-declared constants to function-scope variables before hosting. Two issues with that:\n- let-constants allow pointer values. Those can be sunk by a transform before getting to HLSL\n- let-constants assigned array values.  There\u0027s no good solution in HLSL to do the bulk (re)-assignment to the variable in the loop.\n\nSince HLSL doesn\u0027t have enough of an execution model to rely on, potential duplication of the continue target is ok.",
+      "revId": "41755a0958ba50d826b29aff15fa6ce2f7d84b90",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7919f78_242592f7",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1335,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-20T17:52:05Z",
+      "side": 1,
+      "message": "WGSL has the rule whereby a continue statement can\u0027t bypass a declaration, so scoping still works.\n\nAlso, HLSL doesn\u0027t have enough of an execution model for this potential duplication to break semantics. Particularly, what partial uniformity guarantees are provided w.r.t. nonuniform subgroup operations, and potential reconvergence at the continue target.\nFor the long term, the translation to DXIL should be more assuredly semantics-preserving in this respect.",
+      "revId": "41755a0958ba50d826b29aff15fa6ce2f7d84b90",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8affd37_f05d6f4a",
+        "filename": "test/bug/tint/744.wgsl.expected.msl",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-20T17:52:05Z",
+      "side": 1,
+      "message": "This is still a miscompile.\nMSL will be updated in another CL.",
+      "revId": "41755a0958ba50d826b29aff15fa6ce2f7d84b90",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
