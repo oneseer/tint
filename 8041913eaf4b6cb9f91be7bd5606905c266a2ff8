@@ -16,6 +16,92 @@
       "message": "Last point is probably the most controversial.",
       "revId": "8041913eaf4b6cb9f91be7bd5606905c266a2ff8",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "637263c4_4b48a8e9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-20T20:15:20Z",
+      "side": 1,
+      "message": "Some comments/questions.\n\nThis also raises internationalization.  I don\u0027t know what the stance is for Chrome\u0027s error messages at this level.",
+      "revId": "8041913eaf4b6cb9f91be7bd5606905c266a2ff8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22780927_dff8587e",
+        "filename": "docs/diagnostics_guide.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-20T20:15:20Z",
+      "side": 1,
+      "message": "Is this \\ a typo?\nOh, it\u0027s done multiple times.  What does that do, functionally?",
+      "range": {
+        "startLine": 31,
+        "startChar": 67,
+        "endLine": 31,
+        "endChar": 68
+      },
+      "revId": "8041913eaf4b6cb9f91be7bd5606905c266a2ff8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92b9a3c8_c570325a",
+        "filename": "docs/diagnostics_guide.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-20T20:15:20Z",
+      "side": 1,
+      "message": "But this is a phrase the shader author can look up in the WGSL spec.\nHow do you balance this against simplicity?\n\nE.g. the LHS might be  *foo where foo is a pointer.\nAnd then the \"cannot assign to variable\" makes less sense.",
+      "range": {
+        "startLine": 99,
+        "startChar": 27,
+        "endLine": 99,
+        "endChar": 47
+      },
+      "revId": "8041913eaf4b6cb9f91be7bd5606905c266a2ff8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13525952_30c869ea",
+        "filename": "docs/diagnostics_guide.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-20T20:15:20Z",
+      "side": 1,
+      "message": "Would you say to avoid contractions?\nE.g. \"cannot\" is better than \"can\u0027t\"",
+      "range": {
+        "startLine": 105,
+        "startChar": 23,
+        "endLine": 105,
+        "endChar": 29
+      },
+      "revId": "8041913eaf4b6cb9f91be7bd5606905c266a2ff8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
