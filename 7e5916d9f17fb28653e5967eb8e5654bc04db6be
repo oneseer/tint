@@ -33,6 +33,46 @@
       "message": "thanks for CR+1, but why not CR+2? 😊",
       "revId": "7e5916d9f17fb28653e5967eb8e5654bc04db6be",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25d27868_17f9f4c1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-05-20T20:10:27Z",
+      "side": 1,
+      "message": "Thanks!\n\n+2 with question",
+      "revId": "7e5916d9f17fb28653e5967eb8e5654bc04db6be",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8538f172_bdafeff6",
+        "filename": "groups",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-05-20T20:10:27Z",
+      "side": 1,
+      "message": "I\u0027m assuming the re-ordering here has no change in behavior, and we\u0027re only removing \u0027cria:service-account-cq\u0027 ?",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 61
+      },
+      "revId": "7e5916d9f17fb28653e5967eb8e5654bc04db6be",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
