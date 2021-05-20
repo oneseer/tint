@@ -73,6 +73,30 @@
       },
       "revId": "7e5916d9f17fb28653e5967eb8e5654bc04db6be",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fd504d6_caa782eb",
+        "filename": "groups",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000005
+      },
+      "writtenOn": "2021-05-20T20:38:50Z",
+      "side": 1,
+      "message": "Yes. Re-ordering is Gerrit\u0027s auto-cleanup, done as part of UI creating this CL",
+      "parentUuid": "8538f172_bdafeff6",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 61
+      },
+      "revId": "7e5916d9f17fb28653e5967eb8e5654bc04db6be",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
