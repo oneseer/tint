@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "9406b60e_830d90f3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-05-20T21:18:01Z",
+      "side": 1,
+      "message": "\u003e convert the let-declared constants to function-scope variables before hosting.\n\nPrecisely my first solution attempt. Immediately hit both of these issues.",
+      "parentUuid": "76fb7a2b_ab4068cc",
+      "revId": "41755a0958ba50d826b29aff15fa6ce2f7d84b90",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "a7919f78_242592f7",
         "filename": "src/writer/hlsl/generator_impl.cc",
         "patchSetId": 1
@@ -31,6 +49,24 @@
       "writtenOn": "2021-05-20T17:52:05Z",
       "side": 1,
       "message": "WGSL has the rule whereby a continue statement can\u0027t bypass a declaration, so scoping still works.\n\nAlso, HLSL doesn\u0027t have enough of an execution model for this potential duplication to break semantics. Particularly, what partial uniformity guarantees are provided w.r.t. nonuniform subgroup operations, and potential reconvergence at the continue target.\nFor the long term, the translation to DXIL should be more assuredly semantics-preserving in this respect.",
+      "revId": "41755a0958ba50d826b29aff15fa6ce2f7d84b90",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d1c8c75_e3817ee2",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1335,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-05-20T21:18:01Z",
+      "side": 1,
+      "message": "Ack.",
+      "parentUuid": "a7919f78_242592f7",
       "revId": "41755a0958ba50d826b29aff15fa6ce2f7d84b90",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -48,6 +84,24 @@
       "writtenOn": "2021-05-20T17:52:05Z",
       "side": 1,
       "message": "This is still a miscompile.\nMSL will be updated in another CL.",
+      "revId": "41755a0958ba50d826b29aff15fa6ce2f7d84b90",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52f588f3_734ead47",
+        "filename": "test/bug/tint/744.wgsl.expected.msl",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-05-20T21:18:01Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f8affd37_f05d6f4a",
       "revId": "41755a0958ba50d826b29aff15fa6ce2f7d84b90",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
