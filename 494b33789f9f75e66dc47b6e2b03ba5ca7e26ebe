@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "8f282193_e5144464",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-05-21T20:42:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e6988e1_004dbdda",
+      "revId": "494b33789f9f75e66dc47b6e2b03ba5ca7e26ebe",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "d5028252_50b07a81",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
@@ -52,6 +70,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c501029d_3635cb12",
+        "filename": "src/transform/simplify.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-05-21T20:42:11Z",
+      "side": 1,
+      "message": "I actually intentionally named this Simplify, because I expect we\u0027ll want it to also do trivial constant folding and the like.",
+      "parentUuid": "c6955156_9d7af885",
+      "revId": "494b33789f9f75e66dc47b6e2b03ba5ca7e26ebe",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0a548b01_8329983d",
@@ -69,6 +105,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d25a83c_4e54aa18",
+        "filename": "src/transform/simplify_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-05-21T20:42:11Z",
+      "side": 1,
+      "message": "You\u0027re looking at one. Done all the same.",
+      "parentUuid": "0a548b01_8329983d",
+      "revId": "494b33789f9f75e66dc47b6e2b03ba5ca7e26ebe",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c68166c8_bb7167d3",
@@ -82,6 +136,24 @@
       "writtenOn": "2021-05-21T17:39:37Z",
       "side": 1,
       "message": "nit: I\u0027d like to see a case where a * survives.\ne.g. adding a case here:\n\nlet p : ptr\u003cfunction,i32\u003e \u003d \u0026v;\nlet w : i32 \u003d *p;",
+      "revId": "494b33789f9f75e66dc47b6e2b03ba5ca7e26ebe",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7ff5fbf_cfdc63f8",
+        "filename": "src/transform/simplify_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-05-21T20:42:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c68166c8_bb7167d3",
       "revId": "494b33789f9f75e66dc47b6e2b03ba5ca7e26ebe",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
