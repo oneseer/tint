@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e6988e1_004dbdda",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-21T17:39:37Z",
+      "side": 1,
+      "message": "nit:  \"peephole\"",
+      "revId": "494b33789f9f75e66dc47b6e2b03ba5ca7e26ebe",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5028252_50b07a81",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-21T17:39:37Z",
+      "side": 1,
+      "message": "LGTM with nit",
+      "revId": "494b33789f9f75e66dc47b6e2b03ba5ca7e26ebe",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6955156_9d7af885",
+        "filename": "src/transform/simplify.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-21T17:39:37Z",
+      "side": 1,
+      "message": "No request for change.  This sounds like it might grow, e.g. removing \"add 0\" kinds of things.\nIf we ever get that, I expect it would be best to name this more specifically, eg. SimplifyRefPtr",
+      "revId": "494b33789f9f75e66dc47b6e2b03ba5ca7e26ebe",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a548b01_8329983d",
+        "filename": "src/transform/simplify_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-21T17:39:37Z",
+      "side": 1,
+      "message": "It\u0027s nice to see this case where a \u0026 survives.",
+      "revId": "494b33789f9f75e66dc47b6e2b03ba5ca7e26ebe",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c68166c8_bb7167d3",
+        "filename": "src/transform/simplify_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-21T17:39:37Z",
+      "side": 1,
+      "message": "nit: I\u0027d like to see a case where a * survives.\ne.g. adding a case here:\n\nlet p : ptr\u003cfunction,i32\u003e \u003d \u0026v;\nlet w : i32 \u003d *p;",
+      "revId": "494b33789f9f75e66dc47b6e2b03ba5ca7e26ebe",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
