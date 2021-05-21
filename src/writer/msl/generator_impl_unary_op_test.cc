@@ -30,7 +30,7 @@ TEST_F(MslUnaryOpTest, AddressOf) {
   GeneratorImpl& gen = Build();
 
   ASSERT_TRUE(gen.EmitExpression(op)) << gen.error();
-  EXPECT_EQ(gen.result(), "&(expr)");
+  EXPECT_EQ(gen.result(), "(&expr)");
 }
 
 TEST_F(MslUnaryOpTest, Indirection) {
@@ -45,7 +45,7 @@ TEST_F(MslUnaryOpTest, Indirection) {
   GeneratorImpl& gen = Build();
 
   ASSERT_TRUE(gen.EmitExpression(op)) << gen.error();
-  EXPECT_EQ(gen.result(), "*(expr)");
+  EXPECT_EQ(gen.result(), "(*expr)");
 }
 
 TEST_F(MslUnaryOpTest, Not) {
@@ -56,7 +56,7 @@ TEST_F(MslUnaryOpTest, Not) {
   GeneratorImpl& gen = Build();
 
   ASSERT_TRUE(gen.EmitExpression(op)) << gen.error();
-  EXPECT_EQ(gen.result(), "!(expr)");
+  EXPECT_EQ(gen.result(), "(!expr)");
 }
 
 TEST_F(MslUnaryOpTest, Negation) {
@@ -68,7 +68,7 @@ TEST_F(MslUnaryOpTest, Negation) {
   GeneratorImpl& gen = Build();
 
   ASSERT_TRUE(gen.EmitExpression(op)) << gen.error();
-  EXPECT_EQ(gen.result(), "-(expr)");
+  EXPECT_EQ(gen.result(), "(-expr)");
 }
 
 }  // namespace
