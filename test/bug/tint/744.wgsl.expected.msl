@@ -31,7 +31,7 @@ kernel void tint_symbol(tint_symbol_2 tint_symbol_1 [[stage_in]], constant Unifo
         }
         tint_msl_is_first_1 = false;
 
-        if (!((i < dimInner))) {
+        if ((!(i < dimInner))) {
           break;
         }
         a = (i + (resultCell.x * dimInner));
