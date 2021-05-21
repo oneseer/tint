@@ -1103,52 +1103,135 @@ INSTANTIATE_TEST_SUITE_P(
                    "__vec_2__u32", AstFor("v2uint_10_20"), "modulo",
                    AstFor("v2uint_20_10")}));
 
-// Currently WGSL is missing a mapping for OpSRem
-// https://github.com/gpuweb/gpuweb/issues/702
-
 INSTANTIATE_TEST_SUITE_P(
+    // Remap SMod as if it were UMod.
+    // crbug.com/tint/834
     SpvParserTest_SMod,
-    SpvBinaryArithTest,
+    SpvBinaryArithGeneralTest,
     ::testing::Values(
         // Both int
-        BinaryData{"int", "int_30", "OpSMod", "int_40", "__i32",
-                   "ScalarConstructor[not set]{30}", "modulo",
-                   "ScalarConstructor[not set]{40}"},
+        BinaryDataGeneral{"int", "int_30", "OpSMod", "int_40",
+                          R"(__i32
+    {
+      Bitcast[not set]<__i32>{
+        Binary[not set]{
+          Bitcast[not set]<__u32>{
+            ScalarConstructor[not set]{30}
+          }
+          modulo
+          Bitcast[not set]<__u32>{
+            ScalarConstructor[not set]{40}
+          }
+        }
+      }
+    })"},
         // Both v2int
-        BinaryData{"v2int", "v2int_30_40", "OpSMod", "v2int_40_30",
-                   "__vec_2__i32", AstFor("v2int_30_40"), "modulo",
-                   AstFor("v2int_40_30")}));
+        BinaryDataGeneral{"v2int", "v2int_30_40", "OpSMod", "v2int_40_30",
+                          R"(__vec_2__i32
+    {
+      Bitcast[not set]<__vec_2__i32>{
+        Binary[not set]{
+          Bitcast[not set]<__vec_2__u32>{
+            TypeConstructor[not set]{
+              __vec_2__i32
+              ScalarConstructor[not set]{30}
+              ScalarConstructor[not set]{40}
+            }
+          }
+          modulo
+          Bitcast[not set]<__vec_2__u32>{
+            TypeConstructor[not set]{
+              __vec_2__i32
+              ScalarConstructor[not set]{40}
+              ScalarConstructor[not set]{30}
+            }
+          }
+        }
+      }
+    })"}));
 
 INSTANTIATE_TEST_SUITE_P(
     SpvParserTest_SMod_MixedSignednessOperands,
-    SpvBinaryArithTest,
+    SpvBinaryArithGeneralTest,
     ::testing::Values(
         // Mixed, returning int, second arg uint
-        BinaryData{"int", "int_30", "OpSMod", "uint_10", "__i32",
-                   "ScalarConstructor[not set]{30}", "modulo",
-                   R"(Bitcast[not set]<__i32>{
+        BinaryDataGeneral{"int", "int_30", "OpSMod", "uint_10",
+                          R"(__i32
+    {
+      Bitcast[not set]<__i32>{
+        Binary[not set]{
+          Bitcast[not set]<__u32>{
+            ScalarConstructor[not set]{30}
+          }
+          modulo
           ScalarConstructor[not set]{10u}
-        })"},
+        }
+      }
+    })"},
+
         // Mixed, returning int, first arg uint
-        BinaryData{"int", "uint_10", "OpSMod", "int_30", "__i32",
-                   R"(Bitcast[not set]<__i32>{
+        BinaryDataGeneral{"int", "uint_10", "OpSMod", "int_30",
+                          R"(__i32
+    {
+      Bitcast[not set]<__i32>{
+        Binary[not set]{
           ScalarConstructor[not set]{10u}
-        })",
-                   "modulo", "ScalarConstructor[not set]{30}"},
+          modulo
+          Bitcast[not set]<__u32>{
+            ScalarConstructor[not set]{30}
+          }
+        }
+      }
+    })"},
         // Mixed, returning v2int, first arg v2uint
-        BinaryData{"v2int", "v2uint_10_20", "OpSMod", "v2int_30_40",
-                   "__vec_2__i32", AstFor("cast_int_v2uint_10_20"), "modulo",
-                   AstFor("v2int_30_40")},
+        BinaryDataGeneral{"v2int", "v2uint_10_20", "OpSMod", "v2int_30_40",
+                          R"(__vec_2__i32
+    {
+      Bitcast[not set]<__vec_2__i32>{
+        Binary[not set]{
+          TypeConstructor[not set]{
+            __vec_2__u32
+            ScalarConstructor[not set]{10u}
+            ScalarConstructor[not set]{20u}
+          }
+          modulo
+          Bitcast[not set]<__vec_2__u32>{
+            TypeConstructor[not set]{
+              __vec_2__i32
+              ScalarConstructor[not set]{30}
+              ScalarConstructor[not set]{40}
+            }
+          }
+        }
+      }
+    })"},
         // Mixed, returning v2int, second arg v2uint
-        BinaryData{"v2int", "v2int_30_40", "OpSMod", "v2uint_10_20",
-                   "__vec_2__i32", AstFor("v2int_30_40"), "modulo",
-                   AstFor("cast_int_v2uint_10_20")}));
+        BinaryDataGeneral{"v2int", "v2int_30_40", "OpSMod", "v2uint_10_20",
+                          R"(__vec_2__i32
+    {
+      Bitcast[not set]<__vec_2__i32>{
+        Binary[not set]{
+          Bitcast[not set]<__vec_2__u32>{
+            TypeConstructor[not set]{
+              __vec_2__i32
+              ScalarConstructor[not set]{30}
+              ScalarConstructor[not set]{40}
+            }
+          }
+          modulo
+          TypeConstructor[not set]{
+            __vec_2__u32
+            ScalarConstructor[not set]{10u}
+            ScalarConstructor[not set]{20u}
+          }
+        }
+      }
+    })"}));
 
 TEST_F(SpvBinaryArithTestBasic, SMod_Scalar_UnsignedResult) {
-  // The WGSL signed modulus operator expects both operands to be signed
-  // and the result is signed as well.
-  // In this test SPIR-V demands an unsigned result, so we have to
-  // wrap the result with an as-cast.
+  // SMod is remapped to UMod.
+  // In this test SPIR-V demands an unsigned result, so there
+  // is no result cast.
   const auto assembly = Preamble() + R"(
      %100 = OpFunction %void None %voidfn
      %entry = OpLabel
@@ -1168,10 +1251,12 @@ TEST_F(SpvBinaryArithTestBasic, SMod_Scalar_UnsignedResult) {
     none
     __u32
     {
-      Bitcast[not set]<__u32>{
-        Binary[not set]{
+      Binary[not set]{
+        Bitcast[not set]<__u32>{
           ScalarConstructor[not set]{30}
-          modulo
+        }
+        modulo
+        Bitcast[not set]<__u32>{
           ScalarConstructor[not set]{40}
         }
       }
@@ -1180,10 +1265,9 @@ TEST_F(SpvBinaryArithTestBasic, SMod_Scalar_UnsignedResult) {
 }
 
 TEST_F(SpvBinaryArithTestBasic, SMod_Vector_UnsignedResult) {
-  // The WGSL signed modulus operator expects both operands to be signed
-  // and the result is signed as well.
-  // In this test SPIR-V demands an unsigned result, so we have to
-  // wrap the result with an as-cast.
+  // SMod is remapped to UMod.
+  // In this test SPIR-V demands an unsigned result, so there
+  // is no result cast.
   const auto assembly = Preamble() + R"(
      %100 = OpFunction %void None %voidfn
      %entry = OpLabel
@@ -1203,14 +1287,16 @@ TEST_F(SpvBinaryArithTestBasic, SMod_Vector_UnsignedResult) {
     none
     __vec_2__u32
     {
-      Bitcast[not set]<__vec_2__u32>{
-        Binary[not set]{
+      Binary[not set]{
+        Bitcast[not set]<__vec_2__u32>{
           TypeConstructor[not set]{
             __vec_2__i32
             ScalarConstructor[not set]{30}
             ScalarConstructor[not set]{40}
           }
-          modulo
+        }
+        modulo
+        Bitcast[not set]<__vec_2__u32>{
           TypeConstructor[not set]{
             __vec_2__i32
             ScalarConstructor[not set]{40}

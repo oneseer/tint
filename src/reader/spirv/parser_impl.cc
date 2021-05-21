@@ -96,7 +96,6 @@ bool AssumesSignedOperands(SpvOp opcode) {
     case SpvOpSNegate:
     case SpvOpSDiv:
     case SpvOpSRem:
-    case SpvOpSMod:
     case SpvOpSLessThan:
     case SpvOpSLessThanEqual:
     case SpvOpSGreaterThan:
@@ -131,6 +130,7 @@ bool AssumesUnsignedOperands(SpvOp opcode) {
   switch (opcode) {
     case SpvOpUDiv:
     case SpvOpUMod:
+    case SpvOpSMod:  // Remap OpSMod to OpUMod crbug.com/tint/834
     case SpvOpULessThan:
     case SpvOpULessThanEqual:
     case SpvOpUGreaterThan:
@@ -191,7 +191,6 @@ bool AssumesResultSignednessMatchesFirstOperand(SpvOp opcode) {
     case SpvOpBitCount:
     case SpvOpBitReverse:
     case SpvOpSDiv:
-    case SpvOpSMod:
     case SpvOpSRem:
     case SpvOpIAdd:
     case SpvOpISub:
@@ -202,6 +201,11 @@ bool AssumesResultSignednessMatchesFirstOperand(SpvOp opcode) {
     case SpvOpShiftLeftLogical:
     case SpvOpShiftRightLogical:
     case SpvOpShiftRightArithmetic:
+    // Remap OpSMod to OpUMod crbug.com/tint/834
+    // Force the result of OpSMod to be unsigned.
+    case SpvOpSMod:
+      // There is no need to add OpUMod as a case because SPIR-V requires
+      // that OpUMod's result type to be unsigned.
       return true;
     default:
       break;
