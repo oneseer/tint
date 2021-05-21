@@ -16,6 +16,24 @@
       "message": "From Kokoro:\n\n/tmp/tint-src/src/sem/texture_type_test.cc:29:11: error: variable type \u0027tint::sem::Texture\u0027 is an abstract class\n  Texture t_2d(ast::TextureDimension::k2d);\n          ^\n/tmp/tint-src/src/sem/type.h:41:23: note: unimplemented pure virtual method \u0027type_name\u0027 in \u0027Texture\u0027\n  virtual std::string type_name() const \u003d 0;\n                      ^\n\nInstead, replace something like `auto* t_2d \u003d ty.depth_texture(...)` or any other type of texture. Perhaps this should be parameterized by type of texture, etc.",
       "revId": "f8851da4e351d3d863dfcadad1e0015b73fae41b",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13f7ebdf_d940fc6a",
+        "filename": "src/sem/texture_type_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-21T18:49:59Z",
+      "side": 1,
+      "message": "Sounds good.  I was trying to go quick and dirty.  I didn\u0027t want to touch the BUILD.gn file, but then saw there was a slight gap in test coverage.",
+      "parentUuid": "bd6baed6_813d33b0",
+      "revId": "f8851da4e351d3d863dfcadad1e0015b73fae41b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
