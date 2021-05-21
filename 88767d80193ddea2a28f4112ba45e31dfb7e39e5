@@ -1,6 +1,69 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b248f5d1_7e8035bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-05-21T10:22:36Z",
+      "side": 1,
+      "message": "Great work, Antonio!",
+      "revId": "88767d80193ddea2a28f4112ba45e31dfb7e39e5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d33796d_2259ccae",
+        "filename": "src/intrinsic_table.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 522,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-05-21T10:22:36Z",
+      "side": 1,
+      "message": "nit: remove",
+      "range": {
+        "startLine": 522,
+        "startChar": 2,
+        "endLine": 522,
+        "endChar": 10
+      },
+      "revId": "88767d80193ddea2a28f4112ba45e31dfb7e39e5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1955a44_c19f1a36",
+        "filename": "src/intrinsic_table.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 533,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-05-21T10:22:36Z",
+      "side": 1,
+      "message": "nit: remove",
+      "range": {
+        "startLine": 533,
+        "startChar": 2,
+        "endLine": 533,
+        "endChar": 10
+      },
+      "revId": "88767d80193ddea2a28f4112ba45e31dfb7e39e5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3d220859_1d049ac0",
@@ -14,6 +77,30 @@
       "writtenOn": "2021-05-20T21:26:12Z",
       "side": 1,
       "message": "This is the test I needed for my CL, as I moved the error message in the Resolver. Note that this is the only one where the Source error is on the type, rather than on the variable.",
+      "range": {
+        "startLine": 650,
+        "startChar": 32,
+        "endLine": 650,
+        "endChar": 48
+      },
+      "revId": "88767d80193ddea2a28f4112ba45e31dfb7e39e5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00e005be_91416ea4",
+        "filename": "src/resolver/type_validation_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 650,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-05-21T10:22:36Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3d220859_1d049ac0",
       "range": {
         "startLine": 650,
         "startChar": 32,
@@ -41,6 +128,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "07c6f254_ba3f061a",
+        "filename": "src/resolver/type_validation_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 670,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-05-21T10:22:36Z",
+      "side": 1,
+      "message": "Nice work!",
+      "parentUuid": "30cc6a40_8c94727f",
+      "revId": "88767d80193ddea2a28f4112ba45e31dfb7e39e5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e164eba3_8aa8fb9e",
@@ -54,6 +159,24 @@
       "writtenOn": "2021-05-20T21:26:12Z",
       "side": 1,
       "message": "I _think_ this is right.",
+      "revId": "88767d80193ddea2a28f4112ba45e31dfb7e39e5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a59df304_1ce15056",
+        "filename": "src/transform/decompose_storage_access.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-05-21T10:22:36Z",
+      "side": 1,
+      "message": "Storage buffer require an access control - correct.\nWe also need access control for storage textures.",
+      "parentUuid": "e164eba3_8aa8fb9e",
       "revId": "88767d80193ddea2a28f4112ba45e31dfb7e39e5",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
