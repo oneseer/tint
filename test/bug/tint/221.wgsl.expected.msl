@@ -1,11 +1,14 @@
-SKIP: crbug.com/tint/833 loop emission is broken
+SKIP: FAILED
 
 #include <metal_stdlib>
 
 using namespace metal;
+struct tint_array_wrapper_0 {
+  uint array[50];
+};
 struct Buf {
   /* 0x0000 */ uint count;
-  /* 0x0004 */ uint data[50];
+  /* 0x0004 */ tint_array_wrapper_0 data;
 };
 
 kernel void tint_symbol(device Buf& b [[buffer(0)]]) {
@@ -23,7 +26,7 @@ kernel void tint_symbol(device Buf& b [[buffer(0)]]) {
       if ((i >= b.count)) {
         break;
       }
-      p = &(b.data[i]);
+      p = &(b.data.array[i]);
       if (((i % 2u) == 0u)) {
         continue;
       }
