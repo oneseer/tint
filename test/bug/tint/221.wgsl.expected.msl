@@ -13,7 +13,7 @@ kernel void tint_symbol(const device Buf& b [[buffer(0)]]) {
     device uint* const p;
     for(;;) {
       if (!tint_msl_is_first_1) {
-        *(p) = (*(p) * 2u);
+        (*p) = ((*p) * 2u);
         i = (i + 1u);
       }
       tint_msl_is_first_1 = false;
@@ -21,11 +21,11 @@ kernel void tint_symbol(const device Buf& b [[buffer(0)]]) {
       if ((i >= b.count)) {
         break;
       }
-      p = &(b.data[i]);
+      p = (&b.data[i]);
       if (((i % 2u) == 0u)) {
         continue;
       }
-      *(p) = 0u;
+      (*p) = 0u;
     }
   }
   return;
