@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e80d9a9_77100356",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-05-21T11:43:46Z",
+      "side": 1,
+      "message": "+2, but please fix GCC error",
+      "revId": "9d1c9547fa9327550aee9ca3513fc8334fbf1319",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9cc8f488_ef16095c",
+        "filename": "src/reader/spirv/function.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5481,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-05-21T11:43:46Z",
+      "side": 1,
+      "message": "gcc error: Unused parameter",
+      "range": {
+        "startLine": 5481,
+        "startChar": 20,
+        "endLine": 5481,
+        "endChar": 30
+      },
+      "revId": "9d1c9547fa9327550aee9ca3513fc8334fbf1319",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
