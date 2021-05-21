@@ -22,6 +22,30 @@
       },
       "revId": "1adf96f00f4fbb07a56bc70a2cad52c4b22b299c",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "686105a6_28e1e325",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-05-21T14:55:20Z",
+      "side": 1,
+      "message": "It looks just like the description says - it prints the WGSL of the program above the error message. 😄\nNothing fancy - just a plain old WGSL printout.",
+      "parentUuid": "0828a6b6_94b08b52",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 37
+      },
+      "revId": "1adf96f00f4fbb07a56bc70a2cad52c4b22b299c",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
