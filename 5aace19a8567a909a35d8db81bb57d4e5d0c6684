@@ -39,6 +39,30 @@
       },
       "revId": "5aace19a8567a909a35d8db81bb57d4e5d0c6684",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12fbc444_741259fd",
+        "filename": "tools/src/cmd/test-runner/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-05-21T17:59:51Z",
+      "side": 1,
+      "message": "You have to put an upper bound on the channel, otherwise it becomes blocking.\n*shrug* I have 128 threads, this is twice that.",
+      "parentUuid": "8a35cd8b_00613cfa",
+      "range": {
+        "startLine": 151,
+        "startChar": 24,
+        "endLine": 151,
+        "endChar": 27
+      },
+      "revId": "5aace19a8567a909a35d8db81bb57d4e5d0c6684",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
