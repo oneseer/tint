@@ -25,9 +25,9 @@ kernel void tint_symbol() {
   float const arr_let[4] = {};
   S struct_var = {};
   S const struct_let = {};
-  thread float* const ptr_f32 = &(f32_var);
-  thread float4* const ptr_vec = &(v4f32_var);
-  thread float (*const ptr_arr)[4] = &(arr_var);
+  thread float* const ptr_f32 = (&f32_var);
+  thread float4* const ptr_vec = (&v4f32_var);
+  thread float (*const ptr_arr)[4] = (&arr_var);
   return;
 }
 
