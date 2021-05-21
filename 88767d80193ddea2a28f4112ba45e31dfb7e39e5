@@ -18,6 +18,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8245713_9c3a4bf6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-05-21T13:59:44Z",
+      "side": 1,
+      "message": "Thank you!",
+      "parentUuid": "b248f5d1_7e8035bd",
+      "revId": "88767d80193ddea2a28f4112ba45e31dfb7e39e5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6d33796d_2259ccae",
@@ -41,6 +59,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bf90445_56981bf4",
+        "filename": "src/intrinsic_table.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 522,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-05-21T13:59:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d33796d_2259ccae",
+      "range": {
+        "startLine": 522,
+        "startChar": 2,
+        "endLine": 522,
+        "endChar": 10
+      },
+      "revId": "88767d80193ddea2a28f4112ba45e31dfb7e39e5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e1955a44_c19f1a36",
@@ -54,6 +96,30 @@
       "writtenOn": "2021-05-21T10:22:36Z",
       "side": 1,
       "message": "nit: remove",
+      "range": {
+        "startLine": 533,
+        "startChar": 2,
+        "endLine": 533,
+        "endChar": 10
+      },
+      "revId": "88767d80193ddea2a28f4112ba45e31dfb7e39e5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ad2fff4_1a2ff88b",
+        "filename": "src/intrinsic_table.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 533,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-05-21T13:59:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1955a44_c19f1a36",
       "range": {
         "startLine": 533,
         "startChar": 2,
@@ -177,6 +243,24 @@
       "side": 1,
       "message": "Storage buffer require an access control - correct.\nWe also need access control for storage textures.",
       "parentUuid": "e164eba3_8aa8fb9e",
+      "revId": "88767d80193ddea2a28f4112ba45e31dfb7e39e5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fa97e60_b3614bce",
+        "filename": "src/transform/decompose_storage_access.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-05-21T13:59:44Z",
+      "side": 1,
+      "message": "What I meant by this comment was that I think this is sufficient for this transform to work. Before I removed sem::AccessControl, the call to CreateASTTypeFor() would pass in a sem::AccessControl*, and get back an ast::AccessControl*. For my initial CL to remove sem::AccessControl, I added this function, MaybeCreateASTAccessControl, that would look at whether the variable has a valid Access field. For this CL, I\u0027m instead looking at whether the variable\u0027s StorageClass is kStorage, which I think is sufficient because this transform deals with storage access only.",
+      "parentUuid": "a59df304_1ce15056",
       "revId": "88767d80193ddea2a28f4112ba45e31dfb7e39e5",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
