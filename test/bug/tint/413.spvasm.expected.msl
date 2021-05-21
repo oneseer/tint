@@ -1,0 +1,15 @@
+#include <metal_stdlib>
+
+using namespace metal;
+kernel void tint_symbol() {
+  uint4 srcValue = 0u;
+  uint4 const x_18 = Src.read(int2(0, 0));
+  srcValue = x_18;
+  thread uint* const x_21 = &(srcValue.x);
+  uint const x_22 = *(x_21);
+  *(x_21) = (x_22 + as_type<uint>(1));
+  uint4 const x_27 = srcValue;
+  Dst.write(x_27, int2(0, 0));
+  return;
+}
+
