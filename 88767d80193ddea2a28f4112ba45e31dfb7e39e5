@@ -263,6 +263,24 @@
       "parentUuid": "a59df304_1ce15056",
       "revId": "88767d80193ddea2a28f4112ba45e31dfb7e39e5",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fe779a0_02bf1e79",
+        "filename": "src/transform/decompose_storage_access.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-05-21T14:05:54Z",
+      "side": 1,
+      "message": "Ah, right. Yes, I thought this was more general purpose than it actually is (i.e. it doesn\u0027t have to handle storage textures). LGTM.",
+      "parentUuid": "4fa97e60_b3614bce",
+      "revId": "88767d80193ddea2a28f4112ba45e31dfb7e39e5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
