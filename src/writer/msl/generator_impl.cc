@@ -2167,6 +2167,7 @@ bool GeneratorImpl::EmitStructType(const sem::Struct* str) {
 }
 
 bool GeneratorImpl::EmitUnaryOp(ast::UnaryOpExpression* expr) {
+  out_ << "(";
   switch (expr->op()) {
     case ast::UnaryOp::kAddressOf:
       out_ << "&";
@@ -2181,7 +2182,6 @@ bool GeneratorImpl::EmitUnaryOp(ast::UnaryOpExpression* expr) {
       out_ << "-";
       break;
   }
-  out_ << "(";
 
   if (!EmitExpression(expr->expr())) {
     return false;
