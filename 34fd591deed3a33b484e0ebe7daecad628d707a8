@@ -16,6 +16,69 @@
       "message": "PTAL, I have landed the manual version of these configs and confirmed that they are working on the CQ, so this is ready to be reviewed and land.",
       "revId": "34fd591deed3a33b484e0ebe7daecad628d707a8",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44f6bf40_4bb18e0f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-05-21T10:17:27Z",
+      "side": 1,
+      "message": "LGTM. I\u0027ve removed the auto submit as I\u0027d rather not have this land while you\u0027re OOO.",
+      "revId": "34fd591deed3a33b484e0ebe7daecad628d707a8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32239065_1b255167",
+        "filename": "infra/config/global/main.star",
+        "patchSetId": 8
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-05-21T10:17:27Z",
+      "side": 1,
+      "message": "nit: builders",
+      "range": {
+        "startLine": 8,
+        "startChar": 55,
+        "endLine": 8,
+        "endChar": 62
+      },
+      "revId": "34fd591deed3a33b484e0ebe7daecad628d707a8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e65f72c5_5763104a",
+        "filename": "infra/config/global/main.star",
+        "patchSetId": 8
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-05-21T10:17:27Z",
+      "side": 1,
+      "message": "nit: toolchains are",
+      "range": {
+        "startLine": 159,
+        "startChar": 56,
+        "endLine": 159,
+        "endChar": 68
+      },
+      "revId": "34fd591deed3a33b484e0ebe7daecad628d707a8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
