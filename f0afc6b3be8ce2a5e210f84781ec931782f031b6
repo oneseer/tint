@@ -1,0 +1,187 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "644448c2_a4003d0d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-05-22T13:32:25Z",
+      "side": 1,
+      "message": "Very smart. A couple of requests for a few more tests, and a few nits.",
+      "revId": "f0afc6b3be8ce2a5e210f84781ec931782f031b6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e85636a_118b77de",
+        "filename": "src/transform/msl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-05-22T13:32:25Z",
+      "side": 1,
+      "message": "nit: Maybe promote this to a standalone transform that we can just add to the manager?",
+      "range": {
+        "startLine": 48,
+        "startChar": 2,
+        "endLine": 48,
+        "endChar": 36
+      },
+      "revId": "f0afc6b3be8ce2a5e210f84781ec931782f031b6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "387bc80a_c9386b58",
+        "filename": "src/transform/msl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-05-22T13:32:25Z",
+      "side": 1,
+      "message": "[no action needed, but might simplify the code]\n\nI had actually began writing a transform very similar to this for the HLSL backend, before I realized that you can use `static` in HLSL to form a private module-scope variable. I kept it around as I strongly suspected we\u0027d need something similar in the future.\nhttps://dawn-review.googlesource.com/c/tint/+/51370\n\nThis made use of a new CloneContext::InsertFront() method, which I think could simplify your code in a few places:\nhttps://dawn-review.googlesource.com/c/tint/+/51369",
+      "revId": "f0afc6b3be8ce2a5e210f84781ec931782f031b6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28752988_641e8d38",
+        "filename": "src/transform/msl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-05-22T13:32:25Z",
+      "side": 1,
+      "message": "transitively reference\n\nIt took me way to long to remember that ReferencedModuleVariables() returns all the direct and transitive call references.",
+      "range": {
+        "startLine": 96,
+        "startChar": 36,
+        "endLine": 96,
+        "endChar": 45
+      },
+      "revId": "f0afc6b3be8ce2a5e210f84781ec931782f031b6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e972bc11_610d6d3b",
+        "filename": "src/transform/msl_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-05-22T13:32:25Z",
+      "side": 1,
+      "message": "I don\u0027t see a MSL-validated test that makes use of private and workgroup variables in non-entry point functions (like this transform test). Please can we have one?",
+      "range": {
+        "startLine": 52,
+        "startChar": 16,
+        "endLine": 52,
+        "endChar": 64
+      },
+      "revId": "f0afc6b3be8ce2a5e210f84781ec931782f031b6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf3b5f7f_0eaa9c17",
+        "filename": "src/transform/msl_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-05-22T13:32:25Z",
+      "side": 1,
+      "message": "Please can you add another call to a function that doesn\u0027t use these private / workgroup variables to demonstrate that they\u0027re injected into functions only if used? This is similar to HandlePrivateAndWorkgroupVariables_UnusedVariables, but shows that this detects more than whole-entry-point used / not-used.",
+      "revId": "f0afc6b3be8ce2a5e210f84781ec931782f031b6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be903589_a4da9d76",
+        "filename": "src/writer/msl/generator_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-05-22T13:32:25Z",
+      "side": 1,
+      "message": "Maybe add to the ICE that this should have been handled by the Msl sanitizer transform. You have this as a comment, but is one less step for someone to figure out what\u0027s gone wrong when writing a test that calls Build() instead of SanitizeAndBuild()",
+      "range": {
+        "startLine": 113,
+        "startChar": 18,
+        "endLine": 113,
+        "endChar": 65
+      },
+      "revId": "f0afc6b3be8ce2a5e210f84781ec931782f031b6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0c3be13_7d814a0e",
+        "filename": "src/writer/msl/generator_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2203,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-05-22T13:32:25Z",
+      "side": 1,
+      "message": "nit: I\u0027d check for InternalDecoration. These should be generally ignored by things that don\u0027t care about them.",
+      "range": {
+        "startLine": 2203,
+        "startChar": 23,
+        "endLine": 2203,
+        "endChar": 50
+      },
+      "revId": "f0afc6b3be8ce2a5e210f84781ec931782f031b6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "120d737b_b9e622e8",
+        "filename": "test/types/module_scope_declarations.wgsl",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-05-22T13:32:25Z",
+      "side": 1,
+      "message": "Please can we have another copy of this test with the initializers preserved?",
+      "revId": "f0afc6b3be8ce2a5e210f84781ec931782f031b6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
