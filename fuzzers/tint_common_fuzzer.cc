@@ -20,8 +20,7 @@
 #include <utility>
 #include <vector>
 
-#include "src/ast/module.h"
-#include "src/program.h"
+#include "tint/tint.h"
 
 namespace tint {
 namespace fuzzers {
