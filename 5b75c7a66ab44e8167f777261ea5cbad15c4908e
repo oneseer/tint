@@ -1,0 +1,344 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d95629b4_ff899415",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002631
+      },
+      "writtenOn": "2021-05-25T10:01:18Z",
+      "side": 1,
+      "message": "This looks great!\n\nHere is some initial feedback - I didn\u0027t yet get to some of the more boilerplate files.\n\nFor the copyright headers, tint seems to use the \"// Copyright 2021 The Tint Authors.\" approach, so I suggest you do that and add yourself to the authors file, if the Google team are happy with that.\n\nFor comments on classes and methods, the rest of the code base uses a specific style (not sure what it comes from) and I guess we should do the same.",
+      "revId": "5b75c7a66ab44e8167f777261ea5cbad15c4908e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45620e0c_24203ae8",
+        "filename": "fuzzers/tint_ast_fuzzer/fuzzer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1002631
+      },
+      "writtenOn": "2021-05-25T10:01:18Z",
+      "side": 1,
+      "message": "Am I correct that you\u0027ve not yet implemented the thing of having a way of keeping track of things we mutated previously - i.e., fuzzing sessions? So right now `mutator_state.has_mutation_sequence()` will always return false?\n\nIf we leave it this way for the initial CL that\u0027s fine, but I would add a comment.",
+      "revId": "5b75c7a66ab44e8167f777261ea5cbad15c4908e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "598f34a2_a9f29c16",
+        "filename": "fuzzers/tint_ast_fuzzer/fuzzer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1002631
+      },
+      "writtenOn": "2021-05-25T10:01:18Z",
+      "side": 1,
+      "message": "We should test other output formats. How do the other tint fuzzers account for this in their `LLVMFuzzerTestOneInput` function?",
+      "revId": "5b75c7a66ab44e8167f777261ea5cbad15c4908e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c955e722_c949d4f9",
+        "filename": "fuzzers/tint_ast_fuzzer/mt_rng.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1002631
+      },
+      "writtenOn": "2021-05-25T10:01:18Z",
+      "side": 1,
+      "message": "Should probably include \u003ccassert\u003e for assert.\n\nI\u0027ve gotten quite into \"include what you use\" these days, but without tool support its pretty hard to get it right.",
+      "revId": "5b75c7a66ab44e8167f777261ea5cbad15c4908e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ef80870_f48a7746",
+        "filename": "fuzzers/tint_ast_fuzzer/mutation.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1002631
+      },
+      "writtenOn": "2021-05-25T10:01:18Z",
+      "side": 1,
+      "message": "Include \u003ccassert\u003e",
+      "revId": "5b75c7a66ab44e8167f777261ea5cbad15c4908e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b38b0675_2a021fdb",
+        "filename": "fuzzers/tint_ast_fuzzer/mutation.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1002631
+      },
+      "writtenOn": "2021-05-25T10:01:18Z",
+      "side": 1,
+      "message": "I think it\u0027s quite important to comment this class to explain the point of the IsApplicable and Apply methods.",
+      "revId": "5b75c7a66ab44e8167f777261ea5cbad15c4908e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd9ab6b2_e653b236",
+        "filename": "fuzzers/tint_ast_fuzzer/mutation.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1002631
+      },
+      "writtenOn": "2021-05-25T10:01:18Z",
+      "side": 1,
+      "message": "Does having `MutationList` appear outside the class fit with what the tint codebase does elsewhere? Fine if so.",
+      "revId": "5b75c7a66ab44e8167f777261ea5cbad15c4908e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c7d5e55_4b33726b",
+        "filename": "fuzzers/tint_ast_fuzzer/mutation_finder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1002631
+      },
+      "writtenOn": "2021-05-25T10:01:18Z",
+      "side": 1,
+      "message": "I think comments would be good here.",
+      "revId": "5b75c7a66ab44e8167f777261ea5cbad15c4908e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "088cd5e9_b09e572b",
+        "filename": "fuzzers/tint_ast_fuzzer/mutation_finder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1002631
+      },
+      "writtenOn": "2021-05-25T10:01:18Z",
+      "side": 1,
+      "message": "I suppose it *doesn\u0027t* make sense to combine NodeIdMap and ProbabilityContext into some kind of overall context because we need node id maps when we replay transformations. (I.e., this is good.)",
+      "revId": "5b75c7a66ab44e8167f777261ea5cbad15c4908e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5297f7a4_00d08346",
+        "filename": "fuzzers/tint_ast_fuzzer/mutation_finders/replace_identifiers.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1002631
+      },
+      "writtenOn": "2021-05-25T10:01:18Z",
+      "side": 1,
+      "message": "I think the way you\u0027ve done this is fine, but I just want to remark that if finding mutations is a randomized process that means that if we use mutation finders for test case reduction then test case reduction will be a randomized process.\n\nHowever, the alternative - to add all possible ways the mutation could be done - would scale poorly in this example, and would be totally infeasible in even larger examples.",
+      "revId": "5b75c7a66ab44e8167f777261ea5cbad15c4908e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60020da5_583b12ea",
+        "filename": "fuzzers/tint_ast_fuzzer/mutation_finders/replace_identifiers.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1002631
+      },
+      "writtenOn": "2021-05-25T10:01:18Z",
+      "side": 1,
+      "message": "Top-level comment for class.",
+      "revId": "5b75c7a66ab44e8167f777261ea5cbad15c4908e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cba2f95_ea2c60f3",
+        "filename": "fuzzers/tint_ast_fuzzer/mutations/replace_identifier.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1002631
+      },
+      "writtenOn": "2021-05-25T10:01:18Z",
+      "side": 1,
+      "message": "Should we use IdentifierExpression rather than Expression here, or are there some cases where a varaible usage will not be an IdentifierExpression?",
+      "revId": "5b75c7a66ab44e8167f777261ea5cbad15c4908e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2d434b6_dd7e2e5a",
+        "filename": "fuzzers/tint_ast_fuzzer/mutations/replace_identifier.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1002631
+      },
+      "writtenOn": "2021-05-25T10:01:18Z",
+      "side": 1,
+      "message": "Perhaps this relates to my comment about IdentifierExpression, not sure.",
+      "revId": "5b75c7a66ab44e8167f777261ea5cbad15c4908e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69d16efa_7eb35b86",
+        "filename": "fuzzers/tint_ast_fuzzer/mutations/replace_identifier.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1002631
+      },
+      "writtenOn": "2021-05-25T10:01:18Z",
+      "side": 1,
+      "message": "I\u0027m unsure whether this should be an assertion or a condition. Could there be a case where, at fuzz time, the original and its replacement are different, but such that this was due to transformations having been previously applied, whereas at reduce time those earlier transformations might be gone such that these are the same? I guess keep it as an assertion and we\u0027ll find out.",
+      "revId": "5b75c7a66ab44e8167f777261ea5cbad15c4908e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8600b2b7_72ad5e82",
+        "filename": "fuzzers/tint_ast_fuzzer/mutations/replace_identifier.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1002631
+      },
+      "writtenOn": "2021-05-25T10:01:18Z",
+      "side": 1,
+      "message": "Is there a good reason for this? Worth opening an issue so that we make support broader? We don\u0027t want too many issues (I think we went overkill on that with spirv-fuzz), but this seems like an important one.",
+      "revId": "5b75c7a66ab44e8167f777261ea5cbad15c4908e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c065289d_3701d329",
+        "filename": "fuzzers/tint_ast_fuzzer/mutations/replace_identifier.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1002631
+      },
+      "writtenOn": "2021-05-25T10:01:18Z",
+      "side": 1,
+      "message": "I don\u0027t know about pipeline constants - let\u0027s discuss.",
+      "revId": "5b75c7a66ab44e8167f777261ea5cbad15c4908e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c046a20_84bc31af",
+        "filename": "fuzzers/tint_ast_fuzzer/mutations/replace_identifier.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1002631
+      },
+      "writtenOn": "2021-05-25T10:01:18Z",
+      "side": 1,
+      "message": "I think we should do what we did in spirv-fuzz and comment IsApplicable and Apply carefully. I know those comments can require some maintenance, but I think they make it easier for others to get into the code.",
+      "revId": "5b75c7a66ab44e8167f777261ea5cbad15c4908e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f15b7e2d_2d41f2f2",
+        "filename": "fuzzers/tint_ast_fuzzer/mutator.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1002631
+      },
+      "writtenOn": "2021-05-25T10:01:18Z",
+      "side": 1,
+      "message": "Top-level comment",
+      "revId": "5b75c7a66ab44e8167f777261ea5cbad15c4908e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb30f273_74754e8e",
+        "filename": "fuzzers/tint_ast_fuzzer/protobufs/tint_ast_fuzzer.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1002631
+      },
+      "writtenOn": "2021-05-25T10:01:18Z",
+      "side": 1,
+      "message": "Is this the original program, or the program after some number of mutations have been applied? It would be good to have a comment to explain.\n\nI suppose it makes more sense for it to be the original program, as then the mutation sequence could be replayed.",
+      "revId": "5b75c7a66ab44e8167f777261ea5cbad15c4908e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ec4e206_d0dcd5b9",
+        "filename": "fuzzers/tint_ast_fuzzer/protobufs/tint_ast_fuzzer.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1002631
+      },
+      "writtenOn": "2021-05-25T10:01:18Z",
+      "side": 1,
+      "message": "I would add a brief comment for this field.",
+      "revId": "5b75c7a66ab44e8167f777261ea5cbad15c4908e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
