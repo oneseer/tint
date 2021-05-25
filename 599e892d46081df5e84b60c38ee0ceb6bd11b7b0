@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb33e8c5_642b50fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-25T22:40:37Z",
+      "side": 1,
+      "message": "There\u0027s an interesting wrinkle:  std::hexfloat does not print the actual bits for infinity or NaN, but that\u0027s one of the key reasons I wanted it.\nFor those cases, I\u0027ve replicated the results that the SPIRV-Tools hex-float-printer produces.",
+      "revId": "599e892d46081df5e84b60c38ee0ceb6bd11b7b0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
