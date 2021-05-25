@@ -599,6 +599,7 @@ libtint_source_set("libtint_sem_src") {
     "sem/expression.cc",
     "sem/function.cc",
     "sem/info.cc",
+    "sem/intrinsic_type.cc",
     "sem/intrinsic.cc",
     "sem/member_accessor_expression.cc",
     "sem/node.cc",

@@ -35,24 +35,18 @@ class IntrinsicTable {
   /// Destructor
   virtual ~IntrinsicTable();
 
-  /// Result is returned by Lookup
-  struct Result {
-    /// The intrinsic, if the lookup succeeded, otherwise nullptr
-    sem::Intrinsic* intrinsic;
-    /// Diagnostic messages
-    diag::List diagnostics;
-  };
-
-  /// Lookup looks for the intrinsic overload with the given signature.
+  /// Lookup looks for the intrinsic overload with the given signature, raising
+  /// an error diagnostic if the intrinsic was not found.
   /// @param builder the program builder
   /// @param type the intrinsic type
   /// @param args the argument types passed to the intrinsic function
   /// @param source the source of the intrinsic call
   /// @return the semantic intrinsic if found, otherwise nullptr
-  virtual Result Lookup(ProgramBuilder& builder,
-                        sem::IntrinsicType type,
-                        const std::vector<const sem::Type*>& args,
-                        const Source& source) const = 0;
+  virtual const sem::Intrinsic* Lookup(
+      ProgramBuilder& builder,
+      sem::IntrinsicType type,
+      const std::vector<const sem::Type*>& args,
+      const Source& source) const = 0;
 };
 
 }  // namespace tint

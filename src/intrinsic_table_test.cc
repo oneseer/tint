@@ -40,18 +40,18 @@ class IntrinsicTableTest : public testing::Test, public ProgramBuilder {
 TEST_F(IntrinsicTableTest, MatchF32) {
   auto* f32 = create<sem::F32>();
   auto result = table->Lookup(*this, IntrinsicType::kCos, {f32}, Source{});
-  ASSERT_NE(result.intrinsic, nullptr);
-  ASSERT_EQ(result.diagnostics.str(), "");
-  EXPECT_THAT(result.intrinsic->Type(), IntrinsicType::kCos);
-  EXPECT_THAT(result.intrinsic->ReturnType(), f32);
-  EXPECT_THAT(result.intrinsic->Parameters(), ElementsAre(Parameter{f32}));
+  ASSERT_NE(result, nullptr);
+  ASSERT_EQ(Diagnostics().str(), "");
+  EXPECT_THAT(result->Type(), IntrinsicType::kCos);
+  EXPECT_THAT(result->ReturnType(), f32);
+  EXPECT_THAT(result->Parameters(), ElementsAre(Parameter{f32}));
 }
 
 TEST_F(IntrinsicTableTest, MismatchF32) {
   auto* i32 = create<sem::I32>();
   auto result = table->Lookup(*this, IntrinsicType::kCos, {i32}, Source{});
-  ASSERT_EQ(result.intrinsic, nullptr);
-  ASSERT_THAT(result.diagnostics.str(), HasSubstr("no matching call"));
+  ASSERT_EQ(result, nullptr);
+  ASSERT_THAT(Diagnostics().str(), HasSubstr("no matching call"));
 }
 
 TEST_F(IntrinsicTableTest, MatchU32) {
@@ -60,19 +60,19 @@ TEST_F(IntrinsicTableTest, MatchU32) {
   auto* vec2_f32 = create<sem::Vector>(f32, 2);
   auto result =
       table->Lookup(*this, IntrinsicType::kUnpack2x16Float, {u32}, Source{});
-  ASSERT_NE(result.intrinsic, nullptr);
-  ASSERT_EQ(result.diagnostics.str(), "");
-  EXPECT_THAT(result.intrinsic->Type(), IntrinsicType::kUnpack2x16Float);
-  EXPECT_THAT(result.intrinsic->ReturnType(), vec2_f32);
-  EXPECT_THAT(result.intrinsic->Parameters(), ElementsAre(Parameter{u32}));
+  ASSERT_NE(result, nullptr);
+  ASSERT_EQ(Diagnostics().str(), "");
+  EXPECT_THAT(result->Type(), IntrinsicType::kUnpack2x16Float);
+  EXPECT_THAT(result->ReturnType(), vec2_f32);
+  EXPECT_THAT(result->Parameters(), ElementsAre(Parameter{u32}));
 }
 
 TEST_F(IntrinsicTableTest, MismatchU32) {
   auto* f32 = create<sem::F32>();
   auto result =
       table->Lookup(*this, IntrinsicType::kUnpack2x16Float, {f32}, Source{});
-  ASSERT_EQ(result.intrinsic, nullptr);
-  ASSERT_THAT(result.diagnostics.str(), HasSubstr("no matching call"));
+  ASSERT_EQ(result, nullptr);
+  ASSERT_THAT(Diagnostics().str(), HasSubstr("no matching call"));
 }
 
 TEST_F(IntrinsicTableTest, MatchI32) {
@@ -82,11 +82,11 @@ TEST_F(IntrinsicTableTest, MatchI32) {
   auto* tex = create<sem::SampledTexture>(ast::TextureDimension::k1d, f32);
   auto result = table->Lookup(*this, IntrinsicType::kTextureLoad,
                               {tex, i32, i32}, Source{});
-  ASSERT_NE(result.intrinsic, nullptr);
-  ASSERT_EQ(result.diagnostics.str(), "");
-  EXPECT_THAT(result.intrinsic->Type(), IntrinsicType::kTextureLoad);
-  EXPECT_THAT(result.intrinsic->ReturnType(), vec4_f32);
-  EXPECT_THAT(result.intrinsic->Parameters(),
+  ASSERT_NE(result, nullptr);
+  ASSERT_EQ(Diagnostics().str(), "");
+  EXPECT_THAT(result->Type(), IntrinsicType::kTextureLoad);
+  EXPECT_THAT(result->ReturnType(), vec4_f32);
+  EXPECT_THAT(result->Parameters(),
               ElementsAre(Parameter{tex, Parameter::Usage::kTexture},
                           Parameter{i32, Parameter::Usage::kCoords},
                           Parameter{i32, Parameter::Usage::kLevel}));
@@ -97,49 +97,49 @@ TEST_F(IntrinsicTableTest, MismatchI32) {
   auto* tex = create<sem::SampledTexture>(ast::TextureDimension::k1d, f32);
   auto result =
       table->Lookup(*this, IntrinsicType::kTextureLoad, {tex, f32}, Source{});
-  ASSERT_EQ(result.intrinsic, nullptr);
-  ASSERT_THAT(result.diagnostics.str(), HasSubstr("no matching call"));
+  ASSERT_EQ(result, nullptr);
+  ASSERT_THAT(Diagnostics().str(), HasSubstr("no matching call"));
 }
 
 TEST_F(IntrinsicTableTest, MatchIU32AsI32) {
   auto* i32 = create<sem::I32>();
   auto result =
       table->Lookup(*this, IntrinsicType::kCountOneBits, {i32}, Source{});
-  ASSERT_NE(result.intrinsic, nullptr);
-  ASSERT_EQ(result.diagnostics.str(), "");
-  EXPECT_THAT(result.intrinsic->Type(), IntrinsicType::kCountOneBits);
-  EXPECT_THAT(result.intrinsic->ReturnType(), i32);
-  EXPECT_THAT(result.intrinsic->Parameters(), ElementsAre(Parameter{i32}));
+  ASSERT_NE(result, nullptr);
+  ASSERT_EQ(Diagnostics().str(), "");
+  EXPECT_THAT(result->Type(), IntrinsicType::kCountOneBits);
+  EXPECT_THAT(result->ReturnType(), i32);
+  EXPECT_THAT(result->Parameters(), ElementsAre(Parameter{i32}));
 }
 
 TEST_F(IntrinsicTableTest, MatchIU32AsU32) {
   auto* u32 = create<sem::U32>();
   auto result =
       table->Lookup(*this, IntrinsicType::kCountOneBits, {u32}, Source{});
-  ASSERT_NE(result.intrinsic, nullptr);
-  ASSERT_EQ(result.diagnostics.str(), "");
-  EXPECT_THAT(result.intrinsic->Type(), IntrinsicType::kCountOneBits);
-  EXPECT_THAT(result.intrinsic->ReturnType(), u32);
-  EXPECT_THAT(result.intrinsic->Parameters(), ElementsAre(Parameter{u32}));
+  ASSERT_NE(result, nullptr);
+  ASSERT_EQ(Diagnostics().str(), "");
+  EXPECT_THAT(result->Type(), IntrinsicType::kCountOneBits);
+  EXPECT_THAT(result->ReturnType(), u32);
+  EXPECT_THAT(result->Parameters(), ElementsAre(Parameter{u32}));
 }
 
 TEST_F(IntrinsicTableTest, MismatchIU32) {
   auto* f32 = create<sem::F32>();
   auto result =
       table->Lookup(*this, IntrinsicType::kCountOneBits, {f32}, Source{});
-  ASSERT_EQ(result.intrinsic, nullptr);
-  ASSERT_THAT(result.diagnostics.str(), HasSubstr("no matching call"));
+  ASSERT_EQ(result, nullptr);
+  ASSERT_THAT(Diagnostics().str(), HasSubstr("no matching call"));
 }
 
 TEST_F(IntrinsicTableTest, MatchFIU32AsI32) {
   auto* i32 = create<sem::I32>();
   auto result =
       table->Lookup(*this, IntrinsicType::kClamp, {i32, i32, i32}, Source{});
-  ASSERT_NE(result.intrinsic, nullptr);
-  ASSERT_EQ(result.diagnostics.str(), "");
-  EXPECT_THAT(result.intrinsic->Type(), IntrinsicType::kClamp);
-  EXPECT_THAT(result.intrinsic->ReturnType(), i32);
-  EXPECT_THAT(result.intrinsic->Parameters(),
+  ASSERT_NE(result, nullptr);
+  ASSERT_EQ(Diagnostics().str(), "");
+  EXPECT_THAT(result->Type(), IntrinsicType::kClamp);
+  EXPECT_THAT(result->ReturnType(), i32);
+  EXPECT_THAT(result->Parameters(),
               ElementsAre(Parameter{i32}, Parameter{i32}, Parameter{i32}));
 }
 
@@ -147,11 +147,11 @@ TEST_F(IntrinsicTableTest, MatchFIU32AsU32) {
   auto* u32 = create<sem::U32>();
   auto result =
       table->Lookup(*this, IntrinsicType::kClamp, {u32, u32, u32}, Source{});
-  ASSERT_NE(result.intrinsic, nullptr);
-  ASSERT_EQ(result.diagnostics.str(), "");
-  EXPECT_THAT(result.intrinsic->Type(), IntrinsicType::kClamp);
-  EXPECT_THAT(result.intrinsic->ReturnType(), u32);
-  EXPECT_THAT(result.intrinsic->Parameters(),
+  ASSERT_NE(result, nullptr);
+  ASSERT_EQ(Diagnostics().str(), "");
+  EXPECT_THAT(result->Type(), IntrinsicType::kClamp);
+  EXPECT_THAT(result->ReturnType(), u32);
+  EXPECT_THAT(result->Parameters(),
               ElementsAre(Parameter{u32}, Parameter{u32}, Parameter{u32}));
 }
 
@@ -159,11 +159,11 @@ TEST_F(IntrinsicTableTest, MatchFIU32AsF32) {
   auto* f32 = create<sem::F32>();
   auto result =
       table->Lookup(*this, IntrinsicType::kClamp, {f32, f32, f32}, Source{});
-  ASSERT_NE(result.intrinsic, nullptr);
-  ASSERT_EQ(result.diagnostics.str(), "");
-  EXPECT_THAT(result.intrinsic->Type(), IntrinsicType::kClamp);
-  EXPECT_THAT(result.intrinsic->ReturnType(), f32);
-  EXPECT_THAT(result.intrinsic->Parameters(),
+  ASSERT_NE(result, nullptr);
+  ASSERT_EQ(Diagnostics().str(), "");
+  EXPECT_THAT(result->Type(), IntrinsicType::kClamp);
+  EXPECT_THAT(result->ReturnType(), f32);
+  EXPECT_THAT(result->Parameters(),
               ElementsAre(Parameter{f32}, Parameter{f32}, Parameter{f32}));
 }
 
@@ -171,8 +171,8 @@ TEST_F(IntrinsicTableTest, MismatchFIU32) {
   auto* bool_ = create<sem::Bool>();
   auto result = table->Lookup(*this, IntrinsicType::kClamp,
                               {bool_, bool_, bool_}, Source{});
-  ASSERT_EQ(result.intrinsic, nullptr);
-  ASSERT_THAT(result.diagnostics.str(), HasSubstr("no matching call"));
+  ASSERT_EQ(result, nullptr);
+  ASSERT_THAT(Diagnostics().str(), HasSubstr("no matching call"));
 }
 
 TEST_F(IntrinsicTableTest, MatchBool) {
@@ -180,11 +180,11 @@ TEST_F(IntrinsicTableTest, MatchBool) {
   auto* bool_ = create<sem::Bool>();
   auto result =
       table->Lookup(*this, IntrinsicType::kSelect, {f32, f32, bool_}, Source{});
-  ASSERT_NE(result.intrinsic, nullptr);
-  ASSERT_EQ(result.diagnostics.str(), "");
-  EXPECT_THAT(result.intrinsic->Type(), IntrinsicType::kSelect);
-  EXPECT_THAT(result.intrinsic->ReturnType(), f32);
-  EXPECT_THAT(result.intrinsic->Parameters(),
+  ASSERT_NE(result, nullptr);
+  ASSERT_EQ(Diagnostics().str(), "");
+  EXPECT_THAT(result->Type(), IntrinsicType::kSelect);
+  EXPECT_THAT(result->ReturnType(), f32);
+  EXPECT_THAT(result->Parameters(),
               ElementsAre(Parameter{f32}, Parameter{f32}, Parameter{bool_}));
 }
 
@@ -192,8 +192,8 @@ TEST_F(IntrinsicTableTest, MismatchBool) {
   auto* f32 = create<sem::F32>();
   auto result =
       table->Lookup(*this, IntrinsicType::kSelect, {f32, f32, f32}, Source{});
-  ASSERT_EQ(result.intrinsic, nullptr);
-  ASSERT_THAT(result.diagnostics.str(), HasSubstr("no matching call"));
+  ASSERT_EQ(result, nullptr);
+  ASSERT_THAT(Diagnostics().str(), HasSubstr("no matching call"));
 }
 
 TEST_F(IntrinsicTableTest, MatchPointer) {
@@ -201,11 +201,11 @@ TEST_F(IntrinsicTableTest, MatchPointer) {
   auto* ptr = create<sem::Pointer>(f32, ast::StorageClass::kNone);
   auto result =
       table->Lookup(*this, IntrinsicType::kModf, {f32, ptr}, Source{});
-  ASSERT_NE(result.intrinsic, nullptr);
-  ASSERT_EQ(result.diagnostics.str(), "");
-  EXPECT_THAT(result.intrinsic->Type(), IntrinsicType::kModf);
-  EXPECT_THAT(result.intrinsic->ReturnType(), f32);
-  EXPECT_THAT(result.intrinsic->Parameters(),
+  ASSERT_NE(result, nullptr);
+  ASSERT_EQ(Diagnostics().str(), "");
+  EXPECT_THAT(result->Type(), IntrinsicType::kModf);
+  EXPECT_THAT(result->ReturnType(), f32);
+  EXPECT_THAT(result->Parameters(),
               ElementsAre(Parameter{f32}, Parameter{ptr}));
 }
 
@@ -213,28 +213,28 @@ TEST_F(IntrinsicTableTest, MismatchPointer) {
   auto* f32 = create<sem::F32>();
   auto result =
       table->Lookup(*this, IntrinsicType::kModf, {f32, f32}, Source{});
-  ASSERT_EQ(result.intrinsic, nullptr);
-  ASSERT_THAT(result.diagnostics.str(), HasSubstr("no matching call"));
+  ASSERT_EQ(result, nullptr);
+  ASSERT_THAT(Diagnostics().str(), HasSubstr("no matching call"));
 }
 
 TEST_F(IntrinsicTableTest, MatchArray) {
   auto* arr = create<sem::Array>(create<sem::U32>(), 0, 4, 4, 4, true);
   auto result =
       table->Lookup(*this, IntrinsicType::kArrayLength, {arr}, Source{});
-  ASSERT_NE(result.intrinsic, nullptr);
-  ASSERT_EQ(result.diagnostics.str(), "");
-  EXPECT_THAT(result.intrinsic->Type(), IntrinsicType::kArrayLength);
-  EXPECT_TRUE(result.intrinsic->ReturnType()->Is<sem::U32>());
-  ASSERT_EQ(result.intrinsic->Parameters().size(), 1u);
-  EXPECT_TRUE(result.intrinsic->Parameters()[0].type->Is<sem::Array>());
+  ASSERT_NE(result, nullptr);
+  ASSERT_EQ(Diagnostics().str(), "");
+  EXPECT_THAT(result->Type(), IntrinsicType::kArrayLength);
+  EXPECT_TRUE(result->ReturnType()->Is<sem::U32>());
+  ASSERT_EQ(result->Parameters().size(), 1u);
+  EXPECT_TRUE(result->Parameters()[0].type->Is<sem::Array>());
 }
 
 TEST_F(IntrinsicTableTest, MismatchArray) {
   auto* f32 = create<sem::F32>();
   auto result =
       table->Lookup(*this, IntrinsicType::kArrayLength, {f32}, Source{});
-  ASSERT_EQ(result.intrinsic, nullptr);
-  ASSERT_THAT(result.diagnostics.str(), HasSubstr("no matching call"));
+  ASSERT_EQ(result, nullptr);
+  ASSERT_THAT(Diagnostics().str(), HasSubstr("no matching call"));
 }
 
 TEST_F(IntrinsicTableTest, MatchSampler) {
@@ -245,11 +245,11 @@ TEST_F(IntrinsicTableTest, MatchSampler) {
   auto* sampler = create<sem::Sampler>(ast::SamplerKind::kSampler);
   auto result = table->Lookup(*this, IntrinsicType::kTextureSample,
                               {tex, sampler, vec2_f32}, Source{});
-  ASSERT_NE(result.intrinsic, nullptr);
-  ASSERT_EQ(result.diagnostics.str(), "");
-  EXPECT_THAT(result.intrinsic->Type(), IntrinsicType::kTextureSample);
-  EXPECT_THAT(result.intrinsic->ReturnType(), vec4_f32);
-  EXPECT_THAT(result.intrinsic->Parameters(),
+  ASSERT_NE(result, nullptr);
+  ASSERT_EQ(Diagnostics().str(), "");
+  EXPECT_THAT(result->Type(), IntrinsicType::kTextureSample);
+  EXPECT_THAT(result->ReturnType(), vec4_f32);
+  EXPECT_THAT(result->Parameters(),
               ElementsAre(Parameter{tex, Parameter::Usage::kTexture},
                           Parameter{sampler, Parameter::Usage::kSampler},
                           Parameter{vec2_f32, Parameter::Usage::kCoords}));
@@ -261,8 +261,8 @@ TEST_F(IntrinsicTableTest, MismatchSampler) {
   auto* tex = create<sem::SampledTexture>(ast::TextureDimension::k2d, f32);
   auto result = table->Lookup(*this, IntrinsicType::kTextureSample,
                               {tex, f32, vec2_f32}, Source{});
-  ASSERT_EQ(result.intrinsic, nullptr);
-  ASSERT_THAT(result.diagnostics.str(), HasSubstr("no matching call"));
+  ASSERT_EQ(result, nullptr);
+  ASSERT_THAT(Diagnostics().str(), HasSubstr("no matching call"));
 }
 
 TEST_F(IntrinsicTableTest, MatchSampledTexture) {
@@ -273,11 +273,11 @@ TEST_F(IntrinsicTableTest, MatchSampledTexture) {
   auto* tex = create<sem::SampledTexture>(ast::TextureDimension::k2d, f32);
   auto result = table->Lookup(*this, IntrinsicType::kTextureLoad,
                               {tex, vec2_i32, i32}, Source{});
-  ASSERT_NE(result.intrinsic, nullptr);
-  ASSERT_EQ(result.diagnostics.str(), "");
-  EXPECT_THAT(result.intrinsic->Type(), IntrinsicType::kTextureLoad);
-  EXPECT_THAT(result.intrinsic->ReturnType(), vec4_f32);
-  EXPECT_THAT(result.intrinsic->Parameters(),
+  ASSERT_NE(result, nullptr);
+  ASSERT_EQ(Diagnostics().str(), "");
+  EXPECT_THAT(result->Type(), IntrinsicType::kTextureLoad);
+  EXPECT_THAT(result->ReturnType(), vec4_f32);
+  EXPECT_THAT(result->Parameters(),
               ElementsAre(Parameter{tex, Parameter::Usage::kTexture},
                           Parameter{vec2_i32, Parameter::Usage::kCoords},
                           Parameter{i32, Parameter::Usage::kLevel}));
@@ -291,11 +291,11 @@ TEST_F(IntrinsicTableTest, MatchMultisampledTexture) {
   auto* tex = create<sem::MultisampledTexture>(ast::TextureDimension::k2d, f32);
   auto result = table->Lookup(*this, IntrinsicType::kTextureLoad,
                               {tex, vec2_i32, i32}, Source{});
-  ASSERT_NE(result.intrinsic, nullptr);
-  ASSERT_EQ(result.diagnostics.str(), "");
-  EXPECT_THAT(result.intrinsic->Type(), IntrinsicType::kTextureLoad);
-  EXPECT_THAT(result.intrinsic->ReturnType(), vec4_f32);
-  EXPECT_THAT(result.intrinsic->Parameters(),
+  ASSERT_NE(result, nullptr);
+  ASSERT_EQ(Diagnostics().str(), "");
+  EXPECT_THAT(result->Type(), IntrinsicType::kTextureLoad);
+  EXPECT_THAT(result->ReturnType(), vec4_f32);
+  EXPECT_THAT(result->Parameters(),
               ElementsAre(Parameter{tex, Parameter::Usage::kTexture},
                           Parameter{vec2_i32, Parameter::Usage::kCoords},
                           Parameter{i32, Parameter::Usage::kSampleIndex}));
@@ -308,11 +308,11 @@ TEST_F(IntrinsicTableTest, MatchDepthTexture) {
   auto* tex = create<sem::DepthTexture>(ast::TextureDimension::k2d);
   auto result = table->Lookup(*this, IntrinsicType::kTextureLoad,
                               {tex, vec2_i32, i32}, Source{});
-  ASSERT_NE(result.intrinsic, nullptr);
-  ASSERT_EQ(result.diagnostics.str(), "");
-  EXPECT_THAT(result.intrinsic->Type(), IntrinsicType::kTextureLoad);
-  EXPECT_THAT(result.intrinsic->ReturnType(), f32);
-  EXPECT_THAT(result.intrinsic->Parameters(),
+  ASSERT_NE(result, nullptr);
+  ASSERT_EQ(Diagnostics().str(), "");
+  EXPECT_THAT(result->Type(), IntrinsicType::kTextureLoad);
+  EXPECT_THAT(result->ReturnType(), f32);
+  EXPECT_THAT(result->Parameters(),
               ElementsAre(Parameter{tex, Parameter::Usage::kTexture},
                           Parameter{vec2_i32, Parameter::Usage::kCoords},
                           Parameter{i32, Parameter::Usage::kLevel}));
@@ -326,11 +326,11 @@ TEST_F(IntrinsicTableTest, MatchExternalTexture) {
   auto* tex = create<sem::ExternalTexture>();
   auto result = table->Lookup(*this, IntrinsicType::kTextureLoad,
                               {tex, vec2_i32}, Source{});
-  ASSERT_NE(result.intrinsic, nullptr);
-  ASSERT_EQ(result.diagnostics.str(), "");
-  EXPECT_THAT(result.intrinsic->Type(), IntrinsicType::kTextureLoad);
-  EXPECT_THAT(result.intrinsic->ReturnType(), vec4_f32);
-  EXPECT_THAT(result.intrinsic->Parameters(),
+  ASSERT_NE(result, nullptr);
+  ASSERT_EQ(Diagnostics().str(), "");
+  EXPECT_THAT(result->Type(), IntrinsicType::kTextureLoad);
+  EXPECT_THAT(result->ReturnType(), vec4_f32);
+  EXPECT_THAT(result->Parameters(),
               ElementsAre(Parameter{tex, Parameter::Usage::kTexture},
                           Parameter{vec2_i32, Parameter::Usage::kCoords}));
 }
@@ -348,11 +348,11 @@ TEST_F(IntrinsicTableTest, MatchROStorageTexture) {
 
   auto result = table->Lookup(*this, IntrinsicType::kTextureLoad,
                               {tex, vec2_i32}, Source{});
-  ASSERT_NE(result.intrinsic, nullptr);
-  ASSERT_EQ(result.diagnostics.str(), "");
-  EXPECT_THAT(result.intrinsic->Type(), IntrinsicType::kTextureLoad);
-  EXPECT_THAT(result.intrinsic->ReturnType(), vec4_f32);
-  EXPECT_THAT(result.intrinsic->Parameters(),
+  ASSERT_NE(result, nullptr);
+  ASSERT_EQ(Diagnostics().str(), "");
+  EXPECT_THAT(result->Type(), IntrinsicType::kTextureLoad);
+  EXPECT_THAT(result->ReturnType(), vec4_f32);
+  EXPECT_THAT(result->Parameters(),
               ElementsAre(Parameter{tex, Parameter::Usage::kTexture},
                           Parameter{vec2_i32, Parameter::Usage::kCoords}));
 }
@@ -370,11 +370,11 @@ TEST_F(IntrinsicTableTest, MatchWOStorageTexture) {
 
   auto result = table->Lookup(*this, IntrinsicType::kTextureStore,
                               {tex, vec2_i32, vec4_f32}, Source{});
-  ASSERT_NE(result.intrinsic, nullptr);
-  ASSERT_EQ(result.diagnostics.str(), "");
-  EXPECT_THAT(result.intrinsic->Type(), IntrinsicType::kTextureStore);
-  EXPECT_TRUE(result.intrinsic->ReturnType()->Is<sem::Void>());
-  EXPECT_THAT(result.intrinsic->Parameters(),
+  ASSERT_NE(result, nullptr);
+  ASSERT_EQ(Diagnostics().str(), "");
+  EXPECT_THAT(result->Type(), IntrinsicType::kTextureStore);
+  EXPECT_TRUE(result->ReturnType()->Is<sem::Void>());
+  EXPECT_THAT(result->Parameters(),
               ElementsAre(Parameter{tex, Parameter::Usage::kTexture},
                           Parameter{vec2_i32, Parameter::Usage::kCoords},
                           Parameter{vec4_f32, Parameter::Usage::kValue}));
@@ -386,8 +386,8 @@ TEST_F(IntrinsicTableTest, MismatchTexture) {
   auto* vec2_i32 = create<sem::Vector>(i32, 2);
   auto result = table->Lookup(*this, IntrinsicType::kTextureLoad,
                               {f32, vec2_i32}, Source{});
-  ASSERT_EQ(result.intrinsic, nullptr);
-  ASSERT_THAT(result.diagnostics.str(), HasSubstr("no matching call"));
+  ASSERT_EQ(result, nullptr);
+  ASSERT_THAT(Diagnostics().str(), HasSubstr("no matching call"));
 }
 
 TEST_F(IntrinsicTableTest, ImplicitLoadOnReference) {
@@ -395,22 +395,22 @@ TEST_F(IntrinsicTableTest, ImplicitLoadOnReference) {
   auto result = table->Lookup(
       *this, IntrinsicType::kCos,
       {create<sem::Reference>(f32, ast::StorageClass::kNone)}, Source{});
-  ASSERT_NE(result.intrinsic, nullptr);
-  ASSERT_EQ(result.diagnostics.str(), "");
-  EXPECT_THAT(result.intrinsic->Type(), IntrinsicType::kCos);
-  EXPECT_THAT(result.intrinsic->ReturnType(), f32);
-  EXPECT_THAT(result.intrinsic->Parameters(), ElementsAre(Parameter{f32}));
+  ASSERT_NE(result, nullptr);
+  ASSERT_EQ(Diagnostics().str(), "");
+  EXPECT_THAT(result->Type(), IntrinsicType::kCos);
+  EXPECT_THAT(result->ReturnType(), f32);
+  EXPECT_THAT(result->Parameters(), ElementsAre(Parameter{f32}));
 }
 
 TEST_F(IntrinsicTableTest, MatchOpenType) {
   auto* f32 = create<sem::F32>();
   auto result =
       table->Lookup(*this, IntrinsicType::kClamp, {f32, f32, f32}, Source{});
-  ASSERT_NE(result.intrinsic, nullptr);
-  ASSERT_EQ(result.diagnostics.str(), "");
-  EXPECT_THAT(result.intrinsic->Type(), IntrinsicType::kClamp);
-  EXPECT_THAT(result.intrinsic->ReturnType(), f32);
-  EXPECT_THAT(result.intrinsic->Parameters(),
+  ASSERT_NE(result, nullptr);
+  ASSERT_EQ(Diagnostics().str(), "");
+  EXPECT_THAT(result->Type(), IntrinsicType::kClamp);
+  EXPECT_THAT(result->ReturnType(), f32);
+  EXPECT_THAT(result->Parameters(),
               ElementsAre(Parameter{f32}, Parameter{f32}, Parameter{f32}));
 }
 
@@ -419,8 +419,8 @@ TEST_F(IntrinsicTableTest, MismatchOpenType) {
   auto* u32 = create<sem::U32>();
   auto result =
       table->Lookup(*this, IntrinsicType::kClamp, {f32, u32, f32}, Source{});
-  ASSERT_EQ(result.intrinsic, nullptr);
-  ASSERT_THAT(result.diagnostics.str(), HasSubstr("no matching call"));
+  ASSERT_EQ(result, nullptr);
+  ASSERT_THAT(Diagnostics().str(), HasSubstr("no matching call"));
 }
 
 TEST_F(IntrinsicTableTest, MatchOpenSizeVector) {
@@ -428,11 +428,11 @@ TEST_F(IntrinsicTableTest, MatchOpenSizeVector) {
   auto* vec2_f32 = create<sem::Vector>(f32, 2);
   auto result = table->Lookup(*this, IntrinsicType::kClamp,
                               {vec2_f32, vec2_f32, vec2_f32}, Source{});
-  ASSERT_NE(result.intrinsic, nullptr);
-  ASSERT_EQ(result.diagnostics.str(), "");
-  EXPECT_THAT(result.intrinsic->Type(), IntrinsicType::kClamp);
-  EXPECT_THAT(result.intrinsic->ReturnType(), vec2_f32);
-  EXPECT_THAT(result.intrinsic->Parameters(),
+  ASSERT_NE(result, nullptr);
+  ASSERT_EQ(Diagnostics().str(), "");
+  EXPECT_THAT(result->Type(), IntrinsicType::kClamp);
+  EXPECT_THAT(result->ReturnType(), vec2_f32);
+  EXPECT_THAT(result->Parameters(),
               ElementsAre(Parameter{vec2_f32}, Parameter{vec2_f32},
                           Parameter{vec2_f32}));
 }
@@ -443,8 +443,8 @@ TEST_F(IntrinsicTableTest, MismatchOpenSizeVector) {
   auto* vec2_f32 = create<sem::Vector>(f32, 2);
   auto result = table->Lookup(*this, IntrinsicType::kClamp,
                               {vec2_f32, u32, vec2_f32}, Source{});
-  ASSERT_EQ(result.intrinsic, nullptr);
-  ASSERT_THAT(result.diagnostics.str(), HasSubstr("no matching call"));
+  ASSERT_EQ(result, nullptr);
+  ASSERT_THAT(Diagnostics().str(), HasSubstr("no matching call"));
 }
 
 TEST_F(IntrinsicTableTest, MatchOpenSizeMatrix) {
@@ -453,11 +453,11 @@ TEST_F(IntrinsicTableTest, MatchOpenSizeMatrix) {
   auto* mat3_f32 = create<sem::Matrix>(vec3_f32, 3);
   auto result =
       table->Lookup(*this, IntrinsicType::kDeterminant, {mat3_f32}, Source{});
-  ASSERT_NE(result.intrinsic, nullptr);
-  ASSERT_EQ(result.diagnostics.str(), "");
-  EXPECT_THAT(result.intrinsic->Type(), IntrinsicType::kDeterminant);
-  EXPECT_THAT(result.intrinsic->ReturnType(), f32);
-  EXPECT_THAT(result.intrinsic->Parameters(), ElementsAre(Parameter{mat3_f32}));
+  ASSERT_NE(result, nullptr);
+  ASSERT_EQ(Diagnostics().str(), "");
+  EXPECT_THAT(result->Type(), IntrinsicType::kDeterminant);
+  EXPECT_THAT(result->ReturnType(), f32);
+  EXPECT_THAT(result->Parameters(), ElementsAre(Parameter{mat3_f32}));
 }
 
 TEST_F(IntrinsicTableTest, MismatchOpenSizeMatrix) {
@@ -466,17 +466,17 @@ TEST_F(IntrinsicTableTest, MismatchOpenSizeMatrix) {
   auto* mat3x2_f32 = create<sem::Matrix>(vec2_f32, 3);
   auto result =
       table->Lookup(*this, IntrinsicType::kDeterminant, {mat3x2_f32}, Source{});
-  ASSERT_EQ(result.intrinsic, nullptr);
-  ASSERT_THAT(result.diagnostics.str(), HasSubstr("no matching call"));
+  ASSERT_EQ(result, nullptr);
+  ASSERT_THAT(Diagnostics().str(), HasSubstr("no matching call"));
 }
 
 TEST_F(IntrinsicTableTest, OverloadOrderByNumberOfParameters) {
   // None of the arguments match, so expect the overloads with 2 parameters to
   // come first
   auto* bool_ = create<sem::Bool>();
-  auto result = table->Lookup(*this, IntrinsicType::kTextureDimensions,
-                              {bool_, bool_}, Source{});
-  ASSERT_EQ(result.diagnostics.str(),
+  table->Lookup(*this, IntrinsicType::kTextureDimensions, {bool_, bool_},
+                Source{});
+  ASSERT_EQ(Diagnostics().str(),
             R"(error: no matching call to textureDimensions(bool, bool)
 
 26 candidate functions:
@@ -512,10 +512,10 @@ TEST_F(IntrinsicTableTest, OverloadOrderByNumberOfParameters) {
 TEST_F(IntrinsicTableTest, OverloadOrderByMatchingParameter) {
   auto* tex = create<sem::DepthTexture>(ast::TextureDimension::k2d);
   auto* bool_ = create<sem::Bool>();
-  auto result = table->Lookup(*this, IntrinsicType::kTextureDimensions,
-                              {tex, bool_}, Source{});
+  table->Lookup(*this, IntrinsicType::kTextureDimensions, {tex, bool_},
+                Source{});
   ASSERT_EQ(
-      result.diagnostics.str(),
+      Diagnostics().str(),
       R"(error: no matching call to textureDimensions(texture_depth_2d, bool)
 
 26 candidate functions:
