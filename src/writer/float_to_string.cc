@@ -14,8 +14,13 @@
 
 #include "src/writer/float_to_string.h"
 
+#include <cmath>
+#include <cstring>
+#include <iomanip>
 #include <limits>
 #include <sstream>
+
+#include "src/debug.h"
 
 namespace tint {
 namespace writer {
@@ -31,6 +36,91 @@ std::string FloatToString(float f) {
     str.pop_back();
   }
   return str;
+}
+
+std::string FloatToBitPreservingString(float f) {
+  // 0.0 compares as equal to -0.0.
+  // If `f` is -0.0 print -0.0.
+  std::stringstream ss;
+
+  uint32_t float_bits = 0u;
+  std::memcpy(&float_bits, &f, sizeof(float_bits));
+
+  if (std::signbit(f)) {
+    // Preserve -0.0
+    ss << '-';
+  }
+  f = std::copysign(f, 1.0);
+
+  const bool print_as_normal = (f == 0.0f || std::isnormal(f));
+
+  if (print_as_normal) {
+    ss << FloatToString(f);
+  } else {
+    // std::hexfloat prints 'nan' and 'inf' instead of an
+    // explicit representation like we want. Split it out
+    // manually.
+
+    const int kExponentBias = 127;
+    const int kMantissaBits = 23;
+    int mantissaNibbles = (kMantissaBits + 3) / 4;
+
+    int exponent = static_cast<int>(
+        ((float_bits & 0x7f800000) >> kMantissaBits) - kExponentBias);
+    uint32_t mantissa = (float_bits & 0x7fffffu);
+
+    ss << "0x";
+
+    if (exponent == 128) {
+      if (mantissa == 0) {
+        //  Infinity case.
+        ss << "1p+128";
+      } else {
+        //  NaN case.
+        //  Emit the mantissa bits as if they are left-justified after the
+        //  binary point.  This is what SPIRV-Tools hex float emitter does,
+        //  and it's a justifiable choice independent of the bit width
+        //  of the mantissa.
+        mantissa <<= (4 - (kMantissaBits % 4));
+        // Remove trailing zeroes, for tidyness.
+        while (0 == (0xf & mantissa)) {
+          mantissa >>= 4;
+          mantissaNibbles--;
+        }
+        ss << "1." << std::hex << std::setfill('0')
+           << std::setw(mantissaNibbles) << mantissa << "p+128";
+      }
+    } else {
+      // Subnormal, and not zero.
+      TINT_ASSERT(mantissa != 0);
+      const int kTopBit = (1 << kMantissaBits);
+
+      // Shift left until we get 1.x
+      while (0 == (kTopBit & mantissa)) {
+        mantissa <<= 1;
+        exponent--;
+      }
+      // Emit the leading 1, and account for it.
+      ss << "1";
+      mantissa = mantissa ^ kTopBit;
+      mantissa <<= 1;
+      exponent++;
+
+      // Emit the fractional part.
+      if (mantissa) {
+        // Remove trailing zeroes, for tidyness
+        while (0 == (0xf & mantissa)) {
+          mantissa >>= 4;
+          mantissaNibbles--;
+        }
+        ss << "." << std::hex << std::setfill('0') << std::setw(mantissaNibbles)
+           << mantissa;
+      }
+      // Emit the exponent
+      ss << "p" << std::showpos << std::dec << exponent;
+    }
+  }
+  return ss.str();
 }
 
 }  // namespace writer
