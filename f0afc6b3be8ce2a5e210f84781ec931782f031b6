@@ -43,6 +43,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "cdd3caaf_77b0ba09",
+        "filename": "src/transform/msl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-05-25T22:23:24Z",
+      "side": 1,
+      "message": "I\u0027ve added a TODO to come back to this later if we have reason to generalize or do standalone. Depending on how well (or not) it interacts with the other transforms I\u0027ll probably need to write for MSL I may do it soon.",
+      "parentUuid": "3e85636a_118b77de",
+      "range": {
+        "startLine": 48,
+        "startChar": 2,
+        "endLine": 48,
+        "endChar": 36
+      },
+      "revId": "f0afc6b3be8ce2a5e210f84781ec931782f031b6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "387bc80a_c9386b58",
         "filename": "src/transform/msl.cc",
         "patchSetId": 5
@@ -81,6 +105,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8340e294_78ef607f",
+        "filename": "src/transform/msl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-05-25T22:23:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "28752988_641e8d38",
+      "range": {
+        "startLine": 96,
+        "startChar": 36,
+        "endLine": 96,
+        "endChar": 45
+      },
+      "revId": "f0afc6b3be8ce2a5e210f84781ec931782f031b6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e972bc11_610d6d3b",
@@ -94,6 +142,30 @@
       "writtenOn": "2021-05-22T13:32:25Z",
       "side": 1,
       "message": "I don\u0027t see a MSL-validated test that makes use of private and workgroup variables in non-entry point functions (like this transform test). Please can we have one?",
+      "range": {
+        "startLine": 52,
+        "startChar": 16,
+        "endLine": 52,
+        "endChar": 64
+      },
+      "revId": "f0afc6b3be8ce2a5e210f84781ec931782f031b6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eedd3bde_b6589057",
+        "filename": "src/transform/msl_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-05-25T22:23:24Z",
+      "side": 1,
+      "message": "I\u0027ve added some E2E test coverage for these things. These aren\u0027t validated yet, but they will be soon, so hope that is sufficient for this CL.",
+      "parentUuid": "e972bc11_610d6d3b",
       "range": {
         "startLine": 52,
         "startChar": 16,
@@ -121,6 +193,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "62dcbaeb_0b93af20",
+        "filename": "src/transform/msl_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-05-25T22:23:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf3b5f7f_0eaa9c17",
+      "revId": "f0afc6b3be8ce2a5e210f84781ec931782f031b6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "be903589_a4da9d76",
@@ -134,6 +224,30 @@
       "writtenOn": "2021-05-22T13:32:25Z",
       "side": 1,
       "message": "Maybe add to the ICE that this should have been handled by the Msl sanitizer transform. You have this as a comment, but is one less step for someone to figure out what\u0027s gone wrong when writing a test that calls Build() instead of SanitizeAndBuild()",
+      "range": {
+        "startLine": 113,
+        "startChar": 18,
+        "endLine": 113,
+        "endChar": 65
+      },
+      "revId": "f0afc6b3be8ce2a5e210f84781ec931782f031b6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "472e1274_7df4f2e2",
+        "filename": "src/writer/msl/generator_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-05-25T22:23:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be903589_a4da9d76",
       "range": {
         "startLine": 113,
         "startChar": 18,
@@ -167,6 +281,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8073f5c9_bf929e6f",
+        "filename": "src/writer/msl/generator_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2203,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-05-25T22:23:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0c3be13_7d814a0e",
+      "range": {
+        "startLine": 2203,
+        "startChar": 23,
+        "endLine": 2203,
+        "endChar": 50
+      },
+      "revId": "f0afc6b3be8ce2a5e210f84781ec931782f031b6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "120d737b_b9e622e8",
@@ -180,6 +318,24 @@
       "writtenOn": "2021-05-22T13:32:25Z",
       "side": 1,
       "message": "Please can we have another copy of this test with the initializers preserved?",
+      "revId": "f0afc6b3be8ce2a5e210f84781ec931782f031b6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbbf46bc_69ff31dd",
+        "filename": "test/types/module_scope_declarations.wgsl",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-05-25T22:23:24Z",
+      "side": 1,
+      "message": "Split into three separate E2E tests for let, var, and var with init.",
+      "parentUuid": "120d737b_b9e622e8",
       "revId": "f0afc6b3be8ce2a5e210f84781ec931782f031b6",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
