@@ -71,22 +71,34 @@ const char* str(OpenNumber num) {
   return "";
 }
 
-/// A Matcher is an interface of a class used to match an overload parameter,
-/// return type, or open type.
+/// Final matched state passed to Build()
+struct BuildState {
+  /// The type manager used to construct new types
+  sem::Manager& ty_mgr;
+  /// The final resolved list of open types
+  std::unordered_map<OpenType, const sem::Type*> const closed_types;
+  /// The final resolved list of open numbers
+  std::unordered_map<OpenNumber, uint32_t> const closed_numbers;
+
+  const sem::Type* ClosedType(int idx) const {
+    auto t = static_cast<OpenType>(idx);
+    auto it = closed_types.find(t);
+    TINT_ASSERT(it != closed_types.end());
+    return it->second;
+  }
+
+  uint32_t ClosedNumber(int idx) const {
+    auto n = static_cast<OpenNumber>(idx);
+    auto it = closed_numbers.find(n);
+    TINT_ASSERT(it != closed_numbers.end());
+    return it->second;
+  }
+};
+
+/// A Matcher is an interface of a class used to match an overload
+/// parameter, return type, or open type.
 class Matcher {
  public:
-  /// Current state passed to Match()
-  struct MatchState {
-    /// The map of open types. A new entry is assigned the first time an
-    /// OpenType is encountered. If the OpenType is encountered again, a
-    /// comparison is made to see if the type is consistent.
-    std::unordered_map<OpenType, const sem::Type*> open_types;
-    /// The map of open numbers. A new entry is assigned the first time an
-    /// OpenNumber is encountered. If the OpenNumber is encountered again, a
-    /// comparison is made to see if the number is consistent.
-    std::unordered_map<OpenNumber, uint32_t> open_numbers;
-  };
-
   /// Destructor
   virtual ~Matcher() = default;
 
@@ -104,31 +116,6 @@ class Matcher {
   /// @return a string representation of the matcher. Used for printing error
   /// messages when no overload is found.
   virtual std::string str() const = 0;
-
- protected:
-  /// Checks `state.open_type` to see if the OpenType `t` is equal to the type
-  /// `ty`. If `state.open_type` does not contain an entry for `t`, then `ty`
-  /// is added and returns true.
-  bool MatchOpenType(MatchState& state, OpenType t, const sem::Type* ty) const {
-    auto it = state.open_types.find(t);
-    if (it != state.open_types.end()) {
-      return it->second == ty;
-    }
-    state.open_types[t] = ty;
-    return true;
-  }
-
-  /// Checks `state.open_numbers` to see if the OpenNumber `n` is equal to
-  /// `val`. If `state.open_numbers` does not contain an entry for `n`, then
-  /// `val` is added and returns true.
-  bool MatchOpenNumber(MatchState& state, OpenNumber n, uint32_t val) const {
-    auto it = state.open_numbers.find(n);
-    if (it != state.open_numbers.end()) {
-      return it->second == val;
-    }
-    state.open_numbers[n] = val;
-    return true;
-  }
 };
 
 /// Builder is an extension of the Matcher interface that can also build the
@@ -136,16 +123,6 @@ class Matcher {
 /// on successful overload match.
 class Builder : public Matcher {
  public:
-  /// Final matched state passed to Build()
-  struct BuildState {
-    /// The type manager used to construct new types
-    sem::Manager& ty_mgr;
-    /// The final resolved list of open types
-    std::unordered_map<OpenType, const sem::Type*> const open_types;
-    /// The final resolved list of open numbers
-    std::unordered_map<OpenNumber, uint32_t> const open_numbers;
-  };
-
   /// Destructor
   ~Builder() override = default;
 
@@ -153,502 +130,311 @@ class Builder : public Matcher {
   virtual const sem::Type* Build(BuildState& state) const = 0;
 };
 
-/// OpenTypeBuilder is a Matcher / Builder for an open type (T etc).
-/// The OpenTypeBuilder will match against any type (so long as it is consistent
-/// for the overload), and Build() will build the type it matched against.
-class OpenTypeBuilder : public Builder {
+/// Current state passed to Match()
+struct MatchState {
+  Matcher const** matchers;
+  uint8_t const* matcher_indices;
+  uint8_t current_matcher;
+  uint8_t num_matchers;
+
+  bool Match(const sem::Type* ty) {
+    TINT_ASSERT(current_matcher < num_matchers);
+    auto* matcher = matchers[matcher_indices[current_matcher]];
+    current_matcher++;
+    return matcher->Match(*this, ty);
+  }
+};
+
+/// OpenTypeMatcher is a Matcher for an open type.
+/// The OpenTypeMatcher will match against any type (so long as it is consistent
+/// for the overload)
+class OpenTypeMatcher : public Matcher {
  public:
-  explicit OpenTypeBuilder(OpenType open_type) : open_type_(open_type) {}
+  explicit OpenTypeMatcher(uint8_t index) : index_(index) {}
 
-  bool Match(MatchState& state, const sem::Type* ty) const override {
-    return MatchOpenType(state, open_type_, ty);
+  bool Match(MatchState&, const sem::Type*) const override {
+    return true;  // TODO
   }
 
-  const sem::Type* Build(BuildState& state) const override {
-    return state.open_types.at(open_type_);
-  }
-
-  std::string str() const override { return tint::str(open_type_); }
+  std::string str() const override { return "TODO"; }
 
  private:
-  OpenType open_type_;
+  uint8_t index_;
 };
 
-/// VoidBuilder is a Matcher / Builder for void types.
-class VoidBuilder : public Builder {
+/// OpenNumberMatcher is a Matcher for an open number.
+/// The OpenNumberMatcher will match against any number (so long as it is
+/// consistent for the overload)
+class OpenNumberMatcher : public Matcher {
  public:
-  bool Match(MatchState&, const sem::Type* ty) const override {
-    return ty->Is<sem::Void>();
-  }
-  sem::Type* Build(BuildState& state) const override {
-    return state.ty_mgr.Get<sem::Void>();
-  }
-  std::string str() const override { return "void"; }
-};
+  explicit OpenNumberMatcher(uint8_t index) : index_(index) {}
 
-/// BoolBuilder is a Matcher / Builder for boolean types.
-class BoolBuilder : public Builder {
- public:
-  bool Match(MatchState&, const sem::Type* ty) const override {
-    return ty->Is<sem::Bool>();
-  }
-  sem::Type* Build(BuildState& state) const override {
-    return state.ty_mgr.Get<sem::Bool>();
-  }
-  std::string str() const override { return "bool"; }
-};
-
-/// F32Builder is a Matcher / Builder for f32 types.
-class F32Builder : public Builder {
- public:
-  bool Match(MatchState&, const sem::Type* ty) const override {
-    return ty->Is<sem::F32>();
-  }
-  sem::Type* Build(BuildState& state) const override {
-    return state.ty_mgr.Get<sem::F32>();
-  }
-  std::string str() const override { return "f32"; }
-};
-
-/// U32Builder is a Matcher / Builder for u32 types.
-class U32Builder : public Builder {
- public:
-  bool Match(MatchState&, const sem::Type* ty) const override {
-    return ty->Is<sem::U32>();
-  }
-  sem::Type* Build(BuildState& state) const override {
-    return state.ty_mgr.Get<sem::U32>();
-  }
-  std::string str() const override { return "u32"; }
-};
-
-/// I32Builder is a Matcher / Builder for i32 types.
-class I32Builder : public Builder {
- public:
-  bool Match(MatchState&, const sem::Type* ty) const override {
-    return ty->Is<sem::I32>();
-  }
-  sem::Type* Build(BuildState& state) const override {
-    return state.ty_mgr.Get<sem::I32>();
-  }
-  std::string str() const override { return "i32"; }
-};
-
-/// IU32Matcher is a Matcher for i32 or u32 types.
-class IU32Matcher : public Matcher {
- public:
-  bool Match(MatchState&, const sem::Type* ty) const override {
-    return ty->Is<sem::I32>() || ty->Is<sem::U32>();
-  }
-  std::string str() const override { return "i32 or u32"; }
-};
-
-/// FIU32Matcher is a Matcher for f32, i32 or u32 types.
-class FIU32Matcher : public Matcher {
- public:
-  bool Match(MatchState&, const sem::Type* ty) const override {
-    return ty->Is<sem::F32>() || ty->Is<sem::I32>() || ty->Is<sem::U32>();
-  }
-  std::string str() const override { return "f32, i32 or u32"; }
-};
-
-/// ScalarMatcher is a Matcher for f32, i32, u32 or boolean types.
-class ScalarMatcher : public Matcher {
- public:
-  bool Match(MatchState&, const sem::Type* ty) const override {
-    return ty->is_scalar();
-  }
-  std::string str() const override { return "scalar"; }
-};
-
-/// OpenSizeVecBuilder is a Matcher / Builder for vector types of an open number
-/// size.
-class OpenSizeVecBuilder : public Builder {
- public:
-  OpenSizeVecBuilder(OpenNumber size, Builder* element_builder)
-      : size_(size), element_builder_(element_builder) {}
-
-  bool Match(MatchState& state, const sem::Type* ty) const override {
-    if (auto* vec = ty->As<sem::Vector>()) {
-      if (!MatchOpenNumber(state, size_, vec->size())) {
-        return false;
-      }
-      return element_builder_->Match(state, vec->type());
-    }
-    return false;
+  bool Match(MatchState&, const sem::Type*) const override {
+    return true;  // TODO
   }
 
-  sem::Type* Build(BuildState& state) const override {
-    auto* el = element_builder_->Build(state);
-    auto n = state.open_numbers.at(size_);
-    return state.ty_mgr.Get<sem::Vector>(el, n);
-  }
-
-  std::string str() const override {
-    return "vec" + std::string(tint::str(size_)) + "<" +
-           element_builder_->str() + ">";
-  }
-
- protected:
-  OpenNumber const size_;
-  Builder* const element_builder_;
-};
-
-/// VecBuilder is a Matcher / Builder for vector types of a fixed size.
-class VecBuilder : public Builder {
- public:
-  VecBuilder(uint32_t size, Builder* element_builder)
-      : size_(size), element_builder_(element_builder) {}
-
-  bool Match(MatchState& state, const sem::Type* ty) const override {
-    if (auto* vec = ty->As<sem::Vector>()) {
-      if (vec->size() == size_) {
-        return element_builder_->Match(state, vec->type());
-      }
-    }
-    return false;
-  }
-
-  sem::Type* Build(BuildState& state) const override {
-    auto* el = element_builder_->Build(state);
-    return state.ty_mgr.Get<sem::Vector>(el, size_);
-  }
-
-  std::string str() const override {
-    return "vec" + std::to_string(size_) + "<" + element_builder_->str() + ">";
-  }
-
- protected:
-  const uint32_t size_;
-  Builder* const element_builder_;
-};
-
-/// OpenSizeVecBuilder is a Matcher / Builder for matrix types of an open number
-/// column and row size.
-class OpenSizeMatBuilder : public Builder {
- public:
-  OpenSizeMatBuilder(OpenNumber columns,
-                     OpenNumber rows,
-                     Builder* element_builder)
-      : columns_(columns), rows_(rows), element_builder_(element_builder) {}
-
-  bool Match(MatchState& state, const sem::Type* ty) const override {
-    if (auto* mat = ty->As<sem::Matrix>()) {
-      if (!MatchOpenNumber(state, columns_, mat->columns())) {
-        return false;
-      }
-      if (!MatchOpenNumber(state, rows_, mat->rows())) {
-        return false;
-      }
-      return element_builder_->Match(state, mat->type());
-    }
-    return false;
-  }
-
-  sem::Type* Build(BuildState& state) const override {
-    auto* el = element_builder_->Build(state);
-    auto columns = state.open_numbers.at(columns_);
-    auto rows = state.open_numbers.at(rows_);
-    auto* column_type =
-        state.ty_mgr.Get<sem::Vector>(const_cast<sem::Type*>(el), rows);
-    return state.ty_mgr.Get<sem::Matrix>(column_type, columns);
-  }
-
-  std::string str() const override {
-    return "mat" + std::string(tint::str(columns_)) + "x" +
-           std::string(tint::str(rows_)) + "<" + element_builder_->str() + ">";
-  }
-
- protected:
-  OpenNumber const columns_;
-  OpenNumber const rows_;
-  Builder* const element_builder_;
-};
-
-/// PtrBuilder is a Matcher / Builder for pointer types.
-class PtrBuilder : public Builder {
- public:
-  explicit PtrBuilder(Builder* element_builder)
-      : element_builder_(element_builder) {}
-
-  bool Match(MatchState& state, const sem::Type* ty) const override {
-    if (auto* ptr = ty->As<sem::Pointer>()) {
-      return element_builder_->Match(state, ptr->StoreType());
-    }
-    return false;
-  }
-
-  sem::Type* Build(BuildState& state) const override {
-    auto* el = element_builder_->Build(state);
-    return state.ty_mgr.Get<sem::Pointer>(const_cast<sem::Type*>(el),
-                                          ast::StorageClass::kNone);
-  }
-
-  bool ExpectsPointer() const override { return true; }
-
-  std::string str() const override {
-    return "ptr<" + element_builder_->str() + ">";
-  }
+  std::string str() const override { return "TODO"; }
 
  private:
-  Builder* const element_builder_;
+  uint8_t index_;
 };
 
-/// ArrayBuilder is a Matcher / Builder for runtime sized array types.
-class ArrayBuilder : public Builder {
- public:
-  explicit ArrayBuilder(Builder* element_builder)
-      : element_builder_(element_builder) {}
+////////////////////////////////////////////////////////////////////////////////
+// Binding functions
+////////////////////////////////////////////////////////////////////////////////
+using texel_format = ast::ImageFormat;
+using access_control = ast::AccessControl::Access;
+using storage_class = ast::StorageClass;
 
-  bool Match(MatchState& state, const sem::Type* ty) const override {
-    if (auto* arr = ty->As<sem::Array>()) {
-      if (arr->IsRuntimeSized()) {
-        return element_builder_->Match(state, arr->ElemType());
-      }
+#define JOIN(a, b) a##b
+
+#define DECLARE_BASIC(NAME, SEM)                                         \
+  bool JOIN(match_, NAME)(const sem::Type* ty) { return ty->Is<SEM>(); } \
+  const SEM* JOIN(build_, NAME)(BuildState & state) {                    \
+    return state.ty_mgr.Get<SEM>();                                      \
+  }
+
+DECLARE_BASIC(bool, sem::Bool);
+DECLARE_BASIC(f32, sem::F32);
+DECLARE_BASIC(i32, sem::I32);
+DECLARE_BASIC(u32, sem::U32);
+
+#undef DECLARE_BASIC
+
+bool match_vec(const sem::Type* ty, uint32_t& N, const sem::Type*& T) {
+  if (auto* v = ty->As<sem::Vector>()) {
+    N = v->size();
+    T = v->type();
+    return true;
+  }
+  return false;
+}
+const sem::Vector* build_vec(BuildState& state,
+                             uint32_t N,
+                             const sem::Type* el) {
+  return state.ty_mgr.Get<sem::Vector>(el, N);
+}
+template <int N>
+bool match_vec(const sem::Type* ty, const sem::Type*& T) {
+  if (auto* v = ty->As<sem::Vector>()) {
+    if (v->size() == N) {
+      T = v->type();
+      return true;
     }
-    return false;
   }
-
-  sem::Type* Build(BuildState& state) const override {
-    auto* el = element_builder_->Build(state);
-    return state.ty_mgr.Get<sem::Array>(el, 0, 0, 0, 0, true);
+  return false;
+}
+const sem::Vector* build_vec(BuildState& state, const sem::Type* T) {
+  return build_vec(state, 2, T);
+}
+bool match_vec2(const sem::Type* ty, const sem::Type*& T) {
+  return match_vec<2>(ty, T);
+}
+const sem::Vector* build_vec2(BuildState& state, const sem::Type* T) {
+  return build_vec(state, 2, T);
+}
+bool match_vec3(const sem::Type* ty, const sem::Type*& T) {
+  return match_vec<3>(ty, T);
+}
+const sem::Vector* build_vec3(BuildState& state, const sem::Type* T) {
+  return build_vec(state, 3, T);
+}
+bool match_vec4(const sem::Type* ty, const sem::Type*& T) {
+  return match_vec<4>(ty, T);
+}
+const sem::Vector* build_vec4(BuildState& state, const sem::Type* T) {
+  return build_vec(state, 4, T);
+}
+bool match_mat(const sem::Type* ty,
+               uint32_t& M,
+               uint32_t& N,
+               const sem::Type*& T) {
+  if (auto* m = ty->As<sem::Matrix>()) {
+    M = m->columns();
+    N = m->ColumnType()->size();
+    T = m->type();
+    return true;
   }
-
-  std::string str() const override {
-    return "array<" + element_builder_->str() + ">";
-  }
-
- private:
-  Builder* const element_builder_;
-};
-
-/// SampledTextureBuilder is a Matcher / Builder for sampled texture types.
-class SampledTextureBuilder : public Builder {
- public:
-  explicit SampledTextureBuilder(ast::TextureDimension dimensions,
-                                 Builder* type_builder)
-      : dimensions_(dimensions), type_builder_(type_builder) {}
-
-  bool Match(MatchState& state, const sem::Type* ty) const override {
-    if (auto* tex = ty->As<sem::SampledTexture>()) {
-      if (tex->dim() == dimensions_) {
-        return type_builder_->Match(state, tex->type());
-      }
+  return false;
+}
+const sem::Matrix* build_mat(BuildState& state,
+                             uint32_t N,
+                             uint32_t M,
+                             const sem::Type* T) {
+  auto* column_type = state.ty_mgr.Get<sem::Vector>(T, N);
+  return state.ty_mgr.Get<sem::Matrix>(column_type, M);
+}
+bool match_array(const sem::Type* ty, const sem::Type*& T) {
+  if (auto* a = ty->As<sem::Array>()) {
+    if (a->Count() == 0) {
+      T = a->ElemType();
+      return true;
     }
-    return false;
   }
+  return false;
+}
+const sem::Array* build_array(BuildState& state, const sem::Type* el) {
+  return state.ty_mgr.Get<sem::Array>(el,
+                                      /* count */ 0,
+                                      /* align */ 0,
+                                      /* size */ 0,
+                                      /* stride */ 0,
+                                      /* stride_implicit */ 0);
+}
 
-  sem::Type* Build(BuildState& state) const override {
-    auto* type = type_builder_->Build(state);
-    return state.ty_mgr.Get<sem::SampledTexture>(dimensions_, type);
+bool match_ptr(const sem::Type* ty, storage_class& S, const sem::Type*& T) {
+  if (auto* p = ty->As<sem::Pointer>()) {
+    S = p->StorageClass();
+    T = p->StoreType();
+    return true;
   }
+  return false;
+}
+const sem::Pointer* build_ptr(BuildState& state,
+                              storage_class S,
+                              const sem::Type* T) {
+  return state.ty_mgr.Get<sem::Pointer>(T, S);
+}
 
-  std::string str() const override {
-    std::stringstream ss;
-    ss << "texture_" << dimensions_ << "<" << type_builder_->str() << ">";
-    return ss.str();
-  }
+bool match_sampler(const sem::Type* ty) {
+  return ty->Is<sem::Sampler>([](const sem::Sampler* s) {
+    return s->kind() == ast::SamplerKind::kSampler;
+  });
+}
+const sem::Sampler* build_sampler(BuildState& state) {
+  return state.ty_mgr.Get<sem::Sampler>(ast::SamplerKind::kSampler);
+}
+bool match_sampler_comparison(const sem::Type* ty) {
+  return ty->Is<sem::Sampler>([](const sem::Sampler* s) {
+    return s->kind() == ast::SamplerKind::kComparisonSampler;
+  });
+}
+const sem::Sampler* build_sampler_comparison(BuildState& state) {
+  return state.ty_mgr.Get<sem::Sampler>(ast::SamplerKind::kComparisonSampler);
+}
 
- private:
-  ast::TextureDimension const dimensions_;
-  Builder* const type_builder_;
-};
-
-/// MultisampledTextureBuilder is a Matcher / Builder for multisampled texture
-/// types.
-class MultisampledTextureBuilder : public Builder {
- public:
-  explicit MultisampledTextureBuilder(ast::TextureDimension dimensions,
-                                      Builder* type_builder)
-      : dimensions_(dimensions), type_builder_(type_builder) {}
-
-  bool Match(MatchState& state, const sem::Type* ty) const override {
-    if (auto* tex = ty->As<sem::MultisampledTexture>()) {
-      if (tex->dim() == dimensions_) {
-        return type_builder_->Match(state, tex->type());
-      }
+bool match_texture(const sem::Type* ty,
+                   ast::TextureDimension dim,
+                   const sem::Type*& T) {
+  if (auto* v = ty->As<sem::SampledTexture>()) {
+    if (v->dim() == dim) {
+      T = v->type();
+      return true;
     }
-    return false;
+  }
+  return false;
+}
+
+#define DECLARE_SAMPLED_TEXTURE(suffix, dim)               \
+  bool JOIN(match_texture_, suffix)(const sem::Type* ty,   \
+                                    const sem::Type*& T) { \
+    return match_texture(ty, dim, T);                      \
+  }                                                        \
+  const sem::SampledTexture* JOIN(build_texture_, suffix)( \
+      BuildState & state, const sem::Type* T) {            \
+    return state.ty_mgr.Get<sem::SampledTexture>(dim, T);  \
   }
 
-  sem::Type* Build(BuildState& state) const override {
-    auto* type = type_builder_->Build(state);
-    return state.ty_mgr.Get<sem::MultisampledTexture>(dimensions_, type);
-  }
+DECLARE_SAMPLED_TEXTURE(1d, ast::TextureDimension::k1d)
+DECLARE_SAMPLED_TEXTURE(2d, ast::TextureDimension::k2d)
+DECLARE_SAMPLED_TEXTURE(2d_array, ast::TextureDimension::k2dArray)
+DECLARE_SAMPLED_TEXTURE(3d, ast::TextureDimension::k3d)
+DECLARE_SAMPLED_TEXTURE(cube, ast::TextureDimension::kCube)
+DECLARE_SAMPLED_TEXTURE(cube_array, ast::TextureDimension::kCubeArray)
+#undef DECLARE_SAMPLED_TEXTURE
 
-  std::string str() const override {
-    std::stringstream ss;
-    ss << "texture_multisampled_" << dimensions_ << "<" << type_builder_->str()
-       << ">";
-    return ss.str();
-  }
-
- private:
-  ast::TextureDimension const dimensions_;
-  Builder* const type_builder_;
-};
-
-/// DepthTextureBuilder is a Matcher / Builder for depth texture types.
-class DepthTextureBuilder : public Builder {
- public:
-  explicit DepthTextureBuilder(ast::TextureDimension dimensions)
-      : dimensions_(dimensions) {}
-
-  bool Match(MatchState&, const sem::Type* ty) const override {
-    if (auto* tex = ty->As<sem::DepthTexture>()) {
-      return tex->dim() == dimensions_;
+bool match_texture_multisampled(const sem::Type* ty,
+                                ast::TextureDimension dim,
+                                const sem::Type*& T) {
+  if (auto* v = ty->As<sem::MultisampledTexture>()) {
+    if (v->dim() == dim) {
+      T = v->type();
+      return true;
     }
-    return false;
+  }
+  return false;
+}
+
+#define DECLARE_MULTISAMPLED_TEXTURE(suffix, dim)                            \
+  bool JOIN(match_texture_multisampled_, suffix)(const sem::Type* ty,        \
+                                                 const sem::Type*& T) {      \
+    return match_texture_multisampled(ty, dim, T);                           \
+  }                                                                          \
+  const sem::MultisampledTexture* JOIN(build_texture_multisampled_, suffix)( \
+      BuildState & state, const sem::Type* T) {                              \
+    return state.ty_mgr.Get<sem::MultisampledTexture>(dim, T);               \
   }
 
-  sem::Type* Build(BuildState& state) const override {
-    return state.ty_mgr.Get<sem::DepthTexture>(dimensions_);
+DECLARE_MULTISAMPLED_TEXTURE(1d, ast::TextureDimension::k1d)
+DECLARE_MULTISAMPLED_TEXTURE(2d, ast::TextureDimension::k2d)
+DECLARE_MULTISAMPLED_TEXTURE(2d_array, ast::TextureDimension::k2dArray)
+DECLARE_MULTISAMPLED_TEXTURE(3d, ast::TextureDimension::k3d)
+DECLARE_MULTISAMPLED_TEXTURE(cube, ast::TextureDimension::kCube)
+DECLARE_MULTISAMPLED_TEXTURE(cube_array, ast::TextureDimension::kCubeArray)
+#undef DECLARE_MULTISAMPLED_TEXTURE
+
+bool match_texture_depth(const sem::Type* ty, ast::TextureDimension dim) {
+  return ty->Is<sem::DepthTexture>([&](auto t) { return t->dim() == dim; });
+}
+
+#define DECLARE_DEPTH_TEXTURE(suffix, dim)                       \
+  bool JOIN(match_texture_depth_, suffix)(const sem::Type* ty) { \
+    return match_texture_depth(ty, dim);                         \
+  }                                                              \
+  const sem::DepthTexture* JOIN(build_texture_depth_,            \
+                                suffix)(BuildState & state) {    \
+    return state.ty_mgr.Get<sem::DepthTexture>(dim);             \
   }
 
-  std::string str() const override {
-    std::stringstream ss;
-    ss << "texture_depth_" << dimensions_;
-    return ss.str();
-  }
+DECLARE_DEPTH_TEXTURE(1d, ast::TextureDimension::k1d)
+DECLARE_DEPTH_TEXTURE(2d, ast::TextureDimension::k2d)
+DECLARE_DEPTH_TEXTURE(2d_array, ast::TextureDimension::k2dArray)
+DECLARE_DEPTH_TEXTURE(3d, ast::TextureDimension::k3d)
+DECLARE_DEPTH_TEXTURE(cube, ast::TextureDimension::kCube)
+DECLARE_DEPTH_TEXTURE(cube_array, ast::TextureDimension::kCubeArray)
+#undef DECLARE_DEPTH_TEXTURE
 
- private:
-  ast::TextureDimension const dimensions_;
-};
-
-/// StorageTextureBuilder is a Matcher / Builder for storage texture types of
-/// the given texel and channel formats.
-class StorageTextureBuilder : public Builder {
- public:
-  StorageTextureBuilder(ast::TextureDimension dimensions,
-                        ast::AccessControl::Access access,
-                        OpenNumber texel_format,  // a.k.a "image format"
-                        OpenType channel_format)  // a.k.a "storage subtype"
-      : dimensions_(dimensions),
-        access_(access),
-        access_is_open_num_(false),
-        texel_format_(texel_format),
-        channel_format_(channel_format) {}
-
-  StorageTextureBuilder(ast::TextureDimension dimensions,
-                        OpenNumber access,
-                        OpenNumber texel_format,  // a.k.a "image format"
-                        OpenType channel_format)  // a.k.a "storage subtype"
-      : dimensions_(dimensions),
-        access_(access),
-        access_is_open_num_(true),
-        texel_format_(texel_format),
-        channel_format_(channel_format) {}
-
-  bool Match(MatchState& state, const sem::Type* ty) const override {
-    if (auto* tex = ty->As<sem::StorageTexture>()) {
-      if (MatchOpenNumber(state, texel_format_,
-                          static_cast<uint32_t>(tex->image_format()))) {
-        if (MatchOpenType(state, channel_format_, tex->type())) {
-          if (access_is_open_num_) {
-            if (!MatchOpenNumber(
-                    state, access_.open_num,
-                    static_cast<uint32_t>(tex->access_control()))) {
-              return false;
-            }
-          } else {
-            if (access_.enum_val != tex->access_control()) {
-              return false;
-            }
-          }
-
-          return tex->dim() == dimensions_;
-        }
-      }
+bool match_texture_storage(const sem::Type* ty,
+                           ast::TextureDimension dim,
+                           texel_format& F,
+                           access_control& A) {
+  if (auto* v = ty->As<sem::StorageTexture>()) {
+    if (v->dim() == dim) {
+      F = v->image_format();
+      A = v->access_control();
+      return true;
     }
-    return false;
+  }
+  return false;
+}
+
+#define DECLARE_STORAGE_TEXTURE(suffix, dim)                       \
+  bool JOIN(match_texture_storage_, suffix)(                       \
+      const sem::Type* ty, texel_format& F, access_control& A) {   \
+    return match_texture_storage(ty, dim, F, A);                   \
+  }                                                                \
+  const sem::StorageTexture* JOIN(build_texture_storage_, suffix)( \
+      BuildState & state, texel_format F, access_control A) {      \
+    auto* T = sem::StorageTexture::SubtypeFor(F, state.ty_mgr);    \
+    return state.ty_mgr.Get<sem::StorageTexture>(dim, F, A, T);    \
   }
 
-  sem::Type* Build(BuildState& state) const override {
-    auto texel_format =
-        static_cast<ast::ImageFormat>(state.open_numbers.at(texel_format_));
-    auto access = access_is_open_num_
-                      ? static_cast<ast::AccessControl::Access>(
-                            state.open_numbers.at(access_.open_num))
-                      : access_.enum_val;
-    auto* channel_format = state.open_types.at(channel_format_);
-    return state.ty_mgr.Get<sem::StorageTexture>(
-        dimensions_, texel_format, access,
-        const_cast<sem::Type*>(channel_format));
-  }
+DECLARE_STORAGE_TEXTURE(1d, ast::TextureDimension::k1d)
+DECLARE_STORAGE_TEXTURE(2d, ast::TextureDimension::k2d)
+DECLARE_STORAGE_TEXTURE(2d_array, ast::TextureDimension::k2dArray)
+DECLARE_STORAGE_TEXTURE(3d, ast::TextureDimension::k3d)
+DECLARE_STORAGE_TEXTURE(cube, ast::TextureDimension::kCube)
+DECLARE_STORAGE_TEXTURE(cube_array, ast::TextureDimension::kCubeArray)
+#undef DECLARE_STORAGE_TEXTURE
 
-  std::string str() const override {
-    std::stringstream ss;
+bool match_texture_external(const sem::Type* ty) {
+  return ty->Is<sem::ExternalTexture>();
+}
+const sem::ExternalTexture* build_texture_external(BuildState& state) {
+  return state.ty_mgr.Get<sem::ExternalTexture>();
+}
 
-    ss << "texture_storage_" << dimensions_ << "<F, ";
-    if (access_is_open_num_) {
-      ss << "A";
-    } else {
-      ss << access_.enum_val;
-    }
-    ss << ">";
-
-    return ss.str();
-  }
-
- private:
-  ast::TextureDimension const dimensions_;
-  union Access {
-    Access(OpenNumber in) : open_num(in) {}
-    Access(ast::AccessControl::Access in) : enum_val(in) {}
-
-    OpenNumber const open_num;
-    ast::AccessControl::Access const enum_val;
-  } access_;
-  bool access_is_open_num_;
-  OpenNumber const texel_format_;
-  OpenType const channel_format_;
-};
-
-/// ExternalTextureBuilder is a Matcher / Builder for external textures.
-class ExternalTextureBuilder : public Builder {
- public:
-  ExternalTextureBuilder() {}
-
-  bool Match(MatchState&, const sem::Type* ty) const override {
-    return ty->Is<sem::ExternalTexture>();
-  }
-
-  sem::Type* Build(BuildState& state) const override {
-    return state.ty_mgr.Get<sem::ExternalTexture>();
-  }
-
-  std::string str() const override { return "texture_external"; }
-};
-
-/// SamplerBuilder is a Matcher / Builder for sampler types of the given kind.
-class SamplerBuilder : public Builder {
- public:
-  explicit SamplerBuilder(ast::SamplerKind kind) : kind_(kind) {}
-
-  bool Match(MatchState&, const sem::Type* ty) const override {
-    if (auto* sampler = ty->As<sem::Sampler>()) {
-      return sampler->kind() == kind_;
-    }
-    return false;
-  }
-
-  sem::Type* Build(BuildState& state) const override {
-    return state.ty_mgr.Get<sem::Sampler>(kind_);
-  }
-
-  std::string str() const override {
-    switch (kind_) {
-      case ast::SamplerKind::kSampler:
-        return "sampler";
-      case ast::SamplerKind::kComparisonSampler:
-        return "sampler_comparison";
-    }
-    return "sampler";
-  }
-
- private:
-  ast::SamplerKind const kind_;
-};
+#include "intrinsic_table_gen.inl"
 
 /// Impl is the private implementation of the IntrinsicTable interface.
 class Impl : public IntrinsicTable {
@@ -659,17 +445,6 @@ class Impl : public IntrinsicTable {
                                 sem::IntrinsicType type,
                                 const std::vector<const sem::Type*>& args,
                                 const Source& source) const override;
-
-  /// Holds the information about a single overload parameter used for matching
-  struct Parameter {
-    Parameter(
-        Builder* m)  // NOLINT - implicit constructor required for Register()
-        : matcher(m) {}
-    Parameter(sem::Parameter::Usage u, Builder* m) : matcher(m), usage(u) {}
-
-    Builder* const matcher;
-    sem::Parameter::Usage const usage = sem::Parameter::Usage::kNone;
-  };
 
   /// A single overload definition.
   struct Overload {
@@ -685,173 +460,12 @@ class Impl : public IntrinsicTable {
 
     sem::IntrinsicType type;
     Builder* return_type;
-    std::vector<Parameter> parameters;
+    // std::vector<Parameter> parameters;
     std::unordered_map<OpenType, Matcher*> open_type_matchers;
   };
-
- private:
-  /// Allocator for the built Matcher / Builders
-  BlockAllocator<Matcher> matcher_allocator_;
-
-  /// Commonly used Matcher / Builders
-  struct {
-    VoidBuilder void_;
-    BoolBuilder bool_;
-    F32Builder f32;
-    I32Builder i32;
-    IU32Matcher iu32;
-    FIU32Matcher fiu32;
-    ScalarMatcher scalar;
-    U32Builder u32;
-    OpenTypeBuilder T{OpenType::T};
-  } matchers_;
-
-  // TODO(bclayton): Sort by type, or array these by IntrinsicType
-  std::vector<Overload> overloads_;
-
-  /// @returns a Matcher / Builder that matches a pointer with the given element
-  /// type
-  Builder* ptr(Builder* element_builder) {
-    return matcher_allocator_.Create<PtrBuilder>(element_builder);
-  }
-
-  /// @returns a Matcher / Builder that matches a vector of size OpenNumber::N
-  /// with the given element type
-  Builder* vecN(Builder* element_builder) {
-    return matcher_allocator_.Create<OpenSizeVecBuilder>(OpenNumber::N,
-                                                         element_builder);
-  }
-
-  /// @returns a Matcher / Builder that matches a vector of the given size and
-  /// element type
-  Builder* vec(uint32_t size, Builder* element_builder) {
-    return matcher_allocator_.Create<VecBuilder>(size, element_builder);
-  }
-
-  /// @returns a Matcher / Builder that matches a runtime sized array with the
-  /// given element type
-  Builder* array(Builder* element_builder) {
-    return matcher_allocator_.Create<ArrayBuilder>(element_builder);
-  }
-
-  /// @returns a Matcher / Builder that matches a matrix with the given size and
-  /// element type
-  Builder* mat(OpenNumber columns, OpenNumber rows, Builder* element_builder) {
-    return matcher_allocator_.Create<OpenSizeMatBuilder>(columns, rows,
-                                                         element_builder);
-  }
-
-  /// @returns a Matcher / Builder that matches a square matrix with the column
-  /// / row count of OpenNumber::N
-  template <typename T>
-  auto matNxN(T&& in) {
-    return mat(OpenNumber::N, OpenNumber::N, std::forward<T>(in));
-  }
-
-  /// @returns a Matcher / Builder that matches a sampled texture with the given
-  /// dimensions and type
-  Builder* sampled_texture(ast::TextureDimension dimensions, Builder* type) {
-    return matcher_allocator_.Create<SampledTextureBuilder>(dimensions, type);
-  }
-
-  /// @returns a Matcher / Builder that matches a multisampled texture with the
-  /// given dimensions and type
-  Builder* multisampled_texture(ast::TextureDimension dimensions,
-                                Builder* type) {
-    return matcher_allocator_.Create<MultisampledTextureBuilder>(dimensions,
-                                                                 type);
-  }
-
-  /// @returns a Matcher / Builder that matches a depth texture with the
-  /// given dimensions
-  Builder* depth_texture(ast::TextureDimension dimensions) {
-    return matcher_allocator_.Create<DepthTextureBuilder>(dimensions);
-  }
-
-  /// @returns a Matcher / Builder that matches a storage texture of the given
-  /// format with the given dimensions
-  Builder* storage_texture(ast::TextureDimension dimensions,
-                           ast::AccessControl::Access access,
-                           OpenNumber texel_format,
-                           OpenType channel_format) {
-    return matcher_allocator_.Create<StorageTextureBuilder>(
-        dimensions, access, texel_format, channel_format);
-  }
-
-  Builder* storage_texture(ast::TextureDimension dimensions,
-                           OpenNumber access,
-                           OpenNumber texel_format,
-                           OpenType channel_format) {
-    return matcher_allocator_.Create<StorageTextureBuilder>(
-        dimensions, access, texel_format, channel_format);
-  }
-
-  /// @returns a Matcher / Builder that matches an external texture
-  Builder* external_texture() {
-    return matcher_allocator_.Create<ExternalTextureBuilder>();
-  }
-
-  /// @returns a Matcher / Builder that matches a sampler type
-  Builder* sampler(ast::SamplerKind kind) {
-    return matcher_allocator_.Create<SamplerBuilder>(kind);
-  }
-
-  /// Registers an overload with the given intrinsic type, return type Matcher /
-  /// Builder, and parameter Matcher / Builders.
-  /// This overload of Register does not constrain any OpenTypes.
-  void Register(sem::IntrinsicType type,
-                Builder* return_type,
-                std::vector<Parameter> parameters) {
-    Overload overload{type, return_type, std::move(parameters), {}};
-    overloads_.emplace_back(std::move(overload));
-  }
-
-  /// Registers an overload with the given intrinsic type, return type Matcher /
-  /// Builder, and parameter Matcher / Builders.
-  /// A single OpenType is contained with the given Matcher in
-  /// open_type_matcher.
-  void Register(sem::IntrinsicType type,
-                Builder* return_type,
-                std::vector<Parameter> parameters,
-                std::pair<OpenType, Matcher*> open_type_matcher) {
-    Overload overload{
-        type, return_type, std::move(parameters), {open_type_matcher}};
-    overloads_.emplace_back(std::move(overload));
-  }
 };
 
 Impl::Impl() {
-  using I = sem::IntrinsicType;
-  using Dim = ast::TextureDimension;
-
-  auto* void_ = &matchers_.void_;      // void
-  auto* bool_ = &matchers_.bool_;      // bool
-  auto* f32 = &matchers_.f32;          // f32
-  auto* i32 = &matchers_.i32;          // i32
-  auto* u32 = &matchers_.u32;          // u32
-  auto* iu32 = &matchers_.iu32;        // i32 or u32
-  auto* fiu32 = &matchers_.fiu32;      // f32, i32 or u32
-  auto* scalar = &matchers_.scalar;    // f32, i32, u32 or bool
-  auto* T = &matchers_.T;              // Any T type
-  auto* array_T = array(T);            // array<T>
-  auto* vec2_f32 = vec(2, f32);        // vec2<f32>
-  auto* vec3_f32 = vec(3, f32);        // vec3<f32>
-  auto* vec4_f32 = vec(4, f32);        // vec4<f32>
-  auto* vec4_T = vec(4, T);            // vec4<T>
-  auto* vec2_i32 = vec(2, i32);        // vec2<i32>
-  auto* vec3_i32 = vec(3, i32);        // vec3<i32>
-  auto* vecN_f32 = vecN(f32);          // vecN<f32>
-  auto* vecN_T = vecN(T);              // vecN<T>
-  auto* vecN_bool = vecN(bool_);       // vecN<bool>
-  auto* matNxN_f32 = matNxN(f32);      // matNxN<f32>
-  auto* ptr_T = ptr(T);                // ptr<T>
-  auto* ptr_f32 = ptr(f32);            // ptr<f32>
-  auto* ptr_vecN_T = ptr(vecN_T);      // ptr<vecN<T>>
-  auto* ptr_vecN_f32 = ptr(vecN_f32);  // ptr<vecN<f32>>
-
-  constexpr size_t overloads_reserve_size = 300;
-  overloads_.reserve(overloads_reserve_size);
-
   // Intrinsic overloads are registered with a call to the Register().
   //
   // The best way to explain Register() and the lookup process is by example.
@@ -894,16 +508,16 @@ Impl::Impl() {
   // Overload resolution also supports basic pattern matching through the use of
   // open-types and open-numbers.
   //
-  // OpenTypeBuilder is a Matcher that matches a single open-type.
+  // OpenBuilder is a Matcher that matches a single open-type.
   //
   // An 'open-type' can be thought as a template type that is determined by the
   // arguments to the intrinsic.
   //
   // At the beginning of Overload::Match(), all open-types are undefined.
   // Open-types are closed (pinned to a fixed type) on the first attempt to
-  // match against that open-type (e.g. via OpenTypeBuilder::Match()).
+  // match against that open-type (e.g. via OpenBuilder::Match()).
   // Once open-types are closed, they remain that type, and
-  // OpenTypeBuilder::Match() will only ever return true if the queried type
+  // OpenBuilder::Match() will only ever return true if the queried type
   // matches the closed type.
   //
   // To better understand, let's consider the following hypothetical overload
@@ -924,16 +538,16 @@ Impl::Impl() {
   //
   //   (1) Overload::Match() begins by attempting to match the argument types
   //       from left to right.
-  //       OpenTypeBuilder::Match() is called for the first parameter, being
+  //       OpenBuilder::Match() is called for the first parameter, being
   //       passed the type of the first argument.
   //       The OpenType::T has not been closed yet, so the OpenType::T is closed
   //       as the type of the first argument.
   //       There's no verification that the T type is a scalar at this stage.
-  //   (2) OpenTypeBuilder::Match() is called again for the second parameter
+  //   (2) OpenBuilder::Match() is called again for the second parameter
   //       with the type of the second argument.
   //       As the OpenType::T is now closed, the argument type is compared
   //       against the value of the closed-type of OpenType::T.
-  //       OpenTypeBuilder::Match() returns true if these type match, otherwise
+  //       OpenBuilder::Match() returns true if these type match, otherwise
   //       false and the overload match fails.
   //   (3) If all the parameters have had their Matcher::Match() methods return
   //       true, then the open-type constraints need to be checked next.
@@ -941,9 +555,9 @@ Impl::Impl() {
   //       false then the overload match fails.
   //   (4) Overload::Match() now needs to build and return the output
   //       sem::Intrinsic holding the matched overload signature.
-  //   (5) The parameter types are built by calling OpenTypeBuilder::Build().
+  //   (5) The parameter types are built by calling OpenBuilder::Build().
   //       This simply returns the closed type.
-  //   (6) OpenTypeBuilder::Build() is called again for the return_type, and the
+  //   (6) OpenBuilder::Build() is called again for the return_type, and the
   //       sem::Intrinsic is constructed and returned.
   //       Job done.
   //
@@ -965,331 +579,6 @@ Impl::Impl() {
   //
   // vecN(T) is a OpenSizeVecBuilder that matches a vector of size OpenNumber::N
   // and of element type OpenType::T, where T must be either a f32, i32, or u32.
-
-  // clang-format off
-
-  //       name                 return type  parameter types                    open type constraints    // NOLINT
-  Register(I::kAbs,             T,           {T},                               {OpenType::T, fiu32}  ); // NOLINT
-  Register(I::kAbs,             vecN_T,      {vecN_T},                          {OpenType::T, fiu32}  ); // NOLINT
-  Register(I::kAcos,            f32,         {f32}                                                    ); // NOLINT
-  Register(I::kAcos,            vecN_f32,    {vecN_f32}                                               ); // NOLINT
-  Register(I::kAll,             bool_,       {vecN_bool}                                              ); // NOLINT
-  Register(I::kAny,             bool_,       {vecN_bool}                                              ); // NOLINT
-  Register(I::kArrayLength,     u32,         {array_T}                                                ); // NOLINT
-  Register(I::kAsin,            f32,         {f32}                                                    ); // NOLINT
-  Register(I::kAsin,            vecN_f32,    {vecN_f32}                                               ); // NOLINT
-  Register(I::kAtan,            f32,         {f32}                                                    ); // NOLINT
-  Register(I::kAtan,            vecN_f32,    {vecN_f32}                                               ); // NOLINT
-  Register(I::kAtan2,           f32,         {f32, f32}                                               ); // NOLINT
-  Register(I::kAtan2,           vecN_f32,    {vecN_f32, vecN_f32}                                     ); // NOLINT
-  Register(I::kCeil,            f32,         {f32}                                                    ); // NOLINT
-  Register(I::kCeil,            vecN_f32,    {vecN_f32}                                               ); // NOLINT
-  Register(I::kClamp,           T,           {T, T, T},                         {OpenType::T, fiu32}  ); // NOLINT
-  Register(I::kClamp,           vecN_T,      {vecN_T, vecN_T, vecN_T},          {OpenType::T, fiu32}  ); // NOLINT
-  Register(I::kCos,             f32,         {f32}                                                    ); // NOLINT
-  Register(I::kCos,             vecN_f32,    {vecN_f32}                                               ); // NOLINT
-  Register(I::kCosh,            f32,         {f32}                                                    ); // NOLINT
-  Register(I::kCosh,            vecN_f32,    {vecN_f32}                                               ); // NOLINT
-  Register(I::kCountOneBits,    T,           {T},                               {OpenType::T, iu32}   ); // NOLINT
-  Register(I::kCountOneBits,    vecN_T,      {vecN_T},                          {OpenType::T, iu32}   ); // NOLINT
-  Register(I::kCross,           vec3_f32,    {vec3_f32, vec3_f32}                                     ); // NOLINT
-  Register(I::kDeterminant,     f32,         {matNxN_f32}                                             ); // NOLINT
-  Register(I::kDistance,        f32,         {f32, f32}                                               ); // NOLINT
-  Register(I::kDistance,        f32,         {vecN_f32, vecN_f32}                                     ); // NOLINT
-  Register(I::kDot,             f32,         {vecN_f32, vecN_f32}                                     ); // NOLINT
-  Register(I::kDpdx,            f32,         {f32}                                                    ); // NOLINT
-  Register(I::kDpdx,            vecN_f32,    {vecN_f32}                                               ); // NOLINT
-  Register(I::kDpdxCoarse,      f32,         {f32}                                                    ); // NOLINT
-  Register(I::kDpdxCoarse,      vecN_f32,    {vecN_f32}                                               ); // NOLINT
-  Register(I::kDpdxFine,        f32,         {f32}                                                    ); // NOLINT
-  Register(I::kDpdxFine,        vecN_f32,    {vecN_f32}                                               ); // NOLINT
-  Register(I::kDpdy,            f32,         {f32}                                                    ); // NOLINT
-  Register(I::kDpdy,            vecN_f32,    {vecN_f32}                                               ); // NOLINT
-  Register(I::kDpdyCoarse,      f32,         {f32}                                                    ); // NOLINT
-  Register(I::kDpdyCoarse,      vecN_f32,    {vecN_f32}                                               ); // NOLINT
-  Register(I::kDpdyFine,        f32,         {f32}                                                    ); // NOLINT
-  Register(I::kDpdyFine,        vecN_f32,    {vecN_f32}                                               ); // NOLINT
-  Register(I::kExp,             f32,         {f32}                                                    ); // NOLINT
-  Register(I::kExp,             vecN_f32,    {vecN_f32}                                               ); // NOLINT
-  Register(I::kExp2,            f32,         {f32}                                                    ); // NOLINT
-  Register(I::kExp2,            vecN_f32,    {vecN_f32}                                               ); // NOLINT
-  Register(I::kFaceForward,     f32,         {f32, f32, f32}                                          ); // NOLINT
-  Register(I::kFaceForward,     vecN_f32,    {vecN_f32, vecN_f32, vecN_f32}                           ); // NOLINT
-  Register(I::kFloor,           f32,         {f32}                                                    ); // NOLINT
-  Register(I::kFloor,           vecN_f32,    {vecN_f32}                                               ); // NOLINT
-  Register(I::kFma,             f32,         {f32, f32, f32}                                          ); // NOLINT
-  Register(I::kFma,             vecN_f32,    {vecN_f32, vecN_f32, vecN_f32}                           ); // NOLINT
-  Register(I::kFract,           f32,         {f32}                                                    ); // NOLINT
-  Register(I::kFract,           vecN_f32,    {vecN_f32}                                               ); // NOLINT
-  Register(I::kFrexp,           f32,         {f32, ptr_T},                      {OpenType::T, iu32}   ); // NOLINT
-  Register(I::kFrexp,           vecN_f32,    {vecN_f32, ptr_vecN_T},            {OpenType::T, iu32}   ); // NOLINT
-  Register(I::kFwidth,          f32,         {f32}                                                    ); // NOLINT
-  Register(I::kFwidth,          vecN_f32,    {vecN_f32}                                               ); // NOLINT
-  Register(I::kFwidthCoarse,    f32,         {f32}                                                    ); // NOLINT
-  Register(I::kFwidthCoarse,    vecN_f32,    {vecN_f32}                                               ); // NOLINT
-  Register(I::kFwidthFine,      f32,         {f32}                                                    ); // NOLINT
-  Register(I::kFwidthFine,      vecN_f32,    {vecN_f32}                                               ); // NOLINT
-  Register(I::kInverseSqrt,     f32,         {f32}                                                    ); // NOLINT
-  Register(I::kInverseSqrt,     vecN_f32,    {vecN_f32}                                               ); // NOLINT
-  Register(I::kIsFinite,        bool_,       {f32}                                                    ); // NOLINT
-  Register(I::kIsFinite,        vecN_bool,   {vecN_f32}                                               ); // NOLINT
-  Register(I::kIsInf,           bool_,       {f32}                                                    ); // NOLINT
-  Register(I::kIsInf,           vecN_bool,   {vecN_f32}                                               ); // NOLINT
-  Register(I::kIsNan,           bool_,       {f32}                                                    ); // NOLINT
-  Register(I::kIsNan,           vecN_bool,   {vecN_f32}                                               ); // NOLINT
-  Register(I::kIsNormal,        bool_,       {f32}                                                    ); // NOLINT
-  Register(I::kIsNormal,        vecN_bool,   {vecN_f32}                                               ); // NOLINT
-  Register(I::kLdexp,           f32,         {f32, T},                          {OpenType::T, iu32}   ); // NOLINT
-  Register(I::kLdexp,           vecN_f32,    {vecN_f32, vecN_T},                {OpenType::T, iu32}   ); // NOLINT
-  Register(I::kLength,          f32,         {f32}                                                    ); // NOLINT
-  Register(I::kLength,          f32,         {vecN_f32}                                               ); // NOLINT
-  Register(I::kLog,             f32,         {f32}                                                    ); // NOLINT
-  Register(I::kLog,             vecN_f32,    {vecN_f32}                                               ); // NOLINT
-  Register(I::kLog2,            f32,         {f32}                                                    ); // NOLINT
-  Register(I::kLog2,            vecN_f32,    {vecN_f32}                                               ); // NOLINT
-  Register(I::kMax,             T,           {T, T},                            {OpenType::T, fiu32}  ); // NOLINT
-  Register(I::kMax,             vecN_T,      {vecN_T, vecN_T},                  {OpenType::T, fiu32}  ); // NOLINT
-  Register(I::kMin,             T,           {T, T},                            {OpenType::T, fiu32}  ); // NOLINT
-  Register(I::kMin,             vecN_T,      {vecN_T, vecN_T},                  {OpenType::T, fiu32}  ); // NOLINT
-  Register(I::kMix,             f32,         {f32, f32, f32}                                          ); // NOLINT
-  Register(I::kMix,             vecN_f32,    {vecN_f32, vecN_f32, vecN_f32}                           ); // NOLINT
-  Register(I::kModf,            f32,         {f32, ptr_f32}                                           ); // NOLINT
-  Register(I::kModf,            vecN_f32,    {vecN_f32, ptr_vecN_f32}                                 ); // NOLINT
-  Register(I::kNormalize,       vecN_f32,    {vecN_f32}                                               ); // NOLINT
-  Register(I::kPack2x16Float,   u32,         {vec2_f32}                                               ); // NOLINT
-  Register(I::kPack2x16Snorm,   u32,         {vec2_f32}                                               ); // NOLINT
-  Register(I::kPack2x16Unorm,   u32,         {vec2_f32}                                               ); // NOLINT
-  Register(I::kPack4x8Snorm,    u32,         {vec4_f32}                                               ); // NOLINT
-  Register(I::kPack4x8Unorm,    u32,         {vec4_f32}                                               ); // NOLINT
-  Register(I::kPow,             f32,         {f32, f32}                                               ); // NOLINT
-  Register(I::kPow,             vecN_f32,    {vecN_f32, vecN_f32}                                     ); // NOLINT
-  Register(I::kReflect,         f32,         {f32, f32}                                               ); // NOLINT
-  Register(I::kReflect,         vecN_f32,    {vecN_f32, vecN_f32}                                     ); // NOLINT
-  Register(I::kReverseBits,     T,           {T},                               {OpenType::T, iu32}   ); // NOLINT
-  Register(I::kReverseBits,     vecN_T,      {vecN_T},                          {OpenType::T, iu32}   ); // NOLINT
-  Register(I::kRound,           f32,         {f32}                                                    ); // NOLINT
-  Register(I::kRound,           vecN_f32,    {vecN_f32}                                               ); // NOLINT
-  Register(I::kSelect,          T,           {T, T, bool_},                     {OpenType::T, scalar} ); // NOLINT
-  Register(I::kSelect,          vecN_T,      {vecN_T, vecN_T, vecN_bool},       {OpenType::T, scalar} ); // NOLINT
-  Register(I::kSign,            f32,         {f32}                                                    ); // NOLINT
-  Register(I::kSign,            vecN_f32,    {vecN_f32}                                               ); // NOLINT
-  Register(I::kSin,             f32,         {f32}                                                    ); // NOLINT
-  Register(I::kSin,             vecN_f32,    {vecN_f32}                                               ); // NOLINT
-  Register(I::kSinh,            f32,         {f32}                                                    ); // NOLINT
-  Register(I::kSinh,            vecN_f32,    {vecN_f32}                                               ); // NOLINT
-  Register(I::kSmoothStep,      f32,         {f32, f32, f32}                                          ); // NOLINT
-  Register(I::kSmoothStep,      vecN_f32,    {vecN_f32, vecN_f32, vecN_f32}                           ); // NOLINT
-  Register(I::kSqrt,            f32,         {f32}                                                    ); // NOLINT
-  Register(I::kSqrt,            vecN_f32,    {vecN_f32}                                               ); // NOLINT
-  Register(I::kStep,            f32,         {f32, f32}                                               ); // NOLINT
-  Register(I::kStep,            vecN_f32,    {vecN_f32, vecN_f32}                                     ); // NOLINT
-  Register(I::kStorageBarrier,  void_,       {}                                                       ); // NOLINT
-  Register(I::kTan,             f32,         {f32}                                                    ); // NOLINT
-  Register(I::kTan,             vecN_f32,    {vecN_f32}                                               ); // NOLINT
-  Register(I::kTanh,            f32,         {f32}                                                    ); // NOLINT
-  Register(I::kTanh,            vecN_f32,    {vecN_f32}                                               ); // NOLINT
-  Register(I::kTrunc,           f32,         {f32}                                                    ); // NOLINT
-  Register(I::kTrunc,           vecN_f32,    {vecN_f32}                                               ); // NOLINT
-  Register(I::kUnpack2x16Float, vec2_f32,    {u32}                                                    ); // NOLINT
-  Register(I::kUnpack2x16Snorm, vec2_f32,    {u32}                                                    ); // NOLINT
-  Register(I::kUnpack2x16Unorm, vec2_f32,    {u32}                                                    ); // NOLINT
-  Register(I::kUnpack4x8Snorm,  vec4_f32,    {u32}                                                    ); // NOLINT
-  Register(I::kUnpack4x8Unorm,  vec4_f32,    {u32}                                                    ); // NOLINT
-  Register(I::kWorkgroupBarrier,void_,       {}                                                       ); // NOLINT
-  // clang-format on
-
-  auto* tex_1d_f32 = sampled_texture(Dim::k1d, f32);
-  auto* tex_1d_T = sampled_texture(Dim::k1d, T);
-  auto* tex_2d_f32 = sampled_texture(Dim::k2d, f32);
-  auto* tex_2d_T = sampled_texture(Dim::k2d, T);
-  auto* tex_2d_array_f32 = sampled_texture(Dim::k2dArray, f32);
-  auto* tex_2d_array_T = sampled_texture(Dim::k2dArray, T);
-  auto* tex_3d_f32 = sampled_texture(Dim::k3d, f32);
-  auto* tex_3d_T = sampled_texture(Dim::k3d, T);
-  auto* tex_cube_f32 = sampled_texture(Dim::kCube, f32);
-  auto* tex_cube_T = sampled_texture(Dim::kCube, T);
-  auto* tex_cube_array_f32 = sampled_texture(Dim::kCubeArray, f32);
-  auto* tex_cube_array_T = sampled_texture(Dim::kCubeArray, T);
-  auto* tex_ms_2d_T = multisampled_texture(Dim::k2d, T);
-  auto* tex_ms_2d_array_T = multisampled_texture(Dim::k2dArray, T);
-  auto* tex_depth_2d = depth_texture(Dim::k2d);
-  auto* tex_depth_2d_array = depth_texture(Dim::k2dArray);
-  auto* tex_depth_cube = depth_texture(Dim::kCube);
-  auto* tex_depth_cube_array = depth_texture(Dim::kCubeArray);
-  auto* tex_external = external_texture();
-  auto* tex_storage_1d_FT =
-      storage_texture(Dim::k1d, OpenNumber::A, OpenNumber::F, OpenType::T);
-  auto* tex_storage_2d_FT =
-      storage_texture(Dim::k2d, OpenNumber::A, OpenNumber::F, OpenType::T);
-  auto* tex_storage_2d_array_FT =
-      storage_texture(Dim::k2dArray, OpenNumber::A, OpenNumber::F, OpenType::T);
-  auto* tex_storage_3d_FT =
-      storage_texture(Dim::k3d, OpenNumber::A, OpenNumber::F, OpenType::T);
-  auto* tex_storage_ro_1d_FT = storage_texture(
-      Dim::k1d, ast::AccessControl::kReadOnly, OpenNumber::F, OpenType::T);
-  auto* tex_storage_ro_2d_FT = storage_texture(
-      Dim::k2d, ast::AccessControl::kReadOnly, OpenNumber::F, OpenType::T);
-  auto* tex_storage_ro_2d_array_FT = storage_texture(
-      Dim::k2dArray, ast::AccessControl::kReadOnly, OpenNumber::F, OpenType::T);
-  auto* tex_storage_ro_3d_FT = storage_texture(
-      Dim::k3d, ast::AccessControl::kReadOnly, OpenNumber::F, OpenType::T);
-  auto* tex_storage_wo_1d_FT = storage_texture(
-      Dim::k1d, ast::AccessControl::kWriteOnly, OpenNumber::F, OpenType::T);
-  auto* tex_storage_wo_2d_FT = storage_texture(
-      Dim::k2d, ast::AccessControl::kWriteOnly, OpenNumber::F, OpenType::T);
-  auto* tex_storage_wo_2d_array_FT =
-      storage_texture(Dim::k2dArray, ast::AccessControl::kWriteOnly,
-                      OpenNumber::F, OpenType::T);
-  auto* tex_storage_wo_3d_FT = storage_texture(
-      Dim::k3d, ast::AccessControl::kWriteOnly, OpenNumber::F, OpenType::T);
-
-  auto* sampler = this->sampler(ast::SamplerKind::kSampler);
-  auto* sampler_comparison =
-      this->sampler(ast::SamplerKind::kComparisonSampler);
-  auto t = sem::Parameter::Usage::kTexture;
-  auto s = sem::Parameter::Usage::kSampler;
-  auto coords = sem::Parameter::Usage::kCoords;
-  auto array_index = sem::Parameter::Usage::kArrayIndex;
-  auto ddx = sem::Parameter::Usage::kDdx;
-  auto ddy = sem::Parameter::Usage::kDdy;
-  auto depth_ref = sem::Parameter::Usage::kDepthRef;
-  auto bias = sem::Parameter::Usage::kBias;
-  auto level = sem::Parameter::Usage::kLevel;
-  auto offset = sem::Parameter::Usage::kOffset;
-  auto value = sem::Parameter::Usage::kValue;
-  auto sample_index = sem::Parameter::Usage::kSampleIndex;
-
-  // clang-format off
-
-  //       name                   return type  parameter types
-  Register(I::kTextureDimensions, i32,      {{t, tex_1d_T},                              }); // NOLINT
-  Register(I::kTextureDimensions, vec2_i32, {{t, tex_2d_T},                              }); // NOLINT
-  Register(I::kTextureDimensions, vec2_i32, {{t, tex_2d_T},                {level, i32}, }); // NOLINT
-  Register(I::kTextureDimensions, vec2_i32, {{t, tex_2d_array_T},                        }); // NOLINT
-  Register(I::kTextureDimensions, vec2_i32, {{t, tex_2d_array_T},          {level, i32}, }); // NOLINT
-  Register(I::kTextureDimensions, vec3_i32, {{t, tex_3d_T},                              }); // NOLINT
-  Register(I::kTextureDimensions, vec3_i32, {{t, tex_3d_T},                {level, i32}, }); // NOLINT
-  Register(I::kTextureDimensions, vec3_i32, {{t, tex_cube_T},                            }); // NOLINT
-  Register(I::kTextureDimensions, vec3_i32, {{t, tex_cube_T},              {level, i32}, }); // NOLINT
-  Register(I::kTextureDimensions, vec3_i32, {{t, tex_cube_array_T},                      }); // NOLINT
-  Register(I::kTextureDimensions, vec3_i32, {{t, tex_cube_array_T},        {level, i32}, }); // NOLINT
-  Register(I::kTextureDimensions, vec2_i32, {{t, tex_ms_2d_T},                           }); // NOLINT
-  Register(I::kTextureDimensions, vec2_i32, {{t, tex_ms_2d_array_T},                     }); // NOLINT
-  Register(I::kTextureDimensions, vec2_i32, {{t, tex_depth_2d},                          }); // NOLINT
-  Register(I::kTextureDimensions, vec2_i32, {{t, tex_depth_2d},            {level, i32}, }); // NOLINT
-  Register(I::kTextureDimensions, vec2_i32, {{t, tex_depth_2d_array},                    }); // NOLINT
-  Register(I::kTextureDimensions, vec2_i32, {{t, tex_depth_2d_array},      {level, i32}, }); // NOLINT
-  Register(I::kTextureDimensions, vec3_i32, {{t, tex_depth_cube},                        }); // NOLINT
-  Register(I::kTextureDimensions, vec3_i32, {{t, tex_depth_cube},          {level, i32}, }); // NOLINT
-  Register(I::kTextureDimensions, vec3_i32, {{t, tex_depth_cube_array},                  }); // NOLINT
-  Register(I::kTextureDimensions, vec3_i32, {{t, tex_depth_cube_array},    {level, i32}, }); // NOLINT
-  Register(I::kTextureDimensions, i32,      {{t, tex_storage_1d_FT},                     }); // NOLINT
-  Register(I::kTextureDimensions, vec2_i32, {{t, tex_storage_2d_FT},                     }); // NOLINT
-  Register(I::kTextureDimensions, vec2_i32, {{t, tex_storage_2d_array_FT},               }); // NOLINT
-  Register(I::kTextureDimensions, vec3_i32, {{t, tex_storage_3d_FT},                     }); // NOLINT
-  Register(I::kTextureDimensions, vec2_i32, {{t, tex_external},                          }); // NOLINT
-
-  Register(I::kTextureNumLayers,  i32, {{t, tex_2d_array_T},          });
-  Register(I::kTextureNumLayers,  i32, {{t, tex_cube_array_T},        });
-  Register(I::kTextureNumLayers,  i32, {{t, tex_ms_2d_array_T},       });
-  Register(I::kTextureNumLayers,  i32, {{t, tex_depth_2d_array},      });
-  Register(I::kTextureNumLayers,  i32, {{t, tex_depth_cube_array},    });
-  Register(I::kTextureNumLayers,  i32, {{t, tex_storage_2d_array_FT}, });
-
-  Register(I::kTextureNumLevels,  i32, {{t, tex_2d_T},             });
-  Register(I::kTextureNumLevels,  i32, {{t, tex_2d_array_T},       });
-  Register(I::kTextureNumLevels,  i32, {{t, tex_3d_T},             });
-  Register(I::kTextureNumLevels,  i32, {{t, tex_cube_T},           });
-  Register(I::kTextureNumLevels,  i32, {{t, tex_cube_array_T},     });
-  Register(I::kTextureNumLevels,  i32, {{t, tex_depth_2d},         });
-  Register(I::kTextureNumLevels,  i32, {{t, tex_depth_2d_array},   });
-  Register(I::kTextureNumLevels,  i32, {{t, tex_depth_cube},       });
-  Register(I::kTextureNumLevels,  i32, {{t, tex_depth_cube_array}, });
-
-  Register(I::kTextureNumSamples, i32, {{t, tex_ms_2d_T},       });
-  Register(I::kTextureNumSamples, i32, {{t, tex_ms_2d_array_T}, });
-
-  Register(I::kTextureSample, vec4_f32, {{t, tex_1d_f32},           {s, sampler}, {coords, f32},                                              }); // NOLINT
-  Register(I::kTextureSample, vec4_f32, {{t, tex_2d_f32},           {s, sampler}, {coords, vec2_f32},                                         }); // NOLINT
-  Register(I::kTextureSample, vec4_f32, {{t, tex_2d_f32},           {s, sampler}, {coords, vec2_f32},                     {offset, vec2_i32}, }); // NOLINT
-  Register(I::kTextureSample, vec4_f32, {{t, tex_2d_array_f32},     {s, sampler}, {coords, vec2_f32}, {array_index, i32},                     }); // NOLINT
-  Register(I::kTextureSample, vec4_f32, {{t, tex_2d_array_f32},     {s, sampler}, {coords, vec2_f32}, {array_index, i32}, {offset, vec2_i32}, }); // NOLINT
-  Register(I::kTextureSample, vec4_f32, {{t, tex_3d_f32},           {s, sampler}, {coords, vec3_f32},                                         }); // NOLINT
-  Register(I::kTextureSample, vec4_f32, {{t, tex_3d_f32},           {s, sampler}, {coords, vec3_f32},                     {offset, vec3_i32}, }); // NOLINT
-  Register(I::kTextureSample, vec4_f32, {{t, tex_cube_f32},         {s, sampler}, {coords, vec3_f32},                                         }); // NOLINT
-  Register(I::kTextureSample, vec4_f32, {{t, tex_cube_array_f32},   {s, sampler}, {coords, vec3_f32}, {array_index, i32},                     }); // NOLINT
-  Register(I::kTextureSample, f32,      {{t, tex_depth_2d},         {s, sampler}, {coords, vec2_f32},                                         }); // NOLINT
-  Register(I::kTextureSample, f32,      {{t, tex_depth_2d},         {s, sampler}, {coords, vec2_f32},                     {offset, vec2_i32}, }); // NOLINT
-  Register(I::kTextureSample, f32,      {{t, tex_depth_2d_array},   {s, sampler}, {coords, vec2_f32}, {array_index, i32},                     }); // NOLINT
-  Register(I::kTextureSample, f32,      {{t, tex_depth_2d_array},   {s, sampler}, {coords, vec2_f32}, {array_index, i32}, {offset, vec2_i32}, }); // NOLINT
-  Register(I::kTextureSample, f32,      {{t, tex_depth_cube},       {s, sampler}, {coords, vec3_f32},                                         }); // NOLINT
-  Register(I::kTextureSample, f32,      {{t, tex_depth_cube_array}, {s, sampler}, {coords, vec3_f32}, {array_index, i32},                     }); // NOLINT
-  Register(I::kTextureSample, vec4_f32, {{t, tex_external},         {s, sampler}, {coords, vec2_f32},                                         }); // NOLINT
-
-  Register(I::kTextureSampleBias, vec4_f32,    {{t, tex_2d_f32},           {s, sampler}, {coords, vec2_f32},                     {bias, f32},                     }); // NOLINT
-  Register(I::kTextureSampleBias, vec4_f32,    {{t, tex_2d_f32},           {s, sampler}, {coords, vec2_f32},                     {bias, f32}, {offset, vec2_i32}, }); // NOLINT
-  Register(I::kTextureSampleBias, vec4_f32,    {{t, tex_2d_array_f32},     {s, sampler}, {coords, vec2_f32}, {array_index, i32}, {bias, f32},                     }); // NOLINT
-  Register(I::kTextureSampleBias, vec4_f32,    {{t, tex_2d_array_f32},     {s, sampler}, {coords, vec2_f32}, {array_index, i32}, {bias, f32}, {offset, vec2_i32}, }); // NOLINT
-  Register(I::kTextureSampleBias, vec4_f32,    {{t, tex_3d_f32},           {s, sampler}, {coords, vec3_f32},                     {bias, f32},                     }); // NOLINT
-  Register(I::kTextureSampleBias, vec4_f32,    {{t, tex_3d_f32},           {s, sampler}, {coords, vec3_f32},                     {bias, f32}, {offset, vec3_i32}, }); // NOLINT
-  Register(I::kTextureSampleBias, vec4_f32,    {{t, tex_cube_f32},         {s, sampler}, {coords, vec3_f32},                     {bias, f32},                     }); // NOLINT
-  Register(I::kTextureSampleBias, vec4_f32,    {{t, tex_cube_array_f32},   {s, sampler}, {coords, vec3_f32}, {array_index, i32}, {bias, f32},                     }); // NOLINT
-
-  Register(I::kTextureSampleCompare, f32,      {{t, tex_depth_2d},         {s, sampler_comparison}, {coords, vec2_f32},                     {depth_ref, f32},                         }); // NOLINT
-  Register(I::kTextureSampleCompare, f32,      {{t, tex_depth_2d},         {s, sampler_comparison}, {coords, vec2_f32},                     {depth_ref, f32}, {offset, vec2_i32},     }); // NOLINT
-  Register(I::kTextureSampleCompare, f32,      {{t, tex_depth_2d_array},   {s, sampler_comparison}, {coords, vec2_f32}, {array_index, i32}, {depth_ref, f32},                         }); // NOLINT
-  Register(I::kTextureSampleCompare, f32,      {{t, tex_depth_2d_array},   {s, sampler_comparison}, {coords, vec2_f32}, {array_index, i32}, {depth_ref, f32}, {offset, vec2_i32},     }); // NOLINT
-  Register(I::kTextureSampleCompare, f32,      {{t, tex_depth_cube},       {s, sampler_comparison}, {coords, vec3_f32},                     {depth_ref, f32},                         }); // NOLINT
-  Register(I::kTextureSampleCompare, f32,      {{t, tex_depth_cube_array}, {s, sampler_comparison}, {coords, vec3_f32}, {array_index, i32}, {depth_ref, f32},                         }); // NOLINT
-
-  Register(I::kTextureSampleGrad, vec4_f32,      {{t, tex_2d_f32},         {s, sampler}, {coords, vec2_f32},                     {ddx, vec2_f32}, {ddy, vec2_f32},                     }); // NOLINT
-  Register(I::kTextureSampleGrad, vec4_f32,      {{t, tex_2d_f32},         {s, sampler}, {coords, vec2_f32},                     {ddx, vec2_f32}, {ddy, vec2_f32}, {offset, vec2_i32}, }); // NOLINT
-  Register(I::kTextureSampleGrad, vec4_f32,      {{t, tex_2d_array_f32},   {s, sampler}, {coords, vec2_f32}, {array_index, i32}, {ddx, vec2_f32}, {ddy, vec2_f32},                     }); // NOLINT
-  Register(I::kTextureSampleGrad, vec4_f32,      {{t, tex_2d_array_f32},   {s, sampler}, {coords, vec2_f32}, {array_index, i32}, {ddx, vec2_f32}, {ddy, vec2_f32}, {offset, vec2_i32}, }); // NOLINT
-  Register(I::kTextureSampleGrad, vec4_f32,      {{t, tex_3d_f32},         {s, sampler}, {coords, vec3_f32},                     {ddx, vec3_f32}, {ddy, vec3_f32},                     }); // NOLINT
-  Register(I::kTextureSampleGrad, vec4_f32,      {{t, tex_3d_f32},         {s, sampler}, {coords, vec3_f32},                     {ddx, vec3_f32}, {ddy, vec3_f32}, {offset, vec3_i32}, }); // NOLINT
-  Register(I::kTextureSampleGrad, vec4_f32,      {{t, tex_cube_f32},       {s, sampler}, {coords, vec3_f32},                     {ddx, vec3_f32}, {ddy, vec3_f32},                     }); // NOLINT
-  Register(I::kTextureSampleGrad, vec4_f32,      {{t, tex_cube_array_f32}, {s, sampler}, {coords, vec3_f32}, {array_index, i32}, {ddx, vec3_f32}, {ddy, vec3_f32},                     }); // NOLINT
-
-  Register(I::kTextureSampleLevel, vec4_f32,     {{t, tex_2d_f32},          {s, sampler}, {coords, vec2_f32},                     {level, f32},                     }); // NOLINT
-  Register(I::kTextureSampleLevel, vec4_f32,     {{t, tex_2d_f32},          {s, sampler}, {coords, vec2_f32},                     {level, f32}, {offset, vec2_i32}, }); // NOLINT
-  Register(I::kTextureSampleLevel, vec4_f32,     {{t, tex_2d_array_f32},    {s, sampler}, {coords, vec2_f32}, {array_index, i32}, {level, f32},                     }); // NOLINT
-  Register(I::kTextureSampleLevel, vec4_f32,     {{t, tex_2d_array_f32},    {s, sampler}, {coords, vec2_f32}, {array_index, i32}, {level, f32}, {offset, vec2_i32}, }); // NOLINT
-  Register(I::kTextureSampleLevel, vec4_f32,     {{t, tex_3d_f32},          {s, sampler}, {coords, vec3_f32},                     {level, f32},                     }); // NOLINT
-  Register(I::kTextureSampleLevel, vec4_f32,     {{t, tex_3d_f32},          {s, sampler}, {coords, vec3_f32},                     {level, f32}, {offset, vec3_i32}, }); // NOLINT
-  Register(I::kTextureSampleLevel, vec4_f32,     {{t, tex_cube_f32},        {s, sampler}, {coords, vec3_f32},                     {level, f32},                     }); // NOLINT
-  Register(I::kTextureSampleLevel, vec4_f32,     {{t, tex_cube_array_f32},  {s, sampler}, {coords, vec3_f32}, {array_index, i32}, {level, f32},                     }); // NOLINT
-  Register(I::kTextureSampleLevel, f32,          {{t, tex_depth_2d},        {s, sampler}, {coords, vec2_f32},                     {level, i32},                     }); // NOLINT
-  Register(I::kTextureSampleLevel, f32,          {{t, tex_depth_2d},        {s, sampler}, {coords, vec2_f32},                     {level, i32}, {offset, vec2_i32}, }); // NOLINT
-  Register(I::kTextureSampleLevel, f32,          {{t, tex_depth_2d_array},  {s, sampler}, {coords, vec2_f32}, {array_index, i32}, {level, i32},                     }); // NOLINT
-  Register(I::kTextureSampleLevel, f32,          {{t, tex_depth_2d_array},  {s, sampler}, {coords, vec2_f32}, {array_index, i32}, {level, i32}, {offset, vec2_i32}, }); // NOLINT
-  Register(I::kTextureSampleLevel, f32,          {{t, tex_depth_cube},      {s, sampler}, {coords, vec3_f32},                     {level, i32},                     }); // NOLINT
-  Register(I::kTextureSampleLevel, f32,          {{t, tex_depth_cube_array},{s, sampler}, {coords, vec3_f32}, {array_index, i32}, {level, i32},                     }); // NOLINT
-  Register(I::kTextureSampleLevel, vec4_f32,     {{t, tex_external},        {s, sampler}, {coords, vec2_f32},                                                       }); // NOLINT
-
-  Register(I::kTextureStore, void_, {{t, tex_storage_wo_1d_FT},      {coords, i32},                          {value, vec4_T}, }); // NOLINT
-  Register(I::kTextureStore, void_, {{t, tex_storage_wo_2d_FT},      {coords, vec2_i32},                     {value, vec4_T}, }); // NOLINT
-  Register(I::kTextureStore, void_, {{t, tex_storage_wo_2d_array_FT},{coords, vec2_i32}, {array_index, i32}, {value, vec4_T}, }); // NOLINT
-  Register(I::kTextureStore, void_, {{t, tex_storage_wo_3d_FT},      {coords, vec3_i32},                     {value, vec4_T}, }); // NOLINT
-
-  Register(I::kTextureLoad, vec4_T,     {{t, tex_1d_T},                  {coords, i32},                           {level, i32},                      }); // NOLINT
-  Register(I::kTextureLoad, vec4_T,     {{t, tex_2d_T},                  {coords, vec2_i32},                      {level, i32},                      }); // NOLINT
-  Register(I::kTextureLoad, vec4_T,     {{t, tex_2d_array_T},            {coords, vec2_i32}, {array_index, i32},  {level, i32},                      }); // NOLINT
-  Register(I::kTextureLoad, vec4_T,     {{t, tex_3d_T},                  {coords, vec3_i32},                      {level, i32},                      }); // NOLINT
-  Register(I::kTextureLoad, vec4_T,     {{t, tex_ms_2d_T},               {coords, vec2_i32},                                    {sample_index, i32}, }); // NOLINT
-  Register(I::kTextureLoad, vec4_T,     {{t, tex_ms_2d_array_T},         {coords, vec2_i32}, {array_index, i32},                {sample_index, i32}, }); // NOLINT
-  Register(I::kTextureLoad, f32,        {{t, tex_depth_2d},              {coords, vec2_i32},                      {level, i32},                      }); // NOLINT
-  Register(I::kTextureLoad, f32,        {{t, tex_depth_2d_array},        {coords, vec2_i32}, {array_index, i32},  {level, i32},                      }); // NOLINT
-  Register(I::kTextureLoad, vec4_T,     {{t, tex_storage_ro_1d_FT},      {coords, i32},                                                              }); // NOLINT
-  Register(I::kTextureLoad, vec4_T,     {{t, tex_storage_ro_2d_FT},      {coords, vec2_i32},                                                         }); // NOLINT
-  Register(I::kTextureLoad, vec4_T,     {{t, tex_storage_ro_2d_array_FT},{coords, vec2_i32}, {array_index, i32},                                     }); // NOLINT
-  Register(I::kTextureLoad, vec4_T,     {{t, tex_storage_ro_3d_FT},      {coords, vec3_i32},                                                         }); // NOLINT
-  Register(I::kTextureLoad, vec4_f32,   {{t, tex_external},              {coords, vec2_i32}                                                          }); // NOLINT
-
-  // clang-format on
-
-  // If this assert trips, increase the reserve size.
-  TINT_ASSERT(overloads_.size() <= overloads_reserve_size);
 }
 
 /// @returns a human readable string representation of the overload
@@ -1418,10 +707,10 @@ sem::Intrinsic* Impl::Overload::Match(ProgramBuilder& builder,
 
   bool matched = parameters.size() == args.size();
 
-  Matcher::MatchState matcher_state;
+  MatchState matcher_state;
 
   // Check that each of the parameters match.
-  // This stage also populates the open_types and open_numbers.
+  // This stage also populates the closed_types and closed_numbers.
   auto count = std::min(parameters.size(), args.size());
   for (size_t i = 0; i < count; i++) {
     if (!args[i]) {
@@ -1446,8 +735,8 @@ sem::Intrinsic* Impl::Overload::Match(ProgramBuilder& builder,
   for (auto matcher_it : open_type_matchers) {
     OpenType open_type = matcher_it.first;
     auto* matcher = matcher_it.second;
-    auto type_it = matcher_state.open_types.find(open_type);
-    if (type_it == matcher_state.open_types.end()) {
+    auto type_it = matcher_state.closed_types.find(open_type);
+    if (type_it == matcher_state.closed_types.end()) {
       // We have an overload that claims to have matched, but didn't actually
       // resolve the open type. This is a bug that needs fixing.
       TINT_ICE(diagnostics)
@@ -1479,8 +768,8 @@ sem::Intrinsic* Impl::Overload::Match(ProgramBuilder& builder,
   // Overload matched!
 
   // Build the return type
-  Builder::BuildState builder_state{builder.Types(), matcher_state.open_types,
-                                    matcher_state.open_numbers};
+  BuildState builder_state{builder.Types(), matcher_state.closed_types,
+                           matcher_state.closed_numbers};
   auto* ret = return_type->Build(builder_state);
   if (!ret) {
     TINT_ICE(diagnostics) << "Build() did not return a type";
