@@ -2051,6 +2051,9 @@ bool Resolver::Binary(ast::BinaryExpression* expr) {
   using Vector = sem::Vector;
 
   auto is_scalar = [](auto& t) { return t->template IsAnyOf<I32, F32, U32>(); };
+  auto is_integer_scalar = [](auto& t) {
+    return t->template IsAnyOf<I32, U32>();
+  };
 
   auto* lhs_type = const_cast<sem::Type*>(TypeOf(expr->lhs())->UnwrapRef());
   auto* rhs_type = const_cast<sem::Type*>(TypeOf(expr->rhs())->UnwrapRef());
@@ -2098,23 +2101,35 @@ bool Resolver::Binary(ast::BinaryExpression* expr) {
       SetType(expr, lhs_type);
       return true;
     }
+
+    // Binary arithmetic expressions with mixed scalar and vector operands
+    if (lhs_vec_elem_type && (lhs_vec_elem_type == rhs_type)) {
+      if (expr->IsModulo()) {
+        if (is_integer_scalar(rhs_type)) {
+          SetType(expr, lhs_type);
+          return true;
+        }
+      } else if (is_scalar(rhs_type)) {
+        SetType(expr, lhs_type);
+        return true;
+      }
+    }
+    if (rhs_vec_elem_type && (rhs_vec_elem_type == lhs_type)) {
+      if (expr->IsModulo()) {
+        if (is_integer_scalar(lhs_type)) {
+          SetType(expr, rhs_type);
+          return true;
+        }
+      } else if (is_scalar(lhs_type)) {
+        SetType(expr, rhs_type);
+        return true;
+      }
+    }
   }
 
-  // Binary arithmetic expressions with mixed scalar, vector, and matrix
-  // operands
+  // Matrix arithmetic
+  // TODO(amaiorano): matrix-matrix addition and subtraction
   if (expr->IsMultiply()) {
-    // Multiplication of a vector and a scalar
-    if (lhs_type->Is<F32>() && rhs_vec_elem_type &&
-        rhs_vec_elem_type->Is<F32>()) {
-      SetType(expr, rhs_type);
-      return true;
-    }
-    if (lhs_vec_elem_type && lhs_vec_elem_type->Is<F32>() &&
-        rhs_type->Is<F32>()) {
-      SetType(expr, lhs_type);
-      return true;
-    }
-
     auto* lhs_mat = lhs_type->As<Matrix>();
     auto* lhs_mat_elem_type = lhs_mat ? lhs_mat->type() : nullptr;
     auto* rhs_mat = rhs_type->As<Matrix>();
