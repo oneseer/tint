@@ -1,0 +1,412 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ea2f726_b0d732cb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 39
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002631
+      },
+      "writtenOn": "2021-05-25T19:21:19Z",
+      "side": 1,
+      "message": "This is excellent! My comments are all nits or requests for adding comments.\n\nRyan: would you be able to do a review, especially of the changes to tint_common_fuzzer?\n\nAnd Ben and David, would you be happy for this to go in?",
+      "revId": "ebb1ce66913827f564700bf0e13c540551860cbb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dadc1260_df84fe18",
+        "filename": "fuzzers/tint_spirv_tools_fuzzer/context.h",
+        "patchSetId": 39
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002631
+      },
+      "writtenOn": "2021-05-25T19:21:19Z",
+      "side": 1,
+      "message": "I guess we should follow the \"Tint project authors\" approach.",
+      "revId": "ebb1ce66913827f564700bf0e13c540551860cbb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63a96751_2f57ca33",
+        "filename": "fuzzers/tint_spirv_tools_fuzzer/context.h",
+        "patchSetId": 39
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1002631
+      },
+      "writtenOn": "2021-05-25T19:21:19Z",
+      "side": 1,
+      "message": "This looks good, but it would be worth commenting the methods.",
+      "revId": "ebb1ce66913827f564700bf0e13c540551860cbb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ecd31066_5f88552a",
+        "filename": "fuzzers/tint_spirv_tools_fuzzer/fuzzer.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1002631
+      },
+      "writtenOn": "2021-05-25T19:21:19Z",
+      "side": 1,
+      "message": "Some comments to explain what is going on here would be good. E.g., is it the case that context will return a random type that could be kAll? Or is this instead controlled by a command line option?",
+      "revId": "ebb1ce66913827f564700bf0e13c540551860cbb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67cdfb3d_c48e32bd",
+        "filename": "fuzzers/tint_spirv_tools_fuzzer/fuzzer.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1002631
+      },
+      "writtenOn": "2021-05-25T19:21:19Z",
+      "side": 1,
+      "message": "I would add a comment to explain why it\u0027s appropriate to remove from the cache if there was no change.",
+      "revId": "ebb1ce66913827f564700bf0e13c540551860cbb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20348dab_26791537",
+        "filename": "fuzzers/tint_spirv_tools_fuzzer/fuzzer.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1002631
+      },
+      "writtenOn": "2021-05-25T19:21:19Z",
+      "side": 1,
+      "message": "\"limit reached\" -\u003e \"limit was reached\"",
+      "revId": "ebb1ce66913827f564700bf0e13c540551860cbb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca286e50_8c7ca2ba",
+        "filename": "fuzzers/tint_spirv_tools_fuzzer/fuzzer.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1002631
+      },
+      "writtenOn": "2021-05-25T19:21:19Z",
+      "side": 1,
+      "message": "This could perhaps be a more informative log message.",
+      "revId": "ebb1ce66913827f564700bf0e13c540551860cbb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffb87bc4_3ed9e5ee",
+        "filename": "fuzzers/tint_spirv_tools_fuzzer/fuzzer.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1002631
+      },
+      "writtenOn": "2021-05-25T19:21:19Z",
+      "side": 1,
+      "message": "I haven\u0027t understood properly what \"CommonFuzzer\" does yet, but it seems like it pushes things through tint. If it doesn\u0027t actually do any fuzzing then we should think of a more intuitive name.\n\nBut now I see that this name was already in use, so OK.",
+      "revId": "ebb1ce66913827f564700bf0e13c540551860cbb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c384da2c_df580b8a",
+        "filename": "fuzzers/tint_spirv_tools_fuzzer/fuzzer.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1002631
+      },
+      "writtenOn": "2021-05-25T19:21:19Z",
+      "side": 1,
+      "message": "\"Unreachable\" doesn\u0027t seem appropriate here, since the assertion is reachable. Perhaps change to something like: \"Errors should have already been handled\"",
+      "revId": "ebb1ce66913827f564700bf0e13c540551860cbb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d243036c_29f81120",
+        "filename": "fuzzers/tint_spirv_tools_fuzzer/fuzzer.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1002631
+      },
+      "writtenOn": "2021-05-25T19:21:19Z",
+      "side": 1,
+      "message": "It would be good if we had the option to test all the back ends, either via a command line option or by choosing a back end at random.",
+      "revId": "ebb1ce66913827f564700bf0e13c540551860cbb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12e5ae76_b1bd911e",
+        "filename": "fuzzers/tint_spirv_tools_fuzzer/mutator.h",
+        "patchSetId": 39
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1002631
+      },
+      "writtenOn": "2021-05-25T19:21:19Z",
+      "side": 1,
+      "message": "Language comment: a \"mutator\" sounds like something that will mutate something else. So mutating the state of the mutator sounds a bit weird! Perhaps we should say: \"Causes the mutator to apply a mutation.\"",
+      "revId": "ebb1ce66913827f564700bf0e13c540551860cbb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6aeb89a3_e7ad3773",
+        "filename": "fuzzers/tint_spirv_tools_fuzzer/mutator_debugger.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1002631
+      },
+      "writtenOn": "2021-05-25T19:21:19Z",
+      "side": 1,
+      "message": "A comment to explain what this little tool is for would be good.",
+      "revId": "ebb1ce66913827f564700bf0e13c540551860cbb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffa62a48_d412839e",
+        "filename": "fuzzers/tint_spirv_tools_fuzzer/spirv_fuzz_mutator.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1002631
+      },
+      "writtenOn": "2021-05-25T19:21:19Z",
+      "side": 1,
+      "message": "Not clear to me that it\u0027s worth all of these `using` statements given how little code then follows, but up to you.",
+      "revId": "ebb1ce66913827f564700bf0e13c540551860cbb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "287238f0_a4160d9c",
+        "filename": "fuzzers/tint_spirv_tools_fuzzer/spirv_fuzz_mutator.h",
+        "patchSetId": 39
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1002631
+      },
+      "writtenOn": "2021-05-25T19:21:19Z",
+      "side": 1,
+      "message": "spir-v -\u003e SPIR-V",
+      "revId": "ebb1ce66913827f564700bf0e13c540551860cbb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "540c4ef0_9d7fed4f",
+        "filename": "fuzzers/tint_spirv_tools_fuzzer/spirv_fuzz_mutator.h",
+        "patchSetId": 39
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1002631
+      },
+      "writtenOn": "2021-05-25T19:21:19Z",
+      "side": 1,
+      "message": "The batch size field (at least) could do with a comment.",
+      "revId": "ebb1ce66913827f564700bf0e13c540551860cbb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df74dc0b_2d90c2be",
+        "filename": "fuzzers/tint_spirv_tools_fuzzer/spirv_opt_mutator.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1002631
+      },
+      "writtenOn": "2021-05-25T19:21:19Z",
+      "side": 1,
+      "message": "Scatter this method with some comments to guide the reader through what\u0027s going on.",
+      "revId": "ebb1ce66913827f564700bf0e13c540551860cbb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c48534b_3f828920",
+        "filename": "fuzzers/tint_spirv_tools_fuzzer/spirv_opt_mutator.h",
+        "patchSetId": 39
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1002631
+      },
+      "writtenOn": "2021-05-25T19:21:19Z",
+      "side": 1,
+      "message": "A top-level comment for the class would be good.",
+      "revId": "ebb1ce66913827f564700bf0e13c540551860cbb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ae95a25_5edfb9cb",
+        "filename": "fuzzers/tint_spirv_tools_fuzzer/spirv_opt_mutator.h",
+        "patchSetId": 39
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1002631
+      },
+      "writtenOn": "2021-05-25T19:21:19Z",
+      "side": 1,
+      "message": "I think these fields deserve some comments.",
+      "revId": "ebb1ce66913827f564700bf0e13c540551860cbb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb6de068_93cabe9a",
+        "filename": "fuzzers/tint_spirv_tools_fuzzer/spirv_reduce_mutator.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1002631
+      },
+      "writtenOn": "2021-05-25T19:21:19Z",
+      "side": 1,
+      "message": "This method could do with some general commentary.",
+      "revId": "ebb1ce66913827f564700bf0e13c540551860cbb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63e58ae1_2391a34b",
+        "filename": "fuzzers/tint_spirv_tools_fuzzer/spirv_reduce_mutator.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1002631
+      },
+      "writtenOn": "2021-05-25T19:21:19Z",
+      "side": 1,
+      "message": "Can this be removed or commented back in?",
+      "revId": "ebb1ce66913827f564700bf0e13c540551860cbb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09915721_97429448",
+        "filename": "fuzzers/tint_spirv_tools_fuzzer/spirv_reduce_mutator.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1002631
+      },
+      "writtenOn": "2021-05-25T19:21:19Z",
+      "side": 1,
+      "message": "Can this be removed or commented back in?",
+      "revId": "ebb1ce66913827f564700bf0e13c540551860cbb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfb52d27_7e9065f3",
+        "filename": "fuzzers/tint_spirv_tools_fuzzer/spirv_reduce_mutator.h",
+        "patchSetId": 39
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1002631
+      },
+      "writtenOn": "2021-05-25T19:21:19Z",
+      "side": 1,
+      "message": "Top level comment for class.",
+      "revId": "ebb1ce66913827f564700bf0e13c540551860cbb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "012da72a_6757a2b5",
+        "filename": "fuzzers/tint_spirv_tools_fuzzer/spirv_reduce_mutator.h",
+        "patchSetId": 39
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1002631
+      },
+      "writtenOn": "2021-05-25T19:21:19Z",
+      "side": 1,
+      "message": "This could potentially be moved into a more general helper header - same for its overload. Worth considering for the future.",
+      "revId": "ebb1ce66913827f564700bf0e13c540551860cbb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa26787b_696dbbc2",
+        "filename": "fuzzers/tint_spirv_tools_fuzzer/spirv_reduce_mutator.h",
+        "patchSetId": 39
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1002631
+      },
+      "writtenOn": "2021-05-25T19:21:19Z",
+      "side": 1,
+      "message": "I\u0027d give these fields some comments since there are quite a few of them.",
+      "revId": "ebb1ce66913827f564700bf0e13c540551860cbb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
