@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8169936b_312e5596",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-25T19:53:42Z",
+      "side": 1,
+      "message": "This was controversial. Discussed at W3C WGSL meeting 2021-05-25",
+      "revId": "f26a0d2b61a170782c789f18bcd40ced490038b3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
