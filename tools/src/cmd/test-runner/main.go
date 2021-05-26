@@ -358,6 +358,8 @@ func (j job) run(exe, dxcPath, xcrunPath string, generateExpected bool) {
 		return
 	}
 
+	expected = strings.ReplaceAll(expected, "\r\n", "\n")
+
 	args := []string{j.file, "--format", string(j.format)}
 
 	// Can we validate?
@@ -377,6 +379,7 @@ func (j job) run(exe, dxcPath, xcrunPath string, generateExpected bool) {
 	// Invoke the compiler...
 	var err error
 	if ok, out := invoke(exe, args...); ok {
+		out = strings.ReplaceAll(out, "\r\n", "\n")
 		if generateExpected {
 			// If --generate-expected was passed, write out the output
 			err = saveExpectedFile(j.file, j.format, out)
