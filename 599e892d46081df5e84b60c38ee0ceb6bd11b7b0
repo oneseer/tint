@@ -33,6 +33,29 @@
       "message": "Windows is producing different results:\n\n[----------] 4 tests from NaN/WgslGenerator_FloatLiteralTest\n[ RUN      ] NaN/WgslGenerator_FloatLiteralTest.Emit/0\n../../src/writer/wgsl/generator_impl_literal_test.cc(60): error: Expected equality of these values:\n  gen.result()\n    Which is: \"0x1.800002p+128\"\n  GetParam().expected\n    Which is: \"0x1.000002p+128\"\n[  FAILED  ] NaN/WgslGenerator_FloatLiteralTest.Emit/0, where GetParam() \u003d {nan,0x1.000002p+128} (2 ms)\n[ RUN      ] NaN/WgslGenerator_FloatLiteralTest.Emit/1\n../../src/writer/wgsl/generator_impl_literal_test.cc(60): error: Expected equality of these values:\n  gen.result()\n    Which is: \"-0x1.800002p+128\"\n  GetParam().expected\n    Which is: \"-0x1.000002p+128\"\n[  FAILED  ] NaN/WgslGenerator_FloatLiteralTest.Emit/1, where GetParam() \u003d {-nan,-0x1.000002p+128} (1 ms)\n[ RUN      ] NaN/WgslGenerator_FloatLiteralTest.Emit/2\n../../src/writer/wgsl/generator_impl_literal_test.cc(60): error: Expected equality of these values:\n  gen.result()\n    Which is: \"0x1.c0203ep+128\"\n  GetParam().expected\n    Which is: \"0x1.40203ep+128\"\n[  FAILED  ] NaN/WgslGenerator_FloatLiteralTest.Emit/2, where GetParam() \u003d {nan,0x1.40203ep+128} (1 ms)\n[ RUN      ] NaN/WgslGenerator_FloatLiteralTest.Emit/3\n../../src/writer/wgsl/generator_impl_literal_test.cc(60): error: Expected equality of these values:\n  gen.result()\n    Which is: \"-0x1.c0203ep+128\"\n  GetParam().expected\n    Which is: \"-0x1.40203ep+128\"\n[  FAILED  ] NaN/WgslGenerator_FloatLiteralTest.Emit/3, where GetParam() \u003d {-nan,-0x1.40203ep+128} (2 ms)\n[----------] 4 tests from NaN/WgslGenerator_FloatLiteralTest (11 ms total)",
       "revId": "599e892d46081df5e84b60c38ee0ceb6bd11b7b0",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4171d3c4_75794ea0",
+        "filename": "src/writer/float_to_string.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-05-26T11:07:55Z",
+      "side": 1,
+      "message": "/tmp/tint-src/src/writer/float_to_string.cc:53:7: error: implicit conversion loses floating-point precision: \u0027typename __gnu_cxx::__promote_2\u003cfloat, double\u003e::__type\u0027 (aka \u0027double\u0027) to \u0027float\u0027 [-Werror,-Wimplicit-float-conversion]\n  f \u003d std::copysign(f, 1.0);\n    ~ ^~~~~~~~~~~~~~~~~~~~~\n1 error generated.",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 28
+      },
+      "revId": "599e892d46081df5e84b60c38ee0ceb6bd11b7b0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
