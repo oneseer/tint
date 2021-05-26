@@ -16,6 +16,24 @@
       "message": "Humm, the HLSL and WGSL writers both emit `OP(expr)`\n\nCould this be a similar problem to the issue fixed by https://dawn-review.googlesource.com/c/tint/+/51365 ?\n\nI don\u0027t really mind what the solution here is, but we should try to be consistent between these backends (assuming precedence rules are similar).",
       "revId": "12dbc62f7d3c08a2bbe82108ef79aff738cdbdf3",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52136764_427d0aa6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-05-26T15:41:37Z",
+      "side": 1,
+      "message": "I\u0027ve adopted the same fix as in that WGSL CL for consistency.\n\nI kinda want to overhaul this a bit and handle parentheses generically in EmitExpression for all the backends (i.e. if my precedence is lower than my parent expression, add parentheses), but I\u0027ll leave that for another day.",
+      "parentUuid": "24904820_20a24cc8",
+      "revId": "12dbc62f7d3c08a2bbe82108ef79aff738cdbdf3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
