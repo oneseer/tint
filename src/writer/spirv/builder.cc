@@ -1212,6 +1212,17 @@ void Builder::GenerateGLSLstd450Import() {
   import_name_to_id_[kGLSLstd450] = id;
 }
 
+uint32_t Builder::GetGLSLstd450Import() {
+  GenerateGLSLstd450Import();
+  auto set_iter = import_name_to_id_.find(kGLSLstd450);
+  if (set_iter == import_name_to_id_.end()) {
+    error_ = std::string("unknown import ") + kGLSLstd450;
+    return 0;
+  }
+  auto set_id = set_iter->second;
+  return set_id;
+}
+
 uint32_t Builder::GenerateConstructorExpression(
     ast::Variable* var,
     ast::ConstructorExpression* expr,
@@ -2103,14 +2114,7 @@ uint32_t Builder::GenerateIntrinsic(ast::CallExpression* call,
       op = spv::Op::OpSelect;
       break;
     default: {
-      GenerateGLSLstd450Import();
-
-      auto set_iter = import_name_to_id_.find(kGLSLstd450);
-      if (set_iter == import_name_to_id_.end()) {
-        error_ = std::string("unknown import ") + kGLSLstd450;
-        return 0;
-      }
-      auto set_id = set_iter->second;
+      auto set_id = GetGLSLstd450Import();
       auto inst_id = intrinsic_to_glsl_method(intrinsic);
       if (inst_id == 0) {
         error_ = "unknown method " + std::string(intrinsic->str());
