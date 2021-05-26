@@ -893,7 +893,7 @@ int main(int argc, const char** argv) {
 #if TINT_BUILD_MSL_WRITER
       case Format::kMsl: {
         auto xcrun = tint::utils::Command::LookPath(
-            options.dxc_path.empty() ? "xcrun" : options.xcrun_path);
+            options.xcrun_path.empty() ? "xcrun" : options.xcrun_path);
         if (xcrun.Found()) {
           auto* w = static_cast<tint::writer::Text*>(writer.get());
           auto msl = w->result();

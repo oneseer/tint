@@ -104,8 +104,14 @@ Result Msl(const std::string& xcrun_path, const std::string& source) {
   utils::TmpFile file(".metal");
   file << result.source;
 
+#if _WIN32
+  // On Windows, we should actually be running metal.exe from the Metal
+  // Developer Tools for Windows
+  auto res = xcrun("-x", "metal", "-c", "-o", "NUL", file.Path());
+#else
   auto res =
       xcrun("-sdk", "macosx", "metal", "-o", "/dev/null", "-c", file.Path());
+#endif
   if (!res.out.empty()) {
     if (!result.output.empty()) {
       result.output += "\n";
