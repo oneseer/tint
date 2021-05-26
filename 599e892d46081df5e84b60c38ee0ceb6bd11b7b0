@@ -35,6 +35,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2515154c_25c43fb9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-26T15:15:37Z",
+      "side": 1,
+      "message": "I\u0027ve rewritten the NaN path to avoid manipulation in the floating point domain.  I hope that works but am uncertain about it. We\u0027ll see what testing shows.",
+      "parentUuid": "8453ea80_f77cd04b",
+      "revId": "599e892d46081df5e84b60c38ee0ceb6bd11b7b0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4171d3c4_75794ea0",
@@ -48,6 +66,30 @@
       "writtenOn": "2021-05-26T11:07:55Z",
       "side": 1,
       "message": "/tmp/tint-src/src/writer/float_to_string.cc:53:7: error: implicit conversion loses floating-point precision: \u0027typename __gnu_cxx::__promote_2\u003cfloat, double\u003e::__type\u0027 (aka \u0027double\u0027) to \u0027float\u0027 [-Werror,-Wimplicit-float-conversion]\n  f \u003d std::copysign(f, 1.0);\n    ~ ^~~~~~~~~~~~~~~~~~~~~\n1 error generated.",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 28
+      },
+      "revId": "599e892d46081df5e84b60c38ee0ceb6bd11b7b0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5061b4c3_4d1e6a71",
+        "filename": "src/writer/float_to_string.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-26T15:15:37Z",
+      "side": 1,
+      "message": "Ah. 1.0 is a double, which made it pick the overload that returns double.\n\nSince I want NaNs to not be processed as floating point, I\u0027ll rewrite this to do the bit manipulation in the integer domain.",
+      "parentUuid": "4171d3c4_75794ea0",
       "range": {
         "startLine": 53,
         "startChar": 0,
