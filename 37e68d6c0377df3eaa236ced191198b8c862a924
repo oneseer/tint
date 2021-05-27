@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07539339_a700fe62",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-05-27T22:33:46Z",
+      "side": 1,
+      "message": "Fine to submit as is, but I think it could be even simpler unless I\u0027m missing something.",
+      "revId": "37e68d6c0377df3eaa236ced191198b8c862a924",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eaea44e6_e8828eec",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1221,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-05-27T22:33:46Z",
+      "side": 1,
+      "message": "This error checking seems redundant, given how GenerateGLSLstd450Import() works. Couldn\u0027t we just make GenerateGLSLstd450Import() return the import ID instead of adding this new function? It already does the map lookup, so it\u0027d still only generate the import once.",
+      "range": {
+        "startLine": 1218,
+        "startChar": 0,
+        "endLine": 1221,
+        "endChar": 3
+      },
+      "revId": "37e68d6c0377df3eaa236ced191198b8c862a924",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
