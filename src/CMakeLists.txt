@@ -246,9 +246,13 @@ set(TINT_LIB_SRCS
   sem/function.cc
   sem/info.cc
   sem/info.h
+  sem/intrinsic_type.cc
+  sem/intrinsic_type.h
   sem/intrinsic.cc
   sem/intrinsic.h
   sem/member_accessor_expression.cc
+  sem/parameter_usage.cc
+  sem/parameter_usage.h
   sem/node.cc
   sem/node.h
   sem/statement.cc
