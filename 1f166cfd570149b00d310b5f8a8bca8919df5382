@@ -16,6 +16,24 @@
       "message": "Nit: IsInf (in comment)",
       "revId": "1f166cfd570149b00d310b5f8a8bca8919df5382",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f453539_6a758f63",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2074,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-27T01:24:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "174757bf_0760ad67",
+      "revId": "1f166cfd570149b00d310b5f8a8bca8919df5382",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
