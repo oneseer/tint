@@ -16,6 +16,23 @@
       "message": "Very nice!",
       "revId": "dc1ef8085c0acdb28edd39f325eaf88e79ea3e17",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a764a941_ac9bcfd9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-05-27T14:21:30Z",
+      "side": 1,
+      "message": "More windows fun:\n\n[----------] 10 tests from NaN/WgslGenerator_FloatLiteralTest\n[ RUN      ] NaN/WgslGenerator_FloatLiteralTest.Emit/0\n../../src/writer/wgsl/generator_impl_literal_test.cc:62: Failure\nExpected equality of these values:\n  gen.result()\n    Which is: \"0x1.800002p+128\"\n  GetParam().expected\n    Which is: \"0x1.000002p+128\"\n[  FAILED  ] NaN/WgslGenerator_FloatLiteralTest.Emit/0, where GetParam() \u003d {nan,0x1.000002p+128} (0 ms)\n[ RUN      ] NaN/WgslGenerator_FloatLiteralTest.Emit/1\n../../src/writer/wgsl/generator_impl_literal_test.cc:62: Failure\nExpected equality of these values:\n  gen.result()\n    Which is: \"-0x1.800002p+128\"\n  GetParam().expected\n    Which is: \"-0x1.000002p+128\"\n[  FAILED  ] NaN/WgslGenerator_FloatLiteralTest.Emit/1, where GetParam() \u003d {-nan,-0x1.000002p+128} (0 ms)\n[ RUN      ] NaN/WgslGenerator_FloatLiteralTest.Emit/2\n[       OK ] NaN/WgslGenerator_FloatLiteralTest.Emit/2 (0 ms)\n[ RUN      ] NaN/WgslGenerator_FloatLiteralTest.Emit/3\n[       OK ] NaN/WgslGenerator_FloatLiteralTest.Emit/3 (0 ms)\n[ RUN      ] NaN/WgslGenerator_FloatLiteralTest.Emit/4\n[       OK ] NaN/WgslGenerator_FloatLiteralTest.Emit/4 (0 ms)\n[ RUN      ] NaN/WgslGenerator_FloatLiteralTest.Emit/5\n[       OK ] NaN/WgslGenerator_FloatLiteralTest.Emit/5 (0 ms)\n[ RUN      ] NaN/WgslGenerator_FloatLiteralTest.Emit/6\n../../src/writer/wgsl/generator_impl_literal_test.cc:62: Failure\nExpected equality of these values:\n  gen.result()\n    Which is: \"0x1.c0203ep+128\"\n  GetParam().expected\n    Which is: \"0x1.40203ep+128\"\n[  FAILED  ] NaN/WgslGenerator_FloatLiteralTest.Emit/6, where GetParam() \u003d {nan,0x1.40203ep+128} (0 ms)\n[ RUN      ] NaN/WgslGenerator_FloatLiteralTest.Emit/7\n../../src/writer/wgsl/generator_impl_literal_test.cc:62: Failure\nExpected equality of these values:\n  gen.result()\n    Which is: \"-0x1.c0203ep+128\"\n  GetParam().expected\n    Which is: \"-0x1.40203ep+128\"\n[  FAILED  ] NaN/WgslGenerator_FloatLiteralTest.Emit/7, where GetParam() \u003d {-nan,-0x1.40203ep+128} (0 ms)\n[ RUN      ] NaN/WgslGenerator_FloatLiteralTest.Emit/8\n[       OK ] NaN/WgslGenerator_FloatLiteralTest.Emit/8 (0 ms)\n[ RUN      ] NaN/WgslGenerator_FloatLiteralTest.Emit/9\n[       OK ] NaN/WgslGenerator_FloatLiteralTest.Emit/9 (0 ms)\n[----------] 10 tests from NaN/WgslGenerator_FloatLiteralTest (0 ms total)",
+      "revId": "dc1ef8085c0acdb28edd39f325eaf88e79ea3e17",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
