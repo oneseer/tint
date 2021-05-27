@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20438b67_753bef48",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-05-27T14:20:27Z",
+      "side": 1,
+      "message": "Great stuff. Just one thing to fix.",
+      "revId": "87de5039d1bb6219e64f602e23999c616ecd8e30",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9142bbd_c00de471",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2054,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-05-27T14:20:27Z",
+      "side": 1,
+      "message": "Type::is_integer_scalar",
+      "range": {
+        "startLine": 2054,
+        "startChar": 7,
+        "endLine": 2054,
+        "endChar": 24
+      },
+      "revId": "87de5039d1bb6219e64f602e23999c616ecd8e30",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
