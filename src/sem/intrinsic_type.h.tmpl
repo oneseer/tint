@@ -1,0 +1,28 @@
+#ifndef SRC_SEM_INTRINSIC_TYPE_H_
+#define SRC_SEM_INTRINSIC_TYPE_H_
+
+#include <string>
+
+namespace tint {
+namespace sem {
+
+/// Enumerator of all intrinsic functions
+enum class IntrinsicType {
+  kNone = -1,{{range .IntrinsicTypes}}
+  {{.Entry}},{{end}}
+};
+
+/// Matches the IntrinsicType by name
+/// @param name the intrinsic name to parse
+/// @returns the parsed IntrinsicType, or IntrinsicType::kNone if `name` did not
+/// match any intrinsic.
+IntrinsicType ParseIntrinsicType(const std::string& name);
+
+/// @returns the name of the intrinsic function type. The spelling, including
+/// case, matches the name in the WGSL spec.
+const char* str(IntrinsicType i);
+
+}  // namespace sem
+}  // namespace tint
+
+#endif  // SRC_SEM_INTRINSIC_TYPE_H_
