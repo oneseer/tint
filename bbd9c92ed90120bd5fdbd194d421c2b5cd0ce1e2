@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "742bfb2a_c33bf8ee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-05-27T17:49:50Z",
+      "side": 1,
+      "message": "Note: This matches the current behaviour of Tint, and does not include the recent change to arrayLength().\n\nNor does this attempt to fold together the scalar and vector overloads. I\u0027m on the fence about this.",
+      "revId": "bbd9c92ed90120bd5fdbd194d421c2b5cd0ce1e2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
