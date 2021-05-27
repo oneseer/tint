@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "618cae6f_d418f87b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-05-27T14:16:44Z",
+      "side": 1,
+      "message": "+2 when the is_scalar is fixed",
+      "revId": "5518e40a49e60dd0aa9c1b907e5e72118154ec1d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "03e5050b_d7730553",
