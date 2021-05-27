@@ -16,6 +16,24 @@
       "message": "Still +2",
       "revId": "d2414fef47e45e4c242d503369bdf67117182746",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c8ebf60_60fe2bbf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-05-27T17:33:30Z",
+      "side": 1,
+      "message": "Yeah, sorry, was waiting for Kokoro to +2 again.",
+      "parentUuid": "0e117969_d4d19f55",
+      "revId": "d2414fef47e45e4c242d503369bdf67117182746",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
