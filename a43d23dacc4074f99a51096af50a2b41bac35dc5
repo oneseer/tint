@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc4b63de_9c348b6f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-27T21:52:38Z",
+      "side": 1,
+      "message": "Not yet fully reviewed, but I found one thing that deserves a fix, I think.",
+      "revId": "a43d23dacc4074f99a51096af50a2b41bac35dc5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e97407a0_2d2b73cd",
+        "filename": "tools/src/cmd/intrinsic-gen/resolver/resolve.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-27T21:52:38Z",
+      "side": 1,
+      "message": "package name does not match file name.",
+      "range": {
+        "startLine": 15,
+        "startChar": 8,
+        "endLine": 15,
+        "endChar": 16
+      },
+      "revId": "a43d23dacc4074f99a51096af50a2b41bac35dc5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
