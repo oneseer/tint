@@ -1,0 +1,16 @@
+#include "src/sem/parameter_usage.h"
+
+namespace tint {
+namespace sem {
+
+const char* str(ParameterUsage usage) {
+  switch (usage) {
+    case ParameterUsage::kNone:
+      return "none";{{range .ParameterUsages}}
+    case ParameterUsage::{{.Entry}}:
+      return "{{.Name}}";{{end}}
+  }
+}
+
+}  // namespace sem
+}  // namespace tint
