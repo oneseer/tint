@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03e5050b_d7730553",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2053,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-05-27T14:16:28Z",
+      "side": 1,
+      "message": "Type::is_numeric_scalar()",
+      "range": {
+        "startLine": 2053,
+        "startChar": 7,
+        "endLine": 2053,
+        "endChar": 16
+      },
+      "revId": "5518e40a49e60dd0aa9c1b907e5e72118154ec1d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
