@@ -187,6 +187,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "27a74e27_5f6c525e",
+        "filename": "src/intrinsics.def",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-27T21:36:00Z",
+      "side": 1,
+      "message": "Yes, this is right for scalar.\nIt\u0027s just that the spec also has \"numeric\", which is a different set.\nSorry I confused you by highlighting scalar.",
+      "parentUuid": "7b7a9be0_ba670177",
+      "revId": "bbd9c92ed90120bd5fdbd194d421c2b5cd0ce1e2",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0e557541_cdff284e",
