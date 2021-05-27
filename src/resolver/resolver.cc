@@ -1696,15 +1696,13 @@ bool Resolver::IntrinsicCall(ast::CallExpression* call,
 
   auto result = intrinsic_table_->Lookup(*builder_, intrinsic_type, arg_tys,
                                          call->source());
-  if (!result.intrinsic) {
-    // Intrinsic lookup failed.
-    diagnostics_.add(result.diagnostics);
+  if (!result) {
     return false;
   }
 
-  builder_->Sem().Add(call, builder_->create<sem::Call>(call, result.intrinsic,
-                                                        current_statement_));
-  SetType(call, result.intrinsic->ReturnType());
+  builder_->Sem().Add(
+      call, builder_->create<sem::Call>(call, result, current_statement_));
+  SetType(call, result->ReturnType());
   return true;
 }
 
