@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ada3311d_bcb9e7ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 24
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-05-28T14:17:50Z",
+      "side": 1,
+      "message": "Take a look at the recent diffs to see what I added. We should land this as it\u0027s very useful!",
+      "revId": "ff21fb37b4a1496bfde9da44168926aead8a580b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
