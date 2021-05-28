@@ -16,6 +16,29 @@
       "message": "Thanks!",
       "revId": "621f9c1e8537f85238f84ccdf94a613803557e09",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75fa55fe_a5ed7da4",
+        "filename": "src/intrinsics.def",
+        "patchSetId": 2
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-05-28T00:31:50Z",
+      "side": 1,
+      "message": "I\u0027m a little confused by this statement. Based on the definition above, it always returns a `u32`?",
+      "range": {
+        "startLine": 149,
+        "startChar": 20,
+        "endLine": 150,
+        "endChar": 30
+      },
+      "revId": "621f9c1e8537f85238f84ccdf94a613803557e09",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
