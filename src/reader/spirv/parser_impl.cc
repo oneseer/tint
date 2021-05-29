@@ -1361,8 +1361,8 @@ ast::Variable* ParserImpl::MakeVariable(uint32_t id,
     }
 
     // Apply the access(read) or access(read_write) modifier.
-    auto access =
-        read_only ? ast::AccessControl::kRead : ast::AccessControl::kReadWrite;
+    auto access = read_only ? ast::AccessControl::kRead
+                            : ast::AccessControl::kReadWrite;
     storage_type = ty_.AccessControl(storage_type, access);
   }
 
