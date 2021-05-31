@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcf83128_cc60c205",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-31T17:58:42Z",
+      "side": 1,
+      "message": "This is impressive.\n\nI\u0027m uncomfortable using a uint8_t for indices for a thing that conceivably will overflow 255.\nHundreds of *kinds* of intrinsics is well within the realm of possibility.\n\nOtherwise... Impressive!",
+      "revId": "698228790a5d92163c3d71fa34bbf1b3329eeb88",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7212de6c_3a6fa356",
+        "filename": "src/intrinsic_table.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-31T17:58:42Z",
+      "side": 1,
+      "message": "FYI.  This is a simple case of a lattice.\nhttps://en.wikipedia.org/wiki/Lattice_(order)\n\nBottom \u003d \"I have no information yet\" (which is \"Invalid\" here). It\u0027s called \"Bottom\" by convention that adding information walks \"up\" the lattice from bottom to top.\n\n\n\n\nNo suggestion to change.  This use is simple enough.",
+      "revId": "698228790a5d92163c3d71fa34bbf1b3329eeb88",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69e0b1df_ff820e14",
+        "filename": "src/intrinsic_table.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-31T17:58:42Z",
+      "side": 1,
+      "message": "Why limit this to uint8_t ?  It seems like a cliff is waiting for us.\nBut the cliff is 255 type parameters, right?",
+      "range": {
+        "startLine": 194,
+        "startChar": 2,
+        "endLine": 194,
+        "endChar": 10
+      },
+      "revId": "698228790a5d92163c3d71fa34bbf1b3329eeb88",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0cd40ea_e3c4f20f",
+        "filename": "src/intrinsic_table.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 741,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-31T17:58:42Z",
+      "side": 1,
+      "message": "Right.  I don\u0027t see that this is much of an optimization.\n\nNo request to change.",
+      "range": {
+        "startLine": 741,
+        "startChar": 2,
+        "endLine": 741,
+        "endChar": 9
+      },
+      "revId": "698228790a5d92163c3d71fa34bbf1b3329eeb88",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "698df444_2f8b4930",
+        "filename": "src/intrinsic_table.inl",
+        "patchSetId": 15
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-31T17:58:42Z",
+      "side": 1,
+      "message": "I\u0027d prefer this were its own type-def\u0027d type.  Or use unsigned or uint32_t.",
+      "range": {
+        "startLine": 33,
+        "startChar": 10,
+        "endLine": 33,
+        "endChar": 17
+      },
+      "revId": "698228790a5d92163c3d71fa34bbf1b3329eeb88",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
