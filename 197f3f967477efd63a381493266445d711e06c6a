@@ -35,6 +35,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5772736b_79f727b0",
+        "filename": "src/resolver/resolver_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1350,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-05-31T15:37:28Z",
+      "side": 1,
+      "message": "Thanks for the push, I added mat2x3 and mat3x2, with all valid permutations to all_valid_cases (this table).\n\nAs for negative tests, see the Expr_Binary_Test_Invalid test (a little lower down in the file), which tests all combinations of `all_create_type_funcs * all_create_type_funcs * all_ops`, skipping any found in all_valid_cases.",
+      "parentUuid": "0287f57d_6bf968ef",
+      "revId": "197f3f967477efd63a381493266445d711e06c6a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b044d3e5_11f4fc4a",
@@ -48,6 +66,24 @@
       "writtenOn": "2021-05-31T14:14:14Z",
       "side": 1,
       "message": "I have a slight preference to avoiding inserting into a vector at the beginning.  (So, I\u0027d code this by doing this work at line 1768 before operands are added.0\nBut this is ok.  There are at most 4 columns in the vector.",
+      "revId": "197f3f967477efd63a381493266445d711e06c6a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49523e7c_ebcc54f4",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1799,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-05-31T15:37:28Z",
+      "side": 1,
+      "message": "Yes, I agree. I originally had it pushing back, but this insert at head is a pattern I saw in a couple places in this code, so I stuck with it.",
+      "parentUuid": "b044d3e5_11f4fc4a",
       "revId": "197f3f967477efd63a381493266445d711e06c6a",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
