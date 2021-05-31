@@ -16,6 +16,24 @@
       "message": "Should we have a convention for the name of source files that are generated?\nAnd what about guidance on how and when to regenerate these source files?\n\nLGTM otherwise",
       "revId": "7be46b569f59013aeb9eb4708a6956b809f2c319",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ec76cf0_c0e6ae76",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-05-31T19:28:07Z",
+      "side": 1,
+      "message": "\u003e Should we have a convention for the name of source files that are generated?\n\nWe currently have more than a convention:\n\nhttps://dawn.googlesource.com/tint/+/refs/changes/42/52642/2/tools/src/cmd/intrinsic-gen/main.go#110\n\nThe generated file name is the same as the template name but with the `.tmpl` removed. This should be documented probably in a \u003ctint\u003e/docs directory, with lots of other information about all of this. Baby steps and all that.\n\n\n\u003e And what about guidance on how and when to regenerate these source files?\n\nYou regenerate when you need to make a change. I\u0027m planning on adding presubmit checks that ensure that the regenerated files match what\u0027s in the CL. Will do as a followup.",
+      "parentUuid": "eb33e17a_2afcc593",
+      "revId": "7be46b569f59013aeb9eb4708a6956b809f2c319",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
