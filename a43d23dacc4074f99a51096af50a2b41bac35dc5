@@ -39,6 +39,30 @@
       },
       "revId": "a43d23dacc4074f99a51096af50a2b41bac35dc5",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9679e025_ca2f97c6",
+        "filename": "tools/src/cmd/intrinsic-gen/resolver/resolve.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-05-31T09:50:07Z",
+      "side": 1,
+      "message": "Is fairly common in go.\n\u0027resolver\u0027 is the thing, \u0027Resolve\u0027 is the verb.\nSo usage of this package is: resolver.Resolve()",
+      "parentUuid": "e97407a0_2d2b73cd",
+      "range": {
+        "startLine": 15,
+        "startChar": 8,
+        "endLine": 15,
+        "endChar": 16
+      },
+      "revId": "a43d23dacc4074f99a51096af50a2b41bac35dc5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
