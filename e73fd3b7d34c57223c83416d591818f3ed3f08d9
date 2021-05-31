@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6b9223d_b75e70c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 26
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-05-31T14:44:40Z",
+      "side": 1,
+      "message": "Alright! Finally got the GN build working properly! Whenever you\u0027re ready, Ben, look over the changes I made, and you can land if you like.",
+      "revId": "e73fd3b7d34c57223c83416d591818f3ed3f08d9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
