@@ -63,6 +63,30 @@
       },
       "revId": "a43d23dacc4074f99a51096af50a2b41bac35dc5",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a8f8e43_d3bbeb00",
+        "filename": "tools/src/cmd/intrinsic-gen/resolver/resolve.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-31T15:01:47Z",
+      "side": 1,
+      "message": "TIL.  :-)",
+      "parentUuid": "9679e025_ca2f97c6",
+      "range": {
+        "startLine": 15,
+        "startChar": 8,
+        "endLine": 15,
+        "endChar": 16
+      },
+      "revId": "a43d23dacc4074f99a51096af50a2b41bac35dc5",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
