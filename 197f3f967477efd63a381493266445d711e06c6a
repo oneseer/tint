@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74a55c62_37909405",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-31T14:14:14Z",
+      "side": 1,
+      "message": "Implementation looks great.\nThis CL needs more tests in the resolver.",
+      "revId": "197f3f967477efd63a381493266445d711e06c6a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0287f57d_6bf968ef",
+        "filename": "src/resolver/resolver_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1350,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-31T14:14:14Z",
+      "side": 1,
+      "message": "Please test a non-square matrix, to prove that columns were compared to columns and rows to rows.\n\nAlso, there should be a negative test, e.g. matrix plus scalar, matrix plus vector, matrix plus matrix-of-wrong-shape.",
+      "revId": "197f3f967477efd63a381493266445d711e06c6a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b044d3e5_11f4fc4a",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1799,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-31T14:14:14Z",
+      "side": 1,
+      "message": "I have a slight preference to avoiding inserting into a vector at the beginning.  (So, I\u0027d code this by doing this work at line 1768 before operands are added.0\nBut this is ok.  There are at most 4 columns in the vector.",
+      "revId": "197f3f967477efd63a381493266445d711e06c6a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
