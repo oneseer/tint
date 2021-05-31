@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88c8a825_380be7e4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-31T16:29:43Z",
+      "side": 1,
+      "message": "Interesting.  After much puzzling, I think I only need comment updates.",
+      "revId": "3e5f810151ccaf2767a76342a81fa07f2a24f6b1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d61faa66_23b5314e",
+        "filename": "tools/src/lut/lut.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-31T16:29:43Z",
+      "side": 1,
+      "message": "Should also say:  Items don\u0027t have to be the same type, but have an equality predicate over them.\n\nOk, after much puzzling, I suggest describing it like this:\n- Compact shuffles items so that:\n   - each originally added sequence appears as a sub-sequence in the result\n   - heuristics are used to shorten the overall sequence, by exploiting common subsequences, and removing duplicate sequences.\n\n(And you can refer to the NP-hardness of length-of-shortest-common-superstring)",
+      "revId": "3e5f810151ccaf2767a76342a81fa07f2a24f6b1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5bc63ac_950cfea7",
+        "filename": "tools/src/lut/lut.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-31T16:29:43Z",
+      "side": 1,
+      "message": "nit: \"the a\" -\u003e \"a\"",
+      "revId": "3e5f810151ccaf2767a76342a81fa07f2a24f6b1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2c57d7e_61d1c625",
+        "filename": "tools/src/lut/lut.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-31T16:29:43Z",
+      "side": 1,
+      "message": "At first I misread this to think that duplicate individual items were removed.\nBut it\u0027s an entire sequence that is either duplicate (and removed), or not (and kept).\n\nThis is almost identical to keeping a set of strings, and deduping the strings.\n\nnit: In fact, I would probably rename this method \"Dedup\" because that\u0027s the essential job it\u0027s performing.  Making the list smaller is kind of beside the point?\n\n\nWait.  No, I\u0027m confused still. After looking at the test, it seems that pre-existing sequences don\u0027t match only other sequences (as originally added).\n\n\n\nI think what LUT does is to provide a heuristic that finds  a (hopefully short) superstring for the strings that were originally added\n\n(Length of) Shortest common superstring is NP-hard, so that justifies using a heuristic.\nhttps://en.wikipedia.org/wiki/Shortest_common_supersequence_problem",
+      "range": {
+        "startLine": 36,
+        "startChar": 33,
+        "endLine": 36,
+        "endChar": 73
+      },
+      "revId": "3e5f810151ccaf2767a76342a81fa07f2a24f6b1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6989cee_264fd9b0",
+        "filename": "tools/src/lut/lut.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-31T16:29:43Z",
+      "side": 1,
+      "message": "you should describe the scoring metric.\nIt\u0027s longest sequence?\nAnd only equal sequences get scored?",
+      "revId": "3e5f810151ccaf2767a76342a81fa07f2a24f6b1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
