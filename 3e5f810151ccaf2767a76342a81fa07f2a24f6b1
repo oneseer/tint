@@ -35,6 +35,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "55974763_dae29ce0",
+        "filename": "tools/src/lut/lut.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-05-31T20:01:08Z",
+      "side": 1,
+      "message": "Done. Tweaked the description a little.\n\nNote, I was actually trying to keep the interface description free from the particular algorithm used, as we may wish to try out different algorithms (this was the first one that came to my head). But we currently only have one, so done.\n\n\u003e Items don\u0027t have to be the same type\n\nThey actually do. In go, value equality is both value and type.",
+      "parentUuid": "d61faa66_23b5314e",
+      "revId": "3e5f810151ccaf2767a76342a81fa07f2a24f6b1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f5bc63ac_950cfea7",
@@ -48,6 +66,24 @@
       "writtenOn": "2021-05-31T16:29:43Z",
       "side": 1,
       "message": "nit: \"the a\" -\u003e \"a\"",
+      "revId": "3e5f810151ccaf2767a76342a81fa07f2a24f6b1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23958855_24e64918",
+        "filename": "tools/src/lut/lut.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-05-31T20:01:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5bc63ac_950cfea7",
       "revId": "3e5f810151ccaf2767a76342a81fa07f2a24f6b1",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -75,6 +111,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "72684b42_4dbc501d",
+        "filename": "tools/src/lut/lut.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-05-31T20:01:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f2c57d7e_61d1c625",
+      "range": {
+        "startLine": 36,
+        "startChar": 33,
+        "endLine": 36,
+        "endChar": 73
+      },
+      "revId": "3e5f810151ccaf2767a76342a81fa07f2a24f6b1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b6989cee_264fd9b0",
@@ -88,6 +148,24 @@
       "writtenOn": "2021-05-31T16:29:43Z",
       "side": 1,
       "message": "you should describe the scoring metric.\nIt\u0027s longest sequence?\nAnd only equal sequences get scored?",
+      "revId": "3e5f810151ccaf2767a76342a81fa07f2a24f6b1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e852c718_052420e6",
+        "filename": "tools/src/lut/lut.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-05-31T20:01:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b6989cee_264fd9b0",
       "revId": "3e5f810151ccaf2767a76342a81fa07f2a24f6b1",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
