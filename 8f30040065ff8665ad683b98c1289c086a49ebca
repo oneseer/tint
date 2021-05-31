@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d6b3a9e_91247652",
+        "filename": "tools/src/cmd/intrinsic-gen/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-31T16:57:38Z",
+      "side": 1,
+      "message": "drive-by observation: Isn\u0027t it strange that conventions from the 1970s about how file permissions are handled still carry over 50 years later?\nFirst, octal, and second 110 is read,write,not-execute",
+      "range": {
+        "startLine": 124,
+        "startChar": 48,
+        "endLine": 124,
+        "endChar": 52
+      },
+      "revId": "8f30040065ff8665ad683b98c1289c086a49ebca",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
