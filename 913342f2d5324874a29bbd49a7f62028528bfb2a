@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe38783c_cab0f070",
+        "filename": "tools/src/lut/lut.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-31T20:24:56Z",
+      "side": 1,
+      "message": "This is very good now.\nIt prepares me for the rest of it.",
+      "revId": "913342f2d5324874a29bbd49a7f62028528bfb2a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cac14950_e9921471",
+        "filename": "tools/src/lut/lut.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-31T20:24:56Z",
+      "side": 1,
+      "message": "Nice.",
+      "revId": "913342f2d5324874a29bbd49a7f62028528bfb2a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
