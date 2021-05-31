@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb33e17a_2afcc593",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-31T17:01:30Z",
+      "side": 1,
+      "message": "Should we have a convention for the name of source files that are generated?\nAnd what about guidance on how and when to regenerate these source files?\n\nLGTM otherwise",
+      "revId": "7be46b569f59013aeb9eb4708a6956b809f2c319",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
