@@ -59,6 +59,84 @@ TEST_F(ResolverFunctionValidationTest,
   EXPECT_TRUE(r()->Resolve()) << r()->error();
 }
 
+TEST_F(ResolverFunctionValidationTest,
+       DISABLED_FunctionNameSameAsGlobalVariableName_Fail) {
+  // var p:f32 = 3.14;
+  // fn func -> i32 {
+  //   var p:i32 = 3;
+  //   return p;
+  // }
+
+  // Declare f32 "p" at module scope
+  auto* global_var = Var("p", ty.f32(), ast::StorageClass::kInput, Expr(3.14f));
+  AST().AddGlobalVariable(global_var);
+
+  // Delare i32 "p" inside a function
+  auto* var = Var("p", ty.i32(), ast::StorageClass::kNone, Expr(3));
+  Func("func", ast::VariableList{}, ty.i32(),
+       ast::StatementList{
+           Decl(var),
+           Return(Source{Source::Location{12, 34}}, Expr("p")),
+       },
+       ast::DecorationList{});
+
+  EXPECT_FALSE(r()->Resolve()) << r()->error();
+  EXPECT_EQ(r()->error(),
+            "12:34 error v-xxxx: Function names must not have any intersect "
+            "with variable names");
+}
+
+TEST_F(ResolverFunctionValidationTest,
+       DISABLED_FunctionUsingSameVariableName_Fail) {
+  // fn func -> i32 {
+  //   var func:i32 = 0;
+  //   return func;
+  // }
+
+  auto* var = Var("func", ty.i32(), ast::StorageClass::kNone, Expr(0));
+  Func("func", ast::VariableList{}, ty.i32(),
+       ast::StatementList{
+           Decl(var),
+           Return(Source{Source::Location{12, 34}}, Expr("func")),
+       },
+       ast::DecorationList{});
+
+  EXPECT_FALSE(r()->Resolve()) << r()->error();
+  EXPECT_EQ(r()->error(),
+            "12:34 error v-xxxx: Function names must not have any intersect "
+            "with variable names");
+}
+
+TEST_F(ResolverFunctionValidationTest,
+       DISABLED_FunctionNameSameAsVariableName_Fail) {
+  // fn a -> i32 {
+  //   var b:i32 = 0;
+  //   return b;
+  // }
+  //
+  // fn b -> i32 {
+  //     return 2;
+  // }
+
+  auto* var = Var("b", ty.i32(), ast::StorageClass::kNone, Expr(0));
+  Func("a", ast::VariableList{}, ty.i32(),
+       ast::StatementList{
+           Decl(var),
+       },
+       ast::DecorationList{});
+
+  Func(Source{Source::Location{12, 34}}, "b", ast::VariableList{}, ty.i32(),
+       ast::StatementList{
+           Return(2),
+       },
+       ast::DecorationList{});
+
+  EXPECT_FALSE(r()->Resolve()) << r()->error();
+  EXPECT_EQ(r()->error(),
+            "12:34 error v-xxxx: Function names must not have any intersect "
+            "with variable names");
+}
+
 TEST_F(ResolverFunctionValidationTest, FunctionEndWithoutReturnStatement_Fail) {
   // fn func -> int { var a:i32 = 2; }
 
