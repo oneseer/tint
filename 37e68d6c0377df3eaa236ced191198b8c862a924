@@ -39,6 +39,30 @@
       },
       "revId": "37e68d6c0377df3eaa236ced191198b8c862a924",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8bd4f3f4_f4674628",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1221,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-05-31T14:42:49Z",
+      "side": 1,
+      "message": "yes, that\u0027s better.\nI\u0027ve simplified it.",
+      "parentUuid": "eaea44e6_e8828eec",
+      "range": {
+        "startLine": 1218,
+        "startChar": 0,
+        "endLine": 1221,
+        "endChar": 3
+      },
+      "revId": "37e68d6c0377df3eaa236ced191198b8c862a924",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
