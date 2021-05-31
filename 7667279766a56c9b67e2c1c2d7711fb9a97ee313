@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd0c434d_6515051a",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1988,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-05-31T18:33:03Z",
+      "side": 1,
+      "message": "Is this alright as the error message?",
+      "range": {
+        "startLine": 1988,
+        "startChar": 32,
+        "endLine": 1988,
+        "endChar": 61
+      },
+      "revId": "7667279766a56c9b67e2c1c2d7711fb9a97ee313",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
