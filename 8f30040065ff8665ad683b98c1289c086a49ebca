@@ -22,6 +22,30 @@
       },
       "revId": "8f30040065ff8665ad683b98c1289c086a49ebca",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e4d1aa8_f7dc7460",
+        "filename": "tools/src/cmd/intrinsic-gen/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-05-31T19:35:37Z",
+      "side": 1,
+      "message": "It might have something to do with the particular authors of golang.",
+      "parentUuid": "8d6b3a9e_91247652",
+      "range": {
+        "startLine": 124,
+        "startChar": 48,
+        "endLine": 124,
+        "endChar": 52
+      },
+      "revId": "8f30040065ff8665ad683b98c1289c086a49ebca",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
