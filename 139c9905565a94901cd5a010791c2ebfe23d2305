@@ -16,6 +16,24 @@
       "message": "I don\u0027t see the parser change.  I see the change in the parser *test* though.",
       "revId": "139c9905565a94901cd5a010791c2ebfe23d2305",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d5be82d_24cadffa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-05-31T20:01:44Z",
+      "side": 1,
+      "message": "My bad - a rebase fail. This had actually landed, but the tests hadn\u0027t.\nUpdated description.",
+      "parentUuid": "f4624b40_1ea306db",
+      "revId": "139c9905565a94901cd5a010791c2ebfe23d2305",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
