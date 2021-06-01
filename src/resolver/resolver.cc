@@ -1617,7 +1617,11 @@ bool Resolver::Bitcast(ast::BitcastExpression* expr) {
   if (!Expression(expr->expr())) {
     return false;
   }
-  SetType(expr, expr->type());
+  auto* ty = Type(expr->type());
+  if (!ty) {
+    return false;
+  }
+  SetType(expr, ty);
   return true;
 }
 
@@ -1691,7 +1695,12 @@ bool Resolver::IntrinsicCall(ast::CallExpression* call,
   std::vector<const sem::Type*> arg_tys;
   arg_tys.reserve(call->params().size());
   for (auto* expr : call->params()) {
-    arg_tys.emplace_back(TypeOf(expr));
+    auto* ty = TypeOf(expr);
+    if (!ty) {
+      TINT_ICE(diagnostics_)
+          << expr->source() << " expression did not have a resolved type";
+    }
+    arg_tys.emplace_back(ty);
   }
 
   auto* result =
@@ -1715,9 +1724,12 @@ bool Resolver::Constructor(ast::ConstructorExpression* expr) {
       }
     }
 
-    SetType(expr, type_ctor->type());
+    auto* type = Type(type_ctor->type());
+    if (!type) {
+      return false;
+    }
 
-    const sem::Type* type = TypeOf(expr);
+    SetType(expr, type);
 
     // Now that the argument types have been determined, make sure that they
     // obey the constructor type rules laid out in
@@ -2436,10 +2448,6 @@ sem::Type* Resolver::TypeOf(const ast::Literal* lit) {
   return nullptr;
 }
 
-void Resolver::SetType(ast::Expression* expr, const ast::Type* type) {
-  SetType(expr, Type(type), type->FriendlyName(builder_->Symbols()));
-}
-
 void Resolver::SetType(ast::Expression* expr, const sem::Type* type) {
   SetType(expr, type, type->FriendlyName(builder_->Symbols()));
 }
@@ -2634,7 +2642,7 @@ bool Resolver::DefaultAlignAndSize(const sem::Type* ty,
     size = a->SizeInBytes();
     return true;
   }
-  TINT_UNREACHABLE(diagnostics_) << "Invalid type " << ty->TypeInfo().name;
+  TINT_UNREACHABLE(diagnostics_) << "invalid type " << ty->TypeInfo().name;
   return false;
 }
 
@@ -2643,6 +2651,14 @@ sem::Array* Resolver::Array(const ast::Array* arr) {
 
   auto* el_ty = Type(arr->type());
   if (!el_ty) {
+    return nullptr;
+  }
+
+  if (!IsStorable(el_ty)) {
+    builder_->Diagnostics().add_error(
+        el_ty->FriendlyName(builder_->Symbols()) +
+            " cannot be used as an element type of an array",
+        source);
     return nullptr;
   }
 
@@ -2694,14 +2710,6 @@ sem::Array* Resolver::Array(const ast::Array* arr) {
 
 bool Resolver::ValidateArray(const sem::Array* arr, const Source& source) {
   auto* el_ty = arr->ElemType();
-
-  if (!IsStorable(el_ty)) {
-    builder_->Diagnostics().add_error(
-        el_ty->FriendlyName(builder_->Symbols()) +
-            " cannot be used as an element type of an array",
-        source);
-    return false;
-  }
 
   if (auto* el_str = el_ty->As<sem::Struct>()) {
     if (el_str->IsBlockDecorated()) {

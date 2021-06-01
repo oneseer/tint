@@ -29,6 +29,7 @@ type generator struct {
 	s      *sem.Sem
 	cached struct {
 		intrinsicTable *IntrinsicTable // lazily built by intrinsicTable()
+		permutator     *Permutator     // lazily built by permutate()
 	}
 }
 
@@ -42,23 +43,42 @@ func Generate(s *sem.Sem, tmpl string, w io.Writer) error {
 }
 
 func (g *generator) generate(tmpl string, w io.Writer) error {
-	t, err := template.
-		New("<template>").
-		Funcs(map[string]interface{}{
+	t := template.New("<template>")
+	t, err :=
+		t.Funcs(map[string]interface{}{
 			"Map":                   newMap,
 			"Iterate":               iterate,
 			"Title":                 strings.Title,
 			"PascalCase":            pascalCase,
 			"SplitDisplayName":      splitDisplayName,
-			"IsTemplateTypeParam":   is(&sem.TemplateTypeParam{}),
-			"IsTemplateNumberParam": is(&sem.TemplateNumberParam{}),
-			"IsTemplateEnumParam":   is(&sem.TemplateEnumParam{}),
+			"HasPrefix":             strings.HasPrefix,
+			"HasSuffix":             strings.HasSuffix,
+			"IsEnumEntry":           is(sem.EnumEntry{}),
+			"IsEnumMatcher":         is(sem.EnumMatcher{}),
+			"IsFQN":                 is(sem.FullyQualifiedName{}),
+			"IsInt":                 is(1),
+			"IsTemplateEnumParam":   is(sem.TemplateEnumParam{}),
+			"IsTemplateNumberParam": is(sem.TemplateNumberParam{}),
+			"IsTemplateTypeParam":   is(sem.TemplateTypeParam{}),
+			"IsType":                is(sem.Type{}),
 			"IsFirstIn":             isFirstIn,
 			"IsLastIn":              isLastIn,
 			"IntrinsicTable":        g.intrinsicTable,
+			"Permutate":             g.permutate,
+			"Eval": func(template string, arg interface{}) (string, error) {
+				target := t.Lookup(template)
+				if target == nil {
+					return "", fmt.Errorf("template '%v' not found", template)
+				}
+				sb := strings.Builder{}
+				if err := target.Execute(&sb, arg); err != nil {
+					return "", fmt.Errorf("while evaluating '%v': %v", template, err)
+				}
+				return sb.String(), nil
+			},
 		}).
-		Option("missingkey=error").
-		Parse(tmpl)
+			Option("missingkey=error").
+			Parse(tmpl)
 	if err != nil {
 		return err
 	}
@@ -78,6 +98,19 @@ func (g *generator) intrinsicTable() (*IntrinsicTable, error) {
 		}
 	}
 	return g.cached.intrinsicTable, nil
+}
+
+// permutate lazily calls buildPermutator(), caching the result for repeated
+// calls, then passes the argument to Permutator.Permutate()
+func (g *generator) permutate(overload *sem.Overload) ([]Permutation, error) {
+	if g.cached.permutator == nil {
+		var err error
+		g.cached.permutator, err = buildPermutator(g.s)
+		if err != nil {
+			return nil, err
+		}
+	}
+	return g.cached.permutator.Permutate(overload)
 }
 
 // Map is a simple generic key-value map, which can be used in the template
@@ -103,7 +136,8 @@ func (m Map) Get(key interface{}) interface{} {
 func is(ty interface{}) func(interface{}) bool {
 	rty := reflect.TypeOf(ty)
 	return func(v interface{}) bool {
-		return reflect.TypeOf(v) == rty
+		ty := reflect.TypeOf(v)
+		return ty == rty || ty == reflect.PtrTo(rty)
 	}
 }
 

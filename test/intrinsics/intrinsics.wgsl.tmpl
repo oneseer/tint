@@ -1,0 +1,141 @@
+{{- /*
+--------------------------------------------------------------------------------
+Template file for use with tools/intrinsic-gen to generate XXX
+
+See:
+* tools/cmd/intrinsic-gen/gen for structures used by this template
+* https://golang.org/pkg/text/template/ for documentation on the template syntax
+--------------------------------------------------------------------------------
+*/ -}}
+
+
+{{- range .Sem.Functions -}}
+{{-   range .Overloads  -}}
+{{-     template "Overload" . -}}
+{{-   end  }}
+{{- end  }}
+
+{{- define "Overload" -}}
+{{-   range Permutate . -}}
+// {{.Desc}}
+{{      template "Permutation" . -}}
+{{-   end -}}
+{{- end -}}
+
+{{- define "Permutation" -}}
+{{- $function    := .Function.Name -}}
+{{- $permutation := printf "%v_%v" $function .Hash -}}
+
+{{- $sb_args := Eval "StorageBufferArgs" . -}}
+{{-   if $sb_args -}}
+[[block]]
+struct SB_{{$permutation}} {
+  {{ $sb_args -}}
+};
+[[group(0), binding(0)]] var<storage> sb_{{$permutation}} : [[access(read)]] SB_{{$permutation}};
+{{    end -}}
+
+{{-   range $i, $p := .Parameters  }}
+{{-     $class := Eval "StorageClass" $p.Type -}}
+{{-     if eq "RESOURCE" $class -}}
+          [[group(1), binding({{$i}})]] var {{$permutation}}_arg_{{$i}}: {{template "Type" $p.Type}};
+{{      end -}}
+{{-   end -}}
+
+fn {{$permutation}}() {
+{{    range $i, $p := .Parameters -}}
+{{-     $class := Eval "StorageClass" $p.Type -}}
+{{-     if eq "ANY" $class  -}}
+{{- /* indent */}}  {{/* indent */ -}}
+{{-       if eq "ptr" $p.Type.Target.Name -}}
+  var {{$permutation}}_arg_{{$i}}_val: {{template "Type" index $p.Type.TemplateArguments 1}};
+  let {{$permutation}}_arg_{{$i}}: {{template "Type" $p.Type}} = &{{$permutation}}_arg_{{$i}}_val;
+{{        else -}}
+  var {{$permutation}}_arg_{{$i}}: {{template "Type" $p.Type}};
+{{        end -}}
+{{-     end -}}
+{{-   end -}}
+{{- /* indent */}}  {{/* indent */ -}}
+{{-   if .ReturnType }}var res: {{template "Type" .ReturnType}} = {{/* preserve space after = */ -}}
+{{-   end -}}
+  {{$function}}(
+{{-   range $i, $p := .Parameters -}}
+{{-     $class := Eval "StorageClass" $p.Type -}}
+{{-     if $i -}}, {{  end -}}
+{{-     if   eq "STORAGE_BUFFER" $class -}}sb_{{$permutation}}.arg_{{$i}}
+{{-     else                            -}}{{$permutation}}_arg_{{$i}}
+{{-     end -}}
+{{-   end -}}
+  );
+}
+{{  end -}}
+
+
+{{- define "StorageBufferArgs" -}}
+{{-   range $i, $p := .Parameters  }}
+{{-     $class := Eval "StorageClass" $p.Type -}}
+{{-     if eq "STORAGE_BUFFER" $class -}}
+          arg_{{$i}}: {{template "Type" $p.Type}};
+{{      end -}}
+{{-   end -}}
+{{- end -}}
+
+
+{{- define "StorageClass" -}}
+{{-   $name := .Target.Name -}}
+{{-   if             eq $name "array"   -}}STORAGE_BUFFER
+{{-   else if HasPrefix $name "texture" -}}RESOURCE
+{{-   else if HasPrefix $name "sampler" -}}RESOURCE
+{{-   else                              -}}ANY
+{{-   end -}}
+{{- end -}}
+
+
+{{- define "Argument" -}}
+{{-        if IsFQN       .       -}}{{- template "ValueFromFQN" . -}}
+{{-   else if IsEnumEntry .       -}}{{- .Name -}}
+{{-   else if IsInt       .       -}}{{- . -}}
+{{-   else -}}{{- printf "%T" . -}}
+{{-   end -}}
+{{- end -}}
+
+
+{{- define "ValueFromFQN" -}}
+{{-   if IsType .Target -}}
+{{-          if eq .Target.Name "i32" -}}1
+{{-     else if eq .Target.Name "u32" -}}1u
+{{-     else if eq .Target.Name "f32" -}}1.0
+{{-     else                          -}}{{template "Type" .}}()
+{{-   end                             -}}
+{{-   else                   -}}FQN {{- printf "%T" . -}}
+{{-   end                    -}}
+{{- end -}}
+
+
+{{- define "Type" -}}
+{{-   if IsFQN . -}}
+{{-     if IsType .Target -}}
+{{-       if      eq .Target.Name "vec" -}}vec{{index .TemplateArguments 0}}<{{template "Type" index .TemplateArguments 1}}>
+{{-       else if eq .Target.Name "mat" -}}mat{{index .TemplateArguments 0}}x{{index .TemplateArguments 1}}<{{template "Type" index .TemplateArguments 2}}>
+{{-       else                          -}}{{template "Type" .Target}}{{template "TemplateArguments" .TemplateArguments}}
+{{-       end                           -}}
+{{-     else if IsEnumMatcher .Target   -}}{{(index .Target.Options 0).Name}}
+{{-     else                            -}}FQN {{- printf "%T" .Target -}}
+{{-     end                             -}}
+{{-   else  }}{{.Name}}
+{{-   end -}}
+{{- end -}}
+
+{{- define "TemplateArguments" -}}
+{{-   if . -}}
+<
+{{-    range $i, $a := . -}}
+{{-      if $i -}}, {{  end -}}
+
+{{-      if IsInt $a -}}{{- . -}}
+{{-      else        -}}{{- template "Type" $a -}}
+{{-      end -}}
+{{-    end -}}
+>
+{{-   end -}}
+{{- end -}}

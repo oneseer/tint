@@ -80,9 +80,11 @@ func run() error {
 	}
 
 	// Recursively find all the template files in the <tint>/src directory
-	srcDir := filepath.Join(projectRoot, "src")
-	files, err := glob.Scan(srcDir, glob.MustParseConfig(`{
-		"paths": [{"include": [ "**.tmpl" ]}]
+	files, err := glob.Scan(projectRoot, glob.MustParseConfig(`{
+		"paths": [{"include": [
+			"src/**.tmpl",
+			"test/**.tmpl"
+		]}]
 	}`))
 	if err != nil {
 		return err
@@ -91,7 +93,7 @@ func run() error {
 	// For each template file...
 	for _, tmplPath := range files {
 		// Make tmplPath absolute
-		tmplPath := filepath.Join(srcDir, tmplPath)
+		tmplPath := filepath.Join(projectRoot, tmplPath)
 
 		// Read the template file
 		tmpl, err := ioutil.ReadFile(tmplPath)
