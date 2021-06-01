@@ -102,6 +102,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bd216458_6d0b4f8b",
+        "filename": "src/intrinsic_table.inl",
+        "patchSetId": 16
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-06-01T14:17:09Z",
+      "side": 1,
+      "message": "No, it\u0027s not about length at all. It\u0027s just about avoiding people modifying these files before realizing they are generated, and that they should go and modify the source file. In fact, the comment should also state which source/template file it was generated from.",
+      "parentUuid": "acfe4581_be5eafd9",
+      "revId": "36f4868175b245f67663a49fabfeae63ddcbba39",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "35e960fc_55e20e46",
         "filename": "src/intrinsic_table.inl",
         "patchSetId": 16
@@ -137,6 +155,30 @@
       "side": 1,
       "message": "Because we have the same style for multi-line array indices and field comments.\nPrefix style makes more sense for the field names, it\u0027s equivalent to C\u0027s designated initializers:\n\n  .field \u003d value\n  \nwhich also aligns with Go\u0027s:\n\n  field: value\n  \nAnd these are coming in C++20.",
       "parentUuid": "35e960fc_55e20e46",
+      "range": {
+        "startLine": 1308,
+        "startChar": 2,
+        "endLine": 1308,
+        "endChar": 11
+      },
+      "revId": "36f4868175b245f67663a49fabfeae63ddcbba39",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e786bb23_0e0c553d",
+        "filename": "src/intrinsic_table.inl",
+        "patchSetId": 16
+      },
+      "lineNbr": 1308,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-06-01T14:17:09Z",
+      "side": 1,
+      "message": "Fair enough.",
+      "parentUuid": "49b80669_e1c78f11",
       "range": {
         "startLine": 1308,
         "startChar": 2,
