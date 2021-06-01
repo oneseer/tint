@@ -41,6 +41,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ece46a28_3227b27a",
+        "filename": "src/intrinsic_table.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 720,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-01T14:11:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "629c4454_ba52392e",
+      "range": {
+        "startLine": 720,
+        "startChar": 2,
+        "endLine": 720,
+        "endChar": 9
+      },
+      "revId": "36f4868175b245f67663a49fabfeae63ddcbba39",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "77f53f97_4a8e1e7f",
@@ -60,6 +84,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "acfe4581_be5eafd9",
+        "filename": "src/intrinsic_table.inl",
+        "patchSetId": 16
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-01T14:11:42Z",
+      "side": 1,
+      "message": "I\u0027m not sure I agree.\nIf your point is that this file is really long and you\u0027re possibly going to miss the text, then I don\u0027t think l33t ascii text is going to help much - if your IDE is pages below this text, then size doesn\u0027t change anything.\n\nThe indexed tables should be a big hint to anyone reading this that this is generated.\n\nIf you modify the file, somehow pass code review where its still unnoticed, then presubmits should catch these edits.",
+      "parentUuid": "77f53f97_4a8e1e7f",
+      "revId": "36f4868175b245f67663a49fabfeae63ddcbba39",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "35e960fc_55e20e46",
         "filename": "src/intrinsic_table.inl",
         "patchSetId": 16
@@ -71,6 +113,30 @@
       "writtenOn": "2021-06-01T13:45:13Z",
       "side": 1,
       "message": "Maybe it\u0027s just me, but I find it weird that the comments come before the content. Why not content followed by C++ style comments?",
+      "range": {
+        "startLine": 1308,
+        "startChar": 2,
+        "endLine": 1308,
+        "endChar": 11
+      },
+      "revId": "36f4868175b245f67663a49fabfeae63ddcbba39",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49b80669_e1c78f11",
+        "filename": "src/intrinsic_table.inl",
+        "patchSetId": 16
+      },
+      "lineNbr": 1308,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-01T14:11:42Z",
+      "side": 1,
+      "message": "Because we have the same style for multi-line array indices and field comments.\nPrefix style makes more sense for the field names, it\u0027s equivalent to C\u0027s designated initializers:\n\n  .field \u003d value\n  \nwhich also aligns with Go\u0027s:\n\n  field: value\n  \nAnd these are coming in C++20.",
+      "parentUuid": "35e960fc_55e20e46",
       "range": {
         "startLine": 1308,
         "startChar": 2,

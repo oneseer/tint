@@ -22,6 +22,30 @@
       },
       "revId": "ce66be7cb6e174d26d4fa2e0b9fefd21c85abc25",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "123e5ea4_10974cb2",
+        "filename": "src/intrinsic_table.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1478,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-01T14:11:42Z",
+      "side": 0,
+      "message": "It now lives here: https://dawn.googlesource.com/tint/+/refs/heads/main/src/intrinsics.def#125",
+      "parentUuid": "8be9dfc3_62cd0c48",
+      "range": {
+        "startLine": 1478,
+        "startChar": 0,
+        "endLine": 1478,
+        "endChar": 22
+      },
+      "revId": "ce66be7cb6e174d26d4fa2e0b9fefd21c85abc25",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
