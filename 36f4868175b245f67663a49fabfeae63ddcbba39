@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea6ae6a4_ac63856b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-06-01T13:45:13Z",
+      "side": 1,
+      "message": "Impressive stuff, Ben!",
+      "revId": "36f4868175b245f67663a49fabfeae63ddcbba39",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "629c4454_ba52392e",
+        "filename": "src/intrinsic_table.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 720,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-06-01T13:45:13Z",
+      "side": 1,
+      "message": "static should not be necessary on these.",
+      "range": {
+        "startLine": 720,
+        "startChar": 2,
+        "endLine": 720,
+        "endChar": 9
+      },
+      "revId": "36f4868175b245f67663a49fabfeae63ddcbba39",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77f53f97_4a8e1e7f",
+        "filename": "src/intrinsic_table.inl",
+        "patchSetId": 16
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-06-01T13:45:13Z",
+      "side": 1,
+      "message": "I think this comment should be much bigger and more obvious. I even recommend having fun and using a text to ascii generator: https://patorjk.com/software/taag/#p\u003ddisplay\u0026f\u003dSlant\u0026t\u003dGENERATED",
+      "revId": "36f4868175b245f67663a49fabfeae63ddcbba39",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35e960fc_55e20e46",
+        "filename": "src/intrinsic_table.inl",
+        "patchSetId": 16
+      },
+      "lineNbr": 1308,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-06-01T13:45:13Z",
+      "side": 1,
+      "message": "Maybe it\u0027s just me, but I find it weird that the comments come before the content. Why not content followed by C++ style comments?",
+      "range": {
+        "startLine": 1308,
+        "startChar": 2,
+        "endLine": 1308,
+        "endChar": 11
+      },
+      "revId": "36f4868175b245f67663a49fabfeae63ddcbba39",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}

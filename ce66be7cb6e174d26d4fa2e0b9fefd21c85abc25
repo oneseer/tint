@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8be9dfc3_62cd0c48",
+        "filename": "src/intrinsic_table.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1478,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-06-01T13:45:13Z",
+      "side": 0,
+      "message": "Aww, we lost this comment?",
+      "range": {
+        "startLine": 1478,
+        "startChar": 0,
+        "endLine": 1478,
+        "endChar": 22
+      },
+      "revId": "ce66be7cb6e174d26d4fa2e0b9fefd21c85abc25",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
