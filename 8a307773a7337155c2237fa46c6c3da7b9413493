@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "648c0abb_0d1486dc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-06-01T18:27:28Z",
+      "side": 1,
+      "message": "This is ready to be reviewed again.\n\nRebased \u0026 updated to be inline with recent config changes.",
+      "revId": "8a307773a7337155c2237fa46c6c3da7b9413493",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
