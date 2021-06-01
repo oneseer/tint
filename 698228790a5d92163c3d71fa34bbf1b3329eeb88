@@ -35,6 +35,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4ad2940_f8f6f9d1",
+        "filename": "src/intrinsic_table.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-01T10:01:16Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7212de6c_3a6fa356",
+      "revId": "698228790a5d92163c3d71fa34bbf1b3329eeb88",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "69e0b1df_ff820e14",
@@ -48,6 +66,30 @@
       "writtenOn": "2021-05-31T17:58:42Z",
       "side": 1,
       "message": "Why limit this to uint8_t ?  It seems like a cliff is waiting for us.\nBut the cliff is 255 type parameters, right?",
+      "range": {
+        "startLine": 194,
+        "startChar": 2,
+        "endLine": 194,
+        "endChar": 10
+      },
+      "revId": "698228790a5d92163c3d71fa34bbf1b3329eeb88",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f598b4b_ab4cf02e",
+        "filename": "src/intrinsic_table.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-01T10:01:16Z",
+      "side": 1,
+      "message": "Because it\u0027s big enough for our current use cases. Part of this exercise was to reduce the binary size, which is encouraged for chrome\u0027s download size.\n\nThe compiler will warning-as-error if we have an index literal exceed the size of the constexpr array, but there was an edge case where we could use 255 as an index, which was reserved for kNoMatcher. So I\u0027ve added a typedef for the matcher indices, and added a static assert that the array of matchers doesn\u0027t exceed this.",
+      "parentUuid": "69e0b1df_ff820e14",
       "range": {
         "startLine": 194,
         "startChar": 2,
@@ -81,6 +123,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1377f700_106c7928",
+        "filename": "src/intrinsic_table.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 741,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-01T10:01:16Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d0cd40ea_e3c4f20f",
+      "range": {
+        "startLine": 741,
+        "startChar": 2,
+        "endLine": 741,
+        "endChar": 9
+      },
+      "revId": "698228790a5d92163c3d71fa34bbf1b3329eeb88",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "698df444_2f8b4930",
@@ -94,6 +160,30 @@
       "writtenOn": "2021-05-31T17:58:42Z",
       "side": 1,
       "message": "I\u0027d prefer this were its own type-def\u0027d type.  Or use unsigned or uint32_t.",
+      "range": {
+        "startLine": 33,
+        "startChar": 10,
+        "endLine": 33,
+        "endChar": 17
+      },
+      "revId": "698228790a5d92163c3d71fa34bbf1b3329eeb88",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c437786_e56592fa",
+        "filename": "src/intrinsic_table.inl",
+        "patchSetId": 15
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-01T10:01:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "698df444_2f8b4930",
       "range": {
         "startLine": 33,
         "startChar": 10,
