@@ -29,6 +29,7 @@ type generator struct {
 	s      *sem.Sem
 	cached struct {
 		intrinsicTable *IntrinsicTable // lazily built by intrinsicTable()
+		permutator     *Permutator     // lazily built by permutate()
 	}
 }
 
@@ -50,12 +51,17 @@ func (g *generator) generate(tmpl string, w io.Writer) error {
 			"Title":                 strings.Title,
 			"PascalCase":            pascalCase,
 			"SplitDisplayName":      splitDisplayName,
-			"IsTemplateTypeParam":   is(&sem.TemplateTypeParam{}),
-			"IsTemplateNumberParam": is(&sem.TemplateNumberParam{}),
+			"IsFQN":                 is(sem.FullyQualifiedName{}),
+			"IsEnumEntry":           is(&sem.EnumEntry{}),
+			"IsInt":                 is(1),
 			"IsTemplateEnumParam":   is(&sem.TemplateEnumParam{}),
+			"IsTemplateNumberParam": is(&sem.TemplateNumberParam{}),
+			"IsTemplateTypeParam":   is(&sem.TemplateTypeParam{}),
+			"IsType":                is(&sem.Type{}),
 			"IsFirstIn":             isFirstIn,
 			"IsLastIn":              isLastIn,
 			"IntrinsicTable":        g.intrinsicTable,
+			"Permutate":             g.permutate,
 		}).
 		Option("missingkey=error").
 		Parse(tmpl)
@@ -78,6 +84,19 @@ func (g *generator) intrinsicTable() (*IntrinsicTable, error) {
 		}
 	}
 	return g.cached.intrinsicTable, nil
+}
+
+// permutate lazily calls buildPermutator(), caching the result for repeated
+// calls, then passes the argument to Permutator.Permutate()
+func (g *generator) permutate(overload *sem.Overload) ([]sem.Overload, error) {
+	if g.cached.permutator == nil {
+		var err error
+		g.cached.permutator, err = buildPermutator(g.s)
+		if err != nil {
+			return nil, err
+		}
+	}
+	return g.cached.permutator.Permutate(overload)
 }
 
 // Map is a simple generic key-value map, which can be used in the template

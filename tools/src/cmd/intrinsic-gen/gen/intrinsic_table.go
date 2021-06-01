@@ -327,11 +327,13 @@ func (b *overloadBuilder) collectMatcherIndices(fqn sem.FullyQualifiedName) ([]i
 	}
 	out := []int{idx}
 	for _, arg := range fqn.TemplateArguments {
-		indices, err := b.collectMatcherIndices(arg)
-		if err != nil {
-			return nil, err
+		if fqn, ok := arg.(sem.FullyQualifiedName); ok {
+			indices, err := b.collectMatcherIndices(fqn)
+			if err != nil {
+				return nil, err
+			}
+			out = append(out, indices...)
 		}
-		out = append(out, indices...)
 	}
 	return out, nil
 }
