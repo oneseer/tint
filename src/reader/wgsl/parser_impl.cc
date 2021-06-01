@@ -556,7 +556,8 @@ Maybe<ParserImpl::VarDeclInfo> ParserImpl::variable_decl() {
 //  | depth_texture_type
 //  | sampled_texture_type LESS_THAN type_decl GREATER_THAN
 //  | multisampled_texture_type LESS_THAN type_decl GREATER_THAN
-//  | storage_texture_type LESS_THAN image_storage_type GREATER_THAN
+//  | storage_texture_type LESS_THAN image_storage_type
+//                         COMMA access GREATER_THAN
 Maybe<ast::Type*> ParserImpl::texture_sampler_types() {
   auto type = sampler_type();
   if (type.matched)
@@ -598,15 +599,29 @@ Maybe<ast::Type*> ParserImpl::texture_sampler_types() {
   auto storage = storage_texture_type();
   if (storage.matched) {
     const char* use = "storage texture type";
+    return expect_lt_gt_block(use, [&]() -> Expect<ast::Type*> {
+      auto format = expect_image_storage_type(use);
+      if (format.errored) {
+        return Failure::kErrored;
+      }
 
-    auto format =
-        expect_lt_gt_block(use, [&] { return expect_image_storage_type(use); });
+      ast::Type* ty = builder_.ty.storage_texture(source_range, storage.value,
+                                                  format.value);
 
-    if (format.errored)
-      return Failure::kErrored;
+      if (match(Token::Type::kComma)) {
+        auto access = expect_access_type();
+        if (access.errored) {
+          return Failure::kErrored;
+        }
+        ty = builder_.ty.access(access.value, ty);
+      } else {
+        deprecated(
+            peek().source(),
+            "access control is expected as last parameter of storage textures");
+      }
 
-    return builder_.ty.storage_texture(source_range, storage.value,
-                                       format.value);
+      return ty;
+    });
   }
 
   return Failure::kNoMatch;
