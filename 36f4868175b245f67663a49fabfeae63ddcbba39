@@ -136,6 +136,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b630dcb_0b8db8e0",
+        "filename": "src/intrinsic_table.inl",
+        "patchSetId": 16
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-06-01T14:24:28Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7c26d2c3_5d256d48",
+      "revId": "36f4868175b245f67663a49fabfeae63ddcbba39",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "35e960fc_55e20e46",
