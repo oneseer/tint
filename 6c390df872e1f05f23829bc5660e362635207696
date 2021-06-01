@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cef28749_31f23085",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-06-01T17:58:47Z",
+      "side": 1,
+      "message": "Thanks for the typedef.  I like that warnings-as-error will catch the overflow.",
+      "revId": "6c390df872e1f05f23829bc5660e362635207696",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
