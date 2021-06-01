@@ -59,6 +59,68 @@ TEST_F(ResolverFunctionValidationTest,
   EXPECT_TRUE(r()->Resolve()) << r()->error();
 }
 
+TEST_F(ResolverFunctionValidationTest,
+       DISABLED_FunctionNameSameAsGlobalVariableName_Fail) {
+  // var foo:f32 = 3.14;
+  // fn foo() -> void {}
+
+  auto* global_var =
+      Var("foo", ty.f32(), ast::StorageClass::kInput, Expr(3.14f));
+  AST().AddGlobalVariable(global_var);
+  Func(Source{Source::Location{12, 34}}, "func", ast::VariableList{}, ty.i32(),
+       ast::StatementList{}, ast::DecorationList{});
+
+  EXPECT_FALSE(r()->Resolve()) << r()->error();
+  EXPECT_EQ(r()->error(),
+            "12:34 error: v-2000: function names must not have any interset "
+            "with module-scope variables name");
+}
+
+TEST_F(ResolverFunctionValidationTest,
+       DISABLED_FunctionUsingSameVariableName_Pass) {
+  // fn func() -> i32 {
+  //   var func:i32 = 0;
+  //   return func;
+  // }
+
+  auto* var = Var("func", ty.i32(), ast::StorageClass::kNone, Expr(0));
+  Func("func", ast::VariableList{}, ty.i32(),
+       ast::StatementList{
+           Decl(var),
+           Return(Source{Source::Location{12, 34}}, Expr("func")),
+       },
+       ast::DecorationList{});
+
+  EXPECT_TRUE(r()->Resolve()) << r()->error();
+}
+
+TEST_F(ResolverFunctionValidationTest,
+       DISABLED_FunctionNameSameAsFunctionScopeVariableName_Pass) {
+  // fn a() -> i32 {
+  //   var b:i32 = 0;
+  //   return b;
+  // }
+  //
+  // fn b() -> i32 {
+  //     return 2;
+  // }
+
+  auto* var = Var("b", ty.i32(), ast::StorageClass::kNone, Expr(0));
+  Func("a", ast::VariableList{}, ty.i32(),
+       ast::StatementList{
+           Decl(var),
+       },
+       ast::DecorationList{});
+
+  Func(Source{Source::Location{12, 34}}, "b", ast::VariableList{}, ty.i32(),
+       ast::StatementList{
+           Return(2),
+       },
+       ast::DecorationList{});
+
+  EXPECT_TRUE(r()->Resolve()) << r()->error();
+}
+
 TEST_F(ResolverFunctionValidationTest, FunctionEndWithoutReturnStatement_Fail) {
   // fn func -> int { var a:i32 = 2; }
 
