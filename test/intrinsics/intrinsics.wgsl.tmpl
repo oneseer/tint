@@ -1,0 +1,74 @@
+{{- /*
+--------------------------------------------------------------------------------
+Template file for use with tools/intrinsic-gen to generate XXX
+
+See:
+* tools/cmd/intrinsic-gen/gen for structures used by this template
+* https://golang.org/pkg/text/template/ for documentation on the template syntax
+--------------------------------------------------------------------------------
+*/ -}}
+
+{{- range .Sem.Functions  }}
+{{-   $name := .Name -}}
+{{-   range .Overloads  }}
+{{-     range $i, $o := Permutate . -}}
+fn {{$name}}_{{$i}}() {
+  {{$name}}(
+{{-     range $i, $p := .Parameters -}}
+{{-       if $i -}}, {{  end -}}
+{{-       template "Argument" $p.Type -}}
+{{-     end -}}
+  );
+}
+{{      end -}}
+{{-   end  }}
+{{- end  }}
+
+
+{{- define "Argument" -}}
+{{-        if IsFQN       .       -}}{{- template "ValueFromFQN" . -}}
+{{-   else if IsEnumEntry .       -}}{{- .Name -}}
+{{-   else if IsInt       .       -}}{{- . -}}
+{{-   else -}}{{- printf "%T" . -}}
+{{-   end -}}
+{{- end -}}
+
+
+{{- define "ValueFromFQN" -}}
+{{-   if IsType .Target -}}
+{{-          if eq .Target.Name "i32" -}}1
+{{-     else if eq .Target.Name "u32" -}}1u
+{{-     else if eq .Target.Name "f32" -}}1.0
+{{-     else                          -}}{{template "Type" .}}()
+{{-   end                             -}}
+{{-   else                   -}}FQN {{- printf "%T" . -}}
+{{-   end                    -}}
+{{- end -}}
+
+
+{{- define "Type" -}}
+{{-   if IsFQN . -}}
+{{-     if IsType .Target -}}
+{{-       if      eq .Target.Name "vec" -}}vec{{index .TemplateArguments 0}}<{{template "Type" index .TemplateArguments 1}}>
+{{-       else if eq .Target.Name "mat" -}}mat{{index .TemplateArguments 0}}x{{index .TemplateArguments 1}}<{{template "Type" index .TemplateArguments 2}}>
+{{-       else                          -}}{{template "Type" .Target}}{{template "TemplateArguments" .TemplateArguments}}
+{{-       end                           -}}
+{{-     else                            -}}FQN {{- printf "%T" . -}}
+{{-     end                             -}}
+{{-   else  }}{{.Name}}
+{{-   end -}}
+{{- end -}}
+
+{{- define "TemplateArguments" -}}
+{{-   if . -}}
+<
+{{-    range $i, $a := . -}}
+{{-      if $i -}}, {{  end -}}
+
+{{-      if IsInt $a -}}{{- . -}}
+{{-      else        -}}{{- template "Type" $a -}}
+{{-      end -}}
+{{-    end -}}
+>
+{{-   end -}}
+{{- end -}}
