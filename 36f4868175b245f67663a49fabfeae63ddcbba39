@@ -120,6 +120,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7c26d2c3_5d256d48",
+        "filename": "src/intrinsic_table.inl",
+        "patchSetId": 16
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-01T14:19:43Z",
+      "side": 1,
+      "message": "Currently the template is always the file name with the additional \u0027.tmpl\u0027 extension. I\u0027m likely to migrate to having the template specify the output file name(s). If I do this, I agree, I\u0027ll add the originating template to the header.",
+      "parentUuid": "bd216458_6d0b4f8b",
+      "revId": "36f4868175b245f67663a49fabfeae63ddcbba39",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "35e960fc_55e20e46",
         "filename": "src/intrinsic_table.inl",
         "patchSetId": 16
