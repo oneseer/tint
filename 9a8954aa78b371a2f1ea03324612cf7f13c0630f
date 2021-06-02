@@ -24,6 +24,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3594ef8_bbc42d69",
+        "filename": "src/utils/io/command_windows.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-02T20:16:44Z",
+      "side": 1,
+      "message": "This is exactly how I imagined you\u0027d fix this. Nice.",
+      "parentUuid": "d7fcce77_947be02e",
+      "range": {
+        "startLine": 84,
+        "startChar": 32,
+        "endLine": 84,
+        "endChar": 55
+      },
+      "revId": "9a8954aa78b371a2f1ea03324612cf7f13c0630f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fef6ba9d_ff0143fe",
@@ -37,6 +61,24 @@
       "writtenOn": "2021-06-02T19:55:27Z",
       "side": 1,
       "message": "The idea for creating multiple threads and using WaitForMultipleObjects is inspired from option 2 from this SO answer: https://stackoverflow.com/a/35499189",
+      "revId": "9a8954aa78b371a2f1ea03324612cf7f13c0630f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cd9d30d_9da997fe",
+        "filename": "src/utils/io/command_windows.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-02T20:16:44Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "fef6ba9d_ff0143fe",
       "revId": "9a8954aa78b371a2f1ea03324612cf7f13c0630f",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }

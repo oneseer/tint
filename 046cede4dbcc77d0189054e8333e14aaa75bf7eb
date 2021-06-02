@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14c2b3d7_1ec5dd86",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-02T20:16:44Z",
+      "side": 1,
+      "message": "Awesome. Thank you for spending the time to fix my shoddy code!",
+      "revId": "046cede4dbcc77d0189054e8333e14aaa75bf7eb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4349601_b0dd3e40",
+        "filename": "src/utils/io/command_windows.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-02T20:16:44Z",
+      "side": 1,
+      "message": "Technically you should probably be checking whether the return pointers here are null or not, but this is non-prod code, so meh.",
+      "range": {
+        "startLine": 220,
+        "startChar": 0,
+        "endLine": 226,
+        "endChar": 0
+      },
+      "revId": "046cede4dbcc77d0189054e8333e14aaa75bf7eb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
