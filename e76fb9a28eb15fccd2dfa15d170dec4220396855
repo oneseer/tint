@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9314a4fe_7459ccd7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-02T20:09:54Z",
+      "side": 1,
+      "message": "3220 tests run, 2507 tests pass, 713 tests skipped, 0 tests failed.\n\nThe four files at the bottom are not generated, and require the most attention in the review:\n\n  test/intrinsics/intrinsics.wgsl.tmpl \n  tools/src/cmd/intrinsic-gen/gen/generate.go \n  tools/src/cmd/intrinsic-gen/gen/permutate.go\n  tools/src/cmd/intrinsic-gen/main.go ",
+      "revId": "e76fb9a28eb15fccd2dfa15d170dec4220396855",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
