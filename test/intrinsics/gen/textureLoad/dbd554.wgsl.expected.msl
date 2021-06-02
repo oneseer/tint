@@ -1,0 +1,22 @@
+#include <metal_stdlib>
+
+using namespace metal;
+void textureLoad_dbd554() {
+  int4 res = arg_0.read(int2());
+}
+
+vertex void vertex_main() {
+  textureLoad_dbd554();
+  return;
+}
+
+fragment void fragment_main() {
+  textureLoad_dbd554();
+  return;
+}
+
+kernel void compute_main() {
+  textureLoad_dbd554();
+  return;
+}
+

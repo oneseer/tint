@@ -1,0 +1,22 @@
+#include <metal_stdlib>
+
+using namespace metal;
+void textureLoad_e3d2cc() {
+  int4 res = arg_0.read(int2(), 1);
+}
+
+vertex void vertex_main() {
+  textureLoad_e3d2cc();
+  return;
+}
+
+fragment void fragment_main() {
+  textureLoad_e3d2cc();
+  return;
+}
+
+kernel void compute_main() {
+  textureLoad_e3d2cc();
+  return;
+}
+

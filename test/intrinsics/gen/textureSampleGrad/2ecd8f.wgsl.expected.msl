@@ -1,0 +1,22 @@
+#include <metal_stdlib>
+
+using namespace metal;
+void textureSampleGrad_2ecd8f() {
+  float4 res = arg_0.sample(arg_1, float2(), 1, gradient2d(float2(), float2()));
+}
+
+vertex void vertex_main() {
+  textureSampleGrad_2ecd8f();
+  return;
+}
+
+fragment void fragment_main() {
+  textureSampleGrad_2ecd8f();
+  return;
+}
+
+kernel void compute_main() {
+  textureSampleGrad_2ecd8f();
+  return;
+}
+

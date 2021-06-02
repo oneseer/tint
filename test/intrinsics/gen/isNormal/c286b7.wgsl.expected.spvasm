@@ -1,0 +1,26 @@
+SKIP: FAILED
+
+
+[[builtin(pointsize)]] var<out> tint_pointsize : f32;
+
+fn isNormal_c286b7() {
+  var res : vec3<bool> = isNormal(vec3<f32>());
+}
+
+[[stage(vertex)]]
+fn vertex_main() {
+  tint_pointsize = 1.0;
+  isNormal_c286b7();
+}
+
+[[stage(fragment)]]
+fn fragment_main() {
+  isNormal_c286b7();
+}
+
+[[stage(compute)]]
+fn compute_main() {
+  isNormal_c286b7();
+}
+
+Failed to generate: unknown method isNormal

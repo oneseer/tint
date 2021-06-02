@@ -1,0 +1,12 @@
+#include <metal_stdlib>
+
+using namespace metal;
+void textureSampleBias_df91bb() {
+  float4 res = arg_0.sample(arg_1, float3(), bias(1.0f), int3());
+}
+
+fragment void fragment_main() {
+  textureSampleBias_df91bb();
+  return;
+}
+

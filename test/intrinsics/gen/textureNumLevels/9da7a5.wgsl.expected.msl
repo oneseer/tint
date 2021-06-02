@@ -1,0 +1,22 @@
+#include <metal_stdlib>
+
+using namespace metal;
+void textureNumLevels_9da7a5() {
+  int res = int(arg_0.get_num_mip_levels());
+}
+
+vertex void vertex_main() {
+  textureNumLevels_9da7a5();
+  return;
+}
+
+fragment void fragment_main() {
+  textureNumLevels_9da7a5();
+  return;
+}
+
+kernel void compute_main() {
+  textureNumLevels_9da7a5();
+  return;
+}
+

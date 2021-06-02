@@ -1,0 +1,22 @@
+#include <metal_stdlib>
+
+using namespace metal;
+void textureStore_331aee() {
+  arg_0.write(float4(), int3());
+}
+
+vertex void vertex_main() {
+  textureStore_331aee();
+  return;
+}
+
+fragment void fragment_main() {
+  textureStore_331aee();
+  return;
+}
+
+kernel void compute_main() {
+  textureStore_331aee();
+  return;
+}
+

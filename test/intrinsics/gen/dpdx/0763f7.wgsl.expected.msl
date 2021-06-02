@@ -1,0 +1,22 @@
+#include <metal_stdlib>
+
+using namespace metal;
+void dpdx_0763f7() {
+  float3 res =   dfdx(float3());
+}
+
+vertex void vertex_main() {
+  dpdx_0763f7();
+  return;
+}
+
+fragment void fragment_main() {
+  dpdx_0763f7();
+  return;
+}
+
+kernel void compute_main() {
+  dpdx_0763f7();
+  return;
+}
+

@@ -1,0 +1,12 @@
+#include <metal_stdlib>
+
+using namespace metal;
+void textureSampleBias_81c19a() {
+  float4 res = arg_0.sample(arg_1, float2(), bias(1.0f), int2());
+}
+
+fragment void fragment_main() {
+  textureSampleBias_81c19a();
+  return;
+}
+

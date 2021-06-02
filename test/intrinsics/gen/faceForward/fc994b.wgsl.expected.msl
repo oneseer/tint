@@ -1,0 +1,22 @@
+#include <metal_stdlib>
+
+using namespace metal;
+void faceForward_fc994b() {
+  float res =   faceforward(1.0f, 1.0f, 1.0f);
+}
+
+vertex void vertex_main() {
+  faceForward_fc994b();
+  return;
+}
+
+fragment void fragment_main() {
+  faceForward_fc994b();
+  return;
+}
+
+kernel void compute_main() {
+  faceForward_fc994b();
+  return;
+}
+

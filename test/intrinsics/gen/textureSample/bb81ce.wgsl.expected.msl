@@ -1,0 +1,12 @@
+#include <metal_stdlib>
+
+using namespace metal;
+void textureSample_bb81ce() {
+  float4 res = arg_0.sample(arg_1, float2());
+}
+
+fragment void fragment_main() {
+  textureSample_bb81ce();
+  return;
+}
+

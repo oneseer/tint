@@ -1,0 +1,22 @@
+#include <metal_stdlib>
+
+using namespace metal;
+void fwidthCoarse_e653f7() {
+  float2 res =   fwidth(float2());
+}
+
+vertex void vertex_main() {
+  fwidthCoarse_e653f7();
+  return;
+}
+
+fragment void fragment_main() {
+  fwidthCoarse_e653f7();
+  return;
+}
+
+kernel void compute_main() {
+  fwidthCoarse_e653f7();
+  return;
+}
+

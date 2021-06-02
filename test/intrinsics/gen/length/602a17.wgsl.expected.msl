@@ -1,0 +1,22 @@
+#include <metal_stdlib>
+
+using namespace metal;
+void length_602a17() {
+  float res =   length(1.0f);
+}
+
+vertex void vertex_main() {
+  length_602a17();
+  return;
+}
+
+fragment void fragment_main() {
+  length_602a17();
+  return;
+}
+
+kernel void compute_main() {
+  length_602a17();
+  return;
+}
+

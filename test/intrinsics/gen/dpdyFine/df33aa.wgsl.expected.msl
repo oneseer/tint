@@ -1,0 +1,22 @@
+#include <metal_stdlib>
+
+using namespace metal;
+void dpdyFine_df33aa() {
+  float2 res =   dfdy(float2());
+}
+
+vertex void vertex_main() {
+  dpdyFine_df33aa();
+  return;
+}
+
+fragment void fragment_main() {
+  dpdyFine_df33aa();
+  return;
+}
+
+kernel void compute_main() {
+  dpdyFine_df33aa();
+  return;
+}
+
