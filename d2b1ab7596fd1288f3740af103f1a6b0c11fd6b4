@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "993974d7_b1c99a60",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 27
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-02T19:52:25Z",
+      "side": 1,
+      "message": "One minor nit. James is also right about the loop. Wasn\u0027t caused by this change and can be fixed as a followup.",
+      "revId": "d2b1ab7596fd1288f3740af103f1a6b0c11fd6b4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72c6543c_b313eeae",
+        "filename": "tools/src/cmd/test-runner/main.go",
+        "patchSetId": 27
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-02T19:52:25Z",
+      "side": 1,
+      "message": "nit:\n\ndefault_msl_exe :\u003d \"xcrun\"",
+      "range": {
+        "startLine": 152,
+        "startChar": 1,
+        "endLine": 152,
+        "endChar": 24
+      },
+      "revId": "d2b1ab7596fd1288f3740af103f1a6b0c11fd6b4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
