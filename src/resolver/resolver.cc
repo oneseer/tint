@@ -803,6 +803,19 @@ bool Resolver::ValidateFunction(const ast::Function* func,
     return false;
   }
 
+  bool is_global = false;
+  if (variable_stack_.get(func->symbol(), nullptr, &is_global)) {
+    if (is_global) {
+      diagnostics_.add_error("v-2000",
+                             "function names must not have any interset "
+                             "with module-scope variable names: '" +
+                                 builder_->Symbols().NameFor(func->symbol()) +
+                                 "'",
+                             func->source());
+      return false;
+    }
+  }
+
   auto stage_deco_count = 0;
   auto workgroup_deco_count = 0;
   for (auto* deco : func->decorations()) {
