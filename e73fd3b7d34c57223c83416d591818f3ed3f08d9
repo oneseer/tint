@@ -16,6 +16,23 @@
       "message": "Alright! Finally got the GN build working properly! Whenever you\u0027re ready, Ben, look over the changes I made, and you can land if you like.",
       "revId": "e73fd3b7d34c57223c83416d591818f3ed3f08d9",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82f8f367_44168a93",
+        "filename": "src/val/val.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-06-02T16:04:44Z",
+      "side": 1,
+      "message": "This code will only return the validation result for the last entry point in a module. If there are multiple shaders in a module and the last one validates, the test runner will not notice if the others are broken.\n\nI guess we should just bail out of this loop at the first shader that fails validation?",
+      "revId": "e73fd3b7d34c57223c83416d591818f3ed3f08d9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
