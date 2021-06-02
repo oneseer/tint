@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96f6a061_3b6e8f94",
+        "filename": "tools/src/cmd/intrinsic-gen/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-06-02T21:01:06Z",
+      "side": 1,
+      "message": "Still feels like we\u0027re missing something like: https://paste.googleplex.com/6266844924084224?raw\n\n:)",
+      "revId": "14b8f9fe21430aa7d4ad461c0446ac2685ec3f8a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
