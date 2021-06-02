@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "287c295a_5b146f6c",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2185,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-06-02T03:18:33Z",
+      "side": 1,
+      "message": "Nit: typo \"of by\"",
+      "revId": "67acc9ad128007552206e1c2f8a80f6a762100db",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
