@@ -33,6 +33,24 @@
       "message": "This code will only return the validation result for the last entry point in a module. If there are multiple shaders in a module and the last one validates, the test runner will not notice if the others are broken.\n\nI guess we should just bail out of this loop at the first shader that fails validation?",
       "revId": "e73fd3b7d34c57223c83416d591818f3ed3f08d9",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "960763ae_a6a5a4e1",
+        "filename": "src/val/val.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-06-02T20:19:48Z",
+      "side": 1,
+      "message": "You\u0027re right. Wasn\u0027t caused by this change, so we\u0027ll fix this as a follow-up.",
+      "parentUuid": "82f8f367_44168a93",
+      "revId": "e73fd3b7d34c57223c83416d591818f3ed3f08d9",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
