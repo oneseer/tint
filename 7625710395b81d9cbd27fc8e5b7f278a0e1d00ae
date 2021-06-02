@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f01ab96_d9880c3c",
+        "filename": "tools/src/cmd/test-runner/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-06-02T19:44:56Z",
+      "side": 1,
+      "message": "I don\u0027t know if I\u0027m reading this right, but this looks like it will overwrite existing `SKIP:` directives? I would\u0027ve thought we\u0027d want to keep those intact?",
+      "range": {
+        "startLine": 398,
+        "startChar": 0,
+        "endLine": 401,
+        "endChar": 3
+      },
+      "revId": "7625710395b81d9cbd27fc8e5b7f278a0e1d00ae",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
