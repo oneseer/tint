@@ -22,6 +22,30 @@
       },
       "revId": "7625710395b81d9cbd27fc8e5b7f278a0e1d00ae",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8ff59dc_57ffdf7e",
+        "filename": "tools/src/cmd/test-runner/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-02T20:26:14Z",
+      "side": 1,
+      "message": "Yes, correct - but only if you pass --generate-skip\nI don\u0027t expect this to be commonly used, and you can be precise on the particular tests you want to update using the --filter and --format flags.",
+      "parentUuid": "4f01ab96_d9880c3c",
+      "range": {
+        "startLine": 398,
+        "startChar": 0,
+        "endLine": 401,
+        "endChar": 3
+      },
+      "revId": "7625710395b81d9cbd27fc8e5b7f278a0e1d00ae",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
