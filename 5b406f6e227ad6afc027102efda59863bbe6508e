@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "704721c7_1ac6d613",
+        "filename": "src/utils/io/tmpfile_windows.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-06-02T20:26:58Z",
+      "side": 1,
+      "message": "Good call. Done.",
+      "parentUuid": "f7dee40e_22130910",
+      "range": {
+        "startLine": 29,
+        "startChar": 2,
+        "endLine": 29,
+        "endChar": 16
+      },
+      "revId": "5b406f6e227ad6afc027102efda59863bbe6508e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "7d91b709_3fc117cb",
         "filename": "src/utils/io/tmpfile_windows.cc",
         "patchSetId": 2
@@ -37,6 +61,30 @@
       "writtenOn": "2021-06-02T20:20:39Z",
       "side": 1,
       "message": "nit: you should probably be checking the return errno_t, instead of just looking at f, but again, non-prod code, so meh.",
+      "range": {
+        "startLine": 34,
+        "startChar": 6,
+        "endLine": 34,
+        "endChar": 13
+      },
+      "revId": "5b406f6e227ad6afc027102efda59863bbe6508e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5ef9270_9689f3af",
+        "filename": "src/utils/io/tmpfile_windows.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-06-02T20:26:58Z",
+      "side": 1,
+      "message": "Documentation says fopen_s writes nullptr to \u0026f if it fails, so this should be fine (https://en.cppreference.com/w/c/io/fopen).",
+      "parentUuid": "7d91b709_3fc117cb",
       "range": {
         "startLine": 34,
         "startChar": 6,
