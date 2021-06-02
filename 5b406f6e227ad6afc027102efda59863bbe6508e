@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7dee40e_22130910",
+        "filename": "src/utils/io/tmpfile_windows.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-02T20:20:39Z",
+      "side": 1,
+      "message": "nit:\n\n  while(tmpnam_s(name, L_tmpnam - 1) \u003d\u003d 0) {\n  \nTo kill the if-else block?",
+      "range": {
+        "startLine": 29,
+        "startChar": 2,
+        "endLine": 29,
+        "endChar": 16
+      },
+      "revId": "5b406f6e227ad6afc027102efda59863bbe6508e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d91b709_3fc117cb",
+        "filename": "src/utils/io/tmpfile_windows.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-02T20:20:39Z",
+      "side": 1,
+      "message": "nit: you should probably be checking the return errno_t, instead of just looking at f, but again, non-prod code, so meh.",
+      "range": {
+        "startLine": 34,
+        "startChar": 6,
+        "endLine": 34,
+        "endChar": 13
+      },
+      "revId": "5b406f6e227ad6afc027102efda59863bbe6508e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
