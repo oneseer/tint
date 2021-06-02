@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "f05a11c1_1f0140ea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-06-02T20:20:55Z",
+      "side": 1,
+      "message": "Far from shoddy! Just super hard to get right, and no fault of yours.",
+      "parentUuid": "14c2b3d7_1ec5dd86",
+      "revId": "046cede4dbcc77d0189054e8333e14aaa75bf7eb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "d4349601_b0dd3e40",
         "filename": "src/utils/io/command_windows.cc",
         "patchSetId": 2
@@ -31,6 +49,30 @@
       "writtenOn": "2021-06-02T20:16:44Z",
       "side": 1,
       "message": "Technically you should probably be checking whether the return pointers here are null or not, but this is non-prod code, so meh.",
+      "range": {
+        "startLine": 220,
+        "startChar": 0,
+        "endLine": 226,
+        "endChar": 0
+      },
+      "revId": "046cede4dbcc77d0189054e8333e14aaa75bf7eb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83d4a157_7ca62178",
+        "filename": "src/utils/io/command_windows.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-06-02T20:20:55Z",
+      "side": 1,
+      "message": "True, though I tend to group thread creation failure with memory allocation failure. Very hard to recover in any regular program.",
+      "parentUuid": "d4349601_b0dd3e40",
       "range": {
         "startLine": 220,
         "startChar": 0,
