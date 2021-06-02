@@ -35,6 +35,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "24f45eaa_df03a396",
+        "filename": "fuzzers/tint_spirv_tools_fuzzer/context.h",
+        "patchSetId": 39
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-06-02T12:02:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dadc1260_df84fe18",
+      "revId": "ebb1ce66913827f564700bf0e13c540551860cbb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "63a96751_2f57ca33",
@@ -48,6 +66,24 @@
       "writtenOn": "2021-05-25T19:21:19Z",
       "side": 1,
       "message": "This looks good, but it would be worth commenting the methods.",
+      "revId": "ebb1ce66913827f564700bf0e13c540551860cbb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cbdbd5e_413a9c22",
+        "filename": "fuzzers/tint_spirv_tools_fuzzer/context.h",
+        "patchSetId": 39
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-06-02T12:02:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "63a96751_2f57ca33",
       "revId": "ebb1ce66913827f564700bf0e13c540551860cbb",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -69,6 +105,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "38ab7f82_b0f3164b",
+        "filename": "fuzzers/tint_spirv_tools_fuzzer/fuzzer.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-06-02T12:02:23Z",
+      "side": 1,
+      "message": "The context returns whatever was specified in the CLI or the default value (specified in the cli.h). Based on the `mutator_type` we select the actual type of mutator to run.",
+      "parentUuid": "ecd31066_5f88552a",
+      "revId": "ebb1ce66913827f564700bf0e13c540551860cbb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "67cdfb3d_c48e32bd",
@@ -82,6 +136,24 @@
       "writtenOn": "2021-05-25T19:21:19Z",
       "side": 1,
       "message": "I would add a comment to explain why it\u0027s appropriate to remove from the cache if there was no change.",
+      "revId": "ebb1ce66913827f564700bf0e13c540551860cbb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56f3df40_1906a700",
+        "filename": "fuzzers/tint_spirv_tools_fuzzer/fuzzer.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-06-02T12:02:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "67cdfb3d_c48e32bd",
       "revId": "ebb1ce66913827f564700bf0e13c540551860cbb",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -103,6 +175,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fb45bb0_2f8e103c",
+        "filename": "fuzzers/tint_spirv_tools_fuzzer/fuzzer.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-06-02T12:02:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20348dab_26791537",
+      "revId": "ebb1ce66913827f564700bf0e13c540551860cbb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ca286e50_8c7ca2ba",
@@ -116,6 +206,24 @@
       "writtenOn": "2021-05-25T19:21:19Z",
       "side": 1,
       "message": "This could perhaps be a more informative log message.",
+      "revId": "ebb1ce66913827f564700bf0e13c540551860cbb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "771fbc22_07b3ad5d",
+        "filename": "fuzzers/tint_spirv_tools_fuzzer/fuzzer.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-06-02T12:02:23Z",
+      "side": 1,
+      "message": "I removed these since they were only used to check that the code is running when I only started developing things.",
+      "parentUuid": "ca286e50_8c7ca2ba",
       "revId": "ebb1ce66913827f564700bf0e13c540551860cbb",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -137,6 +245,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4b17dba_0b6e898e",
+        "filename": "fuzzers/tint_spirv_tools_fuzzer/fuzzer.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-06-02T12:02:23Z",
+      "side": 1,
+      "message": "I haven\u0027t written the `CommonFuzzer` so I think it\u0027s better to keep it unchanged.",
+      "parentUuid": "ffb87bc4_3ed9e5ee",
+      "revId": "ebb1ce66913827f564700bf0e13c540551860cbb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c384da2c_df580b8a",
@@ -150,6 +276,24 @@
       "writtenOn": "2021-05-25T19:21:19Z",
       "side": 1,
       "message": "\"Unreachable\" doesn\u0027t seem appropriate here, since the assertion is reachable. Perhaps change to something like: \"Errors should have already been handled\"",
+      "revId": "ebb1ce66913827f564700bf0e13c540551860cbb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "874b8951_51b69654",
+        "filename": "fuzzers/tint_spirv_tools_fuzzer/fuzzer.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-06-02T12:02:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c384da2c_df580b8a",
       "revId": "ebb1ce66913827f564700bf0e13c540551860cbb",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -171,6 +315,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c658c74_1ad3024a",
+        "filename": "fuzzers/tint_spirv_tools_fuzzer/fuzzer.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-06-02T12:02:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d243036c_29f81120",
+      "revId": "ebb1ce66913827f564700bf0e13c540551860cbb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "12e5ae76_b1bd911e",
@@ -184,6 +346,24 @@
       "writtenOn": "2021-05-25T19:21:19Z",
       "side": 1,
       "message": "Language comment: a \"mutator\" sounds like something that will mutate something else. So mutating the state of the mutator sounds a bit weird! Perhaps we should say: \"Causes the mutator to apply a mutation.\"",
+      "revId": "ebb1ce66913827f564700bf0e13c540551860cbb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "094d5156_45f95c18",
+        "filename": "fuzzers/tint_spirv_tools_fuzzer/mutator.h",
+        "patchSetId": 39
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-06-02T12:02:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "12e5ae76_b1bd911e",
       "revId": "ebb1ce66913827f564700bf0e13c540551860cbb",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -205,6 +385,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1602460_389f56cd",
+        "filename": "fuzzers/tint_spirv_tools_fuzzer/mutator_debugger.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-06-02T12:02:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6aeb89a3_e7ad3773",
+      "revId": "ebb1ce66913827f564700bf0e13c540551860cbb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ffa62a48_d412839e",
@@ -218,6 +416,24 @@
       "writtenOn": "2021-05-25T19:21:19Z",
       "side": 1,
       "message": "Not clear to me that it\u0027s worth all of these `using` statements given how little code then follows, but up to you.",
+      "revId": "ebb1ce66913827f564700bf0e13c540551860cbb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5aa7f09_f014b91a",
+        "filename": "fuzzers/tint_spirv_tools_fuzzer/spirv_fuzz_mutator.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-06-02T12:02:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ffa62a48_d412839e",
       "revId": "ebb1ce66913827f564700bf0e13c540551860cbb",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -239,6 +455,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e77af77_230c1f2c",
+        "filename": "fuzzers/tint_spirv_tools_fuzzer/spirv_fuzz_mutator.h",
+        "patchSetId": 39
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-06-02T12:02:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "287238f0_a4160d9c",
+      "revId": "ebb1ce66913827f564700bf0e13c540551860cbb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "540c4ef0_9d7fed4f",
@@ -252,6 +486,24 @@
       "writtenOn": "2021-05-25T19:21:19Z",
       "side": 1,
       "message": "The batch size field (at least) could do with a comment.",
+      "revId": "ebb1ce66913827f564700bf0e13c540551860cbb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9d78b0e_0bce0d19",
+        "filename": "fuzzers/tint_spirv_tools_fuzzer/spirv_fuzz_mutator.h",
+        "patchSetId": 39
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-06-02T12:02:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "540c4ef0_9d7fed4f",
       "revId": "ebb1ce66913827f564700bf0e13c540551860cbb",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -273,6 +525,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f65ae3d4_c81e387c",
+        "filename": "fuzzers/tint_spirv_tools_fuzzer/spirv_opt_mutator.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-06-02T12:02:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df74dc0b_2d90c2be",
+      "revId": "ebb1ce66913827f564700bf0e13c540551860cbb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7c48534b_3f828920",
@@ -286,6 +556,24 @@
       "writtenOn": "2021-05-25T19:21:19Z",
       "side": 1,
       "message": "A top-level comment for the class would be good.",
+      "revId": "ebb1ce66913827f564700bf0e13c540551860cbb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18a84e37_31f208fc",
+        "filename": "fuzzers/tint_spirv_tools_fuzzer/spirv_opt_mutator.h",
+        "patchSetId": 39
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-06-02T12:02:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7c48534b_3f828920",
       "revId": "ebb1ce66913827f564700bf0e13c540551860cbb",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -307,6 +595,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d7e26d5_151d9e91",
+        "filename": "fuzzers/tint_spirv_tools_fuzzer/spirv_opt_mutator.h",
+        "patchSetId": 39
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-06-02T12:02:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ae95a25_5edfb9cb",
+      "revId": "ebb1ce66913827f564700bf0e13c540551860cbb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cb6de068_93cabe9a",
@@ -320,6 +626,24 @@
       "writtenOn": "2021-05-25T19:21:19Z",
       "side": 1,
       "message": "This method could do with some general commentary.",
+      "revId": "ebb1ce66913827f564700bf0e13c540551860cbb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0f52ad7_0c011fdc",
+        "filename": "fuzzers/tint_spirv_tools_fuzzer/spirv_reduce_mutator.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-06-02T12:02:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb6de068_93cabe9a",
       "revId": "ebb1ce66913827f564700bf0e13c540551860cbb",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -341,6 +665,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d20ed7e_97e2a552",
+        "filename": "fuzzers/tint_spirv_tools_fuzzer/spirv_reduce_mutator.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-06-02T12:02:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "63e58ae1_2391a34b",
+      "revId": "ebb1ce66913827f564700bf0e13c540551860cbb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "09915721_97429448",
@@ -354,6 +696,24 @@
       "writtenOn": "2021-05-25T19:21:19Z",
       "side": 1,
       "message": "Can this be removed or commented back in?",
+      "revId": "ebb1ce66913827f564700bf0e13c540551860cbb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3f58388_27d38d55",
+        "filename": "fuzzers/tint_spirv_tools_fuzzer/spirv_reduce_mutator.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-06-02T12:02:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09915721_97429448",
       "revId": "ebb1ce66913827f564700bf0e13c540551860cbb",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -375,6 +735,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "903fdaf4_72cdc7c2",
+        "filename": "fuzzers/tint_spirv_tools_fuzzer/spirv_reduce_mutator.h",
+        "patchSetId": 39
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-06-02T12:02:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dfb52d27_7e9065f3",
+      "revId": "ebb1ce66913827f564700bf0e13c540551860cbb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "012da72a_6757a2b5",
@@ -392,6 +770,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "faddecfb_208482c6",
+        "filename": "fuzzers/tint_spirv_tools_fuzzer/spirv_reduce_mutator.h",
+        "patchSetId": 39
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-06-02T12:02:23Z",
+      "side": 1,
+      "message": "Agreed but we are not using it anywhere else yet so I left it as it is.",
+      "parentUuid": "012da72a_6757a2b5",
+      "revId": "ebb1ce66913827f564700bf0e13c540551860cbb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fa26787b_696dbbc2",
@@ -405,6 +801,24 @@
       "writtenOn": "2021-05-25T19:21:19Z",
       "side": 1,
       "message": "I\u0027d give these fields some comments since there are quite a few of them.",
+      "revId": "ebb1ce66913827f564700bf0e13c540551860cbb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4606f7ee_e49c1f47",
+        "filename": "fuzzers/tint_spirv_tools_fuzzer/spirv_reduce_mutator.h",
+        "patchSetId": 39
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-06-02T12:02:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa26787b_696dbbc2",
       "revId": "ebb1ce66913827f564700bf0e13c540551860cbb",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
