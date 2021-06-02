@@ -16,6 +16,46 @@
       "message": "3220 tests run, 2507 tests pass, 713 tests skipped, 0 tests failed.\n\nThe four files at the bottom are not generated, and require the most attention in the review:\n\n  test/intrinsics/intrinsics.wgsl.tmpl \n  tools/src/cmd/intrinsic-gen/gen/generate.go \n  tools/src/cmd/intrinsic-gen/gen/permutate.go\n  tools/src/cmd/intrinsic-gen/main.go ",
       "revId": "e76fb9a28eb15fccd2dfa15d170dec4220396855",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3885611_92333918",
+        "filename": "tools/src/cmd/intrinsic-gen/gen/generate.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-06-02T22:36:28Z",
+      "side": 1,
+      "message": "nit: Just a diction thing, I would have used \"permute\" as the verb, and \"permuter\" for the noun?\nNo request to change, as there is no loss of clarity",
+      "range": {
+        "startLine": 115,
+        "startChar": 20,
+        "endLine": 115,
+        "endChar": 30
+      },
+      "revId": "e76fb9a28eb15fccd2dfa15d170dec4220396855",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c783076_e509adb5",
+        "filename": "tools/src/cmd/intrinsic-gen/gen/permutate.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-06-02T22:36:28Z",
+      "side": 1,
+      "message": "nit: I guess you\u0027re counting on no collisions?\nCan you add a comment about what the impact would be?",
+      "revId": "e76fb9a28eb15fccd2dfa15d170dec4220396855",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
