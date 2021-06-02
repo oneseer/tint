@@ -16,6 +16,24 @@
       "message": "Nit: typo \"of by\"",
       "revId": "67acc9ad128007552206e1c2f8a80f6a762100db",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18dd6562_f9a679fc",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2185,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-06-02T13:52:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "287c295a_5b146f6c",
+      "revId": "67acc9ad128007552206e1c2f8a80f6a762100db",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
