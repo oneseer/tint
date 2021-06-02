@@ -1,0 +1,22 @@
+#include <metal_stdlib>
+
+using namespace metal;
+void fwidthFine_523fdc() {
+  float3 res =   fwidth(float3());
+}
+
+vertex void vertex_main() {
+  fwidthFine_523fdc();
+  return;
+}
+
+fragment void fragment_main() {
+  fwidthFine_523fdc();
+  return;
+}
+
+kernel void compute_main() {
+  fwidthFine_523fdc();
+  return;
+}
+

@@ -1,0 +1,22 @@
+#include <metal_stdlib>
+
+using namespace metal;
+void fwidth_df38ef() {
+  float res =   fwidth(1.0f);
+}
+
+vertex void vertex_main() {
+  fwidth_df38ef();
+  return;
+}
+
+fragment void fragment_main() {
+  fwidth_df38ef();
+  return;
+}
+
+kernel void compute_main() {
+  fwidth_df38ef();
+  return;
+}
+

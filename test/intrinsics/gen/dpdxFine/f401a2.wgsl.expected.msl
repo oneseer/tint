@@ -1,0 +1,22 @@
+#include <metal_stdlib>
+
+using namespace metal;
+void dpdxFine_f401a2() {
+  float res =   dfdx(1.0f);
+}
+
+vertex void vertex_main() {
+  dpdxFine_f401a2();
+  return;
+}
+
+fragment void fragment_main() {
+  dpdxFine_f401a2();
+  return;
+}
+
+kernel void compute_main() {
+  dpdxFine_f401a2();
+  return;
+}
+

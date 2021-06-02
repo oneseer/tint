@@ -1,0 +1,22 @@
+#include <metal_stdlib>
+
+using namespace metal;
+void textureSampleLevel_47daa4() {
+  float res = arg_0.sample(arg_1, float2(), level(1), int2());
+}
+
+vertex void vertex_main() {
+  textureSampleLevel_47daa4();
+  return;
+}
+
+fragment void fragment_main() {
+  textureSampleLevel_47daa4();
+  return;
+}
+
+kernel void compute_main() {
+  textureSampleLevel_47daa4();
+  return;
+}
+

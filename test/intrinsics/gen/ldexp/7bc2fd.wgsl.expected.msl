@@ -1,0 +1,22 @@
+#include <metal_stdlib>
+
+using namespace metal;
+void ldexp_7bc2fd() {
+  float2 res =   ldexp(float2(), uint2());
+}
+
+vertex void vertex_main() {
+  ldexp_7bc2fd();
+  return;
+}
+
+fragment void fragment_main() {
+  ldexp_7bc2fd();
+  return;
+}
+
+kernel void compute_main() {
+  ldexp_7bc2fd();
+  return;
+}
+

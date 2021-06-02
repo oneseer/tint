@@ -1,0 +1,22 @@
+#include <metal_stdlib>
+
+using namespace metal;
+void fwidth_d2ab9a() {
+  float4 res =   fwidth(float4());
+}
+
+vertex void vertex_main() {
+  fwidth_d2ab9a();
+  return;
+}
+
+fragment void fragment_main() {
+  fwidth_d2ab9a();
+  return;
+}
+
+kernel void compute_main() {
+  fwidth_d2ab9a();
+  return;
+}
+

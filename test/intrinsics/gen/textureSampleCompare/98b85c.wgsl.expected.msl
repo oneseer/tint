@@ -1,0 +1,12 @@
+#include <metal_stdlib>
+
+using namespace metal;
+void textureSampleCompare_98b85c() {
+  float res = arg_0.sample_compare(arg_1, float2(), 1, 1.0f, int2());
+}
+
+fragment void fragment_main() {
+  textureSampleCompare_98b85c();
+  return;
+}
+

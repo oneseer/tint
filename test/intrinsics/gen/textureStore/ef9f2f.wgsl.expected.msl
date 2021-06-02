@@ -1,0 +1,22 @@
+#include <metal_stdlib>
+
+using namespace metal;
+void textureStore_ef9f2f() {
+  arg_0.write(uint4(), int3());
+}
+
+vertex void vertex_main() {
+  textureStore_ef9f2f();
+  return;
+}
+
+fragment void fragment_main() {
+  textureStore_ef9f2f();
+  return;
+}
+
+kernel void compute_main() {
+  textureStore_ef9f2f();
+  return;
+}
+

@@ -1,0 +1,22 @@
+#include <metal_stdlib>
+
+using namespace metal;
+void dpdxCoarse_029152() {
+  float res =   dfdx(1.0f);
+}
+
+vertex void vertex_main() {
+  dpdxCoarse_029152();
+  return;
+}
+
+fragment void fragment_main() {
+  dpdxCoarse_029152();
+  return;
+}
+
+kernel void compute_main() {
+  dpdxCoarse_029152();
+  return;
+}
+

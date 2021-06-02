@@ -1,0 +1,22 @@
+#include <metal_stdlib>
+
+using namespace metal;
+void textureDimensions_e22247() {
+  int3 res = int3(arg_0.get_width(1), arg_0.get_height(1), arg_0.get_height(1));
+}
+
+vertex void vertex_main() {
+  textureDimensions_e22247();
+  return;
+}
+
+fragment void fragment_main() {
+  textureDimensions_e22247();
+  return;
+}
+
+kernel void compute_main() {
+  textureDimensions_e22247();
+  return;
+}
+

@@ -1,0 +1,22 @@
+#include <metal_stdlib>
+
+using namespace metal;
+void dpdyCoarse_870a7e() {
+  float res =   dfdy(1.0f);
+}
+
+vertex void vertex_main() {
+  dpdyCoarse_870a7e();
+  return;
+}
+
+fragment void fragment_main() {
+  dpdyCoarse_870a7e();
+  return;
+}
+
+kernel void compute_main() {
+  dpdyCoarse_870a7e();
+  return;
+}
+

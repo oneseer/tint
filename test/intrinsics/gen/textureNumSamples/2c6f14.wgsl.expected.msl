@@ -1,0 +1,22 @@
+#include <metal_stdlib>
+
+using namespace metal;
+void textureNumSamples_2c6f14() {
+  int res = int(arg_0.get_num_samples());
+}
+
+vertex void vertex_main() {
+  textureNumSamples_2c6f14();
+  return;
+}
+
+fragment void fragment_main() {
+  textureNumSamples_2c6f14();
+  return;
+}
+
+kernel void compute_main() {
+  textureNumSamples_2c6f14();
+  return;
+}
+

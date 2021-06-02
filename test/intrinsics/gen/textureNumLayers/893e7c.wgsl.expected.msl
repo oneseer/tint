@@ -1,0 +1,22 @@
+#include <metal_stdlib>
+
+using namespace metal;
+void textureNumLayers_893e7c() {
+  int res = int(arg_0.get_array_size());
+}
+
+vertex void vertex_main() {
+  textureNumLayers_893e7c();
+  return;
+}
+
+fragment void fragment_main() {
+  textureNumLayers_893e7c();
+  return;
+}
+
+kernel void compute_main() {
+  textureNumLayers_893e7c();
+  return;
+}
+
