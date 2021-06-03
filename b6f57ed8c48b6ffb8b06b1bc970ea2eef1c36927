@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efda93d1_f967839e",
+        "filename": "src/resolver/function_validation_test.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-03T08:40:19Z",
+      "side": 1,
+      "message": "Error codes have been removed from the WGSL spec: https://github.com/gpuweb/gpuweb/pull/1719/files\nand so we should probably stop emitting them.",
+      "range": {
+        "startLine": 75,
+        "startChar": 25,
+        "endLine": 75,
+        "endChar": 31
+      },
+      "revId": "b6f57ed8c48b6ffb8b06b1bc970ea2eef1c36927",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b20f9ec9_f9f10e80",
+        "filename": "src/resolver/function_validation_test.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-03T08:40:19Z",
+      "side": 1,
+      "message": "This is an error that has two points of interest - the first declaration of the \u0027foo\u0027 var and the \u0027foo\u0027 function.\n\nhttps://dawn.googlesource.com/tint/+/refs/heads/main/docs/diagnostics_guide.md#use-diagnostics-for-providing-additional-links-to-relevant-code recommends that the error refers to the second declaration, and we have a \u0027note\u0027 for referring to the first declaration.\n\nI think error this is probably ideal:\n\n  56:78 error: duplicate declaration \u0027foo\u0027\n  12:34 note: \u0027foo\u0027 first declared here\n\nThis message is simple to understand without going into too many details (https://dawn.googlesource.com/tint/+/refs/heads/main/docs/diagnostics_guide.md#use-simple-terminology), and the same message style can used for other collisions.\n\nThe quoting of \u0027foo\u0027 is in slight violation of https://dawn.googlesource.com/tint/+/refs/heads/main/docs/diagnostics_guide.md#prefer-to-use-a-location-instead-of-quoting-the-code-in-the-message , but as the error is specifically relating to a duplicate name, I think that\u0027s fine.",
+      "range": {
+        "startLine": 75,
+        "startChar": 33,
+        "endLine": 76,
+        "endChar": 52
+      },
+      "revId": "b6f57ed8c48b6ffb8b06b1bc970ea2eef1c36927",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
