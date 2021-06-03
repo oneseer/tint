@@ -41,6 +41,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7161779_38ebc31f",
+        "filename": "tools/src/cmd/intrinsic-gen/gen/generate.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-06-03T09:55:39Z",
+      "side": 1,
+      "message": "Good idea. Done.",
+      "parentUuid": "e3885611_92333918",
+      "range": {
+        "startLine": 115,
+        "startChar": 20,
+        "endLine": 115,
+        "endChar": 30
+      },
+      "revId": "e76fb9a28eb15fccd2dfa15d170dec4220396855",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3c783076_e509adb5",
@@ -54,6 +78,24 @@
       "writtenOn": "2021-06-02T22:36:28Z",
       "side": 1,
       "message": "nit: I guess you\u0027re counting on no collisions?\nCan you add a comment about what the impact would be?",
+      "revId": "e76fb9a28eb15fccd2dfa15d170dec4220396855",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19b687be_79beb9c3",
+        "filename": "tools/src/cmd/intrinsic-gen/gen/permutate.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-06-03T09:55:39Z",
+      "side": 1,
+      "message": "Added hash collision detection with an actionable error message.",
+      "parentUuid": "3c783076_e509adb5",
       "revId": "e76fb9a28eb15fccd2dfa15d170dec4220396855",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
