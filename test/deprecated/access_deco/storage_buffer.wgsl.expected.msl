@@ -1,0 +1,12 @@
+#include <metal_stdlib>
+
+using namespace metal;
+struct SB {
+  /* 0x0000 */ float a;
+};
+
+kernel void tint_symbol(device SB& sb [[buffer(0)]]) {
+  float x = sb.a;
+  return;
+}
+
