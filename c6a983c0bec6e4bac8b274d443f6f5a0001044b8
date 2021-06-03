@@ -16,6 +16,24 @@
       "message": "Sorry. :-(",
       "revId": "c6a983c0bec6e4bac8b274d443f6f5a0001044b8",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b6c4d6f_e9c5e0ff",
+        "filename": "src/writer/spirv/builder_intrinsic_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-06-03T14:23:25Z",
+      "side": 0,
+      "message": "No worries :)",
+      "parentUuid": "56a13e30_f2120c6e",
+      "revId": "c6a983c0bec6e4bac8b274d443f6f5a0001044b8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
