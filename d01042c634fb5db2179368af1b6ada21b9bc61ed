@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae916691_e076b73b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-06-03T13:50:56Z",
+      "side": 1,
+      "message": "LGTM with nit.",
+      "revId": "d01042c634fb5db2179368af1b6ada21b9bc61ed",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "091db3bd_5cedaa11",
+        "filename": "src/writer/append_vector.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-06-03T13:50:56Z",
+      "side": 1,
+      "message": "nit: This is missing the bool case.\nI know the intended usage is for texture coordinate expansion, but:\n-  it\u0027s a bit of a footgun to not support all vector kinds. (and it\u0027s easy to support)\n-  it\u0027s a code smell in the first place to have a method describe where it\u0027s used; method descriptions normally stick to the semantics of the method itself.",
+      "revId": "d01042c634fb5db2179368af1b6ada21b9bc61ed",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
