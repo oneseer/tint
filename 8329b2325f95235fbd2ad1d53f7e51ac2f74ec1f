@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d8c0f28_d71bb7a6",
+        "filename": "src/reader/wgsl/parser_impl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-06-03T21:06:44Z",
+      "side": 1,
+      "message": "My personal preference is not to use a bool, but an enum like \u0027AllowInferred::True/False\u0027.\n\nOrthogonally, I was thinking of removing the default value and setting it explicitly everywhere. Thoughts?",
+      "range": {
+        "startLine": 393,
+        "startChar": 40,
+        "endLine": 393,
+        "endChar": 54
+      },
+      "revId": "8329b2325f95235fbd2ad1d53f7e51ac2f74ec1f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
