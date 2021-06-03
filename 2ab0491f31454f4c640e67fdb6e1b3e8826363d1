@@ -53,6 +53,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f99deec8_db933440",
+        "filename": "src/utils/enum_set.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-06-03T15:16:15Z",
+      "side": 1,
+      "message": "Yeah, I realized the constexpr problem when I looked at the usage in a later CL.\nSGTM.",
+      "parentUuid": "1a148cf0_b1a34c3c",
+      "revId": "2ab0491f31454f4c640e67fdb6e1b3e8826363d1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a6a38058_c5d265af",
