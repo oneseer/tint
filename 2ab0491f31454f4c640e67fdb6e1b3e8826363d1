@@ -35,6 +35,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a148cf0_b1a34c3c",
+        "filename": "src/utils/enum_set.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-06-03T14:22:58Z",
+      "side": 1,
+      "message": "As am I. Reasons why I\u0027ve so far elected not to:\n* Involves pulling src/debug.h into utils, which I\u0027d prefer to avoid\n* the new bit() function can\u0027t then be constexpr, which means we can\u0027t use it in Union",
+      "parentUuid": "fb60978f_138ef89b",
+      "revId": "2ab0491f31454f4c640e67fdb6e1b3e8826363d1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a6a38058_c5d265af",
@@ -48,6 +66,30 @@
       "writtenOn": "2021-06-03T14:02:35Z",
       "side": 1,
       "message": "nit: there\u0027s an opportunity to write this shift expression as a private helper.",
+      "range": {
+        "startLine": 45,
+        "startChar": 12,
+        "endLine": 45,
+        "endChar": 64
+      },
+      "revId": "2ab0491f31454f4c640e67fdb6e1b3e8826363d1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d385f92_33c7d76a",
+        "filename": "src/utils/enum_set.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-06-03T14:22:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a6a38058_c5d265af",
       "range": {
         "startLine": 45,
         "startChar": 12,
