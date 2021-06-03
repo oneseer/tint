@@ -16,6 +16,24 @@
       "message": "Still feels like we\u0027re missing something like: https://paste.googleplex.com/6266844924084224?raw\n\n:)",
       "revId": "14b8f9fe21430aa7d4ad461c0446ac2685ec3f8a",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d41bb7e9_6e9b3855",
+        "filename": "tools/src/cmd/intrinsic-gen/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-03T08:42:12Z",
+      "side": 1,
+      "message": "They are some lovely teddy bears, I do feel they\u0027re possibly not required here. 😊",
+      "parentUuid": "96f6a061_3b6e8f94",
+      "revId": "14b8f9fe21430aa7d4ad461c0446ac2685ec3f8a",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
