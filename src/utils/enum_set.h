@@ -31,7 +31,7 @@ struct EnumSet {
   using Enum = ENUM;
 
   /// Constructor. Initializes the EnumSet with zero.
-  EnumSet() = default;
+  constexpr EnumSet() = default;
 
   /// Constructor. Initializes the EnumSet with the given values.
   /// @param values the enumerator values to construct the set with
