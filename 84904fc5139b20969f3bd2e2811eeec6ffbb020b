@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5183243e_b93853b3",
+        "filename": "src/intrinsic_table.inl",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-06-03T15:27:22Z",
+      "side": 0,
+      "message": "Yep, moving this out makes sense.",
+      "revId": "84904fc5139b20969f3bd2e2811eeec6ffbb020b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
