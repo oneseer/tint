@@ -144,8 +144,12 @@ StorageTexture::StorageTexture(ProgramID program_id,
                                const Source& source,
                                TextureDimension dim,
                                ImageFormat format,
-                               Type* subtype)
-    : Base(program_id, source, dim), image_format_(format), subtype_(subtype) {}
+                               Type* subtype,
+                               AccessControl::Access access_control)
+    : Base(program_id, source, dim),
+      image_format_(format),
+      subtype_(subtype),
+      access_control_(access_control) {}
 
 StorageTexture::StorageTexture(StorageTexture&&) = default;
 

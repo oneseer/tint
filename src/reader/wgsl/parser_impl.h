@@ -270,10 +270,12 @@ class ParserImpl {
     /// @param source_in variable declaration source
     /// @param name_in variable name
     /// @param storage_class_in variable storage class
+    /// @param access_control_in variable access control
     /// @param type_in variable type
     VarDeclInfo(Source source_in,
                 std::string name_in,
                 ast::StorageClass storage_class_in,
+                ast::AccessControl::Access access_control_in,
                 ast::Type* type_in);
     /// Destructor
     ~VarDeclInfo();
@@ -283,9 +285,19 @@ class ParserImpl {
     /// Variable name
     std::string name;
     /// Variable storage class
-    ast::StorageClass storage_class;
+    ast::StorageClass storage_class = ast::StorageClass::kNone;
+    /// Variable access control
+    ast::AccessControl::Access access_control = ast::AccessControl::kUndefined;
     /// Variable type
     ast::Type* type = nullptr;
+  };
+
+  /// VariableQualifier contains the parsed information for a variable qualifier
+  struct VariableQualifier {
+    /// The variable's storage class
+    ast::StorageClass storage_class = ast::StorageClass::kNone;
+    /// The variables access control
+    ast::AccessControl::Access access_control = ast::AccessControl::kUndefined;
   };
 
   /// Creates a new parser using the given file
@@ -394,9 +406,9 @@ class ParserImpl {
   /// @param use a description of what was being parsed if an error was raised.
   /// @returns the identifier and type parsed or empty otherwise
   Expect<TypedIdentifier> expect_variable_ident_decl(const std::string& use);
-  /// Parses a `variable_storage_decoration` grammar element
-  /// @returns the storage class or StorageClass::kNone if none matched
-  Maybe<ast::StorageClass> variable_storage_decoration();
+  /// Parses a `variable_qualifier` grammar element
+  /// @returns the variable qualifier information
+  Maybe<VariableQualifier> variable_qualifier();
   /// Parses a `type_alias` grammar element
   /// @returns the type alias or nullptr on error
   Maybe<ast::Alias*> type_alias();
@@ -471,10 +483,12 @@ class ParserImpl {
   /// not match a stage name.
   /// @returns the pipeline stage.
   Expect<ast::PipelineStage> expect_pipeline_stage();
-  /// Parses an access type identifier, erroring if the next token does not
-  /// match a valid access type name.
+  /// Parses an access control identifier, erroring if the next token does not
+  /// match a valid access control.
+  /// @param use a description of what was being parsed if an error was raised
   /// @returns the parsed access control.
-  Expect<ast::AccessControl::Access> expect_access_type();
+  Expect<ast::AccessControl::Access> expect_access_control(
+      const std::string& use);
   /// Parses a builtin identifier, erroring if the next token does not match a
   /// valid builtin name.
   /// @returns the parsed builtin.

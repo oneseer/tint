@@ -17,6 +17,7 @@
 
 #include <string>
 
+#include "src/ast/access_control.h"
 #include "src/ast/texture.h"
 
 namespace tint {
@@ -78,21 +79,26 @@ class StorageTexture : public Castable<StorageTexture, Texture> {
   /// @param dim the dimensionality of the texture
   /// @param format the image format of the texture
   /// @param subtype the storage subtype. Use SubtypeFor() to calculate this.
+  /// @param access_control the access control for the texture.
   StorageTexture(ProgramID program_id,
                  const Source& source,
                  TextureDimension dim,
                  ImageFormat format,
-                 Type* subtype);
+                 Type* subtype,
+                 AccessControl::Access access_control);
 
   /// Move constructor
   StorageTexture(StorageTexture&&);
   ~StorageTexture() override;
 
+  /// @returns the image format
+  ImageFormat image_format() const { return image_format_; }
+
   /// @returns the storage subtype
   Type* type() const { return subtype_; }
 
-  /// @returns the image format
-  ImageFormat image_format() const { return image_format_; }
+  /// @returns the access control
+  AccessControl::Access access_control() const { return access_control_; }
 
   /// @returns the name for this type
   std::string type_name() const override;
@@ -115,6 +121,7 @@ class StorageTexture : public Castable<StorageTexture, Texture> {
  private:
   ImageFormat const image_format_;
   Type* const subtype_;
+  AccessControl::Access const access_control_;
 };
 
 }  // namespace ast

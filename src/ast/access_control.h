@@ -28,6 +28,8 @@ class AccessControl : public Castable<AccessControl, Type> {
  public:
   /// The access control settings
   enum Access {
+    /// Not defined (only used in the AST)
+    kUndefined,
     /// Read only
     kRead,
     /// Write only

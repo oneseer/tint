@@ -823,23 +823,30 @@ class ProgramBuilder {
 
     /// @param dims the dimensionality of the texture
     /// @param format the image format of the texture
+    /// @param access the access control of the texture
     /// @returns the storage texture
-    ast::StorageTexture* storage_texture(ast::TextureDimension dims,
-                                         ast::ImageFormat format) const {
+    ast::StorageTexture* storage_texture(
+        ast::TextureDimension dims,
+        ast::ImageFormat format,
+        ast::AccessControl::Access access) const {
       auto* subtype = ast::StorageTexture::SubtypeFor(format, *builder);
-      return builder->create<ast::StorageTexture>(dims, format, subtype);
+      return builder->create<ast::StorageTexture>(dims, format, subtype,
+                                                  access);
     }
 
     /// @param source the Source of the node
     /// @param dims the dimensionality of the texture
     /// @param format the image format of the texture
+    /// @param access the access control of the texture
     /// @returns the storage texture
-    ast::StorageTexture* storage_texture(const Source& source,
-                                         ast::TextureDimension dims,
-                                         ast::ImageFormat format) const {
+    ast::StorageTexture* storage_texture(
+        const Source& source,
+        ast::TextureDimension dims,
+        ast::ImageFormat format,
+        ast::AccessControl::Access access) const {
       auto* subtype = ast::StorageTexture::SubtypeFor(format, *builder);
-      return builder->create<ast::StorageTexture>(source, dims, format,
-                                                  subtype);
+      return builder->create<ast::StorageTexture>(source, dims, format, subtype,
+                                                  access);
     }
 
     /// @returns the external texture
@@ -1233,7 +1240,6 @@ class ProgramBuilder {
                                  std::move(opts.decorations));
   }
 
-  /// @param source the variable source
   /// @param name the variable name
   /// @param type the variable type
   /// @param optional the optional variable settings.
@@ -1299,9 +1305,9 @@ class ProgramBuilder {
                        ast::Type* type,
                        ast::DecorationList decorations = {}) {
     type = ty.MaybeCreateTypename(type);
-    return create<ast::Variable>(Sym(std::forward<NAME>(name)),
-                                 ast::StorageClass::kNone, type, true, nullptr,
-                                 decorations);
+    return create<ast::Variable>(
+        Sym(std::forward<NAME>(name)), ast::StorageClass::kNone,
+        ast::AccessControl::kUndefined, type, true, nullptr, decorations);
   }
 
   /// @param source the parameter source
@@ -1315,9 +1321,9 @@ class ProgramBuilder {
                        ast::Type* type,
                        ast::DecorationList decorations = {}) {
     type = ty.MaybeCreateTypename(type);
-    return create<ast::Variable>(source, Sym(std::forward<NAME>(name)),
-                                 ast::StorageClass::kNone, type, true, nullptr,
-                                 decorations);
+    return create<ast::Variable>(
+        source, Sym(std::forward<NAME>(name)), ast::StorageClass::kNone,
+        ast::AccessControl::kUndefined, type, true, nullptr, decorations);
   }
 
   /// @param name the variable name
