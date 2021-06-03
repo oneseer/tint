@@ -52,6 +52,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "49e4c847_cc016316",
+        "filename": "infra/config/global/main.star",
+        "patchSetId": 12
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-06-03T19:28:23Z",
+      "side": 1,
+      "message": "Good catch, thanks",
+      "parentUuid": "dd5210ef_e838df96",
+      "revId": "7d9dc998a535655be4024907db57b696878d1bb0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b035ec2e_305c0a6c",
@@ -65,6 +83,24 @@
       "writtenOn": "2021-06-03T19:03:55Z",
       "side": 1,
       "message": "nit: The last return is a bit weird, but probably ok. (is there some sort of ASSERT?)",
+      "revId": "7d9dc998a535655be4024907db57b696878d1bb0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "292def49_c0e8a9c2",
+        "filename": "infra/config/global/main.star",
+        "patchSetId": 12
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-06-03T19:28:23Z",
+      "side": 1,
+      "message": "I agree it is a bit weird.\n\nBriefly looking it doesn\u0027t appear so, \u0027assert\u0027 is a reserved keyword, and some implementations use it in test frameworks, but there doesn\u0027t appear to be the equivalent of ASSERT.\n\nI have added a \u0027UNKNOWN\u0027 os value, which cause the script to generate an invalid config file if this path ever gets hit, which if missed in review should be rejected by the LUCI service.",
+      "parentUuid": "b035ec2e_305c0a6c",
       "revId": "7d9dc998a535655be4024907db57b696878d1bb0",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
