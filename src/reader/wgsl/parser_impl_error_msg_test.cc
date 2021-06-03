@@ -380,13 +380,6 @@ TEST_F(ParserImplErrorTest, FunctionDeclInvalidReturnType) {
          "          ^\n");
 }
 
-TEST_F(ParserImplErrorTest, FunctionDeclParamMissingColon) {
-  EXPECT("fn f(x) {}",
-         "test.wgsl:1:7 error: expected ':' for parameter\n"
-         "fn f(x) {}\n"
-         "      ^\n");
-}
-
 TEST_F(ParserImplErrorTest, FunctionDeclParamInvalidType) {
   EXPECT("fn f(x : 1) {}",
          "test.wgsl:1:10 error: invalid type for parameter\n"

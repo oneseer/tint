@@ -903,6 +903,10 @@ Expect<ParserImpl::TypedIdentifier> ParserImpl::expect_variable_ident_decl(
   if (ident.errored)
     return Failure::kErrored;
 
+  if (!peek().Is(Token::Type::kColon)) {
+    return TypedIdentifier{nullptr, ident.value, ident.source};
+  }
+
   if (!expect(use, Token::Type::kColon))
     return Failure::kErrored;
 
