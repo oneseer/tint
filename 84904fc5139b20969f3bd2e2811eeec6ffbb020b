@@ -16,6 +16,24 @@
       "message": "Yep, moving this out makes sense.",
       "revId": "84904fc5139b20969f3bd2e2811eeec6ffbb020b",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00cc8c6d_b6e76dfd",
+        "filename": "src/intrinsic_table.inl",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-03T15:51:35Z",
+      "side": 0,
+      "message": "It does, but it was also required as the chromium-style rules for this-class-now-needs-a-non-inline-constructor, kicked in. Moving it to the anonymous namespace in the .cc shuts it up.",
+      "parentUuid": "5183243e_b93853b3",
+      "revId": "84904fc5139b20969f3bd2e2811eeec6ffbb020b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
