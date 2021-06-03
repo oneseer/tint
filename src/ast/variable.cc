@@ -27,6 +27,7 @@ Variable::Variable(ProgramID program_id,
                    const Source& source,
                    const Symbol& sym,
                    StorageClass declared_storage_class,
+                   AccessControl::Access declared_access_control,
                    const ast::Type* type,
                    bool is_const,
                    Expression* constructor,
@@ -37,7 +38,8 @@ Variable::Variable(ProgramID program_id,
       is_const_(is_const),
       constructor_(constructor),
       decorations_(std::move(decorations)),
-      declared_storage_class_(declared_storage_class) {
+      declared_storage_class_(declared_storage_class),
+      declared_access_control_(declared_access_control) {
   TINT_ASSERT(symbol_.IsValid());
   TINT_ASSERT_PROGRAM_IDS_EQUAL_IF_VALID(symbol_, program_id);
   // no type means we must have a constructor to infer it

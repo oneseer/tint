@@ -37,6 +37,9 @@ AccessControl::~AccessControl() = default;
 std::string AccessControl::type_name() const {
   std::string name = "__access_control_";
   switch (access_) {
+    case ast::AccessControl::kUndefined:
+      name += "undefined";
+      break;
     case ast::AccessControl::kRead:
       name += "read_only";
       break;
@@ -54,6 +57,9 @@ std::string AccessControl::FriendlyName(const SymbolTable& symbols) const {
   std::ostringstream out;
   out << "[[access(";
   switch (access_) {
+    case ast::AccessControl::kUndefined:
+      out << "undefined";
+      break;
     case ast::AccessControl::kRead:
       out << "read";
       break;

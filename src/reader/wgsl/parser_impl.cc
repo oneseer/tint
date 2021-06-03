@@ -234,13 +234,16 @@ ParserImpl::VarDeclInfo::VarDeclInfo() = default;
 
 ParserImpl::VarDeclInfo::VarDeclInfo(const VarDeclInfo&) = default;
 
-ParserImpl::VarDeclInfo::VarDeclInfo(Source source_in,
-                                     std::string name_in,
-                                     ast::StorageClass storage_class_in,
-                                     ast::Type* type_in)
+ParserImpl::VarDeclInfo::VarDeclInfo(
+    Source source_in,
+    std::string name_in,
+    ast::StorageClass storage_class_in,
+    ast::AccessControl::Access access_control_in,
+    ast::Type* type_in)
     : source(std::move(source_in)),
       name(std::move(name_in)),
       storage_class(storage_class_in),
+      access_control(access_control_in),
       type(type_in) {}
 
 ParserImpl::VarDeclInfo::~VarDeclInfo() = default;
@@ -519,26 +522,26 @@ Maybe<ast::Variable*> ParserImpl::global_constant_decl(
 }
 
 // variable_decl
-//   : VAR variable_storage_decoration? variable_ident_decl
+//   : VAR variable_qualifier? variable_ident_decl
 Maybe<ParserImpl::VarDeclInfo> ParserImpl::variable_decl() {
   if (!match(Token::Type::kVar))
     return Failure::kNoMatch;
 
-  ast::StorageClass sc = ast::StorageClass::kNone;
-  auto explicit_sc = variable_storage_decoration();
-  if (explicit_sc.errored)
+  VariableQualifier vq;
+  auto explicit_vq = variable_qualifier();
+  if (explicit_vq.errored)
     return Failure::kErrored;
-  if (explicit_sc.matched) {
-    sc = explicit_sc.value;
+  if (explicit_vq.matched) {
+    vq = explicit_vq.value;
 
     // TODO(crbug.com/tint/697): Remove this.
-    if (sc == ast::StorageClass::kInput) {
-      deprecated(explicit_sc.source,
+    if (vq.storage_class == ast::StorageClass::kInput) {
+      deprecated(explicit_vq.source,
                  "use an entry point parameter instead of a variable in the "
                  "`in` storage class");
     }
-    if (sc == ast::StorageClass::kOutput) {
-      deprecated(explicit_sc.source,
+    if (vq.storage_class == ast::StorageClass::kOutput) {
+      deprecated(explicit_vq.source,
                  "use an entry point return value instead of a variable in the "
                  "`out` storage class");
     }
@@ -548,7 +551,8 @@ Maybe<ParserImpl::VarDeclInfo> ParserImpl::variable_decl() {
   if (decl.errored)
     return Failure::kErrored;
 
-  return VarDeclInfo{decl->source, decl->name, sc, decl->type};
+  return VarDeclInfo{decl->source, decl->name, vq.storage_class,
+                     vq.access_control, decl->type};
 }
 
 // texture_sampler_types
@@ -615,7 +619,7 @@ Maybe<ast::Type*> ParserImpl::texture_sampler_types() {
                               tint::ast::AccessControl::kReadWrite);
       }
 
-      auto access = expect_access_type();
+      auto access = expect_access_control("access control");
       if (access.errored) {
         return Failure::kErrored;
       }
@@ -936,8 +940,9 @@ Expect<ParserImpl::TypedIdentifier> ParserImpl::expect_variable_ident_decl(
   return TypedIdentifier{ty, ident.value, ident.source};
 }
 
-Expect<ast::AccessControl::Access> ParserImpl::expect_access_type() {
-  auto ident = expect_ident("access_type");
+Expect<ast::AccessControl::Access> ParserImpl::expect_access_control(
+    const std::string& use) {
+  auto ident = expect_ident(use);
   if (ident.errored)
     return Failure::kErrored;
 
@@ -951,20 +956,35 @@ Expect<ast::AccessControl::Access> ParserImpl::expect_access_type() {
   return add_error(ident.source, "invalid value for access decoration");
 }
 
-// variable_storage_decoration
+// variable_qualifier
 //   : LESS_THAN storage_class GREATER_THAN
-Maybe<ast::StorageClass> ParserImpl::variable_storage_decoration() {
-  if (!peek().IsLessThan())
+Maybe<ParserImpl::VariableQualifier> ParserImpl::variable_qualifier() {
+  if (!peek().IsLessThan()) {
     return Failure::kNoMatch;
+  }
 
-  const char* use = "variable decoration";
+  auto vq = expect_lt_gt_block(
+      "variable qualifier", [&]() -> Expect<VariableQualifier> {
+        VariableQualifier vq;
+        auto sc = expect_storage_class("variable storage class");
+        if (sc.errored) {
+          return Failure::kErrored;
+        }
+        if (match(Token::Type::kComma)) {
+          auto ac = expect_access_control("variable access");
+          if (ac.errored) {
+            return Failure::kErrored;
+          }
+          return VariableQualifier{sc.value, ac.value};
+        }
+        return VariableQualifier{sc.value, ast::AccessControl::kUndefined};
+      });
 
-  auto sc = expect_lt_gt_block(use, [&] { return expect_storage_class(use); });
-
-  if (sc.errored)
+  if (vq.errored) {
     return Failure::kErrored;
+  }
 
-  return sc;
+  return vq;
 }
 
 // type_alias
@@ -2940,7 +2960,7 @@ Maybe<ast::Decoration*> ParserImpl::decoration() {
   if (s == kAccessDecoration) {
     const char* use = "access decoration";
     return expect_paren_block(use, [&]() -> Result {
-      auto val = expect_access_type();
+      auto val = expect_access_control("access control");
       if (val.errored)
         return Failure::kErrored;
 
