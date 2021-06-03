@@ -16,6 +16,57 @@
       "message": "PTAL, this should be good for landing",
       "revId": "7d9dc998a535655be4024907db57b696878d1bb0",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa15cbe0_f9c47e45",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2021-06-03T19:03:55Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "7d9dc998a535655be4024907db57b696878d1bb0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd5210ef_e838df96",
+        "filename": "infra/config/global/main.star",
+        "patchSetId": 12
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2021-06-03T19:03:55Z",
+      "side": 1,
+      "message": "nit: this is unused.",
+      "revId": "7d9dc998a535655be4024907db57b696878d1bb0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b035ec2e_305c0a6c",
+        "filename": "infra/config/global/main.star",
+        "patchSetId": 12
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2021-06-03T19:03:55Z",
+      "side": 1,
+      "message": "nit: The last return is a bit weird, but probably ok. (is there some sort of ASSERT?)",
+      "revId": "7d9dc998a535655be4024907db57b696878d1bb0",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
