@@ -33,6 +33,24 @@
       "message": "Actually, this overload doesn\u0027t exist.\n\n\nThe only overloads for texture_external are\n textureDimension\n textureSampleLevel",
       "revId": "b630e02384303f691992026f7fd73c08270d4fa6",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "577053ec_cd3b21f1",
+        "filename": "src/intrinsics.def",
+        "patchSetId": 2
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-03T08:22:52Z",
+      "side": 1,
+      "message": "Filed crbug.com/tint/858",
+      "parentUuid": "1ddc5eae_bef3ce55",
+      "revId": "b630e02384303f691992026f7fd73c08270d4fa6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
