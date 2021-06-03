@@ -1,0 +1,182 @@
+; SPIR-V
+; Version: 1.3
+; Generator: Google Tint Compiler; 0
+; Bound: 102
+; Schema: 0
+               OpCapability Shader
+               OpMemoryModel Logical GLSL450
+               OpEntryPoint Fragment %main "main" %tint_symbol_1
+               OpExecutionMode %main OriginUpperLeft
+               OpName %gv1 "gv1"
+               OpName %gv2 "gv2"
+               OpName %gv3 "gv3"
+               OpName %gv4 "gv4"
+               OpName %gv5 "gv5"
+               OpName %gv6 "gv6"
+               OpName %gv7 "gv7"
+               OpName %tint_symbol_1 "tint_symbol_1"
+               OpName %ret_i32 "ret_i32"
+               OpName %ret_u32 "ret_u32"
+               OpName %ret_f32 "ret_f32"
+               OpName %MyStruct "MyStruct"
+               OpMemberName %MyStruct 0 "f1"
+               OpName %ret_MyStruct "ret_MyStruct"
+               OpName %ret_MyArray "ret_MyArray"
+               OpName %let_decls "let_decls"
+               OpName %var_decls "var_decls"
+               OpName %v1 "v1"
+               OpName %v2 "v2"
+               OpName %v3 "v3"
+               OpName %v4 "v4"
+               OpName %v5 "v5"
+               OpName %v6 "v6"
+               OpName %v7 "v7"
+               OpName %v8 "v8"
+               OpName %v9 "v9"
+               OpName %v10 "v10"
+               OpName %v11 "v11"
+               OpName %v12 "v12"
+               OpName %v13 "v13"
+               OpName %v14 "v14"
+               OpName %v15 "v15"
+               OpName %tint_symbol_2 "tint_symbol_2"
+               OpName %tint_symbol "tint_symbol"
+               OpName %main "main"
+               OpDecorate %tint_symbol_1 Location 0
+               OpMemberDecorate %MyStruct 0 Offset 0
+               OpDecorate %_arr_float_uint_10 ArrayStride 4
+        %int = OpTypeInt 32 1
+        %gv1 = OpConstant %int 1
+       %uint = OpTypeInt 32 0
+        %gv2 = OpConstant %uint 1
+      %float = OpTypeFloat 32
+        %gv3 = OpConstant %float 1
+      %v3int = OpTypeVector %int 3
+        %gv4 = OpConstantComposite %v3int %gv1 %gv1 %gv1
+     %v3uint = OpTypeVector %uint 3
+        %gv5 = OpConstantComposite %v3uint %gv2 %gv2 %gv2
+    %v3float = OpTypeVector %float 3
+        %gv6 = OpConstantComposite %v3float %gv3 %gv3 %gv3
+%mat3v3float = OpTypeMatrix %v3float 3
+        %gv7 = OpConstantComposite %mat3v3float %gv6 %gv6 %gv6
+    %v4float = OpTypeVector %float 4
+%_ptr_Output_v4float = OpTypePointer Output %v4float
+         %18 = OpConstantNull %v4float
+%tint_symbol_1 = OpVariable %_ptr_Output_v4float Output %18
+         %19 = OpTypeFunction %int
+         %22 = OpTypeFunction %uint
+         %25 = OpTypeFunction %float
+   %MyStruct = OpTypeStruct %float
+         %28 = OpTypeFunction %MyStruct
+         %32 = OpConstantNull %MyStruct
+    %uint_10 = OpConstant %uint 10
+%_arr_float_uint_10 = OpTypeArray %float %uint_10
+         %33 = OpTypeFunction %_arr_float_uint_10
+         %38 = OpConstantNull %_arr_float_uint_10
+       %void = OpTypeVoid
+         %39 = OpTypeFunction %void
+         %43 = OpConstantComposite %MyStruct %gv3
+%_ptr_Function_int = OpTypePointer Function %int
+         %54 = OpConstantNull %int
+%_ptr_Function_uint = OpTypePointer Function %uint
+         %57 = OpConstantNull %uint
+%_ptr_Function_float = OpTypePointer Function %float
+         %60 = OpConstantNull %float
+%_ptr_Function_v3int = OpTypePointer Function %v3int
+         %63 = OpConstantNull %v3int
+%_ptr_Function_v3uint = OpTypePointer Function %v3uint
+         %66 = OpConstantNull %v3uint
+%_ptr_Function_v3float = OpTypePointer Function %v3float
+         %69 = OpConstantNull %v3float
+%_ptr_Function_mat3v3float = OpTypePointer Function %mat3v3float
+         %76 = OpConstantNull %mat3v3float
+%_ptr_Function_MyStruct = OpTypePointer Function %MyStruct
+%_ptr_Function__arr_float_uint_10 = OpTypePointer Function %_arr_float_uint_10
+         %93 = OpTypeFunction %void %v4float
+    %float_0 = OpConstant %float 0
+        %101 = OpConstantComposite %v4float %float_0 %float_0 %float_0 %float_0
+    %ret_i32 = OpFunction %int None %19
+         %21 = OpLabel
+               OpReturnValue %gv1
+               OpFunctionEnd
+    %ret_u32 = OpFunction %uint None %22
+         %24 = OpLabel
+               OpReturnValue %gv2
+               OpFunctionEnd
+    %ret_f32 = OpFunction %float None %25
+         %27 = OpLabel
+               OpReturnValue %gv3
+               OpFunctionEnd
+%ret_MyStruct = OpFunction %MyStruct None %28
+         %31 = OpLabel
+               OpReturnValue %32
+               OpFunctionEnd
+%ret_MyArray = OpFunction %_arr_float_uint_10 None %33
+         %37 = OpLabel
+               OpReturnValue %38
+               OpFunctionEnd
+  %let_decls = OpFunction %void None %39
+         %42 = OpLabel
+         %44 = OpFunctionCall %int %ret_i32
+         %45 = OpFunctionCall %uint %ret_u32
+         %46 = OpFunctionCall %float %ret_f32
+         %47 = OpFunctionCall %MyStruct %ret_MyStruct
+         %48 = OpFunctionCall %MyStruct %ret_MyStruct
+         %49 = OpFunctionCall %_arr_float_uint_10 %ret_MyArray
+               OpReturn
+               OpFunctionEnd
+  %var_decls = OpFunction %void None %39
+         %51 = OpLabel
+         %v1 = OpVariable %_ptr_Function_int Function %54
+         %v2 = OpVariable %_ptr_Function_uint Function %57
+         %v3 = OpVariable %_ptr_Function_float Function %60
+         %v4 = OpVariable %_ptr_Function_v3int Function %63
+         %v5 = OpVariable %_ptr_Function_v3uint Function %66
+         %v6 = OpVariable %_ptr_Function_v3float Function %69
+         %v7 = OpVariable %_ptr_Function_mat3v3float Function %76
+         %v8 = OpVariable %_ptr_Function_MyStruct Function %32
+         %v9 = OpVariable %_ptr_Function__arr_float_uint_10 Function %38
+        %v10 = OpVariable %_ptr_Function_int Function %54
+        %v11 = OpVariable %_ptr_Function_uint Function %57
+        %v12 = OpVariable %_ptr_Function_float Function %60
+        %v13 = OpVariable %_ptr_Function_MyStruct Function %32
+        %v14 = OpVariable %_ptr_Function_MyStruct Function %32
+        %v15 = OpVariable %_ptr_Function__arr_float_uint_10 Function %38
+               OpStore %v1 %gv1
+               OpStore %v2 %gv2
+               OpStore %v3 %gv3
+               OpStore %v4 %gv4
+               OpStore %v5 %gv5
+               OpStore %v6 %gv6
+         %70 = OpLoad %v3float %v6
+         %71 = OpLoad %v3float %v6
+         %72 = OpLoad %v3float %v6
+         %73 = OpCompositeConstruct %mat3v3float %70 %71 %72
+               OpStore %v7 %73
+               OpStore %v8 %43
+               OpStore %v9 %38
+         %81 = OpFunctionCall %int %ret_i32
+               OpStore %v10 %81
+         %83 = OpFunctionCall %uint %ret_u32
+               OpStore %v11 %83
+         %85 = OpFunctionCall %float %ret_f32
+               OpStore %v12 %85
+         %87 = OpFunctionCall %MyStruct %ret_MyStruct
+               OpStore %v13 %87
+         %89 = OpFunctionCall %MyStruct %ret_MyStruct
+               OpStore %v14 %89
+         %91 = OpFunctionCall %_arr_float_uint_10 %ret_MyArray
+               OpStore %v15 %91
+               OpReturn
+               OpFunctionEnd
+%tint_symbol_2 = OpFunction %void None %93
+%tint_symbol = OpFunctionParameter %v4float
+         %96 = OpLabel
+               OpStore %tint_symbol_1 %tint_symbol
+               OpReturn
+               OpFunctionEnd
+       %main = OpFunction %void None %39
+         %98 = OpLabel
+         %99 = OpFunctionCall %void %tint_symbol_2 %101
+               OpReturn
+               OpFunctionEnd
