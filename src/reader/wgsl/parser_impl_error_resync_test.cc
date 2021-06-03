@@ -119,11 +119,11 @@ struct S {
     c : i32;
 }
 )",
-         "test.wgsl:3:10 error: expected ':' for struct member\n"
+         "test.wgsl:3:10 error: expected ';' for struct member\n"
          "    blah blah blah;\n"
          "         ^^^^\n"
          "\n"
-         "test.wgsl:5:10 error: expected ':' for struct member\n"
+         "test.wgsl:5:10 error: expected ';' for struct member\n"
          "    blah blah blah;\n"
          "         ^^^^\n"
          "\n"
@@ -148,7 +148,7 @@ struct S { blah };
          "}\n"
          "^\n"
          "\n"
-         "test.wgsl:6:17 error: expected ':' for struct member\n"
+         "test.wgsl:6:17 error: expected ';' for struct member\n"
          "struct S { blah };\n"
          "                ^\n");
 }
@@ -165,7 +165,7 @@ struct S { blah };
          "[[woof[[[[]]]]]]\n"
          "  ^^^^\n"
          "\n"
-         "test.wgsl:3:7 error: expected ':' for parameter\n"
+         "test.wgsl:3:7 error: expected ')' for function declaration\n"
          "fn f(x(((())))) {\n"
          "      ^\n"
          "\n"
@@ -173,7 +173,7 @@ struct S { blah };
          "  meow = {{{}}}\n"
          "         ^\n"
          "\n"
-         "test.wgsl:6:17 error: expected ':' for struct member\n"
+         "test.wgsl:6:17 error: expected ';' for struct member\n"
          "struct S { blah };\n"
          "                ^\n");
 }

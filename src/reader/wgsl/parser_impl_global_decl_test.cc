@@ -37,6 +37,19 @@ TEST_F(ParserImplTest, GlobalDecl_GlobalVariable) {
   EXPECT_EQ(v->symbol(), program.Symbols().Get("a"));
 }
 
+// NOTE: This passes parsing, but will fail resolving
+TEST_F(ParserImplTest, GlobalDecl_GlobalVariable_Inferred_Valid) {
+  auto p = parser("var<private> a = vec2<i32>(1, 2);");
+  p->expect_global_decl();
+  ASSERT_FALSE(p->has_error()) << p->error();
+
+  auto program = p->program();
+  ASSERT_EQ(program.AST().GlobalVariables().size(), 1u);
+
+  auto* v = program.AST().GlobalVariables()[0];
+  EXPECT_EQ(v->symbol(), program.Symbols().Get("a"));
+}
+
 TEST_F(ParserImplTest, GlobalDecl_GlobalVariable_Invalid) {
   auto p = parser("var<private> a : vec2<invalid>;");
   p->expect_global_decl();
