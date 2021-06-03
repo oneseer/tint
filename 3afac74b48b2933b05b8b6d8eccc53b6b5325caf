@@ -16,6 +16,24 @@
       "message": "This is the DXC issue I hit yesterday - updating to a more recent version of DXC should fix this.",
       "revId": "3afac74b48b2933b05b8b6d8eccc53b6b5325caf",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6150b947_8622e07c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-06-03T14:24:01Z",
+      "side": 1,
+      "message": "Ack. I\u0027ve rebuilt DXC, and it\u0027s happy again. Thanks.\nDoes make me worry about what FXC makes of this though!",
+      "parentUuid": "c570180f_f7e44a74",
+      "revId": "3afac74b48b2933b05b8b6d8eccc53b6b5325caf",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
