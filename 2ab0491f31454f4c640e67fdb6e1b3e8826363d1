@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e60241f5_ca5acd79",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-06-03T14:02:35Z",
+      "side": 1,
+      "message": "LGTM with nit.",
+      "revId": "2ab0491f31454f4c640e67fdb6e1b3e8826363d1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb60978f_138ef89b",
+        "filename": "src/utils/enum_set.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-06-03T14:02:35Z",
+      "side": 1,
+      "message": "I\u0027m on the fence whether this should have a TINT_ASSERT to check this condition.",
+      "revId": "2ab0491f31454f4c640e67fdb6e1b3e8826363d1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6a38058_c5d265af",
+        "filename": "src/utils/enum_set.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-06-03T14:02:35Z",
+      "side": 1,
+      "message": "nit: there\u0027s an opportunity to write this shift expression as a private helper.",
+      "range": {
+        "startLine": 45,
+        "startChar": 12,
+        "endLine": 45,
+        "endChar": 64
+      },
+      "revId": "2ab0491f31454f4c640e67fdb6e1b3e8826363d1",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
