@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56a13e30_f2120c6e",
+        "filename": "src/writer/spirv/builder_intrinsic_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-06-03T14:17:28Z",
+      "side": 0,
+      "message": "Sorry. :-(",
+      "revId": "c6a983c0bec6e4bac8b274d443f6f5a0001044b8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
