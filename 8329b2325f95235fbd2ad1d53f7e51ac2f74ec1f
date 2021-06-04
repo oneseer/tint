@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1726faa7_258e22b5",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 910,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-06-04T14:27:03Z",
+      "side": 1,
+      "message": "I\u0027m not convinced anymore that this is the best way. Yes, the parser is simpler, but it means the parser allows not only global variables, but also parameters and struct members to skip the \u0027:\u0027. I\u0027m going to revert back to `allow_inferred`.",
+      "parentUuid": "5bcf5097_8641cd45",
+      "range": {
+        "startLine": 908,
+        "startChar": 1,
+        "endLine": 910,
+        "endChar": 3
+      },
+      "revId": "8329b2325f95235fbd2ad1d53f7e51ac2f74ec1f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3d8c0f28_d71bb7a6",
         "filename": "src/reader/wgsl/parser_impl.h",
         "patchSetId": 4

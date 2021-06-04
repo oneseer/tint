@@ -52,6 +52,24 @@
       "parentUuid": "8c8160ca_07316ea4",
       "revId": "33d3a3acca2e057583d0fc690a51b18fd093f96e",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cac8ea7_8324b192",
+        "filename": "test/var/inferred.wgsl",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-06-04T14:27:03Z",
+      "side": 1,
+      "message": "Yes, sorry.",
+      "parentUuid": "67224840_a360b17b",
+      "revId": "33d3a3acca2e057583d0fc690a51b18fd093f96e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
