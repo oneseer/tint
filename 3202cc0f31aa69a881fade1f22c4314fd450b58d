@@ -34,6 +34,24 @@
       "parentUuid": "db10c332_9cdab758",
       "revId": "3202cc0f31aa69a881fade1f22c4314fd450b58d",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c029e881_792378c2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-06-04T15:58:16Z",
+      "side": 1,
+      "message": "It\u0027s a bit weird but when applied to bool and bool-vec, they\u0027re deemed logical operations.\nSee the \"Binary logical expressions\" table in https://gpuweb.github.io/gpuweb/wgsl/#logical-expr \n\nThere are short-circuiting \u0026\u0026 and ||, and the non-short-circuiting ones \u0026 and |.\nThis CL fixes the latter pair.",
+      "parentUuid": "1aba0546_f1b86f55",
+      "revId": "3202cc0f31aa69a881fade1f22c4314fd450b58d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
