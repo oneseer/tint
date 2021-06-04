@@ -34,6 +34,24 @@
       "parentUuid": "a74ed4a9_7a531b04",
       "revId": "33d3a3acca2e057583d0fc690a51b18fd093f96e",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67224840_a360b17b",
+        "filename": "test/var/inferred.wgsl",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-04T14:19:57Z",
+      "side": 1,
+      "message": "Forget to commit?",
+      "parentUuid": "8c8160ca_07316ea4",
+      "revId": "33d3a3acca2e057583d0fc690a51b18fd093f96e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }

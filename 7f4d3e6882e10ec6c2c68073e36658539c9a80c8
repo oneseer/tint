@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45240c1c_055da4df",
+        "filename": "src/reader/wgsl/parser_impl_error_resync_test.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-04T14:19:57Z",
+      "side": 1,
+      "message": "This now suggests that the type is optional on the struct member, when it isn\u0027t. This is a bit of a regression in terms of error mesages.\n\nIf the parser now permits no types on struct members, we need tests in the resolver.",
+      "range": {
+        "startLine": 122,
+        "startChar": 42,
+        "endLine": 122,
+        "endChar": 43
+      },
+      "revId": "7f4d3e6882e10ec6c2c68073e36658539c9a80c8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
