@@ -46,6 +46,30 @@
       },
       "revId": "cd5492c910683e5690f7da73efe4b5ab8d988e31",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e7e4966_7049d7d4",
+        "filename": "src/reader/wgsl/parser_impl_error_msg_test.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-06-04T14:59:51Z",
+      "side": 0,
+      "message": "As discussed, as the removal of this test has now been reverted, no need for a resolver test.",
+      "parentUuid": "cac2c984_fd7bf1c0",
+      "range": {
+        "startLine": 383,
+        "startChar": 0,
+        "endLine": 388,
+        "endChar": 1
+      },
+      "revId": "cd5492c910683e5690f7da73efe4b5ab8d988e31",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
