@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db10c332_9cdab758",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-06-04T12:09:05Z",
+      "side": 1,
+      "message": "The WGSL spec doesn\u0027t define the bitwise operators for bool types, so shouldn\u0027t we actually just produce a validation error for these expressions?",
+      "revId": "3202cc0f31aa69a881fade1f22c4314fd450b58d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
