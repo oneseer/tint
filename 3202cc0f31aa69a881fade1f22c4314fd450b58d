@@ -52,6 +52,24 @@
       "parentUuid": "1aba0546_f1b86f55",
       "revId": "3202cc0f31aa69a881fade1f22c4314fd450b58d",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb508af2_e811fb62",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-06-04T16:22:31Z",
+      "side": 1,
+      "message": "Aha. That /is/ a bit weird.",
+      "parentUuid": "c029e881_792378c2",
+      "revId": "3202cc0f31aa69a881fade1f22c4314fd450b58d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
