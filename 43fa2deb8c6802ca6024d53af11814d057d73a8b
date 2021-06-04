@@ -22,6 +22,30 @@
       },
       "revId": "43fa2deb8c6802ca6024d53af11814d057d73a8b",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "199ec5b0_5669f0b7",
+        "filename": "test/intrinsics/gen/modf/3b79d5.wgsl.expected.hlsl",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-06-04T18:26:01Z",
+      "side": 1,
+      "message": "Nope, it is right. My brain is fried.",
+      "parentUuid": "382ecfe1_b9a3b159",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 55
+      },
+      "revId": "43fa2deb8c6802ca6024d53af11814d057d73a8b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
