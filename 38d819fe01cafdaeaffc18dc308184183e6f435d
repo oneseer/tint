@@ -16,6 +16,24 @@
       "message": "Nit: Unnecessary `if` - you\u0027ve already asserted against this in the constructor.",
       "revId": "38d819fe01cafdaeaffc18dc308184183e6f435d",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c1c0df0_4d592b2f",
+        "filename": "src/sem/reference_type.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-04T20:38:49Z",
+      "side": 1,
+      "message": "Good spot. I fixed this in pointer_type, but forgot to do it here.\nDone",
+      "parentUuid": "4914f37b_8a71ebae",
+      "revId": "38d819fe01cafdaeaffc18dc308184183e6f435d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
