@@ -25,8 +25,16 @@ namespace {
 using ::testing::Eq;
 using ::testing::HasSubstr;
 
+std::string Preamble() {
+  return R"(
+     OpCapability Shader
+     OpMemoryModel Logical Simple
+     OpEntryPoint Vertex %100 "main"
+)";
+}
+
 TEST_F(SpvParserTest, EmitStatement_VoidCallNoParams) {
-  auto p = parser(test::Assemble(R"(
+  auto p = parser(test::Assemble(Preamble() + R"(
      %void = OpTypeVoid
      %voidfn = OpTypeFunction %void
 
@@ -50,6 +58,7 @@ TEST_F(SpvParserTest, EmitStatement_VoidCallNoParams) {
     Return{}
   }
   Function $2 -> __void
+  StageDecoration{vertex}
   ()
   {
     Call[not set]{
@@ -65,7 +74,7 @@ TEST_F(SpvParserTest, EmitStatement_VoidCallNoParams) {
 }
 
 TEST_F(SpvParserTest, EmitStatement_ScalarCallNoParams) {
-  auto p = parser(test::Assemble(R"(
+  auto p = parser(test::Assemble(Preamble() + R"(
      %void = OpTypeVoid
      %voidfn = OpTypeFunction %void
      %uint = OpTypeInt 32 0
@@ -118,7 +127,7 @@ Return{})"));
 }
 
 TEST_F(SpvParserTest, EmitStatement_ScalarCallNoParamsUsedTwice) {
-  auto p = parser(test::Assemble(R"(
+  auto p = parser(test::Assemble(Preamble() + R"(
      %void = OpTypeVoid
      %voidfn = OpTypeFunction %void
      %uint = OpTypeInt 32 0
@@ -189,8 +198,8 @@ Return{})"));
   }
 }
 
-TEST_F(SpvParserTest, EmitStatement_CallWithParams) {
-  auto p = parser(test::Assemble(R"(
+TEST_F(SpvParserTest, EmitStatement_Call_FormalPlain_ArgPlain) {
+  auto p = parser(test::Assemble(Preamble() + R"(
      %void = OpTypeVoid
      %voidfn = OpTypeFunction %void
      %uint = OpTypeInt 32 0
@@ -242,7 +251,8 @@ TEST_F(SpvParserTest, EmitStatement_CallWithParams) {
       }
     }
   }
-  Function x_100 -> __void
+  Function main -> __void
+  StageDecoration{vertex}
   ()
   {
     VariableDeclStatement{
@@ -265,6 +275,194 @@ TEST_F(SpvParserTest, EmitStatement_CallWithParams) {
     Return{}
   }
 })")) << program_ast_str;
+}
+
+TEST_F(SpvParserTest, EmitStatement_Call_FormalPtr_ArgRef) {
+  auto p = parser(test::Assemble(Preamble() + R"(
+     %void = OpTypeVoid
+     %voidfn = OpTypeFunction %void
+     %uint = OpTypeInt 32 0
+     %uintfn_uint = OpTypeFunction %uint %uint
+
+     %ptr = OpTypePointer Function %uint
+
+     ; formal arg is pointer
+     %50 = OpFunction %uint None %uintfn_uint
+     %51 = OpFunctionParameter %ptr
+     %entry_50 = OpLabel
+     OpReturnValue %51
+     OpFunctionEnd
+
+     %100 = OpFunction %void None %voidfn
+     %entry = OpLabel
+     %1 = OpVariable %ptr Function
+     ; argument is directly a variable, which is a ref type in WGSL
+     %2 = OpFunctionCall %uint %50 %1
+     OpReturn
+     OpFunctionEnd
+  )"));
+  ASSERT_TRUE(p->BuildAndParseInternalModule()) << p->error();
+  EXPECT_TRUE(p->error().empty());
+  const auto program_ast_str = p->program().to_str();
+  EXPECT_EQ(program_ast_str, R"(Module{
+  Function x_50 -> __u32
+  (
+    VariableConst{
+      x_51
+      none
+      undefined
+      __ptr_function__u32
+    }
+  )
+  {
+    Return{
+      {
+        Identifier[not set]{x_51}
+      }
+    }
+  }
+  Function main -> __void
+  StageDecoration{vertex}
+  ()
+  {
+    VariableDeclStatement{
+      Variable{
+        x_1
+        none
+        undefined
+        __u32
+      }
+    }
+    VariableDeclStatement{
+      VariableConst{
+        x_2
+        none
+        undefined
+        __u32
+        {
+          Call[not set]{
+            Identifier[not set]{x_50}
+            (
+              UnaryOp[not set]{
+                address-of
+                Identifier[not set]{x_1}
+              }
+            )
+          }
+        }
+      }
+    }
+    Return{}
+  }
+}
+)") << program_ast_str;
+}
+
+TEST_F(SpvParserTest, EmitStatement_Call_FormalPtr_ArgPtr) {
+  auto p = parser(test::Assemble(Preamble() + R"(
+     %void = OpTypeVoid
+     %voidfn = OpTypeFunction %void
+     %uint = OpTypeInt 32 0
+     %uintfn_uint = OpTypeFunction %uint %uint
+
+     %ptr = OpTypePointer Function %uint
+
+     ; formal arg is uint
+     %50 = OpFunction %uint None %uintfn_uint
+     %51 = OpFunctionParameter %ptr
+     %entry_50 = OpLabel
+     %52 = OpLoad %uint %51
+     OpReturnValue %52
+     OpFunctionEnd
+
+     %100 = OpFunction %void None %voidfn
+     %entry = OpLabel
+     %1 = OpVariable %ptr Function
+     %9 = OpCopyObject %ptr %1
+     %2 = OpFunctionCall %uint %50 %9
+     OpReturn
+     OpFunctionEnd
+  )"));
+  ASSERT_TRUE(p->BuildAndParseInternalModule()) << p->error();
+  EXPECT_TRUE(p->error().empty());
+  const auto program_ast_str = p->program().to_str();
+  EXPECT_EQ(program_ast_str, R"(Module{
+  Function x_50 -> __u32
+  (
+    VariableConst{
+      x_51
+      none
+      undefined
+      __ptr_function__u32
+    }
+  )
+  {
+    VariableDeclStatement{
+      VariableConst{
+        x_52
+        none
+        undefined
+        __u32
+        {
+          UnaryOp[not set]{
+            indirection
+            Identifier[not set]{x_51}
+          }
+        }
+      }
+    }
+    Return{
+      {
+        Identifier[not set]{x_52}
+      }
+    }
+  }
+  Function main -> __void
+  StageDecoration{vertex}
+  ()
+  {
+    VariableDeclStatement{
+      Variable{
+        x_1
+        none
+        undefined
+        __u32
+      }
+    }
+    VariableDeclStatement{
+      VariableConst{
+        x_9
+        none
+        undefined
+        __ptr_function__u32
+        {
+          UnaryOp[not set]{
+            address-of
+            Identifier[not set]{x_1}
+          }
+        }
+      }
+    }
+    VariableDeclStatement{
+      VariableConst{
+        x_2
+        none
+        undefined
+        __u32
+        {
+          Call[not set]{
+            Identifier[not set]{x_50}
+            (
+              Identifier[not set]{x_9}
+            )
+          }
+        }
+      }
+    }
+    Return{}
+  }
+}
+)") << program_ast_str;
 }
 
 }  // namespace
