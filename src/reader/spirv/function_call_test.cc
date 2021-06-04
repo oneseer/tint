@@ -153,7 +153,7 @@ return;
   EXPECT_THAT(test::ToString(program, f50), HasSubstr("return 42u;"));
 }
 
-TEST_F(SpvParserTest, EmitStatement_CallWithParams) {
+TEST_F(SpvParserTest, EmitStatement_Call_FormalPlain_ArgPlain) {
   auto p = parser(test::Assemble(Preamble() + R"(
      %void = OpTypeVoid
      %voidfn = OpTypeFunction %void
@@ -194,6 +194,98 @@ fn x_100() {
 }
 )";
   EXPECT_EQ(program_ast_str, expected);
+}
+
+TEST_F(SpvParserTest, EmitStatement_Call_FormalPtr_ArgRef) {
+  auto p = parser(test::Assemble(Preamble() + R"(
+     %void = OpTypeVoid
+     %voidfn = OpTypeFunction %void
+     %uint = OpTypeInt 32 0
+     %uintfn_uint = OpTypeFunction %uint %uint
+
+     %ptr = OpTypePointer Function %uint
+
+     ; formal arg is pointer
+     %50 = OpFunction %uint None %uintfn_uint
+     %51 = OpFunctionParameter %ptr
+     %entry_50 = OpLabel
+     OpReturnValue %51
+     OpFunctionEnd
+
+     %100 = OpFunction %void None %voidfn
+     %entry = OpLabel
+     %1 = OpVariable %ptr Function
+     ; argument is directly a variable, which is a ref type in WGSL
+     %2 = OpFunctionCall %uint %50 %1
+     OpReturn
+     OpFunctionEnd
+  )"));
+  ASSERT_TRUE(p->BuildAndParseInternalModule()) << p->error();
+  EXPECT_TRUE(p->error().empty());
+  const auto program_str = test::ToString(p->program());
+  EXPECT_EQ(program_str, R"(fn x_50(x_51 : ptr<function, u32>) -> u32 {
+  return x_51;
+}
+
+fn x_100_1() {
+  var x_1 : u32;
+  let x_2 : u32 = x_50(&(x_1));
+  return;
+}
+
+[[stage(fragment)]]
+fn x_100() {
+  x_100_1();
+}
+)") << program_str;
+}
+
+TEST_F(SpvParserTest, EmitStatement_Call_FormalPtr_ArgPtr) {
+  auto p = parser(test::Assemble(Preamble() + R"(
+     %void = OpTypeVoid
+     %voidfn = OpTypeFunction %void
+     %uint = OpTypeInt 32 0
+     %uintfn_uint = OpTypeFunction %uint %uint
+
+     %ptr = OpTypePointer Function %uint
+
+     ; formal arg is uint
+     %50 = OpFunction %uint None %uintfn_uint
+     %51 = OpFunctionParameter %ptr
+     %entry_50 = OpLabel
+     %52 = OpLoad %uint %51
+     OpReturnValue %52
+     OpFunctionEnd
+
+     %100 = OpFunction %void None %voidfn
+     %entry = OpLabel
+     %1 = OpVariable %ptr Function
+     %9 = OpCopyObject %ptr %1
+; Call the function with a pointer. Don't add another '&'.
+     %2 = OpFunctionCall %uint %50 %9
+     OpReturn
+     OpFunctionEnd
+  )"));
+  ASSERT_TRUE(p->BuildAndParseInternalModule()) << p->error();
+  EXPECT_TRUE(p->error().empty());
+  const auto program_str = test::ToString(p->program());
+  EXPECT_EQ(program_str, R"(fn x_50(x_51 : ptr<function, u32>) -> u32 {
+  let x_52 : u32 = *(x_51);
+  return x_52;
+}
+
+fn x_100_1() {
+  var x_1 : u32;
+  let x_9 : ptr<function, u32> = &(x_1);
+  let x_2 : u32 = x_50(x_9);
+  return;
+}
+
+[[stage(fragment)]]
+fn x_100() {
+  x_100_1();
+}
+)") << program_str;
 }
 
 }  // namespace
