@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5100eb3_97cefb1c",
+        "filename": "src/ast/alias_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-06-04T15:54:08Z",
+      "side": 0,
+      "message": "Thank heaven.",
+      "revId": "37e4f6fd955da69076d49cc35a930ff97704fd80",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
