@@ -16,6 +16,23 @@
       "message": "Just two files changed at the end, the rest is auto-generated.",
       "revId": "b30c8b2685c5a9d4e20f9444fd9d5efea0a33495",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fe787a9_1fa0a85a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-04T17:29:47Z",
+      "side": 1,
+      "message": "Woo - your first template change! How was it?",
+      "revId": "b30c8b2685c5a9d4e20f9444fd9d5efea0a33495",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
