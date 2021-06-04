@@ -18,6 +18,114 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9551dcc3_23fa9b77",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-06-04T16:01:15Z",
+      "side": 1,
+      "message": "Nice work! Just a bunch of pedantry from me.",
+      "revId": "4c15763966b7aefea4ce9ce244cd0038214e040b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "baf4f551_a446aa2e",
+        "filename": "src/ast/access.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-06-04T16:01:15Z",
+      "side": 1,
+      "message": "Nit: Header no longer needed",
+      "revId": "4c15763966b7aefea4ce9ce244cd0038214e040b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50b999ba_9c13880f",
+        "filename": "src/ast/access.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-06-04T16:01:15Z",
+      "side": 1,
+      "message": "Nit: header no longer needed",
+      "revId": "4c15763966b7aefea4ce9ce244cd0038214e040b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55e6c6c2_878ae3a8",
+        "filename": "src/inspector/inspector_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-06-04T16:01:15Z",
+      "side": 1,
+      "message": "Nit: Comment needs update - ast::Access doesn\u0027t come into play in this function any more.",
+      "range": {
+        "startLine": 238,
+        "startChar": 0,
+        "endLine": 239,
+        "endChar": 16
+      },
+      "revId": "4c15763966b7aefea4ce9ce244cd0038214e040b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba2cd12b_add2cf75",
+        "filename": "src/inspector/inspector_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-06-04T16:01:15Z",
+      "side": 1,
+      "message": "Nit: Add new param to doxygen comment.",
+      "revId": "4c15763966b7aefea4ce9ce244cd0038214e040b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f0e05e6_8a3d8a0b",
+        "filename": "src/inspector/inspector_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 572,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-06-04T16:01:15Z",
+      "side": 1,
+      "message": "Nit: \"access control type\" is not a thing any more",
+      "revId": "4c15763966b7aefea4ce9ce244cd0038214e040b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6d40d165_fcd63bd7",
@@ -64,6 +172,23 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "a291bafb_f712b247",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 971,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-06-04T16:01:15Z",
+      "side": 1,
+      "message": "Nit: Add \"( COMMA access_mode )\" as per WGSL grammar",
+      "revId": "4c15763966b7aefea4ce9ce244cd0038214e040b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "2be9670f_07de8dc6",
@@ -77,6 +202,23 @@
       "writtenOn": "2021-06-04T15:54:08Z",
       "side": 1,
       "message": "Nice. It\u0027s good the terminology transfers over from C/C++.\nOh, yeah and it\u0027s straight from the WGSL spec.  :-)",
+      "revId": "4c15763966b7aefea4ce9ce244cd0038214e040b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cb4216e_d1141e0d",
+        "filename": "src/reader/wgsl/parser_impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-06-04T16:01:15Z",
+      "side": 1,
+      "message": "Nit: missing apostrophe",
       "revId": "4c15763966b7aefea4ce9ce244cd0038214e040b",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -214,6 +356,74 @@
       "writtenOn": "2021-06-04T15:54:08Z",
       "side": 1,
       "message": "Is this what\u0027s written in source, or the defaulted one?\nReading other parts of the code, it should be the resolved one (which would be the default if not specified in source)",
+      "revId": "4c15763966b7aefea4ce9ce244cd0038214e040b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e75c070b_8acbfca0",
+        "filename": "src/writer/hlsl/generator_impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-06-04T16:01:15Z",
+      "side": 1,
+      "message": "Nit: I don\u0027t think sem::Access is a thing?",
+      "revId": "4c15763966b7aefea4ce9ce244cd0038214e040b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22233d1b_64f80a0d",
+        "filename": "src/writer/wgsl/generator_impl_variable_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-06-04T16:01:15Z",
+      "side": 1,
+      "message": "Nit: Missing a case for write-only?",
+      "revId": "4c15763966b7aefea4ce9ce244cd0038214e040b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36f50a39_b9c40fe1",
+        "filename": "test/deprecated/access_deco/storage_buffer.wgsl",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-06-04T16:01:15Z",
+      "side": 1,
+      "message": "Why is this in the deprecated directory? This looks the correct usage?",
+      "revId": "4c15763966b7aefea4ce9ce244cd0038214e040b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aed63680_4e20a566",
+        "filename": "test/deprecated/access_deco/storage_texture.wgsl",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-06-04T16:01:15Z",
+      "side": 1,
+      "message": "As above, this is not the deprecated syntax.",
       "revId": "4c15763966b7aefea4ce9ce244cd0038214e040b",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
