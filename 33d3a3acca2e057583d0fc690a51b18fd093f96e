@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a74ed4a9_7a531b04",
+        "filename": "test/var/inferred.wgsl",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-04T13:18:52Z",
+      "side": 1,
+      "message": "Please break this up into smaller tests, one for each of: global-let, global-var, function-let, function-var, etc.\n\nIt\u0027s nice to use subdirectories for this as it helps enforce a consistent style, which in turn helps with the --filter flag. Example:\nhttps://dawn.googlesource.com/tint/+/refs/heads/main/test/ptr_ref",
+      "revId": "33d3a3acca2e057583d0fc690a51b18fd093f96e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
