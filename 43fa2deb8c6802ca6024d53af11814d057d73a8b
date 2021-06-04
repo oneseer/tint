@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "382ecfe1_b9a3b159",
+        "filename": "test/intrinsics/gen/modf/3b79d5.wgsl.expected.hlsl",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-04T18:23:51Z",
+      "side": 1,
+      "message": "Humm, this isn\u0027t right. Let me fix this...",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 55
+      },
+      "revId": "43fa2deb8c6802ca6024d53af11814d057d73a8b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
