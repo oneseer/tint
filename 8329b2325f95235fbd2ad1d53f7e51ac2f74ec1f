@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5bcf5097_8641cd45",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 910,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-06-04T13:37:11Z",
+      "side": 1,
+      "message": "You\u0027re right. I started with the parser, and initially thought it would be guarding against invalid WGSL, like failing global inferred variables. But later, I added extra validation to the Resolver because there are multiple ways to build ASTs, not just via the WGSL parser, so we don\u0027t need this defensive stuff in the parser.\n\nHaving said that, removing allow_inferred broke a few more parser tests, some of which I removed. Please take a look again at the diffs.",
+      "parentUuid": "1302ebf4_3007d92a",
+      "range": {
+        "startLine": 908,
+        "startChar": 1,
+        "endLine": 910,
+        "endChar": 3
+      },
+      "revId": "8329b2325f95235fbd2ad1d53f7e51ac2f74ec1f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3d8c0f28_d71bb7a6",
         "filename": "src/reader/wgsl/parser_impl.h",
         "patchSetId": 4
@@ -71,6 +95,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec8ebf0d_0744c836",
+        "filename": "src/reader/wgsl/parser_impl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-06-04T13:37:11Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "22aa9f1e_9909962d",
+      "range": {
+        "startLine": 393,
+        "startChar": 40,
+        "endLine": 393,
+        "endChar": 54
+      },
+      "revId": "8329b2325f95235fbd2ad1d53f7e51ac2f74ec1f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8f02e6e4_a9e15d86",
@@ -84,6 +132,24 @@
       "writtenOn": "2021-06-03T21:50:26Z",
       "side": 1,
       "message": "As mentioned above, I think this should be a thing that the resolver validates, not the parser.",
+      "revId": "8329b2325f95235fbd2ad1d53f7e51ac2f74ec1f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5beb92a9_0fa7f53d",
+        "filename": "src/reader/wgsl/parser_impl_global_decl_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-06-04T13:37:11Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8f02e6e4_a9e15d86",
       "revId": "8329b2325f95235fbd2ad1d53f7e51ac2f74ec1f",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -105,6 +171,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fa734d5_fc596048",
+        "filename": "src/resolver/inferred_type_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-06-04T13:37:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "30a3532c_594b35ec",
+      "revId": "8329b2325f95235fbd2ad1d53f7e51ac2f74ec1f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a74a5977_8920b508",
@@ -118,6 +202,24 @@
       "writtenOn": "2021-06-03T21:50:26Z",
       "side": 1,
       "message": "Nit: Don\u0027t use kInput since it doesn\u0027t exist in WGSL anymore. Suggest kPrivate instead.",
+      "revId": "8329b2325f95235fbd2ad1d53f7e51ac2f74ec1f",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84b6daba_424b1d69",
+        "filename": "src/resolver/inferred_type_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-06-04T13:37:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a74a5977_8920b508",
       "revId": "8329b2325f95235fbd2ad1d53f7e51ac2f74ec1f",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
