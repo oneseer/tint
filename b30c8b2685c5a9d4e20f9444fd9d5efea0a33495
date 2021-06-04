@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "205bdf94_221ff117",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-06-04T16:51:16Z",
+      "side": 1,
+      "message": "Just two files changed at the end, the rest is auto-generated.",
+      "revId": "b30c8b2685c5a9d4e20f9444fd9d5efea0a33495",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
