@@ -319,6 +319,9 @@ class Resolver {
                            uint32_t& align,
                            uint32_t& size);
 
+  ast::AccessControl DefaultAccessForStorageClass(
+      ast::StorageClass storage_class);
+
   /// @returns the resolved type of the ast::Expression `expr`
   /// @param expr the expression
   sem::Type* TypeOf(const ast::Expression* expr);
