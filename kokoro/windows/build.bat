@@ -62,8 +62,8 @@ mkdir %TEMP_DIR% || goto :error
 
 call :status "Fetching DXC"
 @echo on
-set DXC_LATEST_ARTIFACT="https://ci.appveyor.com/api/projects/dnovillo/directxshadercompiler/artifacts/build%2FRelease%2Fdxc-artifacts.zip?branch=master&pr=false&job=image%3A%20Visual%20Studio%202019"
-curl -L %DXC_LATEST_ARTIFACT% --output %TEMP_DIR%\dxc.zip || goto :error
+set DXC_LATEST_ARTIFACT="https://ci.appveyor.com/api/projects/dnovillo/directxshadercompiler/artifacts/build%%2FRelease%%2Fdxc-artifacts.zip?branch=master&pr=false&job=image%%3A%%20Visual%%20Studio%%202019"
+curl -L %DXC_LATEST_ARTIFACT% --output "%TEMP_DIR%\dxc.zip" || goto :error
 
 @echo off
 
@@ -123,7 +123,13 @@ call :status "Running tint_unittests"
 %BUILD_TYPE%\tint_unittests.exe --validate-hlsl || goto :error
 @echo off
 
-@rem TODO(amaiorano): test-all.sh for Windows
+call :status "Testing test/test-all.sh"
+@echo on
+cd /d %SRC_DIR% || goto :error
+set PATH=C:\Program Files\Metal Developer Tools\macos\bin;%PATH%
+where metal.exe
+git bash -- ./test/test-all.sh ../tint-build/%BUILD_TYPE%/tint.exe
+@echo off
 
 call :status "Done"
 exit /b 0
