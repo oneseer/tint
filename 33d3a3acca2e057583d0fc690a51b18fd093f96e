@@ -70,6 +70,24 @@
       "parentUuid": "67224840_a360b17b",
       "revId": "33d3a3acca2e057583d0fc690a51b18fd093f96e",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae67c894_2b102dfa",
+        "filename": "test/var/inferred.wgsl",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-04T15:03:04Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4cac8ea7_8324b192",
+      "revId": "33d3a3acca2e057583d0fc690a51b18fd093f96e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
