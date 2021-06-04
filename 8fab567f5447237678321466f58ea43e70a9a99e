@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abc611b6_6f7972f5",
+        "filename": "tools/src/cmd/test-runner/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-06-04T20:24:43Z",
+      "side": 1,
+      "message": "Presumably should be set to `true` for `spvasm`?",
+      "revId": "8fab567f5447237678321466f58ea43e70a9a99e",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
