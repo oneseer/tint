@@ -329,6 +329,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "8742bd08_9a4d7c16",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 971,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-06-04T17:50:57Z",
+      "side": 1,
+      "message": "Thanks, I\u0027ll fix the spec.",
+      "parentUuid": "38f443f1_6e99ba1f",
+      "revId": "4c15763966b7aefea4ce9ce244cd0038214e040b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "2be9670f_07de8dc6",
         "filename": "src/reader/wgsl/parser_impl.h",
         "patchSetId": 3
@@ -426,6 +444,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bdc6e1a5_4e386e41",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-06-04T17:50:57Z",
+      "side": 1,
+      "message": "Ack.",
+      "parentUuid": "96050843_0528012d",
+      "range": {
+        "startLine": 396,
+        "startChar": 20,
+        "endLine": 396,
+        "endChar": 57
+      },
+      "revId": "4c15763966b7aefea4ce9ce244cd0038214e040b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "87dcc2d2_47fbedc5",
@@ -463,6 +505,30 @@
       "side": 1,
       "message": "Yup. Coming in another change. This is big enough as it is.",
       "parentUuid": "87dcc2d2_47fbedc5",
+      "range": {
+        "startLine": 496,
+        "startChar": 64,
+        "endLine": 496,
+        "endChar": 70
+      },
+      "revId": "4c15763966b7aefea4ce9ce244cd0038214e040b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab64ef98_04c6553f",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 496,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-06-04T17:50:57Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7c38bc25_080590dd",
       "range": {
         "startLine": 496,
         "startChar": 64,
