@@ -22,6 +22,30 @@
       },
       "revId": "7f4d3e6882e10ec6c2c68073e36658539c9a80c8",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf7f6c01_55ca3e19",
+        "filename": "src/reader/wgsl/parser_impl_error_resync_test.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-06-04T14:48:07Z",
+      "side": 1,
+      "message": "Reverted back to only allowing inferred types in certain contexts in the parser.",
+      "parentUuid": "45240c1c_055da4df",
+      "range": {
+        "startLine": 122,
+        "startChar": 42,
+        "endLine": 122,
+        "endChar": 43
+      },
+      "revId": "7f4d3e6882e10ec6c2c68073e36658539c9a80c8",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }

@@ -22,6 +22,30 @@
       },
       "revId": "cd5492c910683e5690f7da73efe4b5ab8d988e31",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cac2c984_fd7bf1c0",
+        "filename": "src/reader/wgsl/parser_impl_error_msg_test.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-06-04T14:48:07Z",
+      "side": 0,
+      "message": "Ah, right, need to do this regardless. Will add the test.",
+      "parentUuid": "b8c85dc4_445bd1e1",
+      "range": {
+        "startLine": 383,
+        "startChar": 0,
+        "endLine": 388,
+        "endChar": 1
+      },
+      "revId": "cd5492c910683e5690f7da73efe4b5ab8d988e31",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
