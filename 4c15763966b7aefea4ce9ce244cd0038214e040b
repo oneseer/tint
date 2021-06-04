@@ -52,6 +52,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3b67ed3_9d627f1d",
+        "filename": "src/ast/access.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-06-04T17:23:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "baf4f551_a446aa2e",
+      "revId": "4c15763966b7aefea4ce9ce244cd0038214e040b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "50b999ba_9c13880f",
@@ -65,6 +83,24 @@
       "writtenOn": "2021-06-04T16:01:15Z",
       "side": 1,
       "message": "Nit: header no longer needed",
+      "revId": "4c15763966b7aefea4ce9ce244cd0038214e040b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1294a6d7_447c14cc",
+        "filename": "src/ast/access.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-06-04T17:23:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50b999ba_9c13880f",
       "revId": "4c15763966b7aefea4ce9ce244cd0038214e040b",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -92,6 +128,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a38c0dc_f780b771",
+        "filename": "src/inspector/inspector_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-06-04T17:23:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55e6c6c2_878ae3a8",
+      "range": {
+        "startLine": 238,
+        "startChar": 0,
+        "endLine": 239,
+        "endChar": 16
+      },
+      "revId": "4c15763966b7aefea4ce9ce244cd0038214e040b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ba2cd12b_add2cf75",
@@ -105,6 +165,24 @@
       "writtenOn": "2021-06-04T16:01:15Z",
       "side": 1,
       "message": "Nit: Add new param to doxygen comment.",
+      "revId": "4c15763966b7aefea4ce9ce244cd0038214e040b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d973aaa_3e2cb616",
+        "filename": "src/inspector/inspector_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-06-04T17:23:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba2cd12b_add2cf75",
       "revId": "4c15763966b7aefea4ce9ce244cd0038214e040b",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -126,6 +204,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7ab54a0_44f7d8b8",
+        "filename": "src/inspector/inspector_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 572,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-06-04T17:23:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f0e05e6_8a3d8a0b",
+      "revId": "4c15763966b7aefea4ce9ce244cd0038214e040b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6d40d165_fcd63bd7",
@@ -139,6 +235,30 @@
       "writtenOn": "2021-06-04T15:54:08Z",
       "side": 1,
       "message": "nit",
+      "range": {
+        "startLine": 248,
+        "startChar": 70,
+        "endLine": 248,
+        "endChar": 72
+      },
+      "revId": "4c15763966b7aefea4ce9ce244cd0038214e040b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9cf8d1e9_9f547f9e",
+        "filename": "src/intrinsics.def",
+        "patchSetId": 3
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-06-04T17:23:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d40d165_fcd63bd7",
       "range": {
         "startLine": 248,
         "startChar": 70,
@@ -191,6 +311,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "38f443f1_6e99ba1f",
+        "filename": "src/reader/wgsl/parser_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 971,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-06-04T17:23:54Z",
+      "side": 1,
+      "message": "Done. Added the trailing ? as that is missing from the spec.",
+      "parentUuid": "a291bafb_f712b247",
+      "revId": "4c15763966b7aefea4ce9ce244cd0038214e040b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "2be9670f_07de8dc6",
         "filename": "src/reader/wgsl/parser_impl.h",
         "patchSetId": 3
@@ -223,6 +361,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d9037da_fa9b2a73",
+        "filename": "src/reader/wgsl/parser_impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-06-04T17:23:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4cb4216e_d1141e0d",
+      "revId": "4c15763966b7aefea4ce9ce244cd0038214e040b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4cac327d_f23425fe",
@@ -246,6 +402,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "96050843_0528012d",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-06-04T17:23:54Z",
+      "side": 1,
+      "message": "It seems the TR tends to lag behind the https://gpuweb.github.io/gpuweb/wgsl URL.\nThis has stung me, so I\u0027ve been consciously using the bleeding-edge version.",
+      "parentUuid": "4cac327d_f23425fe",
+      "range": {
+        "startLine": 396,
+        "startChar": 20,
+        "endLine": 396,
+        "endChar": 57
+      },
+      "revId": "4c15763966b7aefea4ce9ce244cd0038214e040b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "87dcc2d2_47fbedc5",
@@ -259,6 +439,30 @@
       "writtenOn": "2021-06-04T15:54:08Z",
       "side": 1,
       "message": "For non-\"storage\", I expected the defaults to be applied, from the storage class table https://gpuweb.github.io/gpuweb/wgsl/#storage-class-table \n\nGiven that access defaults to kReadWrite (in sem), I think this doesn\u0027t map uniform and handle to kRead.",
+      "range": {
+        "startLine": 496,
+        "startChar": 64,
+        "endLine": 496,
+        "endChar": 70
+      },
+      "revId": "4c15763966b7aefea4ce9ce244cd0038214e040b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c38bc25_080590dd",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 496,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-06-04T17:23:54Z",
+      "side": 1,
+      "message": "Yup. Coming in another change. This is big enough as it is.",
+      "parentUuid": "87dcc2d2_47fbedc5",
       "range": {
         "startLine": 496,
         "startChar": 64,
@@ -309,6 +513,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3913fa93_5136c601",
+        "filename": "src/resolver/resolver.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-06-04T17:23:54Z",
+      "side": 1,
+      "message": "It will, yes.",
+      "parentUuid": "17a7d3cb_cf02bc46",
+      "range": {
+        "startLine": 99,
+        "startChar": 23,
+        "endLine": 99,
+        "endChar": 29
+      },
+      "revId": "4c15763966b7aefea4ce9ce244cd0038214e040b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "154ba383_f3b1e4b3",
@@ -322,6 +550,24 @@
       "writtenOn": "2021-06-04T15:54:08Z",
       "side": 1,
       "message": "Please add tests showing how the access control is defaulted, for each storage class.\nSee https://gpuweb.github.io/gpuweb/wgsl/#storage-class-table",
+      "revId": "4c15763966b7aefea4ce9ce244cd0038214e040b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9219ac8_e73c8992",
+        "filename": "src/resolver/resolver_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1780,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-06-04T17:23:54Z",
+      "side": 1,
+      "message": "It isn\u0027t defaulted yet. That comes in the next change (WIP).\nUpdated CL description.",
+      "parentUuid": "154ba383_f3b1e4b3",
       "revId": "4c15763966b7aefea4ce9ce244cd0038214e040b",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -343,6 +589,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b778a91a_7e3460a4",
+        "filename": "src/sem/variable.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-06-04T17:23:54Z",
+      "side": 1,
+      "message": "Yes.",
+      "parentUuid": "b7519015_9146df9f",
+      "revId": "4c15763966b7aefea4ce9ce244cd0038214e040b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2ec3c998_f8efce2b",
@@ -356,6 +620,24 @@
       "writtenOn": "2021-06-04T15:54:08Z",
       "side": 1,
       "message": "Is this what\u0027s written in source, or the defaulted one?\nReading other parts of the code, it should be the resolved one (which would be the default if not specified in source)",
+      "revId": "4c15763966b7aefea4ce9ce244cd0038214e040b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85568c85_27c640dc",
+        "filename": "src/sem/variable.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-06-04T17:23:54Z",
+      "side": 1,
+      "message": "sem is post-resolve, so the defaulted one. Next change.",
+      "parentUuid": "2ec3c998_f8efce2b",
       "revId": "4c15763966b7aefea4ce9ce244cd0038214e040b",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -377,6 +659,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f4f9bf8_1c9ff32d",
+        "filename": "src/writer/hlsl/generator_impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-06-04T17:23:54Z",
+      "side": 1,
+      "message": "Removed",
+      "parentUuid": "e75c070b_8acbfca0",
+      "revId": "4c15763966b7aefea4ce9ce244cd0038214e040b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "22233d1b_64f80a0d",
@@ -390,6 +690,24 @@
       "writtenOn": "2021-06-04T16:01:15Z",
       "side": 1,
       "message": "Nit: Missing a case for write-only?",
+      "revId": "4c15763966b7aefea4ce9ce244cd0038214e040b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d602a27e_0e656430",
+        "filename": "src/writer/wgsl/generator_impl_variable_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-06-04T17:23:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "22233d1b_64f80a0d",
       "revId": "4c15763966b7aefea4ce9ce244cd0038214e040b",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
@@ -411,6 +729,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b52fffe_bdd24053",
+        "filename": "test/deprecated/access_deco/storage_buffer.wgsl",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-06-04T17:23:54Z",
+      "side": 1,
+      "message": "ha. I wrote the deprecated tests, then went through and cleaned up all old styles and fixed up my deprecated tests. Sigh. 😊\nFixed.",
+      "parentUuid": "36f50a39_b9c40fe1",
+      "revId": "4c15763966b7aefea4ce9ce244cd0038214e040b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aed63680_4e20a566",
@@ -424,6 +760,24 @@
       "writtenOn": "2021-06-04T16:01:15Z",
       "side": 1,
       "message": "As above, this is not the deprecated syntax.",
+      "revId": "4c15763966b7aefea4ce9ce244cd0038214e040b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3657318a_d59a7386",
+        "filename": "test/deprecated/access_deco/storage_texture.wgsl",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-06-04T17:23:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aed63680_4e20a566",
       "revId": "4c15763966b7aefea4ce9ce244cd0038214e040b",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }

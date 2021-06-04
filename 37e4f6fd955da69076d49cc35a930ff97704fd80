@@ -16,6 +16,24 @@
       "message": "Thank heaven.",
       "revId": "37e4f6fd955da69076d49cc35a930ff97704fd80",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20ba8b97_54071993",
+        "filename": "src/ast/alias_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-06-04T17:23:54Z",
+      "side": 0,
+      "message": "😊",
+      "parentUuid": "d5100eb3_97cefb1c",
+      "revId": "37e4f6fd955da69076d49cc35a930ff97704fd80",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
