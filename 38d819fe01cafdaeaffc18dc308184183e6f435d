@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "49d20b6e_5d2fbd81",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 514,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-06-05T20:35:43Z",
+      "side": 1,
+      "message": "could combine this with the next two.  But ok.",
+      "revId": "38d819fe01cafdaeaffc18dc308184183e6f435d",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4914f37b_8a71ebae",
