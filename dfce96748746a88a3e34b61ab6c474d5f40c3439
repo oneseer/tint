@@ -35,6 +35,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5bcdb61_e566ecb6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 40
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-06-07T10:21:57Z",
+      "side": 1,
+      "message": "Resetting cmake cache helped me.",
+      "parentUuid": "c4bf2ee2_49b12405",
+      "revId": "dfce96748746a88a3e34b61ab6c474d5f40c3439",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "292cf694_33dd546f",
