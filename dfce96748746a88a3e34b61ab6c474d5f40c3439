@@ -52,6 +52,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a5234a2_871ea955",
+        "filename": "fuzzers/tint_spirv_tools_fuzzer/CMakeLists.txt",
+        "patchSetId": 40
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-06-07T10:08:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "292cf694_33dd546f",
+      "revId": "dfce96748746a88a3e34b61ab6c474d5f40c3439",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1bcea875_bd497faf",
@@ -71,6 +89,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1ac14449_c9ab873d",
+        "filename": "fuzzers/tint_spirv_tools_fuzzer/mutator.h",
+        "patchSetId": 40
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-06-07T10:08:00Z",
+      "side": 1,
+      "message": "I\u0027m not really familiar with Doxygen style for writing docs. It\u0027d be great if you could enforce it somehow in the CI.",
+      "parentUuid": "1bcea875_bd497faf",
+      "revId": "dfce96748746a88a3e34b61ab6c474d5f40c3439",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "13f5f2c8_ca34e896",
         "filename": "fuzzers/tint_spirv_tools_fuzzer/mutator_debugger.cc",
         "patchSetId": 40
@@ -82,6 +118,30 @@
       "writtenOn": "2021-06-07T09:45:46Z",
       "side": 1,
       "message": "It\u0027s not immediately clear how is this different from just passing the test file to fuzzer executable?\n\nhttps://llvm.org/docs/LibFuzzer.html#options\n\n\u003e If a list of files (rather than directories) are passed to the fuzzer program, then it will re-run those files as test inputs but will not perform any fuzzing. In this mode the fuzzer binary can be used as a regression test (e.g. on a continuous integration system) to check the target function and saved inputs still work.",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 52
+      },
+      "revId": "dfce96748746a88a3e34b61ab6c474d5f40c3439",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18a9206c_23fc47b5",
+        "filename": "fuzzers/tint_spirv_tools_fuzzer/mutator_debugger.cc",
+        "patchSetId": 40
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2021-06-07T10:08:00Z",
+      "side": 1,
+      "message": "Updated the comment.\n\nThe difference is that specifying a file will only run the LLVMFuzzerTestOneInput function whereas (unfortunately) sometimes one of the spirv-tools mutators crashes or produces an invalid binary in LLVMFuzzerCustomMutator.",
+      "parentUuid": "13f5f2c8_ca34e896",
       "range": {
         "startLine": 26,
         "startChar": 0,
