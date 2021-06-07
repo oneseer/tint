@@ -60,38 +60,20 @@ TEST_F(ResolverFunctionValidationTest,
 }
 
 TEST_F(ResolverFunctionValidationTest,
-       DISABLED_FunctionNameSameAsGlobalVariableName_Fail) {
+       FunctionNameSameAsGlobalVariableName_Fail) {
   // var foo:f32 = 3.14;
   // fn foo() -> void {}
 
-  auto* global_var = Var(Source{Source::Location{56, 78}}, "foo", ty.f32(),
-                         ast::StorageClass::kPrivate, Expr(3.14f));
-  AST().AddGlobalVariable(global_var);
-
-  Func(Source{Source::Location{12, 34}}, "foo", ast::VariableList{}, ty.void_(),
-       ast::StatementList{}, ast::DecorationList{});
-
-  EXPECT_FALSE(r()->Resolve()) << r()->error();
-  EXPECT_EQ(r()->error(),
-            "12:34 error v-2000: duplicate declaration 'foo'\n56:78 note: "
-            "'foo' first declared here:");
-}
-
-TEST_F(ResolverFunctionValidationTest,
-       DISABLED_GlobalVariableNameSameAFunctionName_Fail) {
-  // fn foo() -> void {}
-  // var<private> foo:f32 = 3.14;
-
-  Func(Source{Source::Location{12, 34}}, "foo", ast::VariableList{}, ty.void_(),
-       ast::StatementList{}, ast::DecorationList{});
   auto* global_var =
-      Var("foo", ty.f32(), ast::StorageClass::kPrivate, Expr(3.14f));
+      Var("foo", ty.f32(), ast::StorageClass::kInput, Expr(3.14f));
   AST().AddGlobalVariable(global_var);
+  Func(Source{Source::Location{12, 34}}, "foo", ast::VariableList{}, ty.void_(),
+       ast::StatementList{}, ast::DecorationList{});
 
   EXPECT_FALSE(r()->Resolve()) << r()->error();
   EXPECT_EQ(r()->error(),
-            "error v-2000: duplicate declaration 'foo'\n12:34 note: 'foo' "
-            "first declared here:");
+            "12:34 error v-2000: function names must not have any interset "
+            "with module-scope variable names: 'foo'");
 }
 
 TEST_F(ResolverFunctionValidationTest, FunctionUsingSameVariableName_Pass) {
