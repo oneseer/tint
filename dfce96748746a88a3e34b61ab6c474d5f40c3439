@@ -16,6 +16,80 @@
       "message": "Resolved WIP comments. Ready for review now.",
       "revId": "dfce96748746a88a3e34b61ab6c474d5f40c3439",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4bf2ee2_49b12405",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 40
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-06-07T09:45:46Z",
+      "side": 1,
+      "message": "Looking good. I tried to give it a build, but it failed with:\n\n ../third_party/spirv-tools/source/fuzz/protobufs/spirvfuzz_protobufs.h:42:10: fatal error: \n \u0027google/protobuf/util/json_util.h\u0027 file not found\n #include \"google/protobuf/util/json_util.h\"\n          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n          \nI did a `gclient sync`, and I do have protobuf checked out into third_party/protobuf (fde7cf73)",
+      "revId": "dfce96748746a88a3e34b61ab6c474d5f40c3439",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "292cf694_33dd546f",
+        "filename": "fuzzers/tint_spirv_tools_fuzzer/CMakeLists.txt",
+        "patchSetId": 40
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-06-07T09:45:46Z",
+      "side": 1,
+      "message": "Missing copyright header",
+      "revId": "dfce96748746a88a3e34b61ab6c474d5f40c3439",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1bcea875_bd497faf",
+        "filename": "fuzzers/tint_spirv_tools_fuzzer/mutator.h",
+        "patchSetId": 40
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-06-07T09:45:46Z",
+      "side": 1,
+      "message": "nit: The comments in this file are not doxygen (but some files in this CL do appear to be).\n\nWe should probably have the Doxyfile include `fuzzers` in the INPUT setting to actually enforce consistency.",
+      "revId": "dfce96748746a88a3e34b61ab6c474d5f40c3439",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13f5f2c8_ca34e896",
+        "filename": "fuzzers/tint_spirv_tools_fuzzer/mutator_debugger.cc",
+        "patchSetId": 40
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-06-07T09:45:46Z",
+      "side": 1,
+      "message": "It\u0027s not immediately clear how is this different from just passing the test file to fuzzer executable?\n\nhttps://llvm.org/docs/LibFuzzer.html#options\n\n\u003e If a list of files (rather than directories) are passed to the fuzzer program, then it will re-run those files as test inputs but will not perform any fuzzing. In this mode the fuzzer binary can be used as a regression test (e.g. on a continuous integration system) to check the target function and saved inputs still work.",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 52
+      },
+      "revId": "dfce96748746a88a3e34b61ab6c474d5f40c3439",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
