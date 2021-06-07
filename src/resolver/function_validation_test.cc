@@ -60,7 +60,7 @@ TEST_F(ResolverFunctionValidationTest,
 }
 
 TEST_F(ResolverFunctionValidationTest,
-       DISABLED_FunctionNameSameAsGlobalVariableName_Fail) {
+       FunctionNameSameAsGlobalVariableName_Fail) {
   // var foo:f32 = 3.14;
   // fn foo() -> void {}
 
