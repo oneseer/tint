@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e39b77e6_dd6a7ce1",
+        "filename": "src/resolver/function_validation_test.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-06-07T09:14:59Z",
+      "side": 1,
+      "message": "Okay.\n\nI\u0027ve filed https://github.com/gpuweb/gpuweb/issues/1813, so let\u0027s see what the group thinks.\n\nThese are the ways I\u0027ve checked whether a particular bit of code is tested:\n1. Actually just grepping for the error message string is usually the quickest way of finding (or not finding) the associated unit test. Sometimes the string wraps the 80-column limit, which can make this a bit hit and miss, but if you start with the first few words, that usually works.\n2. Alternatively, you can check what\u0027s covered by unit tests:\n* Enable the CMake TINT_EMIT_COVERAGE flag, build\n* Ensure clang is on PATH and run ./tools/tint-generate-coverage \u003cpath-to-tint_unittests\u003e\n* Use your favourite lcov viewer to inspect the code coverage. If you use VSCode, the \u0027Coverage Gutters\u0027 extension actually highlights the source as green / red for covered / uncovered. This is awesome at finding code paths that have been forgotten.",
+      "parentUuid": "03eed4e6_e5b64512",
+      "range": {
+        "startLine": 75,
+        "startChar": 25,
+        "endLine": 75,
+        "endChar": 31
+      },
+      "revId": "b6f57ed8c48b6ffb8b06b1bc970ea2eef1c36927",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b20f9ec9_f9f10e80",
         "filename": "src/resolver/function_validation_test.cc",
         "patchSetId": 17

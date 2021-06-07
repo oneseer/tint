@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "714ffb6d_5ff470a2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-06-07T09:14:59Z",
+      "side": 1,
+      "message": "LGTM, but please can you squash the child change into this one?\n",
+      "revId": "2fe714cd6d783483698ffffd12743303ff1e5091",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
