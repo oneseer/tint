@@ -22,6 +22,30 @@
       },
       "revId": "d9a4789f0881b4bd2c19fb1cc6401c4f368a3e81",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0e4fb0e_3182665b",
+        "filename": "kokoro/windows/build.bat",
+        "patchSetId": 8
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-06-07T19:49:37Z",
+      "side": 1,
+      "message": "Oops, missed this comment. Will remove in a future CL.",
+      "parentUuid": "e3e2d1df_ebd973de",
+      "range": {
+        "startLine": 129,
+        "startChar": 0,
+        "endLine": 129,
+        "endChar": 15
+      },
+      "revId": "d9a4789f0881b4bd2c19fb1cc6401c4f368a3e81",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
