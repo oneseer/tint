@@ -182,6 +182,25 @@ class InspectorHelper : public ProgramBuilder {
                        });
   }
 
+  /// Generates a function that references module constant
+  /// @param func name of the function created
+  /// @param var name of the constant to be reference
+  /// @param type type of the const being referenced
+  /// @param decorations the function decorations
+  /// @returns a function object
+  ast::Function* MakeConstReferenceBodyFunction(
+      std::string func,
+      std::string var,
+      ast::Type* type,
+      ast::DecorationList decorations) {
+    ast::StatementList stmts;
+    stmts.emplace_back(Decl(Var("local_" + var, type)));
+    stmts.emplace_back(Assign("local_" + var, var));
+    stmts.emplace_back(Return());
+
+    return Func(func, ast::VariableList(), ty.void_(), stmts, decorations);
+  }
+
   /// @param vec Vector of StageVariable to be searched
   /// @param name Name to be searching for
   /// @returns true if name is in vec, otherwise false
@@ -1443,6 +1462,69 @@ TEST_F(InspectorGetEntryPointTest, BuiltInsNotStageVariables_Legacy) {
   EXPECT_TRUE(result[0].output_variables[0].has_location_decoration);
   EXPECT_EQ(0u, result[0].output_variables[0].location_decoration);
   EXPECT_EQ(ComponentType::kUInt, result[0].output_variables[0].component_type);
+}
+
+TEST_F(InspectorGetEntryPointTest, PipelineOverridableUnreferenced) {
+  AddConstantWithoutID<float>("foo", ty.f32(), nullptr);
+  MakeEmptyBodyFunction("ep_func", {Stage(ast::PipelineStage::kCompute)});
+
+  Inspector& inspector = Build();
+
+  auto result = inspector.GetEntryPoints();
+
+  ASSERT_EQ(1u, result.size());
+  EXPECT_EQ(0u, result[0].module_constants.size());
+}
+
+TEST_F(InspectorGetEntryPointTest, PipelineOverridableReferencedByEntryPoint) {
+  AddConstantWithoutID<float>("foo", ty.f32(), nullptr);
+  MakeConstReferenceBodyFunction("ep_func", "foo", ty.f32(),
+                                 {Stage(ast::PipelineStage::kCompute)});
+
+  Inspector& inspector = Build();
+
+  tint::writer::wgsl::Generator writer(program_.get());
+  writer.Generate();
+
+  auto result = inspector.GetEntryPoints();
+
+  ASSERT_EQ(1u, result.size());
+  ASSERT_EQ(1u, result[0].module_constants.size());
+  EXPECT_EQ("foo", result[0].module_constants[0].name);
+  EXPECT_TRUE(result[0].module_constants[0].is_pipeline_overridable);
+}
+
+TEST_F(InspectorGetEntryPointTest, PipelineOverridableReferencedByCallee) {
+  AddConstantWithoutID<float>("foo", ty.f32(), nullptr);
+  MakeConstReferenceBodyFunction("callee_func", "foo", ty.f32(), {});
+  MakeCallerBodyFunction("ep_func", {"callee_func"},
+                         {Stage(ast::PipelineStage::kCompute)});
+
+  Inspector& inspector = Build();
+
+  auto result = inspector.GetEntryPoints();
+
+  ASSERT_EQ(1u, result.size());
+  ASSERT_EQ(1u, result[0].module_constants.size());
+  EXPECT_EQ("foo", result[0].module_constants[0].name);
+  EXPECT_TRUE(result[0].module_constants[0].is_pipeline_overridable);
+}
+
+TEST_F(InspectorGetEntryPointTest, PipelineOverridableSomeReferenced) {
+  AddConstantWithID<float>("foo", 1, ty.f32(), nullptr);
+  AddConstantWithID<float>("bar", 2, ty.f32(), nullptr);
+  MakeConstReferenceBodyFunction("callee_func", "foo", ty.f32(), {});
+  MakeCallerBodyFunction("ep_func", {"callee_func"},
+                         {Stage(ast::PipelineStage::kCompute)});
+
+  Inspector& inspector = Build();
+
+  auto result = inspector.GetEntryPoints();
+
+  ASSERT_EQ(1u, result.size());
+  ASSERT_EQ(1u, result[0].module_constants.size());
+  EXPECT_EQ("foo", result[0].module_constants[0].name);
+  EXPECT_TRUE(result[0].module_constants[0].is_pipeline_overridable);
 }
 
 // TODO(rharrison): Reenable once GetRemappedNameForEntryPoint isn't a pass
