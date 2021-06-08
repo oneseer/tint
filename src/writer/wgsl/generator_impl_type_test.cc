@@ -27,7 +27,7 @@ using WgslGeneratorImplTest = TestHelper;
 
 TEST_F(WgslGeneratorImplTest, EmitType_Alias) {
   auto* alias = Alias("alias", ty.f32());
-  auto* alias_ty = ty.TypeOf(alias);
+  auto* alias_ty = ty.Of(alias);
   WrapInFunction(Var("make_reachable", alias_ty));
 
   GeneratorImpl& gen = Build();
@@ -121,7 +121,7 @@ TEST_F(WgslGeneratorImplTest, EmitType_Struct) {
                                Member("a", ty.i32()),
                                Member("b", ty.f32()),
                            });
-  auto* s_ty = ty.TypeOf(s);
+  auto* s_ty = ty.Of(s);
   WrapInFunction(Var("make_reachable", s_ty));
 
   GeneratorImpl& gen = Build();

@@ -404,7 +404,7 @@ TEST_F(BuilderTest, GlobalVar_DeclReadOnly) {
                       {create<ast::StructBlockDecoration>()});
 
   auto* var =
-      Global("b", ty.TypeOf(A), ast::StorageClass::kStorage, ast::Access::kRead,
+      Global("b", ty.Of(A), ast::StorageClass::kStorage, ast::Access::kRead,
              ast::DecorationList{
                  create<ast::BindingDecoration>(0),
                  create<ast::GroupDecoration>(0),
@@ -442,9 +442,9 @@ TEST_F(BuilderTest, GlobalVar_TypeAliasDeclReadOnly) {
 
   auto* A = Structure("A", {Member("a", ty.i32())},
                       {create<ast::StructBlockDecoration>()});
-  auto* B = Alias("B", ty.TypeOf(A));
+  auto* B = Alias("B", ty.Of(A));
   auto* var =
-      Global("b", ty.TypeOf(B), ast::StorageClass::kStorage, ast::Access::kRead,
+      Global("b", ty.Of(B), ast::StorageClass::kStorage, ast::Access::kRead,
              ast::DecorationList{
                  create<ast::BindingDecoration>(0),
                  create<ast::GroupDecoration>(0),
@@ -480,9 +480,9 @@ TEST_F(BuilderTest, GlobalVar_TypeAliasAssignReadOnly) {
 
   auto* A = Structure("A", {Member("a", ty.i32())},
                       {create<ast::StructBlockDecoration>()});
-  auto* B = Alias("B", ty.TypeOf(A));
+  auto* B = Alias("B", ty.Of(A));
   auto* var =
-      Global("b", ty.TypeOf(B), ast::StorageClass::kStorage, ast::Access::kRead,
+      Global("b", ty.Of(B), ast::StorageClass::kStorage, ast::Access::kRead,
              ast::DecorationList{
                  create<ast::BindingDecoration>(0),
                  create<ast::GroupDecoration>(0),
@@ -519,12 +519,12 @@ TEST_F(BuilderTest, GlobalVar_TwoVarDeclReadOnly) {
   auto* A = Structure("A", {Member("a", ty.i32())},
                       {create<ast::StructBlockDecoration>()});
   auto* var_b =
-      Global("b", ty.TypeOf(A), ast::StorageClass::kStorage, ast::Access::kRead,
+      Global("b", ty.Of(A), ast::StorageClass::kStorage, ast::Access::kRead,
              ast::DecorationList{
                  create<ast::GroupDecoration>(0),
                  create<ast::BindingDecoration>(0),
              });
-  auto* var_c = Global("c", ty.TypeOf(A), ast::StorageClass::kStorage,
+  auto* var_c = Global("c", ty.Of(A), ast::StorageClass::kStorage,
                        ast::Access::kReadWrite,
                        ast::DecorationList{
                            create<ast::GroupDecoration>(1),

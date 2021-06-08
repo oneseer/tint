@@ -216,7 +216,7 @@ struct State {
     for (uint32_t i = 0; i < cfg.vertex_state.size(); ++i) {
       // The decorated variable with struct type
       ctx.dst->Global(
-          GetVertexBufferName(i), ctx.dst->ty.TypeOf(struct_type),
+          GetVertexBufferName(i), ctx.dst->ty.Of(struct_type),
           ast::StorageClass::kStorage, ast::Access::kRead,
           ast::DecorationList{
               ctx.dst->create<ast::BindingDecoration>(i),
@@ -486,7 +486,7 @@ struct State {
 
       // Create a new function parameter with this struct.
       auto* new_param =
-          ctx.dst->Param(ctx.dst->Sym(), ctx.dst->ty.TypeOf(new_struct));
+          ctx.dst->Param(ctx.dst->Sym(), ctx.dst->ty.Of(new_struct));
       new_function_parameters.push_back(new_param);
 
       // Copy values from the new parameter to the function-scope variable.

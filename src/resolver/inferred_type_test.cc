@@ -166,7 +166,7 @@ TEST_F(ResolverInferredTypeTest, InferStruct_Pass) {
                               member, create<sem::I32>(), 0, 0, 0, 4)},
                           0, 4, 4);
 
-  auto* ctor_expr = Construct(ty.TypeOf(str));
+  auto* ctor_expr = Construct(ty.Of(str));
 
   auto* var = Var("a", nullptr, ast::StorageClass::kFunction, ctor_expr);
   WrapInFunction(var);
