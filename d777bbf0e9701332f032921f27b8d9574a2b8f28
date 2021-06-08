@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "777aeed3_db4ee241",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-06-08T19:30:03Z",
+      "side": 1,
+      "message": "HLSL seems to only allow float as the component type of the second argument.",
+      "revId": "d777bbf0e9701332f032921f27b8d9574a2b8f28",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1adc14c7_cbf67250",
+        "filename": "test/intrinsics/gen/frexp/fb15f9.wgsl.expected.hlsl",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-06-08T19:30:03Z",
+      "side": 1,
+      "message": "HLSL seems to only allow float as the component type of the second argument.\nhttps://docs.microsoft.com/en-us/windows/win32/direct3dhlsl/dx-graphics-hlsl-frexp\n\nSo this would require conversion?\nAlso, I filed https://github.com/gpuweb/gpuweb/issues/1820 about the u32 case: what to do if the exponent is actually negative.",
+      "revId": "d777bbf0e9701332f032921f27b8d9574a2b8f28",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
