@@ -18,6 +18,46 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "af33ed0c_11779e18",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-06-08T18:26:57Z",
+      "side": 1,
+      "message": "Only a partial review, but unless I\u0027m missing something this isn\u0027t going to work for module-scope initializers that use splats. Please test.",
+      "revId": "2f028f7a641517ab654f3ce9435cd0d1b2490806",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "570a76fa_39f747e6",
+        "filename": "src/transform/splat_vector_initializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-06-08T18:26:57Z",
+      "side": 1,
+      "message": "Is this true? I can write this at module scope:\n\nlet x \u003d vec4\u003cf32\u003e(2.0);\n\nSurely this still needs some work to generate valid code? This might be tricky to do with your transform code below, since WGSL doesn\u0027t let us reference other constants from a module-scope initializer.",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 46
+      },
+      "revId": "2f028f7a641517ab654f3ce9435cd0d1b2490806",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b9c274a1_d6a7b74c",
