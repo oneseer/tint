@@ -16,6 +16,24 @@
       "message": "If I\u0027m being super nitty, I\u0027d point out that the WGSL spec only defines this intrinsic for types that can be returned from functions, so the tests that pass texture and sampler arguments should actually produce validation errors.\n\nGiven the nature of this function though, I\u0027m not sure that this is worth worrying about, and I\u0027d also question why the WGSL spec has that limitation in the first place.",
       "revId": "e76f67fa99cbdf1a9d84c92dc28cb5c030ccbd2b",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc57bebf_34dd92f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-06-08T20:25:56Z",
+      "side": 1,
+      "message": "(marking unresolved so you actually see this - silly Gerrit)",
+      "parentUuid": "834d5530_92b9bfe2",
+      "revId": "e76f67fa99cbdf1a9d84c92dc28cb5c030ccbd2b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
