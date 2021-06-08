@@ -1,35 +1,33 @@
-SKIP: FAILED
-
-
-
-Validation Failure:
 #include <metal_stdlib>
 
 using namespace metal;
-void textureDimensions_c30e75() {
-  int2 res = int2(arg_0.get_width(), arg_0.get_height());
+struct tint_symbol {
+  float4 value [[position]];
+};
+
+void textureDimensions_c30e75(thread texture2d<int, access::write>* const tint_symbol_2) {
+  int2 res = int2((*(tint_symbol_2)).get_width(), (*(tint_symbol_2)).get_height());
 }
 
-vertex void vertex_main() {
-  textureDimensions_c30e75();
+vertex tint_symbol vertex_main(texture2d<int, access::write> tint_symbol_4 [[texture(0)]]) {
+  texture2d<int, access::write> tint_symbol_5 = tint_symbol_4;
+  thread texture2d<int, access::write>* const tint_symbol_3 = &(tint_symbol_5);
+  textureDimensions_c30e75(tint_symbol_3);
+  tint_symbol const tint_symbol_1 = {.value=float4()};
+  return tint_symbol_1;
+}
+
+fragment void fragment_main(texture2d<int, access::write> tint_symbol_7 [[texture(0)]]) {
+  texture2d<int, access::write> tint_symbol_8 = tint_symbol_7;
+  thread texture2d<int, access::write>* const tint_symbol_6 = &(tint_symbol_8);
+  textureDimensions_c30e75(tint_symbol_6);
   return;
 }
 
-fragment void fragment_main() {
-  textureDimensions_c30e75();
+kernel void compute_main(texture2d<int, access::write> tint_symbol_10 [[texture(0)]]) {
+  texture2d<int, access::write> tint_symbol_11 = tint_symbol_10;
+  thread texture2d<int, access::write>* const tint_symbol_9 = &(tint_symbol_11);
+  textureDimensions_c30e75(tint_symbol_9);
   return;
 }
 
-kernel void compute_main() {
-  textureDimensions_c30e75();
-  return;
-}
-
-
-tint_SwzetC.metal:5:19: error: use of undeclared identifier 'arg_0'
-  int2 res = int2(arg_0.get_width(), arg_0.get_height());
-                  ^
-tint_SwzetC.metal:5:38: error: use of undeclared identifier 'arg_0'
-  int2 res = int2(arg_0.get_width(), arg_0.get_height());
-                                     ^
-2 errors generated.
