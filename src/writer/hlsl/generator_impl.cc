@@ -1317,6 +1317,14 @@ bool GeneratorImpl::EmitTypeConstructor(std::ostream& pre,
                                         ast::TypeConstructorExpression* expr) {
   auto* type = TypeOf(expr)->UnwrapRef();
 
+  // For a single-value vector initializer, we emit the vector's subtype to
+  // splat the value into the lhs vector.
+  // e.g. float4 v4 = float(get_f32());
+  if (type->is_numeric_vector() && expr->values().size() == 1 &&
+      TypeOf(expr->values()[0])->is_numeric_scalar()) {
+    type = type->As<sem::Vector>()->type();
+  }
+
   // If the type constructor is empty then we need to construct with the zero
   // value for all components.
   if (expr->values().empty()) {
