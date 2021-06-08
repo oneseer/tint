@@ -139,7 +139,7 @@ Output FirstIndexOffset::Run(const Program* in, const DataMap& data) {
 
     // Create a global to hold the uniform buffer
     Symbol buffer_name = ctx.dst->Sym();
-    ctx.dst->Global(buffer_name, ctx.dst->ty.TypeOf(struct_),
+    ctx.dst->Global(buffer_name, ctx.dst->ty.Of(struct_),
                     ast::StorageClass::kUniform, nullptr,
                     ast::DecorationList{
                         ctx.dst->create<ast::BindingDecoration>(ub_binding),
