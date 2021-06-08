@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75d9ee34_75a9967d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-06-08T17:25:51Z",
+      "side": 1,
+      "message": "PTAL, I have tested this against ToT Dawn with Linux SwiftShader and it doesn\u0027t appear to break any tests.",
+      "revId": "cb48121e53c72b332e2a0d7da3ddffbbabeebad4",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
