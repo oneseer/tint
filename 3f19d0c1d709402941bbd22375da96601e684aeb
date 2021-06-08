@@ -18,6 +18,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5286f2e8_81af98ab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2021-06-08T15:04:31Z",
+      "side": 1,
+      "message": "My understanding was that it\u0027s a common practice to work on disabled-tests first\nto reassure what the problem is then work on the sorlution and remove the disable keyword.\nIt also helps me with breaking task to smaller chunks.\n\nI accidentally submit the prev CL. Please let me know if you prefer them squashed from now on.",
+      "parentUuid": "18a17cf1_74b31bc7",
+      "revId": "3f19d0c1d709402941bbd22375da96601e684aeb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "97844c8a_f34d6dfe",
@@ -31,6 +49,30 @@
       "writtenOn": "2021-06-07T09:18:48Z",
       "side": 1,
       "message": "This should probably go into the ValidateGlobalVariable() method below (L590). We\u0027ve been trying to keep the non-ValidateXXX methods (mostly) validation rule free.",
+      "range": {
+        "startLine": 529,
+        "startChar": 0,
+        "endLine": 539,
+        "endChar": 3
+      },
+      "revId": "3f19d0c1d709402941bbd22375da96601e684aeb",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e144322_220ba99c",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2021-06-08T15:04:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97844c8a_f34d6dfe",
       "range": {
         "startLine": 529,
         "startChar": 0,
