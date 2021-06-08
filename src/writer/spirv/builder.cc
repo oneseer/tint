@@ -2360,6 +2360,9 @@ uint32_t Builder::GenerateIntrinsic(ast::CallExpression* call,
     case IntrinsicType::kSelect:
       op = spv::Op::OpSelect;
       break;
+    case IntrinsicType::kTranspose:
+      op = spv::Op::OpTranspose;
+      break;
     default: {
       auto set_id = GetGLSLstd450Import();
       auto inst_id = intrinsic_to_glsl_method(intrinsic);
