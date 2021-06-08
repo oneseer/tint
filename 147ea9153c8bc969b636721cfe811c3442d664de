@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3068476_fdfb0c3a",
+        "filename": "src/intrinsic_table.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2021-06-08T19:18:49Z",
+      "side": 1,
+      "message": "Ouch. This is always painful. :-)",
+      "range": {
+        "startLine": 406,
+        "startChar": 2,
+        "endLine": 409,
+        "endChar": 0
+      },
+      "revId": "147ea9153c8bc969b636721cfe811c3442d664de",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
