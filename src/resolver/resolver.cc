@@ -1717,12 +1717,44 @@ bool Resolver::Call(ast::CallExpression* call) {
       }
     }
 
+    // TODO(amaiorano): I think we can remove this check, as it's handled just
+    // above (v-0006: unable to find called function).
     auto iter = symbol_to_function_.find(ident->symbol());
     if (iter == symbol_to_function_.end()) {
       diagnostics_.add_error(
           "v-0005: function must be declared before use: '" + name + "'",
           call->source());
       return false;
+    }
+
+    // Validate number of arguments match number of parameters
+    auto* callee_func = iter->second;
+    if (call->params().size() != callee_func->parameters.size()) {
+      bool more = call->params().size() > callee_func->parameters.size();
+      diagnostics_.add_error(
+          "too " + (more ? std::string("many") : std::string("few")) +
+              " arguments in call to '" + name + "', expected " +
+              std::to_string(callee_func->parameters.size()) + ", got " +
+              std::to_string(call->params().size()),
+          call->source());
+      return false;
+    }
+
+    // Validate arguments match parameter types
+    for (size_t i = 0; i < call->params().size(); ++i) {
+      const VariableInfo* param = callee_func->parameters[i];
+      const ast::Expression* arg_expr = call->params()[i];
+      auto* arg_type = TypeOf(arg_expr)->UnwrapRef();
+
+      if (param->type != arg_type) {
+        diagnostics_.add_error(
+            "type mismatch for argument " + std::to_string(i + 1) +
+                " in call to '" + name + "', expected '" +
+                param->type->FriendlyName(builder_->Symbols()) + "', got '" +
+                arg_type->FriendlyName(builder_->Symbols()) + "'",
+            arg_expr->source());
+        return false;
+      }
     }
 
     auto* function = iter->second;
