@@ -1150,13 +1150,15 @@ std::string GeneratorImpl::generate_builtin_name(
     const sem::Intrinsic* intrinsic) {
   std::string out;
   switch (intrinsic->Type()) {
+    case sem::IntrinsicType::kAbs:
     case sem::IntrinsicType::kAcos:
-    case sem::IntrinsicType::kAny:
     case sem::IntrinsicType::kAll:
+    case sem::IntrinsicType::kAny:
     case sem::IntrinsicType::kAsin:
     case sem::IntrinsicType::kAtan:
     case sem::IntrinsicType::kAtan2:
     case sem::IntrinsicType::kCeil:
+    case sem::IntrinsicType::kClamp:
     case sem::IntrinsicType::kCos:
     case sem::IntrinsicType::kCosh:
     case sem::IntrinsicType::kCross:
@@ -1167,14 +1169,19 @@ std::string GeneratorImpl::generate_builtin_name(
     case sem::IntrinsicType::kExp2:
     case sem::IntrinsicType::kFloor:
     case sem::IntrinsicType::kFma:
+    case sem::IntrinsicType::kFrexp:
     case sem::IntrinsicType::kLdexp:
     case sem::IntrinsicType::kLength:
     case sem::IntrinsicType::kLog:
     case sem::IntrinsicType::kLog2:
+    case sem::IntrinsicType::kMax:
+    case sem::IntrinsicType::kMin:
+    case sem::IntrinsicType::kModf:
     case sem::IntrinsicType::kNormalize:
     case sem::IntrinsicType::kPow:
     case sem::IntrinsicType::kReflect:
     case sem::IntrinsicType::kRound:
+    case sem::IntrinsicType::kSign:
     case sem::IntrinsicType::kSin:
     case sem::IntrinsicType::kSinh:
     case sem::IntrinsicType::kSqrt:
@@ -1183,11 +1190,6 @@ std::string GeneratorImpl::generate_builtin_name(
     case sem::IntrinsicType::kTanh:
     case sem::IntrinsicType::kTranspose:
     case sem::IntrinsicType::kTrunc:
-    case sem::IntrinsicType::kSign:
-    case sem::IntrinsicType::kAbs:
-    case sem::IntrinsicType::kMax:
-    case sem::IntrinsicType::kMin:
-    case sem::IntrinsicType::kClamp:
       out = intrinsic->str();
       break;
     case sem::IntrinsicType::kCountOneBits:
