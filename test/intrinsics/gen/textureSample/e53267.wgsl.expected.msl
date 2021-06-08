@@ -1,25 +1,16 @@
-SKIP: FAILED
-
-
-
-Validation Failure:
 #include <metal_stdlib>
 
 using namespace metal;
-void textureSample_e53267() {
-  float4 res = arg_0.sample(arg_1, float3());
+void textureSample_e53267(thread texturecube<float, access::sample>* const tint_symbol, thread sampler* const tint_symbol_1) {
+  float4 res = (*(tint_symbol)).sample(*(tint_symbol_1), float3());
 }
 
-fragment void fragment_main() {
-  textureSample_e53267();
+fragment void fragment_main(texturecube<float, access::sample> tint_symbol_3 [[texture(0)]], sampler tint_symbol_6 [[sampler(1)]]) {
+  texturecube<float, access::sample> tint_symbol_4 = tint_symbol_3;
+  thread texturecube<float, access::sample>* const tint_symbol_2 = &(tint_symbol_4);
+  sampler tint_symbol_7 = tint_symbol_6;
+  thread sampler* const tint_symbol_5 = &(tint_symbol_7);
+  textureSample_e53267(tint_symbol_2, tint_symbol_5);
   return;
 }
 
-
-tint_HSAV5Q.metal:5:16: error: use of undeclared identifier 'arg_0'
-  float4 res = arg_0.sample(arg_1, float3());
-               ^
-tint_HSAV5Q.metal:5:29: error: use of undeclared identifier 'arg_1'
-  float4 res = arg_0.sample(arg_1, float3());
-                            ^
-2 errors generated.

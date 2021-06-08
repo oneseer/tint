@@ -1,35 +1,39 @@
-SKIP: FAILED
-
-
-
-Validation Failure:
 #include <metal_stdlib>
 
 using namespace metal;
-void textureSampleLevel_302be4() {
-  float4 res = arg_0.sample(arg_1, float2(), 1, level(1.0f));
+struct tint_symbol {
+  float4 value [[position]];
+};
+
+void textureSampleLevel_302be4(thread texture2d_array<float, access::sample>* const tint_symbol_2, thread sampler* const tint_symbol_3) {
+  float4 res = (*(tint_symbol_2)).sample(*(tint_symbol_3), float2(), 1, level(1.0f));
 }
 
-vertex void vertex_main() {
-  textureSampleLevel_302be4();
+vertex tint_symbol vertex_main(texture2d_array<float, access::sample> tint_symbol_5 [[texture(0)]], sampler tint_symbol_8 [[sampler(1)]]) {
+  texture2d_array<float, access::sample> tint_symbol_6 = tint_symbol_5;
+  thread texture2d_array<float, access::sample>* const tint_symbol_4 = &(tint_symbol_6);
+  sampler tint_symbol_9 = tint_symbol_8;
+  thread sampler* const tint_symbol_7 = &(tint_symbol_9);
+  textureSampleLevel_302be4(tint_symbol_4, tint_symbol_7);
+  tint_symbol const tint_symbol_1 = {.value=float4()};
+  return tint_symbol_1;
+}
+
+fragment void fragment_main(texture2d_array<float, access::sample> tint_symbol_11 [[texture(0)]], sampler tint_symbol_14 [[sampler(1)]]) {
+  texture2d_array<float, access::sample> tint_symbol_12 = tint_symbol_11;
+  thread texture2d_array<float, access::sample>* const tint_symbol_10 = &(tint_symbol_12);
+  sampler tint_symbol_15 = tint_symbol_14;
+  thread sampler* const tint_symbol_13 = &(tint_symbol_15);
+  textureSampleLevel_302be4(tint_symbol_10, tint_symbol_13);
   return;
 }
 
-fragment void fragment_main() {
-  textureSampleLevel_302be4();
+kernel void compute_main(texture2d_array<float, access::sample> tint_symbol_17 [[texture(0)]], sampler tint_symbol_20 [[sampler(1)]]) {
+  texture2d_array<float, access::sample> tint_symbol_18 = tint_symbol_17;
+  thread texture2d_array<float, access::sample>* const tint_symbol_16 = &(tint_symbol_18);
+  sampler tint_symbol_21 = tint_symbol_20;
+  thread sampler* const tint_symbol_19 = &(tint_symbol_21);
+  textureSampleLevel_302be4(tint_symbol_16, tint_symbol_19);
   return;
 }
 
-kernel void compute_main() {
-  textureSampleLevel_302be4();
-  return;
-}
-
-
-tint_tJxVCK.metal:5:16: error: use of undeclared identifier 'arg_0'
-  float4 res = arg_0.sample(arg_1, float2(), 1, level(1.0f));
-               ^
-tint_tJxVCK.metal:5:29: error: use of undeclared identifier 'arg_1'
-  float4 res = arg_0.sample(arg_1, float2(), 1, level(1.0f));
-                            ^
-2 errors generated.
