@@ -20,6 +20,73 @@ namespace {
 class ResolverBuiltinsValidationTest : public resolver::TestHelper,
                                        public testing::Test {};
 
+TEST_F(ResolverBuiltinsValidationTest, FrontFacingParamIsBool_Pass) {
+  // [[stage(fragment)]]
+  // fn fs_main(
+  //   [[builtin(front_facing)]] is_front: bool
+  // ) -> void {}
+  auto* is_front = Param("is_front", ty.bool_(),
+                         ast::DecorationList{create<ast::BuiltinDecoration>(
+                             ast::Builtin::kFrontFacing)});
+
+  Func("fs_main", ast::VariableList{is_front}, ty.void_(), ast::StatementList{},
+       ast::DecorationList{Stage(ast::PipelineStage::kFragment)});
+  EXPECT_TRUE(r()->Resolve()) << r()->error();
+}
+
+TEST_F(ResolverBuiltinsValidationTest, FrontFacingMemberIsBool_Pass) {
+  // struct MyInputs {
+  //   [[builtin(front_facing)]] pos: bool;
+  // };
+  // [[stage(fragment)]]
+  // fn fragShader(is_front: MyInputs) -> void {}
+
+  auto* s = Structure(
+      "MyInputs", {Member("pos", ty.bool_(),
+                          ast::DecorationList{create<ast::BuiltinDecoration>(
+                              ast::Builtin::kFrontFacing)})});
+  Func("fragShader", {Param("is_front", s)}, ty.void_(), {},
+       {Stage(ast::PipelineStage::kFragment)});
+  EXPECT_TRUE(r()->Resolve()) << r()->error();
+}
+
+TEST_F(ResolverBuiltinsValidationTest, FrontFacingParamIsNotBool_Fail) {
+  // [[stage(fragment)]]
+  // fn fs_main(
+  //   [[builtin(front_facing)]] is_front: i32;
+  // ) -> void {}
+
+  auto* is_front = Param("is_front", ty.i32(),
+                         ast::DecorationList{create<ast::BuiltinDecoration>(
+                             ast::Builtin::kFrontFacing)});
+
+  Func("fs_main", ast::VariableList{is_front}, ty.void_(), ast::StatementList{},
+       ast::DecorationList{Stage(ast::PipelineStage::kFragment)});
+
+  EXPECT_FALSE(r()->Resolve());
+  EXPECT_EQ(r()->error(),
+            "12:34 error v-15001: front_facing builtin must be boolean");
+}
+
+TEST_F(ResolverBuiltinsValidationTest, FrontFacingMemberIsNotBool_Fail) {
+  // struct MyInputs {
+  //   [[builtin(front_facing)]] pos: f32;
+  // };
+  // [[stage(fragment)]]
+  // fn fragShader(is_front: MyInputs) -> void {}
+
+  auto* s = Structure(
+      "MyInputs", {Member("pos", ty.f32(),
+                          ast::DecorationList{create<ast::BuiltinDecoration>(
+                              ast::Builtin::kFrontFacing)})});
+  Func("fragShader", {Param("is_front", s)}, ty.void_(), {},
+       {Stage(ast::PipelineStage::kFragment)});
+
+  EXPECT_FALSE(r()->Resolve());
+  EXPECT_EQ(r()->error(),
+            "12:34 error v-15001: front_facing builtin must be boolean");
+}
+
 TEST_F(ResolverBuiltinsValidationTest, Length_Float_Scalar) {
   auto* builtin = Call("length", 1.0f);
   WrapInFunction(builtin);
