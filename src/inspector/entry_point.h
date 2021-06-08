@@ -45,6 +45,14 @@ struct StageVariable {
   ComponentType component_type;
 };
 
+/// Reflection data about module constant referenced by an entry point
+struct ModuleConstant {
+  /// Name of the constant
+  std::string name;
+  /// Is this a pipeline overridable constant
+  bool is_pipeline_overridable;
+};
+
 /// Reflection data for an entry point in the shader.
 struct EntryPoint {
   /// Constructors
@@ -71,6 +79,10 @@ struct EntryPoint {
   std::vector<StageVariable> input_variables;
   /// List of the output variable accessed via this entry point.
   std::vector<StageVariable> output_variables;
+  /// List of the module constants accessed via this entry point.
+  /// Currently only includes the pipeline overridable ones, but will be
+  /// expanded in the future.
+  std::vector<ModuleConstant> module_constants;
 
   /// @returns the size of the workgroup in {x,y,z} format
   std::tuple<uint32_t, uint32_t, uint32_t> workgroup_size() {

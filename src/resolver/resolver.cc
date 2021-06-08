@@ -135,8 +135,7 @@ void Resolver::set_referenced_from_function_if_needed(VariableInfo* var,
   if (current_function_ == nullptr) {
     return;
   }
-  if (var->storage_class == ast::StorageClass::kNone ||
-      var->storage_class == ast::StorageClass::kFunction) {
+  if (var->storage_class == ast::StorageClass::kFunction) {
     return;
   }
 
