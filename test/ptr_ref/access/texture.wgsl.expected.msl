@@ -1,0 +1,34 @@
+SKIP: FAILED
+
+
+
+Validation Failure:
+#include <metal_stdlib>
+
+using namespace metal;
+kernel void tint_symbol(texture2d<float, access::sample> tint_symbol_2 [[texture(0)]]) {
+  texture2d<float, access::sample> tint_symbol_3 = tint_symbol_2;
+  thread texture2d<float, access::sample>* const tint_symbol_1 = &(tint_symbol_3);
+  thread texture2d<float, access::sample>* const p = &(*(tint_symbol_1));
+  int2 const dims = int2(*(p).get_width(), *(p).get_height());
+  return;
+}
+
+
+Compilation failed: 
+
+program_source:8:30: error: member reference type 'texture2d<float, access::sample> *const' is a pointer; did you mean to use '->'?
+  int2 const dims = int2(*(p).get_width(), *(p).get_height());
+                          ~~~^
+                             ->
+program_source:8:26: error: indirection requires pointer operand ('metal::uint' (aka 'unsigned int') invalid)
+  int2 const dims = int2(*(p).get_width(), *(p).get_height());
+                         ^~~~~~~~~~~~~~~~
+program_source:8:48: error: member reference type 'texture2d<float, access::sample> *const' is a pointer; did you mean to use '->'?
+  int2 const dims = int2(*(p).get_width(), *(p).get_height());
+                                            ~~~^
+                                               ->
+program_source:8:44: error: indirection requires pointer operand ('metal::uint' (aka 'unsigned int') invalid)
+  int2 const dims = int2(*(p).get_width(), *(p).get_height());
+                                           ^~~~~~~~~~~~~~~~~
+

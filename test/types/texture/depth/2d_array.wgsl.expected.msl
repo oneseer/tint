@@ -1,0 +1,10 @@
+#include <metal_stdlib>
+
+using namespace metal;
+kernel void tint_symbol(depth2d_array<float, access::sample> tint_symbol_2 [[texture(0)]]) {
+  depth2d_array<float, access::sample> tint_symbol_3 = tint_symbol_2;
+  thread depth2d_array<float, access::sample>* const tint_symbol_1 = &(tint_symbol_3);
+  depth2d_array<float, access::sample> const f = *(tint_symbol_1);
+  return;
+}
+

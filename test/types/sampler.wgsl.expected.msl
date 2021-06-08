@@ -1,0 +1,13 @@
+#include <metal_stdlib>
+
+using namespace metal;
+kernel void tint_symbol(sampler tint_symbol_2 [[sampler(0)]], sampler tint_symbol_5 [[sampler(1)]]) {
+  sampler tint_symbol_3 = tint_symbol_2;
+  thread sampler* const tint_symbol_1 = &(tint_symbol_3);
+  sampler tint_symbol_6 = tint_symbol_5;
+  thread sampler* const tint_symbol_4 = &(tint_symbol_6);
+  sampler const s_ = *(tint_symbol_1);
+  sampler const sc_ = *(tint_symbol_4);
+  return;
+}
+

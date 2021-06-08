@@ -468,11 +468,14 @@ Resolver::VariableInfo* Resolver::Variable(ast::Variable* var,
 
   auto storage_class = var->declared_storage_class();
   if (storage_class == ast::StorageClass::kNone) {
-    if (storage_type->UnwrapRef()->is_handle()) {
+    if (storage_type->UnwrapRef()->is_handle() &&
+        kind == VariableKind::kGlobal) {
       // https://gpuweb.github.io/gpuweb/wgsl/#module-scope-variables
       // If the store type is a texture type or a sampler type, then the
       // variable declaration must not have a storage class decoration. The
       // storage class will always be handle.
+      // We only do this for module-scope variables, to avoid changing the
+      // storage class of function parameters.
       storage_class = ast::StorageClass::kUniformConstant;
     } else if (kind == VariableKind::kLocal && !var->is_const()) {
       storage_class = ast::StorageClass::kFunction;
@@ -1002,7 +1005,8 @@ bool Resolver::ValidateEntryPoint(const ast::Function* func,
                 pipeline_io_attribute->source());
             return false;
           }
-        } else {
+        } else if (!IsValidationDisabled(
+                       decos, ast::DisabledValidation::kEntryPointParameter)) {
           if (!pipeline_io_attribute) {
             std::string err = "missing entry point IO attribute";
             if (!is_struct_member) {
