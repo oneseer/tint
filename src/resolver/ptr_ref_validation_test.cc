@@ -90,9 +90,9 @@ TEST_F(ResolverPtrRefValidationTest, InferredPtrAccessMismatch) {
   //   let p : pointer<storage, i32> = &s.inner.arr[2];
   // }
   auto* inner = Structure("Inner", {Member("arr", ty.array<i32, 4>())});
-  auto* buf = Structure("S", {Member("inner", ty.TypeOf(inner))},
+  auto* buf = Structure("S", {Member("inner", ty.Of(inner))},
                         {create<ast::StructBlockDecoration>()});
-  auto* storage = Global("s", ty.TypeOf(buf), ast::StorageClass::kStorage,
+  auto* storage = Global("s", ty.Of(buf), ast::StorageClass::kStorage,
                          ast::Access::kReadWrite,
                          ast::DecorationList{
                              create<ast::BindingDecoration>(0),

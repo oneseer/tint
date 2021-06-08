@@ -46,7 +46,7 @@ TEST_F(AstAliasTest, Create) {
 TEST_F(AstAliasTest, TypeName_LinearTime) {
   Type* type = ty.i32();
   for (int i = 0; i < 1024; i++) {
-    type = ty.TypeOf(Alias(Symbols().New(), type));
+    type = ty.Of(Alias(Symbols().New(), type));
   }
   for (int i = 0; i < 16384; i++) {
     type->type_name();

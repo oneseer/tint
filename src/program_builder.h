@@ -840,12 +840,12 @@ class ProgramBuilder {
     /// Constructs a TypeName for the type declaration.
     /// @param type the type
     /// @return either type or a pointer to a new ast::TypeName
-    ast::TypeName* TypeOf(ast::TypeDecl* type) const;
+    ast::TypeName* Of(ast::TypeDecl* type) const;
 
     /// Constructs a TypeName for the type declaration.
     /// @param type the type
     /// @return either type or a pointer to a new ast::TypeName
-    const ast::TypeName* TypeOf(const ast::TypeDecl* type) const;
+    const ast::TypeName* Of(const ast::TypeDecl* type) const;
 
     /// The ProgramBuilder
     ProgramBuilder* const builder;

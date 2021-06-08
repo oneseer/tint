@@ -106,11 +106,11 @@ const sem::Type* ProgramBuilder::TypeOf(const ast::TypeDecl* type_decl) const {
   return Sem().Get(type_decl);
 }
 
-ast::TypeName* ProgramBuilder::TypesBuilder::TypeOf(ast::TypeDecl* decl) const {
+ast::TypeName* ProgramBuilder::TypesBuilder::Of(ast::TypeDecl* decl) const {
   return type_name(decl->name());
 }
 
-const ast::TypeName* ProgramBuilder::TypesBuilder::TypeOf(
+const ast::TypeName* ProgramBuilder::TypesBuilder::Of(
     const ast::TypeDecl* decl) const {
   return type_name(decl->name());
 }

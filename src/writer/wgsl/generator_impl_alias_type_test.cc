@@ -37,7 +37,7 @@ TEST_F(WgslGeneratorImplTest, EmitTypeDecl_Struct) {
                                Member("b", ty.i32()),
                            });
 
-  auto* alias = Alias("B", ty.TypeOf(s));
+  auto* alias = Alias("B", ty.Of(s));
 
   GeneratorImpl& gen = Build();
 
@@ -57,7 +57,7 @@ TEST_F(WgslGeneratorImplTest, EmitAlias_ToStruct) {
                                Member("b", ty.i32()),
                            });
 
-  auto* alias = Alias("B", ty.TypeOf(s));
+  auto* alias = Alias("B", ty.Of(s));
 
   GeneratorImpl& gen = Build();
 
