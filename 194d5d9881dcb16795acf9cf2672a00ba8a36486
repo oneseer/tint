@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "958c8d19_9e0a6417",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-06-08T18:50:36Z",
+      "side": 1,
+      "message": "Some types are attached to the resulting AST node, some types are not.\nYou cannot use it for all types without triggering the marked-node checks.",
+      "parentUuid": "851d7900_e5d68504",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 85
+      },
+      "revId": "194d5d9881dcb16795acf9cf2672a00ba8a36486",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "6158cf92_a606507a",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -64,6 +88,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0331df46_90274ea0",
+        "filename": "src/resolver/resolver_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1403,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-06-08T18:50:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20b9bef8_9d74eefc",
+      "range": {
+        "startLine": 1403,
+        "startChar": 4,
+        "endLine": 1403,
+        "endChar": 54
+      },
+      "revId": "194d5d9881dcb16795acf9cf2672a00ba8a36486",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7dab26bb_020aba9c",
@@ -77,6 +125,30 @@
       "writtenOn": "2021-06-08T18:39:11Z",
       "side": 1,
       "message": "Why is it that you need an ID for alias?",
+      "range": {
+        "startLine": 159,
+        "startChar": 0,
+        "endLine": 160,
+        "endChar": 16
+      },
+      "revId": "194d5d9881dcb16795acf9cf2672a00ba8a36486",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4015739_e98b0616",
+        "filename": "src/resolver/resolver_test_helper.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1002421
+      },
+      "writtenOn": "2021-06-08T18:50:36Z",
+      "side": 1,
+      "message": "Because aliases are named symbols. We need a unique name, but we can\u0027t just go generating AST types to call type_name() on them, as some may be disjoint.",
+      "parentUuid": "7dab26bb_020aba9c",
       "range": {
         "startLine": 159,
         "startChar": 0,
