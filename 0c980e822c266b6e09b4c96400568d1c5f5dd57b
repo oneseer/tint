@@ -33,6 +33,23 @@
       "message": "Fantastic stuff, Ryan!",
       "revId": "0c980e822c266b6e09b4c96400568d1c5f5dd57b",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa703599_5a245ca4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000002
+      },
+      "writtenOn": "2021-06-08T19:36:26Z",
+      "side": 1,
+      "message": "Does this actually make the tryjobs use the Tint\u0027s CL?",
+      "revId": "0c980e822c266b6e09b4c96400568d1c5f5dd57b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
