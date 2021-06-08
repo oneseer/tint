@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c34bf12f_21784e0c",
+        "filename": "src/inspector/entry_point.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-06-08T20:04:14Z",
+      "side": 1,
+      "message": "I\u0027m struggling to envision a scenario where Dawn would want to know about non-overridable constants. Suggest removing this flag for now and just assuming Dawn will only care about pipeline-overridable constants.",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 31
+      },
+      "revId": "496616d2fbf84491872615b64669d1e6b9f76e72",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2256b13_224f744d",
+        "filename": "src/inspector/entry_point.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-06-08T20:04:14Z",
+      "side": 1,
+      "message": "As mentioned above, I don\u0027t think we need to plan for this sort of expansion, unless you have uses cases in mind?",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 29
+      },
+      "revId": "496616d2fbf84491872615b64669d1e6b9f76e72",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "242b9b10_a10bcaaf",
+        "filename": "src/inspector/inspector_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1528,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-06-08T20:04:14Z",
+      "side": 1,
+      "message": "Can we add another test that ensures that a non-overridable constant is not added to the list please?",
+      "revId": "496616d2fbf84491872615b64669d1e6b9f76e72",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0d37f31_e4b4619d",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-06-08T20:04:14Z",
+      "side": 1,
+      "message": "I suspect that this will now also include all function-scope constants (and maybe parameters?) in the `referenced_module_vars` list, which contradicts the name of `ReferencedModuleVariables` and may cause surprises later on.\n\nI\u0027d suggest having `Resolver::Variable()` store the `VariableKind` in the `VariableInfo` struct so that you can check it here and only add globals to this list.\n\nProbably worth a test or two alongside the existing `Function_NotRegisterFunctionVariable` to make sure function-scope constants and parameters are not added.",
+      "revId": "496616d2fbf84491872615b64669d1e6b9f76e72",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
