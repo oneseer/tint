@@ -283,6 +283,7 @@ tint_unittests_source_set("tint_unittests_core_src") {
     "../src/transform/renamer_test.cc",
     "../src/transform/simplify_test.cc",
     "../src/transform/single_entry_point_test.cc",
+    "../src/transform/splat_vector_initializer_test.cc",
     "../src/transform/test_helper.h",
     "../src/transform/transform_test.cc",
     "../src/transform/var_for_dynamic_index_test.cc",
@@ -465,8 +466,8 @@ tint_unittests_source_set("tint_unittests_wgsl_reader_src") {
     "../src/reader/wgsl/parser_impl_variable_decoration_list_test.cc",
     "../src/reader/wgsl/parser_impl_variable_decoration_test.cc",
     "../src/reader/wgsl/parser_impl_variable_ident_decl_test.cc",
-    "../src/reader/wgsl/parser_impl_variable_stmt_test.cc",
     "../src/reader/wgsl/parser_impl_variable_qualifier_test.cc",
+    "../src/reader/wgsl/parser_impl_variable_stmt_test.cc",
     "../src/reader/wgsl/parser_test.cc",
     "../src/reader/wgsl/token_test.cc",
   ]

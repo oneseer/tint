@@ -294,6 +294,8 @@ set(TINT_LIB_SRCS
   transform/simplify.h
   transform/single_entry_point.cc
   transform/single_entry_point.h
+  transform/splat_vector_initializer.cc
+  transform/splat_vector_initializer.h
   transform/transform.cc
   transform/transform.h
   transform/var_for_dynamic_index.cc
@@ -839,6 +841,7 @@ if(${TINT_BUILD_TESTS})
       transform/renamer_test.cc
       transform/simplify_test.cc
       transform/single_entry_point_test.cc
+      transform/splat_vector_initializer_test.cc
       transform/test_helper.h
       transform/var_for_dynamic_index_test.cc
       transform/vertex_pulling_test.cc

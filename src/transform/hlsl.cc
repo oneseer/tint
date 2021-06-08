@@ -25,6 +25,7 @@
 #include "src/transform/manager.h"
 #include "src/transform/promote_initializers_to_const_var.h"
 #include "src/transform/simplify.h"
+#include "src/transform/splat_vector_initializer.h"
 
 namespace tint {
 namespace transform {
@@ -46,6 +47,7 @@ Output Hlsl::Run(const Program* in, const DataMap&) {
   manager.Add<DecomposeStorageAccess>();
   manager.Add<CalculateArrayLength>();
   manager.Add<ExternalTextureTransform>();
+  manager.Add<SplatVectorInitializer>();
   manager.Add<PromoteInitializersToConstVar>();
   data.Add<CanonicalizeEntryPointIO::Config>(
       CanonicalizeEntryPointIO::BuiltinStyle::kStructMember);
