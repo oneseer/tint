@@ -22,7 +22,7 @@ namespace {
 
 using MslTest = TransformTest;
 
-TEST_F(MslTest, HandlePrivateAndWorkgroupVariables_Basic) {
+TEST_F(MslTest, HandleModuleScopeVariables_Basic) {
   auto* src = R"(
 var<private> p : f32;
 var<workgroup> w : f32;
@@ -49,7 +49,7 @@ fn main() {
   EXPECT_EQ(expect, str(got));
 }
 
-TEST_F(MslTest, HandlePrivateAndWorkgroupVariables_FunctionCalls) {
+TEST_F(MslTest, HandleModuleScopeVariables_FunctionCalls) {
   auto* src = R"(
 var<private> p : f32;
 var<workgroup> w : f32;
@@ -104,7 +104,7 @@ fn main() {
   EXPECT_EQ(expect, str(got));
 }
 
-TEST_F(MslTest, HandlePrivateAndWorkgroupVariables_Constructors) {
+TEST_F(MslTest, HandleModuleScopeVariables_Constructors) {
   auto* src = R"(
 var<private> a : f32 = 1.0;
 var<private> b : f32 = f32();
@@ -131,7 +131,7 @@ fn main() {
   EXPECT_EQ(expect, str(got));
 }
 
-TEST_F(MslTest, HandlePrivateAndWorkgroupVariables_Pointers) {
+TEST_F(MslTest, HandleModuleScopeVariables_Pointers) {
   auto* src = R"(
 var<private> p : f32;
 var<workgroup> w : f32;
@@ -164,7 +164,7 @@ fn main() {
   EXPECT_EQ(expect, str(got));
 }
 
-TEST_F(MslTest, HandlePrivateAndWorkgroupVariables_UnusedVariables) {
+TEST_F(MslTest, HandleModuleScopeVariables_UnusedVariables) {
   auto* src = R"(
 var<private> p : f32;
 var<workgroup> w : f32;
@@ -185,7 +185,7 @@ fn main() {
   EXPECT_EQ(expect, str(got));
 }
 
-TEST_F(MslTest, HandlePrivateAndWorkgroupVariables_OtherVariables) {
+TEST_F(MslTest, HandleModuleScopeVariables_OtherVariables) {
   auto* src = R"(
 [[block]]
 struct S {
@@ -216,7 +216,126 @@ fn main() {
   EXPECT_EQ(expect, str(got));
 }
 
-TEST_F(MslTest, HandlePrivateAndWorkgroupVariables_EmtpyModule) {
+TEST_F(MslTest, HandleModuleScopeVariables_Handles_Basic) {
+  auto* src = R"(
+[[group(0), binding(0)]] var t : texture_2d<f32>;
+[[group(0), binding(1)]] var s : sampler;
+
+[[stage(compute)]]
+fn main() {
+  let t_ = t;
+  let s_ = s;
+}
+)";
+
+  auto* expect = R"(
+[[stage(compute)]]
+fn main([[group(0), binding(0), internal(disable_validation__entry_point_parameter)]] tint_symbol_1 : texture_2d<f32>, [[group(0), binding(1), internal(disable_validation__entry_point_parameter)]] tint_symbol_4 : sampler) {
+  [[internal(disable_validation__function_var_storage_class)]] var tint_symbol_2 : texture_2d<f32> = tint_symbol_1;
+  let tint_symbol = &(tint_symbol_2);
+  [[internal(disable_validation__function_var_storage_class)]] var tint_symbol_5 : sampler = tint_symbol_4;
+  let tint_symbol_3 = &(tint_symbol_5);
+  let t_ = *(tint_symbol);
+  let s_ = *(tint_symbol_3);
+}
+)";
+
+  auto got = Run<Msl>(src);
+
+  EXPECT_EQ(expect, str(got));
+}
+
+TEST_F(MslTest, HandleModuleScopeVariables_Handles_FunctionCalls) {
+  auto* src = R"(
+[[group(0), binding(0)]] var t : texture_2d<f32>;
+[[group(0), binding(1)]] var s : sampler;
+
+fn no_uses() {
+}
+
+fn bar(a : f32, b : f32) {
+  let t_ = t;
+  let s_ = s;
+}
+
+fn foo(a : f32) {
+  let b : f32 = 2.0;
+  let t_ = t;
+  bar(a, b);
+  no_uses();
+}
+
+[[stage(compute)]]
+fn main() {
+  foo(1.0);
+}
+)";
+
+  auto* expect = R"(
+fn no_uses() {
+}
+
+fn bar(a : f32, b : f32, tint_symbol : ptr<uniform_constant, texture_2d<f32>>, tint_symbol_1 : ptr<uniform_constant, sampler>) {
+  let t_ = *(tint_symbol);
+  let s_ = *(tint_symbol_1);
+}
+
+fn foo(a : f32, tint_symbol_2 : ptr<uniform_constant, texture_2d<f32>>, tint_symbol_3 : ptr<uniform_constant, sampler>) {
+  let b : f32 = 2.0;
+  let t_ = *(tint_symbol_2);
+  bar(a, b, tint_symbol_2, tint_symbol_3);
+  no_uses();
+}
+
+[[stage(compute)]]
+fn main([[group(0), binding(0), internal(disable_validation__entry_point_parameter)]] tint_symbol_5 : texture_2d<f32>, [[group(0), binding(1), internal(disable_validation__entry_point_parameter)]] tint_symbol_8 : sampler) {
+  [[internal(disable_validation__function_var_storage_class)]] var tint_symbol_6 : texture_2d<f32> = tint_symbol_5;
+  let tint_symbol_4 = &(tint_symbol_6);
+  [[internal(disable_validation__function_var_storage_class)]] var tint_symbol_9 : sampler = tint_symbol_8;
+  let tint_symbol_7 = &(tint_symbol_9);
+  foo(1.0, tint_symbol_4, tint_symbol_7);
+}
+)";
+
+  auto got = Run<Msl>(src);
+
+  EXPECT_EQ(expect, str(got));
+}
+
+TEST_F(MslTest, HandleModuleScopeVariables_Handles_Pointers) {
+  auto* src = R"(
+[[group(0), binding(0)]] var t : texture_2d<f32>;
+[[group(0), binding(1)]] var s : sampler;
+
+[[stage(compute)]]
+fn main() {
+  let t_ptr = &t;
+  let s_ptr = &s;
+  let t_ = *t_ptr;
+  let s_ = *s_ptr;
+}
+)";
+
+  auto* expect = R"(
+[[stage(compute)]]
+fn main([[group(0), binding(0), internal(disable_validation__entry_point_parameter)]] tint_symbol_1 : texture_2d<f32>, [[group(0), binding(1), internal(disable_validation__entry_point_parameter)]] tint_symbol_4 : sampler) {
+  [[internal(disable_validation__function_var_storage_class)]] var tint_symbol_2 : texture_2d<f32> = tint_symbol_1;
+  let tint_symbol = &(tint_symbol_2);
+  [[internal(disable_validation__function_var_storage_class)]] var tint_symbol_5 : sampler = tint_symbol_4;
+  let tint_symbol_3 = &(tint_symbol_5);
+  let t_ptr = &(*(tint_symbol));
+  let s_ptr = &(*(tint_symbol_3));
+  let t_ = *(t_ptr);
+  let s_ = *(s_ptr);
+}
+)";
+
+  auto got = Run<Msl>(src);
+
+  EXPECT_EQ(expect, str(got));
+}
+
+TEST_F(MslTest, HandleModuleScopeVariables_EmtpyModule) {
   auto* src = "";
 
   auto got = Run<Msl>(src);

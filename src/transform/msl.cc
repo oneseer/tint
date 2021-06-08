@@ -52,15 +52,17 @@ Output Msl::Run(const Program* in, const DataMap&) {
   CloneContext ctx(&builder, &out.program);
   // TODO(jrprice): Consider making this a standalone transform, with target
   // storage class(es) as transform options.
-  HandlePrivateAndWorkgroupVariables(ctx);
+  HandleModuleScopeVariables(ctx);
   ctx.Clone();
   return Output{Program(std::move(builder))};
 }
 
-void Msl::HandlePrivateAndWorkgroupVariables(CloneContext& ctx) const {
+void Msl::HandleModuleScopeVariables(CloneContext& ctx) const {
   // MSL does not allow private and workgroup variables at module-scope, so we
   // push these declarations into the entry point function and then pass them as
   // pointer parameters to any function that references them.
+  // Similarly, texture and sampler types are converted to entry point
+  // parameters and passed to functions that need them.
   //
   // Since WGSL does not allow function-scope variables to have these storage
   // classes, we annotate the new variable declarations with an attribute that
@@ -101,14 +103,15 @@ void Msl::HandlePrivateAndWorkgroupVariables(CloneContext& ctx) const {
   std::vector<ast::Function*> functions_to_process;
 
   // Build a list of functions that transitively reference any private or
-  // workgroup variables.
+  // workgroup variables, or texture/sampler variables.
   for (auto* func_ast : ctx.src->AST().Functions()) {
     auto* func_sem = ctx.src->Sem().Get(func_ast);
 
     bool needs_processing = false;
     for (auto* var : func_sem->ReferencedModuleVariables()) {
       if (var->StorageClass() == ast::StorageClass::kPrivate ||
-          var->StorageClass() == ast::StorageClass::kWorkgroup) {
+          var->StorageClass() == ast::StorageClass::kWorkgroup ||
+          var->StorageClass() == ast::StorageClass::kUniformConstant) {
         needs_processing = true;
         break;
       }
@@ -133,7 +136,8 @@ void Msl::HandlePrivateAndWorkgroupVariables(CloneContext& ctx) const {
 
     for (auto* var : func_sem->ReferencedModuleVariables()) {
       if (var->StorageClass() != ast::StorageClass::kPrivate &&
-          var->StorageClass() != ast::StorageClass::kWorkgroup) {
+          var->StorageClass() != ast::StorageClass::kWorkgroup &&
+          var->StorageClass() != ast::StorageClass::kUniformConstant) {
         continue;
       }
 
@@ -144,27 +148,58 @@ void Msl::HandlePrivateAndWorkgroupVariables(CloneContext& ctx) const {
 
       if (func_ast->IsEntryPoint()) {
         // For an entry point, redeclare the variable at function-scope.
-        // Disable storage class validation on this variable.
-        auto* disable_validation =
-            ctx.dst->ASTNodes().Create<ast::DisableValidationDecoration>(
-                ctx.dst->ID(),
-                ast::DisabledValidation::kFunctionVarStorageClass);
-        auto* constructor = ctx.Clone(var->Declaration()->constructor());
-        auto* local_var =
-            ctx.dst->Var(ctx.dst->Sym(), store_type, var->StorageClass(),
-                         constructor, ast::DecorationList{disable_validation});
-        ctx.InsertBefore(func_ast->body()->statements(),
-                         *func_ast->body()->begin(), ctx.dst->Decl(local_var));
+        ast::Variable* local_var = nullptr;
+
+        if (store_type->is_handle()) {
+          // For a texture or sampler variable, redeclare it as an entry point
+          // parameter. Disable entry point parameter validation.
+          auto* disable_validation =
+              ctx.dst->ASTNodes().Create<ast::DisableValidationDecoration>(
+                  ctx.dst->ID(), ast::DisabledValidation::kEntryPointParameter);
+          auto decos = ctx.Clone(var->Declaration()->decorations());
+          decos.push_back(disable_validation);
+          auto* param = ctx.dst->Param(ctx.dst->Sym(), store_type, decos);
+          ctx.InsertFront(func_ast->params(), param);
+
+          // Now copy it to the function scope variable. Disable storage class
+          // validation on this variable.
+          disable_validation =
+              ctx.dst->ASTNodes().Create<ast::DisableValidationDecoration>(
+                  ctx.dst->ID(),
+                  ast::DisabledValidation::kFunctionVarStorageClass);
+          store_type = CreateASTTypeFor(&ctx, var->Type()->UnwrapRef());
+          local_var =
+              ctx.dst->Var(ctx.dst->Sym(), store_type, ctx.dst->Expr(param),
+                           ast::DecorationList{disable_validation});
+          ctx.InsertFront(func_ast->body()->statements(),
+                          ctx.dst->Decl(local_var));
+        } else {
+          // For a private or workgroup variable, redeclare it at function
+          // scope. Disable storage class validation on this variable.
+          auto* disable_validation =
+              ctx.dst->ASTNodes().Create<ast::DisableValidationDecoration>(
+                  ctx.dst->ID(),
+                  ast::DisabledValidation::kFunctionVarStorageClass);
+          auto* constructor = ctx.Clone(var->Declaration()->constructor());
+          local_var = ctx.dst->Var(ctx.dst->Sym(), store_type,
+                                   var->StorageClass(), constructor,
+                                   ast::DecorationList{disable_validation});
+          ctx.InsertFront(func_ast->body()->statements(),
+                          ctx.dst->Decl(local_var));
+        }
 
         // Now take the address of the variable.
         auto* ptr = ctx.dst->Const(new_var_symbol, nullptr,
                                    ctx.dst->AddressOf(local_var));
-        ctx.InsertBefore(func_ast->body()->statements(),
-                         *func_ast->body()->begin(), ctx.dst->Decl(ptr));
+        ctx.InsertFront(func_ast->body()->statements(), ctx.dst->Decl(ptr));
       } else {
         // For a regular function, redeclare the variable as a pointer function
         // parameter.
-        auto* ptr_type = ctx.dst->ty.pointer(store_type, var->StorageClass());
+        auto ptr_storage_class = var->StorageClass();
+        if (store_type->is_handle()) {
+          ptr_storage_class = ast::StorageClass::kUniformConstant;
+        }
+        auto* ptr_type = ctx.dst->ty.pointer(store_type, ptr_storage_class);
         ctx.InsertBack(func_ast->params(),
                        ctx.dst->Param(new_var_symbol, ptr_type));
       }
@@ -185,10 +220,11 @@ void Msl::HandlePrivateAndWorkgroupVariables(CloneContext& ctx) const {
       auto* target = ctx.src->AST().Functions().Find(call->func()->symbol());
       auto* target_sem = ctx.src->Sem().Get(target);
 
-      // Add new arguments for any referenced private and workgroup variables.
+      // Add new arguments for any variables that are needed by the callee.
       for (auto* target_var : target_sem->ReferencedModuleVariables()) {
         if (target_var->StorageClass() == ast::StorageClass::kPrivate ||
-            target_var->StorageClass() == ast::StorageClass::kWorkgroup) {
+            target_var->StorageClass() == ast::StorageClass::kWorkgroup ||
+            target_var->StorageClass() == ast::StorageClass::kUniformConstant) {
           ctx.InsertBack(call->params(),
                          ctx.dst->Expr(var_to_symbol[target_var]));
         }
@@ -196,11 +232,13 @@ void Msl::HandlePrivateAndWorkgroupVariables(CloneContext& ctx) const {
     }
   }
 
-  // Now remove all module-scope private and workgroup variables.
-  for (auto* var : ctx.src->AST().GlobalVariables()) {
-    if (var->declared_storage_class() == ast::StorageClass::kPrivate ||
-        var->declared_storage_class() == ast::StorageClass::kWorkgroup) {
-      ctx.Remove(ctx.src->AST().GlobalDeclarations(), var);
+  // Now remove all module-scope variables with these storage classes.
+  for (auto* var_ast : ctx.src->AST().GlobalVariables()) {
+    auto* var_sem = ctx.src->Sem().Get(var_ast);
+    if (var_sem->StorageClass() == ast::StorageClass::kPrivate ||
+        var_sem->StorageClass() == ast::StorageClass::kWorkgroup ||
+        var_sem->StorageClass() == ast::StorageClass::kUniformConstant) {
+      ctx.Remove(ctx.src->AST().GlobalDeclarations(), var_ast);
     }
   }
 }

@@ -1,0 +1,10 @@
+#include <metal_stdlib>
+
+using namespace metal;
+kernel void tint_symbol(depthcube<float, access::sample> tint_symbol_2 [[texture(0)]]) {
+  depthcube<float, access::sample> tint_symbol_3 = tint_symbol_2;
+  thread depthcube<float, access::sample>* const tint_symbol_1 = &(tint_symbol_3);
+  depthcube<float, access::sample> const f = *(tint_symbol_1);
+  return;
+}
+

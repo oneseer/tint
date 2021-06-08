@@ -1,0 +1,16 @@
+#include <metal_stdlib>
+
+using namespace metal;
+kernel void tint_symbol(texture1d<float, access::sample> tint_symbol_2 [[texture(0)]], texture1d<int, access::sample> tint_symbol_5 [[texture(1)]], texture1d<uint, access::sample> tint_symbol_8 [[texture(2)]]) {
+  texture1d<float, access::sample> tint_symbol_3 = tint_symbol_2;
+  thread texture1d<float, access::sample>* const tint_symbol_1 = &(tint_symbol_3);
+  texture1d<int, access::sample> tint_symbol_6 = tint_symbol_5;
+  thread texture1d<int, access::sample>* const tint_symbol_4 = &(tint_symbol_6);
+  texture1d<uint, access::sample> tint_symbol_9 = tint_symbol_8;
+  thread texture1d<uint, access::sample>* const tint_symbol_7 = &(tint_symbol_9);
+  texture1d<float, access::sample> const f = *(tint_symbol_1);
+  texture1d<int, access::sample> const i = *(tint_symbol_4);
+  texture1d<uint, access::sample> const u = *(tint_symbol_7);
+  return;
+}
+
