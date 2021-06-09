@@ -22,6 +22,30 @@
       },
       "revId": "220ab58f578e889d7e2c63294d5dd2188d52c545",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57486721_5f968745",
+        "filename": "src/reader/wgsl/parser_impl_assignment_stmt_test.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2021-06-09T20:56:35Z",
+      "side": 1,
+      "message": "I added a comment to https://bugs.chromium.org/p/tint/issues/detail?id\u003d203",
+      "parentUuid": "ca7e6312_6a3180ee",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 1
+      },
+      "revId": "220ab58f578e889d7e2c63294d5dd2188d52c545",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
