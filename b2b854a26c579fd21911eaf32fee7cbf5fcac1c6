@@ -58,6 +58,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f003dc3_b211919e",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1323,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-06-09T21:32:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e906226_daa09ac4",
+      "range": {
+        "startLine": 1323,
+        "startChar": 12,
+        "endLine": 1323,
+        "endChar": 29
+      },
+      "revId": "b2b854a26c579fd21911eaf32fee7cbf5fcac1c6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d9242a90_defb170d",
@@ -75,6 +99,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc9b7eed_7d0ef359",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1326,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-06-09T21:32:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d9242a90_defb170d",
+      "revId": "b2b854a26c579fd21911eaf32fee7cbf5fcac1c6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3c36e24b_309039e6",
@@ -88,6 +130,30 @@
       "writtenOn": "2021-06-09T15:13:27Z",
       "side": 1,
       "message": "WGSL also allows splatting bools, so we shouldn\u0027t be restricting this to numeric vectors.",
+      "range": {
+        "startLine": 1435,
+        "startChar": 0,
+        "endLine": 1436,
+        "endChar": 47
+      },
+      "revId": "b2b854a26c579fd21911eaf32fee7cbf5fcac1c6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9915f3db_d0259ad7",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1436,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-06-09T21:32:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c36e24b_309039e6",
       "range": {
         "startLine": 1435,
         "startChar": 0,
