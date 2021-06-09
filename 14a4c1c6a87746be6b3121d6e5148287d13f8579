@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a8d4024_49ee33c8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-06-09T13:30:08Z",
+      "side": 1,
+      "message": "I think you mean `writer/spirv` here, right? I found what you\u0027re referring to in src/writer/wgsl/generator_impl.cc",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 12
+      },
+      "revId": "14a4c1c6a87746be6b3121d6e5148287d13f8579",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98ffcd11_13fe573f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-06-09T13:30:08Z",
+      "side": 1,
+      "message": "Thank you for this change!",
+      "revId": "14a4c1c6a87746be6b3121d6e5148287d13f8579",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
