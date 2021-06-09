@@ -26,7 +26,6 @@ import (
 	"sort"
 	"strconv"
 	"strings"
-	"sync"
 	"unicode/utf8"
 
 	"dawn.googlesource.com/tint/tools/src/fileutils"
@@ -105,7 +104,7 @@ func run() error {
 	}
 
 	// Allow using '/' in the filter on Windows
-	filter = strings.ReplaceAll(filter, "/", string(filepath.Separator));
+	filter = strings.ReplaceAll(filter, "/", string(filepath.Separator))
 
 	// Split the --filter flag up by ',', trimming any whitespace at the start and end
 	globIncludes := strings.Split(filter, ",")
@@ -199,62 +198,44 @@ func run() error {
 	}
 	fmt.Println()
 
-	results := make([]map[outputFormat]*status, len(files))
-	jobs := make(chan job, 256)
+	results := make([]map[outputFormat]chan status, len(files))
+	pendingJobs := make(chan job, 256)
 
 	// Spawn numCPU job runners...
-	wg := sync.WaitGroup{}
-	wg.Add(numCPU)
 	for cpu := 0; cpu < numCPU; cpu++ {
 		go func() {
-			defer wg.Done()
-			for job := range jobs {
+			for job := range pendingJobs {
 				job.run(dir, exe, dxcPath, xcrunPath, generateExpected, generateSkip)
 			}
 		}()
 	}
 
 	// Issue the jobs...
-	for i, file := range files { // For each test file...
-		file := filepath.Join(dir, file)
-		fileResults := map[outputFormat]*status{}
-		for _, format := range formats { // For each output format...
-			result := &status{}
-			jobs <- job{
-				file:   file,
-				format: format,
-				result: result,
+	go func() {
+		for i, file := range files { // For each test file...
+			file := filepath.Join(dir, file)
+			fileResults := map[outputFormat]chan status{}
+			for _, format := range formats { // For each output format...
+				result := make(chan status, 1)
+				pendingJobs <- job{
+					file:   file,
+					format: format,
+					result: result,
+				}
+				fileResults[format] = result
 			}
-			fileResults[format] = result
+			results[i] = fileResults
 		}
-		results[i] = fileResults
+	}()
+
+	type failure struct {
+		file   string
+		format outputFormat
+		err    error
 	}
 
-	// Wait for the jobs to all finish...
-	close(jobs)
-	wg.Wait()
-
-	// Time to print the outputs
-
-	// Start by printing the error message for any file x format combinations
-	// that failed...
-	for i, file := range files {
-		results := results[i]
-		for _, format := range formats {
-			if err := results[format].err; err != nil {
-				color.Set(color.FgBlue)
-				fmt.Printf("%s ", file)
-				color.Set(color.FgCyan)
-				fmt.Printf("%s ", format)
-				color.Set(color.FgRed)
-				fmt.Println("FAIL")
-				color.Unset()
-				fmt.Println(indent(err.Error(), 4))
-			}
-		}
-	}
-
-	// Now print the table of file x format
+	// Print the table of file x format
+	failures := []failure{}
 	numTests, numPass, numSkip, numFail := 0, 0, 0, 0
 	filenameFmt := columnFormat(maxStringLen(files), false)
 
@@ -285,8 +266,13 @@ func run() error {
 		fmt.Printf(" ┃ ")
 		for _, format := range formats {
 			formatFmt := columnFormat(formatWidth(format), true)
-			result := results[format]
+			result := <-results[format]
 			numTests++
+			if err := result.err; err != nil {
+				failures = append(failures, failure{
+					file: file, format: format, err: err,
+				})
+			}
 			switch result.code {
 			case pass:
 				color.Set(color.FgGreen)
@@ -309,6 +295,20 @@ func run() error {
 		fmt.Println()
 	}
 	fmt.Println()
+
+	for _, f := range failures {
+		color.Set(color.FgBlue)
+		fmt.Printf("%s ", f.file)
+		color.Set(color.FgCyan)
+		fmt.Printf("%s ", f.format)
+		color.Set(color.FgRed)
+		fmt.Println("FAIL")
+		color.Unset()
+		fmt.Println(indent(f.err.Error(), 4))
+	}
+	if len(failures) > 0 {
+		fmt.Println()
+	}
 
 	fmt.Printf("%d tests run", numTests)
 	if numPass > 0 {
@@ -362,7 +362,7 @@ type status struct {
 type job struct {
 	file   string
 	format outputFormat
-	result *status
+	result chan status
 }
 
 func (j job) run(wd, exe, dxcPath, xcrunPath string, generateExpected, generateSkip bool) {
@@ -420,7 +420,7 @@ func (j job) run(wd, exe, dxcPath, xcrunPath string, generateExpected, generateS
 	switch {
 	case ok && matched:
 		// Test passed
-		*j.result = status{code: pass}
+		j.result <- status{code: pass}
 		return
 
 		//       --- Below this point the test has failed ---
@@ -429,7 +429,7 @@ func (j job) run(wd, exe, dxcPath, xcrunPath string, generateExpected, generateS
 		if generateSkip {
 			saveExpectedFile(j.file, j.format, "SKIP: FAILED\n\n"+out)
 		}
-		*j.result = status{code: skip}
+		j.result <- status{code: skip}
 		return
 
 	case !ok:
@@ -438,7 +438,7 @@ func (j job) run(wd, exe, dxcPath, xcrunPath string, generateExpected, generateS
 			saveExpectedFile(j.file, j.format, "SKIP: FAILED\n\n"+out)
 		}
 		err := fmt.Errorf("%s", out)
-		*j.result = status{code: fail, err: err}
+		j.result <- status{code: fail, err: err}
 		return
 
 	default:
@@ -467,7 +467,7 @@ func (j job) run(wd, exe, dxcPath, xcrunPath string, generateExpected, generateS
 --------------------------------------------------------------------------------
 %s`,
 			expected, out, diff)
-		*j.result = status{code: fail, err: err}
+		j.result <- status{code: fail, err: err}
 		return
 	}
 }
