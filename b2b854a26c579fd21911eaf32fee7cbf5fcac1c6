@@ -16,6 +16,46 @@
       "message": "PTAL again, thanks.",
       "revId": "b2b854a26c579fd21911eaf32fee7cbf5fcac1c6",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9242a90_defb170d",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1326,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-06-09T15:13:27Z",
+      "side": 1,
+      "message": "This doesn\u0027t work for splat constructors as subexpressions of swizzles:\n```\nlet x \u003d vec2\u003cf32\u003e(1.0).y;\n```\n\nWith this patch, Tint produces:\n```\nconst float x \u003d float(1.0f).y;\n```\n\nDXC says \"error: vector swizzle \u0027y\u0027 is out of bounds\".\n\nSo, I think you\u0027ll have to do Ben\u0027s `.xxxx` trick. Or you can do it with an explicit cast: `((float4)1.0f).y`. Whatever is easier to generate.",
+      "revId": "b2b854a26c579fd21911eaf32fee7cbf5fcac1c6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c36e24b_309039e6",
+        "filename": "src/writer/spirv/builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1436,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-06-09T15:13:27Z",
+      "side": 1,
+      "message": "WGSL also allows splatting bools, so we shouldn\u0027t be restricting this to numeric vectors.",
+      "range": {
+        "startLine": 1435,
+        "startChar": 0,
+        "endLine": 1436,
+        "endChar": 47
+      },
+      "revId": "b2b854a26c579fd21911eaf32fee7cbf5fcac1c6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
