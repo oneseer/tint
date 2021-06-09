@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7460350f_12a96485",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-09T14:41:48Z",
+      "side": 1,
+      "message": "Please can you rebase this change?",
+      "revId": "f73b3014d8aeb9ab2ed9c3146394423871143e40",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4f9b149_48e0ee2c",
+        "filename": "src/resolver/builtins_validation_test.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-09T14:41:48Z",
+      "side": 1,
+      "message": "I\u0027m sorry, but I\u0027ve landed a change that will make this fail to compile.\nast::Struct no longer derives from ast::Type (as you can\u0027t just place a structure after a : ), and you need to build a ast::TypeName here. To do that you can use:\n\n ty.Of(s)",
+      "range": {
+        "startLine": 48,
+        "startChar": 40,
+        "endLine": 48,
+        "endChar": 41
+      },
+      "revId": "f73b3014d8aeb9ab2ed9c3146394423871143e40",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
