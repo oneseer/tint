@@ -58,6 +58,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "459ec9b5_58f2ed5d",
+        "filename": "src/transform/splat_vector_initializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-06-09T14:09:56Z",
+      "side": 1,
+      "message": "Thank you for your review, James. You were right, of course, that this did not work for module scope variables, and that until we have a way to reference other module-scope identifiers (vars, lets, functions), we can\u0027t use a transform like this. I went with modifying both relevant backends.",
+      "parentUuid": "570a76fa_39f747e6",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 46
+      },
+      "revId": "2f028f7a641517ab654f3ce9435cd0d1b2490806",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b9c274a1_d6a7b74c",
@@ -71,6 +95,30 @@
       "writtenOn": "2021-06-08T14:56:01Z",
       "side": 1,
       "message": "When would we not have a type?",
+      "range": {
+        "startLine": 53,
+        "startChar": 6,
+        "endLine": 55,
+        "endChar": 7
+      },
+      "revId": "2f028f7a641517ab654f3ce9435cd0d1b2490806",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b01ed99_1bdcf22f",
+        "filename": "src/transform/splat_vector_initializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-06-09T14:09:56Z",
+      "side": 1,
+      "message": "Removed this file, but I think I was thinking about inferred types when I wrote this.",
+      "parentUuid": "b9c274a1_d6a7b74c",
       "range": {
         "startLine": 53,
         "startChar": 6,
