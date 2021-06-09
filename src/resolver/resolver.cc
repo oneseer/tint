@@ -1435,7 +1435,13 @@ bool Resolver::Statement(ast::Statement* stmt) {
   }
   if (auto* c = stmt->As<ast::CallStatement>()) {
     Mark(c->expr());
-    return Expression(c->expr());
+    if (!Expression(c->expr())) {
+      return false;
+    }
+    if (!ValidateCallStatement(c)) {
+      return false;
+    }
+    return true;
   }
   if (auto* c = stmt->As<ast::CaseStatement>()) {
     return CaseStatement(c);
@@ -1706,6 +1712,33 @@ bool Resolver::Call(ast::CallExpression* call) {
     }
   }
 
+  return true;
+}
+
+bool Resolver::ValidateCallStatement(ast::CallStatement* stmt) {
+  const sem::Type* return_type = nullptr;
+  auto it = function_calls_.find(stmt->expr());
+  if (it != function_calls_.end()) {
+    return_type = it->second.function->return_type;
+  } else {
+    auto* target = builder_->Sem().Get(stmt->expr())->Target();
+    auto* intrinsic = target->As<sem::Intrinsic>();
+    return_type = intrinsic->ReturnType();
+  }
+
+  if (!return_type->Is<sem::Void>()) {
+    // https://gpuweb.github.io/gpuweb/wgsl/#function-call-statement
+    // A function call statement executes a function call where the called
+    // function does not return a value. If the called function returns a value,
+    // that value must be consumed either through assignment, evaluation in
+    // another expression or through use of the ignore built-in function (see
+    // § 16.13 Value-steering functions).
+    diagnostics_.add_error(
+        "result of called function was not used. If this was intentional wrap "
+        "the function call in ignore()",
+        stmt->source());
+    return false;
+  }
   return true;
 }
 
