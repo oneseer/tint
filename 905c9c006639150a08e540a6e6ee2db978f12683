@@ -41,6 +41,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "73a783a7_1d23c896",
+        "filename": "src/resolver/builtins_validation_test.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2021-06-09T13:44:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "92dff1dc_e0edbf77",
+      "range": {
+        "startLine": 29,
+        "startChar": 45,
+        "endLine": 30,
+        "endChar": 56
+      },
+      "revId": "905c9c006639150a08e540a6e6ee2db978f12683",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "907eb0b3_fdfaa973",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-06-09T08:57:23Z",
       "side": 1,
       "message": "ubernit: We can remove Source::Location here - Source{{12, 34}} is less verbose and is still quite readable.",
+      "range": {
+        "startLine": 63,
+        "startChar": 23,
+        "endLine": 63,
+        "endChar": 39
+      },
+      "revId": "905c9c006639150a08e540a6e6ee2db978f12683",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd92dde7_63a6b5ab",
+        "filename": "src/resolver/builtins_validation_test.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2021-06-09T13:44:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "907eb0b3_fdfaa973",
       "range": {
         "startLine": 63,
         "startChar": 23,
@@ -87,6 +135,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "daafa704_621e28ba",
+        "filename": "src/resolver/builtins_validation_test.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2021-06-09T13:44:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "453ad2e1_fd5ea9f1",
+      "range": {
+        "startLine": 71,
+        "startChar": 13,
+        "endLine": 71,
+        "endChar": 18
+      },
+      "revId": "905c9c006639150a08e540a6e6ee2db978f12683",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "400f6551_0963cd85",
@@ -100,6 +172,30 @@
       "writtenOn": "2021-06-09T13:26:35Z",
       "side": 1,
       "message": "nit: consider moving this declaration down to just before it\u0027s used (line 806)",
+      "range": {
+        "startLine": 802,
+        "startChar": 2,
+        "endLine": 802,
+        "endChar": 47
+      },
+      "revId": "905c9c006639150a08e540a6e6ee2db978f12683",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "deffbe5f_87cf8874",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 802,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2021-06-09T13:44:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "400f6551_0963cd85",
       "range": {
         "startLine": 802,
         "startChar": 2,
@@ -133,6 +229,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e3ef7e5_6bbcf837",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 806,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2021-06-09T13:44:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2b1335e_346ee51f",
+      "range": {
+        "startLine": 806,
+        "startChar": 28,
+        "endLine": 806,
+        "endChar": 30
+      },
+      "revId": "905c9c006639150a08e540a6e6ee2db978f12683",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1717aa6f_5a0e9f2a",
@@ -146,6 +266,30 @@
       "writtenOn": "2021-06-09T13:26:35Z",
       "side": 1,
       "message": "nit: same comment as above, use \u0027Is\u0027",
+      "range": {
+        "startLine": 2870,
+        "startChar": 32,
+        "endLine": 2870,
+        "endChar": 34
+      },
+      "revId": "905c9c006639150a08e540a6e6ee2db978f12683",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "841030e7_208cbb5b",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2870,
+      "author": {
+        "id": 1000338
+      },
+      "writtenOn": "2021-06-09T13:44:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1717aa6f_5a0e9f2a",
       "range": {
         "startLine": 2870,
         "startChar": 32,
