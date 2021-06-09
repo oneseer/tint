@@ -9,7 +9,7 @@
 [[block]] struct Result {
   [[offset(0)]] values : [[stride(4)]] array<f32>;
 };
-[[group(0), binding(3)]] var<storage> result : [[access(read_write)]] Result;
+[[group(0), binding(3)]] var<storage, read_write> result : Result;
 
 [[stage(compute)]]
 fn main([[builtin(global_invocation_id)]] GlobalInvocationID : vec3<u32>) {

@@ -1,4 +1,4 @@
-SKIP: crbug.com/tint/833 loop emission is broken
+SKIP: FAILED
 
 #include <metal_stdlib>
 
@@ -11,12 +11,8 @@ struct Uniforms {
 struct Matrix {
   /* 0x0000 */ uint numbers[1];
 };
-struct tint_symbol_2 {
-  uint3 global_id [[thread_position_in_grid]];
-};
 
-kernel void tint_symbol(tint_symbol_2 tint_symbol_1 [[stage_in]], constant Uniforms& uniforms [[buffer(3)]], const device Matrix& firstMatrix [[buffer(0)]], const device Matrix& secondMatrix [[buffer(1)]], device Matrix& resultMatrix [[buffer(2)]]) {
-  uint3 const global_id = tint_symbol_1.global_id;
+kernel void tint_symbol(uint3 global_id [[thread_position_in_grid]], constant Uniforms& uniforms [[buffer(3)]], const device Matrix& firstMatrix [[buffer(0)]], const device Matrix& secondMatrix [[buffer(1)]], device Matrix& resultMatrix [[buffer(2)]]) {
   uint2 const resultCell = uint2(global_id.y, global_id.x);
   uint const dimInner = uniforms.aShape.y;
   uint const dimOutter = uniforms.outShape.y;
