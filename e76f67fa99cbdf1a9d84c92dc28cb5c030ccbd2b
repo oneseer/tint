@@ -34,6 +34,24 @@
       "parentUuid": "834d5530_92b9bfe2",
       "revId": "e76f67fa99cbdf1a9d84c92dc28cb5c030ccbd2b",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "591d77e0_be0e86ec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-09T07:58:41Z",
+      "side": 1,
+      "message": "Good spot. Actually a bit tricky to fix right now without hand-written validation code, which wouldn\u0027t work nicely with the generated test cases.\nFiled https://bugs.chromium.org/p/tint/issues/detail?id\u003d874 as this is pretty low priority.",
+      "parentUuid": "dc57bebf_34dd92f2",
+      "revId": "e76f67fa99cbdf1a9d84c92dc28cb5c030ccbd2b",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
