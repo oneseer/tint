@@ -16,6 +16,46 @@
       "message": "If you\u0027re waiting on a +2 from a Googler, you might want to add some as reviewers 😊",
       "revId": "ebb8a47b17a70cadf2cc5e39b23b65ca67626560",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "213a8057_3cf1667a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 41
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-06-09T20:08:53Z",
+      "side": 1,
+      "message": "This is a substantial CL, so I have done a first read to understand the general structure. I will do a more detailed pass tomorrow.\n\nShould there be BUILD.gn rules added to support this?",
+      "revId": "ebb8a47b17a70cadf2cc5e39b23b65ca67626560",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4564f32d_8d8849e4",
+        "filename": "fuzzers/tint_spirv_tools_fuzzer/spirv_opt_mutator.h",
+        "patchSetId": 41
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-06-09T20:08:53Z",
+      "side": 1,
+      "message": "nit: . On",
+      "range": {
+        "startLine": 31,
+        "startChar": 64,
+        "endLine": 31,
+        "endChar": 67
+      },
+      "revId": "ebb8a47b17a70cadf2cc5e39b23b65ca67626560",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
