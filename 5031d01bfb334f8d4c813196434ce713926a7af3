@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfe8fb7a_ec0e012d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-09T09:03:41Z",
+      "side": 1,
+      "message": "One question, otherwise LGTM.",
+      "revId": "5031d01bfb334f8d4c813196434ce713926a7af3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8dd39c1e_fc8155af",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-09T09:03:41Z",
+      "side": 1,
+      "message": "\u003e Plain types are the types for representing boolean values, numbers, vectors, matrices, or aggregations of such values.\n\nMaybe I\u0027m reading the spec wrong, but shouldn\u0027t we be checking that the arrays and structures only contain plain types?",
+      "range": {
+        "startLine": 171,
+        "startChar": 6,
+        "endLine": 171,
+        "endChar": 55
+      },
+      "revId": "5031d01bfb334f8d4c813196434ce713926a7af3",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
