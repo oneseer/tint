@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c88259b_637afb95",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-09T08:48:05Z",
+      "side": 1,
+      "message": "Fantastic work Antonio. A bunch of nits, otherwise perfect.",
+      "revId": "e8482aebae7b1a569de4fd8530ec5aa4db0887f6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "882d7434_391ce0bd",
+        "filename": "src/resolver/call_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-09T08:48:05Z",
+      "side": 1,
+      "message": "sorry, but this is going to need reworking due to https://dawn-review.googlesource.com/c/tint/+/53800",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 60
+      },
+      "revId": "e8482aebae7b1a569de4fd8530ec5aa4db0887f6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6da9cc03_f302a21f",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1728,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-09T08:48:05Z",
+      "side": 1,
+      "message": "I agree. Suggest removing it.",
+      "range": {
+        "startLine": 1720,
+        "startChar": 4,
+        "endLine": 1728,
+        "endChar": 5
+      },
+      "revId": "e8482aebae7b1a569de4fd8530ec5aa4db0887f6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64487830_851da4f5",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1758,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-09T08:48:05Z",
+      "side": 1,
+      "message": "IntrinsicTable deals with all of this stuff, so suggest moving this into the else block of `if (intrinsic_type !\u003d IntrinsicType::kNone)`\nAlso - this is getting a bit large, so I also suggest splitting this out into a FunctionCall() method, which has symmetry IntrinsicCall().",
+      "range": {
+        "startLine": 1730,
+        "startChar": 0,
+        "endLine": 1758,
+        "endChar": 5
+      },
+      "revId": "e8482aebae7b1a569de4fd8530ec5aa4db0887f6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16933c3f_b6e481bd",
+        "filename": "src/traits.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-09T08:48:05Z",
+      "side": 1,
+      "message": "Nice - I was wanting this the other day.",
+      "range": {
+        "startLine": 88,
+        "startChar": 0,
+        "endLine": 92,
+        "endChar": 0
+      },
+      "revId": "e8482aebae7b1a569de4fd8530ec5aa4db0887f6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36462d74_e6396db6",
+        "filename": "src/writer/hlsl/generator_impl_binary_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 488,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-09T08:48:05Z",
+      "side": 1,
+      "message": "Uber-dooer-nit: When list items like this line-wrap, I prefer to place a trailing comma on the last item. This makes clang-format lay out the items in a vertical column, which I find much nicer to read.",
+      "range": {
+        "startLine": 488,
+        "startChar": 32,
+        "endLine": 488,
+        "endChar": 33
+      },
+      "revId": "e8482aebae7b1a569de4fd8530ec5aa4db0887f6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
