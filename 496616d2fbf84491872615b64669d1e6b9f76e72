@@ -48,6 +48,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f377e16_229187e6",
+        "filename": "src/inspector/entry_point.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-06-09T18:14:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4cb4215d_3cef071d",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 31
+      },
+      "revId": "496616d2fbf84491872615b64669d1e6b9f76e72",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b2256b13_224f744d",
@@ -95,6 +119,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5bbb969e_cfb118ad",
+        "filename": "src/inspector/entry_point.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-06-09T18:14:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c411591d_572203ef",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 29
+      },
+      "revId": "496616d2fbf84491872615b64669d1e6b9f76e72",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "242b9b10_a10bcaaf",
@@ -112,6 +160,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba432788_cb31cbb2",
+        "filename": "src/inspector/inspector_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1528,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-06-09T18:14:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "242b9b10_a10bcaaf",
+      "revId": "496616d2fbf84491872615b64669d1e6b9f76e72",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c0d37f31_e4b4619d",
@@ -125,6 +191,24 @@
       "writtenOn": "2021-06-08T20:04:14Z",
       "side": 1,
       "message": "I suspect that this will now also include all function-scope constants (and maybe parameters?) in the `referenced_module_vars` list, which contradicts the name of `ReferencedModuleVariables` and may cause surprises later on.\n\nI\u0027d suggest having `Resolver::Variable()` store the `VariableKind` in the `VariableInfo` struct so that you can check it here and only add globals to this list.\n\nProbably worth a test or two alongside the existing `Function_NotRegisterFunctionVariable` to make sure function-scope constants and parameters are not added.",
+      "revId": "496616d2fbf84491872615b64669d1e6b9f76e72",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab324e93_1014e147",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1000250
+      },
+      "writtenOn": "2021-06-09T18:14:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0d37f31_e4b4619d",
       "revId": "496616d2fbf84491872615b64669d1e6b9f76e72",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
