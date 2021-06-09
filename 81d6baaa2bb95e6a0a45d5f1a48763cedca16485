@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd3717d0_2efdcac7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-06-09T18:24:14Z",
+      "side": 1,
+      "message": "PTAL. Moving out the code to Resolver::FunctionCall allowed me to clean it up further.",
+      "revId": "81d6baaa2bb95e6a0a45d5f1a48763cedca16485",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}

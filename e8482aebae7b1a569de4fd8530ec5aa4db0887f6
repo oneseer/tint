@@ -65,6 +65,30 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d906917f_8c27ed56",
+        "filename": "src/resolver/call_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-06-09T18:24:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a71f40f_556d4ea9",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 60
+      },
+      "revId": "e8482aebae7b1a569de4fd8530ec5aa4db0887f6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6da9cc03_f302a21f",
@@ -78,6 +102,30 @@
       "writtenOn": "2021-06-09T08:48:05Z",
       "side": 1,
       "message": "I agree. Suggest removing it.",
+      "range": {
+        "startLine": 1720,
+        "startChar": 4,
+        "endLine": 1728,
+        "endChar": 5
+      },
+      "revId": "e8482aebae7b1a569de4fd8530ec5aa4db0887f6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "738dc02d_70a450e0",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1728,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-06-09T18:24:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6da9cc03_f302a21f",
       "range": {
         "startLine": 1720,
         "startChar": 4,
@@ -125,6 +173,30 @@
       "side": 1,
       "message": "Great idea, will do.",
       "parentUuid": "64487830_851da4f5",
+      "range": {
+        "startLine": 1730,
+        "startChar": 0,
+        "endLine": 1758,
+        "endChar": 5
+      },
+      "revId": "e8482aebae7b1a569de4fd8530ec5aa4db0887f6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e62b755_d15a40a9",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1758,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-06-09T18:24:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "33d628f2_643864c1",
       "range": {
         "startLine": 1730,
         "startChar": 0,
@@ -195,6 +267,30 @@
       "side": 1,
       "message": "Agreed, will do.",
       "parentUuid": "36462d74_e6396db6",
+      "range": {
+        "startLine": 488,
+        "startChar": 32,
+        "endLine": 488,
+        "endChar": 33
+      },
+      "revId": "e8482aebae7b1a569de4fd8530ec5aa4db0887f6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3da2c615_c1435635",
+        "filename": "src/writer/hlsl/generator_impl_binary_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 488,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-06-09T18:24:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b3d1e22_a9e844d4",
       "range": {
         "startLine": 488,
         "startChar": 32,
