@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8883df1_78190f20",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-06-09T18:44:28Z",
+      "side": 1,
+      "message": "LGTM (modulo build fixes for CQ failures), thanks for the updates!",
+      "revId": "fe42774d09ab21e5cfddc2c18d31bd97688d8e34",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "302399be_10c78be2",
+        "filename": "src/inspector/entry_point.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-06-09T18:44:28Z",
+      "side": 1,
+      "message": "Nit: \"pipeline\"",
+      "revId": "fe42774d09ab21e5cfddc2c18d31bd97688d8e34",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8f4da4f_5b68a523",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1002241
+      },
+      "writtenOn": "2021-06-09T18:44:28Z",
+      "side": 1,
+      "message": "Nit: I suspect the `var-\u003ekind !\u003d VariableKind::kGlobal` check is probably all you need for this conditional now.",
+      "range": {
+        "startLine": 139,
+        "startChar": 0,
+        "endLine": 141,
+        "endChar": 59
+      },
+      "revId": "fe42774d09ab21e5cfddc2c18d31bd97688d8e34",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
