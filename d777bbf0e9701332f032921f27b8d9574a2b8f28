@@ -33,6 +33,24 @@
       "message": "HLSL seems to only allow float as the component type of the second argument.\nhttps://docs.microsoft.com/en-us/windows/win32/direct3dhlsl/dx-graphics-hlsl-frexp\n\nSo this would require conversion?\nAlso, I filed https://github.com/gpuweb/gpuweb/issues/1820 about the u32 case: what to do if the exponent is actually negative.",
       "revId": "d777bbf0e9701332f032921f27b8d9574a2b8f28",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f17333f_2d425158",
+        "filename": "test/intrinsics/gen/frexp/fb15f9.wgsl.expected.hlsl",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-09T08:34:17Z",
+      "side": 1,
+      "message": "You\u0027re right.\n\nI did test this against DXC and FXC, which both accepted this. \n\nHowever:\nFXC actually seems to handle this when constant-folding, but errors out if the float argument is dynamic. 😞\n\nDXC seems to allow it for uint and int. Yay, HLSL.",
+      "parentUuid": "1adc14c7_cbf67250",
+      "revId": "d777bbf0e9701332f032921f27b8d9574a2b8f28",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
