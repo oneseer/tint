@@ -85,6 +85,75 @@
       },
       "revId": "905c9c006639150a08e540a6e6ee2db978f12683",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "400f6551_0963cd85",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 802,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-06-09T13:26:35Z",
+      "side": 1,
+      "message": "nit: consider moving this declaration down to just before it\u0027s used (line 806)",
+      "range": {
+        "startLine": 802,
+        "startChar": 2,
+        "endLine": 802,
+        "endChar": 47
+      },
+      "revId": "905c9c006639150a08e540a6e6ee2db978f12683",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2b1335e_346ee51f",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 806,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-06-09T13:26:35Z",
+      "side": 1,
+      "message": "nit: use \u0027Is\u0027 instead, as we don\u0027t need the returned value.",
+      "range": {
+        "startLine": 806,
+        "startChar": 28,
+        "endLine": 806,
+        "endChar": 30
+      },
+      "revId": "905c9c006639150a08e540a6e6ee2db978f12683",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1717aa6f_5a0e9f2a",
+        "filename": "src/resolver/resolver.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2870,
+      "author": {
+        "id": 1002361
+      },
+      "writtenOn": "2021-06-09T13:26:35Z",
+      "side": 1,
+      "message": "nit: same comment as above, use \u0027Is\u0027",
+      "range": {
+        "startLine": 2870,
+        "startChar": 32,
+        "endLine": 2870,
+        "endChar": 34
+      },
+      "revId": "905c9c006639150a08e540a6e6ee2db978f12683",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     }
   ]
 }
