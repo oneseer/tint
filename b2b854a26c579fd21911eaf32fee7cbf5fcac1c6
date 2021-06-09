@@ -18,6 +18,46 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "355415ef_6cbff016",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-09T16:14:22Z",
+      "side": 1,
+      "message": "I keep on writing comments and for one reason or another they don\u0027t get posted.\nJames has already made my comment.",
+      "revId": "b2b854a26c579fd21911eaf32fee7cbf5fcac1c6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e906226_daa09ac4",
+        "filename": "src/writer/hlsl/generator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1323,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-09T16:14:22Z",
+      "side": 1,
+      "message": "WGSL supports vectors of bool, which this doesn\u0027t cover. Please can we have a test for this?",
+      "range": {
+        "startLine": 1323,
+        "startChar": 12,
+        "endLine": 1323,
+        "endChar": 29
+      },
+      "revId": "b2b854a26c579fd21911eaf32fee7cbf5fcac1c6",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d9242a90_defb170d",
