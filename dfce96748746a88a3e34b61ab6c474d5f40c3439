@@ -53,6 +53,24 @@
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fdd27f3_8f1a43fe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 40
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-09T07:52:35Z",
+      "side": 1,
+      "message": "Does that mean we have to delete our CMakeCache every time we turn this on or off?\nI have a lot of personalized settings, and this would be annoying.\nIt would be good to figure out what\u0027s going on here.",
+      "parentUuid": "a5bcdb61_e566ecb6",
+      "revId": "dfce96748746a88a3e34b61ab6c474d5f40c3439",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "292cf694_33dd546f",
@@ -119,6 +137,24 @@
       "side": 1,
       "message": "I\u0027m not really familiar with Doxygen style for writing docs. It\u0027d be great if you could enforce it somehow in the CI.",
       "parentUuid": "1bcea875_bd497faf",
+      "revId": "dfce96748746a88a3e34b61ab6c474d5f40c3439",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cfbcd01_842834d4",
+        "filename": "fuzzers/tint_spirv_tools_fuzzer/mutator.h",
+        "patchSetId": 40
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-09T07:52:35Z",
+      "side": 1,
+      "message": "Ack. I did most of the hard work to get doxygen running on kokoro (one of our presubmits), but I\u0027m not 100% if it errors out on warnings. If you install doxygen-1.8.18, the CMake build should pick it up automatically, and run it when you build.",
+      "parentUuid": "1ac14449_c9ab873d",
       "revId": "dfce96748746a88a3e34b61ab6c474d5f40c3439",
       "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
     },
