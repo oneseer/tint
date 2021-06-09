@@ -19,6 +19,57 @@ namespace reader {
 namespace wgsl {
 namespace {
 
+const diag::Formatter::Style formatter_style{
+    /* print_file: */ true, /* print_severity: */ true,
+    /* print_line: */ true, /* print_newline_at_end: */ false};
+
+#define EXPECT(SOURCE, EXPECTED)                                               \
+  do {                                                                         \
+    std::string source = SOURCE;                                               \
+    std::string expected = EXPECTED;                                           \
+    auto p = parser(source);                                                   \
+    p->set_max_errors(5);                                                      \
+    EXPECT_EQ(false, p->Parse());                                              \
+    auto diagnostics = p->builder().Diagnostics();                             \
+    EXPECT_EQ(true, diagnostics.contains_errors());                            \
+    EXPECT_EQ(expected, diag::Formatter(formatter_style).format(diagnostics)); \
+  } while (false)
+
+TEST_F(ParserImplTest, AssignmentStmt_InvalidRHS_TypeAlias) {
+  EXPECT("type t = i32; t = 2;",
+         "test.wgsl:1:15 error: unexpected token\n"
+         "type t = i32; t = 2;\n"
+         "              ^\n");
+}
+
+TEST_F(ParserImplTest, AssignmentStmt_InvalidRHS_TypeAlias2) {
+  EXPECT("type t = i32; fn main() { t = 2; }",
+         "test.wgsl:1:29 error: expected '(' for type constructor\n"
+         "type t = i32; fn main() { t = 2; }\n"
+         "                            ^\n");
+}
+
+TEST_F(ParserImplTest, AssignmentStmt_InvalidRHS_StructName) {
+  EXPECT("struct S { pos: bool; }; S = true;",
+         "test.wgsl:1:26 error: unexpected token\n"
+         "struct S { pos: bool; }; S = true;\n"
+         "                         ^\n");
+}
+
+TEST_F(ParserImplTest, AssignmentStmt_InvalidRHS_StructName2) {
+  EXPECT("struct S { pos: bool; }; fn main() { S = true; }",
+         "test.wgsl:1:40 error: expected '(' for type constructor\n"
+         "struct S { pos: bool; }; fn main() { S = true; }\n"
+         "                                       ^\n");
+}
+
+TEST_F(ParserImplTest, AssignmentStmt_InvalidRHS_IntrinsicFunctionName) {
+  EXPECT("normalize = 5;",
+         "test.wgsl:1:1 error: statement found outside of function body\n"
+         "normalize = 5;\n"
+         "^^^^^^^^^\n");
+}
+
 TEST_F(ParserImplTest, AssignmentStmt_Parses_ToVariable) {
   auto p = parser("a = 123");
   auto e = p->assignment_stmt();
