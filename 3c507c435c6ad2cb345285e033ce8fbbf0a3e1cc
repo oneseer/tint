@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87b41e08_e02c26c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001737
+      },
+      "writtenOn": "2021-06-09T18:05:08Z",
+      "side": 1,
+      "message": "The emitted SPIR-V is slightly less efficient with this, but arrayLength() is very hard to do without this.\nWe could optimize to only inline lets that are used by arrayLength(), but I\u0027d prefer to punt that sort of optimization",
+      "revId": "3c507c435c6ad2cb345285e033ce8fbbf0a3e1cc",
+      "serverId": "dd02978d-1a8e-36d7-bcc0-a5723e5c0abd"
+    }
+  ]
+}
