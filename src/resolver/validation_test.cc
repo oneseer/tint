@@ -133,6 +133,26 @@ TEST_F(ResolverValidationTest, Stmt_Call_recursive) {
             "itself.");
 }
 
+TEST_F(ResolverValidationTest, Stmt_Call_unused_retval) {
+  // fn main() {func(); return; }
+  // fn func() { return; }
+
+  Func("func", {}, ty.f32(), {Return(Expr(1.0f))}, {});
+
+  Func("main", {}, ty.f32(),
+       ast::StatementList{
+           create<ast::CallStatement>(Source{{12, 34}}, Call("func")),
+           Return(),
+       },
+       {});
+
+  EXPECT_FALSE(r()->Resolve());
+
+  EXPECT_EQ(r()->error(),
+            "12:34 error: result of called function was not used. If this was "
+            "intentional wrap the function call in ignore()");
+}
+
 TEST_F(ResolverValidationTest, Stmt_If_NonBool) {
   // if (1.23f) {}
 
